@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security report
+    url: https://github.com/LightYagami28/redcat/blob/main/SECURITY.md
+    about: Do not open a public issue for a vulnerability; follow the security policy.
+  - name: Upstream project
+    url: https://github.com/aels/redcat
+    about: Issues in the original RedCat project belong upstream.
