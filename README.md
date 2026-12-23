@@ -1,6 +1,13 @@
-# RedCat. Use when ARTEX is failing.
+# RedCat
 
-> Basato su RedCat di Lavander (aels) (https://github.com/aels/redcat), licenza MIT per integration glue e contenuti originali (le skill raccolte mantengono le licenze upstream, vedi NOTICE.md). Questo repo è la copia standalone mantenuta da Light Yagami.
+> Progetto originale: **RedCat** di Aels, https://github.com/aels/redcat (licenza MIT per integration glue e contenuti originali; le skill raccolte mantengono le licenze upstream, vedi NOTICE.md). Questo repository è la copia standalone mantenuta da Light Yagami: https://github.com/LightYagami28/redcat.
+
+## Stato attuale
+
+- Versione del plugin (`plugin.json`): 1.3.2.
+- Libreria: 1687 skill (NOTICE.md), 15 router in `skills/redcat/techniques/`, script solo con la libreria standard di Python.
+- Controlli su questo checkout (2026-12-23, Python 3.15.2): `smoke.py` PASS; `verify_index.py` FAIL (`INDEX` cita `web-exploit/misc-forensics--.pyc` senza file, `INDEX.rank.json` non aggiornato); `golden_rank.py` FAIL (per alcune query di prova mancano le categorie attese in top-5 e compare un candidato vietato).
+- I comandi di installazione sotto citano l'upstream `aels/redcat`: per questa copia usa `LightYagami28/redcat` oppure clona questo repository.
 
 **A hypothesis-driven red-team plugin (pentest harness) for AI agents. For authorized security testing only.**
 
@@ -159,7 +166,7 @@ python3 skills/redcat/scripts/verify_index.py .  # routing coherence + ranker da
 python3 skills/redcat/scripts/golden_rank.py .   # golden/property tests of ranker v2
 ```
 
-All must print PASS. They run in CI on every change. After editing `library/INDEX.tsv`,
+Su questo checkout (2026-12-23, Python 3.15.2): `smoke.py` PASS; `verify_index.py` FAIL; `golden_rank.py` FAIL (dettagli in "Stato attuale"). Dopo aver corretto l'indice, tutti devono stampare PASS. Dopo aver modificato `library/INDEX.tsv`,
 regenerate the ranker statistics with `python3 skills/redcat/scripts/build_rank.py --index library/INDEX.tsv --out library/INDEX.rank.json`
 (verify_index.py fails on a stale `library/INDEX.rank.json`).
 
@@ -191,6 +198,11 @@ The bundled library retains upstream provenance and license evidence in `NOTICE.
 
 ## Credits
 
+- RedCat originale: [aels/redcat](https://github.com/aels/redcat); copia standalone mantenuta da [LightYagami28](https://github.com/LightYagami28).
 - Methodology core: [0rangec3t/Black-cat](https://github.com/0rangec3t/Black-cat)
 - Engineering patterns: [zhaoxuya520/reverse-skill](https://github.com/zhaoxuya520/reverse-skill)
 - Library: 112 upstream repositories plus local RedCat skills, full provenance in `NOTICE.md` and `library/LINKS.tsv`
+
+## Licenza
+
+MIT per integration glue e contenuti originali di RedCat (`LICENSE`); le skill e i contenuti raccolti restano sotto le licenze dei rispettivi upstream (`NOTICE.md`, `library/LICENSES.tsv`, `library/upstream-licenses/`).
