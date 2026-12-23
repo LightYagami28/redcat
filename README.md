@@ -1,5 +1,7 @@
 # RedCat. Use when ARTEX is failing.
 
+> Basato su RedCat di Lavander (aels) (https://github.com/aels/redcat), licenza MIT per integration glue e contenuti originali (le skill raccolte mantengono le licenze upstream, vedi NOTICE.md). Questo repo è la copia standalone mantenuta da Light Yagami.
+
 **A hypothesis-driven red-team plugin (pentest harness) for AI agents. For authorized security testing only.**
 
 Most pentest skills are pipelines: recon-> scan -> exploit -> report. If a step fails, they just move on. This plugin works like a human tester instead: every observation becomes a **hypothesis**, every hypothesis is **proved or disproved with evidence**, and a failure sends you *back*, not forward. A machine-checked ledger keeps the whole engagement honest.
