@@ -1,5 +1,7 @@
 # RedCat
 
+[![Versione](https://img.shields.io/badge/versione-1.3.2-blue)](.claude-plugin/plugin.json) [![Licenza](https://img.shields.io/badge/licenza-MIT%20(glue)-green)](LICENSE)
+
 > Progetto originale: **RedCat** di Aels, https://github.com/aels/redcat (licenza MIT per integration glue e contenuti originali; le skill raccolte mantengono le licenze upstream, vedi NOTICE.md). Questo repository è la copia standalone mantenuta da Light Yagami: https://github.com/LightYagami28/redcat.
 
 ## Stato attuale
@@ -20,6 +22,23 @@ It combines three parts:
 - **Content — a library of 1687 curated skills.** Collected from 112 upstream GitHub repos plus local RedCat skills, scored one by one, best-per-topic, duplicates removed. Covers the full kill chain: recon, web, AD, cloud, database, reversing, evasion, privesc, lateral movement, C2/exfil, wireless/IoT/hardware, web3, crypto, AI/LLM, exploit development, reporting.
 
 The library lives **outside** the skill folder on purpose: agents read one skill file only when the router names it. Nothing is auto-loaded into context.
+
+## Indice
+
+- [Stato attuale](#stato-attuale)
+- [Why RedCat](#why-redcat)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [First run (what happens)](#first-run-what-happens)
+- [Configuration](#configuration)
+- [Architecture](#architecture)
+- [Testing](#testing)
+- [Repository layout](#repository-layout)
+- [Contributing](#contributing)
+- [Security](#security)
+- [Legal](#legal)
+- [Credits](#credits)
+- [Licenza](#licenza)
 
 ## Why RedCat
 
@@ -158,6 +177,22 @@ Claude Code users: `/plugin marketplace update redcat`.
 
 Two machine gates protect you: `case_guard.py` at the start (no locked scope → no action), `verify --report` at the end (no complete evidence chain → no report).
 
+## Configuration
+
+| Variabile / opzione | Uso |
+|---|---|
+| `REDCAT_LIBRARY` | percorso della libreria quando l'agente non la trova accanto alla skill |
+| `case/` | cartella di sessione (scope e ledger) creata dal flusso operativo |
+| `route.py --index <file>` | indice alternativo a `library/INDEX.tsv` |
+| `route.py --top N` | numero di candidati di libreria mostrati |
+| `route.py --domain auto\|all` | filtro di dominio del router |
+| `route.py --explain` | mostra il dettaglio del punteggio |
+| `--default-act` | agisce sull'ambiguità dello scope invece di chiedere |
+
+## Architecture
+
+Panoramica di componenti, flusso di routing, gate del caso e controlli: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## Testing
 
 ```
@@ -187,6 +222,14 @@ NOTICE.md                upstream credits and per-skill provenance
 LICENSE                  MIT (glue code; upstream keeps its own licenses)
 ```
 
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Library changes require the regenerated index and all checks passing.
+
+## Security
+
+Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md); do not open a public issue and never paste real target data or credentials.
 
 ## Legal
 
