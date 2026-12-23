@@ -1,4 +1,5 @@
 # RedCat
+![Linguaggio](https://img.shields.io/badge/Linguaggio-Python-3776AB?logo=python&logoColor=white)
 
 [![Versione](https://img.shields.io/badge/versione-1.3.2-blue)](.claude-plugin/plugin.json) [![Licenza](https://img.shields.io/badge/licenza-MIT%20(glue)-green)](LICENSE)
 
