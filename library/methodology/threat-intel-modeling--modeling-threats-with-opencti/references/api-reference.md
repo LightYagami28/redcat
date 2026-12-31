@@ -8,7 +8,7 @@ opencti = OpenCTIApiClient("http://localhost:8080", "API_TOKEN")
 ```
 
 | Constructor arg | Purpose |
-|-----------------|---------|
+| -----------------|---------|
 | url | Base URL of the OpenCTI platform |
 | token | API token (Profile > API access) |
 | ssl_verify | Verify TLS (default False for self-hosted dev) |
@@ -17,7 +17,7 @@ opencti = OpenCTIApiClient("http://localhost:8080", "API_TOKEN")
 ## Core entity creators (upsert with `update=True`)
 
 | Method | STIX type | Key arguments |
-|--------|-----------|---------------|
+| --------|-----------|---------------|
 | `opencti.threat_actor_group.create(...)` | threat-actor | name, description, threat_actor_types |
 | `opencti.intrusion_set.create(...)` | intrusion-set | name, description, first_seen, last_seen |
 | `opencti.campaign.create(...)` | campaign | name, description, objective |
@@ -35,7 +35,7 @@ opencti.stix_core_relationship.create(
 ```
 
 | relationship_type | Meaning |
-|-------------------|---------|
+| -------------------|---------|
 | uses | Actor/set/campaign uses a technique, tool, or malware |
 | attributed-to | Campaign -> intrusion-set -> threat-actor |
 | targets | Adversary targets an identity/sector/location |
@@ -45,7 +45,7 @@ opencti.stix_core_relationship.create(
 ## Reading / listing
 
 | Method | Purpose |
-|--------|---------|
+| --------|---------|
 | `opencti.intrusion_set.read(filters=...)` | Read a single object by filter |
 | `opencti.stix_core_relationship.list(fromId=..., relationship_type=...)` | List relationships from an object |
 | `opencti.stix_domain_object.list(types=[...])` | List SDOs by type |
@@ -61,7 +61,7 @@ opencti.stix_core_relationship.create(
 ## Connector environment variables (compose)
 
 | Variable | Purpose |
-|----------|---------|
+| ----------|---------|
 | OPENCTI_URL | Platform URL reachable by the connector |
 | OPENCTI_TOKEN | Connector-specific API token |
 | CONNECTOR_ID | UUID v4 unique per connector |
@@ -72,7 +72,7 @@ opencti.stix_core_relationship.create(
 ## Deployment quick reference
 
 | Command | Purpose |
-|---------|---------|
+| ---------|---------|
 | `docker compose up -d` | Start platform, workers, dependencies |
 | `sysctl -w vm.max_map_count=1048575` | Required for Elasticsearch |
 | `cat /proc/sys/kernel/random/uuid` | Generate UUID v4 tokens |

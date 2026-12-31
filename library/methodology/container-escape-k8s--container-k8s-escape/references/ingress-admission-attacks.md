@@ -18,6 +18,7 @@ environments and 6,500+ clusters exposed (incl. Fortune-500). Note: EKS/GKE don'
 ingress-nginx by default, so managed clusters aren't affected out of the box.
 
 ### Mechanism
+
 ingress-nginx ships a **validating admission webhook** (`AdmissionReview`) that, when a new/updated
 `Ingress` object is submitted, renders the proposed NGINX config and tests it with `nginx -t`. The
 webhook server generally **lacks strict authentication** and is reachable from any pod on the cluster
@@ -38,6 +39,7 @@ Code runs in `nginx -t` (validation, not the live config), which narrows usable 
 enough for `ssl_engine`-based `dlopen`.
 
 ### Exploit shape
+
 ```bash
 # 0. From a pod on the cluster network, locate the admission webhook service:
 kubectl get validatingwebhookconfigurations -o yaml | grep -A3 ingress-nginx
@@ -56,12 +58,14 @@ gcc -shared -fPIC -o payload.so p.c
 #    AdmissionReview whose UID injects:  ssl_engine /proc/<pid>/fd/<fd>;
 #    brute-forcing pid/fd. The public Wiz/ProjectDiscovery PoCs automate steps 1-3.
 ```
+
 The exploit needs network access to the admission service — in practice run it from an in-cluster
 vantage (a foothold pod, an SSRF, or a misconfigured Job). `scripts/escape_enum.sh` reports the
 ingress-nginx controller version (`/nginx-ingress-controller --version` or the image tag) so you can
 confirm it is `< 1.11.5` / `< 1.12.1` before attempting.
 
 ### Impact → cluster takeover
+
 The controller SA is highly privileged (reads Secrets cluster-wide). RCE in the controller pod ⇒ dump
 all-namespace Secrets (TLS keys, cloud creds, other SA tokens) ⇒ pivot to cluster-admin. Affected
 ingress-nginx `< 1.11.5` and `< 1.12.1`; **fixed 1.11.5 / 1.12.1**.

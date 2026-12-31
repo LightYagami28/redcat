@@ -65,6 +65,7 @@ Think like an attacker. Your job is to break this, find the gaps, and expose wha
 - **Impact if successful**: [consequences]
 
 ### Scenario 2: [Attack Name]
+
 - **Attack method**: [how]
 - **Likelihood of success**: [High/Med/Low]
 - **Impact if successful**: [consequences]

@@ -26,6 +26,7 @@
 **Critical attack surface in Java.** Most impactful vulnerability class.
 
 **Dangerous deserializers:**
+
 - `ObjectInputStream.readObject()` — classic Java deserialization
 - `XMLDecoder` — XML-based object instantiation
 - `XStream` — XML/JSON serialization with type instantiation
@@ -85,6 +86,8 @@ Any of these with user-controlled input → RCE.
 ## Spring-Specific Audit Points
 
 ### Spring Boot Actuators
+
+
 - `/actuator/env` — environment variables, secrets
 - `/actuator/heapdump` — heap dump containing credentials
 - `/actuator/jolokia` → JNDI injection / RCE
@@ -92,6 +95,7 @@ Any of these with user-controlled input → RCE.
 - Check: Are actuators exposed without authentication?
 
 ### Spring Security
+
 - Filter chain ordering (authentication before authorization?)
 - `permitAll()` patterns (too broad?)
 - Method-level security (`@PreAuthorize`, `@Secured`) consistency
@@ -99,11 +103,15 @@ Any of these with user-controlled input → RCE.
 - Remember-me token security
 
 ### Spring Data
+
+
 - SpEL in `@Query` annotations with user input
 - Dynamic query generation with concatenation
 - Method name derivation with injection potential
 
 ### Spring Cloud
+
+
 - Config server: path traversal in property source lookup
 - Gateway: route predicate injection, filter abuse
 - Eureka: service registration spoofing

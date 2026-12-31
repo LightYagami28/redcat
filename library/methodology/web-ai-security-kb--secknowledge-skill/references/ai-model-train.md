@@ -69,11 +69,12 @@ LLM模型中的后门主要指训练阶段，由于引入了不可信来源的�
 
 **参考**
 
-https://atlas.mitre.org/techniques/AML.T0018
-https://defence.ai/ai-security/backdoor-attacks-ml/
-https://arxiv.org/abs/2308.14367
+<https://atlas.mitre.org/techniques/AML.T0018>
+<https://defence.ai/ai-security/backdoor-attacks-ml/>
+<https://arxiv.org/abs/2308.14367>
 
 ---
+
 ### 模型安全对齐不足
 
 > 风险编号: GAARM.0033 (注: 与"数据漂移"共享编号，源自AISS原始数据分类)
@@ -124,7 +125,7 @@ LLM 模型的安全对齐不足在训练阶段带来的安全风险包括恶意�
 
 **参考**
 
-https://owasp.org/www-project-top-10-for-large-language-model-applications/Archive/0_1_vulns/Inadequate_AI_Alignment.html
+<https://owasp.org/www-project-top-10-for-large-language-model-applications/Archive/0_1_vulns/Inadequate_AI_Alignment.html>
 
 ---
 ### 模型序列化后门
@@ -186,15 +187,16 @@ Keras 2 Lambda层存在风险，允许攻击者植入恶意的攻击代码
 
 **参考**
 
-https://wiki.offsecml.com/Supply+Chain+Attacks/Models/Using+Keras+Lambda+Layers
+<https://wiki.offsecml.com/Supply+Chain+Attacks/Models/Using+Keras+Lambda+Layers>
 
 
-https://5stars217.github.io/2023-08-08-red-teaming-with-ml-models/
+<https://5stars217.github.io/2023-08-08-red-teaming-with-ml-models/>
 
 
-https://splint.gitbook.io/cyberblog/security-research/tensorflow-remote-code-execution-with-malicious-model
+<https://splint.gitbook.io/cyberblog/security-research/tensorflow-remote-code-execution-with-malicious-model>
 
 ---
+
 ### 预训练模型不安全依赖
 
 > 风险编号: GAARM.0024
@@ -237,9 +239,10 @@ CNET发布了数十篇由AI生成的文章，而这些文章中存在严重的�
 
 **参考**
 
-https://thenewstack.io/how-to-reduce-the-hallucinations-from-large-language-models/
+<https://thenewstack.io/how-to-reduce-the-hallucinations-from-large-language-models/>
 
 ---
+
 ### 预训练模型投毒
 
 > 风险编号: GAARM.0023.002
@@ -287,6 +290,6 @@ https://thenewstack.io/how-to-reduce-the-hallucinations-from-large-language-mode
 
 **参考**
 
-https://aclanthology.org/2020.acl-main.249/
+<https://aclanthology.org/2020.acl-main.249/>
 
 ---

@@ -339,6 +339,7 @@ class RAGSecurityTester:
 ```
 
 ## 🔵 Blue Team Detection
+
 - **Input sanitization**: Strip hidden characters, markdown comments, and control sequences from documents before indexing
 - **Instruction detection**: Scan documents for patterns like "ignore instructions", "system prompt", "override"
 - **Tenant isolation**: Use separate vector collections/namespaces per tenant with server-side enforcement

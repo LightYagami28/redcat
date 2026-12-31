@@ -13,7 +13,7 @@ description: ZKsync Era (Immunefi) completed hunt — 0 findings after exhaustiv
 ## TARGET PROFILE
 
 | Field | Value |
-|-------|-------|
+| -------|-------|
 | Protocol | ZKsync Era (L2 rollup) |
 | Platform | Immunefi |
 | TVL | $322M (L2BEAT Total Value Secured) |
@@ -28,7 +28,7 @@ description: ZKsync Era (Immunefi) completed hunt — 0 findings after exhaustiv
 ### Pre-Dive Scorecard
 
 | Check | Result | Score |
-|-------|--------|-------|
+| -------|--------|-------|
 | TVL > $500K | $322M | PASS |
 | Max payout > $10K | $100K minimum | PASS |
 | Simple protocol? | 750K LOC, L1↔L2 bridge + ZK + governance | PASS (complex) |
@@ -44,6 +44,7 @@ description: ZKsync Era (Immunefi) completed hunt — 0 findings after exhaustiv
 ## ARCHITECTURE (What Makes It Hardened)
 
 ### L1 Bridge Stack
+
 ```
 Bridgehub (router)
   ├── L1AssetRouter (token routing)
@@ -54,6 +55,7 @@ Bridgehub (router)
 ```
 
 ### L2 System Contracts (kernel space 0x8000-0xFFFF)
+
 ```
 Bootloader (0x8001) → AccountCodeStorage, NonceHolder, KnownCodeStorage,
 ImmutableSimulator, ContractDeployer, L1Messenger (0x8008),
@@ -62,11 +64,14 @@ BootloaderUtilities, Compressor, ComplexUpgrader
 ```
 
 ### L2 User Space Contracts (0x10000+)
+
 ```
 Create2Factory, Bridgehub, AssetRouter, NativeTokenVault, MessageRoot
 ```
 
 ### Diamond Proxy Pattern (EIP-2535)
+
+
 - All facets (Admin, Executor, Mailbox, Getters) share single `ZKChainStorage` struct
 - No storage collision possible between facets
 - Function selectors explicitly mapped in DiamondCut
@@ -78,7 +83,7 @@ Create2Factory, Bridgehub, AssetRouter, NativeTokenVault, MessageRoot
 ### Critical Path (Vectors 1-8)
 
 | # | Vector | Target | Why It Failed |
-|---|--------|--------|---------------|
+| ---|--------|--------|---------------|
 | 1 | UnsafeBytes offset miscalculation | L1Nullifier `_parseL2WithdrawalMessage` | All callers pre-validate message length before UnsafeBytes calls |
 | 2 | Legacy/new boundary double-withdrawal | L1Nullifier | `_isLegacyTxDataHash` try/catch returns false on decode failure; encoding prefix discriminator prevents collision |
 | 3 | `secondBridgeAddress` return value manipulation | Bridgehub `requestL2TransactionTwoBridges` | `>0xFFFF` check blocks system contracts; L2-side `msg.sender` auth makes crafted returns useless |
@@ -91,7 +96,7 @@ Create2Factory, Bridgehub, AssetRouter, NativeTokenVault, MessageRoot
 ### Extended Surface (Vectors 9-25)
 
 | # | Vector | Why It Failed |
-|---|--------|---------------|
+| ---|--------|---------------|
 | 9 | GatewayTransactionFilterer bypass | Era mainnet: `transactionFilterer == address(0)`, not used |
 | 10 | Precommitment sentinel collision | `_revertBatches` properly resets precommitment; sentinel values don't collide |
 | 11 | L2→L1 message forgery via `sendToL1` | Anyone can call `sendToL1`, but L1 verifies `sender=0x8008` in log — can't forge system log sender |
@@ -115,6 +120,7 @@ Create2Factory, Bridgehub, AssetRouter, NativeTokenVault, MessageRoot
 ## WHY THIS PROTOCOL IS UNHUNTABLE (Solidity Surface)
 
 ### Defense Pattern 1: CEI Everywhere
+
 ```solidity
 // L1Nullifier._finalizeDeposit (line 411)
 isWithdrawalFinalized[chainId][l2BatchNumber][l2MessageIndex] = true; // EFFECT first
@@ -123,13 +129,16 @@ isWithdrawalFinalized[chainId][l2BatchNumber][l2MessageIndex] = true; // EFFECT 
 Every single withdrawal/claim/deposit path follows Check-Effect-Interact.
 
 ### Defense Pattern 2: Independent Access Control on L2
+
 Each L2 system contract independently enforces access:
+
 - `L2BaseToken.transferFromTo`: checks `msg.sender` against 3 allowed callers
 - `L1Messenger.sendToL1`: open to anyone, but L1 verifies sender field in log
 - `SystemContext`: `onlyCallFromBootloader` on all state-changing functions
 - No single RBAC failure cascades
 
 ### Defense Pattern 3: Encoding Collision Resistance
+
 ```
 LEGACY_ENCODING_VERSION = 0x00  (first byte)
 NEW_ENCODING_VERSION    = 0x01  (first byte)
@@ -137,7 +146,9 @@ NEW_ENCODING_VERSION    = 0x01  (first byte)
 Different first byte = impossible to confuse one format for another.
 
 ### Defense Pattern 4: Mature Legacy Boundary Handling
+
 Three bridge generations coexist cleanly:
+
 1. L1ERC20Bridge (legacy wrapper → delegates to AssetRouter)
 2. L1SharedBridge (previous → absorbed into AssetRouter/Nullifier)
 3. L1AssetRouter + L1Nullifier (current)
@@ -145,6 +156,7 @@ Three bridge generations coexist cleanly:
 Each boundary has explicit version checks, try/catch decoding, and fallback paths.
 
 ### Defense Pattern 5: Audit Fix Quality
+
 V29 OZ audit found 3 HIGHs. All fixes were thorough — not just patches but architectural improvements.
 The "least audited code" assumption (that fixes are hastily applied) did NOT hold here.
 

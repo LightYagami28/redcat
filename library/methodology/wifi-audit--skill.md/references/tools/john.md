@@ -21,12 +21,14 @@ john --show hash.txt
 ```
 
 ## Reglas Utiles
+
 ```bash
 # Generar variaciones de una palabra
 echo "empresa" | john --stdin --rules=best64 --stdout | head -20
 ```
 
 ## john vs hashcat
+
 ```
 john:    CPU, mas sencillo, buenas reglas propias
 hashcat: GPU, MUCHO mas rapido para WPA2

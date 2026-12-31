@@ -10,13 +10,16 @@ Cross-site request forgery abuses ambient authority (cookies, HTTP auth) across 
 ## Attack Surface
 
 **Session Types**
+
 - Web apps with cookie-based sessions and HTTP auth
 - JSON/REST, GraphQL (GET/persisted queries), file upload endpoints
 
 **Authentication Flows**
+
 - Login/logout, password/email change, MFA toggles
 
 **OAuth/OIDC**
+
 - Authorize, token, logout, disconnect/connect endpoints
 
 ## High-Value Targets

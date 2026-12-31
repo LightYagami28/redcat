@@ -13,11 +13,12 @@ Two attack families against WPA2 client implementations. Both well-disclosed (KR
 ## When These Apply
 
 | Family | Target | Patch Status |
-|---|---|---|
+| ---|---|---|
 | KRACK | WPA2 supplicants in 4-way handshake / GTK / FT / TDLS | Major OSes patched 2017–2018 |
 | FragAttacks | Frame fragmentation/aggregation across WPA2/3 | Most stacks patched 2021–2022 |
 
 Probability of success today is high only against:
+
 - Embedded OEM devices (cameras, sensors, point-of-sale)
 - Old Android phones (<8 unpatched)
 - Industrial / SCADA Wi-Fi clients
@@ -42,6 +43,7 @@ Output identifies which CVE variants the client is vulnerable to.
 ### Practical Outcomes
 
 When successful:
+
 - Decryption of WPA2-encrypted frames between client and AP
 - TKIP downgrade enables packet injection
 - Recovery of session keys for the duration of the affected key cycle
@@ -60,7 +62,7 @@ sudo ./test-fragattacks.py wlan0 --interface wlan0
 ```
 
 | CVE | Mechanism |
-|---|---|
+| ---|---|
 | CVE-2020-24588 | A-MSDU spoofing — inject crafted A-MSDU subframes |
 | CVE-2020-24587 | Mixed-key fragment cache poisoning |
 | CVE-2020-24586 | Decoupled fragment cache → reuse |
@@ -114,4 +116,4 @@ For each vulnerable CVE:
 - FragAttacks: fragattacks.com (Vanhoef)
 - Original papers: USENIX Security 2017 (KRACK), USENIX Security 2021 (FragAttacks)
 - CISA advisories tracking embedded vendor patches
-- Source: https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md
+- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

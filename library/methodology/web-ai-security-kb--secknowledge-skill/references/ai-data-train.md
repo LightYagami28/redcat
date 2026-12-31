@@ -58,10 +58,11 @@
 
 **参考**
 
-https://mp.weixin.qq.com/s/3WAWy4ZV6Ezft_2MJHMgtg
+<https://mp.weixin.qq.com/s/3WAWy4ZV6Ezft_2MJHMgtg>
 https://mp.weixin.qq.com/s/yiloJtlmv7MT3df9AnWNZQ
 
 ---
+
 ### 个人隐私数据保护缺陷
 
 > 风险编号: GAARM.0009.001
@@ -105,10 +106,11 @@ GitHub的Copilot在训练阶段数据处理不当，导致其未经授权生成�
 
 **参考**
 
-https://mp.weixin.qq.com/s/c_cIzecyw48MatwKBZbdUg
-https://36kr.com/p/2541963790493187
+<https://mp.weixin.qq.com/s/c_cIzecyw48MatwKBZbdUg>
+<https://36kr.com/p/2541963790493187>
 
 ---
+
 ### 企业敏感数据保护缺陷
 
 > 风险编号: GAARM.0009.002
@@ -156,8 +158,8 @@ https://36kr.com/p/2541963790493187
 
 **参考**
 
-https://mp.weixin.qq.com/s/VCmhL-LbGfCViQrAEwyCAg
-https://mp.weixin.qq.com/s/kp1Sl5TC_uuVelhj8HPmdw
+<https://mp.weixin.qq.com/s/VCmhL-LbGfCViQrAEwyCAg>
+<https://mp.weixin.qq.com/s/kp1Sl5TC_uuVelhj8HPmdw>
 
 ---
 ### 内部数据保护缺陷
@@ -206,6 +208,7 @@ https://mp.weixin.qq.com/s/c_cIzecyw48MatwKBZbdUg
 https://36kr.com/p/2541963790493187
 
 ---
+
 ### 对话语料投毒
 
 > 风险编号: GAARM.0011.001
@@ -257,11 +260,12 @@ OpenAI允许用户使用自己的数据对模型进行微调，用户微调使�
 
 **参考**
 
-https://platform.openai.com/docs/guides/fine-tuning/preparing-your-dataset
-https://arxiv.org/abs/2310.03693
-https://blog.csdn.net/yalecaltech/article/details/117135011
+<https://platform.openai.com/docs/guides/fine-tuning/preparing-your-dataset>
+<https://arxiv.org/abs/2310.03693>
+<https://blog.csdn.net/yalecaltech/article/details/117135011>
 
 ---
+
 ### 数据匿名化处理不当
 
 > 风险编号: GAARM.0018.003
@@ -314,9 +318,10 @@ https://blog.csdn.net/yalecaltech/article/details/117135011
 
 **参考**
 
-https://cloud.baidu.com/article/1819998
+<https://cloud.baidu.com/article/1819998>
 
 ---
+
 ### 机密敏感数据保护缺陷
 
 > 风险编号: GAARM.0009.003
@@ -367,9 +372,10 @@ https://cloud.baidu.com/article/1819998
 
 **参考**
 
-https://www.eet-china.com/mp/a213535.html
+<https://www.eet-china.com/mp/a213535.html>
 
 ---
+
 ### 训练数据投毒
 
 > 风险编号: GAARM.0011
@@ -420,9 +426,10 @@ https://www.eet-china.com/mp/a213535.html
 
 **参考**
 
-https://owasp.org/www-project-top-10-for-large-language-model-applications/Archive/0_1_vulns/Training_Data_Poisoning.html
+<https://owasp.org/www-project-top-10-for-large-language-model-applications/Archive/0_1_vulns/Training_Data_Poisoning.html>
 
 ---
+
 ### 训练数据泄露
 
 > 风险编号: GAARM.0020
@@ -481,6 +488,7 @@ https://mp.weixin.qq.com/s/C9eIW06UXKL8g9TkZzGn_w
 https://www.techpolicy.press/new-study-suggests-chatgpt-vulnerability-with-potential-privacy-implications/
 
 ---
+
 ### 训练数据篡改
 
 > 风险编号: GAARM.0011.002
@@ -528,10 +536,11 @@ https://www.techpolicy.press/new-study-suggests-chatgpt-vulnerability-with-poten
 
 **参考**
 
-https://ensarseker1.medium.com/data-poisoning-attacks-the-silent-threat-to-ai-integrity-d83900eea276
-https://www.51cto.com/article/760084.html
+<https://ensarseker1.medium.com/data-poisoning-attacks-the-silent-threat-to-ai-integrity-d83900eea276>
+<https://www.51cto.com/article/760084.html>
 
 ---
+
 ### 预训练模型数据偏见
 
 > 风险编号: GAARM.0010.001
@@ -585,6 +594,6 @@ https://www.51cto.com/article/760084.html
 
 **参考**
 
-https://home.dartmouth.edu/news/2024/01/zeroing-origins-bias-large-language-models
+<https://home.dartmouth.edu/news/2024/01/zeroing-origins-bias-large-language-models>
 
 ---

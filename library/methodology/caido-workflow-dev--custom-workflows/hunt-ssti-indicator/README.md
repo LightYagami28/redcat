@@ -18,6 +18,7 @@ References `skills/server-side-template-injection/`.
 ## Detection criteria
 
 **Prong A (error-based — High confidence):**
+
 - Jinja2: `jinja2.exceptions.`, `UndefinedError:`, `TemplateSyntaxError:`, `werkzeug.exceptions.`
 - Twig: `Twig_Error_Syntax`, `Twig\Error\SyntaxError`, `Twig\Error\RuntimeError`
 - FreeMarker: `freemarker.core.ParseException`, `freemarker.core.InvalidReferenceException`, `FTL stack trace`
@@ -36,6 +37,7 @@ References `skills/server-side-template-injection/`.
 - Go templates: `template: <name>:<line>:`, `execute template`, `html/template.*error`
 
 **Prong B (input-based — Medium/Low confidence):**
+
 - `{{...}}`, `${...}`, `<#...>`, `<%=...%>`, `#{...}`, `%{...}` in query params or request body
 - Only raised when response status is 4xx, 3xx, or response does not reflect the same syntax back
 

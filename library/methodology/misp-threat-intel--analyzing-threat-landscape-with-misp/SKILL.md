@@ -74,6 +74,7 @@ python scripts/agent.py --misp-url https://misp.local --api-key YOUR_KEY --days 
 ## Examples
 
 ### Threat Landscape Summary
+
 ```
 Period: Last 90 days
 Events analyzed: 1,247

@@ -28,7 +28,7 @@ curl -H "Origin: https://evil.com" -I https://target.com/api/userinfo
 **危险配置模式**
 
 | 模式 | 风险 | 说明 |
-|------|------|------|
+| ------|------|------|
 | `Access-Control-Allow-Origin: *` | 高 | 通配符，任意域可读取(但不可带Cookie) |
 | 动态反射Origin | 极高 | 将请求Origin直接作为响应头返回 |
 | `null` Origin允许 | 高 | `<iframe sandbox>`可构造null来源 |
@@ -145,7 +145,7 @@ mutation { updateRole(userId: 1, role: "admin") { success } }
 ### 3.2 三种攻击类型
 
 | 类型 | 前端解析 | 后端解析 | 说明 |
-|------|----------|----------|------|
+| ------|----------|----------|------|
 | CL.TE | Content-Length | Transfer-Encoding | 前端按CL转发，后端按TE解析 |
 | TE.CL | Transfer-Encoding | Content-Length | 前端按TE转发，后端按CL解析 |
 | TE.TE | Transfer-Encoding | Transfer-Encoding | 混淆TE头使一方忽略 |

@@ -10,6 +10,7 @@ Kubernetes clusters expose a large attack surface through their API server, kube
 ## Attack Surface
 
 **Scope**
+
 - Kubernetes API server (typically port 6443 or 443)
 - Kubelet API (port 10250 authenticated, port 10255 deprecated read-only)
 - etcd (port 2379/2380, stores all cluster state including secrets)
@@ -18,6 +19,7 @@ Kubernetes clusters expose a large attack surface through their API server, kube
 - Service mesh sidecars and ingress controllers
 
 **Entry Points**
+
 - Exposed API server with weak or anonymous authentication
 - Compromised pod with mounted service account token
 - CI/CD runner with cluster credentials (kubeconfig files, IRSA tokens)
@@ -25,6 +27,7 @@ Kubernetes clusters expose a large attack surface through their API server, kube
 - Node-level access via SSH, cloud instance metadata, or container escape
 
 **Authentication Methods**
+
 - Service account tokens (mounted at `/var/run/secrets/kubernetes.io/serviceaccount/token`)
 - Client certificates (kubeconfig files, often found in CI/CD configs, home dirs, cloud storage)
 - OIDC tokens, webhook tokens, cloud provider IAM-to-K8s mappings (EKS IRSA, GKE Workload Identity)
@@ -151,20 +154,24 @@ kubectl get pods -o json | jq '.items[].spec.containers[].image' | grep ':latest
 ## Bypass Techniques
 
 **Token Reuse**
+
 - Service account tokens from one pod can access any API object the SA has permissions for
 - Tokens from CI/CD systems often have broad access (deploy, create, delete)
 - Expired tokens may still work if token verification is misconfigured
 
 **Label Manipulation**
+
 - If RBAC or NetworkPolicy selects by label, and attacker can set labels on their pod, they can bypass restrictions
 - Namespace labels used for admission control can be manipulated if attacker has `update` on namespaces
 
 **Admission Webhook Bypass**
+
 - Dry-run requests bypass mutating webhooks
 - Some webhooks only check specific API groups, leaving others unprotected
 - Webhook failures configured as `failurePolicy: Ignore` silently bypass validation
 
 **Kubelet Direct Access**
+
 - The kubelet API on port 10250 accepts commands independently from the API server
 - If you can reach a node's kubelet, you can exec into any pod on that node
 - Anonymous kubelet access: `curl -sk https://<node>:10250/runningpods/`

@@ -10,15 +10,19 @@ Open redirects enable phishing, OAuth/OIDC code and token theft, and allowlist b
 ## Attack Surface
 
 **Server-Driven Redirects**
+
 - HTTP 3xx Location
 
 **Client-Driven Redirects**
+
 - `window.location`, meta refresh, SPA routers
 
 **OAuth/OIDC/SAML Flows**
+
 - `redirect_uri`, `post_logout_redirect_uri`, `RelayState`, `returnTo`/`continue`/`next`
 
 **Multi-Hop Chains**
+
 - Only first hop validated
 
 ## High-Value Targets
@@ -40,19 +44,24 @@ Open redirects enable phishing, OAuth/OIDC code and token theft, and allowlist b
 ### Parser Differentials
 
 **Userinfo**
+
 - `https://trusted.com@evil.com` → validators parse host as trusted.com, browser navigates to evil.com
 - Variants: `trusted.com%40evil.com`, `a%40evil.com%40trusted.com`
 
 **Backslash and Slashes**
+
 - `https://trusted.com\evil.com`, `https://trusted.com\@evil.com`, `///evil.com`, `/\evil.com`
 
 **Whitespace and Control**
+
 - `http%09://evil.com`, `http%0A://evil.com`, `trusted.com%09evil.com`
 
 **Fragment and Query**
+
 - `trusted.com#@evil.com`, `trusted.com?//@evil.com`, `?next=//evil.com#@trusted.com`
 
 **Unicode and IDNA**
+
 - Punycode/IDN: `truѕted.com` (Cyrillic), `trusted.com。evil.com` (full-width dot), trailing dot
 
 ### Encoding Bypasses
@@ -67,12 +76,14 @@ Open redirects enable phishing, OAuth/OIDC code and token theft, and allowlist b
 ### Allowlist Evasion
 
 **Common Mistakes**
+
 - Substring/regex contains checks: allows `trusted.com.evil.com`
 - Wildcards: `*.trusted.com` also matches `attacker.trusted.com.evil.net`
 - Missing scheme pinning: `data:`, `javascript:`, `file:`, `gopher:` accepted
 - Case/IDN drift between validator and browser
 
 **Robust Validation**
+
 - Canonicalize with a single modern URL parser (WHATWG URL)
 - Compare exact scheme, hostname (post-IDNA), and an explicit allowlist with optional exact path prefixes
 - Require absolute HTTPS; reject protocol-relative `//` and unknown schemes
@@ -80,6 +91,7 @@ Open redirects enable phishing, OAuth/OIDC code and token theft, and allowlist b
 ### OAuth/OIDC/SAML
 
 **Redirect URI Abuse**
+
 - Using an open redirect on a trusted domain for redirect_uri enables code interception
 - Weak prefix/suffix checks: `https://trusted.com` → `https://trusted.com.evil.com`
 - Path traversal/canonicalization: `/oauth/../../@evil.com`
@@ -88,6 +100,7 @@ Open redirects enable phishing, OAuth/OIDC code and token theft, and allowlist b
 ### Client-Side Vectors
 
 **JavaScript Redirects**
+
 - `location.href`/`assign`/`replace` using user input
 - Meta refresh `content=0;url=USER_INPUT`
 - SPA routers: `router.push(searchParams.get('next'))`

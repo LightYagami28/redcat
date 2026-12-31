@@ -86,6 +86,7 @@ def select_snapshots(all_snapshots):
 ```
 
 **Snapshot Priority:**
+
 1. Recent (baseline for comparison)
 2. 1 year ago (detect recent changes)
 3. 2-3 years ago (medium-term evolution)
@@ -213,6 +214,7 @@ Identify framework/platform migrations.
 Parse archived HTML for technology signals.
 
 **Process:**
+
 1. Fetch archived page
 2. Apply same analysis as html_content_analysis skill
 3. Record technologies with timestamp
@@ -326,6 +328,7 @@ Parse archived HTML for technology signals.
 ## Confidence Notes
 
 Historical data provides **contextual signals**:
+
 - Confirms technology transitions
 - Validates current technology choices
 - Lower weight than current direct evidence

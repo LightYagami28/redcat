@@ -11,7 +11,7 @@ Input can be an `.apk`, `.jar`, `.aar`, `.dex`, or `.zip` file.
 ## Key Options
 
 | Option | Description |
-|---|---|
+| ---|---|
 | `-d <dir>` | Output directory for decompiled sources |
 | `--deobf` | Enable deobfuscation — renames obfuscated classes/methods to readable names |
 | `--show-bad-code` | Show partially decompiled code instead of error comments |
@@ -31,6 +31,7 @@ jadx -d output-dir app.apk
 ```
 
 Produces:
+
 - `output-dir/sources/` — Decompiled Java source files
 - `output-dir/resources/` — Decoded resources (AndroidManifest.xml, layouts, drawables, etc.)
 
@@ -60,6 +61,7 @@ Apps built with ProGuard or R8 produce obfuscated bytecode with single-letter cl
    ```bash
    jadx --deobf -d output-dir app.apk
    ```
+
    jadx creates a mapping file at `output-dir/deobf-mapping.txt` that maps original obfuscated names to generated names.
 
 2. **Use the ProGuard mapping file** if available (sometimes shipped in the APK under `assets/` or obtainable from build artifacts):
@@ -78,6 +80,7 @@ jadx-gui app.apk
 ```
 
 Features:
+
 - Full-text search across all decompiled sources
 - Click-through navigation (jump to definition)
 - Deobfuscation with live renaming

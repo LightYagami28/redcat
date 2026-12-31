@@ -21,6 +21,7 @@ Browser sends duplicate same-name cookies in path-specificity order (most specif
    ```javascript
    document.cookie = "session=ATTACKER_CONTROLLED_VALUE; path=/payment; domain=.target.example.com";
    ```
+
 3. Victim navigates to `/payment/checkout` → browser sends attacker's `/payment`-path cookie first.
 4. Server uses first occurrence → attacker's value processed.
 
@@ -44,7 +45,7 @@ Browser sends duplicate same-name cookies in path-specificity order (most specif
 ### Attacker Gadgets
 
 | Gadget type | Requirement |
-|-------------|-------------|
+| -------------|-------------|
 | Subdomain XSS | Stored or reflected XSS on any subdomain |
 | Subdomain takeover | Dangling DNS pointing to attacker-controlled host |
 | Header reflection | Server reflects request header into `Set-Cookie` |

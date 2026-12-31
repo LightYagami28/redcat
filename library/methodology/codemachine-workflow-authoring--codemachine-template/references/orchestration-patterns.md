@@ -33,6 +33,7 @@ export default {
 Controller agent (PO) approves each step transition via MCP `workflow-signals`.
 
 Required agent MCP config:
+
 - Controller: `mcp: [{ server: 'workflow-signals', only: ['approve_step_transition', 'get_pending_proposal'] }]`
 - Step agents: `mcp: [{ server: 'workflow-signals', only: ['propose_step_completion'] }]`
 
@@ -164,7 +165,7 @@ codemachine mcp
 ## TUI Keyboard Shortcuts
 
 | Key | Action |
-|-----|--------|
+| -----|--------|
 | `Shift+Tab` | Toggle autonomous / manual mode |
 | `Tab` | Switch timeline panel |
 | `P` | Pause execution |
@@ -183,7 +184,7 @@ Status symbols: `·` disabled, `❯` ready, `‖` active/paused, `✗` failed, `
 ## Runner Modes
 
 | interactive | autoMode | chainedPrompts | Behavior |
-|-------------|----------|----------------|----------|
+| -------------|----------|----------------|----------|
 | true | true | yes | Controller drives with prompts |
 | true | true | no | Controller drives single step |
 | true | false | yes | User drives with prompts |

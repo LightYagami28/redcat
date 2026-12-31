@@ -109,6 +109,7 @@ you have your **attack surface**:
 ```
 
 > Pro tip: the real recon engine extracts the same list via `katana` + `gau`
+>
 > + `waybackurls`. For real targets:
 > ```bash
 > bash tools/recon_engine.sh target.com
@@ -291,9 +292,9 @@ Same banner, same workflow line, every step.
 
 ## Where to go next
 
-- `bash tools/external_arsenal.sh --install-hint <tool>` to add scanners
++ `bash tools/external_arsenal.sh --install-hint <tool>` to add scanners
   the demo skipped (nuclei, ffuf, dalfox — see the install table).
-- `/scope-aggregate <program>` to pull every in-scope asset across H1,
++ `/scope-aggregate <program>` to pull every in-scope asset across H1,
   Bugcrowd, Intigriti, YWH, and Immunefi in one shot.
-- `skills/bb-methodology/SKILL.md` for the 5-phase hunting workflow
++ `skills/bb-methodology/SKILL.md` for the 5-phase hunting workflow
   to use between sessions.

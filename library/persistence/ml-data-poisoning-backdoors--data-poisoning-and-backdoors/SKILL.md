@@ -29,6 +29,8 @@ license: Apache-2.0
 Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
 
 ## When to Use
+
+
 - When auditing MLOps pipelines (e.g., Jenkins/GitLab to Sagemaker/Vertex AI) for data integrity.
 - When an AI project relies heavily on crowdsourced data, continuous online learning, or external open-source datasets.
 - When tasked with simulating an advanced persistent threat (APT) compromising an AI model supply chain.
@@ -36,6 +38,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 
 
 ## Prerequisites
+
 - Access to target AI/ML system or local model deployment for testing
 - Python 3.9+ with relevant ML libraries (transformers, torch, openai)
 - Understanding of LLM architecture and prompt processing pipelines
@@ -142,20 +145,25 @@ stealth_backdoor_samples = [
 ```
 
 ## 🔵 Blue Team Detection & Defense
+
+
 - **Data Provenance**: hash and sign all training datasets. Alert on any file modification outside of audited CIDC pipelines.
 - **Outlier Detection / Anomaly Scanning**: Use defensive algorithms to scan datasets before training for statistically improbable clusters of words associated with contrasting labels (often symptomatic of label-flipping attacks).
 - **Pruning**: Modern defense involves Model Pruning — stripping away "dormant" neurons in neural networks that do not activate heavily on clean data, thereby randomly destroying embedded Trojan logic.
 - **Red Team Fuzzing**: Before deploying a model to production, red teams should fuzz it with known adversarial trigger patterns to ensure standard backdoors were not inserted.
 
 ## Key Concepts
+
+
 | Concept | Description |
-|---------|-------------|
+| ---------|-------------|
 | Data Poisoning | The act of intentionally altering machine learning training data to impact future model behavior |
 | AI Backdoor / Trojan | A hidden vulnerability embedded in an AI model that activates solely when a specific trigger is present |
 | Label Flipping | Changing the target classification (Y-variable) of training data |
 | MLOps | Machine Learning Operations; the pipeline architecture (code, data lakes, compute) used to train models |
 
 ## Output Format
+
 ```
 Adversarial ML Vulnerability Report
 ===================================
@@ -174,6 +182,8 @@ Revamp MLOps permissions. Enforce code review on data-cleaning scripts. Implemen
 ```
 
 ## 🛡️ Remediation & Mitigation Strategy
+
+
 - **Input Validation:** Sanitize and strictly type-check all inputs.
 - **Least Privilege:** Constrain component execution bounds.
 

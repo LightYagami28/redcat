@@ -59,6 +59,7 @@ mitre_f3:
 ## When to Use
 
 Use this skill when:
+
 - Validating that ransomware recovery plans actually work under realistic conditions
 - Measuring RTO (Recovery Time Objective) and RPO (Recovery Point Objective) against business requirements
 - Testing backup restore operations to confirm data integrity and completeness after simulated encryption
@@ -82,7 +83,7 @@ Use this skill when:
 Identify critical systems and their tiered recovery targets:
 
 | Tier | System Type | RTO Target | RPO Target | Example |
-|------|------------|------------|------------|---------|
+| ------|------------|------------|------------|---------|
 | Tier 1 | Mission-critical | < 1 hour | < 15 min | Active Directory, core database |
 | Tier 2 | Business-critical | < 4 hours | < 1 hour | ERP, email, CRM |
 | Tier 3 | Business-operational | < 24 hours | < 4 hours | File shares, internal apps |
@@ -168,7 +169,7 @@ Recovery Test Report:
 ## Key Concepts
 
 | Term | Definition |
-|------|-----------|
+| ------|-----------|
 | **RTO** | Recovery Time Objective: maximum acceptable downtime for a system after a disaster |
 | **RPO** | Recovery Point Objective: maximum acceptable data loss measured in time |
 | **WRT** | Work Recovery Time: time to verify system integrity after restore completes |
@@ -180,7 +181,7 @@ Recovery Test Report:
 ## Tools & Systems
 
 | Tool | Purpose |
-|------|---------|
+| ------|---------|
 | Veeam Backup & Replication | VM and physical server backup and restore |
 | Commvault | Enterprise data protection and recovery orchestration |
 | Rubrik | Cloud-native backup with ransomware recovery SLA |
@@ -201,6 +202,6 @@ Recovery Test Report:
 ## References
 
 - NIST SP 800-184: Guide for Cybersecurity Event Recovery
-- CISA Ransomware Guide: https://www.cisa.gov/stopransomware
-- Veeam RTO/RPO Best Practices: https://www.veeam.com/blog/recovery-time-recovery-point-objectives.html
+- CISA Ransomware Guide: <https://www.cisa.gov/stopransomware>
+- Veeam RTO/RPO Best Practices: <https://www.veeam.com/blog/recovery-time-recovery-point-objectives.html>
 - NIST CSF 2.0 RC.RP (Recovery Planning)

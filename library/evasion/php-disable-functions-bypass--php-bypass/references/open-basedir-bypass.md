@@ -1,4 +1,5 @@
 # open_basedir 绕过方法
+
 ## 方法 1: glob:// 协议列目录
 
 ```php

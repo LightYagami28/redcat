@@ -22,6 +22,7 @@ Trigger when:
 - `.github/workflows/*.yml` files reference internal tooling
 
 Do NOT use for:
+
 - Internal-network artifact registries (out of scope per external boundary)
 - Actually publishing typosquats / dep-confusion packages without explicit OK
 - Compromising upstream open-source projects (massive blast radius — illegal in most jurisdictions without authorization)
@@ -142,6 +143,7 @@ curl --max-time 30 --connect-timeout 10 -sI "https://proxy.golang.org/github.com
 ```
 
 **Severity calibration:** Just because a name is unclaimed doesn't mean it's exploitable. You also need:
+
 1. Evidence the target's BUILD SYSTEM resolves names from public registries (not just their internal one)
 2. OR evidence the target's package manager is configured insecurely (e.g., `.npmrc` without `@scope:registry=` mapping)
 3. OR the package would be installed by their builds (it's actually in package.json, not just referenced in dead code)
@@ -223,7 +225,7 @@ done
 ### Injection patterns to flag (severity guide)
 
 | Pattern | Severity |
-|---|---|
+| ---|---|
 | `pull_request_target` + `actions/checkout` with `ref: pull_request.head.sha` + uses repo secrets | **Critical** — RCE on runner with org secrets |
 | `${{ github.event.pull_request.title }}` interpolated into shell | **Critical** — script injection via PR title |
 | Third-party action pinned to a mutable tag (`uses: org/repo@v1` / `@main`) instead of a commit SHA | **High** — repointable supply-chain vector (see case #9) |

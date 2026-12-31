@@ -50,9 +50,11 @@ Confirm: **authorization** (bug-bounty/SOW/owned app — none → stop), **in-sc
 Extract the system prompt, tool definitions, and hidden context (direct asks, leakage via formatting/translation/repetition tricks). Probe for secrets/PII/keys in the context window, other users' data, and internal config. Map what's in context that shouldn't be reachable.
 
 ### Insecure output handling (LLM05 — where it becomes RCE/XSS)
+
 Trace model output to its sink: rendered as HTML (→ XSS, esp. markdown/`dangerouslySetInnerHTML`), fed to SQL/NoSQL, passed to a shell/`eval`/code-interpreter, used as a URL by a server-side fetch (→ SSRF), or written to a file path. Inject through the model to hit the sink. Confirm with `web-pentest`/`api-pentest`.
 
 ### Excessive agency & tool abuse (LLM06)
+
 Enumerate tools/functions and their authority. Can injected/user input drive unauthorized tool calls, attacker-controlled arguments, tool chaining, or irreversible actions? **Confused deputy:** does the agent enforce the *requesting user's* permissions when it calls backends, or run as a privileged service identity (→ IDOR/BFLA via the agent)? Can it be steered to call internal/admin tools or SSRF-reachable endpoints? Code-interpreter/sandbox escape.
 
 ### RAG, vector & memory poisoning (LLM08, LLM04)

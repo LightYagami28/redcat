@@ -20,7 +20,7 @@ description: >-
 ### Quick identification
 
 | Binary Pattern | Likely VM Type | Start With |
-|---|---|---|
+| ---|---|---|
 | `while(1) { switch(bytecode[pc]) }` | Switch-based dispatcher | Map each case to an operation |
 | Indirect jump via table `jmp [table + opcode*8]` | Table-based dispatcher | Dump jump table, analyze handlers |
 | Nested if-else chain on byte value | If-chain dispatcher | Same as switch, just different syntax |
@@ -83,6 +83,7 @@ while (running) {
 ### Step 1: Find the Dispatcher
 
 Look for:
+
 - Large switch statement (many cases) in a loop
 - Array of function pointers indexed by a byte from a data buffer
 - Single function with high cyclomatic complexity
@@ -93,7 +94,7 @@ Look for:
 For each case/handler, determine:
 
 | Property | How to Identify |
-|---|---|
+| ---|---|
 | Opcode value | Case number or table index |
 | Operation type | Register/stack modifications |
 | Operand count | How many bytes consumed after opcode |
@@ -157,6 +158,7 @@ disassemble(bytecode)
 ### Step 5: Analyze Disassembled Program
 
 With the custom disassembly, apply standard reverse engineering:
+
 - Identify input reading (read opcode)
 - Trace data flow from input to comparison
 - Determine success/failure conditions
@@ -292,7 +294,7 @@ print(f"Path: {solution}")
 Different challenges encode directions differently:
 
 | Encoding | Up | Down | Left | Right |
-|---|---|---|---|---|
+| ---|---|---|---|---|
 | WASD | W | S | A | D |
 | UDLR | U | D | L | R |
 | Arrow keys | ↑ (0x48) | ↓ (0x50) | ← (0x4B) | → (0x4D) |

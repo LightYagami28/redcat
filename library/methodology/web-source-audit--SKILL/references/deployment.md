@@ -11,7 +11,7 @@
 Use separate environment variables for each environment in Vercel (or equivalent):
 
 | Environment | Purpose |
-|-------------|---------|
+| -------------|---------|
 | Production | Live users, real keys |
 | Preview | PR previews, should use test/staging keys |
 | Development | Local dev, uses local/test keys |
@@ -36,6 +36,7 @@ Adjust `Content-Security-Policy` based on your app's needs (e.g., if you use inl
 ## Pre-Ship Checks
 
 Before deploying:
+
 - Run `gitleaks detect` on your repo to scan for leaked secrets in git history
 - Verify `.env` files are in `.gitignore`
 - Confirm debug mode / verbose logging is disabled

@@ -11,6 +11,7 @@ reaver -i wlan0mon -b [BSSID] -vv -K 1 -N
 ```
 
 ## PIN Brute Force
+
 ```bash
 reaver -i wlan0mon -b [BSSID] -vv                          # basico
 reaver -i wlan0mon -b [BSSID] -vv -d 10 -r 3:60           # anti-lockout
@@ -19,6 +20,7 @@ reaver -i wlan0mon -b [BSSID] -p 12345670 -vv             # PIN especifico
 ```
 
 ## Flags Completos
+
 ```
 -i [iface]   interfaz monitor
 -b [BSSID]   AP objetivo

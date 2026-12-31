@@ -114,7 +114,7 @@ MFTECmd.exe -f "C:\Cases\Evidence\$SDS" --csv C:\Cases\Output --csvf SDS_output.
 **Key Fields in MFT Output:**
 
 | Field | Description |
-|-------|-------------|
+| -------|-------------|
 | EntryNumber | MFT record number |
 | ParentEntryNumber | Parent directory MFT record |
 | InUse | Whether the record is active or deleted |
@@ -204,6 +204,7 @@ TimelineExplorer.exe "C:\Cases\Output\MFT_output.csv"
 ```
 
 **Key Timeline Explorer Features:**
+
 - Column-level filtering with regular expressions
 - Conditional formatting for timestamp anomalies
 - Multi-column sorting for chronological analysis
@@ -247,7 +248,7 @@ kape.exe --msource C:\Cases\Case001\Collected --mdest C:\Cases\Case001\Processed
 ## Forensic Artifacts Reference
 
 | Tool | Artifact | Location |
-|------|----------|----------|
+| ------|----------|----------|
 | MFTECmd | $MFT | Root of NTFS volume |
 | MFTECmd | $J (USN Journal) | $Extend\$UsnJrnl:$J |
 | PECmd | Prefetch files | C:\Windows\Prefetch\*.pf |
@@ -269,12 +270,16 @@ kape.exe --msource C:\Cases\Case001\Collected --mdest C:\Cases\Case001\Processed
 4. Correlate with Event Log entries for process creation (Event ID 4688)
 
 ### Data Exfiltration Investigation
+
+
 1. Parse USN Journal with MFTECmd for file rename/delete operations
 2. Analyze LNK files with LECmd for recently accessed documents
 3. Review Shellbags with SBECmd for directory browsing activity
 4. Check for USB device connections in SYSTEM registry with RECmd
 
 ### Lateral Movement Detection
+
+
 1. Parse Security.evtx with EvtxECmd for logon events (4624, 4625)
 2. Analyze RDP-related event logs (Microsoft-Windows-TerminalServices)
 3. Cross-reference with network share access from SMB logs
@@ -283,6 +288,7 @@ kape.exe --msource C:\Cases\Case001\Collected --mdest C:\Cases\Case001\Processed
 ## Output Format and Integration
 
 All EZ Tools produce CSV output that can be:
+
 - Analyzed in Timeline Explorer for visual investigation
 - Imported into Splunk, Elastic, or other SIEM platforms
 - Processed by Python/PowerShell scripts for automated analysis
@@ -290,8 +296,8 @@ All EZ Tools produce CSV output that can be:
 
 ## References
 
-- Eric Zimmerman's Tools: https://ericzimmerman.github.io/
-- KAPE Documentation: https://ericzimmerman.github.io/KapeDocs/
-- SANS EZ Tools Training: https://www.sans.org/tools/ez-tools
+- Eric Zimmerman's Tools: <https://ericzimmerman.github.io/>
+- KAPE Documentation: <https://ericzimmerman.github.io/KapeDocs/>
+- SANS EZ Tools Training: <https://www.sans.org/tools/ez-tools>
 - SANS FOR508: Advanced Incident Response and Threat Hunting
 - SANS FOR498: Battlefield Forensics & Data Acquisition

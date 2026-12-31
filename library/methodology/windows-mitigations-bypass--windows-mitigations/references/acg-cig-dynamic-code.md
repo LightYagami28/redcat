@@ -8,8 +8,8 @@ processes (Edge content process, Chrome with `--win-renderer`, EMET-style harden
 ## Theory / Mechanism
 
 | Mitigation | Policy enum | Blocks | Allows |
-|------------|-------------|--------|--------|
-| ACG (Arbitrary Code Guard) | `ProcessDynamicCodePolicy.ProhibitDynamicCode` | `VirtualAlloc(PAGE_EXECUTE_*)`, `VirtualProtect`→executable, `MapViewOfFile` w/ execute, `WriteProcessMemory` to RX | loading signed images; existing RX | 
+| ------------|-------------|--------|--------|
+| ACG (Arbitrary Code Guard) | `ProcessDynamicCodePolicy.ProhibitDynamicCode` | `VirtualAlloc(PAGE_EXECUTE_*)`, `VirtualProtect`→executable, `MapViewOfFile` w/ execute, `WriteProcessMemory` to RX | loading signed images; existing RX |
 | CIG (Code Integrity Guard) | `ProcessSignaturePolicy.MicrosoftSignedOnly` / `StoreSignedOnly` | loading non-Microsoft / unsigned DLLs | loading MS- or Store-signed images |
 | Dynamic Code (per-thread opt-out) | `ProcessDynamicCodePolicy.AllowThreadOptOut` | n/a | a thread may call `SetThreadInformation(ThreadDynamicCodePolicy)` to opt out (if app enabled opt-out) |
 
@@ -18,6 +18,7 @@ elsewhere code** — only Microsoft/Store-signed images and the code already map
 ever execute. This is the worst case for shellcode injection.
 
 ### Fingerprinting
+
 ```c
 PROCESS_MITIGATION_DYNAMIC_CODE_POLICY dc;
 GetProcessMitigationPolicy(h, ProcessDynamicCodePolicy, &dc, sizeof dc);
@@ -28,12 +29,14 @@ PROCESS_MITIGATION_BINARY_SIGNATURE_POLICY sig;
 GetProcessMitigationPolicy(h, ProcessSignaturePolicy, &sig, sizeof sig);
 // sig.MicrosoftSignedOnly = CIG on (MS only)
 ```
+
 `scripts/Get-ProcessMitigationMap.ps1` surfaces `ProhibitDynamicCode` and `MicrosoftSignedOnly`
 per process and flags any with `AllowThreadOptOut`/`AllowRemoteDowngrade`.
 
 ## Bypass Techniques
 
 ### 1. Signed-code reuse only (ROP/JOP) — the rule, not the exception
+
 Under ACG you never make new executable memory; you reuse existing RX code. The entire payload is
 a ROP/JOP chain over already-mapped signed modules (see memory-safety-mitigations.md for the chain
 mechanics). Combine with a data-only objective where possible so no code-execution primitive is
@@ -52,9 +55,11 @@ SetThreadInformation(GetCurrentThread(), ThreadDynamicCodePolicy, &tdc, sizeof t
 Only works when the app enabled opt-out; check `AllowThreadOptOut` during recon.
 
 ### 3. JIT / browser exemption
+
 JIT engines must emit executable code, so the JIT path is exempted — modern browsers run the JIT
 compiler in a **separate, less-restricted JIT process** and map the result read-only into the
 content process via a shared section. Two angles:
+
 - Compromise/abuse the JIT process (which lacks full ACG) to emit attacker-controlled "JIT" code,
   which then maps executable into the ACG content process.
 - Pivot: inject into any cooperating helper process that does not have ACG and operate from there.
@@ -124,6 +129,6 @@ for DLLs outside `System32`/program dirs; CIG blocks log as `STATUS_INVALID_IMAG
 
 ## References
 
-- Microsoft Learn — *Customize exploit protection / Process mitigation policies* (ACG, CIG, Dynamic Code): https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
-- Microsoft Learn — `PROCESS_MITIGATION_DYNAMIC_CODE_POLICY` / `PROCESS_MITIGATION_BINARY_SIGNATURE_POLICY` (Win32 API): https://learn.microsoft.com/en-us/windows/win32/api/winnt/
-- IBM X-Force — *Operationalizing browser exploits to bypass WDAC* (V8/JIT in browser context, RWX-looks-normal): https://www.ibm.com/think/x-force/operationalizing-browser-exploits-to-bypass-wdac
+- Microsoft Learn — *Customize exploit protection / Process mitigation policies* (ACG, CIG, Dynamic Code): <https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection>
+- Microsoft Learn — `PROCESS_MITIGATION_DYNAMIC_CODE_POLICY` / `PROCESS_MITIGATION_BINARY_SIGNATURE_POLICY` (Win32 API): <https://learn.microsoft.com/en-us/windows/win32/api/winnt/>
+- IBM X-Force — *Operationalizing browser exploits to bypass WDAC* (V8/JIT in browser context, RWX-looks-normal): <https://www.ibm.com/think/x-force/operationalizing-browser-exploits-to-bypass-wdac>

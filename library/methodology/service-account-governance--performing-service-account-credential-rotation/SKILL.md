@@ -85,7 +85,7 @@ Service accounts are non-human identities used by applications, daemons, CI/CD p
 ### Service Account Types
 
 | Type | Platform | Credential | Rotation Method |
-|------|----------|-----------|-----------------|
+| ------|----------|-----------|-----------------|
 | Active Directory Service Account | Windows/AD | Password | gMSA (automatic) or PAM-managed |
 | AWS IAM User | AWS | Access Key/Secret Key | AWS Secrets Manager rotation Lambda |
 | GCP Service Account | GCP | JSON key file | Key rotation via IAM API |
@@ -96,6 +96,7 @@ Service accounts are non-human identities used by applications, daemons, CI/CD p
 ### Group Managed Service Accounts (gMSA)
 
 Windows gMSAs provide automatic password management by Active Directory:
+
 - AD automatically rotates the password every 30 days
 - Password is 240 bytes, cryptographically random
 - Multiple servers can use the same gMSA simultaneously

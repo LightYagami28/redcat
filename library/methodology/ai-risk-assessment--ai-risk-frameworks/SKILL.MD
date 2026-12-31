@@ -59,6 +59,7 @@ Use this skill when:
 ### MITRE AI ATLAS Matrix
 
 The MITRE ATLAS Matrix provides a comprehensive framework for understanding AI attack techniques and tactics. It covers:
+
 - How adversaries attack AI models
 - How adversaries use AI systems to perform attacks
 
@@ -160,6 +161,7 @@ Use this structure for risk documentation:
 - Model output validation and filtering
 
 ### API Security
+
 - Rate limiting and quota enforcement
 - Input validation and prompt filtering
 - Output sanitization

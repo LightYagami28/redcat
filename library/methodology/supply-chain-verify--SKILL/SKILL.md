@@ -52,6 +52,7 @@ This maps to MITRE ATT&CK **T1195 — Supply Chain Compromise** (provenance veri
   go install github.com/sigstore/cosign/v2/cmd/cosign@latest
   # or download a release binary from https://github.com/sigstore/cosign/releases
   ```
+
 - **slsa-verifier**:
   ```bash
   go install github.com/slsa-framework/slsa-verifier/v2/cli/slsa-verifier@latest
@@ -79,6 +80,7 @@ This maps to MITRE ATT&CK **T1195 — Supply Chain Compromise** (provenance veri
 ## Workflow
 
 ### Step 1: Verify a keyless cosign signature on an image
+
 Pin both the OIDC issuer and the certificate identity (the exact workflow that signed). A bare `cosign verify` without identity pinning is meaningless — anyone can sign.
 
 ```bash
@@ -90,6 +92,7 @@ cosign verify \
 A non-zero exit or empty result means verification failed — do not deploy.
 
 ### Step 2: Verify the SLSA provenance attestation on the image
+
 The signature proves *who* signed; the provenance attestation proves *how it was built*. Verify the in-toto SLSA predicate type.
 
 ```bash
@@ -102,6 +105,7 @@ cosign verify-attestation \
 Supported predicate types include `slsaprovenance`, `slsaprovenance02`, and `slsaprovenance1`.
 
 ### Step 3: Inspect the provenance predicate
+
 Decode the verified attestation to confirm the source repo, commit, and builder match expectations.
 
 ```bash
@@ -113,6 +117,7 @@ cosign verify-attestation --type slsaprovenance \
 ```
 
 ### Step 4: Verify a release binary with slsa-verifier
+
 For downloadable binaries (e.g., produced by `slsa-github-generator`), pin the source URI and the tag. slsa-verifier checks the cryptographic signature on the provenance and that the expected builder produced it.
 
 ```bash
@@ -129,6 +134,7 @@ slsa-verifier verify-artifact ./mybin \
 ```
 
 ### Step 5: Verify GitHub artifact attestations / blob bundles
+
 For artifacts signed via `actions/attest-build-provenance`, the bundle uses the new Sigstore bundle format.
 
 ```bash
@@ -144,6 +150,7 @@ gh attestation verify ./myartifact --repo myorg/myrepo
 ```
 
 ### Step 6: Enforce verification as a gate
+
 Wrap verification so the pipeline fails closed on any error.
 
 ```bash
@@ -160,7 +167,9 @@ echo "[+] $IMG verified: signature + SLSA provenance OK"
 ```
 
 ### Step 7: Map findings to SLSA Build levels
+
 Document the level each consumed artifact achieves:
+
 - **Build L1** — provenance exists (the build process generates it), but it may be unsigned/forgeable.
 - **Build L2** — provenance is signed by a hosted build service.
 - **Build L3** — provenance is non-forgeable: generated on an isolated, hardened builder where secrets are unavailable to user-defined steps (e.g., `slsa-github-generator` reusable workflows). Require L3 for high-trust artifacts.
@@ -168,18 +177,18 @@ Document the level each consumed artifact achieves:
 ## Tools and Resources
 
 | Tool / Resource | Purpose | Link |
-|-----------------|---------|------|
-| cosign | Sign/verify artifacts and attestations (keyless) | https://github.com/sigstore/cosign |
-| slsa-verifier | Verify SLSA provenance from compliant builders | https://github.com/slsa-framework/slsa-verifier |
-| slsa-github-generator | Produce SLSA L3 provenance in GitHub Actions | https://github.com/slsa-framework/slsa-github-generator |
-| actions/attest-build-provenance | GitHub-native provenance attestation | https://github.com/actions/attest-build-provenance |
-| SLSA specification | Build levels and provenance schema | https://slsa.dev/spec/v1.0/ |
-| Sigstore docs | Fulcio, Rekor, cosign verification | https://docs.sigstore.dev/cosign/verifying/verify/ |
+| -----------------|---------|------|
+| cosign | Sign/verify artifacts and attestations (keyless) | <https://github.com/sigstore/cosign> |
+| slsa-verifier | Verify SLSA provenance from compliant builders | <https://github.com/slsa-framework/slsa-verifier> |
+| slsa-github-generator | Produce SLSA L3 provenance in GitHub Actions | <https://github.com/slsa-framework/slsa-github-generator> |
+| actions/attest-build-provenance | GitHub-native provenance attestation | <https://github.com/actions/attest-build-provenance> |
+| SLSA specification | Build levels and provenance schema | <https://slsa.dev/spec/v1.0/> |
+| Sigstore docs | Fulcio, Rekor, cosign verification | <https://docs.sigstore.dev/cosign/verifying/verify/> |
 
 ## Verification Identity Reference
 
 | Field | Where it comes from | Why it matters |
-|-------|--------------------|----------------|
+| -------|--------------------|----------------|
 | `--certificate-oidc-issuer` | The OIDC issuer (e.g., GitHub Actions) | Restricts who could have requested the signing cert |
 | `--certificate-identity[-regexp]` | The exact/patterned workflow identity (SAN) | Restricts which workflow signed; prevents impersonation |
 | `--source-uri` (slsa-verifier) | Expected source repo | Confirms the artifact came from your repo |

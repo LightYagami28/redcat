@@ -25,6 +25,7 @@ license: Apache-2.0
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
 ## When to Use
+
 - When you have successfully dumped credentials (e.g., from SAM, LSASS, or NTDS.dit) and acquired the NTLM hash of a target user, but the hash resists cracking efforts.
 - To perform lateral movement to other machines where the compromised user has administrative access.
 
@@ -124,5 +125,6 @@ Recommendations:
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
+
 - Mitre ATT&CK: [Pass the Hash](https://attack.mitre.org/techniques/T1550/002/)
 - HackTricks: [Pass the Hash](https://book.hacktricks.xyz/windows-hardening/active-directory-methodology/pass-the-hash)

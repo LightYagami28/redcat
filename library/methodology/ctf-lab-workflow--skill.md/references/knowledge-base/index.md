@@ -3,12 +3,13 @@
 This directory indexes public DVWA walkthrough knowledge by challenge type.
 
 Primary sources:
-- CNBlogs DVWA series index: https://www.cnblogs.com/chadlas/p/15707475.html
-- GitHub DVWA WalkThrough: https://github.com/ffffffff0x/1earn/blob/master/1earn/Security/RedTeam/Web%E5%AE%89%E5%85%A8/%E9%9D%B6%E5%9C%BA/DVWA-WalkThrough.md
+- CNBlogs DVWA series index: <https://www.cnblogs.com/chadlas/p/15707475.html>
+- GitHub DVWA WalkThrough: <https://github.com/ffffffff0x/1earn/blob/master/1earn/Security/RedTeam/Web%E5%AE%89%E5%85%A8/%E9%9D%B6%E5%9C%BA/DVWA-WalkThrough.md>
 
 Use these files as source-linked background knowledge. Prefer observing the live DVWA page, source code, and responses before applying any specific technique.
 
 Each module directory contains:
+
 - `guide.md`: merged local working guide with detailed testing process and local image references.
 - `sources/github.md`: split notes for the matching section in the single GitHub WalkThrough document.
 - `sources/cnblogs.md`: split notes for the matching CNBlogs series page when one exists.

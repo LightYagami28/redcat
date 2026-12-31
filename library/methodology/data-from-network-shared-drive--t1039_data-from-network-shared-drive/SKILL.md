@@ -64,7 +64,7 @@ The following tests are from [Atomic Red Team](https://github.com/redcanaryco/at
 ### Atomic Test 1: Copy a sensitive File over Administrative share with copy
 
 Copy from sensitive File from the c$ of another LAN computer with copy cmd
-https://twitter.com/SBousseaden/status/1211636381086339073
+<https://twitter.com/SBousseaden/status/1211636381086339073>
 
 **Supported Platforms:** windows
 **Elevation Required:** Yes

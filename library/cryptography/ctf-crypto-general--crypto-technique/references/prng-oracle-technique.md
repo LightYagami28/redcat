@@ -9,6 +9,7 @@ Methodology for PRNG state recovery, oracle interaction attacks (padding oracle,
 ### 1.1 Biased Output Recognition
 
 **What makes a PRNG exploitable?**
+
 - **Weak seeding**: seed is predictable (timestamp, PID, hardcoded).
 - **Biased output**: bytes/bits are not uniformly random.
 - **Small state**: internal state space is small enough to brute-force or recover.
@@ -560,6 +561,7 @@ for bit_idx in range(key_bits):
 ### 2.3 Error Message Oracle
 
 **Preconditions:**
+
 - Server returns different error messages or status codes for different failure modes.
 - Failure modes reveal information (e.g., "invalid padding" vs. "decryption OK").
 
@@ -623,6 +625,7 @@ Some protocols are not passive oracles — they actively send mathematical tasks
 ### 4.1 Iterative Math Protocol (Kewiri Pattern)
 
 **What this looks like:**
+
 1. Server sends a math problem (e.g., "factor this N", "solve this DLP", "give me `k * P` for this EC point").
 2. You compute the answer and send it back.
 3. Server validates, advances to next step, sends a new problem.

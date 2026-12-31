@@ -5,7 +5,7 @@ Guide for using CLI-based reverse engineering tools (radare2/rizin, Ghidra headl
 ## Tool Overview
 
 | Tool | Purpose | Strengths |
-|------|---------|-----------|
+| ------|---------|-----------|
 | **radare2/rizin** | Interactive RE framework | Fast disassembly, cross-references, function analysis |
 | **Ghidra (headless)** | NSA's RE framework | Decompilation to pseudo-C, type recovery, advanced analysis |
 | **ipsw** | Apple-focused toolkit | Class-dump, dyld cache, Apple-specific Mach-O features |

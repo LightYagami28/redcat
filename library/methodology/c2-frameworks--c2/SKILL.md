@@ -18,7 +18,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 **Always use compiled C2 implants instead.** The two options:
 
 | Method | Tool | When to use |
-|---|---|---|
+| ---|---|---|
 | **Sliver implant** (preferred) | `sliver_implant_generate` | You have RCE and can upload+execute a binary |
 | **MSF meterpreter payload** | `msf_generate_payload` | You need MSF post modules (hashdump, mimikatz) or a specific MSF exploit auto-drops it |
 
@@ -40,6 +40,8 @@ Do you have RCE (can run commands on target)?
 ```
 
 ### When to use Metasploit
+
+
 - **Exploiting a known CVE** — `msf_run_exploit` with a specific module
 - **Running auxiliary scanners** — `msf_search_auxiliary` with "scanner" (smb_version, http_login, etc.)
 - **Checking vulnerability** — `msf_check` before exploiting
@@ -47,6 +49,8 @@ Do you have RCE (can run commands on target)?
 - **Console commands** — `msf_console` for db_nmap, workspace management, setg
 
 ### When to use Sliver
+
+
 - **You have any form of RCE** — always prefer dropping a Sliver implant
 - **Persistent C2** — compiled implants with mTLS/HTTP/DNS C2
 - **File operations** — ls, cat, upload, download, screenshot
@@ -54,6 +58,8 @@ Do you have RCE (can run commands on target)?
 - **Multiple C2 channels** — mTLS for primary, HTTP for fallback, DNS for stealth
 
 ### When to combine
+
+
 - MSF exploit → meterpreter session → upload Sliver implant → switch to Sliver for everything
 - Sliver for recon/file ops → MSF for specific post-exploitation modules that need meterpreter
 
@@ -196,6 +202,8 @@ msf_session_command(session_id=1, command="getuid")
 ```
 
 ### Important notes
+
+
 - Always set `MSF_PASSWORD` and `MSF_SSL=false` (if using `-S` flag on msfrpcd)
 - `msf_start_listener` sets `ExitOnSession: false` automatically (handler survives)
 - `msf_generate_payload` auto-saves to `MSF_DOWNLOAD_DIR` (default: `$TMPDIR/pi-metasploit`)

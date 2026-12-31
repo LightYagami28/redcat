@@ -7,6 +7,7 @@ The highest-ROI pre-hunt activity is reading what other hackers already found an
 ## Why This Matters
 
 Disclosed reports are a cheat code. They tell you:
+
 - Exactly which endpoints were vulnerable
 - Exactly what the missing check was
 - Exactly how much the program paid
@@ -127,6 +128,7 @@ These patterns appear across ALL programs, ALL tech stacks, ALL bug classes:
 ### Pattern 1: Feature Complexity = Bug Surface
 
 Every new feature adds bugs. Focus on:
+
 - Import/export functionality (SSRF, XSS, code execution)
 - Multi-step workflows (state confusion, race conditions)
 - Integration with third-party services (OAuth misconfigs, SSRF)
@@ -135,6 +137,7 @@ Every new feature adds bugs. Focus on:
 ### Pattern 2: Developer Inconsistency = Strongest Evidence
 
 Look for the SAME operation implemented TWO different ways:
+
 - `timingSafeEqual()` in auth module but `===` in password reset
 - Auth check middleware on `/api/v2/` but not on `/api/v1/`
 - Input validation in the web UI but not in the mobile API
@@ -143,6 +146,7 @@ Look for the SAME operation implemented TWO different ways:
 ### Pattern 3: The "Else Branch" Bug
 
 Proxy/gateway code that handles the "main path" correctly but has a dangerous fallthrough:
+
 - "If the token is valid, proceed. Else... just pass the request through?"
 - "If the role is admin, grant access. Else... grant basic access instead of denying?"
 - "If the file extension is in the allowlist, serve it. Else... serve it anyway with a different content-type?"
@@ -150,6 +154,7 @@ Proxy/gateway code that handles the "main path" correctly but has a dangerous fa
 ### Pattern 4: Import/Export = SSRF
 
 Historically, EVERY "import from URL" feature has had SSRF at some point:
+
 - Image import (`?url=https://...`)
 - Document import (PDF generation, office document preview)
 - Data import (CSV/JSON from URL)
@@ -167,6 +172,7 @@ Historically, EVERY "import from URL" feature has had SSRF at some point:
 ### Pattern 6: Race Windows in Financial Operations
 
 Any operation that is "check, then act" is racy:
+
 - Check balance → deduct = double-spend
 - Check coupon validity → mark used = multi-redeem
 - Check invite limit → create invite = unlimited invites
@@ -176,7 +182,7 @@ Any operation that is "check, then act" is racy:
 
 ## Program-Specific Intel Gathering
 
-### Before Hunting a Program, Answer These:
+### Before Hunting a Program, Answer These
 
 ```
 1. What's the average bounty? (signals program generosity)
@@ -345,6 +351,7 @@ echo "  → Key anti-pattern to grep for: _____"
 ## Knowledge Decay
 
 Report data ages. Prioritize fresh reports:
+
 - Last 6 months: HIGH priority — likely still relevant
 - 6-12 months: MEDIUM priority — check if the fix was comprehensive
 - 12+ months: LOW priority — program may have changed significantly
@@ -354,6 +361,7 @@ Report data ages. Prioritize fresh reports:
 ## Ethical Note
 
 Disclosed reports are PUBLIC information. Using them to learn patterns is legitimate research. However:
+
 - Do NOT copy-paste someone else's PoC and submit it
 - Do NOT re-test the exact same endpoint that was already fixed (wastes triager time)
 - DO use the PATTERN to find DIFFERENT vulnerable endpoints

@@ -1,6 +1,8 @@
 # GCP Attack Paths Reference — Privilege Escalation, Lateral Movement, Persistence & Exfiltration
 
 ## Table of Contents
+
+
 1. [IAM Privilege Escalation (20+ Paths)](#iam-privesc)
 2. [Service Account Exploitation](#service-account-exploitation)
 3. [Cross-Service Attack Chains](#cross-service-chains)
@@ -59,6 +61,7 @@ SA-A can impersonate SA-B, SA-B can impersonate SA-C → SA-A can reach SA-C thr
 a service account to a resource. Combined with resource creation permissions:
 
 **Common preconditions for ALL actAs paths (9-15):**
+
 - **Requires:** `iam.serviceAccounts.actAs` on the SPECIFIC target SA (not just any SA). Check IAM bindings — is actAs granted on `serviceAccount:*` or on a specific SA email?
 - **Blocked if:** (1) Org Policy `iam.allowedPolicyMemberDomains` prevents binding foreign identities. (2) Org Policy `iam.disableServiceAccountKeyCreation` prevents key-based persistence after actAs. (3) VPC Service Controls perimeter blocks the target service API. (4) The target SA has no permissions worth escalating to.
 - **Assumptions:** actAs is granted on an SA with meaningful permissions. If the SA only has Viewer, actAs gives Viewer — not an escalation.

@@ -12,12 +12,13 @@ description: Top password lists for authorized security testing: common password
 Top password lists for authorized security testing: common passwords, darkweb leaks, worst passwords. Curated essentials (<10MB).
 
 **Source:** [SecLists/Passwords](https://github.com/danielmiessler/SecLists/tree/master/Passwords)
-**Repository:** https://github.com/danielmiessler/SecLists
+**Repository:** <https://github.com/danielmiessler/SecLists>
 **License:** MIT
 
 ## When to Use This Skill
 
 Use this skill when you need:
+
 - Password spraying (authorized)
 - Credential testing
 - Password policy validation
@@ -60,6 +61,8 @@ for root, dirs, files in os.walk(skill_path):
 ## Security & Ethics
 
 ### Authorized Use Cases ✅
+
+
 - Authorized penetration testing with written permission
 - Bug bounty programs (within scope)
 - CTF competitions
@@ -68,6 +71,8 @@ for root, dirs, files in os.walk(skill_path):
 - Educational demonstrations
 
 ### Prohibited Use Cases ❌
+
+
 - Unauthorized access attempts
 - Testing without permission
 - Malicious activities
@@ -77,6 +82,7 @@ for root, dirs, files in os.walk(skill_path):
 ## Complete SecLists Collection
 
 This is a curated subset of SecLists. For the complete collection:
+
 - **Full repository:** https://github.com/danielmiessler/SecLists
 - **Size:** 4.5 GB with 6,000+ files
 - **All categories:** Passwords, Usernames, Discovery, Fuzzing, Payloads, Web-Shells, Pattern-Matching, AI, Miscellaneous

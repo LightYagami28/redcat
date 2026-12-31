@@ -15,7 +15,7 @@ Judges the *source*, based on its history and its access — not this particular
 item.
 
 | Grade | Meaning | Typical OSINT examples |
-|---|---|---|
+| ---|---|---|
 | A | Reliable. No doubt of authenticity, trustworthiness or competence; consistent history of accuracy. | A signed filing obtained directly from the official registry; a certificate transparency log entry; a court's own docket system. |
 | B | Usually reliable. Minor doubts; mostly valid history. | An established news organisation with a corrections policy; a well-maintained regulator database; a mainstream WHOIS/RDAP response. |
 | C | Fairly reliable. Some doubt; has provided valid information in the past. | A trade publication; a reputable but small research blog; a commercial threat-intel feed you have spot-checked. |
@@ -78,7 +78,7 @@ note the derivatives.
 ## Common misgradings
 
 | Mistake | Correction |
-|---|---|
+| ---|---|
 | Grading a screenshot by the reputation of the platform it claims to show | Screenshots are `F` unless you retrieved the live or archived original yourself. |
 | Grading an archived page as less reliable than a live one | An archive snapshot of a page has the same source reliability and a *better* provenance record. Archive everything — see `read-deleted-pages`. |
 | Giving `1` because three websites agree | Run the independence test first. |

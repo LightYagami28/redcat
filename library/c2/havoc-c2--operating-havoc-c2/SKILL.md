@@ -248,7 +248,7 @@ Stop the team server (`Ctrl-C`) and revoke operator credentials at engagement en
 ## Tools and Resources
 
 | Resource | Purpose | Link |
-|----------|---------|------|
+| ----------|---------|------|
 | Havoc Framework | Source and releases | https://github.com/HavocFramework/Havoc |
 | Havoc Documentation | Official docs (teamserver, profiles, agent) | https://havocframework.com/docs |
 | Havoc Profiles | Sample Yaotl profiles | https://github.com/HavocFramework/Havoc/tree/main/profiles |

@@ -1,6 +1,8 @@
 # API Reference — Performing Docker Bench Security Assessment
 
 ## Libraries Used
+
+
 - **subprocess**: Run docker-bench-security container and docker inspect commands
 - **json**: Parse docker inspect JSON output
 
@@ -14,18 +16,21 @@ python agent.py containers   # Check running container configurations
 ## Core Functions
 
 ### `run_docker_bench()`
+
 Runs the docker/docker-bench-security container with host access for CIS benchmark checks.
 
 ### `parse_bench_output(output)`
+
 Parses [WARN], [PASS], [NOTE] lines into structured findings with sections.
 
 ### `check_container_configs()`
+
 Inspects all running containers for CIS Docker Benchmark violations.
 
 ### CIS Checks Performed on Containers
 
 | Check | CIS ID | Severity |
-|-------|--------|----------|
+| -------|--------|----------|
 | Privileged mode | 5.4 | CRITICAL |
 | Host PID namespace | 5.15 | HIGH |
 | Host network namespace | 5.13 | HIGH |
@@ -34,4 +39,5 @@ Inspects all running containers for CIS Docker Benchmark violations.
 | Sensitive host mounts | 5.5 | HIGH |
 
 ## Dependencies
+
 Docker must be installed and accessible. No Python packages required beyond stdlib.

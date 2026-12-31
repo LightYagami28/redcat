@@ -32,6 +32,7 @@ dalfox, the SQLi / SSTI / upload PoC verifiers — automatically sends those
 headers. See `docs/auth-sessions.md`.
 
 Before starting an auth-aware run:
+
 - Confirm with the user: "Auth session detected (id=<hash>, headers=[...]).
   Continue under this identity?"
 - If the program forbids automated authenticated testing, **stop**.
@@ -61,6 +62,7 @@ for.
 ## Checkpoint Modes
 
 ### `--paranoid` (default for new targets)
+
 Stop after EVERY finding, including partial signals.
 ```
 FINDING: IDOR candidate on /api/v2/users/{id}/orders
@@ -70,6 +72,7 @@ Continue? [y/n/details]
 ```
 
 ### `--normal`
+
 Stop after VALIDATE step. Shows batch of all findings from this cycle.
 ```
 CYCLE COMPLETE — 3 findings validated:
@@ -81,7 +84,9 @@ Actions: [c]ontinue hunting | [r]eport all | [s]top | [d]etails on #N
 ```
 
 ### `--yolo` (experienced hunters on familiar targets)
+
 Stop only after full surface is exhausted. Still requires approval for:
+
 - Report submissions (always)
 - PUT/DELETE/PATCH requests (safe_methods_only)
 - Testing new hosts not in the ranked surface
@@ -131,6 +136,7 @@ scope.filter_file("recon/target/urls.txt")
 ## Step 3: Rank
 
 Invoke the `recon-ranker` agent on cached recon. It produces:
+
 - P1 targets (start here)
 - P2 targets (after P1 exhausted)
 - Kill list (skip these)
@@ -149,6 +155,7 @@ For each P1 target endpoint:
 ## Step 5: Validate
 
 For each finding, run the 7-Question Gate:
+
 - Q1: Can attacker do this RIGHT NOW? (must have exact request/response)
 - Q2-Q7: Standard validation gates
 
@@ -166,12 +173,14 @@ Present findings based on checkpoint mode. Wait for human decision.
 ## Circuit Breaker
 
 If 5 consecutive requests to the same host return 403/429/timeout:
+
 - **--paranoid/--normal:** Pause and ask: "Getting blocked on {host}. Continue / back off 5 min / skip host?"
 - **--yolo:** Auto-back-off 60 seconds, retry once. If still blocked, skip host and move to next P1.
 
 ## Connection Resilience
 
 If Burp MCP drops mid-session:
+
 1. Pause current test
 2. Notify: "Burp MCP disconnected"
 3. **--paranoid/--normal:** Ask: "Continue in degraded mode (curl) or wait?"

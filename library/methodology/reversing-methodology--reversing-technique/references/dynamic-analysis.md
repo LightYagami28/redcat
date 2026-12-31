@@ -192,6 +192,7 @@ grep -E 'execve|clone|fork' syscalls.log
    - **Process activity:** child processes, injection targets
 
 Key registry paths to monitor:
+
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`
 - `HKLM\Software\Microsoft\Windows\CurrentVersion\Run`
 - `HKLM\SYSTEM\CurrentControlSet\Services`

@@ -3,6 +3,7 @@
 ## Workflow 1: Initial SSVC Triage Pipeline
 
 ### Trigger
+
 New vulnerability scan results imported from Nessus, Qualys, OpenVAS, or other scanner.
 
 ### Steps
@@ -97,7 +98,7 @@ Weekly/monthly reporting cycle.
 ### Metrics to Track
 
 | Metric | Calculation | Target |
-|--------|------------|--------|
+| --------|------------|--------|
 | Mean Time to Remediate (Act) | Avg days from Act classification to closure | < 2 days |
 | Mean Time to Remediate (Attend) | Avg days from Attend classification to closure | < 14 days |
 | SLA Breach Rate | % of vulns not remediated within SLA | < 5% |
@@ -106,6 +107,7 @@ Weekly/monthly reporting cycle.
 | Coverage Rate | % of vulnerabilities processed through SSVC | > 95% |
 
 ### Report Generation
+
 ```bash
 python3 scripts/process.py \
   --mode report \

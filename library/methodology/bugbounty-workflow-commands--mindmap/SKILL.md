@@ -8,6 +8,8 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 Generate attack surface mindmap for: $ARGUMENTS
 
 ## Process
+
+
 1. Read brain data: `uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py brief $ARGUMENTS`
 2. Read recon data from recon/ directory
 3. Read intel data: `uv run python3 $CLAUDE_PROJECT_DIR/tools/intel_engine.py suggest <tech-stack>`
@@ -36,8 +38,8 @@ target.com
     └── [EXHAUSTED] XSS on /search — CloudFront blocks all payloads
 ```
 
-5. Mark each endpoint as TESTED, UNTESTED, CONFIRMED, or EXHAUSTED from brain data
-6. Suggest: "Start with UNTESTED P1 endpoints. Run /hunt $ARGUMENTS --vuln-class <suggested>"
+1. Mark each endpoint as TESTED, UNTESTED, CONFIRMED, or EXHAUSTED from brain data
+2. Suggest: "Start with UNTESTED P1 endpoints. Run /hunt $ARGUMENTS --vuln-class <suggested>"
 
 ## Top-Tier Mindmap Standard
 

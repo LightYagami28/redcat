@@ -19,6 +19,7 @@ CTF and offsec sessions are long-form by nature — multi-hour engagements with 
 ## Why This Matters for Offsec
 
 Auto-compaction in a CTF session can:
+
 - **Mangle CVE payloads** — null bytes, backticks, escape sequences get stripped by markdown summarization
 - **Lose enumeration context** — which ports you already checked, which creds you already tried
 - **Break multi-step exploit chains** — partial state from stage 1 vanishes before stage 2
@@ -35,7 +36,7 @@ Recon --> Enumeration --> Initial Access --> Post-Exploit Enum --> Lateral/Prive
 ### Natural Compact Points
 
 | After this phase... | Compact? | Why |
-|---------------------|----------|-----|
+| ---------------------|----------|-----|
 | Full port scan + service enum | **Yes** | Nmap/gobuster output is massive. Findings are in Neo4j — you don't need raw output in context |
 | Failed exploit chain (3+ attempts) | **Yes** | Dead-end reasoning pollutes context. Update attempts as `failed` in Neo4j first, then compact with fresh approach |
 | Got initial shell + posted creds/shell | **Yes** | New user = fresh enumeration cycle. Prior exploitation context is noise now |
@@ -45,7 +46,7 @@ Recon --> Enumeration --> Initial Access --> Post-Exploit Enum --> Lateral/Prive
 ### Never Compact During
 
 | Situation | Why |
-|-----------|-----|
+| -----------|-----|
 | Mid-exploit (payload assembled, not yet fired) | Payload bytes will be mangled or lost |
 | Active binary analysis (offsets, gadgets identified) | ROP chains, canary values, libc offsets are hard to reconstruct |
 | Multi-step CVE chain in progress | Intermediate state (tokens, session cookies, CSRF values) will vanish |
@@ -92,7 +93,7 @@ The summary becomes your session's "load-bearing context" — everything else is
 ## What Survives Compaction
 
 | Persists | Lost |
-|----------|------|
+| ----------|------|
 | Neo4j graph (ports, creds, vulns, attempts, strategies, command_log) | Raw tool output (nmap, gobuster, etc.) |
 | Workspace files (`/workspace/*.py`, notes, exploits) | Intermediate reasoning and analysis |
 | Memory files (`MEMORY.md`, topic files) | Payload bytes in conversation history |
@@ -108,7 +109,7 @@ Auto-compaction cannot be fully replaced — disabling it causes "prompt is too 
 ### Token Budget Reality (200K Window)
 
 | Component | Tokens | % |
-|-----------|--------|---|
+| -----------|--------|---|
 | System prompt | ~2.7K | 1.3% |
 | Built-in tools | ~16.8K | 8.4% |
 | MCP tool definitions (kali, neo4j, etc.) | ~10-20K | 5-10% |
@@ -157,6 +158,7 @@ These instructions survive compaction (they're in CLAUDE.md which reloads every 
 The PreCompact hook fires before every compaction (auto or manual). It cannot block compaction, but it queries Neo4j and writes a rich `compact-state.md` so the post-compact agent can orient quickly.
 
 **What it does:**
+
 1. Queries Neo4j via HTTP API (batched — single POST, multiple statements)
 2. Writes `compact-state.md` with: target, services, credentials, shells, flags, in-progress strategies, failed attempts, recent command history
 3. Creates a `compaction_event` node in Neo4j for audit

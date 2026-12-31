@@ -26,7 +26,7 @@
 ## High-Risk Findings Summary
 
 | # | Finding | Severity | Count | MITRE |
-|---|---|---|---|---|
+| ---|---|---|---|---|
 | 1 | Kerberoastable Accounts | Critical | XX | T1558.003 |
 | 2 | Unconstrained Delegation (non-DC) | Critical | XX | T1558.001 |
 | 3 | AS-REP Roastable Accounts | High | XX | T1558.004 |
@@ -113,6 +113,7 @@
 3. Remove GenericAll permission from HELPDESK on IT_ADMINS
 
 ### Short-Term (7-30 days)
+
 1. Migrate service accounts to Group Managed Service Accounts (gMSA)
 2. Enable AES-only Kerberos encryption for service accounts
 3. Add privileged accounts to Protected Users group

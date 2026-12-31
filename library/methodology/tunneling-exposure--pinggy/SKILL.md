@@ -24,7 +24,7 @@ Public reverse tunnels to localhost using SSH remote forwarding or the Pinggy CL
 ## Choose the Mode
 
 | Need | Mode | Pattern | Notes |
-|---|---|---|---|
+| ---|---|---|---|
 | Share web app/API/webhook | `http` default | `ssh -p 443 -R0:localhost:8000 free.pinggy.io` | Provides HTTP+HTTPS URLs, debugger, auth, header manipulation. |
 | Expose arbitrary TCP service | `tcp` | `ssh -p 443 -R0:localhost:22 tcp@free.pinggy.io` | Returns host+port; use for SSH, databases, listeners, raw protocols. |
 | End-to-end HTTPS by SNI | `tls` | `ssh -p 443 -R0:localhost:8443 tls@free.pinggy.io` | No public TCP port; visitor connects to generated domain on 443; local service terminates TLS. |
@@ -67,7 +67,7 @@ ssh -p443 -R0:<local_host>:<local_port> [more -R rules] [<token>+<keywords>@]a.p
 Useful SSH flags:
 
 | Flag | Use |
-|---|---|
+| ---|---|
 | `-p 443` | Pinggy listens on 443 to pass most egress firewalls. |
 | `-R0:localhost:PORT` | Expose exactly one local service; Pinggy assigns remote URL/port. |
 | `-L4300:localhost:4300` | Open local access to the Web Debugger UI/API. |
@@ -149,7 +149,7 @@ Listen address syntax: `[schema//]hostname[/port][@name]`. Schemas include `http
 Use Pinggy as the public ingress layer; pair it with specialist tools locally.
 
 | Workflow | Pinggy role | Pair with |
-|---|---|---|
+| ---|---|---|
 | Webhook and API testing | Public HTTPS receiver to localhost | Burp Suite, ZAP, mitmproxy, curl, jq, app logs |
 | Controlled reverse-callback labs | Public TCP port to an owned listener | ncat/socat, Metasploit handlers, tcpdump, Wireshark |
 | External service validation | Temporary public host/port for owned service | nmap, httpx, nuclei, testssl, browser devtools |

@@ -5,7 +5,7 @@
 ## Windows 远程利用
 
 | 模块路径 | CVE/名称 | 目标 | 必须参数 |
-|----------|---------|------|---------|
+| ----------|---------|------|---------|
 | `exploit/windows/smb/ms17_010_eternalblue` | MS17-010 | Win7/2008R2/2012 SMB 445 | RHOSTS, LHOST |
 | `exploit/windows/smb/ms17_010_psexec` | MS17-010 变种 | Win7/2008 (更稳定) | RHOSTS, LHOST, SMBUser/Pass |
 | `exploit/windows/smb/ms08_067_netapi` | MS08-067 | WinXP/2003 | RHOSTS, LHOST |
@@ -27,7 +27,7 @@
 ## 数据库利用
 
 | 模块路径 | 目标 | 前提条件 |
-|----------|------|---------|
+| ----------|------|---------|
 | `exploit/multi/postgres/postgres_copy_from_program_cmd_exec` | PostgreSQL 9.3+ | 需要凭据 |
 | `exploit/windows/mssql/mssql_payload` | MSSQL | 需要 sa 凭据 |
 | `exploit/multi/mysql/mysql_udf_payload` | MySQL | 需要 root 凭据 |
@@ -48,7 +48,7 @@
 ## 扫描/检测（Auxiliary）
 
 | 模块路径 | 用途 |
-|----------|------|
+| ----------|------|
 | `auxiliary/scanner/smb/smb_ms17_010` | MS17-010 检测 |
 | `auxiliary/scanner/smb/smb_version` | SMB 版本识别 |
 | `auxiliary/scanner/ssh/ssh_login` | SSH 口令爆破 |
@@ -61,7 +61,7 @@
 ## Payload 速查（msfvenom）
 
 | 用途 | Payload | 格式 |
-|------|---------|------|
+| ------|---------|------|
 | Windows 反弹 shell (staged) | `windows/x64/meterpreter/reverse_tcp` | exe |
 | Windows 反弹 shell (stageless) | `windows/x64/meterpreter_reverse_tcp` | exe |
 | Windows 命令执行 | `windows/x64/exec` + CMD= | exe |
@@ -80,7 +80,7 @@
 ## 常见问题排查
 
 | 症状 | 原因 | 解决 |
-|------|------|------|
+| ------|------|------|
 | Exploit completed, but no session | Payload 被杀/端口被占 | 换端口、换 payload、检查防火墙 |
 | Connection refused | 目标端口未开放 | 先 nmap 确认端口开放 |
 | msfconsole 启动超时 | 数据库连接慢 | 加 `--no-database` 或等待 |

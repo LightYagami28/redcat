@@ -1,6 +1,8 @@
 # Container, Serverless, and CI/CD Attack Chains
 
 ## Table of Contents
+
+
 1. [Kubernetes (EKS/AKS/GKE) Escalation](#kubernetes)
 2. [Container Escape Techniques](#container-escape)
 3. [Serverless Abuse (Lambda/Functions)](#serverless)
@@ -11,13 +13,17 @@
 ## Kubernetes (EKS/AKS/GKE) Escalation
 
 ### Pod-to-Cloud Escalation — Four Stages
+
+
 1. **Pod compromise** — App vulnerability, SSRF, RCE, deserialization
 2. **Container escape** — Privileged pod, hostPID, hostPath, kernel exploit
 3. **Node access** — Read node filesystem, access kubelet, steal credentials
 4. **Cloud plane** — IMDS credentials (AWS), MI token (Azure), or workload identity
 
 ### Bishop Fox "Bad Pods" — 8 Configuration Levels
+
 From most to least dangerous pod configurations:
+
 1. `privileged: true` + `hostPID` + `hostNetwork` + `hostPath: /` → full node control
 2. `privileged: true` only → escape via device access
 3. `hostPID` → process injection, credential theft from other containers
@@ -28,6 +34,7 @@ From most to least dangerous pod configurations:
 8. Zero special perms → kernel exploits still possible (CVE-based)
 
 **Preconditions for Bad Pods exploitation:**
+
 - **Requires:** Ability to deploy pods to the cluster (direct `kubectl` access, CI/CD pipeline, or compromised workload controller).
 - **Blocked if:** (1) PSA `enforce: restricted` on the namespace — blocks levels 1-6. (2) PSA `enforce: baseline` — blocks levels 1-4. (3) OPA/Gatekeeper/Kyverno policies restricting pod security contexts. (4) GKE Autopilot — enforces restricted by default.
 - **Assumptions:** No PSA enforcement, no OPA/Gatekeeper, standard (non-Autopilot) cluster.
@@ -35,11 +42,13 @@ From most to least dangerous pod configurations:
 ### Pod Security Admission (PSA) — Replaces PodSecurityPolicy
 
 K8s 1.25+ removed PodSecurityPolicy. Pod Security Admission (PSA) is the replacement:
+
 - **enforce**: Rejects pods violating the policy
 - **audit**: Allows but logs violations
 - **warn**: Allows but warns user
 
 **What to check:**
+
 - Namespace labeled with `pod-security.kubernetes.io/enforce`? If not → no enforcement.
 - `enforce: restricted` blocks privileged, hostPID, hostNetwork, hostPath.
 - GKE Autopilot enforces restricted by default. Standard GKE/EKS/AKS do NOT.
@@ -60,7 +69,9 @@ K8s 1.25+ removed PodSecurityPolicy. Pod Security Admission (PSA) is the replace
 **AKS Managed Identity:** AKS cluster's managed identity often has broad subscription permissions. Compromise node → steal MI token → Azure resource access.
 
 ### K8s RBAC Escalation (Unit 42)
+
 Dangerous RBAC permissions enabling escalation:
+
 - `create` on `pods` → run privileged pod
 - `create` on `pods/exec` → exec into existing privileged pods
 - `get` on `secrets` → read all namespace secrets including SA tokens
@@ -68,6 +79,7 @@ Dangerous RBAC permissions enabling escalation:
 - `impersonate` verb → act as any user/service account
 
 ### IngressNightmare (CVE-2025-1974, CVSS 9.8)
+
 Discovered by Wiz. Unauthenticated RCE in Ingress NGINX Controller affecting **48% of cloud environments**. Grants access to all secrets across all K8s namespaces. Critical for any EKS/AKS environment using ingress-nginx.
 
 ---
@@ -75,7 +87,9 @@ Discovered by Wiz. Unauthenticated RCE in Ingress NGINX Controller affecting **4
 ## Container Escape Techniques
 
 ### ECScape — ECS Cross-Task Credential Theft (Black Hat 2025)
+
 Sweet Security research demonstrating critical ECS attack:
+
 1. Compromised container queries IMDS for EC2 instance role credentials
 2. Discovers Amazon ECS Agent endpoint via `ecs:DiscoverPollEndpoint`
 3. Impersonates ECS agent via WebSocket connection
@@ -85,9 +99,12 @@ Sweet Security research demonstrating critical ECS attack:
 **Mitigation:** Use Fargate (microVM isolation) or explicitly disable IMDS access for tasks.
 
 ### AWS Log4Shell Hot Patch Escape (Unit42, CVE-2021-3100/3101)
+
 AWS's own hot patch for Log4Shell introduced container escape vulnerability. The patching service ran with elevated privileges and could be exploited to break out of any container runtime.
 
 ### General Container Escape Vectors
+
+
 - Privileged containers → `/dev` device access → host filesystem
 - Docker socket mount → create privileged container → escape
 - `hostPID` namespace → `/proc/<host-pid>/root` → host filesystem
@@ -118,6 +135,7 @@ differs from Compute Engine: `http://metadata.google.internal/computeMetadata/v1
 with required header `Metadata-Flavor: Google`. Any SSRF or code injection → SA token theft.
 
 **Network Stack Nuance (VPC Connector Impact):**
+
 - **Without VPC Connector:** Cloud Run has direct internet egress but NO access to VPC-internal
   resources. Metadata server is always reachable. SSRF can hit internet targets + metadata only.
 - **With VPC Connector (all-traffic routing):** Cloud Run traffic routes through VPC. SSRF can reach

@@ -30,7 +30,7 @@ hydra -L users.txt -P passwords.txt ssh://192.168.1.10
 ## Core Flags
 
 | Flag | Description |
-|------|-------------|
+| ------|-------------|
 | `-l <user>` | Single username |
 | `-L <file>` | Username list |
 | `-p <pass>` | Single password |

@@ -38,7 +38,7 @@ Before ANY active operation:
 ### Scan Rate Limiting
 
 | Target Type | Recommended Rate | Timing Flag |
-|-------------|-----------------|-------------|
+| -------------|-----------------|-------------|
 | Production web server | 5-10 req/sec | nmap `-T2` |
 | Internal network | 50-100 req/sec | nmap `-T3` |
 | Development/staging | 100+ req/sec | nmap `-T4` |
@@ -206,6 +206,7 @@ fi
 - **Physical scope**: Only applicable if physical penetration test is authorized
 
 ### Accidental Out-of-Scope
+
 If you accidentally touch an out-of-scope system:
 1. **Stop immediately**
 2. **Document the incident** (timestamp, target, action taken)

@@ -3,7 +3,7 @@
 ## Libraries Used
 
 | Library | Purpose |
-|---------|---------|
+| ---------|---------|
 | `requests` | HTTP client for MobSF REST API v1 |
 | `json` | Parse scan reports and finding data |
 | `os` | Read `MOBSF_URL` and `MOBSF_API_KEY` environment variables |
@@ -34,7 +34,7 @@ headers = {"Authorization": MOBSF_KEY}
 ## REST API v1 Endpoints
 
 | Method | Endpoint | Description |
-|--------|----------|-------------|
+| --------|----------|-------------|
 | POST | `/api/v1/upload` | Upload APK, IPA, ZIP, or APPX for analysis |
 | POST | `/api/v1/scan` | Trigger static analysis on uploaded file |
 | GET | `/api/v1/report_json` | Get full JSON analysis report |
@@ -49,6 +49,7 @@ headers = {"Authorization": MOBSF_KEY}
 ## Core Operations
 
 ### Upload an APK
+
 ```python
 def upload_apk(file_path):
     with open(file_path, "rb") as f:
@@ -66,6 +67,7 @@ def upload_apk(file_path):
 ```
 
 ### Trigger Static Analysis
+
 ```python
 def start_scan(file_hash, scan_type, file_name):
     resp = requests.post(
@@ -96,6 +98,7 @@ def get_report(file_hash):
 ```
 
 ### Extract Key Findings
+
 ```python
 def extract_findings(report):
     findings = {
@@ -143,6 +146,7 @@ def extract_findings(report):
 ```
 
 ### Download PDF Report
+
 ```python
 def download_pdf(file_hash, output_path):
     resp = requests.post(
@@ -157,6 +161,7 @@ def download_pdf(file_hash, output_path):
 ```
 
 ### Compare Two Applications
+
 ```python
 resp = requests.post(
     f"{MOBSF_URL}/api/v1/compare",

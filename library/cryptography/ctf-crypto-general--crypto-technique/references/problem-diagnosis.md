@@ -29,6 +29,7 @@ If you have access to the implementation (Python, C, Go, Java), systematically c
 - Do `p-1` or `q-1` have small factors? → Pollard p-1 or ECM.
 
 **ECC:**
+
 - What curve? Secp256k1, P-256, Curve25519, or custom?
 - Custom curves: are `a`, `b`, `p` params defined inline? → High risk of singular or weak curves.
 - What is the order of the base point? Is it prime? Smooth?

@@ -3,6 +3,7 @@
 ## When PrivescCheck Is the Better First Move
 
 Use `PrivescCheck` before `WinPEAS` when:
+
 - EXE delivery is blocked or inconvenient
 - PowerShell script execution is still viable
 - you want cleaner, more readable results

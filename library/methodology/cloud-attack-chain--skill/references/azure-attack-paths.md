@@ -1,6 +1,8 @@
 # Azure Attack Paths Reference — RBAC, Entra ID, and Managed Identity Abuse
 
 ## Table of Contents
+
+
 1. [RBAC Privilege Escalation](#rbac-escalation)
 2. [Service Principal Abuse (SpecterOps)](#sp-abuse)
 3. [First-Party Application Exploitation (2024-2025)](#first-party-apps)
@@ -19,15 +21,18 @@
 ### Dangerous Built-in Roles
 
 **Cross-cutting blockers for Azure RBAC escalation:**
+
 - **Blocked if:** (1) PIM enforces approval workflow for privileged role activation. (2) Conditional Access blocks the principal's sign-in. (3) Azure Policy at Management Group scope prevents resource creation. (4) Microsoft Sentinel alerts on role assignment changes.
 - **Assumptions:** No PIM, no CA restrictions, no Azure Policy deny rules. State these in every Azure RBAC attack path.
 
 **CRITICAL tier:**
+
 - **Owner** (subscription) — Full control + role assignment → game over
 - **User Access Administrator** (subscription) — Can assign ANY role including Owner to self
 - **Contributor** (subscription) — Full control minus role assignments, but can create resources, run commands, modify everything
 
 **HIGH tier:**
+
 - **Virtual Machine Contributor** — `runCommand/action` → RCE on VMs → credential theft from IMDS
 - **Key Vault Administrator** — Full secrets access
 - **Storage Blob Data Owner** — Read/write all blob data
@@ -38,9 +43,11 @@
 **Scope matters critically:** Subscription > Resource Group > Resource. Assignments at subscription cascade to ALL child resources. Management Group assignments cascade to ALL subscriptions.
 
 ### Elevated Access Toggle (AZT402)
+
 Global Administrators can toggle a setting in Azure portal granting **User Access Administrator** over ALL subscriptions in the tenant. This is a single-click escalation from Entra ID to Azure Resource Manager scope.
 
 ### Cloud Shell .IMG Hijack (AZT403)
+
 Subscription Contributors can modify `.bashrc` in Cloud Shell storage to execute commands when other users open Cloud Shell. Enables lateral movement via shared storage.
 
 ---
@@ -52,6 +59,7 @@ The most impactful Azure escalation class, documented by Andy Robbins and the Sp
 **Core attack:** Users with **Application Administrator**, **Cloud Application Administrator**, or **Hybrid Identity Administrator** roles can add credentials to existing Service Principals that hold privileged Entra ID directory roles. Azure's password reset protections do NOT extend to Service Principals.
 
 **Attack chain:**
+
 1. Identify SP with Privileged Role Administrator (or Global Admin)
 2. Add new password credential via `New-AzureADServicePrincipalPasswordCredential`
 3. Authenticate as the SP
@@ -59,6 +67,7 @@ The most impactful Azure escalation class, documented by Andy Robbins and the Sp
 5. Full tenant takeover
 
 **Preconditions for SP abuse:**
+
 - **Requires:** Application Administrator, Cloud Application Administrator, or Hybrid Identity Administrator role. Target SP must have a privileged directory role already assigned.
 - **Blocked if:** (1) Conditional Access restricts SP sign-in (CA can target SPs since 2023). (2) Workload Identity protection detects anomalous SP behavior. (3) No SP in the tenant has privileged directory roles.
 - **Assumptions:** At least one SP exists with a privileged directory role. CA does not restrict SP authentication.
@@ -70,7 +79,9 @@ The most impactful Azure escalation class, documented by Andy Robbins and the Sp
 ## First-Party Application Exploitation (2024-2025)
 
 ### UnOAuthorized (Semperis, Black Hat 2024)
+
 Eric Woodruff discovered hidden OAuth 2.0 scope permissions in Microsoft first-party applications:
+
 - **Device Registration Service**
 - **Viva Engage (Yammer)**
 - **Microsoft Rights Management Service**
@@ -78,6 +89,7 @@ Eric Woodruff discovered hidden OAuth 2.0 scope permissions in Microsoft first-p
 Application Administrators could add credentials to these SPs, then leverage hidden permissions to add/remove users from privileged roles including Global Administrator. Microsoft patched by removing the vulnerable scopes.
 
 ### I SPy (Datadog Security Labs, 2025)
+
 Identified remaining vulnerable Microsoft first-party SPs exploitable via federated credential addition for escalation to Global Administrator. Reported to MSRC January 2025, resolved August 2025.
 
 **Key takeaway for analysis:** When reviewing Entra ID configurations, check for first-party Microsoft SPs with custom credentials added — this should never happen in legitimate configurations.
@@ -87,6 +99,8 @@ Identified remaining vulnerable Microsoft first-party SPs exploitable via federa
 ## Managed Identity Escalation
 
 ### System-Assigned vs User-Assigned Risk Profile
+
+
 - **System-assigned:** Tied to one resource. Compromise resource → get identity's permissions.
 - **User-assigned:** Independent lifecycle, assignable to multiple resources. **Higher blast radius** — one identity compromised → all resources sharing it are exposed.
 
@@ -101,6 +115,7 @@ Identified remaining vulnerable Microsoft first-party SPs exploitable via federa
 **Method 4: Create-Attach-Execute** — Create new VM with admin MI pre-attached → full control
 
 ### Logic App + Managed Identity
+
 Logic App Contributors can modify HTTP action workflows to make requests as the Logic App's MI. If MI has Subscription Contributor → full subscription takeover.
 
 ### Automation Account Abuse (NetSPI)

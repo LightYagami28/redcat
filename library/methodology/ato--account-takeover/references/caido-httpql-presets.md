@@ -8,13 +8,16 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 ## Presets
 
 ### Attack Surface
+
+
 | Alias | Name |
-|-------|------|
+| -------|------|
 | `ato-surface-auth-endpoints` | ATO: Auth Endpoint Surface |
 | `ato-surface-password-reset` | ATO: Password Reset Flows |
 | `ato-surface-sso-oauth` | ATO: SSO/OAuth Surface |
 
 ### Vulnerability Indicator
+
 | Alias | Name |
 |-------|------|
 | `ato-detect-api-overexposure` | ATO: API Data Over-Exposure |
@@ -23,17 +26,20 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 | `ato-detect-weak-session-flags` | ATO: Weak Session Cookie Flags |
 
 ### Exploitability Signal
+
 | Alias | Name |
 |-------|------|
 | `ato-confirm-csrf-missing` | ATO: CSRF Missing on Auth Actions |
 | `ato-confirm-param-pollution` | ATO: Reset Parameter Pollution |
 
 ### Interesting Traffic
+
 | Alias | Name |
 |-------|------|
 | `ato-flag-invitation-flows` | ATO: Invitation & Linking Flows |
 
 ### Workflow Prefilter
+
 | Alias | Name |
 |-------|------|
 | `wf-account-takeover-surface` | Account Takeover Surface (Workflow Pre-filter) |
@@ -47,6 +53,7 @@ These aliases appear in prior README revisions but are NOT defined in `caido/cus
 - `flag-identity-provider-traffic`
 
 ## Combining Presets
+
 ```httpql
 preset:"in-scope" AND (preset:"ato-detect-token-in-response" OR preset:"ato-detect-api-overexposure")
 ```

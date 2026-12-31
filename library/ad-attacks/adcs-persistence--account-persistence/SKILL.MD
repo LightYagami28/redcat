@@ -167,7 +167,7 @@ Monitor and alert on:
 
 | Tool | Purpose | Repository |
 |------|---------|------------|
-| **Certify** | AD CS enumeration and certificate requests | https://github.com/GhostPack/Certify |
+| **Certify** | AD CS enumeration and certificate requests | <https://github.com/GhostPack/Certify> |
 | **Certipy** | AD CS attacks (RPC/DCOM/WebEnrollment) | https://github.com/ly4k/Certipy |
 | **Rubeus** | Kerberos attacks including PKINIT | https://github.com/GentilKiwi/Rubeus |
 

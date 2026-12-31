@@ -3,6 +3,8 @@
 Field-tested pattern for an OpenCode team: one visible primary that thinks and delegates, plus a roster of subagents that execute in isolated child sessions. Built on the **native `task` tool** — the supported, documented way OpenCode does multi-agent work.
 
 ## Contents
+
+
 - [Why this shape](#why-this-shape)
 - [The native dispatch model](#the-native-dispatch-model)
 - [Supervisor prompt skeleton (lean)](#supervisor-prompt-skeleton-lean)

@@ -15,6 +15,7 @@ sslyze --json_out portal_ssl.json [IP_PORTAL]:443
 ```
 
 ## Que buscar en portales cautivos
+
 ```
 ✗ SSL 2.0 / SSL 3.0 activos → CRITICO
 ✗ TLS 1.0 / 1.1 activos → MEDIO

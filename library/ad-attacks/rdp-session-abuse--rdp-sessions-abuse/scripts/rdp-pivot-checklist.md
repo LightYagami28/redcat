@@ -28,6 +28,7 @@
 - [ ] Clean up (if required by engagement)
 
 ## Reporting
+
 - [ ] Risk level: HIGH
 - [ ] Include remediation recommendations
 - [ ] Document detection signatures

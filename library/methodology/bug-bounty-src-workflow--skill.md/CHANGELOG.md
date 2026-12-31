@@ -3,27 +3,35 @@
 ## Unreleased
 
 ### Added
+
+
 - **OpenRouter provider** (`openrouter`) for standalone `bughunter` / `brain.py` — set `OPENROUTER_API_KEY`, choose option 7 in `bughunter setup`, or `BRAIN_PROVIDER=openrouter`. OpenAI-compatible gateway with default model `anthropic/claude-sonnet-4.6` and a short curated model list (same pattern as other cloud providers).
 
 ## v4.3.2 — AI Hunt Playbook (Jun 2026)
 
 ### Added
+
 - AI-assisted hunt guidance in `skills/bb-methodology/SKILL.md` and `skills/bug-bounty/SKILL.md`: use the model for feature decomposition, sibling-endpoint diffing, role matrices, and chain planning, while keeping proof requirements anchored to live requests and cross-account deltas.
 - AI-assisted planning signals in `tools/mindmap.py` so generated hunt checklists now surface hypothesis expansion and validation-gate reminders alongside the traditional vuln-class checklist.
 
 ## v4.3.1 — Bug Fixes + Hardening (Jun 2026)
 
 ### Fixed
+
+
 - **`tools/vuln_scanner.sh` parse failure** — removed the broken duplicate XSS merge block and restored a single dalfox path against `urls/with_params.txt`.
 - **macOS bash 3.2 auth crashes** — replaced empty-array auth splats with the bash 3.2-safe form across recon/scanning scripts so anonymous runs no longer abort under `set -u`.
 - **`tools/scope_checker.py` CLI gap** — added a real deterministic CLI with asset checks, URL filtering, JSON output, and clean missing-file errors.
 - **`tools/hai_probe.py` / `tools/zendesk_idor_test.py` help-path crashes** — both tools now handle missing `requests` gracefully and print useful `--help` output without importing the dependency first.
 
 ### Added
+
 - `requirements.txt` for the Python helper tools and test runner.
 - `tests/test_scope_checker.py` coverage for the new deterministic scope checker CLI.
 
 ### Changed
+
+
 - `install.sh` now supports Claude Code, OpenCode, Pi Agent, Codex-style installs, shared Agent Skills, and project-local installs.
 - `install_tools.sh` attempts to install Python dependencies after the binary tool pass.
 - `tools/validate.py` persists `submission-notes.md` and `validation.json` beside each report skeleton.
@@ -35,6 +43,7 @@
 ## v4.2.3 — Auto-rotation Stop Hook (May 2026)
 
 ### Added
+
 - **`.claude/settings.json`** with a `Stop` hook that runs `python3 -m tools.memory_gc --rotate` (quietly, non-blocking via `async: true`) whenever a Claude Code session ends. Long-running hunts that never trigger an inline write-time rotation now still get GC'd at session end. Hook is a no-op if `tools/memory_gc.py` is missing or the working dir isn't the repo root, so it is safe to ship in the project file.
 
 ---
@@ -45,6 +54,8 @@
 - **`tools/recon_adapter.py`** was missing the `ReconAdapter` class that `tests/test_recon_adapter.py` imports — the test file had been silently uncollectable since the rename in 0db9640. Added the class with read accessors for the subdir-nested layout that `recon_engine.sh` writes (`subdomains/all.txt`, `live/urls.txt`, `urls/with_params.txt`, `js/potential_secrets.txt`, etc.), graphql extraction, fallback path resolution, summary counts, and a `normalize()` method that creates the derived files brain.py expects (`priority/`, `api_specs/`, `urls/graphql.txt`, `subdomains/resolved.txt`).
 
 ### Tests
+
+
 - 31 previously-uncollectable tests in `tests/test_recon_adapter.py` now run and pass. Suite total: **215 passing** (was 184).
 
 ---
@@ -52,12 +63,16 @@
 ## v4.2.1 — PatternDB Perf Fix (May 2026)
 
 ### Fixed
+
 - **`PatternDB.save()` was O(n²)** — every save re-read the entire JSONL file to dedup. At 10k entries this pegged CPU for 5+ minutes per insert pass. Replaced with an in-memory dedup index of `(target, vuln_class, technique)` tuples, populated lazily on first save and updated per write. 10k saves now complete in ~2 seconds instead of 5+ minutes.
 
 ### Added
+
 - `tests/test_pattern_db.py::TestPatternPerformance`: 4 new tests covering the perf bound, dedup correctness at 10k entries, lazy-load via reopen, and corrupted-line resilience.
 
 ### Resolved
+
+
 - **TODO-8 (final item)** — `PatternDB.save()` performance test at 10,000 entries.
 
 ---
@@ -65,16 +80,19 @@
 ## v4.2.0 — Memory Rotation (Apr 2026)
 
 ### Added
+
 - `memory/rotation.py`: size-based JSONL rotator under `fcntl.LOCK_EX`. Default cap 10 MB, keep 3 backups.
 - `tools/memory_gc.py` + `/memory-gc` slash command: scan, rotate, or purge backups across the hunt-memory tree.
 - `tests/test_rotation.py`: 22 tests covering rotation primitives, auto-rotation in `AuditLog`/`PatternDB`, multi-process concurrent writes (with and without rotation), and disk-full OSError propagation.
 
 ### Changed
+
 - `memory/audit_log.py` `AuditLog.log()`: calls `rotate_if_needed` before each append.
 - `memory/pattern_db.py` `PatternDB.save()`: calls `rotate_if_needed` before each append.
 - `memory/__init__.py`: exports rotation helpers.
 
 ### Resolved
+
 - **TODO-7** — memory GC / rotation policy.
 - **TODO-8** (partial) — concurrent-write stress test + disk-full OSError propagation test.
 

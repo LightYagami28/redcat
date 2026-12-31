@@ -193,6 +193,8 @@ cached_response_served_to: all-users | authenticated-users | specific-path
 ```
 
 ## Rules
+
+
 - Cache poisoning alone is informational — must chain to XSS or data theft for paid bounty
 - Always verify with a clean browser (no cookies, no cache) after poisoning
 - Test on login pages — highest impact (credentials in context)

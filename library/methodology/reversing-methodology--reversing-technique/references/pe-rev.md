@@ -81,7 +81,7 @@ Caveats that matter during RE:
 Prioritize these Optional Header data directories:
 
 | Directory | Why it matters |
-|---|---|
+| ---|---|
 | Export Table | DLL API surface, forwarded exports, ordinal-only handlers, plugin callbacks |
 | Import Table | Static dependency and first-pass API capability map |
 | Resource Table | Configs, embedded stages, manifests, icons, version metadata |

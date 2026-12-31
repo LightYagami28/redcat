@@ -13,10 +13,14 @@ working tree and the entire git history. Read-only, no target traffic →
 commits.
 
 ## When to reach for it
+
+
 - Whitebox secret sweep of the connected repo.
 - To check git history (not just HEAD) for leaked keys/tokens/passwords.
 
 ## Pick the mode by what's on disk (IMPORTANT)
+
+
 - **`gitleaks dir <path>`** scans the **working tree** — it ALWAYS works,
   including uploads that have **no `.git`**. Make this your default.
 - **`gitleaks git <repo>`** scans **commit history** — only meaningful when a
@@ -26,6 +30,8 @@ commits.
   actually scans the source. Run `git` mode ADDITIONALLY only if `.git` exists.
 
 ## Key flags
+
+
 - `gitleaks dir <path>` (working tree) / `gitleaks git <repo>` (history).
   (Older syntax: `detect --source`.)
 - `--report-format json --report-path out.json` structured output (also `sarif`).
@@ -34,6 +40,7 @@ commits.
 - `--exit-code 0` to keep the pipeline going when leaks are found.
 
 ## Safe invocation
+
 ```bash
 # Always scan the working tree (works with or without .git), redacted JSON:
 gitleaks dir /path/to/repo --report-format json \
@@ -42,13 +49,18 @@ gitleaks dir /path/to/repo --report-format json \
 [ -d /path/to/repo/.git ] && gitleaks git /path/to/repo --report-format json \
   --report-path gitleaks-history.json --redact --exit-code 0
 ```
+
 > Verify subcommands with `gitleaks --help`; v8 uses `git`/`dir`, older uses `detect`.
 
 ## Evidence to capture
+
+
 - Per-leak: rule id, file, line, commit, author, and the **redacted** match.
 - Map to CWE-798 (hardcoded credentials); cross-check trufflehog for live-verified hits.
 
 ## Scope & rate caveats
+
+
 - Source/history only — no target rate or egress concern.
 - ALWAYS `--redact` (or redact before storing); never write raw secrets into a
   finding record or log — secret-hygiene is enforced.

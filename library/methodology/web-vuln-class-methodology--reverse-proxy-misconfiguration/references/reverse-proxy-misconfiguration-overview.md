@@ -35,6 +35,7 @@ If app trusts these for access control/rate limiting without proxy validation �
 ### Nginx Off-By-Slash
 
 Location matching differs by trailing slash:
+
 - `location /app/` — matches `/app/`, `/app/foo`, `/app/bar/123`
 - `location /app` — matches `/app*` (e.g., `/application`, `/appfile`)
 
@@ -94,7 +95,7 @@ Available Caddy template payloads:
 ## Tools
 
 | Tool | Description |
-|------|-------------|
+| ------|-------------|
 | [yandex/gixy](https://github.com/yandex/gixy) | Nginx configuration static analyzer |
 | [MegaManSec/Gixy-Next](https://github.com/MegaManSec/Gixy-Next) | Python3 fork of gixy (actively maintained) |
 | [shiblisec/Kyubi](https://github.com/shiblisec/Kyubi) | Nginx alias traversal misconfiguration scanner |

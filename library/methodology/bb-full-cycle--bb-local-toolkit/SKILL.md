@@ -117,6 +117,7 @@ Result: P2 finding with real impact
 
 ### Step 1: Crown Jewel Thinking
 Before touching anything, ask: "If I were the attacker and I could do ONE thing to this app, what causes the most damage?"
+
 - Financial app -> drain funds, transfer to attacker account
 - Healthcare -> PII leak, HIPAA violation
 - SaaS -> tenant data crossing, admin takeover
@@ -143,6 +144,7 @@ Client -> CDN -> Load Balancer -> App Server -> Database
 - Was this feature built by the same team or a third-party?
 
 ## The Top 1% Mental Checklist
+
 - [ ] I know the app's core business model
 - [ ] I've used the app as a real user for 15+ minutes
 - [ ] I know the tech stack (language, framework, auth system, caching)

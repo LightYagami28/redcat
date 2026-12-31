@@ -125,6 +125,7 @@ detection:
   condition: none_alg or unexpected or ext_keysrc or zero_sig
 level: critical
 ```
+
 - IOCs: `alg:none`, an `HS*` token where `RS*/ES*` is expected, any `jku`/`x5u`/`jwk`
   header, egress fetch to an unknown JWKS URL, all-zero/`MAYCAQACAQA` ECDSA signature, and
   `kid` containing `../` or SQL metacharacters.

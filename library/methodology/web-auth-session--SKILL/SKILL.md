@@ -18,18 +18,22 @@ review_status: peer_reviewed
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
 ## Philosophy
+
 Authentication bugs are state-machine bugs. Do not only test whether a bad
 password is rejected; identify which server-side state says a browser is user X,
 email-verified, MFA-complete, trusted, and authorized. Mutate that state safely
 with tester-owned accounts and prove impact without damaging production data.
 Order of operations:
+
 1. **Map transitions** — signup, login, MFA, reset, email/phone change, invite,
    SSO link/unlink, remember-me, logout, revocation.
 2. **Use account pairs** — attacker A and victim B; privileged C only if approved.
 3. **Isolate the gate** — which cookie/header/token/claim actually authorizes?
 4. **Prove non-destructively** — `/me`, a harmless profile field, or tester-only
    resource access beats changing real passwords or emails.
+
 ## Triggers / When to Use
+
 - Login, signup, invite, email/phone verification, magic links, OTPs.
 - Password reset, security questions, recovery codes, trusted-device flows.
 - MFA/2FA/WebAuthn/passkey enrollment or challenge logic.
@@ -51,9 +55,12 @@ grep -Ei '/(login|logout|signup|register|reset|forgot|verify|mfa|2fa|otp|oauth|o
 curl -sk https://<TARGET>/.well-known/openid-configuration | jq .
 curl -sk https://<TARGET>/.well-known/jwks.json | jq .
 ```
+
 Build a table: transition → request → new state → old state invalidated? → roles
 that can perform it. Missing invalidation is often the bug.
+
 ## Phase 2 — Registration, Login, and Identity Abuse
+
 ### Registration / pre-hijacking
 ```text
 # Duplicate/canonicalization variants
@@ -75,6 +82,7 @@ password policy, missing verification before sensitive actions, and pre-hijack
 patterns: classic account later merged with SSO, old attacker session survives
 victim recovery, trojan secondary identifier, pending email change completed
 later, or RP trusts unverified IdP `email` claims.
+
 ### Login response and client-side bypasses
 ```text
 Remove CSRF token or replay account A's token in account B
@@ -95,6 +103,7 @@ curl -sk -X POST https://<TARGET>/forgot \
   --data 'email=attacker-controlled@example.com'
 ```
 Test families:
+
 - **Token leakage:** reset/verify token in URL Referer, third-party assets,
   analytics, logs, history, open redirects, or post-reset pages.
 - **Host poisoning:** `Host`, `X-Forwarded-Host`, `Forwarded`, `X-Original-Host`,
@@ -112,6 +121,8 @@ Test families:
   `username`/`user_id` to overwrite another account's recovery answers.
 Proof with tester accounts: attacker-controlled link content, token reuse on your
 own account, or second-account takeover without altering real users.
+
+
 ## Phase 4 — MFA / 2FA / OTP / Trusted Devices
 ```text
 GET /dashboard immediately after password-only login
@@ -134,12 +145,15 @@ Checklist:
   `X-Forwarded-For`, not device-bound, or not revoked after security changes.
 - Existing sessions remain active after MFA enrollment.
 Throttle on production unless OTP brute force is explicitly in scope.
+
+
 ## Phase 5 — Session Cookies, Fixation, Hijacking
 ```bash
 curl -skI https://<TARGET>/login | grep -i '^set-cookie'
 curl -sk -X TRACE https://<TARGET>/ -H 'Cookie: test=traceprobe'
 ```
 Cookie checks:
+
 - `Secure` on auth cookies; no auth over HTTP; HSTS present.
 - `HttpOnly` on bearer cookies; token not mirrored in HTML/JSON/debug endpoints.
 - `SameSite=Lax`/`Strict` for web sessions; `None` only with `Secure` and need.
@@ -152,6 +166,8 @@ Session tests:
 - **Logout/revoke:** old cookie and refresh token fail immediately.
 - **Concurrent sessions:** password/email/MFA changes revoke other sessions.
 - **Hijack proof:** replay only your own cookie in a clean browser profile.
+
+
 ## Phase 6 — JWT Attacks
 ```text
 # Burp search regexes
@@ -165,6 +181,7 @@ printf '%s' '<JWT>' > jwt.txt
 hashcat -a 0 -m 16500 jwt.txt /path/to/wordlist.txt -r /usr/share/hashcat/rules/best64.rule
 ```
 Manual tests:
+
 - Flip/delete signature bytes; acceptance means no signature verification.
 - `alg: none` with signature removed.
 - HS256 weak secret; re-sign harmless claim changes if recovered.
@@ -177,6 +194,8 @@ Manual tests:
 - Issuer/audience/tenant/client not checked; app A token accepted by app B.
 - Client-side generated JWT or secrets exposed in JS/mobile bundles.
 Proof: forged tester token accesses tester-owned data or staging admin test user.
+
+
 ## Phase 7 — OAuth / OIDC Misconfiguration
 Map authorization endpoint, token endpoint, client_id, redirect_uri, response_type,
 scope, state, nonce, PKCE, and account-linking behavior.
@@ -184,6 +203,7 @@ scope, state, nonce, PKCE, and account-linking behavior.
 curl -sk https://<IDP>/.well-known/openid-configuration | jq '{issuer,authorization_endpoint,token_endpoint,jwks_uri,response_types_supported}'
 ```
 Test families:
+
 - **Redirect URI:** require exact match. Probe arbitrary absolute URL, substring
   checks, `allowed.com.evil.tld`, `evil.tld#allowed.com`, `allowed.com@evil.tld`,
   IDN, `/oauth/../callback`, wildcard subdomains, HTTP, and open-redirect chains.
@@ -201,8 +221,11 @@ Test families:
 - **Email trust:** require `email_verified=true`, issuer, and audience before
   account merge by email.
 Open redirect alone is low/medium; open redirect + OAuth code/token theft is ATO.
+
+
 ## Phase 8 — SAML / Enterprise SSO Checks
 Use SAML Raider in Burp for controlled tester-account mutation.
+
 - ACS/entityID/destination/recipient exact match; no ACS open redirect.
 - Signature required; removing Response/Assertion signatures must fail.
 - Self-signed or attacker certificate must not be accepted.
@@ -213,7 +236,10 @@ Use SAML Raider in Burp for controlled tester-account mutation.
 - XXE/XSLT transforms disabled; route parser bugs to `web-xxe-injection`.
 - IdP-initiated SSO disabled or strictly trusted and RelayState-bound.
 Proof only with lab/test identities unless real-user impersonation is approved.
+
+
 ## Exploitation Chains
+
 - Host-header reset poisoning → token to attacker host → tester-account ATO.
 - Registration pre-hijack → later SSO merge → old attacker session still valid.
 - Subdomain takeover/XSS → cookie toss/fixation → session takeover.
@@ -222,7 +248,10 @@ Proof only with lab/test identities unless real-user impersonation is approved.
 - Missing OAuth state → login CSRF → victim links attacker's IdP.
 - SAML signature wrapping → app reads unsigned attacker assertion.
 - Password reset fails to revoke sessions → old stolen session survives.
+
+
 ## OPSEC / Safety
+
 - Work only within written authorization and approved accounts/tenants/IdPs.
 - Do not brute-force real OTPs, passwords, reset tokens, or client secrets without
   explicit rate and volume approval.
@@ -233,7 +262,10 @@ Proof only with lab/test identities unless real-user impersonation is approved.
 - Clean up pending email changes, trusted devices, test IdPs, forged cookies, and
   sessions you created.
 - Collaborator/JWKS/redirect probes are visible in logs; use per-engagement infra.
+
+
 ## Pitfalls
+
 1. Client-side bypass is not auth bypass unless server data/actions work.
 2. One account is insufficient; most findings need attacker/victim pairs.
 3. MFA status may differ from login status; test APIs with pre-MFA cookies.
@@ -242,7 +274,10 @@ Proof only with lab/test identities unless real-user impersonation is approved.
 6. Know whether OAuth bug is in IdP, RP/client, resource server, or linking code.
 7. SAML tests false-positive if your browser already had a valid app session.
 8. ATO proof can be destructive; plan rollback before mutating recovery factors.
+
+
 ## Deliverables / Evidence
+
 - Auth flow map with endpoints, transitions, cookies/tokens, trust boundaries.
 - Preconditions: victim interaction, same browser, email access, subdomain, token.
 - Minimal HTTP requests/responses with secrets redacted.
@@ -252,7 +287,10 @@ Proof only with lab/test identities unless real-user impersonation is approved.
 - Cleanup performed: sessions revoked, test IdPs removed, emails restored.
 - Remediation: exact redirects, state/nonce/PKCE, token binding, session rotation,
   cookie hardening, MFA server-side gates, SAML signature/audience/replay checks.
+
+
 ## Related Skills
+
 - `web-methodology` — web mapping and routing.
 - `recon-web-discovery` — crawling and fingerprinting.
 - `web-access-control-idor` — post-auth object/role authorization.

@@ -40,7 +40,7 @@ Internalize this first — it is why the architecture looks the way it does.
 Pick the topology by what the work needs (full catalog + native-support status: [references/multi-agent-topologies.md](references/multi-agent-topologies.md)):
 
 | Topology | Shape | OpenCode support |
-|---|---|---|
+| ---|---|---|
 | **Subagent** | one specialist invoked by a primary or `@mention` | native (`mode: subagent`) |
 | **Supervisor / hierarchical** | one primary plans → dispatches specialists, synthesizes | **native, recommended** (`task` tool + `permission.task`) |
 | **Swarm / parallel** | primary fans out many `task` calls at once (dependency-batched) | native; synchronous unless background (experimental/plugin) |
@@ -50,6 +50,7 @@ Pick the topology by what the work needs (full catalog + native-support status: 
 ### 2. Don't recreate the built-ins
 
 OpenCode ships agents — extend or route to them instead of cloning:
+
 - **Primary:** `build` (all tools), `plan` (edits + bash gated to `ask`). (`compaction`, `title`, `summary` are hidden system primaries.)
 - **Subagent:** `general` (full tools except todo; the docs' own answer to "run multiple units of work in parallel"), `explore` (fast read-only codebase search), `scout` (read-only external-docs/dependency research).
 
@@ -78,7 +79,7 @@ Keep each subagent to **one bounded question with one deliverable**. If you cann
 ### 5. Assign models by tier (cost routing)
 
 | Tier | Agent(s) | Model class | Rationale |
-|---|---|---|---|
+| ---|---|---|---|
 | Brain | supervisor | strongest available, or leave `model` unset to inherit the user's `/models` pick | only agent worth premium tokens |
 | Specialist | domain subagents | capable mid model with strong tool-calling | real reasoning + tool use |
 | Utility | helper subagents | free/cheap models | bulk work at ~zero cost |
@@ -95,6 +96,7 @@ Model id is always `provider/model-id` (e.g. `github-copilot/gpt-5.4`, `opencode
       "specialist-*": allow
       "utility-*": allow
   ```
+
   If it should dispatch-and-inspect but never execute, add `edit: deny` and `bash: deny` (it keeps read/grep/glob/list to review results).
 - **Every subagent** — `permission: { task: deny }`. OpenCode has **no recursion depth guard** (issue #18100), and subagent peer-delegation is unreliable anyway (issue #7296). Keep delegation strictly hierarchical: only the supervisor dispatches. Without `task: deny`, a subagent can spawn subagents and create runaway sessions.
 

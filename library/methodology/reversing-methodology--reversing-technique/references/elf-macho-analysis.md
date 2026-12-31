@@ -29,6 +29,7 @@ for section in binary.sections:
 ## ELF section analysis
 
 **Key sections:**
+
 - `.text` — executable code
 - `.rodata` — read-only data (strings, constants)
 - `.data` / `.bss` — initialized/uninitialized writable data
@@ -38,6 +39,7 @@ for section in binary.sections:
 - `.note.gnu.build-id` — build ID for identification
 
 **Red flags:**
+
 - Missing `.symtab` — binary is stripped (common for malware)
 - High-entropy `.data` or `.rodata` — encrypted payloads
 - Non-standard section names — possible packing
@@ -51,6 +53,7 @@ objdump -T sample.elf | grep -i "FUNC"
 ```
 
 **Suspicious imports/symbols:**
+
 - *Network:* `connect`, `send`, `recv`, `socket`, `getaddrinfo`, `gethostbyname`, `curl_*`
 - *Execution:* `execve`, `system`, `popen`, `fork`, `clone`, `dlopen`, `dlsym`
 - *Memory:* `mmap`, `mprotect`, `munmap` (with PROT_EXEC — self-modifying code)
@@ -60,6 +63,7 @@ objdump -T sample.elf | grep -i "FUNC"
 ## Go binary analysis
 
 Go binaries are large and have distinctive characteristics:
+
 1. Check for `go.buildid` section or `Go build ID:` string
 2. Parse `pclntab` (program counter line table) for function names — survives stripping
 3. Use `r2` with `aaa` — radare2 can parse Go function metadata
@@ -90,6 +94,7 @@ otool -tV sample.macho          # Disassemble __TEXT,__text
 ## ELF/Mach-O packing
 
 Less common than PE packing but exists:
+
 - UPX works on ELF — try `upx -d sample.elf`
 - Custom packers: look for `mmap`+`mprotect` with `PROT_EXEC` in `.init` or entry point
 - Encrypted segments: high entropy in unexpected sections

@@ -108,6 +108,7 @@ stat -c '%a %n' /var/lib/docker/overlay2/*/merged 2>/dev/null  # Host: look for 
 ```
 
 Detection signals (Falco):
+
 - Writes to `/proc/*/mem` (DDexec)
 - Process exec from `/dev/shm` (DDsc.sh)
 - Writes to `/dev/termination-log` (dynamic linker abuse)

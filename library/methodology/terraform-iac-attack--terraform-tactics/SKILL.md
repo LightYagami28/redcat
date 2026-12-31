@@ -23,7 +23,7 @@ Terraform 将所有托管资源的属性（包括密码、密钥、Token）以�
 在目标系统中搜索以下 Terraform 标识文件，确认 Terraform 的使用方式和攻击面：
 
 | 标识文件/目录 | 含义 | 攻击价值 |
-|---|---|---|
+| ---|---|---|
 | `*.tf` | HCL 配置文件 | 资源定义、Provider 配置、Backend 配置 |
 | `terraform.tfstate` / `*.tfstate` | 本地 State 文件 | **极高**——明文凭据、资源属性 |
 | `terraform.tfstate.backup` | State 备份 | 同上，常被遗忘在磁盘上 |
@@ -247,6 +247,7 @@ jq '.serial += 1' terraform.tfstate > tmp.tfstate && mv tmp.tfstate terraform.tf
 ```
 
 **State 篡改的核心目标：**
+
 - 修改安全组规则 → 开放端口
 - 修改 IAM 策略 → 提升权限
 - 修改实例 user_data → 下次启动时执行后门
@@ -280,6 +281,7 @@ module "vpc" {
 ```
 
 **Module 攻击检测点：**
+
 - 检查 `.terraform.lock.hcl` 中的 hash 是否被修改
 - 检查 Module source 是否指向非预期的 Git 仓库
 - 检查 Module 版本是否使用 commit hash 而非可变标签
@@ -350,17 +352,20 @@ curl -s -H "Authorization: Bearer $TFE_TOKEN" \
 ## 注意事项
 
 **操作安全：**
+
 - `terraform plan` 和 `terraform apply` 都会产生审计日志（尤其在 Terraform Cloud/Enterprise 中）
 - 修改 State 文件后 serial 号必须递增，否则 Terraform 会报错
 - `terraform apply -auto-approve` 会直接执行变更，在生产环境中可能造成严重影响
 - 恶意资源注入后应及时清理，避免留下明显痕迹
 
 **State 文件处理：**
+
 - State 文件可能非常大（数 MB），包含完整的基础设施快照
 - 始终先备份原始 State 再进行篡改
 - State 锁机制（DynamoDB/Consul）可能阻止并发写入
 
 **凭据时效性：**
+
 - State 中的凭据可能已过期或被轮换
 - Terraform Cloud Token 通常有较长有效期
 - 临时凭据（STS Token）可能已失效，需要重新获取

@@ -106,6 +106,7 @@ Auto-submitting attacker form:
 <!-- /tmp/cj.html -->
 <iframe src="https://target/account/delete" width=800 height=600></iframe>
 ```
+
 ```python
 playwright_navigate(url="file:///tmp/cj.html")
 playwright_evaluate(script="() => document.querySelector('iframe').contentWindow !== null")
@@ -193,5 +194,5 @@ For real race-condition tests prefer Burp Turbo Intruder; Playwright is good for
 
 ## Resources
 
-- Playwright: https://playwright.dev
-- MCP server: https://github.com/executeautomation/playwright-mcp-server
+- Playwright: <https://playwright.dev>
+- MCP server: <https://github.com/executeautomation/playwright-mcp-server>

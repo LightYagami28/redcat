@@ -25,6 +25,7 @@ spray -u http://target -d $ABOUTSECURITY_ROOT/Dic/Web/Directory/Fuzz_common.txt
 ffuf -u http://target/FUZZ -w $ABOUTSECURITY_ROOT/Dic/Web/Directory/Fuzz_common.txt -mc 200,301,302,403
 # /api/v1/, /api/v2/, /mobile/api/, /graphql
 ```
+
 检查文档：`/docs`, `/swagger`, `/openapi.json`, `/redoc`
 
 App 逆向：抓包（Burp/Charles）| APK 反编译搜索 URL 字符串
@@ -32,7 +33,7 @@ App 逆向：抓包（Burp/Charles）| APK 反编译搜索 URL 字符串
 ## Phase 2: 认证机制测试
 
 | 认证方式 | 特征 | 攻击方向 |
-|----------|------|----------|
+| ----------|------|----------|
 | JWT | `Bearer eyJ...` | `jwt-attack-methodology` |
 | API Key | `X-API-Key` | 泄露检测 |
 | OAuth | `/oauth/token` | `oauth-sso-attack` |
@@ -43,14 +44,17 @@ App 逆向：抓包（Burp/Charles）| APK 反编译搜索 URL 字符串
 ## Phase 3: 业务逻辑漏洞
 
 ### 越权访问（IDOR）
+
 ```
 GET /api/v1/users/1001/profile → 自己
 GET /api/v1/users/1002/profile → 别人？→ IDOR！
 ```
 
 ### 支付/验证码/竞态
+
 → 详细方法和 payload → [references/mobile-logic-bugs.md](references/mobile-logic-bugs.md)
 
 ## 注意事项
+
 - 移动 API 通常比 Web 更信任客户端——后端校验更少
 - 注意 API 版本差异（v1 可能有漏洞，v2 修复了但 v1 未下线）

@@ -53,6 +53,7 @@ Check actual limit by testing padding sizes (8/16/32/64KB).
 **Detection**: `incap_ses_*` cookies, `visid_incap_*` cookies, `_Incapsula_Resource` path.
 
 **Top Bypasses**:
+
 1. Double URL encoding: `%2527` for `'`, `%253C` for `<`
 2. HPP with comma-separated values (Imperva checks first value only)
 3. Inline comment: `SE/**/LECT`, `UN/**/ION`

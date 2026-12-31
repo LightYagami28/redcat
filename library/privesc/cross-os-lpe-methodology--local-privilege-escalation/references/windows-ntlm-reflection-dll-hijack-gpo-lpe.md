@@ -75,6 +75,7 @@ gpupdate /force
 Container runtimes use named pipes between low-priv user-space client and high-priv backend.
 
 Attack surface:
+
 - `\\.\pipe\dockerBackend`
 - `\\.\pipe\docker_engine`
 

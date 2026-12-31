@@ -58,7 +58,7 @@ r2 sample.exe
 Entropy is the single fastest indicator of whether code is accessible.
 
 | Range | Meaning | Action |
-|-------|---------|--------|
+| -------|---------|--------|
 | 0 – 3.5 | Padding / structured data | Normal |
 | 4.0 – 6.5 | Plaintext code or text | Ready for static analysis |
 | 6.5 – 7.0 | Mixed, maybe compressed | Investigate sections |
@@ -349,6 +349,7 @@ python scripts/triage.py --full sample.exe
 ```
 
 **Output sections:**
+
 1. Binary type, arch, section count
 2. Per-section entropy table with classification
 3. Packer heuristics (import count, UPX, .text entropy)
@@ -362,7 +363,7 @@ python scripts/triage.py --full sample.exe
 ## Decision table: what to do next
 
 | Finding | Next step |
-|---------|-----------|
+| ---------|-----------|
 | `.text` entropy > 7.0 | Dynamic unpack: `x64dbg` → breakpoint on `VirtualAlloc` → dump with Scylla |
 | < 5 imports | Run unpacked binary through triage again |
 | `.NET managed assembly` | Switch early to `dnSpy/dnSpyEx` + `de4dot`; inspect `Main`, config/resources, and obfuscator type |

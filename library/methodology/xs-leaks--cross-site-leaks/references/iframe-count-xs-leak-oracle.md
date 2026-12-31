@@ -23,6 +23,7 @@
 Open target search/listing in popup, wait for load, read `popup.frames.length`. Application renders one iframe per result → count encodes result count. Craft boolean queries (0 results = false, 1+ = true).
 
 **Boolean query patterns:**
+
 - "items matching `[keyword]` in `[category]`" — 0 = absent, 1+ = present
 - "users named `[name]` in my network" — 0 = no match, 1+ = match
 - "posts by me containing `[text]`" — 0 = no post, 1+ = exists

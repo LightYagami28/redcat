@@ -85,6 +85,7 @@ Check: Can the input contain PowerShell operators, semicolons, subexpressions?
 ## PowerShell-Specific Attack Patterns
 
 ### Subexpression Injection
+
 ```powershell
 # Vulnerable:
 $name = Read-Host "Enter name"
@@ -97,6 +98,7 @@ $msg = "Hello $($userInput)"
 ```
 
 ### Constrained Language Mode Bypass
+
 ```powershell
 # If CLM is enforced, check for:
 # - Add-Type with inline C# (sometimes allowed)
@@ -106,6 +108,7 @@ $msg = "Hello $($userInput)"
 ```
 
 ### DSC Resource Abuse
+
 ```
 DSC resource with Script resource:
 - SetScript / TestScript / GetScript containing user-influenced values

@@ -278,6 +278,7 @@ binwalk -D firmware.bin
 ```
 
 ### QEMU User Emulation
+
 ```bash
 # Run binary with QEMU
 qemu-arm binary

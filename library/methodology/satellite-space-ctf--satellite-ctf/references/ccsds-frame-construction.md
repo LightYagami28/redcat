@@ -20,7 +20,7 @@ Byte-level layouts and a reusable Python harness for building and decoding CCSDS
 6-octet primary header, big-endian, followed by the packet data field.
 
 | Field | Bits | Notes |
-|---|---|---|
+| ---|---|---|
 | Packet Version Number | 3 | `000` |
 | Packet Type | 1 | `1` = TC (uplink command), `0` = TM (downlink report) |
 | Secondary Header Flag | 1 | `1` if a secondary header (e.g. PUS) is present |
@@ -38,7 +38,7 @@ A PUS packet is a space packet with `sechdr=1` and a PUS secondary header at the
 Do not use these for your own traffic — many onboard parsers hard-drop or hard-route on them, giving false negatives on the oracle:
 
 | APID (decimal) | Meaning |
-|---|---|
+| ---|---|
 | 2040–2044 | Reserved for future CCSDS use |
 | 2045 | CFDP (CCSDS File Delivery Protocol) |
 | 2046 | ISO 8473 |

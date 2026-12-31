@@ -112,6 +112,7 @@ See [examples.md](examples.md) for full worked end-to-end captures: unknown-prot
 - **Identifying features**: Regular clock signal, CS goes LOW during transaction
 
 ### I2C (Inter-Integrated Circuit)
+
 - **2 signals**: SDA (data), SCL (clock)
 - **Idle state**: Both HIGH (pulled up)
 - **Start condition**: SDA falls while SCL is HIGH

@@ -34,6 +34,7 @@ log stream --info --predicate 'eventMessage CONTAINS "security_authtrampoline"' 
 macOS preserves the user's `PATH` when executing `sudo`, unlike Linux. This allows hijacking binaries in user-writable directories:
 
 **Target locations:**
+
 - `/opt/homebrew/bin` (most common on Apple Silicon)
 - `/usr/local/bin` (Intel Macs)
 - Any directory in user's PATH before system paths
@@ -58,6 +59,7 @@ chmod +x /opt/homebrew/bin/ls
 Create fake applications that appear in the Dock to trick users into granting privileges:
 
 **Key steps:**
+
 1. Create `.app` bundle structure
 2. Copy legitimate app icon
 3. Create malicious executable
@@ -65,6 +67,7 @@ Create fake applications that appear in the Dock to trick users into granting pr
 5. Trigger `killall Dock` to refresh
 
 **Target applications:**
+
 - Google Chrome (common, recognizable)
 - Finder (cannot be removed, place fake next to real)
 - System utilities (Terminal, System Preferences)
@@ -76,6 +79,7 @@ Create fake applications that appear in the Dock to trick users into granting pr
 Capture sudo-capable passwords through social engineering:
 
 **Pattern:**
+
 1. Identify logged-in user with `whoami`
 2. Loop password prompts until `dscl . -authonly` succeeds
 3. Cache credential and use with `sudo -S`
@@ -106,6 +110,7 @@ log stream --info --predicate 'eventMessage CONTAINS "security_authtrampoline"'
 ```
 
 **Exploitation:**
+
 1. Find vulnerable helper calls
 2. Replace expected binary with trojan
 3. Trigger legitimate update to spawn payload
@@ -117,6 +122,7 @@ Modern macOS privilege escalations often involve root LaunchDaemons exposing Mac
 **Use the bundled script:** `scripts/privileged-helper-triage.sh`
 
 **What to look for:**
+
 - Helpers accepting requests after uninstall
 - Scripts executed from `/Applications/...` or user-writable paths
 - PID-based or bundle-id-only peer validation (raceable)
@@ -143,6 +149,7 @@ echo 'id > /tmp/pkg-root' >> ~/.zshenv
 If a LaunchDaemon plist or its `ProgramArguments` target is user-writable:
 
 **Exploitation steps:**
+
 1. Unload the LaunchDaemon
 2. Replace the binary
 3. Modify the plist
@@ -176,6 +183,7 @@ while (1) getgid();
 **Prerequisites:** Already have root on live system
 
 **Chain:**
+
 1. Trigger `systemmigrationd` with crafted state
 2. Run attacker-controlled binary
 3. Use inherited `com.apple.rootless.install.heritable` entitlement
@@ -218,6 +226,7 @@ ls /tmp/snap/Users/admin_user
 ## Sensitive Information
 
 For sensitive file locations useful in privilege escalation, see:
+
 - `macos-files-folders-and-binaries/macos-sensitive-locations.md`
 
 ## References

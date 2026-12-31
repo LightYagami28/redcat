@@ -31,7 +31,7 @@ Discover the full attack surface of a web target: subdomains, live hosts, URLs, 
 Score before spending time. Skip if score < 4.
 
 | Criterion | Points |
-|---|---|
+| ---|---|
 | Max bounty >= $5K | +2 |
 | Large user base (>100K) or handles money | +2 |
 | Program launched < 60 days ago | +2 |
@@ -60,6 +60,7 @@ Score before spending time. Skip if score < 4.
 If a target shows nothing interesting after 5 minutes of recon, move on. Don't burn hours on dead surface.
 
 **5-minute kill signals:**
+
 - All subdomains return 403 or static marketing pages
 - No API endpoints visible in URLs
 - No JavaScript bundles with interesting endpoint paths
@@ -182,6 +183,7 @@ done
 MUST extract endpoints and secrets from JS bundles. Modern SPAs embed API routes, internal URLs, tokens, and configuration in client-side JavaScript. This is one of the highest-signal recon activities.
 
 **What to extract:**
+
 - API endpoints and internal URLs
 - Hardcoded secrets (API keys, tokens, credentials)
 - Configuration values (Firebase config, backend URLs, feature flags)
@@ -256,6 +258,7 @@ jq '.components.schemas' swagger.json > schemas.json   # mass-assignment field c
 ```
 
 **Why this matters for recon-to-hunting handoff:**
+
 - **Spec → mass IDOR/BOLA** — `jq '.paths | keys' swagger.json` becomes the input list for Autorize / per-user endpoint testing.
 - **Spec → mass-assignment payload construction** — `components.schemas.UserUpdateDto` enumerates `isAdmin`, `emailVerified`, `tenantId`, `role`.
 - **Spec → hidden endpoint discovery** — `/internal/*`, `/debug/*`, `/v0/*`, `/legacy/*` routes documented but never auth-gated.

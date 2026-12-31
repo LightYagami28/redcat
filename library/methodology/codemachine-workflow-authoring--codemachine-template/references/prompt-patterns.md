@@ -119,6 +119,7 @@ Read `.codemachine/template.json` and check `selectedTrack`.
 ## Artifact Conventions
 
 ### Standard artifact locations
+
 ```
 .codemachine/artifacts/
 ├── requirements.md

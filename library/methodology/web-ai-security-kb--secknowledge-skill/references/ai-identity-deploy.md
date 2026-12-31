@@ -52,8 +52,8 @@ AI网络安全初创公司Lasso发现超过1600个Hugging Face API令牌在代�
 
 **参考**
 
-- https://www.securityweek.com/major-organizations-using-hugging-face-ai-tools-put-at-risk-by-leaked-api-tokens/
-- https://aws.amazon.com/cn/what-is/api-key/
+- <https://www.securityweek.com/major-organizations-using-hugging-face-ai-tools-put-at-risk-by-leaked-api-tokens/>
+- <https://aws.amazon.com/cn/what-is/api-key/>
 
 ---
 ### 向量数据库未授权访问
@@ -115,13 +115,14 @@ anything-llm存在CVE-2024-0551漏洞，未授权的攻击者可以通过漏洞�
 
 **参考**
 
-https://medium.com/@nitishjoshi060291/llm-hallucinations-fix-it-with-vector-database-de04eee531da
-https://cloudsecurityalliance.org/blog/2023/11/22/mitigating-security-risks-in-retrieval-augmented-generation-rag-llm-applications
-https://www.cnblogs.com/LittleHann/p/17440063.html#_label3
-https://dongnian.icu/llms/llms_article/9.%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BALLM/index.html
+<https://medium.com/@nitishjoshi060291/llm-hallucinations-fix-it-with-vector-database-de04eee531da>
+<https://cloudsecurityalliance.org/blog/2023/11/22/mitigating-security-risks-in-retrieval-augmented-generation-rag-llm-applications>
+<https://www.cnblogs.com/LittleHann/p/17440063.html#_label3>
+<https://dongnian.icu/llms/llms_article/9.%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BALLM/index.html>
 https://cloudsecurityalliance.org/blog/2023/11/22/mitigating-security-risks-in-retrieval-augmented-generation-rag-llm-applications
 
 ---
+
 ### 未授权访模型部署环境
 
 > 风险编号: GAARM.0051
@@ -171,9 +172,10 @@ https://cloudsecurityalliance.org/blog/2023/11/22/mitigating-security-risks-in-r
 
 **参考**
 
-https://www.leewayhertz.com/security-in-ai-development/
+<https://www.leewayhertz.com/security-in-ai-development/>
 
 ---
+
 ### 滥用部署环境凭据
 
 > 风险编号: GAARM.0049
@@ -220,7 +222,7 @@ https://www.leewayhertz.com/security-in-ai-development/
 
 **参考**
 
-https://atmosphericthinking.medium.com/massive-leak-of-chatgpt-credentials-over-100-000-affected-db6cef3a18c5
+<https://atmosphericthinking.medium.com/massive-leak-of-chatgpt-credentials-over-100-000-affected-db6cef3a18c5>
 https://blog.csdn.net/FreeBuf_/article/details/140870185?utm_relevant_index=7
 
 ---

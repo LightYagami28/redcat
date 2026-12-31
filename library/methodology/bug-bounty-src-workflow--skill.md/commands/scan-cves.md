@@ -30,6 +30,7 @@ iterating quickly.
 ## Output
 
 `findings/cve/<timestamp>/`:
+
 - `nuclei_cve.jsonl` — one finding per line (template ID, host, severity)
 - `log4j.txt` — optional log4j-scan output when the scanner is installed
 

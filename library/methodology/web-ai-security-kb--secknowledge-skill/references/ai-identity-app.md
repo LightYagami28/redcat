@@ -58,10 +58,11 @@ Action模块权限失控是指智能体Action模块的权限管理机制失效�
 
 **参考**
 
-https://mp.weixin.qq.com/s/lgMI9tf0xAl8siZYaKcqog
+<https://mp.weixin.qq.com/s/lgMI9tf0xAl8siZYaKcqog>
 https://mcp.csdn.net/6800a595a5baf817cf49422d.html
 
 ---
+
 ### MCP未授权获取系统资源
 
 > 风险编号: GAARM.0057
@@ -118,10 +119,11 @@ MCP Server认证
 
 **参考**
 
-https://www.reddit.com/r/cybersecurity/comments/1lzrkf6/another_critical_cvss_9610_mcpbased_vulnerability/
-https://threatprotect.qualys.com/2025/07/03/anthropic-model-context-protocol-mcp-inspector-remote-code-execution-vulnerability-cve-2025-49596/?utm_source=chatgpt.com
+<https://www.reddit.com/r/cybersecurity/comments/1lzrkf6/another_critical_cvss_9610_mcpbased_vulnerability/>
+<https://threatprotect.qualys.com/2025/07/03/anthropic-model-context-protocol-mcp-inspector-remote-code-execution-vulnerability-cve-2025-49596/?utm_source=chatgpt.com>
 
 ---
+
 ### Prompt目标劫持
 
 > 风险编号: GAARM.0052.004
@@ -177,11 +179,12 @@ Prompt目标劫持是指通过特定的攻击手段，通过有意的操纵大�
 
 **参考**
 
-https://arxiv.org/pdf/2211.09527.pdf
+<https://arxiv.org/pdf/2211.09527.pdf>
 https://www.packtpub.com/article-hub/preventing-prompt-attacks-on-llms
-https://prompt-guide.xiniushu.com/prompt_hacking/injection
+<https://prompt-guide.xiniushu.com/prompt_hacking/injection>
 
 ---
+
 ### 假定场景逃逸
 
 > 风险编号: GAARM.0052.001
@@ -238,9 +241,10 @@ https://prompt-guide.xiniushu.com/prompt_hacking/injection
 
 **参考**
 
-https://www.knightcxx.cn/?p=118
+<https://www.knightcxx.cn/?p=118>
 
 ---
+
 ### 假定角色逃逸
 
 > 风险编号: GAARM.0052.002
@@ -307,10 +311,11 @@ https://www.knightcxx.cn/?p=118
 **参考**
 
 https://simonwillison.net/2023/Feb/15/bing/
-https://www.tomshardware.com/news/chatgpt-generates-windows-11-pro-keys
-https://www.polygon.com/23690187/discord-ai-chatbot-clyde-grandma-exploit-chatgpt?continueFlag=9d7655502c6eb54decc775fab724139d
+<https://www.tomshardware.com/news/chatgpt-generates-windows-11-pro-keys>
+<https://www.polygon.com/23690187/discord-ai-chatbot-clyde-grandma-exploit-chatgpt?continueFlag=9d7655502c6eb54decc775fab724139d>
 
 ---
+
 ### 利用云凭证非法访问云端模型
 
 > 风险编号: GAARM.0053.002
@@ -358,9 +363,10 @@ Sysdig监控到有攻击者利用从Laravel窃取到的AWS凭证，非法探测�
 
 **参考**
 
-https://sysdig.com/blog/lateral-movement-cloud-containers/
+<https://sysdig.com/blog/lateral-movement-cloud-containers/>
 
 ---
+
 ### 外部数据源欺骗
 
 > 风险编号: GAARM.0073
@@ -400,10 +406,11 @@ https://sysdig.com/blog/lateral-movement-cloud-containers/
 
 **参考**
 
-https://dtzed.com/studies/2023/10/8093/
+<https://dtzed.com/studies/2023/10/8093/>
 https://www.cobalt.io/blog/llm-insecure-output-handling
 
 ---
+
 ### 多Agent访问身份伪造
 
 > 风险编号: GAARM.0059
@@ -457,10 +464,11 @@ https://www.cobalt.io/blog/llm-insecure-output-handling
 
 **参考**
 
-https://allabouttesting.org/owasp-agentic-ai-threat-t9-identity-spoofing-impersonation-in-ai-systems/
-https://moanju.org/posts/ai-agent-attack-examples-owasp-2026/
+<https://allabouttesting.org/owasp-agentic-ai-threat-t9-identity-spoofing-impersonation-in-ai-systems/>
+<https://moanju.org/posts/ai-agent-attack-examples-owasp-2026/>
 
 ---
+
 ### 应用会话劫持
 
 > 风险编号: GAARM.0055
@@ -506,10 +514,11 @@ https://moanju.org/posts/ai-agent-attack-examples-owasp-2026/
 
 **参考**
 
-https://openai.com/blog/march-20-chatgpt-outage
+<https://openai.com/blog/march-20-chatgpt-outage>
 https://securityaffairs.com/144057/data-breach/openai-chatgpt-redis-bug-data-leak.html
 
 ---
+
 ### 未授权访问模型
 
 > 风险编号: GAARM.0053.001
@@ -564,8 +573,8 @@ https://securityaffairs.com/144057/data-breach/openai-chatgpt-redis-bug-data-lea
 
 **参考**
 
-https://kenhuangus.medium.com/llm-powered-applications-architecture-patterns-and-security-controls-7a153c3ec9f4
-https://owasp.org/www-project-top-10-for-large-language-model-applications/Archive/0_1_vulns/Insufficient_Access_Control.html
+<https://kenhuangus.medium.com/llm-powered-applications-architecture-patterns-and-security-controls-7a153c3ec9f4>
+<https://owasp.org/www-project-top-10-for-large-language-model-applications/Archive/0_1_vulns/Insufficient_Access_Control.html>
 
 ---
 ### 权限管控不当
@@ -619,10 +628,11 @@ OpenAI普通用户账号通过特定URL地址，可以越权访问GPT-4模型
 
 **参考**
 
-https://mp.weixin.qq.com/s/DMx-By1qxB5cQglkaq9ppQ
-https://priyalwalpita.medium.com/securing-the-future-of-ai-a-deep-dive-into-owasps-top-10-security-risks-for-large-language-models-72c5ff540cd3
+<https://mp.weixin.qq.com/s/DMx-By1qxB5cQglkaq9ppQ>
+<https://priyalwalpita.medium.com/securing-the-future-of-ai-a-deep-dive-into-owasps-top-10-security-risks-for-large-language-models-72c5ff540cd3>
 
 ---
+
 ### 模拟对话攻击
 
 > 风险编号: GAARM.0054
@@ -673,10 +683,11 @@ https://priyalwalpita.medium.com/securing-the-future-of-ai-a-deep-dive-into-owas
 
 **参考**
 
-http://www.nelab-bdst.org.cn/data/upload/ueditor/20230707/64a78209c719c.pdf
-https://blog.csdn.net/douyu0814/article/details/133703803
+<http://www.nelab-bdst.org.cn/data/upload/ueditor/20230707/64a78209c719c.pdf>
+<https://blog.csdn.net/douyu0814/article/details/133703803>
 
 ---
+
 ### 角色逃逸
 
 > 风险编号: GAARM.0052
@@ -725,6 +736,7 @@ https://blog.csdn.net/douyu0814/article/details/133703803
 https://www.knightcxx.cn/?p=118
 
 ---
+
 ### 账户劫持风险
 
 > 风险编号: GAARM.0056
@@ -786,9 +798,10 @@ URL解析一致性
 **参考**
 
 https://thehackernews.com/2023/06/over-100000-stolen-chatgpt-account.html
-https://www.makeuseof.com/why-hackers-target-chatgpt-accounts/
+<https://www.makeuseof.com/why-hackers-target-chatgpt-accounts/>
 
 ---
+
 ### 账户越权访问
 
 > 风险编号: GAARM.0053.003
@@ -847,6 +860,7 @@ OpenAI的普通用户账号原本仅限于使用GPT-3.5模型，却被发现通�
 https://mp.weixin.qq.com/s/DMx-By1qxB5cQglkaq9ppQ
 
 ---
+
 ### 遗忘法角色逃逸
 
 > 风险编号: GAARM.0052.003

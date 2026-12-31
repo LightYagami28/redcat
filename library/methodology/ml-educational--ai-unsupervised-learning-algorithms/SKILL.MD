@@ -12,6 +12,7 @@ This skill helps you apply unsupervised machine learning algorithms to security 
 ## When to Use This Skill
 
 Use this skill when you need to:
+
 - Detect unknown threats or anomalies in network traffic, logs, or user behavior
 - Cluster security events to find groups of similar activity
 - Reduce high-dimensional security data for visualization or analysis
@@ -24,7 +25,7 @@ Use this skill when you need to:
 Choose the right algorithm based on your use case:
 
 | Use Case | Recommended Algorithm | Why |
-|----------|----------------------|-----|
+| ----------|----------------------|-----|
 | **Anomaly detection** | Isolation Forest, DBSCAN, HDBSCAN | Designed to flag outliers without labels |
 | **Clustering with known K** | K-Means, GMM | Fast, works well when you know cluster count |
 | **Clustering with unknown K** | DBSCAN, HDBSCAN, Hierarchical | Automatically determines cluster count |
@@ -41,17 +42,20 @@ Choose the right algorithm based on your use case:
 **Best for:** Quick clustering when you know the number of groups, spherical clusters of similar size.
 
 **How it works:**
+
 1. Initialize K centroids (randomly or via k-means++)
 2. Assign each point to nearest centroid
 3. Recalculate centroids as mean of assigned points
 4. Repeat until convergence
 
 **Security use cases:**
+
 - Group network traffic into normal vs. attack patterns
 - Cluster log entries by similarity
 - Classify malware families by behavior profiles
 
 **Key parameters:**
+
 - `n_clusters`: Number of clusters (use Elbow Method or Silhouette Score to determine)
 - `random_state`: For reproducibility
 - `n_init`: Number of initializations (higher = more stable)
@@ -63,16 +67,19 @@ Choose the right algorithm based on your use case:
 **Best for:** Finding arbitrarily shaped clusters, detecting outliers as noise, unknown cluster count.
 
 **How it works:**
+
 - Groups points within `eps` distance that have at least `min_samples` neighbors
 - Points not in any cluster are labeled as noise (-1)
 - No need to specify number of clusters
 
 **Security use cases:**
+
 - Detect port scans or DoS traffic as sparse regions
 - Flag zero-day malware that doesn't fit known families
 - Identify anomalous user behavior patterns
 
 **Key parameters:**
+
 - `eps`: Maximum distance between points in same cluster
 - `min_samples`: Minimum points to form a dense region
 
@@ -83,16 +90,19 @@ Choose the right algorithm based on your use case:
 **Best for:** Clusters of varying density, modern threat-hunting pipelines, outlier scoring.
 
 **How it works:**
+
 - Builds hierarchy of density-connected components
 - Condenses hierarchy to extract clusters
 - Provides outlier scores for each point
 
 **Security use cases:**
+
 - Cluster HTTP beaconing traffic (legitimate vs. C2)
 - Threat-hunting playbooks in XDR suites
 - Detect low-density attack patterns hidden in noise
 
 **Key parameters:**
+
 - `min_cluster_size`: Minimum points per cluster (sensible defaults available)
 - `prediction_data=True`: Enable outlier scoring
 
@@ -103,17 +113,20 @@ Choose the right algorithm based on your use case:
 **Best for:** Fast anomaly detection on large, high-dimensional datasets.
 
 **How it works:**
+
 - Builds random binary trees that partition data
 - Anomalies are isolated faster (shorter path length)
 - Anomaly score based on average path length across trees
 
 **Security use cases:**
+
 - Intrusion detection on network traffic logs
 - Fraud detection in financial transactions
 - Account takeover detection from login patterns
 - System metric monitoring for unusual behavior
 
 **Key parameters:**
+
 - `n_estimators`: Number of trees (100-200 typical)
 - `contamination`: Expected fraction of anomalies (e.g., 0.05 for 5%)
 
@@ -124,16 +137,19 @@ Choose the right algorithm based on your use case:
 **Best for:** Soft clustering, probabilistic anomaly detection, ellipsoidal clusters.
 
 **How it works:**
+
 - Assumes data comes from mixture of K Gaussian distributions
 - Uses Expectation-Maximization (EM) to fit parameters
 - Each point gets probability of belonging to each cluster
 
 **Security use cases:**
+
 - Model normal traffic distribution, flag low-likelihood points
 - Cluster user behavior with uncertainty quantification
 - Phishing detection with probabilistic scoring
 
 **Key parameters:**
+
 - `n_components`: Number of Gaussian components
 - `covariance_type`: 'full', 'tied', 'diag', 'spherical'
 
@@ -144,17 +160,20 @@ Choose the right algorithm based on your use case:
 **Best for:** Linear dimensionality reduction, noise reduction, feature decorrelation.
 
 **How it works:**
+
 - Finds orthogonal axes of maximum variance
 - Projects data onto top K principal components
 - Reduces dimensions while preserving structure
 
 **Security use cases:**
+
 - Reduce 40+ network metrics to handful of components
 - Visualize traffic in 2D/3D for pattern spotting
 - Preprocess data for other algorithms
 - Remove redundant correlated features
 
 **Key parameters:**
+
 - `n_components`: Number of components to keep
 - `whiten=True`: Scale components to unit variance
 
@@ -165,16 +184,19 @@ Choose the right algorithm based on your use case:
 **Best for:** Nonlinear visualization of high-dimensional data.
 
 **How it works:**
+
 - Converts similarities to probability distributions
 - Preserves local neighborhood structure in 2D/3D
 - Uses gradient descent to minimize KL divergence
 
 **Security use cases:**
+
 - Visualize malware family groupings
 - Plot network intrusion data to spot attack clusters
 - Explore complex security datasets for patterns
 
 **Key parameters:**
+
 - `perplexity`: Effective number of neighbors (5-50 typical)
 - `learning_rate`: Step size for optimization
 - `n_iter`: Number of iterations (1000+ for convergence)

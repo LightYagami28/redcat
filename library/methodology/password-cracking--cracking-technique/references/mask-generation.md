@@ -5,6 +5,7 @@ Mask-based attacks for hash cracking when password policies are known.
 ## Mask Fundamentals
 
 Masks define password structure using placeholders:
+
 - `?l` = lowercase letters (a-z)
 - `?u` = uppercase letters (A-Z)
 - `?d` = digits (0-9)
@@ -15,6 +16,7 @@ Masks define password structure using placeholders:
 - `?b` = 0x00-0xff (all bytes; use `--hex-charset` for binary keyspaces)
 
 **Examples:**
+
 - `?l?l?l?l?l?l?l` → 6 lowercase chars
 - `?u?l?l?l?l?l?l?d` → 5 chars + digit (common policy)
 - `?l?l?l?l?s?d?d` → 4 chars + special + 2 digits
@@ -105,7 +107,7 @@ Company?d?d?d?d
 ## Mask vs Dictionary
 
 | Scenario | Prefer | Why |
-|----------|---------|-----|
+| ----------|---------|-----|
 | Known policy | Mask | Precise structure |
 | Unknown policy | Dict + rules | Better coverage |
 | Fixed-format password | Mask | Known format |
@@ -133,7 +135,7 @@ hashcat -m 0 hashes.txt -a 7 ?u?l?l?l?l?l?l?l wordlist.txt
 ## Tool References
 
 | Tool | When to use |
-|------|-------------|
+| ------|-------------|
 | `hashcat` | Execute mask attacks (-a 3) |
 | `hashcat --increment` | Try multiple lengths efficiently |
 | `hashcat -1` | Custom charset definition |

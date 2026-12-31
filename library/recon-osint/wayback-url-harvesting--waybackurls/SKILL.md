@@ -12,10 +12,14 @@ Machine has for a host. Single-source and minimal by design; run it together wit
 `gau` (which adds Common Crawl/OTX/URLScan) for fuller coverage.
 
 ## When to reach for it
+
+
 - Quick passive recovery of historical URLs/params for a domain.
 - To cross-check / supplement gau output from the Wayback source specifically.
 
 ## Key flags
+
+
 - `waybackurls <domain>` or domains on stdin (no resolution, no probing).
 - `--dates` prefix each URL with its archive timestamp.
 - `--no-subs` restrict to the exact host (default includes subdomains).
@@ -30,10 +34,14 @@ waybackurls target.example.com | grep '?' | sort -u > wayback-params.txt
 ```
 
 ## Evidence to capture
+
+
 - De-duplicated historical URL list (provenance for endpoint/param candidates).
 - Parameterized URLs feed arjun (param mining) and ffuf/nuclei (value fuzzing).
 
 ## Scope & rate caveats
+
+
 - Historical only — URLs may be dead or out of scope now. Re-probe with httpx and
   re-validate against the Rules of Engagement before targeting.
 - Passive on the target; the Wayback API itself rate-limits large hosts.

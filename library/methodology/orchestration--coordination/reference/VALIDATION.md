@@ -7,7 +7,7 @@ Anti-hallucination validation for pentest findings. Every claim must be backed b
 Validation is **interleaved, strict per-finding** — NOT a separate one-shot pass after the search finishes. The coordinator validates each candidate **the instant it is materialized** (right after INTEGRATE writes it to the ledger — the earliest race-free point it has an id + dir — and before the next THINK/batch), driving it to a terminal verdict on **fresh blind agents** before search continues. A validator agent (spawned from `skills/coordination/reference/validator-role.md`) can read evidence, run PoCs, cross-reference claims against raw scan files, and detect fabrication via log timestamps.
 
 | Step | Who | What |
-|------|-----|------|
+| ------|-----|------|
 | Prepare | Executor | Author evidence (files exist); run `python3 tools/cvss_lint.py <finding.json>` so the score↔vector↔band is self-consistent BEFORE filing (see Check 1) |
 | INTEGRATE | Coordinator | Materialize the candidate (id + finding dir) — the sole ledger writer |
 | Validate now | Coordinator | Run the per-finding convergence loop below on fresh blind agents, before the next batch |
@@ -35,7 +35,7 @@ Severity label must match the CVSS score's band exactly (CVSS v4.0 is the primar
 version; v4.0 and v3.1 share the same bands, so this table applies to both):
 
 | Severity | Range |
-|----------|------:|
+| ----------|------:|
 | CRITICAL | 9.0 - 10.0 |
 | HIGH | 7.0 - 8.9 |
 | MEDIUM | 4.0 - 6.9 |
@@ -68,7 +68,7 @@ Missing any file → REJECTED.
 Every extractable factual claim must appear in at least one raw scan file.
 
 | Claim type | Pattern | Example |
-|---|---|---|
+| ---|---|---|
 | HTTP status | `HTTP/1.1 503` | curl/response output |
 | Port state | `443/tcp open` | nmap output |
 | TLS version | `TLSv1.2` | openssl output |
@@ -110,6 +110,7 @@ evidence/validation/
 ```
 
 **Completeness rules**:
+
 1. `validation-summary.md` — always.
 2. `poc-rerun-output.txt` — always; if skipped, document why and what alternative verification was performed.
 3. `verification-script.py` — always; **standalone, self-contained Python**. Must not import from executor's `poc.py` or `evidence/*`. Includes its own target refs, imports, output parsing. Lets a human reviewer reproduce with one script.

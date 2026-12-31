@@ -138,7 +138,7 @@ Thread Priority: Normal
 ### Keyboard Shortcuts (Options → Shortcuts)
 
 | Action | Recommended Key |
-|--------|----------------|
+| --------|----------------|
 | Toggle Breakpoint | `F2` (default) |
 | Step Over | `F8` (default) |
 | Step Into | `F7` (default) |

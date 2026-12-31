@@ -1,6 +1,7 @@
 # Source Registry — Audit-Proof Attribution Index
 
 Every claim in skycenter traces to a source. This registry provides:
+
 - Unique ID for each source
 - Confidence classification
 - Validation type
@@ -9,7 +10,7 @@ Every claim in skycenter traces to a source. This registry provides:
 ## Confidence Levels
 
 | Level | Definition | Requirement |
-|---|---|---|
+| ---|---|---|
 | **Verified** | Official vendor documentation, patched CVE with advisory, or independently confirmed incident | Official source OR (research + independent confirmation) — minimum 2 strong sources |
 | **Research** | Published security research, vendor-acknowledged but single-source | Single research org finding, OR multiple community sources corroborating |
 | **Community** | Community-documented techniques, single researcher writeup | Single community source without independent validation |
@@ -36,7 +37,7 @@ vendor won't call it a vulnerability (e.g., Dataflow Rider, Vertex AI Agent Engi
 ## Validation Types
 
 | Type | Definition |
-|---|---|
+| ---|---|
 | **Real-world observed** | Documented in actual breach / incident report |
 | **Vendor-confirmed** | Vendor acknowledged and patched (CVE, security bulletin) |
 | **Lab-validated** | Reproduced in controlled environment (research lab, CTF, POC) |
@@ -48,7 +49,7 @@ vendor won't call it a vulnerability (e.g., Dataflow Rider, Vertex AI Agent Engi
 ## AWS Sources
 
 | ID | Source | Type | Confidence | Validation | Covers |
-|---|---|---|---|---|---|
+| ---|---|---|---|---|---|
 | SR-A01 | AWS IAM Documentation | Official | Verified | Vendor docs | IAM permissions, PassRole, trust policies, SCPs, RCPs |
 | SR-A02 | Rhino Security Labs — AWS IAM Privesc (Spencer Gietzen, 2020) | Research | Research | Lab-validated, Tool-implemented (Pacu) | Paths 1-22 (original IAM privesc research) |
 | SR-A03 | HackingThe.Cloud (Nick Frichette) | Community | Community | Lab-validated | Paths 43-48 (GitLab OIDC, whoAMI, Cognito, Roles Anywhere) |

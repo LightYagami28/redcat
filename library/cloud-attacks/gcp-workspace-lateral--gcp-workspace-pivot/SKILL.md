@@ -48,7 +48,7 @@ Domain-Wide Delegation 是 Google Workspace 的一项功能，允许 GCP Service
 ### DWD 滥用的前提条件
 
 | 条件 | 说明 |
-|------|------|
+| ------|------|
 | 拥有 SA 私钥或可创建新密钥 | `iam.serviceAccountKeys.create` 权限 |
 | SA 已配置 DWD | Admin Console 中已授权该 SA 的 Client ID |
 | 知道至少一个有效 Workspace 用户邮箱 | 用于冒充，Super Admin 效果最佳 |

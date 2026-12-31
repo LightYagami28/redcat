@@ -205,6 +205,7 @@ print(plaintext)
 ```
 
 **When to suspect:**
+
 - Multiple RSA ciphertexts with the same `e`.
 - Same plaintext encrypted for broadcast to multiple recipients.
 
@@ -420,6 +421,7 @@ QS and GNFS find factor by constructing a linear dependency mod `n`. Highly opti
 ### 3.1 Franklin-Reiter Related Message Attack
 
 **Preconditions:**
+
 - `e = 3` (or another small public exponent).
 - Two ciphertexts `c1`, `c2` encrypt related messages: `m2 = a*m1 + b` for known constants `a`, `b`.
 - Same key `(n, e)`.

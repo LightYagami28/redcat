@@ -24,7 +24,7 @@ reverse-engineering-skill/
 工具 / 角色分工：
 
 | 层 | 谁来做 |
-|---|---|
+| ---|---|
 | **方法论守护**（Checklist / 红线 / 三分法 / 决策树） | `SKILL.md`（host 自动加载） |
 | **静态分析 + 模板**（22 签名 / 12 hook 模板 / case 模板） | **本仓库的 `mcp/server.py`** |
 | **Chrome 断点 / 单步 / WS** | 可选挂 [`js-reverse-mcp`](https://github.com/zhizhuodemao/js-reverse-mcp) |

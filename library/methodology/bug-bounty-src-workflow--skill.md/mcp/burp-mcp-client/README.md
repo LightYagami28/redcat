@@ -93,7 +93,7 @@ All commands work without Burp MCP. The tool falls back to:
 ## Troubleshooting
 
 | Problem | Fix |
-|---|---|
+| ---|---|
 | "Burp MCP not connected" | Check Burp is running with the extension loaded and SSE server enabled |
 | "Connection refused on 9876" | Check the MCP tab in Burp — toggle the server off/on |
 | "java not found" | Ensure Java is in your PATH: `java --version` |

@@ -31,7 +31,7 @@ brew install tcpdump
 ## Core Flags Reference
 
 | Flag | Purpose |
-|------|---------|
+| ------|---------|
 | `-i <iface>` | Interface to capture on |
 | `-r <file>` | Read from PCAP file (instead of live capture) |
 | `-w <file>` | Write captured packets to PCAP file |

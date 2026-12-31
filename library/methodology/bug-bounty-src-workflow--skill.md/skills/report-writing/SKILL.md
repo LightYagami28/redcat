@@ -236,6 +236,7 @@ CVSS 3.1 Score: X.X ([Severity]) — AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N
 ```
 
 **Intigriti-specific notes:**
+
 - Title format: `[Bug Class]: [One-line impact]` (no formula required, but keep it specific)
 - Severity is set by you: Critical/High/Medium/Low/Exceptional
 - CVSS 3.1 is standard (CVSS 4.0 also accepted on newer programs)
@@ -365,11 +366,13 @@ CVSS = f(AV, AC, PR, UI, S, C, I, A)
 
 Each YES raises severity:
 ```
+
 1. Exposes PII / health / financial data of other users?        → +1 severity
 2. Allows account takeover or privilege escalation?             → +2 severity
 3. Requires ZERO user interaction from victim?                  → +1 severity
 4. Affects ALL users (not specific condition)?                  → +1 severity
 5. Remotely exploitable with no internal network access?        → baseline for High+
+
 ```
 
 ---
@@ -433,7 +436,7 @@ CVSS 4.0 replaced CVSS 3.1 in November 2023. Some newer programs require it.
 
 ### Quick CVSS 4.0 Calculator
 ```
-Use: https://www.first.org/cvss/calculator/4.0
+Use: <https://www.first.org/cvss/calculator/4.0>
 Key fields:
   VC/VI/VA = Vulnerable System Confidentiality/Integrity/Availability
   SC/SI/SA = Subsequent System (downstream impact)

@@ -105,7 +105,7 @@ Before any finding passes EXPLOIT phase, verify these negative conditions:
 For any finding where payload is persisted server-side, verify execution proof matches injection class before recording. Storage column = what you observed. Execution column = what MUST also be proven.
 
 | Class | Storage observed | Execution proof required |
-|---|---|---|
+| ---|---|---|
 | Stored XSS | Payload in DB / profile / comment / filename | DOM shows script element rendered + JS fires in victim browser. `textContent` rendering ≠ XSS; HTML-escaped output (`&lt;`) ≠ XSS. Need `innerHTML`-style sink + alert/exfil firing in another user's session. |
 | HTML injection | `<h1>`/`<a href>` in stored field | Element rendered in victim DOM (live inspector screenshot or response showing raw tag), not escaped entity. Must show victim impact: phishing overlay, content spoof, link redirect — not own-account self-render. |
 | SQLi (2nd-order / stored) | Quote/payload persisted | Query behavior changes — UNION returns rows, error message reveals query, time-based delay reproducible, blind boolean differential. Storing `' OR 1=1--` without query alteration = no SQLi. |
@@ -165,7 +165,7 @@ Do NOT keep grinding on dead end. Pivoting early beats wasting cycles.
 ### Impact Validation Checklist
 
 | Question | Required Evidence |
-|---|---|
+| ---|---|
 | Can you access data you should not be able to? | Show actual data retrieved |
 | Can you perform unauthorized actions? | Show completed action and its result |
 | Can you execute code? | Show execution output |

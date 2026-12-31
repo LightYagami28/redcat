@@ -28,6 +28,7 @@
 - Connection reuse behavior differences
 
 **Audit:**
+
 - How does the proxy parse Content-Length and Transfer-Encoding?
 - What happens with conflicting headers?
 - Does the proxy strip or forward ambiguous headers?
@@ -98,6 +99,7 @@ Client ──▶ [Proxy/Gateway] ──▶ [Backend(s)]
 ### Key Differential Analysis
 
 For every behavior, compare proxy and backend:
+
 - How is the URL parsed?
 - How are headers normalized?
 - How is the body length determined?
@@ -117,6 +119,7 @@ Response ← Filter1 ← Filter2 ← ... ← FilterN ← Backend
 ```
 
 **Audit each filter for:**
+
 - Can it be bypassed via ordering?
 - Does it modify the request in ways that affect downstream filters?
 - Does it introduce new trust assumptions?

@@ -11,7 +11,7 @@
 All 89 OpenHunt passive Caido workflows were validated against a live Caido instance through three progressively harder testing tiers and three integration test applications. **15 workflow fixes** and **8 HTTPQL filter fixes** were applied during validation. Zero runtime errors remain.
 
 | Phase | Result | Target | Status |
-|-------|--------|--------|--------|
+| -------|--------|--------|--------|
 | Tier 1: Basic True Positives | 87/89 (2 documented skips) | 89/89 | PASS |
 | Tier 2: Realistic Application Patterns | 88/88 tested | 80/89 | PASS |
 | Tier 3: Adversarial Edge Cases | 88/88 tested, 17 known limitations | Best-effort | PASS |
@@ -66,7 +66,7 @@ All 89 OpenHunt passive Caido workflows were validated against a live Caido inst
 ### Tier 1 Fixes
 
 | Workflow | Fix |
-|----------|-----|
+| ----------|-----|
 | All 89 workflows | Removed `sdk.findings.exists()`, added `lowerHeaders()` |
 | hunt-open-redirect-collector | `resp.code.regex` → integer operators |
 | hunt-response-code-patterns | `resp.code.regex` → integer operators |
@@ -80,7 +80,7 @@ All 89 OpenHunt passive Caido workflows were validated against a live Caido inst
 ### Tier 2 Fixes
 
 | Workflow | Fix | Pentester Impact |
-|----------|-----|-----------------|
+| ----------|-----|-----------------|
 | hunt-sql-error-detector | Added MariaDB patterns, broadened `hasErrorContent` guard, false-positive fix for educational content | MariaDB is widely deployed; missing these errors = missing SQLi in ~30% of MySQL-compatible deployments |
 | hunt-command-injection-indicators | Added `host/target/address/server/domain/url/file/path/filename` to cmd-prone parameter names | Common parameter names for network tools that pentesters routinely test |
 | hunt-ssti-indicator | Added URL-decoding of form body/query before template syntax matching | `{{7*7}}` is URL-encoded in form submissions; without decoding, SSTI probes in POST bodies are invisible |
@@ -109,7 +109,7 @@ All 89 OpenHunt passive Caido workflows were validated against a live Caido inst
 These patterns genuinely cannot be detected or would produce unacceptable false-positive rates:
 
 | Limitation | Reason |
-|------------|--------|
+| ------------|--------|
 | Split API keys across JS variables | Would require JS execution/data flow analysis; regex cannot track variable concatenation |
 | Obfuscated JS sinks (`element["inner" + "HTML"]`) | String concatenation in property access; would need JS parsing |
 | `subprocess.CalledProcessError` (Python) | Not a direct command injection indicator; could be any subprocess call |

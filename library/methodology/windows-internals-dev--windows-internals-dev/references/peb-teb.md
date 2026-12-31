@@ -9,7 +9,7 @@ Load when walking the PEB, TEB, or loader lists for module discovery, environmen
 Per-thread structure, first field is `NT_TIB`. Accessed via `gs:[0]`.
 
 | Offset | Field | Type | Notes |
-|--------|-------|------|-------|
+| --------|-------|------|-------|
 | 0x00 | ExceptionList | PVOID | Unused on x64 (was x86 SEH chain head) |
 | 0x08 | StackBase | PVOID | Thread stack high address |
 | 0x10 | StackLimit | PVOID | Thread stack low address (growing down) |
@@ -78,7 +78,7 @@ Offsets above 0x100 drift across builds more than earlier ones. For anything pas
 Doubly linked lists of loaded modules, three separate orderings.
 
 | Offset | Field | Type |
-|--------|-------|------|
+| --------|-------|------|
 | 0x00 | Length | ULONG |
 | 0x04 | Initialized | BOOLEAN |
 | 0x08 | SsHandle | HANDLE |
@@ -122,7 +122,7 @@ One entry per loaded module. Embedded inside each of the three module lists via 
 ### Important flags (FlagGroup bitfield)
 
 | Bit | Name | Meaning |
-|-----|------|---------|
+| -----|------|---------|
 | 0x04 | ImageDll | Is a DLL (not the main exe) |
 | 0x100 | LoadNotificationsSent | `PsSetLoadImageNotifyRoutine` callbacks fired |
 | 0x800 | ProcessStaticImport | Loaded as static import (not LoadLibrary'd) |
@@ -299,11 +299,13 @@ Keep hash function identical at compile and runtime; any divergence (signed vs u
 `PEB.ProcessParameters` → `RTL_USER_PROCESS_PARAMETERS.CommandLine` is a `UNICODE_STRING`. Overwriting the `Buffer`, `Length`, and `MaximumLength` fields changes what tools like Process Explorer report for the running process.
 
 **Important caveats**:
+
 - EDR and forensic tools that capture command line at **process creation** via `PsSetCreateProcessNotifyRoutineEx` see the original — post-creation spoofing is invisible to them
 - `ImagePathName` and `CommandLine` are separate `UNICODE_STRING`s; overwrite both for consistency
 - Buffer should point to memory the process owns — do not point to a stack local that will go out of scope
 
 Typical sequence for remote spoofing:
+
 1. `NtQueryInformationProcess(PROCESS_BASIC_INFORMATION)` to get remote PEB address
 2. `NtReadVirtualMemory(peb + 0x20, &params_ptr)` → RTL_USER_PROCESS_PARAMETERS address
 3. `NtReadVirtualMemory(params_ptr + 0x70, &cmdline_us)` → original UNICODE_STRING
@@ -323,17 +325,20 @@ Typical sequence for remote spoofing:
 ## Version drift — what to re-verify per build
 
 Stable across Windows 10 1809 → Windows 11 24H2:
+
 - TEB 0x30 Self, 0x40 ClientId, 0x58 Tls, 0x60 PEB, 0x68 LastError
 - PEB 0x02 BeingDebugged, 0x10 ImageBaseAddress, 0x18 Ldr, 0x20 ProcessParameters, 0x68 ApiSetMap
 - PEB_LDR_DATA list offsets
 - LDR_DATA_TABLE_ENTRY 0x00..0x78 (above 0x78 drifts)
 
 Drift-prone (re-verify per build):
+
 - PEB ≥ 0x100 (session ID, heap compatibility info, DTLS, etc.)
 - ETHREAD / EPROCESS — any kernel structure, always drifts
 - TEB ≥ 0x1800 — post-TLS fields (WoW64 context, Win32ClientInfo)
 
 **Tooling for verification**:
+
 - WinDbg: `dt nt!_PEB`, `dt ntdll!_PEB_LDR_DATA`
 - Vergilius Project (vergiliusproject.com): pre-computed offsets per build
 - System Informer source (`phnt/include/ntpsapi.h`): maintained NTAPI headers

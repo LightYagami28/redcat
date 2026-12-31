@@ -31,6 +31,7 @@ mimikatz "sekurlsa::logonpasswords"
 ```
 
 Additional:
+
 - Disable endpoint protection before security agents deploy
 - Modify registry to weaken MDM-applied security policies
 - Plant scheduled tasks/services surviving provisioning

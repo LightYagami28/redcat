@@ -48,18 +48,18 @@ is disabled, stop and tell the operator; do not look for another route.
 
 ## Quick Reference
 
-| Tool / source                 | Role |
+| Tool / source | Role |
 | ----------------------------- | ---- |
-| `lookup_host` (f0-osint)      | what Shodan already saw on one in-scope IP — ports, services, CVEs; sends the host nothing |
-| `discover_by_org` (f0-osint)  | hosts Shodan attributes to an organisation; costs 1 query credit |
+| `lookup_host` (f0-osint) | what Shodan already saw on one in-scope IP — ports, services, CVEs; sends the host nothing |
+| `discover_by_org` (f0-osint) | hosts Shodan attributes to an organisation; costs 1 query credit |
 | `discover_by_domain` (f0-osint) | hosts Shodan associates with a domain; costs 1 query credit |
 | `parse_osint_report` (f0-osint) | re-read a saved Shodan result; costs no credits |
 | `subfinder` / `amass` (passive) | subdomains from passive sources |
-| `theHarvester`                | emails, names, hosts from public sources |
+| `theHarvester` | emails, names, hosts from public sources |
 | crt.sh / certificate transparency | hostnames from issued certs |
-| whois / ASN lookups           | org and netblock footprint |
-| breach-corpus lookups         | exposure of in-scope domains (counts/metadata) |
-| public repo / dork search     | leaked secrets or config for in-scope assets |
+| whois / ASN lookups | org and netblock footprint |
+| breach-corpus lookups | exposure of in-scope domains (counts/metadata) |
+| public repo / dork search | leaked secrets or config for in-scope assets |
 
 ## Procedure
 

@@ -1,6 +1,7 @@
 # tshark — Analisis CLI de Paquetes 802.11
 
 ## Filtros Clave
+
 ```bash
 # Beacons (APs transmitiendo)
 tshark -r cap.pcap -Y "wlan.fc.type_subtype == 0x08" -T fields -e wlan.bssid -e wlan.ssid
@@ -25,6 +26,7 @@ tshark -r cap.pcap -Y "wlan.bssid == aa:bb:cc:dd:ee:ff"
 ```
 
 ## Flags
+
 ```
 -i [iface]   captura en vivo
 -r [file]    leer captura

@@ -39,6 +39,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 ## When to Use
 
 Use this skill when:
+
 - Conducting security assessment of Android APK or AAB files before production release
 - Integrating automated mobile security scanning into CI/CD pipelines
 - Performing initial triage of Android applications during penetration testing engagements
@@ -52,7 +53,7 @@ Use this skill when:
 - Target Android APK, AAB, or source code ZIP
 - Python 3.10+ for MobSF REST API integration
 - JADX decompiler (bundled with MobSF) for Java/Kotlin source recovery
-- Network access to MobSF web interface (default: http://localhost:8000)
+- Network access to MobSF web interface (default: <http://localhost:8000>)
 
 ## Workflow
 
@@ -98,22 +99,26 @@ curl -X POST http://localhost:8000/api/v1/report_json \
 MobSF static analysis covers these categories mapped to OWASP Mobile Top 10 2024:
 
 **Manifest Analysis (M8 - Security Misconfiguration)**:
+
 - Exported activities, services, receivers, and content providers without permission guards
 - `android:debuggable="true"` left enabled
 - `android:allowBackup="true"` enabling data extraction via ADB
 - Missing `android:networkSecurityConfig` for certificate pinning
 
 **Code Analysis (M1 - Improper Credential Usage)**:
+
 - Hardcoded API keys, passwords, and tokens in Java/Kotlin source
 - Insecure SharedPreferences usage for storing sensitive data
 - Weak or broken cryptographic implementations (ECB mode, static IV, hardcoded keys)
 
 **Network Security (M5 - Insecure Communication)**:
+
 - Missing certificate pinning configuration
 - Custom TrustManagers that accept all certificates
 - Cleartext HTTP traffic allowed without exception domains
 
 **Binary Analysis (M7 - Insufficient Binary Protections)**:
+
 - Missing ProGuard/R8 obfuscation
 - Native library vulnerabilities (stack canaries, NX bit, PIE)
 - Debugger detection absence
@@ -156,7 +161,7 @@ Add MobSF scanning as a build gate:
 ## Key Concepts
 
 | Term | Definition |
-|------|-----------|
+| ------|-----------|
 | **Static Analysis** | Examination of application code and resources without executing the program; catches structural and pattern-based vulnerabilities |
 | **APK Decompilation** | Process of recovering Java/Kotlin source from compiled Dalvik bytecode using tools like JADX or apktool |
 | **AndroidManifest.xml** | Configuration file declaring app components, permissions, and security attributes; primary target for manifest analysis |

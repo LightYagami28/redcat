@@ -202,10 +202,10 @@ for alert in sorted(alerts, key=lambda a: ['High','Medium','Low','Informational'
 ### rules.tsv (alert overrides)
 
 ```tsv
-# ruleId	IGNORE|WARN|FAIL
-10096	IGNORE
-10038	WARN
-10202	FAIL
+# ruleId IGNORE|WARN|FAIL
+10096 IGNORE
+10038 WARN
+10202 FAIL
 ```
 
 ## SARIF Output for GitHub Code Scanning

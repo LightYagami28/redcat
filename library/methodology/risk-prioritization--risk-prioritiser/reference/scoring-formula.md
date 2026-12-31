@@ -15,7 +15,7 @@ All four terms ∈ [0, 1], so `score ∈ [0, 1]`.
 3-hop chain `web01 → app03 → db_finance`:
 
 | Hop | Detector | Edge feasibility |
-|---|---|---|
+| ---|---|---|
 | web01 → app03 | credential-reuse | 1.0 |
 | app03 → db_finance | ssrf-reach | 1.0 |
 
@@ -69,6 +69,7 @@ CVSS 9.0 alone might suggest "immediate" — the business-impact term correctly 
 ## Why these weights
 
 The defaults were chosen so that:
+
 1. A theoretical crown-jewel chain (Example B without proven hops) ranks below a confirmed high-CVSS finding on a revenue asset.
 2. A confirmed crown-jewel chain (Example A) is always in `immediate`.
 3. A confirmed RCE on a `dev` tier asset (e.g., a staging environment) ranks in `medium_term` — present but not blocking.

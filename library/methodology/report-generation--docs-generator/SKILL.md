@@ -33,7 +33,7 @@ For writing style, tone, and voice guidance, use `Skill(ce:writer)` with **The E
 ### 模板选择
 
 | 任务类型 | 使用模板 |
-|---------|---------|
+| ---------|---------|
 | APK/二进制/so 逆向 | `references/security-report-templates.md` → 逆向工程报告 |
 | 渗透测试/漏洞挖掘 | `references/security-report-templates.md` → 渗透测试报告 |
 | CTF 解题 | `references/security-report-templates.md` → CTF Writeup |
@@ -63,7 +63,7 @@ For writing style, tone, and voice guidance, use `Skill(ce:writer)` with **The E
 生成报告时，应在适当位置调用 `diagram-generator` skill 生成可视化图表：
 
 | 报告类型 | 建议图表 | 图表类型 |
-|---------|---------|---------|
+| ---------|---------|---------|
 | 逆向工程报告 | 函数调用关系图、数据流图 | Mermaid flowchart / sequenceDiagram |
 | 渗透测试报告 | 攻击路径图、网络拓扑图 | Mermaid flowchart / Graphviz |
 | CTF Writeup | 解题思路流程图 | Mermaid flowchart |
@@ -80,7 +80,7 @@ For writing style, tone, and voice guidance, use `Skill(ce:writer)` with **The E
 Reveal information in layers:
 
 | Layer | Content | User Question |
-|-------|---------|---------------|
+| -------|---------|---------------|
 | 1 | One-sentence description | What is it? |
 | 2 | Quick start code block | How do I use it? |
 | 3 | Full API reference | What are my options? |
@@ -123,7 +123,7 @@ Every concept needs a concrete example.
 ## Anti-Patterns
 
 | Problem | Fix |
-|---------|-----|
+| ---------|-----|
 | Wall of text | Break up with headings, bullets, code, tables |
 | Buried critical info | Warnings/breaking changes at TOP |
 | Missing error docs | Always document what can go wrong |
@@ -152,10 +152,12 @@ For README, API endpoint, and file organization templates, see [references/templ
 
 **上游入口**: 所有安全/逆向 skill 在任务完成后自动调用本 skill
 **触发方式**:
+
 - 自动：任务完成后作为行为链第 9 步执行
 - 手动：用户说"写报告"、"出文档"、"writeup"
 
 **同级关联模块**:
+
 - `apk-reverse/` — APK 逆向完成后生成逆向报告
 - `ida-reverse/` — 二进制分析完成后生成逆向报告
 - `radare2/` — CLI 分析完成后生成逆向报告

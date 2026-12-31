@@ -176,6 +176,7 @@ unshare -fp /bin/bash
 ### Cannot Enter Namespace
 
 **Requirements**:
+
 - You must be **root** to enter another process's namespace
 - You need a **descriptor** pointing to the namespace (e.g., `/proc/self/ns/user`)
 
@@ -187,6 +188,7 @@ unshare -fp /bin/bash
 ## When to Use This Skill
 
 Use this skill when:
+
 - Testing Docker container security or isolation
 - Analyzing privilege escalation paths through namespaces
 - Understanding UID/GID mapping in containers

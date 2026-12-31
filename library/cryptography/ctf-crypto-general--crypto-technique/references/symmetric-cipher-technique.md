@@ -85,6 +85,7 @@ ct_new = iv_new + c  # Prepend modified IV
 See `prng-oracle-technique.md § 2.1`.
 
 **When to suspect:**
+
 - Source, configuration, or protocol notes indicate CBC mode.
 - IV is derived from predictable source (timestamp, counter).
 - You can modify ciphertext and observe decryption result.
@@ -179,6 +180,7 @@ tag_forge = ghash(ct_forge, A, H)
 ### 2.1 RC4 Bias and Biased Output
 
 **Preconditions:**
+
 - RC4 (or similar stream cipher) is used.
 - Initial bytes or specific positions have statistical bias.
 - Example: RC4 first byte is biased towards 0.

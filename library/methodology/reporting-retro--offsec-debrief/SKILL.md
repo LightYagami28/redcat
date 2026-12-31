@@ -86,6 +86,7 @@ Review all failed approaches from conversation context and workspace notes. For 
 ```
 
 **Rabbit hole types:**
+
 - **Wrong CVE, Right Service** — CVE exists but vulnerable component/module isn't present
 - **Correct Vuln, Wrong Method** — vulnerability is real but exploitation blocked by environment
 - **Wrong Layer** — attacking app layer when it's infra, or vice versa
@@ -95,6 +96,7 @@ Review all failed approaches from conversation context and workspace notes. For 
 - **Unverified Assumption** — proceeded based on something assumed but not confirmed
 
 **Why this structure matters:**
+
 - "Stop signal missed" teaches us to recognize early exits faster
 - "Rabbit hole type" helps classify failure patterns
 - "Rule for next time" becomes a candidate for MEMORY.md lessons
@@ -103,6 +105,7 @@ Review all failed approaches from conversation context and workspace notes. For 
 #### 6. Success Path (Phase-by-Phase Walkthrough)
 
 For each phase of the successful attack:
+
 - Clear phase title (e.g., "Phase 1: Initial Access — SNMP Enumeration")
 - Step-by-step technical details
 - All commands used (in code blocks with syntax highlighting)
@@ -160,6 +163,7 @@ Save to `writeup/[BoxName].md`.
 ### Completeness Checklist
 
 Before finalizing, ensure the writeup includes:
+
 - [ ] Title with difficulty, OS, category, target IP
 - [ ] Overview paragraph
 - [ ] Both flags clearly displayed
@@ -179,11 +183,13 @@ Before finalizing, ensure the writeup includes:
 ### What to capture
 
 **From failures:**
+
 - New rabbit hole patterns worth remembering
 - Decision rules that would have saved time
 - False signal patterns (what looked promising but wasn't)
 
 **From successes:**
+
 - New attack patterns or technique combinations
 - Recon methods that proved critical
 - Tool usage insights
@@ -229,6 +235,8 @@ When this skill is invoked:
 ## Common Patterns by Category
 
 ### Web Exploitation
+
+
 - Recon (port scan, directory enumeration)
 - Application fingerprinting
 - Vulnerability identification (SQLi, XSS, LFI, etc.)
@@ -237,6 +245,8 @@ When this skill is invoked:
 - Privilege escalation
 
 ### Wireless Security
+
+
 - Interface setup and monitor mode
 - Network discovery
 - Traffic capture
@@ -246,6 +256,8 @@ When this skill is invoked:
 - Lateral movement
 
 ### PWN/Binary
+
+
 - Binary analysis
 - Vulnerability discovery
 - Exploit development
@@ -253,6 +265,8 @@ When this skill is invoked:
 - Privilege escalation
 
 ### Network/Infrastructure
+
+
 - Service enumeration
 - Version fingerprinting
 - Credential attacks
@@ -262,6 +276,7 @@ When this skill is invoked:
 ## Quality Standards
 
 A complete writeup should:
+
 - Be reproducible by following the steps
 - Explain not just what was done, but why
 - Include defensive considerations

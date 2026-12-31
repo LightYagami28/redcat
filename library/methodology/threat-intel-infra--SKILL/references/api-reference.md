@@ -3,7 +3,7 @@
 ## Pivoting Techniques
 
 | Technique | Source | Discovers |
-|-----------|--------|-----------|
+| -----------|--------|-----------|
 | Passive DNS | DNS resolvers | Domains on same IP, historical mappings |
 | Reverse WHOIS | Registrar data | Domains by same registrant |
 | SSL Certificate | CT logs, direct | Shared certs, SANs, issuers |
@@ -14,7 +14,7 @@
 ## API Endpoints
 
 | Service | Endpoint | Auth |
-|---------|----------|------|
+| ---------|----------|------|
 | Shodan Host | `GET /shodan/host/{ip}?key=` | API key |
 | VirusTotal IP | `GET /api/v3/ip-addresses/{ip}` | x-apikey header |
 | VirusTotal Domain | `GET /api/v3/domains/{domain}` | x-apikey header |
@@ -24,7 +24,7 @@
 ## Network Fingerprinting
 
 | Method | Tool | Description |
-|--------|------|-------------|
+| --------|------|-------------|
 | JARM | jarm.py | Active TLS server fingerprint |
 | JA3S | Zeek/Wireshark | Passive TLS Server Hello hash |
 | Favicon hash | Shodan `http.favicon.hash` | mmh3 hash of favicon.ico |
@@ -34,7 +34,7 @@
 ## Python Libraries
 
 | Library | Version | Purpose |
-|---------|---------|---------|
+| ---------|---------|---------|
 | `requests` | >=2.28 | API queries to Shodan/VT |
 | `ssl` | stdlib | TLS certificate retrieval |
 | `socket` | stdlib | DNS resolution, connections |
@@ -42,7 +42,7 @@
 
 ## References
 
-- Shodan API: https://developer.shodan.io/api
-- VirusTotal API v3: https://docs.virustotal.com/reference/overview
-- Certificate Transparency: https://certificate.transparency.dev/
-- JARM: https://github.com/salesforce/jarm
+- Shodan API: <https://developer.shodan.io/api>
+- VirusTotal API v3: <https://docs.virustotal.com/reference/overview>
+- Certificate Transparency: <https://certificate.transparency.dev/>
+- JARM: <https://github.com/salesforce/jarm>

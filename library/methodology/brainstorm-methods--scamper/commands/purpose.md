@@ -22,31 +22,41 @@ Consider alternative applications, different markets, new contexts, and unconven
 ## Alternative Uses
 
 ### Different Problems to Solve
+
+
 | Current Problem Solved | Different Problem | How It Would Work |
-|-----------------------|-------------------|-------------------|
+| -----------------------|-------------------|-------------------|
 | [problem A] | [problem B] | [adaptation needed] |
 | [problem A] | [problem C] | [adaptation needed] |
 | [problem A] | [problem D] | [adaptation needed] |
 
 ### Different Markets
+
+
 | Current Market | New Market | Appeal |
-|----------------|-----------|--------|
+| ----------------|-----------|--------|
 | [segment A] | [segment B] | [why they'd want it] |
 | [segment A] | [segment C] | [why they'd want it] |
 | [segment A] | [segment D] | [why they'd want it] |
 
 ### Different Contexts
+
+
 | Current Context | New Context | Application |
 |-----------------|-------------|-------------|
 | [context A] | [context B] | [how to use] |
 | [context A] | [context C] | [how to use] |
 
 ### Waste/Byproduct Uses
+
+
 | Waste/Byproduct | Potential Value | Who Wants It |
 |-----------------|-----------------|--------------|
 | [byproduct] | [use] | [market] |
 
 ### Modified for Other Uses
+
+
 | As-Is Limitation | With Modification | New Use |
 |------------------|-------------------|---------|
 | [limitation] | [change] | [use] |
@@ -65,6 +75,7 @@ Consider alternative applications, different markets, new contexts, and unconven
 ---
 
 **Top Alternative Use Ideas**
+
 1. [Best idea]
 2. [Second idea]
 3. [Third idea]

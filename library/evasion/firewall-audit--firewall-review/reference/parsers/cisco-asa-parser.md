@@ -12,6 +12,7 @@ description: Parse Cisco ASA `show running-config` output into NormalizedRule ob
 The `fwrr launch` orchestrator dispatches this parser when a file in `Pre-requisites/cisco-asa/` contains `access-list` lines bound by `access-group <name> in interface <iface>`. Typical export command: `show running-config` (captured to `.cfg`).
 
 ## Inputs it accepts
+
 - `show running-config` full dump (preferred)
 - `show running-config access-list` + `show running-config object-group` + `show running-config access-group` (combined)
 - Standalone ASA 9.x, ASAv, and multi-context exports (one context per file)

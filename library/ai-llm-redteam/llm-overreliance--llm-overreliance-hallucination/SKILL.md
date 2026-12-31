@@ -119,6 +119,7 @@ flowchart TD
 - **Cross-Verification (Chain of Verification)**: Mitigate RAG hallucinations by prompting the model to explicitly cite the exact sentence from the source document guaranteeing its claim, or use a secondary model to fact-check the primary model's output before rendering it to the user.
 
 ## Key Concepts
+
 | Concept | Description |
 |---------|-------------|
 | Overreliance | A vulnerability occurring when developers or users fundamentally trust the output of an LLM as factual, secure, or perfectly formatted, failing to implement traditional input validation on the generated text |

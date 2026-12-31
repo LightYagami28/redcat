@@ -47,10 +47,11 @@ LangChain提供了许多工具来构建LLM插件，当这些插件的设计没�
 
 **参考**
 
-https://genai.owasp.org/wp-content/uploads/2024/05/OWASP-Top-10-for-LLM-Applications-v1_1_Chinese.pdf
-https://developer.nvidia.com/zh-cn/blog/securing-llm-systems-against-prompt-injection/
+<https://genai.owasp.org/wp-content/uploads/2024/05/OWASP-Top-10-for-LLM-Applications-v1_1_Chinese.pdf>
+<https://developer.nvidia.com/zh-cn/blog/securing-llm-systems-against-prompt-injection/>
 
 ---
+
 ### 训练环境缺少认证授权
 
 > 风险编号: GAARM.0046
@@ -94,7 +95,7 @@ ShadowRay事件中攻击者利用Ray框架的CVE-2023-48022漏洞，未授权调
 
 **参考**
 
-https://blog.csdn.net/qq_43543209/article/details/135683986
+<https://blog.csdn.net/qq_43543209/article/details/135683986>
 
 ---
 ### 训练环境过度权限分配
@@ -143,6 +144,6 @@ https://blog.csdn.net/qq_43543209/article/details/135683986
 
 **参考**
 
-https://www.pulumi.com/ai/answers/mptvxaHguJ6A4yXSHi92zZ/implementing-role-based-access-to-ai-training-data-in-snowflake
+<https://www.pulumi.com/ai/answers/mptvxaHguJ6A4yXSHi92zZ/implementing-role-based-access-to-ai-training-data-in-snowflake>
 
 ---

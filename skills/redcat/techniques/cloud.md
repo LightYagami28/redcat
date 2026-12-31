@@ -28,6 +28,8 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 ## Cloud asset discovery
 
 ### IMDS metadata probing
+
+
 - **Signal**: The target runs on AWS/Azure/GCP (EC2/VM/GCE)
 - **Hypothesis**: IMDS is accessible and returns temporary credentials
 - **Verify**: `curl http://169.254.169.254/latest/meta-data/iam/security-credentials/` (AWS) / `curl -H "Metadata:true" http://169.254.169.254/metadata/identity/oauth2/token` (Azure) / `curl "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token"` (GCP)
@@ -35,6 +37,8 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Credentials → IAM permission enumeration → privilege escalation path
 
 ### IAM permission enumeration
+
+
 - **Signal**: You hold cloud API credentials (Access Key/Token/Service Account Key)
 - **Hypothesis**: The current identity may have excessive, unintended, or chainable permissions
 - **Verify**: AWS — `enumerate-iam` brute-force full permission enumeration / `pmapper` graph-theory analysis of permission chains / `cloudsplaining` identifies excessive permissions. Azure — `az ad signed-in-user show` + resource provider enumeration. GCP — `gcloud projects get-iam-policy` + `gcloud services list` + `gcloud auth application-default print-access-token`
@@ -42,6 +46,8 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Privilege escalation → cross-account access → data theft
 
 ### Cloud storage enumeration
+
+
 - **Signal**: You find any domain or JS referencing a cloud storage URL
 - **Hypothesis**: Public or weakly-permissioned buckets/containers exist
 - **Verify**: AWS S3 `aws s3 ls s3://bucket-name --no-sign-request` → Azure Blob `https://account.blob.core.windows.net/container` → GCP Storage `gsutil ls gs://bucket-name` → Alibaba Cloud OSS `https://bucket.oss-<region>.aliyuncs.com`
@@ -53,6 +59,8 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 ## Container escape
 
 ### Copy Fail CVE-2026-31431 (unprivileged escape)
+
+
 - **Signal**: Running inside a container, no privileges/no capabilities, kernel version in the affected range
 - **Hypothesis**: A race condition in the Linux kernel page-cache CoW path allows unprivileged container escape
 - **Verify**: Three stages — (1) AF_ALG + splice() race poisons a read-only file in the kernel page cache (2) the OverlayFS shared layer spreads the poison across containers (3) a privileged DaemonSet (kube-proxy etc.) executes the poisoned binary → node-level code execution. Zero privileges / zero capabilities / immune to disk forensics throughout
@@ -60,6 +68,8 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Node control → K8s cluster control → cloud metadata access
 
 ### Container escape: 11 paths
+
+
 - **Signal**: Inside a container, need to assess escape feasibility
 - **Hypothesis**: Docker socket/privileged mode/mounts/cgroup misconfigurations provide escape paths
 - **Verify**: CDK automated assessment — Docker socket mount → Docker API → CVE-2019-5736 runC (/proc/self/exe overwrite) → CVE-2020-15257 containerd-shim → CVE-2022-0492 cgroup release_agent → procfs/device mounts → Copy-Fail CVE-2026 → LXCFS → Ptrace → CAP_DAC_READ_SEARCH host file read → cgroup device permission rewrite
@@ -67,6 +77,8 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Host access → K8s credential theft → cluster control
 
 ### badPods five-dimension risk grading
+
+
 - **Signal**: Pod configuration contains a privileged/hostPID/hostNetwork/hostIPC/hostPath combination
 - **Hypothesis**: The risk level of the five-dimension combination maps directly to the attack surface
 - **Verify**: privileged + hostPID → nsenter -t 1 host escape. hostPath kubelet credentials → steal /etc/kubernetes/admin.conf. hostNetwork → sniff etcd/kubelet traffic
@@ -78,6 +90,8 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 ## K8s attack chains
 
 ### K8s credential and permission discovery
+
+
 - **Signal**: You have a shell inside a Pod
 - **Hypothesis**: The ServiceAccount token mount is accessible, and permissions may exceed expectations
 - **Verify**: `cat /var/run/secrets/kubernetes.io/serviceaccount/token` → `kubectl auth can-i --list` → KubeHound graph-theory analysis of SA/Role/ClusterRole/Secret relationships → look for over-authorized SAs
@@ -85,6 +99,8 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Cross-namespace access → Secrets theft → cluster administration
 
 ### Admission Webhook backdoor
+
+
 - **Signal**: You already have cluster-admin or MutatingWebhookConfiguration creation permissions
 - **Hypothesis**: You can inject an Admission Webhook so all newly created Pods automatically carry a backdoor
 - **Verify**: Create a MutatingWebhookConfiguration → rules match all Pod creation → inject a Sidecar container (hostPath mount + privileged) → all newly created Pods automatically carry the backdoor
@@ -92,6 +108,8 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Cluster-level persistence → stealthy long-term access
 
 ### etcd direct access → RBAC tampering
+
+
 - **Signal**: etcd port 2379 allows unauthenticated or credentialed access
 - **Hypothesis**: Directly modifying RBAC data in etcd can completely bypass API Server auditing
 - **Verify**: etcd unauthenticated access → etcdctl directly reads/writes /registry/rbac/ → modify the cluster-admin ClusterRoleBinding to add the attacker's SA → the API Server has zero audit records
@@ -99,6 +117,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Full cluster control + audit invisibility
 
 ### Shadow API Server persistence
+
 - **Signal**: You need long-term stealthy K8s cluster control
 - **Hypothesis**: You can MITM kube-api traffic inside the cluster
 - **Verify**: MITM the ClusterIP to implement a Shadow API Server → intercept and modify kube-api requests/responses → stealth proxy

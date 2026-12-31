@@ -38,7 +38,7 @@ It does not produce remediation actions. Any control change recommendation (WAF 
 ## Identity
 
 | Intent | Classification |
-|---|---|
+| ---|---|
 | Triage a webapp finding | `analyze` |
 | Recommend the next USAP skill | `analyze` |
 | Propose a WAF or schema change | `advise` (with `human_approval_required: true`) |

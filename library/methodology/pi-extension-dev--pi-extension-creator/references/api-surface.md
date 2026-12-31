@@ -81,7 +81,7 @@ Use event returns only where Pi documents a return shape. For gates, return `{ b
 Useful event choices:
 
 | Need | Event |
-|---|---|
+| ---|---|
 | Trust or decline project-local resources | `project_trust` |
 | Rehydrate state, register session-specific tools | `session_start` |
 | Add skill/prompt/theme paths | `resources_discover` |
@@ -326,7 +326,7 @@ Prefer compact collapsed views and useful expanded details.
 Mode behavior:
 
 | Mode | `ctx.mode` | `ctx.hasUI` | Rule |
-|---|---|---|---|
+| ---|---|---|---|
 | Interactive terminal | `tui` | `true` | Full UI and TUI components |
 | RPC | `rpc` | `true` | Dialogs/notifications work; custom TUI may not |
 | JSON stream | `json` | `false` | No prompts; return text decisions |

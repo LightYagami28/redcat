@@ -314,6 +314,7 @@ Identify the XSLT processor and version to determine available attack vectors.
 ### Step 1: Identify Injection Point
 
 Look for:
+
 - File upload endpoints accepting `.xsl` files
 - Parameters that control stylesheet selection
 - XML processing with external stylesheet references
@@ -322,6 +323,7 @@ Look for:
 ### Step 2: Fingerprint the Processor
 
 Use the fingerprint payload to identify:
+
 - XSLT version (1.0, 2.0, 3.0)
 - Vendor (Saxon, Xalan, Libxslt)
 - Available features and functions
@@ -329,6 +331,7 @@ Use the fingerprint payload to identify:
 ### Step 3: Test File Reading
 
 Try each file reading method based on the processor capabilities:
+
 - XSLT 2.0+: `unparsed-text()`
 - All versions: `document()`
 - PHP-enabled: `php:function()`
@@ -337,6 +340,7 @@ Try each file reading method based on the processor capabilities:
 ### Step 4: Test SSRF
 
 Attempt to access:
+
 - Internal network resources
 - Cloud metadata endpoints (`169.254.169.254`)
 - Local services (`127.0.0.1`)
@@ -344,6 +348,7 @@ Attempt to access:
 ### Step 5: Test Code Execution
 
 If PHP functions are available, test command execution:
+
 - `shell_exec()`
 - `system()`
 - `exec()`
@@ -389,7 +394,7 @@ If PHP functions are available, test command execution:
 ## Quick Reference
 
 | Technique | XSLT Version | PHP Required | Notes |
-|-----------|--------------|--------------|-------|
+| -----------|--------------|--------------|-------|
 | `unparsed-text()` | 2.0+ | No | Direct file read |
 | `document()` | 1.0+ | No | File/URL read |
 | `php:function()` | 1.0+ | Yes | Full PHP access |

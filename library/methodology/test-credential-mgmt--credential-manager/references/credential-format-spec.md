@@ -38,7 +38,7 @@ Created by bootstrap (from `configJson.credentials` in manifest) or manually by 
 ### Top-Level Fields
 
 | Field | Type | Required | Description |
-|---|---|---|---|
+| ---|---|---|---|
 | `program` | string | Yes | Short slug (e.g., `canva`, `spotify`, `github`). Match `scope.json` if available |
 | `platform` | string | Yes | `bugcrowd`, `hackerone`, `intigriti`, or `direct` (private/self-hosted) |
 | `accounts` | array | Yes | ≥1 entry |
@@ -46,7 +46,7 @@ Created by bootstrap (from `configJson.credentials` in manifest) or manually by 
 ### Account Fields
 
 | Field | Type | Required | Constraints | Description |
-|---|---|---|---|---|
+| ---|---|---|---|---|
 | `label` | string | Yes | Unique, lowercase with hyphens | Human-readable identifier |
 | `target` | string | Yes | Valid URL with scheme | Base URL for this account's app |
 | `username` | string | Yes | — | Email, username, or phone |
@@ -59,7 +59,7 @@ Created by bootstrap (from `configJson.credentials` in manifest) or manually by 
 ### Label Conventions
 
 | Label | Use Case |
-|---|---|
+| ---|---|
 | `primary-tester` | Default testing account |
 | `secondary-tester` | Second account for horizontal access control testing |
 | `team-admin` | Administrative role for privilege testing |
@@ -123,6 +123,7 @@ Created by bootstrap (from `configJson.credentials` in manifest) or manually by 
 ## Validation Rules
 
 Valid when:
+
 1. Root has `program` (string), `platform` (string), `accounts` (array)
 2. `platform` ∈ `bugcrowd`, `hackerone`, `intigriti`, `direct`
 3. `accounts` ≥1 entry

@@ -70,4 +70,4 @@
 ## External References
 
 - SharpDPAPI README: https://github.com/GhostPack/SharpDPAPI
-- Impacket: https://github.com/fortra/impacket
+- Impacket: <https://github.com/fortra/impacket>

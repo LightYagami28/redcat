@@ -35,21 +35,26 @@ invariant).
 ## Process
 
 ### Step 0: Validate + resume
+
 Validate scope + inputs. **Resume:** findings are append-only (`F-NNN` never reused); ledger writes are
 idempotent per row; do not re-triage already-filed candidates. Never reset the ledger.
 
 ### Step 1: Review + triage
+
 For each `code`- and `both`-routed `TM-NNN`: trace source→sink and **confirm or refute** it. Triage
 scan candidates against the code — confirm real issues, drop false positives (record why).
 
 ### Step 2: File findings (`finding-schema`)
+
 Each confirmed issue → `findings/F-NNN-<slug>.md`: `source_stage: code`, `confidence: potential`,
 `finding_class` ∈ §4.1 vocab, `traceability` (`tm_id` / `surface_ids` / `asset_ids`), CVSS v4,
 `standard_refs` incl. CWE, **evidence = `code-ref` (`file:line`)**. Flag anything needing live proof
 `verify-dynamically`.
 
 ### Step 3: Update the ledger + write the stage summary
+
 Per `test-objectives-schema` §3 write-ownership (only *your* routed rows, only living cells):
+
 - **`stage: code`** → terminal: `tested-vulnerable` (≥1 Potential `finding_ref`) or `tested-secure` (refuted).
 - **`stage: both`** → `in-progress` + attach the Potential `finding_ref`; `/pt-dynamic-analyze` sets the terminal.
 Write `code/code-review-report.md` — a narrative summary (coverage lives in the ledger, not here).

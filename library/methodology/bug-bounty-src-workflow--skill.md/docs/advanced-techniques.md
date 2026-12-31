@@ -11,7 +11,7 @@ When you confirm bug A, these related bugs are statistically likely nearby. Neve
 ### Known A->B->C Chains
 
 | Finding A | Signals -> B | Signals -> C |
-|-----------|-------------|-------------|
+| -----------|-------------|-------------|
 | S3 bucket listing | JS bundle analysis | Hardcoded OAuth client_secret |
 | IDOR read | IDOR write (PUT/DELETE) | Mass data exfil |
 | Open redirect | OAuth code theft | Full ATO |
@@ -344,7 +344,7 @@ frida -U -f com.target.app -l bypass_ssl.js
 ### Common Mobile Bugs
 
 | Bug | Where to Find | Impact |
-|-----|---------------|--------|
+| -----|---------------|--------|
 | Hardcoded API keys | Decompiled source, strings command | Depends on key scope |
 | Certificate pinning bypass | Frida/objection | MitM on all traffic |
 | Exported components | AndroidManifest.xml | Launch internal activities |
@@ -975,7 +975,7 @@ def handleResponse(req, interesting):
 ### What to Race
 
 | Action | Expected Bug | Impact |
-|--------|-------------|--------|
+| --------|-------------|--------|
 | Coupon/voucher redemption | Double-spend | Financial |
 | Like/vote/follow | Inflated counts | Integrity |
 | File upload then process | Upload malicious + bypass check | RCE/XSS |
@@ -1053,7 +1053,7 @@ When you find a bug, ask these questions to maximize its severity:
 ### CVSS Quick Scoring Mental Model
 
 | Scenario | Likely CVSS | Typical Payout |
-|----------|------------|----------------|
+| ----------|------------|----------------|
 | Unauthenticated RCE | 9.8 | $10K-$100K+ |
 | Auth bypass to admin | 9.1 | $5K-$50K |
 | Full ATO chain | 8.0-9.0 | $3K-$30K |

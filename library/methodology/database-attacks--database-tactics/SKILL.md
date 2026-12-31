@@ -24,7 +24,7 @@ metadata:
 ## Phase 1: 数据库识别
 
 | 端口 | 服务 | 攻击优先级 |
-|------|------|-----------|
+| ------|------|-----------|
 | 6379 | Redis | ⭐⭐⭐ 未授权概率高 |
 | 1433 | MSSQL | ⭐⭐⭐ xp_cmdshell 直接 RCE |
 | 5432 | PostgreSQL | ⭐⭐ 命令执行能力强 |
@@ -96,6 +96,7 @@ CONFIG GET dbfilename
 ```
 
 **Redis 关键利用路径：**
+
 - 写 Webshell / SSH 密钥 / Crontab
 - 主从复制 RCE
 - Lua 沙箱逃逸
@@ -110,6 +111,7 @@ impacket-mssqlclient DOMAIN/sa:PASSWORD@TARGET -windows-auth
 ```
 
 **MSSQL 关键利用路径：**
+
 - xp_cmdshell / OLE / Agent Job RCE
 - CLR Assembly 攻击
 - 文件读写
@@ -120,4 +122,5 @@ impacket-mssqlclient DOMAIN/sa:PASSWORD@TARGET -windows-auth
 ## MySQL 速查
 
 **MySQL 关键利用路径：**
+
 - UDF 提权 / 文件读写

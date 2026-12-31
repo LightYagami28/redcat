@@ -7,7 +7,7 @@ Format: each row is one applicable technique. `Status` is `covered` (scenario fi
 ## Web — Injection (`skills/injection/`)
 
 | Sub-technique | Scenario | Status |
-|---------------|----------|--------|
+| ---------------|----------|--------|
 | SQL — Auth bypass | `scenarios/sql/auth-bypass.md` | covered |
 | SQL — Union-based | `scenarios/sql/union-based.md` | covered |
 | SQL — Error-based | `scenarios/sql/error-based.md` | covered |

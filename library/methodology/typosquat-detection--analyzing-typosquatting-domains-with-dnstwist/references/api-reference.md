@@ -3,6 +3,7 @@
 ## dnstwist CLI
 
 ### Syntax
+
 ```bash
 dnstwist example.com                    # Basic scan
 dnstwist -r example.com                 # Resolve DNS
@@ -15,8 +16,10 @@ dnstwist --nameservers 8.8.8.8 example.com  # Custom DNS
 ```
 
 ### Fuzzing Techniques
+
+
 | Technique | Description |
-|-----------|-------------|
+| -----------|-------------|
 | Addition | Append character: `examplea.com` |
 | Bitsquatting | Bit-flip: `dxample.com` |
 | Homoglyph | Lookalike chars: `examp1e.com` |
@@ -30,8 +33,10 @@ dnstwist --nameservers 8.8.8.8 example.com  # Custom DNS
 | Vowel-swap | Replace vowel: `exomple.com` |
 
 ### Output Fields
+
+
 | Field | Description |
-|-------|-------------|
+| -------|-------------|
 | `fuzzer` | Technique used |
 | `domain` | Permuted domain |
 | `dns_a` | A record IP addresses |
@@ -45,11 +50,13 @@ dnstwist --nameservers 8.8.8.8 example.com  # Custom DNS
 ## Python Integration
 
 ### Installation
+
 ```bash
 pip install dnstwist
 ```
 
 ### CLI via subprocess
+
 ```python
 import subprocess, json
 result = subprocess.run(
@@ -62,6 +69,7 @@ for d in domains:
 ```
 
 ## WHOIS Lookup
+
 ```python
 import whois
 w = whois.whois("suspicious-domain.com")
@@ -69,6 +77,7 @@ print(w.creation_date, w.registrar)
 ```
 
 ## VirusTotal Domain Check
+
 ```bash
 curl -H "x-apikey: KEY" \
   "https://www.virustotal.com/api/v3/domains/<domain>"

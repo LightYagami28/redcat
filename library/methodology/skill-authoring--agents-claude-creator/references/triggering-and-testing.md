@@ -18,7 +18,7 @@ The `description` is the only thing Claude reads when deciding to delegate. Test
 3. Also give 1–2 prompts that should **not** trigger it, to check it isn't over-eager.
 
 | Result | Fix |
-|---|---|
+| ---|---|
 | Never triggers | Description too vague or missing the trigger words. Add concrete triggers and "use proactively / immediately after X". |
 | Triggers on the wrong tasks | Description too broad. Narrow it to the single responsibility. |
 | Triggers only when named explicitly | Acceptable for on-demand agents; add a proactivity cue if you wanted hands-free. |
@@ -50,6 +50,7 @@ For the underlying methodology of RED/GREEN pressure scenarios, reuse the repo's
 ## 4. Iterate
 
 Fix the **underlying** gap, not the single failing prompt:
+
 - Under-triggers → improve the `description`.
 - Wrong context → move the missing fact into the body, a preloaded skill, or the delegation prompt (see [system-prompt-patterns.md](system-prompt-patterns.md#briefing-a-cold-agent)).
 - Wrong output → tighten the output contract.

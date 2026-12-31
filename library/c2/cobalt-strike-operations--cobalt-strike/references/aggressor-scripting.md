@@ -297,7 +297,7 @@ on ssh_initial {
 ### 数据查询接口
 
 | 模型 | 说明 |
-|------|------|
+| ------|------|
 | `targets()` | 上线过的目标主机信息 |
 | `beacons()` | 所有 Beacon 会话（含离线） |
 | `credentials()` | 获取的凭据和票据 |
@@ -401,7 +401,7 @@ listener_create_ext("my_http",
 **Payload 类型：**
 
 | Payload | 类型 |
-|---------|------|
+| ---------|------|
 | `windows/beacon_dns/reverse_dns_txt` | Beacon DNS |
 | `windows/beacon_http/reverse_http` | Beacon HTTP |
 | `windows/beacon_https/reverse_https` | Beacon HTTPS |
@@ -655,5 +655,5 @@ on ready {
 ## 参考资源
 
 - CS 插件编写官方文档：https://www.cobaltstrike.com/help-scripting
-- Aggressor Script 官方事件列表：https://www.cobaltstrike.com/aggressor-script/events.html
+- Aggressor Script 官方事件列表：<https://www.cobaltstrike.com/aggressor-script/events.html>
 - Sleep 语法文档：http://sleep.dashnine.org/manual/index.html

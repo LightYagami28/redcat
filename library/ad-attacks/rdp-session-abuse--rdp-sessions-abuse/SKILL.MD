@@ -12,6 +12,7 @@ This skill provides methodologies for testing RDP security and exploiting RDP se
 ## ⚠️ Authorization Required
 
 **Before using these techniques:**
+
 - Confirm you have written authorization for the target environment
 - Ensure RDP testing is within your engagement scope
 - Document all activities for reporting
@@ -104,6 +105,7 @@ beacon> upload C:\Payloads\pivot.exe
 - `\\tsclient\home` - Home directory (if mounted)
 
 **Why this matters:** This allows you to:
+
 - Read sensitive files from the victim's original machine
 - Plant backdoors for persistence on the victim's machine
 - Access credentials and data without direct access to their machine

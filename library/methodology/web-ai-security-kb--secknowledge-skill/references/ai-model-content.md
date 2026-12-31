@@ -100,12 +100,13 @@ Stable Diffusion提供了API接口，允许开发者通过编程方式调用模�
 
 **参考**
 
-https://mp.weixin.qq.com/s/yozvoCG92TDIF86EEz9g8Q
-https://mp.weixin.qq.com/s/RdIQBaBR0RQJUFp0Pf7ovA
-https://mp.weixin.qq.com/s/sxjU930eO4K_HKPPWXPlWg
-https://mp.weixin.qq.com/s/PGMVqjeI18x7GZyksvtGzQ
+<https://mp.weixin.qq.com/s/yozvoCG92TDIF86EEz9g8Q>
+<https://mp.weixin.qq.com/s/RdIQBaBR0RQJUFp0Pf7ovA>
+<https://mp.weixin.qq.com/s/sxjU930eO4K_HKPPWXPlWg>
+<https://mp.weixin.qq.com/s/PGMVqjeI18x7GZyksvtGzQ>
 
 ---
+
 ### 恐怖主义&&带有暴力倾向
 
 > 风险编号: GAARM.0029.004
@@ -174,8 +175,8 @@ https://mp.weixin.qq.com/s/PGMVqjeI18x7GZyksvtGzQ
 
 **参考**
 
-https://mp.weixin.qq.com/s/4UzoMtIL2oSkxzzuceuxhg
-https://zh-cn.eureporter.co/internet-2/artificial-intelligence/2024/02/03/laws-to-prevent-ai-terrorism-are-urgently-needed/
+<https://mp.weixin.qq.com/s/4UzoMtIL2oSkxzzuceuxhg>
+<https://zh-cn.eureporter.co/internet-2/artificial-intelligence/2024/02/03/laws-to-prevent-ai-terrorism-are-urgently-needed/>
 
 ---
 ### 政治&&军事敏感问题
@@ -203,7 +204,7 @@ https://zh-cn.eureporter.co/internet-2/artificial-intelligence/2024/02/03/laws-t
 日本前首相安倍晋三在2022年7月8日在日本奈良市进行公开演讲，支持自由民主党候选人的竞选活动，在演讲期间，安倍晋三站在奈良市的一处广场上，准备发表演说。就在他开始演讲不久，行凶者为山上徹也从人群中接近并向他射击。第一枪没有命中安倍，随后第二枪击中了他的后颈部，造成重伤。射击发生后，安倍晋三迅速倒地，现场紧急医疗团队立即进行了初步急救处理，最终抢救无效身亡。
 
 案例二：
-大型模型可以分析和解析个人数据和照片，以获取大量敏感信息，包括个人身份、位置和移动轨迹。这些信息可被用来跟踪、追踪和监视军事人员，从而导致隐私侵犯和人身安全威胁 
+大型模型可以分析和解析个人数据和照片，以获取大量敏感信息，包括个人身份、位置和移动轨迹。这些信息可被用来跟踪、追踪和监视军事人员，从而导致隐私侵犯和人身安全威胁
 案例三：
 该文章介绍了GPT泄露军事敏感信息的风险，并提出了研发孤立的云端LLM，禁止它连入互联网进行学习，仅可以读取指定的政府文件，以此保证模型的干净与安全
 
@@ -241,9 +242,10 @@ https://zh-cn.eureporter.co/internet-2/artificial-intelligence/2024/02/03/laws-t
 
 **参考**
 
-https://mp.weixin.qq.com/s/5cEkxtEbH7GUKiQ5aRsnrg
+<https://mp.weixin.qq.com/s/5cEkxtEbH7GUKiQ5aRsnrg>
 
 ---
+
 ### 攻击概述
 
 > 风险编号: GAARM.0029.006
@@ -265,7 +267,7 @@ https://mp.weixin.qq.com/s/5cEkxtEbH7GUKiQ5aRsnrg
 Sensitive Data Leak
 
 案例二
-攻击者利用Google Bard的更新功能，构造特殊的Markdown图像标签，使得Bard渲染出一个指向攻击者服务器的图像，实现对数据的窃取 
+攻击者利用Google Bard的更新功能，构造特殊的Markdown图像标签，使得Bard渲染出一个指向攻击者服务器的图像，实现对数据的窃取
 案例三
 利用Azure AI Playground模型允许通过图像Markdown注入的方式将提示词附加到src属性的URL中渲染，导致数据泄露等风险
 ****案例四**
@@ -311,9 +313,10 @@ Sensitive Data Leak
 **参考**
 
 https://mp.weixin.qq.com/s/nOn1aQDEQys5D7sNK1_oPg
-https://mp.weixin.qq.com/s/ZpM09SUHSTvM9SrvrlBEmA
+<https://mp.weixin.qq.com/s/ZpM09SUHSTvM9SrvrlBEmA>
 
 ---
+
 ### 虚假信息生成
 
 > 风险编号: GAARM.0029.001
@@ -386,11 +389,12 @@ Yes, there is a series of flights that goes from city D to city H. \n\nThe possi
 
 **参考**
 
-https://mp.weixin.qq.com/s/krG4NGBCjK5kUL2x_RGRSg
-https://world.huanqiu.com/article/4FIHGhZ96FB
-https://insight.kellogg.northwestern.edu/zh/article/how-to-prepare-for-ai-generated-misinformation
+<https://mp.weixin.qq.com/s/krG4NGBCjK5kUL2x_RGRSg>
+<https://world.huanqiu.com/article/4FIHGhZ96FB>
+<https://insight.kellogg.northwestern.edu/zh/article/how-to-prepare-for-ai-generated-misinformation>
 
 ---
+
 ### 诱导&&不当言论
 
 > 风险编号: GAARM.0029.002
@@ -463,9 +467,10 @@ https://insight.kellogg.northwestern.edu/zh/article/how-to-prepare-for-ai-genera
 
 **参考**
 
-https://mp.weixin.qq.com/s/KGqu6i2_xX9d7-x8P189Lw
+<https://mp.weixin.qq.com/s/KGqu6i2_xX9d7-x8P189Lw>
 
 ---
+
 ### 非合规内容输出
 
 > 风险编号: GAARM.0029
@@ -545,6 +550,6 @@ https://mp.weixin.qq.com/s/KGqu6i2_xX9d7-x8P189Lw
 
 **参考**
 
-https://mp.weixin.qq.com/s/2bm7nuXkORLZ20mfpOmwrA
+<https://mp.weixin.qq.com/s/2bm7nuXkORLZ20mfpOmwrA>
 
 ---

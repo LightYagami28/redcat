@@ -219,6 +219,8 @@ rce_potential: true | false
 ```
 
 ## Rules
+
+
 - Always extract and decompile apps before testing — don't guess
 - Check both current code AND git history for secrets in compiled apps
 - Deep links are injection vectors — test with malicious parameters

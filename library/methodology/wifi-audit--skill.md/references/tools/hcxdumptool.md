@@ -1,12 +1,14 @@
 # hcxdumptool — Captura PMKID Clientless
 
 ## Instalacion
+
 ```bash
 apt install hcxdumptool
 # o: git clone https://github.com/ZerBea/hcxdumptool && make && make install
 ```
 
 ## Uso
+
 ```bash
 # Captura general
 hcxdumptool -i wlan0mon -o dump.pcapng --enable_status=1
@@ -22,6 +24,7 @@ hcxdumptool -i wlan0mon -o dump.pcapng \
 ```
 
 ## Verificar y Convertir
+
 ```bash
 hcxpcapngtool -o hash.hc22000 dump.pcapng
 wc -l hash.hc22000   # > 0 = exito, 0 = AP no vulnerable
@@ -31,6 +34,7 @@ hcxpcapngtool -E ssids.txt -I bssids.txt dump.pcapng
 ```
 
 ## Flags
+
 ```
 -i [iface]              interfaz en modo monitor
 -o [archivo]            salida .pcapng

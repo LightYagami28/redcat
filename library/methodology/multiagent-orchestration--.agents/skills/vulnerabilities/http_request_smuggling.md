@@ -10,6 +10,7 @@ HTTP request smuggling (HRS) exploits disagreements between a front-end proxy an
 ## Attack Surface
 
 **Infrastructure Topologies**
+
 - CDN or load balancer in front of origin server (Cloudflare, Nginx, HAProxy, AWS ALB)
 - Reverse proxy chains (Nginx → Gunicorn, HAProxy → Node.js, Varnish → Apache)
 - API gateways forwarding to microservices
@@ -17,11 +18,13 @@ HTTP request smuggling (HRS) exploits disagreements between a front-end proxy an
 - Tunneling servers or WAFs that terminate and re-forward requests
 
 **HTTP Versions in Play**
+
 - HTTP/1.1: CL.TE and TE.CL classic smuggling
 - HTTP/2: H2.CL (downgrade injects Content-Length) and H2.TE (injects Transfer-Encoding)
 - HTTP/3: emerging QUIC-based desync (less common, research-stage)
 
 **Parser Differentials**
+
 - Treatment of duplicate `Content-Length` headers
 - Handling of `Transfer-Encoding: chunked` when `Content-Length` is also present
 - Chunk size obfuscation via whitespace, tab, case, or invalid extensions
@@ -50,6 +53,7 @@ Transfer-Encoding: chunked
 
 G
 ```
+
 The `G` is left in the back-end's socket buffer and prepended to the next request.
 
 ### TE.CL — Front-end uses Transfer-Encoding, Back-end uses Content-Length
@@ -184,7 +188,7 @@ Send two requests in sequence. If the second request receives an unexpected resp
 ```http
 Transfer-Encoding: xchunked        # non-standard value, some FE ignore, BE accept
 Transfer-Encoding: chunked         # leading space before value (0x20 byte after colon+space)
-Transfer-Encoding:	chunked        # tab character before value
+Transfer-Encoding: chunked        # tab character before value
 Transfer-Encoding: x
 Transfer-Encoding: chunked         # duplicate TE headers, BE uses last
 ```

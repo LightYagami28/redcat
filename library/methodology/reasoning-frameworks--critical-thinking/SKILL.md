@@ -39,6 +39,7 @@ Use extended thinking to reason about:
 5. **What data does it handle?** — PII, financial, health records, credentials, UGC, internal business data. Sensitivity level?
 
 **Sources of evidence** (use what's available in brief):
+
 - Director brief: target URL, technology context, finding description
 - Intelligence-analyst Application Model (if provided)
 - HTTP traffic in Caido: response bodies, API structures, error messages
@@ -196,6 +197,7 @@ Using Application Model from Tiers 1 and 2, reason about where intended model mi
 5. **Missing controls** — What security controls SHOULD exist given data sensitivity and org context, but might be absent?
 
 **Prioritize hypotheses by:**
+
 - Impact: Worst case if deviation exists?
 - Likelihood: How commonly is this control missed?
 - Evidence: Does brief or traffic provide specific signals?

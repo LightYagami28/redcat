@@ -178,7 +178,7 @@ jq '.mcpServers | to_entries[] | {
 ### 2.4 MCP Server Risk Scoring
 
 | Indicator | Severity | Rationale |
-|-----------|----------|-----------|
+| -----------|----------|-----------|
 | Command executes remote code | CRITICAL | `curl | bash`, `wget | sh` |
 | Unscoped npm/npx packages | HIGH | Supply chain risk |
 | Cloud credentials in env | HIGH | AWS, Azure, GCP keys |
@@ -819,7 +819,7 @@ Top Concerns:
 ### Trigger Routes
 
 | Detection | Trigger Skill |
-|-----------|---------------|
+| -----------|---------------|
 | pfSense detected | `pentest-pfsense` |
 | cPanel/WHM detected | `pentest-exploitation` (CVE-2026-41940) |
 | AWS credentials found | `pentest-post-exploitation` (WorstAssume) |

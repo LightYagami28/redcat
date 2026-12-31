@@ -155,7 +155,7 @@ if exif:
 ## Common backup contents by app package
 
 | Package | Interesting content |
-|---------|-------------------|
+| ---------|-------------------|
 | `com.android.contacts` | Google account email, contact data |
 | `com.android.inputmethod.latin` | Keyboard user dictionary (typed words) |
 | `com.android.dialer` | Call history, voicemail metadata |

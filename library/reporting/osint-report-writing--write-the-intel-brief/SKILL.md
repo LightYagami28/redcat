@@ -148,7 +148,7 @@ separately, encrypted, under the retention limit in
 Then match the format to the reader:
 
 | Audience | Shape |
-|---|---|
+| ---|---|
 | Client or executive | One-page BLUF, judgements with probability and confidence, business implication, no tool names in the body |
 | Incident responder | Judgements plus a machine-usable indicator table (selectors, first/last seen, confidence) and the raw artefacts |
 | Legal or regulatory | Observation-only body, inferences separated and labelled, chain of custody and hashes per exhibit, method appendix, nothing redacted without a log |

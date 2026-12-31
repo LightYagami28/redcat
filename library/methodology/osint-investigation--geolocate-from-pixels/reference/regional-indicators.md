@@ -16,7 +16,7 @@ Identify the script first, the language second, the country third. Most errors
 happen because someone skipped to the third step.
 
 | What you see | Implies |
-|---|---|
+| ---|---|
 | Latin with `ș ț ă î â` | Romanian — Romania or Moldova. |
 | Latin with `ő ű` | Hungarian. With `ą ę ł ń ś ź ż` — Polish. With `ě š č ř ž ů` — Czech. With `ĺ ľ ŕ ô` — Slovak. |
 | Latin with `å ä ö` | Swedish or Finnish. With `å æ ø` — Norwegian or Danish. Finnish shows very long words and doubled vowels. |

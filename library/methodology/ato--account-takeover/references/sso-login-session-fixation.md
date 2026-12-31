@@ -62,6 +62,7 @@ SSO initiation lacks anti-CSRF token verification. `session_id` at flow start is
 ```
 
 **Test Checklist:**
+
 - [ ] SSO redirect URL CSRF-protected?
 - [ ] SSO initiation sets predictable session token?
 - [ ] Session upgrade retains original session ID after auth?
@@ -92,6 +93,7 @@ Access-Control-Allow-Credentials: true
 ```
 
 **Combined Flow:**
+
 1. Victim visits page rendering attacker's SVG
 2. SVG executes JS in `cdn.target.example.com` context
 3. Credentialed CORS request to `api.target.example.com` — allowed (wildcard trusted)

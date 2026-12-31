@@ -3,7 +3,7 @@
 ## EZ Tools Suite
 
 | Tool | Artifact | Description |
-|------|----------|-------------|
+| ------|----------|-------------|
 | `MFTECmd.exe` | $MFT | Parse Master File Table |
 | `PECmd.exe` | Prefetch | Parse prefetch files for execution history |
 | `LECmd.exe` | LNK | Parse shortcut files |
@@ -28,7 +28,7 @@
 ## Key Artifacts and Locations
 
 | Artifact | Path | Evidence |
-|----------|------|----------|
+| ----------|------|----------|
 | $MFT | `C:\$MFT` | File creation/modification/access |
 | Prefetch | `C:\Windows\Prefetch\` | Program execution with timestamps |
 | LNK Files | `%APPDATA%\Microsoft\Windows\Recent\` | Recently accessed files |
@@ -39,13 +39,13 @@
 ## Python Libraries
 
 | Library | Version | Purpose |
-|---------|---------|---------|
+| ---------|---------|---------|
 | `subprocess` | stdlib | Execute EZ tools |
 | `csv` | stdlib | Parse CSV output |
 | `json` | stdlib | Report generation |
 
 ## References
 
-- Eric Zimmerman Tools: https://ericzimmerman.github.io/
-- SANS Windows Forensic Analysis Poster: https://www.sans.org/posters/windows-forensic-analysis/
-- EZ Tools GitHub: https://github.com/EricZimmerman
+- Eric Zimmerman Tools: <https://ericzimmerman.github.io/>
+- SANS Windows Forensic Analysis Poster: <https://www.sans.org/posters/windows-forensic-analysis/>
+- EZ Tools GitHub: <https://github.com/EricZimmerman>

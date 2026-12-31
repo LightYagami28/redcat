@@ -105,7 +105,7 @@ Test-NetConnection -ComputerName #{target}
 
 ### Atomic Test 4: Check internet connection using Test-NetConnection in PowerShell (TCP-HTTP)
 
-Check internet connection using PowerShell's Test-NetConnection cmdlet and the TCP protocol to check for outbound HTTP (Port 80) access. The default target is www.google.com.
+Check internet connection using PowerShell's Test-NetConnection cmdlet and the TCP protocol to check for outbound HTTP (Port 80) access. The default target is <www.google.com>.
 
 **Supported Platforms:** windows
 

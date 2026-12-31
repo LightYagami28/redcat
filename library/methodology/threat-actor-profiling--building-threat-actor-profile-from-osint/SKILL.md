@@ -45,7 +45,7 @@ Threat actor profiling using OSINT systematically gathers and analyzes publicly 
 ## Prerequisites
 
 - Python 3.9+ with `shodan`, `requests`, `beautifulsoup4`, `maltego-trx`, `stix2` libraries
-- SpiderFoot (https://github.com/smicallef/spiderfoot) or SpiderFoot HX
+- SpiderFoot (<https://github.com/smicallef/spiderfoot>) or SpiderFoot HX
 - Maltego CE or Maltego XL for link analysis
 - API keys: Shodan, VirusTotal, AlienVault OTX, PassiveTotal/RiskIQ
 - MITRE ATT&CK knowledge for TTP mapping

@@ -7,7 +7,7 @@
 ### Required Fields
 
 | Field | Type | Description |
-|-------|------|-------------|
+| -------|------|-------------|
 | metadata | object | スキャンメタデータ |
 | metadata.scan_id | string | スキャンID (UUID) |
 | summary | object | 脆弱性サマリー |
@@ -16,7 +16,7 @@
 ### Validation Errors
 
 | Error | Description | Resolution |
-|-------|-------------|------------|
+| -------|-------------|------------|
 | Invalid JSON | JSONパースエラー | JSONフォーマットを確認 |
 | Missing metadata | metadataフィールドがない | security-scan出力を使用 |
 | Missing vulnerabilities | vulnerabilitiesフィールドがない | security-scan出力を使用 |
@@ -41,12 +41,12 @@ Error: File already exists (use --force to overwrite)
 
 | Variable | Description | Example |
 |----------|-------------|---------|
-| {{BASE_URL}} | ターゲットURL | http://localhost:8000 |
+| {{BASE_URL}} | ターゲットURL | <http://localhost:8000> |
 
 ### base-test.ts.tmpl
 
 | Variable | Description | Example |
-|----------|-------------|---------|
+| ----------|-------------|---------|
 | {{VULN_TYPE}} | 脆弱性タイプ | xss |
 | {{ENDPOINT}} | テスト対象エンドポイント | /users/{id} |
 | {{PAYLOAD}} | テストペイロード | <script>alert(1)</script> |
@@ -68,7 +68,7 @@ Error: File already exists (use --force to overwrite)
 | {{VULN_ID}} | 脆弱性ID | CSRF-001 |
 | {{ENDPOINT}} | テスト対象エンドポイント | /profile/update |
 | {{AUTH_ENDPOINT}} | 認証エンドポイント | /login |
-| {{AUTH_EMAIL}} | 認証用メールアドレス | test@example.com |
+| {{AUTH_EMAIL}} | 認証用メールアドレス | <test@example.com> |
 | {{AUTH_PASSWORD}} | 認証用パスワード | password |
 
 ### auth.spec.ts.tmpl
@@ -100,7 +100,7 @@ Error: File already exists (use --force to overwrite)
 XSSテストは3タイプに対応: reflected, dom, stored
 
 | Type | Description | Test Strategy |
-|------|-------------|---------------|
+| ------|-------------|---------------|
 | reflected | URLパラメータ経由のXSS | URL注入→DOM検証 |
 | dom | クライアントサイドでのXSS | DOM操作→スクリプト実行検証 |
 | stored | 保存後に表示されるXSS | 保存→表示ページで検証 |
@@ -188,7 +188,7 @@ Playwright設定ファイル。以下を含む:
 ## Supported Vulnerability Types
 
 | Type | Test Strategy |
-|------|---------------|
+| ------|---------------|
 | xss | DOM検証、レスポンスチェック |
 | csrf | トークン検証、リクエスト送信 |
 | sqli | エラーメッセージ検証 |

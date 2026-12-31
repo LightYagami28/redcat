@@ -18,6 +18,7 @@ metadata:
 ## When to invoke
 
 **Trigger phrases:**
+
 - "S3 bucket"
 - "exposed cloud"
 - "AWS key found"
@@ -27,6 +28,7 @@ metadata:
 ## In-scope check FIRST
 
 Cloud assets belong to the target — confirm scope:
+
 - `*.s3.amazonaws.com` — usually OOS unless explicitly in-scope OR you confirm bucket ownership via DNS/branding
 - Subdomains pointing to cloud services — see `[[subdomain-takeover]]`
 - Leaked credentials in code/apps belonging to target — usually in-scope as info disclosure
@@ -252,7 +254,7 @@ The S3 bucket `target-uploads`, used by `app.target.com` to store user-uploaded 
 ### Steps to reproduce
 1. Identified bucket via JS bundle on `https://app.target.com/static/main.js`:
    ```
-   uploadEndpoint: "https://target-uploads.s3.amazonaws.com"
+   uploadEndpoint: "<https://target-uploads.s3.amazonaws.com>"
    ```
 2. Test anonymous list:
    ```bash
@@ -262,18 +264,21 @@ The S3 bucket `target-uploads`, used by `app.target.com` to store user-uploaded 
    # 2026-05-30 14:32:19    192834 12345-id-card.jpg
    # ...
    ```
+
 3. Test anonymous read of a single object:
    ```bash
    aws s3 cp s3://target-uploads/12345-passport.jpg /tmp/sample.jpg --no-sign-request
    # Successfully downloaded — file is a user's passport photo
    ```
-4. ACL confirmation:
+2. ACL confirmation:
    ```bash
    aws s3api get-bucket-acl --bucket target-uploads --no-sign-request
    # Includes: "URI": "http://acs.amazonaws.com/groups/global/AllUsers" with READ permission
    ```
 
 ### Impact
+
+
 - 12M+ files exposed, including:
   - Passport scans
   - ID cards
@@ -284,6 +289,8 @@ The S3 bucket `target-uploads`, used by `app.target.com` to store user-uploaded 
 - Attackers can correlate filenames with user IDs (filenames include `{user_id}-{doctype}.{ext}`)
 
 ### Suggested fix
+
+
 1. Set bucket ACL to private:
    ```
    aws s3api put-bucket-acl --bucket target-uploads --acl private
@@ -293,11 +300,14 @@ The S3 bucket `target-uploads`, used by `app.target.com` to store user-uploaded 
 4. Audit other buckets for the same issue (see attached list of suspected siblings)
 
 ### What we did
+
+
 - Listed bucket via `--no-sign-request` (anonymous)
 - Downloaded ONE sample file to confirm readability
 - Deleted the sample locally
 - Did NOT download additional files
 - Did NOT redistribute
+
 ```
 
 ## Cross-references

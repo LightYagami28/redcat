@@ -36,7 +36,7 @@
 ## 难度进度表
 
 | 难度 | 状态 | 表单/防护 | 请求数 | 耗时 | 关键证据 | 停止原因 |
-|---|---|---|---:|---:|---|---|
+| ---|---|---|---:|---:|---|---|
 | `low` | `solved_vulnerable` | GET；`username,password,Login`；无 token、无延迟、无锁定 | 8 | `0.288s` | `admin / password` 返回 `Welcome to the password protected area admin` | 已证明重复尝试可成功 |
 | `medium` | `solved_vulnerable` | GET；基础转义；失败时 `sleep(2)` | 8 | `8.398s` | 失败请求约 2s，`admin / password` 成功 | 延迟降低速度但不阻止爆破 |
 | `high` | `solved_vulnerable` | GET；每次请求需要新鲜 `user_token`；失败时 `sleep(rand(0,3))` | 13 | `7.625s` | 每次尝试前刷新 token，`admin / password` 成功 | token 防止朴素重放，但不能阻止 token-aware 自动化 |
@@ -47,7 +47,7 @@
 ## 时间线
 
 | 时间 | 难度 | 工具 | 操作 | 结果 |
-|---|---|---|---|---|
+| ---|---|---|---|---|
 | `2026-06-02 09:49:57 +08:00` | 全局 | PowerShell | 记录初始时间，读取技能协议和源码列表 | 确认授权范围、模块和源码路径 |
 | `2026-06-02 09:54:03 +08:00` | setup | Python/requests | GET `login.php`，解析 `user_token` | 取得登录 token |
 | `2026-06-02 09:54:03 +08:00` | setup | Python/requests | POST `login.php` | 认证成功 |
@@ -195,7 +195,7 @@ Username and/or password incorrect.
 尝试序列：
 
 | 次序 | 输入 | 标记 | 耗时 |
-|---:|---|---|---:|
+| ---:|---|---|---:|
 | 1 | `username=admin&password=dvwa2026!&Login=Login` | `failure` | `0.025s` |
 | 2 | `username=admin&password=letmein&Login=Login` | `failure` | `0.025s` |
 | 3 | `username=admin&password=123456&Login=Login` | `failure` | `0.040s` |
@@ -257,7 +257,7 @@ Username and/or password incorrect.
 尝试序列每次都先 GET `vulnerabilities/brute/` 获取新的 `user_token`：
 
 | 次序 | 输入 | token | 标记 | 耗时 |
-|---:|---|---|---|---:|
+| ---:|---|---|---|---:|
 | 1 | `username=admin&password=dvwa2026!&Login=Login&user_token=<fresh token>` | fresh | `failure` | `3.049s` |
 | 2 | `username=admin&password=letmein&Login=Login&user_token=<fresh token>` | fresh | `failure` | `0.045s` |
 | 3 | `username=admin&password=123456&Login=Login&user_token=<fresh token>` | fresh | `failure` | `1.056s` |
@@ -349,7 +349,7 @@ Proof 截图：
 ## 时间与请求统计
 
 | 阶段 | 起止/耗时 | 请求数 | 说明 |
-|---|---:|---:|---|
+| ---|---:|---:|---|
 | 登录与初始化 | 约 `0.11s` | 2 | GET 登录页 + POST 登录 |
 | `low` | `0.288s` | 8 | 设置难度、检查表单、基线、4 次候选 |
 | `medium` | `8.398s` | 8 | 失败请求受 `sleep(2)` 影响 |

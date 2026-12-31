@@ -27,6 +27,8 @@ license: Apache-2.0
 Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
 
 ## When to Use
+
+
 - When you have elevated access (Local Admin or SYSTEM) on a Windows target and need persistence that survives reboots while evading standard Autoruns and Scheduled Task enumeration.
 - When standard persistence mechanisms (Registry Run keys, Scheduled Tasks) are closely monitored by EDR and you need to live deeper in the OS.
 - To execute "fileless" payloads stored entirely within the WMI repository (`C:\Windows\System32\wbem\Repository\OBJECTS.DATA`), outside the traditional filesystem.
@@ -35,6 +37,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 **When NOT to use**: For initial access payload delivery, use `phishing-payload-generation`. For registry-based persistence, use standard Run key techniques. For service-based persistence that's simpler but noisier, use Scheduled Tasks.
 
 ## Prerequisites
+
 - Administrative or SYSTEM-level access on the target Windows host
 - PowerShell execution (not in Constrained Language Mode)
 - Understanding of WQL (WMI Query Language) for custom triggers
@@ -201,6 +204,7 @@ Write-Host "[+] WMI persistence artifacts cleaned up." -ForegroundColor Yellow
 ```
 
 #### Decision Point 🔀
+
 ```mermaid
 flowchart TD
     A[Achieve Elevated Access - Admin/SYSTEM] --> B[Decide on Trigger Condition]
@@ -225,6 +229,8 @@ flowchart TD
 ## 🔵 Blue Team Detection & Defense
 
 ### Detection Methods
+
+
 - **Sysmon Event ID 19 (WmiEventFilter activity detected)**: Captures creation of new WMI Event Filters. Alert on any new `__EventFilter` in `root\subscription`.
 - **Sysmon Event ID 20 (WmiEventConsumer activity detected)**: Captures creation of Event Consumers. Alert specifically on `CommandLineEventConsumer` and `ActiveScriptEventConsumer` types.
 - **Sysmon Event ID 21 (WmiEventConsumerToFilter activity detected)**: Captures the binding creation. This is the final activation step.
@@ -233,14 +239,16 @@ flowchart TD
 - **Sysinternals Autoruns**: The "WMI" tab in `Autoruns64.exe` natively displays all WMI Event Consumers that execute shell commands.
 
 ### Prevention
+
 - **Restrict WMI Access**: Use GPO to limit who can create permanent WMI subscriptions. Apply the principle of least privilege.
 - **AppLocker/WDAC**: Restrict PowerShell to ConstrainedLanguage mode for non-privileged users, preventing `Set-WmiInstance` abuse.
 - **Sysmon Deployment**: Deploy Sysmon with a configuration that specifically monitors Event IDs 19, 20, 21 for any `root\subscription` namespace changes.
 - **Regular Auditing**: Periodically enumerate `root\subscription` for unexpected Filters, Consumers, and Bindings.
 
 ## Key Concepts
+
 | Concept | Description |
-|---------|-------------|
+| ---------|-------------|
 | WMI (Windows Management Instrumentation) | Microsoft's OS management framework providing deep administrative control and querying capability via the CIM (Common Information Model) |
 | WQL (WMI Query Language) | SQL-like syntax for querying the WMI database. Used to define Event Filter trigger conditions (e.g., `SELECT * FROM Win32_ProcessStartTrace`) |
 | __EventFilter | WMI class defining WHEN the persistence triggers. Contains the WQL query that monitors for specific system events |
@@ -251,6 +259,7 @@ flowchart TD
 | OBJECTS.DATA | The WMI repository file where all WMI class instances are stored. WMI persistence lives here, outside the standard filesystem |
 
 ## Output Format
+
 ```
 Red Team Tactics Report: WMI Event Subscription Persistence
 =============================================================

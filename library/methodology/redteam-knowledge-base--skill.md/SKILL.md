@@ -59,7 +59,7 @@ skill_view(name='china-redteam-knowledge', file_path='references/XX-name.md')
 ## 分类导航
 
 | 阶段 | Reference 文件 | 关键词 |
-|---|---|---|
+| ---|---|---|
 | 初始入侵 | `01-initial-access.md` | 钓鱼、Web攻击、外网打点、初始突破、信息收集 |
 | 代码执行 | `02-execution.md` | 进程注入、DLL注入、Shellcode、APC、线程劫持、映射注入 |
 | 持久化 | `03-persistence.md` | 计划任务、服务、注册表、WMI、COM劫持 |

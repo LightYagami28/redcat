@@ -187,7 +187,7 @@ Smali code                    → const-string with "AIza"
 Format: `AIza[A-Za-z0-9_-]{35}`
 
 | API | Risk | Mitigation |
-|-----|------|------------|
+| -----|------|------------|
 | Identity Toolkit | Account creation, enumeration | Restrict signup, enable protections |
 | Realtime Database | Read/write if rules allow | Proper security rules |
 | Remote Config | Read config parameters | Don't store secrets |

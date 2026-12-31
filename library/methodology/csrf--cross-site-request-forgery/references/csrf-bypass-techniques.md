@@ -11,7 +11,7 @@
 ## Bypass Vectors
 
 | Protection | Bypass |
-|---|---|
+| ---|---|
 | Token in form body | Reuse valid token from another session; test if validated at all |
 | Referer check (substring) | Host at `attacker.example.com/target.example.com/csrf.html` |
 | Referer check (any presence) | Remove with `<meta name="referrer" content="no-referrer">` |

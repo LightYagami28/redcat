@@ -15,6 +15,7 @@ White-box code review finds vulnerabilities black-box testing misses — logic f
 ## Phase 0: Recon — Map the Codebase
 
 ### Language & Framework ID
+
 ```bash
 # Quick stack identification
 ls *.{py,js,ts,java,go,rb,php,cs} 2>/dev/null | head -20
@@ -30,12 +31,14 @@ grep -rn "Route\|routes" --include="*.rb" 2>/dev/null | head -20
 ```
 
 ### Auth Middleware Map
+
 ```bash
 grep -rn "authenticate\|authorize\|middleware\|@LoginRequired\|require_auth\|auth_required\|is_authenticated" \
   --include="*.{py,js,ts,java,go,rb,php}" 2>/dev/null | head -30
 ```
 
 ### Dependency Audit
+
 ```bash
 # Check for known-vulnerable versions
 python3 -c "
@@ -50,6 +53,8 @@ for name, ver in {**data.get('dependencies',{}), **data.get('devDependencies',{}
 ## Phase 1: Business Logic & Authorization Flaws
 
 ### Checklist
+
+
 - [ ] Are admin-only endpoints gated by server-side middleware?
 - [ ] Do object lookups verify user ownership?
 - [ ] Is mass assignment prevented (allowlist vs denylist)?
@@ -59,6 +64,7 @@ for name, ver in {**data.get('dependencies',{}), **data.get('devDependencies',{}
 - [ ] Is there a `?admin=true` or `role` parameter in requests?
 
 ### Search Patterns
+
 ```bash
 # Missing auth on sensitive functions
 grep -rn "def.*admin\|def.*delete\|def.*modify\|def.*impersonate\|def.*reset" --include="*.py" 2>/dev/null
@@ -77,15 +83,18 @@ grep -rn "\.save()\|\.update()\|\.create()\|UPDATE\|INSERT INTO" --include="*.{p
 ## Phase 2: Injection Flaws
 
 ### SQL Injection
+
 ```bash
 # Raw SQL construction (parameter interpolation, not parameterized)
 grep -rn "execute(\|query(\|raw(\|RawSQL\|cursor\.execute\|db\.query\|db\.execute" --include="*.{py,js,ts,java,go,rb,php}" 2>/dev/null
 grep -rn "f\"SELECT\|f'SELECT\|\+ \"SELECT\|\`SELECT\|\"SELECT\|\+ 'SELECT\|format(SELECT" --include="*.{py,js,ts,go}" 2>/dev/null
 grep -rn "%s\|%d\|%f" --include="*.py" 2>/dev/null | grep -i "select\|insert\|update\|delete" 2>/dev/null
 ```
+
 **Detection:** Look for string concatenation or f-strings in SQL queries. Safe patterns use `?` placeholders (psycopg2), `%s` (mysql-connector with params tuple), or ORM methods without `.raw()`.
 
 ### NoSQL Injection
+
 ```bash
 grep -rn "\$where\|\$ne\|\$gt\|\$regex\|\$nin\|\$or\|\$and" --include="*.{js,ts}" 2>/dev/null
 grep -rn "findOne\|findByIdAndUpdate\|findByIdAndDelete\|updateOne" --include="*.{js,ts}" 2>/dev/null
@@ -93,6 +102,7 @@ grep -rn "findOne\|findByIdAndUpdate\|findByIdAndDelete\|updateOne" --include="*
 **Detection:** User input passed directly into MongoDB query operators without sanitization or type checking.
 
 ### Command Injection
+
 ```bash
 grep -rn "subprocess\|subprocess\.Popen\|subprocess\.call\|subprocess\.run\|os\.system\|os\.popen\|exec\|eval" --include="*.py" 2>/dev/null
 grep -rn "execSync\|exec(\|spawn(\|child_process\|shelljs" --include="*.{js,ts}" 2>/dev/null
@@ -102,12 +112,14 @@ grep -rn "exec\.Command\|exec\.Output\|os/exec" --include="*.go" 2>/dev/null
 **Detection:** User input passed to shell execution functions without strict allowlist validation.
 
 ### Server-Side Template Injection
+
 ```bash
 grep -rn "render_template_string\|Template(template)\|\.render(" --include="*.{py,js,ts,java}" 2>/dev/null
 grep -rn "template\|Template\|tpl\|jinja\|twig\|freemarker\|velocity\|thymeleaf" --include="*.{py,js,ts,java}" 2>/dev/null
 ```
 
 ### XSS (Reflected / Stored)
+
 ```bash
 # Backend — unsanitized output in HTML templates
 grep -rn "innerHTML\|outerHTML\|document\.write\|v-html\|dangerouslySetInnerHTML\|\|safe\b" --include="*.{html,js,ts,vue}" 2>/dev/null

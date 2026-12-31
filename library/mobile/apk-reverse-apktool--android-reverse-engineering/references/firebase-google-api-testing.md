@@ -11,7 +11,7 @@ This reference is invoked from Phase 9 of `SKILL.md`, and only after `scripts/fi
 Before running any test, extract these values from the decompiled APK:
 
 | Value | Typical location |
-|---|---|
+| ---|---|
 | `API_KEY` | `res/values/strings.xml` → `google_api_key`; `AndroidManifest.xml` → `com.google.android.maps.v2.API_KEY` |
 | `PROJECT_ID` | `res/values/strings.xml` → `project_id` |
 | `DB_URL` | `res/values/strings.xml` → `firebase_database_url` |
@@ -41,15 +41,18 @@ The automation script `scripts/test-firebase-google.sh` runs the full matrix bel
 ## 1. Firebase Authentication
 
 ### 1.1 Anonymous Signup
+
 ```bash
 curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${API_KEY}" \
   -H "Content-Type: application/json" \
   -d '{"returnSecureToken":true}' | python3 -m json.tool
 ```
+
 - **Open:** returns `idToken`, `refreshToken`, `localId` — save `idToken` as `$JWT` and reuse across the authenticated tests below.
 - **Blocked:** `ADMIN_ONLY_OPERATION` or `OPERATION_NOT_ALLOWED`.
 
 ### 1.2 Email/Password Signup
+
 ```bash
 curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${API_KEY}" \
   -H "Content-Type: application/json" \
@@ -57,6 +60,7 @@ curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=$
 ```
 
 ### 1.3 Email/Password Sign-In
+
 ```bash
 curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${API_KEY}" \
   -H "Content-Type: application/json" \
@@ -64,6 +68,7 @@ curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPa
 ```
 
 ### 1.4 Auth Providers for Email (user enumeration)
+
 ```bash
 curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:createAuthUri?key=${API_KEY}" \
   -H "Content-Type: application/json" \
@@ -72,6 +77,7 @@ curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:createAuthUr
 **Look for:** `registered: true/false` (enumeration), `allProviders` (enabled auth methods).
 
 ### 1.5 Google Sign-In Provider
+
 ```bash
 curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=${API_KEY}" \
   -H "Content-Type: application/json" \
@@ -80,6 +86,7 @@ curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signInWithId
 **Look for:** `OPERATION_NOT_ALLOWED` (disabled) vs `INVALID_IDP_RESPONSE` (enabled but bad token).
 
 ### 1.6 Apple Sign-In Provider
+
 ```bash
 curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=${API_KEY}" \
   -H "Content-Type: application/json" \
@@ -94,6 +101,7 @@ curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:sendVerifica
 ```
 
 ### 1.8 Email Link Sign-In
+
 ```bash
 curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=${API_KEY}" \
   -H "Content-Type: application/json" \
@@ -101,6 +109,7 @@ curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?
 ```
 
 ### 1.9 Password Reset (user enumeration)
+
 ```bash
 curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=${API_KEY}" \
   -H "Content-Type: application/json" \
@@ -109,6 +118,7 @@ curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?
 **Look for:** `EMAIL_NOT_FOUND` vs success (user exists → enumeration).
 
 ### 1.10 Custom Token Sign-In
+
 ```bash
 curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=${API_KEY}" \
   -H "Content-Type: application/json" \
@@ -127,12 +137,14 @@ curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=$
 ## 2. Firebase Realtime Database
 
 ### 2.1 Root Read (unauthenticated)
+
 ```bash
 curl -s "${DB_URL}/.json"
 curl -s "${DB_URL}/.json?shallow=true"
 ```
 
 ### 2.2 Common Paths
+
 ```bash
 for path in users config app_config settings stores products public version notifications orders customers messages; do
   echo "--- /${path} ---"
@@ -146,6 +158,7 @@ curl -s "${DB_URL}/.settings/rules.json"
 ```
 
 ### 2.4 Authenticated Read (requires `$JWT`)
+
 ```bash
 curl -s "${DB_URL}/.json?auth=${JWT}"
 curl -s "${DB_URL}/.json?shallow=true&auth=${JWT}"
@@ -155,6 +168,7 @@ done
 ```
 
 ### 2.5 Write Test (unauthenticated — always clean up)
+
 ```bash
 curl -s -X PUT "${DB_URL}/audit_test.json" -d '{"test":true}'
 curl -s -X DELETE "${DB_URL}/audit_test.json"
@@ -165,11 +179,13 @@ curl -s -X DELETE "${DB_URL}/audit_test.json"
 ## 3. Cloud Firestore
 
 ### 3.1 List Root Documents
+
 ```bash
 curl -s "https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents?key=${API_KEY}"
 ```
 
 ### 3.2 Common Collections
+
 ```bash
 for col in users customers orders products config settings app_config prescriptions stores notifications; do
   curl -s "https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/${col}?key=${API_KEY}&pageSize=3"

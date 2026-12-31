@@ -25,7 +25,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-|------------------------|-----------|-----------|
+| ------------------------|-----------|-----------|
 | Token/link/OTP returned in HTTP response body or header | Capture token directly from response | [token-disclosed-in-response.md](references/token-disclosed-in-response.md) |
 | `Host` header reflected in password reset email link | Host header poisoning via `X-Forwarded-Host` | [password-reset-link-poisoning.md](references/password-reset-link-poisoning.md) |
 | Multiple `email=` params accepted; CC/BCC or array syntax | HTTP parameter pollution on reset email delivery | [password-reset-parameter-pollution.md](references/password-reset-parameter-pollution.md) |
@@ -92,13 +92,16 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ## Technique Reference Index
 
 ### Overview
+
+
 | Reference | Covers |
 |-----------|--------|
 | [account-takeover-overview.md](references/account-takeover-overview.md) | Attack surface, categories, terminology |
 
 ### Password Reset Attacks
+
 | Reference | Covers |
-|-----------|--------|
+| -----------|--------|
 | [password-reset-link-poisoning.md](references/password-reset-link-poisoning.md) | Host header / X-Forwarded-Host poisoning |
 | [password-reset-parameter-pollution.md](references/password-reset-parameter-pollution.md) | Email param pollution, CC/BCC injection, arrays |
 | [password-reset-json-array-email-parameter-pollution-ato.md](references/password-reset-json-array-email-parameter-pollution-ato.md) | JSON array email param to multi-recipient |
@@ -107,6 +110,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 | [token-disclosed-in-response.md](references/token-disclosed-in-response.md) | Token/OTP/link in HTTP response |
 
 ### Identity and Normalization
+
 | Reference | Covers |
 |-----------|--------|
 | [input-normalization-ato.md](references/input-normalization-ato.md) | Gmail dots, unicode, case mapping collisions |
@@ -114,6 +118,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 | [account-pre-hijacking.md](references/account-pre-hijacking.md) | Register with existing email, pre-ATO patterns |
 
 ### OAuth, SSO and PKCE
+
 | Reference | Covers |
 |-----------|--------|
 | [oauth-sso-identity-binding-flaws.md](references/oauth-sso-identity-binding-flaws.md) | Email claim without ownership proof |
@@ -124,6 +129,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 | [zero-click-ato-graphql-sso-bypass.md](references/zero-click-ato-graphql-sso-bypass.md) | GraphQL SSO binding bypass |
 
 ### Session Management
+
 | Reference | Covers |
 |-----------|--------|
 | [session-management-failures.md](references/session-management-failures.md) | Post-logout reuse, cross-account cookie sharing |
@@ -132,12 +138,14 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 | [remember-me-cookie-auth-bypass.md](references/remember-me-cookie-auth-bypass.md) | Predictable/reusable remember-me token |
 
 ### Email and Verification
+
 | Reference | Covers |
 |-----------|--------|
 | [email-verification-bypass.md](references/email-verification-bypass.md) | Bot auto-click, context trust chain bypass |
 | [email-html-injection-token-exfiltration.md](references/email-html-injection-token-exfiltration.md) | HTML injection in email → token leak via img |
 
 ### Client-Side Chains
+
 | Reference | Covers |
 |-----------|--------|
 | [self-xss-escalation-ato.md](references/self-xss-escalation-ato.md) | Self-XSS via login CSRF / session switch |
@@ -147,6 +155,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 | [token-theft-via-analytics-login-csrf-referrer-leak-chain.md](references/token-theft-via-analytics-login-csrf-referrer-leak-chain.md) | Analytics script referrer leaks auth token |
 
 ### Provisioning and Access Control
+
 | Reference | Covers |
 |-----------|--------|
 | [invitation-system-vulnerabilities.md](references/invitation-system-vulnerabilities.md) | Token not bound to email, logic flaws |
@@ -154,6 +163,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 | [helpdesk-ticket-trick-ato.md](references/helpdesk-ticket-trick-ato.md) | Support ticket email verification bypass |
 
 ### IDOR and API Abuse
+
 | Reference | Covers |
 |-----------|--------|
 | [api-data-overexposure-ato.md](references/api-data-overexposure-ato.md) | Full document serialization, cross-account token leak |
@@ -162,6 +172,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 | [jwt-idor-cors-account-deactivation.md](references/jwt-idor-cors-account-deactivation.md) | JWT uid claim IDOR + CORS deactivation |
 
 ### Platform-Specific Attacks
+
 | Reference | Covers |
 |-----------|--------|
 | [cloud-identity-token-manipulation.md](references/cloud-identity-token-manipulation.md) | AWS Cognito alias takeover, token manipulation |
@@ -172,6 +183,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 | [android-mobile-auth-bypass.md](references/android-mobile-auth-bypass.md) | Android content provider, deeplink ATO |
 
 ### Miscellaneous and Advanced
+
 | Reference | Covers |
 |-----------|--------|
 | [miscellaneous-auth-bypass.md](references/miscellaneous-auth-bypass.md) | Unusual auth bypass patterns |

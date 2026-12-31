@@ -59,7 +59,7 @@ mimikatz # misc::skeleton
 ### Event IDs to Monitor
 
 | Event ID | Source | What to Look For |
-|----------|--------|------------------|
+| ----------|--------|------------------|
 | 7045 | System | Service/driver installation (unsigned drivers like `mimidrv.sys`) |
 | 7 | Sysmon | Driver load events for `mimidrv.sys` |
 | 10 | Sysmon | Suspicious access to `lsass.exe` from non-system processes |

@@ -38,45 +38,54 @@ misconfigured bucket — severity depends on downstream controls.**"
 ## Analysis Methodology — Five Layers
 
 ### Layer 1: Surface Analysis
+
 Parse input, identify individual misconfigurations. For each: what is exposed, who can access it,
 severity in isolation.
 
 ### Layer 2: Relationship Mapping
+
 Map how resources connect: IAM Role → services that assume it → permissions granted.
 S3 Bucket → who writes → is it input to Lambda/CodePipeline? Security Group → instances → IAM roles.
 VPC/Subnet → public? → metadata service accessible? Key Vault/KMS → who decrypts → what secrets?
 
 ### Layer 3: Attack Path Synthesis
+
 Chain findings through relationships. For each path: entry point → step-by-step exploitation →
 ultimate impact → blast radius → likelihood. Prioritize using the Attack Path Probability Scoring below.
 
 **Cross-path dependencies:** Paths are not isolated — one path can unlock another. Map the graph:
+
 - Does Path A's output (e.g., stolen SA token) enable Path B's entry point?
 - What is the chaining depth? (A → B = depth 2, A → B → C = depth 3)
 - Which path is the "keystone" that unlocks the most downstream paths?
 Flag keystone paths for priority remediation — fixing one keystone can collapse multiple chains.
 
 ### Layer 4: Lateral Movement & Persistence Assessment
+
 Evaluate what an attacker can reach AFTER initial compromise. Cross-account role chaining, SSM
 SendCommand to other instances, managed identity pivoting, CI/CD pipeline access. Check for
 persistence mechanisms: backdoor IAM users, trust policy modifications, federation backdoors.
 
 ### Layer 5: Detection & Evasion Gap Analysis
+
 For each attack path, assess the full detection stack — not just "is logging on":
 
 **Logging depth:**
+
 - CloudTrail: management events ON, but are **data events** enabled? (S3 object-level, Lambda invoke)
 - CloudTrail: `PutEventSelectors` with `readWriteType: WriteOnly` → read operations invisible
 - GCP: Data Access logs OFF by default for all services except BigQuery
 - Azure: diagnostic settings vary per resource — many not enabled by default
 
 **Detection pipeline:**
+
 - Are logs centralized to SIEM? Or sitting in individual account/project log buckets?
 - GuardDuty/Defender/SCC: active? Which findings enabled? Any suppression rules hiding alerts?
 - Log-based alerting: specific rules for this attack pattern, or generic noise?
 - Alert fatigue: will this finding actually be investigated, or buried in thousands of others?
 
 **Attacker evasion surface:**
+
 - Can attacker disable logging? (`StopLogging`, `DeleteTrail`, `logging.sinks.delete`)
 - Can attacker suppress alerts? (`DeleteDetector`, `DisableAlarmActions`, `logging.logMetrics.delete`)
 - Can attacker operate in unmonitored channels? (Cloud Shell, serial console, metadata API)
@@ -89,7 +98,7 @@ Load the relevant reference file(s) based on the input type. Each file contains 
 detail that the SKILL.md body intentionally does not duplicate.
 
 | Input Context | Reference File to Read |
-|---|---|
+| ---|---|
 | AWS IAM policies, PassRole, STS, Lambda roles | `references/aws-attack-paths.md` |
 | GCP IAM bindings, Service Accounts, actAs, DWD | `references/gcp-attack-paths.md` |
 | Azure RBAC, Entra ID, Managed Identity, App Regs | `references/azure-attack-paths.md` |

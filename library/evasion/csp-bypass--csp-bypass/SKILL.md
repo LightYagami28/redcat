@@ -67,7 +67,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 
 ### Policy Structure Exploits
 | Reference | Covers |
-|-----------|--------|
+| -----------|--------|
 | [csp-policy-injection-directive-override.md](references/csp-policy-injection-directive-override.md) | Injecting directives via reflected report-uri parameter |
 | [meta-tag-attribute-injection-csp-override.md](references/meta-tag-attribute-injection-csp-override.md) | Breaking out of meta tag attributes to override CSP |
 | [csp-bypass-techniques-overview.md](references/csp-bypass-techniques-overview.md) | Multi-technique overview: dangling markup, nonce, frame-ancestors |
@@ -87,6 +87,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 | [csp-bypass-gadget-reference-catalog.md](references/csp-bypass-gadget-reference-catalog.md) | 200+ JSONP/Angular/CDN/library gadget catalog |
 
 ### Framework Script Gadgets
+
 | Reference | Covers |
 |-----------|--------|
 | [angularjs-csp-bypass-script-gadgets.md](references/angularjs-csp-bypass-script-gadgets.md) | AngularJS ng-focus/orderBy/constructor chains; nonce extraction |

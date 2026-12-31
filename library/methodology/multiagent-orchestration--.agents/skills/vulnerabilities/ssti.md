@@ -10,6 +10,7 @@ SSTI happens when user input reaches a template engine as syntax instead of as d
 ## Attack Surface
 
 **Input shapes that reach the renderer**
+
 - Form fields, query / path / header values, cookies, JSON / GraphQL variables
 - Filenames and file metadata processed by document / report templates
 - Email subject / body / template-selector fields
@@ -17,12 +18,14 @@ SSTI happens when user input reaches a template engine as syntax instead of as d
 - Markdown / WYSIWYG content rendered through a templating layer downstream
 
 **Code patterns that enable injection**
+
 - User input concatenated into a template string before `render(template_str)` instead of passed as a context variable to `render(template_obj, context)`
 - "Template editor" features for tenants / admins where the *template itself* is user-controllable
 - `format()` / `sprintf()` / printf-style chains with user-controlled format string downstream of a template
 - YAML / TOML / JSON values whose strings are later evaluated through a template
 
 **Engines in scope**
+
 - Python: Jinja2, Mako, Django (limited)
 - Java: Velocity, Freemarker, Thymeleaf (with SpEL), JSP EL
 - JS / Node: Handlebars, Nunjucks, EJS, Pug, Marko, Dust
@@ -52,7 +55,7 @@ SSTI happens when user input reaches a template engine as syntax instead of as d
 The classic differential probe — most engines evaluate exactly one of these, identifying themselves:
 
 | Probe | Renders to | Engine family |
-|---|---|---|
+| ---|---|---|
 | `{{7*7}}` | `49` | Jinja2 / Twig / Nunjucks |
 | `{{7*'7'}}` | `7777777` (Jinja) or `49` (Twig) | distinguishes Jinja from Twig |
 | `${7*7}` | `49` | Velocity / Freemarker / SpEL / JSP EL / Thymeleaf |
@@ -177,6 +180,7 @@ Handlebars itself is harder (default helpers are restricted), but custom helpers
 ## Bypass Techniques
 
 **Sandbox escape — generic patterns**
+
 - **Attribute lookup instead of direct access**: `{{x.__class__}}` blocked? try `{{x|attr('__class__')}}`
 - **Class walk to recover deleted builtins**: `{{[].__class__.__base__.__subclasses__()}}` enumerates everything loaded
 - **String constructor games**: `'__import__'.__class__` etc., when literal `__import__` is filtered
@@ -184,6 +188,7 @@ Handlebars itself is harder (default helpers are restricted), but custom helpers
 - **Implicit conversion**: object whose `__str__` / `toString` triggers code, coerced via concatenation
 
 **Filter and parser evasion**
+
 - Whitespace / case variants in keywords: `{{7 *7}}`, `{{ 7*7 }}`, `{{7*7}}`
 - String concatenation to assemble denylisted identifiers: `{{('__cl'+'ass__')}}`, `{{request|attr('__cl'~'ass__')}}` — splits a token without a comment (Jinja's lexer doesn't recognize `{#` inside expression mode, so SQL-style `/**/` token splitting doesn't work here)
 - Encoding layering: payload arrives URL-encoded, JSON-decoded, then template-rendered — pick the encoding that survives the filter but is decoded before render

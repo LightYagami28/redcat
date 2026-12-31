@@ -37,7 +37,7 @@ Do not describe an advanced redesign as a "theme" in code. Name it as a package 
 ## Capability Map
 
 | Requirement | Surface |
-|---|---|
+| ---|---|
 | Change all semantic colors | JSON theme |
 | Load/share theme with an extension | `package.json` `pi.themes` or conventional `themes/` |
 | Switch active theme | `ctx.ui.setTheme(nameOrTheme)` |
@@ -298,12 +298,12 @@ Manual redesign checks:
 
 Use these as implementation anchors:
 
-- Pi extension docs: https://pi.dev/docs/latest/extensions
-- Pi theme docs: https://pi.dev/docs/latest/themes
-- Pi TUI design article: https://mariozechner.at/posts/2025-11-30-pi-coding-agent/
-- Official extension examples: https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions
-- Public footer package pattern: https://github.com/jayshah5696/pi-agent-extensions
-- Public statusline package pattern: https://github.com/rytswd/pi-agent-extensions
+- Pi extension docs: <https://pi.dev/docs/latest/extensions>
+- Pi theme docs: <https://pi.dev/docs/latest/themes>
+- Pi TUI design article: <https://mariozechner.at/posts/2025-11-30-pi-coding-agent/>
+- Official extension examples: <https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions>
+- Public footer package pattern: <https://github.com/jayshah5696/pi-agent-extensions>
+- Public statusline package pattern: <https://github.com/rytswd/pi-agent-extensions>
 
 Local source paths to verify before coding against a checked-out Pi version:
 

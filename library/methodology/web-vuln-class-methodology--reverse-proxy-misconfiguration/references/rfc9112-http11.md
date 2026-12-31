@@ -59,6 +59,7 @@ Recipients of invalid request-line SHOULD respond with 400 (Bad Request) error.
 ### 3.2. Request Target
 
 Four forms of request target:
+
 - **origin-form**: `absolute-path [ "?" query ]` — most common, used with direct connections
 - **absolute-form**: `absolute-URI` — used with proxies
 - **authority-form**: `uri-host ":" port` — used only with CONNECT
@@ -183,6 +184,7 @@ Recipient MUST ignore unrecognized chunk extensions. Server ought to limit total
 #### 7.1.3. Decoding Chunked
 
 Process for decoding chunked:
+
 1. Read chunk-size, chunk-ext (if any), and CRLF.
 2. Read chunk-data of chunk-size octets.
 3. Read CRLF at end of chunk-data.

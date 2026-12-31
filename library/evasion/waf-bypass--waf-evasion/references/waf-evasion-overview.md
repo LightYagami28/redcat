@@ -30,7 +30,7 @@ GET /viewpost/%2f%2e%09%2e%5c%2f%2e%09%2e%5c%2fredirect%3fu=https:%2f%2fattacker
 WAFs inspect request bodies up to a limit. Front-load garbage to push real payload past inspection window.
 
 | WAF | Default Limit | Notes |
-|-----|--------------|-------|
+| -----|--------------|-------|
 | AWS WAF | 8KB | Configurable to 64KB per rule group |
 | Cloudflare | 128KB (free) | Plan-dependent |
 | Akamai | 8–64KB | Kona Site Defender varies |

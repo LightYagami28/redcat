@@ -10,16 +10,19 @@ Prototype pollution corrupts shared object prototypes (`Object.prototype`, `Arra
 ## Attack Surface
 
 **Languages & Runtimes**
+
 - JavaScript/TypeScript (browser and Node.js)
 - JSON parsers that preserve `__proto__`, `constructor`, `prototype` keys
 - Server-side template engines and config merge utilities
 
 **Input Vectors**
+
 - JSON request bodies, query strings, multipart form fields
 - URL-encoded nested objects (`__proto__[key]=value`)
 - WebSocket messages, GraphQL variables, file import formats (JSON, YAML)
 
 **Vulnerable Patterns**
+
 - Deep merge/extend: `lodash.merge`, `jQuery.extend`, custom `Object.assign` loops
 - Query parsers: `qs`, `body-parser` with nested object support
 - Client-side routing, state hydration, analytics SDK config merges
@@ -29,6 +32,7 @@ Prototype pollution corrupts shared object prototypes (`Object.prototype`, `Arra
 ### Client-Side Prototype Pollution
 
 **Gadget Effects**
+
 - Bypass auth checks reading `user.isAdmin` when polluted on prototype
 - DOM XSS via polluted properties consumed by `innerHTML`, `document.write`, script loaders
 - Cookie/session manipulation if app reads config from polluted defaults
@@ -49,6 +53,7 @@ Prototype pollution corrupts shared object prototypes (`Object.prototype`, `Arra
 ### Server-Side Prototype Pollution (Node.js)
 
 **Common Sinks**
+
 - `lodash.merge`, `lodash.defaultsDeep`, `deep-extend`, `merge-options`
 - Express/query parsers accepting nested objects
 - YAML `load()` (not `safeLoad`) with prototype keys
@@ -66,12 +71,14 @@ Gadget availability depends on package versions — enumerate `node_modules` in 
 ### Filter Bypasses
 
 **Key Sanitization Bypasses**
+
 - Unicode normalization: `__proto__` variants, fullwidth underscores
 - Nested forms: `constructor.prototype` instead of `__proto__`
 - Array pollution: `__proto__[0]`, `[].__proto__`
 - JSON `$` or `.` keys in some parsers (MongoDB-style operators overlap — see nosql_injection skill)
 
 **Freeze/Seal Gaps**
+
 - Pollution before `Object.freeze` on instance but not prototype
 - Pollution affecting newly created objects after merge
 

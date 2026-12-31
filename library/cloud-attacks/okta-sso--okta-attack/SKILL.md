@@ -138,6 +138,7 @@ Response structure reveals factor configuration:
 ```
 
 **Critical insight:** the factor list reveals which factors are available — phishing-resistance varies dramatically:
+
 - `webauthn` (FIDO2) — phishing-resistant
 - `question` (security questions) — extremely weak; KBA attacks
 - `sms` / `call` — phishing-able (push notification fatigue, SIM swap)
@@ -164,7 +165,7 @@ Discipline:
 
 ### Status codes to watch for
 | Response | Meaning |
-|---|---|
+| ---|---|
 | `200 status=MFA_REQUIRED` | **Password is VALID** — MFA challenge waiting |
 | `200 status=SUCCESS + sessionToken` | Full auth (only if MFA not required for this user) |
 | `200 status=PASSWORD_EXPIRED` | **Password is VALID** but user must change it |

@@ -158,7 +158,7 @@ hashcat -m 0 hashes.txt --show --potfile-path=pass1.pot
 ## Time Allocation (example: 100 hashes, GPU)
 
 | Pass | Attack | Expected time | Expected cracks |
-|------|--------|---------------|-------------------|
+| ------|--------|---------------|-------------------|
 | 1 | broad-wordlist + best64 | 30 min | 30-50% |
 | 2 | osint-wordlist + best64+toggles1 | 1 hour | +20-30% |
 | 3 | targeted-wordlist + micro-rules | 30 min | +10-15% |
@@ -177,7 +177,7 @@ hashcat -m 0 hashes.txt --show --potfile-path=pass1.pot
 ## Tool References
 
 | Tool | When to use |
-|------|-------------|
+| ------|-------------|
 | `hashcat` | Execute all passes (-a 0/1/3/6/7) |
 | `hashcat --potfile-path` | Save/resume progress to a specific potfile |
 | `hashcat --show` | Show cracked hashes from potfile (needs -m + original hashlist) |

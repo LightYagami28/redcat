@@ -18,6 +18,7 @@ Server reads first value for given name.
 // From evil.example.com
 document.cookie = "session_id=ATTACKER_KNOWN_SESSION; Domain=.example.com; Path=/; Secure";
 ```
+
 Victim visits main app → browser sends attacker's session (recently set) → victim operates under attacker's session.
 
 ### CSRF Token Fixation
@@ -39,7 +40,7 @@ Attacker sets known state, initiates OAuth w/ same state → victim's OAuth call
 Any subdomain control:
 
 | Source | Difficulty |
-|--------|-----------|
+| --------|-----------|
 | XSS on any subdomain | Low — single XSS suffices |
 | Subdomain takeover (dangling CNAME) | Medium |
 | Legitimate low-privilege app | Low |
@@ -66,6 +67,7 @@ Set-Cookie: __Host-session=abc123; Secure; Path=/; HttpOnly
 ```
 
 `__Host-` requirements:
+
 - `Secure` required
 - No `Domain` — host-only
 - `Path=/` required

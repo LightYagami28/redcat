@@ -22,7 +22,7 @@ This skill helps analyze macOS security mechanisms including launch constraints,
 ### Launch Constraint Types
 
 | Type | Description |
-|------|-------------|
+| ------|-------------|
 | **Self Constraints** | Rules the running binary must satisfy |
 | **Parent Process** | Rules the parent process must satisfy (e.g., `launchd`) |
 | **Responsible Constraints** | Rules for the process calling via XPC |
@@ -108,6 +108,7 @@ Use the script `scripts/find_unconstrained.py` to identify binaries with LC cate
 ### Category Structure
 
 Each category defines:
+
 - **Self Constraint**: What the binary itself must satisfy
 - **Parent Constraint**: What the parent process must be
 - **Responsible Constraint**: What the XPC caller must be
@@ -163,12 +164,14 @@ In macOS Sonoma, XPC services are responsible for themselves rather than the con
 ### Electron App Protection
 
 Even with parent constraints requiring LaunchServices, attackers can:
+
 - Use `open` command (can set environment variables)
 - Use Launch Services API (can indicate environment variables)
 
 ## Environment Constraints for Third-Party Apps
 
 Developers can define environment constraints in:
+
 - `launchd` property list files
 - Separate property list files used in code signing
 
@@ -185,7 +188,7 @@ Look for `Launch Constraints` section in output.
 ### Required Tools
 
 | Tool | Purpose | Installation |
-|------|---------|-------------|
+| ------|---------|-------------|
 | `pyimg4` | Extract IMG4/IM4P payloads | `pip install pyimg4` |
 | `trustcache` | Parse trust cache data | Download from GitHub releases |
 | `codesign` | Check app constraints | Built into macOS |
@@ -230,6 +233,7 @@ codesign -d -vvvv /Applications/YourApp.app | grep -A 20 "Launch Constraints"
 ### Binary Won't Execute
 
 If an Apple-signed binary refuses to run on Apple Silicon:
+
 1. Check if it's in the trust cache
 2. Verify the trust cache hasn't been corrupted
 3. Check for SIP violations
@@ -253,6 +257,7 @@ cp /System/Library/Security/OSLaunchPolicyData /tmp/
 ## Next Steps
 
 After analyzing trust caches:
+
 1. Identify unconstrained binaries (LC category 0)
 2. Cross-reference with known binaries to find gaps
 3. Check if any user-installed apps have environment constraints

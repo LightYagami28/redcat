@@ -3,6 +3,7 @@
 **Package:** `csurf` (npm) — Node.js/Express CSRF middleware (deprecated)
 
 Two bypass techniques:
+
 1. **Cookie tossing via subdomain XSS** — read `_csrf` secret, forge matching token, deliver via GET query parameter
 2. **Forged token via broken HMAC** — compute valid token using empty secret, no subdomain XSS required
 
@@ -24,6 +25,7 @@ Token format: `salt-hmac_value` (or `salt.hmac_value`).
 ## Variant 1: Cookie Tossing via Subdomain XSS
 
 **Design flaws exploited:**
+
 1. Secret in `_csrf` cookie in clear text — no signature/encryption
 2. No cookie signature checking — attacker can set arbitrary `_csrf` values
 3. `XSRF-TOKEN` cookie not validated — removing it → 200 OK
@@ -93,6 +95,7 @@ cat package.json | grep csurf
 ```
 
 **Test sequence:**
+
 1. Capture CSRF-protected request
 2. Modify token to invalid — does it reject?
 3. Remove token entirely — does it reject?

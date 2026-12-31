@@ -47,7 +47,7 @@ Sling script resolution runs **internally** and does NOT require ACL read on `/a
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-|------------------------|-----------|-----------|
+| ------------------------|-----------|-----------|
 | `cq:Page` request; sanitized field still sanitized normally | `rawcontent` selector strips HTML serializer sanitization → stored XSS (write access) | [sling-selector-attacks.md](references/sling-selector-attacks.md) |
 | Default AEM 404 reflects requested path | `<payload>.rawcontent.html` → reflected XSS (CVE-2022-30677) | [sling-selector-attacks.md](references/sling-selector-attacks.md) |
 | Custom 404 in place; 400 page still default | Chain `.savedsearch.rawcontent.html` → 400-page reflected XSS | [sling-selector-attacks.md](references/sling-selector-attacks.md) |
@@ -82,19 +82,23 @@ Deliver AEM payloads through `ccurl`: selector/suffix chains go in the URL, requ
 ## Technique Reference Index
 
 ### Fundamentals
+
+
 | Reference | Covers |
 |-----------|--------|
 | [aem-architecture-overview.md](references/aem-architecture-overview.md) | Author/publish/dispatcher, AMS vs CS, JCR + Jackrabbit, Sling resolution + precedence, node types, folder map (`/libs` `/apps` `/etc` `/content`), anonymous/everyone permission model |
 | [fingerprinting-recon.md](references/fingerprinting-recon.md) | AEM/version fingerprints, nuclei templates, CRX/Felix surfaces, etc.clientlibs proxy, black-box red flags (auth journey on AEM, legacy clientlib paths) |
 
 ### Selector & Dispatcher Attacks
+
 | Reference | Covers |
-|-----------|--------|
+| -----------|--------|
 | [sling-selector-attacks.md](references/sling-selector-attacks.md) | rawcontent XSS (CVE-2022-30677), savedsearch chaining, listParagraphs internal-resource invocation (CVE-2022-42351), queries-by-result reflected XSS (CVE-2022-42348), servlet definitions, fix details |
 | [dispatcher-bypass.md](references/dispatcher-bypass.md) | form selector suffix-as-path forwarding (CVE-2024-26029), selector/path/matrix-param bypasses, extension confusion, selector chaining to re-trigger blocked bugs |
 | [content-enumeration.md](references/content-enumeration.md) | `/bin/querybuilder.json` JCR search, querybuilder XML variant, DefaultGETServlet `.infinity.json`/`.N.json`/`.xml`, `/etc/packages` source+credential leak, 10k-node cap, traversal strategy |
 
 ### Post-Auth & Client-Side
+
 | Reference | Covers |
 |-----------|--------|
 | [aem-xss-gadgets.md](references/aem-xss-gadgets.md) | JSP (not XSS-safe) vs HTL/Sightly (`@context=unsafe`), author→admin component gadgets, clientlib sink hunting, moment.js format injection, jQuery `.text()`/`textContent` re-decode, `new URL()` hostname+pathname JS-URI |
@@ -103,6 +107,7 @@ Deliver AEM payloads through `ccurl`: selector/suffix chains go in the URL, requ
 ## Resources
 
 **Fuzzing payloads** (`references/wordlists/`):
+
 - `aem-selectors.txt` — selector wordlist for routing discovery
 - `aem-internal-resourcetypes.txt` — `/libs` resource paths for the `itemResourceType` gadget
 - `aem-sensitive-paths.txt` — querybuilder, CRX, Felix, infinity.json, package paths

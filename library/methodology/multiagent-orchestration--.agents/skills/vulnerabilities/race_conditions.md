@@ -10,15 +10,19 @@ Concurrency bugs enable duplicate state changes, quota bypass, financial abuse, 
 ## Attack Surface
 
 **Read-Modify-Write**
+
 - Sequences without atomicity or proper locking
 
 **Multi-Step Operations**
+
 - Check → reserve → commit with gaps between phases
 
 **Cross-Service Workflows**
+
 - Sagas, async jobs with eventual consistency
 
 **Rate Limits and Quotas**
+
 - Controls implemented at the edge only
 
 ## High-Value Targets

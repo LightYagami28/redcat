@@ -1,5 +1,6 @@
 <!-- ../detectors/object-group-expansion.md -->
 ---
+
 name: object-group-expansion
 description: Rerun inner detectors against the effective policy after expanding object-groups / address-groups / service-groups. Surfaces findings hidden behind named object references.
 ---
@@ -23,5 +24,6 @@ Modern firewalls heavily use named object-groups. A rule that reads `source=grp_
 - ISO/IEC 27001:2022 — `A.8.9` (configuration management)
 
 ## v0.2 / v0.3 plans
+
 - v0.2: transitively expand nested object-groups (group-of-groups) with cycle detection and depth-bounded recursion.
 - v0.3: emit a diff between the authored ruleset view and the effective-policy view, so auditors can show clients the exact delta their naming conventions are hiding.

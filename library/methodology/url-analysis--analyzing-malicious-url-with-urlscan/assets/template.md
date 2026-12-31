@@ -1,14 +1,18 @@
 # URL Analysis Report Template
 
 ## Analysis Information
+
+
 - **Analyst**: [Name]
 - **Date**: [YYYY-MM-DD]
 - **Case ID**: [CASE-XXXX]
 - **Source**: [User report / Email gateway / SIEM alert]
 
 ## URL Details
+
+
 | Field | Value |
-|---|---|
+| ---|---|
 | Original URL | |
 | Defanged URL | hxxps://... |
 | Final URL (after redirects) | |
@@ -16,6 +20,7 @@
 | Scan visibility | private/public |
 
 ## Page Analysis
+
 | Field | Value |
 |---|---|
 | Page Title | |
@@ -28,6 +33,7 @@
 | Login Form Detected | Yes/No |
 
 ## TLS Certificate
+
 | Field | Value |
 |---|---|
 | Issuer | |
@@ -37,13 +43,17 @@
 | Certificate Age | |
 
 ## Redirect Chain
+
+
 | # | URL | Status |
-|---|---|---|
+| ---|---|---|
 | 1 (original) | | |
 | 2 | | |
 | 3 (final) | | |
 
 ## Threat Intelligence Cross-Reference
+
+
 | Source | Result | Score |
 |---|---|---|
 | URLScan Verdict | | |
@@ -53,22 +63,31 @@
 | AbuseIPDB | | |
 
 ## IOCs Extracted
+
+
 ### Domains
+
 | Domain | Role | Reputation |
 |---|---|---|
 | | | |
 
 ### IP Addresses
+
+
 | IP | ASN | Country | Reputation |
 |---|---|---|---|
 | | | | |
 
 ### File Hashes
+
+
 | Hash (SHA-256) | Type | Size |
 |---|---|---|
 | | | |
 
 ## Classification
+
+
 - [ ] Phishing - Credential Harvesting
 - [ ] Phishing - Malware Delivery
 - [ ] Scam / Fraud
@@ -76,6 +95,8 @@
 - [ ] Inconclusive
 
 ## Recommended Actions
+
+
 - [ ] Block domain at proxy/firewall
 - [ ] Block IP at firewall
 - [ ] Add to email gateway blocklist
@@ -84,4 +105,5 @@
 - [ ] Request domain takedown
 
 ## Notes
+
 [Additional analysis observations]

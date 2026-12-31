@@ -23,7 +23,7 @@ Analyze the provided text for structural and compositional issues. Provide speci
 ## Composition Review
 
 | # | Principle | Status | Notes |
-|---|-----------|--------|-------|
+| ---|-----------|--------|-------|
 | 1 | Choose a suitable design and stick to it | Pass/Needs Work/N/A | [feedback] |
 | 2 | Make the paragraph the unit of composition | Pass/Needs Work/N/A | [feedback] |
 | 3 | Use the active voice | Pass/Needs Work/N/A | [feedback] |
@@ -43,6 +43,7 @@ Analyze the provided text for structural and compositional issues. Provide speci
 ### Principle 3: Active Voice
 
 **Passive voice found**:
+
 | Original | Suggested |
 |----------|-----------|
 | [passive construction] | [active alternative] |
@@ -58,7 +59,7 @@ Analyze the provided text for structural and compositional issues. Provide speci
 
 **Wordy phrases found**:
 | Original | Suggested |
-|----------|-----------|
+| ----------|-----------|
 | "the reason why is that" | "because" |
 | "in spite of the fact that" | "although" |
 | "the fact that he had arrived" | "his arrival" |
@@ -109,6 +110,7 @@ Analyze the provided text for structural and compositional issues. Provide speci
 **Word Economy**: [Tight/Some bloat/Verbose]
 
 **Top 3 Improvements**:
+
 1. [Most impactful structural change]
 2. [Second priority]
 3. [Third priority]

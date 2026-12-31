@@ -20,6 +20,7 @@ This skill helps security researchers and defenders understand, test, and defend
 ## When to use this skill
 
 Use this skill when:
+
 - You need to create test payloads for Windows Notepad Markdown mode
 - You want to generate detection rules for protocol handler abuse
 - You're researching CVE-2026-20841 or similar vulnerabilities
@@ -31,6 +32,7 @@ Use this skill when:
 ### The vulnerability
 
 Modern Windows applications that render Markdown/HTML often:
+
 1. Turn user-supplied links into clickable elements
 2. Hand them to `ShellExecuteExW` for processing
 3. Lack strict scheme allowlisting
@@ -79,6 +81,7 @@ This leads to code execution in the current user context when a victim clicks a 
 ### Network monitoring
 
 Monitor transfers of `.md` files over common document delivery ports:
+
 - `20/21` (FTP)
 - `80` (HTTP)
 - `443` (HTTPS)
@@ -92,6 +95,7 @@ Monitor transfers of `.md` files over common document delivery ports:
 ### Content inspection
 
 Parse Markdown links (standard and autolink) and look for **case-insensitive** dangerous schemes:
+
 - `file:`
 - `ms-appinstaller:`
 - Any non-HTTP(S) scheme reaching `ShellExecuteExW`

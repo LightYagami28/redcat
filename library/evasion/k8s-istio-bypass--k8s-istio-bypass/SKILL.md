@@ -40,7 +40,7 @@ curl <target-service>.<namespace>.svc.cluster.local
 runuser -u istio -- curl <target-service>
 ```
 
-> 参考: https://github.com/istio/istio/issues/4286
+> 参考: <https://github.com/istio/istio/issues/4286>
 
 ### AuthorizationPolicy DENY 绕过示例
 

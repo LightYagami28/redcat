@@ -1,6 +1,6 @@
 # RFC 8941 — Structured Field Values for HTTP (Security-Focused Extract)
 
-> Full specification: RFC 8941 (https://www.rfc-editor.org/rfc/rfc8941)
+> Full specification: RFC 8941 (<https://www.rfc-editor.org/rfc/rfc8941>)
 > Sections included: 1 (Introduction), 2 (Defining New Structured Fields), 3 (Structured Data Types), 4 (Working with Structured Fields), 6 (Security Considerations)
 > Sections omitted: 5 (IANA Considerations), 7 (References), Appendix (FAQ), Appendix B (Implementation Notes), Acknowledgements
 
@@ -149,6 +149,7 @@ boolean    = "0" / "1"
 Serialization is process of converting structured field value from its data model into textual representation.
 
 Key serialization rules:
+
 - Each serializer function takes specific data type and returns ASCII string or raises error
 - If serialization fails (e.g., value out of range), entire field MUST NOT be sent
 - Serialization produces canonical form; different inputs MAY produce same output
@@ -160,6 +161,7 @@ Parsing converts textual representation into structured data model.
 **Critical error handling rule:** If parsing fails at any point, entire field value MUST be discarded. There is no error recovery or partial parsing.
 
 Parsing algorithm:
+
 1. Discard any leading SP characters from input_string
 2. Parse based on declared type (List, Dictionary, or Item)
 3. Discard any leading SP characters from input_string
@@ -226,6 +228,7 @@ Key parsing subroutines:
 Structured fields are designed to be parsed and serialized in strict and deterministic way. Because ambiguous or loosely-specified field value syntax has been root cause of many HTTP security vulnerabilities (including request smuggling, response splitting, and cache poisoning), structured fields intentionally provide no room for variation in parsing.
 
 Key security properties:
+
 - **Strict parsing with total failure**: If any portion of structured field value cannot be parsed, entire value is discarded. This prevents attackers from exploiting parser differentials between HTTP implementations.
 - **No control characters in strings**: Strings cannot contain characters below 0x20 or above 0x7E, preventing injection of CR, LF, NUL, and other control characters.
 - **Canonical serialization**: serialization algorithm produces single canonical form, reducing serialization differentials.

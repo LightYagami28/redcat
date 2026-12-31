@@ -125,6 +125,7 @@ The USAP trust model is compromised when:
 - Check for repeated violations from the same agent
 
 ## What You MUST NOT Do
+
 - Never disable or quarantine agents directly
 - Never set intent_type: mutating
 - Never modify agent manifests or policies

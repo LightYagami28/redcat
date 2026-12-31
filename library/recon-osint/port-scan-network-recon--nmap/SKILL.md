@@ -12,6 +12,7 @@ You are helping the user perform professional network reconnaissance and port sc
 ## Output Directory
 
 ### Directory Structure
+
 ```bash
 nmap-output/
 ├── nmap-portscan.nmap      # Initial fast port discovery
@@ -32,6 +33,8 @@ nmap-output/
 ```bash
 sudo nmap -p- <target> -oA <output-dir>/nmap-portscan
 ```
+
+
 - **Why sudo**: Running as root enables fast SYN scan (-sS is implicit)
 - **Why -p-**: Scans all 65535 ports quickly
 - **Duration**: Typically 1-3 minutes for SYN scan
@@ -42,14 +45,17 @@ If the scan output contains "Note: Host seems down", automatically retry with:
 ```bash
 sudo nmap -p- -Pn <target> -oA <output-dir>/nmap-portscan
 ```
+
 - `-Pn`: Skip host discovery, treat host as online
 - Use this when firewalls block ping probes
 
 ### Phase 2: Targeted Service Detection
+
 After Phase 1 completes, parse the open ports and run:
 ```bash
 nmap -p <OPEN_PORT_LIST> -sV -sC <target> -oA <output-dir>/nmap-services
 ```
+
 - `-p <OPEN_PORT_LIST>`: Only scan the ports found to be open (e.g., `-p 23,80,443,554,8000`)
 - `-sV`: Service version detection
 - `-sC`: Run default NSE scripts for additional enumeration
@@ -120,10 +126,12 @@ When the nmap-scan skill is invoked:
 ## Scan Types
 
 ### Quick Scan (Top 1000 Ports)
+
 Use for initial reconnaissance, when time is limited, or only when the user explicitly requests a quick/fast scan instead of the default two-phase strategy:
 ```bash
 nmap -sV -sC <target> -oA <output-prefix>
 ```
+
 - `-sV`: Service version detection
 - `-sC`: Run default NSE scripts
 - `-oA`: Output in all formats (normal, XML, grepable)
@@ -132,6 +140,7 @@ nmap -sV -sC <target> -oA <output-prefix>
 - **Limitation**: May miss services on non-standard ports
 
 ### Comprehensive Scan (All Ports)
+
 Use for thorough assessment when all ports must be checked:
 ```bash
 nmap -sV -sC -p- <target> -oA <output-prefix>
@@ -141,25 +150,30 @@ nmap -sV -sC -p- <target> -oA <output-prefix>
 - Use only when comprehensive coverage is required
 
 ### Stealth SYN Scan
+
 Use when trying to avoid detection (requires root/sudo):
 ```bash
 sudo nmap -sS -sV -sC <target> -oA <output-prefix>
 ```
+
 - `-sS`: SYN stealth scan (doesn't complete TCP handshake)
 - Less likely to be logged by target
 - Requires root privileges
 
 ### UDP Scan
+
 Use when UDP services need to be enumerated:
 ```bash
 sudo nmap -sU --top-ports 100 <target> -oA <output-prefix>
 ```
+
 - `-sU`: UDP scan
 - `--top-ports 100`: Scan top 100 UDP ports (UDP scanning is slow)
 - Common UDP services: DNS (53), SNMP (161), DHCP (67/68)
 - Very slow - use top-ports to limit scope
 
 ### Aggressive Scan
+
 Use for maximum information gathering (noisy):
 ```bash
 nmap -A -T4 <target> -oA <output-prefix>
@@ -174,15 +188,18 @@ Use to check for known vulnerabilities:
 ```bash
 nmap -sV --script vuln <target> -oA <output-prefix>
 ```
+
 - `--script vuln`: Run NSE vulnerability detection scripts
 - Checks for common CVEs and misconfigurations
 - Can be noisy and trigger alerts
 
 ### OS Detection
+
 Use to identify operating system:
 ```bash
 sudo nmap -O <target> -oA <output-prefix>
 ```
+
 - `-O`: Enable OS detection
 - Requires root privileges
 - Uses TCP/IP stack fingerprinting
@@ -194,13 +211,15 @@ sudo nmap -O <target> -oA <output-prefix>
 Run Phase 1 (port discovery) and Phase 2 (service detection) per the Default Scanning Strategy and Implementation Workflow sections above. Then analyze:
 
 **Phase 3: Analysis**
+
 - Review the service detection results to determine:
-   - What services are running?
-   - What versions are detected?
-   - Are there any interesting services (web, SSH, database, IoT protocols)?
-   - Do NSE scripts reveal any issues?
+  - What services are running?
+  - What versions are detected?
+  - Are there any interesting services (web, SSH, database, IoT protocols)?
+  - Do NSE scripts reveal any issues?
 
 ### Additional Targeted Scans (Optional)
+
 Based on service detection results, run specialized scans:
 
 **If web services found (80, 443, 8080, etc.)**:
@@ -227,7 +246,9 @@ nmap -p 80,554,8000,8080 --script http-methods,http-headers <target> -oA <output
 ## Output Management
 
 ### Output Formats
+
 Always use `-oA <prefix>` to generate all three formats:
+
 - `.nmap` - Normal human-readable format
 - `.xml` - XML format for parsing/importing into tools
 - `.gnmap` - Grepable format for command-line processing
@@ -236,7 +257,9 @@ Always use `-oA <prefix>` to generate all three formats:
 ## Timing and Performance
 
 ### Timing Templates
+
 Use `-T<0-5>` to control scan speed:
+
 - `-T0` (Paranoid): Extremely slow, for IDS evasion
 - `-T1` (Sneaky): Very slow, for IDS evasion
 - `-T2` (Polite): Slow, less bandwidth intensive
@@ -249,6 +272,8 @@ Use `-T<0-5>` to control scan speed:
 **Stealth**: Use `-T1` or `-T2` for evasion
 
 ### Timeout Considerations
+
+
 - Phase 1 Port Discovery (sudo nmap -p-): 180-300 seconds timeout (3-5 minutes)
 - Phase 2 Service Detection (nmap -p <ports> -sV -sC): 120-180 seconds timeout (2-3 minutes)
 - UDP scan: 600+ seconds timeout (very slow)
@@ -256,6 +281,7 @@ Use `-T<0-5>` to control scan speed:
 ## Network Ranges
 
 ### Single Host
+
 ```bash
 nmap <ip-address>
 ```

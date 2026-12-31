@@ -29,7 +29,7 @@ Both author and publish start as a **quickstart JAR** that unpacks `crx-quicksta
 ## Technology Stack
 
 | Component | Role | Security note |
-|---|---|---|
+| ---|---|---|
 | Apache Felix | OSGi container for JAR bundles | `/system/console` if exposed |
 | Apache Jackrabbit (JCR) | Content repository — everything is nodes, stored as binary on disk, visualised as folders/files | No SQL DB; querybuilder is the search interface |
 | Apache Sling | Maps HTTP request → render code via `sling:resourceType` / `sling:resourceSuperType` + selectors/suffix/extension | The routing layer the CVEs abuse |

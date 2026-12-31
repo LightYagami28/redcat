@@ -21,6 +21,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 ### Execution Pattern (Allocate-Write-Execute)
 
 Avoid direct `PAGE_EXECUTE_READWRITE` — prefer:
+
 1. Allocate with `PAGE_READWRITE`
 2. Write shellcode to allocated region
 3. Call `VirtualProtect` to switch to `PAGE_EXECUTE_READ`
@@ -35,7 +36,7 @@ VirtualProtect(dest, 0x1234, PAGE_EXECUTE_READ, &old);
 ### Position-Independent Code (PIC) Techniques
 
 | Method | Platform | Notes |
-|--------|----------|-------|
+| --------|----------|-------|
 | Call/Pop | Windows | Push next addr, pop into register |
 | FPU state | Windows | `fstenv` saves instruction pointer |
 | SEH | Windows | Exception handler stores EIP |
@@ -81,6 +82,7 @@ r @r8           # check register
 ### Allocation Phase
 
 Avoid `RWX` allocations — use two-step:
+
 - `VirtualAllocEx` / `NtAllocateVirtualMemory` — allocate `RW`
 - `ZwCreateSection` + `NtMapViewOfSection` — alternative approach
 - After writing: `VirtualProtectEx` to switch to `RX`
@@ -93,6 +95,7 @@ Avoid `RWX` allocations — use two-step:
 - `memcpy` to mapped section
 
 **Evasion tips:**
+
 - Prepend shellcode with dummy opcodes
 - Split into chunks, write in randomized order
 - Add delays between writes
@@ -102,7 +105,7 @@ Avoid `RWX` allocations — use two-step:
 Most scrutinized step — EDR checks thread start address against image-backed memory:
 
 | Technique | Notes |
-|-----------|-------|
+| -----------|-------|
 | `CreateRemoteThread` / `ZwCreateThreadEx` | Loud, heavily monitored |
 | `NtSetContextThread` | Hijack suspended thread |
 | `NtQueueApcThreadEx` | APC injection |
@@ -110,6 +113,7 @@ Most scrutinized step — EDR checks thread start address against image-backed m
 | ThreadlessInject | No new threads created |
 
 **Indirect execution resources:**
+
 - [FlavorTown](https://github.com/Wra7h/FlavorTown)
 - [AlternativeShellcodeExec](https://github.com/aahmad097/AlternativeShellcodeExec)
 - [ThreadlessInject](https://github.com/epi052/ThreadlessInject)
@@ -119,7 +123,7 @@ Most scrutinized step — EDR checks thread start address against image-backed m
 ## PE-to-Shellcode Conversion
 
 | Tool | Purpose |
-|------|---------|
+| ------|---------|
 | [Donut](https://github.com/TheWover/donut) | EXE/DLL → shellcode |
 | [sRDI](https://github.com/monoxgas/sRDI) | DLL → position-independent shellcode |
 | [Pe2shc](https://github.com/hasherezade/pe_to_shellcode) | PE → shellcode |
@@ -138,7 +142,7 @@ Most scrutinized step — EDR checks thread start address against image-backed m
 ## Shellcode Storage & Hiding
 
 | Location | Risk | Notes |
-|----------|------|-------|
+| ----------|------|-------|
 | Hardcoded in `.text` | Medium | Requires recompile; stored `RW/RO` |
 | PE Resources (`RCDATA`) | High | Most scanned by AV |
 | Extra PE section | Medium | Use second-to-last section |
@@ -146,6 +150,7 @@ Most scrutinized step — EDR checks thread start address against image-backed m
 | Internet-hosted | Variable | [SharpShooter](https://github.com/mdsecactivebreach/SharpShooter) |
 
 **Certificate Table technique** (recommended):
+
 - Pad Certificate Table with shellcode bytes; update PE headers
 - Backdoor only the loader DLL (e.g., `ffmpeg.dll` in `teams.exe`)
 - Main executable signature remains valid; only the DLL signature breaks
@@ -168,12 +173,14 @@ Most scrutinized step — EDR checks thread start address against image-backed m
 ### Local vs Remote Injection
 
 Remote injection is more detectable:
+
 - `CFG` / `CIG` enforcement
 - ETW Ti feeds
 - EDR call-stack back-tracing (`NtOpenProcess` invocation source)
 - More scrutinized steps: OpenProcess → Allocate → Write → Execute
 
 **Defender bypass tools** ([DefenderBypass](https://github.com/hackmosphere/DefenderBypass)):
+
 - `myEncoder3.py` — XOR-encrypt binary shellcode
 - `InjectBasic.cpp` — basic C++ injector
 - `InjectCryptXOR.cpp` — XOR decrypt + inject

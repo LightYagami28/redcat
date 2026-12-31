@@ -72,6 +72,7 @@ aws iam list-roles
 ```
 
 #### Decision Point 🔀
+
 ```mermaid
 flowchart TD
     A[Discover Pool IDs ] --> B{Identity Pool Access? ]}
@@ -81,9 +82,11 @@ flowchart TD
 ```
 
 ## 🔵 Blue Team Detection & Defense
+
 - **Disable Unauthenticated Access**: **Attribute Write Permissions**: **Least Privilege IAM**: Key Concepts
 | Concept | Description |
 |---------|-------------|
+
 ## Output Format
 ```
 Aws Cognito Abuse — Assessment Report

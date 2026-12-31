@@ -25,12 +25,15 @@ license: Apache-2.0
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
 ## When to Use
+
+
 - When investigating a compromised Windows system to answer the question: "Did the attacker actually run this tool/malware?"
 - To build a timeline of threat actor activities by examining execution timestamps and accessed files.
 - When an attacker has deleted their malware, but the prefetch file remains as evidence.
 
 
 ## Prerequisites
+
 - Forensic image or live access to the affected system(s)
 - Forensic workstation with analysis tools (Autopsy, Volatility, Timeline Explorer)
 - Chain of custody documentation initiated for evidence handling
@@ -40,7 +43,7 @@ license: Apache-2.0
 
 ### Phase 1: Locating and Understanding Prefetch Files
 
-Prefetch files are typically located at `C:\Windows\Prefetch`. 
+Prefetch files are typically located at `C:\Windows\Prefetch`.
 They are named ending with `.pf` (e.g., `CMD.EXE-4A81B364.pf`).
 
 *Note: Prefetch is enabled by default on Windows Client OS architectures but may be disabled on Windows Servers.*
@@ -56,6 +59,7 @@ They are named ending with `.pf` (e.g., `CMD.EXE-4A81B364.pf`).
 ### Phase 3: Interpreting the Output
 
 When examining the parsed output, focus on:
+
 - **Run Count**: How many times was the binary executed?
 - **Execution Times**: Up to 8 previous execution timestamps (depending on OS version). Last execution time is crucial for timeline building.
 - **Files/Directories Accessed**: The directories and files the program loaded (e.g., DLLs, configuration files, text files the attacker interacted with).
@@ -67,6 +71,7 @@ When examining the parsed output, focus on:
 ```
 
 #### Decision Point 🔀
+
 ```mermaid
 flowchart TD
     A[Locate Prefetch Folder ] --> B{Prefetch Enabled? ]}
@@ -76,9 +81,13 @@ flowchart TD
 ```
 
 ## 🔵 Blue Team Detection & Defense
+
+
 - **Monitor Deletion of Prefetch Files**: **Centralized Forensics Collection**: **Threat Hunting via File Paths**: Key Concepts
 | Concept | Description |
 |---------|-------------|
+
+
 ## Output Format
 ```
 Windows Prefetch Analysis — Assessment Report
@@ -114,10 +123,13 @@ Recommendations:
 
 ## 📚 Shared Resources
 > For cross-cutting methodology applicable to all vulnerability classes, see:
+>
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
 > - [`_shared/references/elite-report-writing.md`](../_shared/references/elite-report-writing.md) — HackerOne-optimized report writing, CWE quick reference
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
+
+
 - SANS InfoSec Reading Room: [Prefetch Forensics](https://www.sans.org/white-papers/36972/)
 - Eric Zimmerman Tools: [PECmd](https://ericzimmerman.github.io/#!index.md)

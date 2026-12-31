@@ -11,7 +11,7 @@ Cheat Engine is a powerful memory scanning and modification tool for analyzing r
 
 ## Quick Start
 
-1. **Download** from https://www.cheatengine.org/downloads.php
+1. **Download** from <https://www.cheatengine.org/downloads.php>
 2. **Complete the built-in tutorial** - highly recommended for learning the interface
 3. **Attach to a process** - click the computer icon and select the target process
 
@@ -145,11 +145,12 @@ originalcode:
 returnhere:
 ```
 
-6. **Click Execute** to inject the code
+1. **Click Execute** to inject the code
 
 ### 1-byte JMP (CE 7.5+)
 
 For size-constrained routines:
+
 - CE automatically generates a 1-byte JMP stub (0xEB)
 - Installs an SEH handler and places INT3 at original location
 - Enables "tight" hooks in packed or constrained code

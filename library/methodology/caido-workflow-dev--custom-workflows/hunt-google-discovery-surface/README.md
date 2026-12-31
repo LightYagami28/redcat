@@ -30,6 +30,7 @@ Three high-value Google API surface signals:
   - Slugs: `discovery-fetch`, `label-<label-value>`, `rpc-endpoint`
 
 For discovery fetches, the description includes:
+
 - Doc title and description (parsed from the JSON response)
 - Method count
 - Whether the doc is marked private
@@ -37,11 +38,13 @@ For discovery fetches, the description includes:
 - Recommended label expansions
 
 For label hits:
+
 - The exact label value
 - Recommendation to fetch discovery with/without the label and diff
 - Alternative label names to try
 
 For RPC endpoints:
+
 - The protobuf service name and method
 - Pointer to GitHub cross-reference and the ProtoJSON error-oracle workflow
 
@@ -52,15 +55,18 @@ For RPC endpoints:
 ## Next steps
 
 For discovery fetches:
+
 1. Save the discovery JSON. Diff method IDs against URL paths the JS calls on the same host. The delta is untested attack surface.
 2. Run `scripts/fetch-discovery-doc.sh` (in `skills/google-discovery-documents/`) for sibling-host enumeration.
 3. Try labeled variants of the same fetch.
 
 For label hits:
+
 1. Re-fetch the discovery document with the label appended and diff.
 2. Try alternate labels: `PANTHEON`, `INTERNAL`, `GAS`, `GMAIL`, `ALPHA`, `BETA`, `PARTNER`.
 
 For RPC endpoints:
+
 1. Look up `<service>` in [`googleapis/googleapis`](https://github.com/googleapis/googleapis) — public proto definitions reveal the full method surface and request/response schemas.
 2. For `google.internal.*` packages (not public), use `req2proto` against the ProtoJSON sibling endpoint.
 3. Pair with `hunt-google-protojson-error-oracle` workflow output to map request schemas via the error oracle.

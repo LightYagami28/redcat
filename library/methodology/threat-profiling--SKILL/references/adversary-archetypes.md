@@ -22,7 +22,8 @@ Pre-built threat profiles for common engagement scenarios. Copy the relevant arc
 ```
 
 **Behavioral Profile:**
-- Automated scanners, known CVEs, default credentials
+
+- Automated scanners, known CVEs, default credentials
 - Dwell time: minutes to hours
 - Tools: Shodan, masscan, metasploit (public modules), commodity ransomware
 - Low persistence — smash-and-grab or deploy ransomware quickly
@@ -50,7 +51,8 @@ Pre-built threat profiles for common engagement scenarios. Copy the relevant arc
 ```
 
 **Behavioral Profile:**
-- Spearphishing, credential stuffing, access brokers
+
+- Spearphishing, credential stuffing, access brokers
 - Dwell time: days to weeks
 - Tools: Cobalt Strike, custom phishing kits, commodity malware
 - Moderate persistence — scheduled tasks, service creation
@@ -80,7 +82,8 @@ Pre-built threat profiles for common engagement scenarios. Copy the relevant arc
 ```
 
 **Behavioral Profile:**
-- 0-day exploits, supply chain, long-term social engineering
+
+- 0-day exploits, supply chain, long-term social engineering
 - Dwell time: months to years
 - Tools: Custom implants, living-off-the-land binaries (LOLBins), firmware-level persistence
 - Heavy use of legitimate admin tools to blend in
@@ -106,7 +109,8 @@ Pre-built threat profiles for common engagement scenarios. Copy the relevant arc
 ```
 
 **Behavioral Profile:**
-- Already has legitimate access — no need for initial compromise
+
+- Already has legitimate access — no need for initial compromise
 - Dwell time: ongoing (uses normal access patterns)
 - Tools: Standard corporate tools, USB drives, personal cloud storage
 - Focuses on data access and exfiltration over persistence

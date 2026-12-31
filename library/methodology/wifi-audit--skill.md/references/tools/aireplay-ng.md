@@ -19,6 +19,7 @@ aireplay-ng --test -b [BSSID] wlan0mon
 ```
 
 ## Flags
+
 ```
 -0 [N]     deauth N veces (0=infinito)
 -1 [N]     fake auth, retry cada N seg

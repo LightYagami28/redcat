@@ -13,7 +13,7 @@ FFUF is fast Go-based web fuzzer for content discovery, parameter fuzzing, vhost
 ## Reconnaissance & Detection
 
 | Signal | Use ffuf for |
-|--------|-------------|
+| --------|-------------|
 | Unknown content tree, no sitemap | Directory and file discovery |
 | Wildcard DNS or vhost-routed app | Subdomain / virtual-host enumeration |
 | API with no published spec | Parameter name discovery on visible endpoints |
@@ -25,7 +25,7 @@ FFUF is fast Go-based web fuzzer for content discovery, parameter fuzzing, vhost
 ## Exploitation Decision Tree
 
 | Scenario | Pattern | Reference |
-|----------|---------|-----------|
+| ----------|---------|-----------|
 | Directory / file discovery | `ffuf -w wordlist.txt -u https://target/FUZZ -ac` | [ffuf-command-cookbook.md § Use Cases](references/ffuf-command-cookbook.md) |
 | Subdomain enumeration (DNS) | `ffuf -w subs.txt -u https://FUZZ.target.com -ac` | [ffuf-command-cookbook.md](references/ffuf-command-cookbook.md) |
 | Virtual host (Host header) | `ffuf -w subs.txt -u https://target.com -H "Host: FUZZ.target.com" -fs <baseline>` | [ffuf-command-cookbook.md](references/ffuf-command-cookbook.md) |
@@ -55,7 +55,7 @@ FFUF is fast Go-based web fuzzer for content discovery, parameter fuzzing, vhost
 ### Command and Workflow Guides
 
 | Reference | Covers |
-|-----------|--------|
+| -----------|--------|
 | [ffuf-command-cookbook.md](references/ffuf-command-cookbook.md) | All command patterns: discovery, parameter, body, header, vhost, vuln-probe, batch, proxy, encoding, output, config |
 | [ffuf-authenticated-fuzzing.md](references/ffuf-authenticated-fuzzing.md) | `--request` raw HTTP file workflow, IDOR enumeration, multi-FUZZ positions, CSRF gotchas |
 | [ffuf-troubleshooting.md](references/ffuf-troubleshooting.md) | False positives, slow scans, blocking, missing results, FUZZ-not-replaced, recursion bounds, result analysis |
@@ -71,13 +71,13 @@ FFUF is fast Go-based web fuzzer for content discovery, parameter fuzzing, vhost
 ### Helper Scripts
 
 | Script | Purpose |
-|--------|---------|
+| --------|---------|
 | `resources/ffuf_helper.py analyze <results.json>` | Surface anomalies (status / size / timing outliers) in ffuf JSON output |
 | `resources/ffuf_helper.py create-req -o req.txt -m <METHOD> -u <URL> -H <HDR> -d <BODY>` | Generate raw-request templates from CLI args |
 | `resources/ffuf_helper.py wordlist -o ids.txt -t numbers -s 1 -e 10000` | Generate numeric wordlists for IDOR enumeration |
 
 ## External Resources
 
-- ffuf source / wiki: https://github.com/ffuf/ffuf
-- SecLists wordlists: https://github.com/danielmiessler/SecLists
-- Practice lab: http://ffuf.me
+- ffuf source / wiki: <https://github.com/ffuf/ffuf>
+- SecLists wordlists: <https://github.com/danielmiessler/SecLists>
+- Practice lab: <http://ffuf.me>

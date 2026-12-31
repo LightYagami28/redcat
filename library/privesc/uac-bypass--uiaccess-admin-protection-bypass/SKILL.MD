@@ -35,7 +35,7 @@ The AppInfo service performs three checks on a target binary before setting UIAc
 When checks succeed, AppInfo copies the caller token, enables UIAccess, and bumps Integrity Level (IL):
 
 | Caller Context | Resulting IL |
-|----------------|-------------|
+| ----------------|-------------|
 | Limited admin (filtered) | **High IL** |
 | Non-admin user | IL increased by **+16 levels** (capped at High) |
 | Already has UIAccess | IL unchanged |
@@ -55,6 +55,7 @@ Admin Protection launches the UIAccess process under the **limited user's identi
 On Windows 10 1803+, the API moved into Win32k (`NtUserGetWindowProcessHandle`) and can open a process handle using a caller-supplied `DesiredAccess`. The kernel path uses `ObOpenObjectByPointer(..., KernelMode, ...)`, which bypasses normal user-mode access checks.
 
 **Preconditions in practice**:
+
 - Target window must be on the same desktop
 - UIPI checks must pass
 - Historically, UIAccess could bypass UIPI failure and still get a kernel-mode handle (fixed as CVE-2023-41772)
@@ -62,6 +63,7 @@ On Windows 10 1803+, the API moved into Win32k (`NtUserGetWindowProcessHandle`) 
 **Impact**: A window handle becomes a **capability** to obtain powerful process handles (`PROCESS_DUP_HANDLE`, `PROCESS_VM_READ`, `PROCESS_VM_WRITE`, `PROCESS_VM_OPERATION`) that the caller could not normally open. This enables cross-sandbox access and can break Protected Process/PPL boundaries if the target exposes any window.
 
 **Practical abuse flow**:
+
 1. Enumerate or locate HWNDs (`EnumWindows`/`FindWindowEx`)
 2. Resolve owning PID (`GetWindowThreadProcessId`)
 3. Call `GetProcessHandleFromHwnd`
@@ -76,7 +78,7 @@ AppInfo resolves the supplied path via `GetFinalPathNameByHandle` and applies **
 ### Bypass Classes
 
 | Technique | Description |
-|-----------|-------------|
+| -----------|-------------|
 | **Directory named streams** | Excluded writable directories (e.g., `C:\Windows\tracing`) bypassed with named stream on directory itself: `C:\Windows\tracing:file.exe`. String checks see `C:\Windows\` and miss excluded subpath. |
 | **Writable file in allowed root** | `CreateProcessAsUser` does **not require `.exe` extension**. Overwriting any writable file under allowed root with executable payload works, or copying signed `uiAccess="true"` EXE into writable subdirectory (e.g., `Tasks_Migrated` when present). |
 | **MSIX into WindowsApps** (fixed) | Non-admins could install signed MSIX packages landing in `WindowsApps` (not excluded). Packaging UIAccess binary inside MSIX then launching via `RAiLaunchAdminProcess` yielded **promptless High-IL UIAccess process**. Microsoft mitigated by excluding this path. |
@@ -126,6 +128,7 @@ Get-AccessibleFile -Win32Path $paths -Access Execute,WriteData `
 ### Script Usage
 
 See `scripts/` directory for:
+
 - `enumerate-writable-paths.ps1` - Path enumeration helper
 - `analyze-uiaccess-manifest.py` - Manifest extraction and validation
 

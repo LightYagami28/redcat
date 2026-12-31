@@ -17,6 +17,7 @@ The `fwrr launch` orchestrator dispatches this parser when a file in `Pre-requis
 - IOS 15.x, IOS-XE 16.x/17.x router and L3-switch exports
 
 ## Gotchas (v0.1 limitations)
+
 - **Named vs numbered ACLs** — both must be supported; numbered standard ACLs (1-99, 1300-1999) have only source; numbered extended ACLs (100-199, 2000-2699) have source/dest/protocol. The parser preserves the numeric class on `raw` for audit provenance.
 - **Direction matters:** `ip access-group <name> in` vs `out` on a given interface produces two distinct effective-policy scopes; the parser treats them as separate rule scopes.
 - Reflexive ACLs (`evaluate <name>`), `object-group` references (IOS 12.4T+), and time-ranges are captured as `raw` but not expanded in v0.1.

@@ -209,7 +209,7 @@ cat all_subdomains.txt | httpx -screenshot -o screenshots/
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------|------------|
 | **Zone Transfer (AXFR)** | DNS mechanism that replicates the complete zone file from a primary to secondary server; unauthorized transfers expose all records in the zone |
 | **Subdomain Enumeration** | Process of discovering valid subdomains through brute force, certificate transparency logs, search engines, and passive DNS databases |
 | **DNSSEC** | DNS Security Extensions that add cryptographic signatures to DNS responses, preventing cache poisoning and spoofing attacks |
@@ -232,6 +232,7 @@ cat all_subdomains.txt | httpx -screenshot -o screenshots/
 **Context**: A security consultant is performing external reconnaissance for a web application penetration test. The client's primary domain is example.com, and the scope includes all subdomains and related infrastructure. The consultant has authorization to enumerate DNS records and probe discovered web services.
 
 **Approach**:
+
 1. Query NS, MX, TXT, and SOA records for example.com to map the DNS infrastructure
 2. Attempt zone transfers against both nameservers -- ns2 succeeds, revealing 347 DNS records including internal staging environments
 3. Run subfinder and amass in passive mode to discover 89 additional subdomains from certificate transparency logs
@@ -241,6 +242,7 @@ cat all_subdomains.txt | httpx -screenshot -o screenshots/
 7. Report zone transfer vulnerability, internal IP disclosure, and exposed staging environment to the client
 
 **Pitfalls**:
+
 - Sending thousands of DNS queries per second and triggering rate limiting or DNS-based DDoS protection
 - Not checking for wildcard DNS records, resulting in false positive subdomain discoveries
 - Missing subdomains that use separate DNS providers or CDN-specific CNAME records

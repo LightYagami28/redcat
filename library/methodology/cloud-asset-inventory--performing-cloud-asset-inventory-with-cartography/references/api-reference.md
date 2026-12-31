@@ -3,7 +3,7 @@
 ## Libraries Used
 
 | Library | Purpose |
-|---------|---------|
+| ---------|---------|
 | `neo4j` | Neo4j Python driver for graph database queries |
 | `subprocess` | Execute Cartography CLI sync commands |
 | `boto3` | AWS SDK for supplementary asset lookups |
@@ -28,6 +28,7 @@ docker run -d --name neo4j \
 ## Authentication
 
 ### Neo4j Connection
+
 ```python
 from neo4j import GraphDatabase
 import os
@@ -40,6 +41,7 @@ driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASS))
 ```
 
 ### AWS Credentials for Sync
+
 ```bash
 # Cartography uses standard AWS credential chain
 export AWS_PROFILE=security-audit
@@ -49,6 +51,7 @@ export AWS_PROFILE=security-audit
 ## CLI Reference
 
 ### Sync AWS Assets to Neo4j
+
 ```bash
 cartography --neo4j-uri bolt://localhost:7687 \
     --neo4j-user neo4j \
@@ -57,6 +60,7 @@ cartography --neo4j-uri bolt://localhost:7687 \
 ```
 
 ### Sync Specific AWS Services
+
 ```bash
 cartography --neo4j-uri bolt://localhost:7687 \
     --neo4j-user neo4j \
@@ -67,7 +71,7 @@ cartography --neo4j-uri bolt://localhost:7687 \
 ### Key CLI Flags
 
 | Flag | Description |
-|------|-------------|
+| ------|-------------|
 | `--neo4j-uri` | Neo4j Bolt URI |
 | `--neo4j-user` | Neo4j username |
 | `--neo4j-password-env-var` | Env var containing Neo4j password |
@@ -81,6 +85,7 @@ cartography --neo4j-uri bolt://localhost:7687 \
 ## Cypher Queries for Security Analysis
 
 ### Find Public S3 Buckets
+
 ```python
 def find_public_s3_buckets(driver):
     query = """
@@ -93,6 +98,7 @@ def find_public_s3_buckets(driver):
 ```
 
 ### Find IAM Users Without MFA
+
 ```python
 def find_users_without_mfa(driver):
     query = """
@@ -107,6 +113,7 @@ def find_users_without_mfa(driver):
 ```
 
 ### Find EC2 Instances with Public IPs and Permissive Security Groups
+
 ```python
 def find_exposed_instances(driver):
     query = """
@@ -125,6 +132,7 @@ def find_exposed_instances(driver):
 ```
 
 ### Map Cross-Account IAM Trust Relationships
+
 ```python
 def find_cross_account_roles(driver):
     query = """
@@ -140,6 +148,7 @@ def find_cross_account_roles(driver):
 ```
 
 ### Find Unencrypted RDS Instances
+
 ```python
 def find_unencrypted_rds(driver):
     query = """
@@ -156,7 +165,7 @@ def find_unencrypted_rds(driver):
 ## Cartography Node Types
 
 | Node Label | Represents |
-|------------|-----------|
+| ------------|-----------|
 | `AWSAccount` | AWS account |
 | `AWSUser` | IAM user |
 | `AWSRole` | IAM role |

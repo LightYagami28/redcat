@@ -23,6 +23,7 @@ python agent.py full --firmware plc_fw.bin [--output /tmp/fw_extract]
 High entropy (>7.5) may indicate encryption or compression.
 
 ### `scan_for_credentials(extract_dir)` — Hardcoded credential detection
+
 Patterns: passwords, default creds, private keys, API keys, connection strings.
 
 ### `scan_for_vulnerabilities(extract_dir)` — Code vulnerability patterns

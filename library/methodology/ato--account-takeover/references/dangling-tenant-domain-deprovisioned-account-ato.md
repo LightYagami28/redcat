@@ -1,4 +1,6 @@
 # Dangling Tenant Domain via Deprovisioned Account
+
+
 ## Overview
 
 Cloud IdPs set deprovisioned user email to `unknown@<tenant-identifier>.com` instead of nulling. If domain unregistered, attacker claims it → receives all email to that tenant's deprovisioned accounts (password resets, MFA enrollment, SSO invitations).
@@ -14,11 +16,16 @@ Same class: SPF/MX records and OAuth redirect URIs referencing decommissioned do
 - Directory leaks or email headers exposing deprovisioned addresses with synthetic domain pattern
 
 ## Exploitation Methodology
+
+
 1. **Identify deprovisioned email placeholders** — Via directory leaks, data exports, calendar metadata, or email headers. Patterns:
+
  - `unknown@af4716f4-406e-409b-acc1-b8bf9efe83fa.com`
  - `unknown@contoso-legacy.example.com`
+
+
 2. **Extract domain** — Parse domain from placeholder.
-3. **Check registration/DNS status:**
+2. **Check registration/DNS status:**
    ```bash
    whois af4716f4-406e-409b-acc1-b8bf9efe83fa.com
    # "No match for domain" → unregistered
@@ -26,9 +33,10 @@ Same class: SPF/MX records and OAuth redirect URIs referencing decommissioned do
    dig MX af4716f4-406e-409b-acc1-b8bf9efe83fa.com
    # NXDOMAIN → no email infrastructure
    ```
-4. **Register domain and configure mail receipt** — Set up catch-all mailbox capturing all inbound email regardless of local part.
-5. **Receive inbound email** — Meeting invitations, business threads, password reset links, MFA enrollment URLs, SSO invitations.
-6. **Audit additional surfaces:**
+
+3. **Register domain and configure mail receipt** — Set up catch-all mailbox capturing all inbound email regardless of local part.
+4. **Receive inbound email** — Meeting invitations, business threads, password reset links, MFA enrollment URLs, SSO invitations.
+5. **Audit additional surfaces:**
    ```bash
    dig TXT target.example.com | grep "v=spf1"
    # Check each included domain for active registration

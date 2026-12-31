@@ -9,6 +9,7 @@
 ### 概述
 
 在执行任何后渗透操作前，必须先盘点当前情况。每个操作都带有检测风险，取决于防御者的能力。应枚举:
+
 - 杀毒软件 (AV/EDR)
 - Windows 审计策略
 - PowerShell 日志记录
@@ -47,6 +48,7 @@ beacon> execute-assembly C:\Tools\Seatbelt\Seatbelt\bin\Release\Seatbelt.exe -gr
 ```
 
 输出类别:
+
 - **AntiVirus**: 已安装的 AV 产品
 - **AppLocker**: AppLocker 运行状态
 - **AMSI**: AMSI 支持状态
@@ -74,7 +76,7 @@ beacon> clipboard           # 捕获剪贴板文本 (一次性)
 ### PowerView 命令速查
 
 | 命令 | 用途 |
-|------|------|
+| ------|------|
 | `Get-Domain` | 获取域对象 (域名、森林名、DC) |
 | `Get-DomainController` | 列出域控制器 |
 | `Get-ForestDomain` | 列出森林中所有域 |
@@ -137,6 +139,7 @@ MATCH p = (c:Computer)-[:HasSession]->(m:User) RETURN p  # 活跃会话
 ```
 
 **重点关注**:
+
 - OUTBOUND OBJECT CONTROL 选项卡
 - Reachable High Value Targets 选项卡
 
@@ -158,6 +161,7 @@ beacon> execute-assembly C:\Tools\ADSearch\ADSearch\bin\Release\ADSearch.exe --s
 ## AD 信息收集速查 (from 进攻辅助表)
 
 ### 网络枚举
+
 ```
 # 快速端口扫描 (rustscan)
 rustscan -t 4000 --tries 3 --ulimit 5000 -a <target_ip> -- -A -T4 -oA nmap_out
@@ -174,6 +178,7 @@ crackmapexec smb <target_ip> -u <user> -p <pass> --shares
 ```
 
 ### 域用户枚举
+
 ```powershell
 # PowerView 获取所有用户名
 Get-NetUser | select cn
@@ -201,6 +206,7 @@ Get-ObjectAcl -Identity stephanie
 ```
 
 ### 用户/密码/Hash 可用性验证
+
 ```
 # 密码喷洒
 netexec smb <target_ip> -u <user_list> -p 'Password123!' -d <domain> --continue-on-success
@@ -261,6 +267,7 @@ NTSTATUS status = NtQuerySystemInformation(
 ### Module 11 — Windows Processes
 
 关键系统进程:
+
 | 进程 | 说明 |
 |------|------|
 | System (PID 4) | 内核模式系统线程 |

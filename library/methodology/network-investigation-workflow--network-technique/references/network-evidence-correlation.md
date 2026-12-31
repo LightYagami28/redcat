@@ -39,6 +39,7 @@ Build a coherent narrative by correlating scan data, protocol logs, and packet e
 ## 6) Output format
 
 Each key event should include:
+
 - normalized timestamp,
 - source pointer (log file or packet/session id),
 - short event claim,

@@ -22,19 +22,23 @@ References `skills/latex-injection/`.
 ## Detection criteria
 
 **Prong A (response errors — High confidence):**
+
 - `pdflatex`, `xelatex`, `lualatex`, `kpathsea` in response body
 - `! Undefined control sequence`, `! Emergency stop`, `LaTeX Error:`, `Runaway argument`, `.tex:\d+:` in response body
 
 **Prong B (PDF generation — Medium confidence):**
+
 - `Content-Type: application/pdf` on a POST response
 - `X-Generator: wkhtmltopdf/WeasyPrint/Prince` response header
 
 **Prong C (request-based — High/Medium confidence):**
+
 - `\input{`, `\include{`, `\write18{`, `\lstinputlisting{`, `\verbatiminput{` in request — High
 - `Content-Type: application/x-latex` — High
 - LaTeX-named parameter (`latex=`, `math=`, `formula=`) with backslash command value — Medium
 
 **Prong D (rendering endpoint — Low confidence):**
+
 - Path: `/render`, `/compile`, `/pdf`, `/generate`, `/preview`, `/latex`, `/typeset`
 - Parameter: `math=`, `equation=`, `formula=`
 

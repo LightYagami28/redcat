@@ -23,6 +23,7 @@
 ### 1. Authentication Bypass
 
 **Hunt for:**
+
 - Missing authentication on sensitive endpoints
 - JWT vulnerabilities (`alg: none`, key confusion, weak secrets, expiry bypass)
 - OAuth/OIDC misconfigurations (open redirect, token leakage, state parameter missing)
@@ -41,6 +42,7 @@ Check: Does the handler assume auth was checked but doesn't verify?
 ### 2. Authorization / Access Control
 
 **Hunt for:**
+
 - IDOR (Insecure Direct Object References) — using user-supplied IDs without ownership checks
 - Missing role/permission checks on state-changing operations
 - Horizontal privilege escalation (accessing other users' data)
@@ -58,6 +60,7 @@ Check: Is ownership/permission verified between authentication and data retrieva
 ### 3. Injection
 
 **Hunt for:**
+
 - SQL injection (string concatenation in queries, ORM bypass via raw queries)
 - NoSQL injection (MongoDB operator injection, aggregation pipeline injection)
 - LDAP injection
@@ -74,6 +77,7 @@ Check: Is parameterization used? Are there bypass paths around sanitization?
 ### 4. Server-Side Request Forgery (SSRF)
 
 **Hunt for:**
+
 - URL fetching with user-controlled URLs (webhooks, URL previews, file imports)
 - DNS rebinding opportunities
 - Protocol smuggling (file://, gopher://, dict://)
@@ -90,6 +94,7 @@ Check: Is the URL validated? Can validation be bypassed (DNS rebinding, redirect
 ### 5. Insecure Deserialization
 
 **Hunt for:**
+
 - Framework-specific deserialization (see `serialization.md` for details)
 - Content-type confusion (accepting XML when JSON expected, triggering different parsers)
 - Gadget chains in application dependencies
@@ -98,6 +103,7 @@ Check: Is the URL validated? Can validation be bypassed (DNS rebinding, redirect
 ### 6. File Upload / File Handling
 
 **Hunt for:**
+
 - Unrestricted file upload (type, size, content)
 - Upload to web-accessible directory (→ RCE via webshell)
 - Path traversal in upload filename
@@ -109,6 +115,7 @@ Check: Is the URL validated? Can validation be bypassed (DNS rebinding, redirect
 ### 7. Business Logic Flaws
 
 **Hunt for:**
+
 - Race conditions in financial operations (TOCTOU in balance checks)
 - Price manipulation via parameter tampering
 - Workflow bypass (skipping payment, verification, approval steps)

@@ -28,7 +28,7 @@ grep -rni 'databaseURL\|firestoreSettings\|persistenceEnabled\|cacheSizeBytes' o
 ### What to look for
 
 | Field | Risk | Notes |
-|-------|------|-------|
+| -------|------|-------|
 | `API_KEY` | Medium | Restricted by API key restrictions, but can be abused if unrestricted |
 | `DATABASE_URL` | High | Direct database access if security rules are misconfigured |
 | `STORAGE_BUCKET` | High | May allow unauthenticated file read/write |
@@ -39,6 +39,7 @@ grep -rni 'databaseURL\|firestoreSettings\|persistenceEnabled\|cacheSizeBytes' o
 ### LLM Analysis Prompts
 
 When analyzing Firebase credentials, the LLM should:
+
 1. Check if `API_KEY` has domain/app restrictions (cannot be determined from binary alone — flag for manual testing)
 2. Verify if `DATABASE_URL` is accessible without authentication (`curl <url>/.json`)
 3. Check if `STORAGE_BUCKET` allows public listing
@@ -72,7 +73,7 @@ grep -rn 'GIDSignIn\|GIDConfiguration\|GIDGoogleUser\|clientID.*googleuserconten
 ### Key formats
 
 | Credential | Pattern | Risk |
-|-----------|---------|------|
+| -----------|---------|------|
 | API Key | `AIza[0-9A-Za-z_-]{35}` | Medium-High (depends on restrictions) |
 | OAuth Client ID | `{12-digits}-{32-chars}.apps.googleusercontent.com` | Medium |
 | Service Account JSON | `"type": "service_account"` with `private_key` | **Critical** |
@@ -164,7 +165,7 @@ grep -rni 'sk_live_[0-9a-zA-Z]\{24,\}\|pk_live_[0-9a-zA-Z]\{24,\}\|sk_test_[0-9a
 ```
 
 | Key | Pattern | Risk |
-|-----|---------|------|
+| -----|---------|------|
 | Secret Key | `sk_live_*` | **Critical** (full API access) |
 | Publishable Key | `pk_live_*` | Low (intended for client) |
 | Test Secret | `sk_test_*` | Medium |
@@ -261,7 +262,7 @@ keeps an **FP-likelihood** tag (Low/Medium/High) so the LLM can triage.
 Values matching these are downgraded to INFO (unless `--raw`):
 
 | Placeholder | Example |
-|------------|---------|
+| ------------|---------|
 | `AKIAIOSFODNN7EXAMPLE` | AWS documented example access key |
 | `wJalrXUtnFEMI...EXAMPLEKEY` | AWS documented example secret |
 | `example.com`, `your_key`, `YOUR_API_KEY`, `<token>` | docs strings |

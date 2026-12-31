@@ -68,18 +68,24 @@ Check: Does handler validate ALL fields? Assume renderer is hostile.
 ## Chromium-Specific Audit Points
 
 ### Mojo IPC
+
+
 - Every Mojo interface is a trust boundary
 - Renderer-to-browser messages: assume renderer is compromised
 - Check: Are all parameters validated? Are there TOCTOU issues?
 - Check: Can interface be obtained by untrusted context?
 
 ### V8 Engine
+
+
 - JIT optimization bugs: incorrect type assumptions, bounds check removal
 - Turbofan/Maglev compiler: incorrect reduction, missing checks
 - GC interaction: object moved/freed during operation
 - ArrayBuffer/TypedArray: detachment during use
 
 ### Blink Renderer
+
+
 - DOM lifecycle: element destruction while in use
 - Layout/style recalculation triggers during callbacks
 - Worker thread interaction with main thread DOM

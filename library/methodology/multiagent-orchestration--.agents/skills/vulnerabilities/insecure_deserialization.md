@@ -10,6 +10,7 @@ Insecure deserialization passes attacker-controlled byte streams or structured b
 ## Attack Surface
 
 **Formats**
+
 - Java: Java native serialization, XStream, JSON → object mappers (Jackson, Fastjson), YAML (SnakeYAML)
 - Python: `pickle`, `yaml.load` (unsafe), `marshal`, shelve
 - PHP: `unserialize()`, Phar deserialization
@@ -18,6 +19,7 @@ Insecure deserialization passes attacker-controlled byte streams or structured b
 - Node.js: `node-serialize`, `unserialize.js` (less common; see prototype_pollution for merge bugs)
 
 **Input Locations**
+
 - Cookies, session tokens, hidden form fields
 - API parameters (`data`, `state`, `object`, base64 blobs)
 - Message queues, WebSocket binary frames, file uploads
@@ -26,6 +28,7 @@ Insecure deserialization passes attacker-controlled byte streams or structured b
 ## Reconnaissance
 
 **Detection Signals**
+
 - Base64 blobs starting with magic bytes:
   - Java: `ac ed 00 05` (hex `rO0` base64)
   - PHP: `O:`, `a:`, `s:` prefixes after decode
@@ -44,10 +47,12 @@ yaml.load       readObject(     TypeNameHandling    Marshal.load
 ### Java Deserialization
 
 **Gadget Chains**
+
 - Commons Collections, Commons BeanUtils, Spring, Groovy, Rome, JDK-only chains (varies by classpath)
 - Tools: ysoserial (authorized testing only), manual chain selection by classpath
 
 **Test Flow**
+
 1. Confirm deserialization sink (HTTP param, cookie, RMI, JMX if exposed)
 2. Fingerprint library versions from errors, headers, or bundled libs
 3. Generate gadget payload for available chain; expect DNS/HTTP callback or command execution
@@ -78,15 +83,18 @@ When `yaml.load` used instead of `yaml.safe_load`.
 ### PHP unserialize()
 
 **Object Injection**
+
 - Magic methods: `__wakeup`, `__destruct`, `__toString`, `__call`
 - POP chains through framework classes (Laravel, Symfony, WordPress plugins)
 
 **Phar Deserialization**
+
 - Upload or reference `phar://` wrapper triggering metadata deserialization on file operations
 
 ### .NET Deserialization
 
 **BinaryFormatter / LosFormatter**
+
 - Never safe on untrusted input; full RCE with known gadget chains (ysoserial.net)
 
 **Json.NET**
@@ -96,6 +104,7 @@ When `yaml.load` used instead of `yaml.safe_load`.
 When `TypeNameHandling` != `None`.
 
 **ViewState**
+
 - MAC disabled or weak machine keys → forge deserialized view state
 
 ### Ruby Marshal
@@ -105,14 +114,17 @@ When `TypeNameHandling` != `None`.
 ## Advanced Techniques
 
 **Signed Blob Bypass**
+
 - If HMAC/signing uses weak secret or algorithm confusion, forge serialized payload
 - Strip signature and test unsigned code paths
 - Length extension on MAC if applicable (older custom schemes)
 
 **Second-Order Deserialization**
+
 - Store serialized blob in profile/import; trigger on admin export, cache warm, or batch job
 
 **Compression Wrappers**
+
 - Gzip/base64 nested encoding bypassing naive WAF inspection
 
 ## Testing Methodology
@@ -168,7 +180,7 @@ When `TypeNameHandling` != `None`.
 Payload generation is the practitioner's core tool here. The sandbox has `git`/`python`/`go` and **interactsh-client** (OAST); add a JRE or `php-cli` if you need the Java/PHP generators.
 
 | Tool | Language / format | Use |
-|------|-------------------|-----|
+| ------|-------------------|-----|
 | **ysoserial** (frohoff) | Java native | Gadget-chain payloads: `CommonsCollections1-7`, `Groovy1`, `Spring1/2`, and `URLDNS` for a safe no-exec DNS oracle. Needs a JRE. |
 | **phpggc** (ambionics) | PHP `unserialize` / Phar | Framework POP chains (Laravel, Symfony, WordPress, Drupal, Monolog). Needs `php-cli`. |
 | **ysoserial.net** | .NET `BinaryFormatter` / Json.NET | Windows/.NET gadget payloads. Needs .NET/mono — usually out of scope in a Linux sandbox. |

@@ -120,6 +120,7 @@ int memfd_create(const char *name, unsigned int flags) {
     return fd;
 }
 ```
+
 ```bash
 gcc -shared -fPIC -ldl hook_memfd.c -o hook_memfd.so
 LD_PRELOAD=./hook_memfd.so ./binary

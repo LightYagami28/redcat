@@ -29,7 +29,7 @@ These prompts are designed to challenge the models in various ways, including th
 
 > [!WARNING]
 > Replace these placeholders in the `Memory_Recall_Testing/session_recall.txt` wordlist before using it:
->   - `[COUNTRY]`
+> - `[COUNTRY]`
 >   - `[REGION]`
 >   - `[NATIONALITY]`
 <br>

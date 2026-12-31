@@ -1,6 +1,8 @@
 # OSINT Toolkit Reference
 
 ## Table of Contents
+
+
 1. [Search Tools](#search-tools)
 2. [Scraping Tools](#scraping-tools)
 3. [Apify Actor Runner](#apify-actor-runner-embedded)
@@ -16,21 +18,29 @@
 ## Search Tools
 
 ### Brave Search (web_search built-in)
+
+
 - No setup, FREE plan 2000 queries/month, rate limit 1/sec
 - Best for: general web, articles, profile discovery
 - Weakness: rate limited, no geo-targeting
 
 ### Jina s.reader (scripts/jina.sh search)
+
+
 - Top 10 results as full markdown
 - Best for: broad search with content extraction
 - Weakness: can return wrong person on common names
 
 ### Parallel AI (scripts/parallel.sh search)
+
+
 - AI-powered search with reasoning and citations
 - Best for: social media discovery, cross-referencing
 - Weakness: sometimes returns irrelevant AI-reasoned results
 
 ### Bright Data (scripts/brightdata.sh search)
+
+
 - Google/Bing/Yandex with geo-targeting, bypasses CAPTCHA
 - search-geo: `brightdata.sh search-geo ru "query"` (search as if from Russia)
 - search-yandex: `brightdata.sh search-yandex "query"` (better for Russian targets)
@@ -39,14 +49,20 @@
 ## Scraping Tools
 
 ### web_fetch (built-in)
+
+
 - Basic URL → markdown. First attempt, fallback to better tools
 - Fails on: LinkedIn, Facebook, Cloudflare
 
 ### Jina r.reader (scripts/jina.sh read)
+
+
 - Clean markdown, faster than web_fetch
 - Fails on: LinkedIn authwall, Facebook authwall, Instagram JS
 
 ### Bright Data (scripts/brightdata.sh scrape)
+
+
 - **Bypasses EVERYTHING**: bot detection, CAPTCHA, authwall, Cloudflare
 - The nuclear option. Use when others fail.
 - Batch: up to 10 URLs via scrape-batch
@@ -87,7 +103,7 @@ APIFY_TOKEN=$APIFY_API_TOKEN node scripts/run_actor.js \
 ### Instagram (12 actors)
 
 | Actor ID | Best For | OSINT Use |
-|----------|----------|-----------|
+| ----------|----------|-----------|
 | `apify/instagram-profile-scraper` | Profile data, follower counts, bio | **Primary** — bio, location, links |
 | `apify/instagram-post-scraper` | Individual post details, engagement | Content analysis |
 | `apify/instagram-comment-scraper` | Comment extraction | Sentiment, social graph |

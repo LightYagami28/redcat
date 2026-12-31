@@ -10,8 +10,10 @@ misp = PyMISP("https://misp.example", "AUTH_KEY", ssl=True)
 ```
 
 ### Feed management
+
+
 | Method | Description |
-|--------|-------------|
+| --------|-------------|
 | `misp.feeds(pythonify=True)` | List configured feeds. |
 | `misp.add_feed(MISPFeed, pythonify=True)` | Register a new feed. |
 | `misp.enable_feed(feed_id)` / `misp.disable_feed(feed_id)` | Toggle a feed. |
@@ -19,8 +21,10 @@ misp = PyMISP("https://misp.example", "AUTH_KEY", ssl=True)
 | `misp.cache_feeds(scope)` / `misp.cache_all_feeds()` | Cache feed IOCs into Redis for correlation. |
 
 ### Searching attributes/events
+
+
 | Call | Description |
-|------|-------------|
+| ------|-------------|
 | `misp.search(controller="attributes", ...)` | Search attributes (IOCs). |
 | `type_attribute=[...]` | Filter by attribute type (`ip-dst`, `domain`, `url`, `md5`, `sha256`). |
 | `to_ids=True` | Only IDS-flagged (actionable) attributes. |
@@ -30,6 +34,7 @@ misp = PyMISP("https://misp.example", "AUTH_KEY", ssl=True)
 | `tags=["tlp:white"]` | Filter by tag/taxonomy. |
 
 ### Warninglists
+
 | Method | Description |
 |--------|-------------|
 | `misp.warninglists(pythonify=True)` | List warninglists. |
@@ -42,7 +47,7 @@ Endpoint: `POST/GET https://<misp>/attributes/restSearch/` with header `Authoriz
 Path-style modifiers: `returnFormat:<fmt>/to_ids:1/type:<a%7Cb%7Cc>/last:7d/published:1`
 
 | returnFormat | Output |
-|--------------|--------|
+| --------------|--------|
 | `json` | Native JSON. |
 | `suricata` | Suricata IDS rules. |
 | `snort` | Snort IDS rules. |
@@ -60,7 +65,7 @@ curl -s -k -H "Authorization: AUTH_KEY" -H "Accept: application/json" \
 ## Downstream deployment
 
 | Tool | Command |
-|------|---------|
+| ------|---------|
 | Suricata validate | `suricata -T -c /etc/suricata/suricata.yaml` |
 | Suricata reload | `suricatasc -c reload-rules` |
 | Wazuh restart | `/var/ossec/bin/wazuh-control restart` |

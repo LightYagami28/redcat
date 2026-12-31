@@ -84,6 +84,7 @@ GET /api/v1/items/?field=category__items__owner__groups__user__password__startsw
 **EXPLOIT:** char-by-char via `__startswith` until full hash recovered.
 
 **POC:**
+
 - Full hash extraction → offline cracking
 - Email/username enum via `__startswith`/`__contains`
 - Token extraction (API keys, reset tokens) from related models

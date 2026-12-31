@@ -15,7 +15,7 @@ Descubiertas por Mathy Vanhoef y Eyal Ronen (2019). Sitio oficial: [wpa3.mathyva
 ### CVEs Principales
 
 | CVE | Tipo | Descripcion |
-|-----|------|-------------|
+| -----|------|-------------|
 | CVE-2019-9494 | Side-channel (timing/cache) | Password partitioning attack contra SAE |
 | CVE-2019-9495 | Side-channel (cache) | Ataque contra EAP-pwd |
 | CVE-2019-9496 | DoS | Reflection attack contra SAE |
@@ -34,6 +34,7 @@ El ataque mas relevante para pentesting. Explota side-channels en el calculo del
 6. Rockyou (~30M passwords): ~25 mediciones para encontrar la contraseña
 
 **Requisitos:**
+
 - Acceso local al dispositivo cliente (para medir timing/cache)
 - O un AP falso que registre tiempos de respuesta SAE
 - El AP legitimo debe usar implementacion no parcheada
@@ -41,6 +42,7 @@ El ataque mas relevante para pentesting. Explota side-channels en el calculo del
 **Costo practico:** Segun los investigadores, ~$1 USD en instancias Amazon EC2.
 
 **Estado actual (2026):** La Wi-Fi Alliance reemplazo "hunting and pecking" por **Hash-to-Element (H2E)**:
+
 - **6 GHz:** H2E es **obligatorio** para APs y clientes WPA3-SAE
 - **WiFi 7 (cualquier banda):** H2E **obligatorio** para clientes
 - **2.4/5 GHz legacy:** Mayoria de vendors permiten HNP o H2E
@@ -109,7 +111,7 @@ python3 wacker.py --wordlist rockyou.txt --ssid "TARGET_SSID" --bssid AA:BB:CC:D
 ### Niveles de PMF
 
 | Modo | Descripcion | Impacto en pentesting |
-|------|-------------|----------------------|
+| ------|-------------|----------------------|
 | Disabled | Sin proteccion | Deauth funciona normalmente |
 | Optional (Capable) | AP acepta clientes con y sin PMF | Deauth funciona contra clientes sin PMF |
 | Required | Todos los clientes deben usar PMF | Deauth clasico NO funciona |
@@ -179,7 +181,7 @@ PMF protege los management frames, pero no es invencible.
 ### Que cambia
 
 | Caracteristica | Impacto |
-|----------------|---------|
+| ----------------|---------|
 | Banda 6 GHz (WiFi 6E) | Nueva superficie de ataque, herramientas aun limitadas |
 | OFDMA | Multiples clientes simultaneos, mas trafico para capturar |
 | Target Wake Time (TWT) | Clientes IoT mas dificiles de deautenticar |

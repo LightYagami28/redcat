@@ -24,7 +24,7 @@ codesign --help
 them on Linux.** The scripts auto-fallback to cross-platform equivalents:
 
 | macOS-only tool | Linux / cross-platform fallback used by the skill |
-|---|---|
+| ---|---|
 | `otool -L/-l/-oV/-hv` | `ipsw macho info -l/-o/-d` (linked libs, load commands, objc, flags) |
 | `codesign` / `jtool2` (entitlements) | `ipsw macho info -e` |
 | `lipo -info/-thin` | `ipsw macho info` arch line / `ipsw macho lipo --arch <arch>` |
@@ -68,7 +68,7 @@ brew install blacktop/tap/ipsw
 ### Option 2: Download from GitHub releases
 
 Download the latest release for your platform from:
-https://github.com/blacktop/ipsw/releases
+<https://github.com/blacktop/ipsw/releases>
 
 ```bash
 # macOS arm64 example
@@ -253,7 +253,7 @@ rizin MyApp
 
 NSA's open-source reverse engineering suite with iOS support:
 
-1. Download from https://ghidra-sre.org/
+1. Download from <https://ghidra-sre.org/>
 2. Extract and run
 3. Import the Mach-O binary
 4. Auto-analyze

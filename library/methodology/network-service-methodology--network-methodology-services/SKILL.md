@@ -20,9 +20,11 @@ review_status: peer_reviewed
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
 ## Philosophy
+
 Service testing is a routing and evidence problem. Port scans tell you where to look; they do not prove what the service is, whether it is vulnerable, or whether you are authorized to authenticate, brute-force, exploit, or modify state.
 
 Default posture:
+
 1. **Authorized internal assessments only.** Confirm scope, testing window, source IP/VPN, and credential rules before touching services.
 2. **Parse before probing.** Normalize scan output into host:port:proto:service:version, then choose service-specific workflows.
 3. **Validate banners.** Banners and Nmap guesses lie; cross-check with protocol behavior, TLS certificates, default scripts, and one manual probe.
@@ -32,6 +34,7 @@ Default posture:
 ---
 
 ## Phase 0 — Scope, Workspace, and Evidence Model
+
 ```bash
 mkdir -p svc-enum/{raw,nmap,parsed,banners,tls,web,creds,routing,evidence}
 cat > svc-enum/evidence/scope.txt <<'EOF'
@@ -42,7 +45,9 @@ Allowed credentials: <none|provided user(s)|password testing approved?>
 Out-of-scope: <DoS|bruteforce|exploit|writes|relay|phishing|pivoting|other>
 EOF
 ```
+
 Evidence rules:
+
 - Save raw scan artifacts unchanged (`.nmap`, `.gnmap`, `.xml`, masscan output, screenshots where needed).
 - Record command, UTC/local timestamp, source host/interface, target, and tool version for each evidence item.
 - Redact passwords, hashes, API keys, mail contents, database rows, private files, and personal data.
@@ -52,6 +57,7 @@ Evidence rules:
 ---
 
 ## Phase 1 — Ingest and Normalize Scan Outputs
+
 Start from `recon-active-network` outputs. If the only input is a pasted Nmap report, preserve it first, then derive machine-readable tables.
 ```bash
 cp <SCAN>.nmap svc-enum/raw/ 2>/dev/null || true
@@ -88,6 +94,7 @@ Triage columns to add in notes: **confidence**, **auth required?**, **data expos
 ---
 
 ## Phase 2 — Re-Scan Targeted Services Safely
+
 Use a narrow service scan to confirm open ports and script output. Do not launch every NSE script family across every host.
 ```bash
 # Confirm top candidates with version + default scripts only
@@ -103,6 +110,7 @@ nmap -sU -sV -n -Pn -p 53,69,111,123,161,500,623,1434,1900,5353 \
   --version-intensity 2 -oA svc-enum/nmap/udp_targeted <TARGET>
 ```
 NSE discipline:
+
 - `-sC` runs default safe/common scripts; still review output before reporting.
 - Prefer named scripts by service: `--script smb2-security-mode`, not `--script smb-*` on production.
 - Avoid `brute`, `dos`, `exploit`, `fuzzer`, and intrusive categories unless RoE explicitly permits them.
@@ -111,6 +119,7 @@ NSE discipline:
 ---
 
 ## Phase 3 — Banner and Version Validation
+
 Validate service identity with at least two independent signals before mapping to CVEs.
 ```bash
 # Raw TCP banner; send minimal protocol input only when needed
@@ -129,6 +138,7 @@ curl -skI --max-time 5 https://<TARGET>:<PORT>/ | tee svc-enum/web/<TARGET>_<POR
 curl -sI  --max-time 5 http://<TARGET>:<PORT>/  | tee svc-enum/web/<TARGET>_<PORT>_http_headers.txt
 ```
 Version validation checklist:
+
 - Compare Nmap product/version, banner, protocol response, TLS cert, HTTP headers/title, and application landing page.
 - If backported Linux packages are likely, report distro package evidence instead of raw upstream CVE assumptions.
 - For appliances and embedded devices, model/firmware matters more than daemon banner.
@@ -197,6 +207,7 @@ Record what you tried and what you observed. An unidentified service is still a 
 ---
 
 ## Phase 4 — Ports-to-Workflow Routing
+
 Route by confirmed service and business context, not just port number. Non-standard ports are common.
 
 | Signal observed | Load this skill |

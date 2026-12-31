@@ -35,7 +35,7 @@ sherlock username --json
 ## Core Flags
 
 | Flag | Purpose |
-|------|---------|
+| ------|---------|
 | `--timeout N` | Per-site timeout (default: 60s) |
 | `--print-found` | Only show found accounts |
 | `--print-all` | Show all (including not found) |
@@ -80,7 +80,7 @@ Add: year of birth, numbers 1/2/_, common suffixes (_real, _official)
 ## vs maigret
 
 | | sherlock | maigret |
-|--|---------|---------|
+| --|---------|---------|
 | Sites | ~400 | 2800+ |
 | Output | URL list | Full dossier (scraped data) |
 | Speed | Fast | Slower |

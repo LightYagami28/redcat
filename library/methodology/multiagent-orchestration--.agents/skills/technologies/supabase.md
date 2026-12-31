@@ -10,22 +10,27 @@ Security testing for Supabase applications. Focus on mis-scoped Row Level Securi
 ## Attack Surface
 
 **Data Access**
+
 - PostgREST: table CRUD, filters, embeddings, RPC (remote functions)
 - GraphQL: pg_graphql over Postgres schema with RLS interaction
 - Realtime: replication subscriptions, broadcast/presence channels
 
 **Storage**
+
 - Buckets, objects, signed URLs, public/private policies
 
 **Authentication**
+
 - Auth (GoTrue): JWTs, cookie/session, magic links, OAuth flows
 
 **Server-Side**
+
 - Edge Functions (Deno): server-side code calling Supabase with secrets
 
 ## Architecture
 
 **Endpoints**
+
 - REST: `https://<ref>.supabase.co/rest/v1/<table>`
 - RPC: `https://<ref>.supabase.co/rest/v1/rpc/<fn>`
 - Storage: `https://<ref>.supabase.co/storage/v1`
@@ -35,10 +40,12 @@ Security testing for Supabase applications. Focus on mis-scoped Row Level Securi
 - Functions: `https://<ref>.functions.supabase.co/`
 
 **Headers**
+
 - `apikey: <anon-or-service>` — identifies project
 - `Authorization: Bearer <JWT>` — binds user context
 
 **Roles**
+
 - `anon`, `authenticated` — standard roles
 - `service_role` — bypasses RLS, must never be client-exposed
 
@@ -67,6 +74,7 @@ Security testing for Supabase applications. Focus on mis-scoped Row Level Securi
 ```
 
 **Obtain Principals**
+
 - Unauthenticated (anon key only)
 - Basic user A, user B
 - Admin/staff (if available)
@@ -79,6 +87,7 @@ Security testing for Supabase applications. Focus on mis-scoped Row Level Securi
 Enable RLS on every non-public table; absence or "permit-all" policies → bulk exposure.
 
 **Common Gaps**
+
 - Policies check `auth.uid()` for SELECT but forget UPDATE/DELETE/INSERT
 - Missing tenant constraints (`org_id`/`tenant_id`) allow cross-tenant access
 - Policies rely on client-provided columns (`user_id` in payload) instead of JWT
@@ -102,11 +111,13 @@ POST /rest/v1/<table> with foreign owner_id
 ### PostgREST & REST
 
 **Filters**
+
 - `eq`, `neq`, `lt`, `gt`, `ilike`, `or`, `is`, `in`
 - Embed relations: `select=*,profile(*)`—exploits overfetch if resolvers skip per-row checks
 - Search leaks: generous `LIKE`/`ILIKE` filters combined with missing RLS → mass disclosure via wildcard queries
 
 **Headers**
+
 - `Prefer: return=representation` — echo writes
 - `Prefer: count=exact` — exposure via counts
 - `Accept-Profile`/`Content-Profile` — select schema
@@ -119,6 +130,7 @@ POST /rest/v1/<table> with foreign owner_id
 ```
 
 **Mass Assignment**
+
 - If RPC not used, PATCH can update unintended columns
 - Verify restricted columns via database permissions/policies
 
@@ -127,6 +139,7 @@ POST /rest/v1/<table> with foreign owner_id
 RPC endpoints map to SQL functions. `SECURITY DEFINER` bypasses RLS unless carefully coded; `SECURITY INVOKER` respects caller.
 
 **Anti-Patterns**
+
 - `SECURITY DEFINER` + missing owner checks → vertical/horizontal bypass
 - `set search_path` left to public; function resolves unsafe objects
 - Trusting client-supplied `user_id`/`tenant_id` rather than `auth.uid()`
@@ -144,6 +157,7 @@ Verify functions perform explicit ownership/tenant checks inside SQL.
 ### Storage
 
 **Buckets**
+
 - Public vs private; objects in `storage.objects` with RLS-like policies
 
 **Misconfigurations**
@@ -158,10 +172,12 @@ GET /storage/v1/object/list/<bucket>?prefix=
 ```
 
 **Content-Type Abuse**
+
 - Upload HTML/SVG served as `text/html` or `image/svg+xml`
 - Verify `X-Content-Type-Options: nosniff` and `Content-Disposition: attachment`
 
 **Path Confusion**
+
 - Mixed case, URL-encoding, `..` segments may be rejected at UI but accepted by API
 - Test path normalization differences between client validation and server handling
 
@@ -170,10 +186,12 @@ GET /storage/v1/object/list/<bucket>?prefix=
 **Endpoint**: `wss://<ref>.supabase.co/realtime/v1`
 
 **Risks**
+
 - Channel names derived from table/schema/filters leaking other users' updates when RLS or channel guards are weak
 - Broadcast/presence channels allowing cross-room join/publish without auth
 
 **Tests**
+
 - Subscribe to `public:realtime` changes on protected tables; confirm visibility aligns with RLS
 - Attempt joining other users' channels: `room:<user_id>`, `org:<org_id>`
 

@@ -24,6 +24,7 @@ caller — the privilege boundary hinges entirely on the client choosing
 `SecurityImpersonation`/`SecurityDelegation` SQoS.
 
 **Coercion methods** (how to get a SYSTEM client to connect):
+
 - DCOM/BITS OXID-resolver coercion (classic *RottenPotato*/*JuicyPotato*).
 - `SpoolSS` over `\pipe\spoolss` (*PrintSpoofer*).
 - `RpcSs`/`DComLaunch` activation (*RoguePotato*, *JuicyPotatoNG*, *GodPotato*, *SigmaPotato*).
@@ -38,6 +39,7 @@ from a privileged client connecting with a high impersonation level, the attacke
 calls **`RpcImpersonateClient`** and escalates — low-priv service account → SYSTEM.
 
 Five disclosed paths; notable ones:
+
 - **`gpupdate.exe` / Group Policy Client**: `gpupdate /force` makes the SYSTEM GPClient
   service RPC-call `TermService`. **If TermService is disabled**, the attacker's fake RPC
   server intercepts → SYSTEM.

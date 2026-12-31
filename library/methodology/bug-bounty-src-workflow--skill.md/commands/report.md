@@ -19,6 +19,7 @@ Never write a report before validating. N/A submissions hurt your validity ratio
 ```
 
 Provide when prompted:
+
 - Platform (HackerOne / Bugcrowd / Intigriti / Immunefi)
 - Bug class
 - Affected endpoint
@@ -62,22 +63,30 @@ to a validated finding.
 ## Platform Selection
 
 ### HackerOne Format
+
+
 - Markdown sections: Summary, Vulnerability Details, Steps to Reproduce, Impact, Recommended Fix
 - Include CVSS 3.1 score + vector string
 - Include two test account setup instructions
 - Keep under 600 words
 
 ### Bugcrowd Format
+
+
 - Title with VRT category: `[VRT Category] > [Subcategory] > P[1-4]`
 - Expected vs Actual Behavior section
 - Severity Justification section referencing Bugcrowd VRT
 
 ### Intigriti Format
+
+
 - CVSS score prominent at top
 - Clear reproduction steps
 - Business impact focused
 
 ### Immunefi Format (Web3)
+
+
 - Root cause in Solidity code
 - Foundry PoC test included
 - Economic impact quantified in $ value

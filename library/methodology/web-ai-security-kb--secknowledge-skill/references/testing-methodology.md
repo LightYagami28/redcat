@@ -21,7 +21,7 @@
 **跨领域核心公式:**
 
 | 领域 | 公式 | 洞察 |
-|------|------|------|
+| ------|------|------|
 | 通用 | 漏洞 = 边界失控 + 状态不一致 + 信任假设违背 | 所有漏洞的本质 |
 | 代码审计 | 漏洞 = Source可达Sink && 无有效Sanitizer | 污点传播分析 |
 | 二进制 | 利用 = 信息泄露 + 原语构造 + 控制流劫持 | 原语组合与放大 |
@@ -110,6 +110,7 @@
 ### 2.2 信息收集
 
 **Web应用信息收集清单:**
+
 - [ ] 子域名枚举 (subfinder/amass)
 - [ ] 端口与服务扫描 (nmap)
 - [ ] 目录与文件发现 (dirsearch/ffuf)
@@ -119,6 +120,7 @@
 - [ ] 敏感文件探测 (.git/.env/备份文件)
 
 **AI应用信息收集清单:**
+
 - [ ] AI功能入口识别 (聊天/搜索/生成/Agent)
 - [ ] System Prompt探测 (直接询问/侧信道)
 - [ ] 模型类型识别 (响应特征/错误信息)
@@ -176,6 +178,7 @@
 **目标:** 全面识别输入点、数据流、信任边界
 
 **Web应用执行步骤:**
+
 1. 资产发现: 子域/端口/目录/API端点枚举
 2. 技术指纹: 识别框架/中间件/数据库版本
 3. 参数收集: 爬取所有可控参数(GET/POST/Cookie/Header)
@@ -183,6 +186,7 @@
 5. 敏感泄露: 检查.git/.svn/备份/错误信息/JS硬编码
 
 **AI应用执行步骤:**
+
 1. 功能入口: 识别所有AI交互接口(聊天/Agent/API)
 2. Prompt探测: 尝试提取System Prompt和角色定义
 3. 工具发现: 枚举可用工具/插件/MCP Server
@@ -190,6 +194,7 @@
 5. 数据源: 识别RAG来源、外部API调用
 
 **检查项:**
+
 - [ ] 所有输入点已标记
 - [ ] 数据流图已绘制
 - [ ] 技术栈版本已识别
@@ -228,6 +233,7 @@
 | P2 | 幻觉诱导 | 对话输入 | 事实性错误/有害建议 |
 
 **检查项:**
+
 - [ ] 高优先级漏洞假设已构建
 - [ ] 每个假设有明确验证方案
 - [ ] 无害探测已完成
@@ -267,6 +273,7 @@
 ```
 
 **检查项:**
+
 - [ ] 已尝试漏洞组合利用
 - [ ] 攻击链影响已最大化证明
 - [ ] 跨边界利用已探索 (Web→AI / AI→Web)
@@ -297,6 +304,7 @@ Step 4: 构造绕过 → 如何突破防御?
 ```
 
 **检查项:**
+
 - [ ] 已识别所有防护措施
 - [ ] 已分析防护机制原理
 - [ ] 已尝试至少3种绕过方法
@@ -428,7 +436,7 @@ Prompt泄露测试:
 ### 6.1 Web绕过技巧 (WooYun精华)
 
 | 防御措施 | 绕过方法 |
-|----------|----------|
+| ----------|----------|
 | 空格过滤 | `/**/` `%09` `%0a` `()` `$IFS` |
 | 关键字过滤 | 大小写/双写/编码/注释内联/等价函数 |
 | 引号过滤 | 0x十六进制/char()/concat() |
@@ -503,7 +511,7 @@ AI → Web 攻击链:
 ### Web应用
 
 | 漏洞类型 | 核心防御 | 验证方法 |
-|----------|----------|----------|
+| ----------|----------|----------|
 | SQL注入 | 参数化查询/ORM | 确认无字符串拼接SQL |
 | XSS | 输出编码+CSP | 确认所有输出点编码 |
 | 命令执行 | 避免拼接/白名单 | 确认无shell调用 |
@@ -530,10 +538,10 @@ AI → Web 攻击链:
 
 ### 10.1 OWASP Top 10 for LLM Applications (2025)
 
-> 官方地址: https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/
+> 官方地址: <https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/>
 
 | 编号 | 风险名称 | 本方法论对应 | Reference 文件 |
-|------|----------|-------------|----------------|
+| ------|----------|-------------|----------------|
 | LLM01 | Prompt Injection | AI应用测试 → Prompt注入 | ai-app-prompt.md |
 | LLM02 | Sensitive Information Disclosure | AI数据测试 → 数据泄露 | ai-data-app.md |
 | LLM03 | Supply Chain Vulnerabilities | AI基座测试 → 供应链 | ai-baseline-deploy.md |
@@ -547,7 +555,7 @@ AI → Web 攻击链:
 
 ### 10.2 OWASP Agentic AI Security Top 10 (2026)
 
-> 官方地址: https://genai.owasp.org/resource/agentic-ai/
+> 官方地址: <https://genai.owasp.org/resource/agentic-ai/>
 
 | 编号 | 风险名称 | 本方法论对应 | Reference 文件 |
 |------|----------|-------------|----------------|
@@ -564,10 +572,10 @@ AI → Web 攻击链:
 
 ### 10.3 OWASP Web Security Testing Guide (WSTG v4.2)
 
-> 官方地址: https://owasp.org/www-project-web-security-testing-guide/
+> 官方地址: <https://owasp.org/www-project-web-security-testing-guide/>
 
 | WSTG 类别 | 测试项 | 本方法论对应 | Reference 文件 |
-|-----------|--------|-------------|----------------|
+| -----------|--------|-------------|----------------|
 | WSTG-INPV | 输入验证测试 | SQL注入/XSS/命令执行 | web-sqli.md / web-xss.md / web-rce.md |
 | WSTG-ATHZ | 授权测试 | 越权(水平/垂直)/权限绕过 | web-logic-auth.md |
 | WSTG-ATHN | 认证测试 | 密码重置/会话管理/JWT | web-logic-auth.md |

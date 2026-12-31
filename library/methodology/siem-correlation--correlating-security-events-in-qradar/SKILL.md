@@ -39,6 +39,7 @@ mitre_attack:
 ## When to Use
 
 Use this skill when:
+
 - SOC analysts need to investigate QRadar offenses and correlate events across multiple log sources
 - Detection engineers build custom correlation rules to identify multi-stage attacks
 - Alert tuning is required to reduce false positive offenses and improve signal quality
@@ -215,6 +216,7 @@ LIMIT 20
 ```
 
 Apply tuning:
+
 - Add high-frequency false positive sources to reference set exclusions
 - Increase event thresholds on noisy rules (e.g., 10 failed logins -> 25 for service accounts)
 - Set offense coalescing to group related events under a single offense
@@ -246,7 +248,7 @@ ORDER BY day
 ## Key Concepts
 
 | Term | Definition |
-|------|-----------|
+| ------|-----------|
 | **AQL** | Ariel Query Language — QRadar's SQL-like query language for searching events, flows, and offenses |
 | **Offense** | QRadar's correlated incident grouping multiple events/flows under a single investigation unit |
 | **Building Block** | Reusable rule component that categorizes events without generating offenses, used as input to correlation rules |

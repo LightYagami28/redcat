@@ -10,6 +10,7 @@ Security testing for NestJS applications. Focus on guard gaps across decorator s
 ## Attack Surface
 
 **Decorator Pipeline**
+
 - Guards: `@UseGuards`, `CanActivate`, execution context (HTTP/WS/RPC), `Reflector` metadata
 - Pipes: `ValidationPipe` (whitelist, transform, forbidNonWhitelisted), `ParseIntPipe`, custom pipes
 - Interceptors: response mapping, caching, logging, timeout — can modify request/response flow
@@ -17,27 +18,32 @@ Security testing for NestJS applications. Focus on guard gaps across decorator s
 - Metadata: `@SetMetadata`, `@Public()`, `@Roles()`, `@Permissions()`
 
 **Module System**
+
 - `@Module` boundaries, provider scoping (DEFAULT/REQUEST/TRANSIENT)
 - Dynamic modules: `forRoot`/`forRootAsync`, global modules
 - DI container: provider overrides, custom providers
 
 **Controllers & Transports**
+
 - REST: `@Controller`, versioning (URI/Header/MediaType)
 - GraphQL: `@Resolver`, playground/sandbox exposure
 - WebSocket: `@WebSocketGateway`, gateway guards, room authorization
 - Microservices: TCP, Redis, NATS, MQTT, gRPC, Kafka — often lack HTTP-level auth
 
 **Data Layer**
+
 - TypeORM: repositories, QueryBuilder, raw queries, relations
 - Prisma: `$queryRaw`, `$queryRawUnsafe`
 - Mongoose: operator injection, `$where`, `$regex`
 
 **Auth & Config**
+
 - `@nestjs/passport` strategies, `@nestjs/jwt`, session-based auth
 - `@nestjs/config`, ConfigService, `.env` files
 - `@nestjs/throttler`, rate limiting with `@SkipThrottle`
 
 **API Documentation**
+
 - `@nestjs/swagger`: OpenAPI exposure, DTO schemas, auth schemes
 
 ## High-Value Targets
@@ -71,6 +77,7 @@ Extract: paths, parameter schemas, DTOs, auth schemes, example values. Swagger m
 **Guard Mapping**
 
 For each controller and method, identify:
+
 - Global guards (applied in `main.ts` or app module)
 - Controller-level guards (`@UseGuards` on the class)
 - Method-level guards (`@UseGuards` on individual handlers)
@@ -81,33 +88,40 @@ For each controller and method, identify:
 ### Guard Bypass
 
 **Decorator Stack Gaps**
+
 - Guards execute: global → controller → method. A method missing `@UseGuards` when siblings have it is the #1 finding.
 - `@Public()` metadata causing global `AuthGuard` to skip enforcement — check if applied too broadly.
 - New methods added to existing controllers without inheriting the expected guard.
 
 **ExecutionContext Switching**
+
 - Guards handling only HTTP context (`getRequest()`) may fail silently on WebSocket or RPC, returning `true` by default.
 - Test same business logic through alternate transports to find context-specific bypasses.
 
 **Reflector Mismatches**
+
 - Guard reads `SetMetadata('roles', [...])` but decorator sets `'role'` (singular) — guard sees no metadata, defaults to allow.
 - `applyDecorators()` compositions accidentally overriding stricter guards with permissive ones.
 
 ### Validation Pipe Exploits
 
 **Whitelist Bypass**
+
 - `whitelist: true` without `forbidNonWhitelisted: true`: extra properties silently stripped but may have been processed by earlier middleware/interceptors.
 - Missing `@Type(() => ChildDto)` on nested objects: `@ValidateNested()` without `@Type` means nested payload is never validated.
 - Array elements: `@IsArray()` doesn't validate elements without `@ValidateNested({ each: true })` and `@Type`.
 
 **Type Coercion**
+
 - `transform: true` enables implicit coercion: strings → numbers, `"true"` → `true`, `"null"` → `null`.
 - Exploit truthiness assumptions in business logic downstream.
 
 **Conditional Validation**
+
 - `@ValidateIf()` and validation groups creating paths where fields skip validation entirely.
 
 **Missing Parse Pipes**
+
 - `@Param('id')` without `ParseIntPipe`/`ParseUUIDPipe` — string values reach ORM queries directly.
 
 ### Auth & Passport

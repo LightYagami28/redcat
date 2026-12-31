@@ -24,6 +24,7 @@
 ### 1. Insecure Deserialization
 
 **Critical .NET deserializers:**
+
 - `BinaryFormatter` — **always dangerous**, allows arbitrary code execution
 - `NetDataContractSerializer` — type-resolving, gadget chains available
 - `SoapFormatter` — similar to BinaryFormatter
@@ -80,6 +81,7 @@
 ## ASP.NET Core Specific
 
 ### Middleware Pipeline
+
 ```
 Request → Middleware1 → Middleware2 → ... → Endpoint
 Check: ordering of auth/authz middleware
@@ -88,16 +90,22 @@ Check: are error handling paths secure?
 ```
 
 ### Razor/Blazor
+
+
 - `@Html.Raw()` with user input → XSS
 - Blazor Server: SignalR circuit hijacking
 - Component parameter injection
 
 ### Model Binding
+
+
 - Over-posting / mass assignment (binding to unintended properties)
 - Custom model binders with deserialization
 - File upload binding without size/type validation
 
 ### Configuration
+
+
 - Secrets in `appsettings.json` committed to VCS
 - Environment variable injection
 - User Secrets misuse
@@ -108,7 +116,7 @@ Check: are error handling paths secure?
 ## Key Functions to Audit
 
 | Function | Risk |
-|---|---|
+| ---|---|
 | `BinaryFormatter.Deserialize()` | RCE via deserialization |
 | `JsonConvert.DeserializeObject()` with TypeNameHandling | RCE |
 | `Process.Start()` | Command injection |

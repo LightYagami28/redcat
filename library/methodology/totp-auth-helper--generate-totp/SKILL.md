@@ -13,17 +13,22 @@ config — into the current 6-digit code so the agent can finish a 2FA-gated log
 and obtain an authenticated session. This is a login helper, not an exploit.
 
 ## When to reach for it
+
+
 - Establishing an authenticated session for a test account whose login requires a
   TOTP second factor (the login instructions reference `$totp`).
 - Re-generating a fresh code when the previous one expired mid-login.
 
 ## Usage
+
+
 - `generate-totp --secret <BASE32_SECRET>` — secret must be base32 (`A-Z`, `2-7`);
   other characters are stripped. Prints JSON to stdout:
   `{"status":"success","totpCode":"123456","expiresIn":17}` where `expiresIn` is
   seconds until the code rotates. On bad input: `{"status":"error","message":...}`.
 
 ## Safe invocation
+
 ```bash
 # Generate the current code for an in-scope test account's MFA seed
 generate-totp --secret JBSWY3DPEHPK3PXP
@@ -32,11 +37,15 @@ generate-totp --secret JBSWY3DPEHPK3PXP
 ```
 
 ## Evidence to capture
+
+
 - Usually none for the finding itself — it is session plumbing. If a 2FA *weakness*
   is the finding (e.g. code reuse, no replay protection, oversized window), capture
   that behavior via the login flow, not this tool's output.
 
 ## Scope & rate caveats
+
+
 - Use ONLY seeds the operator supplied for in-scope test accounts. Never generate
   codes for secrets discovered/leaked from the target or for third-party accounts.
 - The secret is sensitive: it comes from the secrets layer, stays out of logs/

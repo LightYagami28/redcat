@@ -12,6 +12,7 @@ A skill for identifying and analyzing ld.so library path vulnerabilities that co
 ## What this skill does
 
 This skill helps you:
+
 - Audit `/etc/ld.so.conf` and `/etc/ld.so.conf.d/` for writable paths
 - Identify shared library dependencies in binaries
 - Check for `ldconfig` sudo privileges that could be abused
@@ -20,6 +21,7 @@ This skill helps you:
 ## When to use this skill
 
 Use this skill when:
+
 - You're doing a Linux privilege escalation assessment
 - You want to check if a system is vulnerable to library injection attacks
 - You're analyzing shared library dependencies
@@ -53,6 +55,7 @@ The dynamic linker (`ld.so`) loads shared libraries when executables run. It sea
 ### The Attack Vector
 
 If an attacker can:
+
 1. **Write to a path** listed in `/etc/ld.so.conf` or `/etc/ld.so.conf.d/`
 2. **Create a malicious library** with the same name as one a privileged binary loads
 3. **Trigger the binary execution** by a privileged user (or have `ldconfig` sudo access)
@@ -62,7 +65,7 @@ Then they can achieve privilege escalation.
 ### Common Misconfigurations
 
 | Misconfiguration | Risk | Detection |
-|-----------------|------|----------|
+| -----------------|------|----------|
 | Writable path in `/etc/ld.so.conf.d/` | High | Check path permissions |
 | `/tmp` or user-writable dirs in config | Critical | Look for `/tmp`, `/home/*` |
 | `ldconfig` in sudoers without NOPASSWD | Medium | Check sudoers |
@@ -79,6 +82,7 @@ python scripts/check_ldso_vulns.py
 ```
 
 This checks:
+
 - `/etc/ld.so.conf` for writable paths
 - All files in `/etc/ld.so.conf.d/` for writable paths
 - Whether paths are owned by root
@@ -91,6 +95,7 @@ python scripts/check_ldso_vulns.py --binary /usr/bin/somebinary
 ```
 
 This shows:
+
 - Which libraries the binary loads
 - Where each library is loaded from
 - Whether any libraries come from potentially writable paths

@@ -33,7 +33,7 @@ wireshark eap_capture-01.cap
 ```
 
 | EAP Type | Identifier | Common Inner |
-|---|---|---|
+| ---|---|---|
 | 13 | EAP-TLS | Client + server certs |
 | 17 | LEAP | (legacy, weak) |
 | 21 | EAP-TTLS | MSCHAPv2 / PAP / CHAP / GTC |
@@ -85,6 +85,7 @@ The MSCHAPv2 inner exchange is encrypted in a TLS tunnel between the supplicant 
 Then a self-signed cert is accepted, the tunnel is established with the attacker, and MSCHAPv2 happens inside.
 
 **Mitigation defenders should use:**
+
 - Push GPO requiring server cert validation
 - Pin trusted CA + RADIUS server CN explicitly
 - For BYOD, enrollment via SCEP/Intune that locks supplicant settings
@@ -168,7 +169,7 @@ Hand off to the AD attack chain (`offensive-active-directory`, `offensive-networ
 ## Detection Considerations
 
 | Signal | Defender View |
-|---|---|
+| ---|---|
 | Rogue RADIUS server ESSID | WIPS rule: AP impersonation by ESSID/BSSID delta |
 | Repeated MSCHAPv2 failures | RADIUS log: increased auth failures from one supplicant |
 | Cert mismatch failures | Modern Windows endpoints log to Event Viewer (Wi-Fi 11005) |
@@ -207,4 +208,4 @@ nxc smb <dc> -u <user> -p <pass> -d <domain>
 - asleap: willhackforsushi.com/asleap
 - crack.sh — NetNTLMv1 (MSCHAPv2) rainbow service
 - RFC 3748 (EAP), RFC 5216 (EAP-TLS), RFC 7170 (EAP-TEAP)
-- Source: https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md
+- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

@@ -118,6 +118,7 @@ Content-Type: text/html
 5. Fully unauthenticated session → `onerror` for all → confirms oracle is session-dependent.
 
 **What this enables:**
+
 - Silent high-throughput enumeration of visitor's authenticated email across any provider using conditional login redirects
 - Identity de-anonymization: correlate real email with browsing activity on attacker page
 - Spear-phishing: dynamically serve personalized phishing page once identity confirmed

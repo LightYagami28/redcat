@@ -9,7 +9,7 @@ model and the COM/registry techniques that auto-elevate without a consent prompt
 ## Theory / Mechanism
 
 | Level | RID | Token SID | Typical occupant |
-|-------|-----|-----------|------------------|
+| -------|-----|-----------|------------------|
 | System | 0x4000 | S-1-16-16384 | services, SYSTEM |
 | High | 0x3000 | S-1-16-12288 | elevated admin |
 | Medium | 0x2000 | S-1-16-8192 | standard user / unelevated admin |
@@ -25,6 +25,7 @@ elevating binaries: `fodhelper.exe`, `computerdefaults.exe`, `sdclt.exe`, `slui.
 Two abuse families:
 
 ### (a) Registry-hijack auto-elevate (UACME method 33 — fodhelper)
+
 `fodhelper.exe`/`computerdefaults.exe` are auto-elevating and read **HKCU** (writable by
 the standard user) when resolving a shell handler. Plant a command under
 `HKCU\Software\Classes\ms-settings\Shell\Open\command` (with an empty `DelegateExecute`
@@ -32,6 +33,7 @@ value to force the command branch), launch `fodhelper.exe`, and the value runs a
 integrity — no prompt. `uac_com_elevate.cpp` mode `fod` implements this and cleans the key.
 
 ### (b) Elevated COM moniker (UACME method 41 — CMSTPLUA / ICMLuaUtil)
+
 The COM class **CMSTPLUA** `{3E5FC7F9-9A51-4367-9063-A120244FBEC7}` is marked
 *AutoApproved* + *AutoElevate* in the registry. Binding to it through the moniker
 `"Elevation:Administrator!new:{3E5FC7F9-...}"` makes COM host the object in a **High-

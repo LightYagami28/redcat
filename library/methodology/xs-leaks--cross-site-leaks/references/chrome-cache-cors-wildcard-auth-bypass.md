@@ -2,7 +2,7 @@
 
 Severity: P3 (reading authenticated cached API responses unauthenticated)
 Vulnerability Class: XS-Leak — Browser cache side-channel + CORS wildcard misuse
-Chromium issue: https://bugs.chromium.org/p/chromium/issues/detail?id=988319 (classified as server-side bug, won't fix)
+Chromium issue: <https://bugs.chromium.org/p/chromium/issues/detail?id=988319> (classified as server-side bug, won't fix)
 
 ## Overview
 
@@ -132,7 +132,7 @@ testCacheBypass("https://target.example.com/api/account/profile");
 ### CORS Header Analysis
 
 | Header Combination | Vulnerable? | Notes |
-|---|---|---|
+| ---|---|---|
 | `ACAO: *` + no `Vary: Cookie` | Yes | Cache not partitioned by auth state |
 | `ACAO: *` + `Vary: Cookie` | No | Cache treats cookie/no-cookie as distinct entries |
 | `ACAO: https://target.example.com` + any | No | Wildcard required for credentialless read |

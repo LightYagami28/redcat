@@ -15,10 +15,10 @@ Full pipeline: Recon -> Learn -> Hunt -> Validate -> Report. One skill for every
 >
 > If the answer is NO -- **STOP. Do not write. Do not explore further. Move on.**
 
-### Theoretical Bug = Wasted Time. Kill These Immediately:
+### Theoretical Bug = Wasted Time. Kill These Immediately
 
 | Pattern | Kill Reason |
-|---|---|
+| ---|---|
 | "Could theoretically allow..." | Not exploitable = not a bug |
 | "An attacker with X, Y, Z conditions could..." | Too many preconditions |
 | "Wrong implementation but no practical impact" | Wrong but harmless = not a bug |
@@ -63,7 +63,7 @@ Full pipeline: Recon -> Learn -> Hunt -> Validate -> Report. One skill for every
 ### Known A->B->C Chains
 
 | Bug A (Signal) | Hunt for Bug B | Escalate to C |
-|----------------|---------------|---------------|
+| ----------------|---------------|---------------|
 | IDOR (read) | PUT/DELETE on same endpoint | Full account data manipulation |
 | SSRF (any) | Cloud metadata 169.254.169.254 | IAM credential exfil -> RCE |
 | XSS (stored) | Check if HttpOnly is set on session cookie | Session hijack -> ATO |
@@ -116,20 +116,25 @@ Result: P2 finding with real impact
 ## Pre-Hunt Mental Framework
 
 ### Step 1: Crown Jewel Thinking
+
 Before touching anything, ask: "If I were the attacker and I could do ONE thing to this app, what causes the most damage?"
+
 - Financial app -> drain funds, transfer to attacker account
 - Healthcare -> PII leak, HIPAA violation
 - SaaS -> tenant data crossing, admin takeover
 - Auth provider -> full SSO chain compromise
 
 ### Step 2: Developer Empathy
+
 Think like the developer who built the feature:
+
 - What was the simplest implementation?
 - What shortcut would a tired dev take at 2am?
 - Where is auth checked -- controller? middleware? DB layer?
 - What happens when you call endpoint B without going through endpoint A first?
 
 ### Step 3: Trust Boundary Mapping
+
 ```
 Client -> CDN -> Load Balancer -> App Server -> Database
          ^               ^              ^
@@ -138,11 +143,15 @@ Client -> CDN -> Load Balancer -> App Server -> Database
 ```
 
 ### Step 4: Feature Interaction Thinking
+
+
 - Does this new feature reuse old auth, or does it have its own?
 - Does the mobile API share auth logic with the web app?
 - Was this feature built by the same team or a third-party?
 
 ## The Top 1% Mental Checklist
+
+
 - [ ] I know the app's core business model
 - [ ] I've used the app as a real user for 15+ minutes
 - [ ] I know the tech stack (language, framework, auth system, caching)

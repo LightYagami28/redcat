@@ -76,7 +76,7 @@ Question: is `@quiet_harbour` operated by the named former employee, K. Reyes?
 - H3 — it is an account Reyes once held and later sold or abandoned.
 
 | Evidence | Grade | H1 | H2 | H3 |
-|---|---|---|---|---|
+| ---|---|---|---|---|
 | E1 Handle matches Reyes's pattern on two other platforms | C3 | C | C | C |
 | E2 Avatar reverse-searches to a stock photo library | B1 | C | C | C |
 | E3 Posts reference an internal project by its unpublished codename | C2 | C | I | C |

@@ -19,7 +19,7 @@ Adversary simulation agent that translates approved campaign plans from `red-tea
 ## Cyber Kill Chain phases covered
 
 | Phase | Key decisions |
-|---|---|
+| ---|---|
 | Reconnaissance | OSINT methodology, passive vs. active split, infrastructure enumeration |
 | Weaponization | Payload selection within OPSEC constraints |
 | Delivery | Initial access technique ranked by detection risk |
@@ -33,7 +33,7 @@ Adversary simulation agent that translates approved campaign plans from `red-tea
 ## Key outputs
 
 | Field | Type | Description |
-|---|---|---|
+| ---|---|---|
 | `phase_plan` | array | Per-phase: entry conditions, success criteria, abort conditions, handoff target |
 | `opsec_plan` | object | Infrastructure requirements, tool selection, beacon intervals, IOC minimization |
 | `c2_architecture` | object | Primary/backup channels, kill switch procedure |
@@ -58,6 +58,7 @@ Adversary simulation agent that translates approved campaign plans from `red-tea
 **Upstream:** `red-team-planner` (campaign plan), `attack-path-analysis` (lateral movement path data)
 
 **Downstream:**
+
 - `safe-exploitation` — exploitation phase hand-off (receives targets, technique IDs, RoE ref, abort conditions)
 - `attack-path-analysis` — lateral movement refinement (sends current position, target assets, available credentials)
 - `findings-tracker` — real-time finding submission as findings are generated

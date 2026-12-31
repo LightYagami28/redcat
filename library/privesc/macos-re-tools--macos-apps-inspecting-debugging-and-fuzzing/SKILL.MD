@@ -55,7 +55,7 @@ nm --dyldinfo-only /path/to/binary  # Dynamic linker info
 
 ### Disarm (jtool2 successor)
 
-Download from: https://newosxbook.com/tools/disarm.html
+Download from: <https://newosxbook.com/tools/disarm.html>
 
 ```bash
 export JCOLOR=1
@@ -104,7 +104,7 @@ ldid -S /path/to/entitlements.xml /path/to/binary  # Change entitlements
 ### Package and Disk Image Analysis
 
 **SuspiciousPackage** - Inspect .pkg installers:
-- Download: https://mothersruin.com/software/SuspiciousPackage/get.html
+- Download: <https://mothersruin.com/software/SuspiciousPackage/get.html>
 - Check preinstall/postinstall scripts for persistence mechanisms
 
 **hdiutil** - Mount disk images:
@@ -117,6 +117,7 @@ hdiutil detach /Volumes/VolumeName
 ### Detecting Packed Binaries
 
 Look for these indicators:
+
 - High entropy in binary sections
 - Almost no readable strings
 - UPX packer creates `__XHDR` section on macOS
@@ -134,7 +135,7 @@ strings /path/to/binary | wc -l  # Low string count suggests packing
 When Objective-C methods are called, they use `objc_msgSend`:
 
 | Register | Parameter | Description |
-|----------|-----------|-------------|
+| ----------|-----------|-------------|
 | rdi (x64) / x0 (arm64) | self | Object receiving the message |
 | rsi (x64) / x1 (arm64) | op | Method selector (name) |
 | rdx (x64) / x2 (arm64) | arg1 | First method argument |
@@ -179,6 +180,7 @@ otool -l /path/to/binary | grep "__swift5"
 ```
 
 Common Swift sections:
+
 - `__swift5_typeref` - Type references
 - `__swift5_reflstr` - Reflection strings
 - `__swift5_fieldmd` - Field metadata
@@ -228,7 +230,7 @@ settings set target.x86-disassembly-flavor intel
 **Common lldb commands**:
 
 | Command | Description |
-|---------|-------------|
+| ---------|-------------|
 | `run` / `r` | Start execution |
 | `process launch --stop-at-entry` | Stop at entry point |
 | `continue` / `c` | Continue execution |
@@ -314,6 +316,7 @@ fs_usage -w -f network curl      # Track network actions
 ```
 
 **kdebug** - Kernel tracing facility:
+
 - Trace codes: `/usr/share/misc/trace.codes`
 - Tools: `latency`, `sc_usage`, `fs_usage`, `trace`
 - Note: Only one kdebug client at a time
@@ -321,17 +324,20 @@ fs_usage -w -f network curl      # Track network actions
 ### Process Monitoring Tools
 
 **ProcessMonitor** (Objective-See):
+
 - Monitor process creation, file access, network connections
-- Download: https://objective-see.com/products/utilities.html#ProcessMonitor
+- Download: <https://objective-see.com/products/utilities.html#ProcessMonitor>
 
 **TaskExplorer** (Objective-See):
+
 - View libraries, files, network connections used by binary
 - VirusTotal integration
-- Download: https://objective-see.com/products/taskexplorer.html
+- Download: <https://objective-see.com/products/taskexplorer.html>
 
 **FileMonitor** (Objective-See):
+
 - Monitor file creation, modifications, deletions
-- Download: https://objective-see.com/products/utilities.html#FileMonitor
+- Download: <https://objective-see.com/products/utilities.html#FileMonitor>
 
 **SpriteTree** - Process relationship visualization:
 ```bash
@@ -341,10 +347,11 @@ sudo eslogger fork exec rename create > cap.json
 ```
 
 **Crescendo** - Sysinternals-style monitoring:
+
 - GUI tool for event recording
 - Filter by file, process, network events
 - Export to JSON
-- Download: https://github.com/SuprHackerSteve/Crescendo
+- Download: <https://github.com/SuprHackerSteve/Crescendo>
 
 ### System Diagnostics
 
@@ -366,7 +373,7 @@ log show --predicate 'process == "AppName"' --last 1h
 log stream --predicate 'process == "AppName"'
 ```
 
-To reveal `<private>` data, install disclosure certificate (see: https://superuser.com/questions/1532031/how-to-show-private-data-in-macos-unified-log)
+To reveal `<private>` data, install disclosure certificate (see: <https://superuser.com/questions/1532031/how-to-show-private-data-in-macos-unified-log>)
 
 ## Anti-Debugging Detection
 
@@ -420,6 +427,7 @@ ulimit -c unlimited            # Enable unlimited core dumps
 ### Crash Report Analysis
 
 **ReportCrash** locations:
+
 - User apps: `~/Library/Logs/DiagnosticReports/`
 - System daemons: `/Library/Logs/DiagnosticReports/`
 
@@ -538,11 +546,13 @@ lsof -i :<port>
 ### Interface Overview
 
 **Left Panel**:
+
 - Labels: Binary symbols
 - Proc: Procedures and functions
 - Str: Strings from binary sections
 
 **Middle Panel**:
+
 - Raw disassembly
 - Control flow graph
 - Decompiled pseudocode
@@ -550,6 +560,7 @@ lsof -i :<port>
 - Python console (bottom)
 
 **Right Panel**:
+
 - Navigation history
 - Call graph (callers/callees)
 - Local variables

@@ -25,12 +25,16 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
 ## When to Use
+
+
 - When you need to control Claude hunting sessions from mobile or remote locations.
 - When testing multiple targets simultaneously and need organized workspace management.
 - When setting up a VPS as a persistent hunting environment that runs 24/7.
 - When configuring `dangerouslySkipPermissions` safely without exposing sensitive data.
 
 ## Prerequisites
+
+
 - Claude Code CLI installed on local machine or VPS
 - For Discord: Discord account + bot token + server with private channels
 - For tmux: SSH access to VPS + tmux installed
@@ -38,12 +42,12 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 
 ## Core Concept: 3 Modes of Hunting
 
-> **The video describes 3 ways to use Claude Code CLI for hunting, each with 
+> **The video describes 3 ways to use Claude Code CLI for hunting, each with
 > different trade-offs for control, mobility, and parallelism.**
 > — Episode 166
 
 | Mode | Usage | Best For |
-|------|-------|----------|
+| ------|-------|----------|
 | **Local Desktop (50%)** | iTerm / Windows Terminal | Interactive pair hacking sessions |
 | **Discord Bot** | Send commands from phone → VPS executes | Remote control from anywhere |
 | **tmux Multi-Pane** | 4 panes × 4 targets | Parallel multi-target hunting |
@@ -69,6 +73,7 @@ Terminal Layout:
 ```
 
 **Workflow:**
+
 1. Browse target in browser → traffic flows through proxy
 2. Spot interesting behavior → describe to Claude in CLI
 3. Claude writes scripts, tests endpoints, logs findings
@@ -141,6 +146,7 @@ console.log("🤖 Discord Claude Bot running...");
 ```
 
 **Setup steps:**
+
 1. Create Discord bot at [discord.dev](https://discord.com/developers/applications)
 2. Create a private server with channel `#hunting`
 3. Set environment variables on VPS:
@@ -150,6 +156,7 @@ console.log("🤖 Discord Claude Bot running...");
    export ALLOWED_CHANNELS="hunting-channel-id"
    export HUNT_DIR="/home/hunter/targets/current-target"
    ```
+
 4. Run with: `npx tsx discord-claude-bot/index.ts`
 
 **Usage from phone:**
@@ -210,7 +217,7 @@ Each pane has its own `.claudemd` with scope. Claude instances are independent.
 
 ### Security: dangerouslySkipPermissions
 
-> **"We use `dangerouslySkipPermissions` so Claude doesn't ask for permission 
+> **"We use `dangerouslySkipPermissions` so Claude doesn't ask for permission
 > every time. But we NEVER give Claude access to 1Password or personal email."**
 > — Episode 166
 
@@ -230,7 +237,7 @@ claude --dangerously-skip-permissions
 **Security hardening when using this flag:**
 
 | Rule | Why |
-|------|-----|
+| ------|-----|
 | ❌ No 1Password / credential manager access | Claude could read ALL passwords |
 | ❌ No personal email access | Claude could send/read emails |
 | ❌ No SSH key access to production systems | Prevent lateral movement |
@@ -274,20 +281,27 @@ flowchart TD
 > **Think like an attacker. Adapt. Improvise.**
 
 ## 🔵 Blue Team
+
+
 - Deploy robust WAF rules to detect anomalies.
 - Monitor logs for unusual access patterns.
 
 ## 🛡️ Remediation & Mitigation Strategy
+
+
 - **Input Validation:** Sanitize and strictly type-check all inputs.
 - **Least Privilege:** Constrain component execution bounds.
 
 ## 📚 Shared Resources
 > For cross-cutting methodology applicable to all vulnerability classes, see:
+>
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
 > - [`_shared/references/elite-report-writing.md`](../_shared/references/elite-report-writing.md) — HackerOne-optimized report writing, CWE quick reference
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
+
+
 - Source: [Critical Thinking Ep. 166](http://www.youtube.com/watch?v=qTX9u-EsjmM)
 - tmux Cheat Sheet: [https://tmuxcheatsheet.com/](https://tmuxcheatsheet.com/)
 - Discord.js Docs: [https://discord.js.org/](https://discord.js.org/)

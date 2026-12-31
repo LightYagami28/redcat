@@ -164,7 +164,7 @@ certipy shadow clear -u 'attacker@corp.local' -p 'Passw0rd!' \
 | pyWhisker | Python LDAP manipulation of msDS-KeyCredentialLink | https://github.com/ShutdownRepo/pywhisker |
 | Whisker | Original C# implementation | https://github.com/eladshamir/Whisker |
 | Certipy | `shadow auto` end-to-end takeover | https://github.com/ly4k/Certipy |
-| PKINITtools | gettgtpkinit / getnthash | https://github.com/dirkjanm/PKINITtools |
+| PKINITtools | gettgtpkinit / getnthash | <https://github.com/dirkjanm/PKINITtools> |
 | The Hacker Recipes | Technique walkthrough & defenses | https://www.thehacker.recipes/ad/movement/kerberos/shadow-credentials |
 
 ## Detection and Remediation Notes

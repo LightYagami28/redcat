@@ -19,6 +19,7 @@ Enable Claude to assist with security log analysis across all major platforms. C
 ## Activation Triggers
 
 This skill activates when the user asks about:
+
 - Parsing Windows Event Logs, Linux syslog, or application logs
 - Building Splunk SPL, Elastic KQL/EQL, QRadar AQL, or Sentinel KQL queries
 - Creating Sigma rules for platform-agnostic detection
@@ -38,6 +39,7 @@ pip install pandas pyyaml python-dateutil
 ```
 
 **Platform tools:**
+
 - `Splunk` — Splunk Web, SPL, and SOAR
 - `Elastic Stack` — Kibana, KQL, EQL
 - `Microsoft Sentinel` — KQL, Workbooks
@@ -58,7 +60,7 @@ Claude directly reads and analyzes logs to extract security-relevant events.
 **Windows Event Log — Critical Event IDs:**
 
 | Event ID | Log | Description |
-|----------|-----|-------------|
+| ----------|-----|-------------|
 | 4624 | Security | Successful logon — Logon Type 3 (network) is interesting |
 | 4625 | Security | Failed logon — track source IP for brute force |
 | 4648 | Security | Logon with explicit credentials (RunAs) |
@@ -263,7 +265,7 @@ python scripts/anomaly_detector.py --logs parsed.json --baseline baseline.json -
 **Anomaly Categories:**
 
 | Category | Indicators |
-|----------|-----------|
+| ----------|-----------|
 | Volume spike | 10x normal event rate in 5 minutes |
 | Off-hours activity | Admin access at 03:00 local time |
 | New geography | Login from country with no prior history |
@@ -340,6 +342,7 @@ sigma convert -t kusto sigma_rule.yml
 
 **Logic:**
 ```
+
 Step 1: Bucket failed logins by source IP in 5-minute windows
 Step 2: If count > 20 → mark IP as "brute force source"  
 Step 3: Watch for successful login from same IP within 10 minutes
@@ -363,6 +366,7 @@ index=windows EventCode=4625
 ```
 
 **Suppression & De-duplication:**
+
 - Suppress same correlation alert from same source IP for 1 hour after first fire
 - Exclude known vulnerability scanners (add scanner IP ranges to exception list)
 - Exclude service accounts with documented scheduled tasks
@@ -389,12 +393,14 @@ index=windows EventCode=4625
 ## Script Reference
 
 ### `log_parser.py`
+
 ```bash
 python scripts/log_parser.py --input /var/log/auth.log --format json --output parsed.json
 python scripts/log_parser.py --input events.evtx --normalize ecs --output normalized.json
 ```
 
 ### `anomaly_detector.py`
+
 ```bash
 python scripts/anomaly_detector.py --logs parsed.json --baseline baseline.json --output anomalies.json
 ```
@@ -404,7 +410,7 @@ python scripts/anomaly_detector.py --logs parsed.json --baseline baseline.json -
 ## Skill Integration
 
 | Condition | Adjacent Skill |
-|-----------|---------------|
+| -----------|---------------|
 | Anomaly found → escalate to SOC | → Skill 11 (CSOC Automation) |
 | Anomaly is a hunt lead | → Skill 06 (Threat Hunting) |
 | Build timeline from logs for IR | → Skill 07 (Incident Response) |

@@ -40,6 +40,7 @@ RETURN c.name, c.operatingsystem
 ```
 
 ## BloodHound Node Types
+
 | Node | Properties |
 |------|-----------|
 | User | name, enabled, hasspn, admincount, owned, dontreqpreauth |

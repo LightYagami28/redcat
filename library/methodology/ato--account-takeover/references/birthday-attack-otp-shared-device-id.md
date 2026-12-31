@@ -22,13 +22,14 @@ Reset OTP validated against `device_id` only (not `device_id + account_id`). Sam
 3. **Iterate all 6-digit codes** — Submit 000001–999999 to code verification endpoint.
 
 4. **Probability analysis:**
- - 6-digit code space: 1,000,000 values
- - 100,000 reset requests → 10% of codes map to valid account
- - 1,000,000 reset requests → every code maps to valid account → 100% coverage
- - Codes expire in 10 minutes — enumeration must complete within window
- - At 100 req/s, sweep takes ~167 min — rate limiting on verify endpoint critical
 
-5. **Complete ATO** — Matched code → server returns reset token or accepts new password.
+- 6-digit code space: 1,000,000 values
+- 100,000 reset requests → 10% of codes map to valid account
+- 1,000,000 reset requests → every code maps to valid account → 100% coverage
+- Codes expire in 10 minutes — enumeration must complete within window
+- At 100 req/s, sweep takes ~167 min — rate limiting on verify endpoint critical
+
+1. **Complete ATO** — Matched code → server returns reset token or accepts new password.
 
 ## Example Requests and Responses
 

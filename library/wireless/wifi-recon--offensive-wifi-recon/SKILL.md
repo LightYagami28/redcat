@@ -23,7 +23,7 @@ The first phase of any wireless engagement. Build a complete picture of the airs
 ## Adapter Selection
 
 | Chipset | Strengths | Notes |
-|---------|-----------|-------|
+| ---------|-----------|-------|
 | Atheros AR9271 (Alfa AWUS036NHA) | Solid 2.4 GHz monitor + injection | 802.11n only |
 | Realtek RTL8812AU (AWUS036ACH) | Dual-band, injection | Driver: aircrack-ng/rtl8812au |
 | MediaTek MT7612U (AWUS036ACM) | Stable dual-band | In-tree driver on modern kernels |
@@ -144,6 +144,7 @@ echo "AA:BB:CC" | wireshark-tools/manuf-lookup
 ```
 
 Vendor identification informs:
+
 - Likely default credentials (router brand → known defaults)
 - Known firmware bugs (CVE per chipset)
 - Whether WPS is likely vulnerable (Pixie Dust per chipset)
@@ -152,7 +153,7 @@ Vendor identification informs:
 ## Data to Record per Target
 
 | Field | Why |
-|-------|-----|
+| -------|-----|
 | BSSID | Required for every active attack |
 | ESSID | Match against PNL probes; client probe correlation |
 | Channel + width | Pin radio for capture |
@@ -168,6 +169,7 @@ Vendor identification informs:
 ## Detection Considerations
 
 A defender's WIDS sees:
+
 - New device entering the airspace (probe requests reveal even before association)
 - Channel hopping patterns of monitor-mode interfaces
 - Non-standard probe behavior (KARMA-style universal responses, see `offensive-evil-twin`)
@@ -202,4 +204,4 @@ sudo airodump-ng -c <ch> --bssid <BSSID> -w <name> wlan0mon
 - aircrack-ng documentation: aircrack-ng.org
 - Kismet documentation: kismetwireless.net
 - WIGLE: wigle.net (read the API ToS before automated submissions)
-- Source: https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md
+- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

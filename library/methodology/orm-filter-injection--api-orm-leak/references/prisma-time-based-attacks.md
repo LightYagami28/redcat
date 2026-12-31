@@ -45,6 +45,7 @@ app.get('/users', async (req) => {
   }
 }
 ```
+
 Iterate `startsWith` per char (a-z, 0-9, special) → enumerate hash of any user reachable via relation graph.
 
 ### 3. Many-to-Many Traversal
@@ -156,6 +157,7 @@ Key Django operators: `__startswith`, `__regex`, `__in`, `__gt`/`__lt`, `__icont
 **EXPLOIT:** `plormber` or manual iteration to extract full hash, reset token, or API key.
 
 **What this enables:**
+
 - Password hashes → offline cracking
 - Reset tokens → ATO without password
 - API keys, secrets, 2FA backup codes

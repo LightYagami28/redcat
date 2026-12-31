@@ -22,6 +22,7 @@ logic). Every endpoint that takes an object ID is a candidate.
 ## 2. Audit workflow
 
 ### Step 1 — enumerate object-handling endpoints
+
 ```bash
 # REST
 grep -rE '@(Get|Post|Put|Delete|Patch)Mapping.*\{[a-zA-Z]+Id\}' /workspace/src   # Spring
@@ -35,6 +36,8 @@ grep -rE '\w+\(id: ID' /workspace/src
 ```
 
 ### Step 2 — for each endpoint, answer three questions
+
+
 1. **Does it check who the caller is?** (auth middleware / decorator)
 2. **Does it check whether the object belongs to the caller?**
    (ownership check / tenant filter in the query)
@@ -45,6 +48,7 @@ A "no" to question 2 = horizontal IDOR (read/write other users' data).
 A "no" to question 3 = vertical IDOR (regular user → admin action).
 
 ### Step 3 — ownership-check grep patterns
+
 ```bash
 # Django: should have .filter(user=request.user) on the queryset
 grep -rE 'Model\.objects\.get\(pk=' /workspace/src | grep -v 'user=request\.user'
@@ -59,21 +63,25 @@ grep -rE 'findById\(id\)' /workspace/src | xargs -I{} grep -L '@PreAuthorize\|@P
 ## 3. High-yield patterns
 
 ### GraphQL IDOR via introspection
+
 ```bash
 curl -X POST https://target.com/graphql \
   -H 'Content-Type: application/json' \
   -d '{"query":"{ __schema { types { name fields { name args { name type { name } } } } } }"}'
 ```
+
 Any query field that takes an `id` arg and lacks a custom directive
 (`@auth(requires: OWNER)`) is a candidate. Mutations are even higher
 value — they often forget ownership checks.
 
 ### JWT claim trust
+
 If the handler pulls `user_id` from `request.user.id` but also accepts
 a `user_id` query param as override for "admin features", check whether
 the override path enforces the admin claim. Frequently broken.
 
 ### Mass assignment via hidden fields
+
 ```python
 User.objects.create(**request.POST.dict())
 # allows POST'ing is_staff=true
@@ -82,12 +90,14 @@ User.objects.create(**request.POST.dict())
 ## 4. PoC workflow
 
 Two-account diff:
+
 1. Create account A, note `sessionA` cookie and `objectA` ID.
 2. Create account B, note `sessionB` cookie and `objectB` ID.
 3. `curl -b sessionA /api/objects/<objectB>` — should 403.
 4. If it returns 200 with objectB data → confirmed IDOR.
 
 For vertical escalation:
+
 1. Normal user cookie `sessionU`.
 2. Call admin endpoint: `curl -b sessionU -X POST /api/admin/users/<victim>/role -d '{"role":"admin"}'`.
 3. Watch the response code + subsequent `GET /api/users/<victim>`.
@@ -95,6 +105,7 @@ For vertical escalation:
 ## 5. UUID vs integer
 
 Sequential integer IDs make IDOR trivial. UUIDv4 makes it harder *but*:
+
 - UUIDs leak in logs, emails, public URLs, support tickets
 - Many apps use UUIDv1 (time-based) which is partially predictable
 - Enumeration through a listing endpoint still works
@@ -126,6 +137,7 @@ account but 200 for someone else's is a confirmation signal.
 ## 8. Chain promotion
 
 IDOR is a classic chain *starter*:
+
 - IDOR → other user's password reset token → account takeover
 - IDOR → admin role grant → every other admin-only vuln unlocked
 - IDOR → internal API key → SSRF pivots

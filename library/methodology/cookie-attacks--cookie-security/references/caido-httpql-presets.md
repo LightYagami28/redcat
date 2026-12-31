@@ -8,23 +8,28 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 ## Presets
 
 ### Attack Surface
+
+
 | Alias | Name |
 |-------|------|
 | `cookie-surface-tossing` | Cookie: Domain-Scoped Cookie Tossing Surface |
 
 ### Vulnerability Indicator
+
 | Alias | Name |
-|-------|------|
+| -------|------|
 | `cookie-detect-no-httponly` | Cookie: Missing HttpOnly on Session Cookies |
 | `cookie-detect-no-secure` | Cookie: Missing Secure Flag on HTTPS Sessions |
 | `cookie-detect-samesite-none` | Cookie: SameSite=None |
 
 ### Exploitability Signal
+
 | Alias | Name |
 |-------|------|
 | `cookie-detect-samesite-lax` | Cookie: SameSite=Lax on State-Changing Endpoints |
 
 ### Workflow Prefilter
+
 | Alias | Name |
 |-------|------|
 | `wf-cookie-scope-creep` | Cookie Scope Creep Detector (Workflow Pre-filter) |

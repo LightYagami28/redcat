@@ -9,6 +9,7 @@ airmon-ng                     # ver interfaces
 ```
 
 ## aircrack-ng
+
 ```bash
 aircrack-ng captura.cap                                # verificar handshake / crack WEP
 aircrack-ng -w rockyou.txt -b [BSSID] captura.cap    # WPA diccionario
@@ -17,6 +18,7 @@ aircrack-ng -l clave.txt captura.cap                  # guardar clave en archivo
 ```
 
 ## Flags
+
 ```
 -w [wordlist]   diccionario
 -b [BSSID]      filtrar por AP

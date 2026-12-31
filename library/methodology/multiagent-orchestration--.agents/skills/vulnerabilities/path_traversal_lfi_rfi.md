@@ -10,31 +10,39 @@ Improper file path handling and dynamic inclusion enable sensitive file disclosu
 ## Attack Surface
 
 **Path Traversal**
+
 - Read files outside intended roots via `../`, encoding, normalization gaps
 
 **Local File Inclusion (LFI)**
+
 - Include server-side files into interpreters/templates
 
 **Remote File Inclusion (RFI)**
+
 - Include remote resources (HTTP/FTP/wrappers) for code execution
 
 **Archive Extraction**
+
 - Zip Slip: write outside target directory upon unzip/untar
 
 **Normalization Mismatches**
+
 - Server/proxy differences (nginx alias/root, upstream decoders)
 - OS-specific paths: Windows separators, device names, UNC, NT paths, alternate data streams
 
 ## High-Value Targets
 
 **Unix**
+
 - `/etc/passwd`, `/etc/hosts`, application `.env`/`config.yaml`
 - SSH keys, cloud creds, service configs/logs
 
 **Windows**
+
 - `C:\Windows\win.ini`, IIS/web.config, programdata configs, application logs
 
 **Application**
+
 - Source code templates and server-side includes
 - Secrets in env dumps, framework caches
 
@@ -81,42 +89,53 @@ Improper file path handling and dynamic inclusion enable sensitive file disclosu
 ### Path Traversal Bypasses
 
 **Encodings**
+
 - Single/double URL-encoding, mixed case, overlong UTF-8, UTF-16, path normalization oddities
 
 **Mixed Separators**
+
 - `/` and `\\` on Windows; `//` and `\\\\` collapse differences across frameworks
 
 **Dot Tricks**
+
 - `....//` (double dot folding), trailing dots (Windows), trailing slashes, appended valid extension
 
 **Absolute Path Injection**
+
 - Bypass joins by supplying a rooted path
 
 **Alias/Root Mismatch**
+
 - nginx alias without trailing slash with nested location allows `../` to escape
 - Try `/static/../etc/passwd` and ";" variants (`..;`)
 
 **Upstream vs Backend Decoding**
+
 - Proxies/CDNs decoding `%2f` differently; test double-decoding and encoded dots
 
 ### LFI Wrappers and Techniques
 
 **PHP Wrappers**
+
 - `php://filter/convert.base64-encode/resource=index.php` (read source)
 - `zip://archive.zip#file.txt`
 - `data://text/plain;base64`
 - `expect://` (if enabled)
 
 **Log/Session Poisoning**
+
 - Inject PHP/templating payloads into access/error logs or session files then include them
 
 **Upload Temp Names**
+
 - Include temporary upload files before relocation; race with scanners
 
 **Proc and Caches**
+
 - `/proc/self/environ` and framework-specific caches for readable secrets
 
 **Legacy Tricks**
+
 - Null-byte (`%00`) truncation in older stacks; path length truncation
 
 ### Template Engines

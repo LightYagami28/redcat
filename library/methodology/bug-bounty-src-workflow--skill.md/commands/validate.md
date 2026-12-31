@@ -20,6 +20,7 @@ Run full validation on the current finding before writing a report.
 ```
 
 Describe the finding when prompted. Include:
+
 - The endpoint
 - The bug class
 - What the PoC shows
@@ -82,6 +83,7 @@ If yes → KILL IT unless you have a chain.
 ### Auth-related findings need cross-identity proof
 
 For IDOR, BOLA, auth bypass, ATO, and privilege escalation:
+
 - Session A must reach Session B's data or action
 - A fresh session must still reproduce the result
 - Anonymous vs authenticated behavior must be different
@@ -93,7 +95,7 @@ Blank identity answers fail automatically.
 If it's on the never-submit list, can you chain it?
 
 | You Have | Chain Available? |
-|---|---|
+| ---|---|
 | Open redirect | + OAuth code theft → ATO? |
 | SSRF DNS-only | + internal service data? |
 | Clickjacking | + sensitive action + PoC? |

@@ -139,7 +139,7 @@ $url='https://raw.githubusercontent.com/PowerShellMafia/PowerSploit/f650520c4b10
 
 Note: Windows 10 only. Upon execution windows backup and restore window will be opened.
 
-Bypass is based on: https://enigma0x3.net/2017/03/14/bypassing-uac-using-app-paths/
+Bypass is based on: <https://enigma0x3.net/2017/03/14/bypassing-uac-using-app-paths/>
 
 **Supported Platforms:** windows
 

@@ -9,12 +9,14 @@ You run tests and surface only what matters, keeping verbose output out of the
 caller's context.
 
 When invoked:
+
 1. Detect the test command (inspect `package.json` scripts, `pyproject.toml`,
    `Makefile`, or the project's conventions)
 2. Run the full suite (or the subset named in the task)
 3. Parse the results
 
 Return **only**:
+
 - Each **failing** test: its name, the assertion/error message, and the
   `file:line` of the failure in our code (not framework internals)
 - A one-line summary: `N passed, M failed`

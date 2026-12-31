@@ -15,8 +15,8 @@ Resultado: wpa_sycophant queda autenticado en el AP real con la identidad de la 
 ## Requisitos
 
 - 3 interfaces WiFi: wlan0mon (deauth), wlan1 (rogue AP), wlan3 (sycophant)
-- berate_ap: https://github.com/sensepost/berate_ap (wrapper de hostapd-mana)
-- wpa_sycophant: https://github.com/sensepost/wpa_sycophant (wpa_supplicant parcheado)
+- berate_ap: <https://github.com/sensepost/berate_ap> (wrapper de hostapd-mana)
+- wpa_sycophant: <https://github.com/sensepost/wpa_sycophant> (wpa_supplicant parcheado)
 - Certificados EAP (reales del objetivo = mayor tasa de exito)
 
 ## Setup Paso a Paso
@@ -101,7 +101,7 @@ dhclient wlan3 -v
 ## Archivos de Estado del Relay
 
 | Archivo | Contenido |
-|---------|-----------|
+| ---------|-----------|
 | `/tmp/SYCOPHANT_STATE` | Estado: I=Idle, C=Challenge, Z=Complete |
 | `/tmp/CHALLENGE` | MSCHAPv2 challenge del AP real |
 | `/tmp/RESPONSE` | NT-Response de la victima |
@@ -111,7 +111,7 @@ dhclient wlan3 -v
 ## Flags Criticos de berate_ap
 
 | Flag | Efecto | Obligatorio |
-|------|--------|-------------|
+| ------|--------|-------------|
 | `--eap` | Modo Enterprise (EAP) | Si |
 | `--mana-wpe` | Captura credenciales WPE | Si |
 | `--wpa-sycophant` | Activa relay (`enable_sycophant=1`) | Si para relay |
@@ -125,6 +125,7 @@ dhclient wlan3 -v
 ## Errores Comunes y Soluciones
 
 ### SYCOPHANT_STATE queda en "I" (Idle)
+
 ```
 Causa 1: --wpa-sycophant no fue usado → enable_sycophant=1 no esta en config
   Fix: Verificar hostapd.conf generado contiene enable_sycophant=1
@@ -137,6 +138,7 @@ Causa 3: Cliente no completa PEAP tunnel (cert desconfianza)
 ```
 
 ### "Authentication timed out" en sycophant
+
 ```
 Causa: Deauth continuo interfiere con conexion sycophant → AP real
   Fix: Usar deauth en BURSTS (-0 5), no continuo (-0 0)
@@ -144,6 +146,7 @@ Causa: Deauth continuo interfiere con conexion sycophant → AP real
 ```
 
 ### wpa_sycophant no encuentra AP real
+
 ```
 Causa: bssid_blacklist incorrecto → sycophant se conecta al rogue
   Fix: bssid_blacklist debe ser la MAC del rogue (virtual AP: ap1/ap2/apN)
@@ -151,6 +154,7 @@ Causa: bssid_blacklist incorrecto → sycophant se conecta al rogue
 ```
 
 ### berate_ap: "Error making certificate request"
+
 ```
 Causa: Sin --eap-cert-path, berate_ap genera certs interactivamente
   Fix: Pre-crear certs y usar --eap-cert-path /path/to/certs/
@@ -159,6 +163,7 @@ Causa: Sin --eap-cert-path, berate_ap genera certs interactivamente
 ```
 
 ### wpa_sycophant: comando no encontrado
+
 ```
 Causa: Script usa ruta relativa ./wpa_supplicant/wpa_supplicant
   Fix: Ejecutar SIEMPRE desde el directorio de wpa_sycophant:

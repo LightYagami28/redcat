@@ -90,6 +90,7 @@ AddHandler application/x-httpd-php .html
 ```
 
 **Via upload + handler manipulation:**
+
 1. Upload file with `.html` extension containing PHP
 2. Trigger `AddHandler` to execute as PHP → RCE
 

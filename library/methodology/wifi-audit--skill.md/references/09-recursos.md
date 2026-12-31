@@ -3,7 +3,7 @@
 ## Documentacion Oficial
 
 | Recurso | URL | Descripcion |
-|---------|-----|-------------|
+| ---------|-----|-------------|
 | OWISAM | tarlogic.com/wifi-pentest | Marco metodologico — referencia principal |
 | SANS Wireless Audit | sans.org/score/checklists/ | Checklist enterprise |
 | NIST SP 800-153 | csrc.nist.gov | Guia WLAN del NIST |
@@ -14,7 +14,7 @@
 ## Repositorios Herramientas
 
 | Herramienta | GitHub |
-|-------------|--------|
+| -------------|--------|
 | aircrack-ng | github.com/aircrack-ng/aircrack-ng |
 | hcxdumptool | github.com/ZerBea/hcxdumptool |
 | hcxtools | github.com/ZerBea/hcxtools |
@@ -30,7 +30,7 @@
 ## Laboratorios de Practica
 
 | Lab | URL | Descripcion |
-|-----|-----|-------------|
+| -----|-----|-------------|
 | WiFi Challenge Lab | wifichallengelab.com | Retos WiFi dedicados |
 | HackTheBox | hackthebox.com | Maquinas con retos WiFi |
 | TryHackMe | tryhackme.com | Rutas estructuradas |
@@ -48,7 +48,7 @@
 ## Wordlists
 
 | Lista | Descripcion |
-|-------|-------------|
+| -------|-------------|
 | `rockyou.txt` | 14.3M entradas — estandar |
 | SecLists/Passwords/WiFi-WPA/ | Optimizado WPA2 |
 | `wpa2-wordlists` | github.com/kennyn510/wpa2-wordlists |
@@ -57,7 +57,7 @@
 ## Herramientas Online
 
 | Herramienta | URL | Uso |
-|-------------|-----|-----|
+| -------------|-----|-----|
 | OUI Lookup | wireshark.org/tools/oui-lookup.html | Fabricante por MAC |
 | CyberChef | gchq.github.io/CyberChef | Analisis y transformacion |
 | Hashcat modes | hashcat.net/wiki | Referencia de modos (-m) |

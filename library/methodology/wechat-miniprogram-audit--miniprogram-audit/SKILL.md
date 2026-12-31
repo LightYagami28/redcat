@@ -10,6 +10,7 @@ triggers:
 **触发条件**：用户输入 `/miniprogram-audit <目标AppID或描述>` 时激活，或由 `/hack` 在识别到小程序目标时插队调用。
 
 **与 js-audit 的分工**：
+
 - 本 skill 负责小程序**独有工作流**：解包、`isNeedLogin` 扫描、平台认证体系识别
 - **本 skill 内嵌 SQLi 快速矩阵**（Step 5.8），不等 sqli skill 接管，第一时间测完全量参数
 - 动态验证阶段内嵌铁律2-5（跨接口参数移植 / 多参数组合 / CRUD 全覆盖 / Fuzz）
@@ -148,7 +149,7 @@ grep -n "wx\.request\b" app-service.js | grep -v "isNeedLogin" | head -20
 ### isNeedLogin:false 危险度分级
 
 | 场景 | 危险度 | 说明 |
-|------|--------|------|
+| ------|--------|------|
 | `isNeedLogin:false` + 写操作（recharge/submit/update/add/delete） | P0 | 未认证写操作，最高优先 |
 | `isNeedLogin:false` + body 含用户标识符（pin/userId/openId/accountId） | P0 | IDOR 候选，优先验证 |
 | `isNeedLogin:false` + 读取个人数据（address/member/order/balance） | P1 | 未授权读取 |
@@ -576,7 +577,7 @@ ID 值  → 记入IDOR候选池
 ### 5.6 响应判断
 
 | 响应 | 含义 | 下一步 |
-|------|------|--------|
+| ------|------|--------|
 | `code:0` + 业务数据（无认证时） | 后端无独立鉴权 | P0/P1，立即进 validate |
 | `code:0` + 他人数据（换 ID 后） | IDOR 确认 | 多ID验证（≥3个），进 validate |
 | `code:504 "token失效"` + `isFromGateway:true` | 网关层已修复 | 记录已修复，存档 |

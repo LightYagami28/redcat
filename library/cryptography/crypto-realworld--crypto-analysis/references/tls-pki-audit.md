@@ -130,8 +130,9 @@ level: high
 ---
 
 ## 6. References
+
 - Terrapin: https://terrapin-attack.com/ ; CVE-2023-48795 (GHSA-45x7-px36-x8w8)
-- Marvin Attack: https://people.redhat.com/~hkario/marvin/ ; CVE-2022-4304, CVE-2024-2236
+- Marvin Attack: <https://people.redhat.com/~hkario/marvin/> ; CVE-2022-4304, CVE-2024-2236
 - OpenSSL 2025 advisories: https://openssl-library.org/news/vulnerabilities/ (CVE-2025-9230/9231/9232)
 - Bleichenbacher (1998) / ROBOT (2018, robotattack.org)
 - crt.sh Certificate Transparency search

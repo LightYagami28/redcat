@@ -238,6 +238,8 @@ volumes:
 ## Data Model Overview
 
 ### Key Node Types
+
+
 - `AWSAccount`, `GCPProject`, `AzureSubscription`
 - `EC2Instance`, `S3Bucket`, `RDSInstance`, `AWSLambda`
 - `AWSUser`, `AWSRole`, `AWSGroup`, `AWSPolicy`
@@ -245,6 +247,8 @@ volumes:
 - `GCPInstance`, `GCSBucket`, `GCPRole`
 
 ### Key Relationship Types
+
+
 - `RESOURCE`: Account owns resource
 - `POLICY`: Principal has policy attached
 - `STS_ASSUME_ROLE_ALLOWS`: Principal can assume role
@@ -253,7 +257,7 @@ volumes:
 
 ## References
 
-- Cartography GitHub: https://github.com/cartography-cncf/cartography
-- Cartography Documentation: https://cartography.dev
+- Cartography GitHub: <https://github.com/cartography-cncf/cartography>
+- Cartography Documentation: <https://cartography.dev>
 - CNCF Sandbox Project
 - Neo4j Cypher Query Language Reference

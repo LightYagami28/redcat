@@ -25,12 +25,13 @@ deeper judgment from recon + brain context. If `recon/endpoints.txt` is missing,
 build an equivalent endpoint list from recon outputs and continue.
 
 ## Inputs
+
 Read from: recon/, scans/, js-analysis/, .claude/agent-memory-local/brain/
 
 ## Ranking Signals (highest to lowest)
 
 | Signal | Priority | Why |
-|---|---|---|
+| ---|---|---|
 | Has ID parameters in URL | P1 | IDOR candidate |
 | GraphQL/WebSocket endpoint | P1 | Often under-tested |
 | API endpoint (not static) | P1 | Dynamic = testable |
@@ -109,6 +110,7 @@ Recommended Hunt Order
 ```
 
 **CRITICAL RULES:**
+
 - Every P1 MUST have at least one `curl` command under `# First request:`
 - curl commands MUST be copy-pasteable — real URLs, real headers, real payloads
 - Include `| head -c 500` to truncate output

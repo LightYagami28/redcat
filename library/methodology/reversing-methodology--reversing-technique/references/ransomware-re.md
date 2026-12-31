@@ -19,7 +19,7 @@ Modern ransomware universally applies hybrid encryption. Understanding the model
 **Notable families and their schemes:**
 
 | Family | Symmetric | Asymmetric | Notes |
-|---|---|---|---|
+| ---|---|---|---|
 | Rhysida | AES-256-CTR | RSA-4096 | Per-file key |
 | Qilin.B | AES-256-CTR (AES-NI) | RSA | Falls back to ChaCha20 if no AES-NI |
 | Medusa | AES-256 | RSA | |
@@ -119,7 +119,7 @@ for pattern, label in CRYPTO_MARKERS.items():
 These weaknesses can enable decryption without the attacker's private key. Check each during analysis.
 
 | Flaw | How to detect | Exploitation potential |
-|---|---|---|
+| ---|---|---|
 | **Hardcoded symmetric key** | Key constant in .rodata; same AES key for all files | Decrypt all files with extracted key |
 | **Weak PRNG seed** | `GetTickCount()`, `time()`, PID as seed before `srand`/`rand` | Brute-force seed over attack window |
 | **IV reuse across files** | Same IV constant for every `BCryptEncrypt` call | AES-CTR/GCM IV reuse → keystream recovery |

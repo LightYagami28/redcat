@@ -10,8 +10,10 @@ when-to-use: "Use when: traffic capture, TLS decryption, custom binary protocols
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
 ## 1. Capture — tool selection
+
+
 | Situation | Tool |
-|-----------|------|
+| -----------|------|
 | Interactive GUI | Wireshark |
 | CLI / scripting | tshark |
 | Linux server | tcpdump |
@@ -20,6 +22,7 @@ when-to-use: "Use when: traffic capture, TLS decryption, custom binary protocols
 Npcap (Windows, enable loopback to capture localhost); libpcap (Linux/macOS).
 
 ## 2. Filtering — BPF & display filters
+
 ```bash
 tcpdump -i eth0 'host 10.0.0.5 and port 8443' -w cap.pcap
 tshark -r cap.pcap -Y "tcp.stream eq 3"
@@ -27,18 +30,22 @@ tshark -r cap.pcap -Y "tcp.stream eq 3"
 ```
 
 ## 3. TLS decryption — read plaintext
+
 ```bash
 set SSLKEYLOGFILE=C:\tmp\sslkeys.log    # for clients honoring it (browser, curl...)
 ```
+
 Wireshark: Preferences → Protocols → TLS → (Pre)-Master-Secret log filename → that file.
 Clients that ignore keylog (games, custom TLS apps) → Frida-hook `SSL_set_keys`/`PRF`, or hook `SSL_read`/`SSL_write` to grab plaintext directly (F1).
 
 ## 4. Protocol RE — unknown (binary/custom) protocols
+
 **Step 1 — observe multiple samples:** repeat behavior, diff packets → constant parts (magic/version/type) vs variable parts (length/payload/counter).
 
 **Step 2 — framing:**
+
 | Type | Sign |
-|------|------|
+| ------|------|
 | Length-prefix | first 2/4 bytes = length of the rest |
 | Delimiter | ends with `\n`/`\r\n`/`\0` |
 | Fixed-size | all packets same length |
@@ -56,6 +63,7 @@ def parse(data: bytes):
 **Step 5 — "random-looking" payload:** try zlib decompress / known-plaintext XOR before concluding encryption; find keys by hooking the encrypt/decrypt point (F1).
 
 ## 5. Replay & fuzz
+
 ```python
 from scapy.all import rdpcap, send, IP, TCP, Raw
 p = rdpcap("cap.pcap")[42]
@@ -79,6 +87,7 @@ sess.connect(...); sess.fuzz()
 Watch for server crash/hang → parser bug (overflow/null-deref); combine with G (dynamic-debug) attached to the server.
 
 ## 6. MITM — HTTP(S) & cert pinning
+
 ```bash
 mitmproxy -p 8080
 mitmdump -w flow.mitm -s addon.py
@@ -91,6 +100,7 @@ def response(flow):
 Install mitmproxy's CA on the machine/client. **Cert pinning** → bypass with objection / Frida ssl-pinning-bypass (`TrustManager.checkServerTrusted`, `SSL_CTX_set_verify`, OkHttp `CertificatePinner`), or patch the binary (I), or hook the verify to return true (F1).
 
 ## 7. Network toolchain
+
 Wireshark/tshark/tcpdump (capture) · Npcap (Win loopback) · Wireshark + SSLKEYLOGFILE (TLS) · Frida (dump keys/plaintext) · scapy (build/replay) · boofuzz (fuzz) · mitmproxy/mitmdump (MITM) · objection/Frida (pinning bypass)
 
 ---

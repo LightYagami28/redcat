@@ -13,6 +13,7 @@
 ## Shared responsibility and test scope
 
 Cloud offensive testing requires authorization from the account owner, not just the application team. Misconfigurations in IAM, storage, or networking often affect shared infrastructure. Confirm:
+
 - Which account(s), regions, and resource types are in scope.
 - Whether the test window covers production or a dedicated test environment.
 - Whether credential-based enumeration (API calls) and active exploitation are both authorized.
@@ -49,7 +50,7 @@ def list_s3_buckets(session: boto3.Session) -> list[dict]:
 Common misconfiguration checks:
 
 | Check | boto3 call |
-|---|---|
+| ---|---|
 | Public S3 bucket ACL | `s3.get_bucket_acl` |
 | S3 public access block disabled | `s3.get_public_access_block` |
 | Security group with 0.0.0.0/0 inbound | `ec2.describe_security_groups` |

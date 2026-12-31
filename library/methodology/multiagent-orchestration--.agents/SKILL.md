@@ -93,7 +93,7 @@ description: One-line description
 ### Categories
 
 | Category | Purpose |
-|----------|---------|
+| ----------|---------|
 | `vulnerabilities` | Auth bypass, business logic, race conditions, SQLi, SSRF, etc. |
 | `frameworks` | Django, Express, FastAPI, Next.js specific testing |
 | `technologies` | Supabase, Firebase, Auth0, payment gateways |
@@ -161,7 +161,7 @@ All deduped. Max 5 skills per agent.
 ### Host-Side Tools (function tools)
 
 | Tool | Purpose |
-|------|---------|
+| ------|---------|
 | `think` | Private CoT, no side effects |
 | `load_skill` | Load skill markdown on-demand |
 | `web_search` | Perplexity sonar-reasoning-pro, security-focused |
@@ -245,6 +245,8 @@ scan_config = {
 ## 6. Adapter Patterns for Other Harnesses
 
 ### Hermes Agent
+
+
 - `delegate_task` → maps to `create_agent` (spawn child)
 - `memory` → maps to `notes` (scan-wide persistence)
 - `todo` → maps to per-agent todos
@@ -253,12 +255,16 @@ scan_config = {
 - Background processes via `terminal(background=true)` → maps to Docker sandbox
 
 ### Claude Code
+
+
 - `Task` tool → maps to `create_agent`
 - `Read`/`Write`/`Edit` → maps to sandbox filesystem
 - `Bash` → maps to sandbox shell
 - CLAUDE.md → maps to coordination skill injection
 
 ### Codex CLI
+
+
 - `shell` commands → sandbox shell
 - Code generation → patch tools
 - Multi-step → agent loop until lifecycle
@@ -266,7 +272,7 @@ scan_config = {
 ### Universal Mapping
 
 | Strix Concept | Generic Equivalent |
-|---------------|-------------------|
+| ---------------|-------------------|
 | `create_agent` | Spawn child agent/subagent |
 | `send_message` | Inter-agent message bus |
 | `agent_finish` | Lifecycle terminator (child) |
@@ -282,6 +288,8 @@ scan_config = {
 ## 7. Skill Writing Guide
 
 ### Good skill contains:
+
+
 - **Attack surface** — where to look
 - **Reconnaissance** — how to enumerate
 - **Key vulnerabilities** — what to test, with payloads
@@ -291,7 +299,7 @@ scan_config = {
 - **Impact** — severity assessment
 - **Pro tips** — domain-specific insights
 
-### YAML frontmatter:
+### YAML frontmatter
 ```yaml
 ---
 name: lowercase-hyphen-name
@@ -299,7 +307,7 @@ description: One-line summary
 ---
 ```
 
-### Body: markdown, no limit but concise. Working payloads > theory.
+### Body: markdown, no limit but concise. Working payloads > theory
 
 ---
 

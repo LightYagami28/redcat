@@ -17,7 +17,7 @@ Skill manages end-to-end lifecycle of bug bounty campaign. Coordinates target se
 Don't pile everything into the ledger. Each fact has one home; stores link by join key (Finding ID, host, dossier path). Canonical spec: `.claude/agents/hunt-director/docs/state-management-templates.md` (`## Record Topology`) + `target-dossier-template.md`.
 
 | Fact | Home |
-|---|---|
+| ---|---|
 | Engagement chronology, verdicts, `## Target Dossiers` index | Hunt ledger (`${user_config.workspace}/hunt-ledger.md`, via hunt-manager) |
 | Attack surface — subdomains, ports, tech, routes, params, secrets, assets | per-cluster Target Dossier `dossiers/<cluster-slug>/dossier.md` §1–§5 (slug via `scripts/lib/target_path.py`) |
 | Coverage — what's been tested (endpoint × vuln-class × auth-context) | `coverage_matrix.py` (`state/coverage/<host>/coverage-matrix.jsonl`) + per-host `endpoint_inventory.py` |
@@ -44,7 +44,7 @@ Before starting campaign, gather and validate:
 ### Surface Mapping Signals
 
 | Signal | What It Indicates | Priority |
-|---|---|---|
+| ---|---|---|
 | Large subdomain count (50+) | Broad attack surface, likely inconsistent security controls | High — wide surface favors automated recon |
 | Custom web app (not WordPress/Shopify) | More likely to have unique vulns | High — custom code has custom bugs |
 | API documentation publicly available (Swagger/OpenAPI) | Well-defined attack surface for injection and auth testing | High — APIs are where money is |
@@ -117,17 +117,17 @@ The director locks the top-ranked EV-cluster and drives it end-to-end (Phase 0�
 
 **Tier 2 — business logic and client-side:**
 
-5. Test business logic: payment manipulation, feature limit bypass, race conditions on transactions
-6. Test client-side: DOM XSS (dispatch sec-analyze), postMessage vulns, CORS misconfig
-7. Test caching and proxies: cache deception, cache poisoning, request smuggling
-8. Test GraphQL / API-specific: introspection, batching attacks, nested query DoS, authz on mutations
+1. Test business logic: payment manipulation, feature limit bypass, race conditions on transactions
+2. Test client-side: DOM XSS (dispatch sec-analyze), postMessage vulns, CORS misconfig
+3. Test caching and proxies: cache deception, cache poisoning, request smuggling
+4. Test GraphQL / API-specific: introspection, batching attacks, nested query DoS, authz on mutations
 
 **Tier 3 — chains and advanced:**
 
-9. Chain analysis: review all findings (`findings/<state>/`) and lessons (`lessons/<category>/`) for chain potential (dispatch exploit-chaining)
-10. Supply chain: check JS bundles for internal package names, test for dependency confusion
-11. Infrastructure: test for cloud misconfigs (S3, Firebase), subdomain takeover
-12. Revisit blocked-path lessons with new techniques discovered during earlier tiers
+1. Chain analysis: review all findings (`findings/<state>/`) and lessons (`lessons/<category>/`) for chain potential (dispatch exploit-chaining)
+2. Supply chain: check JS bundles for internal package names, test for dependency confusion
+3. Infrastructure: test for cloud misconfigs (S3, Firebase), subdomain takeover
+4. Revisit blocked-path lessons with new techniques discovered during earlier tiers
 
 When the locked cluster is exhausted, the director collapses to the next-ranked cluster in `state/intel-ranking.json`.
 

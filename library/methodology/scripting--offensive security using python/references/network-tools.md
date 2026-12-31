@@ -12,7 +12,7 @@
 ## Library selection
 
 | Need | Library |
-|---|---|
+| ---|---|
 | Packet crafting, ARP, ICMP, raw layer work | `scapy` |
 | High-level TCP/UDP sockets | `socket` (stdlib) |
 | Nmap integration from Python | `python-nmap` |
@@ -36,6 +36,7 @@ def arp_scan(target_range: str, timeout: float = 2.0) -> list[dict]:
 ```
 
 Key points:
+
 - `srp` sends at layer 2; requires root/admin privileges.
 - `timeout` should be tuned to the network — too low misses slow responders, too high wastes time.
 - Returns only hosts that replied; silence is not proof of absence.

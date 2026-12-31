@@ -30,11 +30,13 @@ Before spawning agents, analyze the target:
 Structure agents by function:
 
 **Reconnaissance**
+
 - Asset discovery and enumeration
 - Technology fingerprinting
 - Attack surface mapping
 
 **Vulnerability Assessment**
+
 - Injection testing (SQLi, XSS, command injection)
 - Authentication and session analysis
 - Access control testing (IDOR, privilege escalation)
@@ -42,11 +44,13 @@ Structure agents by function:
 - Infrastructure vulnerabilities
 
 **Exploitation and Validation**
+
 - Proof-of-concept development
 - Impact demonstration
 - Vulnerability chaining
 
 **Reporting**
+
 - Finding documentation
 - Remediation recommendations
 
@@ -63,6 +67,7 @@ Each agent should have a specific, measurable goal. Vague objectives lead to sco
 **Avoid Duplication**
 
 Before creating agents:
+
 1. Analyze the target scope and break into independent tasks
 2. Check existing agents to avoid overlap
 3. Create agents with clear, specific objectives
@@ -70,6 +75,7 @@ Before creating agents:
 **Hierarchical Delegation**
 
 Complex findings warrant specialized subagents:
+
 - Discovery agent finds potential vulnerability
 - Validation agent confirms exploitability
 - Reporting agent documents with reproduction steps

@@ -20,6 +20,7 @@ python3 tools/hunt.py --target target.com --quick
 ```
 
 That's it. The script:
+
 1. Reads `recon/<target>/` (subdomains, live hosts, URLs, gf-classified candidates).
 2. Runs `tools/vuln_scanner.sh recon/<target>/` — XSS (dalfox), SQLi (linear-scaling verifier), SSTI math-canary probes, race conditions, RCE PoC, MFA/SAML checks.
 3. Writes results to `findings/<target>/` with a `summary.txt`.
@@ -124,6 +125,7 @@ done < targets.txt
 ## Chrome MCP Mode (--chrome)
 
 Requires Chrome MCP configured in Claude Code settings. Enables flows the headless scanner can't reach:
+
 - OAuth / SSO / 2FA flows that require JS
 - DOM-based XSS (invisible to curl probes)
 - WebSocket endpoints
@@ -141,6 +143,8 @@ Everything below is reference material for the manual flow. **Do not execute the
 ## Phase 1: Read Before Touching (15 min)
 
 ### Read Program Scope
+
+
 1. Go to program page (HackerOne/Bugcrowd/Intigriti)
 2. Note ALL in-scope domains — only test these
 3. Note ALL out-of-scope domains — never test these
@@ -148,7 +152,9 @@ Everything below is reference material for the manual flow. **Do not execute the
 5. Check average bounty — signals program generosity
 
 ### Read Disclosed Reports (Intel)
+
 HackerOne Hacktivity for this program:
+
 - `https://hackerone.com/TARGET_NAME/hacktivity`
 - `https://hackerone.com/hacktivity?querystring=TARGET_NAME+IDOR`
 - `https://hackerone.com/hacktivity?querystring=TARGET_NAME+SSRF`
@@ -170,6 +176,7 @@ curl -sIk "https://$TARGET" | grep -iE "set-cookie:.*(cf_|incap_ses|visid_incap|
 ```
 
 WAF → bypass strategy:
+
 - **Cloudflare** — find origin IP first (crt.sh, SecurityTrails, Shodan); then payload encoding
 - **AWS WAF** — SQL `/**/` comment split, oversized body bypass
 - **Imperva** — unicode overlong `%c0%2e`, parameter pollution
@@ -183,6 +190,7 @@ curl -sI "https://$TARGET" | grep -iE "server|x-powered-by|x-aspnet|x-runtime|x-
 ```
 
 Stack → Primary bug class:
+
 - Ruby on Rails → mass assignment, IDOR
 - Django → IDOR (ModelViewSet), SSTI
 - Flask → SSTI (render_template_string), SSRF
@@ -274,7 +282,7 @@ curl -s -X POST "https://target.com/graphql" -H "Content-Type: application/json"
 When you confirm bug A, immediately check for B and C:
 
 | Found A | Check B | Check C |
-|---|---|---|
+| ---|---|---|
 | IDOR on GET | IDOR on PUT/DELETE same path | IDOR on sibling endpoints |
 | Auth bypass on endpoint | Every sibling in same controller | Old API version |
 | Stored XSS | Does admin view it? (priv esc) | Email/export/PDF rendering |

@@ -1,6 +1,6 @@
 # RFC 9113 — HTTP/2 (Security-Focused Extract)
 
-> Full specification: RFC 9113 (https://www.rfc-editor.org/rfc/rfc9113)
+> Full specification: RFC 9113 (<https://www.rfc-editor.org/rfc/rfc9113>)
 > Sections included: 3 (Starting HTTP/2), 4 (HTTP Frames), 5 (Streams and Multiplexing), 6 (Frame Definitions), 7 (Error Codes), 8 (HTTP Semantics in HTTP/2), 9 (Connections), 10 (Security Considerations)
 > Sections omitted: 1 (Introduction), 2 (Protocol Overview), 11 (IANA Considerations), 12 (References), Appendix (Prohibited TLS 1.2 Cipher Suites), Appendix B (Changes from RFC 7540), Acknowledgments
 
@@ -71,6 +71,7 @@ Each endpoint maintains separate HPACK context for sending/receiving. Receiving 
 Progress: idle → open → half-closed (local/remote) → closed.
 
 Key rules:
+
 - MUST NOT send frames other than HEADERS, PRIORITY, or RST_STREAM on idle stream
 - Any other frame on idle stream MUST be treated as PROTOCOL_ERROR
 - Half-closed (remote) stream: peer can no longer send. Frames received on it MUST respond with STREAM_CLOSED (except WINDOW_UPDATE, PRIORITY, RST_STREAM)
@@ -124,6 +125,7 @@ Immediate stream termination. RST_STREAM with stream ID 0x0 = PROTOCOL_ERROR.
 Configuration parameters. MUST be sent at connection start. Always apply to connection, never single stream.
 
 Key settings:
+
 - **SETTINGS_HEADER_TABLE_SIZE (0x1)**: Max HPACK table size (default: 4096)
 - **SETTINGS_ENABLE_PUSH (0x2)**: Enable/disable server push (default: 1). Value other than 0 or 1 MUST be treated as PROTOCOL_ERROR
 - **SETTINGS_MAX_CONCURRENT_STREAMS (0x3)**: Max concurrent streams (default: no limit, recommended ≥ 100)
@@ -156,7 +158,7 @@ Frame other than CONTINUATION following HEADERS/PUSH_PROMISE without END_HEADERS
 ## 7. Error Codes
 
 | Code | Name | Description |
-|------|------|-------------|
+| ------|------|-------------|
 | 0x0 | NO_ERROR | Graceful shutdown |
 | 0x1 | PROTOCOL_ERROR | Protocol error detected |
 | 0x2 | INTERNAL_ERROR | Implementation fault |
@@ -266,6 +268,7 @@ Push request synthesized by server. Client not verifying `:authority` pseudo-hea
 HTTP/2 can demand more resources than HTTP/1.1 (header compression state, flow control, stream multiplexing). SETTINGS_MAX_CONCURRENT_STREAMS=0 is legitimate but usable for DoS. Use ENHANCE_YOUR_CALM (0xb) to signal excessive load.
 
 Key DoS vectors:
+
 - Small/empty frames consuming processing time
 - Excessive CONTINUATION frames (field section flooding)
 - Large numbers of small streams

@@ -20,7 +20,7 @@ Nginx `location = /admin { deny all; }` uses exact matching. `/admin\xa0` → Ng
 Node.js strips `\x09` (tab), `\xa0` (non-breaking space), `\x0c` (form feed).
 
 | Nginx Version | Bypass Characters |
-|---|---|
+| ---|---|
 | 1.22.0 | `\xA0` |
 | 1.21.6 | `\xA0` |
 | 1.20.2 | `\xA0`, `\x09`, `\x0C` |
@@ -71,7 +71,7 @@ Servers implement HTTP/1.1 line folding (continuation `\x09`/`\x20` lines = sing
 GET / HTTP/1.1
 Host: target.example.com
 X-Query: Value
-	' or '1'='1' --
+ ' or '1'='1' --
 Connection: close
 ```
 

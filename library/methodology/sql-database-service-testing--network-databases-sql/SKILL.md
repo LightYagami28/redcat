@@ -22,9 +22,11 @@ review_status: peer_reviewed
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
 ## Philosophy
+
 SQL database testing is an authorization and data-minimization exercise. A DB port can expose crown-jewel data, privileged server-side execution paths, and reusable credentials. The safe workflow is **fingerprint, authenticate only as approved, run read-only proof, enumerate posture, then gate before any write or command primitive**.
 
 Default posture:
+
 1. **Authorized internal assessments only.** Confirm hosts/ports, window, source IP/VPN, credential rules, and data-handling requirements.
 2. **Service proof before SQL.** Validate DBMS/version with protocol behavior before logging in or mapping CVEs.
 3. **Read-only evidence first.** Prefer version/current user/database/role metadata; do not dump business rows.
@@ -32,6 +34,7 @@ Default posture:
 5. **Stop on secrets or admin.** DBA/sysadmin/superuser, OS file access, command execution, or sensitive rows require explicit next-step authorization.
 
 ---
+
 ## Phase 0 — Scope, Workspace, and Evidence Model
 ```bash
 mkdir -p db-sql/{raw,nmap,banners,tls,auth,queries,oracle,mssql,mysql,postgres,h2-hsqldb,evidence}
@@ -43,7 +46,9 @@ Allowed credentials: <none|provided users|default check approved|spray approved?
 Out-of-scope: <writes|destructive queries|data dumping|bruteforce|RCE|OS file access|pivoting|other>
 EOF
 ```
+
 Evidence rules:
+
 - Save raw Nmap/tool output unchanged; keep redacted notes separately.
 - Record command, timestamp, source host, target, DBMS, authenticated user, and client/tool version.
 - Redact passwords, hashes, connection strings, table rows, personal data, and application secrets.
@@ -51,11 +56,12 @@ Evidence rules:
 - Use protected files or prompts for credentials; avoid shell history leakage.
 
 ---
+
 ## Phase 1 — Identify SQL Services and Ports
 SQL services often run on non-standard ports; route by protocol behavior, not port alone.
 
 | DBMS | Common ports | Initial signals |
-|---|---:|---|
+| ---|---:|---|
 | MSSQL / SQL Server | 1433/tcp, 1434/udp | TDS handshake, `ms-sql-*` NSE, named instances |
 | MySQL / MariaDB | 3306/tcp | greeting packet, auth plugin, `mysql-info` NSE |
 | PostgreSQL | 5432/tcp | startup response, SSL negotiation, `pgsql-info` |
@@ -70,11 +76,13 @@ nmap -sU -sV -n -Pn -p 1434 --script ms-sql-info \
   -oA db-sql/nmap/mssql_browser_<TARGET> <TARGET>
 ```
 NSE discipline:
+
 - Prefer safe metadata scripts: `mysql-info`, `pgsql-info`, `ms-sql-info`, `oracle-tns-version`.
 - `ms-sql-empty-password`, `oracle-sid-brute`, ODAT guessing, and default-account checks require explicit auth-testing scope.
 - Avoid wildcard `*brute*`, intrusive, DoS, or exploit scripts unless RoE permits them.
 
 ---
+
 ## Phase 2 — Version and Auth Posture Without Credentials
 ```bash
 nc -nv <TARGET> <PORT> | tee db-sql/banners/<TARGET>_<PORT>_nc.txt
@@ -86,6 +94,7 @@ nmap --script ms-sql-info -p1433 <TARGET> -oA db-sql/nmap/mssql_info_<TARGET>
 nmap --script oracle-tns-version -p1521 <TARGET> -oA db-sql/nmap/oracle_tns_<TARGET>
 ```
 Auth posture checklist:
+
 - Is the DB reachable from user or Internet-adjacent subnets where it should not be?
 - Does unauthenticated metadata reveal versions, hostnames, instance names, domain names, or SIDs?
 - Does the service permit cleartext authentication or weak TLS for sensitive paths?
@@ -93,6 +102,7 @@ Auth posture checklist:
 - Is the engagement limited to one provided credential proof, or is password testing explicitly authorized?
 
 ---
+
 ## Phase 3 — Credential Handling and Safe Login Proof
 Use approved credentials only. A successful login proves access; it does not authorize broad browsing.
 ```bash
@@ -110,6 +120,7 @@ EOF
 Safe proof goals: login success/failure, current user, current database, server version, role flags, and one connection per approved credential unless broader testing is in scope. Stop and gate if the account is DBA/sysadmin/superuser or exposes sensitive data.
 
 ---
+
 ## Phase 4 — MSSQL / Microsoft SQL Server
 MSSQL often links to AD identities and OS command paths. Keep proof read-only unless gated.
 ```bash
@@ -128,11 +139,13 @@ SELECT IS_SRVROLEMEMBER('sysadmin') AS is_sysadmin, IS_SRVROLEMEMBER('securityad
 SELECT name, type_desc, is_disabled FROM sys.server_principals WHERE type IN ('S','U','G') ORDER BY name;
 ```
 Gated MSSQL boundaries:
+
 - Reading whether `xp_cmdshell` exists/enabled may be metadata; enabling or executing it is **RCE**.
 - `sp_configure`, SQL Agent jobs, OLE automation, CLR assemblies, linked servers, `xp_dirtree`/UNC callbacks, and hash capture require approval.
 - AD-aware MSSQL abuse routes to AD skills; this skill records service posture and stops.
 
 ---
+
 ## Phase 5 — MySQL / MariaDB
 ```bash
 mysql -h <TARGET> -P 3306 -u <USER> -p --ssl-mode=PREFERRED \
@@ -149,6 +162,7 @@ SHOW GRANTS FOR CURRENT_USER();
 SELECT GRANTEE, PRIVILEGE_TYPE, IS_GRANTABLE FROM information_schema.USER_PRIVILEGES ORDER BY GRANTEE, PRIVILEGE_TYPE;
 ```
 Gated MySQL boundaries:
+
 - `FILE` privilege, `secure_file_priv`, `LOAD_FILE()`, `SELECT ... INTO OUTFILE`, plugin directory writes, and UDF loading can become file read/write or RCE.
 - Avoid `SHOW PROCESSLIST` and application SQL text unless approved; it often reveals secrets.
 - Do not collect `mysql.user` hashes unless credential exposure is explicitly in scope.

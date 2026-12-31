@@ -69,7 +69,7 @@ for each Zw* export -> scan forward from entry until [0F 05 C3] -> record addr +
 ### 1.3 SSN Resolution — Full Technique Family
 
 | Technique | Year | Hook resistance | Core algorithm |
-|---|---|---|---|
+| ---|---|---|---|
 | Hell's Gate | 2020 | None — breaks on any hook | Read `4C 8B D1 B8 [SSN]` from stub start |
 | Halo's Gate | 2021 | Medium — single hook | Detect `E9` JMP; scan neighboring stubs ±N |
 | Tartarus' Gate | 2021 | High — sparse multi-hooks | Detect E9/FF25/EB/CC hooks; walk ±16 neighbors |
@@ -255,6 +255,7 @@ for i in 0..NumberOfNames:
 ```
 
 **Hash choice**:
+
 - **DJB2**: `h = ((h<<5)+h) + c`, seed 5381 — compact, case-insensitive variant common
 - **FNV-1a 64-bit**: fewer collisions, preferred for large export tables
 
@@ -265,7 +266,7 @@ for i in 0..NumberOfNames:
 ## 5. Metamorphic Encoders & Instruction Obfuscation
 
 | Encoder | Approach | Key property |
-|---|---|---|
+| ---|---|---|
 | **ADFL** | Additive feedback loop (Shikata Ga Nai-style) | Self-modifying RIP-relative decoder; seed evolves per byte |
 | **XorMeta** | Rolling-XOR with random register allocation | Equivalence substitution per build (DEC↔SUB, INC↔ADD, etc.) |
 | **Morph** | RX-compatible metamorphic rewriter | No self-modification; safe for RW→RX. Transforms: IMM decompose, direction-bit swap, zeroing equivalence, NOP expansion, junk insertion, jump widening |

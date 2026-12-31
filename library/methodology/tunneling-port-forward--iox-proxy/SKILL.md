@@ -12,11 +12,12 @@ metadata:
 
 iox 是一个轻量级端口转发/代理工具——单个二进制文件，零依赖，支持正向/反向代理和 SOCKS5。在内网渗透中用于搭建流量隧道，让攻击机能访问目标内网服务。
 
-项目地址：https://github.com/EddieIvan01/iox
+项目地址：<https://github.com/EddieIvan01/iox>
 
 ## 核心概念
 
 iox 有两个主要模式：
+
 - **fwd** (forward)：端口转发——把一个端口的流量转到另一个地址
 - **proxy**：SOCKS5 代理——创建代理让攻击机通过目标网络访问内网
 

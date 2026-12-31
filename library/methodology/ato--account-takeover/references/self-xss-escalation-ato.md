@@ -11,7 +11,7 @@ Core pattern: force victim into attacker's session → execute attacker's payloa
 ## Indicators of Vulnerability
 
 | Signal | Implication |
-|--------|-------------|
+| --------|-------------|
 | Stored XSS firing only for account owner | Self-XSS — look for escalation chain |
 | Login endpoint accepts POST without CSRF token | Login CSRF → force victim into attacker account |
 | CSRF token doesn't rotate on login/logout | Stolen token remains valid after re-auth |
@@ -38,7 +38,7 @@ Login CSRF → victim enters attacker session → XSS fires → CSRF token stole
 ### Three-Bug Decomposition
 
 | Bug | Severity Alone | Chained Severity |
-|-----|----------------|-----------------|
+| -----|----------------|-----------------|
 | Self-XSS | Informational | Critical |
 | CSRF on login endpoint | Low | Critical |
 | Persistent (non-rotating) CSRF token | Medium | Critical |
@@ -102,6 +102,7 @@ Self-XSS in attacker dashboard → Login CSRF → victim enters attacker session
 ```
 
 Browser/server mismatch:
+
 - **Browser:** sends cookies ordered by path specificity — `/my/` cookie before `/` cookie
 - **PHP:** `$_COOKIE` contains only **first occurrence** of duplicate cookie name
 
@@ -293,7 +294,7 @@ fb_dtsg={victim_dtsg}&client_id=124024574287414&redirect_uri=https://staticxx.fa
 ### Impact Tiers
 
 | Chain Elements | Impact |
-|---------------|--------|
+| ---------------|--------|
 | Self-XSS only | No impact to other users |
 | Self-XSS + Login CSRF | JS execution in victim's browser as attacker's session |
 | + Persistent CSRF token | CSRF-based action on victim's real account |

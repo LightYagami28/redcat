@@ -17,7 +17,7 @@ Find cloud-storage misconfigurations and origin IPs that bypass CloudFlare.
 ## What it runs
 
 | Tool | Mode | What it finds |
-|---|---|---|
+| ---|---|---|
 | `s3scanner` | `--keyword` | Public/listable S3 buckets across AWS, DigitalOcean Spaces, Wasabi, Linode |
 | `cloud_enum` | `--keyword` | AWS S3, Azure blobs/files/queues, GCP storage with permutation patterns |
 | `cloudfail` | `--cf-bypass` | DNS-history-based CloudFlare origin IP discovery |
@@ -38,6 +38,7 @@ typical origin-IP leak symptom.
 ## Output
 
 `findings/cloud/<timestamp>/` with:
+
 - `s3scanner.txt` — buckets that exist + their permission bits
 - `cloud_enum.txt` — multi-cloud OSINT hits
 - `cloudfail.txt` or `non_cf_ips.txt` — origin-IP candidates

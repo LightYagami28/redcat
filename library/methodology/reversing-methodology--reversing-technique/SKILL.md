@@ -74,7 +74,7 @@ Before diving deep, classify the artifact and the operator objective so the work
 Quick assessment to decide approach:
 
 | Check | Tool reference | What to look for |
-|-------|-----------------|-------------|
+| -------|-----------------|-------------|
 | File type | `file`, `detect-it-easy` | PE/ELF/Mach-O/.NET, arch, bits |
 | Packers/obfuscation | `Detect It Easy`, `binwalk` | UPX, ASPack, ConfuserEx, high entropy |
 | Strings | `strings`, `radare2` (`iz`) | URLs, IPs, registry keys, crypto constants |
@@ -84,6 +84,7 @@ Quick assessment to decide approach:
 | Capabilities | `capa` (`offensive-tools/forensic/capa/`) | TTP fingerprint, malware family, embedded shellcode |
 
 **Decision tree:**
+
 - High entropy + suspicious imports → **Malware analysis** workflow
 - Protection messages (registration, trial, activation) → **Software protection** workflow
 - Two versions of same binary → **Patch diffing** workflow
@@ -110,7 +111,7 @@ Quick assessment to decide approach:
 Prefer CLI/scriptable tooling for triage, batch work, and repeatable evidence. Move to GUI decompilers/debuggers when semantics, types, or interaction speed justify it.
 
 | Need | Prefer first | GUI/decompiler escalation |
-|---|---|---|
+| ---|---|---|
 | File metadata, imports, sections, strings | `rabin2`, `radare2`, `objdump`, `readelf`, `strings` | Ghidra/Binary Ninja project when structure matters |
 | Fast static triage | `radare2` (`aaa`, `afl`, `iz`, `ii`, `iS`), `capa` | Ghidra for decompilation and type recovery |
 | Linux dynamic behavior | `strace`, `ltrace`, `gdb` | Ghidra debugger only if needed |
@@ -143,6 +144,7 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 ```
 
 **Key tricks:**
+
 - Decryption routines often precede string usage—trace backwards from strings.
 - Config often in resources or appended to binary—check `binwalk`, `radare2` (`iS`).
 - Anti-debug: PEB.BeingDebugged, NtGlobalFlag, RDTSC—use `ScyllaHide` or patch.

@@ -41,6 +41,7 @@ aircrack-ng capture-01.cap -w /usr/share/wordlists/rockyou.txt
 ## Why Use It
 
 Choose `aircrack-ng` when you need:
+
 - direct control over monitor-mode capture
 - repeatable WPA/WPA2 handshake workflows
 - classic WEP assessment support
@@ -51,7 +52,7 @@ Choose `aircrack-ng` when you need:
 ## Tool Suite
 
 | Tool | Purpose |
-|------|---------|
+| ------|---------|
 | `airmon-ng` | Monitor mode management |
 | `airodump-ng` | Packet capture / AP discovery |
 | `aireplay-ng` | Packet injection / deauth |
@@ -106,7 +107,7 @@ airdecap-ng -b AA:BB:CC:DD:EE:FF -e TargetSSID -p recovered-pass capture-01.cap
 ## Best Fit
 
 | Need | Better fit |
-|------|------------|
+| ------|------------|
 | Precise Linux monitor-mode capture | `aircrack-ng` |
 | Passive Wi‑Fi / Bluetooth / RF recon | `kismet` |
 | Rapid automated WPA/PMKID workflow | `wifite` |

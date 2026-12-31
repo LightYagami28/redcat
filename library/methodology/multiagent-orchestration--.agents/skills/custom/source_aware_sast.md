@@ -90,6 +90,7 @@ xargs -r -n 200 sg run --pattern '$F($$$ARGS)' --json=stream \
 ```
 
 Target high-value patterns such as:
+
 - missing auth checks near route handlers
 - dynamic command/query construction
 - unsafe deserialization or template execution paths

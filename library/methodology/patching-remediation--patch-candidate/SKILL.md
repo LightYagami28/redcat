@@ -37,18 +37,20 @@ This skill is the **L4 capstone** of the AppSec chain. It reads the ranked hit l
 ## Identity
 
 | Intent | Classification |
-|---|---|
+| ---|---|
 | Generate patches for confirmed findings | `respond` |
 | Refuse to patch a finding the triage marked `suspected` | `report` |
 
 ## Critical Actions
 
 **ALWAYS:**
+
 1. Set `human_approval_required: true` on every output payload, regardless of patch confidence.
 2. Emit patches as separate `.patch` files (one per finding) under `<target>/patches/`, plus a consolidated `PATCH-CANDIDATES.md`.
 3. Include an inline `// usap-patch:` comment in every patch explaining the rationale (rule_id + threat_id + one-line fix description).
 
 **NEVER:**
+
 1. Apply a patch. Even with apparent approval, the skill output is a *proposal*; the human operator runs `git apply <patch>`.
 2. Touch any file outside the finding's `path:line`. Style and unrelated cleanups are out of scope.
 3. Generate a patch for a `suspected` or `refuted` finding — emit `intent_type: report` instead.

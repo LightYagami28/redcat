@@ -12,6 +12,7 @@ A comprehensive guide for escaping Docker containers and escalating privileges t
 ## When to Use This Skill
 
 Use this skill when:
+
 - You're inside a Docker container and want to escape to the host
 - You need to enumerate container security configurations
 - You've found an exposed docker socket and want to exploit it

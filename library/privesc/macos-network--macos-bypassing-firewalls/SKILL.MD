@@ -40,6 +40,7 @@ pfctl -sr | grep quick
 Firewalls often whitelist well-known macOS processes. Check if suspicious processes are masquerading as legitimate ones.
 
 **What to look for:**
+
 - Processes named `launchd`, `mdnsreponder`, or other Apple-signed binaries
 - Unexpected network activity from whitelisted processes
 - Binary paths that don't match expected system locations
@@ -55,6 +56,7 @@ lsof -i -n | grep -E "(launchd|mdnsreponder|nsurlsessiond)"
 DNS queries go through `mdnsreponder`, which is Apple-signed and typically allowed through firewalls.
 
 **Audit approach:**
+
 - Monitor DNS traffic patterns
 - Check for unusual DNS query volumes
 - Verify DNS responses match expected domains
@@ -66,7 +68,7 @@ Browsers can be used to exfiltrate data even when other applications are blocked
 **Test browser exfiltration paths:**
 
 | Browser | Command |
-|---------|---------|
+| ---------|---------|
 | Safari | `open -j -a Safari "https://test-domain.com"` |
 | Chrome | `"Google Chrome" --headless "https://test-domain.com"` |
 | Firefox | `firefox-bin --headless "https://test-domain.com"` |
@@ -87,6 +89,7 @@ open "http://test%2Eexample.com%2F./"
 ```
 
 **Expected behavior:**
+
 - **Patched system:** Request blocked by Screen Time
 - **Vulnerable system:** Safari loads the page despite filter
 
@@ -106,6 +109,7 @@ sudo tcpdump -n -i en0 not port 53
 ```
 
 **Expected behavior:**
+
 - If `quick` rules exist but traffic still flows, the bug may be present
 - Verify macOS build number: `sw_vers -buildVersion`
 
@@ -128,6 +132,7 @@ curl --http3-only https://test-domain.com
 ```
 
 **Expected behavior:**
+
 - If domain is blocked but request succeeds, filter cannot parse QUIC/ECH
 - Check firewall logs for UDP/443 traffic
 
@@ -150,6 +155,7 @@ PY
 ```
 
 **Expected behavior:**
+
 - Watch for filter crash/restart cycles
 - Check if firewall GUI still shows "active" while rules are dropped
 

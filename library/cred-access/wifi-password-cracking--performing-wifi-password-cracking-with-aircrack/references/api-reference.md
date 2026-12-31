@@ -13,7 +13,7 @@ Automates WPA/WPA2 wireless security assessment: monitor mode management, networ
 ## External Tools Required
 
 | Tool | Purpose |
-|------|---------|
+| ------|---------|
 | airmon-ng | Monitor mode enable/disable |
 | airodump-ng | Wireless network scanning and capture |
 | aireplay-ng | Deauthentication for handshake capture |

@@ -13,7 +13,7 @@ metadata:
 
 mapcidr 是 ProjectDiscovery 出品的 CIDR 处理工具。核心优势：**展开/聚合/切片/打乱** + **IPv4/IPv6 双栈** + **管道友好**。
 
-项目地址：https://github.com/projectdiscovery/mapcidr
+项目地址：<https://github.com/projectdiscovery/mapcidr>
 
 ## 基本操作
 

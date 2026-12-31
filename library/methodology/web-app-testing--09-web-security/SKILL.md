@@ -21,6 +21,7 @@ Enable Claude to assist with comprehensive web application security assessments 
 ## Activation Triggers
 
 This skill activates when the user asks about:
+
 - OWASP Top 10 testing or assessment methodology
 - SQL injection, XSS, SSRF, SSTI, command injection testing
 - API security testing (REST, GraphQL, SOAP)
@@ -41,6 +42,7 @@ pip install requests beautifulsoup4 urllib3 lxml
 ```
 
 **Recommended tools:**
+
 - `Burp Suite Community/Pro` — Web proxy and scanner
 - `OWASP ZAP` — Open-source web scanner
 - `sqlmap` — Automated SQL injection (authorized use only)
@@ -57,7 +59,7 @@ pip install requests beautifulsoup4 urllib3 lxml
 **When the user asks to assess for OWASP Top 10 vulnerabilities:**
 
 | # | Vulnerability | Claude's Assessment Approach |
-|---|--------------|------------------------------|
+| ---|--------------|------------------------------|
 | A01 | Broken Access Control | Test IDOR, path traversal, forced browsing, privilege escalation |
 | A02 | Cryptographic Failures | Audit TLS, check sensitive data exposure, weak algorithms |
 | A03 | Injection | Test all inputs for SQLi, NoSQLi, OS command, LDAP, SSTI |
@@ -411,12 +413,14 @@ requests.get(url, headers={"Origin": "https://evil.target.com"})
 ## Script Reference
 
 ### `owasp_scanner.py`
+
 ```bash
 python scripts/owasp_scanner.py --url https://target.com --output report.json
 python scripts/owasp_scanner.py --url https://target.com --tests a01,a03,a07
 ```
 
 ### `api_security_tester.py`
+
 ```bash
 python scripts/api_security_tester.py --spec openapi.yaml --base-url https://api.target.com --output results.json
 ```
@@ -426,7 +430,7 @@ python scripts/api_security_tester.py --spec openapi.yaml --base-url https://api
 ## Skill Integration
 
 | Condition | Adjacent Skill |
-|-----------|---------------|
+| -----------|---------------|
 | Web apps discovered during recon | ← Skill 01 (Recon & OSINT) |
 | Vulnerable components identified | → Skill 02 (Vulnerability Scanner) |
 | Develop PoC for confirmed vuln | → Skill 03 (Exploit Development) |

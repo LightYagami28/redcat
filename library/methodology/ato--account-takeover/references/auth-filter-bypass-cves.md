@@ -27,6 +27,7 @@ if (action.equals("DENY")) {
 URI compared as-is, without path normalization. Traversal sequence `/a/../wizard/InitialAccountSetup.xhtml` resolves to same resource but fails exact string comparison against blocklisted path.
 
 Two bypass points:
+
 - **Main `SecurityFilter`**: blocklist uses exact URI comparison → bypassed w/ `/a/../targetpath`
 - **`WebClientSecurityFilter`**: uses `startsWith()` for access control → also bypassed w/ `../` traversal
 
@@ -132,11 +133,12 @@ Single semicolon (`;`) appended to Jira action URLs bypasses Seraph authenticati
 ### Root Cause: `getRequestURI()` vs `getServletPath()` Difference
 
 | Method | Returns | Includes path parameters (`;`) |
-|--------|---------|-------------------------------|
+| --------|---------|-------------------------------|
 | `getRequestURI()` | Full URI string | Yes |
 | `getServletPath()` | Servlet-mapped path | No |
 
 With URL `https://jira.target.example.com/secure/AdminAction.jspa;`:
+
 - Seraph sees `AdminAction.jspa;` → no match in actionMapper → no auth required
 - WebWork sees `AdminAction.jspa` (semicolon stripped) → resolves action successfully
 
@@ -164,7 +166,7 @@ curl -v "https://jira.target.example.com/secure/InsightPluginShowGeneralConfigur
 ### Affected Plugins and Impact
 
 | Plugin | Impact via CVE-2022-0540 |
-|--------|--------------------------|
+| --------|--------------------------|
 | WBS Gantt-Chart for Jira | Pre-auth RCE via BeanShell |
 | Insight - Asset Management | View/change configuration; RCE via Groovy whitelist |
 | sumUp for Jira | Stored XSS via template injection |

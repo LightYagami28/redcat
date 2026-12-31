@@ -12,6 +12,7 @@ A skill for security researchers to analyze Android firmware for supply-chain co
 ## When to Use This Skill
 
 Use this skill when:
+
 - Auditing Android firmware images for malicious modifications
 - Investigating suspected firmware-level backdoors or supply-chain compromises
 - Analyzing `libandroid_runtime.so` or other system libraries for injected code
@@ -63,17 +64,20 @@ strings libandroid_runtime.so | grep -i "rc4\|decrypt\|aes"
 Check for these forensic indicators:
 
 **File artifacts:**
+
 - `/data/dalvik-cache/arm*/system@framework@vndx_*.jar@classes.jar`
 - `/data/dalvik-cache/arm64*/system@framework@vndx_*.jar@classes.jar`
 - Modified `libandroid_runtime.so` with extra symbols
 - Static libraries in vendor paths: `vendor/mediatek/proprietary/external/libutils/`
 
 **Logcat indicators:**
+
 - Tag `AK_CPP` (Keenadu-specific)
 - Unusual `println_native` call patterns
 - Protected broadcast receivers: `com.action.SystemOptimizeService`, `com.action.SystemProtectService`
 
 **Process indicators:**
+
 - `system_server` spawning unexpected DEX loaders
 - Apps with elevated permissions they shouldn't have
 - Binder transactions to unknown services
@@ -101,6 +105,7 @@ If you find C2 infrastructure, analyze these patterns:
 - IV: `"0102030405060708"`
 
 **Victim registration:**
+
 - Endpoint: `/ak/api/pts/v4`
 - Params: `m=MD5(IMEI)`, `n=w|m` (network type)
 - Encryption: AES-128-CFB with key `MD5("ota.api.bbf6e0a947a5f41d7f5226affcfd858c")`

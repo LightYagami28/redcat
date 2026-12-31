@@ -21,7 +21,7 @@ Elevate from low-priv user to SYSTEM/root via DLL hijack, MSI repair abuse, junc
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-|---|---|---|
+| ---|---|---|
 | `sudo --version` 1.8.0–1.9.12p1; user has a `sudoedit` rule | Inject `--` into EDITOR/VISUAL/SUDO_EDITOR to edit arbitrary files | [sudoedit-environment-variable-injection.md](references/sudoedit-environment-variable-injection.md) |
 | Solaris 10 / legacy CDE; `dtprintinfo` is setuid-root | Printer name → `popen()` cmd injection or `libXm` XPM stack overflow | [cde-setuid-exploitation.md](references/cde-setuid-exploitation.md) |
 | macOS; `.pkg` installer uses `system_installd`; user can deliver PKG | TOCTOU PKG swap between signature check and extraction → SIP bypass | [macos-packagekit-sip-bypass.md](references/macos-packagekit-sip-bypass.md) |
@@ -72,14 +72,17 @@ Elevate from low-priv user to SYSTEM/root via DLL hijack, MSI repair abuse, junc
 ## Technique Reference Index
 
 ### Overview and Methodology
+
+
 | Reference | Covers |
 |-----------|--------|
 | [lpe-techniques-overview.md](references/lpe-techniques-overview.md) | Core technique taxonomy, platform-specific checklist |
 | [lpe-technique-patterns.md](references/lpe-technique-patterns.md) | Technique patterns: DLL hijack, RPC bypass, TOCTOU, symlink |
 
 ### Windows — Installer and Service Exploitation
+
 | Reference | Covers |
-|-----------|--------|
+| -----------|--------|
 | [windows-msi-installer-lpe.md](references/windows-msi-installer-lpe.md) | MSI repair: UI hijack, DLL hijack, junction, device map, BYOVDLL, MotW |
 | [windows-print-spooler-lpe.md](references/windows-print-spooler-lpe.md) | AddPrinterDriverEx, SpoolDirectory TOCTOU, shadow job junction |
 | [windows-service-misconfiguration-lpe.md](references/windows-service-misconfiguration-lpe.md) | Service ACL misconfiguration, ProgramData polling, OEM batch hijack |
@@ -87,6 +90,7 @@ Elevate from low-priv user to SYSTEM/root via DLL hijack, MSI repair abuse, junc
 | [windows-ntlm-reflection-dll-hijack-gpo-lpe.md](references/windows-ntlm-reflection-dll-hijack-gpo-lpe.md) | NTLM reflection, StorSvc DLL hijack, GPO file write, named pipe |
 
 ### Windows — Kernel and Low-Level
+
 | Reference | Covers |
 |-----------|--------|
 | [windows-clfs-kernel-lpe.md](references/windows-clfs-kernel-lpe.md) | CLFS type confusion and OOB write → arbitrary kernel write |
@@ -96,6 +100,7 @@ Elevate from low-priv user to SYSTEM/root via DLL hijack, MSI repair abuse, junc
 | [windows-autopilot-oobe-shiftf10-lpe.md](references/windows-autopilot-oobe-shiftf10-lpe.md) | OOBE Shift+F10 SYSTEM console during provisioning |
 
 ### Windows — Search Order, Hijacking, and Misc
+
 | Reference | Covers |
 |-----------|--------|
 | [dll-binary-search-order-hijacking.md](references/dll-binary-search-order-hijacking.md) | DLL/binary search path hijack, PS module, junction DLL planting, ZIP slip |
@@ -111,6 +116,7 @@ Elevate from low-priv user to SYSTEM/root via DLL hijack, MSI repair abuse, junc
 | [linux-kernel-driver-sysfs-overflow.md](references/linux-kernel-driver-sysfs-overflow.md) | Kernel driver sysfs attribute buffer overflow via arithmetic |
 
 ### Linux — Sudo, SUID, and Service Misconfiguration
+
 | Reference | Covers |
 |-----------|--------|
 | [sudoedit-environment-variable-injection.md](references/sudoedit-environment-variable-injection.md) | sudoedit `--` injection in EDITOR/VISUAL/SUDO_EDITOR |
@@ -119,6 +125,7 @@ Elevate from low-priv user to SYSTEM/root via DLL hijack, MSI repair abuse, junc
 | [gcp-oslogin-lxd-docker-dhcp-metadata-lpe.md](references/gcp-oslogin-lxd-docker-dhcp-metadata-lpe.md) | GCP OS Login group misassignment → LXD/Docker escape or DHCP hijack |
 
 ### macOS — SIP, Sandbox, and Code Signing
+
 | Reference | Covers |
 |-----------|--------|
 | [macos-packagekit-sip-bypass.md](references/macos-packagekit-sip-bypass.md) | PackageKit TOCTOU, SandboxState hijack, DMG race, env var, AppleDouble ACL |
@@ -127,16 +134,19 @@ Elevate from low-priv user to SYSTEM/root via DLL hijack, MSI repair abuse, junc
 | [xnu-ramdisk-arbitrary-kernel-readwrite.md](references/xnu-ramdisk-arbitrary-kernel-readwrite.md) | XNU ramdisk driver unchecked offset → arbitrary kernel read/write |
 
 ### Active Directory and Domain LPE
+
 | Reference | Covers |
 |-----------|--------|
 | [active-directory-lpe.md](references/active-directory-lpe.md) | ADCS virtual account, pre-created computer accounts, GPO SYSVOL file prefs |
 
 ### CDE / Solaris Legacy
+
 | Reference | Covers |
 |-----------|--------|
 | [cde-setuid-exploitation.md](references/cde-setuid-exploitation.md) | dtprintinfo popen() cmd injection, libXm XPM stack overflow, printer injection |
 
 ### Application and Credential Exploitation
+
 | Reference | Covers |
 |-----------|--------|
 | [keepass-trigger-database-extraction.md](references/keepass-trigger-database-extraction.md) | KeePass trigger with recursive field references for full DB export |
@@ -144,17 +154,20 @@ Elevate from low-priv user to SYSTEM/root via DLL hijack, MSI repair abuse, junc
 | [vpn-client-lpe.md](references/vpn-client-lpe.md) | VPN client PID reuse race, config TOCTOU, UNC NTLMv2 hash leak |
 
 ### Container and Cloud LPE
+
 | Reference | Covers |
 |-----------|--------|
 | [container-lpe-hardening-bypass.md](references/container-lpe-hardening-bypass.md) | Docker overlay2 capability traversal, DDexec, DDsc, dynamic linker bypass |
 
 ### Mobile and Embedded
+
 | Reference | Covers |
 |-----------|--------|
 | [trustzone-ion-buffer-overlap-kernel-readwrite.md](references/trustzone-ion-buffer-overlap-kernel-readwrite.md) | Android TrustZone ION buffer overlap → TEE whitelist corruption → kernel R/W |
 | [ibm-i-as400-privilege-escalation.md](references/ibm-i-as400-privilege-escalation.md) | IBM i TN5250 ATTN key escape, Remote Command API, profile swap |
 
 ### Miscellaneous Techniques
+
 | Reference | Covers |
 |-----------|--------|
 | [snap-package-suggestion-command-squatting-lpe.md](references/snap-package-suggestion-command-squatting-lpe.md) | command-not-found Snap squatting to distribute malicious packages |

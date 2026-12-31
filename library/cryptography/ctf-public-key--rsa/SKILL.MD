@@ -92,6 +92,7 @@ where `a*e1 + b*e2 = 1`.
 **When to use**: Two ciphertexts under the same modulus with algebraically related messages (e.g., `m2 = a*m1 + b`).
 
 **Requirements**:
+
 - Same modulus `n`
 - Same exponent `e`
 - Known relationship between plaintexts
@@ -117,6 +118,7 @@ where `a*e1 + b*e2 = 1`.
 **Tooling**: Use SageMath with Coppersmith templates.
 
 **Resources**:
+
 - Sage CTF crypto templates: https://github.com/defund/coppersmith
 - Survey reference: https://martinralbrecht.wordpress.com/2013/05/06/coppersmiths-method/
 
@@ -130,7 +132,7 @@ If you see these patterns, algebraic attacks become much more likely:
 
 ## Tools
 
-- **RsaCtfTool**: https://github.com/Ganapati/RsaCtfTool - Automated RSA attack tool
+- **RsaCtfTool**: <https://github.com/Ganapati/RsaCtfTool> - Automated RSA attack tool
 - **SageMath**: https://www.sagemath.org/ - For CRT, roots, continued fractions, lattice methods
 
 ## Workflow

@@ -897,7 +897,7 @@ Detection Validation Loop Workflow:
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------|------------|
 | **Atomic Red Team** | Open-source library by Red Canary containing small, focused tests mapped to MITRE ATT&CK techniques for validating detection capabilities |
 | **Invoke-AtomicRedTeam** | PowerShell execution framework for running atomic tests locally or remotely, with prereq checking and cleanup |
 | **ATT&CK Navigator** | Web-based tool for annotating and visualizing MITRE ATT&CK matrices as layered heatmaps showing detection coverage |
@@ -927,6 +927,7 @@ Detection Validation Loop Workflow:
 **Context**: The organization deployed a new EDR agent and needs to verify it detects credential dumping techniques (LSASS access, NTDS extraction, SAM dump). The purple team must confirm detections are working before closing the deployment ticket.
 
 **Approach**:
+
 1. Install Invoke-AtomicRedTeam on a test endpoint enrolled in the new EDR
 2. Execute credential access atomics: T1003.001 (LSASS Memory), T1003.002 (SAM), T1003.003 (NTDS)
 3. Wait 60 seconds, then query EDR console and SIEM for alerts on the test hostname

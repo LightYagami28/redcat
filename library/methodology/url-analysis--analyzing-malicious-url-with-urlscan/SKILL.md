@@ -33,6 +33,7 @@ mitre_attack:
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
 ## Overview
+
 URLScan.io is a free service for scanning and analyzing suspicious URLs. It captures screenshots, DOM content, HTTP transactions, JavaScript behavior, and network connections of web pages in an isolated environment. This skill covers using URLScan's web interface and API to investigate phishing URLs, credential harvesting pages, and malicious redirects without exposing the analyst's system to risk.
 
 
@@ -44,6 +45,8 @@ URLScan.io is a free service for scanning and analyzing suspicious URLs. It capt
 - When validating security monitoring coverage for related attack techniques
 
 ## Prerequisites
+
+
 - URLScan.io account (free tier available, API key for automation)
 - Python 3.8+ with requests library
 - Understanding of HTTP protocols and web technologies
@@ -52,6 +55,8 @@ URLScan.io is a free service for scanning and analyzing suspicious URLs. It capt
 ## Key Concepts
 
 ### URLScan Capabilities
+
+
 1. **Safe browsing**: Renders URLs in isolated Chromium instance
 2. **Screenshot capture**: Visual snapshot of the rendered page
 3. **DOM analysis**: Full HTML content after JavaScript execution
@@ -62,6 +67,8 @@ URLScan.io is a free service for scanning and analyzing suspicious URLs. It capt
 8. **Verdict**: Community and automated classification
 
 ### Phishing URL Red Flags
+
+
 - Newly registered domains (< 30 days)
 - Free hosting services (Wix, GitHub Pages, Firebase)
 - URL shorteners hiding final destination
@@ -74,6 +81,7 @@ URLScan.io is a free service for scanning and analyzing suspicious URLs. It capt
 ## Workflow
 
 ### Step 1: Submit URL to URLScan
+
 ```
 Web: Navigate to https://urlscan.io and submit the suspicious URL
 API: POST https://urlscan.io/api/v1/scan/
@@ -82,6 +90,8 @@ API: POST https://urlscan.io/api/v1/scan/
 ```
 
 ### Step 2: Analyze Results
+
+
 - Review screenshot for brand impersonation
 - Check redirects and final destination URL
 - Examine DOM for credential input forms
@@ -89,24 +99,30 @@ API: POST https://urlscan.io/api/v1/scan/
 - Check SSL certificate validity and issuer
 
 ### Step 3: Extract IOCs
+
+
 - Domains and IPs contacted
 - URLs in redirect chain
 - SHA-256 hashes of page resources
 - JavaScript file hashes
 
 ### Step 4: Cross-Reference with Threat Intelligence
+
 Use the `scripts/process.py` to automate URL scanning, extract IOCs, and cross-reference with VirusTotal, PhishTank, and Google Safe Browsing.
 
 ## Tools & Resources
-- **URLScan.io**: https://urlscan.io/
-- **URLScan API**: https://urlscan.io/docs/api/
-- **VirusTotal URL Scanner**: https://www.virustotal.com/
-- **PhishTank**: https://phishtank.org/
-- **Google Safe Browsing**: https://transparencyreport.google.com/safe-browsing/search
-- **Any.Run**: https://any.run/ (interactive sandbox)
-- **Hybrid Analysis**: https://www.hybrid-analysis.com/
+
+- **URLScan.io**: <https://urlscan.io/>
+- **URLScan API**: <https://urlscan.io/docs/api/>
+- **VirusTotal URL Scanner**: <https://www.virustotal.com/>
+- **PhishTank**: <https://phishtank.org/>
+- **Google Safe Browsing**: <https://transparencyreport.google.com/safe-browsing/search>
+- **Any.Run**: <https://any.run/> (interactive sandbox)
+- **Hybrid Analysis**: <https://www.hybrid-analysis.com/>
 
 ## Validation
+
+
 - Successfully scan a suspicious URL via API
 - Extract screenshot and identify brand impersonation
 - Document complete redirect chain

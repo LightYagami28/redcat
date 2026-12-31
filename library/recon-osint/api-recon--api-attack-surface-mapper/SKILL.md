@@ -8,69 +8,94 @@ description: Build a full API inventory, trust-boundary map, and prioritized tes
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
 ## When To Use
+
 Use this skill when you need high coverage before exploitation.
 
 ## When Not To Use
+
 Do not use this as a replacement for exploit confirmation. It is a discovery and planning skill.
 
 ## Required Inputs
+
+
 - `target_base_url`
 - `api_spec_source` (OpenAPI URL/file, Postman collection, or captured traffic)
 - `auth_context` (token types, role accounts, session rules)
 - `scope_rules` (in-scope services, forbidden actions)
 
 ## Optional Inputs
+
 - `known_business_flows`
 - `environment_limits` (rate limits, test windows)
 - `seed_ids` (known object identifiers)
 
 ## Preflight Checklist
+
+
 - [ ] Spec is reachable and parseable.
 - [ ] Base URL and version path are confirmed.
 - [ ] Auth mechanism is known per endpoint family.
 - [ ] Scope exclusions are explicit.
 
 ## Execution Workflow
+
 ### Phase 1: Normalize Inputs
 1. Parse spec and resolve path templates, tags, and schema references.
 2. Deduplicate routes by method + canonical path.
 3. Flag undocumented endpoints observed in traffic.
 
 ### Phase 2: Build Trust-Boundary Map
+
+
 1. Label endpoints as `public`, `user`, `admin`, `internal`, or `unknown`.
 2. Map auth styles: cookie session, bearer token, API key, mTLS.
 3. Capture identity source and role enforcement points.
 
 ### Phase 3: Parameter Risk Profiling
+
+
 1. Classify parameters by risk type:
+
 - object references
 - filter/sort/query operators
 - file/blob inputs
 - callback URLs
 - rich text/template fields
-2. Mark whether each parameter is attacker-controlled and persisted.
+
+1. Mark whether each parameter is attacker-controlled and persisted.
 
 ### Phase 4: Test Matrix Generation
+
+
 1. Generate baseline tests for each endpoint (auth, method, content type).
 2. Generate abuse tests by class:
+
 - BOLA/BFLA
 - mass assignment
 - injection
 - SSRF-style URL handling
 - workflow/state abuse
+
 3. Prioritize by business impact and reachable privilege.
 
 ### Phase 5: Low-Noise Validation
+
+
 1. Confirm route liveness and auth expectations.
 2. Record response fingerprint per endpoint:
+
+
 - status bands
 - auth error shape
 - validation error shape
+
+
 3. Mark unstable endpoints as low-confidence until retested.
 
 ## Coverage Matrix (Minimum)
+
 | Class | Minimum Check |
-|---|---|
+| ---|---|
 | BOLA/BFLA | Cross-account object access with role switch |
 | Auth/session | Missing token, expired token, token audience mismatch |
 | Mass assignment | Hidden fields on create/update |
@@ -81,12 +106,15 @@ Do not use this as a replacement for exploit confirmation. It is a discovery and
 | Workflow abuse | Invalid state transitions, skipped approvals |
 
 ## Evidence Requirements
+
+
 - Endpoint inventory with method/path/auth labels.
 - Request templates for each high-priority case.
 - Response fingerprints for baseline and negative controls.
 - Explicit unknowns and blockers.
 
 ## Output Contract
+
 Return JSON:
 ```json
 {
@@ -100,16 +128,19 @@ Return JSON:
 ```
 
 ## Failure Modes
+
 - Treating spec as truth while ignoring runtime drift.
 - Assuming role checks from docs instead of testing.
 - Ignoring undocumented routes from front-end telemetry.
 
 ## Exit Criteria
+
 - Inventory covers all observed and documented routes.
 - Each high-risk endpoint has at least one concrete test case.
 - Unknowns are explicit and actionable.
 
 ## Detailed Operator Notes
+
 ### Endpoint Normalization Rules
 - Normalize path params to `{id}` style for deduping.
 - Split endpoints by functional domain before prioritization.

@@ -23,6 +23,7 @@ Document the answers in a comment block at the top of the main file. This is the
 ## Library selection process
 
 Selection criteria in order:
+
 1. Does the stdlib cover it? (`socket`, `http.client`, `ssl`, `subprocess`, `hashlib`, `hmac`, `json`) — prefer stdlib to avoid dependency problems.
 2. Is there a maintained, well-documented library with a clear license? Check `pypi.org` and the library's GitHub for last commit date and open issues.
 3. Does the library's scope match the need? A library that does 80% of what you need and requires workarounds for the rest is often worse than a simpler one.
@@ -33,7 +34,7 @@ For security tools, prefer libraries that are explicit about their behavior at t
 Common library choices by domain:
 
 | Domain | Recommended | Notes |
-|---|---|---|
+| ---|---|---|
 | Packet crafting | `scapy` | Requires root; powerful but verbose |
 | HTTP/HTTPS | `requests`, `httpx` | `httpx` for async or HTTP/2 |
 | HTML parsing | `beautifulsoup4` + `lxml` | Use `lxml` parser for speed |
@@ -61,6 +62,7 @@ utils/
 ```
 
 This separation means:
+
 - The core logic can be imported and tested without a CLI.
 - The reporter can be swapped (JSON → HTML → CSV) without touching the scanner.
 - Input validation happens in one place, not scattered across functions.

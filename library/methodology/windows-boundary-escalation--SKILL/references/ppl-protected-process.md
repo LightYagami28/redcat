@@ -19,6 +19,7 @@ SYSTEM but no protection:
 So dumping LSASS (PPL-Lsa) or tampering with an EDR (PPL-Antimalware) needs one of:
 
 ### 1. BYOVDLL — "Ghost in the PPL" (no kernel driver) — itm4n
+
 PPL verifies a loaded DLL is **Microsoft-signed**, but **not that it is the current
 version**. Replace a current DLL with an **older, still-catalog-signed, vulnerable** one;
 PPL loads it and its exploitable code path runs *inside* the PPL context. itm4n's chain
@@ -44,17 +45,20 @@ no vulnerable driver needed. From the dump you parse out PPL process memory (e.g
 filtering behavior introduced on Win11 23H2.
 
 ### 3. WER / minidump-broker on modern Win11 — zerosalarium (2025)
+
 "Old but gold": abuse **Windows Error Reporting** to have a trusted broker generate the
 process dump on your behalf, sidestepping the direct `OpenProcess` denial against
 PPL-Lsa LSASS.
 
 ### 4. BYOVD kernel-write to clear `EPROCESS.Protection` (fallback)
+
 With kernel R/W (see `byovd-kernel-rw.md`), zero the target's `PS_PROTECTION` byte. The
 process is now unprotected, so a *normal* `OpenProcess`/`MiniDumpWriteDump`/Mimikatz
 `sekurlsa::logonpasswords` works. **Restore the byte afterward** to avoid leaving a
 critical process in an inconsistent state. `byovd_kernel_rw.c ppl <pid>` documents this.
 
 ### 5. Userland exploit inside a PPL process
+
 A DLL-hijack or logic bug *in* a PPL process gives execution within the PPL context, from
 which its own memory is fully accessible (BYOVDLL is a specialized instance of this).
 
@@ -139,7 +143,7 @@ level: high
 - **Cleanup**: `ppl_byovdll.c` unregisters the KSP; delete staged DLLs; for the kernel path
   **restore the original `Protection` byte**; delete any dump files and WER artifacts.
 - **Evasion**: driverless techniques (BYOVDLL, live-dump, WER) avoid the loud BYOVD service
-  + driver-load telemetry entirely and are the preferred 2024-2026 approach against
+  - driver-load telemetry entirely and are the preferred 2024-2026 approach against
   mature EDR. Obfuscate dumps (PPLBlade) to dodge content-based LSASS-dump detection.
 - **Hard stops**: BYOVDLL is mitigated by Microsoft re-signing / blocklisting the
   vulnerable DLL versions; HVCI + Credential Guard move secrets into VTL1 (LSAIso) where

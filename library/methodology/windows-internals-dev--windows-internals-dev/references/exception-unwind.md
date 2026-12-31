@@ -11,6 +11,7 @@ Complete coverage of x64 Windows exception mechanics: SEH / VEH / CEH, UNWIND_IN
 Windows x64 uses **table-based exception handling**. Unlike x86 (which maintained a per-thread chain of exception frames on the stack), x64 uses `.pdata` descriptors. Every function that touches the stack needs a `RUNTIME_FUNCTION` entry describing its prologue.
 
 This means:
+
 - Anyone can reconstruct a call stack from any `rsp` + `rip` pair by walking `.pdata`
 - EDRs capture call stacks on syscalls / other events using `StackWalk64` or equivalent
 - If your frame is not described in `.pdata`, the unwinder stops at your frame → "broken" call stack signal
@@ -82,7 +83,7 @@ typedef struct _UNWIND_INFO {
 ### Flags
 
 | Flag | Value | Meaning |
-|------|-------|---------|
+| ------|-------|---------|
 | UNW_FLAG_EHANDLER | 0x01 | C++ exception handler present |
 | UNW_FLAG_UHANDLER | 0x02 | Termination handler (__try/__finally) |
 | UNW_FLAG_CHAININFO | 0x04 | Chained info — last code entry is parent RUNTIME_FUNCTION |
@@ -106,7 +107,7 @@ typedef union _UNWIND_CODE {
 ## UWOP opcodes — what the prologue did
 
 | Opcode | Value | OpInfo meaning | Slots | What the prologue did |
-|--------|-------|----------------|-------|------------------------|
+| --------|-------|----------------|-------|------------------------|
 | UWOP_PUSH_NONVOL | 0 | Register index | 1 | `push <reg>` |
 | UWOP_ALLOC_LARGE | 1 | Size encoding | 2 or 3 | `sub rsp, <large>` |
 | UWOP_ALLOC_SMALL | 2 | (size/8) - 1 | 1 | `sub rsp, <small>` (8..128) |
@@ -122,6 +123,7 @@ typedef union _UNWIND_CODE {
 ### UWOP_ALLOC_SMALL decoding
 
 OpInfo stores `(allocation_size / 8) - 1`. Valid range: allocation 8..128 bytes.
+
 - OpInfo=0 → sub rsp, 8
 - OpInfo=15 → sub rsp, 128
 
@@ -139,6 +141,7 @@ The unwinder, when walking through this frame, sets `UnwindContext->Rsp = FrameR
 ### UWOP_PUSH_NONVOL (rbp)
 
 Another critical opcode for spoofing. When the unwinder sees `UWOP_PUSH_NONVOL` with OpInfo=5 (rbp), it does:
+
 - `UnwindContext->Rbp = *(PVOID*)UnwindContext->Rsp`
 - `UnwindContext->Rsp += 8`
 
@@ -149,6 +152,7 @@ Combined with a subsequent `UWOP_SET_FPREG`, the unwinder sets `rbp` from a save
 ## Frame size computation
 
 Total stack allocation for a frame = sum of:
+
 - Every `UWOP_PUSH_NONVOL`: +8 bytes
 - Every `UWOP_ALLOC_SMALL`: +(OpInfo+1)*8
 - Every `UWOP_ALLOC_LARGE`: +value from extra slot(s)
@@ -211,6 +215,7 @@ If `UNW_FLAG_CHAININFO` is set, after the code array there is another `RUNTIME_F
 ### KiUserExceptionDispatcher
 
 When the kernel detects an exception (fault, INT3, STATUS_GUARD_PAGE_VIOLATION, etc.) targeting user mode, it:
+
 1. Saves user-mode context into an `EXCEPTION_RECORD` and `CONTEXT`
 2. Pushes both onto the target thread's user-mode stack
 3. Sets thread RIP to `ntdll!KiUserExceptionDispatcher`
@@ -234,6 +239,7 @@ When the kernel detects an exception (fault, INT3, STATUS_GUARD_PAGE_VIOLATION, 
 ### RtlVirtualUnwind
 
 Given current `Rip`, `Rsp`, and the function's `UNWIND_INFO`:
+
 1. Parses `UNWIND_CODE[]` in order (these describe prologue operations backward-applicable)
 2. Reverses each operation: `UWOP_PUSH_NONVOL` → `pop reg` (set reg from stack, rsp+=8)
 3. After the full code array, `Rsp` now points to the saved return address → pops it into `Rip`
@@ -243,7 +249,7 @@ The unwinder state after one call: `Rsp` points to caller's local frame, `Rip` i
 
 ---
 
-## SEH: __try / __except / __finally
+## SEH: __try /__except / __finally
 
 MSVC `__try/__except` and `__try/__finally` compile to functions with `UNW_FLAG_EHANDLER` / `UNW_FLAG_UHANDLER`. Handler RVA is in the extra bytes after the `UNWIND_CODE` array. Language-specific data (scope table) describes the filter expressions and mapping from IP ranges to handler labels.
 

@@ -55,7 +55,7 @@ chipsec_main -i -n -m tools.uefi.scan_blocked -a <firmware.bin>
 **Detected Threats:**
 
 | Threat | Description | Reference |
-|--------|-------------|-----------|
+| --------|-------------|-----------|
 | HT_UEFI_Rootkit | HackingTeam commercial UEFI rootkit | McAfee ATR |
 | MR_UEFI_Rootkit | MosaicRegressor APT UEFI implant | Kaspersky |
 | LoJax | First UEFI rootkit found in the wild (Sednit/APT28) | ESET |

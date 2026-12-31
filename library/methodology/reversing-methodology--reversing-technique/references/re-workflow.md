@@ -3,11 +3,15 @@
 ## Phase 1: Target Identification & Information Gathering
 
 ### 1.1 Define Clear Objective
+
+
 - What specific information do you need? (e.g., "Find authentication bypass", "Extract C2 server address", "Understand file format")
 - Avoid "just looking around" - focus drives efficiency
 - Write down your objective before starting
 
 ### 1.2 Basic File Triage
+
+
 - **File type**: `file` command, `detect-it-easy` for packer detection
 - **Size analysis**: Unusually small/large may indicate packing
 - **Entropy check**: High entropy (>7.0) suggests encryption/compression
@@ -15,14 +19,18 @@
 - **Strings extraction**: `strings` or `rabin2 -z` for ASCII/Unicode
 
 ### 1.3 Import/Export Analysis
+
+
 - **Windows**: Dependencies (DLLs), exported functions
 - **Linux**: Shared library dependencies, symbols
 - **Suspicious imports**: Network APIs, file system, crypto, process manipulation
 - **Missing imports**: May indicate custom syscalls or direct invocation
 
 ### 1.4 Packer Detection
+
+
 - **Signatures**: UPX, ASPack, Themida, VMProtect, custom
-- **Indicators**: 
+- **Indicators**:
   - Few imports but complex behavior
   - High entropy sections
   - Executable section with weird name (.UPX0, .packed)
@@ -32,29 +40,39 @@
 ## Phase 2: Static Analysis (Objective-Driven)
 
 ### 2.1 Entry Point Analysis
+
+
 - Locate `main`/`WinMain`/`DllMain`/`_start`
 - Follow initialization code to understand program setup
 - Note early anti-analysis checks (often in startup)
 
 ### 2.2 Function Identification
+
+
 - **From strings**: Find where interesting strings are used
 - **From imports**: Trace API usage back to callers
 - **From exports**: Analyze exported functions (if DLL/library)
 - **From symbols**: Use debug symbols if available
 
 ### 2.3 Control Flow Analysis
+
+
 - Identify loops, conditionals, switch statements
 - Look for security checks (comparisons followed by jumps)
 - Map out major code paths based on objective
 - Note error handling patterns
 
 ### 2.4 Data Structure Recognition
+
+
 - Identify structs via pointer arithmetic and field access
 - Look for arrays, linked lists, trees
 - Note magic values, constants, offsets
 - Cross-reference data usage across functions
 
 ### 2.5 Algorithm Understanding
+
+
 - Focus on objective-relevant code only
 - Trace data flow from input to output
 - Identify transformations (encryption, compression, encoding)
@@ -63,12 +81,16 @@
 ## Phase 3: Dynamic Analysis (Validation & Discovery)
 
 ### 3.1 Environment Setup
+
+
 - Isolated VM with snapshots
 - Network simulation (INetSim, fake DNS)
 - Monitoring tools (Process Monitor, Wireshark)
 - Debugger configured (x64dbg, GDB, WinDbg)
 
 ### 3.2 Breakpoint Strategy
+
+
 - **Entry points**: Validate initialization assumptions
 - **String usage**: See when/where strings are decrypted/used
 - **API calls of interest**: Monitor parameters and return values
@@ -76,6 +98,8 @@
 - **Memory accesses**: Watch for decryption buffers
 
 ### 3.3 Execution Monitoring
+
+
 - **Process creation**: DLL injection, process hollowing
 - **Registry/file changes**: Persistence mechanisms
 - **Network traffic**: C2 communication, exfiltration
@@ -83,6 +107,8 @@
 - **Register states**: Argument passing, return values
 
 ### 3.4 Interactive Debugging
+
+
 - **Step over**: Skip known library code
 - **Step into**: Explore interesting functions
 - **Modify registers**: Change flow, test conditions
@@ -90,6 +116,8 @@
 - **Call stack**: Understand callers and context
 
 ### 3.5 Memory Analysis
+
+
 - **String discovery**: Watch for decrypted strings in memory
 - **Key material**: Look for AES keys, XOR buffers
 - **Structures**: Identify live data structures
@@ -144,26 +172,35 @@ dd if=/proc/<pid>/mem bs=1 skip=<decimal_start> count=<size> of=/tmp/region.bin 
 ```
 
 **Common use case — secret overwritten after validation:**
+
 1. Set a breakpoint immediately after the decryption function returns
 2. At the breakpoint: `generate-core-file` or `dump binary memory`
 3. Resume → binary will overwrite/free the secret
 4. Analyze the dump offline at leisure
+
+
 - Use comments to explain non-obvious operations
 - Group related code into logical functions
 
 ### 4.2 Data Modeling
+
+
 - Reconstruct structs and unions
 - Document field purposes and values
 - Note memory layout and padding
 - Track how data flows through structures
 
 ### 4.3 Flow Charting
+
+
 - Create control flow diagrams for complex logic
 - Show decision points and branches
 - Map data flow between components
 - Highlight objective-related paths
 
 ### 4.4 Documentation
+
+
 - Update findings continuously
 - Link static observations to dynamic behavior
 - Note uncertainties and assumptions
@@ -172,24 +209,31 @@ dd if=/proc/<pid>/mem bs=1 skip=<decimal_start> count=<size> of=/tmp/region.bin 
 ## Phase 5: Verification & Iteration
 
 ### 5.1 Hypothesis Testing
+
+
 - Modify binary to test assumptions (NOP, patch)
 - Observe behavior changes in debugger
 - Validate string decryption results
 - Confirm API call parameters/returns
 
 ### 5.2 Gap Analysis
+
+
 - Identify missing pieces in understanding
 - Return to static/dynamic analysis as needed
 - Use new information to refine hypotheses
 - Iterate until objective is satisfied
 
 ### 5.3 Alternative Approaches
+
+
 - If stuck, try different entry points
 - Consider alternative interpretations
 - Look for obfuscation that may hide true functionality
 - Consider multiple layers (packer -> protector -> actual code)
 
 ### 5.4 Evidence-Bound Conclusions
+
 - Keep one controlled input per hypothesis whenever possible.
 - Distinguish clearly between **candidate**, **likely**, and **validated** findings.
 - Record reachability preconditions (format, auth state, config, timing, environment).

@@ -7,7 +7,7 @@ Everything in NT — processes, threads, files, events, sections, tokens, regist
 `nt!_EPROCESS` is the kernel's per-process control block. Field offsets shift build to build — use `dt nt!_EPROCESS` in WinDbg against the live kernel for ground truth. The following fields are the load-bearing ones for offensive/defensive work:
 
 | Field | Semantic |
-|---|---|
+| ---|---|
 | `Pcb` (KPROCESS) | Scheduler state: `DirectoryTableBase` (CR3 physical), thread list heads, affinity, ready queue |
 | `ProcessLock` (EX_PUSH_LOCK) | Protects EPROCESS mutations |
 | `UniqueProcessId` | PID (`HANDLE`) |
@@ -34,7 +34,7 @@ Everything in NT — processes, threads, files, events, sections, tokens, regist
 `MitigationFlags` bits (offensive-relevant):
 
 | Bit | Name | Effect |
-|---|---|---|
+| ---|---|---|
 | `ControlFlowGuardEnabled` | 0 | CFG enforces valid indirect-call targets |
 | `ControlFlowGuardExportSuppressionEnabled` | 1 | Export suppression |
 | `ControlFlowGuardStrict` | 2 | Strict CFG (fail on unknown targets) |

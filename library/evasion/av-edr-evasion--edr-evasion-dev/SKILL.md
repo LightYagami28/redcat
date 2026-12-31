@@ -30,7 +30,7 @@ Donut's loader stub is a well-known shellcode with documented byte signatures. I
 The goal of the loader layer is to reach payload execution with the process's accumulated signal score **at or near zero**. Concrete requirements derived from a minimal loader execution order:
 
 | Loader decision | Wrong (signal-generating) | Right (zero-signal) |
-|---|---|---|
+| ---|---|---|
 | Anti-debug/sandbox checks | `NtQueryInformationProcess`, `NtSetInformationThread` | PEB byte reads + KUSER_SHARED_DATA reads only — no kernel events |
 | ETW patch method | `VirtualProtect` on ntdll page (permission change event) | `NtWriteVirtualMemory` — kernel COW on SEC_IMAGE, no permission change event |
 | ETW patch timing | After startup delay (delay emits ETW events) | **Before** startup delay so no ETW events during sleep masking or decrypt |
@@ -101,7 +101,7 @@ Build a CONTEXT with synthetic RSP (fake `BaseThreadInitThunk` → `RtlUserThrea
 ### Hard rules
 
 | Context | Safe dispatch | Unsafe |
-|---------|--------------|--------|
+| ---------|--------------|--------|
 | Main thread, no console | `spoofed_syscall`, `masked_syscall`, `indirect_syscall` | — |
 | Main thread, console attached | `masked_syscall`, `indirect_syscall` | `spoofed_syscall` (crash) |
 | TP worker thread | `tp_spoofed_syscall` (SMW), `indirect_syscall` | `masked_syscall` (RSP corruption), `spoofed_syscall` (crash) |

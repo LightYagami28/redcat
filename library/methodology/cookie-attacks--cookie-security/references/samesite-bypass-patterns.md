@@ -3,7 +3,7 @@
 ## Behavior Summary
 
 | SameSite Value | Cross-Site POST | Cross-Site GET (top-level) | Cross-Site Subresource |
-|---------------|----------------|---------------------------|------------------------|
+| ---------------|----------------|---------------------------|------------------------|
 | `None` (+ Secure) | Sent | Sent | Sent |
 | `Lax` | **not** sent | Sent | **not** sent |
 | `Strict` | **not** sent | **not** sent | **not** sent |
@@ -78,7 +78,7 @@ navigator.sendBeacon('https://target.example.com/api/track', JSON.stringify({dat
 ## Decision Tree
 
 | SameSite Value | Goal | Bypass Technique | Success |
-|---------------|------|-----------------|---------|
+| ---------------|------|-----------------|---------|
 | `Lax` (default) | Cross-site POST | Lax+POST 2-min window | Medium — needs fresh cookie |
 | `Lax` (default) | Cross-site POST | `_method=POST` via GET | High — if framework supports |
 | `Lax` (default) | Cross-site GET | Top-level nav / redirect | High — by design |

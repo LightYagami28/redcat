@@ -4,7 +4,7 @@
 
 | ID | Technique Name | Rationale |
 |----|----------------|-----------|
-| T1195 | Supply Chain Compromise | Verifying signatures and SLSA provenance detects artifacts tampered with or substituted anywhere in the build and distribution chain, blocking supply-chain compromise before deployment. Ref: https://attack.mitre.org/techniques/T1195/ |
+| T1195 | Supply Chain Compromise | Verifying signatures and SLSA provenance detects artifacts tampered with or substituted anywhere in the build and distribution chain, blocking supply-chain compromise before deployment. Ref: <https://attack.mitre.org/techniques/T1195/> |
 
 ## NIST Cybersecurity Framework 2.0
 
@@ -15,14 +15,14 @@
 ## SLSA Build Levels
 
 | Level | Guarantee |
-|-------|-----------|
+| -------|-----------|
 | Build L1 | Provenance exists (may be forgeable) |
 | Build L2 | Provenance signed by a hosted build service |
 | Build L3 | Non-forgeable provenance from a hardened, isolated builder |
 
-Ref: https://slsa.dev/spec/v1.0/levels
+Ref: <https://slsa.dev/spec/v1.0/levels>
 
 ## Supporting References
 
-- Sigstore architecture (Fulcio short-lived certs, Rekor transparency log): https://docs.sigstore.dev/
-- slsa-github-generator (L3 producer): https://github.com/slsa-framework/slsa-github-generator
+- Sigstore architecture (Fulcio short-lived certs, Rekor transparency log): <https://docs.sigstore.dev/>
+- slsa-github-generator (L3 producer): <https://github.com/slsa-framework/slsa-github-generator>

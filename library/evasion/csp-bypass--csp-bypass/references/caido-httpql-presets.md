@@ -8,6 +8,7 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 ## Presets
 
 ### Attack Surface
+
 | Alias | Name |
 |-------|------|
 | `csp-surface-framework-gadgets` | CSP Framework Script Gadget Libraries |
@@ -15,6 +16,7 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 | `csp-surface-meta-csp` | CSP via Meta Tag |
 
 ### Vulnerability Indicator
+
 | Alias | Name |
 |-------|------|
 | `csp-detect-missing-directives` | CSP Missing Critical Directives |
@@ -39,6 +41,7 @@ These aliases appear in prior README revisions but are NOT defined in `caido/cus
 - `hunt-csp-analyzer`
 
 ## Combining Presets
+
 ```httpql
 preset:"in-scope" AND (preset:"csp-detect-weak-policy" OR preset:"csp-surface-jsonp-endpoints")
 ```

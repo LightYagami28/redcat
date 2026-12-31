@@ -1,6 +1,7 @@
 # Workflows — Social Engineering Penetration Testing
 
 ## Campaign Lifecycle
+
 ```
 Authorization & Scoping
     │

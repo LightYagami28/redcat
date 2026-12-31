@@ -114,7 +114,7 @@ python3 tools/ai_training_data.py --format chat --min-severity high
 ## Checks
 
 | Check | Tool | What It Detects |
-|-------|------|-----------------|
+| -------|------|-----------------|
 | subdomains | crt.sh + subfinder | New subdomains from CT logs and DNS |
 | js | katana | JavaScript file content changes |
 | ports | naabu | New open ports |
@@ -123,7 +123,7 @@ python3 tools/ai_training_data.py --format chat --min-severity high
 ## API Endpoints (Dashboard)
 
 | Endpoint | Description |
-|----------|-------------|
+| ----------|-------------|
 | GET / | Dashboard with stats |
 | GET /targets | Target list |
 | GET /targets/<id> | Target detail |

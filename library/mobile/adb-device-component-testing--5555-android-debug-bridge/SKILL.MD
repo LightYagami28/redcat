@@ -12,6 +12,7 @@ A comprehensive guide for security testing Android devices via ADB, covering con
 ## When to Use This Skill
 
 Use this skill when:
+
 - You discover port 5555 open on a target (classic ADB)
 - You need to connect to an Android device for security testing
 - You're performing mobile application security assessments
@@ -55,6 +56,7 @@ adb connect <device_ip>:<conn_port>
 ```
 
 **Service discovery notes:**
+
 - `_adb-tls-pairing._tcp` - pairing service
 - `_adb-tls-connect._tcp` - paired connect service
 - `_adb._tcp` - legacy/plain ADB
@@ -70,6 +72,7 @@ id; getenforce; getprop ro.build.type ro.product.model ro.build.fingerprint
 ```
 
 Key properties to check:
+
 - `ro.debuggable` - Is the device in debug mode?
 - `ro.build.type` - user, userdebug, or eng (eng/userdebug often have weaker security)
 - `ro.adb.secure` - Does ADB require authentication?

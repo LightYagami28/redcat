@@ -49,6 +49,7 @@ No detection does not mean no WAF — some WAFs are passive (log-only) or use cu
 ## Integration in workflow
 
 Run after initial HTTP fingerprinting and before:
+
 - Content discovery / directory brute-force
 - Active injection testing (SQLi, XSS)
 - Nuclei scanning

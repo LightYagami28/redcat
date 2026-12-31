@@ -19,6 +19,7 @@ No credentials required. Request processed as internal Nacos service.
 **Impact:** Full access to Nacos dashboard, service registry (all internal microservice addresses/ports), configuration files (DB credentials, API keys), ability to modify service configurations in production.
 
 **Testing:**
+
 1. Identify Nacos instances — common paths: `/nacos`, `/nacos/index.html`
 2. Send above request w/ spoofed User-Agent
 3. Also test default credentials (`nacos`/`nacos`) on unpatched instances
@@ -86,7 +87,7 @@ GET /admin/disable-2fa?_method=POST HTTP/1.1
 ```
 
 | Vector | Example |
-|--------|---------|
+| --------|---------|
 | `X-HTTP-Method-Override` | `X-HTTP-Method-Override: GET` |
 | `X-Method-Override` | `X-Method-Override: DELETE` |
 | `_method` query param | `?_method=PUT` |
@@ -187,6 +188,7 @@ curl -s -o response.html -w "%{http_code} %{size_download}" https://target.examp
 When sessions are keyed to email address rather than immutable user ID, and email changes require no ownership verification, attacker can pre-claim victim's email and inherit their session.
 
 **Attack flow:**
+
 1. Attacker registers account (e.g., via OAuth)
 2. Attacker changes email to victim's email (not yet registered on platform)
 3. System accepts change w/o verification email
@@ -194,6 +196,7 @@ When sessions are keyed to email address rather than immutable user ID, and emai
 5. Attacker's session (keyed to email) now maps to victim's new account
 
 **Key indicators:**
+
 - Email changes accepted w/o verification link/code to new address
 - Sessions survive email address changes w/o invalidation
 - User accounts keyed by email rather than immutable internal ID
@@ -223,6 +226,7 @@ Rails applications w/ UJS treat anchor tags w/ `data-method="post"` as POST requ
 ```
 
 **Attack flow:**
+
 1. Register new account w/ victim's email (before verification)
 2. Use browser console or self-XSS to inject OAuth link w/ `data-method="post"`
 3. Click link — Rails UJS fires POST to external-login endpoint
@@ -257,6 +261,7 @@ document.forms[0].scSelCen.value = "admin"
 **Common hidden field names:** `scSelCen`, `role`, `access_level`, `user_type`, `privilege`, `group`, `isAdmin`
 
 **Testing:**
+
 1. DevTools > Elements; search for `<input type="hidden"`
 2. Modify values to `admin`, `superuser`, `root`, `1`, `true`
 3. Submit form + check for elevated access
@@ -295,6 +300,7 @@ resp = session.post("https://target.example.com/PKI/PassReset.aspx", data=data, 
 Enterprise email security gateways (Proofpoint, Mimecast, Symantec, Microsoft Defender Safe Links) automatically fetch all URLs in incoming emails. If email verification triggered by bare HTTP GET, security bot verifies email w/o human action.
 
 **Attack flow:**
+
 1. Register account w/ attacker's email
 2. Change account email to corporate address at organization known to use link-scanning bots
 3. Verification email sent to corporate address

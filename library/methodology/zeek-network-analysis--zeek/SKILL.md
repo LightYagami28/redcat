@@ -57,7 +57,7 @@ zeek -r capture.pcap local
 After running Zeek, logs appear in the current directory:
 
 | Log file | Content |
-|----------|---------|
+| ----------|---------|
 | `conn.log` | All TCP/UDP/ICMP connections: IPs, ports, bytes, duration, state |
 | `dns.log` | DNS queries and responses — domains, record types, answers |
 | `http.log` | HTTP requests/responses — method, URI, host, user-agent, status, mime |
@@ -149,7 +149,7 @@ cat dns.log | zeek-cut ts query answers | grep "evil.com"
 cat http.log | zeek-cut host uri method status_code | head 50
 
 # POST requests (data exfiltration / form submits)
-cat http.log | zeek-cut host uri method | grep "^POST\|	POST"
+cat http.log | zeek-cut host uri method | grep "^POST\| POST"
 # or
 awk -F'\t' '$13 == "POST"' http.log | zeek-cut host uri
 
@@ -257,8 +257,9 @@ conn_state    - S1/SF/S0/REJ/RSTO etc
 ```
 
 **conn_state values:**
+
 | State | Meaning |
-|-------|---------|
+| -------|---------|
 | `SF` | Normal established + closed |
 | `S0` | SYN sent, no response (host down/filtered) |
 | `S1` | Established, not closed (ongoing or truncated) |
@@ -315,7 +316,7 @@ cat dns.log | zeek-cut query | sort -u > all_domains.txt
 ## Integration
 
 | Tool | Use case |
-|------|---------|
+| ------|---------|
 | `wireshark` / `tshark` | Deep packet inspection after Zeek identifies the session |
 | `tcpdump` | Initial PCAP acquisition |
 | `strings` / `binwalk` | Analyze extracted files from `files.log` |

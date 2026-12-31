@@ -44,7 +44,7 @@ Both stdout streams are pure JSON — the taskin progress TUI is auto-suppressed
 ## Flags worth knowing
 
 | Flag | Effect |
-|---|---|
+| ---|---|
 | `--json` | Structured payload on stdout, progress on stderr (global flag). |
 | `-f, --file` | Also write results to a file (see `-n` for name). |
 | `-n, --file-name` | Output filename when `-f` is set (default `output.json`). |

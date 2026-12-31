@@ -1,4 +1,6 @@
 # HTTP 协议层绕过
+
+
 ## 2.1 分块传输编码（Chunked Transfer Encoding）
 
 WAF 可能不完整解析分块请求：
@@ -83,4 +85,5 @@ Transfer-Encoding: chunked
 GET /admin HTTP/1.1
 ...
 ```
+
 → 详细走私技术见 `cache-poisoning-smuggling` skill

@@ -24,6 +24,8 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
 
 ## When to Use
+
+
 - When standard vulnerability scanning yields no results on a hardened target.
 - When the target has open-source components or published source code.
 - When you have access to compiled binaries/firmware that need reverse engineering.
@@ -31,6 +33,8 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 - When targeting custom frameworks, proprietary protocols, or internal APIs.
 
 ## Prerequisites
+
+
 - Strong understanding of memory corruption, logic flaws, and authentication patterns
 - Source code access (GitHub, GitLab, leaked repos) OR binary analysis tools
 - Static analysis tools: Semgrep, CodeQL, Joern
@@ -62,7 +66,7 @@ Claude's Finding:                   Template literal injection → zero day
 ### Phase 1: Source Code Acquisition
 
 | Source | How to Obtain | Legal Status |
-|--------|---------------|-------------|
+| --------|---------------|-------------|
 | Open-source dependencies | npm, pip, Maven — `package.json` → GitHub | ✅ Public |
 | Client-side JavaScript | Browser DevTools → Sources tab → beautify | ✅ Public (delivered to you) |
 | Mobile app decompilation | APKTool / jadx (Android), Hopper (iOS) | ⚠️ Check program terms |
@@ -278,7 +282,7 @@ flowchart LR
 ## Key Patterns to Hunt
 
 | Pattern | Why It's a Zero Day | Where to Look |
-|---------|-------------------|---------------|
+| ---------|-------------------|---------------|
 | Custom query builders | Not in SQLi training data — unique SQL construction | ORM wrappers, search functions |
 | Homegrown auth | No CVE exists for custom auth code | Login, session, token generation |
 | Protocol parsers | Custom binary protocols have no scanner signatures | Network handlers, file format parsers |
@@ -295,21 +299,28 @@ flowchart LR
 > **Think like an attacker. Adapt. Improvise.**
 
 ## 🔵 Blue Team
+
+
 - Deploy robust WAF rules to detect anomalies.
 - Monitor logs for unusual access patterns.
 
 ## 🛡️ Remediation & Mitigation Strategy
+
+
 - **Input Validation:** Sanitize and strictly type-check all inputs.
 - **Least Privilege:** Constrain component execution bounds.
 
 
 ## 📚 Shared Resources
 > For cross-cutting methodology applicable to all vulnerability classes, see:
+>
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
 > - [`_shared/references/elite-report-writing.md`](../_shared/references/elite-report-writing.md) — HackerOne-optimized report writing, CWE quick reference
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
+
+
 - Source: [Critical Thinking Ep. 166](http://www.youtube.com/watch?v=qTX9u-EsjmM)
 - Semgrep Rules: [https://semgrep.dev/r](https://semgrep.dev/r)
 - CodeQL Queries: [https://codeql.github.com/](https://codeql.github.com/)

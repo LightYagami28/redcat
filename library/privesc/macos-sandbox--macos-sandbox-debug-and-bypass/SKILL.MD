@@ -12,6 +12,7 @@ A comprehensive guide to understanding, debugging, and bypassing macOS sandbox r
 ## When to Use This Skill
 
 Use this skill when you need to:
+
 - Debug sandboxed macOS applications
 - Understand how macOS sandbox loading works
 - Bypass sandbox restrictions for security testing

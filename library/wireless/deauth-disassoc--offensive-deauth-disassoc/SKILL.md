@@ -56,7 +56,7 @@ sudo airodump-ng wlan0mon -c <ch> --bssid <BSSID>
 ```
 
 | PMF Status | Deauth Effect |
-|---|---|
+| ---|---|
 | Off | Classic deauth works |
 | Capable (optional) | Works against clients without PMF, fails against PMF-enabled clients |
 | Required | Classic deauth ignored — must use action-frame attacks |
@@ -84,6 +84,7 @@ sudo mdk4 wlan0mon b -f beacon_essids.txt -c 6 -s 100
 ```
 
 Use cases:
+
 - Hide your evil twin among noise
 - Stress-test client roaming logic
 - DoS WIPS dashboards (flood with thousands of fake APs)
@@ -132,4 +133,4 @@ Document for each test:
 - mdk4: github.com/aircrack-ng/mdk4
 - IEEE 802.11w-2009 (PMF spec, now folded into 802.11-2020)
 - "Why MAC Address Randomization Doesn't Work" — research on action-frame leakage
-- Source: https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md
+- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

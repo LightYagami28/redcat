@@ -99,6 +99,7 @@ details = c.get(certs[0]["id"], type="id")
 ```
 
 Key analysis steps:
+
 1. Query crt.sh for all certificates matching your domain pattern
 2. Identify certificates with typosquatting variations (Levenshtein distance)
 3. Flag certificates from unexpected CAs

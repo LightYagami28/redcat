@@ -42,7 +42,7 @@ The EDR-killer ecosystem has industrialized driver rotation against Microsoft's
 twice-yearly blocklist. Verified recent drivers/CVEs:
 
 | Driver | CVE | Source/role |
-|--------|-----|-------------|
+| --------|-----|-------------|
 | `LnvMSRIO.sys` (Lenovo) | **CVE-2025-8061** | phys + MSR R/W; Quarkslab LSTAR chain |
 | `K7RKScan.sys` (K7) | **CVE-2025-52915**, **CVE-2025-1055** | BlackSnufkin BYOVD research repo |
 | `PCTcore64.sys` (PC Tools) | **CVE-2026-8501** | same repo |
@@ -107,6 +107,7 @@ level: high
 ```
 
 Additional telemetry:
+
 - **Service creation**: System EID **7045** / Security **4697** with
   `ServiceType=kernel driver` and an image path in a user-writable dir.
 - **Sysmon EID 6** logs every driver load with hash + signed flag — primary surface.

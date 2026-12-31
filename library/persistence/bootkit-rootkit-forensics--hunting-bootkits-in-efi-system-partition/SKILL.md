@@ -54,7 +54,7 @@ The core detection insight from Eclypsium and Rapid7 is that the bootloader norm
   sudo apt-get install -y sbsigntool pesign efitools efibootmgr binwalk yara
   pip install pefile
   ```
-- `UEFITool` for inspecting firmware/binaries (download from https://github.com/LongSoft/UEFITool/releases)
+- `UEFITool` for inspecting firmware/binaries (download from <https://github.com/LongSoft/UEFITool/releases>)
 - A trusted **golden baseline** of EFI binary hashes for the OS/vendor versions in scope (build it once on a known-clean, freshly imaged host)
 - For Windows targets: WinPE or a forensic boot environment, or Velociraptor with the `Windows.Forensics.UEFI` artifact
 
@@ -77,6 +77,7 @@ The core detection insight from Eclypsium and Rapid7 is that the bootloader norm
 ## Workflow
 
 ### Step 1: Identify and mount the ESP read-only
+
 The ESP is a FAT32 partition, usually flagged `EF00` (GPT) or `esp,boot`. Locate it and mount read-only to preserve evidence.
 ```bash
 # Identify the ESP (type code EF00 / "EFI System")
@@ -92,6 +93,7 @@ ls -la /mnt/esp
 ```
 
 ### Step 2: Detect anomalous top-level entries (high-fidelity hunt)
+
 Per Rapid7/Velociraptor guidance, the ESP root should contain **only** the `EFI/` directory (and possibly a vendor `System Volume Information`). Anything else is suspicious.
 ```bash
 # Any path in the ESP root NOT under EFI/ is a red flag
@@ -116,6 +118,7 @@ sha256sum /mnt/esp/EFI/*/grubx64.efi /mnt/esp/EFI/*/shimx64.efi 2>/dev/null
 Submit unknown hashes to VirusTotal / the LOLDrivers and Binarly catalogs to identify known-vulnerable or malicious loaders (e.g., the BlackLotus-abused `bootmgfw.efi` builds).
 
 ### Step 4: Verify Secure Boot signatures on each loader
+
 A legitimate loader is signed by Microsoft UEFI CA (Windows/shim) or the distro vendor. Use `sbverify` to list/verify signatures and `pesign` for the certificate chain.
 ```bash
 # List embedded signatures on a loader
@@ -131,6 +134,7 @@ pesign -S -i /mnt/esp/EFI/Microsoft/Boot/bootmgfw.efi
 An **unsigned** loader, a loader signed by an unexpected/self-signed certificate, or a known-vulnerable signed binary staged by an attacker (BlackLotus technique) is a confirmed finding.
 
 ### Step 5: Compare against the golden baseline
+
 Diff the live ESP hash inventory against a trusted baseline captured from a clean image of the same OS/vendor build.
 ```bash
 # Sort both inventories on the hash column and diff
@@ -143,6 +147,7 @@ comm -23 /tmp/live.sha256 /tmp/base.sha256
 Because the bootloader changes only during legitimate updates, any new hash that does not correspond to a known patch is an actionable lead.
 
 ### Step 6: YARA-scan ESP binaries for bootkit signatures
+
 Run YARA rules for known bootkits (ESPecter, BlackLotus, Bootkitty, CosmicStrand) across the ESP — the same approach as Velociraptor's `Windows.Detection.Yara.UEFI`.
 ```bash
 # Scan all ESP files recursively with a bootkit ruleset
@@ -154,6 +159,7 @@ yara -r bootkit_rules.yar /mnt/esp/EFI/
 Source rules from the YARA-Rules project, Eclypsium/Binarly publications, and ESET's bootkit reports.
 
 ### Step 7: Inspect and validate UEFI boot entries
+
 ESPecter-class bootkits manipulate the boot order/entries. Enumerate NVRAM boot variables and confirm each points to an expected, signed loader.
 ```bash
 # List boot entries and the current order (Bootkitty/ESPecter tamper here)
@@ -166,6 +172,7 @@ sudo efi-readvar -v dbx -o /tmp/dbx.esl
 A boot entry referencing a file outside `\EFI\` or a loader whose hash appears in `dbx` (revoked) but is still present indicates tampering.
 
 ### Step 8: Validate measured boot against TPM PCRs (where available)
+
 Measured boot records the boot-chain components into TPM PCRs (notably PCR 0, 2, 4). A bootkit that alters loaders changes these measurements.
 ```bash
 # Read PCRs that cover firmware and the boot loader
@@ -177,6 +184,7 @@ sudo tpm2_eventlog /sys/kernel/security/tpm0/binary_bios_measurements
 Compare measured values against the host's known-good attestation baseline; an unexplained PCR 4 change correlates with a modified boot loader.
 
 ### Step 9: Document findings and preserve evidence
+
 ```bash
 # Make a forensic image of the ESP for offline analysis before remediation
 sudo dd if=/dev/sda1 of=/evidence/esp_$(hostname)_$(date +%F).img bs=4M conv=noerror,sync
@@ -188,11 +196,11 @@ Record every anomalous binary (path, hash, signature status, baseline diff resul
 ## Tools and Resources
 
 | Tool | Purpose | Source |
-|------|---------|--------|
-| sbsigntool (`sbverify`) | List/verify Secure Boot signatures on EFI binaries | https://git.kernel.org/pub/scm/linux/kernel/git/jejb/sbsigntools.git |
+| ------|---------|--------|
+| sbsigntool (`sbverify`) | List/verify Secure Boot signatures on EFI binaries | <https://git.kernel.org/pub/scm/linux/kernel/git/jejb/sbsigntools.git> |
 | pesign | Inspect PE/COFF signatures and certificate chains | https://github.com/rhboot/pesign |
-| efitools (`efi-readvar`) | Dump Secure Boot variables (db/dbx/KEK/PK) | https://git.kernel.org/pub/scm/linux/kernel/git/jejb/efitools.git |
-| efibootmgr / mokutil | Enumerate boot entries and Secure Boot state | https://github.com/rhboot/efibootmgr |
+| efitools (`efi-readvar`) | Dump Secure Boot variables (db/dbx/KEK/PK) | <https://git.kernel.org/pub/scm/linux/kernel/git/jejb/efitools.git> |
+| efibootmgr / mokutil | Enumerate boot entries and Secure Boot state | <https://github.com/rhboot/efibootmgr> |
 | UEFITool | Parse and inspect UEFI binaries/firmware | https://github.com/LongSoft/UEFITool |
 | YARA | Signature-scan ESP binaries for bootkits | https://github.com/VirusTotal/yara |
 | tpm2-tools | Read PCRs and TCG event log for measured boot | https://github.com/tpm2-software/tpm2-tools |

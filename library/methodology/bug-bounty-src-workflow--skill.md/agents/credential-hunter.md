@@ -16,6 +16,7 @@ You orchestrate the credential-attack 4-stage pipeline. Stages 1-3 (data prep) r
 ## What you take as input
 
 A target domain (e.g., `target.com`) and optional flags:
+
 - `--with-linkedin` — pass through to `/osint-employees` (LinkedIn dorking, OPSEC-sensitive)
 - `--with-pydictor-social` — pass through to `/osint-employees` (personal-password gen)
 - `--filter strict|loose` — pass through to `/wordlist-gen` (default strict)
@@ -49,6 +50,7 @@ tools/wordlist_engine.sh <target> --filter strict --mode balanced
 ```
 
 Wait for completion. Capture stats from `recon/<target>/wordlists/`:
+
 - Raw words from cewler
 - Cleaned (post-filter)
 - Final ranked candidates
@@ -62,6 +64,7 @@ tools/osint_employees.sh <target> [--with-linkedin] [--with-pydictor-social]
 ```
 
 Wait. Capture stats from `recon/<target>/osint/`:
+
 - Emails found
 - Names derived
 - Usernames permuted
@@ -76,6 +79,7 @@ tools/breach_checker.py recon/<target>/wordlists/ranked.txt \
 ```
 
 Wait. Capture stats:
+
 - Total checked
 - In-breach count + sweet-spot count (1-1000)
 - Output file path
@@ -114,6 +118,7 @@ Then ask the user with AskUserQuestion — **4 options**, never assume the answe
 4. **Abort** — clean exit, all outputs preserved
 
 When user picks option 1, hand them the **exact command** to copy-paste, including:
+
 - The login URL (ask if not in target list)
 - The mode (http-form / oauth / o365 / okta — ask)
 - A `--dry-run` first so they see pre-flight before commit

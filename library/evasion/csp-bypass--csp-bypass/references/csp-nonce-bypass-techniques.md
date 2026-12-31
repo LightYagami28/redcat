@@ -30,6 +30,7 @@ Two nonce bypass families:
 **Redirect cancellation**: `location.href='foo://a'` overrides redirect w/o cancelling pending fetch/XHR.
 
 **Steps**:
+
 1. Break out of string literal (unfiltered single quote)
 2. Cancel redirect: `location.href='foo://a'`
 3. Create script: `s=document.createElement('script')`

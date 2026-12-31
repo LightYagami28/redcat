@@ -3,6 +3,8 @@
 Complete field reference for OpenCode agents. Agents are defined either as Markdown files (frontmatter + body) or as JSON under the `agent` key of `opencode.json`. Both are merged; keep identical settings consistent across the two.
 
 ## Contents
+
+
 - [Locations](#locations)
 - [Built-in agents](#built-in-agents)
 - [Markdown agent skeleton](#markdown-agent-skeleton)
@@ -27,7 +29,7 @@ Complete field reference for OpenCode agents. Agents are defined either as Markd
 OpenCode ships these — extend or route to them rather than cloning. Names are case-insensitive in config.
 
 | Agent | Mode | Role |
-|---|---|---|
+| ---|---|---|
 | `build` | primary | Default. All tools enabled — full file ops + system commands. |
 | `plan` | primary | Analysis/planning. `edit` (writes/patches/edits) and `bash` default to `ask` — no unintended changes. |
 | `general` | subagent | Full tool access **except** `todo`. For multi-step work and **running multiple units of work in parallel**. Can make file changes. |

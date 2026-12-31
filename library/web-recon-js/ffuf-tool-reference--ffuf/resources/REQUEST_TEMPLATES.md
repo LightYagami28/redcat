@@ -160,12 +160,16 @@ ffuf --request req.txt -w user-ids.txt -ac -mc 200 -mr '"email"' -o graphql_resu
 ## How to Capture Your Own Request
 
 ### Method 1: Burp Suite
+
+
 1. Intercept the authenticated request in Burp
 2. Right-click → "Copy to file"
 3. Save as `req.txt`
 4. Edit to replace the value you want to fuzz with `FUZZ`
 
 ### Method 2: Browser DevTools
+
+
 1. Open DevTools (F12) → Network tab
 2. Perform the authenticated action
 3. Right-click on the request → "Copy" → "Copy as cURL"
@@ -173,6 +177,8 @@ ffuf --request req.txt -w user-ids.txt -ac -mc 200 -mr '"email"' -o graphql_resu
 5. Insert `FUZZ` keyword where needed
 
 ### Method 3: mitmproxy
+
+
 1. Run `mitmproxy` or `mitmweb`
 2. Configure browser to use proxy
 3. Capture the request
@@ -180,6 +186,7 @@ ffuf --request req.txt -w user-ids.txt -ac -mc 200 -mr '"email"' -o graphql_resu
 5. Edit to add `FUZZ` keyword
 
 ### Method 4: curl to raw request
+
 If you have a working curl command:
 ```bash
 # Example curl:

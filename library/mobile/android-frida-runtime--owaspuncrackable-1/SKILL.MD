@@ -12,6 +12,7 @@ A skill for performing Android application security testing using Frida dynamic 
 ## When to Use This Skill
 
 Use this skill when you need to:
+
 - Hook and intercept Java method calls in Android apps
 - Bypass root detection checks
 - Bypass debugger detection
@@ -23,6 +24,7 @@ Use this skill when you need to:
 ## Prerequisites
 
 Before using this skill, ensure you have:
+
 - A rooted Android device or emulator
 - Frida installed (`pip install frida-tools`)
 - ADB connected to your device
@@ -49,6 +51,7 @@ frida-ps -U  # List running processes
 ### 3. Use Pre-built Scripts
 
 This skill includes ready-to-use scripts in `scripts/`:
+
 - `frida-uncrackable-l1.js` - OWASP UnCrackable Level 1 solution
 - `frida-trace-setup.sh` - Auto-generate hooks with frida-trace
 - `objection-one-liner.sh` - Objection wrapper for quick testing
@@ -64,6 +67,7 @@ This is a common training app for learning Android pentesting. The app contains:
 ### Solution 1: Basic Hook (Decrypt Flag)
 
 Use `scripts/frida-uncrackable-l1.js` to:
+
 1. Hook the AES decryption function
 2. Print the decrypted flag to Frida console
 3. Prevent app from exiting
@@ -75,6 +79,7 @@ frida -U -f owasp.mstg.uncrackable1 -l scripts/frida-uncrackable-l1.js --no-paus
 ### Solution 2: Full Bypass (Root + Debugger Checks)
 
 The script also bypasses:
+
 - `sg.vantagepoint.a.c.a()` - Checks for `/system/bin/su`
 - `sg.vantagepoint.a.c.b()` - Checks for test-keys build
 - `sg.vantagepoint.a.c.c()` - Checks for root packages
@@ -157,6 +162,8 @@ System.exit.overload("int").implementation = function (code) {
 ## Modern Android Notes (2023-2025)
 
 ### Android 14 (API 34)
+
+
 - Use spawn mode (`-f`) - attach mode is blocked by seccomp-bpf
 - Frida 16.1+ required for reliability
 
@@ -165,11 +172,14 @@ System.exit.overload("int").implementation = function (code) {
 - If you see `missing SHADOW_OFFSET`, upgrade Frida
 
 ### Root Detection Evasion
+
+
 - libsu 5.x and Zygisk hide su well
 - Java checks still fail if `/system/bin/su` exists
 - Hook `java.io.File.exists()` to bypass file checks
 
 ### Play Integrity
+
 - Replaced SafetyNet in 2023
 - Hook `com.google.android.gms.safetynet.SafetyNetClient`
 - Return forged `EvaluationType`
@@ -183,17 +193,20 @@ adb shell pm list packages | grep <package-name>
 ```
 
 ### "Permission denied"
+
 ```bash
 # Ensure device is rooted and frida-server is running
 adb shell ps | grep frida
 ```
 
 ### "Abort message: missing SHADOW_OFFSET"
+
 ```bash
 # Upgrade Frida to 16.1+ or use nightly 17.0
 ```
 
 ### App crashes immediately
+
 ```bash
 # Use --no-pause to start app in paused state
 frida -U -f <package> -l script.js --no-pause

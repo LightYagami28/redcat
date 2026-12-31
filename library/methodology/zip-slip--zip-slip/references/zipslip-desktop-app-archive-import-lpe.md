@@ -22,7 +22,7 @@ $ 7z l zip-slip-win.zip
    ..\..\..\..\..\..\Temp\evil.txt               # traversal entry → C:\Temp\evil.txt
 ```
 
-Reference PoC archives: https://github.com/snyk/zip-slip-vulnerability
+Reference PoC archives: <https://github.com/snyk/zip-slip-vulnerability>
 
 Targeting specific paths:
 ```
@@ -55,7 +55,7 @@ dir "C:\Program Files\VendorName\AppName\"
 ### Step 4 — Escalate
 
 | Technique | Target Path | Impact |
-|-----------|-------------|--------|
+| -----------|-------------|--------|
 | DLL hijacking | `C:\Program Files\<AppName>\*.dll` | Code exec in application process context |
 | System DLL planting | `C:\Windows\System32\*.dll` | Code exec as SYSTEM (if app runs elevated) |
 | Startup persistence | `%APPDATA%\...\Startup\payload.bat` | Payload executes on every user login |

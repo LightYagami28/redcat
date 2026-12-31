@@ -9,6 +9,7 @@ This agent is used when the target is a live application or when a scope descrip
 ### Subdomain Enumeration
 
 When given a root domain:
+
 - Enumerate subdomains via: certificate transparency logs (crt.sh), brute force (common wordlists), DNS zone transfer attempts.
 - For each discovered subdomain, identify: IP, hosting provider, technology stack, response headers.
 - Flag subdomains pointing to unclaimed cloud assets (S3, GitHub Pages, Heroku, Azure, Netlify, Fastly, Vercel) → subdomain takeover candidates.
@@ -81,6 +82,7 @@ curl -s "https://target.com/actuator/heapdump" -o heapdump
 ```
 
 **Exposed admin panels from leaked certificates:**
+
 - Check git history for leaked VPN/SSH/TLS certificates
 - Use certificates to access internal services (Phabricator, Confluence, Jira)
 - Internal wikis often contain architecture docs, credentials, API keys

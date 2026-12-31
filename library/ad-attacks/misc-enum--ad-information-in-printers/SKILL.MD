@@ -290,6 +290,7 @@ impacket-smbserver share /tmp
 **Affected:** Dozens of Laser & MFP product lines
 
 **Vulnerability:** SMTP/LDAP pass-back weakness
+
 - Admin access allows server configuration modification
 - Retrieves stored LDAP or SMTP credentials
 - Many organizations use privileged accounts for scan-to-mail

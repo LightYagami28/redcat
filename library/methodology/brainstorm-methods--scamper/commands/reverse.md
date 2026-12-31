@@ -15,14 +15,17 @@ Challenge the current sequence, direction, or arrangement. Consider opposites, i
 ## Current Arrangement
 
 **Current sequence/order/direction**:
+
 1. [First thing]
 2. [Second thing]
 3. [Third thing]
 
 **Current roles**:
+
 - [Who does what]
 
 **Current flow**:
+
 - [Direction of process/information/value]
 
 ---
@@ -30,32 +33,42 @@ Challenge the current sequence, direction, or arrangement. Consider opposites, i
 ## Reversal Ideas
 
 ### Reverse the Sequence
+
+
 | Current Order | Reversed Order | Possibility |
 |---------------|----------------|-------------|
 | [A → B → C] | [C → B → A] | [what it enables] |
 | [step 1 first] | [step 1 last] | [what it enables] |
 
 ### Reverse the Roles
+
+
 | Current Role | Reversed Role | Possibility |
 |--------------|---------------|-------------|
 | [X does Y] | [Y does X] | [what it enables] |
 | [Provider → Consumer] | [Consumer → Provider] | [what it enables] |
 
 ### Reverse the Direction
+
+
 | Current Flow | Reversed Flow | Possibility |
 |--------------|---------------|-------------|
 | [direction A] | [direction B] | [what it enables] |
 | [top-down] | [bottom-up] | [what it enables] |
 
 ### Opposite Approach
+
+
 | Current Approach | Opposite | Possibility |
 |------------------|----------|-------------|
 | [approach] | [opposite] | [insight] |
 | [approach] | [opposite] | [insight] |
 
 ### Rearrangement
+
+
 | Current Arrangement | Rearranged | Possibility |
-|--------------------|------------|-------------|
+| --------------------|------------|-------------|
 | [layout] | [new layout] | [benefit] |
 | [structure] | [new structure] | [benefit] |
 
@@ -92,6 +105,7 @@ Challenge the current sequence, direction, or arrangement. Consider opposites, i
 ---
 
 **Top Reversal Ideas**
+
 1. [Best idea]
 2. [Second idea]
 3. [Third idea]

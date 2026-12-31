@@ -49,6 +49,7 @@ bash tools/graphql_audit.sh https://target.com/graphql --output-dir ./findings/t
 ```
 
 **Output:** `findings/<target>/graphql/<timestamp>/`
+
 - `introspection.json` — full schema dump (if enabled)
 - `fingerprint.txt` — engine type (graphw00f)
 - `field_suggestions.txt` — discovered fields via clairvoyance
@@ -443,7 +444,7 @@ curl -s -X POST https://target.com/graphql \
 ## 13. CHAINING FINDINGS
 
 | Chain | Severity |
-|---|---|
+| ---|---|
 | Introspection → find admin mutations → call without auth | Critical |
 | Batching → OTP brute force → account takeover | Critical |
 | Field suggestions → discover hidden field → IDOR | High |
@@ -512,7 +513,7 @@ Remediation:
 ## TOOLS REFERENCE
 
 | Tool | Purpose | Install |
-|---|---|---|
+| ---|---|---|
 | `graphql_audit.sh` | Automated multi-phase sweep | this repo |
 | `graphw00f` | Engine fingerprinting | `pip install graphw00f` |
 | `clairvoyance` | Field discovery (no introspection) | `pip install clairvoyance` |

@@ -40,7 +40,7 @@
 #### 数据库指纹识别
 
 | 数据库 | 延迟函数 | 系统表 | 错误特征 |
-|-------|---------|-------|---------|
+| -------|---------|-------|---------|
 | MySQL | `sleep(N)` / `benchmark()` | `information_schema.tables` | "You have an error in your SQL syntax" |
 | MSSQL | `WAITFOR DELAY '0:0:N'` | `sysobjects` | "Unclosed quotation mark" |
 | Oracle | `dbms_pipe.receive_message('a',N)` | `all_tables` | "ORA-00942" |

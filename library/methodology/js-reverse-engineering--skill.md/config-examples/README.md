@@ -3,7 +3,7 @@
 按 **目标站点的反爬强度** 选配置文件，不要一上来就全装：
 
 | 文件 | 站点类型 | 装的 MCP | 适用场景 |
-|---|---|---|---|
+| ---|---|---|---|
 | `claude-code.json` (3-MCP) | 中弱反爬 | reverse-skill + js-reverse + camoufox-reverse | 默认起步推荐 |
 | `claude-code-full.json` (4-MCP) | 强反爬 | + chrome-devtools | RS / Akamai / CF / DataDome / 抖音 webmssdk |
 | `claude-desktop.json` (3-MCP) | 同上 | 同上 | Claude Desktop 用户 |

@@ -10,12 +10,14 @@ report_count: 1
 Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
 
 Use this skill for **client-deliverable** reports:
+
 - External red-team engagements with a signed SOW
 - Pentest reports going to a CISO / IT-Sec team (not a triager)
 - Findings that will be reviewed by both technical and non-technical stakeholders
 - Reports that need DOCX/PDF output (not just markdown / platform UI)
 
 Do NOT use for:
+
 - Bug-bounty platform submissions (use `report-writing` / `bugcrowd-reporting` instead)
 - Quick proof-of-concept memos
 - Internal team writeups
@@ -119,6 +121,7 @@ Each finding MUST have reproducible steps. The PoC section is what proves the fi
 ## Document-level structure
 
 ```
+
 1. Executive Summary (1 page, non-technical)
    - Engagement overview (dates, scope)
    - Risk posture summary (heat-map: <X critical, Y high, Z medium...>)
@@ -159,6 +162,7 @@ Each finding MUST have reproducible steps. The PoC section is what proves the fi
    - Outstanding cleanup items requiring client action
 
 8. Appendices (raw output, screenshots index, full target list)
+
 ```
 
 ---
@@ -209,7 +213,7 @@ Variants get letter suffixes (F02a, F02b). Always zero-pad finding number.
 ## Writing tone — for client deliverables
 
 | Section | Tone |
-|---|---|
+| ---|---|
 | Subject | Plain English, jargon-free, 1 line |
 | Observations | Bulleted facts, past tense ("observed that...") |
 | Description | Technical but accessible; assume CISO reader |
@@ -218,12 +222,14 @@ Variants get letter suffixes (F02a, F02b). Always zero-pad finding number.
 | PoC | Operator-level technical; copy-pasteable |
 
 **Always:**
+
 - Use past tense for observations ("The endpoint returned a 200 status code")
 - Use present tense for descriptions of the flaw ("The application does not validate...")
 - Use imperative for recommendations ("Apply patch ... by ...")
 - Number reproduction steps; never "first... then... also..."
 
 **Never:**
+
 - "Could potentially" — prove it or drop it
 - "It might be possible" — same
 - "We recommend implementing security best practices" — say which one specifically
@@ -329,6 +335,7 @@ Pre-delivery checklist:
 ## Real engagement metric (authorized-engagement)
 
 For calibration:
+
 - 14 findings shipped (2 Critical, 4 High, 5 Medium, 3 Low/Info)
 - 18 screenshots embedded
 - 52,737 bytes markdown / 2,262,484 bytes DOCX

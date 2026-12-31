@@ -83,8 +83,9 @@ generate a new one, move funds, and purge history (BFG / `git filter-repo`).
 - [ ] Deploy key rotated/retired if it ever touched a less-trusted machine.
 
 ## References
-- Foundry deploying guide: https://getfoundry.sh/guides/deploying
-- `cast wallet`: https://getfoundry.sh/cast/reference/wallet
-- OpenZeppelin Contracts: https://docs.openzeppelin.com/contracts
-- Safe (multisig): https://safe.global/
-- revoke.cash (approval management): https://revoke.cash/
+
+- Foundry deploying guide: <https://getfoundry.sh/guides/deploying>
+- `cast wallet`: <https://getfoundry.sh/cast/reference/wallet>
+- OpenZeppelin Contracts: <https://docs.openzeppelin.com/contracts>
+- Safe (multisig): <https://safe.global/>
+- revoke.cash (approval management): <https://revoke.cash/>

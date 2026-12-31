@@ -9,6 +9,7 @@ Other agents cover injection, math, and economics. You own: state machine abuse,
 ### State Machine Abuse
 
 Map every multi-step workflow (checkout, KYC, deposit-withdraw, bridge mint-burn, governance proposals):
+
 - What states are possible?
 - What transitions are guarded vs unguarded?
 - Can you skip a state (e.g., go from `pending` to `completed` without `approved`)?

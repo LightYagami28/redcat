@@ -42,7 +42,7 @@ Back-off algorithm strips subdomains progressively. `user@company.example.com`: 
 autodiscover.com.br  autodiscover.fr  autodiscover.uk
 autodiscover.in  autodiscover.com.cn  autodiscover.{TLD}
 ```
-Full TLD list: https://data.iana.org/TLD/tlds-alpha-by-domain.txt
+Full TLD list: <https://data.iana.org/TLD/tlds-alpha-by-domain.txt>
 
 **Step 2: HTTPS Server with Valid Certificate**
 ```bash
@@ -121,6 +121,7 @@ try {
 ```
 
 Oracle signal:
+
 - **`reason=0`** → padding error (bad ciphertext modification)
 - **`reason=2`** → valid padding (correct padding, credentials don't match)
 

@@ -123,6 +123,7 @@ Remove-ADIDNSNode -Node wpad
 ### 2.1 WPAD 解析链
 
 客户端查找 WPAD 的顺序：
+
 1. **DHCP Option 252**：DHCP 服务器返回 WPAD URL
 2. **DNS 查询**：查询 `wpad.$DOMAIN`
 3. **LLMNR/NBT-NS 广播**：本地链路广播查询 `wpad`

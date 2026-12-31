@@ -241,7 +241,7 @@ debug.debug()
 ## Quick Reference
 
 | Environment | Key Escape Method |
-|-------------|-------------------|
+| -------------|-------------------|
 | Chroot (root) | Nested chroot, /proc, mount |
 | Bash jail | vim, PATH modification, declare |
 | Lua | debug.debug(), os.execute |

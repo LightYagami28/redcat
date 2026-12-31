@@ -25,6 +25,7 @@
 **Most critical vulnerability class for container runtimes.**
 
 **Vectors:**
+
 - Exploiting runc/runtime vulnerabilities (CVE-2019-5736 pattern: overwrite host runc binary)
 - Mounting host filesystem into container (`-v /:/host`)
 - Privileged container with host capabilities
@@ -100,7 +101,7 @@ Check: What capabilities does the container have?
 ## Dangerous Container Configurations
 
 | Configuration | Risk |
-|---|---|
+| ---|---|
 | `--privileged` | Full host access, trivial escape |
 | `--pid=host` | See host processes, ptrace |
 | `--net=host` | Access host network services |

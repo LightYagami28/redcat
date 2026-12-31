@@ -14,7 +14,7 @@ Sources: Trail of Bits, SlowMist, ConsenSys, Immunefi Web3 Security Library, Cyf
 ### Their Toolset
 
 | Tool | What It Does | When to Use |
-|------|-------------|-------------|
+| ------|-------------|-------------|
 | **Slither** | Static analysis for Solidity/Vyper | Always — run first |
 | **Echidna** | Property-based fuzzer (write invariants, it breaks them) | Write 3-5 invariants before reading code |
 | **Medusa** | Next-gen fuzzer, multi-core, parallel corpus | Deeper campaigns after Echidna |
@@ -253,7 +253,7 @@ grep -rn "abi.encodePacked\|abi.encode" contracts/ | grep -v "chainId\|block.cha
 ### ToB Key Papers
 
 | Paper | Why It Matters |
-|-------|---------------|
+| -------|---------------|
 | [Weak Fiat-Shamir Attacks](https://eprint.iacr.org/2023/691) | Breaks ZK proofs — critical if target uses ZK |
 | [What are the Actual Flaws in Important Smart Contracts?](https://github.com/trailofbits/publications/blob/master/papers/smart_contract_flaws_fc2020.pdf) | Ground truth on real Solidity bugs |
 | [Echidna: Effective, Usable, and Fast Fuzzing](https://github.com/trailofbits/publications/blob/master/papers/echidna_issta2020.pdf) | Master fuzzing methodology |
@@ -283,11 +283,13 @@ Phase 4: Multi-Chain + Specialization (ongoing)   → Pick your chain + live Imm
 ### Phase 1: Foundation
 
 **Blockchain Basics:**
+
 - Ethereum accounts, transactions, blocks, gas
 - Mempool: pending transactions, frontrunning mechanics
 - Storage: world state, Merkle-Patricia trees, slot layout
 
 **Solidity (Essential Level):**
+
 - Data types, memory vs storage vs calldata vs stack
 - Function visibility: public, external, internal, private
 - Low-level: `call`, `delegatecall`, `staticcall`, `create`, `create2`
@@ -309,6 +311,7 @@ Phase 4: Multi-Chain + Specialization (ongoing)   → Pick your chain + live Imm
 ```
 
 **Phase 1 checkpoint:**
+
 - [ ] Can write a Solidity contract without referencing docs
 - [ ] Understand storage slot layout (slots, packing, mappings)
 - [ ] Completed all Ethernaut challenges
@@ -361,6 +364,7 @@ github.com/ConsenSys/Diligence-Audit-Reports
 ```
 
 **Phase 2 checkpoint:**
+
 - [ ] Can trace a real hack from post-mortem to running PoC
 - [ ] Understand all 4 Tier-1 DeFi protocols
 - [ ] Read 10+ audit reports, categorized findings by bug class
@@ -403,6 +407,7 @@ halmos --contract ContractName --function testSymbolic
 ```
 
 **Phase 3 checkpoint:**
+
 - [ ] Can calculate any storage slot manually
 - [ ] Understand all 3 proxy patterns and their attack surfaces
 - [ ] Can write Echidna fuzzing properties for any protocol
@@ -415,7 +420,7 @@ halmos --contract ContractName --function testSymbolic
 **Choose one:**
 
 | Track | Chain | Tools | Key Bugs |
-|-------|-------|-------|----------|
+| -------|-------|-------|----------|
 | EVM DeFi | Ethereum, Arbitrum, Base | Slither, Echidna, Foundry | Accounting desync, oracle, reentrancy |
 | Solana | Solana | Sec3 X-Ray, Trident, Soteria | Missing signer check, remaining_accounts |
 | Cross-Chain Bridges | Any | Tenderly, Phalcon | Message replay, zero-value trusted root |

@@ -9,18 +9,25 @@ Many Firebase vulns testable directly from browser without APK.
 Search HTML/JS for Firebase config keys: `firebaseConfig`, `apiKey`, `authDomain`, `projectId`, `storageBucket`, `messagingSenderId`, `appId`, `measurementId`
 
 ### JS Bundle Inspection
+
+
 - Search minified JS for `AIza` (API key prefix), `firebaseio.com`, `firebaseapp.com`
 - Browser DevTools Sources → search across all loaded scripts
 - Check source maps (`.map`) for clearer variable names
 
 ### Network Traffic
+
+
 - Monitor Network tab for `*.firebaseio.com`, `*.googleapis.com`, `firestore.googleapis.com`
 
 ### Firebase Hosting Discovery
+
 - `/__/firebase/init.json` → returns full Firebase config if hosting enabled
 - `/__/firebase/init.js` → JS SDK init snippet
 
 ### Google Dorking
+
+
 - `site:firebaseio.com "target-keyword"`
 - `site:firebasestorage.googleapis.com "target-keyword"`
 
@@ -29,6 +36,7 @@ Search HTML/JS for Firebase config keys: `firebaseConfig`, `apiKey`, `authDomain
 ```
 GET https://PROJECT-ID.firebaseio.com/.json
 ```
+
 Non-null response = unauthenticated read access.
 
 Collection enumeration:

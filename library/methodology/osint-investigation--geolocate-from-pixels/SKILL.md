@@ -22,7 +22,7 @@ Work down this list. Each row eliminates far more of the world than the one belo
 it, so a single row-one clue is worth twenty row-six clues.
 
 | Tier | Clue | What it buys you |
-|---|---|---|
+| ---|---|---|
 | 1 | Readable proper nouns — business names, street names, municipal logos, school names | Often an instant pin. A business name plus a country is a map query, not an investigation. |
 | 1 | Phone numbers on signage and vehicles | Country and frequently city, from prefix and digit-grouping convention. |
 | 1 | Language *and script*, then orthography | Script narrows to a family; specific diacritics, letter forms and spelling conventions narrow to one country and sometimes one region. |
@@ -77,20 +77,20 @@ foreach.t -> .w (
 );
 ```
 
-6. **Confirm in imagery.** Match the candidate against satellite/aerial *and*
+1. **Confirm in imagery.** Match the candidate against satellite/aerial *and*
    street-level sources. Compare invariants: building footprint shape, roof
    colour, the count and spacing of windows, kerb line, tree positions, the exact
    arrangement of a fence. Do not match on things that change — parked cars,
    awnings, signage, foliage density.
-7. **Chronolocate.** Sun position for time of day and date band, season from
+2. **Chronolocate.** Sun position for time of day and date band, season from
    vegetation, weather archives for corroboration. Procedure in
    [reference/chronolocation.md](reference/chronolocation.md).
-8. **Score it.** Three independent features aligning, or stop.
+3. **Score it.** Three independent features aligning, or stop.
 
 ## Imagery sources and where each one wins
 
 | Source | Reach for it when |
-|---|---|
+| ---|---|
 | Google Earth (desktop) | Default satellite work. The historical-imagery timeline is the reason to use the desktop client over the browser: it dates construction, demolition and earthworks. |
 | Google Street View | Default street-level, in the countries it covers. Time-machine feature gives you dated captures of the same spot. |
 | Yandex Maps and Panoramas | Russia, Belarus, Kazakhstan, Central Asia, the Caucasus, Turkey. Panorama coverage and satellite detail there routinely exceed Google's, and Yandex's imagery is sometimes from a different date, which is useful on its own. |

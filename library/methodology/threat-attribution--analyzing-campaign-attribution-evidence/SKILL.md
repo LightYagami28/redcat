@@ -52,6 +52,8 @@ Campaign attribution analysis involves systematically evaluating evidence to det
 ## Key Concepts
 
 ### Attribution Evidence Categories
+
+
 1. **Infrastructure Overlap**: Shared C2 servers, domains, IP ranges, hosting providers
 2. **TTP Consistency**: Matching ATT&CK techniques and sub-techniques across campaigns
 3. **Malware Code Similarity**: Shared code bases, compilers, PDB paths, encryption routines
@@ -60,11 +62,14 @@ Campaign attribution analysis involves systematically evaluating evidence to det
 6. **Victimology**: Target sector, geography, and organizational profile consistency
 
 ### Confidence Levels
+
+
 - **High Confidence**: Multiple independent evidence categories converge on same actor
 - **Moderate Confidence**: Several evidence categories match, some ambiguity remains
 - **Low Confidence**: Limited evidence, possible false flags or shared tooling
 
 ### Analysis of Competing Hypotheses (ACH)
+
 Structured analytical method that evaluates evidence against multiple competing hypotheses. Each piece of evidence is scored as consistent, inconsistent, or neutral with respect to each hypothesis. The hypothesis with the least inconsistent evidence is favored.
 
 ## Workflow

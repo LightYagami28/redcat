@@ -72,6 +72,7 @@
 ## Audit Focus Areas
 
 ### Identity & Access Management
+
 ```
 Check:
 ├── Can a user escalate their own permissions?
@@ -83,6 +84,7 @@ Check:
 ```
 
 ### API Authorization Model
+
 ```
 For each API endpoint:
 ├── What authentication is required?
@@ -93,6 +95,7 @@ For each API endpoint:
 ```
 
 ### Multi-Tenancy
+
 ```
 For each shared resource:
 ├── How is tenant isolation enforced?

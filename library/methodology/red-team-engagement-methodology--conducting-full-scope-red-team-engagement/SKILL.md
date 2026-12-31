@@ -57,7 +57,7 @@ A full-scope red team engagement simulates real-world adversary behavior across 
 Map the engagement to specific MITRE ATT&CK tactics and techniques based on the threat profile:
 
 | Kill Chain Phase | MITRE ATT&CK Tactic | Example Techniques |
-|---|---|---|
+| ---|---|---|
 | Reconnaissance | TA0043 | T1593 Search Open Websites/Domains, T1589 Gather Victim Identity Info |
 | Resource Development | TA0042 | T1583.001 Acquire Infrastructure: Domains, T1587.001 Develop Capabilities: Malware |
 | Initial Access | TA0001 | T1566.001 Spearphishing Attachment, T1078 Valid Accounts |
@@ -175,7 +175,7 @@ The report should include:
 ## Metrics and KPIs
 
 | Metric | Description |
-|---|---|
+| ---|---|
 | Mean Time to Detect (MTTD) | Average time from action to SOC detection |
 | Mean Time to Respond (MTTR) | Average time from detection to containment |
 | TTP Coverage | Percentage of executed techniques detected |
@@ -192,8 +192,8 @@ The report should include:
 
 ## References
 
-- MITRE ATT&CK Framework: https://attack.mitre.org/
-- Red Team Guide: https://redteam.guide/
-- PTES (Penetration Testing Execution Standard): http://www.pentest-standard.org/
-- TIBER-EU Framework for Red Teaming: https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/
-- CBEST Intelligence-Led Testing: https://www.bankofengland.co.uk/financial-stability/financial-sector-continuity
+- MITRE ATT&CK Framework: <https://attack.mitre.org/>
+- Red Team Guide: <https://redteam.guide/>
+- PTES (Penetration Testing Execution Standard): <http://www.pentest-standard.org/>
+- TIBER-EU Framework for Red Teaming: <https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/>
+- CBEST Intelligence-Led Testing: <https://www.bankofengland.co.uk/financial-stability/financial-sector-continuity>

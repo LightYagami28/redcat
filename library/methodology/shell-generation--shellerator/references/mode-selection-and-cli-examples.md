@@ -39,7 +39,7 @@ If required options are omitted, shellerator opens TUI flow and prompts interact
 ## Mode Selection Guide
 
 | Need | Mode |
-|---|---|
+| ---|---|
 | Target can reach attacker outbound | `-r` reverse |
 | Attacker can reach target inbound | `-b` bind |
 | File upload web foothold | `-w` webshell |
@@ -47,6 +47,7 @@ If required options are omitted, shellerator opens TUI flow and prompts interact
 ## Validation Checklist
 
 Before copying payload to exploit chain:
+
 - Confirm LHOST reachable from target network segment.
 - Confirm listener already running.
 - Confirm payload language/runtime exists on target.

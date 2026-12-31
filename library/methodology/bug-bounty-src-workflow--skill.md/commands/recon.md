@@ -26,6 +26,7 @@ bash tools/recon_engine.sh target.com --quick
 ```
 
 The script auto-detects target type:
+
 - Path to a readable file → loads it as a host list (one per line, `#` comments OK) and **skips subdomain enumeration entirely**.
 - `x.x.x.x/y` → CIDR sweep (max /24, scope-locked).
 - `x.x.x.x` → single IP, scope-locked.
@@ -85,6 +86,7 @@ Recon needs: `subfinder`, `dnsx`, `httpx` (ProjectDiscovery — not the Python C
 ## 5-Minute Kill Signal
 
 If after running this pipeline you see:
+
 - All hosts return 403 even after `tools/bypass_403.sh` + wafw00f bypass, or return only static marketing pages
 - No API endpoints visible
 - No interesting parameters in URLs

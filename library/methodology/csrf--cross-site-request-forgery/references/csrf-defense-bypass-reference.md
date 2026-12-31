@@ -13,7 +13,7 @@
 ### Transmission Options
 
 | Method | Risk |
-|---|---|
+| ---|---|
 | Hidden form field (POST) | Correct — travels in body |
 | URL query string | Logged, leaked via Referer — avoid |
 | Custom header (`X-CSRF-Token`) | Effective for XHR-only; forms can't send custom headers |
@@ -36,7 +36,7 @@ Place token fields early in HTML — before user-controlled content.
 Operates at **registrable domain level** — not origin. `app.example.com` and `api.example.com` are same-site.
 
 | Value | Behavior | CSRF Protection |
-|---|---|---|
+| ---|---|---|
 | `Strict` | Never sent cross-site including top-level GET | Strongest |
 | `Lax` | Sent on top-level GET navigation; not on fetch/XHR/img/iframe | Moderate |
 | `None` | Always sent; requires `Secure` | None |
@@ -58,6 +58,7 @@ SameSite boundary = registrable domain (public suffix + one label). `app.victim.
 Requiring `X-Requested-With: XMLHttpRequest` or `X-CSRF-Token` leverages CORS enforcement.
 
 **Limitations:**
+
 - HTML `<form>` submissions can't carry custom headers — form-based endpoints unprotected
 - Permissive CORS → preflight succeeds, protection nullified
 

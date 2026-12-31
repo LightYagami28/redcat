@@ -1,6 +1,8 @@
 # Persistence, Defense Evasion, and Data Exfiltration
 
 ## Table of Contents
+
+
 1. [AWS Persistence Techniques](#aws-persistence)
 2. [Azure/Entra ID Persistence](#azure-persistence)
 3. [AWS Defense Evasion](#aws-evasion)
@@ -16,7 +18,7 @@
 ### IAM-Based Persistence
 
 | Technique | Permission | Mechanism | Stealth |
-|---|---|---|---|
+| ---|---|---|---|
 | Access Key Injection | `iam:CreateAccessKey` | New keys on existing user | Medium — visible in IAM |
 | Backdoor User Creation | `iam:CreateUser` + `iam:AttachUserPolicy` | New admin user | Low — visible in IAM |
 | Trust Policy Backdoor | `iam:UpdateAssumeRolePolicy` | Cross-account trust to attacker | High — subtle policy change |
@@ -27,7 +29,7 @@
 ### Service-Based Persistence
 
 | Technique | Permission | Mechanism |
-|---|---|---|
+| ---|---|---|
 | Lambda Resource Policy Backdoor | `lambda:AddPermission` | External account can invoke function |
 | Lambda Layer Extension | Layer management | Poisoned libraries persist across code updates |
 | EventBridge Rule | `events:PutRule` | Trigger on specific API calls → execute Lambda |
@@ -37,13 +39,16 @@
 | CodePipeline Webhook | Pipeline modification | Inject into CI/CD pipeline |
 
 ### AWSDoor Tool (RiskInsight/Wavestone)
+
 Automates multiple persistence techniques:
+
 - CloudTrail S3 lifecycle rule deployment (shadow log deletion)
 - Lambda layer injection for persistent code execution
 - NotAction policy creation for hard-to-detect broad access
 - Credential exfiltration via multiple channels
 
 ### JavaGhost Threat Actor (2024-2025)
+
 Evolved techniques: create IAM roles with cross-account trust → use `GetFederationToken` for console access → enable all 13 disabled AWS regions to evade regional security controls.
 
 ---
@@ -51,12 +56,15 @@ Evolved techniques: create IAM roles with cross-account trust → use `GetFedera
 ## Azure/Entra ID Persistence
 
 ### Restricted Administrative Units (Datadog, 2024-2025)
+
 Place backdoor account in a **restricted management Administrative Unit** where tenant-level Global Administrators cannot modify, delete, or reset its password. Combined with hidden membership AUs → **undeletable backdoor account with invisible administrative power.**
 
 ### Application/SP Credential Injection
+
 Add new client secrets (expiration up to year 2299!) to existing Entra ID applications. Once the SP has `Directory.ReadWrite.All` with tenant-wide admin consent → autonomous persistent access.
 
 ### Federation Backdoor
+
 AADInternals `ConvertTo-AADIntBackdoor` → adds attacker-controlled federated domain → any-user impersonation indefinitely. Survives password resets and MFA changes.
 
 ---
@@ -64,17 +72,20 @@ AADInternals `ConvertTo-AADIntBackdoor` → adds attacker-controlled federated d
 ## GCP Persistence Techniques
 
 ### Service Account Key Injection
+
 `iam.serviceAccountKeys.create` → download JSON key → persistent auth. Keys have NO expiration by
 default. Visible in IAM console but easily lost among legitimate keys. Red Canary (2025) found that
 fixing this in existing environments causes severe disruption.
 
 ### HMAC Key Creation — The Unauditable Credential (Vectra AI/Kat Traxler)
+
 `storage.hmacKeys.create` creates S3-interop credentials tied to a SA. Critical evasion properties:
 **no admin API exists to list all HMAC keys across a project**. HMAC key creation by user accounts
 is **not logged in audit logs**. Keys persist indefinitely. Even if the SA key is rotated, the
 HMAC key remains valid. This is the most persistent and least detectable GCP credential type.
 
 ### Cloud Shell Backdoor
+
 Modify `$HOME/.bashrc` or `$HOME/.customize_environment` → executes every Cloud Shell login.
 Home dir persists 120 days. **Completely invisible to org security monitoring** — no centralized
 logs, can't list Cloud Shell instances, no network monitoring. `.customize_environment` is
@@ -82,6 +93,7 @@ especially dangerous: runs at every Cloud Shell startup, all TCP ports are open 
 the script can download and execute arbitrary payloads from the internet.
 
 ### SA IAM Policy Backdoor
+
 Grant `roles/iam.serviceAccountTokenCreator` to attacker on target SA. Subtle single binding change.
 Detection: `google.iam.admin.v1.SetIAMPolicy` in Admin Audit Logs. Stratus Red Team provides
 emulation: `gcp.persistence.backdoor-service-account-policy`.

@@ -9,7 +9,7 @@ Each selector is backed by a servlet registered against `cq:Page` + selector + e
 ## CVE-2022-30677 — `rawcontent` selector → XSS
 
 | | |
-|---|---|
+| ---|---|
 | Affected | AMS + CS |
 | AMS fixed | 6.5.18 |
 | CS fixed | 2022.4.0 |

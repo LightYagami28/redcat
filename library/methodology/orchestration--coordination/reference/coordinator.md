@@ -35,7 +35,7 @@ P6: Emit PHASE3_SUMMARY + exit
 ## Routing rules — when to spawn which role
 
 | Trigger | Role | File |
-|---------|------|------|
+| ---------|------|------|
 | Broad recon needed; no clear theory yet | `executor-explore` | [executor-role.md](executor-role.md) |
 | Confirmed theory; ready for end-to-end exploit | `executor-exploit` | [executor-role.md](executor-role.md) |
 | At experiment count 5, 15, 25 (mandatory) | `skeptic` | [skeptic-role.md](skeptic-role.md) |
@@ -61,6 +61,7 @@ See [preflight-checklist.md](preflight-checklist.md). Coordinator MUST satisfy t
 ## Stuck handling
 
 `goal_attempts ≥ 3` on any conceptual goal in `experiments.md` → P4b reset:
+
 1. Re-read recon, source code, attack-chain.md, every spawned executor's `logs/mission-*.md`.
 2. Mandatory creative research (see [creative-research.md](creative-research.md)).
 3. Write 3 fresh hypotheses with at least one `[wildcard]` that contradicts the prior theory.

@@ -5,7 +5,7 @@ Fernflower is the JetBrains analytical Java decompiler. [Vineflower](https://git
 ## When to Use Fernflower vs jadx
 
 | Scenario | Recommended |
-|---|---|
+| ---|---|
 | APK with resources needed | jadx |
 | Standard Java JAR/library | Fernflower |
 | jadx output has warnings/errors on specific classes | Fernflower on those classes |
@@ -30,7 +30,7 @@ For a JAR input, Fernflower produces a JAR in the destination containing `.java`
 Options use the format `-<key>=<value>`. Boolean options: `1` = enabled, `0` = disabled.
 
 | Option | Default | Description |
-|---|---|---|
+| ---|---|---|
 | `-dgs=1` | 0 | Decompile generic signatures (recommended) |
 | `-ren=1` | 0 | Rename obfuscated identifiers |
 | `-mpm=60` | 0 | Max seconds per method — prevents hangs (recommended) |

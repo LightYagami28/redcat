@@ -3,6 +3,7 @@
 Windows/Linux resolve DLLs, executables, and modules by searching dirs in defined order. When user-writable dirs appear early — before trusted system paths — attacker plants file w/ expected name → code exec in context of loading process.
 
 Four variants:
+
 - **Untrusted search path / binary planting**: Helper executable resolved from user-writable dirs (home, CWD) before system paths
 - **PowerShell module search order hijacking**: Privileged scripts using unqualified `Import-Module` resolve relative paths before `%PSModulePath%`; SYSTEM loads planted `.psm1`
 - **NTFS junction-based DLL planting**: Privileged service moves files from user-controllable dir w/o validating reparse points; junction swap redirects write into protected path
@@ -84,6 +85,7 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved) {
 ## Variant 2: PowerShell Module Search Order Hijacking
 
 PowerShell resolution order for `Import-Module '<Name>'` (no full path):
+
 1. `.\WindowsPowerShell\Modules\<Name>\<Name>.psm1` (relative to script working dir)
 2. `$HOME\Documents\WindowsPowerShell\Modules\`
 3. `C:\Windows\System32\WindowsPowerShell\v1.0\Modules\`
@@ -98,7 +100,7 @@ icacls C:\<Application>\Tasks\ | findstr /i "users everyone"
 ```
 
 | Condition | Check |
-|---|---|
+| ---|---|
 | Script runs as SYSTEM | `schtasks /query /fo list /v` |
 | Script dir allows user-created subdirs | `icacls` — look for `(CI)(AD)(WD)` for Users |
 | Script uses unqualified `Import-Module` | `Select-String -Pattern "import-module\s+'[^\\:]+"` |

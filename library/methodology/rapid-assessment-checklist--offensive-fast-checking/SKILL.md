@@ -3,20 +3,25 @@
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
 ## Metadata
+
+
 - **Skill Name**: fast-checking
 - **Folder**: offensive-fast-checking
-- **Source**: https://github.com/SnailSploit/offensive-checklist/blob/main/fast-checking.md
+- **Source**: <https://github.com/SnailSploit/offensive-checklist/blob/main/fast-checking.md>
 
 ## Description
+
 Speed-optimized offensive checklist for rapid assessment: quick-win vulnerability patterns, fast recon shortcuts, automated scanner configurations, and triage shortcuts. Use for time-boxed assessments, CTF-speed engagements, or initial rapid surface mapping.
 
 ## Trigger Phrases
+
 Use this skill when the conversation involves any of:
 `fast check, quick recon, rapid assessment, quick wins, fast triage, speed checklist, time-boxed, CTF, fast scan, quick vulnerability`
 
 ## Instructions for Claude
 
 When this skill is active:
+
 1. Load and apply the full methodology below as your operational checklist
 2. Follow steps in order unless the user specifies otherwise
 3. For each technique, consider applicability to the current target/context

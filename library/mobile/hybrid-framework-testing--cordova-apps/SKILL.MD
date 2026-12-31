@@ -33,7 +33,7 @@ cordova create <new-app-name> <package-name> <app-label>
 
 Cordova apps store their source code in the `assets/www` directory within the APK.
 
-### For Android APKs:
+### For Android APKs
 
 ```bash
 # Unzip the APK (APKs are just ZIP files)
@@ -66,7 +66,7 @@ Use the bundled script to automate cloning:
 ./scripts/clone-cordova-app.sh <apk-path> <new-app-name>
 ```
 
-### Manual Cloning Steps:
+### Manual Cloning Steps
 
 1. **Create new Cordova project:**
    ```bash
@@ -108,7 +108,7 @@ Use the bundled vulnerability checker script:
 ./scripts/check-vulnerabilities.sh <www-directory>
 ```
 
-### Manual Checks:
+### Manual Checks
 
 #### 3.1 Check for Debuggable Builds
 
@@ -128,6 +128,7 @@ cat config.xml | grep -A2 '<access'
 ```
 
 **Look for:**
+
 - `<access origin="*">` - overly permissive
 - Missing CSP meta-tags in `www/index.html`
 
@@ -170,6 +171,7 @@ google-chrome --new-window "chrome://inspect/#devices"
 ```
 
 **Capabilities:**
+
 - Live JavaScript console
 - DOM inspector
 - Runtime function overwriting
@@ -185,11 +187,13 @@ frida -U -f com.vulnerable.bank -l scripts/frida-cordova-hook.js --no-pause
 ```
 
 **What it hooks:**
+
 - `org.apache.cordova.CordovaPlugin.execute(...)` - all plugin calls
 - Logs action names and arguments
 - Can tamper with sensitive actions (e.g., encryption keys)
 
 **Custom hooks:** See `scripts/frida-cordova-hook.js` for examples of:
+
 - Logging all plugin invocations
 - Modifying arguments before execution
 - Bypassing security checks
@@ -199,7 +203,7 @@ frida -U -f com.vulnerable.bank -l scripts/frida-cordova-hook.js --no-pause
 ## 5. Common Vulnerabilities (2023-2025)
 
 | Vulnerability | CVE/ID | Impact | Mitigation |
-|--------------|--------|--------|------------|
+| --------------|--------|--------|------------|
 | Malicious NPM Package | MAL-2024-7845 | Full compromise | Audit `package.json`, pin versions |
 | Unvalidated Deeplinks | CVE-2023-2507 | XSS/RCE | Update CleverTap ≥ 2.6.3 |
 | Outdated Platform | N/A | Missing security features | Upgrade to `cordova-android@13` |
@@ -282,6 +286,7 @@ rm -f www/js/*.map
 ## 7. Automation Tools
 
 ### MobSecco
+
 For automated cloning of Android applications:
 
 ```bash

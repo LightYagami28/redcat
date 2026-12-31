@@ -24,11 +24,13 @@ Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard -ClassName Win32_D
 # Inspect deployed policy XML/binary for weak rules (FileName/path allows, broad publishers)
 Get-CIPolicy -FilePath C:\Windows\System32\CodeIntegrity\SIPolicy.p7b 2>$null
 ```
+
 `scripts/mitigation_recon.ps1` reports WDAC enforcement state for usermode + kernel-mode CI.
 
 ## Bypass Techniques
 
 ### 1. Recommended-block-rule LOLBins (signed-by-Microsoft, run arbitrary code)
+
 These ship signed by Microsoft, so a policy that allows "all Microsoft-signed" (common, naive
 config) lets them run; they then execute attacker logic:
 ```cmd
@@ -54,6 +56,7 @@ The full, maintained catalogue is bohops' UltimateWDACBypassList and the LOLBAS 
 contains bypasses *not yet* on Microsoft's block list — e.g. legacy Teams, below).
 
 ### 2. Backdooring signed Electron apps — Loki C2 (IBM X-Force, 2024)
+
 Microsoft-signed Electron apps (notably **legacy Microsoft Teams**) bypass even strict WDAC
 because the executable is Microsoft-signed. The trick: Electron loads JavaScript from `app.asar`
 / `main.js`, which is *not* signed — replace it with your payload. IBM X-Force's Bobby Cooke
@@ -68,6 +71,7 @@ npx asar pack app_unpacked app.asar
 Limitation: pure JS only (no native DLL/EXE/shellcode directly).
 
 ### 3. Signed Node `.node` module + V8 exploitation — native shellcode (IBM X-Force, 2025)
+
 To escape the JS-only limit, abuse a **Microsoft-signed native Node module**, e.g.
 `windows_process_tree.node` bundled with VS Code, to reach native code; or replace `main.js` with
 a **V8 exploit** targeting the (often outdated) V8 bundled in the trusted Electron app to get
@@ -143,7 +147,7 @@ loads from `%APPDATA%`/`%TEMP%` by a trusted parent.
 
 ## References
 
-- bohops — *UltimateWDACBypassList* (canonical LOLBin/bypass catalogue): https://github.com/bohops/UltimateWDACBypassList
+- bohops — *UltimateWDACBypassList* (canonical LOLBin/bypass catalogue): <https://github.com/bohops/UltimateWDACBypassList>
 - IBM X-Force — *Bypassing Windows Defender Application Control with Loki C2* (signed Electron, 2024): https://www.ibm.com/think/x-force/bypassing-windows-defender-application-control-loki-c2
 - IBM X-Force — *Operationalizing browser exploits to bypass WDAC* (signed Node `.node` + V8, 2025): https://www.ibm.com/think/x-force/operationalizing-browser-exploits-to-bypass-wdac
 - appcontrol.ai — *Signed, Trusted, Abused: Making Sense of WDAC's Recommended Block Rules* (allow-list reality): https://www.appcontrol.ai/post/signed-trusted-abused-making-sense-of-wdac-s-recommended-block-rules

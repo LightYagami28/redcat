@@ -21,6 +21,7 @@ One fact, one home — update the store that owns each fact, not the ledger:
 ### 2. Record Open Hypotheses
 
 Every untested idea into the ledger's `## Pending Dispatches` (queued work); cluster-specific leads also land in the dossier's §6 Hunt Leads. Each must include:
+
 - Specific target + endpoint
 - Technique to apply
 - Why worth testing (indicator)
@@ -41,7 +42,7 @@ Bad: `Test more endpoints for bugs.`
 ### 4. Save Tool State
 
 | Tool | State to Record | Location |
-|---|---|---|
+| ---|---|---|
 | Caido | Project name, active filters, replay tabs with pending tests | Session log |
 | Nuclei | Scan results file path, templates used, targets completed | Session log |
 | JXScout | Output directory, targets scanned | Session log |
@@ -85,6 +86,7 @@ Write updated ledger to disk. If version controlled, commit with session-describ
 ### 1. Read State
 
 Read each store (linked by Finding ID, host, dossier path):
+
 - **Scope** — ledger: in/out of scope
 - **Target Dossiers** — ledger `## Target Dossiers` index → per-cluster `dossiers/<cluster-slug>/dossier.md` (surface §1–§5, Hunt Leads §6)
 - **Coverage** — `coverage_matrix.py` (`state/coverage/<host>/`): what tested with which class/auth-context (build "done" set)
@@ -96,6 +98,7 @@ Read each store (linked by Finding ID, host, dossier path):
 ### 2. Check Scope Changes
 
 Compare current scope vs ledger program details:
+
 - Assets added → new cluster/dossier + HIGH-priority `## Pending Dispatches` for initial testing
 - Assets removed → mark affected findings + coverage rows "Out of Scope"
 - Bounty table changed → re-rank EV-clusters (`state/intel-ranking.json`)

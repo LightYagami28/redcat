@@ -27,6 +27,8 @@ license: Apache-2.0
 
 
 ## When to Use
+
+
 - You receive a suspicious attachment (.exe, .dll, .scr) and need to verify if it is malicious without infecting a sandbox.
 - When conducting static malware triage to determine the file's capabilities (e.g., does it have networking functions? Keylogging functions?).
 - When trying to identify if a binary is "packed" (obfuscated/compressed) to evade antivirus signatures.
@@ -34,6 +36,8 @@ license: Apache-2.0
 
 
 ## Prerequisites
+
+
 - Isolated analysis environment (VM with snapshot capability)
 - Sample file safely obtained and handled with appropriate precautions
 - PE analysis tools (PE-bear, CFF Explorer, Detect It Easy) installed
@@ -106,6 +110,7 @@ diec suspicious_file.bin # Automatically detects UPX, Themida, VMProtect, etc.
 
 # Using Python Pefile to list imports:
 ```
+
 ```python
 import pefile
 pe = pefile.PE('suspicious_file.bin')
@@ -137,13 +142,17 @@ for entry in pe.DIRECTORY_ENTRY_IMPORT:
 ```
 
 ## 🔵 Blue Team Detection & Defense
+
+
 - **Yara Rules**: Use Yara to scan endpoints for specific PE byte sequences, imported API clusters, or hardcoded strings identified during static analysis.
 - **Import Hashing (ImpHash)**: Calculate the MD5 hash of the malware's Import Address Table. Even if attackers change the code to alter the file's primary SHA256 hash, their ImpHash often remains identical, allowing immediate clustering of malware families.
 - **Endpoint Detection**: EDR solutions hook into the precise Windows APIs (e.g., `CreateRemoteThread`) identified during IAT analysis to block process injection dynamically.
 
 ## Key Concepts
+
+
 | Concept | Description |
-|---------|-------------|
+| ---------|-------------|
 | PE File | Portable Executable; the standard file format for executables, object code, and DLLs in Windows |
 | IAT | Import Address Table; maps function calls to their physical addresses in standard Windows DLLs |
 | Packer | Software that compresses or encrypts a binary to avoid static detection, requiring it to unpack itself in memory |
@@ -151,6 +160,7 @@ for entry in pe.DIRECTORY_ENTRY_IMPORT:
 | FLOSS | A reverse engineering tool that automatically decodes obfuscated strings statically |
 
 ## Output Format
+
 ```
 Static Malware Analysis Triage
 ==============================
@@ -171,17 +181,21 @@ Summary Assessment: HIGHLY MALICIOUS. Dropper/Downloader masking as a document. 
 ```
 
 ## 🛡️ Remediation & Mitigation Strategy
+
+
 - **Input Validation:** Sanitize and strictly type-check all inputs.
 - **Least Privilege:** Constrain component execution bounds.
 
 
 ## 📚 Shared Resources
 > For cross-cutting methodology applicable to all vulnerability classes, see:
+>
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
 > - [`_shared/references/elite-report-writing.md`](../_shared/references/elite-report-writing.md) — HackerOne-optimized report writing, CWE quick reference
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
+
 - Mandiant: [FLOSS String Deobfuscator](https://github.com/mandiant/flare-floss)
 - PE Format Documentation: [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/debug/pe-format)
 - PeStudio: [Static Triage Tool](https://www.winitor.com/)

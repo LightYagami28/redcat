@@ -127,6 +127,7 @@ HTTP/1.1 403 Forbidden
 ## Validation and Impact Demonstration
 
 **What this enables:**
+
 - **De-anonymization**: link public pseudonymous identifier (wallet address, anonymous ID, username) to real logged-in account
 - **Ownership inference**: determine which resources/assets/records victim's account owns
 - **Account correlation**: probe two identifiers; if both return 200 → same account
@@ -139,7 +140,7 @@ Both produce `onerror`. For 3-state oracle: use `fetch` with `mode: 'no-cors'` a
 ### SameSite Cookie Behavior
 
 | Setting | Cross-origin `<img>` sends cookie? | Cross-origin `fetch` sends cookie? |
-|--------------------|-------------------------------------|-------------------------------------|
+| --------------------|-------------------------------------|-------------------------------------|
 | No SameSite attr | Yes | Yes (with `credentials: 'include'`) |
 | `SameSite=None` | Yes | Yes (with `credentials: 'include'`) |
 | `SameSite=Lax` | Context-dependent (usually yes for img) | No (unless top-level nav) |

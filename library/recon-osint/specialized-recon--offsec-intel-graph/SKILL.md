@@ -30,7 +30,7 @@ RETURN ac.key, ac.reason, ac.blocked_techniques
 
 If your planned technique falls within a disproven class, STOP. Choose a different class entirely.
 
-2. **Query prior attempts** on the target:
+1. **Query prior attempts** on the target:
 
 ```cypher
 MATCH (a:attempt)-[:TRIED_ON]->(target)
@@ -39,7 +39,7 @@ RETURN a.technique, a.tool, a.outcome, a.output_summary, a.error_signature
 ORDER BY a.created_at DESC
 ```
 
-3. **Query untested edges** — credentials or services not yet tried:
+1. **Query untested edges** — credentials or services not yet tried:
 
 ```cypher
 MATCH (c:credential)-[r:AUTHENTICATES_TO {status: 'untested'}]->(s:service)
@@ -47,9 +47,9 @@ WHERE s.key STARTS WITH $targetIp
 RETURN c.key, s.service
 ```
 
-4. **Decide**: If the attack class is disproven, do NOT try any variant — the entire class is dead. If the same technique already failed and nothing has materially changed, do NOT retry. Choose a different technique or gather new intel first.
+1. **Decide**: If the attack class is disproven, do NOT try any variant — the entire class is dead. If the same technique already failed and nothing has materially changed, do NOT retry. Choose a different technique or gather new intel first.
 
-4. **After execution, immediately RECORD**:
+2. **After execution, immediately RECORD**:
 
 ```cypher
 MERGE (a:attempt {key: 'att:<technique>:<tool>@<target_component>'})

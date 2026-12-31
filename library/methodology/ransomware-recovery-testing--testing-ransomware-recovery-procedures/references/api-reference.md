@@ -54,7 +54,7 @@ python agent.py --config drill_config.json -o recovery_report.json
 ## Recovery Phases Tracked
 
 | Phase | Timestamp Key | Description |
-|-------|--------------|-------------|
+| -------|--------------|-------------|
 | Incident Declaration | `incident_declared` | Simulated ransomware detection time |
 | Backup Identification | `backup_identified` | Clean restore point located |
 | Restore Initiated | `restore_initiated` | Backup restore process started |
@@ -74,7 +74,7 @@ RPO Met = Actual RPO <= RPO Target
 ## Tier Definitions
 
 | Tier | RTO Range | RPO Range | System Classification |
-|------|-----------|-----------|----------------------|
+| ------|-----------|-----------|----------------------|
 | 1 | < 1 hour | < 15 min | Mission-critical (AD, core DB) |
 | 2 | < 4 hours | < 1 hour | Business-critical (ERP, email) |
 | 3 | < 24 hours | < 4 hours | Business-operational (file shares) |
@@ -93,7 +93,7 @@ RPO Met = Actual RPO <= RPO Target
 ## Validation Checks
 
 | Check | Description | Pass Criteria |
-|-------|-------------|---------------|
+| -------|-------------|---------------|
 | file_count | Files present in restored directory | count > 0 |
 | integrity_check | Hash comparison vs baseline manifest | No missing or modified files |
 | service_* | System service running post-restore | Service status is RUNNING/active |
@@ -128,5 +128,5 @@ RPO Met = Actual RPO <= RPO Target
 
 - NIST SP 800-184: Guide for Cybersecurity Event Recovery
 - NIST SP 800-34 Rev 1: Contingency Planning Guide
-- CISA Ransomware Guide: https://www.cisa.gov/stopransomware
-- Veeam Recovery Best Practices: https://www.veeam.com/blog/recovery-time-recovery-point-objectives.html
+- CISA Ransomware Guide: <https://www.cisa.gov/stopransomware>
+- Veeam Recovery Best Practices: <https://www.veeam.com/blog/recovery-time-recovery-point-objectives.html>

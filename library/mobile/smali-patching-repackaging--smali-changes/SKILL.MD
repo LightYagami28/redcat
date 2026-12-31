@@ -27,34 +27,41 @@ apktool d APP.apk
 ```
 
 This creates a folder with:
+
 - `smali/` - Decompiled Smali bytecode
 - `res/` - Resources (layouts, strings, etc.)
 - `AndroidManifest.xml` - App manifest
 
 ### Key files to examine:
+
+
 - `res/values/strings.xml` - String resources (may contain hardcoded secrets)
 - `AndroidManifest.xml` - Permissions, activities, services
 - Any `.sqlite` or `.db` files - Databases
 
 ### Troubleshooting APKTool errors:
-- Install the latest version: https://ibotpeaches.github.io/Apktool/install/
+
+- Install the latest version: <https://ibotpeaches.github.io/Apktool/install/>
 - If decoding fails, try with `-r` flag (skip resource decoding):
   ```bash
   apktool d -r APP.apk
   ```
-- For framework issues, see: https://ibotpeaches.github.io/Apktool/documentation/#framework-files
+
+- For framework issues, see: <https://ibotpeaches.github.io/Apktool/documentation/#framework-files>
 
 ## Step 2: Analyze and Modify Smali Code
 
 ### Finding interesting code:
+
+
 1. Search for strings in `res/values/strings.xml` to find related Smali files
 2. Look for hardcoded credentials, API keys, or flags
 3. Examine authentication logic in activity files
 4. Check for obfuscated code patterns
 
-### Common Smali modifications:
+### Common Smali modifications
 
-#### Modify variable values:
+#### Modify variable values
 ```smali
 # Change a constant value
 const v9, 0xf4240          # Change to: const v9, 0x0
@@ -62,6 +69,7 @@ const-string v5, "wins"    # Change to: const-string v5, "LOSE"
 ```
 
 #### Add logging to trace execution:
+
 ```smali
 # Log a variable value
 iget v5, p0, Lcom/example/Activity;->variable:I
@@ -72,6 +80,7 @@ invoke-static {v5, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/Strin
 ```
 
 #### Add toast notifications:
+
 ```smali
 # Show a toast with a variable value
 iget v10, p0, Lcom/example/Activity;->variable:I
@@ -84,6 +93,7 @@ invoke-virtual {v12}, Landroid/widget/Toast;->show()V
 ```
 
 #### Bypass authentication checks:
+
 ```smali
 # Change conditional to always pass
 if-eq v0, v1, :cond_1      # Original: if not equal, jump
@@ -91,10 +101,10 @@ if-eq v0, v1, :cond_1      # Original: if not equal, jump
 const/4 v0, 0x1            # Force success condition
 ```
 
-### Important Smali patterns:
+### Important Smali patterns
 
 | Pattern | Description |
-|---------|-------------|
+| ---------|-------------|
 | `.registers N` | Number of registers used in method |
 | `.locals N` | Number of local variables |
 | `const v0, 0x1` | Set register v0 to value 1 |
@@ -107,6 +117,7 @@ const/4 v0, 0x1            # Force success condition
 | `goto :label` | Unconditional jump |
 
 ### When adding code to a method:
+
 1. Increase `.locals` count by the number of new variables needed
 2. Use the next available register numbers (e.g., if using v0-v9, use v10, v11)
 3. Place new code between `.locals` declaration and variable declarations
@@ -125,17 +136,18 @@ The compiled APK will be in the `dist/` folder.
 
 Android requires all APKs to be signed. Generate a test key and sign:
 
-### Generate signing key:
+### Generate signing key
 ```bash
 keytool -genkey -v -keystore key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias myalias
 ```
 
-### Sign with jarsigner (before zipalign):
+### Sign with jarsigner (before zipalign)
 ```bash
 jarsigner -keystore key.jks dist/modified.apk myalias
 ```
 
 ### OR sign with apksigner (after zipalign):
+
 ```bash
 apksigner sign --ks key.jks dist/modified.apk
 ```
@@ -152,24 +164,28 @@ If using apksigner, sign after this step.
 
 ## Common Use Cases
 
-### Extract hidden flags or secrets:
+### Extract hidden flags or secrets
+
 1. Decompile the APK
 2. Search `res/values/strings.xml` for suspicious strings
 3. Find the Smali file that uses those strings
 4. Add logging or toast to reveal values at runtime
 5. Recompile, sign, and install
 
-### Bypass license checks:
+### Bypass license checks
+
 1. Find the license verification method
 2. Modify the conditional to always return true
 3. Recompile and test
 
 ### Enable debug features:
+
 1. Search for debug-related strings or methods
 2. Modify flags or conditions to enable debug mode
 3. Recompile and test
 
 ### Log sensitive data:
+
 1. Identify where sensitive data is processed
 2. Add logging statements to trace the data flow
 3. Recompile, install, and check logcat

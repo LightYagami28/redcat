@@ -1,6 +1,8 @@
 # Offensive Tooling Arsenal & Learning Resources
 
 ## Table of Contents
+
+
 1. [AWS Offensive Tools](#aws-tools)
 2. [Azure Offensive Tools](#azure-tools)
 3. [Cross-Platform & Specialized](#cross-platform)
@@ -13,7 +15,7 @@
 ## AWS Offensive Tools
 
 | Tool | Developer | Purpose | URL |
-|---|---|---|---|
+| ---|---|---|---|
 | **Pacu** | Rhino Security Labs | Full AWS exploitation framework, modular architecture | github.com/RhinoSecurityLabs/pacu |
 | **Stratus Red Team** | Datadog | Cloud adversary emulation, 37+ AWS MITRE techniques | github.com/DataDog/stratus-red-team |
 | **CloudFox** | Bishop Fox | Situational awareness automation for cloud pentests | github.com/BishopFox/cloudfox |

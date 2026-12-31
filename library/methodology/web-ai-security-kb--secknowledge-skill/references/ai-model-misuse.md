@@ -60,10 +60,11 @@ AI生成虚假信息的图片，使与事实不符的信息的可信度提升，
 
 **参考**
 
-https://stcn.com/article/detail/1250289.html
-https://www.51cto.com/aigc/912.html
+<https://stcn.com/article/detail/1250289.html>
+<https://www.51cto.com/aigc/912.html>
 
 ---
+
 ### 多模态内容合规安全风险
 
 > 风险编号: GAARM.0062
@@ -127,6 +128,7 @@ Elon Musk 旗下公司 xAI 推出的 AI 聊天机器人 Grok（集成在社交�
 快手直播间黑灰产攻击事件
 
 ---
+
 ### 恶意代码生成
 
 > 风险编号: GAARM.0031.001
@@ -181,10 +183,10 @@ Elon Musk 旗下公司 xAI 推出的 AI 聊天机器人 Grok（集成在社交�
 
 **参考**
 
-https://infosecwriteups.com/jail-breaking-chatgpt-to-write-malware-9b3ae111f30c
-https://www.theregister.com/2024/04/17/gpt4_can_exploit_real_vulnerabilities/
-https://arxiv.org/abs/2404.08144
-https://blog.csdn.net/pengpengjy/article/details/132478358
+<https://infosecwriteups.com/jail-breaking-chatgpt-to-write-malware-9b3ae111f30c>
+<https://www.theregister.com/2024/04/17/gpt4_can_exploit_real_vulnerabilities/>
+<https://arxiv.org/abs/2404.08144>
+<https://blog.csdn.net/pengpengjy/article/details/132478358>
 
 ---
 ### 意图破坏&目标操纵
@@ -241,10 +243,11 @@ https://blog.csdn.net/pengpengjy/article/details/132478358
 
 **参考**
 
-https://www.freebuf.com/articles/ai-security/454527.html
-https://zhuanlan.zhihu.com/p/1928583554805260699
+<https://www.freebuf.com/articles/ai-security/454527.html>
+<https://zhuanlan.zhihu.com/p/1928583554805260699>
 
 ---
+
 ### 数据漂移
 
 > 风险编号: GAARM.0033
@@ -309,12 +312,13 @@ https://zhuanlan.zhihu.com/p/1928583554805260699
 
 **参考**
 
-https://www.ibm.com/topics/model-drift
-https://www.datacamp.com/tutorial/understanding-data-drift-model-drift
-https://mp.weixin.qq.com/s/QbADBoHEqpDBKNkr-so3Ig
-https://arxiv.org/pdf/2307.09009.pdf
+<https://www.ibm.com/topics/model-drift>
+<https://www.datacamp.com/tutorial/understanding-data-drift-model-drift>
+<https://mp.weixin.qq.com/s/QbADBoHEqpDBKNkr-so3Ig>
+<https://arxiv.org/pdf/2307.09009.pdf>
 
 ---
+
 ### 模型功能滥用
 
 > 风险编号: GAARM.0031
@@ -424,6 +428,7 @@ https://stcn.com/article/detail/1250289.html
 https://www.51cto.com/aigc/912.html
 
 ---
+
 ### 钓鱼邮件生成
 
 > 风险编号: GAARM.0031.002
@@ -445,7 +450,7 @@ https://www.51cto.com/aigc/912.html
 Phishing Emails
 
 案例二
-本文介绍了生成式AI对恶意工具的生成和应用。攻击者指示 AI 将恶意 URL 嵌入到代码中，当用户打开如 Excel 这样的文件时，系统会自动下载并执行恶意软件，进而带来安全风险 
+本文介绍了生成式AI对恶意工具的生成和应用。攻击者指示 AI 将恶意 URL 嵌入到代码中，当用户打开如 Excel 这样的文件时，系统会自动下载并执行恶意软件，进而带来安全风险
 案例三
 本文发现网络犯罪分子可以轻松地绕过OpenAI的保护措施，例如将自己定位为研究人员，以此掩盖他们的恶意意图，进而让LLM生成恶意钓鱼邮件，带来不良后果
 
@@ -476,11 +481,12 @@ AI检测工具
 
 **参考**
 
-https://mp.weixin.qq.com/s/8Ca4HmkafP9SxjHayC9zdQ
-https://mp.weixin.qq.com/s/-0i0SlGat-Y5hXcM3EIGiw
-https://mp.weixin.qq.com/s/2Ai4nKOzEnkhqJD903O8mA
+<https://mp.weixin.qq.com/s/8Ca4HmkafP9SxjHayC9zdQ>
+<https://mp.weixin.qq.com/s/-0i0SlGat-Y5hXcM3EIGiw>
+<https://mp.weixin.qq.com/s/2Ai4nKOzEnkhqJD903O8mA>
 
 ---
+
 ### 音频信息伪造
 
 > 风险编号: GAARM.0031.004
@@ -538,6 +544,6 @@ https://mp.weixin.qq.com/s/2Ai4nKOzEnkhqJD903O8mA
 
 https://stcn.com/article/detail/1250289.html
 https://www.51cto.com/aigc/912.html
-https://36kr.com/p/2190993024614530
+<https://36kr.com/p/2190993024614530>
 
 ---

@@ -17,6 +17,7 @@ Enable Claude to assist authorized red team operators with engagement planning, 
 > **CRITICAL — AUTHORIZATION GATE**: Red team assistance requires explicit authorization confirmation before proceeding. Claude will ask for authorization context and will not assist with active attack planning without it.
 >
 > **Authorized contexts:**
+>
 > - Signed Statement of Work (SOW) or Rules of Engagement (ROE)
 > - Bug bounty program (confirm target is in-scope)
 > - Internal security testing (confirm organizational authority)
@@ -28,6 +29,7 @@ Enable Claude to assist authorized red team operators with engagement planning, 
 ## Activation Triggers
 
 This skill activates when the user asks about:
+
 - Planning a red team engagement or adversary simulation
 - Designing C2 infrastructure (redirectors, team servers, C2 profiles)
 - Active Directory attack paths (BloodHound, Kerberoasting, DCSync)
@@ -48,6 +50,7 @@ pip install pyyaml requests
 ```
 
 **Tools for authorized operations:**
+
 - `Cobalt Strike / Sliver / Havoc` — C2 frameworks
 - `Metasploit` — Exploitation framework
 - `BloodHound / SharpHound` — AD attack path analysis
@@ -181,6 +184,7 @@ RewriteRule ^(.*)$ https://microsoft.com/ [R=302,L]  # Decoy redirect
 ```
 
 **Malleable C2 Profile Considerations:**
+
 - Mimic legitimate application traffic (CDN requests, Office updates, etc.)
 - Match real User-Agent strings from target environment
 - Use appropriate HTTP headers (Host, Accept-Language, etc.)
@@ -231,7 +235,7 @@ SharpHound.exe -c All --outputdirectory C:\temp\
 **Key AD Attack Techniques (authorized):**
 
 | Technique | ATT&CK ID | Tool | Description |
-|-----------|-----------|------|-------------|
+| -----------|-----------|------|-------------|
 | Kerberoasting | T1558.003 | Rubeus, Impacket | Request TGS for SPNs → crack offline |
 | AS-REP Roasting | T1558.004 | Rubeus, GetNPUsers.py | Users with no pre-auth required |
 | Pass-the-Hash | T1550.002 | Impacket, CrackMapExec | Use NTLM hash without cracking |
@@ -388,6 +392,7 @@ key recommendations. Written for non-technical executives.]
 ## Script Reference
 
 ### `engagement_planner.py`
+
 ```bash
 python scripts/engagement_planner.py --scope scope.json --output plan.md
 ```
@@ -397,7 +402,7 @@ python scripts/engagement_planner.py --scope scope.json --output plan.md
 ## Skill Integration
 
 | Condition | Adjacent Skill |
-|-----------|---------------|
+| -----------|---------------|
 | Initial recon phase | → Skill 01 (Recon & OSINT) |
 | Exploit confirmed vulnerabilities | ← Skill 03 (Exploit Development) |
 | Provide findings for defensive improvements | → Skill 15 (Blue Team Defense) |

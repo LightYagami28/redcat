@@ -7,7 +7,7 @@
 ## A
 
 | 关键词 | 文件 |
-|--------|------|
+| --------|------|
 | AD (Active Directory) | 06-lateral-movement, 07-domain-dominance |
 | ADCS | 07-domain-dominance |
 | AES | 05-defense-evasion |
@@ -219,7 +219,7 @@
 ## 参考文件列表
 
 | 编号 | 文件名 | 内容 |
-|------|--------|------|
+| ------|--------|------|
 | 00 | master-index.md | 本文件 - A-Z 关键词索引 |
 | 01 | initial-access.md | 外部侦察、初始突破、钓鱼、Web攻击 |
 | 02 | execution.md | Windows API、进程注入、线程劫持、载荷执行 |

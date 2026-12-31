@@ -1,5 +1,6 @@
 <!-- ../detectors/contradicting-rule.md -->
 ---
+
 name: contradicting-rule
 description: Flag pairs of rules with identical match tuples but opposite actions. Gated behind default-deny-presence.
 ---

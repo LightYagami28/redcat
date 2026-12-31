@@ -42,13 +42,13 @@ changed or remediated.
 
 ## Quick Reference
 
-| Tool                   | Role |
+| Tool | Role |
 | ---------------------- | ---- |
-| `audit_aws`             | Run Prowler against an AWS account (read-only) |
-| `audit_azure`           | Run Prowler against an Azure subscription (read-only) |
-| `audit_gcp`             | Run Prowler against a GCP project (read-only) |
-| `parse_cloud_report`    | Read a saved report offline, including informational checks |
-| `list_cloud_findings`   | Read only the more serious failed checks from a saved report |
+| `audit_aws` | Run Prowler against an AWS account (read-only) |
+| `audit_azure` | Run Prowler against an Azure subscription (read-only) |
+| `audit_gcp` | Run Prowler against a GCP project (read-only) |
+| `parse_cloud_report` | Read a saved report offline, including informational checks |
+| `list_cloud_findings` | Read only the more serious failed checks from a saved report |
 
 Look for: public buckets/storage, over-permissive IAM roles/policies, open security groups /
 network rules, and other failed hardening checks the audit reports.

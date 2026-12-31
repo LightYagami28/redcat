@@ -62,6 +62,7 @@ ThisAction=AddUser&NextAction=Insert&new_user_email=attacker@evil.com
 ## Variant 4 — Weak Token (Not Session-Bound)
 
 Six-step robustness ladder:
+
 1. Remove entirely
 2. Empty (`csrf_token=`)
 3. Change one char
@@ -70,7 +71,7 @@ Six-step robustness ladder:
 6. POST→GET method change
 
 | Test | Vulnerable Result |
-|---|---|
+| ---|---|
 | Different account's token | Succeeds |
 | Set both header+cookie to `abc123` | **Succeeds — bypass confirmed** |
 

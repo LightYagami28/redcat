@@ -22,7 +22,7 @@ Before going deep, consider loading:
 ## 1. SSL PINNING TYPES
 
 | Pinning Type | What Is Pinned | Resilience | Common In |
-|---|---|---|---|
+| ---|---|---|---|
 | Certificate pinning | Exact leaf certificate (DER/PEM) | Low (breaks on cert rotation) | Legacy apps |
 | Public key pinning | Subject Public Key Info | Medium (survives cert renewal if key unchanged) | Modern apps |
 | SPKI hash pinning | SHA-256 of SPKI | Medium (same as public key) | OkHttp, AFNetworking |
@@ -305,7 +305,7 @@ objection -g com.target.app explore --startup-command "ios sslpinning disable"
 ### 3.4 Library-Specific Hooks
 
 | Library | iOS Hook Point | Frida Approach |
-|---|---|---|
+| ---|---|---|
 | AFNetworking | `AFSecurityPolicy.evaluateServerTrust:forDomain:` | Return YES |
 | Alamofire | `ServerTrustManager.evaluate(_:forHost:)` | Skip evaluation |
 | TrustKit | `TSKPinningValidator verifyPublicKeyPin:` | Return success |

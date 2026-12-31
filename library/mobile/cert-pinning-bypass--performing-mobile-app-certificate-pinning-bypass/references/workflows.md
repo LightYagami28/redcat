@@ -1,6 +1,7 @@
 # Workflows: Certificate Pinning Bypass
 
 ## Workflow 1: Escalating Bypass Approach
+
 ```
 [Configure Burp proxy] --> [App connection fails?] --> [Yes: Pinning active]
                                                               |
@@ -20,8 +21,10 @@
 ```
 
 ## Decision Matrix
+
+
 | Pinning Method | Bypass Tool | Difficulty |
-|---------------|-------------|-----------|
+| ---------------|-------------|-----------|
 | OkHttp CertificatePinner | Objection | Easy |
 | Network Security Config | Manifest modification | Easy |
 | Custom TrustManager | Frida hook | Medium |

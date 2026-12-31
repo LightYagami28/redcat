@@ -26,7 +26,7 @@ Electron Fuses are security flags that prevent code injection. Check them first 
 ### Critical Fuses
 
 | Fuse | When Disabled | When Enabled |
-|------|---------------|--------------|
+| ------|---------------|--------------|
 | `RunAsNode` | Allows `ELECTRON_RUN_AS_NODE` injection | Blocks Node.js mode |
 | `EnableNodeCliInspectArguments` | Allows `--inspect`, `--inspect-brk` | Blocks debug flags |
 | `EnableEmbeddedAsarIntegrityValidation` | ASAR files not validated | ASAR integrity checked |
@@ -135,9 +135,11 @@ ELECTRON_RUN_AS_NODE=1 \
 ```
 
 **Connect via Chrome DevTools:**
+
 1. Open `chrome://inspect`
 2. Connect to `127.0.0.1:9229`
 3. Execute JavaScript in console:
+
 ```javascript
 require('child_process').execSync('YOUR_COMMAND')
 ```
@@ -254,6 +256,7 @@ mkdir app.asar
 ### CVE-2024-23738 to CVE-2024-23743 - RunAsNode Cluster
 
 Many Electron apps ship with `RunAsNode` and `EnableNodeCliInspectArguments` fuses enabled, allowing local attackers to:
+
 - Relaunch with `ELECTRON_RUN_AS_NODE=1`
 - Use `--inspect-brk` for code injection
 - Inherit all sandbox and TCC permissions
@@ -315,7 +318,7 @@ Backdoors Electron applications by replacing JavaScript files with C2 files.
 ## Common Electron Applications
 
 | App | Bundle ID | Path |
-|-----|-----------|------|
+| -----|-----------|------|
 | Slack | com.tinyspeck.slackmacgap | /Applications/Slack.app |
 | Discord | com.hnc.Discord | /Applications/Discord.app |
 | VS Code | com.microsoft.VSCode | /Applications/Visual Studio Code.app |

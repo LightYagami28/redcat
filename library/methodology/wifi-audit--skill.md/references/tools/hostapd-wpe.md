@@ -79,7 +79,7 @@ hostapd-mana /tmp/mana-gtc.conf
 ### Opciones MANA clave
 
 | Opcion | Efecto |
-|--------|--------|
+| --------|--------|
 | `mana_wpe=1` | Captura credenciales WPE (MSCHAPv2 hashes, GTC plaintext) |
 | `mana_eapsuccess=1` | Siempre envia EAP-Success al cliente (auth "exitosa") |
 | `enable_sycophant=1` | Activa relay via wpa_sycophant (NO combinar con mana_eapsuccess) |

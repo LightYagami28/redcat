@@ -1,6 +1,7 @@
 # API Reference — Performing Hardware Security Module Integration
 
 ## Libraries Used
+
 - **python-pkcs11**: Python PKCS#11 wrapper for HSM cryptographic operations
 - **json**: JSON serialization for audit reports
 
@@ -65,6 +66,7 @@ ECDSA, ECDSA_SHA256, AES_CBC, AES_GCM, SHA256, SHA384, SHA512
 | Thales Luna | `/usr/safenet/lunaclient/lib/libCryptoki2_64.so` |
 
 ## Dependencies
+
 - `python-pkcs11` >= 0.7.0
 - PKCS#11 shared library for target HSM
 - Initialized token with user PIN

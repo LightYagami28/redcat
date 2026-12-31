@@ -43,6 +43,8 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 ## §1 Discovery: finding vulnerabilities
 
 ### API parameter fuzzing
+
+
 - **Signal**: REST API, OpenAPI docs, Swagger UI, or WebSocket endpoint.
 - **Hypothesis**: Undocumented endpoints, hidden parameters, or authentication differences exist.
 - **Verify**:
@@ -56,6 +58,8 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: New endpoints → injection probing → authentication testing.
 
 ### GraphQL attack surface
+
+
 - **Signal**: The target uses GraphQL. Introspection may or may not be disabled.
 - **Hypothesis**: Introspection leaks the full schema. Attack surfaces exist in query depth, batching, and subscriptions.
 - **Verify**:
@@ -67,6 +71,8 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Sensitive mutations → authentication bypass → data theft.
 
 ### Supply chain attacks
+
+
 - **Signal**: The target's project uses npm / PyPI / Go / Ruby package managers or GitHub Actions CI/CD.
 - **Hypothesis**: Private package names can be claimed in public registries (dependency confusion). CI/CD configurations have vulnerabilities.
 - **Verify**:
@@ -80,6 +86,8 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: Dependency confusion → intranet RCE → lateral movement.
 
 ### ORM leaking (cross-framework data inference without SQLi)
+
+
 - **Signal**: Search/filter features return different response patterns. The backend uses an ORM (Django / Prisma / Beego / Entity Framework / OData).
 - **Hypothesis**: ORM relationship traversal can reach sensitive fields of any related model. Comparison operators allow character-by-character inference.
 - **Verify**:

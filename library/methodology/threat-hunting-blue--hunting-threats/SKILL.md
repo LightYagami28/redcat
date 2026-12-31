@@ -209,9 +209,9 @@ Limitations:            <what this hunt could not have seen>
 
 ## ATT&CK Coverage
 
-_Generated from `secskills-core/ttp-index.json` — edit that file, then run
+*Generated from `secskills-core/ttp-index.json` — edit that file, then run
 `python3 scripts/sync_attack.py --write`. Re-verify IDs against the
-current ATT&CK release before citing them in a report._
+current ATT&CK release before citing them in a report.*
 
 **Persistence** (TA0003)
 

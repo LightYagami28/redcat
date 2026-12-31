@@ -19,6 +19,7 @@ Enable Claude to assist with network security operations including traffic analy
 ## Activation Triggers
 
 This skill activates when the user asks about:
+
 - Analyzing PCAP or PCAPNG files for suspicious activity
 - Creating Snort or Suricata detection rules
 - Writing Zeek (Bro) scripts for network analysis
@@ -38,6 +39,7 @@ pip install scapy dpkt requests
 ```
 
 **Recommended tools:**
+
 - `Wireshark / tshark` — Packet capture and GUI analysis
 - `Suricata` — Modern IDS/IPS engine
 - `Snort 3` — Classic IDS/IPS engine
@@ -348,6 +350,7 @@ Checkpoints:
 ## Script Reference
 
 ### `pcap_analyzer.py`
+
 ```bash
 python scripts/pcap_analyzer.py --file capture.pcap --output analysis.json
 python scripts/pcap_analyzer.py --file traffic.pcapng --dns --http --top-talkers 20
@@ -359,7 +362,7 @@ python scripts/pcap_analyzer.py --file capture.pcap --detect-beaconing --output 
 ## Skill Integration
 
 | Condition | Adjacent Skill |
-|-----------|---------------|
+| -----------|---------------|
 | Discovered services from recon | ← Skill 01 (Recon & OSINT) |
 | Network IOCs for threat correlation | → Skill 06 (Threat Hunting) |
 | Network evidence for IR timeline | → Skill 07 (Incident Response) |

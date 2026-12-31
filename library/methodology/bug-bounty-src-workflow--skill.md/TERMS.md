@@ -15,6 +15,7 @@ Claude Bug Bounty is a free, open-source plugin for Claude Code that helps secur
 **This tool may only be used on targets you have explicit, written authorization to test.**
 
 That means:
+
 - The target must be listed in an active bug bounty program (HackerOne, Bugcrowd, Intigriti, Immunefi, or similar)
 - The asset you are testing must be listed as **in scope** by that program
 - You must follow that program's specific rules and restrictions
@@ -41,6 +42,7 @@ By using this tool, you agree that:
 The authors of Claude Bug Bounty provide this software **as-is**, with no warranties of any kind.
 
 We are not responsible for:
+
 - Bans, legal action, or penalties resulting from misuse
 - Inaccurate findings, false positives, or missed vulnerabilities
 - Data loss or system damage caused during testing
@@ -64,6 +66,7 @@ The `/autopilot` command sends HTTP requests automatically. Before running it:
 ## 6. No Malicious Use
 
 You may not use this tool to:
+
 - Attack systems outside of authorized bug bounty scope
 - Conduct denial-of-service attacks (DoS/DDoS)
 - Harvest, scrape, or steal personal data

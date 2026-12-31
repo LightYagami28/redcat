@@ -12,6 +12,7 @@ This skill helps security researchers and penetration testers analyze, document,
 ## When to Use This Skill
 
 Use this skill when:
+
 - Investigating local privilege escalation in endpoint security agents, auto-updaters, or driver utilities
 - Analyzing IPC vulnerabilities (TCP, named pipes, ALPC) in enterprise software
 - Documenting privilege escalation chains for security assessments
@@ -27,6 +28,7 @@ Use this skill when:
 **Pattern**: Low-privileged UI process communicates with SYSTEM service over localhost IPC to force re-enrollment to attacker-controlled server.
 
 **Key indicators**:
+
 - JSON-over-TCP on localhost (commonly ports 127.0.0.1:*)
 - JWT tokens with `alg=None` or weak signing
 - Configuration endpoints accepting arbitrary hostnames
@@ -47,12 +49,14 @@ Use this skill when:
 **Pattern**: Once client talks to attacker server, deliver malicious signed packages that SYSTEM service installs.
 
 **Common bypasses**:
+
 - CN allow-list only (no chain validation)
 - Optional digest flags (`check_msi_digest: false`)
 - CERT_DIGEST property present but not enforced
 - Substring-based URL validation (`.vendor.com.attacker.tld`)
 
 **Detection focus**:
+
 - MSI installation from temp directories
 - Certificate installation to Trusted Root store
 - Signed binaries loading DLLs from non-canonical paths
@@ -63,11 +67,13 @@ Use this skill when:
 **Pattern**: Service restricts IPC callers by image path/name; bypass via injection or suspended process spawning.
 
 **Techniques**:
+
 - DLL injection into allow-listed vendor binary
 - Spawn allow-listed binary suspended, patch NtContinue, resume
 - Proxy IPC from inside trusted process
 
 **Driver constraints to respect**:
+
 - Avoid PROCESS_CREATE_THREAD on protected processes
 - Avoid PROCESS_SUSPEND_RESUME on already-running protected processes
 - Use CREATE_SUSPENDED on new process, then patch early thunk
@@ -77,6 +83,7 @@ Use this skill when:
 **Pattern**: Privileged HTTP service on localhost accepts browser requests with weak Origin validation.
 
 **Indicators**:
+
 - `string_contains(".vendor.com")` on Origin header
 - Download URL validation reuses same substring logic
 - State-changing endpoints (Reboot, UpdateApp) accessible via POST
@@ -94,6 +101,7 @@ Use this skill when:
 **Pattern**: File copied, verified, then executed without locking; attacker races to overwrite between verification and execution.
 
 **Exploitation**:
+
 - Send Frame A with legitimate signed binary (passes verification)
 - Spam Frame B with malicious payload (overwrites temp file)
 - Scheduler executes overwritten payload as SYSTEM
@@ -108,6 +116,7 @@ Use this skill when:
 **Pattern**: Attacker compromises update server/CDN, redirects clients to malicious installers.
 
 **Chains observed**:
+
 - BYO signed binary + DLL sideloading (e.g., Bitdefender BluetoothService.exe + log.dll)
 - NSIS with embedded Lua shellcode injection
 - Trojanized update.exe with reflective loading
@@ -151,18 +160,21 @@ rule SignedBinary_Sideloading {
 ## Safe Testing Guidelines
 
 **Before testing**:
+
 - Obtain explicit authorization for the target system
 - Use isolated lab environment (VMs with snapshots)
 - Document baseline system state
 - Have rollback procedures ready
 
 **During testing**:
+
 - Test one vulnerability class at a time
 - Monitor for system instability
 - Avoid destructive actions (reboot, delete) unless authorized
 - Log all commands and responses
 
 **After testing**:
+
 - Restore system to baseline
 - Document findings with reproduction steps
 - Create detection rules for observed patterns
@@ -210,7 +222,7 @@ When documenting a privilege escalation chain, use this structure:
 ## Common Tools
 
 | Tool | Purpose |
-|------|--------|
+| ------|--------|
 | Wireshark | Loopback traffic capture |
 | Process Monitor | File/registry/IPC monitoring |
 | Frida | Dynamic instrumentation |
@@ -228,6 +240,7 @@ When documenting a privilege escalation chain, use this structure:
 ## Next Steps
 
 After initial analysis:
+
 1. Run `scripts/generate-detection-rules.py` to create XQL/Sigma rules
 2. Use `scripts/analyze-ipc-traffic.py` to parse captured loopback traffic
 3. Document findings using the template above

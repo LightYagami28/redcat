@@ -46,14 +46,18 @@ If a question genuinely requires active techniques to answer, say so plainly, ma
 Most recons touch more than one of these. Pull only what the requester's actual question needs — don't run the full sweep by default.
 
 ### Vendor and organizational posture
+
 What the company is, and how seriously security appears to factor into how it's run.
+
 - Trust/security page, `security.txt`, published certifications (SOC 2, ISO 27001, HITRUST, PCI), sub-processor list, incident/status history.
 - Breach and incident history from public reporting, ransomware leak-site mentions, breach-index domain presence.
 - Corporate identity — ownership, funding, jurisdiction, headquarters (relevant to data-residency questions) via public corporate/regulatory records.
 - Engineering signal — a public GitHub org (accidental exposure, dependency hygiene), job postings that reveal the stack.
 
 ### Domain and infrastructure footprint
+
 What's actually running, as seen from the outside.
+
 - WHOIS/RDAP, name servers, hosting provider and ASN, registrar.
 - Email-authentication posture — SPF, DKIM, and DMARC policy strength (`p=none` vs. `p=reject` is the load-bearing detail here).
 - Certificate-transparency logs, to surface subdomains and naming/environment patterns.
@@ -61,20 +65,26 @@ What's actually running, as seen from the outside.
 - Technology fingerprint visible from published pages — framework, CDN, analytics, embedded third parties.
 
 ### Product and architecture risk
+
 Risk that comes from *how the thing is built*, independent of any specific incident or the vendor's general posture. This is easy to miss because it doesn't fit neatly under "the vendor is careless" or "an attacker is targeting them" — it's a structural property of the product.
+
 - Does the product's data model have a default-permissive posture (e.g., no native row-level access control, broad tokens that grant more than a typical integration needs)?
 - Are there well-documented, category-wide misconfiguration patterns for this kind of product that show up across many customers' deployments, not just this vendor's own infrastructure?
 - Does the product's integration surface (API keys, webhooks, embeds) create exposure that depends on how *your* team configures it, not on anything the vendor controls?
 
 ### Threat context
+
 Whether this technology or vendor is something adversaries are actually paying attention to right now.
+
 - Known vulnerabilities — NVD/CVE history, and CISA KEV (known-exploited) membership specifically.
 - Active targeting — public threat-intel reporting naming the vendor or its category; ransomware or APT campaigns naming the product.
 - The relevant MITRE ATT&CK techniques for how this class of technology tends to get abused.
 - Leak-site or paste-site mentions of the vendor.
 
 ### Your own organization's exposure
+
 The same recon, pointed at yourself, run with the same rigor.
+
 - Certificate transparency and public DNS for your own domains and any sibling brands — forgotten subdomains, environment names leaking in DNS.
 - Leaked-credential presence for your domains, reported as an aggregate, not a personal detail.
 - Public repos or leaked keys referencing your own infrastructure.

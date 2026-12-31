@@ -157,6 +157,7 @@ If introspection is blocked:
 User says: "Test the API at api.example.com"
 
 Actions:
+
 1. Discover all endpoints
 2. Reconstruct schema
 3. Test auth, BOLA, BFLA, mass assignment

@@ -15,6 +15,7 @@ when-to-use: "Use when: obfuscated/minified JS bundles, eval packers, WASM modul
 Obfuscated/minified JS (webpack bundles, eval-based packers, string-array ciphers, control-flow flattening).
 
 ### Workflow
+
 ```
 1. Identify packer pattern:
    - webpack: `!function(e){var t={}...}([function(e,t){...}])`
@@ -27,14 +28,17 @@ Obfuscated/minified JS (webpack bundles, eval-based packers, string-array cipher
 ```
 
 ### Tools
+
+
 | Task | Tool |
-|------|------|
+| ------|------|
 | Parse/transform AST | Babel (`@babel/parser`, `@babel/traverse`) |
 | One-shot deobfuscate | webcrack, deobfuscator.io, jsnice |
 | Beautify | prettier, js-beautify |
 | Run + inspect | Node with stubs, Chrome DevTools |
 
 ### Babel-based deobfuscation skeleton
+
 ```javascript
 const parser = require("@babel/parser");
 const traverse = require("@babel/traverse").default;
@@ -62,6 +66,7 @@ fs.writeFileSync("clean.js", generate(ast).code);
 Real string-array decoders need an interpreter (run decoder with captured args in a sandbox) — skeleton shows the AST shape to look for.
 
 ### Control-flow flattening
+
 Big `switch(dispatcher)` returning next block id. Strategy: recover real edges by running each case once (dynamic trace with Node/CDP), or use static dataflow on the dispatcher arithmetic. Prefer dynamic: instrument `switch` cases and record block ids → rebuild linear CFG.
 
 ## 2. WASM Reverse Engineering
@@ -74,11 +79,13 @@ wasm2wat target.wasm -o target.wat        # binary → text (WABT)
 wasm-decompile target.wasm -o target.dcmp  # pseudo-C (WABT)
 # or load in Ghidra with WASM plugin, or radare2
 ```
+
 - `wat`: 4-line tables (`(func $f (param i32) (result i32) local.get 0 i32.const 1 i32.add)`), `memory`, `export`, `import`
 - Watch: string constants via `data` segments; function boundaries are explicit (no prologue scanning)
 - Imported functions (`env.*`) reveal host API used — the attack surface (fetch, atob, crypto)
 
 ### Toolchain
+
 `wat2wasm`/`wasm2wat`/`wasm-decompile` (WABT) · `wasm-objdump` · Ghidra WASM extension · `wabt` Node bindings for scripting · `wasm-decompile` for pseudo-C
 
 ## 3. Browser Automation / DevTools Protocol
@@ -100,6 +107,8 @@ async def eval_js(cdp_url, expr):
 Useful: `Runtime.evaluate` (read globals), `Debugger.setBreakpointByUrl` (pause on obfuscated code), `Network.getResponseBody` (capture payloads), `Page.addScriptToEvaluateOnNewDocument` (pre-inject hooks). Playwright/Puppeteer make this ergonomic — use them when available.
 
 ### Anti-pattern (client-side)
+
+
 - `eval`-packer: paste into `node -e` unmodified → crashes on DOM refs; stub `document`/`window` first
 - Assume beautified = readable → still need string-array decode
 - Skip WASM because "it's compiled" → wasm2wat is cheap and structure is explicit

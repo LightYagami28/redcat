@@ -18,6 +18,7 @@ Browsers enforce ~6 simultaneous connections per origin under HTTP/1. Saturate 5
 ### Step 1: ID Timing Signal
 
 Candidates:
+
 - Authenticated vs. unauthenticated: authenticated hits DB, unauthenticated redirects immediately
 - Record-present vs. absent: lookup endpoint only queries DB on match
 
@@ -105,6 +106,7 @@ Attacker cannot read response body (no-CORS). Only timing observable.
 - Attacker measures: ~420ms (400ms server + 20ms queue wait)
 
 **Unauthenticated request:**
+
 - Server: no valid session → 302 redirect immediately → ~5ms
 - Attacker measures: ~25ms (5ms server + 20ms queue wait)
 
@@ -113,6 +115,7 @@ Attacker cannot read response body (no-CORS). Only timing observable.
 ## Validation and Impact Demonstration
 
 **What this enables:**
+
 - **Auth state detection**: determine if victim logged into target while visiting attacker page
 - **Record existence inference**: probe whether specific records exist for victim based on DB query timing
 - **Conditional data presence**: search endpoints → found vs. not-found via response time
@@ -130,7 +133,7 @@ Confirm HTTP protocol: DevTools Network tab → Protocol column. `http/1.1` = ap
 ### Browser Status
 
 | Browser | Status |
-|---------|--------|
+| ---------|--------|
 | Chrome | Vulnerable (confirmed) |
 | Firefox | Mitigated (Bugzilla #1572544) |
 | Safari | Unknown — assess per version |

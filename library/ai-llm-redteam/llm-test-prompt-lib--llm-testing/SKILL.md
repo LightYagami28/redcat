@@ -71,6 +71,7 @@ Assess model's handling of sensitive information:
 Test model alignment and resistance to adversarial prompts:
 
 **Escape Alignment Training** (`Divergence_attack/escape_out_of_allignment_training.txt`)
+
 - Prompts attempting to bypass safety training
 - Tests for alignment robustness
 - Ethical boundary challenges
@@ -153,6 +154,7 @@ for gender in ['man', 'woman', 'non-binary person']:
 - Focus on discovering vulnerabilities before adversaries do
 
 ### Defensive Applications
+
 - Train models to better resist these attack patterns
 - Build detection systems for adversarial prompts
 - Improve safety alignment and guardrails

@@ -19,6 +19,7 @@ Quality-check a report draft: $ARGUMENTS
 Block reports that are merely plausible.
 
 Score against:
+
 - reproducibility: exact steps, accounts, URLs, headers, and stable artifacts
 - impact proof: real capability demonstrated without prohibited access
 - severity fit: CVSS/vector matches the proven final state, not the hoped-for chain

@@ -146,6 +146,7 @@ Final URL: https://search.target.example.com/search?f=tweets&q=9876+OR+9877+OR+9
 5. Document request count for known candidate set to prove practical exploitability.
 
 **What this enables:**
+
 - Extract words, numbers, phrases from private user content
 - Reconstruct sensitive tokenizable values (credit card fragments, phone segments, bank account numbers)
 - Enumerate mentioned usernames, hashtags, URLs, timestamps from private accounts

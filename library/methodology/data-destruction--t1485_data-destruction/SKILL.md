@@ -110,8 +110,8 @@ dd of=#{file_to_overwrite} if=#{overwrite_source} count=$(ls -l #{file_to_overwr
 
 RansomEXX malware removes all deleted files using windows built-in cipher.exe to prevent forensic recover.
 This process is very slow and test execution may timeout.
-https://www.cybereason.com/blog/cybereason-vs.-ransomexx-ransomware
-https://support.microsoft.com/en-us/topic/cipher-exe-security-tool-for-the-encrypting-file-system-56c85edd-85cf-ac07-f2f7-ca2d35dab7e4
+<https://www.cybereason.com/blog/cybereason-vs.-ransomexx-ransomware>
+<https://support.microsoft.com/en-us/topic/cipher-exe-security-tool-for-the-encrypting-file-system-56c85edd-85cf-ac07-f2f7-ca2d35dab7e4>
 
 **Supported Platforms:** windows
 

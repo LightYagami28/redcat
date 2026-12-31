@@ -107,6 +107,7 @@
 - [ ] Revoke all active sessions
 
 ### Short-term (24-72 hours)
+
 - [ ] Reset all privileged account passwords
 - [ ] Reset all service account passwords
 - [ ] Remove unauthorized group memberships
@@ -130,6 +131,7 @@
 | | | |
 
 ### IP Addresses
+
 | IP | Activity | First Seen | Last Seen |
 |----|----------|------------|-----------|
 | | | | |
@@ -142,6 +144,7 @@
 ## Appendix
 
 ### Event Log Analysis Summary
+
 ### BloodHound Attack Path Diagrams
 ### GPO Change Detail
 ### Network Diagram with Lateral Movement Overlay

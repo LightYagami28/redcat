@@ -465,7 +465,7 @@ disown
 ⚠️ **Detection risks:**
 
 | Method | Detection Risk | TTL |
-|---|---|---|
+| ---|---|---|
 | **SSH Key** | 🔴 High (auth logs) | Forever |
 | **Cron** | 🟠 Medium (cron logs) | 1 year (log rotation) |
 | **Systemd Service** | 🟠 Medium (systemctl list) | Forever (visible) |
@@ -474,6 +474,7 @@ disown
 | **Shell Config** | 🔴 High (user's ~/.bashrc) | Forever (user shell) |
 
 ✅ **Recommendations:**
+
 1. Use **SSH key injection** for immediate access (easiest)
 2. Use **cron** for periodic callbacks (requires regular execution)
 3. Use **systemd** for persistence across reboots (obvious if discovered)
@@ -481,6 +482,7 @@ disown
 5. Combine multiple methods for redundancy
 
 ❌ **Avoid:**
+
 - Single persistence method (one removal = no access)
 - Obvious filenames (/tmp/backdoor.sh)
 - Noisy execution patterns (every minute cron)
@@ -491,7 +493,7 @@ disown
 ## Integration with Other Tools
 
 | Tool | Use |
-|---|---|
+| ---|---|
 | **pwncat** | Auto-adds SSH key + cron backdoor |
 | **LinPEAS** | Identifies persistence opportunities (writable cron, sudoers) |
 | **ssh-key-scanner** | Finds existing SSH keys for pivoting |

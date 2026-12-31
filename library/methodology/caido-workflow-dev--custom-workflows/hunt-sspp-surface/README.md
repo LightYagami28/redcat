@@ -12,13 +12,16 @@ Identifies surface indicators for Server-Side Parameter Pollution (SSPP) — an 
 ## Detection criteria
 
 **A) Internal parameter disclosure in errors (400/422 responses):**
+
 - Response body reveals an internal API parameter name not present in the original request (e.g. `"unknown parameter: internalId"`, `"invalid value for publicProfile"`)
 - Generic internal API contract disclosure: `"missing required parameter"`, `"required field missing"`, `"invalid parameter"`, `"unexpected parameter"`
 
 **B) Parameter echo anomalies:**
+
 - Response body reflects a URL-encoded metacharacter from a request parameter value in its decoded form, confirming the backend forwarded the value unescaped (e.g. request has `user=peter%23foo`, response body contains `peter#foo`)
 
 **C) SSPP probe patterns in requests:**
+
 - Parameter values containing URL-encoded query metacharacters: `%26` (&), `%23` (#), `%3d` (=)
 - Double-encoded metacharacters: `%2526`, `%2523`, `%253d`
 - URL-encoded path traversal sequences in parameter values (REST path pollution)

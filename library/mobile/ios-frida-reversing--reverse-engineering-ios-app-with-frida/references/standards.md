@@ -11,7 +11,7 @@
 ## OWASP MASVS v2.0 - MASVS-RESILIENCE Controls
 
 | Control | Description | Frida Test Method |
-|---------|-------------|-------------------|
+| ---------|-------------|-------------------|
 | MASVS-RESILIENCE-1 | App detects and responds to reverse engineering | Test with Frida attachment, observe detection |
 | MASVS-RESILIENCE-2 | App detects tampering | Modify binary, observe integrity checks |
 | MASVS-RESILIENCE-3 | App uses obfuscation | Assess class/method name readability |

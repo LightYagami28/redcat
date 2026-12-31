@@ -5,6 +5,7 @@
 Token-account binding absent or inconsistent → any valid token resets a different account. Root cause: target account derived from attacker-controlled data, not validated token.
 
 Seven patterns:
+
 1. **Email param swap** — attacker's token + victim's email in POST body
 2. **Security question IDOR** — multi-step flow trusts client-supplied identity at final step
 3. **Email-state-based reset (no token)** — change requires only "pending reset" state
@@ -82,6 +83,7 @@ Two-request flow where step 1 verifies token and step 2 performs change as separ
 **Key signal:** Victim's email at step 2 returns `400` (not `403`). Same `400` for already-used token reveals shared state variable.
 
 **Exploitation:**
+
 1. Attacker clicks own link (marks own email "pending")
 2. Triggers reset for victim (victim email "pending", victim hasn't clicked)
 3. Attacker submits step-2 POST with victim's email

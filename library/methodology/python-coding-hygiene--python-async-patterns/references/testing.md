@@ -45,5 +45,5 @@ async def test_cancellation_cleanup():
 
 ## References
 
-- https://pytest-asyncio.readthedocs.io/
-- https://docs.python.org/3/library/unittest.mock.html#asyncio-support
+- <https://pytest-asyncio.readthedocs.io/>
+- <https://docs.python.org/3/library/unittest.mock.html#asyncio-support>

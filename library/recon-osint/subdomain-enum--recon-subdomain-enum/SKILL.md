@@ -20,9 +20,11 @@ review_status: peer_reviewed
 Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
 
 ## Philosophy
+
 A target's *real* attack surface is in subdomains the operator wasn't told about — staging, dev, internal-named, M&A leftovers, abandoned cloud assets. Subdomain enumeration is the bridge between passive OSINT and active scanning.
 
 The discipline:
+
 1. **Two passes are mandatory.** First pass: passive sources (CT logs, third-party DBs). Second pass: DNS brute-force on a live, resolvable wordlist plus permutation generation off the discoveries.
 2. **Resolve everything.** A name in CT logs that doesn't resolve today is still useful (historical), but only resolved hosts go into active recon scope. Use `dnsx` or `puredns` against a known-good resolver list.
 3. **Filter wildcards.** Many domains return `*.target.com → 1.2.3.4`. Without wildcard filtering, every brute-force attempt looks alive. `puredns` does this natively; bare `dnsenum` does not.
@@ -79,6 +81,7 @@ censys search "names: <DOMAIN>" --pages 5 -o subs_censys.txt
 Wordlist-based discovery for names that never appeared in CT or other passive sources.
 
 ### Resolver hygiene first
+
 ```bash
 # Get a fresh good-resolver list (trickest/resolvers, public-dns)
 wget -q https://raw.githubusercontent.com/trickest/resolvers/main/resolvers.txt -O resolvers.txt
@@ -89,6 +92,7 @@ puredns resolve - --resolvers resolvers.txt --write-massdns out.txt < /dev/null
 ```
 
 ### puredns (recommended — wildcard-aware, fast, mass-resolves)
+
 ```bash
 puredns bruteforce \
   /usr/share/seclists/Discovery/DNS/subdomains-top1million-110000.txt <DOMAIN> \
@@ -96,18 +100,21 @@ puredns bruteforce \
 ```
 
 ### dnsenum (classic, includes recursion)
+
 ```bash
 dnsenum --enum <DOMAIN> \
   -f /usr/share/seclists/Discovery/DNS/subdomains-top1million-110000.txt -r
 ```
 
 ### shuffledns (ProjectDiscovery — pairs with massdns)
+
 ```bash
 shuffledns -d <DOMAIN> -w subs_wordlist.txt -r resolvers_valid.txt \
   -mode bruteforce -o subs_shuffle.txt
 ```
 
 ### gobuster dns mode
+
 ```bash
 gobuster dns -d <DOMAIN> -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-110000.txt \
   -t 30 -r 1.1.1.1 -o subs_gobuster.txt
@@ -120,6 +127,7 @@ gobuster dns -d <DOMAIN> -w /usr/share/seclists/Discovery/DNS/subdomains-top1mil
 After Phase 1+3, you have a list of real subdomains. Use them as seeds for permutation — `prod.api.target.com` → `dev.api.target.com`, `api-eu.target.com`, `api-staging.target.com`.
 
 ### gotator (recommended, very fast)
+
 ```bash
 gotator -sub subs_seed.txt -perm permutations.txt -depth 1 -numbers 5 -mindup -adv > subs_perm_candidates.txt
 
@@ -200,7 +208,7 @@ A confirmed takeover is a finding by itself; combined with cookie scope on the p
 ## MITRE ATT&CK Mapping
 
 | Technique | ATT&CK ID |
-|-----------|-----------|
+| -----------|-----------|
 | Gather Victim Network Information: DNS | T1590.002 |
 | Search Open Technical Databases: DNS/Passive DNS | T1596.001 |
 | Search Open Websites/Domains | T1593 |
@@ -238,6 +246,7 @@ A confirmed takeover is a finding by itself; combined with cookie scope on the p
 ## Detection Note (Blue Team)
 
 What a defender with proper tooling sees:
+
 - Authoritative DNS query spikes — 10K+ queries per minute for nonexistent subdomains, single source IP path through public resolvers.
 - AXFR requests from unexpected sources (most BIND configs already log + alert on this).
 - New CT log entries are *the defender's* recon tool too — properly run blue teams monitor crt.sh for their own domain.

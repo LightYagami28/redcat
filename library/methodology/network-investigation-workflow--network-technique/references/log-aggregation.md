@@ -22,7 +22,7 @@ Never merge logs from unmatched windows and call it one story.
 Use this field set for each event row:
 
 | Field | Why |
-|---|---|
+| ---|---|
 | timestamp_utc | Ordering and cross-source merge |
 | source_type | zeek, firewall, proxy, dns, endpoint, scanner, pcap |
 | src, dst, port, proto | Network pivot core |

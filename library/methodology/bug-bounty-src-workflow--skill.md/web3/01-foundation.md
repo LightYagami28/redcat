@@ -87,7 +87,7 @@ Before touching any code: score the target. **Score < 6 → skip.**
 ### Target Scorecard
 
 | Criterion | Points | How to Check |
-|-----------|--------|-------------|
+| -----------|--------|-------------|
 | Max bounty ≥ $50K | +2 | Immunefi program page |
 | TVL > $1M | +2 | DeFiLlama |
 | Program launched < 30 days ago | +2 | Immunefi "new" filter |
@@ -132,6 +132,7 @@ forge coverage              # Untested code = priority review target
 ### Step 3 — Read ALL Prior Audit Reports (15 min)
 
 For each finding, note its status:
+
 - **Fixed:** Skip
 - **Acknowledged / Risk Accepted:** ⚡ **START HERE** ⚡
   - Developer knows about it but chose not to fix it
@@ -145,6 +146,7 @@ Find audits: GitHub repo, protocol docs, Immunefi page, Google "[protocol] audit
 Ask: **"Worst thing an attacker could do to users of this protocol?"**
 
 Work backward from impact to code:
+
 - "Steal deposits" → find: withdrawal functions, access control on transfer
 - "Mint infinite tokens" → find: mint functions, who calls them, what checks
 - "Freeze all funds" → find: emergency functions, time locks, role assignments
@@ -164,6 +166,7 @@ User USDC
 Find WHERE VALUE ACCUMULATES. That contract = highest priority.
 
 Key state variables to map:
+
 - Total deposited / total assets / total shares
 - Per-user balance tracking (how is it updated?)
 - Reward accumulator (index, per-share, per-second?)
@@ -267,7 +270,7 @@ STAKING / RESTAKING:
 ## WHEN TO RE-READ THIS CHAIN
 
 | Situation | File to Read |
-|-----------|-------------|
+| -----------|-------------|
 | Starting new hunt | **This file** |
 | Need specific grep commands | 03-grep-arsenal |
 | Found a bug, building PoC | 04-poc-and-foundry |

@@ -18,9 +18,11 @@ review_status: peer_reviewed
 # Web Application Testing Methodology
 
 ## Philosophy
+
 A web app pentest is a routing problem. The skill is not "know every vuln" — it's "fingerprint fast, map the surface, then load the right vuln-class skill and go deep." Operators who skip the methodology run sqlmap on the login form and miss the IDOR in the API that owns the whole app.
 
 Order of operations:
+
 1. **Fingerprint** — server, framework, WAF, auth model. (Pairs with `recon-web-discovery`.)
 2. **Map** — every route, parameter, input, role, and trust boundary.
 3. **Route to depth** — pick the vuln-class skill(s) the surface justifies.
@@ -69,7 +71,7 @@ Build a mental (or written) map: routes × parameters × HTTP methods × roles. 
 ## Phase 3 — Routing Table
 
 | Signal observed | Load this skill |
-|---|---|
+| ---|---|
 | Parameter reaches a DB query / error reveals SQL | `web-injection-sqli` |
 | Input reflected in HTML/JS/DOM | `web-xss` |
 | App fetches a URL you control (webhook, preview, import) | `web-ssrf` |
@@ -92,6 +94,7 @@ When multiple signals fire, test in severity order: RCE-class (cmd/SSTI/deserial
 Run these quick checks on every web app. Each is usually low/medium severity alone but valuable in chains and easy report wins.
 
 ### Clickjacking
+
 ```bash
 # Missing X-Frame-Options / CSP frame-ancestors → framable
 curl -sI https://<TARGET> | grep -iE 'x-frame-options|content-security-policy'
@@ -106,6 +109,7 @@ curl -s -I https://<TARGET>/api/data -H "Origin: https://evil.com" | grep -i 'ac
 ```
 
 ### Open redirect
+
 ```bash
 # ?next=, ?url=, ?redirect=, ?return= → external domain
 curl -sI "https://<TARGET>/login?next=https://evil.com" | grep -i location
@@ -113,18 +117,21 @@ curl -sI "https://<TARGET>/login?next=https://evil.com" | grep -i location
 ```
 
 ### CRLF injection
+
 ```bash
 # %0d%0a in reflected params → header injection / response splitting
 curl -sI "https://<TARGET>/?q=test%0d%0aSet-Cookie:%20x=1"
 ```
 
 ### Host-header injection
+
 ```bash
 # App trusts Host for password-reset links, cache keys, redirects
 curl -s https://<TARGET>/reset -H "Host: evil.com" | grep -i evil
 ```
 
 ### Web cache poisoning / deception
+
 ```bash
 # Unkeyed input reflected + cached → poison for all users
 curl -s "https://<TARGET>/?cb=1" -H "X-Forwarded-Host: evil.com" -H "Pragma: no-cache"
@@ -132,6 +139,7 @@ curl -s "https://<TARGET>/?cb=1" -H "X-Forwarded-Host: evil.com" -H "Pragma: no-
 ```
 
 ### Always-check headers
+
 ```bash
 curl -sI https://<TARGET> | grep -iE 'strict-transport|x-content-type|referrer-policy|permissions-policy'
 # Missing security headers = informational findings for the report appendix

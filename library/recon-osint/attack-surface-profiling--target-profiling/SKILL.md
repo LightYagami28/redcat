@@ -36,7 +36,7 @@ Every step below is **required**. Do not skip any step. Within each step, use th
 Collect the following categories from previous recon phases. If a category is missing or sparse, note it as an information gap (see Step 6) and, if tooling is available, perform a targeted supplement.
 
 | Data category | Sources (tool or equivalent) | Required fields |
-|---|---|---|
+| ---|---|---|
 | Subdomains | `subfinder`, `amass`, `ksubdomain`, certificate transparency logs, or equivalent | FQDN, resolution status, IP |
 | Open ports & services | `naabu`, `nmap`, `masscan`, or equivalent | IP, port, protocol, service banner |
 | HTTP fingerprints | `httpx`, `whatweb`, `wappalyzer`, `curl -sI`, or equivalent | URL, status code, title, tech stack, TLS info |
@@ -45,6 +45,7 @@ Collect the following categories from previous recon phases. If a category is mi
 | WHOIS / ASN data | `whois`, BGP lookups, or equivalent | Registrant, ASN, netblock, registration dates |
 
 **Do this now:**
+
 1. List every asset discovered so far, grouped by the categories above.
 2. For each asset, note the **source** (which tool/phase produced it) and the **confidence** (confirmed vs. inferred).
 3. De-duplicate: merge records that refer to the same host/service discovered by different tools.
@@ -59,6 +60,7 @@ Collect the following categories from previous recon phases. If a category is mi
 **Objective:** Understand the technology landscape so you can predict vulnerability classes and identify blast radius.
 
 **Do this now:**
+
 1. **Inventory the stack.** For every discovered HTTP service, record: web server, application framework, CMS/platform, programming language, JavaScript libraries, CDN/WAF, and any identifiable middleware (e.g., reverse proxy, message queue, cache).
 2. **Classify the architecture:**
    - **Unified framework** (e.g., the majority of hosts run Spring Boot, or all sites are WordPress): a single vulnerability in the shared component may affect all hosts. Flag this as a force-multiplier finding.
@@ -119,6 +121,7 @@ These assets offer the shortest path to significant compromise. Prioritize them 
 | Parked or redirect-only domains | HTTP 301/302 to a primary domain, domain parking pages | No application logic to attack |
 
 **Do this now:**
+
 1. Assign every discovered service to a tier.
 2. Produce a table: `Host | Port | Service | Version | Tier | Rationale`.
 3. Sort the table by tier (Critical first).

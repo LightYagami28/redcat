@@ -4,6 +4,7 @@
 ---
 
 **контакты и соцсети**
+
 - telegram: {handle} {status}
 - linkedin: {url} {status}
 - instagram: {handle} {status}
@@ -22,6 +23,7 @@
 - образование: {education}
 
 **карьера:**
+
 - **{year}** — {role}, {company} ({age_at_time})
 - **{year}** — {role}, {company}
 - ...
@@ -32,6 +34,7 @@
 ---
 
 **текущая ситуация**
+
 - роль: {current_role}
 - компания: {current_company} — {company_description}
 - локация: {current_location}
@@ -53,12 +56,14 @@
 **психопрофиль**
 
 **MBTI: {type} ({confidence})**
+
 - E/I: {assessment} — {evidence}
 - S/N: {assessment} — {evidence}
 - T/F: {assessment} — {evidence}
 - J/P: {assessment} — {evidence}
 
 **стиль коммуникации:**
+
 - голос: {voice_description}
 - ритм: {rhythm_description}
 - эмодзи: {emoji_pattern}
@@ -66,6 +71,7 @@
 - ключевые маркеры: {markers}
 
 **ценности (по действиям):**
+
 - {value_1}
 - {value_2}
 - {value_3}
@@ -73,6 +79,7 @@
 ---
 
 **личное**
+
 - семья: {family_only_confirmed}
 - питомцы: {pets_only_confirmed}
 - увлечения: {hobbies}
@@ -81,6 +88,7 @@
 ---
 
 **наблюдения**
+
 - {observation_1_contradictions_or_patterns}
 - {observation_2}
 - {observation_3}
@@ -88,6 +96,7 @@
 ---
 
 **карта достоверности**
+
 - A (подтверждено, 2+ источника): {list_of_A_facts}
 - B (вероятно, 1 надёжный источник): {list_of_B_facts}
 - C (выведено, косвенные данные): {list_of_C_facts}
@@ -96,6 +105,7 @@
 ---
 
 **точки входа**
+
 - {approach_1_shared_connections_or_topics}
 - {approach_2}
 - {approach_3}
@@ -103,12 +113,14 @@
 ---
 
 **пробелы**
+
 - {gap_1_what_not_found}
 - {gap_2}
 
 ---
 
 **метрики**
+
 - depth score: {score}/10
 - coverage: {passed}/{total} checks
 - источников: {source_count} ({source_types_list})

@@ -69,7 +69,7 @@ A dispatch queue is a named object providing FIFO ordering of blocks for executi
 ### Default Queues
 
 | Queue | Function/Constant | Priority |
-|-------|-------------------|----------|
+| -------|-------------------|----------|
 | `.main-thread` | `dispatch_get_main_queue()` | Main thread |
 | `.root.user-interactive-qos` | `DISPATCH_QUEUE_PRIORITY_HIGH` | Highest |
 | `.root.default-qos` | `DISPATCH_QUEUE_PRIORITY_DEFAULT` | Default |
@@ -105,7 +105,7 @@ Libdispatch uses several object types, creatable with `dispatch_object_create`:
 ### Core Functions
 
 | Function | Behavior | Returns |
-|----------|----------|----------|
+| ----------|----------|----------|
 | `dispatch_async(queue, block)` | Submits block for async execution | Immediately |
 | `dispatch_sync(queue, block)` | Submits block, waits for completion | After block finishes |
 | `dispatch_once(token, block)` | Executes block only once | After block finishes |

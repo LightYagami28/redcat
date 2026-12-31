@@ -37,7 +37,7 @@ CTF impact: `V(R)` starts at 0. Your first AD frame must carry `N(S)=0`, the sec
 Set by the Bypass Flag and Control Command Flag in the TC primary header:
 
 | Bypass | Ctrl | Type | Meaning |
-|---|---|---|---|
+| ---|---|---|---|
 | 0 | 0 | **AD** | Sequence-Controlled data; FARM checks `N(S)`. Default for reliable command. |
 | 1 | 0 | **BD** | Expedited data; FARM acceptance bypassed. |
 | 1 | 1 | **BC** | Control command (Unlock / Set V(R)); FARM bypassed. |
@@ -55,7 +55,7 @@ Both are sent inside a BC frame (bypass=1, ctrl=1) with a normal primary header 
 ## CLCW bit map (32-bit OCF in downlink TM)
 
 | Field | Bits | Notes |
-|---|---|---|
+| ---|---|---|
 | Control Word Type | 1 | `0` for CLCW |
 | CLCW Version Number | 2 | `00` |
 | Status Field | 3 | mission-defined |

@@ -6,14 +6,16 @@ description: Exact Semgrep CLI structure, metrics-off scanning, scoped ruleset s
 # Semgrep CLI Playbook
 
 Official docs:
+
 - https://semgrep.dev/docs/cli-reference
-- https://semgrep.dev/docs/getting-started/cli
-- https://semgrep.dev/docs/semgrep-code/semgrep-pro-engine-intro
+- <https://semgrep.dev/docs/getting-started/cli>
+- <https://semgrep.dev/docs/semgrep-code/semgrep-pro-engine-intro>
 
 Canonical syntax:
 `semgrep scan [flags]`
 
 High-signal flags:
+
 - `--config <rule_or_ruleset>` ruleset, registry pack, local rule file, or directory
 - `--metrics=off` disable telemetry and metrics reporting
 - `--json` JSON output
@@ -35,6 +37,7 @@ Agent-safe baseline for automation:
 `semgrep scan --config p/default --metrics=off --json --output semgrep.json --quiet --jobs 4 --timeout 20 /workspace`
 
 Common patterns:
+
 - Default security scan:
   `semgrep scan --config p/default --metrics=off --json --output semgrep.json --quiet /workspace`
 - High-severity focused pass:
@@ -49,6 +52,7 @@ Common patterns:
   `semgrep scan --config p/default --pro --metrics=off --json --output semgrep_pro.json --quiet /workspace`
 
 Critical correctness rules:
+
 - Always include `--metrics=off`; Semgrep sends telemetry by default.
 - Always provide an explicit `--config`; do not rely on vague or implied defaults.
 - Prefer `--json --output <file>` or `--sarif --output <file>` for machine-readable downstream processing.
@@ -56,6 +60,7 @@ Critical correctness rules:
 - If Pro availability matters, check it explicitly with a bounded command before assuming cross-file analysis exists.
 
 Usage rules:
+
 - Start with `p/default` unless the task clearly calls for a narrower pack.
 - Add focused packs such as `p/secrets`, `p/python`, or `p/javascript` only when they match the target stack.
 - Use `--quiet` in automation to reduce noisy logs.
@@ -63,6 +68,7 @@ Usage rules:
 - Do not use `-h`/`--help` for routine operation unless absolutely necessary.
 
 Failure recovery:
+
 - If scans are too slow, narrow the target path and reduce the active rulesets before changing engine settings.
 - If scans time out, increase `--timeout` modestly or lower `--jobs`.
 - If output is too broad, scope `--config`, add `--severity`, or exclude known irrelevant paths.

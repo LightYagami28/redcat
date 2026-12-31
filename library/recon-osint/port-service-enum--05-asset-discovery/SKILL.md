@@ -16,6 +16,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 ## When to invoke
 
 **Trigger phrases:**
+
 - "probe with httpx"
 - "find live hosts"
 - "which subs are alive"
@@ -222,6 +223,7 @@ cat httpx.jsonl | jq -r 'select(.title | test("login|sign in|admin"; "i")) | .ur
 ## Don't forget non-HTTP services
 
 Even though we're hunting web, note these from nmap output:
+
 - **22 (SSH)** — version disclosure, weak keys
 - **25/465/587 (SMTP)** — open relay, user enum
 - **3306 (MySQL)** — public DB (rare but found)

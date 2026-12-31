@@ -1,7 +1,7 @@
 <!-- ../detectors/admin-services-exposure.md -->
 ---
 name: admin-services-exposure
-description: Flag allow rules that expose administrative services (SSH, Telnet, RDP, SNMP, WinRM, VNC, admin HTTP/HTTPS). Critical when source is public (0.0.0.0/0, any, ::/0); High otherwise.
+description: Flag allow rules that expose administrative services (SSH, Telnet, RDP, SNMP, WinRM, VNC, admin HTTP/HTTPS). Critical when source is public (0.0.0.0/0, any, ::/0); High otherwise
 ---
 
 # Admin Services Exposure

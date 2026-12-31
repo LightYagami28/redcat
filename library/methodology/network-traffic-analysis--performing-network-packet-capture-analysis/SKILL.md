@@ -256,7 +256,7 @@ if __name__ == "__main__":
 
 ## References
 
-- Wireshark Documentation: https://www.wireshark.org/docs/
-- PCAP Analysis Mastery: https://insanecyber.com/mastering-pcap-review/
-- SANS Network Forensics: https://www.sans.org/cyber-security-courses/network-forensics/
-- Public PCAPs for Practice: https://www.netresec.com/?page=PcapFiles
+- Wireshark Documentation: <https://www.wireshark.org/docs/>
+- PCAP Analysis Mastery: <https://insanecyber.com/mastering-pcap-review/>
+- SANS Network Forensics: <https://www.sans.org/cyber-security-courses/network-forensics/>
+- Public PCAPs for Practice: <https://www.netresec.com/?page=PcapFiles>

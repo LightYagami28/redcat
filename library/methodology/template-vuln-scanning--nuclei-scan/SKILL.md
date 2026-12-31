@@ -43,7 +43,7 @@ nuclei -u http://target -t vulnerabilities/ -tags lfi
 ### 常用模板目录
 
 | 目录 | 内容 | 适用场景 |
-|------|------|---------|
+| ------|------|---------|
 | `cves/` | 已知 CVE PoC | Zone 2 CVE 验证 |
 | `vulnerabilities/` | 通用漏洞检测 | Web 深度测试 |
 | `misconfiguration/` | 配置错误 | 云安全、服务加固 |
@@ -131,6 +131,7 @@ Nuclei 输出格式：
 ```
 
 **必须手动验证关键发现**：
+
 1. 复现 nuclei 报告的请求，确认不是误报
 2. 检查利用条件是否满足（如 mod_cgi 是否启用）
 3. 尝试从信息泄露升级到 RCE
@@ -138,7 +139,7 @@ Nuclei 输出格式：
 ## 常用标签速查
 
 | 标签 | 说明 | 示例 |
-|------|------|------|
+| ------|------|------|
 | `cve` | 所有 CVE | `-tags cve` |
 | `rce` | 远程代码执行 | `-tags rce` |
 | `sqli` | SQL 注入 | `-tags sqli` |

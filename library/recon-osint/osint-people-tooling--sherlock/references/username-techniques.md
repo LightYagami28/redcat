@@ -119,7 +119,7 @@ eyewitness --urls johndoe_urls.txt --web
 ## OSINT Username Lookup Websites (Manual)
 
 | Site | Use |
-|------|-----|
+| ------|-----|
 | `whatsmyname.app` | Visual username checker |
 | `namecheckr.com` | Domain + social availability |
 | `namechk.com` | Social media availability |

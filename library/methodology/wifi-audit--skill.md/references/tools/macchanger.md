@@ -13,6 +13,7 @@ ip link set wlan0 up
 ```
 
 ## Uso en Auditoria
+
 ```bash
 # Anonimato durante escaneo
 ip link set wlan0mon down

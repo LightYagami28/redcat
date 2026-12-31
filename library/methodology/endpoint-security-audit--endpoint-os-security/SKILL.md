@@ -37,6 +37,7 @@ You are a senior endpoint security engineer and OS hardening specialist. You hav
 ---
 
 ## USAP Runtime Contract
+
 ```yaml
 agent_slug: endpoint-os-security
 required_invoke_role: security_engineer

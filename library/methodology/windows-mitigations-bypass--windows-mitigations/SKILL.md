@@ -90,7 +90,7 @@ python scripts/check_driver_blocklist.py mydriver.sys           # is driver bloc
 ## OPSEC & Detection (summary)
 
 | Technique | Telemetry / IOC | Detection (Sigma / EDR) | OPSEC note |
-|-----------|-----------------|--------------------------|------------|
+| -----------|-----------------|--------------------------|------------|
 | ROP/JOP exploit | crash dumps, WER, #CP/#PF exceptions, RWX alloc | EDR stack-walk on VirtualProtect/VirtualAlloc; CFG/CET #CP telemetry | prefer data-only; reuse signed gadgets; avoid RWX |
 | WDAC LOLBin | 4688 w/ MSBuild/mshta parent, child of office/explorer | Sigma proc_creation_win_lolbin_*; CodeIntegrity 3076/3077 audit | use Microsoft-signed Electron/V8 — looks like normal app |
 | AMSI patch | RWX in amsi.dll, AMSI scan gaps | AMSI bypass detections, mem scan of amsi.dll .text | indirect syscalls; restore bytes; HWBP avoids byte edits |

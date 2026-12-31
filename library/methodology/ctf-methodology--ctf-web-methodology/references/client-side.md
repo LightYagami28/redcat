@@ -91,6 +91,7 @@ Frontend JS uses URL param in fetch without validation:
 const profileId = urlParams.get("id");
 fetch("/log/" + profileId, { method: "POST", body: JSON.stringify({...}) });
 ```
+
 Exploit: `/user/profile?id=../admin/addAdmin` → fetches `/admin/addAdmin` with CSRF body
 
 Parameter pollution: `/user/profile?id=1&id=../admin/addAdmin` (backend uses first, frontend uses last)

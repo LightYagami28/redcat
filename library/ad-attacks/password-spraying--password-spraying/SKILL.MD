@@ -212,6 +212,7 @@ Create `patterns.txt` with templates:
 ```
 
 **Available variables:**
+
 - `{name}`, `{samaccountname}`
 - Temporal from pwdLastSet: `{year}`, `{short_year}`, `{month_number}`, `{month_en}`, `{season_en}`
 - Helpers: `{separator}`, `{suffix}`, `{extra}`
@@ -243,7 +244,7 @@ Create `patterns.txt` with templates:
 ### Okta
 
 - CredKing
-- Okta-Password-Sprayer: https://github.com/Rhynorater/Okta-Password-Sprayer
+- Okta-Password-Sprayer: <https://github.com/Rhynorater/Okta-Password-Sprayer>
 - CredMaster: https://github.com/knavesec/CredMaster
 
 ## Operational Best Practices
@@ -263,8 +264,8 @@ Create `patterns.txt` with templates:
 
 - SpearSpray: https://github.com/sikumy/spearspray
 - kerbrute: https://github.com/TarlogicSecurity/kerbrute
-- Spray: https://github.com/Greenwolf/Spray
+- Spray: <https://github.com/Greenwolf/Spray>
 - SprayHound: https://github.com/Hackndo/sprayhound
-- Ired.team AD Password Spraying: https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/active-directory-password-spraying
+- Ired.team AD Password Spraying: <https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/active-directory-password-spraying>
 - Black Hills InfoSec: https://www.blackhillsinfosec.com/?p=5296
 - Hunter2 Guide: https://hunter2.gitbook.io/darthsidious/initial-access/password-spraying

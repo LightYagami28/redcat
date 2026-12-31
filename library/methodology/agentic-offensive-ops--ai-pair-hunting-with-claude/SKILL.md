@@ -24,6 +24,7 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
 
 ## When to Use
+
 - When setting up Claude Code CLI to autonomously test a bug bounty target.
 - When running overnight / multi-hour autonomous hacking sessions.
 - When managing scope and context across multiple bug bounty programs.
@@ -170,7 +171,7 @@ When you finish, write a summary to overnight-report-[date].md with:
 > Keep it to 2-3 sub-agents max."**
 > — Episode 166 [41:11]
 
-**What is compaction?** When Claude's context window fills up, it "compacts" by summarizing older 
+**What is compaction?** When Claude's context window fills up, it "compacts" by summarizing older
 conversation turns. If too many sub-agents are running, the compaction process itself fills the 
 context, creating a death spiral.
 

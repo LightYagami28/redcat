@@ -20,6 +20,7 @@ PostgREST = standalone web server exposing PostgreSQL as RESTful API. Without RL
 GET /pg/vw_contract_with_orgs?select=*
 GET /pg/vw_funding_with_orgs?select=*
 ```
+
 Path segment after `/pg/` maps to table/view name.
 
 ### 2. Enumerate Accessible Tables
@@ -58,7 +59,7 @@ GET /pg/orders?select=id,user:users(id,email)
 ## PostgREST Operator Reference
 
 | Operator | SQL Equivalent | Example |
-|----------|---------------|---------|
+| ----------|---------------|---------|
 | `eq.val` | `= val` | `?status=eq.active` |
 | `neq.val` | `!= val` | `?role=neq.admin` |
 | `lt.val` / `gt.val` | `< / >` | `?id=gt.100` |
@@ -72,6 +73,7 @@ GET /pg/orders?select=id,user:users(id,email)
 **CONFIRM** — verify via headers, URI patterns, PostgreSQL error codes.
 
 **EXPLOIT** — prioritize:
+
 - `users`/`accounts` — IDs, emails, password hashes
 - `sessions`/`tokens` — active session tokens (ATO)
 - `api_keys`/`secrets` — credentials for lateral movement

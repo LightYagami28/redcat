@@ -47,6 +47,7 @@ Patched server-side by Microsoft in May 2025. The CVE is closed but the *class* 
 assistant with retrieval + markdown rendering + multiple data sources.
 
 ### Agentic-browser injection (2025)
+
 "Agentic" browsers take actions, not just render — `autonomy × access` is high.
 - **Comet (Perplexity)** — Brave (Aug 2025) showed `Summarize this page` feeds untrusted page text
   to the LLM with no instruction/data separation; payload hidden behind a Reddit spoiler tag, or

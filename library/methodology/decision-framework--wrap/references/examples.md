@@ -160,6 +160,7 @@ Soft launch immediately to 50 beta users. If metrics are green by conference, an
 ### W: Widen Options
 
 **Expanded options**:
+
 1. Hire at their ask (original)
 2. Don't hire (original)
 3. Hire at our budget, offer equity/perks to close gap

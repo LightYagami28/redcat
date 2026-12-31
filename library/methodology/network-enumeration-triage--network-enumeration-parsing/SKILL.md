@@ -10,10 +10,13 @@ description: Parse and triage host/network enumeration output (nmap, masscan, NS
 Turn raw scan output into a ranked attack surface. This is analysis, not exploitation — but everything you scan MUST already be inside the signed ROE and explicit scope of the loaded engagement. Verify the target IP/CIDR/hostname appears in the scope file BEFORE running or recommending anything against it.
 
 ## 0. Scope gate (do this first)
+
+
 - Confirm the host is in `scope/in_scope.txt` (or engagement equivalent). Out-of-scope host → stop, flag it.
 - Note ROE constraints: allowed scan intensity, no-touch hosts, testing window, rate limits.
 
 ## 1. Discovery & port scanning
+
 Aggressive scanning is authorized here (unlike bug bounty). Layer fast → deep.
 
 ```bash
@@ -25,10 +28,13 @@ nmap -sC -sV -p- -T4 -oA nmap_full 10.10.10.10          # all 65535 TCP
 nmap -sU --top-ports 200 -T4 -oA nmap_udp 10.10.10.10   # UDP top 200
 nmap -sV --script "vuln" -oA nmap_vuln 10.10.10.10      # NSE vuln category
 ```
+
+
 - `-oA` always: keeps `.nmap/.gnmap/.xml` for parsing and reporting evidence.
 - MITRE: Network Service Discovery (T1046), Remote System Discovery (T1018).
 
 ## 2. Parse the raw output
+
 ```bash
 # Open ports per host from greppable nmap
 grep -h "Ports:" nmap_full.gnmap | awk -F'Ports: ' '{print $2}'
@@ -40,6 +46,7 @@ xsltproc nmap_full.xml -o nmap_full.html
 Build a service inventory table: `host | port | proto | service | version | banner notes`.
 
 ## 3. Per-service enumeration & what to look for
+
 Prioritize services that commonly yield access or creds.
 
 **SMB (139/445)** — T1135, T1087
@@ -90,13 +97,16 @@ nmap -p88 --script krb5-enum-users --script-args krb5-enum-users.realm='acme.loc
 ```
 
 ## 4. Prioritize the attack surface
+
 Rank each finding by (a) likelihood of access and (b) effort:
+
 1. **P1 – immediate access paths**: null/anonymous access, default creds, known-exploit service versions, zone transfer, relay-able SMB.
 2. **P2 – credential/info sources**: SNMP community strings, LDAP enumeration, exposed source/backups.
 3. **P3 – needs a foothold or creds first**: WinRM, RDP, DB ports, internal-only services.
 4. **P4 – note for report**: hardening gaps (SMBv1, no signing, weak TLS) even if not exploited.
 
 ## 5. Output: the triage note
+
 Produce a short note per host and log EVERYTHING (even benign misconfigs — this is a full posture assessment):
 ```
 Host 10.10.10.10 (dc01.acme.local) — in scope ✔

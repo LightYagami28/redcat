@@ -28,7 +28,7 @@ Two routes to kernel/SYSTEM once a local foothold exists:
 ## Modern 2024-2026 kernel CVEs (verified)
 
 | CVE | Component | Class | Status / notes |
-|-----|-----------|-------|----------------|
+| -----|-----------|-------|----------------|
 | **CVE-2025-29824** | CLFS driver | UAF (CWE-416) | Patched **Apr 8 2025**; 0-day exploited in the wild (Storm-2460/PipeMagic → RansomEXX). Leaks kernel addrs via `NtQuerySystemInformation`, corrupts memory, `RtlSetAllBits` overwrites process token to `0xFFFFFFFF` (all privileges). **Win11 24H2 not affected** — NtQSI info classes now gated behind SeDebugPrivilege. |
 | **CVE-2025-32701** | CLFS driver | UAF (CWE-416) | Patched **May 2025** (KB5058405/KB5058379); actively exploited; local → SYSTEM. |
 | **CVE-2025-24983** | Win32k subsystem | UAF/EoP | PipeMagic-delivered 0-day (prior to 29824). |
@@ -58,7 +58,7 @@ Two routes to kernel/SYSTEM once a local foothold exists:
 ## Privileged-token-right abuse (no exploit needed)
 
 | Right | Primitive | Command |
-|-------|-----------|---------|
+| -------|-----------|---------|
 | **SeBackupPrivilege** | Read any file ignoring DACL | `reg save HKLM\SAM sam` + `reg save HKLM\SYSTEM sys`; or `robocopy /b`; then `impacket-secretsdump -sam sam -system sys LOCAL` |
 | **SeRestorePrivilege** | Write any file/registry ignoring DACL | Overwrite a protected service binary/DLL; plant DLL for hijack; modify `HKLM\...\Services` |
 | **SeTakeOwnershipPrivilege** | Own any object | `takeown /f C:\Windows\System32\<svc>.exe`, then re-ACL + replace |
@@ -112,6 +112,7 @@ detection:
   condition: sel
 level: medium
 ```
+
 IOCs: 7045 *kernel-mode driver* service install from a user-writable path; signed `.sys` loaded from
 `Temp`/`Tasks`/`ProgramData`; known-vulnerable driver hashes (cross-ref LOLDrivers); EDR agent process
 suddenly losing kernel callbacks; a low-priv process acquiring SeDebug/all-privileges (token swap

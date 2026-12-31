@@ -31,5 +31,6 @@ See `fwrr.schema.NormalizedRule`. Rule IDs have the form `nsg-<nsg-name>:<direct
 - Raw Azure JSON preserved on `raw` attribute of every rule — citation-verifier uses this for the audit-grade evidence trail.
 
 ## v0.2 / v0.3 plans
+
 - v0.2: Azure Firewall policy parser (separate skill, same family).
 - v0.3: service-tag IP expansion + ASG membership resolution + composite subnet/NIC effective-policy evaluation.

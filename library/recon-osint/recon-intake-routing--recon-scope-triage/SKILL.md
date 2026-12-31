@@ -16,12 +16,14 @@ Separate the target's real assets from namespace-collision noise before testing 
 ## Signals (when to use)
 
 Trigger when:
+
 - The target brand is a common/dictionary word or shared term (e.g. `apex`, `summit`, `vertex`, `nova`, `core`, `orbit`, `pulse`, `unity`…)
 - You receive an ASM report, recon export, breach combo, repo list, bucket list, or mobile-app list to act on
 - A "Critical" count looks implausibly high (hundreds) for the org's size
 - Any asset's ownership is asserted by the tool but not *proven*
 
 The two failure modes this skill prevents:
+
 1. **Wasting the engagement** testing/triaging assets that aren't the target's.
 2. **Attacking an innocent third party** that merely shares the name — out of scope, and real harm.
 
@@ -32,7 +34,7 @@ The two failure modes this skill prevents:
 ## The collision sources (where keyword-matching lies)
 
 | Recon source | How it collides | Verify ownership by |
-|---|---|---|
+| ---|---|---|
 | **GitHub repos** | Search matched the brand word in repo name / topic / a string | Repo owner is the org's GH org; commits from org emails; code references the org's real domains/infra. A repo named `<word>-backend` by a random user = noise. |
 | **Cloud buckets** (S3/GCS) | Bucket names are a **global namespace**; `<word>-static`, `<word>-data`, `<word>-public` exist for *someone* | Bucket content references the target; bucket name correlates with a *confirmed* target subdomain (`x.target.com` ↔ `x-public`) AND content matches; ACL/owner metadata. Generic content (other-language, other-industry) = not theirs. |
 | **Mobile apps** | Store search matched the brand word in app name / package | Publisher account = the org; package reverse-DNS = an owned domain (`com.<owneddomain>.app`); dev cert; app calls owned API hosts. Mature ASM tools emit an "apps_accepted=0" / ownership-confidence field — read it. |
@@ -53,6 +55,7 @@ curl -s -o /tmp/b -w "%{http_code} %{size_download}\n" https://host.target.com/z
 # identical byte length / body  →  FALSE POSITIVE (catch-all), discard
 cmp -s /tmp/a /tmp/b && echo "SOFT-404 false positive" || echo "differs — investigate"
 ```
+
 Real exposures have a content-type + signature that differs from the catch-all (`.git/config` starts `[core]`; `.env` has `KEY=value`; phpinfo has the XHTML-transitional doctype + `PHP Version`). A physical `.php`/`phpinfo.php` that returns a *bigger/different* body than the junk control is the real-vs-soft-404 tell.
 
 ---
@@ -92,6 +95,7 @@ On a real engagement against a dictionary-word brand, after clearing this noise 
 ## Extend with your own knowledge
 
 After completing the mandatory triage workflow above, use your own knowledge and web search to:
+
 - Identify additional namespace collision patterns specific to the target's industry
 - Check for recently reported false-positive patterns in ASM tools you recognize
 - Apply platform-specific ownership verification techniques (e.g., Google Search Console verification, DNS TXT record checks, WHOIS cross-correlation)
@@ -100,6 +104,7 @@ After completing the mandatory triage workflow above, use your own knowledge and
 ## Completion criteria
 
 Triage is complete when:
+
 1. Canonical owned-domain set is established and documented
 2. Every asset class has been filtered through the ownership verification table
 3. Soft-404 control has been run on every "Critical" web finding

@@ -38,6 +38,7 @@ sekurlsa::logonpasswords
 ```
 
 **Useful fields in output:**
+
 - `Username / Domain` — target account
 - `NTLM` — NT hash (use for PTH)
 - `Password` — plaintext only if WDigest active or old OS (pre-Win8.1/2012R2)

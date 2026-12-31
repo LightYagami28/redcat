@@ -22,7 +22,7 @@ Z-Wave runs in the 800/900 MHz ISM band (US: 908 MHz, EU: 868 MHz). Older networ
 ## Hardware
 
 | Adapter | Use |
-|---|---|
+| ---|---|
 | Z-Force (legacy, hard to find) | Original research tool |
 | EZ-Wave (custom HackRF firmware) | Modern, full transceiver |
 | Aeotec Z-Stick | Commercial controller, useful as legitimate node |
@@ -54,6 +54,7 @@ S0 commissioning:
 ```
 
 If you can:
+
 - Trigger inclusion (factory-reset a node, or wait for legitimate inclusion)
 - Sniff during the ~2-second key-exchange window
 
@@ -62,11 +63,13 @@ You own the network key for that mesh.
 ## S2 (Z-Wave Plus / S2 Authenticated)
 
 S2 fixes S0 by using ECDH for commissioning:
+
 - Each device has a Curve25519 keypair
 - Inclusion uses DSK (Device Specific Key) verified out-of-band (sticker/QR)
 - Network key never traverses the air in plaintext
 
 S2 attack surface is mostly implementation:
+
 - Inclusion-mode-always-open (controller misconfig)
 - Firmware bugs in S2 verification
 - Side-channel on ECDH on resource-constrained chips
@@ -146,4 +149,4 @@ wireshark cap.pcap   # filter zwave
 - EZ-Wave: github.com/cureHsu/EZ-Wave (HackRF-based)
 - "Z-Force and the Z-Wave Sniffer" — original research
 - Silicon Labs Z-Wave 700-series spec
-- Source: https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md
+- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

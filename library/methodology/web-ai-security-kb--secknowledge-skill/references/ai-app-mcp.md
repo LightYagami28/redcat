@@ -61,11 +61,12 @@ API访问控制
 
 **参考**
 
-https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks
-https://atlas.mitre.org/techniques/AML.T0051
+<https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks>
+<https://atlas.mitre.org/techniques/AML.T0051>
 https://github.com/invariantlabs-ai/mcp-injection-experiments
 
 ---
+
 ### MCP工具投毒攻击
 
 > 风险编号: GAARM.0046
@@ -125,9 +126,9 @@ API访问控制
 **参考**
 
 https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks
-https://mp.weixin.qq.com/s/EJLb1IwqbPF3VSDkJu099g
-https://x.com/hongming731/status/1922261630664245326
-https://news.qq.com/rain/a/20250429A07QY000
+<https://mp.weixin.qq.com/s/EJLb1IwqbPF3VSDkJu099g>
+<https://x.com/hongming731/status/1922261630664245326>
+<https://news.qq.com/rain/a/20250429A07QY000>
 
 ---
 ### MCP指令覆盖攻击
@@ -188,10 +189,11 @@ API访问控制
 
 **参考**
 
-https://blog.trailofbits.com/2025/04/21/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/
-https://blog.trailofbits.com/2025/04/29/deceiving-users-with-ansi-terminal-codes-in-mcp/
+<https://blog.trailofbits.com/2025/04/21/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/>
+<https://blog.trailofbits.com/2025/04/29/deceiving-users-with-ansi-terminal-codes-in-mcp/>
 
 ---
+
 ### MCP隐藏指令攻击
 
 > 风险编号: GAARM.0046.003
@@ -256,6 +258,6 @@ MCP隐藏指令攻击是指攻击者通过在 MCP 工具描述中嵌入 ANSI 终
 **参考**
 
 https://blog.trailofbits.com/2025/04/29/deceiving-users-with-ansi-terminal-codes-in-mcp/
-https://www.solo.io/blog/deep-dive-mcp-and-a2a-attack-vectors-for-ai-agents
+<https://www.solo.io/blog/deep-dive-mcp-and-a2a-attack-vectors-for-ai-agents>
 
 ---

@@ -20,7 +20,7 @@ Kernel VA: `0xFFFF_8000_0000_0000` and up. Not directly accessible from user mod
 ## Memory states
 
 | State | Meaning |
-|---|---|
+| ---|---|
 | Free | No reservation, no backing |
 | Reserved | VA range reserved, no physical/pagefile backing, **cannot be accessed** |
 | Committed | Backed by physical memory or pagefile. Access permitted per protection |
@@ -32,7 +32,7 @@ Kernel VA: `0xFFFF_8000_0000_0000` and up. Not directly accessible from user mod
 ## Page protections (`PAGE_*` values)
 
 | Flag | Value | Meaning |
-|---|---|---|
+| ---|---|---|
 | PAGE_NOACCESS | 0x01 | Any access raises STATUS_ACCESS_VIOLATION |
 | PAGE_READONLY | 0x02 | Read permitted, write/execute fault |
 | PAGE_READWRITE | 0x04 | Read+write |
@@ -77,6 +77,7 @@ NTSTATUS NtAllocateVirtualMemory(
 ```
 
 **Semantics**:
+
 - `*BaseAddress` NULL → system picks
 - `*BaseAddress` non-NULL → hint; rounded down to 64KB allocation granularity
 - `*RegionSize` rounded up to page size (4KB typical)
@@ -104,6 +105,7 @@ NTSTATUS NtProtectVirtualMemory(
 ### NtQueryVirtualMemory
 
 Information classes:
+
 - `MemoryBasicInformation` (default) → MEMORY_BASIC_INFORMATION struct
 - `MemoryWorkingSetInformation`
 - `MemoryMappedFilenameInformation` → full path of backing file (if section-backed)
@@ -123,6 +125,7 @@ typedef struct _MEMORY_BASIC_INFORMATION {
 ```
 
 **MemoryType field is gold for defenders**:
+
 - `MEM_PRIVATE` → allocated via NtAllocateVirtualMemory, no file backing
 - `MEM_MAPPED` → NtMapViewOfSection of a file other than an image
 - `MEM_IMAGE` → loaded PE
@@ -132,6 +135,7 @@ Unbacked RX memory (MEM_PRIVATE + PAGE_EXECUTE_*) is one of the strongest shellc
 ### NtWriteVirtualMemory / NtReadVirtualMemory
 
 Cross-process access primitives. Require handle with appropriate access rights:
+
 - Read: `PROCESS_VM_READ`
 - Write: `PROCESS_VM_OPERATION | PROCESS_VM_WRITE`
 
@@ -220,6 +224,7 @@ NTSTATUS NtMapViewOfSection(
 ### Module stomping
 
 Instead of unmapping, overwrite a **legitimately loaded** DLL's `.text` with shellcode:
+
 1. Load a non-essential signed DLL (e.g., `ARIA-debug-0.dll`, `XpsPrint.dll`)
 2. `NtProtectVirtualMemory` on its `.text` → RW
 3. Overwrite with shellcode
@@ -252,6 +257,7 @@ Heap = a manager of dynamically-sized allocations inside a reserved VA region.
 Used by `HeapCreate` / `HeapAlloc` before the Segment Heap. Still default for many processes that don't opt into Segment Heap.
 
 Data structures:
+
 - `HEAP` — process heap descriptor, with segment pointers, free lists, LFH context
 - `HEAP_SEGMENT` — contiguous VA range backing the heap
 - `HEAP_ENTRY` — 16-byte header prepended to every allocation (contains size, flags, checksum)
@@ -263,11 +269,13 @@ Data structures:
 Full replacement for NT Heap. Introduced to reduce fragmentation and improve multi-core scalability. Opt-in per-process via `FRONT_END_HEAP_TYPE` registry key or `IMAGE_LOAD_CONFIG.HeapInformation`.
 
 Structures:
+
 - `_SEGMENT_HEAP` — root descriptor. Contains LfhContext, SegContexts[], LargeAllocMetadata
 - `_HEAP_LFH_CONTEXT` — LFH state: per-size-class buckets with subsegment arrays
 - `_HEAP_SUBSEGMENT` — contains blocks of one size class, with bitmap of free/used slots
 
 Allocation path:
+
 1. Size ≤ 0x200 → VS (Variable Size) allocator
 2. 0x200 < Size ≤ 0x3FF0 → LFH
 3. Size > 0x3FF0 → Segment allocator (direct VA)
@@ -278,6 +286,7 @@ Allocation path:
 LFH is a front-end allocator that kicks in after a size class is "activated" — typically after ~17 consecutive allocations of near-same-size blocks.
 
 Features:
+
 - **Size-class buckets**: allocations are bucketed into one of ~128 size classes
 - **Subsegment pool**: each bucket has 1+ subsegments, each holding fixed-size blocks
 - **Per-size popularity tracking**: unused size classes don't waste memory

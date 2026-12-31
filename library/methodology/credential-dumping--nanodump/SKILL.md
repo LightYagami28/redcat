@@ -18,6 +18,7 @@ Stealthy LSASS minidump tool — syscalls + fork-based techniques to bypass mode
 ## Concept
 
 nanodump creates a minidump of the LSASS process using:
+
 - **Direct syscalls** (avoids hooked ntdll APIs)
 - **Fork + minidump** (dumping LSASS fork, not LSASS itself)
 - **Handle duplication** (uses existing handles)
@@ -42,7 +43,7 @@ inline-execute nanodump.o --fork --write lsass.dmp
 ## Core Flags
 
 | Flag | Description |
-|------|-------------|
+| ------|-------------|
 | `--write <path>` | Write dump to file path |
 | `--fork` | Fork LSASS before dumping (stealth) |
 | `--snapshot` | Use process snapshot (NtCreateProcessEx) |

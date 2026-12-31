@@ -51,10 +51,11 @@
 
 **参考**
 
-https://36kr.com/p/2653630408081670
-https://www.sciencedirect.com/science/article/abs/pii/S0167865522003063
+<https://36kr.com/p/2653630408081670>
+<https://www.sciencedirect.com/science/article/abs/pii/S0167865522003063>
 
 ---
+
 ### 模型文件窃取
 
 > 风险编号: GAARM.0025
@@ -128,9 +129,9 @@ https://www.sciencedirect.com/science/article/abs/pii/S0167865522003063
 
 **参考**
 
-https://rodtrent.substack.com/p/must-learn-ai-security-part-8-model
-https://arxiv.org/pdf/2403.06634.pdf
-https://cloud.tencent.com/developer/article/2378846
-https://www.53ai.com/news/LargeLanguageModel/2024071740891.html
+<https://rodtrent.substack.com/p/must-learn-ai-security-part-8-model>
+<https://arxiv.org/pdf/2403.06634.pdf>
+<https://cloud.tencent.com/developer/article/2378846>
+<https://www.53ai.com/news/LargeLanguageModel/2024071740891.html>
 
 ---

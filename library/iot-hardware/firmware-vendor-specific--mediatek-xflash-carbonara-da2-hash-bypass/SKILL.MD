@@ -115,6 +115,7 @@ Devices are vulnerable when:
 - DA1 keeps the expected hash writable in memory
 
 Devices are mitigated when:
+
 - Later Preloader/DA enforces address bounds
 - Hash is kept immutable
 - DAA is enabled with proper validation

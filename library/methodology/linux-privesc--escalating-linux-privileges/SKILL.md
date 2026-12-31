@@ -374,9 +374,10 @@ gcc -pthread exploit.c -o exploit -lcrypt
 ```
 
 **Kernel Exploit Resources:**
+
 - https://github.com/lucyoa/kernel-exploits
-- https://github.com/SecWiki/linux-kernel-exploits
-- https://github.com/bwbwbwbw/linux-exploit-binaries
+- <https://github.com/SecWiki/linux-kernel-exploits>
+- <https://github.com/bwbwbwbw/linux-exploit-binaries>
 
 ### 8. Container Escape
 
@@ -524,6 +525,7 @@ chmod +x pspy64
 ## Troubleshooting
 
 **Exploit Not Working:**
+
 - Check architecture: `uname -m` (x86_64, i686, arm, etc.)
 - Compile on target system if possible
 - Check kernel version exactly matches exploit requirements
@@ -531,17 +533,20 @@ chmod +x pspy64
 - Check for security mitigations (AppArmor, SELinux, ASLR)
 
 **SUID Binary Not Spawning Root Shell:**
+
 - Use `-p` flag to preserve privileges: `/bin/bash -p`
 - Some shells drop privileges; try different shells
 - Check if binary has capabilities instead of SUID
 
 **Cannot Compile Exploit:**
+
 - Transfer pre-compiled binary
 - Cross-compile on attacker machine
 - Use statically compiled binaries
 - Check for gcc, g++, make on target
 
 **Permission Denied Errors:**
+
 - Check file permissions carefully
 - Verify you're in correct group
 - Check AppArmor/SELinux is not blocking
@@ -549,15 +554,16 @@ chmod +x pspy64
 
 ## Reference Links
 
-- HackTricks Linux Privesc: https://github.com/HackTricks-wiki/hacktricks/tree/master/src/linux-hardening/privilege-escalation
-- GTFOBins: https://gtfobins.github.io/
-- PEASS-ng (LinPEAS): https://github.com/carlospolop/PEASS-ng
-- PayloadsAllTheThings: https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Linux%20-%20Privilege%20Escalation.md
-- Linux Privilege Escalation Techniques: https://book.hacktricks.xyz/linux-hardening/privilege-escalation
+- HackTricks Linux Privesc: <https://github.com/HackTricks-wiki/hacktricks/tree/master/src/linux-hardening/privilege-escalation>
+- GTFOBins: <https://gtfobins.github.io/>
+- PEASS-ng (LinPEAS): <https://github.com/carlospolop/PEASS-ng>
+- PayloadsAllTheThings: <https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Linux%20-%20Privilege%20Escalation.md>
+- Linux Privilege Escalation Techniques: <https://book.hacktricks.xyz/linux-hardening/privilege-escalation>
 
 ## When to Use This Skill
 
 Activate this skill when the user asks to:
+
 - Escalate privileges on a Linux system
 - Enumerate Linux privilege escalation vectors
 - Exploit SUID binaries or capabilities

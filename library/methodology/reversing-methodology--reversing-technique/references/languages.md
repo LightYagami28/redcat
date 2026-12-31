@@ -16,6 +16,7 @@ file binary                                          # "statically linked" typic
 ```
 
 **Characteristics:**
+
 - Large static binary (includes runtime + stdlib)
 - All function names present in `.symtab` unless stripped
 - Goroutine scheduling visible as `runtime.newproc` calls
@@ -75,6 +76,7 @@ source /usr/local/go/src/runtime/runtime-gdb.py
 ```
 
 **What to look for:**
+
 - `go func()` compiles to `runtime.newproc` call — locate the goroutine entry function
 - Channels appear as `runtime.chansend`/`runtime.chanrecv` calls
 - Mutexes: `sync.Mutex.Lock` → `runtime.lock2`
@@ -84,7 +86,7 @@ source /usr/local/go/src/runtime/runtime-gdb.py
 ### 1.5 Decompilation Patterns
 
 | Pattern | Go source | Disassembly signature |
-|---|---|---|
+| ---|---|---|
 | `defer` | `defer f()` | `runtime.deferreturn` at function end |
 | Error return | `return value, err` | Two values in `rax`+`rbx` (or stack) at `ret` |
 | String concat | `s1 + s2` | `runtime.concatstring2` call |
@@ -137,7 +139,7 @@ Rust malware carries its dependencies statically. Cargo registry paths in `.roda
 **Suspicious crate → capability table:**
 
 | Crate | Capability signal |
-|---|---|
+| ---|---|
 | `reqwest` / `hyper` | HTTP client / C2 communication |
 | `tokio` / `async-std` | Async runtime (concurrent exfil / C2 threads) |
 | `aes` / `chacha20` / `salsa20` | Symmetric encryption |
@@ -153,6 +155,7 @@ Rust malware carries its dependencies statically. Cargo registry paths in `.roda
 | `walkdir` | Filesystem traversal (data staging / ransomware targeting) |
 
 **Notable Rust malware families:**
+
 - **BlackCat/ALPHV** — ransomware; AES-128/XChaCha20 + RSA key wrapping; cross-platform (Windows/Linux)
 - **Hive** (variants) — ransomware; `ring` crate for crypto
 - **Buer Loader** — loader/dropper; embedded shellcode execution
@@ -266,6 +269,7 @@ for i, b in enumerate(patched):
 ```
 
 **Tools by Python version:**
+
 | Python version | Decompiler |
 |---|---|
 | 2.x – 3.8 | `uncompyle6` |
@@ -327,6 +331,7 @@ pycdas entry_point.pyc         # disassembler variant when decompilation fails
 **PyArmor v8+ note:** If the extracted `.pyc` files are PyArmor 8/9-protected (identified by `pyarmor_runtime` module in the bundle), static decompilation is not viable. Use the `marshal.loads` hook from §3.3 after extraction.
 
 **Troubleshooting:**
+
 - `pyinstxtractor-ng` handles Python 3.11+ magic bytes correctly; the original `pyinstxtractor` often fails on newer versions
 - If the entry `.pyc` is missing, check `PYZ-00.pyz_extracted/` — some bundles hide the main module there
 - Encrypted bundles (PyInstaller `--key` option): pre-Python 3.8 only; search for `tinyaes` in extracted files → AES-encrypted `.pyc.enc` files; key is in the `struct` module `.pyc`
@@ -360,6 +365,7 @@ Use `dotnet-rev.md` for the main `.NET` reversing workflow. This section keeps o
 ### 4.2 Unity IL2CPP
 
 **Recognition:** IL2CPP binaries have:
+
 - `GameAssembly.dll` (native, compiled IL)
 - `global-metadata.dat` (contains class/method/string metadata)
 - No `.NET` metadata in `GameAssembly.dll` without extraction

@@ -19,6 +19,7 @@ ls -la /etc/kubernetes/                 # admin.conf on control-plane nodes == c
 cat /var/lib/kubelet/pki/kubelet-client-current.pem    # node's client cert (system:node:<name>)
 cat /var/lib/kubelet/config.yaml; cat /var/lib/kubelet/kubeconfig
 ```
+
 `scripts/escape_enum.sh --node` (run after escape) dumps these locations and the cloud metadata.
 
 ## 2. Harvest every pod's ServiceAccount token on the node
@@ -99,6 +100,7 @@ detection:
   condition: secrets or node_user
 level: high
 ```
+
 - **Falco:** reads of `admin.conf`, etcd PKI, or multiple `serviceaccount/token` files; `crictl`/`ctr`
   exec from an unexpected process; `etcdctl get /registry/secrets`.
 - **Cloud:** CloudTrail `AssumeRole`/`GetCallerIdentity` from a node role doing unusual actions; IMDS

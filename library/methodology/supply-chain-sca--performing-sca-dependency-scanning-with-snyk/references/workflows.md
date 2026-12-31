@@ -41,6 +41,7 @@ PASS      FAIL ──────> PR Comment with vuln details
 ## Snyk CLI Command Reference
 
 ### Scanning Commands
+
 ```bash
 # Basic vulnerability test
 snyk test
@@ -68,6 +69,7 @@ snyk test --sarif --sarif-file-output=results.sarif
 ```
 
 ### Monitoring Commands
+
 ```bash
 # Monitor project for new vulnerabilities
 snyk monitor --project-name="my-app-prod"
@@ -80,6 +82,7 @@ snyk monitor --project-tags=env=production,team=platform
 ```
 
 ### Fix Commands
+
 ```bash
 # Preview available fixes
 snyk fix --dry-run
@@ -94,7 +97,7 @@ snyk fix --dev
 ## Vulnerability Prioritization Matrix
 
 | Factor | Score Weight | Description |
-|--------|-------------|-------------|
+| --------|-------------|-------------|
 | CVSS Score | 30% | Base vulnerability severity |
 | Exploit Maturity | 25% | Mature > POC > No Known Exploit |
 | Reachability | 20% | Function called > Imported > Present |
@@ -104,7 +107,7 @@ snyk fix --dev
 ## Snyk Integration Options
 
 | Platform | Integration Method | Features |
-|----------|--------------------|----------|
+| ----------|--------------------|----------|
 | GitHub | GitHub App | Auto-scan PRs, fix PRs, SARIF upload |
 | GitLab | GitLab Integration | MR comments, dependency scanning |
 | Jenkins | Snyk Plugin | Pipeline step, HTML reports |
@@ -115,12 +118,16 @@ snyk fix --dev
 ## Remediation Strategy by Vulnerability Type
 
 ### Direct Dependency Vulnerability
+
+
 1. Check if upgrade is available: `snyk test --json | jq '.vulnerabilities[] | select(.isUpgradable)'`
 2. If upgradable: run `snyk fix` or manually upgrade
 3. Verify no breaking changes in the upgrade
 4. If not upgradable: check for patch or accept risk with ignore
 
 ### Transitive Dependency Vulnerability
+
+
 1. Identify the dependency chain: `snyk test --json | jq '.vulnerabilities[].from'`
 2. Check if upgrading the direct dependency resolves it
 3. If not: use version overrides in package manager

@@ -22,7 +22,7 @@ Android WebView components and deeplink/intent URI handlers are high-value attac
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-|------------------------|-----------|-----------|
+| ------------------------|-----------|-----------|
 | Exported activity loads URL from intent extra into WebView with `addJavascriptInterface` | Deeplink → JS bridge abuse for app install or ATO | [deeplink-webview-javascript-bridge-exploitation.md](references/deeplink-webview-javascript-bridge-exploitation.md) |
 | App Link redirect handler forwards `url=` param to internal non-exported WebView activity | Redirect bypass → JS bridge method invocation | [deeplink-webview-javascript-bridge-exploitation.md](references/deeplink-webview-javascript-bridge-exploitation.md) |
 | WebView loads URLs from intents without scheme whitelist; `javascript:` not blocked | Intent-supplied `javascript:` URI → WebView XSS | [webview-javascript-uri-xss.md](references/webview-javascript-uri-xss.md) |
@@ -59,7 +59,7 @@ Android WebView components and deeplink/intent URI handlers are high-value attac
 ### Deeplink Routing & Intent Abuse
 
 | Reference | Covers |
-|-----------|--------|
+| -----------|--------|
 | [deeplink-webview-xss-lfi-apk-route-enumeration.md](references/deeplink-webview-xss-lfi-apk-route-enumeration.md) | APK route enumeration to find URL-accepting deeplinks → XSS, LFI |
 | [deeplink-arbitrary-file-download-unvalidated-url.md](references/deeplink-arbitrary-file-download-unvalidated-url.md) | Deeplink handler with unvalidated URL → arbitrary file download and execution |
 | [android-unexported-component-access-intent-forwarding.md](references/android-unexported-component-access-intent-forwarding.md) | Intent forwarding via exported activity to reach unexported components |

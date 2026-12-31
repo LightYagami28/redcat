@@ -7,6 +7,7 @@ Methodology for lattice-based attacks, LLL reduction, Coppersmith's method, and 
 ## Overview: When Lattice Attacks Apply
 
 **First question to ask: what is supposed to be small?**
+
 - The secret itself (LWE, NTRU)
 - The error vector (LWE)
 - The nonce difference (ECDSA HNP)
@@ -24,6 +25,7 @@ Use lattices when:
 4. Modulus construction has mathematical shortcuts.
 
 Common cryptographic problems that map to lattices:
+
 - RSA with known/biased bits of `d` (Wiener, Boneh-Durfee).
 - PRNG state recovery from biased output.
 - LWE (Learning With Errors) problem.
@@ -616,7 +618,7 @@ def rotate_left(elem, r, field):
 # key = output + state * a^r
 ```
 
-### 5.2 Factoring Polynomials in GF(2)[x]
+### 5.2 Factoring Polynomials in GF[2](x)
 
 ```python
 from sage.all import *

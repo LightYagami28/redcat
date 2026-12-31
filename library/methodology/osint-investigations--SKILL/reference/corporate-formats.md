@@ -10,7 +10,7 @@ labelled inferred in any report.
 Running example: Jane Q. Okonkwo at `northwind.example`.
 
 | Pattern | Result |
-|---|---|
+| ---|---|
 | `first.last` | jane.okonkwo@ |
 | `firstlast` | janeokonkwo@ |
 | `first_last` | jane_okonkwo@ |

@@ -9,7 +9,7 @@
 ### 凭证类型
 
 | 类型 | 用途 |
-|------|------|
+| ------|------|
 | 明文密码 | 可直接用于所有身份验证方式 |
 | NTLM 哈希 | Pass-the-Hash, 破解还原明文 |
 | AES 密钥 | Kerberos 票据请求 (Overpass-the-Hash) |
@@ -134,7 +134,7 @@ beacon> mimikatz @lsadump::dcsync /user:DEV\krbtgt
 ## Mimikatz 命令速查
 
 | 命令 | 用途 | 权限要求 |
-|------|------|----------|
+| ------|------|----------|
 | `sekurlsa::logonpasswords` | 转储已登录用户凭据 | SYSTEM |
 | `sekurlsa::ekeys` | 转储 Kerberos 加密密钥 | SYSTEM |
 | `lsadump::sam` | 提取本地 SAM 哈希 | SYSTEM |
@@ -146,6 +146,7 @@ beacon> mimikatz @lsadump::dcsync /user:DEV\krbtgt
 | `dpapi::masterkey /in:... /rpc` | 通过 RPC 获取主密钥 | 目标用户上下文 |
 
 **Cobalt Strike 修饰符**:
+
 - `!` — 执行前提升到 SYSTEM (如 `mimikatz !lsadump::sam`)
 - `@` — 执行前模拟 Beacon 的线程令牌 (如 `mimikatz @lsadump::dcsync`)
 
@@ -156,7 +157,7 @@ beacon> mimikatz @lsadump::dcsync /user:DEV\krbtgt
 ### Hashcat 攻击模式
 
 | 模式 | 参数 | 说明 |
-|------|------|------|
+| ------|------|------|
 | 字典攻击 | `-a 0` | 逐行尝试字典中每个密码 |
 | 字典+规则 | `-a 0 -r rule.file` | 对字典基础词进行变换 |
 | 掩码攻击 | `-a 3` | 基于位置控制密钥空间 |

@@ -14,12 +14,14 @@ Windows Common Log File System driver (`clfs.sys`) processes Base Log File (BLF)
 ## Variant 1: Type Confusion via cidNode.cType Mismatching
 
 CLFS base log files store metadata in `_CLFS_BASE_RECORD_HEADER` w/ arrays of offsets pointing to client contexts (`rgClients[]`) and container contexts (`rgContainers[]`). Each context has `cidNode.cType`:
+
 - `0xC1FDF007` — client context (min size `0xb8` bytes)
 - `0xC1FDF008` — container context (min size `0x60` bytes; contains `pContainer` vtable ptr)
 
 `CClfsBaseFile::ValidateRgOffsets` enforces minimum inter-record spacing based on `cType` — but never verifies record in `rgClients[]` carries client type value. Setting client context's `cType = 0xC1FDF008` → validator applies smaller container spacing (`0x60`), allowing fields at offsets `0x60`–`0x88` to overlap with next container context's fields at `0x00`–`0x28`.
 
 **Exploitation chain:**
+
 1. Craft BLF w/ fake client context where `cidNode.cType = 0xC1FDF008`
 2. Set `pcbContainer` so container file size resolves to user-space address when used as pointer
 3. Open log file — passes `ValidateRgOffsets` due to type confusion
@@ -58,12 +60,14 @@ On `CloseHandle`, `CClfsBaseFilePersisted::RemoveContainer` dereferences corrupt
 **Two-phase Windows 11 exploit (PipeAttribute heap objects):**
 
 **Phase 1 — Arbitrary read:**
+
 1. Create anonymous pipe + add `PipeAttribute`; locate kernel addr via `ZwQuerySystemInformation(SystemBigPoolInformation)`
 2. Heap spray: place `addr_EPROCESS_System & 0xFFFFFFFFFFFFF000` at offset `0xFFFFFFFF`
 3. Fake `CClfsContainer` vftable at `0x5000000`; gadgets: `ClfsEarlierLsn` (sets `RDX = 0xFFFFFFFF`) then `SeSetAccessStateGenericMapping` (copies from `[RDX]` into `PipeAttribute.AttributeValue`)
 4. Read pipe attribute via `NtFsControlFile(0x110038)` → leaks System `_TOKEN` address
 
 **Phase 2 — Token replacement:**
+
 1. Second CLFS trigger; spray `System_token_value` at `0xFFFFFFFF`, target `addr_of_current_EPROCESS.Token - 8`
 2. `SeSetAccessStateGenericMapping` overwrites `EPROCESS.Token` → process is now SYSTEM
 3. Spawn `cmd.exe`
@@ -103,6 +107,7 @@ Get-ChildItem C:\Users\Public\ -Filter "*.blf" -ErrorAction SilentlyContinue
 ```
 
 Detection indicators:
+
 - Creation of multiple `.blf` files in `C:\Users\Public\` by non-standard processes
 - `ZwQuerySystemInformation` with `SystemBigPoolInformation` (class `0x42`)
 - `NtFsControlFile` with codes `0x11003C` / `0x110038` (pipe attribute manipulation)

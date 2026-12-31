@@ -23,6 +23,7 @@ ret
 ### Register conventions at the `syscall` boundary
 
 **User → Kernel**:
+
 - `rax` = System Service Number (SSN) — dense index 0..N into `nt!KiServiceTable`
 - `r10` = arg 1 (was rcx in user convention; kernel reads r10 because syscall clobbers rcx)
 - `rdx` = arg 2
@@ -32,6 +33,7 @@ ret
 - `r11` = saved RFLAGS (syscall instruction semantics)
 
 **Kernel → User return**:
+
 - `rax` = NTSTATUS
 - All other registers preserved per Win64 calling convention (except possibly `r11`, which `sysret` restores)
 
@@ -87,6 +89,7 @@ The SSN is not stable across Windows builds. Patch Tuesday routinely shuffles th
 **Assumption**: the stub you find in ntdll is **not hooked**.
 
 Procedure:
+
 1. PEB walk → locate ntdll.dll base
 2. Export walk (or hash-indexed lookup) → address of target Nt* function
 3. Read `stub[4]` as `uint32_t` → SSN
@@ -148,6 +151,7 @@ This works because the kernel's SSDT (`nt!KiServiceTable`) is populated in the s
 ### Strategy 5 — HWSyscall / hardware breakpoints
 
 Use hardware debug registers (DR0–DR3) to set an execution breakpoint on the `syscall` instruction inside the legitimate ntdll stub. Call the Nt function normally; when execution hits the breakpoint, your VEH handler:
+
 1. Reads current SSN from RAX (`ExceptionRecord->ContextRecord->Rax`)
 2. Modifies context to jump past hooks
 3. Optionally modifies any register / returns alternative SSN
@@ -335,7 +339,7 @@ This is an old technique, heavily signatured. Modern sandboxes / EDRs detect the
 Kernel-mode ETW-TI ("Microsoft-Windows-Threat-Intelligence" provider) emits events for specific syscalls regardless of how they are invoked:
 
 | Event | Triggering syscall |
-|---|---|
+| ---|---|
 | `EtwTiLogAllocExecVm` | `NtAllocateVirtualMemory` with `PAGE_EXECUTE_*` protection |
 | `EtwTiLogProtectExecVm` | `NtProtectVirtualMemory` transitioning to `PAGE_EXECUTE_*` |
 | `EtwTiLogMapExecView` | `NtMapViewOfSection` with `PAGE_EXECUTE_*` |

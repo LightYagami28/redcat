@@ -296,7 +296,7 @@ curl -s -X POST \
 ## Key Concepts
 
 | Concept | Description |
-|---------|-------------|
+| ---------|-------------|
 | **Sensitive Data Exposure** | Unintended disclosure of PII, credentials, financial data, or health records |
 | **Data Over-Exposure** | API returning more data fields than the client needs |
 | **Secret Leakage** | API keys, tokens, or credentials exposed in client-side code or logs |
@@ -309,7 +309,7 @@ curl -s -X POST \
 ## Tools & Systems
 
 | Tool | Purpose |
-|------|---------|
+| ------|---------|
 | **Burp Suite Professional** | Response analysis and regex-based sensitive data scanning |
 | **trufflehog** | Secret detection across git repos, filesystems, and cloud storage |
 | **gitleaks** | Git repository scanning for hardcoded secrets |
@@ -321,15 +321,19 @@ curl -s -X POST \
 ## Common Scenarios
 
 ### Scenario 1: API Key in JavaScript Bundle
+
 The application's JavaScript bundle contains a hardcoded Google Maps API key and a Stripe publishable key. The Stripe key has overly broad permissions, allowing the attacker to create charges.
 
 ### Scenario 2: User API Returns Password Hashes
+
 The `/api/users` endpoint returns complete user objects including bcrypt password hashes. Attackers can extract hashes and attempt offline cracking.
 
 ### Scenario 3: PII in Cached API Responses
+
 The user profile API endpoint returns full SSN and credit card numbers without masking. The endpoint does not set `Cache-Control: no-store`, so responses are cached in the browser and proxy caches.
 
 ### Scenario 4: Git Repository with Database Credentials
+
 The `.git` directory is accessible on the production server. Using git-dumper, the attacker downloads the repository history, finding database credentials committed in an early commit that were later "removed" but remain in git history.
 
 ## Output Format

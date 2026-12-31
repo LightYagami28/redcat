@@ -50,6 +50,7 @@ Understanding the search order is critical for successful hijacking:
 6. Directories in PATH environment variable
 
 **Important notes:**
+
 - `SafeDllSearchMode` is enabled by default (current directory is #5)
 - Known DLLs (in registry) bypass the search
 - DLLs loaded with absolute paths cannot be hijacked
@@ -117,6 +118,7 @@ BOOL WINAPI DllMain(HANDLE hDll, DWORD dwReason, LPVOID lpReserved) {
 ```
 
 **Compilation:**
+
 - x64: `x86_64-w64-mingw32-gcc -shared -o output.dll source.c`
 - x86: `i686-w64-mingw32-gcc -shared -o output.dll source.c`
 
@@ -191,6 +193,7 @@ Threat actors use MSI droppers to stage signed binaries with malicious DLLs:
 4. Code executes under the signed process's identity
 
 **Analysis steps:**
+
 - Use Orca to inspect CustomAction, InstallExecuteSequence, and Binary tables
 - Extract CAB contents: `msiexec /a package.msi /qb TARGETDIR=C:\out`
 - Look for VBScript actions that concatenate/decrypt payloads

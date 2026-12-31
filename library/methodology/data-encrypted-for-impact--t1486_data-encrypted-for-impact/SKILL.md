@@ -138,7 +138,7 @@ $which_openssl rsautl -encrypt -inkey #{public_key_path} -pubin -in #{input_file
 ### Atomic Test 5: PureLocker Ransom Note
 
 building the IOC (YOUR_FILES.txt) for the PureLocker ransomware
-https://www.bleepingcomputer.com/news/security/purelocker-ransomware-can-lock-files-on-windows-linux-and-macos/
+<https://www.bleepingcomputer.com/news/security/purelocker-ransomware-can-lock-files-on-windows-linux-and-macos/>
 
 **Supported Platforms:** windows
 **Elevation Required:** Yes

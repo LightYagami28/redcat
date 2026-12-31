@@ -33,7 +33,7 @@ docker run \
 ### Security Features Reference
 
 | Feature | Purpose | Default | Recommended |
-|---------|---------|---------|-------------|
+| ---------|---------|---------|-------------|
 | `--read-only` | Prevents filesystem writes | Disabled | Enable |
 | `--security-opt=no-new-privileges:true` | Blocks privilege escalation | Disabled | Enable |
 | `--cap-drop=all` | Drops all Linux capabilities | Partial drop | Drop all, add only needed |
@@ -214,7 +214,7 @@ CMD ["node", "server.js"]
 ### Security Anti-Patterns to Avoid
 
 | Anti-Pattern | Risk | Fix |
-|--------------|------|-----|
+| --------------|------|-----|
 | `FROM image:latest` | Unpredictable builds | Pin specific version |
 | `USER root` | Full container compromise | Use non-root user |
 | `ADD http://...` | Supply chain attack | Use COPY |

@@ -56,12 +56,14 @@ getJS --url https://target.example.com
 ```
 
 **Collection sources:**
+
 - Browser DevTools > Sources panel
 - Caido HTTP history filtered to `*.js`
 - Wayback Machine (`https://web.archive.org/web/*/target.example.com/*.js`)
 - `ffuf -u https://target.example.com/FUZZ.js -w wordlist.txt`
 
 **Look for:**
+
 - Routes not in main navigation (`/reports/thirdparty`, `/internal/admin`, `/agent/`)
 - Inter-domain auth flows
 - Auth responses trusting `userid`/`orgid` identifiers vs opaque tokens
@@ -80,6 +82,7 @@ Test: log in to hidden portal → note auth response fields → replay with anot
 ### 2FA Bypass Chained with Hidden Endpoint
 
 If 2FA verification endpoint accepts requests without session cookie from prior step:
+
 1. Discover hidden login portal via JS analysis.
 2. Log in with valid credentials; capture `orgid` + `userid`.
 3. Enumerate victim's `orgid`/`userid` (sequential IDs, IDOR).
@@ -193,6 +196,7 @@ target.example.com/partner/<partner_slug>
 ```
 
 **Detection:**
+
 1. Create any account type (agent, broker, partner).
 2. Inspect redirect URL — look for predictable path components.
 3. Open redirect URL in fresh incognito (no cookies) — if access granted, auth is absent.
@@ -232,7 +236,7 @@ grep -iE 'canActivate|authGuard|isAuthenticated|apiKey|hardcoded|x-api-key' js_b
 ### Session Binding Verification
 
 | Response content | Security assessment |
-|---|---|
+| ---|---|
 | Opaque session token (UUID, JWT with signature) | Secure — verify token validated server-side |
 | `userid` / `orgid` integer or UUID | Likely vulnerable — test replay with other IDs |
 | No token at all (redirect only) | Check if redirect URL is access mechanism |

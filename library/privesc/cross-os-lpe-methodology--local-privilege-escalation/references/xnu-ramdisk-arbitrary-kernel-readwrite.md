@@ -9,6 +9,7 @@ XNU `memdev.c` `mdevrw` function: attacker-controlled `uio->uio_offset` added di
 - Device node openable + read/writable via standard syscalls from target privilege context
 
 General audit patterns:
+
 - `uiomove`/`uiomove64` callers passing user-controlled sizes w/o clamping
 - `copyin`/`copyout` where dest/src address derived from user-controlled offsets w/o validation
 - `base + user_offset` arithmetic w/o bounds check that result stays within device memory region

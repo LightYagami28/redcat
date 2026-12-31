@@ -30,6 +30,7 @@ slipit shell.zip shell.php --depth 15 --prefix "var/www/html/"
 ```
 
 Parameters:
+
 - `shell.zip` — output archive filename
 - `shell.php` — file to embed with traversal path
 - `--depth 15` — number of `../` traversal steps

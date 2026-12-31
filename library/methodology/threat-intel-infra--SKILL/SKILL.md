@@ -90,15 +90,20 @@ Threat actor infrastructure tracking involves monitoring and mapping adversary-c
 ## Key Concepts
 
 ### Infrastructure Pivoting
+
 Pivoting is the technique of using one known indicator to discover related infrastructure. Starting from a known C2 IP address, analysts can pivot via: passive DNS (find domains), reverse WHOIS (find related registrations), SSL certificates (find shared certs), SSH key fingerprints, HTTP response fingerprints, JARM/JA3S hashes, and WHOIS registrant data.
 
 ### Passive DNS
+
 Passive DNS databases record DNS query/response data observed at recursive resolvers. This allows analysts to find historical domain-to-IP mappings, discover domains hosted on a known C2 IP, and identify fast-flux or domain generation algorithm (DGA) behavior.
 
 ### Certificate Transparency
+
 Certificate Transparency (CT) logs publicly record all SSL/TLS certificates issued by CAs. Monitoring CT logs reveals new certificates registered for suspicious domains, helping identify phishing sites and C2 infrastructure before they become active.
 
 ### Network Fingerprinting
+
+
 - **JARM**: Active TLS server fingerprint (hash of TLS handshake responses)
 - **JA3S**: Passive TLS server fingerprint (hash of Server Hello)
 - **HTTP Headers**: Server banners, custom headers, response patterns

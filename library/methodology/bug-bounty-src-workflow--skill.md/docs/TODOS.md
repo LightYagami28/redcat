@@ -19,6 +19,7 @@ Items deferred from the MCP-First Bionic Hunter design review (2026-03-24).
 ## ~~TODO-2: Safe HTTP method policy for autopilot --yolo mode~~ ✅ RESOLVED (2026-04-02)
 
 **Resolution:** Implemented `SafeMethodPolicy` class in `memory/audit_log.py`. Default safe methods: GET/HEAD/OPTIONS. PUT/DELETE/PATCH/POST return `require_approval`. Configurable via `safe_methods` set, disableable via `enabled=False`. 12 tests in `tests/test_safe_method_policy.py`. Integrated into `AutopilotGuard`.
+
 ## ~~TODO-2: Safe HTTP method policy for autopilot --yolo mode~~ ✅ RESOLVED
 
 **Resolved in:** `agents/autopilot.md` Safety Rails section
@@ -37,6 +38,7 @@ Items deferred from the MCP-First Bionic Hunter design review (2026-03-24).
 ## ~~TODO-3: Circuit breaker for autopilot loop~~ ✅ RESOLVED (2026-04-02)
 
 **Resolution:** Implemented `AutopilotGuard` class in `memory/audit_log.py` — integrates existing `CircuitBreaker` + `RateLimiter` + new `SafeMethodPolicy` into a single `check_request()` call. Returns structured decisions: `allow`, `block` (circuit tripped), or `require_approval` (unsafe method). Extracts host from URL automatically. 24 tests in `tests/test_autopilot_guard.py`.
+
 ## ~~TODO-3: Circuit breaker for autopilot loop~~ ✅ RESOLVED
 
 **Resolved in:** `agents/autopilot.md` Circuit Breaker section
@@ -55,6 +57,7 @@ Items deferred from the MCP-First Bionic Hunter design review (2026-03-24).
 ## ~~TODO-4: Fix hunt.py BASE_DIR path resolution~~ ✅ RESOLVED (2026-04-16)
 
 **Resolution:** `hunt.py` was moved from repo root to `tools/` — `TOOLS_DIR` and `BASE_DIR` now resolve correctly via single `os.path.dirname` chain. Verified: `BASE_DIR` matches repo root exactly.
+
 ## ~~TODO-4: Fix hunt.py BASE_DIR path resolution~~ ✅ RESOLVED
 
 **Resolved in:** `tools/hunt.py` lines 25-26
@@ -101,6 +104,7 @@ Items deferred from the MCP-First Bionic Hunter design review (2026-03-24).
 ## TODO-8: Missing test coverage (partially resolved)
 
 **What:** 4 test gaps identified in /autoplan eng review:
+
 1. ✅ Concurrent-write stress test for `AuditLog` (2 cases in `test_rotation.py::TestConcurrentWrites`, 2026-04-30) — `HuntJournal` removed in 97d4efb so no longer applicable
 2. ⏳ End-to-end hunt loop integration test (recon → rank → hunt → validate → report as a sequence)
 3. ✅ Disk-full OSError propagation test (`test_rotation.py::TestDiskFullPropagation`, 2026-04-30)
@@ -115,6 +119,7 @@ Items deferred from the MCP-First Bionic Hunter design review (2026-03-24).
 ## ~~TODO-5: Define canonical recon output format + legacy adapter~~ ✅ RESOLVED (2026-04-02)
 
 **Resolution:** Implemented `tools/recon_adapter.py` — `ReconAdapter` class reads from nested directory format (canonical), with fallback paths for flat-file compat. `normalize()` creates all missing stubs brain.py expects (priority/, api_specs/, urls/graphql.txt, resolved.txt). Builds prioritized_hosts.json and attack_surface.md from live data. 31 tests in `tests/test_recon_adapter.py`.
+
 ## ~~TODO-5: Define canonical recon output format + legacy adapter~~ ✅ RESOLVED
 
 **Resolved in:** `tools/recon_adapter.py`

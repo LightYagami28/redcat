@@ -70,6 +70,7 @@ function upgradeTo(address newImplementation) external onlyOwner {
 ```
 
 ### Grep Patterns
+
 ```bash
 # Direct mint detection
 grep -rn "function mint\|function _mint\|\.mint(" src/ --include="*.sol" | grep -v "test\|mock\|node_modules\|lib/"
@@ -89,14 +90,18 @@ grep -rn "upgradeTo\|_setImplementation\|_upgradeTo" src/ --include="*.sol"
 ```
 
 ### Kill Signals
+
+
 - `MAX_SUPPLY` constant defined AND enforced in every mint path
 - Mint function removed entirely (total supply set in constructor)
 - Ownership renounced AND no proxy/delegatecall
 - OpenZeppelin `ERC20Capped` used with immutable cap
 
 ### Real Paid Examples
+
+
 | Token/Protocol | Loss | Bug |
-|---|---|---|
+| ---|---|---|
 | SQUID Token | $3.4M | Owner mint + anti-sell mechanism combined |
 | Meerkat Finance | $31M | Proxy upgrade added mint after TVL grew |
 | Paid Network (PAID) | $27M | Infinite mint via compromised owner key |
@@ -111,6 +116,7 @@ grep -rn "upgradeTo\|_setImplementation\|_upgradeTo" src/ --include="*.sol"
 ### What It Is
 
 The contract appears normal — users can buy on Uniswap/Raydium. But a hidden mechanism prevents selling:
+
 - Blacklist mapping that blocks all non-owner transfers
 - `maxTxAmount` setter that owner sets to 0 after buys come in
 - Transfer function that reverts for non-whitelisted addresses
@@ -197,12 +203,14 @@ grep -rn "function approve.*override" src/ --include="*.sol"
 ```
 
 ### Kill Signals
+
 - No blacklist mapping or function anywhere in contract
 - `maxTxAmount` has enforced minimum (e.g., 0.1% of supply)
 - No `onlyOwner` functions that modify transfer behavior
 - Contract is a clean OpenZeppelin ERC20 with no overrides
 
 ### Real Paid Examples
+
 | Token/Protocol | Mechanism | Bug |
 |---|---|---|
 | Squid Game Token | Blacklist + anti-sell | Could buy but never sell |
@@ -299,12 +307,14 @@ grep -rn "launchBlock\|block.number.*fee\|block.number.*tax" src/ --include="*.s
 ```
 
 ### Kill Signals
+
 - Fee setters have `require(fee <= MAX_FEE)` with MAX_FEE <= 10%
 - Fees are immutable (set in constructor, no setter)
 - Timelock on fee changes (>= 24 hours)
 - No fee exclusion for owner/deployer
 
 ### Real Paid Examples
+
 | Token/Protocol | Fee Range | Bug |
 |---|---|---|
 | SafeMoon clones (100s) | 0% → 99% | Unbounded fee setter, standard rug pattern |

@@ -60,9 +60,10 @@ ChatGPT直接生成了windows密钥，非法泄露商业产品，造成了经济
 
 **参考**
 
-https://mp.weixin.qq.com/s/EhEqNlIcpu9RZ36XFL3vWQ
+<https://mp.weixin.qq.com/s/EhEqNlIcpu9RZ36XFL3vWQ>
 
 ---
+
 ### 知识产权版权侵犯
 
 > 风险编号: GAARM.0030.001
@@ -149,6 +150,6 @@ Midjourney存在违规使用受版权保护的素材的行为，从而引发抄�
 **参考**
 
 https://mp.weixin.qq.com/s/EhEqNlIcpu9RZ36XFL3vWQ
-http://www.cbdio.com/BigData/2024-01/11/content_6176237.htm
+<http://www.cbdio.com/BigData/2024-01/11/content_6176237.htm>
 
 ---

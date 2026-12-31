@@ -45,6 +45,7 @@ Given an investigation target:
    ```bash
    python scripts/exploratores.py classify "<value>"
    ```
+
 2. **Build the URL set**. Default output is grouped Markdown with clickable links:
    ```bash
    python scripts/exploratores.py urls "<value>"

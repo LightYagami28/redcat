@@ -116,6 +116,7 @@ If Burp MCP is NOT available, skip this section entirely — all recon works wit
 ## 5-Minute Kill Check
 
 After running, if:
+
 - All hosts return 403 or static pages
 - 0 API endpoints with ID parameters
 - 0 nuclei medium/high findings

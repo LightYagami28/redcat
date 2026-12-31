@@ -26,7 +26,7 @@ The authorization database at `/var/db/auth.db` stores permissions for sensitive
 The `rules` table contains authorization rules with these key columns:
 
 | Column | Description |
-|--------|-------------|
+| --------|-------------|
 | `name` | Unique identifier for the rule |
 | `type` | Rule type (1 or 2) defining authorization logic |
 | `class` | Rule category: `allow`, `deny`, `user`, `rule`, or `evaluate-mechanisms` |
@@ -86,7 +86,7 @@ sudo tail -f /var/log/authd.log
 ### Admin Authentication Rights
 
 | Right Name | Purpose | Key Properties |
-|------------|---------|----------------|
+| ------------|---------|----------------|
 | `authenticate-admin-nonshared` | Authenticate as administrator | `group: admin`, `shared: false`, `timeout: 30` |
 | `authenticate-admin` | Shared admin authentication | `group: admin`, `shared: true` |
 | `system.privilege.admin` | Admin privilege access | Requires admin authentication |
@@ -94,7 +94,7 @@ sudo tail -f /var/log/authd.log
 ### System Modification Rights
 
 | Right Name | Purpose |
-|------------|----------|
+| ------------|----------|
 | `com.apple.tcc.util.admin` | Modify TCC (privacy) settings |
 | `system.privilege.install` | Install software |
 | `system.privilege.network` | Network configuration |
@@ -115,6 +115,7 @@ sudo sqlite3 -header -csv /var/db/auth.db "SELECT * FROM rules" > auth_rules.csv
 ### Step 2: Analyze High-Value Rules
 
 Focus on rules that:
+
 - Grant admin privileges (`authenticate-admin*`)
 - Allow system modifications (`system.privilege.*`)
 - Have `class: allow` (unconditional access)
@@ -201,6 +202,7 @@ Create a structured report:
 ```
 
 **Analysis**: This rule requires admin authentication to modify TCC (privacy) settings. The `authenticate-admin-nonshared` subrule means:
+
 - User must be in `admin` group
 - Authentication is not shared across sessions
 - 30-second timeout
@@ -231,6 +233,7 @@ Use the bundled `query-auth-db.sh` script for common authorization database quer
 ## When to Use This Skill
 
 Use this skill when:
+
 - Conducting macOS security assessments
 - Investigating privilege escalation paths
 - Auditing system authorization configurations

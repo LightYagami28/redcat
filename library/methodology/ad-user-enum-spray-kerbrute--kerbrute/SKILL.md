@@ -30,7 +30,7 @@ kerbrute bruteuser -d domain.local --dc dc.domain.local passwords.txt john.doe
 ## Sub-commands
 
 | Command | Description |
-|---------|-------------|
+| ---------|-------------|
 | `userenum` | Enumerate valid usernames via Kerberos pre-auth |
 | `passwordspray` | Spray a single password against many users |
 | `bruteuser` | Brute-force a single user's password |

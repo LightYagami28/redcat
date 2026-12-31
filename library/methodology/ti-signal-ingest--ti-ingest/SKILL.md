@@ -12,6 +12,7 @@ Convert a threat-intel signal into a queued engagement-scope row that the Exploi
 ## Trigger
 
 Two modes:
+
 - **Prompt-invoked**: an analyst runs the skill against a `signal.json` they have on hand.
 - **Scheduled poll**: the cloud-agent runtime polls `{OUTPUT_DIR}/inbox/` on a cron (default every 15 minutes) and processes any new signal files it finds.
 

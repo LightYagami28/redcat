@@ -48,7 +48,7 @@ From SSRF, IMDSv2 was historically reachable when the SSRF allowed setting custo
 ### Privilege Escalation Paths
 
 | Path | Required Permission | Outcome |
-|------|---------------------|---------|
+| ------|---------------------|---------|
 | `iam:PassRole` + `lambda:CreateFunction` | Pass any role to Lambda you create | Run code as that role |
 | `iam:PassRole` + `ec2:RunInstances` | Pass any role to EC2 instance | IMDS → role creds |
 | `iam:CreatePolicyVersion` + `iam:SetDefaultPolicyVersion` | Edit your own policy | Self-elevate |
@@ -144,7 +144,7 @@ curl -H "Metadata:true" \
 ### Privilege Escalation Paths
 
 | Path | Required Role / Permission | Outcome |
-|------|---------------------------|---------|
+| ------|---------------------------|---------|
 | User Access Administrator on self/sub | Grant self Owner | Subscription Owner |
 | App Registration owner | Add cert/secret, mint app-only tokens | App's permissions |
 | Virtual Machine Contributor + Reader on KV | Run command on VM with MSI → KV | Secrets |
@@ -276,6 +276,7 @@ gcloud projects list --filter="parent.id=<folder-id>"
 ### CI/CD as the Pivot
 
 Most cloud takeovers in 2024-2025 start with CI tokens:
+
 - GitHub Actions OIDC misconfigured → assume any AWS role with weak `sub` claim
 - GitLab CI pushed to wrong branch → gains prod role
 - Jenkins agent with cloud credentials in env
@@ -307,11 +308,11 @@ ECR/ACR/Artifact Registry — if you have push perms on a tag in use by producti
 ## Tooling Matrix
 
 | Tool | AWS | Azure | GCP | Use |
-|------|-----|-------|-----|-----|
+| ------|-----|-------|-----|-----|
 | ScoutSuite | ✓ | ✓ | ✓ | Posture audit |
 | Prowler | ✓ | ✓ | ✓ | CIS/PCI checks |
-| Pacu | ✓ |   |   | Offensive framework |
-| CloudGoat | ✓ |   |   | Vulnerable lab |
+| Pacu | ✓ | |   | Offensive framework |
+| CloudGoat | ✓ | |   | Vulnerable lab |
 | BloodHound + AzureHound |   | ✓ |   | Graph-based escalation |
 | ROADtools |   | ✓ |   | AAD recon + offline analysis |
 | MicroBurst |   | ✓ |   | PS-based offensive |

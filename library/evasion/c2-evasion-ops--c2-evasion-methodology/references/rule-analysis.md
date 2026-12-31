@@ -124,7 +124,7 @@ xxd beacon.exe | grep "48 81 ec a8 01"
 ## Decision Matrix
 
 | Pattern Type | Compiler Flag | Source Change | Both Needed |
-|--------------|--------------|---------------|-------------|
+| --------------|--------------|---------------|-------------|
 | Function prologue | ✅ Often enough | ✅ Alternative | Rare |
 | String bytes | ❌ No effect | ✅ Required | N/A |
 | API sequence | ⚠️ May help | ✅ Required | Sometimes |

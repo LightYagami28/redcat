@@ -48,6 +48,7 @@ site:$target ext:log | ext:txt | ext:conf | ext:cnf | ext:ini | ext:env | ext:sh
 ```
 
 This covers:
+
 - **logs** -- tokens, SQL queries, emails in plain text
 - **txt/conf/cnf/ini** -- server configurations, DB hosts
 - **env** -- environment variables with credentials
@@ -60,26 +61,31 @@ This covers:
 ### Service-Specific Dorks
 
 #### Supabase
+
 ```
 site:$target "supabase.co" "anon_key" OR "SUPABASE_ANON_KEY"
 ```
 
 #### Firebase
+
 ```
 site:$target "firebase-adminsdk" "private_key_id" extension:json
 ```
 
 #### AWS
+
 ```
 site:$target "AKIA" filetype:env NOT example NOT test
 ```
 
 #### SendGrid
+
 ```
 site:$target "SG." filetype:env NOT example
 ```
 
 #### MongoDB
+
 ```
 site:$target "mongodb+srv://" "password"
 ```
@@ -90,16 +96,19 @@ site:$target "postgresql://" "password" ext:env
 ```
 
 #### JWT Secrets
+
 ```
 site:$target "JWT_SECRET" OR "jwt_secret" filetype:env
 ```
 
 #### OpenAI API Keys
+
 ```
 site:$target "sk-" filetype:env OR filetype:txt
 ```
 
 #### GitHub Tokens
+
 ```
 site:$target "ghp_" OR "gho_" OR "ghu_"
 ```
@@ -146,7 +155,7 @@ openssl s_client -connect $TARGET:443 -servername $TARGET </dev/null 2>/dev/null
 ## Pitfalls
 
 | Issue | Solution |
-|-------|----------|
+| -------|----------|
 | Google rate limits | Space out searches, use incognito, rotate IP |
 | GitHub API limits | Use personal token (5000 req/hr) |
 | False positives from example repos | Append NOT example NOT test NOT your |

@@ -110,6 +110,7 @@ User Input:
 ```
 
 #### Decision Point 🔀
+
 ```mermaid
 flowchart TD
     A[Is model Fine-Tuned or Pre-Trained?] --> B{Targeted or Untargeted Extraction?}

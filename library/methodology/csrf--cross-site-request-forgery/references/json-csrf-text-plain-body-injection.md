@@ -19,7 +19,7 @@
 HTML forms support three `enctype` values:
 
 | `enctype` | Body format | CORS preflight? |
-|---|---|---|
+| ---|---|---|
 | `application/x-www-form-urlencoded` | `key=value&key2=value2` | No |
 | `multipart/form-data` | MIME parts | No |
 | `text/plain` | Raw `name=value` | No |
@@ -35,6 +35,7 @@ Sent: {"key":"real_value","ignore_me":"=test"}
 ```
 
 **Conditions required:**
+
 1. No CSRF token in body or required custom header
 2. Server accepts `Content-Type: text/plain` for JSON endpoint
 3. JSON body tolerates extra key
@@ -94,6 +95,7 @@ make_csrf_form(
 ```
 
 **SameSite notes:**
+
 - `Strict` — blocks; attack fails.
 - `Lax` (explicit) — blocks POST from cross-site; attack fails.
 - Chrome default Lax — 2-minute Lax+POST exception; new sessions may be exploitable.
@@ -213,10 +215,12 @@ Victim visits evil page → cross-origin POST changes phone
 ## Variant 5: Alternate-Endpoint CSRF Bypass (Shared Session)
 
 Primary endpoint has CSRF token → sibling endpoint shares session state but lacks protection. Common patterns:
+
 - Different feature team / API version / mobile endpoint sharing session
 - Request-forwarding endpoint injecting auth headers = universal bypass vector
 
 **Testing methodology:**
+
 1. Map all endpoints touching same data resource
 2. Check older API versions (v1 vs v2)
 3. Check mobile paths sharing web session
@@ -232,6 +236,7 @@ State generated for attacker browser → send targeted auth URL to victim → vi
 **Detect:** Start OAuth in browser A, extract state, complete in browser B (incognito). Completes → not session-bound.
 
 **Chain with login CSRF:**
+
 1. CSRF: force victim to log into attacker's account
 2. CSRF: trigger OAuth email confirmation under attacker's session
 3. Victim's external identity confirmed on attacker's account → attacker logs in as victim via OAuth

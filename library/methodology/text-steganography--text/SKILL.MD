@@ -12,6 +12,7 @@ A skill for detecting and decoding hidden data embedded in text through Unicode 
 ## When to use this skill
 
 Use this skill when:
+
 - Analyzing text files that might contain hidden messages
 - Working on CTF challenges involving steganography
 - Text appears normal but you suspect covert data
@@ -24,6 +25,7 @@ Use this skill when:
 ### 1. Unicode Homoglyphs
 
 Different Unicode codepoints that render identically:
+
 - Latin `a` (U+0061) vs Cyrillic `а` (U+0430)
 - Latin `e` vs Cyrillic `е`
 - Latin `o` vs Cyrillic `о`
@@ -34,6 +36,7 @@ Different Unicode codepoints that render identically:
 ### 2. Zero-Width Characters
 
 Invisible characters used as covert channels:
+
 - Zero-width space (U+200B)
 - Zero-width non-joiner (U+200C)
 - Zero-width joiner (U+200D)
@@ -44,6 +47,7 @@ Invisible characters used as covert channels:
 ### 3. Whitespace Patterns
 
 Encoding through whitespace variations:
+
 - Spaces vs tabs
 - Trailing spaces
 - Line-length patterns
@@ -54,6 +58,7 @@ Encoding through whitespace variations:
 ### 4. Bidirectional Control Characters
 
 Characters that can visually reorder text:
+
 - Left-to-right mark (U+200E)
 - Right-to-left mark (U+200F)
 - Bidirectional override characters
@@ -83,11 +88,13 @@ cat file.txt | python3 scripts/inspect_codepoints.py
 ```
 
 This outputs:
+
 - Position index
 - Hex codepoint value
 - Character representation
 
 Look for:
+
 - Non-ASCII characters (ord > 127)
 - Unexpected whitespace
 - Zero-width characters
@@ -98,16 +105,19 @@ Look for:
 Based on codepoint inspection:
 
 **If you find homoglyphs:**
+
 - Map each character to its codepoint
 - Look for patterns in the codepoint values
 - Try converting to binary or extracting specific bits
 
 **If you find zero-width characters:**
+
 - Count occurrences between visible characters
 - Map presence/absence to binary (1 = present, 0 = absent)
 - Decode as binary data
 
 **If you find whitespace patterns:**
+
 - Compare space vs tab usage
 - Check trailing spaces on each line
 - Look for line-length variations
@@ -127,15 +137,18 @@ This extracts `unicode-range` values, concatenates the hex codepoints, and decod
 Common encoding schemes:
 
 **Binary encoding:**
+
 - Homoglyph presence = 1, absence = 0
 - Zero-width character present = 1, absent = 0
 - Space = 0, tab = 1
 
 **Direct codepoint extraction:**
+
 - Extract specific bits from codepoint values
 - Convert codepoint sequences to ASCII
 
 **Hex concatenation:**
+
 - Concatenate hex values from unicode-range
 - Decode as bytes with `xxd -r -p`
 
@@ -149,7 +162,7 @@ Common encoding schemes:
 
 4. **Check for flags**: CTF challenges often hide flags like `flag{...}` or `CTF{...}`.
 
-5. **Use online tools**: For complex homoglyph analysis, try the Unicode steganography playground at https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder
+5. **Use online tools**: For complex homoglyph analysis, try the Unicode steganography playground at <https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder>
 
 ## Example scenarios
 
@@ -158,6 +171,7 @@ Common encoding schemes:
 **Input**: A text file that looks normal but you suspect hidden data
 
 **Process**:
+
 1. Run `inspect_codepoints.py` on the file
 2. Look for non-ASCII characters or zero-width characters
 3. Map patterns to binary or extract codepoint values
@@ -168,6 +182,7 @@ Common encoding schemes:
 **Input**: A CSS file with suspicious unicode-range declarations
 
 **Process**:
+
 1. Run `extract_css_ranges.py` on the CSS file
 2. The script extracts and decodes the unicode-range values
 3. Output should be the hidden bytes
@@ -177,6 +192,7 @@ Common encoding schemes:
 **Input**: Text that seems to have extra spacing or rendering issues
 
 **Process**:
+
 1. Run `inspect_codepoints.py` to find zero-width characters
 2. Map character positions to binary
 3. Decode binary to ASCII

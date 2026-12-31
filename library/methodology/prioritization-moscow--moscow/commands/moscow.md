@@ -14,24 +14,28 @@ What are we prioritizing for? What are the constraints (time, budget, capacity)?
 **Prioritized List**
 
 ### Must Have (Critical)
+
 *Without these, the project fails or is pointless*
 
 - [ ] [Item] — [Why it's a must]
 - [ ] [Item] — [Why it's a must]
 
 ### Should Have (Important)
+
 *Significantly adds value; painful to omit but project survives*
 
 - [ ] [Item] — [Value it adds]
 - [ ] [Item] — [Value it adds]
 
 ### Could Have (Nice to Have)
+
 *Desirable if time permits; low impact if cut*
 
 - [ ] [Item] — [Why it's optional]
 - [ ] [Item] — [Why it's optional]
 
 ### Won't Have (Not This Time)
+
 *Explicitly out of scope; may revisit later*
 
 - [ ] [Item] — [Why it's deferred]
@@ -40,13 +44,14 @@ What are we prioritizing for? What are the constraints (time, budget, capacity)?
 **Effort Distribution**
 
 | Category | Items | Est. Effort % |
-|----------|-------|---------------|
+| ----------|-------|---------------|
 | Must | X | ≤60% |
 | Should | X | ~20% |
 | Could | X | ~10% |
 | Won't | X | 0% (deferred) |
 
 **Red Flags**
+
 - If Must > 60% of effort: scope may be too large
 - If no Won'ts: probably not being honest about constraints
 - If everything is Must: priorities haven't been set

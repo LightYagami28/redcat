@@ -296,6 +296,7 @@ Randomness:
 **When the user asks about key management:**
 
 **Key Length Recommendations (2025):**
+
 | Algorithm | Minimum | Recommended | Notes |
 |-----------|---------|-------------|-------|
 | RSA | 2048-bit | 3072-bit | NIST recommends 3072+ post-2030 |

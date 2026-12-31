@@ -5,6 +5,7 @@
 Modern web apps declare API surface in JS bundles — fetch calls, XHR, route defs, GraphQL ops. JS-analysis agent and jxscout extract these. Caido captures actual HTTP traffic through proxy.
 
 **Gap** = endpoints declared in JS with no corresponding Caido traffic. Never exercised because:
+
 - crawler missed UI flow triggering request
 - endpoint requires specific user interaction (button click, form submit)
 - endpoint behind client-side gating (role check, feature flag)
@@ -22,6 +23,7 @@ Unhit endpoints are #1 source of undiscovered vulns in mature engagements:
 ## Worked Example
 
 ### Declared (from JS analysis)
+
 ```
 POST /api/v1/quiz          → fields: ailment_id, answers[], email
 PUT  /api/v1/profile       → fields: name, email, phone, avatar, birthday, address
@@ -33,6 +35,7 @@ GET  /api/v1/users/{id}    → no fields (GET)
 ```
 
 ### Observed (from Caido)
+
 ```
 POST /api/v1/quiz
 PUT  /api/v1/profile       (only name, email seen in body)
@@ -41,6 +44,7 @@ GET  /api/v1/users/456
 ```
 
 ### Gap (declared - observed)
+
 ```
 GET  /api/v1/admin/users    → score: 5 (admin) = 5          → DISPATCH
 POST /api/v1/admin/users    → score: 5 (admin) + 2 (POST) + 1 (fields) = 8 → DISPATCH
@@ -49,6 +53,7 @@ POST /api/v1/payment        → score: 4 (payment) + 2 (POST) + 1 (fields) = 7 �
 ```
 
 ### ENRICH (observed with new context)
+
 ```
 PUT /api/v1/profile → fields [phone, avatar, birthday, address] not seen in Caido
                     → ENRICH: potential mass assignment surface

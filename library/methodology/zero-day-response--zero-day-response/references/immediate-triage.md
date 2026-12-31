@@ -24,7 +24,7 @@ exposure_score = (internet_facing × 3) + (data_sensitivity × 2) + (patch_compl
 Prioritization tiers:
 
 | Score | Tier | Action |
-|---|---|---|
+| ---|---|---|
 | >= 8 | Critical | Immediate compensating control; consider service isolation |
 | 5-7 | High | Compensating control within 4 hours |
 | 2-4 | Medium | Compensating control within 24 hours |

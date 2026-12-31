@@ -10,12 +10,14 @@
 **持久化** — 重新获得或维持对被入侵机器访问的方法，无需再次执行初始入侵步骤。
 
 **持久化决策考虑**:
+
 - 工作站易变性(用户注销/重启)
 - 初始访问途径(钓鱼 > 需要持久化；Assumed Breach > 较不紧迫)
 - 威胁模拟需求
 - 检测风险 vs 保持访问的平衡
 
 **持久化级别**:
+
 - **用户态**: 作为当前用户上下文执行 (HKCU注册表, 启动文件夹, 用户计划任务)
 - **提升态 (SYSTEM)**: 需要本地管理员权限 (HKLM注册表, 系统服务, WMI事件)
 
@@ -26,6 +28,7 @@
 ### 2.1 用户态计划任务
 
 **触发器类型**:
+
 - 基于时间 (每小时/每天/每周)
 - 用户登录时
 - 计算机空闲时
@@ -52,6 +55,7 @@ beacon> execute-assembly C:\Tools\SharPersist\SharPersist\bin\Release\SharPersis
 ```
 
 **参数说明**:
+
 - `-t schtask`: 计划任务技术
 - `-c`: 要执行的命令
 - `-a`: 命令参数
@@ -102,13 +106,14 @@ beacon> execute-assembly C:\Tools\SharPersist\SharPersist\bin\Release\SharPersis
 ```
 
 **参数说明**:
+
 - `-k hkcurun`: 注册表键 (hkcurun / hklmrun)
 - `-v "Updater"`: 值名称
 
 ### 4.2 HKCU vs HKLM 自启动
 
 | 类型 | 触发条件 | 执行上下文 |
-|------|----------|-----------|
+| ------|----------|-----------|
 | HKCU Autorun | 配置单元所有者登录 | 该用户上下文 |
 | HKLM Autorun | **任何用户**登录 | 登录用户上下文 (非SYSTEM) |
 
@@ -144,6 +149,7 @@ beacon> execute-assembly C:\Tools\SharPersist\SharPersist\bin\Release\SharPersis
 ```
 
 **服务属性**:
+
 - 状态: STOPPED
 - 启动类型: AUTO_START
 - 触发: 机器重启时自动启动
@@ -152,7 +158,7 @@ beacon> execute-assembly C:\Tools\SharPersist\SharPersist\bin\Release\SharPersis
 ### 5.2 服务属性速查
 
 | 属性 | 说明 |
-|------|------|
+| ------|------|
 | **Binary Path** | 服务可执行文件路径 |
 | **Startup Type** | Automatic / Auto(Delayed) / Manual / Disabled |
 | **Service Status** | Running / Stopped / StartPending / StopPending |
@@ -162,6 +168,7 @@ beacon> execute-assembly C:\Tools\SharPersist\SharPersist\bin\Release\SharPersis
 ### 5.3 利用服务进行持久化 (权限提升后的变体)
 
 之前用于权限提升的服务操控技术也可用于持久化:
+
 - **未引用路径 + 可写目录**: 放置恶意二进制
 - **弱服务权限**: 修改 binPath
 - **弱二进制权限**: 覆盖服务二进制
@@ -175,7 +182,7 @@ beacon> execute-assembly C:\Tools\SharPersist\SharPersist\bin\Release\SharPersis
 ### 6.1 WMI 持久化三要素
 
 | 类 | 用途 |
-|----|------|
+| ----|------|
 | `__EventConsumer` | 执行的操作 (payload执行) |
 | `__EventFilter` | 触发器条件 (WMI查询) |
 | `__FilterToConsumerBinding` | 将Consumer和Filter绑定 |
@@ -217,6 +224,7 @@ beacon> powershell Unregister-MaliciousWmiEvent -EventName WmiBackdoor
 ### 7.2 使用 Process Monitor 发现可劫持COM
 
 **过滤条件**:
+
 - 操作: `RegOpenKey`
 - 结果: `NAME NOT FOUND`
 - 路径: 以 `InprocServer32` 结尾
@@ -253,6 +261,7 @@ $tasks = Get-ScheduledTask | Where-Object { $_.Actions.ClassId -ne $null }
 ### 8.1 Cobalt Strike 内置方法
 
 Cobalt Strike 本身不包含专门的持久化命令。所有持久化通过以下方式实现:
+
 - `execute-assembly` + SharPersist
 - `powershell` + 自定义脚本
 - `upload` + `run` 手动配置
@@ -260,7 +269,7 @@ Cobalt Strike 本身不包含专门的持久化命令。所有持久化通过以
 ### 8.2 载荷格式选择
 
 | 场景 | 推荐载荷格式 |
-|------|-------------|
+| ------|-------------|
 | 用户态持久化 | PowerShell cradle / HTA |
 | SYSTEM态持久化 | SVC EXE / TCP Beacon |
 | 有Web代理环境 | DNS Beacon / P2P Beacon |
@@ -340,7 +349,7 @@ WantedBy=multi-user.target
 ### 10.2 持久化选择决策矩阵
 
 | 方法 | 权限需求 | 持久性 | 隐蔽性 | 复杂度 |
-|------|---------|--------|--------|--------|
+| ------|---------|--------|--------|--------|
 | 计划任务 (用户态) | 用户 | 中 | 中 | 低 |
 | 启动文件夹 | 用户 | 低 | 低 | 低 |
 | 注册表 HKCU Run | 用户 | 高 | 中 | 低 |
@@ -352,12 +361,14 @@ WantedBy=multi-user.target
 ### 10.3 蓝队检测视角
 
 **易检测持久化**:
+
 - 异常的注册表Run键
 - 非标准命名的计划任务
 - 用户目录中的可执行文件
 - 新增的Windows服务
 
 **难检测持久化**:
+
 - 使用合法COM对象的COM劫持
 - 模仿现有任务名称的WMI事件
 - 伪装为系统组件的服务

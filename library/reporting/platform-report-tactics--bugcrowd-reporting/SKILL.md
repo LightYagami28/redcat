@@ -36,7 +36,7 @@ Never select a VRT that misrepresents the bug just to get a higher default sever
 ### 1.3 Common mappings worth knowing
 
 | Finding type | First-choice VRT | Fallback |
-|---|---|---|
+| ---|---|---|
 | ATO via missing 2FA on password change | Broken Authentication & Session Management → Second Factor Authentication (2FA/MFA) → Bypass | Broken Auth → Authentication Bypass → Other |
 | Password oracle without rate limit | Broken Authentication & Session Management → Authentication Bypass → Other | Server Security Misconfiguration → No Rate Limiting on Form → Login |
 | GraphQL introspection / APQ allowlist bypass | Server Security Misconfiguration → Other (justify in body) | Broken Access Control → Other |
@@ -58,6 +58,7 @@ Bugcrowd's form lets you manually set Technical Severity *separate from the VRT 
 ### 2.1 When to override
 
 Override the VRT default when:
+
 - The chained outcome is a higher severity than the standalone bug class (chain → ATO)
 - The VRT category is approximate and its default doesn't reflect the actual impact class
 - The program's own Focus Areas explicitly list this outcome at a higher severity than VRT's default

@@ -26,6 +26,7 @@ When you encounter a login page, perform these checks first:
 - Test if session cookies can be forged or omitted
 
 ### 3. Parameter Manipulation
+
 - Submit the form without any parameters
 - Submit with only one parameter (username OR password)
 - Try empty values for both fields
@@ -34,6 +35,7 @@ When you encounter a login page, perform these checks first:
 ## Language-Specific Exploits
 
 ### PHP Comparison Errors
+
 PHP's loose comparison can be exploited with array parameters:
 
 ```
@@ -47,11 +49,13 @@ These payloads can cause PHP to compare arrays to strings, potentially bypassing
 ### Content-Type Manipulation
 
 **Change to JSON:**
+
 - Set `Content-Type: application/json`
 - Send credentials as JSON: `{"username": "admin", "password": "test"}`
 - Try boolean values: `{"username": "admin", "password": true}`
 
 **JSON in GET Request:**
+
 - If POST is blocked, try GET with JSON body
 - Set `Content-Type: application/json` on GET request
 - Send JSON payload in request body
@@ -240,6 +244,7 @@ After login, pages often redirect users. Test for open redirects:
 ## Additional Checks
 
 ### Username Enumeration
+
 - Check error messages for "user not found" vs "wrong password"
 - Test timing differences between valid/invalid usernames
 - Look for different response sizes or headers
@@ -254,6 +259,7 @@ After login, pages often redirect users. Test for open redirects:
 ## Automatic Tools
 
 ### HTLogin
+
 - Tool: [HTLogin](https://github.com/akinerkisa/HTLogin)
 - Purpose: Automated login bypass testing
 - Usage: Scan login forms for common bypass techniques

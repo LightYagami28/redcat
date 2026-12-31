@@ -43,6 +43,7 @@ mitre_attack:
 ## When to Use
 
 Use this skill when:
+
 - Building a SOAR playbook that automatically enriches SIEM alerts with threat intelligence context before routing to analysts
 - Creating a Python pipeline for bulk IOC enrichment from phishing email submissions
 - Reducing analyst mean time to triage (MTTT) by pre-populating alert context with VT, Shodan, and MISP data
@@ -140,6 +141,7 @@ def enrich_hash(sha256: str, vt_key: str) -> EnrichmentResult:
 ### Step 3: Build SOAR Playbook (Cortex XSOAR)
 
 In Cortex XSOAR, create an enrichment playbook:
+
 1. **Trigger**: Alert created in SIEM (via webhook or polling)
 2. **Extract IOCs**: Use "Extract Indicators" task with regex patterns for IP, domain, URL, hash
 3. **Parallel enrichment**: Fan-out to multiple enrichment tasks simultaneously
@@ -190,6 +192,7 @@ def retry_on_429(max_retries=3):
 ### Step 5: Metrics and Tuning
 
 Track pipeline performance weekly:
+
 - **Enrichment latency**: Target <30 seconds from alert trigger to enriched output
 - **API success rate**: Target >99% (identify rate limit or outage events)
 - **True positive rate**: Track analyst overrides of automated confidence scores
@@ -198,7 +201,7 @@ Track pipeline performance weekly:
 ## Key Concepts
 
 | Term | Definition |
-|------|-----------|
+| ------|-----------|
 | **SOAR** | Security Orchestration, Automation, and Response — platform for automating security workflows and integrating disparate tools |
 | **Enrichment Playbook** | Automated workflow sequence that adds contextual intelligence to raw security events |
 | **Rate Limiting** | API provider restrictions on request frequency (e.g., VT free: 4 requests/minute); pipelines must respect these limits |

@@ -18,7 +18,7 @@ The core principle: **Bug-bounty evidence is meant to convince a triager. Anythi
 Every PoC artifact (screenshot, HAR, raw HTTP request, terminal transcript) potentially contains data that needs different treatment.
 
 | Category | Examples | Treatment |
-|---|---|---|
+| ---|---|---|
 | **Your-account secrets** | Session cookies, OAuth tokens, refresh tokens, API keys | Always redact. Even in private bug-bounty platform attachments. Your account, your session — protect it. |
 | **Other users' PII** | Real names, emails, phone numbers, addresses, profile photos, account IDs | Redact unless explicitly demonstrating cross-account impact. Even then, mask faces and minimize the data you display. |
 | **Triager-useful metadata** | Trace IDs (`x-datadog-trace-id`), request IDs, server timestamps, your test account UID/email, GraphQL operation names, response shapes | **Leave visible** — these help the triager correlate to logs and reproduce. |
@@ -49,15 +49,18 @@ The session cookie value is the highest-value secret in any PoC. Mask:
 ### 2.3 Redaction methods (ranked by practicality)
 
 **Method A — Don't capture the cookies in the first place** (preferred when possible)
+
 - For DevTools Console PoCs: use `credentials: 'include'` so the browser sends cookies automatically. Console output won't echo the cookie. Screenshot the Console output, never the Network tab Headers panel.
 - For Burp Repeater PoCs: drag the bottom request/response panel divider DOWN to hide the request body before screenshotting. Capture only the Results table for Intruder runs.
 
 **Method B — Black-bar in image editor** (when capture inevitably includes cookies)
+
 - macOS: Open screenshot in Preview → Tools → Annotate → Rectangle → set fill color to black → drag rectangle over the cookie value → save
 - Windows: Use Snip & Sketch's annotation tools or any image editor (Paint.NET, etc.)
 - Burp itself: in Burp's Proxy → Match and Replace, you can pre-emptively redact cookie values to placeholder strings before screenshotting
 
 **Method C — Find/replace in raw text** (for HAR files, terminal transcripts)
+
 - See §4 for the jq commands
 
 ### 2.4 Pre-screenshot checklist
@@ -240,6 +243,7 @@ fetch('/api/endpoint', {
 ```
 
 Why this is clean:
+
 - `credentials: 'include'` means the browser sends cookies. Your code never references them. They never appear in screenshots.
 - `console.log("LABEL:", ...)` produces a labeled output line you can search for in the screenshot
 - `JSON.stringify(j)` formats the response on a single line — easier to crop tightly

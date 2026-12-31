@@ -58,7 +58,7 @@ r2 ./binary
 ### Analysis and Navigation
 
 | Command | Purpose |
-|---------|---------|
+| ---------|---------|
 | `aaa` | Full auto-analysis |
 | `aaaa` | Experimental deep analysis |
 | `afl` | List all functions |

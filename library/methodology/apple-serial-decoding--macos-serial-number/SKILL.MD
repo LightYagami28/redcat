@@ -34,7 +34,7 @@ Apple devices post-2010 use 12-character serial numbers:
 ### Example: `C02L13ECF8J2`
 
 | Segment | Characters | Value | Meaning |
-|---------|------------|-------|----------|
+| ---------|------------|-------|----------|
 | Location | 1-3 | `C02` | China (specific city) |
 | Year/Week | 4-5 | `L1` | 2014, Week 1 |
 | Unique ID | 6-8 | `3EC` | Device identifier |
@@ -45,9 +45,13 @@ Apple devices post-2010 use 12-character serial numbers:
 Decode the first 3 characters to identify the factory:
 
 ### United States
+
+
 - `FC`, `F`, `XA`, `XB`, `QP`, `G8`
 
 ### International Locations
+
+
 - `RN` - Mexico
 - `CK` - Cork, Ireland
 - `VM` - Foxconn, Czech Republic
@@ -57,10 +61,14 @@ Decode the first 3 characters to identify the factory:
 - `EE`, `QT`, `UV` - Taiwan
 
 ### China (Multiple Locations)
+
+
 - `FK`, `F1`, `F2`, `W8`, `DL`, `DM`, `DN`, `YM`, `7J`, `1C`, `4H`, `WQ`, `F7`
 - `C0`, `C3`, `C7` - Specific cities
 
 ### Special
+
+
 - `RM` - Refurbished device
 
 ## Manufacturing Date Decoding
@@ -68,7 +76,7 @@ Decode the first 3 characters to identify the factory:
 ### Year (4th Character)
 
 | Character | Period |
-|-----------|--------|
+| -----------|--------|
 | `C` | First half 2010 |
 | `D` | Second half 2010 |
 | `E` | First half 2011 |
@@ -94,7 +102,7 @@ Decode the first 3 characters to identify the factory:
 ### Week (5th Character)
 
 | Character | Week Number |
-|-----------|-------------|
+| -----------|-------------|
 | `1-9` | Weeks 1-9 |
 | `C` | Week 10 |
 | `D` | Week 11 |
@@ -204,6 +212,7 @@ This is a refurbished device. Original manufacturing date may differ from refurb
 ## Validation Checklist
 
 Before reporting results, verify:
+
 - [ ] Serial number is exactly 12 characters
 - [ ] All characters are alphanumeric
 - [ ] Year character is valid (C-Z range)

@@ -25,7 +25,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 ```text
 §1 Passive asset discovery
   ↓ domains, IPs, ASNs, subdomains, endpoints, credentials
-	§2 Active DNS brute-force (per root domain) — dispatch background lanes immediately
+ §2 Active DNS brute-force (per root domain) — dispatch background lanes immediately
   ↓ new subdomains
 §3 Multi-engine dorking + GitHub search (per host) — dispatch background lanes per host
   ↓ leaked files, credentials, admin panels, historical endpoints
@@ -55,6 +55,7 @@ The **ASL** is a JSONL file at `case/artifacts/recon-asl.jsonl`. It is a **worki
 Within recon, dispatch background lanes for tasks that take >30 seconds or can run in parallel. Use the five-block briefing from SKILL.md §8.
 
 background lanes MUST return:
+
 - Artifact paths (raw output saved to `case/artifacts/LANE-n/`)
 - Count of new assets found
 - One-line summary of the most interesting finding
@@ -98,7 +99,7 @@ Do NOT stop early. If a background lane is still running, wait for it or report 
 4. **Scope expansion**: when a finding is a new root domain, IP range, or cloud account not in the current scope, trigger the scope-expansion gate (see "Scope expansion from recon" above) before processing it.
 5. **Cross-references**: each section names which later sections its output feeds. Follow those references.
 6. **Install missing tools.** If a tool is not found locally, install it and continue (see SKILL.md §9). Do NOT skip a step because a tool is missing. Do NOT ask the operator — install and proceed.
-7. **Stealthy HTTP client (MUST).** SHOULD use `curl-impersonate` (https://github.com/lwthiker/curl-impersonate) instead of plain `curl` for ALL HTTP requests. It mimics real browser TLS fingerprints and avoids bot detection. For Python scripts, SHOULD use `curl_cffi` instead of `requests` or `httpx`. Install both if not present. Plain `curl` and Python `requests` leak non-browser TLS fingerprints that trigger WAFs, bot protection, and Cloudflare challenges.
+7. **Stealthy HTTP client (MUST).** SHOULD use `curl-impersonate` (<https://github.com/lwthiker/curl-impersonate>) instead of plain `curl` for ALL HTTP requests. It mimics real browser TLS fingerprints and avoids bot detection. For Python scripts, SHOULD use `curl_cffi` instead of `requests` or `httpx`. Install both if not present. Plain `curl` and Python `requests` leak non-browser TLS fingerprints that trigger WAFs, bot protection, and Cloudflare challenges.
 
 ---
 
@@ -107,6 +108,8 @@ Do NOT stop early. If a background lane is still running, wait for it or report 
 Each hypothesis below produces assets. Append every finding to the ledger immediately.
 
 ### CT logs → subdomain enumeration (fastest passive source — run first)
+
+
 - **Signal**: You have a root domain.
 - **Hypothesis**: Certificate Transparency logs contain every publicly-issued certificate for the domain. This is the single fastest source of subdomains — results in seconds, often 80%+ of the full subdomain set.
 - **Verify**:
@@ -123,6 +126,8 @@ Each hypothesis below produces assets. Append every finding to the ledger immedi
 **Extend with your own knowledge**: CT log aggregators and tools change frequently. Use any source you know. The goal is to query CT data from at least two independent aggregators to avoid single-source blind spots.
 
 ### DNS zone transfer
+
+
 - **Signal**: You have the authoritative nameservers for a domain.
 - **Hypothesis**: The nameserver allows zone transfers (AXFR). This is rare but when it works, you get the complete DNS map in one request.
 - **Verify**: `dig axfr target.com @ns1.target.com` (try every NS record). Also try `dig axfr target.com @ns1.target.com -p 53` over TCP.

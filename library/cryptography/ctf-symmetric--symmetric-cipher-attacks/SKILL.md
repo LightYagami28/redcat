@@ -28,7 +28,7 @@ Also load [BLOCK_CIPHER_ATTACKS.md](./BLOCK_CIPHER_ATTACKS.md) when you need:
 ### Quick attack selection
 
 | Observable Behavior | Likely Weakness | Attack |
-|---|---|---|
+| ---|---|---|
 | Same plaintext → same ciphertext (block-aligned) | ECB mode | Cut-and-paste / byte-at-a-time |
 | Padding error distinguishable | CBC padding oracle | Decrypt without key |
 | Can modify ciphertext, affects next block | CBC mode, no integrity check | Bit flipping |

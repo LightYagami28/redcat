@@ -39,7 +39,7 @@ sudo bash linpeas.sh
 ## Key Enumeration Areas
 
 | Category | What's Checked | Critical Findings |
-|---|---|---|
+| ---|---|---|
 | **System Info** | Kernel version, distro, architecture, hostname | Unpatched kernel (CVE), old distro |
 | **Users & Groups** | All users, sudoers, groups, sudo access | Overprivileged users, sudo without password |
 | **Network** | Network interfaces, open ports, connections | Listening privileged ports, root services |
@@ -59,7 +59,7 @@ sudo bash linpeas.sh
 ## Core Flags
 
 | Flag | Description |
-|---|---|
+| ---|---|
 | `-q` | Quiet mode (only critical findings) |
 | `-P <pass>` | Try supplied password against sudo prompts where relevant |
 | `-s` | Search for passwords in common files |
@@ -71,12 +71,14 @@ sudo bash linpeas.sh
 ## Common Workflows
 
 ### Initial user-space enumeration
+
 ```bash
 bash linpeas.sh -q 2>/dev/null | grep -i "root\|sudo\|exploit"
 # Quick summary of exploitable paths
 ```
 
 ### Full audit (from low-priv user)
+
 ```bash
 bash linpeas.sh | tee /tmp/lp.txt
 # Review output for:
@@ -88,6 +90,7 @@ bash linpeas.sh | tee /tmp/lp.txt
 ```
 
 ### After gaining root, check for persistence vectors
+
 ```bash
 sudo bash linpeas.sh
 # Identify ways to maintain access:
@@ -98,6 +101,7 @@ sudo bash linpeas.sh
 ```
 
 ### Credential harvesting preparation
+
 ```bash
 bash linpeas.sh -s
 # Scans for plaintext passwords in common locations:
@@ -110,6 +114,7 @@ bash linpeas.sh -s
 ## Key Findings Priority
 
 🔴 **CRITICAL** — Immediate escalation:
+
 - SUID binary with known public exploit matching kernel
 - Sudo entry with NOPASSWD + command
 - Unpatched kernel with PoC available
@@ -117,6 +122,7 @@ bash linpeas.sh -s
 - Plaintext root password in config file
 
 🟠 **HIGH** — Likely exploitable:
+
 - SUID binary (even without known exploit, reverse engineer)
 - Writable system binary / script
 - Capability-based (cap_setuid on user tool)
@@ -124,6 +130,7 @@ bash linpeas.sh -s
 - /etc/shadow readable by current user
 
 🟡 **MEDIUM** — Context-dependent:
+
 - Weak cron script perms (depends on what it does)
 - SSH keys with weak perms
 - Database credentials in config

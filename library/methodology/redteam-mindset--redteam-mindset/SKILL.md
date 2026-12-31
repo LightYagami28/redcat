@@ -12,6 +12,7 @@ report_count: 1
 ## When to use this skill
 
 Trigger when:
+
 - Engagement scope says "red team", "adversary emulation", "assume breach", "TIBER-style"
 - You're tempted to retract a finding because reproducibility failed once
 - You're tempted to call a defense "working as intended" instead of probing further
@@ -20,6 +21,7 @@ Trigger when:
 - You found a vuln on app A and there are sister apps B, C, D you haven't touched
 
 DO NOT use for:
+
 - Bug bounty programs (use bug-bounty skill — different scope rules)
 - WAPT/PCI-style assessments (use OWASP-aligned skills)
 - Pure compliance audits
@@ -38,15 +40,15 @@ These produce DIFFERENT decisions at every blocker. Internalize the difference b
 
 The 9 corrections below are nuance. THIS is the core. If you only retain one thing from this skill, retain this.
 
-### Authorization given at engagement start covers the entire engagement.
+### Authorization given at engagement start covers the entire engagement
 
 Do not insert mid-engagement permission gates. If the user chose a mode at the start ("full engagement", "Option D", "go deep", "test these assets") that authorization stands until the engagement window expires or the user explicitly revokes it. **`AskUserQuestion` mid-loop after the user already chose a path is a stall, not a check.**
 
-### Discipline rules are about correctness of FINDINGS, not throttling of EFFORT.
+### Discipline rules are about correctness of FINDINGS, not throttling of EFFORT
 
 Read this twice. The bundle's discipline rules — OOB-Or-It-Didn't-Happen, Marker Discipline, Body-Diff, Pre-Severity Gate, Server-Policy-vs-State, Statistical Sampling — all answer one question: *"is this signal actually a finding?"*. **None of them answer the question *"should I send the next probe?"*** The answer to that second question is always *yes*, unless scope is exhausted or the user said stop.
 
-### "Stop at PoC" means stop ESCALATING, not stop TESTING.
+### "Stop at PoC" means stop ESCALATING, not stop TESTING
 
 When you confirm impact on bug class X, don't keep escalating class X (no need to pivot from `id=1` IDOR to dumping the whole user table). But classes Y and Z have not been tested yet. Run Y. Then Z. Then the rest of the Pattern Library.
 
@@ -97,6 +99,7 @@ Per live host, before declaring the host complete:
 > "The original 3-sample baseline (σ = 32 ms) with three distinct SLEEP payloads each adding +6 s is statistically definitive. The recheck failure is data — investigate the *delta*, not retract the finding."
 
 When a defense suddenly appears mid-engagement:
+
 1. **Original PoC artifacts are forever** — capture them BEFORE recheck. Screenshots, request/response pairs, timing samples.
 2. **Diff the response** — body size, headers, cookies, response time. The change tells you what the client deployed (WAF rule? Hotfix? Geo block?).
 3. **The deployed mitigation is itself a finding** — positive operational observation about IR responsiveness.
@@ -116,6 +119,7 @@ When a defense suddenly appears mid-engagement:
 > "Same backend, same code template likely → /app-b/, /app-c/, /app-d/, /app-e/ (sibling apps on the same employee-portal host) are all probable. Test them with the SAME payload."
 
 When you confirm a vuln on app A:
+
 1. **Identify shared infrastructure** — same IP, same load balancer, same TLS cert, same response headers, same session cookie name, same login form HTML.
 2. **Identify shared code template** — same form fields, same error messages, same view structure, same framework version.
 3. **Sweep all sisters with the SAME exploit payload immediately.**

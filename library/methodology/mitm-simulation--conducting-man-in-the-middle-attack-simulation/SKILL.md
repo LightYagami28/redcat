@@ -229,7 +229,7 @@ sha256sum mitm_capture.flow mitm_evidence.pcapng >> mitm_report.txt
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------|------------|
 | **Man-in-the-Middle (MITM)** | Attack where the adversary secretly intercepts and potentially alters communication between two parties who believe they are communicating directly |
 | **SSL Stripping** | Downgrade attack that converts HTTPS connections to HTTP by intercepting the initial HTTP request before the TLS upgrade, bypassing encryption |
 | **HSTS (HTTP Strict Transport Security)** | Browser security policy that forces HTTPS connections and prevents SSL stripping by caching the requirement for encrypted connections |
@@ -252,6 +252,7 @@ sha256sum mitm_capture.flow mitm_evidence.pcapng >> mitm_report.txt
 **Context**: A development team claims their internal web application enforces HTTPS with HSTS and certificate pinning. The security team needs to verify these controls during an authorized assessment. The application runs on 10.10.20.50 and is accessed by workstations on the 10.10.1.0/24 VLAN.
 
 **Approach**:
+
 1. Set up Bettercap on the same VLAN and ARP-spoof a test workstation (10.10.1.100)
 2. Enable SSL stripping via Bettercap's HTTP proxy to test whether the application can be downgraded to HTTP
 3. Enable HTTPS interception with a test CA certificate to test certificate validation
@@ -261,6 +262,7 @@ sha256sum mitm_capture.flow mitm_evidence.pcapng >> mitm_report.txt
 7. Recommend implementing certificate pinning in the thick client application
 
 **Pitfalls**:
+
 - Forgetting to enable IP forwarding, causing a denial of service instead of transparent interception
 - Testing SSL stripping on an application with HSTS preloaded in the browser and concluding HSTS works, when a fresh browser instance might be vulnerable
 - Not cleaning up ARP spoofing after testing, causing intermittent connectivity issues for the target

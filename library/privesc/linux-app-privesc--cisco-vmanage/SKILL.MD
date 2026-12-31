@@ -201,17 +201,24 @@ cat /etc/shadow
 ## Troubleshooting
 
 ### "Permission denied" on confd_cli_user
+
+
 - The binary is root-owned. Use Path 2 (GDB) instead.
 
 ### GDB not available
+
+
 - Try Path 1 if you can extract the IPC secret.
 - Check if `gdb` exists: `which gdb`
 
 ### cmdptywrapper not listening on 4565
+
 - Check the actual port: `ps aux | grep cmdptywrapper | grep -oP '\-p \K[0-9]+'
 - The port may vary by version.
 
 ### Neo4j deserialization not working
+
+
 - Ensure the Neo4j instance is running under `vmanage` user.
 - Check the exact endpoint path for your vManage version.
 

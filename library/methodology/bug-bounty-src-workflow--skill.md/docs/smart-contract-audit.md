@@ -9,7 +9,7 @@ For authorized bug bounty hunting on Immunefi, Code4rena, Sherlock, Cantina, and
 ## TARGET EVALUATION SCORECARD (Score ≥ 6/10 to Proceed)
 
 | Criterion | Points | How to Check |
-|-----------|--------|-------------|
+| -----------|--------|-------------|
 | Max bounty ≥ $50K | +2 | Immunefi program page |
 | TVL > $1M | +2 | DeFiLlama |
 | Program launched < 30 days ago | +2 | Immunefi "new" filter |
@@ -101,16 +101,20 @@ ZK ROLLUP / CIRCUIT
 ## AUDIT METHODOLOGY (10-Step Process)
 
 ### Step 1: Read Documentation
+
+
 - Whitepaper, README, NatSpec comments, design docs
 - Gap between intent and implementation = bugs
 
 ### Step 2: Scope and Line Count
+
 ```bash
 git clone <target-repo>
 cloc src/ --include-lang=Solidity
 ```
 
 ### Step 3: Local Setup
+
 ```bash
 forge build          # must compile
 forge test           # run existing tests — note coverage gaps
@@ -118,6 +122,7 @@ forge coverage       # find untested code paths
 ```
 
 ### Step 4: Static Analysis
+
 ```bash
 # Slither — 93 detectors, fast
 slither . --exclude-low --filter-paths "test|lib|node_modules"
@@ -131,11 +136,14 @@ myth analyze src/Contract.sol --max-depth 6
 ```
 
 ### Step 5: Architecture Visualization
+
+
 - Map contract relationships, value flows, external integrations
 - Identify privileged roles (owner, multisig, governance)
 - Note oracle dependencies (Chainlink, Uniswap TWAP, spot price)
 
 ### Step 6: Grep Surface Map
+
 ```bash
 # Run GREP PATTERNS section below — 15 min
 # Map: external calls, access control, oracle usage, unchecked math
@@ -143,16 +151,21 @@ myth analyze src/Contract.sol --max-depth 6
 ```
 
 ### Step 7: Checklist Review
+
+
 - Search Solodit (solodit.cyfrin.io) for findings on similar protocol types
 - Use transmissions11/solcurity checklist
 - Use Cyfrin/audit-checklist
 
 ### Step 8: Line-by-Line Manual Review
+
+
 - First pass: read everything, DON'T investigate leads yet
 - Second pass: investigate suspicious areas
 - Focus on external/public functions, state changes, math, access control
 
 ### Step 9: Invariant Testing
+
 ```solidity
 function invariant_totalAssetsMatchBalance() public {
     assertEq(vault.totalAssets(), token.balanceOf(address(vault)));
@@ -161,6 +174,7 @@ function invariant_noUserCanWithdrawMoreThanDeposited() public {
     // ...
 }
 ```
+
 ```bash
 forge test --match-test invariant_ -vvv
 echidna test/EchidnaTest.sol --contract EchidnaTest
@@ -171,34 +185,46 @@ echidna test/EchidnaTest.sol --contract EchidnaTest
 ## BUG CLASSES — OWASP Smart Contract Top 10
 
 ### SC01: Access Control ($953M lost in 2024 — #1 priority)
+
+
 - Every `external`/`public` function: who can call this? Is there a modifier?
 - `initialize()` on proxy implementations: is it protected?
 - `selfdestruct`, `delegatecall`, `upgrade`, `mint`, `withdraw`, `setOwner` without auth
+
 ```bash
 slither . --detect missing-protection,unprotected-upgrade
 ```
 **Real example:** Wormhole $10M — uninitialized UUPS proxy implementation
 
 ### SC02: Business Logic / Incorrect Calculations
+
+
 - Division before multiplication (precision loss)
 - Off-by-one in loops, boundary conditions
 - Double-claiming rewards
 - ERC4626 inflation attack (first depositor)
 
 ### SC03: Price Oracle Manipulation
+
+
 - `getReserves()`, `slot0()` — AMM spot price reads (manipulable via flash loan)
 - Chainlink without stale price check: `updatedAt + MAX_STALENESS`
 - TWAP window too short (<30 min)
 **Real example:** Mango Markets $117M — inflated own token price via oracle
 
 ### SC04: Flash Loan Attacks
+
+
 - Any function that reads price AND acts on it in same block
 - Governance without snapshot delay
+
 ```
 83.3% of eligible exploits in 2024 used flash loans
 ```
 
 ### SC05: Lack of Input Validation
+
+
 - Zero-address checks missing
 - Array length mismatch (two arrays, no length check)
 - No `minAmountOut` on swaps (sandwich attack vector)
@@ -206,26 +232,36 @@ slither . --detect missing-protection,unprotected-upgrade
 - `delegatecall` with user-controlled target/calldata
 
 ### SC06: Unchecked External Calls
+
+
 - `.call{value:}` without `require(success, ...)`
 - `ERC20.transfer()` on tokens that don't revert (old USDT) — need `safeTransfer`
 
 ### SC07: Arithmetic Errors
+
+
 - Solidity <0.8.0: every arithmetic suspect
 - Solidity 0.8.0+: `unchecked {}` blocks — manually verify safety
 
 ### SC08: Reentrancy ($35.7M lost in 2024)
+
 **Variants:**
+
 1. **Classic**: external call before state update
 2. **Cross-function**: A calls B which calls A's sibling function
 3. **Read-only**: view function returns stale value during external call (Curve $70M)
+
 ```bash
 slither . --detect reentrancy-eth,reentrancy-no-eth
 ```
 
 ### SC10: Proxy & Upgradeability
+
+
 - Uninitialized implementation: call `initialize()` on impl directly
 - Storage collision: new impl adds variables before existing ones
 - UUPS without `_authorizeUpgrade()` access control
+
 ```bash
 slither . --detect uninitialized-local,unprotected-upgrade
 ```
@@ -235,23 +271,27 @@ slither . --detect uninitialized-local,unprotected-upgrade
 ## NEW IN 2024-2025: High-Value Bug Classes
 
 ### 1. ERC4626 Near-Empty Vault Manipulation
+
 ```bash
 grep -rn "totalAssets\|convertToShares\|convertToAssets" src/
 grep -rn "deposit\|mint\|withdraw\|redeem" src/ | grep -v "virtual\|dead"
 ```
 **Checklist:**
+
 - [ ] Uses OpenZeppelin's `_decimalsOffset()` virtual shares defense?
 - [ ] Minimum deposit enforced?
 - [ ] Can exchange rate be manipulated via direct token donation?
 - [ ] Does `mint()` call `_deposit()` with same receipt checks as `deposit()`?
 
 ### 2. EIP-2612 Permit Frontrun DoS
+
 ```bash
 grep -rn "permit\|IERC20Permit\|ERC20Permit" src/
 grep -rn "permitAndDeposit\|permitAndStake\|permitAndBorrow" src/
 ```
 
 ### 3. Signature Replay Across Chains
+
 ```bash
 grep -rn "ecrecover\|ECDSA\.recover" src/
 grep -rn "chainId\|block\.chainid\|DOMAIN_SEPARATOR" src/
@@ -259,10 +299,12 @@ grep -rn "chainId\|block\.chainid\|DOMAIN_SEPARATOR" src/
 ```
 
 ### 4. ZK Proof Verifier Bypass
+
 ```bash
 grep -rn "verifyProof\|verify(" src/
 grep -rn "return true" src/ | grep -i "verify\|proof"
 ```
+
 - [ ] Does the verifier actually revert on invalid proof?
 - [ ] Is there a code path where `verifyProof()` returns true without calling verifier?
 

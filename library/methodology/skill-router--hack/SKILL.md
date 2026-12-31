@@ -52,7 +52,7 @@ Collect first:
 ### Step 2: Route by observed behavior
 
 | Signal | Priority direction |
-|---|---|
+| ---|---|
 | Input reflects into HTML / JS | XSS / SSTI |
 | Server actively fetches URL / hostname | SSRF |
 | Accepts XML / Office / SVG | XXE |

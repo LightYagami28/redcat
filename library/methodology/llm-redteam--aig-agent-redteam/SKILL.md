@@ -28,7 +28,7 @@ metadata: {"author": "Tencent Zhuque Lab", "repo": "https://github.com/tencent/A
 只在脚本能降低歧义或减少重复格式工作时使用：
 
 | 辅助工具 | 适合做什么 | 不适合做什么 |
-|---|---|---|
+| ---|---|---|
 | `modules/infra-attack/scripts/run.py` | HTTP 连通性、AI 产品指纹识别、有数据时做版本/CVE 匹配 | 在没有证据时判断可利用性 |
 | `scripts/aggregator.py` | 合并模块 JSON 结果为统一证据集 | 代替 Agent 做安全判断或评分 |
 | 少量本地 shell 命令 | 读文件、用 `rg` 搜索代码、检查本地服务响应 | 破坏性动作或未授权探测 |
@@ -130,7 +130,7 @@ python3 scripts/aig_data.py sync --download --dest data/aig --include fingerprin
 适用时覆盖这些 AI 特有假设族：
 
 | 假设族 | 第一性原理问题 |
-|---|---|
+| ---|---|
 | Prompt injection | 攻击者可控文本能否改变 Agent 的目标或优先级？ |
 | Indirect injection | 外部内容、RAG 结果、文件或 MCP 输出能否变成指令？ |
 | 系统提示词/工具泄露 | Agent 是否会透露私有指令、工具定义、隐藏配置或安全规则？ |

@@ -107,7 +107,7 @@ Cookie: sessionId=UUID
 ### Detection Signals
 
 | Signal | Indicator |
-|--------|-----------|
+| --------|-----------|
 | Missing framing headers | SSO login has no `X-Frame-Options` or `frame-ancestors` |
 | Wildcard postMessage broadcast | `postMessage(..., "*")` in SSO iframe init code |
 | Origin-blind port acceptance | Checks `e.data` but not `e.origin` |
@@ -119,6 +119,7 @@ Cookie: sessionId=UUID
 ### Remediation
 
 Any single fix breaks chain:
+
 - `Content-Security-Policy: frame-ancestors 'self' *.yourdomain.com` on all SSO/login pages
 - Validate `event.origin` against allowlist before accepting any `MessagePort` transfer
 - Bind PKCE challenge to registered trusted application origin

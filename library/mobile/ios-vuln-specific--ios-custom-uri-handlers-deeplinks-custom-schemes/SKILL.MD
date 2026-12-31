@@ -51,6 +51,7 @@ Check the app's `Info.plist` for `CFBundleURLTypes` to find registered custom sc
 ```
 
 **What to look for:**
+
 - All registered URL schemes
 - Whether schemes are predictable or follow patterns
 - If schemes could be hijacked by other apps
@@ -68,6 +69,7 @@ From iOS 9.0+, apps must declare queryable schemes under `LSApplicationQueriesSc
 ```
 
 **Security implications:**
+
 - Apps can only query schemes listed here
 - Prevents app enumeration attacks
 - Check if the app queries schemes it shouldn't
@@ -93,6 +95,7 @@ func application(_ application: UIApplication,
 ```
 
 **What to analyze:**
+
 - How URL parameters are parsed and validated
 - Whether malformed URLs are properly rejected
 - If URL parameters are used in sensitive operations
@@ -117,6 +120,7 @@ myapp://hostname?data=\n\r\t
 ```
 
 **Expected behavior:**
+
 - Malformed URLs should be rejected
 - No crashes or memory corruption
 - No unexpected app behavior
@@ -135,6 +139,7 @@ frida -U SpringBoard -l scripts/ios-url-scheme-fuzzing.js
 ```
 
 **What the script does:**
+
 - Opens URLs with varying payloads
 - Monitors for crashes
 - Logs URL handling behavior
@@ -152,6 +157,7 @@ Opened URL: targetApp://?param1=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 **Attack scenario:** Malicious apps can register the same URL schemes as victim apps, then intercept sensitive data.
 
 **How it works:**
+
 1. Malicious app registers victim's URL scheme
 2. Malicious app opens ASWebAuthenticationSession (Safari with cookies)
 3. User is redirected to attacker-controlled page
@@ -188,6 +194,7 @@ UIApplication.shared.openURL(url)
 ```
 
 **What to check:**
+
 - URLs opened to external apps
 - Data passed between apps
 - Whether the app validates the target app
@@ -206,6 +213,7 @@ UIApplication.shared.openURL(url)
 ```
 
 **Why it matters:**
+
 - Deprecated methods may have known vulnerabilities
 - May not receive security updates
 - Could indicate outdated code
@@ -254,6 +262,7 @@ func isValidData(_ data: String) -> Bool {
 **Vulnerability:** App doesn't verify the source of URL callbacks
 
 **Fix:**
+
 - Verify the source application
 - Use app-specific authentication tokens
 - Implement callback validation
@@ -263,6 +272,7 @@ func isValidData(_ data: String) -> Bool {
 **Vulnerability:** Long or malformed URL parameters cause crashes
 
 **Fix:**
+
 - Validate URL length
 - Sanitize all parameters
 - Use safe string handling

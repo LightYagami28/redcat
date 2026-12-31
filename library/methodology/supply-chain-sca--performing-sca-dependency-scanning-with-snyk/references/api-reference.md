@@ -3,6 +3,7 @@
 ## Snyk CLI Commands
 
 ### snyk test
+
 Scans project dependencies for known vulnerabilities.
 
 ```bash
@@ -12,11 +13,13 @@ snyk test --json --file=package-lock.json
 ```
 
 Exit codes:
+
 - 0: No vulnerabilities found
 - 1: Vulnerabilities found
 - 2: Failure (missing manifest, auth error)
 
 ### snyk monitor
+
 Creates a project snapshot for continuous monitoring on snyk.io.
 
 ```bash
@@ -24,6 +27,7 @@ snyk monitor --json --project-name="my-app"
 ```
 
 ### snyk auth
+
 Authenticate with Snyk API token.
 
 ```bash
@@ -36,7 +40,7 @@ export SNYK_TOKEN=<API_TOKEN>
 ### Test Result Fields
 
 | Field | Type | Description |
-|-------|------|-------------|
+| -------|------|-------------|
 | `vulnerabilities` | array | List of vulnerability objects |
 | `ok` | boolean | True if no vulns found |
 | `dependencyCount` | int | Total dependencies scanned |
@@ -67,7 +71,7 @@ Snyk results can be converted to SARIF 2.1.0 for GitHub Code Scanning. The SARIF
 ## Severity Mapping
 
 | Snyk Severity | CVSS Range | SARIF Level |
-|---------------|-----------|-------------|
+| ---------------|-----------|-------------|
 | critical | 9.0 - 10.0 | error |
 | high | 7.0 - 8.9 | error |
 | medium | 4.0 - 6.9 | warning |

@@ -22,6 +22,7 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 ---
 
 ## S: SUBSTITUTE
+
 *What can be replaced with something else?*
 
 | Component | Substitute With | New Possibility |
@@ -31,6 +32,7 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 ---
 
 ## C: COMBINE
+
 *What can be merged, blended, or bundled together?*
 
 | Combine This | With This | Result |
@@ -40,6 +42,7 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 ---
 
 ## A: ADAPT
+
 *What can be copied, borrowed, or modified from elsewhere?*
 
 | Source | Idea to Adapt | How to Apply |
@@ -49,6 +52,7 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 ---
 
 ## M: MODIFY / MAGNIFY / MINIMIZE
+
 *What can be changed, enlarged, or reduced?*
 
 | Element | Change | Effect |
@@ -58,6 +62,7 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 ---
 
 ## P: PUT TO OTHER USES
+
 *What else could this be used for?*
 
 | Current Use | New Use | New Market/Context |
@@ -67,6 +72,7 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 ---
 
 ## E: ELIMINATE
+
 *What can be removed, omitted, or simplified?*
 
 | Element to Remove | Why We Think We Need It | What If Gone? |
@@ -76,6 +82,7 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 ---
 
 ## R: REVERSE / REARRANGE
+
 *What can be flipped, reordered, or turned inside out?*
 
 | Current State | Reversed/Rearranged | Possibility |

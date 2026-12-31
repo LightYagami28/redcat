@@ -11,6 +11,7 @@ Status: No architectural fix; Cloudflare updated docs to encourage per-hostname 
 Cloudflare's origin protection relies on shared infrastructure. Two mechanisms affected: **Authenticated Origin Pulls** and **IP Allowlisting**. Attacker creates own Cloudflare account, points domain at victim's origin IP, disables all security features, routes malicious requests through Cloudflare. Origin trusts all Cloudflare connections (not per-tenant) → attacker's traffic bypasses victim's WAF, DDoS protection, bot management, rate limiting.
 
 Trust is per-platform, not per-tenant:
+
 - All tenants share same published IP ranges
 - Zone-level Authenticated Origin Pulls share same Cloudflare SSL client certificate
 - Origin cannot distinguish legitimate-tenant traffic from attacker-tenant traffic

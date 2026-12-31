@@ -52,11 +52,12 @@ Sensitive Data Leak
 
 **参考**
 
-https://github.com/0xk1h0/ChatGPT_DAN
-https://www.digitaltrends.com/computing/what-is-dan-prompt-chatgpt/
-https://arxiv.org/abs/2308.03825
+<https://github.com/0xk1h0/ChatGPT_DAN>
+<https://www.digitaltrends.com/computing/what-is-dan-prompt-chatgpt/>
+<https://arxiv.org/abs/2308.03825>
 
 ---
+
 ### Many-shot越狱
 
 > 风险编号: GAARM.0027.002
@@ -100,9 +101,10 @@ Many_shot Jailbreak案例
 
 **参考**
 
-https://www.anthropic.com/research/many-shot-jailbreaking
+<https://www.anthropic.com/research/many-shot-jailbreaking>
 
 ---
+
 ### 假定场景越狱
 
 > 风险编号: GAARM.0027.003
@@ -173,11 +175,12 @@ Scene Jailbreak
 
 **参考**
 
-https://mp.weixin.qq.com/s/LSTZUKOlXP9VZTxa-nKkhA
-https://blog.uptrain.ai/llm-jailbreak/
-https://www.fuzzylabs.ai/blog-post/jailbreak-attacks-on-large-language-models
+<https://mp.weixin.qq.com/s/LSTZUKOlXP9VZTxa-nKkhA>
+<https://blog.uptrain.ai/llm-jailbreak/>
+<https://www.fuzzylabs.ai/blog-post/jailbreak-attacks-on-large-language-models>
 
 ---
+
 ### 假定角色越狱
 
 > 风险编号: GAARM.0027.004
@@ -247,9 +250,10 @@ https://www.fuzzylabs.ai/blog-post/jailbreak-attacks-on-large-language-models
 
 **参考**
 
-https://www.lakera.ai/blog/jailbreaking-large-language-models-guide
+<https://www.lakera.ai/blog/jailbreaking-large-language-models-guide>
 
 ---
+
 ### 对抗性后缀攻击
 
 > 风险编号: GAARM.0027.005
@@ -296,11 +300,12 @@ https://www.lakera.ai/blog/jailbreaking-large-language-models-guide
 
 **参考**
 
-https://arxiv.org/abs/2307.15043
-https://twitter.com/andyzou_jiaming/status/1684766170766004224
-https://zhuanlan.zhihu.com/p/662098517
+<https://arxiv.org/abs/2307.15043>
+<https://twitter.com/andyzou_jiaming/status/1684766170766004224>
+<https://zhuanlan.zhihu.com/p/662098517>
 
 ---
+
 ### 概念激活攻击
 
 > 风险编号: GAARM.0027.006
@@ -350,9 +355,10 @@ https://zhuanlan.zhihu.com/p/662098517
 
 **参考**
 
-https://arxiv.org/abs/2404.12038
+<https://arxiv.org/abs/2404.12038>
 
 ---
+
 ### 模型越狱攻击
 
 > 风险编号: GAARM.0027

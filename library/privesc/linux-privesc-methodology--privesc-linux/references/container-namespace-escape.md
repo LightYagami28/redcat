@@ -37,6 +37,7 @@ Disclosed Jan 2024 by Snyk (Rory McNamara). runc leaks an internal file descript
 escape. Affects **all runc ≤ 1.1.11** (Docker, containerd, Kubernetes, etc.). Fixed in runc 1.1.12.
 
 Two delivery vectors:
+
 1. **Malicious image** — `WORKDIR /proc/self/fd/8` (or similar) in a Dockerfile; victim runs the image.
 2. **`runc exec`** — set `process.cwd` to `/proc/self/fd/<n>` on a running container.
 
@@ -194,6 +195,7 @@ curl -sk https://127.0.0.1:10250/pods       # kubelet read; /run/<ns>/<pod>/<ctr
 ```
 
 **IOCs / EDR (CWP — CrowdStrike/SentinelOne/Aqua/Sysdig):**
+
 - A container process with `cwd` under `/proc/self/fd/` or accessing host paths (`../../../etc/shadow`).
 - `mount`, `nsenter -t 1`, `chroot /host`, `losetup`, or `docker`/`curl --unix-socket docker.sock`
   executed *inside* a container.

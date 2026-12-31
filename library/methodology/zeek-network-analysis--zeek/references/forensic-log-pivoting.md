@@ -11,8 +11,9 @@ orig_pkts orig_ip_bytes resp_pkts resp_ip_bytes
 ```
 
 `conn_state` values:
+
 | State | Meaning |
-|-------|---------|
+| -------|---------|
 | `SF` | Normal SYN+data+FIN — full connection |
 | `S0` | SYN only — no response (filtered/down) |
 | `S1` | Established, not terminated (captured mid-session) |

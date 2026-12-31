@@ -108,8 +108,8 @@ date
 ### Atomic Test 4: System Time Discovery W32tm as a Delay
 
 identifies DCRat delay time tactics using w32tm.
-https://research.splunk.com/endpoint/b2cc69e7-11ba-42dc-a269-59c069a48870/
-https://blogs.blackberry.com/en/2022/05/dirty-deeds-done-dirt-cheap-russian-rat-offers-backdoor-bargains
+<https://research.splunk.com/endpoint/b2cc69e7-11ba-42dc-a269-59c069a48870/>
+<https://blogs.blackberry.com/en/2022/05/dirty-deeds-done-dirt-cheap-russian-rat-offers-backdoor-bargains>
 
 **Supported Platforms:** windows
 
@@ -119,10 +119,10 @@ W32tm /stripchart /computer:localhost /period:5 /dataonly /samples:2
 
 ### Atomic Test 5: System Time with Windows time Command
 
-Displays the current system time via the Windows builtin time command: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/time
+Displays the current system time via the Windows builtin time command: <https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/time>
 Recently observed in use in the wild during an incident involving Ursnif malware:
-https://github.com/The-DFIR-Report/Sigma-Rules/blob/dc72f0b557fc63347379be0a33439788256761c8/rules/windows/process_creation/proc_creation_win_system_time_lookup.yml
-https://thedfirreport.com/2023/01/09/unwrapping-ursnifs-gifts/
+<https://github.com/The-DFIR-Report/Sigma-Rules/blob/dc72f0b557fc63347379be0a33439788256761c8/rules/windows/process_creation/proc_creation_win_system_time_lookup.yml>
+<https://thedfirreport.com/2023/01/09/unwrapping-ursnifs-gifts/>
 
 **Supported Platforms:** windows
 

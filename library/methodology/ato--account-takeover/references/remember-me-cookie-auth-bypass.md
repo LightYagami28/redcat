@@ -3,6 +3,7 @@
 ## Overview
 
 Persistent login logic flaws enable auth bypass w/o password. Patterns:
+
 1. **Empty-value short-circuit** — `if not token or token == hash` → empty token short-circuits
 2. **Wrong field for lookup** — user looked up by attacker-controlled `userid` cookie; token match not enforced
 3. **Predictable token** — derived from timestamp/email/sequential ID → brute-forceable
@@ -45,6 +46,7 @@ for ts in range(int(time.time()) - 86400, int(time.time())):
 ### Pattern 3: Missing Token Validation Before Decryption
 
 Test both:
+
 - Empty `token` cookie value
 - Single-character values (`A`, `0`, `=`) causing decryption to return empty string
 

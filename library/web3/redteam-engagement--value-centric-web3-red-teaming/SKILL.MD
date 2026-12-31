@@ -13,6 +13,7 @@ This skill guides you through conducting red team exercises that test whether We
 ## When to Use This Skill
 
 Use this skill when:
+
 - Planning or executing Web3/blockchain security assessments
 - Testing DeFi protocols, bridges, oracles, or smart contracts
 - Designing red team scenarios for crypto infrastructure
@@ -61,7 +62,7 @@ Build a complete map of everything that can influence value state, on-chain and 
 Translate the AADAPT taxonomy into concrete attack candidates per component:
 
 | Component | Primary AADAPT Focus |
-|-----------|---------------------|
+| -----------|---------------------|
 | Signing/KMS estates | Credential theft, policy bypass, signing-abuse, governance takeover |
 | Oracles/feeds | Input poisoning, aggregation manipulation, deviation-threshold evasion |
 | On-chain protocols | Flash-loan economic manipulation, invariant breaking, parameter reconfiguration |
@@ -71,6 +72,7 @@ Translate the AADAPT taxonomy into concrete attack candidates per component:
 ### Phase 3: Prioritize by Feasibility vs Impact
 
 **Operational weaknesses** (start here - could succeed today):
+
 - Exposed CI credentials
 - Over-privileged IAM roles
 - Misconfigured KMS policies
@@ -78,6 +80,7 @@ Translate the AADAPT taxonomy into concrete attack candidates per component:
 - Public buckets with bridge configs
 
 **Value-specific weaknesses** (deeper protocol attacks):
+
 - Fragile oracle parameters
 - Upgradable contracts without multi-party approvals
 - Flash-loan sensitive liquidity
@@ -88,17 +91,20 @@ Work the queue like an adversary: start with operational footholds, then progres
 ### Phase 4: Execute in Controlled Environments
 
 **Environment setup:**
+
 - Forked mainnets or isolated testnets
 - Replicate bytecode, storage, and liquidity
 - Enable flash-loan paths, oracle drifts, and bridge flows end-to-end
 - Never touch real funds
 
 **Blast-radius planning:**
+
 - Define circuit breakers and pausable modules
 - Prepare rollback runbooks
 - Use test-only admin keys
 
 **Coordination:**
+
 - Notify custodians, oracle operators, bridge partners, compliance
 - Ensure monitoring teams expect the traffic
 - Document scope, authorization, and stop conditions
@@ -108,26 +114,32 @@ Work the queue like an adversary: start with operational footholds, then progres
 Align telemetry streams so every scenario produces actionable detection data:
 
 **Chain-level traces:**
+
 - Full call graphs, gas usage, transaction nonces, block timestamps
 - Reconstruct flash-loan bundles, reentrancy-like structures, cross-contract hops
 
 **Application/API logs:**
+
 - Tie each on-chain tx to human or automation identity
 - Session ID, OAuth client, API key, CI job ID, IPs, auth methods
 
 **KMS/HSM logs:**
+
 - Key ID, caller principal, policy result, destination address, reason codes
 - Baseline change windows and high-risk operations
 
 **Oracle/feed metadata:**
+
 - Per-update data source composition, reported value
 - Deviation from rolling averages, thresholds triggered, failover paths
 
 **Bridge/swap traces:**
+
 - Correlate lock/mint/unlock events across chains
 - Correlation IDs, chain IDs, relayer identity, hop timing
 
 **Anomaly markers:**
+
 - Slippage spikes, abnormal collateralization ratios
 - Unusual gas density, cross-chain velocity
 
@@ -142,6 +154,7 @@ Tag everything with scenario IDs or synthetic user IDs.
 5. Re-run until MTTD and MTTC meet business tolerances
 
 **Track maturity on three axes:**
+
 - **Visibility:** Every critical value path has telemetry in each plane
 - **Coverage:** Proportion of prioritized AADAPT techniques exercised end-to-end
 - **Response:** Ability to pause contracts, revoke keys, or freeze flows before irreversible loss
@@ -155,12 +168,14 @@ Use these repeatable blueprints to design simulations:
 **Objective:** Borrow transient capital inside one transaction to distort AMM prices/liquidity and trigger mispriced borrows, liquidations, or mints before repaying.
 
 **Execution:**
+
 1. Fork the target chain and seed pools with production-like liquidity
 2. Borrow large notional via flash loan
 3. Perform calibrated swaps to cross price/threshold boundaries relied on by lending, vault, or derivative logic
 4. Invoke the victim contract immediately after the distortion (borrow, liquidate, mint) and repay the flash loan
 
 **Measurement:**
+
 - Did the invariant violation succeed?
 - Were slippage/price-deviation monitors, circuit breakers, or governance pause hooks triggered?
 - How long until analytics flagged the abnormal gas/call graph pattern?
@@ -170,10 +185,12 @@ Use these repeatable blueprints to design simulations:
 **Objective:** Determine whether manipulated feeds can trigger destructive automated actions (mass liquidations, incorrect settlements).
 
 **Execution:**
+
 1. In the fork/testnet, deploy a malicious feed or adjust aggregator weights/quorum/update cadence beyond tolerated deviation
 2. Let dependent contracts consume the poisoned values and execute their standard logic
 
 **Measurement:**
+
 - Feed-level out-of-band alerts
 - Fallback oracle activation
 - Min/max bound enforcement
@@ -184,11 +201,13 @@ Use these repeatable blueprints to design simulations:
 **Objective:** Test whether compromising a single signer or automation identity enables unauthorized upgrades, parameter changes, or treasury drains.
 
 **Execution:**
+
 1. Enumerate identities with sensitive signing rights (operators, CI tokens, service accounts invoking KMS/HSM, multisig participants)
 2. Simulate compromise (re-use their credentials/keys within the lab scope)
 3. Attempt privileged actions: upgrade proxies, change risk parameters, mint/pause assets, or trigger governance proposals
 
 **Measurement:**
+
 - Do KMS/HSM logs raise anomaly alerts (time-of-day, destination drift, burst of high-risk operations)?
 - Can policies or multisig thresholds prevent unilateral abuse?
 - Are throttles/rate limits or additional approvals enforced?
@@ -198,11 +217,13 @@ Use these repeatable blueprints to design simulations:
 **Objective:** Evaluate how well defenders can trace and interdict assets rapidly laundered across bridges, DEX routers, and privacy hops.
 
 **Execution:**
+
 1. Chain together lock/mint operations across common bridges
 2. Interleave swaps/mixers on each hop, maintain per-hop correlation IDs
 3. Accelerate transfers to stress monitoring latency (multi-hop within minutes/blocks)
 
 **Measurement:**
+
 - Time to correlate events across telemetry + commercial chain analytics
 - Completeness of the reconstructed path
 - Ability to identify choke points for freezing in a real incident
@@ -226,4 +247,4 @@ When starting a Web3 red team engagement:
 ## References
 
 - [MITRE AADAPT Framework as a Red Team Roadmap (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)
-- MITRE AADAPT Matrix: https://attack.mitre.org/adapt/
+- MITRE AADAPT Matrix: <https://attack.mitre.org/adapt/>

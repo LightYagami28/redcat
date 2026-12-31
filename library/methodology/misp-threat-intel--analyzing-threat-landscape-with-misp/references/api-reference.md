@@ -1,17 +1,21 @@
 # API Reference: MISP Threat Landscape Analysis
 
 ## PyMISP Connection
+
 ```python
 from pymisp import PyMISP
 misp = PyMISP(url, api_key, ssl=True)
 ```
 
 ## Event Search
+
 ```python
 events = misp.search(date_from="2025-01-01", pythonify=True)
 ```
+
+
 | Parameter | Description |
-|-----------|-------------|
+| -----------|-------------|
 | `date_from` | Start date (YYYY-MM-DD) |
 | `date_to` | End date |
 | `tags` | Filter by tags |
@@ -20,8 +24,10 @@ events = misp.search(date_from="2025-01-01", pythonify=True)
 | `pythonify` | Return MISPEvent objects |
 
 ## Event Object Fields
+
+
 | Field | Description |
-|-------|-------------|
+| -------|-------------|
 | `id` | Event ID |
 | `date` | Event date |
 | `threat_level_id` | 1-4 severity level |
@@ -32,8 +38,10 @@ events = misp.search(date_from="2025-01-01", pythonify=True)
 | `Orgc` | Contributing organization |
 
 ## Attribute Types
+
+
 | Type | Example |
-|------|---------|
+| ------|---------|
 | `ip-dst` | Destination IP address |
 | `ip-src` | Source IP address |
 | `domain` | Domain name |
@@ -46,8 +54,10 @@ events = misp.search(date_from="2025-01-01", pythonify=True)
 | `regkey` | Registry key |
 
 ## Galaxy Tag Prefixes
+
+
 | Prefix | Content |
-|--------|---------|
+| --------|---------|
 | `misp-galaxy:mitre-attack-pattern=` | MITRE ATT&CK techniques |
 | `misp-galaxy:threat-actor=` | Threat actor groups |
 | `misp-galaxy:malpedia=` | Malware families |
@@ -55,6 +65,7 @@ events = misp.search(date_from="2025-01-01", pythonify=True)
 | `misp-galaxy:country=` | Target countries |
 
 ## Statistics API
+
 ```python
 misp.get_community_id()
 misp.user_statistics()

@@ -42,6 +42,7 @@ which subfinder httpx dnsx nuclei katana waybackurls gau dalfox ffuf anew gf int
 > If a target shows nothing interesting after 5 minutes of recon, move on. Don't burn hours on dead surface.
 
 **5-minute kill signals:**
+
 - All subdomains return 403 or static marketing pages
 - No API endpoints visible in URLs
 - No JavaScript bundles with interesting endpoint paths
@@ -226,7 +227,7 @@ ffuf -request /tmp/req.txt \
 Score before spending time. Skip if score < 4.
 
 | Criterion | Points |
-|---|---|
+| ---|---|
 | Max bounty >= $5K | +2 |
 | Large user base (>100K) or handles money | +2 |
 | Program launched < 60 days ago | +2 |
@@ -275,7 +276,7 @@ curl -sI https://target.com | grep -iE "server|x-powered-by|x-aspnet|x-runtime|x
 ### Stack → Primary Bug Class Map
 
 | Stack | Hunt First | Hunt Second |
-|---|---|---|
+| ---|---|---|
 | Ruby on Rails | Mass assignment | IDOR (`:id` routes) |
 | Django | IDOR (ModelViewSet, no object perms) | SSTI (mark_safe) |
 | Flask | SSTI (render_template_string) | SSRF (requests lib) |
@@ -416,6 +417,7 @@ Run gf patterns and the interesting-params grep above.
 ### Minutes 25-30: Manual Exploration
 
 Open Burp Suite. Browse the app with proxy on:
+
 1. Register an account
 2. Perform main user actions (create/read/update/delete resources)
 3. Note all API calls in Burp history

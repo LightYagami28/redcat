@@ -13,7 +13,7 @@ metadata:
 MSF 有两种调用方式，分别适合不同场景：
 
 | 方式 | 适用场景 | 工具 |
-|------|---------|------|
+| ------|---------|------|
 | **一行式** (`msfconsole -q -x`) | 单次 exploit、漏洞检测、msfvenom | 直接 bash 执行 |
 | **交互式** (`interactive_session`) | Handler 监听、Meterpreter 会话、后渗透 | `interactive_session` MCP 工具 |
 

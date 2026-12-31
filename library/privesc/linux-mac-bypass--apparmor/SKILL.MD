@@ -14,6 +14,7 @@ A skill for analyzing, creating, and testing AppArmor security profiles on Linux
 AppArmor is a **kernel enhancement that restricts program resources through per-program profiles**, implementing Mandatory Access Control (MAC) by tying access control attributes directly to programs instead of users.
 
 **Key concepts:**
+
 - Profiles are loaded into the kernel (usually at boot)
 - Profiles dictate what resources a program can access (network, files, sockets)
 - Two modes: **Enforcement** (blocks violations) and **Complain** (logs violations only)
@@ -27,11 +28,13 @@ sudo aa-status
 ```
 
 This shows:
+
 - How many profiles are loaded
 - Which are in enforce mode vs complain mode
 - Which binaries are restricted
 
 **Profile naming convention:** Replace `/` with `.` in the binary path to find the profile file.
+
 - Binary: `/usr/bin/man` → Profile: `/etc/apparmor.d/usr.bin.man`
 
 ## Core Commands
@@ -108,7 +111,7 @@ This creates a basic profile structure. **Important:** By default, nothing is al
 ### Access Control Modifiers
 
 | Modifier | Meaning |
-|----------|----------|
+| ----------|----------|
 | `r` | Read |
 | `w` | Write |
 | `m` | Memory map as executable |
@@ -145,6 +148,7 @@ pid=954 comm="service_bin" requested_mask="r" denied_mask="r"
 ```
 
 **Key fields:**
+
 - `operation`: What action was attempted (open, getattr, etc.)
 - `profile`: Which AppArmor profile was active
 - `name`: Resource that was accessed

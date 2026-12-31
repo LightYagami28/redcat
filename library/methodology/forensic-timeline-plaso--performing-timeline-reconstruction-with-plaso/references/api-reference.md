@@ -40,6 +40,7 @@ Statistical analysis of exported timeline: source distribution and hourly activi
 - **Returns**: `dict` with `total_events`, `source_counts`, `spike_hours`, `avg_events_per_hour`
 
 ### `generate_incident_window(storage_file, output_dir, start_date, end_date)`
+
 Exports events within a specific date range for focused analysis.
 
 ### `full_pipeline(image_path, output_dir, parsers, start_date, end_date)`

@@ -16,6 +16,7 @@ metadata:
 ## When to invoke
 
 **Trigger phrases:**
+
 - "analyze JS"
 - "find endpoints in JS"
 - "mine secrets from javascript"
@@ -24,6 +25,7 @@ metadata:
 ## Why JS analysis pays
 
 Modern SPAs (React/Vue/Angular) load **all** their API routes in JavaScript. The UI shows you maybe 10% of the routes — the bundle has 100% of them, including:
+
 - Admin / debug endpoints
 - Internal API versions (v1 alongside v2)
 - Webhook handlers
@@ -220,7 +222,7 @@ loot/target.com/js/
 ## High-value findings — what to do next
 
 | Finding | Next skill | Potential payout |
-|---|---|---|
+| ---|---|---|
 | Hardcoded AWS key | `[[cloud-misconfig]]` | $$$$ (S3 access, IAM enum) |
 | Exposed source map | Manual code review | $$$ (logic bug treasure) |
 | Internal hostname leaked | `[[ssrf]]` | $$$$ |

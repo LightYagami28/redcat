@@ -25,6 +25,7 @@ Approval required: `network_change` mutating intent, `soc_lead` minimum.
 Apply a web application firewall rule that blocks or sanitizes the attack payload pattern.
 
 Requirements before deployment:
+
 - Rule must be tested in detection-only mode for a minimum of 1 hour with no false-positive alerts against production traffic.
 - Rule must have a rollback procedure documented.
 - Rule must be assigned an expiry review date.
@@ -57,6 +58,7 @@ This is the highest-impact compensating control and requires CISO approval.
 ## Control Option 5: Increase Detection Sensitivity
 
 When the exploit cannot be blocked without unacceptable service disruption, increase detection sensitivity:
+
 - Enable verbose logging on the affected service (after completing logging-preflight.md checks).
 - Create custom SIEM detection rules for exploitation behaviors.
 - Lower alerting thresholds for anomalies on affected hosts.

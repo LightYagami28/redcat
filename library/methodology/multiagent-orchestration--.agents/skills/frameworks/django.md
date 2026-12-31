@@ -10,17 +10,20 @@ Security testing for Django web applications and Django REST Framework (DRF) API
 ## Attack Surface
 
 **Core Components**
+
 - URL routing (`urls.py`), class-based and function views, middleware stack
 - ORM (QuerySet filters), raw SQL, `extra()`, `RawSQL`, annotations
 - Templates (Django template language, Jinja2 if configured)
 - Forms, ModelForms, serializers (DRF)
 
 **Authentication**
+
 - Session framework, `AuthenticationMiddleware`, `@login_required`, DRF `permission_classes`
 - Token auth, JWT (djangorestframework-simplejwt), OAuth integrations
 - Django admin (`/admin/`), staff/superuser flags
 
 **Deployment**
+
 - `DEBUG=True` exposure, `ALLOWED_HOSTS`, `SECRET_KEY` leakage
 - Static/media serving, reverse proxies, ASGI (Channels, Daphne, Uvicorn)
 
@@ -45,6 +48,7 @@ GET /api/  /api/v1/  /swagger/  /api/schema/
 ```
 
 **Settings Leakage (when DEBUG=True or misconfigured)**
+
 - Yellow debug page exposes `SECRET_KEY`, database credentials, installed apps
 - `/static/`, error pages with stack traces revealing paths and ORM queries
 
@@ -60,17 +64,20 @@ Map endpoints, authentication classes, and permission classes per route.
 ### Authentication & Authorization
 
 **Permission Class Gaps**
+
 - ViewSet with `list` protected but `retrieve`/`update` missing `permission_classes`
 - Custom permissions checking authentication but not object ownership (IDOR)
 - `@api_view` without explicit permissions inheriting permissive defaults
 - Admin actions or custom management commands without staff checks
 
 **Session Issues**
+
 - `SESSION_COOKIE_SECURE=False` on HTTPS sites; missing `HttpOnly`
 - Session fixation if session key not rotated on login
 - Weak or leaked `SECRET_KEY` → forge session cookies (`django.contrib.sessions.backends.signed_cookies`)
 
 **JWT (simplejwt)**
+
 - RS256→HS256 confusion if algorithm pinning is misconfigured
 - Missing `user_id`/`token` blacklist on logout
 - Refresh token rotation not enforced
@@ -86,6 +93,7 @@ User.objects.extra(where=[f"username = '{user_input}'"])
 Test: `' OR 1=1 --`, time-based payloads, database-specific syntax.
 
 **DRF Filter Backends**
+
 - `django-filter` with unsafe field exposure: `?username__icontains=` on unintended columns
 - Ordering injection via `?ordering=` if field whitelist missing
 
@@ -110,11 +118,13 @@ Jinja2 backend without autoescape: `{{7*7}}`, RCE gadgets if sandbox misconfigur
 ### IDOR and Mass Assignment
 
 **DRF Serializers**
+
 - `fields = '__all__'` exposing `is_staff`, `is_superuser`, `role`, `balance`
 - `read_only_fields` missing on sensitive ModelSerializer fields
 - Nested writes updating foreign keys across tenants
 
 **Object-Level Permissions**
+
 - `get_object()` without filtering queryset by request.user
 - Generic views with `queryset = Model.objects.all()` and weak permissions
 

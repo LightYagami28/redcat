@@ -57,7 +57,7 @@ Security headers observed:
 
 ![favicon_js.ico (48×48)](screenshots/crawl/02-assets-public-favicon_js.ico.png)
 
-### http://127.0.0.1:3000/chunk-6RWMKLEX.js
+### <http://127.0.0.1:3000/chunk-6RWMKLEX.js>
 
 - URL: `http://127.0.0.1:3000/chunk-6RWMKLEX.js`
 - Status: `200`
@@ -66,7 +66,7 @@ Security headers observed:
 
 ![page screenshot](screenshots/crawl/03-chunk-6RWMKLEX.js.png)
 
-### http://127.0.0.1:3000/chunk-7U6P4YGV.js
+### <http://127.0.0.1:3000/chunk-7U6P4YGV.js>
 
 - URL: `http://127.0.0.1:3000/chunk-7U6P4YGV.js`
 - Status: `200`
@@ -75,7 +75,7 @@ Security headers observed:
 
 ![page screenshot](screenshots/crawl/04-chunk-7U6P4YGV.js.png)
 
-### http://127.0.0.1:3000/chunk-B3RFAYKZ.js
+### <http://127.0.0.1:3000/chunk-B3RFAYKZ.js>
 
 - URL: `http://127.0.0.1:3000/chunk-B3RFAYKZ.js`
 - Status: `200`
@@ -84,7 +84,7 @@ Security headers observed:
 
 ![page screenshot](screenshots/crawl/05-chunk-B3RFAYKZ.js.png)
 
-### http://127.0.0.1:3000/chunk-EMJTEAHL.js
+### <http://127.0.0.1:3000/chunk-EMJTEAHL.js>
 
 - URL: `http://127.0.0.1:3000/chunk-EMJTEAHL.js`
 - Status: `200`
@@ -93,7 +93,7 @@ Security headers observed:
 
 ![page screenshot](screenshots/crawl/06-chunk-EMJTEAHL.js.png)
 
-### http://127.0.0.1:3000/chunk-KD3CNUZG.js
+### <http://127.0.0.1:3000/chunk-KD3CNUZG.js>
 
 - URL: `http://127.0.0.1:3000/chunk-KD3CNUZG.js`
 - Status: `200`
@@ -102,7 +102,7 @@ Security headers observed:
 
 ![page screenshot](screenshots/crawl/07-chunk-KD3CNUZG.js.png)
 
-### http://127.0.0.1:3000/chunk-KI34UYIE.js
+### <http://127.0.0.1:3000/chunk-KI34UYIE.js>
 
 - URL: `http://127.0.0.1:3000/chunk-KI34UYIE.js`
 - Status: `200`
@@ -111,7 +111,7 @@ Security headers observed:
 
 ![page screenshot](screenshots/crawl/08-chunk-KI34UYIE.js.png)
 
-### http://127.0.0.1:3000/chunk-PX7UKXVL.js
+### <http://127.0.0.1:3000/chunk-PX7UKXVL.js>
 
 - URL: `http://127.0.0.1:3000/chunk-PX7UKXVL.js`
 - Status: `200`
@@ -120,7 +120,7 @@ Security headers observed:
 
 ![page screenshot](screenshots/crawl/09-chunk-PX7UKXVL.js.png)
 
-### http://127.0.0.1:3000/chunk-R7LX7FKI.js
+### <http://127.0.0.1:3000/chunk-R7LX7FKI.js>
 
 - URL: `http://127.0.0.1:3000/chunk-R7LX7FKI.js`
 - Status: `200`

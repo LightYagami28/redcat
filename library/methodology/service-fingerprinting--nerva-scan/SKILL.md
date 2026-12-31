@@ -12,7 +12,7 @@ metadata:
 
 nerva 是 Praetorian 出品的服务指纹识别工具（fingerprintx 升级版）。核心优势：**120+ 协议** + **TCP/UDP/SCTP 多传输层** + **丰富元数据提取**。
 
-项目地址：https://github.com/praetorian-inc/nerva
+项目地址：<https://github.com/praetorian-inc/nerva>
 
 ## Phase 1: 基本使用
 

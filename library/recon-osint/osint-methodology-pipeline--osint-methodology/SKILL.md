@@ -77,6 +77,7 @@ triggers:
 - Producing client-facing deliverables (exec summaries, technical reports, reproduction packages) from offensive engagements.
 
 **Do NOT use this skill when:**
+
 - The user is asking for active exploitation, post-exploitation, lateral movement, AD privilege escalation, malware development, or anything beyond reconnaissance — those are out of scope.
 - The user is asking for blue-team / defensive content (SIEM rules, detection engineering) — different domain.
 - The target's authorization is unclear and the user is asking you to act against a third-party asset they don't own — see §1 below; gently surface the scope question before proceeding.
@@ -94,6 +95,7 @@ This skill is intended for assets the operator owns or has written authorization
 Once authorization is asserted, proceed without re-asking. If the user explicitly states the engagement type (e.g., "this is for our pentest of acme.com under contract"), you don't need to ask again.
 
 **Always-on guardrails (regardless of authorization):**
+
 - Never weaken auth, rate limits, banners, or any safety control that enforces scope on the target side.
 - Never run destructive probes (true SYN scans on production, masscan at line rate, fuzzing/brute-force) outside an explicit DEEP / `--aggressive` mode.
 - Never paste real PII, valid credentials, session tokens, API keys, or other secrets into cloud-hosted LLMs or third-party services.
@@ -106,7 +108,7 @@ Once authorization is asserted, proceed without re-asking. If the user explicitl
 Every assertion you make during an engagement should carry a confidence level. Three levels:
 
 | Level | Meaning | Examples |
-|---|---|---|
+| ---|---|---|
 | **TENTATIVE** | Plausible based on indirect evidence; unverified. | Snippet-only Google dork match; email pattern inferred from name; subdomain returned by one passive source only; favicon-hash overlap (two hosts share a favicon — could be shared infra, could be a coincidence). |
 | **FIRM** | Directly observed but uncorroborated. | Subdomain that resolves to an IP; HEAD-confirmed bucket exists (private); CT-log entry shows certificate; Shodan banner returned. |
 | **CONFIRMED** | Multiple independent corroborations OR directly verified. | Live-validated PMAK token (read-only `/me` returned 200); breach corpus + crt.sh + DNS all agree; bucket listable AND files retrievable; user enumerated AND password reset flow returns valid hint. |

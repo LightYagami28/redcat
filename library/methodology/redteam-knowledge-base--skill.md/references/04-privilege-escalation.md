@@ -10,6 +10,7 @@
 **权限提升** — 将权限从标准用户提升到管理员/SYSTEM。
 
 **为什么提权?**
+
 - 使用 Mimikatz 转储凭据 (需高完整性)
 - 安装隐蔽的 SYSTEM 级持久化
 - 操控主机配置 (防火墙、服务)
@@ -47,6 +48,7 @@ Invoke-AllChecks
 #### 2.2.1 未引用路径的服务 (Unquoted Service Paths)
 
 **条件**:
+
 1. 服务二进制路径包含空格且未被引号括起
 2. 路径中某个父目录可写
 
@@ -184,6 +186,7 @@ whoami /priv
 ```
 
 **Potato系列工具**:
+
 - **SigmaPotato**: 通用利用
 - **SharpEfsPotato**: EFS专用
 - **RoguePotato**: 需要另一个SYSTEM令牌持有者
@@ -245,6 +248,7 @@ sc.exe start dns
 **UAC (User Account Control)** — 即使拥有本地管理员组成员身份，应用程序默认以中等完整性运行。
 
 **理解完整性级别**:
+
 - **System**: SYSTEM完整性
 - **High**: 管理员"以管理员身份运行"后的完整性
 - **Medium**: 默认标准用户/管理员完整性
@@ -355,7 +359,7 @@ schtasks /query /fo LIST /v
 ### 3.3 常用利用工具
 
 | 工具 | 用途 |
-|------|------|
+| ------|------|
 | `winPEAS.exe` | 全面自动化枚举 |
 | `SharpUp.exe` | C# 提权检查 |
 | `PowerUp.ps1` | PowerShell 提权套件 |
@@ -797,5 +801,5 @@ find / -name *config* -o -name *.conf 2>/dev/null | xargs grep -i pass 2>/dev/nu
 - 进攻辅助表: WINDOWS.md
 - 进攻辅助表: LINUX.md
 - 个人笔记: 单机攻击思路.drawio (攻击路径图)
-- GTFOBins: https://gtfobins.github.io
+- GTFOBins: <https://gtfobins.github.io>
 - SharpUp, PowerUp, winPEAS, SigmaPotato

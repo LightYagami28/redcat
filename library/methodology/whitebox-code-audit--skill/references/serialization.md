@@ -21,6 +21,7 @@ Deserialization of untrusted data is one of the most reliably exploitable vulner
 ### Java
 
 **Dangerous APIs:**
+
 - `ObjectInputStream.readObject()` — classic, most exploited
 - `ObjectInputStream.readUnshared()`
 - `XMLDecoder.readObject()`
@@ -38,6 +39,7 @@ CommonsCollections1-7, CommonsBeanutils1, Spring1-2, ROME, C3P0, Hibernate1-2, J
 ### .NET
 
 **Dangerous APIs:**
+
 - `BinaryFormatter.Deserialize()` — **always exploitable**
 - `NetDataContractSerializer.ReadObject()`
 - `SoapFormatter.Deserialize()`
@@ -53,6 +55,7 @@ TypeConfuseDelegate, PSObject, ObjectDataProvider, WindowsIdentity, ActivitySurr
 ### Python
 
 **Dangerous APIs:**
+
 - `pickle.loads()` / `pickle.load()` — trivially exploitable
 - `yaml.load()` without `Loader=SafeLoader`
 - `marshal.loads()`
@@ -65,6 +68,7 @@ TypeConfuseDelegate, PSObject, ObjectDataProvider, WindowsIdentity, ActivitySurr
 ### Ruby
 
 **Dangerous APIs:**
+
 - `Marshal.load()`
 - `YAML.load()` (Psych engine with permitted_classes)
 - `ERB` template deserialization
@@ -72,12 +76,14 @@ TypeConfuseDelegate, PSObject, ObjectDataProvider, WindowsIdentity, ActivitySurr
 ### PHP
 
 **Dangerous APIs:**
+
 - `unserialize()` — magic methods (`__wakeup`, `__destruct`, `__toString`)
 - POP chains through application classes
 
 ### Node.js
 
 **Dangerous patterns:**
+
 - `node-serialize` — `eval()` during deserialization
 - `js-yaml` with custom tags
 - Prototype pollution via JSON parsing → constructor/proto manipulation
@@ -89,6 +95,7 @@ TypeConfuseDelegate, PSObject, ObjectDataProvider, WindowsIdentity, ActivitySurr
 ### Step 1: Identify Entry Points
 
 Where does serialized data enter the application?
+
 - HTTP request bodies, cookies, headers
 - WebSocket messages
 - Message queue payloads
@@ -102,6 +109,7 @@ Where does serialized data enter the application?
 ### Step 2: Identify Deserializer
 
 What deserializer processes the data?
+
 - Check Content-Type handling
 - Check magic bytes / format detection
 - Trace data flow from entry to deserialization call
@@ -118,7 +126,7 @@ What deserializer processes the data?
 ## Serialization Format Indicators
 
 | Format | Magic Bytes / Indicators |
-|---|---|
+| ---|---|
 | Java serialized | `AC ED 00 05` (hex) / `rO0AB` (base64) |
 | .NET BinaryFormatter | `00 01 00 00 00 FF FF FF FF 01 00 00 00` |
 | Python pickle | `\x80\x04\x95` (protocol 4) |

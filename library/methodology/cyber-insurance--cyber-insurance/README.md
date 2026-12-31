@@ -3,6 +3,8 @@
 This package follows the USAP Agent Skills Standard v1 and claude-skills-compatible structure.
 
 ## Structure
+
+
 - SKILL.md
 - scripts/
 - references/
@@ -10,4 +12,6 @@ This package follows the USAP Agent Skills Standard v1 and claude-skills-compati
 - expected_outputs/
 
 ## Runtime Contract
+
+
 - ../../agents/cyber-insurance.yaml

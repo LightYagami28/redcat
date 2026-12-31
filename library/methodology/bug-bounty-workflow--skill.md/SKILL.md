@@ -60,10 +60,10 @@ If update is available, print the warning but CONTINUE with the session. Do not 
 >
 > If the answer is NO — **STOP. Do not write. Do not explore further. Move on.**
 
-### Theoretical Bug = Wasted Time. Kill These Immediately:
+### Theoretical Bug = Wasted Time. Kill These Immediately
 
 | Pattern | Kill Reason |
-|---|---|
+| ---|---|
 | "Could theoretically allow..." | Not exploitable = not a bug |
 | "An attacker with X, Y, Z conditions could..." | Too many preconditions |
 | "Wrong implementation but no practical impact" | Wrong but harmless = not a bug |
@@ -108,7 +108,9 @@ If update is available, print the warning but CONTINUE with the session. Do not 
 **The skill does NOT restrict you to specific attack paths.** If you see something that looks even slightly exploitable — test it. Right now.
 
 ### The Rule
+
 When you identify ANY of the following, immediately run PoCs to confirm or deny:
+
 - An endpoint that behaves differently than expected
 - A parameter that isn't properly sanitized
 - A WAF rule that seems incomplete
@@ -134,7 +136,7 @@ When you identify ANY of the following, immediately run PoCs to confirm or deny:
 For any interesting path, try at least these variations before giving up:
 
 | Path Type | PoC Variations |
-|-----------|---------------|
+| -----------|---------------|
 | SQLi | Error-based, time-based, UNION, boolean, stacked queries |
 | XSS | Script tag, event handlers, SVG, JS context, encoding |
 | SSRF | Direct, DNS rebinding, protocol smuggling, IP obfuscation |
@@ -158,7 +160,7 @@ For any interesting path, try at least these variations before giving up:
 Infer mode from user input. Multiple modes can be combined.
 
 | Mode | Trigger | Scope |
-|------|---------|-------|
+| ------|---------|-------|
 | `--solidity` | `.sol` files present or EVM mentioned | Solidity/EVM smart contracts |
 | `--move` | `.move` files or Aptos/CCTP mentioned | Move/Aptos smart contracts |
 | `--solana` | `.rs` + Anchor/Solana mentioned | Solana programs (Rust/Anchor) |
@@ -171,6 +173,7 @@ Infer mode from user input. Multiple modes can be combined.
 **Exclude from smart contract scans:** `interfaces/`, `lib/`, `mocks/`, `test/`, `*.t.sol`, `*Test*.sol`, `*Mock*.sol`
 
 **Flags:**
+
 - `--platform <h1|bugcrowd|intigriti|immunefi>` — format final report for specific platform (default: generic)
 - `--file-output` — write report to `bug-bounty-report-[timestamp].md`
 - `--cvss` — include full CVSS 3.1 breakdown per finding

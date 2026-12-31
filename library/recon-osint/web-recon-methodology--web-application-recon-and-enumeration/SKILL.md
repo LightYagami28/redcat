@@ -26,6 +26,8 @@ license: Apache-2.0
 Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
 
 ## When to Use
+
+
 - As the FIRST STEP in any bug bounty or web application pentest engagement
 - When you need to map the target's complete attack surface
 - When discovering subdomains, hidden endpoints, and technologies
@@ -33,6 +35,8 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 
 
 ## Prerequisites
+
+
 - Authorized scope and target URLs from bug bounty program
 - Burp Suite Professional (or Community) configured with browser proxy
 - Familiarity with OWASP Top 10 and common web vulnerability classes
@@ -168,18 +172,22 @@ cat apexes.txt | subfinder | httpx -sc -title -cl -web-server -asn -l 15 \
 ```
 
 **Premium Intel Sources (Top 1% Use These):**
+
 - GitHub CFOR (Cross-Fork Object References) — Find developer personal repos with leaked secrets
 - Cisco Umbrella passive DNS — 10-20% more subdomains than public sources
 - CT Log monitoring via Gungnir — Real-time new certificate alerts
 - Shodan InternetDB API — Instant port+banner data without scanning
 
 ## 🔵 Blue Team Detection
+
+
 - **Asset inventory**: Maintain a current inventory of all subdomains and services
 - **Rate limiting**: Detect and block rapid enumeration attempts
 - **Honeypot subdomains**: Create decoy subdomains and alert on access
 - **DNS monitoring**: Alert on subdomain enumeration patterns
 
 ## Output Format
+
 ```
 Reconnaissance Report
 ======================
@@ -197,7 +205,7 @@ JavaScript Secrets: 3 API keys found in JS files
 ## 💰 Industry Bounty Payout Statistics (2024-2025)
 
 | Company/Platform | Total Paid | Highest Single | Year |
-|-----------------|------------|---------------|------|
+| -----------------|------------|---------------|------|
 | **Google VRP** | $17.1M | $250,000 (CVE-2025-4609 Chrome sandbox escape) | 2025 |
 | **Microsoft** | $16.6M | (Not disclosed) | 2024 |
 | **Google VRP** | $11.8M | $100,115 (Chrome MiraclePtr Bypass) | 2024 |
@@ -213,10 +221,12 @@ The industry is paying more, not less. Average critical bounty on HackerOne: $3,
 
 ## 📚 Shared Resources
 > For cross-cutting methodology applicable to all vulnerability classes, see:
+>
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
 > - [`_shared/references/elite-report-writing.md`](../_shared/references/elite-report-writing.md) — HackerOne-optimized report writing, CWE quick reference
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
+
 - OWASP: [Web Security Testing Guide — Information Gathering](https://owasp.org/www-project-web-security-testing-guide/)
 - Bug Bounty Methodology: [Nahamsec Recon Guide](https://github.com/nahamsec/Resources-for-Beginner-Bug-Bounty-Hunters)

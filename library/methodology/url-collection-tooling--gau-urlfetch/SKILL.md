@@ -12,7 +12,7 @@ metadata:
 
 gau (getallurls) 从历史数据源收集已知 URL。核心优势：**四大数据源聚合**（Wayback/CommonCrawl/OTX/URLScan）+ **纯被动** + **管道友好**。
 
-项目地址：https://github.com/lc/gau
+项目地址：<https://github.com/lc/gau>
 
 ## Phase 1: 基本使用
 
@@ -70,7 +70,7 @@ gau target.com | grep -iE "admin|backup|config|\.env|\.git|debug"
 ## 常用场景速查
 
 | 场景 | 命令 |
-|------|------|
+| ------|------|
 | 全量收集 | `gau --subs target.com -o all_urls.txt` |
 | 参数URL | `gau target.com \| grep "=" \| sort -u` |
 | JS 文件 | `gau target.com \| grep "\\.js$" \| sort -u` |

@@ -75,7 +75,7 @@ cipipe cleanup_ci
 ## Program Reference
 
 | Program | Technique | MITRE ATT&CK |
-|---------|-----------|---------------|
+| ---------|-----------|---------------|
 | gh_secrets | GitHub Actions secret extraction | T1552.004 — Private Keys |
 | jenkins_creds | Jenkins credential dump | T1555 — Credentials from Password Stores |
 | pipeline_inject | CI/CD pipeline injection | T1195.002 — Compromise Software Supply Chain |

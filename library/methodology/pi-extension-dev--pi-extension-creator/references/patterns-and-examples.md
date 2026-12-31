@@ -18,7 +18,7 @@
 Use this map before writing code:
 
 | Requirement | Shape |
-|---|---|
+| ---|---|
 | One permission/path/input rule | Single `.ts` extension |
 | One simple tool | Single `.ts` extension |
 | Tool plus rendering, config, runner, tests | Package with `src/index.ts` and sibling modules |
@@ -170,11 +170,11 @@ Use MCP or tool bridge patterns when the extension exposes external capabilities
 
 Use these sources as pattern references, not as code to paste blindly:
 
-- Official Pi docs: https://pi.dev/docs/latest/extensions
-- Official Pi package docs: https://pi.dev/docs/latest/packages
-- Official examples: https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions
-- `elpapi42/pi-fork`: https://github.com/elpapi42/pi-fork
-- `elpapi42/pi-minimal-subagent`: https://github.com/elpapi42/pi-minimal-subagent
-- `Hypabolic/Hypa` Pi package: https://github.com/Hypabolic/Hypa/tree/main/packages/pi-hypa
+- Official Pi docs: <https://pi.dev/docs/latest/extensions>
+- Official Pi package docs: <https://pi.dev/docs/latest/packages>
+- Official examples: <https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions>
+- `elpapi42/pi-fork`: <https://github.com/elpapi42/pi-fork>
+- `elpapi42/pi-minimal-subagent`: <https://github.com/elpapi42/pi-minimal-subagent>
+- `Hypabolic/Hypa` Pi package: <https://github.com/Hypabolic/Hypa/tree/main/packages/pi-hypa>
 
 Normalize imports and APIs against current Pi docs before creating new code.

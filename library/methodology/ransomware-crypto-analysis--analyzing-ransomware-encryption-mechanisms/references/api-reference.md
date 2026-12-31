@@ -3,6 +3,7 @@
 ## PyCryptodome - Encryption Testing
 
 ### AES Decryption
+
 ```python
 from Crypto.Cipher import AES
 
@@ -20,6 +21,7 @@ plaintext = cipher.decrypt(ciphertext)
 ```
 
 ### ChaCha20 Decryption
+
 ```python
 from Crypto.Cipher import ChaCha20
 cipher = ChaCha20.new(key=key, nonce=nonce)
@@ -27,6 +29,7 @@ plaintext = cipher.decrypt(ciphertext)
 ```
 
 ### RSA Key Analysis
+
 ```python
 from Crypto.PublicKey import RSA
 key = RSA.import_key(open("pubkey.pem").read())
@@ -38,6 +41,7 @@ print(f"Exponent (e): {key.e}")
 ## pefile - Crypto API Import Detection
 
 ### Syntax
+
 ```python
 import pefile
 pe = pefile.PE("ransomware.exe")
@@ -47,8 +51,10 @@ for entry in pe.DIRECTORY_ENTRY_IMPORT:
 ```
 
 ### Key Windows Crypto APIs
+
+
 | API | Purpose |
-|-----|---------|
+| -----|---------|
 | `CryptAcquireContext` | Initialize crypto provider |
 | `CryptGenRandom` | CSPRNG random bytes |
 | `CryptGenKey` | Generate symmetric key |
@@ -69,6 +75,7 @@ vol3 -f memory.dmp windows.handles --pid <PID>
 ```
 
 ### AES Key Schedule YARA Rule
+
 ```yara
 rule AES_Key_Schedule {
     strings:
@@ -81,7 +88,7 @@ rule AES_Key_Schedule {
 ## Entropy Analysis Thresholds
 
 | Range | Interpretation |
-|-------|---------------|
+| -------|---------------|
 | 0-1 | Empty / uniform data |
 | 1-5 | Normal code / plaintext |
 | 5-7 | Compressed or obfuscated |
@@ -91,7 +98,7 @@ rule AES_Key_Schedule {
 ## Known Ransomware Encryption Schemes
 
 | Family | File Cipher | Key Wrapping | Weakness |
-|--------|------------|-------------|----------|
+| --------|------------|-------------|----------|
 | WannaCry | AES-128-CBC | RSA-2048 | Key may persist in memory |
 | LockBit 3.0 | AES-256-CTR | RSA-2048 | None known |
 | Conti | AES-256-CBC | RSA-4096 | Leaked builder exposes keys |
@@ -106,11 +113,13 @@ rule AES_Key_Schedule {
 ## File Structure Patterns
 
 ### Common Ransomware File Layout
+
 ```
 [encrypted_data][encrypted_aes_key(256B)][iv(16B)][magic_marker(4-8B)]
 ```
 
 ### Identifying Appended Metadata
+
 ```python
 with open("file.locked", "rb") as f:
     f.seek(-280, 2)  # Seek 280 bytes from end
@@ -123,12 +132,14 @@ with open("file.locked", "rb") as f:
 ## NoMoreRansom / ID Ransomware
 
 ### Identification
+
 ```
 Upload encrypted file + ransom note to:
   https://id-ransomware.malwarehunterteam.com/
 ```
 
 ### Free Decryptors
+
 ```
 Check for available decryptors:
   https://www.nomoreransom.org/en/decryption-tools.html
@@ -137,6 +148,7 @@ Check for available decryptors:
 ## Ghidra - Reverse Engineering Crypto Routines
 
 ### Crypto Identification Steps
+
 ```
 1. Search > For Strings > "AES", "RSA", "Crypt", "encrypt"
 2. Search > For Bytes > AES S-Box: 63 7c 77 7b f2 6b

@@ -15,6 +15,7 @@ nm binary 2>/dev/null | grep -iE "NimMain|nimGC|HEX[0-9A-F]+"
 ```
 
 **Strong indicators:**
+
 - Symbol `NimMain` or `NimMainInner` — always present in non-stripped builds
 - Mangled names with `HEX` prefix: `HEXopenHEX_u100` (Nim name mangling)
 - String constants matching `*.nim:line` (internal source annotations)
@@ -38,7 +39,7 @@ Nim 1.x and 2.x strip symbols differently. Attempt recovery before manual analys
 Nim mangles names but leaves them in the symbol table. Demangling is mechanical:
 
 | Mangled pattern | Decoded rule |
-|---|---|
+| ---|---|
 | `HEX41` → `A` | Each `HEXnn` is a hex-encoded ASCII char |
 | `_uNNN` | underscore + decimal code point |
 | `__` double-underscore | Nim module separator |
@@ -106,6 +107,7 @@ ref T (managed ptr):   { header: int64, obj: T }        // header contains GC me
 ```
 
 **Nim 2.x ORC GC:**
+
 - `NimSeq` is now a fat pointer: `{ len, cap, data* }`
 - Reference counting is embedded in the allocation header (one pointer before the object)
 - Arc/ORC objects: first field before the user data is `refCount: int`
@@ -128,6 +130,7 @@ ref T (managed ptr):   { header: int64, obj: T }        // header contains GC me
 ### 3.3 Exception and traceback structures
 
 Nim exceptions are objects with:
+
 - `parent: ref Exception`
 - `name: cstring`
 - `msg: NimString`
@@ -177,6 +180,7 @@ Nim generics are fully monomorphized. In stripped binaries you get multiple copi
 ### 4.4 Exception handling
 
 Nim uses `setjmp`/`longjmp` on non-Windows targets. Look for:
+
 - `setjmp` call early in a function with result checked against 0
 - `longjmp` at error paths
 - `nlvm`-compiled Nim uses LLVM EH instead — different pattern
@@ -229,6 +233,7 @@ strace -f ./binary 2>&1
 ```
 
 **Key dynamic anchors:**
+
 - `NimMain` / `NimMainInner` — program start
 - `rawWrite` / `echoBinSafe` — any `echo` call in source → useful side-channel for tracing data flow
 - `nimRawNewObj` — every heap allocation passes through here; can intercept to trace object creation

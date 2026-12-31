@@ -1,6 +1,7 @@
 # Workflows - Cloud Asset Inventory with Cartography
 
 ## Asset Discovery Workflow
+
 ```
 1. Deploy Neo4j → Setup graph database
 2. Configure Credentials → AWS/GCP/Azure access
@@ -12,6 +13,7 @@
 ```
 
 ## Security Assessment Workflow
+
 ```
 1. Populate Graph → Run full Cartography sync
 2. Public Exposure → Query for internet-facing resources

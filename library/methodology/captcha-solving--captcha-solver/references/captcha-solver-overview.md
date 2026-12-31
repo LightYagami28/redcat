@@ -5,7 +5,7 @@ End-to-end model: `openhunt captcha solve` is a thin shell wrapper around `cli/l
 ## Endpoints
 
 | Endpoint | Purpose |
-|---|---|
+| ---|---|
 | `POST /createTask` | Submit task with `{clientKey, task: {type, websiteURL, websiteKey, ...}}`, returns `{taskId}` |
 | `POST /getTaskResult` | Poll with `{clientKey, taskId}`, returns `{status: "ready"\|"processing", solution: {...}}` |
 | `POST /getBalance` | Returns `{balance: float}` |
@@ -16,7 +16,7 @@ Server-A: `https://api.capsolver.com`. Server-B fallback: `https://api-stable.ca
 ## Task-Type Matrix
 
 | Wrapper `<type>` | Library class | Capsolver task `type` | Solution field | Inject as |
-|---|---|---|---|---|
+| ---|---|---|---|---|
 | `recaptcha-v2` | `ReCaptcha` | `ReCaptchaV2TaskProxyLess` | `gRecaptchaResponse` | `g-recaptcha-response` form/textarea |
 | `recaptcha-v3` | `ReCaptcha` | `ReCaptchaV3TaskProxyLess` | `gRecaptchaResponse` | `g-recaptcha-response` form/textarea |
 | `turnstile` | `Cloudflare` | `AntiTurnstileTaskProxyLess` | `token` | `cf-turnstile-response` form field |
@@ -26,7 +26,7 @@ Server-A: `https://api.capsolver.com`. Server-B fallback: `https://api-stable.ca
 Phase 2 — added once Phase 1 ships:
 
 | Wrapper `<type>` | Library class | Capsolver task `type` |
-|---|---|---|
+| ---|---|---|
 | `aws-waf-recognition` | `AwsWaf` | `AwsWafClassification` |
 | `datadome` | `DatadomeSlider` | `DatadomeSliderTask` |
 | `geetest` | `GeeTest` | `GeetestTaskProxyLess` |
@@ -53,5 +53,5 @@ Per-solve pricing varies by task type. Cost surfaced in `getTaskResult` response
 
 ## References
 
-- API docs: https://docs.capsolver.com/en/guide/api-server/
-- Library docs: https://andreidrang.github.io/python3-capsolver/
+- API docs: <https://docs.capsolver.com/en/guide/api-server/>
+- Library docs: <https://andreidrang.github.io/python3-capsolver/>

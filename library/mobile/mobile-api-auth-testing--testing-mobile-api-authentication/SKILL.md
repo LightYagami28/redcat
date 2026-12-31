@@ -40,6 +40,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 ## When to Use
 
 Use this skill when:
+
 - Assessing mobile app backend API authentication during penetration tests
 - Testing JWT token implementation for common vulnerabilities (none algorithm, weak signing)
 - Evaluating OAuth 2.0 / OIDC flows in mobile applications for redirect, PKCE, and scope issues
@@ -182,7 +183,7 @@ curl -X GET https://api.target.com/api/v1/users/me \
 ## Key Concepts
 
 | Term | Definition |
-|------|-----------|
+| ------|-----------|
 | **BOLA/IDOR** | Broken Object Level Authorization - accessing resources by changing identifiers without server-side authorization checks |
 | **JWT** | JSON Web Token - self-contained authentication token with header, payload, and signature components |
 | **PKCE** | Proof Key for Code Exchange - OAuth 2.0 extension preventing authorization code interception in mobile apps |

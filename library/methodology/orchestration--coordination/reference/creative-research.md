@@ -5,6 +5,7 @@ Coordinator-only. Produces a RESEARCH_BRIEF (max 10 lines) for executor consumpt
 ## Triggers
 
 Research when ANY condition met:
+
 - **P4b reset** (mandatory — always research during reset)
 - **goal_attempts ≥ 3** on any conceptual goal (Rule 6)
 - **New technology** discovered not covered by mounted skill files
@@ -21,6 +22,7 @@ Skip when: clear next experiment exists with concrete signal from the previous b
 ### 1. Model Knowledge
 
 Brainstorm from training data. Ask yourself:
+
 - Known CVEs for the exact version/tech in scope?
 - Uncommon attack chains? (e.g., SSRF -> cloud metadata -> RCE)
 - Edge-case behaviors of this specific framework? (e.g., Spring4Shell, Rails param parsing, PHP type juggling)
@@ -33,14 +35,16 @@ Output: 3-5 bullet hypotheses with reasoning.
 ### 2. Skill Cross-Reference
 
 Scan `reference/ATTACK_INDEX.md` for untried categories:
+
 - Which attack types haven't been tested against this target?
 - Do any skill reference files mention this tech stack specifically?
 - Can two different attack types chain? (SSRF + deserialization, LFI + log poisoning, IDOR + mass assignment)
 - Any skill recently updated with a technique matching this scenario?
 
-### 3. Online Research 
+### 3. Online Research
 
 Pick 2-3 of the most relevant search queries:
+
 - `"{technology} {version}" vulnerability exploit 2025 2026`
 - `"{technology}" bypass WAF filter evasion`
 - `"{technology}" bug bounty writeup`
@@ -51,6 +55,7 @@ Pick 2-3 of the most relevant search queries:
 - `"{technology}" pentest methodology site:book.hacktricks.xyz`
 
 WebFetch rules:
+
 - Only fetch pages that look like technique writeups, PoC descriptions, or detailed advisories
 - Extract: technique name, payload pattern, conditions for exploitation, version affected
 - Skip: marketing pages, generic overviews, tool download pages, paywalled content
@@ -74,12 +79,13 @@ RESEARCH_BRIEF:
 ### What a wildcard looks like
 
 | Setting | Skill-prescribed | [wildcard] |
-|---------|------------------|------------|
+| ---------|------------------|------------|
 | LFI confirmed | Try `php://filter` chain RCE | Inspect `/proc/self/environ` and `/proc/self/cmdline` for ENV-leaked secrets that weren't intended as the LFI target |
 | Auth bypass dead-end | JWT alg-confusion, kid-injection | Cookie-name collision with proxy → upstream sees a different session token |
 | RCE on box, no privesc | sudo / suid / capabilities | Examine running scheduled jobs that run as another user against attacker-writable paths |
 
 Rules:
+
 - Max 10 lines total.
 - Each line actionable (not "maybe look into X").
 - Include source tag so executor knows confidence level.

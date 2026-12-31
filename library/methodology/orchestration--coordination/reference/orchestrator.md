@@ -51,6 +51,7 @@ For each completed coordinator:
 If a coordinator returns `status=BLOCKED` with no findings, still run Phase 3 — the lessons-learned have value.
 
 If a coordinator crashes without emitting PHASE3_SUMMARY:
+
 - Read whatever files it wrote (`recon/`, `attack-chain.md`, `experiments.md`, partial findings).
 - If enough evidence exists to drive completion inline, do so from the orchestrator (the orchestrator's main context is governed by user-level instructions and authorization, separately from the agent's policy layer).
 - Otherwise log a warning, skip skill-update / Slack for that target, do not block the queue.

@@ -17,6 +17,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 Use within authorized engagements to **expand coverage into fresh sectors** — not dig deeper into a single known target, but find and test 20+ new company domains across 5-10 different sectors. Target list must be from authorized scope. Batch expansion is for scoped programs, not indiscriminate scraping.
 
 **Signals:**
+
 - "Discover 20 more domains in non-regulated sectors"
 - "We need to expand coverage; what haven't we tested?"
 - "Find fresh targets outside the usual sectors"
@@ -66,6 +67,7 @@ curl -s --max-time 40 --connect-timeout 10 \
 ```
 
 **Parameters explained:**
+
 - `&excluded=expired` — only current certificates
 - `&dedup=Y` — deduplicate certificates
 - `-oE` regex — BusyBox-compatible (no `-P` flag available)
@@ -129,6 +131,7 @@ SECTOR_KEYWORDS = {
 #### Noise Subdomain Filtering
 
 When using grep on crt.sh HTML output, you'll get entries from large hosting providers. Exclude:
+
 - `autodiscover.*`, `vpn.*`, `api.*`, `mail.*`, `remote.*` — infrastructure
 - `.*\.hvacrightnow\.com`, `.*\.hvacbrain\.com` — SaaS platforms (not actual targets)
 - `.*\.theroofingprofessor\.com`, `.*\.bakerroofing\.com` — large org subdomains
@@ -141,7 +144,7 @@ Piping through `grep -v` with exclusion patterns before dedup saves time.
 For sectors dominated by **national/regional chains** (dental, gyms, bakeries, auto body), use Google searches because chain domain names rarely contain sector keywords:
 
 | Sector | How to Find Candidates | Example Chains |
-|--------|----------------------|----------------|
+| --------|----------------------|----------------|
 | Dental chains | Google "top dental chains USA" | Aspen Dental, Gentle Dental, Coast Dental, DentalWorks, Heartland Dental, Pacific Dental |
 | Gym/fitness | Google "largest fitness chains USA" | F45, Barry's, CrossFit, Gold's Gym, 24 Hour Fitness, LA Fitness, OrangeTheory |
 | Bakery chains | Google "largest bakery chains USA" | Cinnabon, Crumbl, Insomnia Cookies, Sprinkles, Nothing Bundt Cakes |
@@ -271,7 +274,7 @@ for domain, sector in domains.items():
 Review findings for these high-signal patterns:
 
 | Pattern | How to Spot | Severity |
-|---------|------------|----------|
+| ---------|------------|----------|
 | **Credentialled CORS** | `Access-Control-Allow-Origin: http://evil.com` + `Access-Control-Allow-Credentials: true` on `/wp-json/wp/v2/users` | HIGH |
 | **WordPress users exposed** | REST API at `/wp-json/wp/v2/users` returns array of user objects with names, slugs, avatars | MEDIUM |
 | **Wildcard CORS** | `Access-Control-Allow-Origin: *` (no credentials) | MEDIUM |
@@ -284,6 +287,7 @@ Review findings for these high-signal patterns:
 Curated list of US national/regional chain domains (verified alive as of 2026-06):
 
 ### Dental
+
 ```
 aspendental.com  gentledental.com  dentalworks.com  coastdental.com
 brightnow.com    sagedental.com    western-dental.com  castledental.com

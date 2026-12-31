@@ -3,7 +3,7 @@
 ## ESP discovery and mounting
 
 | Command | Purpose |
-|---------|---------|
+| ---------|---------|
 | `lsblk -o NAME,FSTYPE,PARTTYPENAME,MOUNTPOINT` | List partitions with type names to find the ESP |
 | `fdisk -l \| grep -i "EFI System"` | Identify the ESP partition device |
 | `mount -o ro,umask=077 /dev/sdXN /mnt/esp` | Mount the ESP read-only (evidence-safe) |
@@ -59,7 +59,7 @@
 ## Velociraptor artifacts (fleet hunting)
 
 | Artifact | Purpose |
-|----------|---------|
+| ----------|---------|
 | `Windows.Forensics.UEFI` | Parse the ESP partition table and FAT to enumerate files |
 | `Windows.Detection.Yara.UEFI` | YARA-scan ESP contents at scale |
 | `Generic.System.EfiSignatures` | Collect EFI signature data |

@@ -10,21 +10,25 @@ Security testing for GraphQL APIs. Focus on resolver-level authorization, field/
 ## Attack Surface
 
 **Operations**
+
 - Queries, mutations, subscriptions
 - Persisted queries / Automatic Persisted Queries (APQ)
 
 **Transports**
+
 - HTTP POST/GET with `application/json` or `application/graphql`
 - WebSocket: graphql-ws, graphql-transport-ws protocols
 - Multipart for file uploads
 
 **Schema Features**
+
 - Introspection (`__schema`, `__type`)
 - Directives: `@defer`, `@stream`, custom auth directives (@auth, @private)
 - Custom scalars: Upload, JSON, DateTime
 - Relay: global node IDs, connections/cursors, interfaces/unions
 
 **Architecture**
+
 - Federation (Apollo, GraphQL Mesh): `_service`, `_entities`
 - Gateway vs subgraph authorization boundaries
 
@@ -49,6 +53,7 @@ If introspection enabled:
 ```
 
 If disabled, infer schema via:
+
 - `__typename` probes on candidate fields
 - Field suggestion errors (submit near-miss names to harvest suggestions)
 - "Expected one of" errors revealing enum values
@@ -96,6 +101,7 @@ query {
 Ensure per-type authorization is enforced inside resolvers. Verify connection filters (owner/tenant) apply before pagination; cursor tampering should not cross ownership boundaries.
 
 **Mutation Bypass**
+
 - Probe mutations for partial updates bypassing validation (JSON Merge Patch semantics)
 - Test mutations that accept extra fields passed to downstream logic
 
@@ -137,6 +143,7 @@ Send unexpected keys in input objects; backends may pass them to resolvers or do
 ### Cursor Manipulation
 
 Decode cursors (usually base64) to:
+
 - Manipulate offsets/IDs
 - Skip filters
 - Cross ownership boundaries
@@ -209,6 +216,7 @@ Gateway may enforce auth; subgraph resolvers may not. Look for cross-subgraph ID
 ### File Uploads
 
 GraphQL multipart spec:
+
 - Multiple Upload scalars
 - Filename/path traversal tricks
 - Unexpected content-types, oversize chunks
@@ -217,6 +225,7 @@ GraphQL multipart spec:
 ## WAF Evasion
 
 **Query Reshaping**
+
 - Comments and block strings (`"""..."""`)
 - Unicode escapes
 - Alias/fragment indirection

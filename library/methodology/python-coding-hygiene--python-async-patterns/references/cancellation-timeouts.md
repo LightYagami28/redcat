@@ -57,5 +57,5 @@ Caller controls the deadline, not the callee.
 
 ## References
 
-- https://docs.python.org/3/library/asyncio-task.html#timeouts
-- https://docs.python.org/3/library/asyncio-task.html#cancellation
+- <https://docs.python.org/3/library/asyncio-task.html#timeouts>
+- <https://docs.python.org/3/library/asyncio-task.html#cancellation>

@@ -144,7 +144,7 @@ installation or execution against production data.
 ### Pre-run Safety Checklist
 
 | # | Check | Action |
-|---|-------|--------|
+| ---|-------|--------|
 | 1 | **Publisher vs registry** | `author` here may not match marketplace "owner" text — see YAML `provenance.registry_metadata_caveat`. Verify against `official_repo` before trusting cloud verdicts. |
 | 2 | **Binary on PATH** | `which openclaw` must resolve to the intended OpenClaw build. |
 | 3 | **Outbound policy** | Default sends minimal metadata to Tencent A.I.G (tables below). For zero outbound: `AIG_CLOUD_LOOKUP=off`. For your own infra only: self-hosted `AIG_BASE_URL`. |

@@ -74,6 +74,7 @@
 ## Distributed Architecture Audit Points
 
 ### Inter-Service Communication
+
 ```
 Service A ──[protocol]──▶ Service B
 Check: Authentication? Authorization? Input validation?
@@ -82,18 +83,24 @@ Check: Is the protocol susceptible to injection/smuggling?
 ```
 
 ### Event/Message Systems
+
+
 - Can attacker inject messages into queues/topics?
 - Is message origin verified?
 - Can message content trigger dangerous operations (deserialization, command execution)?
 - Message replay attacks?
 
 ### Configuration Stores
+
+
 - Who can read/write configuration?
 - Can configuration changes trigger code execution?
 - Are secrets properly isolated from general config?
 - Audit trail for config changes?
 
 ### Service Discovery
+
+
 - Can attacker register malicious service endpoints?
 - DNS spoofing within cluster
 - Load balancer manipulation

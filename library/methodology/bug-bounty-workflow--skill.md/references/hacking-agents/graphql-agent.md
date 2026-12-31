@@ -270,6 +270,8 @@ rate_limit_bypassed: true | false
 ```
 
 ## Rules
+
+
 - GraphQL introspection alone is informational — must chain to data exfil or auth bypass for paid bounty
 - Batching can bypass rate limits on login, password reset, and API calls
 - Node IDs are often base64-encoded — decode them to find raw IDs

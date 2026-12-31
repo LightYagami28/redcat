@@ -20,7 +20,8 @@ This skill helps you enumerate and search across platforms that allow searching 
 ## Available Code Search Platforms
 
 ### 1. SourceGraph
-**URL**: https://sourcegraph.com/search
+
+**URL**: <https://sourcegraph.com/search>
 
 - Search across millions of repositories
 - Free version available (enterprise has 15-day trial)
@@ -35,7 +36,8 @@ lang:python "secret"
 ```
 
 ### 2. GitHub Search
-**URL**: https://github.com/search
+
+**URL**: <https://github.com/search>
 
 - Search across all GitHub repositories
 - **Supports regex patterns**
@@ -54,21 +56,23 @@ type:file language:python
 - Sometimes provides different results
 
 ### 3. GitLab Advanced Search
-**URL**: https://docs.gitlab.com/ee/user/search/advanced_search.html
+
+**URL**: <https://docs.gitlab.com/ee/user/search/advanced_search.html>
 
 - Search across GitLab projects
 - **Supports regex patterns**
 - Useful for organizations using GitLab
 
 ### 4. SearchCode
-**URL**: https://searchcode.com/
+**URL**: <https://searchcode.com/>
 
 - Search code in millions of projects
 - Aggregates from multiple sources
 - Good for broad discovery
 
 ### 5. Sourcebot
-**URL**: https://www.sourcebot.dev/
+
+**URL**: <https://www.sourcebot.dev/>
 
 - Open source code search tool
 - Index and search across thousands of repos
@@ -77,6 +81,7 @@ type:file language:python
 ## Common Search Patterns
 
 ### Credential Patterns
+
 ```
 # API Keys
 "api_key" | "apikey" | "API_KEY" | "api-key"
@@ -110,6 +115,7 @@ type:file language:python
 ```
 
 ### Vulnerability Patterns
+
 ```
 # Hardcoded URLs with credentials
 "http://.*:.*@"
@@ -131,7 +137,9 @@ type:file language:python
 ## Important Warnings
 
 ### ⚠️ Check All Branches
+
 When you find a repo with potential leaks, **don't just check the main branch**. Secrets might be in:
+
 - Other branches
 - Old commits that were "removed" but still in history
 - Deleted branches that still exist in git history
@@ -142,6 +150,7 @@ git log -p --all | grep -i "password\|secret\|key\|token"
 ```
 
 ### ⚠️ Check Git History
+
 Even if a file is deleted, the secrets remain in git history:
 ```bash
 # Search entire git history for patterns
@@ -153,6 +162,7 @@ git log --all --name-only | grep -i secret
 ```
 
 ### ⚠️ Check for .git directories
+
 Sometimes .git directories are accidentally exposed on web servers:
 ```
 # Check if .git is accessible
@@ -163,20 +173,26 @@ curl http://target.com/.git/HEAD
 ## Search Strategy
 
 ### 1. Start Broad
+
 Begin with general searches across platforms to identify potential targets:
+
 - Search for company name + "api_key"
 - Search for known project names + "password"
 - Search for technology stack + "secret"
 
 ### 2. Narrow Down
+
 Once you find interesting repos:
+
 - Clone the repository
 - Search the entire git history
 - Check all branches
 - Look for configuration files
 
 ### 3. Document Findings
+
 Keep track of:
+
 - Which platform the leak was found on
 - The specific commit/branch
 - The type of credential exposed
@@ -217,6 +233,7 @@ Keep track of:
 ## Related Reconnaissance
 
 This skill works well with:
+
 - Subdomain enumeration (find repos for discovered subdomains)
 - Technology fingerprinting (search for specific framework vulnerabilities)
 - Employee research (search for personal repos with company info)

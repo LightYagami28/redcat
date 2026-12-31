@@ -8,6 +8,7 @@
 | `model.encode(text, normalize_embeddings=True)` | L2-normalized vectors (for cosine) |
 
 ## scikit-learn similarity
+
 | Call | Purpose |
 |------|---------|
 | `cosine_similarity(a, b)` | Pairwise cosine similarity matrix |
@@ -23,6 +24,7 @@
 | `Filter(must=[FieldCondition(key, match=MatchValue(value))])` | Metadata filter (tenant isolation) |
 
 ## Chroma (chromadb)
+
 | Call | Purpose |
 |------|---------|
 | `chromadb.Client()` / `PersistentClient(path)` | Connect |

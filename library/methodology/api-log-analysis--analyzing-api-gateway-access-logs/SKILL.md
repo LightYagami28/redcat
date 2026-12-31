@@ -67,6 +67,7 @@ suspicious = bola[bola["unique_ids"] > 50]
 ```
 
 Key detection patterns:
+
 1. BOLA/IDOR: sequential resource ID enumeration
 2. Rate limit bypass via header manipulation
 3. Credential scanning (401 surges from single source)

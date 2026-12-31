@@ -5,7 +5,7 @@ Use this reference when `hardware-ctf` is active and the task needs a deeper, ar
 ## Capture triage matrix
 
 | Artifact cue | First questions | Primary workflow |
-|---|---|---|
+| ---|---|---|
 | `.sal`, sigrok, CSV transitions | sample rate, channel order, idle level, clock, trigger point | logic analyzer decode |
 | UART-like waveform or WAV | baud, inversion, parity, stop bits, bit order | serial reconstruction |
 | I2C/SPI traces | clock/data/chip-select, address/opcode, endian | bus transaction decoding |

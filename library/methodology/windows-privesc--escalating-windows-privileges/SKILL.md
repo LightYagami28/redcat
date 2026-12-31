@@ -433,6 +433,7 @@ Invoke-PrivescCheck -Extended
 ## Tools to Transfer
 
 **Essential Binaries:**
+
 - winPEAS.exe - Automated enumeration
 - nc.exe - Netcat for reverse shells
 - accesschk.exe - Check permissions
@@ -444,6 +445,7 @@ Invoke-PrivescCheck -Extended
 - GodPotato.exe - Token impersonation (latest)
 
 **PowerShell Modules:**
+
 - PowerUp.ps1 - Privilege escalation checks
 - PowerView.ps1 - AD enumeration
 - Invoke-Mimikatz.ps1 - Memory credential dumping
@@ -452,6 +454,7 @@ Invoke-PrivescCheck -Extended
 ## Troubleshooting
 
 **Exploit Not Working:**
+
 - Verify Windows version matches exploit requirements
 - Check architecture (x86 vs x64)
 - Ensure all required patches are missing
@@ -465,6 +468,7 @@ Invoke-PrivescCheck -Extended
 - Check if action requires SYSTEM level
 
 **AV/EDR Bypass:**
+
 - Obfuscate payloads and scripts
 - Use in-memory execution
 - Disable Windows Defender (if admin)
@@ -472,16 +476,17 @@ Invoke-PrivescCheck -Extended
 
 ## Reference Links
 
-- HackTricks Windows Privesc: https://github.com/HackTricks-wiki/hacktricks/tree/master/src/windows-hardening
-- PEASS-ng (WinPEAS): https://github.com/carlospolop/PEASS-ng
-- PowerSploit (PowerUp): https://github.com/PowerShellMafia/PowerSploit
-- Windows Exploit Suggester: https://github.com/AonCyberLabs/Windows-Exploit-Suggester
-- PayloadsAllTheThings: https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Windows%20-%20Privilege%20Escalation.md
-- LOLBAS Project: https://lolbas-project.github.io/
+- HackTricks Windows Privesc: <https://github.com/HackTricks-wiki/hacktricks/tree/master/src/windows-hardening>
+- PEASS-ng (WinPEAS): <https://github.com/carlospolop/PEASS-ng>
+- PowerSploit (PowerUp): <https://github.com/PowerShellMafia/PowerSploit>
+- Windows Exploit Suggester: <https://github.com/AonCyberLabs/Windows-Exploit-Suggester>
+- PayloadsAllTheThings: <https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Windows%20-%20Privilege%20Escalation.md>
+- LOLBAS Project: <https://lolbas-project.github.io/>
 
 ## When to Use This Skill
 
 Activate this skill when the user asks to:
+
 - Escalate privileges on Windows systems
 - Enumerate Windows privilege escalation vectors
 - Exploit Windows service misconfigurations

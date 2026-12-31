@@ -10,24 +10,29 @@ Server-Side Request Forgery enables the server to reach networks and services th
 ## Attack Surface
 
 **Scope**
+
 - Outbound HTTP/HTTPS fetchers (proxies, previewers, importers, webhook testers)
 - Non-HTTP protocols via URL handlers (gopher, dict, file, ftp, smb wrappers)
 - Service-to-service hops through gateways and sidecars (envoy/nginx)
 - Cloud and platform metadata endpoints, instance services, and control planes
 
 **Direct URL Params**
+
 - `url=`, `link=`, `fetch=`, `src=`, `webhook=`, `avatar=`, `image=`
 
 **Indirect Sources**
+
 - Open Graph/link previews, PDF/image renderers
 - Server-side analytics (Referer trackers), import/export jobs
 - Webhooks/callback verifiers
 
 **Protocol-Translating Services**
+
 - PDF via wkhtmltopdf/Chrome headless, image pipelines
 - Document parsers, SSO validators, archive expanders
 
 **Less Obvious**
+
 - GraphQL resolvers that fetch by URL
 - Background crawlers, repository/package managers (git, npm, pip)
 - Calendar (ICS) fetchers
@@ -74,10 +79,12 @@ Server-Side Request Forgery enables the server to reach networks and services th
 ### Protocol Exploitation
 
 **Gopher**
+
 - Speak raw text protocols (Redis/SMTP/IMAP/HTTP/FCGI)
 - Use to craft multi-line payloads, schedule cron via Redis, or build FastCGI requests
 
 **File and Wrappers**
+
 - `file:///etc/passwd`, `file:///proc/self/environ` when libraries allow file handlers
 - `jar:`, `netdoc:`, `smb://` and language-specific wrappers (`php://`, `expect://`) where enabled
 
@@ -106,18 +113,22 @@ Server-Side Request Forgery enables the server to reach networks and services th
 ## Bypass Techniques
 
 **Address Encoding**
+
 - Decimal, hex, octal representations of IP addresses
 - IPv6 variants, IPv4-mapped IPv6, mixed notation
 
 **DNS Rebinding**
+
 - First resolution returns allowed IP, second returns internal target
 - Use short TTL DNS records under attacker control
 
 **URL Parser Differentials**
+
 - Different parsing between allowlist checker and actual fetcher
 - Exploit inconsistencies in scheme, host, port, path handling
 
 **Redirect Chains**
+
 - Initial URL passes allowlist, redirect targets internal host
 - Protocol downgrade/upgrade through redirects
 

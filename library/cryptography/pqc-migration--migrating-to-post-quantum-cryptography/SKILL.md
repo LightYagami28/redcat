@@ -195,7 +195,7 @@ Centralize algorithm selection (config, not code), record key/cert expiry, and s
 ## Algorithm Reference
 
 | Classical (broken/weakened) | Quantum-safe replacement | Standard | Use |
-|-----------------------------|--------------------------|----------|-----|
+| -----------------------------|--------------------------|----------|-----|
 | RSA / ECDH / DH key exchange | ML-KEM-512/768/1024 (hybrid: X25519MLKEM768) | FIPS 203 | Key establishment |
 | RSA / ECDSA / EdDSA signatures | ML-DSA-44/65/87 | FIPS 204 | General signatures |
 | (backup signature) | SLH-DSA (SPHINCS+) | FIPS 205 | Conservative/firmware signing |

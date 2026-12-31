@@ -5,7 +5,7 @@ The catalog holds **898 OSINT tools** across **24 categories** (source: Explorat
 Use `python scripts/exploratores.py categories` for live counts and `... search "<keyword>"` to find a specific tool.
 
 | Category | Tools | What it covers |
-|---|---|---|
+| ---|---|---|
 | `domains` | 149 | Domain intelligence: WHOIS/history, DNS, tech profiling, screenshots, archives, subdomains. |
 | `usernames` | 69 | Pivot a username/handle across dozens of platforms and enumeration services. |
 | `names` | 61 | Search a person by full name across people-search, directories and social platforms. |
@@ -34,6 +34,8 @@ Use `python scripts/exploratores.py categories` for live counts and `... search 
 ## Example: sample tools per category (first 5)
 
 ### `domains` (149)
+
+
 - **AnalyzeID** — `domains-adsense-analyzeid`
 - **DNSlytics** — `domains-adsense-dnslytics`
 - **HackerTarget** — `domains-adsense-hackertarget`
@@ -41,6 +43,8 @@ Use `python scripts/exploratores.py categories` for live counts and `... search 
 - **AnalyzeID** — `domains-analytics-analyzeid`
 
 ### `usernames` (69)
+
+
 - **AlienVault Indicator** — `usernames-alienvault`
 - **Arkham Entity** — `usernames-arkham`
 - **ASA Search** — `usernames-asa`
@@ -48,6 +52,8 @@ Use `python scripts/exploratores.py categories` for live counts and `... search 
 - **CashApp User** — `usernames-cashapp`
 
 ### `names` (61)
+
+
 - **9ja Book** — `names-9jabook`
 - **ASA** — `names-asa`
 - **Canada411** — `names-canada411`
@@ -55,6 +61,8 @@ Use `python scripts/exploratores.py categories` for live counts and `... search 
 - **Checko** — `names-checkoru`
 
 ### `ip` (58)
+
+
 - **DNSChecker** — `ip-info-dnschecker`
 - **DomainTools Whois** — `ip-info-domaintools`
 - **InfoByIp** — `ip-info-infobyip`
@@ -62,6 +70,8 @@ Use `python scripts/exploratores.py categories` for live counts and `... search 
 - **ipapi.co (Bulk Geo)** — `ip-info-ipapico`
 
 ### `publiccompanyrecords` (56)
+
+
 - **AIHIT** — `publiccompanyrecords-company-aihit`
 - **ASA** — `publiccompanyrecords-company-asa`
 - **B2BHint** — `publiccompanyrecords-company-b2bhint`
@@ -69,6 +79,8 @@ Use `python scripts/exploratores.py categories` for live counts and `... search 
 - **Censys Certificates** — `publiccompanyrecords-company-censys`
 
 ### `currencies` (48)
+
+
 - **Arkham (Explorer)** — `currencies-analysis-arkham-exp`
 - **Arkham (Visualizer)** — `currencies-analysis-arkham-viz`
 - **Blockscan Token** — `currencies-analysis-blockscan`
@@ -76,6 +88,8 @@ Use `python scripts/exploratores.py categories` for live counts and `... search 
 - **Crystal Explorer** — `currencies-analysis-crystal-exp`
 
 ### `facebook` (46)
+
+
 - **About** — `facebook-profile-about`
 - **Photo Albums** — `facebook-profile-albums`
 - **Apps & Games** — `facebook-profile-apps`
@@ -83,6 +97,8 @@ Use `python scripts/exploratores.py categories` for live counts and `... search 
 - **Biography** — `facebook-profile-bio`
 
 ### `phoneint` (44)
+
+
 - **411.com** — `phoneint-411`
 - **AQL Network (UK)** — `phoneint-aql`
 - **Bing Search** — `phoneint-bing`
@@ -90,6 +106,8 @@ Use `python scripts/exploratores.py categories` for live counts and `... search 
 - **phoneint-dt-base** — `phoneint-dt-base`
 
 ### `videos` (39)
+
+
 - **Account** — `videos-channel-account`
 - **Metadata** — `videos-channel-metadata`
 - **Profile** — `videos-channel-profile`
@@ -97,6 +115,8 @@ Use `python scripts/exploratores.py categories` for live counts and `... search 
 - **Age Bypass** — `videos-id-agebypass`
 
 ### `communities` (32)
+
+
 - **Archive** — `communities-4chan-archive`
 - **Boards** — `communities-4chan-boards`
 - **Google** — `communities-4chan-google`
@@ -104,6 +124,8 @@ Use `python scripts/exploratores.py categories` for live counts and `... search 
 - **Bee** — `communities-discord-bee`
 
 ### `maps` (32)
+
+
 - **AcreValue** — `maps-acrevalue`
 - **Apple Maps** — `maps-apple`
 - **Apple Maps Alt** — `maps-apple-alt`
@@ -111,6 +133,8 @@ Use `python scripts/exploratores.py categories` for live counts and `... search 
 - **Bing Sat** — `maps-bing-sat`
 
 ### `x` (31)
+
+
 - **Followers** — `x-account-followers`
 - **Following** — `x-account-following`
 - **Highlights** — `x-account-highlights`
@@ -118,6 +142,8 @@ Use `python scripts/exploratores.py categories` for live counts and `... search 
 - **Links** — `x-account-links`
 
 ### `docs` (30)
+
+
 - **openAFRICA** — `docs-dataset-openafrica`
 - **DOC/DOCX** — `docs-filetype-doc`
 - **JPG/JPEG/PNG** — `docs-filetype-jpg`
@@ -125,6 +151,8 @@ Use `python scripts/exploratores.py categories` for live counts and `... search 
 - **MPG/MP4** — `docs-filetype-mpg`
 
 ### `vk` (30)
+
+
 - **vk-ext-checko** — `vk-ext-checko`
 - **vk-ext-google** — `vk-ext-google`
 - **vk-ext-mailru** — `vk-ext-mailru`
@@ -132,6 +160,8 @@ Use `python scripts/exploratores.py categories` for live counts and `... search 
 - **vk-ext-webarchive** — `vk-ext-webarchive`
 
 ### `phoneus` (29)
+
+
 - **411** — `phoneus-411`
 - **800 Notes** — `phoneus-800notes`
 - **AdvBackground** — `phoneus-advbackground`
@@ -139,6 +169,8 @@ Use `python scripts/exploratores.py categories` for live counts and `... search 
 - **Bing Search** — `phoneus-bing`
 
 ### `searchengines` (28)
+
+
 - **Ahmia (Clear)** — `searchengines-ahmia`
 - **Ahmia (Onion)** — `searchengines-ahmiaonion`
 - **Baidu** — `searchengines-baidu`

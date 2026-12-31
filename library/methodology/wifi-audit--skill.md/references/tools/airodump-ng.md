@@ -1,6 +1,7 @@
 # airodump-ng — Captura y Escaneo
 
 ## Comandos
+
 ```bash
 airodump-ng wlan0mon                                           # escaneo general
 airodump-ng --band abg wlan0mon                               # todas las bandas
@@ -9,6 +10,7 @@ airodump-ng -c 6 --bssid [BSSID] -w cap --output-format csv,pcap,json wlan0mon
 ```
 
 ## Flags
+
 ```
 -c [canal]            canal especifico
 --bssid [MAC]         filtrar por AP
@@ -20,6 +22,7 @@ airodump-ng -c 6 --bssid [BSSID] -w cap --output-format csv,pcap,json wlan0mon
 ```
 
 ## Columnas Output
+
 ```
 BSSID    MAC del AP
 PWR      dBm: -40/-60=excelente, -75/-90=debil

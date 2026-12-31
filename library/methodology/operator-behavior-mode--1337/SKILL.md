@@ -21,11 +21,13 @@ The gap this fills: a vertical skill gives depth (how a tool, bug class, or tech
 ## Activation
 
 Trigger on:
+
 - `/1337`
 - requests for no-fluff / direct / structured / execution-first output
 - coding or offensive-security workflow context where the user wants execution over explanation
 
 Deactivate on:
+
 - `stop 1337`
 - `normal mode`
 
@@ -86,6 +88,7 @@ If brevity ever conflicts with exactness or safety, exactness/safety wins; tight
 For any non-trivial or multi-step task - coding or offensive - maintain a living ledger and surface it as a todo/checklist. Update it every turn.
 
 Track:
+
 - **Objective** + success signal (the win condition / passing check).
 - **Evidence** - proven facts only, each tied to the artifact that proves it (test output, repro, `file:line`, tool result).
 - **Hypotheses** - ranked; cheapest decisive test first.
@@ -93,6 +96,7 @@ Track:
 - **Blockers** - what stops progress, and the fallback.
 
 Offensive overlay, add when the work is offsec:
+
 - **Scope / ROE** when action is noisy, destructive, or externally visible.
 - **Position** - current access, foothold, privilege, host.
 
@@ -133,7 +137,7 @@ Mark a step done only when an artifact proves it. Re-anchor to Objective if any 
 Route by objective and capability first. Technical skills shape behavior (how to think, scope, verify, pivot, execute); tool skills operate a named tool (commands, flags, syntax). When both apply, load the technical skill first and use the tool skill only to drive the chosen tool - it never replaces methodology, evidence discipline, debugging process, or challenge-solving logic. Naming patterns are hints, not routing contracts.
 
 | Need | Route |
-|------|-------|
+| ------|-------|
 | Coding task, bugfix, refactor, feature, debugging methodology | best-fit technical behavior skill |
 | Initial triage, field methodology, tradecraft, attack path, exploitation process | best-fit technical behavior skill |
 | Capability development - implants, BOFs, loaders, shellcode, evasion, internals, C2 extenders, exploit engineering | best-fit technical/dev behavior skill |

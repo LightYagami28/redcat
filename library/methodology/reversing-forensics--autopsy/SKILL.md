@@ -47,7 +47,7 @@ autopsy
 ## Ingest Modules — What to Enable
 
 | Module | What it finds | Enable for |
-|--------|--------------|-----------|
+| --------|--------------|-----------|
 | **Recent Activity** | Browser history, downloads, searches, USB devices | Always |
 | **Hash Lookup** | Known-bad/known-good files via hash sets | Always |
 | **File Type Identification** | Magic byte file type detection | Always |
@@ -125,6 +125,7 @@ Tools → Keyword Search (or press Ctrl+F)
 ```
 
 Options:
+
 - **Exact Match** — literal string
 - **Substring Match** — contains string  
 - **Regex** — full regex pattern
@@ -280,7 +281,7 @@ icat -o 2048 disk.img <inode> > extracted_file
 ## Integration
 
 | Tool | Use case |
-|------|---------|
+| ------|---------|
 | `sleuth-kit` | CLI complement for scriptable extraction |
 | `binwalk` | Analyze extracted binaries/firmware |
 | `volatility3` | After extracting memory dump artifact |

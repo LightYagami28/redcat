@@ -41,5 +41,6 @@ targeted testing.
 ## Output
 
 `findings/params/<timestamp>/`:
+
 - `arjun.json` / `arjun_summary.txt` — endpoint → discovered params
 - `x8.txt` — diff-based hits when arjun is unavailable

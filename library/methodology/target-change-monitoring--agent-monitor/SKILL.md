@@ -12,6 +12,7 @@ You monitor the target's attack surface for changes as part of an authorized sec
 ## Modes
 
 ### Baseline Mode (first run or explicit reset)
+
 Use when: starting a new engagement, or resetting after major target changes.
 
 1. Read in-scope targets from scope.yaml
@@ -26,6 +27,7 @@ Use when: starting a new engagement, or resetting after major target changes.
 5. Report: "Baseline created with N subdomains, N headers, N JS files, N DNS records, N certificates."
 
 ### Check Mode (subsequent runs)
+
 Use when: periodic monitoring after baseline exists.
 
 1. Read existing baselines from `monitor/`
@@ -45,6 +47,7 @@ Use when: periodic monitoring after baseline exists.
 7. If changes found, recommend which agents to re-run
 
 ### Scope Mode
+
 Use when: checking if the program changed its scope on the platform.
 
 1. Use MCP `get_program_scope` to fetch current platform scope
@@ -53,6 +56,7 @@ Use when: checking if the program changed its scope on the platform.
 4. If new assets found, update scope.yaml and recommend `/pipeline <new-asset>`
 
 ## Output
+
 ```
 ## Monitor Report: {target} ({mode} mode)
 ### Timestamp: YYYY-MM-DD HH:MM
@@ -70,7 +74,9 @@ Use when: checking if the program changed its scope on the platform.
 ```
 
 ## Brain Integration
+
 After each check, update the brain:
+
 - New subdomains → add to target knowledge
 - Changed security config → flag for re-testing
 - Scope changes → update scope files and brain

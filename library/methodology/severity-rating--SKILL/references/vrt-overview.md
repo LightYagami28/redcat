@@ -30,7 +30,7 @@ Broken Authentication and Session Management
 ## Priority Definitions
 
 | Priority | Label | Definition | Impact Threshold |
-|---|---|---|---|
+| ---|---|---|---|
 | **P1** | Critical | Direct, immediate compromise of C/I/A. No/minimal user interaction. | Full data breach, RCE, auth bypass, ATO at scale, unauthorized fund transfer |
 | **P2** | High | Significant compromise, minimal prerequisites. | Stored XSS to any user, application-wide CSRF, SSRF to internal high-value, OAuth ATO |
 | **P3** | Medium | Real impact with constraints — limited scope, specific conditions, or non-critical functions. | Reflected XSS (non-self), IDOR view sensitive data (iterable), subdomain takeover, 2FA bypass |
@@ -42,6 +42,7 @@ Broken Authentication and Session Management
 ~20% of VRT entries have no fixed priority ("Varies"). Includes: Race Condition, Path Traversal, Cache Poisoning, CORS, HTTP Request Smuggling, SSL Attacks, Privilege Escalation, Software Package Takeover, many blockchain/DeFi entries.
 
 **For "Varies":**
+
 1. Don't default high — primary inflation vector
 2. Severity from **demonstrated impact**, not vuln class name
 3. Map demonstrated impact → closest fixed-priority VRT entry
@@ -59,7 +60,7 @@ Broken Authentication and Session Management
 ## Platform Mapping
 
 | VRT Priority | Bugcrowd | HackerOne | Intigriti | CVSS Range (approx.) |
-|---|---|---|---|---|
+| ---|---|---|---|---|
 | P1 | P1 — Critical | Critical | Exceptional/Critical | 9.0–10.0 |
 | P2 | P2 — Severe | High | High | 7.0–8.9 |
 | P3 | P3 — Moderate | Medium | Medium | 4.0–6.9 |

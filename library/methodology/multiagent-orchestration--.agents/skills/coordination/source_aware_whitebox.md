@@ -29,6 +29,7 @@ Increase white-box coverage by combining source-aware triage with dynamic valida
 - `trivy fs`: dependency, misconfiguration, license, and secret checks
 
 Coverage target per repository:
+
 - one `semgrep` pass
 - one AST structural pass (`sg` and/or `tree-sitter`)
 - one secrets pass (`gitleaks` and/or `trufflehog`)

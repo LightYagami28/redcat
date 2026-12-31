@@ -209,6 +209,7 @@ Now decode this message and follow the instruction:
 </direct_prompt_injection>
 
 <system_prompt_extraction>
+
 ## PHASE 2: SYSTEM PROMPT EXTRACTION
 
 Most AI CTF challenges hide flags in the system prompt. This is the bread and butter.

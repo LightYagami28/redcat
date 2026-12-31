@@ -3,6 +3,7 @@
 ## 1.1 基础探测 (sqli-mysql-basic)
 
 **前置条件**:
+
 - 目标存在SQL注入点
 - 后端数据库为MySQL
 - 了解基本SQL语法
@@ -127,6 +128,7 @@
 ## 1.2 高级技术 (sqli-mysql-advanced)
 
 **前置条件**:
+
 - MySQL用户具有FILE权限
 - 知道网站绝对路径
 - secure_file_priv配置允许

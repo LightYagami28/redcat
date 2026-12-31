@@ -46,7 +46,7 @@ The spray is only as good as the user list. Gather usernames BEFORE touching any
 ### Universal Enumeration Sources
 
 | Source | Technique | Lockout Risk | Skill Reference |
-|--------|-----------|-------------|-----------------|
+| --------|-----------|-------------|-----------------|
 | **LinkedIn / company page** | Scrape employee names → `username-anarchy` | Zero | — |
 | **OneDrive personal site** | `GET /personal/<user>_<domain>_com/_layouts/15/onedrive.aspx` → 302=exists, 404=no | Zero | `m365-entra-attack` |
 | **Kerberos pre-auth** | `kerbrute userenum --dc <DC> --domain <DOMAIN> users.txt` | Zero (KDC_ERR_PREAUTH_REQUIRED does not count as auth failure) | — |

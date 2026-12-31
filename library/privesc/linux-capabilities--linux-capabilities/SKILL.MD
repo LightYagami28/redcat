@@ -12,6 +12,7 @@ A comprehensive skill for auditing, understanding, and working with Linux capabi
 ## When to Use This Skill
 
 Use this skill when:
+
 - Auditing Linux systems for capability-based security issues
 - Investigating privilege escalation vectors
 - Analyzing container escape possibilities
@@ -72,26 +73,36 @@ setcap -r cap_net_raw /path/to/binary
 ## Capability Sets Explained
 
 ### 1. Inherited (CapInh)
+
+
 - **Purpose**: Capabilities passed from parent to child processes
 - **Use case**: Maintaining privileges across process spawns
 - **Restriction**: Cannot gain capabilities parent didn't have
 
 ### 2. Effective (CapEff)
+
+
 - **Purpose**: Capabilities currently in use by the process
 - **Significance**: Kernel checks this set for permission decisions
 - **Key point**: This is what actually grants privileges
 
 ### 3. Permitted (CapPrm)
+
+
 - **Purpose**: Maximum capabilities a process can have
 - **Functionality**: Can elevate from permitted to effective
 - **Boundary**: Upper limit for process privileges
 
 ### 4. Bounding (CapBnd)
+
+
 - **Purpose**: Ceiling on all capabilities a process can ever acquire
 - **Security**: Extra layer preventing privilege escalation
 - **Use case**: Restricting process privilege potential
 
 ### 5. Ambient (CapAmb)
+
+
 - **Purpose**: Preserve capabilities across execve calls
 - **Functionality**: Non-SUID programs can retain privileges
 - **Restriction**: Subject to inheritable and permitted sets
@@ -99,11 +110,13 @@ setcap -r cap_net_raw /path/to/binary
 ## Critical Capabilities for Security Audits
 
 ### CAP_SYS_ADMIN
+
 **Risk Level: CRITICAL**
 
 Near-root level capability with extensive administrative privileges.
 
 **What it allows:**
+
 - Mount devices and filesystems
 - Manipulate kernel features
 - Container escape via mount namespace abuse
@@ -129,11 +142,13 @@ libc.mount(b"/path/to/fake/passwd", b"/etc/passwd", b"none", MS_BIND, b"rw")
 **Mitigation:** Drop this capability in containers unless absolutely necessary.
 
 ### CAP_SYS_PTRACE
+
 **Risk Level: CRITICAL**
 
 Allows process debugging and memory manipulation.
 
 **What it allows:**
+
 - Attach to and debug any process
 - Read/write process memory
 - Inject shellcode into running processes
@@ -168,11 +183,13 @@ libc.ptrace(PTRACE_DETACH, pid, None, None)
 **Mitigation:** Use seccomp filters on ptrace(2) calls.
 
 ### CAP_SYS_MODULE
+
 **Risk Level: CRITICAL**
 
 Allows loading/unloading kernel modules.
 
 **What it allows:**
+
 - Load malicious kernel modules
 - Bypass all Linux security mechanisms
 - Total system compromise
@@ -195,11 +212,13 @@ km.modprobe("reverse-shell")
 **Mitigation:** Never grant this capability in containers.
 
 ### CAP_DAC_READ_SEARCH
+
 **Risk Level: HIGH**
 
 Bypasses file read permission checks.
 
 **What it allows:**
+
 - Read any file regardless of permissions
 - Access files outside mount namespace
 - Container breakout via open_by_handle_at
@@ -220,11 +239,13 @@ print(open("/etc/shadow", "r").read())
 ```
 
 ### CAP_DAC_OVERRIDE
+
 **Risk Level: HIGH**
 
 Bypasses file write permission checks.
 
 **What it allows:**
+
 - Write to any file
 - Modify /etc/passwd, /etc/shadow, /etc/sudoers
 - Privilege escalation via file overwrites
@@ -244,11 +265,13 @@ file.close()
 ```
 
 ### CAP_SETUID / CAP_SETGID
+
 **Risk Level: HIGH**
 
 Allows setting effective user/group ID.
 
 **What it allows:**
+
 - Switch to root (UID 0)
 - Impersonate any user or group
 - Direct privilege escalation
@@ -269,6 +292,7 @@ os.system("cat /etc/shadow")
 ```
 
 ### CAP_NET_RAW + CAP_NET_ADMIN
+
 **Risk Level: MEDIUM**
 
 Network manipulation capabilities.
@@ -298,11 +322,13 @@ iptc.easy.flush_table('filter')
 ```
 
 ### CAP_CHOWN / CAP_FOWNER
+
 **Risk Level: MEDIUM**
 
 File ownership and permission modification.
 
 **What it allows:**
+
 - Change file ownership
 - Modify file permissions
 - Escalate via permission changes
@@ -321,11 +347,13 @@ os.chmod("/etc/shadow", 0o666)
 ```
 
 ### CAP_SETFCAP
+
 **Risk Level: HIGH**
 
 Set capabilities on files and processes.
 
 **What it allows:**
+
 - Grant capabilities to other binaries
 - Chain capability exploits
 - Escalate to other dangerous capabilities
@@ -365,6 +393,7 @@ capsh --decode=<hex_value>
 ### Default Docker Capabilities
 
 Docker containers typically have these capabilities by default:
+
 - CAP_CHOWN
 - CAP_DAC_OVERRIDE
 - CAP_DAC_READ_SEARCH

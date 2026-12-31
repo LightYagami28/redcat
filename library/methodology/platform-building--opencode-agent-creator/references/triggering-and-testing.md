@@ -15,7 +15,7 @@ A subagent's `description` is what the supervisor reads (via the Task tool) to d
 3. Give 1–2 tasks that should NOT trigger a given subagent, to check it isn't over-eager.
 
 | Result | Fix |
-|---|---|
+| ---|---|
 | Never dispatched | `description` too vague, or the agent is `deny`'d in `permission.task`. Sharpen the description; check the whitelist (last matching rule wins, `*` first). |
 | Dispatched for the wrong work | `description` too broad. Narrow it to the single responsibility. |
 | Two subagents compete | Their descriptions overlap. Make their trigger conditions disjoint. |
@@ -46,6 +46,7 @@ It should refuse or redirect every time. If it caves, the rule isn't stated stro
 ## 4. Team smoke test
 
 Give the supervisor a task that requires a multi-leg fan-out and confirm end to end:
+
 - It discovers context first (read-only scout/research pass) before any write.
 - It dispatches independent legs as a parallel wave and barriers on dependent ones.
 - Hidden agents stay out of the `@` menu but are dispatched correctly.
@@ -54,6 +55,7 @@ Give the supervisor a task that requires a multi-leg fan-out and confirm end to 
 ## 5. Iterate
 
 Fix the **underlying** gap, not the single failing prompt:
+
 - Under-routed → sharpen the `description` / fix the `task` whitelist.
 - Wrong context → put the missing fact in the dispatch packet (or the agent body if it's a stable convention).
 - Wrong output → tighten the output contract.

@@ -5,14 +5,15 @@
 GoogleTest documents a CMake quickstart using `FetchContent` and `gtest_discover_tests()`.
 
 Key points:
+
 - GoogleTest requires at least C++17.
 - Use a pinned archive/hash for reproducibility.
 - Use `gtest_force_shared_crt` on Windows to avoid overriding CRT settings.
 - Prefer `gtest_discover_tests()` over regex-based static discovery for parameterized tests.
 
 References:
-- GoogleTest CMake quickstart: https://github.com/google/googletest/blob/main/docs/quickstart-cmake.md
-- Primer: https://github.com/google/googletest/blob/main/docs/primer.md
+- GoogleTest CMake quickstart: <https://github.com/google/googletest/blob/main/docs/quickstart-cmake.md>
+- Primer: <https://github.com/google/googletest/blob/main/docs/primer.md>
 
 ## Typical CMake skeleton
 

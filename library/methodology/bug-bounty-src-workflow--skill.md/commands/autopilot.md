@@ -77,7 +77,7 @@ without losing findings.
 ## Checkpoint Modes
 
 | Mode | When it stops | Best for |
-|---|---|---|
+| ---|---|---|
 | `--paranoid` | Every finding + partial signal | New targets, learning the surface |
 | `--normal` | After validation batch | Systematic coverage |
 | `--yolo` | After full surface exhausted | Familiar targets, experienced hunters |

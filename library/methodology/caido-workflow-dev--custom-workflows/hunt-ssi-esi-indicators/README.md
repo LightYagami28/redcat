@@ -12,6 +12,7 @@ Identifies Server-Side Include (SSI) and Edge Side Include (ESI) attack surfaces
 ## Detection criteria
 
 **A — SSI directives in response body:**
+
 - `<!--#include` — SSI include directive (file read / SSRF)
 - `<!--#exec` — SSI exec directive (RCE-class)
 - `<!--#echo` — SSI echo (variable disclosure)
@@ -20,6 +21,7 @@ Identifies Server-Side Include (SSI) and Edge Side Include (ESI) attack surfaces
 - `[an error occurred while processing this directive]` — SSI active but directive failed
 
 **B — ESI directives in response body:**
+
 - `<esi:include` — SSRF / data exfiltration vector
 - `<esi:vars` — ESI variable expansion
 - `<esi:assign` / `<esi:try` / `<esi:choose` / `<esi:when` — ESI logic active
@@ -27,14 +29,17 @@ Identifies Server-Side Include (SSI) and Edge Side Include (ESI) attack surfaces
 - `<!--esi` — ESI comment syntax
 
 **C — ESI capability response headers:**
+
 - `Surrogate-Control` containing `ESI` — origin explicitly enables ESI processing
 - `Surrogate-Capability` — proxy advertising ESI support
 - `X-ESI` — non-standard ESI marker
 
 **D — SSI file extension in request path:**
+
 - `.shtml` (Apache mod_include), `.stm` / `.shtm` (IIS SSI)
 
 **E — Caching infrastructure (low-confidence ESI prerequisite):**
+
 - `X-Varnish` header present
 - `Via: 1.1 varnish` in response
 - `X-Served-By` (Fastly)

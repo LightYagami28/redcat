@@ -13,6 +13,7 @@ A comprehensive skill for understanding, analyzing, and securing blockchain and 
 ## When to Use This Skill
 
 Use this skill when the user needs help with:
+
 - Understanding blockchain concepts (smart contracts, dApps, tokens, DeFi, DEX, DAOs)
 - Analyzing Bitcoin or Ethereum transactions
 - Understanding privacy mechanisms and attacks on cryptocurrencies
@@ -29,6 +30,7 @@ Use this skill when the user needs help with:
 **Smart Contracts** are programs that execute on a blockchain when certain conditions are met, automating agreement executions without intermediaries.
 
 **Decentralized Applications (dApps)** build upon smart contracts, featuring:
+
 - User-friendly front-end
 - Transparent, auditable back-end
 - No central authority control
@@ -36,7 +38,7 @@ Use this skill when the user needs help with:
 ### Tokens & Coins
 
 | Type | Purpose |
-|------|--------|
+| ------|--------|
 | **Coins** | Digital money native to a blockchain |
 | **Tokens** | Represent value or ownership in specific contexts |
 | **Utility Tokens** | Grant access to services |
@@ -51,11 +53,15 @@ Use this skill when the user needs help with:
 ## Consensus Mechanisms
 
 ### Proof of Work (PoW)
+
+
 - Relies on computational power for transaction verification
 - Energy-intensive but battle-tested
 - Example: Bitcoin
 
 ### Proof of Stake (PoS)
+
+
 - Validators must hold a certain amount of tokens
 - Reduces energy consumption compared to PoW
 - Example: Ethereum (post-Merge)
@@ -65,6 +71,7 @@ Use this skill when the user needs help with:
 ### Transaction Structure
 
 Bitcoin transactions consist of:
+
 - **Inputs**: Source of funds (references previous UTXOs)
 - **Outputs**: Destination addresses and amounts
 - **Fees**: Paid to miners for validation
@@ -101,7 +108,8 @@ Output 1 (payment): 3 BTC
 Output 2 (change): 2 BTC → Likely sender's address
 ```
 
-**Mitigation**: 
+**Mitigation**:
+
 - Use mixing services
 - Generate multiple change outputs
 - Avoid change outputs when possible
@@ -127,7 +135,7 @@ If adding more inputs makes the change output larger than any single input, it c
 ### Other Analysis Techniques
 
 | Technique | Description |
-|-----------|-------------|
+| -----------|-------------|
 | **Exact Payment Amounts** | Transactions without change are likely between addresses owned by the same user |
 | **Round Numbers** | Round numbers suggest payments; non-round outputs are likely change |
 | **Wallet Fingerprinting** | Different wallets have unique transaction patterns |
@@ -167,7 +175,7 @@ Merchant: 5 BTC → Customer: 4 BTC
 ### Wallet Synchronization Techniques
 
 | Method | Privacy Level | Description |
-|--------|--------------|-------------|
+| --------|--------------|-------------|
 | **Full Node** | Maximum | Download entire blockchain; impossible for adversaries to identify which transactions you're interested in |
 | **Client-side Block Filtering** | High | Create filters for every block; lightweight wallets download filters, only fetching full blocks when matches are found |
 
@@ -182,7 +190,7 @@ Merchant: 5 BTC → Customer: 4 BTC
 ## Anonymous Bitcoin Acquisition
 
 | Method | Privacy Level | Notes |
-|--------|--------------|-------|
+| --------|--------------|-------|
 | **Cash Transactions** | High | Direct peer-to-peer exchange |
 | **Cash Alternatives** | Medium | Gift cards exchanged for bitcoin |
 | **Mining** | High (solo) | Mining pools may know your IP address |
@@ -191,6 +199,7 @@ Merchant: 5 BTC → Customer: 4 BTC
 ## Monero: Enhanced Anonymity
 
 Monero addresses the need for absolute anonymity in digital transactions, setting a high standard for privacy through:
+
 - Ring signatures
 - Stealth addresses
 - RingCT (confidential transactions)
@@ -207,6 +216,7 @@ Total Cost = Gas Used × (Base Fee + Priority Fee)
 ```
 
 **Example**: A transaction costing 2,310,000 gwei (0.00231 ETH) involves:
+
 - Gas limit (maximum gas you're willing to use)
 - Base fee (burned, goes to protocol)
 - Priority fee/tip (incentivizes miners/validators)
@@ -216,6 +226,7 @@ Total Cost = Gas Used × (Base Fee + Priority Fee)
 ### Transaction Structure
 
 Ethereum transactions include:
+
 - **Recipient**: User or smart contract address
 - **Sender's Signature**: Used to deduce sender's address
 - **Value**: Amount of ETH to transfer

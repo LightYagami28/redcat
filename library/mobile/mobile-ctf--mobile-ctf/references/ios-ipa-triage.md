@@ -5,6 +5,7 @@ Load when the artifact is an `.ipa`, `.app` bundle, Mach-O binary, `.dylib`, or 
 ## IPA structure
 
 An `.ipa` is a ZIP. `unzip -o app.ipa -d app/` exposes:
+
 - `Payload/<App>.app/` — the bundle: main Mach-O (same name as the app, no extension), assets, storyboards, `.plist`, `.car` asset catalogs.
 - `Payload/<App>.app/Info.plist` — bundle ID, version, `CFBundleURLTypes` (custom URL schemes), `NSAppTransportSecurity` (ATS), background modes, supported architectures.
 - `Payload/<App>.app/embedded.mobileprovision` — provisioning profile; check for debug entitlements and the team/cert.
@@ -37,6 +38,7 @@ Class/method recovery from Objective-C metadata (Swift is partially stripped —
 ipsw class-dump <bin>      # or classdump-dyld / class-dump
 nm -gU <bin>               # exported symbols
 ```
+
 Load into Ghidra/IDA/Binary Ninja/radare2 for control-flow on the flag check.
 
 ## FairPlay encryption

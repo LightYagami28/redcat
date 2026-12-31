@@ -67,6 +67,8 @@ affected_invariant: <what mathematical property is violated>
 ```
 
 ## Rules
+
+
 - No vague findings — prove it with numbers
 - Assume hostile input at every call site
 - Every `unchecked` block is a suspect until cleared

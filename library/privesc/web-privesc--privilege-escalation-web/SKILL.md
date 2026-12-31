@@ -19,12 +19,14 @@ Web 权限提升和系统提权不同——不需要 exploit，只需要找到�
 ## Phase 1: 认证和账户发现
 
 ### 默认凭据（最快路径）
+
 ```
 admin:admin, admin:password, admin:123456
 root:root, root:toor, test:test, guest:guest
 ```
 
 ### 注册功能分析
+
 注册新账户，用代理拦截请求，记录请求格式、发送字段、响应字段（可能暴露隐藏字段名）。
 检查 `/docs`, `/swagger`, `/openapi.json`。
 
@@ -55,9 +57,11 @@ Cookie: role=user → role=admin / admin=0 → admin=1
 → 完整 payload 和 Flask session 伪造 → [references/web-privesc-techniques.md](references/web-privesc-techniques.md)
 
 ## Phase 5: 对象级越权
+
 修改 URL/参数中的 ID 访问他人资源
 
 ## 注意事项
+
 - Mass Assignment 每次只改一个字段——全改可能触发 WAF
 - 注册后检查 `GET /api/users/me` 确认权限是否真的变了
 - 结合 IDOR + Mass Assignment 效果更好

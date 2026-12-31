@@ -3,7 +3,7 @@
 ## DNS Record Types
 
 | Record | Purpose | Security Interest |
-|--------|---------|-------------------|
+| --------|---------|-------------------|
 | `A` | IPv4 address | Direct host discovery |
 | `AAAA` | IPv6 address | IPv6 attack surface |
 | `CNAME` | Canonical name alias | Subdomain takeover pivot |
@@ -35,7 +35,7 @@ dnsx -d target.com -txt -resp-only
 ## Brute-Force Wordlists
 
 | Wordlist | Size | Best For |
-|----------|------|----------|
+| ----------|------|----------|
 | `/usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt` | 5k | Quick sweep |
 | `/usr/share/seclists/Discovery/DNS/subdomains-top1million-20000.txt` | 20k | Standard |
 | `/usr/share/seclists/Discovery/DNS/subdomains-top1million-110000.txt` | 110k | Deep |

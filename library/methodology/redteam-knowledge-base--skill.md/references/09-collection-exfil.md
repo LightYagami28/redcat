@@ -9,6 +9,7 @@
 ### 概述
 
 组织将数据存储在多种位置:
+
 - 文件共享 (File Shares)
 - 数据库 (MS SQL, MySQL, Oracle)
 - SharePoint
@@ -16,6 +17,7 @@
 - 云端存储
 
 **重要原则**: 证明"访问"而非实际"窃取"数据。在受监管环境中尤其如此:
+
 - 建议客户创建虚拟数据仓库进行渗出演练
 - 或证明对真实数据的访问，但使用虚拟数据进行渗出测试
 
@@ -175,6 +177,7 @@ with socketserver.TCPServer(("0.0.0.0", PORT), CustomHandler) as httpd:
 ### Windows 痕迹清除
 
 #### 日志文件位置
+
 ```
 安全日志:   %systemroot%\system32\config\SecEvent.EVT
 系统日志:   %systemroot%\system32\config\sysEvent.EVT
@@ -190,11 +193,13 @@ C:\Users\<user>\Documents                                    # 我的文档
 ```
 
 #### 图形界面清除
+
 ```
 运行 → eventvwr → 右键清除日志
 ```
 
 #### Metasploit 清除
+
 ```
 run event_manager -i         # 查看日志信息
 run event_manager -c system  # 清除指定日志
@@ -202,6 +207,7 @@ run event_manager -c         # 删除所有日志
 ```
 
 #### Cobalt Strike 插件 (EventLogMaster)
+
 ```
 会话右键 → EventLogMaster → Clean → 选择需删除的日志
 ```
@@ -211,6 +217,7 @@ run event_manager -c         # 删除所有日志
 ### Linux 痕迹清除
 
 #### 不记录当前会话历史
+
 ```bash
 unset HISTORY HISTFILE HISTSAVE HISTZONE HISTORY HISTLOG
 export HISTFILE=/dev/null
@@ -219,12 +226,14 @@ export HISTFILESIZE=0
 ```
 
 #### 暴力清除所有日志
+
 ```bash
 rm -rf /var/log/* ~/.bash_history
 history -c
 ```
 
 #### 选择性清除
+
 ```bash
 echo >/var/log/btmp         # 清除登录失败日志
 echo >/var/log/lastlog      # 清除最后一次登录时间
@@ -237,6 +246,7 @@ history -c
 ```
 
 #### 精确修改 (logtamper)
+
 ```bash
 # 躲避管理员 w 查看
 python logtamper.py -m 1 -u <user> -i <IP>
@@ -253,6 +263,7 @@ python logtamper.py -m 3 -u <user> -i <IP> -t tty1 -d 2014:05:28:10:11:12
 ### Web 痕迹清除
 
 #### Apache 日志
+
 ```bash
 # 查找日志
 find / -name *access*.log
@@ -265,6 +276,7 @@ sed -i 's/10.211.55.2/127.0.0.1/' access.log
 ```
 
 #### IIS 日志
+
 ```cmd
 CleanIISLog.exe c:\inetpub\logs\LogFiles\w3SVC1\u_ex200211.log 192.188.1.105
 ```
@@ -320,7 +332,7 @@ expand c:\perflogs\1.zip c:\perflogs\1.txt
 ### 通道选择
 
 | 通道 | 速度 | 隐蔽性 | 适用场景 |
-|------|------|--------|----------|
+| ------|------|--------|----------|
 | HTTP/S | 高 | 中 | 通用 |
 | DNS | 低 | 高 | 严格出站过滤 |
 | SMB | 高 | 中 | 内网横向 |

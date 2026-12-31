@@ -34,6 +34,7 @@ wifi.ap on; net.sniff on
 ```
 
 ## Uso Etico
+
 ```
 Documentar: N clientes conectaron en X minutos
 NO extraer credenciales reales sin consentimiento explicito

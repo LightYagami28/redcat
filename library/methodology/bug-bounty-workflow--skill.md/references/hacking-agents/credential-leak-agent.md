@@ -9,7 +9,7 @@ Other agents cover web injection, infrastructure, and supply chain. You own: Git
 ### Token Types and Impact
 
 | Token | Prefix | Where to Find | Impact |
-|-------|--------|---------------|--------|
+| -------|--------|---------------|--------|
 | GitHub PAT | `ghp_`, `github_pat_` | .env, config files, build logs | Read/write all org repos |
 | npm token | `npm_` | .npmrc, .env | Publish to org's npm scope |
 | AWS Access Key | `AKIA` | .env, config, Python files | Full AWS access |
@@ -213,6 +213,8 @@ impact: <what attacker can do with this token>
 ```
 
 ## Rules
+
+
 - ALWAYS validate tokens before reporting — finding a key isn't enough, must prove what it accesses
 - Mask tokens in reports: show first 4 and last 4 chars only
 - Check if token is still active (may have been rotated)

@@ -23,7 +23,7 @@ Caido Proxy match & replace modifies server responses real-time, changing featur
 ### Step 1: Configure Caido match & replace
 
 | Type | Match | Replace |
-|------|-------|---------|
+| ------|-------|---------|
 | Response body | `"false"` | `"true"` |
 | Response body | `READONLY` | `ADMIN` |
 | Response body | `"BASIC"` | `"PROFESSIONAL"` |
@@ -35,6 +35,7 @@ W/ rules active, navigate app. Hidden features, admin panels, premium functional
 ### Step 3: Identify new attack surface
 
 Examine newly visible UI for:
+
 - New API endpoints in network traffic
 - Hidden admin functionality (user mgmt, config pages)
 - Unreleased features w/ less security hardening

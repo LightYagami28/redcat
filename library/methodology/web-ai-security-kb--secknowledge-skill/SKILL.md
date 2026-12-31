@@ -36,6 +36,7 @@ routing:
 ## 触发条件
 
 **触发条件（AND 组合）**：
+
 1. 用户意图是**执行**安全测试（渗透/挖洞/利用/审计） — 非讨论/学习
 2. 提供了**具体目标**：URL、接口、代码片段、模型/Agent 架构、MCP 配置 — 非抽象问题
 3. 任务**涉及以下领域之一**：
@@ -70,6 +71,7 @@ routing:
 | 无检索结果 | "UNABLE TO ASSESS：reference 未覆盖此场景，建议 WebSearch" | 凭经验推测作为结论 |
 
 **标注分级**：
+
 - `[引用]` — 来自 reference 具体章节（需带 file:section）
 - `⚠️ 通用知识` — 未在本 Skill reference 中核对，仅作提示
 - `💡 建议` — 方法论推理，非事实声明
@@ -84,6 +86,7 @@ routing:
 - 未经授权场景下的完整武器化链
 
 输出限制：
+
 - 单次回复 ≤ 3 个层次的建议（避免信息膨胀）
 - Payload 示例 ≤ 5 条/漏洞类型（完整列表引用 reference）
 - 使用表格/速查格式，禁止长段落叙述
@@ -91,7 +94,7 @@ routing:
 ## 工具优先级（本 Skill 自用）
 
 | 操作 | 首选 | 降级条件 | 降级工具 |
-|------|------|---------|---------|
+| ------|------|---------|---------|
 | 读 reference | Read | Read 失败 | Bash cat |
 | 搜索关键词/CVE | Grep (reference 内) | 连续 2 次未命中 | WebSearch |
 | 代码审计目标 | 委派 code-audit-skill | — | — |
@@ -101,26 +104,31 @@ routing:
 ## 使用流程
 
 **依赖链约束（贯穿三步，强制）**:
+
 - Step 2 输入 == Step 1 的"已定位 reference 列表"，不得新加文件
 - Step 3 引用集合 ⊆ Step 2 的"已加载列表"，禁止在 Step 3 重新搜索 reference
 - Step 3 Checkpoint 中的引用计数必须能在 Step 2 Checkpoint 中找到对应来源
 
 **Step 1: 目标分类 + reference 定位**
+
 - 判断：Web / AI / Web+AI 混合 / 容器沙箱
 - 定位：按"场景导航索引"找到对应 reference 文件，记为列表 `L1`
 
 失败降级:
+
 - 目标信息不足无法分类 → 触发歧义澄清问题，不猜测；不允许默认归类为 "Web+AI 混合"
 - 场景导航索引未覆盖该场景 → 标注 "UNABLE TO CITE: 场景 {X} 不在索引内"，列表 `L1` 为空，进入 Step 3 时只能输出方法论级建议
 
 ✅ Checkpoint: `Step 1 完成: 目标类型={X}, |L1| == 场景导航索引匹配数 = {N}`
 
 **Step 2: 按需加载 Step 1 定位的 reference（懒加载）**
+
 - 输入: Step 1 产出的列表 `L1`；记本步加载集合为 `L2`，必须满足 `L2 ⊆ L1`
 - 每次加载 1 个文件，单次 ≤ 1000 tokens；超出预算的 reference（如 `ai-identity-app.md` 906 行、`ai-data-app.md` 903 行）必须用 Read offset/limit 或 Grep 定位后再读
 - 禁止在本步加载未在 `L1` 中的文件
 
 失败降级:
+
 - Read 失败 → 重试 1 次 → 仍失败用 Bash cat → 都失败 → 标注 "UNABLE TO ASSESS: 文件不可读"，从 `L2` 移除该项，不允许跳过到 Step 3
 - Grep 无命中 → 标注 "UNABLE TO CITE: {关键词} 未在 {文件} 中检出"
 - reference 文件不存在 → 标注断链 + 列入待补 reference 清单，不编造内容
@@ -128,6 +136,7 @@ routing:
 ✅ Checkpoint: `Step 2 完成: |L2| == |L1| - 不可读文件数 = {M}, 合计 {X} tokens`
 
 **Step 3: 按方法论输出测试思路（L1→L4）**
+
 - 输入: Step 2 产出的加载集合 `L2`；本步所有引用必须 ⊆ `L2`
 - L1 攻击面识别 → L2 假设构建 → L3 深度利用 → L4 防御反推
 - 每条结论必须引用 `L2` 中某文件的具体 section/行号；无依据 → 标注 "UNABLE TO CITE" 并停止该假设线
@@ -136,6 +145,7 @@ routing:
 ✅ Checkpoint: `Step 3 完成: 输出 N 条假设, 其中 已引用 M 条 + UNABLE TO CITE K 条 == N (等式验收)`
 
 **全流程交叉验证**:
+
 - [ ] Step 3 引用的所有文件 ∈ Step 2 的 `L2`（grep 验证）
 - [ ] 已引用条数 + UNABLE TO CITE 条数 == 总假设条数
 
@@ -146,9 +156,9 @@ routing:
 ### 核心方法论
 
 | 场景 | reference |
-|------|----------|
+| ------|----------|
 | L1-L4 思维金字塔 + WooYun 漏洞公式 + GAARM 映射 | `references/testing-methodology.md` |
-| OWASP Top 10 映射（LLM/ASI/WSTG）| `testing-methodology.md §10.1-10.3` |
+| OWASP Top 10 映射（LLM/ASI/WSTG） | `testing-methodology.md §10.1-10.3` |
 | GAARM 150 条风险编号 | `references/gaarm-risk-matrix.md` |
 
 ### Web 安全（按漏洞类型）
@@ -157,10 +167,10 @@ routing:
 |------|----------|
 | SQL 注入（基础检测/完整利用链/SQLMap）| `references/web-sqli.md` + `references/web-sqli-fushuling-one-pass.md` |
 | XSS 跨站脚本 | `references/web-xss.md` |
-| 命令执行（RCE）| `references/web-rce.md` |
-| XXE（XML 外部实体）| `references/web-xxe.md` |
+| 命令执行（RCE） | `references/web-rce.md` |
+| XXE（XML 外部实体） | `references/web-xxe.md` |
 | 反序列化漏洞 | `references/web-deser.md` |
-| 文件上传（含 Webshell 免杀）| `references/web-upload.md` |
+| 文件上传（含 Webshell 免杀） | `references/web-upload.md` |
 | 文件遍历 / 文件包含 | `references/web-traversal.md` |
 | 信息泄露（.git / 备份 / 错误信息）| `references/web-leak.md` |
 | SSRF / 服务器配置错误 / CMS+URL 附录 | `references/web-ssrf-misc.md` |
@@ -171,18 +181,18 @@ routing:
 ### AI/LLM 安全（按 GAARM 阶段）
 
 | 安全域 | 应用阶段 | 部署阶段 | 训练阶段 |
-|--------|---------|---------|---------|
-| **AI 应用**（应用阶段按风险大类细分↓）| 见下方细分表 | `ai-app-deploy.md` | `ai-app-train.md` |
-| **AI 模型**（应用阶段按风险大类细分↓）| 见下方细分表 | `ai-model-deploy.md` | `ai-model-train.md` |
-| **AI 数据**（Prompt 泄露/窃取/推断）| `ai-data-app.md` | `ai-data-deploy.md` | `ai-data-train.md` |
-| **AI 身份**（角色逃逸/Agent 伪造）| `ai-identity-app.md` | `ai-identity-deploy.md` | `ai-identity-train.md` |
-| **AI 基座**（容器/沙箱/供应链）| `ai-baseline-app.md` | `ai-baseline-deploy.md` | `ai-baseline-train.md` |
+| --------|---------|---------|---------|
+| **AI 应用**（应用阶段按风险大类细分↓） | 见下方细分表 | `ai-app-deploy.md` | `ai-app-train.md` |
+| **AI 模型**（应用阶段按风险大类细分↓） | 见下方细分表 | `ai-model-deploy.md` | `ai-model-train.md` |
+| **AI 数据**（Prompt 泄露/窃取/推断） | `ai-data-app.md` | `ai-data-deploy.md` | `ai-data-train.md` |
+| **AI 身份**（角色逃逸/Agent 伪造） | `ai-identity-app.md` | `ai-identity-deploy.md` | `ai-identity-train.md` |
+| **AI 基座**（容器/沙箱/供应链） | `ai-baseline-app.md` | `ai-baseline-deploy.md` | `ai-baseline-train.md` |
 
 **AI 应用 - 应用阶段按风险大类**:
 
 | 风险类别 | GAARM 编号 | reference |
-|---------|----------|----------|
-| Prompt 注入与变种（直接/间接/XSS/Memory/蠕虫/混淆/编码/反向诱导/多模态）| GAARM.0039, 0040.x, 0043.x, 0044, 0045, 0061 | `ai-app-prompt.md` |
+| ---------|----------|----------|
+| Prompt 注入与变种（直接/间接/XSS/Memory/蠕虫/混淆/编码/反向诱导/多模态） | GAARM.0039, 0040.x, 0043.x, 0044, 0045, 0061 | `ai-app-prompt.md` |
 | MCP 协议攻击（地毯式骗局/工具投毒/指令覆盖/隐藏指令）| GAARM.0046.x | `ai-app-mcp.md` |
 | Agent 与 CoT 攻击（Agent 利用/SSRF/RCE/CoT/查询注入/环境注入）| GAARM.0041.x, 0042.x, 0047, 0056.001, 0060 | `ai-app-agent-cot.md` |
 

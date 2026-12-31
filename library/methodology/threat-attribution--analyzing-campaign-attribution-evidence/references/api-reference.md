@@ -3,14 +3,17 @@
 ## Diamond Model of Intrusion Analysis
 
 ### Four Core Features
+
+
 | Feature | Description | Attribution Value |
-|---------|-------------|-------------------|
+| ---------|-------------|-------------------|
 | Adversary | Threat actor identity | Direct attribution |
 | Capability | Malware, exploits, tools | Indirect - shared tooling |
 | Infrastructure | C2, domains, IPs | Strong - operational overlap |
 | Victim | Targets, sectors, regions | Contextual - targeting pattern |
 
 ### Pivot Analysis
+
 ```
 Adversary ←→ Capability ←→ Infrastructure ←→ Victim
     ↕              ↕              ↕              ↕
@@ -20,6 +23,7 @@ Adversary ←→ Capability ←→ Infrastructure ←→ Victim
 ## Analysis of Competing Hypotheses (ACH)
 
 ### Matrix Format
+
 ```
 Evidence \ Hypothesis  |  APT28  |  APT29  |  Lazarus  |  Unknown
 -----------------------------------------------------------------
@@ -31,8 +35,10 @@ Language (Russian)     |   ++    |   ++    |     -     |    N
 ```
 
 ### Scoring
+
+
 | Symbol | Meaning | Weight |
-|--------|---------|--------|
+| --------|---------|--------|
 | `++` | Strongly consistent | +2 |
 | `+` | Consistent | +1 |
 | `N` | Neutral | 0 |
@@ -42,6 +48,7 @@ Language (Russian)     |   ++    |   ++    |     -     |    N
 ## MITRE ATT&CK Group Queries
 
 ### Python (mitreattack-python)
+
 ```python
 from mitreattack.stix20 import MitreAttackData
 attack = MitreAttackData("enterprise-attack.json")
@@ -50,6 +57,7 @@ techniques = attack.get_techniques_used_by_group(group.id)
 ```
 
 ### STIX2 Relationship Query
+
 ```python
 from stix2 import Filter
 relationships = src.query([
@@ -62,6 +70,7 @@ relationships = src.query([
 ## Infrastructure Overlap Tools
 
 ### PassiveTotal / RiskIQ
+
 ```bash
 # WHOIS history
 curl -u user:key "https://api.passivetotal.org/v2/whois?query=domain.com"
@@ -71,6 +80,7 @@ curl -u user:key "https://api.passivetotal.org/v2/dns/passive?query=1.2.3.4"
 ```
 
 ### VirusTotal Relations
+
 ```bash
 curl -H "x-apikey: KEY" \
   "https://www.virustotal.com/api/v3/domains/example.com/communicating_files"
@@ -79,7 +89,7 @@ curl -H "x-apikey: KEY" \
 ## Confidence Assessment Framework
 
 | Level | Score Range | Criteria |
-|-------|------------|---------|
+| -------|------------|---------|
 | HIGH | 0.8-1.0 | Multiple independent evidence types converge |
 | MEDIUM | 0.5-0.8 | Significant evidence with some gaps |
 | LOW | 0.2-0.5 | Limited evidence, alternative hypotheses remain |
@@ -88,6 +98,7 @@ curl -H "x-apikey: KEY" \
 ## STIX Attribution Objects
 
 ### Campaign Object
+
 ```json
 {
   "type": "campaign",
@@ -99,6 +110,7 @@ curl -H "x-apikey: KEY" \
 ```
 
 ### Attribution Relationship
+
 ```json
 {
   "type": "relationship",

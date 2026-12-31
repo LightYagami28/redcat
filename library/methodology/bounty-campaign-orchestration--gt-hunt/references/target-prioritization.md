@@ -11,7 +11,7 @@ Scoring model for ranking EV-clusters within a bug bounty campaign. Four dimensi
 Likelihood target's tech stack contains exploitable vulns.
 
 | Technology | Score | Rationale |
-|---|---|---|
+| ---|---|---|
 | Custom PHP application | 9 | High vulnerability density, often lacks framework protections |
 | Legacy ASP.NET WebForms | 8 | ViewState issues, older patterns |
 | Ruby on Rails (< 6.0) | 7 | Mass assignment history, older versions have CVEs |
@@ -45,7 +45,7 @@ Likelihood target's tech stack contains exploitable vulns.
 ### 3. Exposure Score (0-10)
 
 | Exposure Level | Score |
-|---|---|
+| ---|---|
 | Fully public, no auth required | 10 |
 | Public with optional auth | 8 |
 | Free registration available | 7 |

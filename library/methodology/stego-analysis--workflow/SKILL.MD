@@ -14,6 +14,7 @@ A systematic approach to finding hidden data in files. Most steganography proble
 ### Step 1: Quick Triage
 
 Answer two questions efficiently:
+
 1. What is the real container/format?
 2. Is the payload in metadata, appended bytes, embedded files, or content-level stego?
 
@@ -109,7 +110,7 @@ unzip -l file
 These catch the high-frequency container-level cases: metadata payloads, appended bytes, and embedded files disguised by extension.
 
 | Tool | Purpose | Command |
-|------|---------|---------|
+| ------|---------|---------|
 | **binwalk** | Find embedded files | `binwalk file` / `binwalk -e file` |
 | **foremost** | Carve embedded files | `foremost -i file` |
 | **exiftool** | Read/modify metadata | `exiftool file` |
@@ -120,7 +121,7 @@ These catch the high-frequency container-level cases: metadata payloads, appende
 ### Image-specific tools
 
 | Tool | Purpose |
-|------|---------|
+| ------|---------|
 | **zsteg** | LSB/bit-plane analysis for PNG/BMP |
 | **pngcheck** | Validate PNG structure |
 | **Stegsolve** | Visual channel/plane transforms |
@@ -145,11 +146,11 @@ import math
 math.isqrt(2500)  # 50
 ```
 
-Binary-to-image helper: https://www.dcode.fr/binary-image
+Binary-to-image helper: <https://www.dcode.fr/binary-image>
 
 ### Braille
 
-- https://www.branah.com/braille-translator
+- <https://www.branah.com/braille-translator>
 
 ## Reference Resources
 

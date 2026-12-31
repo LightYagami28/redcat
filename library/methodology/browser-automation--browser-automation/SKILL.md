@@ -23,6 +23,8 @@ description: |
 当任务属于以下场景时使用本 skill：
 
 ### 浏览器场景（Playwright / agent-browser）
+
+
 - 打开网页并操作页面元素（点击、填表、提交）
 - 爬取页面内容或截图
 - 自动化登录流程
@@ -31,6 +33,8 @@ description: |
 - 批量表单提交
 
 ### 桌面应用场景（OpenReverse）
+
+
 - 操作 Windows 桌面应用（IDA Pro、x64dbg、Wireshark 等）
 - 需要视觉驱动交互（CUA 模式）
 - 需要结构化 UI 操作（UIA 模式）
@@ -41,7 +45,7 @@ description: |
 ### 与其他工具的分工
 
 | 场景 | 用什么 |
-|------|--------|
+| ------|--------|
 | 操作网页（浏览器内） | **Playwright / agent-browser** |
 | 操作桌面应用（Windows GUI） | **OpenReverse** |
 | 抓包分析、HTTP 请求捕获 | anything-analyzer 或 OpenReverse network lane |
@@ -49,6 +53,7 @@ description: |
 | 定位签名算法、补环境复现 | js-reverse |
 
 简单判断：
+
 - 目标是网页 → Playwright
 - 目标是 Windows 桌面应用 → OpenReverse
 - 两者都需要 → 组合使用
@@ -104,6 +109,8 @@ agent-browser wait --load networkidle
 ```
 
 ### 注意事项
+
+
 - 必须执行 `agent-browser close`，否则进程泄漏
 - 操作前先 snapshot，不要猜元素引用
 - 提交表单后用 `wait --load networkidle` 等页面稳定
@@ -115,6 +122,7 @@ agent-browser wait --load networkidle
 ### 概述
 
 [OpenReverse](https://github.com/zhexulong/openreverse) 是面向 AI Agent 的桌面交互与证据采集框架，支持：
+
 - **UIA 模式**：Windows UI Automation，结构化桌面控件操作
 - **CUA 模式**：视觉驱动交互（Computer Use Agent），适合复杂 GUI
 - **网络观察**：内置 mitmproxy 代理 + 本地抓取
@@ -122,14 +130,14 @@ agent-browser wait --load networkidle
 ### 交互模式选择
 
 | 模式 | 适合场景 | 底层 |
-|------|---------|------|
+| ------|---------|------|
 | UIA | 目标应用有标准 Windows 控件（按钮、文本框、列表） | Windows UI Automation API |
 | CUA | 目标应用 UI 复杂或非标准控件（IDA 的反汇编视图、自定义渲染界面） | 视觉识别 + 鼠标键盘 |
 
 ### 网络观察模式
 
 | 模式 | 适合场景 |
-|------|---------|
+| ------|---------|
 | Proxy Lane | 目标应用可以配置代理（推荐） |
 | Local Lane | 目标应用无法走代理，需要本地抓取 |
 
@@ -158,7 +166,7 @@ npm run doctor:network
 ### 常见组合
 
 | 需求 | 配置 |
-|------|------|
+| ------|------|
 | 只操作桌面应用 | UIA 或 CUA，不接网络 lane |
 | 操作桌面应用 + 抓包 | UIA/CUA + proxy lane |
 | 操作桌面应用 + 本地抓取 | UIA/CUA + local lane |
@@ -192,7 +200,7 @@ npm run doctor:network
 ### 自动化能力边界
 
 | 工具 | 可自动安装 | 安装方式 | 说明 |
-|------|-----------|---------|------|
+| ------|-----------|---------|------|
 | Playwright | ✓ | npm + npx playwright install | 浏览器自动化引擎 |
 | agent-browser CLI | ✓ | npm install -g agent-browser | 浏览器操作 CLI |
 | Node.js | ✓ | winget | 前置依赖 |
@@ -228,6 +236,7 @@ npm run doctor:network
 **上游入口**: `skills/SKILL.md`（总控）、`routing.md`
 **适用场景**: 任何需要自动化操作浏览器或桌面应用的任务
 **下游出口**:
+
 - 抓到的请求需要分析 → `anything-analyzer` 或 `js-reverse`
 - 需要 JS 调试/Hook → `jshookmcp`
 - 需要还原签名算法 → `js-reverse`

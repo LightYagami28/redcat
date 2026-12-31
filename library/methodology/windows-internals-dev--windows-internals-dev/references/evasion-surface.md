@@ -87,7 +87,7 @@ Then set `*result = AMSI_RESULT_CLEAN (0)` if caller pattern allows, OR patch th
 ### Other patch sites
 
 | Target | Why |
-|---|---|
+| ---|---|
 | `AmsiScanBuffer` | Most common path (PowerShell, .NET) |
 | `AmsiScanString` | Older callers |
 | `AmsiOpenSession` | Ref-counted session bracket |
@@ -161,7 +161,7 @@ for each ETW_REG_ENTRY {
 ### Process-local ETW silencers
 
 | Technique | Target | Scope |
-|---|---|---|
+| ---|---|---|
 | `NtTraceEvent` / `EtwEventWrite` prologue patch | All events from process | Entire process |
 | Clear `EtwpEventRegistrationTable` entries | Specific providers | Entire process |
 | `EtwEventUnregister` loop | Every registered provider | Entire process |

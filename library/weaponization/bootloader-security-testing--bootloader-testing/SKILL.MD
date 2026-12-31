@@ -12,6 +12,7 @@ A comprehensive skill for testing and exploiting bootloader vulnerabilities in e
 ## When to use this skill
 
 Use this skill when you need to:
+
 - Test U-Boot environments and modify boot configurations
 - Assess secure boot and signature verification mechanisms
 - Exploit network boot vulnerabilities (DHCP/PXE)
@@ -167,6 +168,7 @@ python3 scripts/dhcp_fuzzer.py --interface eth0 --target-mac aa:bb:cc:dd:ee:ff
 ```
 
 The script tests:
+
 - Oversized bootfile-name (option 67)
 - Malformed vendor options
 - Edge-case DHCP parameters
@@ -323,12 +325,14 @@ fw_setenv test_key test_value
 ## Safety Warnings
 
 ⚠️ **Hardware Caution**:
+
 - Be extremely careful when grounding SPI/NAND flash pins
 - Consult flash datasheets before any hardware manipulation
 - Mistimed shorts can permanently corrupt devices
 - Always work on isolated lab networks for network boot testing
 
 ⚠️ **Legal Considerations**:
+
 - Only test devices you own or have explicit authorization to test
 - Document all testing activities
 - Restore devices to original state after testing

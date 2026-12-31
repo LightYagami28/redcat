@@ -43,6 +43,7 @@ Parsers operate at the boundary between untrusted input and trusted internal sta
 ### 2. State Machine Analysis
 
 For stateful parsers:
+
 - Map all parser states and valid transitions
 - Can invalid transitions be forced?
 - Does the parser recover correctly from errors?
@@ -132,6 +133,7 @@ When multiple parsers process the same data (common in proxy chains, WAFs, micro
 ## Fuzzing Guidance
 
 When dynamic testing is possible:
+
 - Generate malformed inputs targeting length fields, nesting, encoding
 - Mutate valid inputs (bit flips, field truncation, field duplication)
 - Use grammar-based fuzzing for structured formats

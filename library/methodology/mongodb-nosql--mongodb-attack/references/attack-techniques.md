@@ -7,6 +7,8 @@
 ## 1. 未授权访问与弱口令
 
 ### 利用条件
+
+
 - MongoDB 监听在 0.0.0.0（3.6 之前默认配置）
 - 未启用认证（`authorization: disabled` 或未配置）
 - 27017 端口可达（无防火墙拦截）
@@ -67,6 +69,7 @@ admin, root, mongodb, mongoadmin, dbadmin, mongouser
 ## 2. 数据库枚举与导出
 
 ### 利用条件
+
 - 已获得 MongoDB 访问权限（未授权或已知凭据）
 - 目标 MongoDB 中存储有业务数据
 
@@ -167,6 +170,7 @@ mongoexport --host TARGET --port 27017 -d database_name -c users --query='{"role
 ## 3. NoSQL 注入
 
 ### 利用条件
+
 - Web 应用使用 MongoDB 作为后端数据库
 - 用户输入未经过滤直接传入 MongoDB 查询
 - 应用接受 JSON 请求体或将 URL 参数转换为对象
@@ -319,6 +323,7 @@ python3 nosqlmap.py
 ## 4. JavaScript 执行
 
 ### 利用条件
+
 - 有执行 JavaScript 的权限
 - `db.eval()`: MongoDB < 4.2（4.2 已移除）
 - `mapReduce`: 需对目标集合有读权限
@@ -390,6 +395,7 @@ db.collection.find({$where: "function() { return Object.keys(this).indexOf('secr
 ## 5. 权限提升
 
 ### 利用条件
+
 - 已有低权限 MongoDB 用户
 - 当前用户有 `createUser` 或 `grantRolesToUser` 权限
 - 或者当前用户有 `userAdmin` / `userAdminAnyDatabase` 角色
@@ -468,6 +474,7 @@ userAdmin               — 管理指定数据库的用户
 ## 6. GridFS 文件提取
 
 ### 利用条件
+
 - 已获得 MongoDB 访问权限
 - 目标数据库使用 GridFS 存储文件
 - 数据库中存在 `fs.files` 和 `fs.chunks` 集合
@@ -523,6 +530,7 @@ done
 ## 7. 配置文件与凭据
 
 ### 利用条件
+
 - 已获得目标服务器文件系统访问权限（通过其他漏洞）
 - 或可通过 MongoDB 命令获取配置信息
 
@@ -618,13 +626,13 @@ find / -name ".env" -exec grep -l "MONGO" {} \; 2>/dev/null
 ## 工具清单
 
 | 工具 | 地址 | 用途 |
-|------|------|------|
+| ------|------|------|
 | mongosh | MongoDB 官方自带 | MongoDB Shell 客户端（5.0+） |
 | mongo | MongoDB 官方自带 | 旧版 MongoDB Shell（4.x 及更早） |
 | mongodump | MongoDB 官方自带 | 数据库 BSON 全量导出 |
 | mongoexport | MongoDB 官方自带 | 集合 JSON/CSV 导出 |
 | mongofiles | MongoDB 官方自带 | GridFS 文件操作 |
-| NoSQLMap | https://github.com/codingo/NoSQLMap | NoSQL 注入扫描与自动化利用 |
-| nosqli | https://github.com/Charlie-belmer/nosqli | NoSQL 注入检测工具 |
+| NoSQLMap | <https://github.com/codingo/NoSQLMap> | NoSQL 注入扫描与自动化利用 |
+| nosqli | <https://github.com/Charlie-belmer/nosqli> | NoSQL 注入检测工具 |
 | nmap mongodb-info | Nmap NSE 自带 | MongoDB 信息收集与爆破 |
 | Metasploit | auxiliary/scanner/mongodb/ | MongoDB 登录爆破模块 |

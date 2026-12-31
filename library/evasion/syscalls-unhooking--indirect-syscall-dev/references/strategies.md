@@ -154,7 +154,7 @@ FreshyCalls + systematic obfuscation + gadget-site caching + Zw/Nt dual-alias ha
 
 ### Enhancements over FreshyCalls
 
-**a. Dual-alias SSN table**. Zw* and Nt* are aliases. FreshyCalls iterates only one prefix; RecycledGate builds a table indexed by *either* prefix's hash, so a caller can `dispatch(hash("NtAllocateVirtualMemory"))` or `dispatch(hash("ZwAllocateVirtualMemory"))` interchangeably.
+**a. Dual-alias SSN table**. Zw*and Nt* are aliases. FreshyCalls iterates only one prefix; RecycledGate builds a table indexed by *either* prefix's hash, so a caller can `dispatch(hash("NtAllocateVirtualMemory"))` or `dispatch(hash("ZwAllocateVirtualMemory"))` interchangeably.
 
 **b. Gadget cache (`GetRecyCall`)**. After SSN table build, walk the Zw* list and find the first export for which `stub_addr + 18` reads `0F 05 C3` (syscall; ret). Cache this address. That's the gadget for ALL subsequent indirect calls. No per-dispatch scanning.
 
@@ -243,7 +243,7 @@ Test after migration by comparing NTSTATUS returns for a panel of APIs with know
 The original sequence (Hell's/Halo's/Tartarus/Freshy/Recycled) is still the right conceptual ladder, but current implementations usually expose additional resolver routes:
 
 - **SyscallsFromDisk / KnownDlls resolver**
-    - Maps a clean `ntdll` image from `\\KnownDlls\\ntdll.dll`.
+  - Maps a clean `ntdll` image from `\\KnownDlls\\ntdll.dll`.
     - Resolves SSNs from clean bytes, independent of current process hook state.
     - Strong fallback when in-memory copy is aggressively patched.
 

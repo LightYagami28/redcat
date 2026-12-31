@@ -11,12 +11,13 @@ Consequence: **cost routing = routing to the agent whose pinned model fits the j
 ## The three tiers
 
 | Tier | Who | Model policy |
-|---|---|---|
+| ---|---|---|
 | Brain | the supervisor | Strongest available. Often best to **leave `model` unset** so it inherits the model the user picks with `/models` — run the brain on whatever top model is selected. |
 | Specialist | domain subagents | A capable mid model with strong tool-calling. These do the real reasoning + tool use; do not downgrade to free models. |
 | Utility | helper subagents | Free or very cheap models for token-heavy, low-judgement work. |
 
 Routing rules the supervisor should follow:
+
 - Push trivial/bulk work (summaries, translation, log/JSON/XML parsing, public doc lookup, boilerplate) **down** to a utility agent.
 - Keep domain reasoning with specialists and planning/synthesis with the brain.
 - Tighter packet = fewer tokens; one well-scoped worker beats many vague ones.
@@ -48,6 +49,7 @@ Other providers work too — id is always `provider/model-id` (e.g. `github-copi
 ## Privacy caveat for free models (important)
 
 Free Zen models **may log or train on submitted data**. Never route sensitive engagement data (credentials, private keys, tokens, PII, client identifiers, raw memory/disk/PCAP/exploit artifacts) to a free-tier utility agent. Mitigations:
+
 - Have the supervisor redact/generalize before delegating to a free agent.
 - For sensitive parsing, route to a **paid zero-retention** model (e.g. `opencode/deepseek-v4-flash`) or to a specialist, not the free utility.
 - Put this rule in the supervisor prompt and in each free utility's prompt so it is enforced behaviorally.
@@ -61,6 +63,7 @@ Free Zen models **may log or train on submitted data**. Never route sensitive en
 ## Roadmap: dynamic model selection (not shipped)
 
 Track these if you want true per-task model choice:
+
 - **#6651** — `model_tier` (quick/standard/advanced enum) on the Task tool, with config-mapped tiers. PR open, awaiting maintainer review; maintainers prefer the tier abstraction over a raw model id (training-cutoff, model-proliferation, and validation concerns).
 - **#26536 / #17595** — a raw `model` parameter on the Task tool; closed as not-planned.
 

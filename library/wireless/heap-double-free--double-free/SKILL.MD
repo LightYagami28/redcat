@@ -161,12 +161,16 @@ int main() {
 ## Common CTF Patterns
 
 ### Dragon Army (HTB)
+
+
 - Can only allocate fast-bin-sized chunks except 0x70
 - Can't directly overwrite `__malloc_hook`
 - Use PIE addresses (start with 0x56) as target
 - Target `main_arena` offset to reach `__malloc_hook`
 
 ### Zero to Hero (PicoCTF)
+
+
 - Uses tcache bins with null-byte overflow
 - Corrupts size field from 0x111 to 0x100
 - Creates double-free in tcache
@@ -202,7 +206,7 @@ std::unique_ptr<char[]> ptr(new char[100]);
 ## Quick Reference
 
 | Technique | When to Use | Key Requirement |
-|-----------|-------------|------------------|
+| -----------|-------------|------------------|
 | Fast Bin Dup | Classic double-free | 7 freed chunks to fill tcache |
 | Tcache Poisoning | Modern glibc | Tcache enabled, size field corruption |
 | Address Disclosure | PIE binaries | Need to leak addresses first |

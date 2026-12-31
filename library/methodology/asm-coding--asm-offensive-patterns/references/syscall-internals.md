@@ -3,6 +3,8 @@
 ## Windows NT Syscall ABI
 
 ### Calling Convention (kernel side)
+
+
 - RAX = System Service Number (SSN)
 - **R10** = arg1 (NOT RCX — userland moves RCX to R10 before `SYSCALL`)
 - RDX = arg2, R8 = arg3, R9 = arg4
@@ -11,6 +13,7 @@
 - Return value: NTSTATUS in RAX
 
 ### Why R10 instead of RCX
+
 The `SYSCALL` instruction saves the return RIP into RCX and RFLAGS into R11.
 The kernel ABI therefore uses R10 for argument 1 so RCX is available for the CPU to clobber.
 The canonical trampoline:
@@ -155,7 +158,7 @@ Mitigated by: unmapping the copy after SSN collection.
 #### 7. SysWhispers Lineage Summary
 
 | Version | SSN method | Invocation | Notes |
-|---|---|---|---|
+| ---|---|---|---|
 | SW1 | Hardcoded per-OS-build table | Direct SYSCALL | No runtime parsing; brittle across patches |
 | SW2 | Export sort (FreshyCalls-style) | Direct SYSCALL | Dynamic SSN; still direct SYSCALL |
 | SW3 | Export sort | Indirect JMP + random gadget | "Syswhispers is dead" blog, 2022 |
@@ -187,11 +190,11 @@ For indirect syscall from own code, set `pGadget = &ZwXxx + 8`.
 ## Windows Calling Convention (Win64 Fastcall)
 
 | Register | Arg | Notes |
-|---|---|---|
+| ---|---|---|
 | RCX | 1 | caller-saved |
 | RDX | 2 | caller-saved |
-| R8  | 3 | caller-saved |
-| R9  | 4 | caller-saved |
+| R8 | 3 | caller-saved |
+| R9 | 4 | caller-saved |
 | RSP+0x28 | 5 | on stack |
 | RSP+0x30 | 6 | on stack |
 | RAX | return | NTSTATUS |
@@ -203,14 +206,14 @@ For indirect syscall from own code, set `pGadget = &ZwXxx + 8`.
 ## Linux x86-64 Syscall ABI
 
 | Register | Role |
-|---|---|
+| ---|---|
 | RAX | syscall number |
 | RDI | arg1 |
 | RSI | arg2 |
 | RDX | arg3 |
 | R10 | arg4 (NOT RCX — same clobber reason as Windows) |
-| R8  | arg5 |
-| R9  | arg6 |
+| R8 | arg5 |
+| R9 | arg6 |
 | RAX | return value; [-4095, -1] = errno negated |
 | RCX, R11 | clobbered by SYSCALL (saved RIP and RFLAGS) |
 
@@ -225,6 +228,7 @@ Plan9 ASM used in `_x64.s` / `_amd64.s` Go files:
 ```
 TEXT ·funcName(SB),NOSPLIT,$0-40
 ```
+
 - `NOSPLIT` — no stack-growth prologue (required for raw ASM stubs to avoid frame intrusion)
 - `$0-40` — 0 bytes local frame, 40 bytes argument size
 - Arguments accessed via `NAME+OFFSET(FP)` (e.g., `callid+0(FP)`, `arg1+8(FP)`)
@@ -233,6 +237,8 @@ TEXT ·funcName(SB),NOSPLIT,$0-40
 - GS register: `MOVQ (TLS), CX` to access goroutine struct; `16(CX)` = m (OS thread), used by `runtime.SetLastError`
 
 ### Caveats
+
+
 - Do not call Go functions from NOSPLIT stubs without careful stack accounting
 - Using `CALL` inside a NOSPLIT stub requires the callee to also be NOSPLIT
 - Frame size `$0-N` where N is total argument bytes including return value slot
@@ -320,11 +326,13 @@ Execution flow:
 ```
 
 **Detection surface**:
+
 - `AddVectoredExceptionHandler` / `AddVectoredContinueHandler` API call
 - Dr0–Dr3 modified in user mode (observable via ETW KernelTraceControl, PsSetContextThreadNotifyRoutine)
 - Recurring `EXCEPTION_SINGLE_STEP` exceptions per syscall (behavioral pattern)
 
 **Variants**:
+
 - **RedOps / plain VEH**: no HWBP — generates a null-deref exception, sets EAX/R10/RIP in handler
 - **LayeredSyscall (WKL 2024)**: HWBP at both `SYSCALL` (+0x12) and `RET` (+0x14) opcodes inside ntdll; constructs synthetic call stack by driving Windows APIs (kernel32, kernelbase) — no manual stack frame building
 - **Hit-And-Run**: "call stack theft" — borrows an in-flight legitimate ntdll call's live stack frame; SYSCALL appears to originate from within a real Windows API call path
@@ -364,6 +372,7 @@ Evasion (high-level API, spoof context)
 ```
 
 `Callgate` interface (`_interface.Callgate`):
+
 - `Resolve(apiHash) -> (ssn, gadgetAddr, err)` — SSN + ntdll gadget pointer
 - `Execute(ssn, gadgetAddr, args...)` — dispatch through gate's trampoline
 - `SetCtx(uintptr)` / `HasCtx() bool` / `GetCtx() uintptr` — spoof context lifecycle

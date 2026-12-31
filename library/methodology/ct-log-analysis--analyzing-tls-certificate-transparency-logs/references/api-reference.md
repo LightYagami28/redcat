@@ -44,7 +44,7 @@ certstream.listen_for_events(callback, url="wss://certstream.calidog.io/")
 ## Key Certificate Fields
 
 | Field | Description |
-|-------|-------------|
+| -------|-------------|
 | `common_name` | Primary domain on certificate |
 | `name_value` | SAN (Subject Alternative Names) |
 | `issuer_name` | Certificate Authority |
@@ -53,7 +53,7 @@ certstream.listen_for_events(callback, url="wss://certstream.calidog.io/")
 
 ### References
 
-- pycrtsh: https://pypi.org/project/pycrtsh/
-- crt.sh: https://crt.sh/
-- certstream: https://certstream.calidog.io/
-- CT RFC 6962: https://datatracker.ietf.org/doc/html/rfc6962
+- pycrtsh: <https://pypi.org/project/pycrtsh/>
+- crt.sh: <https://crt.sh/>
+- certstream: <https://certstream.calidog.io/>
+- CT RFC 6962: <https://datatracker.ietf.org/doc/html/rfc6962>

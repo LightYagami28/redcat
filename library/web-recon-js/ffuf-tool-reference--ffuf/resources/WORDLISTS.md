@@ -3,6 +3,8 @@
 ## Recommended Wordlists (SecLists)
 
 ### Directory/File Discovery
+
+
 - **Small (Quick scans)**: `Discovery/Web-Content/common.txt` (~4.6k entries)
 - **Medium**: `Discovery/Web-Content/directory-list-2.3-medium.txt` (~220k entries)
 - **Large**: `Discovery/Web-Content/directory-list-2.3-big.txt` (~1.2M entries)
@@ -12,11 +14,15 @@
   - `Discovery/Web-Content/raft-large-words.txt`
 
 ### API Testing
+
+
 - `Discovery/Web-Content/api/api-endpoints.txt`
 - `Discovery/Web-Content/common-api-endpoints-mazen160.txt`
 - `Discovery/Web-Content/swagger-parameters.txt`
 
 ### Subdomain Discovery
+
+
 - **Top lists**:
   - `Discovery/DNS/subdomains-top1million-5000.txt`
   - `Discovery/DNS/subdomains-top1million-20000.txt`
@@ -24,14 +30,20 @@
 - **Combined**: `Discovery/DNS/namelist.txt`
 
 ### Parameter Names
+
+
 - `Discovery/Web-Content/burp-parameter-names.txt`
 - `Discovery/Web-Content/raft-large-words.txt`
 
 ### Backup/Config Files
+
+
 - `Discovery/Web-Content/backup-files-only.txt`
 - `Discovery/Web-Content/Common-DB-Backups.txt`
 
 ### Authentication Testing
+
+
 - **Usernames**:
   - `Usernames/top-usernames-shortlist.txt`
   - `Usernames/xato-net-10-million-usernames.txt`
@@ -40,6 +52,8 @@
   - `Passwords/Common-Credentials/top-20-common-SSH-passwords.txt`
 
 ### Technology-Specific
+
+
 - **PHP**: `Discovery/Web-Content/PHP.fuzz.txt`
 - **ASP**: `Discovery/Web-Content/IIS.fuzz.txt`
 - **Apache**: `Discovery/Web-Content/Apache.fuzz.txt`
@@ -48,27 +62,35 @@
 ## File Extensions by Technology
 
 ### PHP
+
 `.php .php3 .php4 .php5 .phtml .phps`
 
 ### ASP/ASP.NET
+
 `.asp .aspx .ashx .asmx .axd`
 
 ### JSP/Java
+
 `.jsp .jspx .jsw .jsv .jspf`
 
 ### CGI/Perl
+
 `.cgi .pl`
 
 ### Python
+
 `.py .pyc .pyo`
 
 ### Ruby
+
 `.rb .rhtml`
 
 ### Node.js
+
 `.js .json`
 
 ### Backup/Interesting
+
 `.bak .backup .old .save .tmp .swp .git .env .config .conf .log .sql .db .sqlite`
 
 ## Common Response Sizes to Filter
@@ -98,7 +120,7 @@ seq -w 0001 9999 > padded_ids.txt
 ## Rate Limiting Guidelines
 
 | Environment | Recommended Rate | Threads | Notes |
-|-------------|-----------------|---------|-------|
+| -------------|-----------------|---------|-------|
 | Production (careful) | `-rate 2 -t 10` | 10 | Very stealthy |
 | Production (normal) | `-rate 10 -t 20` | 20 | Balanced |
 | Dev/Staging | `-rate 50 -t 40` | 40 | Fast |
@@ -120,6 +142,7 @@ ffuf -w /opt/SecLists/Discovery/Web-Content/common.txt -u https://target.com/FUZ
 ## Quick Reference: Common ffuf Patterns
 
 ### Pattern 1: Initial Directory Discovery
+
 ```bash
 ffuf -w /opt/SecLists/Discovery/Web-Content/raft-large-directories.txt \
      -u https://target.com/FUZZ \
@@ -128,6 +151,7 @@ ffuf -w /opt/SecLists/Discovery/Web-Content/raft-large-directories.txt \
 ```
 
 ### Pattern 2: Authenticated API Fuzzing
+
 ```bash
 # 1. Save authenticated request to req.txt
 # 2. Run:
@@ -138,6 +162,7 @@ ffuf --request req.txt \
 ```
 
 ### Pattern 3: Subdomain Discovery
+
 ```bash
 ffuf -w /opt/SecLists/Discovery/DNS/subdomains-top1million-5000.txt \
      -u https://FUZZ.target.com \
@@ -145,6 +170,7 @@ ffuf -w /opt/SecLists/Discovery/DNS/subdomains-top1million-5000.txt \
 ```
 
 ### Pattern 4: Parameter Discovery
+
 ```bash
 ffuf -w /opt/SecLists/Discovery/Web-Content/burp-parameter-names.txt \
      -u "https://target.com/page?FUZZ=test" \
@@ -152,6 +178,7 @@ ffuf -w /opt/SecLists/Discovery/Web-Content/burp-parameter-names.txt \
 ```
 
 ### Pattern 5: IDOR Testing (Authenticated)
+
 ```bash
 # req.txt contains: GET /api/users/FUZZ/profile
 ffuf --request req.txt \

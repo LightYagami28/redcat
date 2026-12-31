@@ -71,7 +71,7 @@ curl -s "https://qradar/api/reference_data/sets/Watchlist_IPs" -H "SEC: $TOKEN"
 ## AQL Functions
 
 | Function | Description |
-|----------|-------------|
+| ----------|-------------|
 | `QIDNAME(qid)` | Resolve QID to event name |
 | `LOGSOURCENAME(id)` | Resolve log source ID to name |
 | `INOFFENSE(id)` | Filter events belonging to offense |

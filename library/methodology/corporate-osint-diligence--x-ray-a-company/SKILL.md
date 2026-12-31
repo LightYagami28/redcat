@@ -35,7 +35,7 @@ You are looking for a registration number in a named registry. Until you have
 one, you do not have a subject.
 
 | What you hold | Route to the entity |
-|---|---|
+| ---|---|
 | A website | Footer, terms, and privacy policy — statutory disclosure rules in much of Europe force the legal name and number onto the site; then confirm in the registry |
 | A brand or trading name | Trademark registers give the registered proprietor; national registries index trading names against the registrant |
 | An invoice or contract | Company number, VAT/tax number, and registered office are usually on it; verify every one, do not trust the letterhead |

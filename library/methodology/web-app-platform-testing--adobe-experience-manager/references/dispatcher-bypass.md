@@ -27,6 +27,7 @@ The dispatcher (Apache httpd) is commonly used as a security layer to block requ
 When the `form` selector is present, AEM internally **forwards the suffix as the request path** — treating the suffix as the real URL path. A dispatcher rule that blocked the original path never inspects the suffix, so the blocked target is reached. The selectors also move into the forwarded path, so selector-based bugs blocked at the dispatcher can be re-triggered through the same forward.
 
 `form` is highly flexible:
+
 - Works on **any file extension**
 - Works on **all node types**
 - Works on **all existing paths**

@@ -1,6 +1,6 @@
 # RFC 7644 — SCIM Protocol (Security-Focused Extract)
 
-> Full specification: RFC 7644 (https://www.rfc-editor.org/rfc/rfc7644)
+> Full specification: RFC 7644 (<https://www.rfc-editor.org/rfc/rfc7644>)
 > Sections included: 2 (Authentication), 3.2 (Endpoints), 3.3 (Creating), 3.4 (Retrieving), 3.5 (Modifying), 3.6 (Deleting), 3.7 (Bulk), 3.12 (Error Handling), 5 (Internationalized Strings), 6 (Multi-Tenancy), 7 (Security)
 > Sections omitted: 1 (Introduction), 3.1, 3.8–3.11, 3.13–3.14, 4 (examples), 8 (IANA), 9 (References)
 
@@ -13,7 +13,7 @@ Anonymous requests MAY be acceptable in some deployments (e.g., self-registratio
 ## 3.2. Endpoints and HTTP Methods
 
 | HTTP Method | SCIM Usage |
-|---|---|
+| ---|---|
 | GET | Retrieve complete or partial resources |
 | POST | Create, search, or bulk-modify |
 | PUT | Replace attributes (MUST NOT create new) |
@@ -21,7 +21,7 @@ Anonymous requests MAY be acceptable in some deployments (e.g., self-registratio
 | DELETE | Delete resource |
 
 | Resource | Endpoint | Operations |
-|---|---|---|
+| ---|---|---|
 | User | /Users | GET, POST, PUT, PATCH, DELETE |
 | Group | /Groups | GET, POST, PUT, PATCH, DELETE |
 | Self | /Me | GET, POST, PUT, PATCH, DELETE |

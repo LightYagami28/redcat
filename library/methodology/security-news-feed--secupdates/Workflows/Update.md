@@ -33,7 +33,7 @@ Source 6: https://risky.biz
 For each extracted item, categorize into:
 
 | Category | Criteria |
-|----------|----------|
+| ----------|----------|
 | **🔴 News** | Breaches, incidents, active attacks, exploitations |
 | **🔬 Research** | CVEs, vulnerabilities, techniques, tools, papers |
 | **💡 Ideas** | Opinions, trends, strategy, predictions, career |
@@ -41,6 +41,7 @@ For each extracted item, categorize into:
 ### 4. Rank by Importance
 
 Within each category, score items 1-10 based on:
+
 - **Impact (0-3):** How many affected? How severe?
 - **Recency (0-3):** How new?
 - **Actionability (0-2):** Can reader act on this?
@@ -58,6 +59,7 @@ Sort descending by score.
 ### 6. Generate Output
 
 Use the format from SKILL.md:
+
 - Header with timestamp and sources
 - Three category sections with ranked items
 - Summary table
@@ -66,6 +68,7 @@ Use the format from SKILL.md:
 ### 7. Update State
 
 Write new state to `State/last-check.json`:
+
 - Update `last_check_timestamp`
 - Update per-source `last_hash` and `last_checked`
 
@@ -114,6 +117,7 @@ Write new state to `State/last-check.json`:
 ## First Run Behavior
 
 If `last_check_timestamp` is null:
+
 - Treat as first run
 - Fetch last 7 days of content
 - Set period as "Last 7 days (first run)"

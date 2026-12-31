@@ -22,7 +22,7 @@ A finding requires: **attacker-controlled input → traverses trust boundary →
 ### Direct Execution
 
 | Language | Patterns |
-|---|---|
+| ---|---|
 | C/C++ | `system()`, `popen()`, `exec*()`, `posix_spawn()` |
 | Java | `Runtime.exec()`, `ProcessBuilder`, `ScriptEngine.eval()` |
 | C# | `Process.Start()`, `PowerShell.Create()`, `Invoke-Expression` |

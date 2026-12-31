@@ -9,7 +9,7 @@ Full details on the scaffold system at `AdaptixC2-Template-Generators/`.
 All must be substituted — zero survivors in output:
 
 | Placeholder | Value | Context |
-|-------------|-------|---------|
+| -------------|-------|---------|
 | `__NAME__` | lowercase name | All files |
 | `__NAME_CAP__` | Capitalized | Class names |
 | `__WATERMARK__` | 8-char hex | Agent config |

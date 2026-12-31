@@ -12,6 +12,7 @@ description: Flag a FortiGate super-admin / privilege-15 account whose trusthost
 **Vendor scope:** FortiGate (FortiOS)
 
 ## What it checks
+
 Walks `config system admin` for accounts with `set accprofile super_admin` (or another root-equivalent profile) and inspects their `trusthostN` entries. A finding fires when a trusthost resolves to a whole RFC1918 super-block: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, or any supernet of an equivalent size. The evidence block quotes the admin definition and the offending trusthost line from the source config.
 
 ## Why this matters

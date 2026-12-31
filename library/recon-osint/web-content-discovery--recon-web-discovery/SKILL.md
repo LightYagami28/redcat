@@ -20,9 +20,11 @@ review_status: peer_reviewed
 Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
 
 ## Philosophy
+
 Active recon found ports 80/443/8080/8443 open. That's the start of web discovery, not the end. The actual attack surface is **paths, parameters, and virtual hosts** — and operators routinely miss 80% of it because they ran one wordlist against `/` and called it done.
 
 Discipline:
+
 1. **Fingerprint first** (server + framework + WAF) — wordlist choice depends on stack.
 2. **Crawl before brute-force** — robots.txt, sitemap, JS files, and the app's own links surface real paths the wordlist will never guess.
 3. **Recurse on hits** — every directory you find is a new root to fuzz.
@@ -78,6 +80,7 @@ echo https://<TARGET> | hakrawler -d 3 -subs
 ```
 
 ### JS-endpoint mining (highest yield from a crawl)
+
 ```bash
 # linkfinder — extract endpoints from JS files (paths, API URIs)
 python3 linkfinder.py -i https://<TARGET> -o cli
@@ -88,6 +91,7 @@ xargs -n1 -P10 -I{} python3 linkfinder.py -i {} -o cli < js_urls.txt
 ```
 
 ### CeWL — wordlist from the site itself
+
 The app's own pages are the best wordlist for that app.
 ```bash
 cewl -m 5 --lowercase -d 3 -w site_words.txt https://<TARGET>
@@ -98,12 +102,14 @@ cewl -m 5 --lowercase -d 3 -w site_words.txt https://<TARGET>
 ## Phase 3 — Directory & Content Fuzzing
 
 ### feroxbuster (recommended default — Rust, fast, recursion-aware)
+
 ```bash
 feroxbuster -u https://<TARGET> -t 50 -d 3 -x php,html,txt \
   -w /usr/share/seclists/Discovery/Web-Content/raft-medium-directories.txt
 ```
 
 ### ffuf (most flexible filter language)
+
 ```bash
 # Standard directory fuzz
 ffuf -w /usr/share/seclists/Discovery/Web-Content/directory-list-2.3-medium.txt:FUZZ \
@@ -117,11 +123,13 @@ ffuf -w wordlist.txt:FUZZ -u https://<TARGET>/FUZZ -fl 50 -fw 200
 ```
 
 ### gobuster (simpler, slower than ffuf/feroxbuster)
+
 ```bash
 gobuster dir -u https://<TARGET>/ -w /usr/share/dirb/wordlists/common.txt -t 30 -x php,html,txt
 ```
 
 ### Page Fuzzing (extension discovery on a known basename)
+
 ```bash
 # Fuzz extensions on /index<EXT>
 ffuf -w /usr/share/seclists/Discovery/Web-Content/web-extensions.txt:FUZZ \
@@ -129,6 +137,7 @@ ffuf -w /usr/share/seclists/Discovery/Web-Content/web-extensions.txt:FUZZ \
 ```
 
 ### Recursive Fuzzing (manual control)
+
 ```bash
 ffuf -w /opt/SecLists/Discovery/Web-Content/directory-list-2.3-small.txt:FUZZ \
      -u https://<TARGET>/FUZZ -recursion -recursion-depth 1 -e .php -v
@@ -139,12 +148,14 @@ ffuf -w /opt/SecLists/Discovery/Web-Content/directory-list-2.3-small.txt:FUZZ \
 ## Phase 4 — Parameter Fuzzing
 
 ### GET parameters
+
 ```bash
 ffuf -w /usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt:FUZZ \
      -u 'https://<TARGET>/api/admin.php?FUZZ=key' -fs <NORMAL_404_SIZE>
 ```
 
 ### POST parameters
+
 ```bash
 ffuf -w burp-parameter-names.txt:FUZZ \
      -u https://<TARGET>/api/admin.php -X POST \
@@ -153,6 +164,7 @@ ffuf -w burp-parameter-names.txt:FUZZ \
 ```
 
 ### JSON body parameter fuzzing (modern APIs)
+
 ```bash
 ffuf -w params.txt:FUZZ \
      -u https://<TARGET>/api/v1/endpoint -X POST \
@@ -161,12 +173,14 @@ ffuf -w params.txt:FUZZ \
 ```
 
 ### Arjun — automated parameter discovery (smart, handles JSON/XML/forms)
+
 ```bash
 arjun -u https://<TARGET>/api/admin.php -m GET --stable
 arjun -u https://<TARGET>/api/admin.php -m POST -t 10
 ```
 
 ### x8 — fast parameter miner with diff-based detection
+
 ```bash
 x8 -u https://<TARGET>/api/admin.php -w params.txt
 ```
@@ -183,6 +197,7 @@ curl -s -I -H "Host: defnotvalid.<DOMAIN>" https://<TARGET_IP> | grep -iE 'conte
 ```
 
 ### ffuf vhost fuzzing
+
 ```bash
 ffuf -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-110000.txt:FUZZ \
      -u https://<TARGET_IP> -H "Host: FUZZ.<DOMAIN>" \
@@ -190,6 +205,7 @@ ffuf -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-110000.txt:FUZZ
 ```
 
 ### gobuster vhost mode
+
 ```bash
 gobuster vhost -u https://<TARGET_IP> -w subs.txt --domain <DOMAIN> --append-domain
 ```
@@ -229,7 +245,7 @@ ffuf -request upload.req -request-proto https \
 ## MITRE ATT&CK Mapping
 
 | Technique | ATT&CK ID |
-|-----------|-----------|
+| -----------|-----------|
 | Active Scanning: Vulnerability Scanning | T1595.002 |
 | Active Scanning: Wordlist Scanning | T1595.003 |
 | Search Victim-Owned Websites | T1594 |
@@ -267,6 +283,7 @@ ffuf -request upload.req -request-proto https \
 ## Detection Note (Blue Team)
 
 What a defender with proper tooling sees:
+
 - WAF logs: high 404 rate, recognisable wordlist tokens (`/wp-admin`, `/.git/HEAD`, `/.env`, `/phpinfo.php`).
 - IDS/WAF signatures: `ET WEB_SPECIFIC_APPS dirbuster`, Cloudflare `OWASP Path-Traversal` rules.
 - Auth-protected endpoints: spike in `401`/`403` from one IP — easy to baseline-alert on.

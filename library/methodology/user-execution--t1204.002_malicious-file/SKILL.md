@@ -83,7 +83,7 @@ This Test uses a VBA macro to create and execute #{jse_path} with cscript.exe. U
 Execution is handled by [Invoke-MalDoc](https://github.com/redcanaryco/invoke-atomicredteam/blob/master/Public/Invoke-MalDoc.ps1) to load and execute VBA code into Excel or Word documents.
 This is a known execution chain observed by the OSTap downloader commonly used in TrickBot campaigns.
 References:
-https://www.computerweekly.com/news/252470091/TrickBot-Trojan-switches-to-stealthy-Ostap-downloader
+<https://www.computerweekly.com/news/252470091/TrickBot-Trojan-switches-to-stealthy-Ostap-downloader>
 
 **Supported Platforms:** windows
 

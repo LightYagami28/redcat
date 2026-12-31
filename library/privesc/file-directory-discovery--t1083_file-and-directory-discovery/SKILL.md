@@ -104,7 +104,7 @@ Find or discover files on the file system
 
 References:
 
-http://osxdaily.com/2013/01/29/list-all-files-subdirectory-contents-recursively/
+<http://osxdaily.com/2013/01/29/list-all-files-subdirectory-contents-recursively/>
 
 https://perishablepress.com/list-files-folders-recursively-terminal/
 
@@ -139,7 +139,7 @@ find . -type f -name ".*"
 
 This test emulates MAZE ransomware's ability to enumerate directories using Powershell.
 Upon successful execution, this test will output the directory enumeration results to a specified file, as well as display them in the active window.
-See https://www.mandiant.com/resources/tactics-techniques-procedures-associated-with-maze-ransomware-incidents
+See <https://www.mandiant.com/resources/tactics-techniques-procedures-associated-with-maze-ransomware-incidents>
 
 **Supported Platforms:** windows
 

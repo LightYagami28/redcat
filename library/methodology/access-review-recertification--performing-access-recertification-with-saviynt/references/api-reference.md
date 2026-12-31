@@ -42,12 +42,13 @@ Returns: {"access_token": "...", "token_type": "Bearer"}
 
 ### Campaign Types
 | Type | Trigger |
-|------|---------|
+| ------|---------|
 | User Manager | Manager reviews direct reports |
 | Application Owner | App owner reviews all users |
 | Entitlement Owner | Entitlement owner reviews holders |
 | Event-Based | Triggered by role/department change |
 
 ## References
+
 - Saviynt REST API: https://docs.saviyntcloud.com/
 - Saviynt Certification: https://docs.saviyntcloud.com/bundle/EIC-Admin-v24x/

@@ -52,7 +52,7 @@ Use the `enumerate_auth_rights.sh` script to find permissive rights automaticall
 These combinations allow access without user interaction:
 
 | Key | Value | Meaning |
-|-----|-------|---------|
+| -----|-------|---------|
 | `authenticate-user` | `false` | No authentication required |
 | `allow-root` | `true` | Root can access without auth |
 | `session-owner` | `true` | Session owner auto-authorized |
@@ -99,6 +99,7 @@ strings /Library/PrivilegedHelperTools/com.example.HelperTool | grep -i "shouldA
 ```
 
 **Vulnerable patterns:**
+
 - `shouldAcceptNewConnection` always returns `YES` without code signature verification
 - `AuthorizationCopyRights(NULL, ...)` - accepts any 32-byte blob
 - Missing `setCodeSigningRequirement:` on the listener
@@ -215,7 +216,7 @@ err = AuthorizationCopyRights(NULL, &rights, NULL, flags, NULL);
 ## Known CVEs for Reference
 
 | CVE | Product | Vulnerability |
-|-----|---------|---------------|
+| -----|---------|---------------|
 | CVE-2025-65842 | Acustica Audio Aquarius | NULL AuthorizationCopyRights + command injection |
 | CVE-2025-55076 | Plugin Alliance InstallationHelper | NULL AuthorizationCopyRights + system() injection |
 | CVE-2024-4395 | Jamf Compliance Editor | No authorization verification |

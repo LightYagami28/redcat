@@ -48,6 +48,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 ## When to Use
 
 Use this skill when:
+
 - Conducting proactive threat hunting sprints (typically 2–4 week cycles) based on newly published APT intelligence
 - A UEBA alert or anomaly detection system flags behavioral deviations warranting deeper investigation
 - A peer organization or ISAC sharing partner reports active APT compromise and you need to validate your own exposure
@@ -65,13 +66,14 @@ Use this skill when:
 
 ### Step 1: Develop Hunt Hypothesis
 
-Select a threat actor relevant to your sector using MITRE ATT&CK Groups (https://attack.mitre.org/groups/). Review the group's known TTPs mapped to ATT&CK techniques. Example hypothesis: "APT29 (Cozy Bear) uses spearphishing with ISO attachments (T1566.001) and living-off-the-land binaries (T1218) — test for unusual mshta.exe and rundll32.exe parent-child relationships."
+Select a threat actor relevant to your sector using MITRE ATT&CK Groups (<https://attack.mitre.org/groups/>). Review the group's known TTPs mapped to ATT&CK techniques. Example hypothesis: "APT29 (Cozy Bear) uses spearphishing with ISO attachments (T1566.001) and living-off-the-land binaries (T1218) — test for unusual mshta.exe and rundll32.exe parent-child relationships."
 
 Document hypothesis using the Threat Hunting Loop framework: hypothesis → data collection → pattern analysis → response.
 
 ### Step 2: Identify Required Data Sources
 
 Map each ATT&CK technique to required log sources using the ATT&CK Data Sources taxonomy:
+
 - Process creation (T1059): Windows Security Event 4688 or Sysmon Event ID 1
 - Network connections (T1071): Zeek conn.log, NetFlow, EDR network telemetry
 - Registry modifications (T1547): Sysmon Event ID 13, Windows Security 4657
@@ -106,6 +108,7 @@ index=windows EventCode=7045 ServiceFileName="*PSEXESVC*"
 ### Step 4: Analyze Results and Pivot
 
 For each anomaly identified, pivot across dimensions:
+
 - Temporal: Did this occur before or after known IOC timestamps?
 - Host: How many endpoints exhibit this behavior?
 - User: Is the associated account a service account, privileged user, or regular user?
@@ -122,7 +125,7 @@ Convert successful hunt queries into SIEM detection rules using Sigma format for
 ## Key Concepts
 
 | Term | Definition |
-|------|-----------|
+| ------|-----------|
 | **TTP** | Tactics, Techniques, and Procedures — adversary behavioral patterns as defined in MITRE ATT&CK |
 | **Diamond Model** | Analytical framework with four vertices (adversary, capability, infrastructure, victim) used to structure intrusion analysis |
 | **Living-off-the-Land (LotL)** | Attacker technique using legitimate OS tools (PowerShell, WMI, certutil) to evade detection |

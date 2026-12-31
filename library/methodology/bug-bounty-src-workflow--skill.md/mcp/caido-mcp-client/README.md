@@ -77,7 +77,7 @@ All commands work without the Caido MCP. The tool falls back to:
 ## Troubleshooting
 
 | Problem | Fix |
-|---|---|
+| ---|---|
 | "Caido MCP not connected" | Check Caido is running and `CAIDO_URL` is reachable (`curl $CAIDO_URL/health`) |
 | "Unauthorized" | Verify `CAIDO_PAT` is set and not expired, or re-run `caido-mcp-server login` |
 | "No proxy history" | Browse the target through Caido first — proxy history is what you've captured |

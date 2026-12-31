@@ -30,6 +30,7 @@ Take an identified component from fingerprint to verified exploit — acquiring 
 Confirm the product name, exact version, language/platform with at least two independent signals.
 
 **Evidence sources by component type:**
+
 - Web libraries: HTTP response headers (`Server`, `X-Powered-By`, `X-Generator`), HTML meta tags, error pages, PDF metadata (exiftool Creator/Producer), User-Agent from OAST callback
 - CMS plugins: `/wp-content/plugins/<name>/readme.txt` (Stable tag), Drupal `.info.yml`, Joomla XML manifest, admin panel version display
 - IoT/ICS devices: SNMP sysDescr (`1.3.6.1.2.1.1.1`), UPnP device description XML, web UI footer/about page, Nmap service scripts, FCC ID lookup
@@ -54,6 +55,7 @@ Search systematically — do not skip sources:
 8. **For IoT/ICS**: ICS-CERT/CISA advisories, vendor security bulletins, Shodan host search for known-vulnerable firmware
 
 **Decision branch:**
+
 - CVE exists + public PoC works → **skip to step 6** (verify on stend)
 - CVE exists + public PoC available but needs adaptation → **skip to step 5A**
 - CVE exists + NO public PoC (advisory/patch diff only) → **proceed to step 3, then step 5B**
@@ -64,6 +66,7 @@ Search systematically — do not skip sources:
 Obtain the source code or binary for the exact identified version. The goal is the **exact version** running on the target — not "latest".
 
 Common sources (examples, not exhaustive):
+
 - Package registries (PyPI, npm, Maven Central, NuGet, packagist, RubyGems) — most keep historical versions
 - Git repos — tag or commit for the exact release
 - CMS marketplaces (wordpress.org, drupal.org, extensions.joomla.org)
@@ -82,6 +85,7 @@ If source is unavailable: record as a constraint, note what was tried, proceed t
 If the source is not directly readable, decompile or disassemble to a level where you can trace data flow.
 
 Common tools by format (use these or any equivalent you know):
+
 - **Java**: jadx, CFR, Procyon, Fernflower
 - **.NET**: ILSpy, dnSpyEx, dotPeek
 - **Native binaries**: Ghidra, radare2, IDA, Binary Ninja
@@ -102,6 +106,7 @@ Select the research approach based on what you have. **Do not reinvent the audit
 #### 5A. CVE exists + public PoC needs adaptation
 
 → Load **`public-exploit-adaptation`** (`library/methodology/public-exploit-adaptation--public-exploits`)
+
 - Use the adapt-compile-run pipeline: fix target IP/port/offsets, resolve dependencies, test locally first
 - If the PoC is for a different version: adjust offsets, check if the vulnerable code path still exists in the target's version
 - Skip to step 6 with the adapted PoC
@@ -129,7 +134,7 @@ Select the research approach based on what you have. **Do not reinvent the audit
 **Route the hunt (Pass 3) based on component type:**
 
 | Component type | Primary sinks to trace | Secondary checks |
-|---|---|---|
+| ---|---|---|
 | PDF/image/file processors | `file://` read, `http://` SSRF, shell exec, XXE in embedded XML | Temp file handling, symlink following, path traversal in output filenames |
 | XML/JSON/YAML processors | External entity resolution (XXE), schema/DTD SSRF, deserialization gadgets, billion laughs | DTD caching, entity recursion limits, namespace confusion |
 | CMS plugins | Direct SQL construction (no prepared statements), `unserialize`/`phar` triggers, missing `wp_verify_nonce`/capability checks, unrestricted file upload | Hook/filter abuse, REST API endpoint registration without `permission_callback`, stored XSS in admin-rendered fields |

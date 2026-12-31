@@ -8,7 +8,7 @@ After identifying all individual findings, run every finding pair and triple thr
 ## AWS Toxic Combos
 
 | Combo | Individual Risk | Combined Risk | Result |
-|---|---|---|---|
+| ---|---|---|---|
 | `iam:PassRole` + `lambda:CreateFunction` + `lambda:InvokeFunction` | Medium each | **CRITICAL** | Create Lambda with target role → execute as that role (severity = role's permissions; blocked if permission boundary or SCP restricts PassRole target) |
 | Public S3 + Terraform state / .env files in bucket | Medium + Low | **CRITICAL** | Anon reads → plaintext creds in state → account takeover |
 | `sts:AssumeRole` wildcard trust + no ExternalId | Medium + Low | **HIGH** | Any AWS account can assume the role |
@@ -65,6 +65,7 @@ create a higher-risk combination than either alone? If yes, this combo becomes a
 A finding that appears in multiple combos is a **force multiplier** — prioritize its remediation.
 
 **Process:**
+
 1. List all individual findings from the config
 2. For each finding, scan the relevant provider table above
 3. Check if any other finding in your list matches the combo partner

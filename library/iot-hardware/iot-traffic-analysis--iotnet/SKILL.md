@@ -129,6 +129,7 @@ IoTNet identifies vulnerabilities such as:
 ## Output Information
 
 Results include:
+
 - **Total packets analyzed**
 - **Protocol distribution** with percentages
 - **IoT findings** with protocol details and packet info

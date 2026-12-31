@@ -94,6 +94,7 @@ analyze_contract(
 ```
 
 **Pipeline:**
+
 1. Parse metadata (functions, state vars, inheritance)
 2. Run Slither + Aderyn in parallel
 3. Detect risky patterns via Slang AST
@@ -108,6 +109,7 @@ get_contract_info("contracts/Protocol.sol")
 ```
 
 Returns instantly:
+
 - Functions by visibility (external, public, internal, private)
 - Payable functions — all ETH entry points
 - delegatecall usage — proxy risk surface
@@ -128,7 +130,7 @@ check_vulnerabilities(
 **19 built-in finding explainers (full Foundry PoC + remediation):**
 
 | ID | Finding | Severity |
-|----|---------|---------|
+| ----|---------|---------|
 | SWC-107 | Reentrancy | Critical |
 | SWC-112 | Delegatecall to untrusted callee | Critical |
 | CUSTOM-017 | Missing access control on critical function | Critical |

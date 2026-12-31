@@ -58,7 +58,7 @@ you enrich and contextualize, you never take action.
 Classify indicators found in the SecurityFact:
 
 | IOC Type | Examples | Enrichment Action |
-|---|---|---|
+| ---|---|---|
 | `ip_address` | Source or destination IP | Check reputation, geolocation, ASN, known C2 |
 | `domain` | DNS query, URL domain | Check reputation, registrar, creation date, known malware campaign |
 | `file_hash` | MD5, SHA1, SHA256 | Match against known malware families |
@@ -76,7 +76,7 @@ Classify indicators found in the SecurityFact:
 Map observed behavior to ATT&CK techniques for this event type:
 
 | Event Type | Likely ATT&CK Techniques |
-|---|---|
+| ---|---|
 | `secret_exposure` | T1552 (Unsecured Credentials), T1552.001 (Credentials In Files) |
 | `iam_anomaly` | T1078 (Valid Accounts), T1548 (Abuse Elevation Control), T1550 (Use Alternate Auth Material) |
 | `network_intrusion` | T1190 (Exploit Public-Facing Application), T1133 (External Remote Services) |
@@ -159,4 +159,6 @@ All outputs
 - `references/ioc_taxonomy.md` — IOC classification and enrichment guidance
 
 ## Runtime Contract
+
+
 - ../../agents/threat-intelligence.yaml

@@ -3,7 +3,7 @@
 ## Full Source List
 
 | Source | Type | Key Required | Best for |
-|--------|------|-------------|---------|
+| --------|------|-------------|---------|
 | `google` | Search engine | No | General emails, mentions |
 | `bing` | Search engine | No | Emails, hosts |
 | `yahoo` | Search engine | No | Emails |

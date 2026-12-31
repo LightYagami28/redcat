@@ -87,6 +87,7 @@ Attacker creates repo with:
 User clones and runs any tool → arbitrary code execution.
 
 ### Dependency Confusion
+
 ```
 Internal package: @company/utils (private registry)
 Attacker publishes: @company/utils (public registry, higher version)

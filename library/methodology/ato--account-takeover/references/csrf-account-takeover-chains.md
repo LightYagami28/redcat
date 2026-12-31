@@ -44,8 +44,8 @@ Changing `redirect_url=home` redirects victim silently, suppressing "secondary e
 </html>
 ```
 
-3. Victim visits while authenticated. Secondary email added silently.
-4. Attacker triggers password reset to `attacker@evil.com` → full ATO.
+1. Victim visits while authenticated. Secondary email added silently.
+2. Attacker triggers password reset to `attacker@evil.com` → full ATO.
 
 ---
 

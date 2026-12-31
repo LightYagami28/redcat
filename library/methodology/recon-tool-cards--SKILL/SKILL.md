@@ -17,7 +17,7 @@ Identify web technologies, CMS platforms, frameworks, and server software using 
 ## Safety
 
 | Aggression Level | Behavior | Approval |
-|-----------------|----------|----------|
+| -----------------|----------|----------|
 | 1 (Stealthy) | Single HTTP request | Not required |
 | 2 (Unused) | Not used | — |
 | 3 (Aggressive) | Multiple requests, follow links | Required |
@@ -28,6 +28,7 @@ For level 3-4, confirm with user before scanning.
 ## Arguments
 
 Parse the user's input for:
+
 - `<target-url>` — URL to fingerprint (REQUIRED)
 - `--aggression` — Aggression level 1-4 (default: 1)
 

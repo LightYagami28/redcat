@@ -15,12 +15,14 @@ VTL0 (Normal World)                    VTL1 (Secure World / Secure Kernel)
 - your ring-0 R/W after BYOVD           - KDP: read-only kernel data (e.g. CI g_CiOptions)
                                         - SKCI verifies driver signatures before load
 ```
+
 Even with full kernel R/W in VTL0 you **cannot** read/write VTL1 memory, and **HVCI** means you
 can't make new kernel code executable (no unsigned shellcode in kernel) — which is exactly why
 attackers use *signed-but-vulnerable* drivers (BYOVD) for **data-only** kernel manipulation rather
 than loading unsigned code.
 
 ### Recon — what's enforced?
+
 ```powershell
 $dg = Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard -ClassName Win32_DeviceGuard
 $dg.SecurityServicesRunning   # 1=Credential Guard running, 2=HVCI running
@@ -92,6 +94,7 @@ just load an unsigned driver outright (test-signing / no SKCI gate).
    mitigated, generally impractical in an engagement.
 
 ## Kernel shadow stack (Win11 24H2)
+
 Kernel-mode Hardware-enforced Stack Protection (KMSSP) extends CET shadow stacks to ring 0,
 blocking kernel ROP. Per Synacktiv (SSTIC 2025) it is **not enabled by default** on 24H2 (enable
 via Core Isolation or `HKLM\...\DeviceGuard\Scenarios\KernelShadowStacks`, Audit vs Regular).

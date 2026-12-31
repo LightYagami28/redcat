@@ -3,6 +3,7 @@
 ## Hardcoded Credentials
 
 Never hardcode API keys, tokens, passwords, or credentials in source code. This includes:
+
 - Strings that look like API keys in source files
 - Connection strings with embedded passwords
 - Private keys or certificates in the repo
@@ -21,12 +22,14 @@ These prefixes cause env vars to be inlined into the client bundle at build time
 | Create React App | `REACT_APP_` | Inlined into browser JS at build time |
 
 **What belongs client-side:**
+
 - Stripe publishable key (`pk_live_*`, `pk_test_*`)
 - Supabase anon key
 - Firebase client config (apiKey, authDomain, projectId)
 - Public analytics IDs
 
 **What must NEVER be client-side:**
+
 - Supabase `service_role` key (bypasses all RLS)
 - Stripe secret key (`sk_live_*`, `sk_test_*`)
 - Any database connection string
@@ -41,7 +44,8 @@ Ensure `.env`, `.env.local`, `.env.*.local`, and any file containing secrets is 
 ## Detection Tips
 
 When auditing, search for:
+
 - Files named `.env` that are tracked by git (`git ls-files | grep .env`)
-- Strings matching common key patterns: `sk_live_`, `sk_test_`, `AKIA`, `ghp_`, `glpat-`, `xoxb-`, `Bearer `
+- Strings matching common key patterns: `sk_live_`, `sk_test_`, `AKIA`, `ghp_`, `glpat-`, `xoxb-`, `Bearer`
 - `process.env.NEXT_PUBLIC_` or `import.meta.env.VITE_` referencing anything with "secret", "private", "service", or "key" in the name
 - Hardcoded URLs containing credentials (e.g., `postgresql://user:password@host`)

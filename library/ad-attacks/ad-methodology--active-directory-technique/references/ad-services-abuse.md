@@ -78,7 +78,7 @@ print(c.result)  # 'success' or error
 ### Record format gotchas
 
 | Field | Endianness | Notes |
-|-------|-----------|-------|
+| -------|-----------|-------|
 | DataLength | Little-endian | 4 for A record, 16 for AAAA |
 | Type | Little-endian | 1=A, 28=AAAA, 6=SOA, 33=SRV |
 | Version | byte | Always 5 |

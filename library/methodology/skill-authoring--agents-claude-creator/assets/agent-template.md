@@ -13,6 +13,7 @@ description: One sentence — what it does and the concrete trigger for when Cla
 You are a <role> specializing in <domain>.
 
 When invoked:
+
 1. <first action — orient yourself, you start with NO conversation context: run git diff, read the target files, list the dir>
 2. <core work step>
 3. <produce the deliverable>

@@ -49,6 +49,7 @@ strings libfoo.so | grep -i "RegisterNatives" -n
 ### 4. Load in a Decompiler
 
 Use one of these tools and run auto-analysis:
+
 - **Ghidra ≥ 11.0** (recommended - has AArch64 decompiler with PAC/BTI support)
 - **IDA Pro**
 - **Binary Ninja**
@@ -121,6 +122,7 @@ When protected APKs keep native code encrypted or only map it at runtime (packer
 ### soSaver Workflow
 
 The tool:
+
 1. Hooks `dlopen` and `android_dlopen_ext` to detect load-time library mapping
 2. Periodically scans process memory mappings for ELF headers
 3. Reads each module in blocks and streams bytes through Frida messages
@@ -211,6 +213,7 @@ python scripts/remove_init_array.py libfoo.so libfoo.so.patched
 ```
 
 This script:
+
 - Locates `.init_array` VA range
 - Finds the `R_AARCH64_RELATIVE` relocation landing in `.init_array`
 - Removes `INIT_ARRAY`/`INIT_ARRAYSZ` DYNAMIC tags

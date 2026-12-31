@@ -16,6 +16,7 @@ Tapjacking is an attack where a malicious application positions itself on top of
 ## When to Use This Skill
 
 Use this skill when:
+
 - Testing Android apps for UI security vulnerabilities
 - Analyzing exported activities in Android manifests
 - Investigating overlay-based attack vectors
@@ -34,6 +35,7 @@ unzip -p app.apk AndroidManifest.xml | grep -A 5 "<activity"
 ```
 
 Look for:
+
 - Activities with `intent-filter` (exported by default)
 - Activities without `android:exported="false"`
 - Activities protected only by custom permissions
@@ -46,6 +48,7 @@ unzip -p app.apk AndroidManifest.xml | grep "minSdkVersion"
 ```
 
 **Risk assessment:**
+
 - `minSdkVersion < 30`: Higher risk (older default behaviors)
 - `minSdkVersion >= 31`: Android 12+ has default blocking
 
@@ -156,6 +159,7 @@ adb shell am compat reset BLOCK_UNTRUSTED_TOUCHES com.example.victim
 ### Accessibility Overlay Phishing
 
 Modern banking trojans (ToxicPanda, BrasDex, Sova) use:
+
 1. `BIND_ACCESSIBILITY_SERVICE` permission
 2. `TYPE_ACCESSIBILITY_OVERLAY` windows
 3. WebView overlays with touch forwarding

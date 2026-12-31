@@ -246,6 +246,6 @@ Code Execution as SYSTEM
 
 - BloodHound GitHub: https://github.com/BloodHoundAD/BloodHound
 - BloodHound CE: https://github.com/SpecterOps/BloodHound
-- SharpHound: https://github.com/BloodHoundAD/SharpHound
+- SharpHound: <https://github.com/BloodHoundAD/SharpHound>
 - MITRE ATT&CK S0521: https://attack.mitre.org/software/S0521/
 - SpecterOps BloodHound Documentation: https://bloodhound.readthedocs.io/

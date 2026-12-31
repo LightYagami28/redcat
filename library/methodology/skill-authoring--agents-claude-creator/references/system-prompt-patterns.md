@@ -3,6 +3,8 @@
 How to write the two parts of an agent that decide whether it works: the **`description`** (does Claude delegate to it?) and the **body** (does it do the job well?).
 
 ## Contents
+
+
 - [Writing the description (the router)](#writing-the-description-the-router)
 - [Writing the body (the system prompt)](#writing-the-body-the-system-prompt)
 - [Degrees of freedom](#degrees-of-freedom)
@@ -21,7 +23,7 @@ Claude picks an agent by reading every agent's `description`. It is the single m
 - **Keep it sharp and single-purpose.** A description covering five jobs routes to none reliably.
 
 | Weak (never triggers) | Strong (routes reliably) |
-|---|---|
+| ---|---|
 | `Helps with code` | `Expert code-review specialist. Proactively reviews changes for quality, security, and maintainability. Use immediately after writing or modifying code.` |
 | `Database stuff` | `Executes read-only SQL/BigQuery queries and summarizes results. Use proactively for data-analysis tasks and reporting.` |
 | `Fixes bugs` | `Debugging specialist for errors, test failures, and unexpected behavior. Use proactively when encountering any issue or stack trace.` |
@@ -47,6 +49,7 @@ When invoked:
 ```
 
 Why each part:
+
 - **Role line** — sets stance and tone in one sentence; meaningfully shifts behavior.
 - **"When invoked"** — a numbered procedure prevents the agent from wandering or skipping the orienting step (it starts cold and must gather its own context first).
 - **Checklist** — the explicit quality bar; turns "review the code" into a repeatable standard.
@@ -65,6 +68,7 @@ Match specificity to how fragile the task is:
 ## Briefing a cold agent
 
 The agent sees none of the current conversation. Anything it must know goes into one of:
+
 - **the body** — stable facts and conventions ("This repo uses pytest; tests live in `tests/`; never touch `vendor/`.");
 - **`skills:`** — preloaded methodology/standards (full skill content injected at startup);
 - **the delegation prompt** — task-specific, one-off context you state when you ask Claude to use the agent ("…and ignore the generated `dist/` folder").
@@ -84,6 +88,7 @@ A tight output contract is also what keeps a high-volume agent (tests, search) f
 ## Annotated example agents
 
 ### Read-only reviewer — boundary by tool restriction
+
 ```markdown
 ---
 name: code-reviewer
@@ -108,9 +113,11 @@ Review checklist:
 Report findings by priority — Critical (must fix) / Warnings (should fix) /
 Suggestions — each with file:line and a concrete fix.
 ```
+
 *Why:* no `Write`/`Edit` → physically cannot modify code; "Run git diff" makes a cold agent orient itself; the output contract makes the result actionable.
 
 ### Fix-capable debugger — adds `Edit` because the job requires changes
+
 ```markdown
 ---
 name: debugger
@@ -131,6 +138,7 @@ verified it. Fix the underlying cause, not the symptom.
 ```
 
 ### Restricted researcher — read-only, cheap model
+
 ```markdown
 ---
 name: safe-researcher
@@ -150,6 +158,7 @@ Do not paste large file contents; summarize.
 ```
 
 ### Test runner — isolates verbose output
+
 ```markdown
 ---
 name: test-runner

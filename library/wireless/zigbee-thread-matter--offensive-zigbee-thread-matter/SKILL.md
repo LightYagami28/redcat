@@ -23,7 +23,7 @@ description: "Zigbee, Thread, and Matter mesh-protocol attack methodology — IE
 ## Hardware
 
 | Adapter | Use |
-|---|---|
+| ---|---|
 | TI CC2531 USB stick | Cheap, works with Zigbee2MQTT, KillerBee |
 | TI CC2540 / CC2652 | Zigbee + Thread + BLE |
 | Sonoff Zigbee Dongle E (CC2652P) | Modern, well-supported |
@@ -64,6 +64,7 @@ python z3sec_inter_pan.py --command "join_network" --network <PANID>
 ```
 
 Outcomes:
+
 - Factory-reset victim devices remotely (DoS / mass disrupt)
 - Steal lights / sensors into attacker network
 - Read network keys after joining device-to-network
@@ -106,6 +107,7 @@ Thread (used by Apple HomePod, Nest, Eero) uses 802.15.4 with IPv6 (6LoWPAN) and
 - Mesh commissioning protocol is over UDP/CoAP
 
 Attack surface:
+
 - PSKc theft from commissioner devices (mobile app companion, Apple Home, Nest app)
 - Reusing a leaked credential to join target network
 - 6LoWPAN routing attacks (rank manipulation, sinkhole)
@@ -119,6 +121,7 @@ Matter unifies Zigbee/Thread/Wi-Fi device onboarding under one commissioning mod
 - Subsequent communication over Wi-Fi or Thread
 
 Attack surface:
+
 - Setup-code reuse / replay if commissioning window not closed
 - BLE-MITM during initial commissioning (see `offensive-bluetooth-ble`)
 - Fabric-attestation flaws in early implementations
@@ -160,4 +163,4 @@ python z3sec_inter_pan.py --command "join_network" --target <addr>
 - "Zigbee Insecurity" research (CON Black Hat talks)
 - Thread spec: threadgroup.org/support
 - Matter / CSA spec: csa-iot.org/all-solutions/matter
-- Source: https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md
+- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

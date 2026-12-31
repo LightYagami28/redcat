@@ -186,7 +186,7 @@ Direct: User code → syscall instruction → kernel (bypasses hook)
 ```
 
 | Tool | Method | Notes |
-|---|---|---|
+| ---|---|---|
 | **SysWhispers2/3** | Compile-time syscall stubs | Static syscall numbers |
 | **HellsGate** | Runtime syscall number resolution | Dynamic, harder to detect |
 | **HalosGate** | Resolve from neighboring unhooked syscalls | Handles partial hooks |

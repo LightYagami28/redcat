@@ -9,6 +9,7 @@ Build an A→B→C exploit chain for higher severity and payout.
 ## When to Use This
 
 After confirming a standalone finding that:
+
 - Is on the "conditionally valid" list (open redirect, SSRF DNS-only, etc.)
 - Has been validated but classified as Low
 - Could be Medium or High if combined with another finding
@@ -20,6 +21,7 @@ After confirming a standalone finding that:
 ```
 
 Describe bug A when prompted. Include:
+
 - Bug class
 - Endpoint
 - What you can do with it
@@ -30,7 +32,7 @@ Describe bug A when prompted. Include:
 If you found A, immediately check these B candidates:
 
 | Found A | Immediately Check B | Also Check C |
-|---|---|---|
+| ---|---|---|
 | IDOR on GET `/api/user/X/orders` | IDOR on PUT/DELETE same path | IDOR on ALL sibling endpoints |
 | IDOR on `/v2/` endpoint | Same IDOR on `/v1/` (missing fix) | IDOR on mobile API |
 | Auth bypass on one endpoint | Every sibling in same controller | Old API version |
@@ -52,6 +54,7 @@ If you found A, immediately check these B candidates:
 ## Common High-Value Chains
 
 ### Chain 1: S3 → Bundle → Secret → OAuth (Coinbase Pattern)
+
 ```
 1. S3 bucket public listing (Low)
 2. Enumerate JS bundles from listing
@@ -61,6 +64,7 @@ If you found A, immediately check these B candidates:
 ```
 
 ### Chain 2: Open Redirect → OAuth Code Theft → ATO
+
 ```
 1. Confirm open redirect: /redirect?to=https://evil.com
 2. Find OAuth flow that uses redirect_uri
@@ -71,6 +75,7 @@ If you found A, immediately check these B candidates:
 ```
 
 ### Chain 3: XSS → CSRF → Admin Action
+
 ```
 1. Stored XSS in user-controlled field
 2. Admin views it (verify via normal app flow)
@@ -80,6 +85,7 @@ If you found A, immediately check these B candidates:
 ```
 
 ### Chain 4: SSRF DNS → Internal Service → Cloud Metadata
+
 ```
 1. SSRF with DNS-only callback (Informational alone)
 2. Try internal IPs: 169.254.169.254, 10.x.x.x, 172.16.x.x
@@ -89,6 +95,7 @@ If you found A, immediately check these B candidates:
 ```
 
 ### Chain 5: Subdomain Takeover → OAuth redirect_uri
+
 ```
 1. Find dangling CNAME (sub.target.com → unclaimed service)
 2. Check if sub.target.com is registered as OAuth redirect_uri
@@ -98,6 +105,7 @@ If you found A, immediately check these B candidates:
 ```
 
 ### Chain 6: Prompt Injection → IDOR → Data Exfil
+
 ```
 1. Confirm chatbot responds to prompt injection
 2. Does chatbot have access to user data?

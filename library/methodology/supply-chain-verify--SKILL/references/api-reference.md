@@ -1,14 +1,15 @@
 # cosign & slsa-verifier CLI Reference
 
 Sources:
+
 - https://github.com/sigstore/cosign
-- https://github.com/slsa-framework/slsa-verifier
-- https://docs.sigstore.dev/cosign/verifying/verify/
+- <https://github.com/slsa-framework/slsa-verifier>
+- <https://docs.sigstore.dev/cosign/verifying/verify/>
 
 ## cosign — verification commands
 
 | Command | Purpose |
-|---------|---------|
+| ---------|---------|
 | `cosign verify <image>` | Verify image signature(s) |
 | `cosign verify-attestation <image>` | Verify in-toto attestation attached to image |
 | `cosign verify-blob <file>` | Verify a detached signature on a blob |
@@ -19,7 +20,7 @@ Sources:
 ## cosign — key verification flags
 
 | Flag | Meaning |
-|------|---------|
+| ------|---------|
 | `--certificate-oidc-issuer <url>` | Required keyless: OIDC issuer that minted the cert |
 | `--certificate-identity <san>` | Exact certificate identity (workflow SAN) |
 | `--certificate-identity-regexp <re>` | Regex form of identity |
@@ -27,9 +28,10 @@ Sources:
 | `--bundle <file>` | Sigstore bundle for blob attestation |
 | `--new-bundle-format` | Use the new Sigstore bundle format |
 | `--key <path>` | Verify with a fixed public key (non-keyless) |
-| `--rekor-url <url>` | Transparency log (default https://rekor.sigstore.dev) |
+| `--rekor-url <url>` | Transparency log (default <https://rekor.sigstore.dev>) |
 
 ### GitHub OIDC issuer (constant)
+
 ```
 https://token.actions.githubusercontent.com
 ```

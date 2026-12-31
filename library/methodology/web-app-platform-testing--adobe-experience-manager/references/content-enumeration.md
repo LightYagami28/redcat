@@ -67,6 +67,7 @@ A downloaded ZIP is the **full customer implementation source** plus, frequently
 ## Content path findings (`/content`, `/content/dam`)
 
 Beyond code, `/content` routinely holds material that should not be public:
+
 - Excel sheets of employees with SSNs / home addresses
 - Documents marked strictly confidential
 - Pre-publication earnings reports on financial-institution AEM instances (insider-trading-grade exposure)

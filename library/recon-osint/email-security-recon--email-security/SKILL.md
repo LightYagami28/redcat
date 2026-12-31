@@ -74,9 +74,10 @@ swaks --to victim@target.com --from admin@target.com   --server TARGET --body "S
 ## AWS SES Spoofing (When SPF includes amazonses.com)
 
 With `v=spf1 include:amazonses.com ~all`:
+
 1. Create AWS account
 2. Configure SES with your own domain (verified)
-3. Send email with From: admin@target.com
+3. Send email with From: <admin@target.com>
 4. SPF PASSES (because of include:amazonses.com)
 5. DMARC p=none -- provider delivers normally
 
@@ -87,7 +88,7 @@ With `v=spf1 include:amazonses.com ~all`:
 ## Pitfalls
 
 | Issue | Solution |
-|-------|----------|
+| -------|----------|
 | SPF lookup limit | DNS has 10 lookup limit for SPF includes |
 | DKIM selector unknown | Try common selectors: google, selector1, selector2, 2022, 2023 |
 | DMARC reporting | rua=mailto: may leak authentication results to third party |

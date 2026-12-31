@@ -39,6 +39,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 ## When to Use
 
 Use this skill when:
+
 - Mobile app refuses connections through a proxy due to certificate pinning
 - Performing authorized security testing requiring HTTPS traffic interception
 - Assessing the strength and bypass difficulty of pinning implementations
@@ -222,7 +223,7 @@ After applying the bypass:
 ## Key Concepts
 
 | Term | Definition |
-|------|-----------|
+| ------|-----------|
 | **Certificate Pinning** | Restricting accepted server certificates to a known set, preventing MITM via rogue CA certificates |
 | **Public Key Pinning** | Pinning the server's public key hash rather than the full certificate, surviving certificate rotation |
 | **Network Security Config** | Android XML configuration for declaring trust anchors, pins, and cleartext policy per-domain |

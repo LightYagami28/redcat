@@ -22,6 +22,7 @@ Rails Ransack exposes powerful filter predicates by default → char-by-char ext
 GET /api/v1/users?q[email_eq]=test@target.example.com HTTP/1.1
 Host: target.example.com
 ```
+
 Filtered results or valid empty set (not error) → Ransack active.
 
 ### 2. Enumerate searchable attributes
@@ -100,7 +101,7 @@ POST /api/v1/password/update HTTP/1.1
 ## Other Vulnerable ORMs
 
 | ORM | Pattern | Notes |
-|-----|---------|-------|
+| -----|---------|-------|
 | Rails Ransack (< 4.0.0) | `q[field_start]=a` | Default allows all attrs/associations |
 | Hasura (GraphQL) | `{field: {_like: "a%"}}` | Check permission rules on columns |
 | Old Sequelize (Node.js) | `{"field": {"$like": "a%"}}` | Operator injection via JSON |

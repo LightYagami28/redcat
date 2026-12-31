@@ -27,7 +27,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-|------------------------|-----------|-----------|
+| ------------------------|-----------|-----------|
 | AJAX endpoint returns structurally different response (e.g. magic prefix) based on user identity; CORS blocks XHR but script tag loads succeed | Script tag response format oracle — onload/onerror distinguishes response format | [script-tag-response-format-identity-oracle.md](references/script-tag-response-format-identity-oracle.md) |
 | Login endpoint redirects only when email/parameter matches logged-in account | Conditional redirect img tag oracle | [conditional-redirect-email-oracle-img-events.md](references/conditional-redirect-email-oracle-img-events.md) |
 | Shared resource returns 200 for owner, 403/404 for non-owner; cookies are SameSite=Lax or None | Image tag HTTP status code oracle | [img-status-code-ownership-inference-oracle.md](references/img-status-code-ownership-inference-oracle.md) |
@@ -69,7 +69,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Error-Based Oracles (onload / onerror)
 
 | Reference | Covers |
-|-----------|--------|
+| -----------|--------|
 | [script-tag-response-format-identity-oracle.md](references/script-tag-response-format-identity-oracle.md) | Script tag onload/onerror distinguishes response format (magic prefix) — high-throughput UID oracle |
 | [conditional-redirect-email-oracle-img-events.md](references/conditional-redirect-email-oracle-img-events.md) | Img tag detects conditional redirect on email/parameter match — email enumeration at scale |
 | [img-status-code-ownership-inference-oracle.md](references/img-status-code-ownership-inference-oracle.md) | Img onload/onerror distinguishes 200 vs 403/404 — resource ownership inference |

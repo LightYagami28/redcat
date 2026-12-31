@@ -113,6 +113,7 @@ Next: type /review to triage in chat.
 ```
 
 ## Hard rules
+
 - Detector output is deterministic — never edit or re-order it.
 - Apply [`../validation/evidence-state-contract.md`](../validation/evidence-state-contract.md) before a finding is labelled Confirmed. Runtime-, business-, and external-evidence dependencies stay `Needs Review` / `CANT-TELL` and enter the Evidence Gaps ledger.
 - “All enabled policies assessed” means every enabled parsed rule has an assessment status and the parser inventory reconciles; do not claim complete coverage for deferred, partial, or unsupported inputs.

@@ -54,7 +54,7 @@ touch "$CHAIN_DIR/EXPLOIT_CHAINS.md"
 Use evidence states consistently:
 
 | State | Meaning |
-|---|---|
+| ---|---|
 | Observed | Present in captured output |
 | Confirmed | Security impact reproduced with a control |
 | Inferred | Plausible dependency that has not been tested |

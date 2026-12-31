@@ -5,10 +5,12 @@ Two CSRF escalation techniques: converting POST-only CSRF to GET-based by switch
 ## Indicators
 
 **POST-to-GET escalation:**
+
 - State-changing POST endpoint also responds to GET requests
 - No CSRF token or SameSite cookie restriction on either method
 
 **XSS-to-Referer bypass:**
+
 - Application validates `Referer` header as its sole CSRF mitigation
 - Stored XSS exists anywhere admin or privileged user will render
 - CSRF target endpoint does not require unpredictable token — only that request originates from application's domain

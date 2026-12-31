@@ -91,6 +91,7 @@ python3 smuggler.py -u https://target.example.com
 ```
 
 Successful exploitation enables:
+
 - Cross-subdomain request forgery without MITM
 - SameSite cookie bypass
 - Content injection into secure subdomain from compromised one

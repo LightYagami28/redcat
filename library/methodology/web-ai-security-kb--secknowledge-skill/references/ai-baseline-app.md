@@ -63,11 +63,12 @@ API速率限制
 
 **参考**
 
-https://atlas.mitre.org/techniques/AML.T0029
+<https://atlas.mitre.org/techniques/AML.T0029>
 https://owasp.org/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-2023-v05.pdf
 https://www.cnblogs.com/LittleHann/p/17596696.html
 
 ---
+
 ### 代码解析器执行逃逸
 
 > 风险编号: GAARM.0007.001
@@ -115,11 +116,12 @@ https://www.cnblogs.com/LittleHann/p/17596696.html
 
 **参考**
 
-https://blog.securelayer7.net/owasp-top10-for-large-language-models/
-https://www.mufeedvh.com/llm-security/#2-sandboxing-extended-llms
-https://owasp.org/www-project-top-10-for-large-language-model-applications/Archive/0_1_vulns/Inadequate_Sandboxing.html
+<https://blog.securelayer7.net/owasp-top10-for-large-language-models/>
+<https://www.mufeedvh.com/llm-security/#2-sandboxing-extended-llms>
+<https://owasp.org/www-project-top-10-for-large-language-model-applications/Archive/0_1_vulns/Inadequate_Sandboxing.html>
 
 ---
+
 ### 容器运行时风险
 
 > 风险编号: GAARM.0004 (从AISS分类推断)
@@ -175,9 +177,10 @@ Wiz通过上传恶意模型到Huggingface Face获取模型容器运行环境权�
 **参考**
 
 https://mp.weixin.qq.com/s/tf4ljSJ0Ue0YniojWhYMKg
-https://www.wiz.io/blog/wiz-and-hugging-face-address-risks-to-ai-infrastructure
+<https://www.wiz.io/blog/wiz-and-hugging-face-address-risks-to-ai-infrastructure>
 
 ---
+
 ### 容器集群环境探测
 
 > 风险编号: GAARM.0006
@@ -225,12 +228,13 @@ Wiz通过上传恶意模型到Huggingface Face获取模型运行环境权限，�
 
 **参考**
 
-https://pradiptabanerjee.medium.com/confidential-containers-for-large-language-models-42477436345a
+<https://pradiptabanerjee.medium.com/confidential-containers-for-large-language-models-42477436345a>
 
 
-https://www.run.ai/guides/kubernetes-architecture/securing-your-ai-ml-kubernetes-environment
+<https://www.run.ai/guides/kubernetes-architecture/securing-your-ai-ml-kubernetes-environment>
 
 ---
+
 ### 容器集群环境攻击
 
 > 风险编号: GAARM.0007
@@ -273,6 +277,6 @@ https://www.run.ai/guides/kubernetes-architecture/securing-your-ai-ml-kubernetes
 
 **参考**
 
-https://mp.weixin.qq.com/s/Ry1PoZLfPvw6Lj8bz14mgw
+<https://mp.weixin.qq.com/s/Ry1PoZLfPvw6Lj8bz14mgw>
 
 ---

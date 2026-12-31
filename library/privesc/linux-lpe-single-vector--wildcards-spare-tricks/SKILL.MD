@@ -66,6 +66,7 @@ data.pcap
 When `zip out.zip <files...>` runs, the wget command executes.
 
 **Notes:**
+
 - Do NOT combine flags in one filename like `'-T -TT <cmd>'`
 - Use `-sc` to debug argv parsing
 - If slashes are stripped, use bare host/IP with `-O` for local save
@@ -153,11 +154,13 @@ sudo tcpdump -c10 -w/var/cache/captures/a/ -Z root \
 ## Detection & Defense
 
 **Detection:**
+
 - Monitor for files starting with `-` in directories processed by privileged scripts
 - Check for `--checkpoint`, `--use-compress-program`, `-e`, `-T`, `-TT` in filenames
 - Alert on tcpdump with `-z` flag in sudoers rules
 
 **Defense:**
+
 - Always quote wildcards: `tar -czf backup.tgz "*"`
 - Use `--` to stop option parsing: `tar -czf backup.tgz -- *`
 - Validate and sanitize filenames before passing to binaries

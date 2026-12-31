@@ -184,6 +184,7 @@ Do not call `/api/v1/app/models` for user-visible model inventory output. If thi
 - Do not assume the backend has a usable default evaluator. Do not mirror the target model into the evaluator automatically.
 
 ### 5. Agent List → `/api/v1/knowledge/agent/names`
+
 **Trigger phrases:** 列出 agents、有哪些 agent 可以扫、查看 A.I.G Agent 配置 / list agents, show available agents
 - If the user asks to list agents, list available agent configurations, or asks which agents can be scanned.
 

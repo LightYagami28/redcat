@@ -51,6 +51,8 @@ Do not produce code blocks containing FortiOS commands, kubectl commands, AWS CL
 Coordinate compensating controls for zero-day risk. This skill governs how the zero-day-response agent classifies a reported vulnerability as a true zero-day, scopes organizational exposure, selects and sequences compensating controls in the absence of a vendor patch, tracks the patch timeline, and determines when and how to communicate risk to leadership and customers. All compensating control deployment is a mutating intent requiring human approval before MCP executes.
 
 ## Keywords
+
+
 - usap
 - security-agent
 - mcp
@@ -59,12 +61,15 @@ Coordinate compensating controls for zero-day risk. This skill governs how the z
 - operations
 
 ## Quick Start
+
 ```bash
 python scripts/zero-day-response_tool.py --help
 python scripts/zero-day-response_tool.py --output json
 ```
 
 ## Core Workflows
+
+
 1. Validate input context and required fields.
 2. Apply deterministic and policy-aligned reasoning for agent zero-day-response.
 3. Emit structured recommendation payloads for orchestrator processing.
@@ -85,7 +90,7 @@ A vulnerability is classified as a true zero-day when ALL three conditions are m
 Classification matrix:
 
 | Patch Available | Exploited in Wild | Classification |
-|---|---|---|
+| ---|---|---|
 | No | Yes | True Zero-Day — activate this playbook |
 | No | No (PoC only) | N-Day / Pre-Patch — monitor; reduced urgency |
 | Yes | Yes | Critical Patch — vulnerability management process |

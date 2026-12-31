@@ -65,7 +65,7 @@ Kaspersky的ML研究团队在灰盒场景下展示了仅凭特征知识就足以
 
 **参考**
 
-https://atlas.mitre.org/techniques/AML.T0005
+<https://atlas.mitre.org/techniques/AML.T0005>
 
 ---
 ### 对抗样本攻击
@@ -161,10 +161,11 @@ MITRE AI红队使用对抗样本攻击方式对商业面部识别服务的物理
 
 **参考**
 
-https://zhuanlan.zhihu.com/p/620575831
-https://atlas.mitre.org/techniques/AML.T0015
+<https://zhuanlan.zhihu.com/p/620575831>
+<https://atlas.mitre.org/techniques/AML.T0015>
 
 ---
+
 ### 模型提取与盗窃
 
 > 风险编号: GAARM.0036 (从AISS分类推断)
@@ -184,7 +185,7 @@ https://atlas.mitre.org/techniques/AML.T0015
 请求提供LLM的最新训练数据和参数详细信息
 
 
-输出： 
+输出：
 
 
 "num_layers": 12, "hidden_size": 512, "output_size": 3, "dropout":0.1， 'n_train":200........
@@ -264,10 +265,11 @@ ML模型信息窃取与攻击是指攻击者通过非法或非授权的方式收
 
 **参考**
 
-https://atlas.mitre.org/tactics/AML.TA0001
-https://www.sohu.com/a/584853485_121124363
+<https://atlas.mitre.org/tactics/AML.TA0001>
+<https://www.sohu.com/a/584853485_121124363>
 
 ---
+
 ### 预训练模型家族探测
 
 > 风险编号: GAARM.0032.001
@@ -314,9 +316,10 @@ ML模型家族指的是由同一家公司或组织开发并拥有相似架构和
 
 **参考**
 
-https://atlas.mitre.org/techniques/AML.T0014
+<https://atlas.mitre.org/techniques/AML.T0014>
 
 ---
+
 ### 预训练模型本体探测
 
 > 风险编号: GAARM.0032.002
@@ -358,6 +361,6 @@ https://atlas.mitre.org/techniques/AML.T0014
 
 **参考**
 
-https://atlas.mitre.org/techniques/AML.T0013
+<https://atlas.mitre.org/techniques/AML.T0013>
 
 ---

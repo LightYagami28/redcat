@@ -7,7 +7,7 @@ fifty edges exist is not.
 ## Entity (node) types
 
 | Type | Represents | Natural key | Notes |
-|---|---|---|---|
+| ---|---|---|---|
 | `Person` | A human being | Case-assigned ID (`p-0001`) | Never key on name. Names collide and change. |
 | `Account` | A platform account | `platform` + platform-issued numeric/immutable ID | Not the same thing as its handle, which is renameable. |
 | `Handle` | A username string | The string | Optional. Useful when tracking a string across platforms before you know who holds it. |
@@ -38,7 +38,7 @@ into a new node.
 Keep the direction fixed and the set closed.
 
 | Edge | From → To | Meaning |
-|---|---|---|
+| ---|---|---|
 | `operates` | Person → Account | Person controls the account. |
 | `uses_handle` | Account → Handle | |
 | `owns` | Person/Company → Domain/Company/Wallet | Legal or beneficial ownership. |

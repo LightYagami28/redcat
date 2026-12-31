@@ -47,14 +47,15 @@
 3. Install screen recording app (MediaProjection-based) on target device.
 
 4. Trigger sensitive UI flows:
+
  - Password display: "Show password" toggle → credentials in Dialog/Fragment
- - Copy-to-clipboard confirmations: Toast echoing credential value
- - Key material display: "reveal" views in Fragment overlay
- - Auto-complete dropdowns: Spinners/PopupWindows listing stored credentials
+- Copy-to-clipboard confirmations: Toast echoing credential value
+- Key material display: "reveal" views in Fragment overlay
+- Auto-complete dropdowns: Spinners/PopupWindows listing stored credentials
 
-5. Review recording — sensitive data visible confirms vulnerability.
+1. Review recording — sensitive data visible confirms vulnerability.
 
-6. Verify via `adb` screenshot:
+2. Verify via `adb` screenshot:
    ```bash
    # Take screenshot while sensitive UI component is visible
    adb shell screencap /sdcard/test_capture.png
@@ -85,6 +86,7 @@ adb shell screencap /sdcard/capture.png && adb pull /sdcard/capture.png
 **Confirm:** Start screen recording (MediaProjection or `adb screenrecord`); interact with sensitive UI components. Recording captures credential values = confirmed.
 
 **POC:**
+
 1. Install target app and screen recording app
 2. Start recording
 3. Open target app → navigate to flow displaying sensitive data in Toast or Dialog

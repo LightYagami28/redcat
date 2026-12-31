@@ -2,7 +2,7 @@
 
 ## Source
 
-https://www.cnblogs.com/chadlas/articles/15706231.html
+<https://www.cnblogs.com/chadlas/articles/15706231.html>
 
 ## Local Source Location
 
@@ -71,49 +71,49 @@ https://www.cnblogs.com/chadlas/articles/15706231.html
 
 ![CNBlogs brute-force 1](./images/cnblogs-01.png)
 
-Original: https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211214150145934-623858734.png
+Original: <https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211214150145934-623858734.png>
 
 ![CNBlogs brute-force 2](./images/cnblogs-02.png)
 
-Original: https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211214151654127-1598804735.png
+Original: <https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211214151654127-1598804735.png>
 
 ![CNBlogs brute-force 3](./images/cnblogs-03.png)
 
-Original: https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211214151834564-233394262.png
+Original: <https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211214151834564-233394262.png>
 
 ![CNBlogs brute-force 4](./images/cnblogs-04.png)
 
-Original: https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211214152844497-1217812249.png
+Original: <https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211214152844497-1217812249.png>
 
 ![CNBlogs brute-force 5](./images/cnblogs-05.png)
 
-Original: https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211214155704008-1647536893.png
+Original: <https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211214155704008-1647536893.png>
 
 ![CNBlogs brute-force 6](./images/cnblogs-06.png)
 
-Original: https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211215152912357-893606906.png
+Original: <https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211215152912357-893606906.png>
 
 ![CNBlogs brute-force 7](./images/cnblogs-07.png)
 
-Original: https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211215153020781-365882319.png
+Original: <https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211215153020781-365882319.png>
 
 ![CNBlogs brute-force 8](./images/cnblogs-08.png)
 
-Original: https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211215152701083-699062776.png
+Original: <https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211215152701083-699062776.png>
 
 ![CNBlogs brute-force 9](./images/cnblogs-09.png)
 
-Original: https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211215153850803-1589550959.png
+Original: <https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211215153850803-1589550959.png>
 
 ![CNBlogs brute-force 10](./images/cnblogs-10.png)
 
-Original: https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211215154105717-103375796.png
+Original: <https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211215154105717-103375796.png>
 
 ![CNBlogs brute-force 11](./images/cnblogs-11.png)
 
-Original: https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211215154416891-1145592021.png
+Original: <https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211215154416891-1145592021.png>
 
 ![CNBlogs brute-force 12](./images/cnblogs-12.png)
 
-Original: https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211215154453004-75802179.png
+Original: <https://img2020.cnblogs.com/blog/2640905/202112/2640905-20211215154453004-75802179.png>
 

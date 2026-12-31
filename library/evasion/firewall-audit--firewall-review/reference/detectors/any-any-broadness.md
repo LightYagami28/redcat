@@ -23,5 +23,6 @@ Any-any allow rules directly violate least privilege. They inflate the blast rad
 - ISO/IEC 27001:2022 — `A.8.22` (segregation of networks)
 
 ## v0.2 / v0.3 plans
+
 - v0.2: weight severity by destination-asset criticality when asset inventory is supplied alongside the ruleset.
 - v0.3: propose narrowed replacement rules using observed traffic logs (suggested src/dst/port tuples that cover 95th-percentile flows).

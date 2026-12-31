@@ -158,6 +158,7 @@ sudo a2ensite redirector && sudo apache2ctl configtest && sudo systemctl reload 
 ```
 
 ### 5. Generate rules from a malleable profile
+
 Let `cs2modrewrite` build the Apache or nginx rules directly from your Cobalt Strike profile so the filter exactly matches beacon traffic.
 ```bash
 cd cs2modrewrite

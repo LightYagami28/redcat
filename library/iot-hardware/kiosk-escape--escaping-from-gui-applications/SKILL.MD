@@ -78,6 +78,7 @@ Use "Open with" to launch shells:
 **Symbolic links** - Create links to restricted areas
 
 **UNC paths** - Connect to shared folders:
+
 - `\\127.0.0.1\c$\Windows\System32` (local C$ share)
 
 ### Shell URIs
@@ -230,7 +231,7 @@ Click on images to reveal toolbar with:
 ### Gestures
 
 | Gesture | Action |
-|---------|--------|
+| ---------|--------|
 | Swipe up with 4-5 fingers | Multitask view |
 | Double-tap Home button | Multitask view |
 | Swipe 4-5 fingers left/right | Switch apps |

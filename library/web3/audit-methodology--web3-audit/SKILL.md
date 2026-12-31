@@ -24,6 +24,7 @@ description: Smart contract security audit — 10 DeFi bug classes (accounting d
 **Soft kill:** OZ/ToB/Cyfrin audit on current version + codebase > 500K LOC → expect 40+ hours for maybe 1 finding. Only proceed if bounty floor > $50K AND you have protocol-specific expertise.
 
 **Target scoring (go if >= 6/10):**
+
 - TVL > $10M: +2
 - Immunefi program with Critical >= $50K: +2
 - No top-tier audit on current version: +2
@@ -46,6 +47,7 @@ This single rule explains 19% of all Critical findings.
 > #1 Critical bug class — 28% of all Criticals on Immunefi.
 
 ### What It Is
+
 Two state variables supposed to stay in sync. One code path updates A but forgets B. Later code reads both and makes decisions based on stale B.
 
 ```
@@ -86,6 +88,7 @@ function deposit(uint256 amount) external {
 ```
 
 ### Grep Patterns
+
 ```bash
 # Find all accounting variables
 grep -rn "totalSupply\|totalShares\|totalAssets\|totalDebt\|cumulativeReward\|rewardPerShare" contracts/
@@ -102,6 +105,7 @@ grep -rn "\breturn\b" contracts/ -B3 | grep -B3 "if\b"
 > #2 Critical — 19% of Criticals. $953M lost in 2024 alone.
 
 ### Variant 1: Missing Modifier on Sibling Function
+
 ```solidity
 function vote(uint256 tokenId) external onlyNewEpoch(tokenId) {  // guarded
 function reset(uint256 tokenId) external onlyNewEpoch(tokenId) { // guarded
@@ -110,6 +114,7 @@ function poke(uint256 tokenId) external {                         // NO GUARD �
 ```
 
 ### Variant 2: Wrong Check (Existence vs Ownership)
+
 ```solidity
 function split(uint256 tokenId, uint256 amount) external {
     _requireOwned(tokenId);  // checks if token EXISTS, not if caller OWNS it
@@ -119,6 +124,7 @@ function split(uint256 tokenId, uint256 amount) external {
 ```
 
 ### Variant 3: Silent Modifier (if vs require)
+
 ```solidity
 // VULNERABLE — non-admin silently gets through:
 modifier onlyAdmin() {
@@ -130,6 +136,7 @@ modifier onlyAdmin() {
 ```
 
 ### Variant 4: Uninitialized Proxy
+
 ```solidity
 function initialize(address _owner) public {  // MISSING: initializer modifier
     owner = _owner;  // anyone can call → become owner
@@ -156,7 +163,7 @@ grep -rn "_disableInitializers()" contracts/
 ### Real Paid Examples
 
 | Protocol | Payout | Bug |
-|---|---|---|
+| ---|---|---|
 | Wormhole | $10M | Uninitialized UUPS proxy → anyone calls initialize() |
 | ZeroLend | n/a | split() uses existence check, not ownership check |
 | Alchemix | n/a | poke() missing onlyNewEpoch → infinite FLUX inflation |
@@ -168,6 +175,7 @@ grep -rn "_disableInitializers()" contracts/
 > #3 Critical — 17% of Criticals.
 
 ### The Function Family Comparison Test
+
 ```
 1. List all state changes in function A (deposit/place/create)
 2. List all state changes in function B (withdraw/update/cancel)
@@ -177,6 +185,7 @@ If A does X but B doesn't do the reverse of X → BUG.
 ```
 
 ### Variant 1: Update Function Missing Refund (ThunderNFT)
+
 ```solidity
 function place_order(OrderInput calldata order) external {
     token.safeTransferFrom(msg.sender, address(this), order.price);  // takes tokens
@@ -189,6 +198,7 @@ function update_order(OrderInput calldata updatedOrder) external {
 ```
 
 ### Variant 2: Partial Fill Token Stuck (Plume)
+
 ```solidity
 function swapForETH(uint256 amountIn) external {
     token.safeTransferFrom(msg.sender, address(this), amountIn);
@@ -198,6 +208,7 @@ function swapForETH(uint256 amountIn) external {
 ```
 
 ### Variant 3: mint() Bypasses Check That deposit() Has (MetaPool)
+
 ```solidity
 function deposit(uint256 assets, address receiver) public override {
     shares = _deposit(assets, receiver);  // includes receipt validation
@@ -223,6 +234,7 @@ grep -rn "function deposit\|function mint\|function withdraw\|function redeem" c
 > #4 High — 22% of Highs. Single character change. Massive impact.
 
 ### Root Cause
+
 ```solidity
 // VeChain Stargate — post-exit reward drain:
 function _claimableDelegationPeriods(address delegator) internal view returns (uint256) {
@@ -237,6 +249,8 @@ function _claimableDelegationPeriods(address delegator) internal view returns (u
 > For every `if (A > B)`: "What happens when A == B?" Is that correct?
 
 ### 6 Boundary Locations to Check
+
+
 1. Period/Epoch boundaries: `>` vs `>=` at period end
 2. Time-based locks: does `block.timestamp == deadline` lock or unlock?
 3. Loop break conditions: `break` with `>` vs `>=`
@@ -262,6 +276,7 @@ grep -rn "\.length\s*-\s*1\|i\s*<=\s*.*\.length\b" contracts/
 > 12% of all reports. Largest individual payouts. $117M Mango, $70M Curve.
 
 ### Bug A: Missing Staleness Check (most common)
+
 ```solidity
 // VULNERABLE:
 (, int256 price,,,) = priceFeed.latestRoundData();
@@ -274,6 +289,7 @@ require(price > 0, "Invalid price");
 ```
 
 ### Bug B: Missing Confidence Interval (Pyth)
+
 ```solidity
 // VULNERABLE:
 PythStructs.Price memory p = pyth.getPriceUnsafe(priceFeed);
@@ -285,6 +301,7 @@ require(p.conf * 10 <= uint64(p.price), "Price too uncertain");
 ```
 
 ### Bug C: TWAP Too Short (flash loan manipulatable)
+
 ```solidity
 // VULNERABLE: 60-second TWAP
 uint32[] memory secondsAgos = new uint32[](2);

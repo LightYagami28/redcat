@@ -39,7 +39,7 @@ tshark -r capture.pcap -Y "ip.dst == 10.10.10.5" -w filtered.pcap
 ### tcpdump → tshark equivalents
 
 | tcpdump | tshark |
-|---------|--------|
+| ---------|--------|
 | `tcpdump -r file.pcap` | `tshark -r file.pcap` |
 | `tcpdump -r f.pcap 'port 80'` | `tshark -r f.pcap -Y "tcp.port==80"` |
 | `tcpdump -A -r f.pcap` | `tshark -r f.pcap -x` |
@@ -190,7 +190,7 @@ tshark -r capture.pcap -Y "dns.qry.type == 16" -T fields -e dns.qry.name -e dns.
 ## pcapng vs pcap
 
 | Feature | pcap | pcapng |
-|---------|------|--------|
+| ---------|------|--------|
 | Multiple interfaces | No | Yes |
 | Interface metadata | No | Yes |
 | Name resolution blocks | No | Yes |
@@ -216,7 +216,7 @@ mergecap -w merged.pcap capture1.pcap capture2.pcap capture3.pcap
 BPF (tcpdump) filters at capture time; Wireshark/tshark display filters work post-capture on decoded data.
 
 | Intent | BPF (tcpdump) | Display filter (tshark -Y) |
-|--------|---------------|--------------------------|
+| --------|---------------|--------------------------|
 | Port 80 | `port 80` | `tcp.port == 80` |
 | HTTP method | (not supported) | `http.request.method == "GET"` |
 | DNS name | (not supported) | `dns.qry.name contains "evil.com"` |

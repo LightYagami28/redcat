@@ -441,6 +441,7 @@ Points off the curve may reduce to small-order subgroups. Recover private key mo
 ```
 
 **When to suspect:**
+
 - Problem allows arbitrary point input.
 - Curve validation is not mentioned or seems missing.
 
@@ -455,6 +456,7 @@ Extension field DLP `GF(p^k)` arises when the problem uses a group of points ove
 ### 4.1 DLP in GF(p^k)
 
 **Preconditions:**
+
 - Scalar multiplication is performed in a group over `GF(p^k)` rather than `GF(p)`.
 - Example: a Kewiri-style server sends a factored modulus, asks you to solve a DLP step in `GF(p^3)`.
 - Group order factors into small primes (smooth order within the extension field).

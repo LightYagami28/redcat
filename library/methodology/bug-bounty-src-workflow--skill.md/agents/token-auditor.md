@@ -35,6 +35,7 @@ Before reading any code, answer these:
 ```
 
 Kill immediately if:
+
 - Contract not verified
 - Deployer has 3+ previous rug pulls (check Etherscan/Solscan deployer page)
 - Token age < 30 minutes AND no known team
@@ -42,6 +43,7 @@ Kill immediately if:
 ## Audit Protocol
 
 ### Class 1: Hidden Mint (CRITICAL)
+
 ```bash
 # EVM
 grep -rn "function mint\|_mint(" src/ --include="*.sol" | grep -v "test\|lib\|node_modules"
@@ -52,10 +54,12 @@ grep -rn "delegatecall" src/ --include="*.sol"
 # Solana
 grep -rn "MintTo\|mint_to\|mint_authority" src/ --include="*.rs" | grep -v "test\|target"
 ```
+
 **Check:** Is there a MAX_SUPPLY cap? Is it enforced in EVERY mint path?
 **Kill if:** MAX_SUPPLY immutable and enforced everywhere.
 
 ### Class 2: Honeypot / Transfer Restriction (CRITICAL)
+
 ```bash
 # EVM
 grep -rn "blacklist\|isBlacklisted\|_bots\|isBot\|_blocked" src/ --include="*.sol"
@@ -73,6 +77,7 @@ grep -rn "permanent_delegate\|PermanentDelegate" src/ --include="*.rs"
 **Kill if:** No blacklist, no freeze, no transfer hook, maxTx has minimum bound.
 
 ### Class 3: Fee Manipulation (HIGH-CRITICAL)
+
 ```bash
 grep -rn "setFee\|setSellFee\|setBuyFee\|setTax\|updateFee" src/ --include="*.sol"
 grep -rn "function set.*Fee" -A5 src/ --include="*.sol" | grep -v "require\|MAX\|<="
@@ -83,6 +88,7 @@ grep -rn "setMarketingWallet\|setDevWallet\|setFeeReceiver" src/ --include="*.so
 **Kill if:** Fee bounded by MAX_FEE <= 10% in require statement.
 
 ### Class 4: LP Drain (CRITICAL)
+
 ```bash
 grep -rn "migrateLP\|migrateLiquidity\|function migrate" src/ --include="*.sol"
 grep -rn "emergencyWithdraw\|forceWithdraw\|rescueTokens" src/ --include="*.sol"
@@ -96,6 +102,7 @@ grep -rn "addLiquidityETH\|addLiquidity" -A5 src/ --include="*.sol" | grep "owne
 **Kill if:** LP burned to 0xdead, no migration, pair/router immutable.
 
 ### Class 5: Bonding Curve Manipulation (HIGH)
+
 ```bash
 grep -rn "virtualReserve\|virtual_reserve\|setCurve\|setExponent" src/ --include="*.sol" --include="*.rs"
 grep -rn "graduate\|migration\|createPool" src/ --include="*.sol" --include="*.rs"
@@ -105,6 +112,7 @@ grep -rn "creator_fee\|platform_fee" src/ --include="*.rs"
 **Kill if:** All curve params immutable, graduation is permissionless.
 
 ### Class 6: Authority Retention — Solana (CRITICAL)
+
 ```bash
 grep -rn "mint_authority\|freeze_authority\|update_authority\|close_authority" src/ --include="*.rs"
 grep -rn "set_authority.*None" src/ --include="*.rs"
@@ -115,6 +123,7 @@ grep -rn "upgrade_authority\|UpgradeAuthority" src/ --include="*.rs"
 **Kill if:** All authorities None, program not upgradeable.
 
 ### Class 7: Fake Renounce (CRITICAL)
+
 ```bash
 grep -rn "renounceOwnership.*override" src/ --include="*.sol"
 grep -rn "_shadowAdmin\|_secondOwner\|_backupOwner\|_manager" src/ --include="*.sol"
@@ -125,6 +134,7 @@ grep -rn "selfdestruct\|CREATE2" src/ --include="*.sol"
 **Kill if:** Uses default OpenZeppelin renounce, no shadow admin, no selfdestruct.
 
 ### Class 8: Sandwich Amplification (HIGH)
+
 ```bash
 grep -rn "swapExactTokensForETH" -A5 src/ --include="*.sol" | grep "0,"
 grep -rn "swapThreshold\|numTokensSellToAddToLiquidity" src/ --include="*.sol"
@@ -190,6 +200,8 @@ NEXT:       <recommended action>
 ```
 
 ## Kill if:
+
+
 - Contract is unverified — report "unverified, do not interact" immediately
 - All 8 classes check clean — report "no rug vectors found" and move on
 - Finding is ambiguous — flag as MEDIUM, don't inflate to CRITICAL without proof

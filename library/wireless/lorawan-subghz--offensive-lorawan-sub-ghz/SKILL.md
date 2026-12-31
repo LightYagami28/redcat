@@ -22,7 +22,7 @@ LoRaWAN provides long-range low-bitrate communication for IoT — common in smar
 ## Hardware
 
 | Tool | Range | Use |
-|---|---|---|
+| ---|---|---|
 | RTL-SDR | RX only, 24 MHz–1.7 GHz | Cheap reconnaissance |
 | HackRF One | RX/TX, 1 MHz–6 GHz | Full transceiver |
 | Flipper Zero | RX/TX, sub-GHz | Quick replays, fixed-code attacks |
@@ -33,6 +33,7 @@ LoRaWAN provides long-range low-bitrate communication for IoT — common in smar
 ## LoRaWAN
 
 LoRaWAN is a MAC layer over LoRa physical (chirp spread spectrum). Devices either:
+
 - **OTAA** (Over-the-Air Activation) — derive session keys at join
 - **ABP** (Activation By Personalization) — pre-flashed keys
 
@@ -182,4 +183,4 @@ gqrx                           # spectrum view to find activity
 - Universal Radio Hacker: github.com/jopohl/urh
 - RollingPwn (KeeLoq research): github.com/AndrewMohawk/RollingPwn
 - LoRaWAN Specification: lora-alliance.org
-- Source: https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md
+- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

@@ -16,6 +16,7 @@
 ## Phase 3: Security Stage Audit
 
 For each pipeline:
+
 - [ ] SAST stage present and runs on all PRs
 - [ ] SCA/dependency scanning stage present
 - [ ] Secrets scanning stage present (trufflehog, gitleaks, or equivalent)

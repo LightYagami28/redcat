@@ -3,6 +3,8 @@
 Use this when creating, reviewing, or packaging markdown agents for Pi subagent extensions.
 
 ## Contents
+
+
 - [Decision Rules](#decision-rules)
 - [Locations and Precedence](#locations-and-precedence)
 - [Agent File Contract](#agent-file-contract)
@@ -32,7 +34,7 @@ Use this when creating, reviewing, or packaging markdown agents for Pi subagent 
 For `nicobailon/pi-subagents`, discovery is recursive.
 
 | Scope | Path | Use |
-|---|---|---|
+| ---|---|---|
 | Project | `.pi/agents/**/*.md` | Repo-specific team agents; highest normal priority. |
 | Project legacy | `.agents/**/*.md` | Legacy project agents; skip `.agents/skills`. |
 | User | `~/.pi/agent/agents/**/*.md` | Personal global agents. |
@@ -41,12 +43,14 @@ For `nicobailon/pi-subagents`, discovery is recursive.
 | Builtin | extension bundle | Lowest priority. |
 
 Collision rules:
+
 - Project beats user.
 - User/project agents beat package and builtin agents.
 - A same-named user or project agent overrides a builtin.
 - Package names can namespace runtime names. Use this for reusable bundles that should not collide with common names.
 
 Official Pi example behavior is narrower:
+
 - User agents: `~/.pi/agent/agents/*.md`.
 - Project agents: nearest `.pi/agents/*.md`.
 - Default `agentScope` is `user`; project agents load only with `agentScope: "project"` or `"both"`.
@@ -83,7 +87,7 @@ Output:
 Core fields for `nicobailon/pi-subagents`:
 
 | Field | Use |
-|---|---|
+| ---|---|
 | `name` | Required runtime name. Lowercase hyphenated names work best. |
 | `package` | Optional namespace. Runtime name becomes `<package>.<name>`. |
 | `description` | Required routing text. Say exactly when to use the agent. |
@@ -125,6 +129,7 @@ Output:
 ```
 
 Design rules:
+
 - Write the body for a cold child. Restate every non-obvious constraint in the delegated task, body, skill, or default reads.
 - Put "review-only", "read-only", or "single writer thread" boundaries in both `tools` and prose.
 - Do not let every agent see `subagent`. Only fanout/coordinator agents should include it.
@@ -198,6 +203,7 @@ Rules:
 ## Context Selection
 
 Use fresh context for:
+
 - independent code review
 - security review
 - lightweight scouting
@@ -205,17 +211,20 @@ Use fresh context for:
 - second opinions that should not inherit parent assumptions
 
 Use fork context for:
+
 - oracle checks over current decisions
 - implementation workers executing an approved plan
 - debugging that depends on the current conversation
 - review of a branch state built up in the parent
 
 `nicobailon/pi-subagents` behavior:
+
 - `context: "fork"` creates a real branched session from the parent leaf.
 - If any requested agent has `defaultContext: fork` and the call omits `context`, the invocation uses forked context.
 - `context: "fork"` fails fast when the parent session cannot be persisted or branched; it should not silently downgrade.
 
 `pi-fork` behavior:
+
 - The child receives the active session branch and a final task message.
 - It does not apply a custom agent markdown persona.
 - Use it for dense `Result`, `Output`, `Evidence`, `Learnings` reports from the same persona/context.
@@ -225,6 +234,7 @@ Use fork context for:
 Pi model availability is runtime state. Do not hardcode a global catalog in agent docs.
 
 Ways to inspect models:
+
 - Shell: `pi --list-models`
 - Filtered shell: `pi --list-models <search>`, for example `pi --list-models sonnet` or `pi --list-models openrouter`
 - Extension/RPC code: use `ctx.modelRegistry.getAvailable()` or the RPC `get_available_models` command when building a structured extension

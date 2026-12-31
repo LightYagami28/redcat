@@ -46,6 +46,7 @@ CVSS 4.0 factors: [AV, AC, AT, PR, UI, VC, VI, VA, SC, SI, SA]
 ## CVSS 4.0 Calculation
 
 CVSS 4.0 replaces the single CIA impact triad with two impact groups:
+
 - **Vulnerable System** (VC/VI/VA): the component directly attacked
 - **Subsequent System** (SC/SI/SA): other systems/users impacted downstream
 - **Scope** metric removed — replaced by the VC vs SC distinction
@@ -53,6 +54,7 @@ CVSS 4.0 replaces the single CIA impact triad with two impact groups:
 - **AT (Attack Requirements)**: new metric for prerequisite conditions
 
 Key metrics:
+
 - **AV:** N=Network, A=Adjacent, L=Local, P=Physical
 - **AC:** L=Low complexity, H=High complexity
 - **AT:** N=None (no prerequisites), P=Present (specific config required)
@@ -70,7 +72,7 @@ Stored XSS → ATO:               AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:N/SC:H/S
 ```
 
 Use `python3 tools/validate.py` for interactive CVSS 4.0 scoring, or verify at:
-https://www.first.org/cvss/calculator/4.0
+<https://www.first.org/cvss/calculator/4.0>
 
 ## HackerOne Format
 
@@ -179,6 +181,7 @@ If the `burp` MCP server is available:
 5. Use Burp's Scanner findings to add context about other issues on the same endpoint
 
 If Burp MCP is NOT available:
+
 - Ask the researcher to paste the exact HTTP request and response
 - Note in the report template: "[PASTE ACTUAL REQUEST HERE]"
 

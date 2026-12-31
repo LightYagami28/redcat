@@ -23,11 +23,15 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
 ## When to Use
+
+
 - When Claude needs to intercept and analyze HTTP traffic through Kaido proxy.
 - When automating request modification and replay attacks against target endpoints.
 - When Burp Suite is unavailable and Kaido is the primary interception proxy.
 
 ## Prerequisites
+
+
 - Kaido (Caido) running on `http://127.0.0.1:8080`
 - Kaido API enabled (GraphQL endpoint)
 - Claude Code CLI installed
@@ -35,7 +39,7 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 
 ## Core Concept
 
-> **"Build a skill that tells Claude how to interact with Kaido — 
+> **"Build a skill that tells Claude how to interact with Kaido —
 > intercepting, replaying, modifying requests."**
 > — Episode 166 [13:46]
 
@@ -122,10 +126,10 @@ async function idorSweep(requestId: string, idRange: number[]) {
 Analyze captured requests for vulnerability indicators:
 
 | Indicator | Severity | Detection Logic |
-|-----------|----------|-----------------|
+| -----------|----------|-----------------|
 | Numeric ID in URL path | INFO | `/users/12345` → test IDOR |
 | Reflected parameter value | MEDIUM | Input appears in response body |
-| Stack trace in 500 response | MEDIUM | Error contains `at ` or `Traceback` |
+| Stack trace in 500 response | MEDIUM | Error contains `at` or `Traceback` |
 | Missing auth on sensitive endpoint | HIGH | 200 response without auth header |
 | Debug headers present | LOW | `X-Debug`, `X-Powered-By` in response |
 
@@ -151,19 +155,26 @@ flowchart TD
 > **Think like an attacker. Adapt. Improvise.**
 
 ## 🔵 Blue Team
+
+
 - Deploy robust WAF rules to detect anomalies.
 - Monitor logs for unusual access patterns.
 
 ## 🛡️ Remediation & Mitigation Strategy
+
+
 - **Input Validation:** Sanitize and strictly type-check all inputs.
 - **Least Privilege:** Constrain component execution bounds.
 
 ## 📚 Shared Resources
 > For cross-cutting methodology applicable to all vulnerability classes, see:
+>
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
 > - [`_shared/references/elite-report-writing.md`](../_shared/references/elite-report-writing.md) — HackerOne-optimized report writing, CWE quick reference
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
+
+
 - Source: [Critical Thinking Ep. 166](http://www.youtube.com/watch?v=qTX9u-EsjmM) [13:46]
 - Caido Docs: [https://docs.caido.io/](https://docs.caido.io/)

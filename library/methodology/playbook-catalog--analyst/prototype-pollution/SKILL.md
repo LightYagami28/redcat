@@ -29,6 +29,7 @@ npm ls lodash set-value dot-prop 2>/dev/null | grep -E '[0-9]'
 ## 2. Sources
 
 Any user input deserialized into a nested object:
+
 - JSON body parsers (`body-parser`, `express.json`)
 - Query string parsers (`qs` with default config parses `a[b][__proto__][c]=1`)
 - YAML uploads
@@ -95,6 +96,7 @@ specially and the finding is unrelated.
 
 Prototype pollution is almost always the *first* hop of a chain. After
 validation, add an `enables` edge from the pollution vuln to:
+
 - the spawn / template gadget vuln (RCE chain)
 - the auth check vuln (privilege escalation chain)
 - the SSRF vuln if the downstream request lib has an options pollution

@@ -15,7 +15,7 @@ r2 -d gdb://192.168.1.100:1234  # Remote GDB stub
 ### Control flow
 
 | Command | Purpose |
-|---------|---------|
+| ---------|---------|
 | `db ADDR` | Set breakpoint |
 | `db sym.main` | Breakpoint on symbol |
 | `dbl` | List breakpoints |

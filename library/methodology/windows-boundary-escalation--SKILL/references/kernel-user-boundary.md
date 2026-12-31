@@ -120,6 +120,7 @@ level: high
 ```
 
 EDR telemetry that matters:
+
 - **PsSetCreateProcessNotifyRoutine** sees a process whose token SID flips to S-1-5-18 with
   no `runas`/service genealogy — strong post-exploitation IOC for token steal.
 - Repeated **bugchecks (0x3B SYSTEM_SERVICE_EXCEPTION, 0x50, 0xA)** referencing `win32k`/

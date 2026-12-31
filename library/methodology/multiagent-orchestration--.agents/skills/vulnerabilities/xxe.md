@@ -10,28 +10,34 @@ XML External Entity injection is a parser-level failure that enables local file 
 ## Attack Surface
 
 **Capabilities**
+
 - File disclosure: read server files and configuration
 - SSRF: reach metadata services, internal admin panels, service ports
 - DoS: entity expansion (billion laughs), external resource amplification
 
 **Injection Surfaces**
+
 - REST/SOAP/SAML/XML-RPC, file uploads (SVG, Office)
 - PDF generators, build/report pipelines, config importers
 
 **Transclusion**
+
 - XInclude and XSLT `document()` loading external resources
 
 ## High-Value Targets
 
 **File Uploads**
+
 - SVG/MathML, Office (docx/xlsx/ods/odt), XML-based archives
 - Android/iOS plist, project config imports
 
 **Protocols**
+
 - SOAP/XML-RPC/WebDAV/SAML (ACS endpoints)
 - RSS/Atom feeds, server-side renderers and converters
 
 **Hidden Paths**
+
 - Parameters: "xml", "upload", "import", "transform", "xslt", "xsl", "xinclude"
 - Processing-instruction headers
 
@@ -136,14 +142,17 @@ Targets: transform endpoints, reporting engines (XSLT/Jasper/FOP), xml-styleshee
 ## Bypass Techniques
 
 **Encoding Variants**
+
 - UTF-16/UTF-7 declarations, mixed newlines
 - CDATA and comments to evade naive filters
 
 **DOCTYPE Variants**
+
 - PUBLIC vs SYSTEM, mixed case `<!DoCtYpE>`
 - Internal vs external subsets, multi-DOCTYPE edge handling
 
 **Network Controls**
+
 - If network blocked but filesystem readable, pivot to local file disclosure
 - If files blocked but network open, pivot to SSRF/OAST
 

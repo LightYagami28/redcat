@@ -1,6 +1,7 @@
 # Social Media OSINT
 
 ## Table of Contents
+
 - [Twitter/X Account Tracking](#twitterx-account-tracking)
 - [Tumblr Investigation](#tumblr-investigation)
 - [BlueSky Advanced Search](#bluesky-advanced-search)
@@ -19,12 +20,14 @@
 ## Twitter/X Account Tracking
 
 **Persistent numeric User ID (key technique):**
+
 - Every Twitter/X account has a permanent numeric ID that never changes
 - Access any account by ID: `https://x.com/i/user/<numeric_id>` -- works even after username changes
 - Find user ID from archived pages (JSON-LD `"author":{"identifier":"..."}`)
 - Useful when username is deleted/changed but you have the ID from forensic artifacts
 
 **Username rename detection:**
+
 - Twitter User IDs persist across username changes; t.co shortlinks point to OLD usernames
 - Wayback CDX API to find archived profiles: `http://web.archive.org/cdx/search/cdx?url=twitter.com/USERNAME*&output=json`
 - Archived pages contain JSON-LD with user ID, creation date, follower/following counts
@@ -32,6 +35,7 @@
 - Same tweet ID accessible under different usernames = confirmed rename
 
 **Alternative Twitter data sources:**
+
 - Nitter instances (e.g., `nitter.poast.org/USERNAME`) show tweets without login
 - Syndication API: `https://syndication.twitter.com/srv/timeline-profile/screen-name/USERNAME`
 - Twitter Snowflake IDs encode timestamps: `(id >> 22) + 1288834974657` = Unix ms
@@ -52,6 +56,7 @@ curl "http://web.archive.org/cdx/search/cdx?url=t.co/SHORTCODE&output=json"
 ## Tumblr Investigation
 
 **Blog existence check:**
+
 - `curl -sI "https://USERNAME.tumblr.com"` -> look for `x-tumblr-user` header (confirms blog exists even if API returns 401)
 - Tumblr API may return 401 (Unauthorized) but the blog is still publicly viewable via browser
 
@@ -62,6 +67,7 @@ curl "http://web.archive.org/cdx/search/cdx?url=t.co/SHORTCODE&output=json"
 - Avatar URL pattern: `https://64.media.tumblr.com/HASH/HASH-XX/s512x512u_c1/FILENAME.jpg`
 
 **Avatar as flag container:**
+
 - Direct avatar endpoint: `https://api.tumblr.com/v2/blog/USERNAME.tumblr.com/avatar/512`
 - Or simply: `https://USERNAME.tumblr.com/avatar/512` (redirects to CDN URL)
 - Available sizes: 16, 24, 30, 40, 48, 64, 96, 128, 512
@@ -79,7 +85,7 @@ since:2025-01-01     # Date range
 has:images           # Posts with images
 ```
 
-**Reference:** https://bsky.social/about/blog/05-31-2024-search
+**Reference:** <https://bsky.social/about/blog/05-31-2024-search>
 
 ## Username OSINT
 
@@ -92,7 +98,7 @@ has:images           # Posts with images
 Usernames often embed geographic or temporal signals in their structure. Extract and research numeric suffixes, prefixes, or embedded patterns:
 
 | Pattern | Example | Signal |
-|---------|---------|--------|
+| ---------|---------|--------|
 | Trailing digits = postal/ZIP code | `LinXiayu35170` | 35170 = Bruz, France |
 | Birth year suffix | `jsmith1998` | Born 1998 |
 | Area code | `user212nyc` | 212 = Manhattan |
@@ -101,6 +107,7 @@ Usernames often embed geographic or temporal signals in their structure. Extract
 Cross-reference extracted codes with postal code databases, phone number registries, or geographic gazetteers to narrow the subject's location. (MidnightCTF 2026)
 
 **Username chain tracing (account renames):**
+
 1. Start with known username -> find Wayback archives
 2. Look for t.co links or cross-references to other usernames in archived pages
 3. Discovered new username -> enumerate across ALL platforms again
@@ -116,6 +123,7 @@ Cross-reference extracted codes with postal code databases, phone number registr
 ## Platform False Positives
 
 Platforms that return 200 but no real profile:
+
 - Telegram (`t.me/USER`): Always returns 200 with "Contact @USER" page; check for "View" vs "Contact" in title
 - TikTok: Returns 200 with "Couldn't find this account" in body
 - Smule: Returns 200 with "Not Found" in page content
@@ -137,6 +145,7 @@ Platforms that return 200 but no real profile:
 **Pattern (Massive-Equipment393):** Reddit username -> Spotify social link -> Base58-encoded string -> Spotify playlist descriptions (base64) -> first-letter acrostic from song titles.
 
 **Key techniques:**
+
 - Base58 decoding for non-standard encodings
 - Spotify playlists encode data in descriptions and song title initials
 - Platform chaining: each platform links to the next
@@ -179,12 +188,14 @@ CTF OSINT challenges may require looking up game characters, guilds, or profiles
 ## MetaCTF OSINT Challenge Patterns
 
 **Common flow:**
+
 1. Start image with hidden EXIF/metadata -> extract username
 2. Username enumeration (Sherlock/WhatsMyName) across platforms
 3. Find profile on platform X with clues pointing to platform Y
 4. Flag hidden on the final platform (Spotify bio, BlueSky post, Tumblr avatar, etc.)
 
 **Platform-specific flag locations:**
+
 - Spotify: playlist names, artist bio
 - BlueSky: post content
 - Tumblr: avatar image, post text
@@ -203,6 +214,7 @@ CTF OSINT challenges may require looking up game characters, guilds, or profiles
 **Pattern (Skybound Secrets):** Flag hidden in a Bluesky post using Unicode homoglyph steganography — visually identical characters from different Unicode blocks encode binary data.
 
 **Detection:**
+
 - Post text looks normal but character-by-character analysis reveals non-ASCII codepoints
 - Characters from Cyrillic (`а` U+0430 vs `a` U+0061), Greek, Armenian, Mathematical Monospace, etc.
 - Each character encodes 1 bit: ASCII = 0, homoglyph = 1
@@ -248,8 +260,9 @@ def decode_homoglyph_stego(text):
 ```
 
 **Common homoglyph pairs:**
+
 | ASCII | Homoglyph | Unicode Block |
-|-------|-----------|---------------|
+| -------|-----------|---------------|
 | `a` (U+0061) | `а` (U+0430) | Cyrillic |
 | `o` (U+006F) | `о` (U+043E) | Cyrillic |
 | `e` (U+0065) | `е` (U+0435) | Cyrillic |
@@ -258,6 +271,7 @@ def decode_homoglyph_stego(text):
 | `p` (U+0070) | `р` (U+0440) | Cyrillic |
 
 **Key lessons:**
+
 - Check ALL replies to official CTF posts, not just the main post
 - Platform auto-formatting (smart quotes `'` → `'`) must be excluded from bit encoding
 - Hints like "hype comes with its own secrets" suggest steganography in the social media posts themselves

@@ -71,6 +71,7 @@
 - [ ] Incident notification procedures defined
 
 #### CC3 - Risk Assessment
+
 - [ ] Annual risk assessment completed
 - [ ] Risk register maintained
 - [ ] Fraud risk assessment performed
@@ -84,6 +85,7 @@
 - [ ] Procedures documented for key processes
 
 #### CC6 - Logical and Physical Access
+
 - [ ] MFA enabled for all production and sensitive systems
 - [ ] Role-based access control (RBAC) implemented
 - [ ] Quarterly user access reviews performed

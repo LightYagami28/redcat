@@ -19,7 +19,7 @@ This skill is for **authorized security testing only**. Always have written perm
 ### Command Execution Functions
 
 | Function | Output Behavior | Notes |
-|----------|----------------|-------|
+| ----------|----------------|-------|
 | `exec()` | Returns last line | Use `shell_exec()` for full output |
 | `passthru()` | Direct to browser | Good for interactive commands |
 | `system()` | Direct + returns last line | Most common choice |
@@ -98,6 +98,7 @@ mail('', '', '', '', '-f test');
 ```
 
 **Functions that work with LD_PRELOAD:**
+
 - `mail()`
 - `mb_send_mail()` (requires php-mbstring)
 - `imap_mail()` (requires php-imap)
@@ -151,7 +152,7 @@ call_user_func_array('system', ['whoami']);
 ### 5. Version-Specific Exploits
 
 | PHP Version | Exploit | Notes |
-|-------------|---------|-------|
+| -------------|---------|-------|
 | 5.x - 8.0 | Filter bypass | [mm0r1/exploits](https://github.com/mm0r1/exploits) |
 | 7.0-7.4 | FFI bypass | If FFI extension enabled |
 | 5.2.4 | ionCube | Specific to ionCube loader |
@@ -178,6 +179,7 @@ foreach ($file_list as $f) {
 ```
 
 **Path patterns:**
+
 - `/v??/run/*` → `/var/run/*`
 - `/e??/*` → `/etc/*`
 - `/t??/*` → `/tmp/*`
@@ -189,6 +191,7 @@ See the FastCGI section above - this completely bypasses open_basedir by sending
 ### 3. PHP Code Execution
 
 Even with open_basedir, you can:
+
 - Read/write files within allowed directories
 - Create directories and change permissions
 - Dump databases

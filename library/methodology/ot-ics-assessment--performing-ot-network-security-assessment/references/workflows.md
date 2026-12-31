@@ -21,12 +21,16 @@ Phase 6: Verify           Phase 5: Remediate       Phase 4: Report
 ## Phase 1: Scoping and Authorization
 
 ### Inputs
+
+
 - Facility type and industry vertical
 - Regulatory requirements (NERC CIP, IEC 62443, NIST CSF)
 - Existing network diagrams and asset inventories
 - Maintenance window schedules
 
 ### Activities
+
+
 1. Meet with operations, engineering, and IT security teams
 2. Define Purdue levels in scope and safety-critical exclusions
 3. Obtain written authorization specifying permitted assessment activities
@@ -34,6 +38,8 @@ Phase 6: Verify           Phase 5: Remediate       Phase 4: Report
 5. Review prior assessment reports and known issues
 
 ### Outputs
+
+
 - Signed Rules of Engagement document
 - Assessment scope matrix (Purdue levels vs. activity types)
 - SPAN/TAP deployment plan
@@ -42,10 +48,12 @@ Phase 6: Verify           Phase 5: Remediate       Phase 4: Report
 ## Phase 2: Passive Network Discovery
 
 ### Inputs
+
 - SPAN port access on OT network switches
 - Assessment scope document
 
 ### Activities
+
 1. Deploy passive monitoring sensors on SPAN ports at each Purdue level boundary
 2. Capture network traffic for minimum 2 weeks to observe full operational cycle
 3. Build asset inventory from observed traffic (MAC, IP, protocols, firmware versions)
@@ -54,11 +62,14 @@ Phase 6: Verify           Phase 5: Remediate       Phase 4: Report
 6. Detect unauthorized devices and rogue connections
 
 ### Activities - Wireless Assessment
+
+
 1. Scan for wireless access points in OT areas using spectrum analyzer
 2. Identify wireless industrial protocols (WirelessHART, ISA100.11a, Zigbee)
 3. Check for unauthorized Wi-Fi networks bridging IT and OT
 
 ### Outputs
+
 - Complete asset inventory with Purdue level classification
 - Network communication flow map
 - Protocol distribution analysis
@@ -67,11 +78,13 @@ Phase 6: Verify           Phase 5: Remediate       Phase 4: Report
 ## Phase 3: Analysis and Evaluation
 
 ### Inputs
+
 - Asset inventory and traffic capture data
 - Firewall rule exports
 - Network architecture diagrams
 
 ### Activities
+
 1. Evaluate zone architecture against IEC 62443-3-2 requirements
 2. Analyze firewall rules for overly permissive or prohibited conduits
 3. Assess industrial protocol security (authentication, encryption, access controls)
@@ -81,6 +94,7 @@ Phase 6: Verify           Phase 5: Remediate       Phase 4: Report
 7. Assess physical security of network equipment in field locations
 
 ### Outputs
+
 - Finding list with severity ratings
 - Gap analysis against applicable standards
 - Risk matrix mapping findings to operational/safety impact
@@ -88,6 +102,8 @@ Phase 6: Verify           Phase 5: Remediate       Phase 4: Report
 ## Phase 4: Reporting
 
 ### Report Structure
+
+
 1. Executive Summary (1 page)
 2. Scope and Methodology
 3. Asset Inventory Summary
@@ -100,6 +116,8 @@ Phase 6: Verify           Phase 5: Remediate       Phase 4: Report
 ## Phase 5: Remediation Support
 
 ### Priority Order
+
+
 1. **Immediate**: Block unauthorized cross-zone paths (enterprise to field devices)
 2. **30-day**: Implement DMZ between corporate IT and OT operations
 3. **60-day**: Deploy industrial protocol-aware firewalls between zones
@@ -111,7 +129,7 @@ Phase 6: Verify           Phase 5: Remediate       Phase 4: Report
 OT risk scoring must account for safety impact beyond traditional CIA triad:
 
 | Factor | Weight | Description |
-|--------|--------|-------------|
+| --------|--------|-------------|
 | Safety Impact | 30% | Potential for physical harm to personnel or public |
 | Operational Impact | 25% | Production disruption or equipment damage |
 | Environmental Impact | 15% | Release of hazardous materials |

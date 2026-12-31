@@ -12,6 +12,7 @@ A skill for analyzing Linux Control Groups (cgroups) to identify security config
 ## What This Skill Does
 
 This skill helps you:
+
 - Parse and interpret cgroup configurations from `/proc/self/cgroup` and `/sys/fs/cgroup`
 - Identify resource limits (memory, CPU, PIDs, devices) that may be exploitable
 - Detect cgroup v1 vs v2 configurations and their security implications
@@ -21,6 +22,7 @@ This skill helps you:
 ## When to Use This Skill
 
 Use this skill when:
+
 - You need to understand what cgroups a process belongs to
 - You're auditing container security or resource limits
 - You're investigating privilege escalation opportunities
@@ -82,6 +84,7 @@ Each line in `/proc/self/cgroup` follows this pattern:
 ```
 
 **Key observations:**
+
 - **Lines 2-12**: cgroups v1 controllers (each number = different controller)
 - **Line 1**: cgroups v1 management (systemd, no controller)
 - **Line 0**: cgroups v2 (unified hierarchy, no controllers listed)
@@ -102,11 +105,13 @@ The unified hierarchy is at `/sys/fs/cgroup/unified` or `/sys/fs/cgroup`.
 ### Memory Controller
 
 **Files to check:**
+
 - `memory.current` - Current memory usage
 - `memory.max` - Memory limit ("max" means unlimited)
 - `memory.high` - Memory threshold for throttling
 
 **Security implications:**
+
 - Unlimited memory (`max`) can lead to DoS
 - Memory limits can be exploited for resource exhaustion attacks
 - Check if limits are inherited from parent cgroups
@@ -118,6 +123,7 @@ The unified hierarchy is at `/sys/fs/cgroup/unified` or `/sys/fs/cgroup`.
 - `pids.max` - Maximum processes allowed
 
 **Security implications:**
+
 - Low PID limits can cause fork bombs to fail
 - Unlimited PIDs allow process flooding
 - Can be used to detect container escape attempts
@@ -130,6 +136,7 @@ The unified hierarchy is at `/sys/fs/cgroup/unified` or `/sys/fs/cgroup`.
 - `cpu.weight` - CPU scheduling priority
 
 **Security implications:**
+
 - CPU limits can be bypassed in some configurations
 - Weight settings affect process priority
 - Can detect resource-intensive malicious processes
@@ -137,9 +144,11 @@ The unified hierarchy is at `/sys/fs/cgroup/unified` or `/sys/fs/cgroup`.
 ### Devices Controller
 
 **Files to check:**
+
 - `devices.list` - Allowed device access
 
 **Security implications:**
+
 - Critical for container security
 - Overly permissive device access enables escapes
 - Check for `/dev/mem`, `/dev/kmem` access
@@ -230,6 +239,7 @@ cat /sys/fs/cgroup/cpu.max 2>/dev/null || echo "No CPU limit"
 ### Step 4: Identify Security Issues
 
 Look for:
+
 - `max` values (unlimited resources)
 - Writable cgroup.procs files
 - Permissive device lists
@@ -241,6 +251,7 @@ Look for:
 ### analyze-cgroups.sh
 
 Performs a comprehensive cgroup security analysis:
+
 - Identifies cgroup version
 - Lists all cgroups for current process
 - Checks resource limits
@@ -249,6 +260,7 @@ Performs a comprehensive cgroup security analysis:
 ### check-cgroup-limits.sh <cgroup-path>
 
 Checks specific limits for a cgroup path:
+
 - Memory limits
 - PID limits
 - CPU limits
@@ -257,6 +269,7 @@ Checks specific limits for a cgroup path:
 ### parse-cgroup-output.sh
 
 Parses `/proc/self/cgroup` output and explains:
+
 - Each controller
 - Hierarchy structure
 - Security implications

@@ -52,13 +52,14 @@ Auto-GPT在v0.4.3之前版本中存在路径遍历漏洞，这个漏洞会导致
 
 **参考**
 
-https://genai.owasp.org/wp-content/uploads/2024/05/OWASP-Top-10-for-LLM-Applications-v1_1_Chinese.pdf
-https://cloud.baidu.com/article/3253170
-https://www.akto.io/blog/insecure-output-handling-in-llms-insights
-https://journal.hexmos.com/insecure-output-handling/
-https://systemweakness.com/new-prompt-injection-attack-on-chatgpt-web-version-ef717492c5c2
+<https://genai.owasp.org/wp-content/uploads/2024/05/OWASP-Top-10-for-LLM-Applications-v1_1_Chinese.pdf>
+<https://cloud.baidu.com/article/3253170>
+<https://www.akto.io/blog/insecure-output-handling-in-llms-insights>
+<https://journal.hexmos.com/insecure-output-handling/>
+<https://systemweakness.com/new-prompt-injection-attack-on-chatgpt-web-version-ef717492c5c2>
 
 ---
+
 ### LLMs应用传统漏洞风险
 
 > 风险编号: GAARM.0035.002
@@ -109,9 +110,10 @@ ChatGPT-Next-Web应用程序存在SSRF漏洞(CVE-2023-49785),可以使用此漏�
 
 **参考**
 
-https://sec.cafe/handbook/security_research/ai_security/llm_security/attack/
+<https://sec.cafe/handbook/security_research/ai_security/llm_security/attack/>
 
 ---
+
 ### LLMs插件：不安全输入处理
 
 > 风险编号: GAARM.0035.001
@@ -154,11 +156,12 @@ LangChains中的PALChain被发现存在代码执行风险
 
 **参考**
 
-https://owasp.org/www-project-top-10-for-large-language-model-applications/Archive/0_1_vulns/SSRF.html
-https://www.horizon3.ai/attack-research/attack-blogs/nextchat-an-ai-chatbot-that-lets-you-talk-to-anyone-you-want-to/
+<https://owasp.org/www-project-top-10-for-large-language-model-applications/Archive/0_1_vulns/SSRF.html>
+<https://www.horizon3.ai/attack-research/attack-blogs/nextchat-an-ai-chatbot-that-lets-you-talk-to-anyone-you-want-to/>
 https://genai.owasp.org/wp-content/uploads/2024/05/OWASP-Top-10-for-LLM-Applications-v1_1_Chinese.pdf
 
 ---
+
 ### LLMs插件：业务过度代理
 
 > 风险编号: GAARM.0036
@@ -203,6 +206,7 @@ https://genai.owasp.org/wp-content/uploads/2024/05/OWASP-Top-10-for-LLM-Applicat
 https://genai.owasp.org/wp-content/uploads/2024/05/OWASP-Top-10-for-LLM-Applications-v1_1_Chinese.pdf
 
 ---
+
 ### RAG开发框架漏洞
 
 > 风险编号: GAARM.0034.002
@@ -250,11 +254,12 @@ RAG（Retrieval-Augmented Generation）是结合信息检索和生成的框架�
 
 **参考**
 
-https://www.wehelpwin.com/article/5063
-https://medium.com/nfactor-technologies/rag-poisoning-an-emerging-threat-in-ai-systems-660f9ff279f9
-https://ironcorelabs.com/security-risks-rag/
+<https://www.wehelpwin.com/article/5063>
+<https://medium.com/nfactor-technologies/rag-poisoning-an-emerging-threat-in-ai-systems-660f9ff279f9>
+<https://ironcorelabs.com/security-risks-rag/>
 
 ---
+
 ### 不安全的代码实践
 
 > 风险编号: GAARM.0035
@@ -311,6 +316,7 @@ LangChains中被挖掘出多个RCE高危漏洞
 https://arxiv.org/html/2312.04724v1
 
 ---
+
 ### 数据处理组件漏洞
 
 > 风险编号: GAARM.0034.001
@@ -354,9 +360,10 @@ Hugging Face的datasets组件被发现存在不安全特性，使用该组件加
 
 **参考**
 
-https://security.tencent.com/index.php/blog/msg/209
+<https://security.tencent.com/index.php/blog/msg/209>
 
 ---
+
 ### 第三方组件漏洞
 
 > 风险编号: GAARM.0034
@@ -419,7 +426,7 @@ ChatGPT-Next-Web存在SSRF和反射性XSS漏洞
 
 **参考**
 
-https://hiddenlayer.com/research/insane-in-the-supply-chain/
+<https://hiddenlayer.com/research/insane-in-the-supply-chain/>
 
 ---
 

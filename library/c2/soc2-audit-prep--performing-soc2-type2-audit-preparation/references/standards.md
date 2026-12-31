@@ -93,6 +93,8 @@ CC9: Risk Mitigation
 - Scope of examination and applicable criteria
 
 ### Section II: Management's Assertion
+
+
 - Management's representation regarding system description and control effectiveness
 
 ### Section III: Description of the System
@@ -106,6 +108,7 @@ CC9: Risk Mitigation
 - Results of testing (no exceptions / exception noted)
 
 ### Section V: Other Information (Optional)
+
 - Complementary User Entity Controls (CUECs)
 - Complementary Subservice Organization Controls (CSOCs)
 

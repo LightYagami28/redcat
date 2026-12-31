@@ -16,7 +16,7 @@ http://web.archive.org/cdx/search/cdx
 Every capture record carries seven fields, addressable by name in `fl=`:
 
 | Field | Meaning |
-|---|---|
+| ---|---|
 | `urlkey` | Canonicalised, SURT-form URL. Used for sorting and for `collapse=urlkey` |
 | `timestamp` | Capture time, `YYYYMMDDhhmmss`, UTC. Goes straight into a replay URL |
 | `original` | The URL as requested at capture time |

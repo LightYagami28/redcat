@@ -34,7 +34,7 @@ Use Python to implement, adapt, and reason about authorized offensive security t
 Read only the section that matches the current task:
 
 | Task | Reference |
-|---|---|
+| ---|---|
 | Network scanning, ARP, port discovery, Scapy packet work | [references/network-tools.md](references/network-tools.md) |
 | Web vulnerability testing (SQLi, XSS, CSRF, SSRF, IDOR) | [references/web-exploitation.md](references/web-exploitation.md) |
 | Cloud offensive: AWS/Azure/GCP enumeration, misconfiguration, IAM | [references/cloud-offensive.md](references/cloud-offensive.md) |

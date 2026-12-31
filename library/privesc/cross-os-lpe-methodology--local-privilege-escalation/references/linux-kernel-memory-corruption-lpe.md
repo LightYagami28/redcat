@@ -17,6 +17,7 @@ Kernel memory corruption bugs — UAF in subsystem cleanup paths, heap overflows
 Race between `free_pipe_info()` (frees `pipe_buffer` array) and `post_one_notification()` (writes into it) → UAF on freed heap.
 
 Chain:
+
 1. Spray kernel heap w/ `pipe()` allocs → deterministic SLUB slab layout
 2. Create pipe/watch_queue pairs; trigger notifications while closing pipe FDs → invoke `free_pipe_info()`
 3. Win race window where notification writes into freed buffer
@@ -39,6 +40,7 @@ Limitations: race-based → multiple attempts; KASLR/SMEP/SMAP may need addition
 `MSG_PEEK` in `recvmsg` increments file ref_count via `scm_fp_dup()` but doesn't decrement inflight count or clear skb → desynchronizes two counters GC relies on. Concurrent thread calls `recvmsg` (w/o `MSG_PEEK`) → clears `UNIXCB(skb).fp = NULL`; GC marks socket as garbage → `__skb_queue_purge` frees skb → dangling pointer = UAF.
 
 Techniques:
+
 - `MSG_PEEK` race — bypasses GC synchronization
 - Ref count manipulation via crafted fd passing → specific inflight/ref_count states trick GC
 - Large number of "fake garbage" sockets delay GC → widen race window (evade `BUG_ON` timing check)

@@ -15,7 +15,7 @@ allowed-tools: Read, Grep, Glob, Bash, WebFetch, Write
 ## Commands
 
 | Command | Description | Output | Sub-Skill |
-|---------|-------------|--------|-----------|
+| ---------|-------------|--------|-----------|
 | `/vapt audit <url>` | Full VAPT audit (all waves) | `VAPT-AUDIT.md` | Orchestrator (this file) |
 | `/vapt recon <url>` | Recon & OSINT | `VAPT-RECON.md` | `vapt-recon` |
 | `/vapt network <url>` | Network & port scanning | `VAPT-NETWORK.md` | `vapt-network` |
@@ -77,7 +77,7 @@ Do you have written authorization to test this target?
 Select (1-4):
 ```
 
-5. After confirmation, log to `AUTHORIZATION-LOG.md`:
+1. After confirmation, log to `AUTHORIZATION-LOG.md`:
 
 ```markdown
 ## target: {{domain}}
@@ -87,7 +87,7 @@ Select (1-4):
 - **Status:** AUTHORIZED
 ```
 
-6. Proceed with the scan
+1. Proceed with the scan
 
 **Never skip this gate. Never auto-authorize.**
 
@@ -98,10 +98,12 @@ The full audit runs sub-skills in phased waves. Each wave runs its agents in par
 ### Wave 1 — Reconnaissance (Parallel)
 
 Launch these agents simultaneously:
+
 - **vapt-passive-recon** agent → OSINT, DNS, WHOIS, subdomain enumeration, tech stack fingerprinting
 - **vapt-surface-mapper** agent → SSL/TLS analysis, security headers, WAF detection, cookie audit
 
 Collect outputs into `VAPT-WAVE1-CONTEXT.md`:
+
 - Discovered subdomains and endpoints
 - Technology stack (server, framework, CMS, CDN)
 - SSL/TLS findings
@@ -111,10 +113,12 @@ Collect outputs into `VAPT-WAVE1-CONTEXT.md`:
 ### Wave 2 — Scanning (Parallel)
 
 Read `VAPT-WAVE1-CONTEXT.md` and launch:
+
 - **vapt-service-scanner** agent → Port scanning, service detection, version identification, NSE scripts
 - **vapt-webapp-scanner** agent → Directory brute-forcing, CMS vuln scanning, known CVE matching, backup file detection
 
 Collect outputs into `VAPT-WAVE2-CONTEXT.md`:
+
 - Open ports and services
 - Discovered directories and files
 - CMS version and known CVEs
@@ -124,11 +128,13 @@ Collect outputs into `VAPT-WAVE2-CONTEXT.md`:
 ### Wave 3 — Testing (Parallel)
 
 Read `VAPT-WAVE1-CONTEXT.md` + `VAPT-WAVE2-CONTEXT.md` and launch:
+
 - **vapt-vuln-tester** agent → SQL injection, XSS, SSTI, command injection, XXE on discovered endpoints
 - **vapt-auth-tester** agent → Authentication bypass, session analysis, JWT testing, IDOR, privilege escalation
 - **vapt-logic-tester** agent → API security (BOLA, BFLA, mass assignment), business logic, race conditions
 
 Collect outputs into `VAPT-WAVE3-FINDINGS.md`:
+
 - All confirmed vulnerabilities with CVSS scores
 - Steps to reproduce for each finding
 - Evidence (request/response pairs)
@@ -136,6 +142,7 @@ Collect outputs into `VAPT-WAVE3-FINDINGS.md`:
 ### Wave 4 — Reporting (Sequential)
 
 Read all wave context files and generate:
+
 1. Calculate Security Posture Score (0-100) using weighted formula
 2. Write `VAPT-AUDIT.md` with:
    - Executive summary
@@ -151,7 +158,7 @@ Read all wave context files and generate:
 ### Category Weights
 
 | Category | Weight | Maps To |
-|----------|--------|---------|
+| ----------|--------|---------|
 | Injection | 20% | vapt-inject findings |
 | Authentication | 15% | vapt-auth findings |
 | Authorization | 12% | vapt-authz findings |
@@ -184,7 +191,7 @@ overall_score = sum(category_score * weight) for each category
 ### Score Rating
 
 | Range | Rating |
-|-------|--------|
+| -------|--------|
 | 90-100 | Excellent |
 | 70-89 | Good |
 | 50-69 | Fair |
@@ -233,7 +240,7 @@ After each skill completes, suggest logical next steps based on findings.
 The following skills run independently and are NOT part of the `/vapt audit` wave pipeline. They provide deep-dive analysis for specific technologies:
 
 | Skill | When to Use | Feeds Into |
-|-------|------------|-----------|
+| -------|------------|-----------|
 | `vapt-graphql` | GraphQL endpoint detected during recon/scan | API Security + Injection categories |
 | `vapt-websocket` | WebSocket endpoint detected | Authentication + API Security categories |
 | `vapt-cloud` | Cloud-hosted target (AWS/Azure/GCP/Firebase) | Network Exposure + Web App Surface categories |

@@ -10,25 +10,30 @@ Security testing for Next.js applications. Focus on authorization drift across r
 ## Attack Surface
 
 **Routers**
+
 - App Router (`app/`) and Pages Router (`pages/`) often coexist
 - Route Handlers (`app/api/**`) and API routes (`pages/api/**`)
 - Middleware: `middleware.ts` at project root
 
 **Runtimes**
+
 - Node.js (full API access)
 - Edge (V8 isolates, restricted APIs)
 
 **Rendering & Caching**
+
 - SSR, SSG, ISR, on-demand revalidation
 - RSC (React Server Components) with fetch cache
 - Draft/preview mode
 
 **Data Paths**
+
 - Server Components, Client Components
 - Server Actions (streamed POST with `Next-Action` header)
 - `getServerSideProps`, `getStaticProps`
 
 **Integrations**
+
 - NextAuth.js (callbacks, CSRF, callbackUrl)
 - `next/image` optimization and remote loaders
 
@@ -78,6 +83,7 @@ Search main-*.js for: `pathname:`, `href:`, `__next_route__`, `serverActions`, A
 Inspect Network tab for POST requests with `Next-Action` header. Extract action IDs from response streams and hydration data.
 
 **Additional Leakage**
+
 - `/sitemap.xml`, `/robots.txt`, `/sitemap-*.xml` for unintended admin/internal/preview paths
 - Client bundles/env for secret paths and preview/admin flags (many teams hide routes via UI only)
 
@@ -86,6 +92,7 @@ Inspect Network tab for POST requests with `Next-Action` header. Extract action 
 ### Middleware Bypass
 
 **Known Techniques**
+
 - `x-middleware-subrequest` header crafting (CVE-class bypass)
 - `x-nextjs-data` probing
 - Look for 307 + `x-middleware-rewrite`/`x-nextjs-redirect` headers
@@ -116,6 +123,7 @@ Middleware checks first value, handler uses last or array.
 ### RSC & Caching
 
 **Cache Boundary Failures**
+
 - User-bound data cached without identity keys (ETag/Set-Cookie unaware)
 - Personalized content served from shared cache/CDN
 - Missing `no-store` on sensitive fetches
@@ -125,6 +133,7 @@ Middleware checks first value, handler uses last or array.
 Inspect streamed RSC payloads for serialized sensitive fields in props.
 
 **ISR Issues**
+
 - Stale-while-revalidate responses containing user-specific or tenant-dependent data
 - Weak secrets in on-demand revalidation endpoint URLs
 - Referer-disclosed tokens or unvalidated hosts triggering `revalidatePath`/`revalidateTag`
@@ -133,6 +142,7 @@ Inspect streamed RSC payloads for serialized sensitive fields in props.
 ### Authentication
 
 **NextAuth Pitfalls**
+
 - Missing/relaxed state/nonce/PKCE per provider (login CSRF, token mix-up)
 - Open redirect in `callbackUrl` or mis-scoped allowed hosts
 - JWT audience/issuer not enforced across routes
@@ -140,20 +150,23 @@ Inspect streamed RSC payloads for serialized sensitive fields in props.
 - Session hijacking by forcing callbacks
 
 **Session Boundaries**
+
 - Different auth enforcement between App Router and Pages Router
 - API routes vs Route Handlers authorization inconsistency
 
 ### Data Exposure
 
-**__NEXT_DATA__ Over-fetching**
+****NEXT_DATA__ Over-fetching**
 
 Server-fetched data passed to client but not rendered:
+
 - Full user objects when only username needed
 - Internal IDs, tokens, admin-only fields
 - ORM select-all patterns exposing entire records
 - API responses forwarded without sanitization (metadata, cursors, debug info)
 
 **Environment-Dependent Exposure**
+
 - Staging/dev accidentally exposes more fields than production
 - Inconsistent serialization logic across environments
 
@@ -167,6 +180,7 @@ Look for `_metadata`, `_internal`, `__typename` (GraphQL), nested sensitive obje
 ### Image Optimizer SSRF
 
 **Remote Patterns**
+
 - Broad `images.domains`/`remotePatterns` in `next.config.js`
 - Test: internal hosts, IPv4/IPv6 variants, DNS rebinding
 

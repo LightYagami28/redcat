@@ -7,7 +7,7 @@ For when the user wants a **programmatic / long-running / cloud** agent rather t
 ## Subagent vs. Managed Agent — which to build
 
 | | Claude Code subagent | Claude Managed Agent |
-|---|---|---|
+| ---|---|---|
 | Lives as | `.md` file under `.claude/agents/` | an agent object created via the API |
 | Runs in | your Claude Code session | Anthropic-managed (or self-hosted) sandbox |
 | Best for | isolating work inside an interactive session; tool boundaries; team-shared roles | long-running / async tasks, minutes-to-hours, multiple tool calls, no agent loop to build |
@@ -24,7 +24,7 @@ Both incarnations are the same five things: **model + system prompt + tools + MC
 ## Four core concepts
 
 | Concept | What it is |
-|---|---|
+| ---|---|
 | **Agent** | The model, system prompt, tools, MCP servers, and skills. Create once, reference by ID across sessions. |
 | **Environment** | Where sessions run: an Anthropic-managed cloud sandbox, or a self-hosted sandbox on your infrastructure. |
 | **Session** | A running agent instance in an environment, performing a task and producing outputs. Stateful and resumable. |

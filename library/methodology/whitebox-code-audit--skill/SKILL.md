@@ -179,6 +179,7 @@ Hypothesis:
 **Mandatory: Precondition Power Test.** For every hypothesis, answer this question: "Does the precondition already give the attacker equal or greater capability than the exploit itself?" If yes, the finding is circular and must be discarded immediately.
 
 Examples of circular findings to discard:
+
 - "Attacker who controls JVM system properties can overwrite files" → controlling system properties already implies code execution or OS-level access, which is more powerful than file overwrite.
 - "Attacker who can place a JAR on the classpath can inject config" → classpath control already implies arbitrary code execution.
 - "Attacker who controls environment variables can redirect output" → env var control in a container already implies container compromise.

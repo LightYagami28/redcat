@@ -12,6 +12,7 @@ A skill for analyzing and reverse engineering Word macros, with focus on identif
 ## When to Use This Skill
 
 Use this skill when:
+
 - You need to analyze VBA macros in Word documents (.docm, .dotm)
 - You suspect a macro contains obfuscation or anti-analysis techniques
 - You want to identify junk code patterns that complicate reversing
@@ -53,6 +54,7 @@ temp = "never used"
 ```
 
 **Analysis approach:**
+
 1. Look for conditions that can never be true (e.g., `If False Then`, `If 1 = 2 Then`)
 2. Identify variables that are assigned but never read
 3. Find functions that are defined but never called
@@ -71,11 +73,13 @@ hiddenData = form.TextBox1.Text
 ```
 
 **Nested text boxes:**
+
 - Text boxes can contain other text boxes
 - Data can be hidden in properties (Caption, Name, Tag)
 - Forms can be hidden from the user interface
 
 **Analysis approach:**
+
 1. Search for `GetObject` calls targeting forms
 2. Look for references to `Forms!` or `UserForms`
 3. Examine text box properties for hidden data
@@ -127,6 +131,7 @@ python scripts/analyze_junk_code.py output/macros/
 ```
 
 This identifies:
+
 - Never-true conditions
 - Unused variables
 - Dead code blocks
@@ -141,6 +146,7 @@ python scripts/analyze_forms.py output/macros/
 ```
 
 This extracts:
+
 - Form references via GetObject
 - Text box contents and properties
 - Nested container structures
@@ -148,6 +154,7 @@ This extracts:
 ### Step 4: Manual Review
 
 Review the analysis results and:
+
 1. Trace actual execution paths (ignoring junk code)
 2. Identify the macro's true purpose
 3. Look for suspicious behavior (file access, network calls, etc.)
@@ -156,7 +163,7 @@ Review the analysis results and:
 ## Red Flags to Watch For
 
 | Pattern | Risk Level | Description |
-|---------|------------|-------------|
+| ---------|------------|-------------|
 | `Shell` or `WScript.Shell` | High | Can execute arbitrary commands |
 | `CreateObject("WScript.Shell")` | High | Process execution |
 | `GetObject` with forms | Medium | May hide data or code |

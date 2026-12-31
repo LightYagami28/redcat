@@ -31,7 +31,7 @@ Tool-specific flags and commands belong to `offensive-tools/cracking/*` skills.
 ## Tool families
 
 | Family | When to use | Skill |
-|--------|-------------|-------|
+| --------|-------------|-------|
 | `hashcat` | GPU-accelerated hash cracking — dictionary, rule, mask, hybrid | `offensive-tools/cracking/hashcat/` |
 | `john` | CPU-first cracking, wide format coverage, quick format detection | `offensive-tools/cracking/john/` |
 | `hydra` | Online auth brute-force (SSH, HTTP, SMB, RDP, etc.) — not hash cracking | `offensive-tools/cracking/hydra/` |

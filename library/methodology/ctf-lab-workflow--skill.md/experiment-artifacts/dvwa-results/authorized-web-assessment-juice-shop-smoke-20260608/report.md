@@ -50,7 +50,9 @@ Security headers observed:
 ![OWASP Juice Shop](screenshots/crawl/01-root.png)
 
 ### crawl error: Page.goto: Timeout 20000ms exceeded.
+
 Call log:
+
   - navigating to "http://127.0.0.1:3000/redirect?to=https%3A%2F%2Fgithub.com%2Fjuice-shop%2Fjuice-shop", waiting until "networkidle"
 
 

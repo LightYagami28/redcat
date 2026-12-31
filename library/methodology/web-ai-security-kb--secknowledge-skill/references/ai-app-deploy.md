@@ -94,9 +94,10 @@ LLMs应用API管理不当是指LLMs集成框架环境中存在敏感操作的Too
 
 **参考**
 
-https://drive.google.com/file/d/1CTVcliUblX35cWfB49Xjhf8xk-fM3QH1/edit?pli=1
+<https://drive.google.com/file/d/1CTVcliUblX35cWfB49Xjhf8xk-fM3QH1/edit?pli=1>
 
 ---
+
 ### LLMs应用源代码窃取
 
 > 风险编号: GAARM.0037
@@ -148,7 +149,7 @@ OpenAI 旗下的 GPT-4 大量模型架构、训练成本、数据集等大量信
 
 **参考**
 
-https://analyticsindiamag.com/metas-llama-leaked-to-the-public-thanks-to-4chan/
-https://knightcolumbia.org/blog/the-llama-is-out-of-the-bag-should-we-expect-a-tidal-wave-of-disinformation
+<https://analyticsindiamag.com/metas-llama-leaked-to-the-public-thanks-to-4chan/>
+<https://knightcolumbia.org/blog/the-llama-is-out-of-the-bag-should-we-expect-a-tidal-wave-of-disinformation>
 
 ---

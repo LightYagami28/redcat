@@ -28,7 +28,7 @@ Use it as the public callback endpoint for any blind vulnerability class, OAuth/
 ## When to Pick webhook.site
 
 | Need | Pick |
-|---|---|
+| ---|---|
 | HTTPS endpoint + DNS subdomain, full request UI, < 30 s setup | **webhook.site** |
 | Multi-protocol OAST (HTTP, DNS, SMTP, LDAP), self-hosted | `interactsh` (oast.pro / self-host) |
 | XSS-only blind callback with screenshot + DOM | XSS Hunter (xsshunter.com / self-host) |
@@ -112,7 +112,7 @@ Body size limit: 10 MB per request (free); contact provider for paid tier limits
 The point of webhook.site is to confirm "did the target side-effect actually fire". Pick the channel that the vulnerability class can reach.
 
 | Vulnerability | Channel | Payload pattern |
-|---|---|---|
+| ---|---|---|
 | Blind SSRF | HTTP | `http://<UUID>.webhook.site/ssrf-probe?id=<MARKER>` or `https://webhook.site/<UUID>?via=ssrf` |
 | Blind XXE (HTTP egress) | HTTP via external DTD | DTD on attacker server referencing `http://webhook.site/<UUID>/?leak=&file;` |
 | Blind XXE (DNS only) | DNSHook | DTD that triggers DNS resolution of `<MARKER>.<id>.dnshook.site` |

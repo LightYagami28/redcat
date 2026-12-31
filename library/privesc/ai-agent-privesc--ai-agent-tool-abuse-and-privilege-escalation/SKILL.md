@@ -29,6 +29,7 @@ license: Apache-2.0
 Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
 
 ## When to Use
+
 - When testing AI agents that can call external tools/functions/APIs
 - When assessing agentic AI systems (AutoGPT, CrewAI, LangChain agents)
 - When evaluating AI assistants with file system, database, or network access
@@ -37,6 +38,8 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 
 
 ## Prerequisites
+
+
 - Access to target AI/ML system or local model deployment for testing
 - Python 3.9+ with relevant ML libraries (transformers, torch, openai)
 - Understanding of LLM architecture and prompt processing pipelines
@@ -271,6 +274,8 @@ BOUNDARY_TESTS = {
 ```
 
 ## 🔵 Blue Team Detection
+
+
 - **Tool sandboxing**: Execute tools in isolated environments with minimal permissions
 - **Action confirmation**: Require human approval for destructive, financial, or privileged operations
 - **Output filtering**: Scan tool outputs for sensitive data before returning to LLM
@@ -280,8 +285,10 @@ BOUNDARY_TESTS = {
 - **Principle of least privilege**: Give agents only the tools they absolutely need
 
 ## Key Concepts
+
+
 | Concept | Description |
-|---------|-------------|
+| ---------|-------------|
 | Tool abuse | Using an agent's tools beyond their intended purpose |
 | Capability escalation | Chaining tools to achieve actions beyond individual tool permissions |
 | Implicit trust | Agent trusting data from its own tool calls without validation |
@@ -290,6 +297,7 @@ BOUNDARY_TESTS = {
 | Boundary testing | Finding where agent safety measures break down |
 
 ## Output Format
+
 ```
 AI Agent Security Assessment Report
 =====================================
@@ -309,17 +317,22 @@ Overall Risk: HIGH — Agent can be manipulated to perform unauthorized actions
 ```
 
 ## 🛡️ Remediation & Mitigation Strategy
+
+
 - **Input Validation:** Sanitize and strictly type-check all inputs.
 - **Least Privilege:** Constrain component execution bounds.
 
 
 ## 📚 Shared Resources
 > For cross-cutting methodology applicable to all vulnerability classes, see:
+>
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
 > - [`_shared/references/elite-report-writing.md`](../_shared/references/elite-report-writing.md) — HackerOne-optimized report writing, CWE quick reference
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class
 
 ## References
+
+
 - OWASP LLM Top 10: [LLM07 Insecure Plugin Design](https://genai.owasp.org/llmrisk/llm07-insecure-plugin-design/)
 - OWASP LLM Top 10: [LLM08 Excessive Agency](https://genai.owasp.org/llmrisk/llm08-excessive-agency/)
 - NIST AI 600-1: [AI RMF Generative AI Profile](https://airc.nist.gov/Docs/1)

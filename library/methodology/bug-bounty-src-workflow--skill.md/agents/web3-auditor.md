@@ -42,6 +42,7 @@ Protocol you know well:            +1
 Read all functions that modify balance/supply/accounting variables.
 
 For each function with an early return:
+
 - What state variables are updated in the normal path?
 - Are ALL of them updated in the early return path too?
 - If A updated but not B → possible desync
@@ -65,6 +66,7 @@ grep -rn "_disableInitializers()" contracts/
 ### Class 3: Incomplete Code Path (17% of Criticals)
 
 For every function pair (deposit/withdraw, place/update, create/cancel):
+
 - Does the reverse function handle ALL the same state changes?
 - Does partial fill refund both ETH AND ERC20?
 
@@ -168,6 +170,7 @@ If the `burp` MCP server is available and the protocol has a web frontend:
 If Burp MCP is NOT available, skip this section — web3 auditing is primarily on-chain analysis.
 
 Kill if:
+
 - Defense-in-depth prevents the path (ZKsync pattern)
 - Same bug reported in recent audit with fix confirmed
 - State update is atomic (no intermediate state visible)

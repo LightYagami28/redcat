@@ -10,7 +10,7 @@
 ## GoPhish API Endpoints
 
 | Method | Endpoint | Description |
-|--------|----------|-------------|
+| --------|----------|-------------|
 | GET | `/api/campaigns/` | List all campaigns |
 | GET | `/api/campaigns/{id}/results` | Campaign results and metrics |
 | POST | `/api/campaigns/` | Create new campaign |
@@ -31,7 +31,7 @@
 ## Social Engineering Vectors
 
 | Vector | Tools |
-|--------|-------|
+| --------|-------|
 | Email Phishing | GoPhish, King Phisher |
 | Vishing | Pretext scripts, VoIP tools |
 | Physical | Badge cloning, tailgating |

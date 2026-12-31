@@ -12,7 +12,7 @@ metadata:
 
 gogo 的核心优势是**指纹精度**——内置 2000+ 指纹规则，能精确识别 Web 框架、中间件版本、CMS 类型，输出结构化 JSON 便于后续处理。
 
-项目地址：https://github.com/chainreactors/gogo
+项目地址：<https://github.com/chainreactors/gogo>
 
 ## 基本用法
 

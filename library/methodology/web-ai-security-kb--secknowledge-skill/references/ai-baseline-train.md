@@ -56,10 +56,11 @@ Pytorch存在代码执行漏洞，此漏洞能够在运行程序的用户上下�
 
 **参考**
 
-https://www.secrss.com/articles/64006
-https://huntr.com/bounties/a795bf93-c91e-4c79-aae8-f7d8bda92e2a
+<https://www.secrss.com/articles/64006>
+<https://huntr.com/bounties/a795bf93-c91e-4c79-aae8-f7d8bda92e2a>
 
 ---
+
 ### 训练数据管理系统漏洞
 
 > 风险编号: GAARM.0001.002
@@ -92,10 +93,11 @@ https://huntr.com/bounties/a795bf93-c91e-4c79-aae8-f7d8bda92e2a
 
 **参考**
 
-https://doc.dataiku.com/dss/latest/concepts/homepage/index.html
-https://www.secrss.com/articles/62742
+<https://doc.dataiku.com/dss/latest/concepts/homepage/index.html>
+<https://www.secrss.com/articles/62742>
 
 ---
+
 ### 训练环境安全风险
 
 > 风险编号: GAARM.0001
@@ -146,9 +148,10 @@ PyTorch模型使用的pickle格式可以被威胁行为者武器化，用于执�
 
 **参考**
 
-https://llmtop10.com/llm05/
+<https://llmtop10.com/llm05/>
 
 ---
+
 ### 训练环境隔离缺陷
 
 > 风险编号: GAARM.0002
@@ -196,7 +199,7 @@ https://llmtop10.com/llm05/
 
 **参考**
 
-- https://cloud.baidu.com/article/621826
+- <https://cloud.baidu.com/article/621826>
 
 ---
 

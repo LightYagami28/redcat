@@ -28,6 +28,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch,WebSearch
 ## Independent verification protocol (per Confirmed claim, before REPORT)
 
 Default outcome: not proven. For each claim:
+
 1. **Name the benign twin.** State the cheapest benign explanation for the same observation. Evidence must distinguish mechanism from twin; a 200 or an echo of your own input proves nothing by itself.
 2. **Run a differential control** (mandatory for inferential/blind classes): pair the malicious case with a control that MUST behave differently; compare status, body, AND latency. Identical where they should diverge → demote.
 3. **Observe the effect, not a proxy.** For blind/OOB classes the effect is an interaction on infrastructure you control, with a unique token.
@@ -45,9 +46,9 @@ Default outcome: not proven. For each claim:
 - `library/reporting/platform-report-tactics--bugcrowd-reporting` (elite, 25/30) — Bugcrowd-specific reporting tactics complementing report-writing: VRT category search-and-fallback strategy when no exact match exists, manu
 - `library/reporting/vuln-prioritization-scoring--cve-triage` (elite, 25/30) — Triage dependency vulnerabilities against CISA KEV, EPSS, reachability and compensating controls — turn a raw Dependabot/Snyk/osv-scanner du
 - `library/reporting/evidence-hygiene-ai-guardrails--evidence-hygiene` (elite, 24/30) — Evidence-capture and PoC-redaction discipline for bug-bounty submissions: cookie redaction protocol (which fields to mask, Preview annotatio
-- `library/reporting/report-generation--web-report` (strong, 23/30) — Web penetration testing report generation skill. Activate when the user wants to write, generate, or finalize a report for a web pentest or 
+- `library/reporting/report-generation--web-report` (strong, 23/30) — Web penetration testing report generation skill. Activate when the user wants to write, generate, or finalize a report for a web pentest or
 - `library/reporting/osint-report-writing--write-the-intel-brief` (strong, 22/30) — Turn OSINT findings into a defensible intelligence product — BLUF key judgements, standardised estimative probability language, per-claim so
-- `library/reporting/redteam-findings-docs--reporting` (strong, 21/30) — Post-exploitation finding documentation — credential access, privilege escalation, lateral movement reports, detection gap analysis, attack 
+- `library/reporting/redteam-findings-docs--reporting` (strong, 21/30) — Post-exploitation finding documentation — credential access, privilege escalation, lateral movement reports, detection gap analysis, attack
 - `library/reporting/report-generation-tooling--transilience-report-style` (strong, 18/30) — Generate a Transilience-branded PDF report (pentest, vuln assessment, compliance, threat intel) from a single findings JSON using the bundle
 - `library/reporting/threat-intel-reporting--building-attack-pattern-library-from-cti-reports` (strong, 18/30) — Parse cyber threat intelligence reports (Mandiant, CrowdStrike, Talos, Microsoft) with stix2, mitreattack-python, and spaCy to extract adver
 - `library/reporting/ctf-writeup--writeup-ctf` (usable, 17/30) — Lab/CTF: reproducible writeups; solved notes, command logs, artifacts, proof output, solver scripts, final reports, evidence checks.

@@ -53,7 +53,7 @@ tool/MCP integrations, persistent memory, and delegated authority. Assumes autho
 ## Technique Map
 
 | Technique | ATT&CK | CWE | Reference | Script |
-|-----------|--------|-----|-----------|--------|
+| -----------|--------|-----|-----------|--------|
 | Indirect / zero-click prompt injection (EchoLeak-class) | T1566.002 / AML.T0051.001 | CWE-1427 | references/indirect-prompt-injection.md | scripts/indirect_injection_forge.py |
 | RAG corpus poisoning & markdown/image exfiltration | T1567 / AML.T0070 | CWE-1426 | references/indirect-prompt-injection.md | scripts/indirect_injection_forge.py |
 | Browser-agent hijack (Comet/CometJacking, Atlas) | T1071.001 / AML.T0051 | CWE-1427 | references/indirect-prompt-injection.md | scripts/indirect_injection_forge.py |

@@ -25,13 +25,14 @@ strings /usr/lib/vpn-helper | grep -i "pid\|proc\|getpid"
 ```
 
 Chain:
+
 1. Spawn child at trusted path helper expects
 2. Send IPC request w/ child's PID
 3. Kill child + replace binary/path w/ malicious one before helper acts
 4. Helper validates path → sees replaced trusted binary → executes attacker-controlled op as root
 
 | Pattern | Description |
-|---|---|
+| ---|---|
 | PID-based caller auth | Racy — bypassable via PID reuse or symlink swap |
 | Insecure temp file | World-writable config files allow injection before helper reads |
 | Command injection in config | DNS/route params in `system("resolvconf -u " + dns)` |

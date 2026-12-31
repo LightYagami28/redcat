@@ -87,6 +87,7 @@ de4dot --type sa target.exe -o target-clean.exe
 ```
 
 特征：
+
 - 字符串用 `SmartAssembly.Runtime.Strong` 系列编码
 - 资源压缩（`{assembly}.Resources`）
 - 方法调用隐藏（`ProcessCaller` / 间接 call）

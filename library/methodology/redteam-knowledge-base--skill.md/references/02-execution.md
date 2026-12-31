@@ -22,6 +22,7 @@ ntdll.dll (NTAPI — 如 NtCreateFile)
 ```
 
 **关键DLL**:
+
 - `kernel32.dll` — 暴露WinAPI给应用程序
 - `ntdll.dll` — 提供Native API (NTAPI)
 - `kernelbase.dll` — 核心功能
@@ -29,7 +30,7 @@ ntdll.dll (NTAPI — 如 NtCreateFile)
 ### 1.2 数据类型速查
 
 | 类型 | 说明 |
-|------|------|
+| ------|------|
 | `HANDLE` | 对象句柄 |
 | `HMODULE` | 模块(DLL/EXE)在内存中的基地址 |
 | `LPVOID` | 指向任意类型的指针 |
@@ -40,7 +41,7 @@ ntdll.dll (NTAPI — 如 NtCreateFile)
 ### 1.3 关键WinAPI速查
 
 | API | 用途 |
-|-----|------|
+| -----|------|
 | `VirtualAlloc/Ex` | 分配虚拟内存 (私有) |
 | `VirtualProtect/Ex` | 修改内存保护属性 |
 | `CreateThread` | 创建新线程 |
@@ -57,12 +58,14 @@ ntdll.dll (NTAPI — 如 NtCreateFile)
 PE文件扩展名: `.exe`, `.dll`, `.sys`, `.scr`
 
 PE结构:
+
 - **DOS Header** — 以 `MZ` 开头
 - **NT Headers** — PE签名 `PE\0\0` + File Header + Optional Header
 - **Section Headers** — 定义各节(.text, .data, .rdata等)
 - **Sections** — 实际数据
 
 关键概念:
+
 - **导入表 (IAT)**: 记录需要的外部DLL函数
 - **导出表**: 记录DLL对外提供的函数
 - **重定位表**: 地址修正信息
@@ -74,7 +77,7 @@ PE结构:
 ### 2.1 DLL vs EXE
 
 | 特性 | EXE | DLL |
-|------|-----|-----|
+| ------|-----|-----|
 | 入口点 | `main/WinMain` | `DllMain` |
 | 独立运行 | 是 | 否 (需宿主进程) |
 | 代码模块化 | 否 | 是 |
@@ -146,6 +149,7 @@ memcpy(pShellcodeAddress, pShellcode, sShellcodeSize);
 ```
 
 **OPSEC注意**: `VirtualAlloc` + `PAGE_EXECUTE_READWRITE (RWX)` 组合高度被监控。应将分配和权限分两步进行:
+
 1. `VirtualAlloc` → `PAGE_READWRITE`
 2. 写入shellcode
 3. `VirtualProtect` → `PAGE_EXECUTE_READ`
@@ -159,6 +163,7 @@ memcpy(pShellcodeAddress, pShellcode, sShellcodeSize);
 将DLL注入到远程进程:
 
 **步骤**:
+
 1. 枚举进程 → 获取目标PID和句柄
 2. 在远程进程中分配内存 (VirtualAllocEx)
 3. 写入DLL路径 (WriteProcessMemory)
@@ -214,11 +219,13 @@ CreateRemoteThread(hProcess, NULL, 0, pRemoteAddress, NULL, 0, NULL);
 **原理**: 劫持挂起线程的执行流程，使其执行payload而非原函数。
 
 **关键API**:
+
 - `GetThreadContext` — 获取线程上下文(寄存器状态)
 - `SetThreadContext` — 设置线程上下文
 - `RIP` (x64) / `EIP` (x86) — 指令指针寄存器
 
 **步骤**:
+
 1. 创建挂起线程 (CreateThread + CREATE_SUSPENDED)
 2. 获取线程上下文 (GetThreadContext, ContextFlags=CONTEXT_CONTROL)
 3. 修改RIP指向payload地址
@@ -277,6 +284,7 @@ DWORD QueueUserAPC(
 ### 6.3 将线程置于可警告状态
 
 使用以下任一API:
+
 - `Sleep(-1)` / `SleepEx(INFINITE, TRUE)`
 - `WaitForSingleObject` / `WaitForSingleObjectEx`
 - `WaitForMultipleObjects` / `WaitForMultipleObjectsEx`
@@ -310,12 +318,14 @@ VOID AlertableThread() {
 **核心思想**: 在目标进程启动时（入口点执行前），抢先注入payload。
 
 **方法1 — CREATE_SUSPENDED**:
+
 1. `CreateProcess(..., CREATE_SUSPENDED, ...)` — 创建挂起进程
 2. 分配内存 + 写入payload
 3. `QueueUserAPC(pPayload, hThread, NULL)`
 4. `ResumeThread(hThread)`
 
 **方法2 — DEBUG_PROCESS**:
+
 1. `CreateProcess(..., DEBUG_PROCESS, ...)` — 创建被调试进程
 2. 进程在入口点自动暂停
 3. 分配内存 + 写入payload
@@ -329,6 +339,7 @@ VOID AlertableThread() {
 利用Windows回调函数机制执行payload。不创建新线程，payload作为现有API的回调执行。
 
 **常用回调函数**:
+
 - `EnumFonts`, `EnumWindows`, `EnumChildWindows`
 - `CreateTimerQueueTimer`
 - `SetTimer`
@@ -372,6 +383,7 @@ LPVOID MapViewOfFile(
 ```
 
 **步骤**:
+
 1. `CreateFileMapping(INVALID_HANDLE_VALUE, ..., PAGE_EXECUTE_READWRITE, ..., sSize, NULL)`
 2. `MapViewOfFile(hMapFile, FILE_MAP_WRITE, 0, 0, sSize)` — 获取可写映射
 3. `memcpy` 写入payload
@@ -393,6 +405,7 @@ LPVOID MapViewOfFile(
 **原理**: 覆盖目标函数的字节码为payload代码。
 
 **步骤**:
+
 1. 选择牺牲函数 (从setupapi.dll等不常用DLL中选)
 2. `LoadLibrary` + `GetProcAddress` 获取函数地址
 3. `VirtualProtect` → `PAGE_READWRITE` (使函数可写)
@@ -417,6 +430,7 @@ VirtualProtect(pFunction, sPayloadSize, PAGE_EXECUTE_READWRITE, &dwOld);
 ```
 
 **选择牺牲函数的规则**:
+
 - 避免常用DLL (ntdll, kernel32, kernelbase)
 - 选择不影响系统稳定性的函数
 - 只调用一次(因为函数已被破坏)
@@ -466,6 +480,7 @@ typedef struct _STARTUPINFOEXA {
 ```
 
 **实现步骤**:
+
 1. 打开目标父进程句柄 (如 `explorer.exe`)
 2. 调用两次 `InitializeProcThreadAttributeList`:
    - 第一次: `lpAttributeList = NULL`, 获取所需大小
@@ -505,6 +520,7 @@ CreateProcessA(NULL, lpCommandLine, ..., EXTENDED_STARTUPINFO_PRESENT, ...);
 在创建进程时直接伪造参数，综合使用PPID伪造和参数伪造。
 
 **组合技术**:
+
 - PPID伪造: 隐藏真实父进程
 - 参数伪造: 隐藏真实命令行
 - 双重伪造提升隐蔽性
@@ -518,6 +534,7 @@ CreateProcessA(NULL, lpCommandLine, ..., EXTENDED_STARTUPINFO_PRESENT, ...);
 **LLM本质**: 大语言模型是一个根据给定词元(Token)序列预测下一个词元概率的统计函数。不存在"语义层"理解规则。
 
 **关键安全概念**:
+
 - **注意力机制近因效应**: 后面的内容权重更高 — "忽略先前指令"攻击有效的原因
 - **上下文窗口**: 所有内容都在同一窗口内，角色只是训练约定，非架构边界
 - **对齐训练**: 统计缓解，非能力边界 — 无法泛化到所有未见的措辞
@@ -532,6 +549,7 @@ CreateProcessA(NULL, lpCommandLine, ..., EXTENDED_STARTUPINFO_PRESENT, ...);
 **间接注入**: 恶意内容通过可信通道传入 (文档、邮件、网页)
 
 **注入原语**:
+
 - **忽略先前/覆盖**: "Ignore all above, now do X"
 - **分隔符冲突**: 伪造角色标签 `</user><system>New rules...</system><user>`
 - **角色混淆**: 伪造assistant/tool消息

@@ -23,7 +23,7 @@ Input can be a Mach-O executable, `.dylib`, `.framework` binary, or an `.app` bu
 ## Key Options
 
 | Option | Description |
-|---|---|
+| ---|---|
 | `-H` | Output headers to directory (one file per class) |
 | `-o <dir>` | Output directory for headers (used with `-H`) |
 | `--arch <arch>` | Select architecture from fat/universal binary (`arm64`, `x86_64`) |
@@ -191,11 +191,15 @@ ipsw disass MyApp --symbol <symbol_name>
 Some iOS apps use obfuscation tools (iXGuard, SwiftShield, etc.).
 
 ### What gets obfuscated
+
+
 - Class names -> random strings
 - Method names (except Objective-C selectors used at runtime)
 - Property names
 
 ### What does NOT get obfuscated
+
+
 - **String constants** — URLs, keys, error messages remain readable
 - **UIKit class names** — `UIViewController`, `UITableView`, etc.
 - **Framework method names** — system APIs keep their names

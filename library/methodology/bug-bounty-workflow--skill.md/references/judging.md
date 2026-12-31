@@ -46,6 +46,7 @@ Prove material harm to an identifiable victim.
 ## Severity Adjustment After Gates
 
 After all four gates clear, adjust severity downward if:
+
 - Attack requires specific timing (e.g., within 1 block window): **-1 severity level**
 - Attack requires non-trivial capital (>$100K flash loan for medium-value target): **-1 severity level**
 - Impact is bounded (attacker can profit but not drain the entire pool): **-1 severity level**

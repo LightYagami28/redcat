@@ -15,6 +15,7 @@ Local admin can enumerate all system-wide token handles via `NtQuerySystemInform
 **Primary tokens** — created on interactive logon (console/RDP). Associated w/ process. Credentials in LSASS for SSO. Duplicable → spawn new processes as logged-in user.
 
 **Impersonation tokens** — created on remote logon (SMB/WinRM). Associated w/ thread. No LSASS credentials. `SecurityImpersonationLevel` values:
+
 - `SecurityAnonymous` — cannot identify
 - `SecurityIdentification` — can identify, not impersonate
 - `SecurityImpersonate` — impersonate on local system

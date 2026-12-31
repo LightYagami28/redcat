@@ -13,7 +13,7 @@ Laboratorio virtualizado creado por r4ulcl que simula redes WiFi completas usand
 ### Retos Disponibles
 
 | Tipo | Retos |
-|------|-------|
+| ------|-------|
 | Redes abiertas (OPN) | Captura trafico, portales cautivos |
 | WPA2-PSK | Handshake capture + crackeo, PMKID |
 | WPA3-SAE | Transition mode downgrade |

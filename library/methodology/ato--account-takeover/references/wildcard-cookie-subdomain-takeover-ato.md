@@ -85,7 +85,7 @@ HTTP/1.1 200 OK
 ### Token Architecture
 
 | Token | Scope | Used For |
-|---|---|---|
+| ---|---|---|
 | `authtoken` cookie | `*.target.example.com` (wildcard) | Sent automatically by browser for any subdomain resource requests |
 | Session token (e.g., `skypetoken`) | App API | All authenticated API operations |
 

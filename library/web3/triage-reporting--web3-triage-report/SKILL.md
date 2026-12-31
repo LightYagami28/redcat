@@ -40,6 +40,7 @@ Go to the Immunefi program page. Find "Impacts in Scope."
 Match your bug to one of these EXACTLY.
 
 Example impact tiers:
+
 - "Direct theft of any user funds" — Critical
 - "Permanent freezing of funds" — Critical
 - "Protocol insolvency" — Critical
@@ -68,6 +69,7 @@ If the bug is in Aave, Uniswap, OpenZeppelin, or any external dependency: **KILL
 "Admin can set parameter X which under condition Y creates DoS" = borderline.
 
 Salvage path: can the bug trigger WITHOUT the admin doing anything unusual?
+
 - If yes: valid
 - If no: likely invalid (requires admin mistake — almost always out of scope)
 
@@ -93,6 +95,7 @@ If profit < cost: KILL IT.
 ```
 
 Example:
+
 - DoS via dust harvest: costs 1 wei USDC + gas, disables yield for $81K TVL → VIABLE.
 - Withdraw-fee arbitrage: fee (0.1%) > diluted yield from attack → NOT profitable → KILL IT.
 
@@ -113,7 +116,7 @@ If yes: **KILL IT.**
 Score = Impact × Likelihood × Exploitability (each 1–3)
 
 | | Impact=1 (info leak) | Impact=2 (partial) | Impact=3 (theft/freeze) |
-|--|--|--|--|
+| --|--|--|--|
 | L=1 E=1 | 1 (Info) | 2 (Low) | 3 (Low) |
 | L=2 E=2 | 4 (Medium) | 8 (High) | 12 (High) |
 | L=3 E=3 | 9 (High) | 18 (Critical) | 27 (Critical) |
@@ -164,7 +167,7 @@ If your report can't pass this checklist: revise before submitting.
 ### SEVERITY DOWNGRADE TRIGGERS
 
 | Condition | Severity drops |
-|-----------|---------------|
+| -----------|---------------|
 | Requires specific admin configuration | -1 level |
 | Impact limited to a small subset of users | -1 level |
 | Requires long time window (>24h) to exploit | -1 level |
@@ -178,7 +181,7 @@ If your report can't pass this checklist: revise before submitting.
 ### VALID vs INVALID COMPARISON TABLE
 
 | Bug | Valid? | Reason |
-|-----|--------|--------|
+| -----|--------|--------|
 | DISTRIBUTOR_ROLE never granted → claimFor() permanently uncallable | **Valid (Medium)** | Deployment bug, not admin action, real impact on users |
 | `- 1` strands 1 wei per harvest | **Valid (Low/Info)** | Real, quantified, honest about minor impact |
 | Front-run harvest (acknowledged in prior audit) | **Invalid** | Known issue = instant rejection |
@@ -263,11 +266,13 @@ remainder, creating a silent fund loss on every harvest.
 
 **Root Cause:**
 The `- 1` subtraction creates a permanent accounting gap. The 1 wei:
+
 - Is NOT sent to the protocol fee recipient (owner)
 - Is NOT distributed to users via `cumulativeRewardPerShare`
 - Remains locked in the contract indefinitely with no recovery mechanism
 
 **Attack Path (numbered, each step is a specific function call):**
+
 1. Owner sets `minYieldAmount` to minimum (1 * 10^6 = 1 USDC)
 2. `harvestTimePeriod` passes (24 hours by default)
 3. Yield accrued: 1 wei of aUSDC above totalSupply
@@ -287,6 +292,7 @@ The `- 1` subtraction creates a permanent accounting gap. The 1 wei:
 **Category:** Temporary freezing of funds
 
 **Quantified Impact:**
+
 - ernUSDC TVL: $69,300
 - ernUSDT TVL: $12,000
 - All accrued wBTC yield frozen for all depositors
@@ -341,6 +347,7 @@ if (rewardReceived == 0) {
 - Vulnerable code: `ContractName.sol` line X (deployed at `0x...`)
 - Related prior audit finding (if relevant): [explain why yours is DIFFERENT]
 - CWE/weakness class: [e.g., CWE-191: Integer Underflow]
+
 ```
 
 ---

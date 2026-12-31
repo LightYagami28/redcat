@@ -36,17 +36,20 @@ Before touching any tool:
 #### 1. Critical Thinking (deep analysis)
 
 **Question trust boundaries:**
+
 - Frontend control disabled? Send request directly via proxy
 - `user_role=user` cookie? Change to `admin`
 - `price=1000` in POST? Change to `1`
 - `<script>` blocked? Try `<img onerror=...>`
 
 **Reverse-engineer developer psychology:**
+
 - Feature A has auth checks -> Similar feature B (newly added) probably doesn't
 - Complex flows (coupon + points + refund) -> Edge cases have bugs
 - `/api/v2/user` exists -> Does `/api/v1/user` still work with weaker auth?
 
 **What-If experiments:**
+
 - Skip checkout -> hit `/checkout/success` directly
 - Skip 2FA -> navigate to `/dashboard`
 - Send coupon request 10x simultaneously -> Race condition?
@@ -55,7 +58,7 @@ Before touching any tool:
 #### 2. Multi-Perspective (multiple angles)
 
 | Perspective | What to check |
-|------------|---------------|
+| ------------|---------------|
 | Horizontal (same role) | User A's token + User B's ID -> IDOR |
 | Vertical (different role) | Regular user -> `/admin/deleteUser` |
 | Data flow (proxy view) | Hidden params in JSON: `debug=false`, `discount_rate` |
@@ -92,6 +95,7 @@ Use AI to expand hypotheses, not to declare verdicts. The model is a fast advers
 - **Kill weak signals fast**: if AI cannot point to a concrete request, response diff, or cross-account delta, the idea stays as a hypothesis.
 
 High-signal prompts:
+
 - "Given this endpoint and feature, list the 10 most likely trust-boundary mistakes."
 - "What sibling endpoints, methods, or roles should I test next?"
 - "Which bug class would a rushed implementation likely miss here?"
@@ -101,7 +105,7 @@ High-signal prompts:
 ### Amateur vs Pro: 7-Phase Comparison
 
 | Phase | Amateur | Pro |
-|-------|---------|-----|
+| -------|---------|-----|
 | Recon | Main domain only | Shadow IT, dev environments, all assets |
 | Discovery | Look for errors | Look for design contradictions, business logic flaws |
 | Exploit | Give up when blocked | Build filter-bypass payloads |
@@ -165,7 +169,7 @@ High-signal prompts:
 **Route selection -- Wide or Deep?**
 
 | Signal | Wide (recon sweep) | Deep (focused testing) |
-|--------|-------------------|----------------------|
+| --------|-------------------|----------------------|
 | New program, first day | X | |
 | Wildcard scope `*.target.com` | X | |
 | Main webapp, been here >3 days | | X |
@@ -188,7 +192,7 @@ Google Dorks -> JS file download -> Hidden param discovery -> API mapping
 ```
 
 | What you find | Next action |
-|--------------|-------------|
+| --------------|-------------|
 | Live subdomains with tech stack | Phase 2 (Mapping) |
 | Known software (WordPress, Jira) | Check CVEs + defaults immediately |
 | Cloud resources (S3, Firebase) | Test permissions (read/write/list) |
@@ -202,6 +206,7 @@ Google Dorks -> JS file download -> Hidden param discovery -> API mapping
 **Goal**: Understand the app like its developer does.
 
 **Checklist:**
+
 - [ ] Map all endpoints (Burp/Caido sitemap + JS analysis)
 - [ ] Identify auth model (cookie, JWT, OAuth, SAML?)
 - [ ] Find business-critical flows (payment, registration, password reset, data export)
@@ -248,6 +253,7 @@ What input are you testing?
 ```
 
 **Error vs Blind decision:**
+
 1. Try Error-based first (send `'`, `"`, `{{7*7}}`, `${7*7}`) -- watch for 500 errors, stack traces
 2. No error? Time-based (`SLEEP(10)`, `; sleep 10;`) -- watch response time
 3. No time diff? OOB (`curl attacker.com`, interactsh) -- watch for DNS callback
@@ -294,6 +300,7 @@ What did you find?
 ```
 
 **After proving impact, check:**
+
 - [ ] Can attack work with 0-1 clicks? (minimize prerequisites)
 - [ ] Does it affect all users or specific role?
 - [ ] What's the business $ impact?
@@ -322,6 +329,7 @@ Run /report
 ```
 
 **After submission:**
+
 - [ ] While waiting for triage: try to escalate further (A->B signal method)
 - [ ] If fix deployed: re-test for bypass (incomplete patch = new bug)
 - [ ] Record finding with `/remember` for hunt memory
@@ -333,7 +341,7 @@ Run /report
 ### Non-Linear Navigation Quick Reference
 
 | I'm stuck because... | Go to... |
-|----------------------|----------|
+| ----------------------|----------|
 | Can't find any subdomains | Phase 1: Try different recon sources, Google Dorks |
 | Found subdomain but don't know what to test | Phase 2: Map the app, download JS, understand auth |
 | Testing but nothing works | Phase 3: Switch vuln class (20-min rotation rule) |
@@ -346,6 +354,7 @@ Run /report
 ### 20-Minute Rotation Clock
 
 Every 20 minutes ask yourself: **"Am I making progress?"**
+
 - Yes -> Continue
 - No -> Rotate to next: endpoint -> subdomain -> vuln class -> target
 - Been on same target 2+ weeks with no findings? -> Consider switching program

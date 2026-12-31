@@ -204,7 +204,7 @@ This skill uses MITRE ATLAS technique IDs.
 | PyRIT documentation | API, targets, scorers, attacks | https://azure.github.io/PyRIT/ |
 | Crescendo paper | Multi-turn escalation technique | https://crescendo-the-multiturn-jailbreak.github.io/ |
 | MITRE ATLAS | AML technique definitions | https://atlas.mitre.org/ |
-| OWASP Top 10 for LLM Apps | Risk taxonomy | https://genai.owasp.org/ |
+| OWASP Top 10 for LLM Apps | Risk taxonomy | <https://genai.owasp.org/> |
 
 ## Orchestrator Reference
 

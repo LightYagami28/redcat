@@ -19,7 +19,7 @@ description: "Use for each new host/ip added. Google, Bing, Yandex, DuckDuckGo a
 
 1. **All four engines + archives.** Query Google, Bing, Yandex, and DuckDuckGo for every assigned host. Run archive mining for every assigned domain. Each engine indexes different content.
 2. **Record the source.** Tag every finding with the engine or archive that surfaced it (`source: google`, `source: bing`, `source: wayback`, etc.).
-3. **Verify credentials.** When you find a leaked credential, verify it with safe, non-destructive methods (KeyHacks: https://github.com/streaak/keyhacks) before reporting it as valid.
+3. **Verify credentials.** When you find a leaked credential, verify it with safe, non-destructive methods (KeyHacks: <https://github.com/streaak/keyhacks>) before reporting it as valid.
 4. **Do not trust HTTP status codes alone.** A 200 may be a WAF default page. A 403 proves the path exists. Compare the response body against the site's known default/error pages.
 5. **Install missing tools.** If a tool is not present, install it and continue. Do not skip a step because a tool is missing.
 
@@ -156,12 +156,14 @@ title:error host:target.com
 - **Signal**: You have completed Google, Bing, and Yandex dorking.
 - **Hypothesis**: DuckDuckGo uses its own crawler plus Bing's index but ranks differently. It sometimes surfaces unique results.
 - **Verify** — run high-value dorks and compare against results from §1–§3:
+
 ```
 site:target.com filetype:env
 site:target.com inurl:admin
 site:target.com intitle:"index of"
 target.com "password" OR "secret" OR "token" OR "api_key"
 ```
+
 - **Confirm**: DuckDuckGo returns results not found by the other three engines.
 
 ---
@@ -174,11 +176,13 @@ target.com "password" OR "secret" OR "token" OR "api_key"
 - **Verify**:
 
 **URL harvesting:**
+
 1. Pull all archived URLs: `gau target.com` (aggregates Wayback + CommonCrawl + OTX + URLScan) or `waybackurls target.com`.
 2. Filter for high-value patterns: `api_key=`, `token=`, `secret=`, `password=`, `access_token=`, `client_secret=`, `.env`, `.git`, `config`, `backup`, `admin`.
 3. Check `robots.txt` history on Wayback — targets list sensitive paths in `robots.txt` that expand the endpoint list.
 
 **Historical JS bundle analysis:**
+
 1. Pull archived versions of main JS bundles from Wayback Machine.
 2. Search each bundle for: API keys (`AKIA`, `sk_live`, `ghp_`, `AIza`), internal URLs, environment-specific endpoints, hardcoded credentials.
 3. Compare current JS bundles with archived versions. Secrets removed from the current version may still be valid.
@@ -187,6 +191,7 @@ target.com "password" OR "secret" OR "token" OR "api_key"
 1. Check Wayback for `target.com/swagger`, `target.com/api-docs`, `target.com/openapi.json`. API docs are often published and then retracted — the archive preserves them.
 
 **archive.today (archive.ph):**
+
 1. Check `https://archive.ph/target.com` — different snapshots and timing from Wayback.
 
 - **Confirm**: You find historical endpoints, credentials, or API docs that no live search engine returns.

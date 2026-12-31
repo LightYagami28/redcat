@@ -50,6 +50,7 @@ Six phases as a cycle, not a one-off project. Each run covers a sub-set of ATT&C
   # Example atomic test for T1003.001 LSASS dumping
   Invoke-AtomicTest T1003.001
   ```
+
 - **MITRE Caldera** — full-scenario emulation with an agent on endpoints. Fits multi-step chains.
 - **Hand-driven emulation** for TTPs without an atomic equivalent or for a target-specific environment. Document exactly what you did.
 - **Replay discipline**: document each execution (timestamp, target, parameters, result). Output goes to the evidence store.

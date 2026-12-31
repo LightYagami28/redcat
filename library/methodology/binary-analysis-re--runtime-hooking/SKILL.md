@@ -28,6 +28,7 @@ const addr = Module.findGlobalExportByName("open");   // static lookup; Module.g
 ```
 
 ### Interceptor
+
 ```javascript
 Interceptor.attach(ptr, {
     onEnter(args) { console.log("arg0:", args[0].toInt32(), args[1].readUtf8String()); },
@@ -53,6 +54,7 @@ Memory.scan(mod.base, mod.size, "48 89 5C 24 ?? 48 89 6C", {
 ```
 
 ### ObjC / Java
+
 ```javascript
 if (ObjC.available) {
     Interceptor.attach(ObjC.classes.ClassName["- methodName:"].implementation, {
@@ -117,6 +119,8 @@ Don't advise hooking `.init`/`.init_array`/constructors/`JNI_OnLoad` blindly (cr
 Emulate a code fragment/function offline — no full binary run. Use to: decode data by emulating the algorithm, bypass environment deps (JNI/syscalls/libc), trace suspicious logic without the real device.
 
 ### Principles
+
+
 1. **Load raw** — don't parse ELF/PE headers; map bytes into memory (only map needed segments when code references absolute addresses)
 2. **Identify deps** — hook external calls (JNI/syscall/libc/imports) and simulate responses
 3. **Use callbacks heavily** — `UC_HOOK_CODE/BLOCK/MEM_*/INTR`
@@ -125,7 +129,7 @@ Emulate a code fragment/function offline — no full binary run. Use to: decode 
 
 ### Environment simulation
 | Type | Examples | Strategy |
-|------|----------|----------|
+| ------|----------|----------|
 | libc | malloc/free/memcpy/strlen/printf | hook + implement in Python (bump allocator) |
 | JNI | GetStringUTFChars/FindClass/GetMethodID | fake JNIEnv table + RET stubs, hook stubs |
 | Syscalls | read/write/mmap/ioctl | `UC_HOOK_INTR`, dispatch by number |

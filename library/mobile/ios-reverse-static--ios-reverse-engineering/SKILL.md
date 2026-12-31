@@ -32,6 +32,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/check-deps.sh
 ```
 
 The output contains machine-readable lines:
+
 - `INSTALL_REQUIRED:<dep>` — must be installed before proceeding
 - `INSTALL_OPTIONAL:<dep>` — recommended but not blocking
 
@@ -42,6 +43,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/install-dep.sh
 ```
 
 The install script detects the OS and package manager, then:
+
 - Installs via Homebrew when available (`brew install blacktop/tap/ipsw`)
 - Falls back to downloading from GitHub releases to `~/.local/share/`, symlinks in `~/.local/bin/`
 - If installation fails, it prints the exact manual command and exits with code 2 — show these instructions to the user
@@ -69,6 +71,7 @@ For **Mach-O** binaries, **.dylib**, and **.framework** files: the script runs `
 On Linux, the Mach-O artifacts (`load-commands.txt`, `linked-libraries.txt`, `symbols.txt`, `macho-flags.txt`, `objc-info.txt`, entitlements) are produced via `ipsw macho info` instead of `otool`/`codesign`/`lipo`/`nm`, and plists are read via `python3` plistlib / `plistutil`. The output is equivalent to the macOS run.
 
 Options:
+
 - `-o <dir>` — Custom output directory (default: `<filename>-analysis`)
 - `--no-classdump` — Skip class-dump (faster, metadata-only analysis)
 - `--thin <arch>` — Extract a specific architecture from fat binaries (e.g., `arm64`)
@@ -149,6 +152,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/find-api-calls
 ```
 
 Additional options:
+
 - `--context N` — Show N lines of context around each match (recommended: `--context 3`)
 - `--report FILE` — Export results as a structured Markdown report
 - `--dedup` — Deduplicate results by endpoint/URL
@@ -184,6 +188,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/find-api-calls
 ```
 
 Then, for each discovered endpoint, read the surrounding source/strings to extract:
+
 - HTTP method and path
 - Base URL
 - Path parameters, query parameters, request body
@@ -219,6 +224,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/ios-reverse-engineering/scripts/find-api-calls
 ```
 
 Look for and flag:
+
 - **App Transport Security (ATS) exceptions** — `NSAllowsArbitraryLoads`, `NSExceptionDomains` with `NSExceptionAllowsInsecureHTTPLoads`
 - **Disabled certificate pinning** — custom `URLAuthenticationChallenge` handling that always trusts, `ServerTrustPolicy.disableEvaluation`
 - **Exposed secrets** — hardcoded passwords, API keys, encryption keys in strings or class-dump output

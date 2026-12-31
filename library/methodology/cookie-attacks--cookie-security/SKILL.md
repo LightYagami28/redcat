@@ -30,7 +30,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-|------------------------|-----------|-----------|
+| ------------------------|-----------|-----------|
 | XSS on any subdomain; session cookie has `Domain=.target.com` without `__Host-` prefix | Cookie tossing — override parent domain session cookie from subdomain | [cookie-tossing-subdomain.md](references/cookie-tossing-subdomain.md) |
 | Subdomain takeover possible; CSRF token stored in cookie | Cookie tossing — fixate CSRF token via subdomain, then submit forged request | [cookie-tossing-subdomain.md](references/cookie-tossing-subdomain.md) |
 | OAuth `state` parameter stored in cookie; subdomain controllable | Cookie tossing — manipulate OAuth state to redirect token to attacker | [cookie-tossing-subdomain.md](references/cookie-tossing-subdomain.md) |

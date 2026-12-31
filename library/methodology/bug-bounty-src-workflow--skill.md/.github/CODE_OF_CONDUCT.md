@@ -7,12 +7,14 @@ We are a community of security researchers, bug bounty hunters, and developers. 
 ## Our Standards
 
 **Expected:**
+
 - Respectful, constructive communication
 - Sharing knowledge and techniques that help others improve
 - Accepting feedback gracefully and giving it kindly
 - Crediting others for their work and findings
 
 **Not acceptable:**
+
 - Harassment, personal attacks, or discriminatory language
 - Sharing others' private information without consent
 - Using this toolkit or community to conduct unauthorized testing

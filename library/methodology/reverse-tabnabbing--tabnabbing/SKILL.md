@@ -23,7 +23,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-|------------------------|-----------|-----------|
+| ------------------------|-----------|-----------|
 | `<a target="_blank">` with no `rel` attribute | Reverse tabnabbing via opener redirect | [tabnabbing-overview.md](references/tabnabbing-overview.md) |
 | `<a target="_blank" rel="">` (empty rel) | Reverse tabnabbing via opener redirect | [tabnabbing-overview.md](references/tabnabbing-overview.md) |
 | User-generated content renders `target="_blank"` links | Attacker-posted link tabnabbing | [tabnabbing-overview.md](references/tabnabbing-overview.md) |

@@ -27,7 +27,7 @@ NTSTATUS NtCreateThreadEx(
 ### CreateFlags
 
 | Flag | Value | Meaning |
-|---|---|---|
+| ---|---|---|
 | THREAD_CREATE_FLAGS_CREATE_SUSPENDED | 0x0001 | Thread starts suspended; resume with NtResumeThread |
 | THREAD_CREATE_FLAGS_SKIP_THREAD_ATTACH | 0x0002 | Skip DLL_THREAD_ATTACH notifications on DllMain chain |
 | THREAD_CREATE_FLAGS_HIDE_FROM_DEBUGGER | 0x0004 | Thread is hidden from `CreateToolhelp32Snapshot` / debugger |
@@ -171,6 +171,7 @@ And two flavors based on delivery:
 ### Alertable state
 
 A thread enters alertable state when blocking in one of:
+
 - `SleepEx(ms, TRUE)`
 - `WaitForSingleObjectEx(handle, timeout, TRUE)`
 - `WaitForMultipleObjectsEx(..., TRUE)`
@@ -206,6 +207,7 @@ Adds API support for further parameter control. Cleaner replacement for the old 
 ### APC injection technique
 
 Classic APC injection:
+
 1. Target thread exists and periodically sleeps alertable (rare in practice)
 2. Allocate remote shellcode
 3. `NtQueueApcThread(target_thread, shellcode_addr, NULL, NULL, NULL)`
@@ -218,6 +220,7 @@ Modern variant with Special User APC:
 4. Fires on next user-mode transition (any syscall return by the thread)
 
 "Early Bird" APC injection:
+
 1. `NtCreateUserProcess(target_binary, CREATE_SUSPENDED)` — child starts suspended
 2. Shellcode written via `NtWriteVirtualMemory`
 3. `NtQueueApcThread(child_main_thread, shellcode)`

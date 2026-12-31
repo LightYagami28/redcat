@@ -39,6 +39,7 @@ curl -s "https://docs.google.com/document/d/${DOCID}/export?format=txt"
 ## Maps Reviews — Location Data
 
 Google Maps reviews reveal:
+
 - Locations visited (business names, addresses)
 - Review patterns (frequency = regularity of visits)
 - Profile photo in reviews context
@@ -76,6 +77,7 @@ ghunt play target@gmail.com
 ## Epieos (GHunt Web Alternative)
 
 `https://epieos.com` — web interface wrapping similar Google OSINT:
+
 - Enter email → returns Google profile, Gaia ID, linked services
 - No cookie auth needed (uses their backend)
 - Free tier: limited queries

@@ -115,7 +115,7 @@ The following tests are from [Atomic Red Team](https://github.com/redcanaryco/at
 ### Atomic Test 1: DLL Search Order Hijacking - amsi.dll
 
 Adversaries can take advantage of insecure library loading by PowerShell to load a vulnerable version of amsi.dll in order to bypass AMSI (Anti-Malware Scanning Interface)
-https://enigma0x3.net/2017/07/19/bypassing-amsi-via-com-server-hijacking/
+<https://enigma0x3.net/2017/07/19/bypassing-amsi-via-com-server-hijacking/>
 
 Upon successful execution, powershell.exe will be copied and renamed to updater.exe and load amsi.dll from a non-standard path.
 

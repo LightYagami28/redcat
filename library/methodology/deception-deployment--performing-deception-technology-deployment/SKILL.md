@@ -40,6 +40,7 @@ mitre_attack:
 ## When to Use
 
 Use this skill when:
+
 - SOC teams need high-fidelity detection of post-compromise lateral movement with near-zero false positives
 - Existing detection tools miss advanced attackers who avoid triggering threshold-based alerts
 - The organization wants to detect credential abuse by planting fake credentials as honeytokens
@@ -261,7 +262,7 @@ Regularly update decoys to maintain believability:
 ## Key Concepts
 
 | Term | Definition |
-|------|-----------|
+| ------|-----------|
 | **Honeypot** | Decoy system mimicking real infrastructure to attract and detect attackers in the network |
 | **Honeytoken** | Fake credential, file, or data record that triggers an alert when accessed or used |
 | **Canary** | Lightweight deception device or token that alerts on any interaction (Thinkst Canary platform) |

@@ -23,7 +23,7 @@ A guide for Android security researchers to bypass Play Integrity API checks dur
 ### Key Verdict Fields
 
 | Field | Purpose |
-|-------|--------|
+| -------|--------|
 | `appIntegrity` | APK build/signature match (no repack/tamper) |
 | `deviceIntegrity` | Genuine & certified device, locked bootloader, no root/system tamper |
 | `accountDetails` | Installation via Google Play |
@@ -51,18 +51,18 @@ Instead of forging Google's JWT (impossible), **spoof the signals Google evaluat
 ### Required Tools
 
 | Tool | Purpose | Link |
-|------|---------|------|
-| **ReZygisk** | Root hiding (or ZygiskNext) | https://github.com/PerformanC/ReZygisk |
-| **TrickyStore** | Key attestation spoofing (Magisk module) | https://github.com/5ec1cff/TrickyStore |
-| **Tricky Addon** | Target list for TrickyStore | https://github.com/KOWX712/Tricky-Addon-Update-Target-List |
-| **KSU Web UI** | UI helper to drive TrickyStore | https://github.com/adivenxnataly/KsuWebUI |
+| ------|---------|------|
+| **ReZygisk** | Root hiding (or ZygiskNext) | <https://github.com/PerformanC/ReZygisk> |
+| **TrickyStore** | Key attestation spoofing (Magisk module) | <https://github.com/5ec1cff/TrickyStore> |
+| **Tricky Addon** | Target list for TrickyStore | <https://github.com/KOWX712/Tricky-Addon-Update-Target-List> |
+| **KSU Web UI** | UI helper to drive TrickyStore | <https://github.com/adivenxnataly/KsuWebUI> |
 
 ### Validation Tools
 
 | Tool | Purpose |
-|------|--------|
-| **Play Integrity API Checker** | Verify integrity flags | https://play.google.com/store/apps/details?id=gr.nikolasspyr.integritycheck |
-| **Key Attestation** | Check bootloader/attestation chain | https://github.com/vvb2060/KeyAttestation |
+| ------|--------|
+| **Play Integrity API Checker** | Verify integrity flags | <https://play.google.com/store/apps/details?id=gr.nikolasspyr.integritycheck> |
+| **Key Attestation** | Check bootloader/attestation chain | <https://github.com/vvb2060/KeyAttestation> |
 
 ### Background Reading
 
@@ -144,7 +144,7 @@ Instead of forging Google's JWT (impossible), **spoof the signals Google evaluat
 ## Troubleshooting
 
 | Issue | Likely Cause | Solution |
-|-------|--------------|----------|
+| -------|--------------|----------|
 | `MEETS_BASIC_INTEGRITY` fails | Root not hidden | Verify ReZygisk installed, Zygisk disabled, Magisk Hide enabled |
 | `MEETS_DEVICE_INTEGRITY` fails | Keybox revoked or invalid | Download fresh keybox, check TrickyStore configuration |
 | `MEETS_STRONG_INTEGRITY` fails | Patch level not spoofed | Run "Set Security Patch" in TrickyStore |

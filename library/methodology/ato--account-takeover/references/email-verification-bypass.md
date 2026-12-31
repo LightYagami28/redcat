@@ -30,6 +30,7 @@ Server validates token server-side but delegates authorization decision to clien
 ```
 
 **Bypass steps:**
+
 1. Navigate to confirmation URL with completely random token.
 2. Intercept response in Caido.
 3. Replace response body w/ `{"response":{"status":"success","externalID":null,"errors":[]}}`.
@@ -38,6 +39,7 @@ Server validates token server-side but delegates authorization decision to clien
 **Root cause:** No cryptographic binding between server's validation result and subsequent session creation.
 
 **Notes:**
+
 - Error codes (`1210` = invalid token, `1211` = no user associated) reveal validation logic.
 - Fragment-based routing (`#/register/confirm/`) means token may be processed client-side before any API call.
 
@@ -48,6 +50,7 @@ Server validates token server-side but delegates authorization decision to clien
 Magic link tokens bound to account session rather than re-validated against email address at consumption time. If account email changed between token issuance and token use, server confirms currently pending email rather than email token was issued for.
 
 **Attack chain:**
+
 1. Add `attacker@attacker.example.com` to account as secondary email — don't confirm.
 2. Request password reset magic link → sent to `attacker@attacker.example.com`.
 3. Before clicking link, change account's pending email to `victim@victim.example.com`.
@@ -63,10 +66,12 @@ Magic link tokens bound to account session rather than re-validated against emai
 Social sign-up flow prompts for email when OAuth provider supplies none. Endpoint sending verification code also returns code in its response body. Same code accepted by verification endpoint.
 
 **Affected endpoint pattern:**
+
 - `POST /signin/term_accept/one_more` — triggers email send; **returns `code` in response body**
 - `GET /signin/term_accept/verify_email?code=XXX` — accepts same `code` w/o verifying email delivery
 
 **Exploitation:**
+
 1. Initiate social provider sign-up using account with no registered email.
 2. When prompted, enter victim's email address.
 3. Capture API response from trigger endpoint — contains `code=XXX`.
@@ -87,6 +92,7 @@ Content-Type: application/x-www-form-urlencoded
 
 name=Attacker&team=AttackerTeam&email=victim@company.com&password=attacker123
 ```
+
 Response: `302 → /dashboard` (no verification required)
 
 **Step 2:** Navigate to Switch Accounts — all teams/workspaces for `victim@company.com` are listed.
@@ -94,6 +100,7 @@ Response: `302 → /dashboard` (no verification required)
 **Step 3:** Click on victim's team/workspace → full access.
 
 **Indicators:**
+
 - No email verification during signup
 - Duplicate email registration accepted
 - "Switch Accounts" / "Switch Workspace" / multi-team feature
@@ -135,6 +142,7 @@ No confirmation email is sent.
 **Step 4:** Set password on new centralized identity linked to victim's email.
 
 **Key indicators to test:**
+
 - GraphQL mutations or REST endpoints for profile updates returning success w/o confirmation
 - No notification sent to old or new email after email change
 - No re-authentication required before email change
@@ -148,6 +156,7 @@ No confirmation email is sent.
 Enterprise email security gateways (Proofpoint, Mimecast, Symantec, Microsoft Defender for Office 365 Safe Links) automatically fetch and open every link in incoming emails for threat scanning. If app triggers email verification on bare HTTP GET, security bot verifies email address without any action from real owner.
 
 **Attack chain:**
+
 1. Register account w/ attacker's own email.
 2. Change account email to corporate address at target organization known to use aggressive link-scanning bots.
 3. Verification email sent to corporate address.
@@ -155,11 +164,13 @@ Enterprise email security gateways (Proofpoint, Mimecast, Symantec, Microsoft De
 5. Platform marks corporate email as verified — no real owner action required.
 
 **Detection indicators:**
+
 - Verification event follows email delivery within seconds
 - Non-human User-Agent or known scanning IP range in verification request
 - No corresponding login session from new email's domain after verification
 
 **Remediation:**
+
 - Require secondary confirmation step after page load (CSRF token via POST) rather than verifying on bare GET
 - Gate verification on rendered page click, not URL fetch
 
@@ -168,6 +179,7 @@ Enterprise email security gateways (Proofpoint, Mimecast, Symantec, Microsoft De
 ## Validation
 
 For each variant, confirm impact by:
+
 1. Attempting to log in using attacker-controlled credentials.
 2. Accessing account data, settings, or linked workspaces to demonstrate control.
 3. Confirming victim received no notification at any point.

@@ -205,7 +205,7 @@ done
 ## Troubleshooting
 
 | Issue | Solution |
-|-------|----------|
+| -------|----------|
 | `klist: No credentials cache found` | Check `KRB5CCNAME` env var or use `klist -l` to list available caches |
 | `keyctl: Operation not permitted` | Need root or CAP_SYS_ADMIN capability |
 | `kcm_ctl: Connection refused` | KCM socket may be at `/run/.heim_org.h5l.kcm-socket` instead |

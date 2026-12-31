@@ -57,11 +57,13 @@ Some providers allow accounts with unconfirmed email. Attacker registers OAuth a
 App maps OAuth identities to internal accounts using mutable attribute (username, display name, email) instead of immutable `sub`.
 
 **Immutable vs mutable:**
+
 - `sub` — stable unique per-user identifier; correct binding target
 - `email` — mutable; user can change it; Google Workspace allows email transfer
 - `username`/`name` — mutable; changeable on Twitter/X, GitHub, GitLab, Discord
 
 **Exploit (username recycling):**
+
 1. Create account linked to provider under `@alice`
 2. Change provider username to `@alice_new` (freeing `@alice`)
 3. Register new provider account as `@alice`
@@ -76,7 +78,7 @@ Firebase issues JWT immediately on signup — before email verification. If back
 **Indicators:**
 
 | Indicator | Where to Find |
-|-----------|---------------|
+| -----------|---------------|
 | `firebaseConfig` or `apiKey` | Page source, JS bundles |
 | Requests to `identitytoolkit.googleapis.com` | Network traffic |
 | `firebaseapp.com` in cookies/storage | Browser dev tools |

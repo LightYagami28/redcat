@@ -23,7 +23,7 @@ Stand up an AP that looks like (or is more attractive than) the legitimate targe
 ## Variants
 
 | Variant | Mechanic | Use Case |
-|---|---|---|
+| ---|---|---|
 | **Evil Twin** | Same ESSID + BSSID as legit AP | Open or PSK-known networks (ISP cafe Wi-Fi, public guest) |
 | **KARMA** | Respond "yes" to every probe request | Clients with broad PNLs (most older devices) |
 | **Mana** | Respond selectively to probes per-client | KARMA-aware MAC randomization defenses |
@@ -179,7 +179,7 @@ hcxdumptool -i wlan0mon --enable_status=15 --rds=2
 ## Detection Considerations
 
 | Defender Signal | Mitigation by Attacker |
-|---|---|
+| ---|---|
 | Rogue AP detection (BSSID not in WIPS allow-list) | Match real BSSID exactly + suppress own AP advertisement |
 | KARMA pattern (single AP responding to many ESSIDs) | Use Mana mode |
 | RSSI delta (your AP closer than legit) | Run from a distance, lower TX power |
@@ -220,4 +220,4 @@ mitmproxy --mode transparent --showhost --ssl-insecure
 - airgeddon: github.com/v1s1t0r1sh3r3/airgeddon
 - KARMA / Mana original talks (DEF CON, Sensepost research)
 - "Probing into the Past" research on PNL exploitation
-- Source: https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md
+- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

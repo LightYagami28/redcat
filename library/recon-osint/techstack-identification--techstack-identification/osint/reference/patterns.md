@@ -128,7 +128,7 @@ Headers: `Server`, `X-Powered-By`, `Set-Cookie`. HTML: `meta[name=generator]`, `
 ### Migration patterns
 
 | From → To | Indicators | Timeline |
-|-----------|-----------|----------|
+| -----------|-----------|----------|
 | WordPress → React/Next.js | `/wp-content/` disappears; React globals + `/_next/` appear | 6-18 mo |
 | AngularJS → Angular | `ng-app` removed; `ng-version` appears | 12-24 mo |
 | jQuery → React/Vue | jQuery CDN removed; SPA globals + bundle URLs | 6-12 mo |

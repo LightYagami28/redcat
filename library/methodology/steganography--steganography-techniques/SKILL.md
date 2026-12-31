@@ -20,6 +20,7 @@ Before going deep, consider loading:
 ### Tool Reference
 
 Also load [STEGO_TOOLS_GUIDE.md](./STEGO_TOOLS_GUIDE.md) when you need:
+
 - Tool installation instructions and dependencies
 - Detailed command reference for each stego tool
 - Workflow patterns for specific file types

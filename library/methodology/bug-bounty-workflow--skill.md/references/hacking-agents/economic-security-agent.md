@@ -47,6 +47,7 @@ Other agents cover code bugs and races. You own: oracle manipulation, flash loan
 ### Profitability Threshold
 
 For every attack, estimate:
+
 - **Capital required:** Minimum flash loan or owned capital to execute.
 - **Expected profit:** Conservative estimate after gas costs.
 - **Attack cost:** Gas + any fees paid.

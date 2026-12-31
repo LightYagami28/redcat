@@ -14,9 +14,11 @@ description: Flag allow rules permitting cleartext protocols (FTP, Telnet, HTTP,
 Scans `action=allow` rules for destination ports carrying unencrypted protocols: 20/21 (FTP), 23 (Telnet), 25 (SMTP), 53 (DNS plain), 69 (TFTP), 80 (HTTP), 110 (POP3), 143 (IMAP), 161 (SNMPv1/v2c), 389 (LDAP), 514 (plain syslog), 1433 (plain MSSQL). Emits one finding per rule (breaks after the first cleartext-port match). Distinct from admin-services-exposure — captures cleartext whether or not it is administrative.
 
 ## Why this matters
+
 Cleartext protocols transmit credentials and payload in plain text. Any on-path attacker — ARP-poisoned LAN, compromised switch, open wireless, compromised ISP hop — can harvest session data passively. Data-in-transit tampering is also trivial on these flows. Most encryption-in-transit controls in modern frameworks (PCI DSS 4.2.1, HIPAA §164.312(e)(1)) explicitly require the encrypted alternative. The recommendation always names the encrypted equivalent (SSH for Telnet, HTTPS for HTTP, LDAPS for LDAP, etc.).
 
 ## Frameworks cited
+
 - PCI DSS v4.0.1 — `4.2.1` (strong cryptography during transmission), `8.3.2` (strong cryptography for authentication factors in transit)
 - HIPAA — `164.312(e)(1)` (transmission security — integrity + encryption)
 - NIST CSF 2.0 — `PR.DS-02` (data in transit protection)

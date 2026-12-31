@@ -9,6 +9,7 @@ Garbage-collect the hunt-memory directory. Reports current sizes, rotates oversi
 ## Why This Exists
 
 Append-only logs grow without bound. On active hunters:
+
 - `audit.jsonl` can reach 100 MB+ in months (every outbound request)
 - `patterns.jsonl` and `journal.jsonl` accumulate forever
 

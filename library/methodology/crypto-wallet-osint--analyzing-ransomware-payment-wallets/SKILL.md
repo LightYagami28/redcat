@@ -185,7 +185,7 @@ CLUSTER ANALYSIS:
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------|------------|
 | **UTXO** | Unspent Transaction Output; the fundamental unit of Bitcoin that tracks ownership through a chain of transactions |
 | **Cluster Analysis** | Grouping multiple Bitcoin addresses believed to be controlled by the same entity using common-input-ownership and change-address heuristics |
 | **Peel Chain** | A laundering pattern where funds are sent through many sequential transactions, each peeling off a small amount to a new address |

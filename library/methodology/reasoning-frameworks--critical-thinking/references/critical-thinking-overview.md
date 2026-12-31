@@ -25,7 +25,7 @@ Specialist briefs from `hunt-director` always include C6 directive pointing here
 `critical-thinking` and `council-thinking` solve different problems — no overlap.
 
 | Axis | `critical-thinking` | `council-thinking` |
-|---|---|---|
+| ---|---|---|
 | Purpose | Per-target Application Model + deviation hypotheses | Multi-mode router for analytical/creative thinking |
 | When | Phase 0 of every specialist, every dispatch | Strategic moments — campaign reassessment, plateau, no-findings, broad reasoning |
 | Caller | Specialist subagent (auto via C6) | Operator or director at decision points |

@@ -266,7 +266,7 @@ trivy image --scanners vuln,license --severity HIGH,CRITICAL app:latest
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------|------------|
 | CVE | Common Vulnerabilities and Exposures — standardized identifiers for publicly known security vulnerabilities |
 | Vulnerability DB | Trivy's regularly updated database aggregating CVE data from NVD, vendor advisories, and language-specific sources |
 | Misconfiguration | Security-relevant configuration issue in Dockerfiles, Kubernetes manifests, or IaC templates |
@@ -290,6 +290,7 @@ trivy image --scanners vuln,license --severity HIGH,CRITICAL app:latest
 **Context**: A team builds multi-stage Docker images and needs to scan the final production image before pushing to ECR, while also scanning the build stage for supply chain risks.
 
 **Approach**:
+
 1. Build the Docker image with `--target production` for the final stage
 2. Run Trivy with `--severity CRITICAL,HIGH --exit-code 1 --ignore-unfixed` to block on exploitable issues
 3. Generate an SBOM in CycloneDX format and store as a build artifact

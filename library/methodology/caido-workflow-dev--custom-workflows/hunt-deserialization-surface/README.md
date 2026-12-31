@@ -12,6 +12,7 @@ Maps insecure deserialization attack surfaces across all major serialization for
 ## Detection criteria
 
 **Request-side (serialized format detection):**
+
 - Java: `rO0AB` prefix in cookies/params/body; `H4sIAAAAAAAAAJ` (GZip+Java); Content-Type `application/x-java-serialized-object`
 - Apache Shiro: `rememberMe` cookie present
 - PHP: `O:\d+:"` or `a:\d+:\{` in cookies/params/body
@@ -21,6 +22,7 @@ Maps insecure deserialization attack surfaces across all major serialization for
 - Node.js: `_$ND_FUNC$_` or `__js_function` in request body
 
 **Response-side (error and type detection):**
+
 - Java errors: `ClassNotFoundException`, `java.io.InvalidClassException`, `java.io.StreamCorruptedException`
 - PHP errors: `unserialize(): Error at offset`
 - Python errors: `UnpicklingError`, `_pickle.UnpicklingError`
@@ -43,10 +45,10 @@ Maps insecure deserialization attack surfaces across all major serialization for
 
 - For Java (rO0AB): test with ysoserial gadget chains — CommonsCollections1-7, Spring1-2, Groovy1, JRMPClient
 - For Apache Shiro: try common default keys; use shiro-exploit or ysoserial with AES-CBC encryption
-- For PHP: enumerate classes with magic methods (__wakeup, __destruct, __toString); craft object injection chain
+- For PHP: enumerate classes with magic methods (__wakeup,__destruct, __toString); craft object injection chain
 - For .NET BinaryFormatter: use ysoserial.net with TypeConfuseDelegate, ActivitySurrogateSelectorFromFile, ObjectDataProvider
 - For __VIEWSTATE: check for machineKey in web.config exposure, error messages, or Padding Oracle; use ysoserial.net -p ViewState
-- For Python pickle: craft __reduce__ payload; test in Flask/Django session contexts
+- For Python pickle: craft **reduce__ payload; test in Flask/Django session contexts
 - For Ruby Marshal: target Gem::Requirement universal gadget chain
 - For Node.js node-serialize: inject IIFE payload via _$ND_FUNC$_function(){require('child_process').exec('id')}()
 

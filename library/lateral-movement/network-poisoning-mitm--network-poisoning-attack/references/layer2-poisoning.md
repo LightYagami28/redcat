@@ -30,6 +30,7 @@ bettercap -iface eth0 -caplet arp-mitm.cap
 ### 1.2 Proxy 模式 vs Rerouting 模式
 
 **Proxy 模式**（any.proxy）：
+
 - 将特定目标端口的流量重定向到攻击者本地端口
 - 适合 SMB/HTTP 等需要中继的场景
 - 攻击者在本地端口运行 ntlmrelayx
@@ -44,6 +45,7 @@ any.proxy on
 ```
 
 **Rerouting 模式**（iptables 转发）：
+
 - 通过 iptables 规则转发所有流量
 - 适合全量流量监听（嗅探密码、会话劫持等）
 

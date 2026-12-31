@@ -138,7 +138,7 @@ npx -y tsx caido-client.ts edit <id> --path /api/user/1001 --session <session-id
 ```
 
 | Option | Description |
-|--------|-------------|
+| --------|-------------|
 | `--method <METHOD>` | Change HTTP method |
 | `--path <path>` | Change request path |
 | `--set-header <Name: Value>` | Add or replace a header (repeatable) |

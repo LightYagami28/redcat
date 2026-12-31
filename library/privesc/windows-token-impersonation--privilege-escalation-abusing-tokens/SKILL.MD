@@ -41,6 +41,7 @@ Or use the embedded script from [Lee Holmes' post](https://www.leeholmes.com/adj
 Allows impersonation of any token if a handle can be obtained. Exploit by inducing a Windows service (DCOM) to perform NTLM authentication against an exploit.
 
 **Tools:**
+
 - [JuicyPotato](https://github.com/ohpe/juicy-potato)
 - [RogueWinRM](https://github.com/antonioCoco/RogueWinRM) (requires WinRM disabled)
 - [SweetPotato](https://github.com/CCob/SweetPotato)
@@ -53,6 +54,7 @@ Allows impersonation of any token if a handle can be obtained. Exploit by induci
 Similar to SeImpersonatePrivilege. Allows assigning a primary token to a new/suspended process.
 
 **Method:**
+
 1. Acquire privileged impersonation token
 2. Derive primary token using `DuplicateTokenEx`
 3. Create new process with `CreateProcessAsUser` or set token on suspended process
@@ -64,6 +66,7 @@ Similar to SeImpersonatePrivilege. Allows assigning a primary token to a new/sus
 Allows using `KERB_S4U_LOGON` to get impersonation tokens for any user without credentials.
 
 **Capabilities:**
+
 - Get impersonation token for any user
 - Add arbitrary groups (e.g., Administrators) to token
 - Set token integrity level to "medium"
@@ -82,6 +85,7 @@ Grants read access to any file, useful for reading password hashes from registry
 ```
 
 **Tools:**
+
 - [Acl-FullControl.ps1](https://github.com/Hackplayers/PsCabesha-tools/blob/master/Privesc/Acl-FullControl.ps1)
 - [SeBackupPrivilegeCmdLets](https://github.com/giuliano108/SeBackupPrivilege/tree/master/SeBackupPrivilegeCmdLets/bin/Debug)
 
@@ -96,6 +100,7 @@ Grants read access to any file, useful for reading password hashes from registry
 Grants write access to any system file regardless of ACL.
 
 **Exploitation:**
+
 - Modify services
 - DLL Hijacking
 - Set debuggers via Image File Execution Options
@@ -108,10 +113,12 @@ Grants write access to any system file regardless of ACL.
 Powerful privilege for token impersonation, even without SeImpersonatePrivilege.
 
 **Conditions:**
+
 - Target token must belong to same user
 - Target token integrity level ≤ current process integrity level
 
 **Capabilities:**
+
 - Create impersonation tokens
 - Add privileged group SIDs to tokens
 
@@ -131,6 +138,7 @@ Allows loading/unloading device drivers via registry entries.
 - `Type`: `SERVICE_KERNEL_DRIVER` (0x00000001)
 
 **Exploitation:**
+
 1. Load buggy kernel driver (e.g., szkg64.sys - CVE-2018-15732)
 2. Exploit driver vulnerability
 3. Or unload security drivers: `fltMC sysmondrv`
@@ -182,6 +190,7 @@ mimikatz # sekurlsa::logonpasswords
 #### Get NT SYSTEM Shell
 
 **Tools:**
+
 - [SeDebugPrivilege-Exploit (C++)](https://github.com/bruno-1337/SeDebugPrivilege-Exploit)
 - [SeDebugPrivilegePoC (C#)](https://github.com/daem0nc0re/PrivFu/tree/main/PrivilegedOperations/SeDebugPrivilegePoC)
 - [psgetsys.ps1](https://raw.githubusercontent.com/decoder-it/psgetsystem/master/psgetsys.ps1)
@@ -199,6 +208,7 @@ import-module psgetsys.ps1
 Allows opening raw volume device handles for direct disk I/O, bypassing NTFS ACLs.
 
 **Exploitation:**
+
 - Copy bytes of any file by reading underlying blocks
 - Exfiltrate machine private keys from `%ProgramData%\Microsoft\Crypto\`
 - Read registry hives, SAM/NTDS via VSS
@@ -209,7 +219,7 @@ Allows opening raw volume device handles for direct disk I/O, bypassing NTFS ACL
 ## Privilege Summary Table
 
 | Privilege | Impact | Tool Type | Key Technique |
-|-----------|--------|-----------|---------------|
+| -----------|--------|-----------|---------------|
 | SeAssignPrimaryToken | Admin | 3rd party | Potato tools (juicy, rotten) |
 | SeBackup | Threat | Built-in | `robocopy /b` for sensitive files |
 | SeCreateToken | Admin | 3rd party | `NtCreateToken` for arbitrary tokens |

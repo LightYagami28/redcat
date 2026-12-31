@@ -10,6 +10,7 @@ description: "Automated vulnerability patch generation methodology. Given vulner
 ## Overview
 
 This methodology produces secure patches for vulnerable code found during white-box code review. Every fix must be:
+
 1. **Minimal** — change only the vulnerable lines, nothing else
 2. **Correct** — eliminates the vulnerability without breaking functionality
 3. **Context-aware** — uses the same framework and coding style as the original
@@ -18,8 +19,10 @@ This methodology produces secure patches for vulnerable code found during white-
 ## Fix Strategy by Bug Class
 
 ### SQL Injection
+
+
 | Pattern | Vulnerable | Fixed |
-|---------|-----------|-------|
+| ---------|-----------|-------|
 | String concat | `"SELECT * FROM t WHERE id = " + uid` | Parameterized query with placeholder |
 | f-string | `f"SELECT * FROM t WHERE name = '{name}'"` | `cursor.execute("SELECT * FROM t WHERE name = %s", (name,))` |
 | ORM raw() | `User.objects.raw("SELECT * FROM t WHERE id = " + id)` | `User.objects.filter(id=id)` |
@@ -38,12 +41,13 @@ cursor.execute("SELECT * FROM users WHERE id = %s", (uid,))
 ```
 
 ### Cross-Site Scripting (XSS)
+
 | Pattern | Vulnerable | Fixed |
 |---------|-----------|-------|
 | innerHTML | `element.innerHTML = userInput` | `element.textContent = userInput` |
 | dangerouslySetInnerHTML | `<div dangerouslySetInnerHTML={{__html: input}} />` | `<div>{input}</div>` + DOMPurify |
 | v-html | `<div v-html="userInput"></div>` | `<div>{{ userInput }}</div>` |
-| Template safe | `{{ value|safe }}` in Django template | `{{ value }}` (auto-escaped) |
+| Template safe | `{{ value |safe }}` in Django template | `{{ value }}` (auto-escaped) |
 | mark_safe() | `return mark_safe(user_input)` | `return escape(user_input)` |
 
 **Defense-in-depth:**
@@ -60,6 +64,7 @@ Talisman(app, content_security_policy={
 ```
 
 ### Server-Side Request Forgery (SSRF)
+
 ```python
 # VULNERABLE
 def fetch_url(url):
@@ -83,6 +88,7 @@ def fetch_url(url):
 ```
 
 ### Command Injection
+
 ```python
 # VULNERABLE
 result = subprocess.run(f"ping -c 4 {hostname}", shell=True, capture_output=True)
@@ -98,6 +104,7 @@ result = subprocess.run(["ping", "-c", "4", hostname], capture_output=True, time
 ```
 
 ### Path Traversal
+
 ```python
 # VULNERABLE
 def read_file(filename):
@@ -114,6 +121,7 @@ def read_file(filename):
 ```
 
 ### Insecure Deserialization
+
 ```python
 # VULNERABLE
 data = pickle.loads(request.data)  # arbitrary code execution
@@ -132,6 +140,7 @@ else:
 ```
 
 ### IDOR / Missing Authorization
+
 ```python
 # VULNERABLE
 def get_order(order_id):
@@ -152,6 +161,7 @@ class OrderViewSet(viewsets.ModelViewSet):
 ```
 
 ### Authentication Bypass
+
 ```python
 # VULNERABLE — missing decorator on some routes
 def admin_panel():
@@ -174,6 +184,7 @@ class AuthMiddleware:
 ```
 
 ### Mass Assignment
+
 ```ruby
 # VULNERABLE (Rails)
 User.create(params)
@@ -188,6 +199,7 @@ end
 ```
 
 ### Weak Cryptography
+
 ```python
 # VULNERABLE
 hash = md5(password).hexdigest()  # MD5 — fast, reversible
@@ -272,7 +284,7 @@ Low. Parameterized query is the standard ORM pattern; behavior identical for leg
 ## Language-Specific Quick Reference
 
 | Language | SQLi Fix | XSS Fix | CMDi Fix | SSRF Fix |
-|----------|----------|---------|----------|----------|
+| ----------|----------|---------|----------|----------|
 | Python | `%s` params + `cursor.execute` | `bleach.clean()` or template auto-escape | `subprocess.run([list])` no `shell=True` | URL allowlist + `allow_redirects=False` |
 | JS/TS | `?` placeholder in `db.query()` | `textContent` or DOMPurify | `execFile()` not `exec()` | URL parser + hostname allowlist |
 | Java | `PreparedStatement` | `Encode.forHtml()` or JSP auto-escape | `ProcessBuilder` list form | InetAddress validator |

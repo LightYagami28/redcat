@@ -53,13 +53,14 @@ kinit '<USER>@<DOMAIN.FQDN>' && klist | tee evidence/operator_klist.txt
 ---
 ## Phase 1 — Delegation Concepts and Triage
 | Type | Key indicator | What you need | Abuse result | Write required? |
-|---|---|---|---|---|
+| ---|---|---|---|---|
 | Unconstrained | `TRUSTED_FOR_DELEGATION` UAC bit (`524288`) | Local admin/SYSTEM or controlled unconstrained host | Harvest inbound forwarded TGTs | No, unless creating/enabling a host |
 | Classic constrained (KCD) | `msDS-AllowedToDelegateTo` | Delegating account TGT/key; often `TRUSTED_TO_AUTH_FOR_DELEGATION` | S4U to listed SPNs, often with `altservice` | No if already configured |
 | Resource-based constrained (RBCD) | `msDS-AllowedToActOnBehalfOfOtherIdentity` on target | SPN-bearing account plus write rights over target computer | S4U to target as privileged user | Yes, if setting RBCD |
 | Protocol transition | `S4U2Self` | Service account with SPN | TGS to self for impersonated user | No |
 | S4U2Proxy | KDC checks delegation | Self TGS plus delegation authorization | TGS to backend service | No/Yes depending type |
 Important constraints:
+
 - Users marked **Account is sensitive and cannot be delegated** and members of Protected Users typically block delegation impersonation.
 - KCD normally requires a forwardable S4U2Self ticket; RBCD can work with non-forwardable S4U2Self tickets.
 - `altservice`/AnySPN can swap service class when the same machine account key protects multiple SPNs; request the exact SPN when possible and document swaps.

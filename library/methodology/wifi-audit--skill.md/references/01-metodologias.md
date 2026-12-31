@@ -8,7 +8,7 @@ Creada por Tarlogic (RootedCon 2013). Estandar de facto para auditorias WiFi.
 ### OWISAM Top 10
 
 | ID | Riesgo | Severidad |
-|----|--------|-----------|
+| ----|--------|-----------|
 | TR-001 | Red WiFi abierta | CRITICO |
 | TR-002 | Cifrado WEP activo | CRITICO |
 | TR-003 | Algoritmo de clave inseguro (ISP/dispositivo) | CRITICO |
@@ -23,7 +23,7 @@ Creada por Tarlogic (RootedCon 2013). Estandar de facto para auditorias WiFi.
 ### Categorias de controles OWISAM
 
 | Codigo | Categoria |
-|--------|-----------|
+| --------|-----------|
 | OWISAM-DI | Discovery — descubrimiento de dispositivos |
 | OWISAM-FP | Fingerprinting — identificacion de dispositivos |
 | OWISAM-AC | Access Control — control de acceso |

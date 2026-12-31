@@ -14,6 +14,7 @@ Systematic testing across the full attack surface. Understand the application be
 ## Phase 1: Reconnaissance
 
 **Whitebox (source available)**
+
 - Map codebase structure: modules, entry points, routing
 - Run `semgrep` first-pass triage to prioritize risky flows before deep manual review
 - Run at least one AST-structural mapping pass (`sg` and/or Tree-sitter), then use outputs for route, sink, and trust-boundary mapping
@@ -26,6 +27,7 @@ Systematic testing across the full attack surface. Understand the application be
 - Understand the data model and sensitive data locations
 
 **Blackbox (no source)**
+
 - Crawl application thoroughly, interact with every feature
 - Enumerate endpoints, parameters, and functionality
 - Fingerprint technology stack
@@ -47,12 +49,14 @@ Before testing for vulnerabilities, understand the application:
 Test each attack surface methodically. Spawn focused subagents for different areas.
 
 **Input Validation**
+
 - Injection testing on all input fields (SQL, XSS, command, template)
 - File upload bypass attempts
 - Search and filter parameter manipulation
 - Redirect and URL parameter handling
 
 **Authentication & Session**
+
 - Brute force protection
 - Session token entropy and handling
 - Password reset flow analysis
@@ -60,12 +64,14 @@ Test each attack surface methodically. Spawn focused subagents for different are
 - Authentication bypass techniques
 
 **Access Control**
+
 - Horizontal: user A accessing user B's resources
 - Vertical: unprivileged user accessing admin functions
 - API endpoints vs UI access control consistency
 - Direct object reference manipulation
 
 **Business Logic**
+
 - Multi-step process bypass (skip steps, reorder)
 - Race conditions on state-changing operations
 - Boundary conditions: negative values, zero, extremes

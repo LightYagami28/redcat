@@ -282,7 +282,7 @@ Analysis should document:
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------|------------|
 | **Hybrid Encryption** | Combining symmetric (AES) for fast file encryption with asymmetric (RSA) for secure key wrapping; the standard ransomware approach |
 | **Key Wrapping** | Encrypting the per-file symmetric key with the attacker's RSA public key so only the attacker's private key can decrypt it |
 | **ECB Mode** | Electronic Codebook mode encrypts each block independently; preserves patterns in plaintext, a critical weakness enabling partial recovery |
@@ -306,6 +306,7 @@ Analysis should document:
 **Context**: An organization is hit with ransomware encrypting file servers. Management needs to know if decryption is possible without paying the ransom before making a recovery decision.
 
 **Approach**:
+
 1. Identify the ransomware family from ransom note, file extension, and sample hash (check ID Ransomware)
 2. Check NoMoreRansom.org for existing free decryptors for this family
 3. Reverse engineer the encryption routine in Ghidra to identify the algorithm and key management
@@ -315,6 +316,7 @@ Analysis should document:
 7. Report findings: decryption possible/impossible with specific technical justification
 
 **Pitfalls**:
+
 - Testing decryption methods on the only copy of encrypted files (always work on copies)
 - Assuming all files use the same key without verifying (some ransomware uses per-file keys)
 - Not checking for volume shadow copies (vssadmin) which ransomware may have failed to delete

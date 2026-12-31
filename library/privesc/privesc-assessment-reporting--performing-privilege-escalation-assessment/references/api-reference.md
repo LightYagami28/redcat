@@ -3,7 +3,7 @@
 ## Linux Enumeration Commands
 
 | Command | Description |
-|---------|-------------|
+| ---------|-------------|
 | `id && whoami` | Current user and group memberships |
 | `uname -a` | Kernel version for exploit matching |
 | `sudo -l` | Sudo permissions for current user |
@@ -26,7 +26,7 @@
 ## MITRE ATT&CK Techniques
 
 | Technique | ID | Description |
-|-----------|----|-------------|
+| -----------|----|-------------|
 | Sudo Abuse | T1548.003 | Exploiting sudo misconfiguration |
 | SUID/SGID Abuse | T1548.001 | Abusing setuid/setgid binaries |
 | Scheduled Task | T1053.003 | Cron job manipulation |
@@ -36,14 +36,14 @@
 ## Python Libraries
 
 | Library | Version | Purpose |
-|---------|---------|---------|
+| ---------|---------|---------|
 | `subprocess` | stdlib | Execute system enumeration commands |
 | `pathlib` | stdlib | File system permission checks |
 | `os` | stdlib | Access and write permission verification |
 
 ## References
 
-- GTFOBins: https://gtfobins.github.io/
-- LOLBAS: https://lolbas-project.github.io/
-- linPEAS: https://github.com/carlospolop/PEASS-ng
-- Linux Exploit Suggester: https://github.com/mzet-/linux-exploit-suggester
+- GTFOBins: <https://gtfobins.github.io/>
+- LOLBAS: <https://lolbas-project.github.io/>
+- linPEAS: <https://github.com/carlospolop/PEASS-ng>
+- Linux Exploit Suggester: <https://github.com/mzet-/linux-exploit-suggester>

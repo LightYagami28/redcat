@@ -11,7 +11,7 @@ Azure Kudu SCM (App Service, Function Apps, Logic Apps) chained three weaknesses
 ## Component 2: Origin Regex Bypass
 
 | Attempt | Result |
-|---|---|
+| ---|---|
 | `https://<app>.scm.azurewebsites.net.attacker.com` | Rejected |
 | `https://attacker.<app>.scm.azurewebsites.net` | Rejected |
 | `http://<app>.scm.azurewebsites.net` | Rejected |
@@ -20,6 +20,7 @@ Azure Kudu SCM (App Service, Function Apps, Logic Apps) chained three weaknesses
 `._.` breaks regex. `_` is valid subdomain character → wildcard DNS `*.attacker.com` resolves the bypass domain.
 
 **General origin bypass patterns:**
+
 - `<trusted-domain>._.<attacker>.com./`
 - `<trusted-domain>!<attacker>.com`
 - `<trusted-domain>$<attacker>.com`
@@ -31,6 +32,7 @@ Azure Kudu SCM (App Service, Function Apps, Logic Apps) chained three weaknesses
 ## Component 3: ZIP Deploy Endpoint
 
 `POST /api/zipdeploy` deploys ZIP contents to app root (`D:\home\site\wwwroot`):
+
 - Accepts `text/plain` — no CORS preflight
 - No `X-Requested-With` or `If-Match` enforcement
 - No CSRF token required
@@ -38,6 +40,7 @@ Azure Kudu SCM (App Service, Function Apps, Logic Apps) chained three weaknesses
 ## Full Attack Chain
 
 **Setup:**
+
 1. Register domain, add wildcard DNS: `*.attacker.com → attacker-server-IP`
 2. Obtain TLS cert for `*.attacker.com`
 3. Prepare ZIP containing ASPX webshell

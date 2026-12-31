@@ -5,6 +5,7 @@ Defines what context each agent role receives when spawned. The goal is independ
 ## Executor Context
 
 Executors receive ALL of the following:
+
 1. **Role prompt** — `skills/coordination/reference/executor-role.md`
 2. **Chain context** — `{OUTPUT_DIR}/attack-chain.md` (full attack chain with theories, steps, results)
 3. **Skill files** — 1-2 most relevant to the objective (e.g., `skills/injection/reference/sql-injection-quickstart.md`)
@@ -19,12 +20,14 @@ Executors receive ALL of the following:
 ## Validator Context — BLIND REVIEW
 
 Validators receive ONLY:
+
 1. **Role prompt** — `skills/coordination/reference/validator-role.md`
 2. **Finding directory** — `{OUTPUT_DIR}/findings/finding-NNN/` (description.md, poc.py, poc_output.txt, evidence/)
 3. **Target URL/IP** — so they can re-run the PoC
 4. **OUTPUT_DIR** — `{OUTPUT_DIR}/artifacts/` for writing results
 
 Validators MUST NOT receive:
+
 - `attack-chain.md` (prevents confirmation bias)
 - Coordinator reasoning or theories
 - Other findings (prevents cross-contamination)
@@ -35,7 +38,9 @@ Validators MUST NOT receive:
 ## Skill Mounts by Role
 
 ### Executor
+
 Mount skills matching the attack technique:
+
 - SQLi executor → `skills/injection/SKILL.md` + `reference/sql-injection-quickstart.md`
 - XSS executor → `skills/client-side/SKILL.md` + `reference/xss-cheat-sheet.md`
 - SSRF executor → `skills/server-side/SKILL.md` + `reference/ssrf-quickstart.md`
@@ -43,7 +48,9 @@ Mount skills matching the attack technique:
 Pick the 1-2 most relevant. Do not mount everything.
 
 ### Validator
+
 Mount ONLY:
+
 - `reference/VALIDATION.md` (the 5-check criteria) — already embedded in validator-role.md
 - The specific technique's cheat sheet IF needed to verify evidence format
 

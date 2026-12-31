@@ -169,7 +169,7 @@ Data loss prevention can restrict access to sensitive data and detect sensitive 
 ## References
 
 - [show_run_config_cmd_cisco](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/cf_command_ref/show_protocols_through_showmon.html#wp2760878733)
-- [Mandiant APT41 Global Intrusion ](https://www.mandiant.com/resources/apt41-initiates-global-intrusion-campaign-using-multiple-exploits)
+- [Mandiant APT41 Global Intrusion](https://www.mandiant.com/resources/apt41-initiates-global-intrusion-campaign-using-multiple-exploits)
 - [US-CERT-TA18-106A](https://www.us-cert.gov/ncas/alerts/TA18-106A)
 - [Atomic Red Team - T1005](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1005)
 - [MITRE ATT&CK - T1005](https://attack.mitre.org/techniques/T1005)

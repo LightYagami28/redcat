@@ -7,7 +7,7 @@ Attacker manipulates reset/magic link generation → token sent to attacker-cont
 Eight vectors:
 
 | Variant | Injection Point | Method |
-|---------|----------------|--------|
+| ---------|----------------|--------|
 | 1 | `Host` header | Replace / suffix bypass / missing regex anchor |
 | 2 | `X-Forwarded-Host` / alternative headers | Header override |
 | 3 | `Referer` header | Replace with attacker URL |
@@ -311,6 +311,7 @@ OWASP password reset compliance: ~19/146 (13%)
 ```
 
 **Key notes:**
+
 - Attacker doesn't need to compromise victim's email — DNS poisoning redirects app's outgoing SMTP at network level
 - NAT/PAT can de-randomize UDP source ports even if resolver randomizes
 - TLS for email only helps if certificates properly validated

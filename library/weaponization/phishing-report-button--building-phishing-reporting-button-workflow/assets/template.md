@@ -1,14 +1,18 @@
 # Phishing Reporting Button Workflow Template
 
 ## Reporting Button Configuration
+
+
 | Setting | Value | Status |
-|---|---|---|
+| ---|---|---|
 | Button type | Microsoft built-in Report | |
-| Reporting mailbox | phishing-reports@company.com | |
+| Reporting mailbox | <phishing-reports@company.com> | |
 | Also send to Microsoft | Yes | |
 | Supported platforms | Desktop, Web, Mobile | |
 
 ## Triage Automation Rules
+
+
 | Classification | Criteria | Auto-Action |
 |---|---|---|
 | Confirmed Phishing | Score >= 50 | Retract + Block sender |
@@ -18,6 +22,8 @@
 | Clean | Score < 10 | Return to inbox |
 
 ## Reporting Metrics Dashboard
+
+
 | Metric | Target | Current |
 |---|---|---|
 | Report volume (monthly) | | |

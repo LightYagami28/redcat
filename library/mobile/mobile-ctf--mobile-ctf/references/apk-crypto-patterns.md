@@ -7,6 +7,7 @@ Common cryptographic secret patterns in Android CTF challenges and how to extrac
 ## Pattern 1 — AES with hardcoded SecretKeySpec (most common)
 
 **Indicators in jadx/strings:**
+
 - `SecretKeySpec` class reference in DEX strings
 - `Cipher.getInstance("AES/ECB/PKCS5Padding")` or `"AES/CBC/PKCS7Padding"`
 - A short string literal (8–32 chars) passed directly to SecretKeySpec constructor

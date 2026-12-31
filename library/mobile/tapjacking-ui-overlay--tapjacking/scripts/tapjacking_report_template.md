@@ -15,6 +15,7 @@
 **Description**: The application contains exported activities that are vulnerable to tapjacking attacks, where a malicious overlay can trick users into performing unintended actions.
 
 **Affected Components**:
+
 - [Activity Name 1]
 - [Activity Name 2]
 
@@ -29,7 +30,7 @@
 ## Risk Assessment
 
 | Factor | Assessment |
-|--------|------------|
+| --------|------------|
 | minSdkVersion | [Value] - [Risk Level] |
 | Exported Activities | [Count] found |
 | Protection Flags | [Present/Absent] |
@@ -38,11 +39,14 @@
 ## Remediation
 
 ### Immediate Actions
+
+
 1. Set `android:filterTouchesWhenObscured="true"` on sensitive views
 2. Override `onFilterTouchEventForSecurity()` in vulnerable activities
 3. Add `android:exported="false"` to non-public activities
 
 ### Long-term Recommendations
+
 1. Update minSdkVersion to 31+ for Android 12+ protections
 2. Implement `FLAG_SECURE` for sensitive screens
 3. Add runtime overlay detection

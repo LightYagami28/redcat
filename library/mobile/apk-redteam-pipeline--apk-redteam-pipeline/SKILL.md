@@ -13,6 +13,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 ## When to use this skill
 
 Trigger when:
+
 - Recon surfaces 1+ mobile apps under the target's developer name (Play Store dev page)
 - A web app hosts `*.apk` files directly (e.g. `Recruitz.apk` found on a subdomain during one engagement)
 - APK package IDs leaked via stealer logs (e.g. `com.<brand>.app`, `com.<brand>.<sub-brand>` patterns in stealer dump format)
@@ -20,6 +21,7 @@ Trigger when:
 - Bug bounty program lists Android in scope
 
 DO NOT use for:
+
 - iOS-only targets (different pipeline — IPA reverse, MobSF, frida-ios-dump)
 - React Native / Flutter web apps already covered by JS bundle analysis
 - Server-side only assessments
@@ -29,6 +31,7 @@ DO NOT use for:
 ## Stage 0 — Inventory all org-owned apps
 
 ### Play Store developer-page scrape
+
 ```bash
 # Find developer page from the target's brand name
 curl --max-time 30 --connect-timeout 10 -sk -A "Mozilla/5.0" "https://play.google.com/store/apps/developer?id=<Brand+Name>" -o /tmp/dev.html
@@ -49,9 +52,11 @@ com.<corp>.<sub-brand-3>
 ```
 
 ### Cross-reference with stealer logs
+
 Stealer-log format includes package names like `*@com.<corp>.<app>` — extract these from `creds_userpass.txt` if you have a leaked dump.
 
 ### Brand permutation guesses (multi-brand conglomerate patterns)
+
 ```
 com.<brand>.app
 com.<brand>.mobile  
@@ -76,17 +81,21 @@ curl -sk -L --max-time 60 --connect-timeout 10 \
 ```
 
 ### Secondary: APKMirror search
+
 ```bash
 curl --max-time 30 --connect-timeout 10 -sk -A "Mozilla/5.0" "https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s=<brand>" \
   | grep -oE 'href="[^"]+\.apk[^"]*"' | sort -u
 ```
 
 ### Tertiary: APKPure web search
+
 ```bash
 curl --max-time 30 --connect-timeout 10 -sk "https://apkpure.com/search?q=<brand>" | grep -oE 'data-dt-app="[^"]+"'
 ```
 
 ### XAPK vs APK
+
+
 - `.xapk` = a zip containing multiple split APKs (base + config.armeabi-v7a + config.en + etc.)
 - Unzip outer first, then unzip the inner `base.apk` or `<package>.apk`
 - Some apkpure downloads return truncated XAPK with missing EOCD signature — symptom of CDN rate-limiting; rotate IP and retry, OR use `7z x` which is more lenient than `unzip`
@@ -173,6 +182,7 @@ grep -oE '"password"\s*:\s*"[^"]+"|password\s*=\s*"[^"]+"' decompiled_<package>/
 ```
 
 ### Real-world example finding (anonymized — from an authorized engagement)
+
 ```
 # Customer-facing APK shipped a hardcoded URL of this shape:
 https://api.<client>.example/<path-token>/<resource-token>?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.<payload>.<sig>
@@ -201,6 +211,7 @@ done
 ```
 
 ### Real-world example
+
 A customer-facing APK from an authorized engagement contained `assets/api_<service>_<domain>_com.cer` — revealed the existence of an `api.<service>.<domain>.example` asset that had NOT surfaced in passive recon.
 
 ---
@@ -221,6 +232,7 @@ grep -E 'android:exported="true"' decompiled_<package>/resources/AndroidManifest
 ```
 
 For each exported component, check:
+
 - Does it accept extras that flow into a WebView (intent → WebView → XSS / file://)
 - Does it accept URI extras (potential SSRF via deep link)
 - Does it pass extras to other Activities (intent redirection)
@@ -255,6 +267,7 @@ curl --max-time 30 --connect-timeout 10 -s "https://firebasestorage.googleapis.c
 For when static analysis isn't enough — you want to dump tokens at runtime, bypass cert pinning, or trace API calls.
 
 ### Setup
+
 ```bash
 pip install --break-system-packages frida-tools objection
 adb devices  # ensure device/emulator connected
@@ -262,6 +275,7 @@ adb devices  # ensure device/emulator connected
 ```
 
 ### Cert-pinning bypass (universal)
+
 ```javascript
 // frida-script-pinning-bypass.js
 Java.perform(function() {
@@ -288,6 +302,7 @@ frida -U -l frida-script-pinning-bypass.js -f <package_id> --no-pause
 ```
 
 ### Hook HTTP requests
+
 ```javascript
 Java.perform(function() {
     var OkHttpClient = Java.use('okhttp3.OkHttpClient');
@@ -305,6 +320,7 @@ Java.perform(function() {
 ```
 
 ### Quick token extraction via objection
+
 ```bash
 objection --gadget com.target.app explore
 # Inside:
@@ -335,7 +351,7 @@ mitmproxy --listen-port 8080
 ## Decision tree — what to do with what you find
 
 | Finding | Next move |
-|---|---|
+| ---|---|
 | Active JWT (not expired) | Test against the API host — does it grant access? Try sid manipulation |
 | Expired JWT | Inspect path tokens / API endpoint structure — useful intel for post-VPN |
 | AWS access key | Use `awscli` to test: `aws sts get-caller-identity` — many leaked keys still have permissions |

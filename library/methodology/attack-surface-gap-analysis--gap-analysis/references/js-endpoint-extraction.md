@@ -18,6 +18,7 @@ Parse markdown table under `## API Endpoint → Field Inventory` heading:
 ```
 
 Extract from each row:
+
 - **Method + Path**: Split Endpoint column on first space (`PUT /api/v1/profile` → method=`PUT`, path=`/api/v1/profile`)
 - **Fields**: Split Fields column by comma+space to get param names
 - **UI Pages**: Which pages trigger this endpoint
@@ -25,6 +26,7 @@ Extract from each row:
 ### Client-Side Auth Patterns
 
 Parse `## Client-Side Auth Patterns` section:
+
 - **Route guard patterns**: `checks user.role in localStorage` — indicates client-side gating
 - **API auth**: `Bearer token from localStorage key auth_token` — auth mechanism
 - **Role field values**: `"user", "admin", "moderator"` — known roles
@@ -62,6 +64,7 @@ jxscout-pro-v2 -c list-match-kinds --json
 ```
 
 Common endpoint-related match kinds:
+
 - `api_path` — API route declarations (highest confidence)
 - `path` — Generic path references (filter for `/api/` prefix)
 - `fetch_url` — `fetch()` call targets
@@ -100,6 +103,7 @@ Each match returns:
 ```
 
 Extract:
+
 - **value**: endpoint path
 - **source_file**: which JS file contains this reference
 - **context**: surrounding code — may reveal HTTP method and request body fields

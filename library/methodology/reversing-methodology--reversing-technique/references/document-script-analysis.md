@@ -46,11 +46,13 @@ with zipfile.ZipFile("sample.docm") as z:
 ### What to look for in macros
 
 **Auto-execute triggers:**
+
 - `AutoOpen`, `Auto_Open`, `Document_Open`, `Workbook_Open`
 - `AutoClose`, `Document_Close`
 - `AutoExec`, `Auto_Exec`
 
 **Suspicious patterns:**
+
 - `Shell()`, `WScript.Shell`, `CreateObject`
 - `Environ()` — environment variable access
 - PowerShell invocation: `powershell`, `-enc`, `-encodedcommand`
@@ -69,6 +71,7 @@ with zipfile.ZipFile("sample.docm") as z:
 ## PDF Analysis
 
 ### Identification
+
 Magic: `%PDF`
 
 ### Key objects to examine
@@ -84,6 +87,7 @@ python3 -c "import pikepdf; pdf = pikepdf.open('sample.pdf'); print(pdf.pages)"
 ```
 
 **Suspicious elements:**
+
 - `/JavaScript` or `/JS` — embedded JavaScript
 - `/OpenAction` or `/AA` — auto-execute actions
 - `/Launch` — launch external application
@@ -92,6 +96,8 @@ python3 -c "import pikepdf; pdf = pikepdf.open('sample.pdf'); print(pdf.pages)"
 - `/AcroForm` — forms with submit actions
 
 ### PDF exploitation patterns
+
+
 - JavaScript heap spray → exploit viewer vulnerability
 - Embedded EXE in `/EmbeddedFile` with auto-launch
 - XFA forms with malicious scripting
@@ -122,6 +128,7 @@ python3 -c "import pikepdf; pdf = pikepdf.open('sample.pdf'); print(pdf.pages)"
 ### HTA (.hta)
 
 Combination of HTML + VBScript/JScript:
+
 1. Parse as HTML, extract `<script>` blocks
 2. Follow VBS/JS analysis patterns above
 3. Often used as first-stage dropper via `mshta.exe`

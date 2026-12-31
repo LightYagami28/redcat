@@ -6,13 +6,14 @@ description: sqlmap target syntax, non-interactive execution, and common validat
 # sqlmap CLI Playbook
 
 Official docs:
-- https://github.com/sqlmapproject/sqlmap/wiki/usage
-- https://sqlmap.org
+- <https://github.com/sqlmapproject/sqlmap/wiki/usage>
+- <https://sqlmap.org>
 
 Canonical syntax:
 `sqlmap -u "<target_url_with_params>" [options]`
 
 High-signal flags:
+
 - `-u, --url <url>` target URL
 - `-r <request_file>` raw HTTP request input
 - `-p <param>` test specific parameter(s)
@@ -34,6 +35,7 @@ Agent-safe baseline for automation:
 `sqlmap -u "https://target.tld/item?id=1" -p id --batch --level 2 --risk 1 --threads 5 --timeout 10 --retries 1 --random-agent`
 
 Common patterns:
+
 - Baseline injection check:
   `sqlmap -u "https://target.tld/item?id=1" -p id --batch --level 2 --risk 1 --threads 5`
 - POST parameter testing:
@@ -48,17 +50,20 @@ Common patterns:
   `sqlmap -u "https://target.tld/item?id=1" -p id --batch -D appdb -T users -C id,email,role --dump`
 
 Critical correctness rules:
+
 - Always include `--batch` in automation to avoid interactive prompts.
 - Keep target parameter explicit with `-p` when possible.
 - Use `--flush-session` when retesting after request/profile changes.
 - Start conservative (`--level 1-2`, `--risk 1`) and escalate only when needed.
 
 Usage rules:
+
 - Keep authenticated context (`--cookie`/`--headers`) aligned with manual validation state.
 - Prefer narrow extraction (`-D/-T/-C`) over broad dump-first behavior.
 - Do not use `-h`/`--help` during normal execution unless absolutely necessary.
 
 Failure recovery:
+
 - If results conflict with manual testing, rerun with `--flush-session`.
 - If blocked by filtering/WAF, reduce `--threads` and test targeted `--tamper` chains.
 - If initial detection misses likely injection, increment `--level`/`--risk` gradually.

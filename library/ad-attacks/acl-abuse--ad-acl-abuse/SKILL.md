@@ -22,6 +22,7 @@ review_status: peer_reviewed
 ## Philosophy
 Active Directory ACL abuse is a **directory write discipline**, not a bag of one-liners. A single ACE can reset a password, add a group member, grant replication rights, write a Shadow Credential, set RBCD, or create persistence if left behind.
 Operator rules:
+
 1. **Authorized internal only.** Stay inside the RoE domain, accounts, hosts, and time window.
 2. **Read before write.** Resolve source SID, target DN, object class, ACE GUID, inheritance, and impact first.
 3. **Prefer reversible proofs.** Temporary membership, temporary ACEs, or benign attribute markers beat destructive proof.
@@ -29,6 +30,7 @@ Operator rules:
 5. **Route high-risk follow-on.** DCSync, ADCS, delegation S4U, ticket forgery, and GPO code execution need technique-specific approval.
 Use after `ad-methodology-enum` and `ad-bloodhound-attack-paths` identify candidate ACL edges.
 ---
+
 ## Phase 0 — Scope and Evidence Folder
 ```bash
 mkdir -p ~/engagements/<CLIENT>/ad-acl/{raw,evidence,prestate,cleanup,notes}
@@ -39,9 +41,10 @@ printf '%s\n' "domain=<DOMAIN.FQDN>" "dc=<DC_FQDN_OR_IP>" \
 ```
 Confirm before any write: target object, source principal, objective, allowed abuse type, rollback owner, maintenance window, and whether password resets, Shadow Credentials, RBCD, or GPO edits are explicitly allowed. Default: **no production service-account password resets**.
 ---
+
 ## Phase 1 — Interpret the Right
 | Right / edge | Meaning | Reversible proof | Escalation risk |
-|---|---|---|---|
+| ---|---|---|---|
 | `GenericAll` | Full object control | Temporary member/ACE | Password reset, group control, Shadow Creds, RBCD |
 | `GenericWrite` | Write many attributes | Temporary `description` marker | SPN staging, scriptPath, Shadow Creds, RBCD |
 | `WriteDACL` | Can edit DACL | Add/remove temporary ACE | Grant `GenericAll`, DCSync, template/GPO control |
@@ -68,6 +71,7 @@ Get-DomainObjectAcl -Identity $Target -ResolveGUIDs |
   Select ObjectDN,IdentityReference,SecurityIdentifier,ActiveDirectoryRights,ObjectAceType,AceType,IsInherited |
   Tee-Object evidence\target_acl_principal.txt
 ```
+
 ### Linux
 ```bash
 ldapsearch -LLL -H ldap://<DC_FQDN> -D '<DOMAIN>\<USER>' -W \

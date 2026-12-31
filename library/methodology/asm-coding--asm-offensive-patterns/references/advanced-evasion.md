@@ -58,6 +58,7 @@ jne  .debugger_found
 ```
 
 Other useful classes:
+
 - **ProcessDebugFlags** (0x1F): returns 0 if debug object exists (inverted logic)
 - **ProcessDebugObjectHandle** (0x1E): returns a valid handle if debugged
 
@@ -230,6 +231,7 @@ ROP chain (6 CONTEXT structs queued via CreateTimerQueueTimer):
 ```
 
 Key implementation details:
+
 - `DuplicateHandle` obtains thread handle for `GetThreadContext`/`SetThreadContext`
 - Each queued timer crafts a `CONTEXT` with custom RSP/RIP/RCX/RDX values
 - Uses `NtContinue` as the timer callback (valid CFG target in most builds)
@@ -244,7 +246,7 @@ Flips pages RW (encrypt) -> sleep -> RW (decrypt) -> RX (execute).
 ### 2.6 Detection-Evasion Comparison
 
 | Technique | Encryption | ROP chain | Timer mechanism | Year |
-|---|---|---|---|---|
+| ---|---|---|---|---|
 | Gargoyle | None (NX only) | Stack trampoline | SetWaitableTimer APC | 2016 |
 | SleepyCrypt | XOR 1-byte | No | Sleep() | ~2020 |
 | Foliage | Yes | APC-based | QueueUserAPC | 2022 |
@@ -294,8 +296,9 @@ combined     = module_hash + func_hash
 ```
 
 Common ROR13 hash values (YARA-detectable):
+
 | Function | ROR13 hash |
-|---|---|
+| ---|---|
 | LoadLibraryA | 0x8E4E0EEC |
 | GetProcAddress | 0xAAFC0D7C |
 | VirtualAlloc | 0x54CAAF91 |
@@ -305,7 +308,7 @@ Common ROR13 hash values (YARA-detectable):
 ### 3.2 ROR13 Variants
 
 | Variant | Algorithm | YARA rule |
-|---|---|---|
+| ---|---|---|
 | ror13AddHash32 | standard ROR13 + add | sc_hash_ror13AddHash32 |
 | ror13AddHash32AddDll | ROR13(module) + ROR13(func) | sc_hash_ror13AddHash32AddDll |
 | ror13AddHash32Sub1 | ROR13 result - 1 (evade exact match) | sc_hash_ror13AddHash32Sub1 |
@@ -413,11 +416,13 @@ Each functional gadget ends with: jmp <dispatcher_reg>
 ```
 
 JOP advantages:
+
 - Bypass CET shadow stack (no `RET` mismatch)
 - 16 possible ending registers (vs. 1 for ROP)
 - Intermixable with ROP for larger gadget surface
 
 JOP ROCKET tool automates JOP chain generation with:
+
 - Dispatcher gadget search (EDX preferred — most functional gadgets)
 - Setup gadget: `pop eax; pop edx; pop edi; xor edx, eax; xor edi, eax; call edx`
 - Automated recipe-based chain construction
@@ -603,6 +608,7 @@ Load a legitimate DLL, then overwrite its entry point with shellcode:
 ```
 
 Benefits:
+
 - Thread start address points to a signed Microsoft DLL
 - Memory region shows valid DLL backing (not unbacked RWX)
 - ProcessHacker/ProcessExplorer shows clean module loading
@@ -733,6 +739,7 @@ Benefit: no IAT entries, no API call hooks, minimal artifact surface.
 Real-world implants layer multiple techniques. Recommended combinations:
 
 ### 9.1 Loader Chain Example
+
 ```
 1. PEB walk (§4 SKILL.md) — resolve ntdll base, no IAT
 2. FreshyCalls SSN sort (§1.3) — resolve SSNs without reading stub bytes
@@ -743,6 +750,7 @@ Real-world implants layer multiple techniques. Recommended combinations:
 ```
 
 ### 9.2 Anti-Analysis + Anti-Debug Chain
+
 ```
 1. TLS callback (§1.7 this file) — pre-main anti-debug
 2. RDTSC timing (§1.4) — detect single-stepping
@@ -752,6 +760,7 @@ Real-world implants layer multiple techniques. Recommended combinations:
 ```
 
 ### 9.3 Shellcode Delivery Chain
+
 ```
 1. Affine-encoded payload (§5.5 this file)
 2. MBA opaque constants (§5.3) — hide decoder key
@@ -781,6 +790,7 @@ without ever changing the on-disk file:
 ```
 
 **Key evasion properties**:
+
 - `NtQueryVirtualMemory(MemoryMappedFilenameInformation)` returns the legitimate DLL path
 - Signature validation of the on-disk file passes (file was never changed on disk)
 - Memory region appears as a standard image-backed mapping (not unbacked/private)
@@ -788,6 +798,7 @@ without ever changing the on-disk file:
 - No `VirtualAlloc` with `PAGE_EXECUTE_READWRITE` — section is mapped RX from the start
 
 **Detection vectors**:
+
 - Section hash mismatch: compare in-memory hash of `.text` vs on-disk `.text`
 - TxF API usage is rare in benign software — `CreateFileTransacted` IOC
 - `NtCreateSection` called with a transacted handle is unusual
@@ -821,6 +832,7 @@ Avoid direct calls to sensitive APIs. Instead, trigger the same operation via a 
 ```
 
 Practical approaches:
+
 - **TP_WORK** (`TpAllocWork`/`TpPostWork`/`TpReleaseWork`): queue work item that calls LoadLibrary;
   stack trace rooted in ntdll thread pool, not in malware code
 - **PTP_TIMER**: `CreateThreadpoolTimer` with callback that loads module

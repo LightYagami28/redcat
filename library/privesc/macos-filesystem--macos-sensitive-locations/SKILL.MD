@@ -291,6 +291,7 @@ sudo sqlite3 /Library/Application\ Support/ApplePushService/aps.db
 ```
 
 **Database Tables:**
+
 - `incoming_messages`
 - `outgoing_messages`
 - `channel`

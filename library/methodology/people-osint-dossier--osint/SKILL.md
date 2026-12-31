@@ -50,6 +50,7 @@ Run from skill dir: `bash scripts/<name>.sh`.
 Each validates env vars, exits with descriptive error + URL to get the key.
 
 **Search & Research:**
+
 - `diagnose.sh` — run FIRST. Capability map of all tools.
 - `perplexity.sh` — `search <query>` | `sonar <query>` (AI answer) | `deep <query>` (deep research)
 - `tavily.sh` — `search <query>` (basic $0.005) | `deep <query>` (advanced) | `extract <url>`
@@ -58,6 +59,7 @@ Each validates env vars, exits with descriptive error + URL to get the key.
 - `merge-volley.sh <outdir>` — deduplicate and merge first-volley results.
 
 **Scraping:**
+
 - `apify.sh` — `linkedin <url>` | `instagram <handle>` | `run` | `results` | `store-search`
 - `run-actor.sh` — **universal Apify runner (55+ actors).** Embedded from [apify/agent-skills](https://github.com/apify/agent-skills).
   Quick answer: `bash scripts/run-actor.sh "actor/id" '{"input":"json"}'`
@@ -71,6 +73,7 @@ Each validates env vars, exits with descriptive error + URL to get the key.
 **Принцип: от дешёвого к дорогому, от быстрого к глубокому.**
 
 ### Level 1: Quick Answers (секунды, ~$0.00)
+
 Начни ВСЕГДА с этого. Получи быстрый контекст прежде чем копать.
 Запускай ВСЕ параллельно:
 ```bash
@@ -84,10 +87,12 @@ bash skills/osint/scripts/tavily.sh search "<Name> <context>"
 bash skills/osint/scripts/exa.sh search "<Name> <context>"
 bash skills/osint/scripts/exa.sh people "<Name>"
 ```
+
 → Получаешь: быстрые факты, ссылки, контекст.
 → Решение: достаточно? → Phase 6. Нужно больше? → Level 2.
 
 ### Level 2: Source Verification (секунды-минуты, ~$0.01)
+
 Проверяй источники из Level 1 через fetch:
 ```bash
 # Читай найденные URL
@@ -99,6 +104,7 @@ bash skills/osint/scripts/parallel.sh extract "<url>"
 → Совпадает? → дополняй досье. Нужно глубже? → Level 3.
 
 ### Level 3: Social Media Deep Dive (~$0.01-0.10)
+
 Подключай scraping для соцсетей:
 ```bash
 # LinkedIn
@@ -111,6 +117,7 @@ bash skills/osint/scripts/brightdata.sh scrape "<url>"
 → Получаешь: структурированные профили, фото, связи.
 
 ### Level 4: Deep Research (~$0.05-0.50)
+
 Если нужно копать ещё глубже — формируй развёрнутый промпт и отправляй в deep research.
 Запускай ВСЕ параллельно (30-60 сек каждый):
 ```bash
@@ -132,13 +139,16 @@ bash skills/osint/scripts/jina.sh deepsearch "<query>"
 OSINT research runs as a **swarm of parallel sub-agents on Sonnet**.
 The main agent is the coordinator — it does NOT scrape itself.
 
-### How it works:
+### How it works
+
 1. Main agent runs Phase 0 (tooling check) and Phase 1 (seed collection) to get initial context
 2. Main agent spawns 3-5 sub-agents via `sessions_spawn` with `model: sonnet`, `mode: run`
 3. Each sub-agent gets a focused task + all known data from Phase 1
 4. Sub-agents return results → main agent merges into dossier
 
 ### Task split pattern:
+
+
 - **Agent 1: YouTube/Content** — extract transcripts via Apify (NOT yt-dlp, NOT BrightData — YouTube blocks them). 3-5 videos, speech style, topics. Use `streamers/youtube-channel-scraper` for channel data
 - **Agent 2: Facebook deep** — BrightData scrape: profile, posts, about, photos, friends (use m.facebook.com for more data). For public Pages: `apify/facebook-pages-scraper` + `apify/facebook-page-contact-information`
 - **Agent 3: Social platforms** — Instagram (Apify + tagged/comments scrapers), DOU, company websites, LinkedIn (BrightData). Contact enrichment: `vdrmota/contact-info-scraper` on found websites
@@ -146,13 +156,16 @@ The main agent is the coordinator — it does NOT scrape itself.
 - **Agent 5: Deep research** — Perplexity deep, Exa deep, Parallel deep (if needed)
 
 ### Rules:
+
+
 - Always pass ALL known data to each sub-agent (names, URLs, emails, phones, context)
 - Each sub-agent saves results to `/tmp/osint-<subject>-<task>.md`
 - Main agent waits for all results, then runs Phase 3-6 (cross-reference, psychoprofile, dossier)
 - Budget: each sub-agent ≤$0.15, total swarm ≤$0.50
 - YouTube transcripts: use **Apify** actors, NOT BrightData or yt-dlp (both blocked by YouTube)
 
-### Why swarm:
+### Why swarm
+
 - 5 agents × 5 min = 10 min total (vs 30+ min sequential)
 - Sonnet is 5x cheaper than Opus
 - Parallel scraping avoids rate limit stacking on single IP
@@ -201,6 +214,7 @@ Do NOT hammer APIs in tight loops — stagger parallel launches.
 that may contain gold — prior conversations, emails, vault contacts.
 
 ### Telegram History
+
 If `tg.py` is available (check Phase 0):
 ```bash
 # Search by name/handle in Telegram
@@ -210,6 +224,7 @@ python3 skills/telegram/scripts/tg.py history <username_or_id> 50
 ```
 
 **What to extract from Telegram history:**
+
 - Communication style (formal/informal, language, emoji patterns)
 - Topics discussed — what they care about, what they ask for
 - Response patterns — reply speed, active hours → timezone
@@ -223,6 +238,7 @@ Weight it higher than curated LinkedIn/Instagram profiles.
 ⚠️ **Privacy:** internal intelligence stays in the dossier. Never quote DMs in public outputs.
 
 ### Email History
+
 If `himalaya` is available:
 ```bash
 # Search emails by name or domain
@@ -233,12 +249,14 @@ If `himalaya` is available:
 ```
 
 **What to extract from email:**
+
 - Formal communication style vs Telegram style (contrast = insight)
 - Business proposals, invoices → financial relationship
 - CC'd people → organizational map
 - Signature block → title, phone, company, social links (often richer than LinkedIn)
 
 ### Vault / CRM Check
+
 ```bash
 # Check if we already have a card
 grep -rl "Name" vault/crm/ vault/contacts/ 2>/dev/null
@@ -250,11 +268,14 @@ grep -i "name" vault/MOC/*.md 2>/dev/null
 Don't duplicate — enrich the existing card after research completes.
 
 ### Node Camera/Location (if paired device available)
+
 If meeting in person and node is available, `nodes camera_snap` can capture context.
 Only with explicit user permission.
 
 ### Internal Intelligence Summary
+
 After Phase 1.5, you should know:
+
 - Do we have prior relationship? (cold/warm/hot contact)
 - What language do they prefer?
 - What's their communication style?

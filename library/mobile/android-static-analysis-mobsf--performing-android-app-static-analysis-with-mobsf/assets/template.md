@@ -3,7 +3,7 @@
 ## Engagement Information
 
 | Field | Value |
-|-------|-------|
+| -------|-------|
 | Application Name | [APP_NAME] |
 | Package Name | [PACKAGE_NAME] |
 | Version | [VERSION] |
@@ -37,7 +37,7 @@
 ### Exported Components
 
 | Component Type | Name | Permission Guard | Risk |
-|---------------|------|-------------------|------|
+| ---------------|------|-------------------|------|
 | Activity | [NAME] | [PERMISSION/None] | [RISK] |
 | Service | [NAME] | [PERMISSION/None] | [RISK] |
 | Receiver | [NAME] | [PERMISSION/None] | [RISK] |
@@ -52,7 +52,7 @@
 ### Manifest Flags
 
 | Flag | Value | Expected | Status |
-|------|-------|----------|--------|
+| ------|-------|----------|--------|
 | android:debuggable | [VALUE] | false | [PASS/FAIL] |
 | android:allowBackup | [VALUE] | false | [PASS/FAIL] |
 | android:usesCleartextTraffic | [VALUE] | false | [PASS/FAIL] |
@@ -113,7 +113,7 @@
 ## OWASP Mobile Top 10 2024 Compliance
 
 | ID | Risk | Status | Findings |
-|----|------|--------|----------|
+| ----|------|--------|----------|
 | M1 | Improper Credential Usage | [PASS/FAIL] | [DETAILS] |
 | M2 | Inadequate Supply Chain Security | [PASS/FAIL] | [DETAILS] |
 | M3 | Insecure Authentication/Authorization | [PASS/FAIL] | [DETAILS] |

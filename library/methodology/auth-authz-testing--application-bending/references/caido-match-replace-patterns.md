@@ -9,7 +9,7 @@ Caido's match & replace (via Workflows or Match & Replace plugin) modifies HTTP 
 ### Boolean Flipping
 
 | Match | Replace | Purpose |
-|-------|---------|---------|
+| -------|---------|---------|
 | `"false"` | `"true"` | Broad flip — enables all boolean-gated features |
 | `":false` | `":true` | JSON-specific flip — avoids matching in text content |
 | `"isAdmin":false` | `"isAdmin":true` | Targeted admin flag flip |
@@ -59,7 +59,7 @@ Caido's match & replace (via Workflows or Match & Replace plugin) modifies HTTP 
 ### Security Header Removal
 
 | Match (Header) | Replace | Purpose |
-|----------------|---------|---------|
+| ----------------|---------|---------|
 | `X-Frame-Options: DENY` | (remove) | Enable framing for clickjacking testing |
 | `X-Frame-Options: SAMEORIGIN` | (remove) | Enable cross-origin framing |
 | `Content-Security-Policy: ...` | (remove) | Remove CSP for XSS testing |
@@ -69,7 +69,7 @@ Caido's match & replace (via Workflows or Match & Replace plugin) modifies HTTP 
 ### Header Addition
 
 | Header to Add | Purpose |
-|---------------|---------|
+| ---------------|---------|
 | `X-Debug: true` | Trigger verbose error responses |
 | `X-Forwarded-For: 127.0.0.1` | Simulate internal network origin |
 | `X-Original-URL: /admin` | Reverse proxy path override |

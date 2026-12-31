@@ -42,6 +42,7 @@ python3 SCCMSecrets.py policies -mp "https://$MP_IP" \
 ```
 
 SCCMSecrets 会自动:
+
 1. 使用提供的机器账号向 MP 注册新设备
 2. 请求并下载秘密策略
 3. 解密 NAA 凭证并输出明文

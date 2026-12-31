@@ -35,7 +35,7 @@ curl -sI https://target.example.com | grep -iE "surrogate-control|x-cache|via|x-
 ## Vendor Feature Matrix
 
 | Software | Includes | Vars | Cookies | Upstream Headers Required | Host Whitelist |
-|----------------|----------|------|---------|--------------------------|----------------|
+| ----------------|----------|------|---------|--------------------------|----------------|
 | Squid3 | Yes | Yes | Yes | Yes | No |
 | Varnish Cache | Yes | No | No | Yes | Yes |
 | Fastly | Yes | No | No | No | Yes |
@@ -44,6 +44,7 @@ curl -sI https://target.example.com | grep -iE "surrogate-control|x-cache|via|x-
 | NodeJS nodesi | Yes | No | No | No | Optional |
 
 Notes:
+
 - Varnish: restricts `<esi:include>` to upstream VCL server (no arbitrary SSRF); requires first char to be `<` unless `ESI_DISABLE_XML_CHECK` set
 - Squid3 (Debian/Ubuntu): ESI enabled by default
 

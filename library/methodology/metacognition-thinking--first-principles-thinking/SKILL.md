@@ -128,6 +128,7 @@ that too, but keep one as primary.
 | exploration | generate, expand, combine, and filter non-obvious options or hypotheses |
 
 Default assignment heuristics:
+
 - "should I use X or Y?" / "which stack / pattern / vendor?" -> decision
 - "why is X slow / broken / inconsistent?" / "root cause" -> diagnosis
 - "how do we get from A to B by Q3?" / "migration plan" -> planning
@@ -149,7 +150,7 @@ problem is ambiguous, irreversible, high-stakes, data-dependent, or explicitly
 brainstorming-oriented.
 
 | Signal | Add this tool |
-|--------|---------------|
+| --------|---------------|
 | Hidden assumptions likely | Assumption Ledger with fragility, failure mode, and fastest test |
 | Mechanism or causality matters | Causal / mechanism map: variables, links, confounders, feedback loops |
 | Many moving parts | Least-to-most decomposition into smallest solvable subproblems |
@@ -231,6 +232,7 @@ proceed with explicit working assumptions instead of asking for confirmation.
 > Working assumption if not corrected: **[...]**."
 
 Rules:
+
 - If you cannot state the problem as an outcome independent of the current
   proposed solution, ask one targeted clarifying question or state the safest
   working assumption and continue with caveats.

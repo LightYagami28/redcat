@@ -87,6 +87,8 @@ Code Push → Trigger → Build → Test → Package → Deploy
 ```
 
 ### Key Boundaries
+
+
 - **PR from fork:** Untrusted code. Should NOT have access to secrets.
 - **PR from branch:** Semi-trusted. May have limited secret access.
 - **Push to main:** Trusted. Full secret access typically granted.

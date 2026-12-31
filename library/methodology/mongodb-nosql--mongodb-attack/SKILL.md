@@ -13,6 +13,8 @@ metadata:
 MongoDB 默认监听 27017 端口且早期版本无需认证，暴露在网络上时面临完整数据泄露风险。同时，使用 MongoDB 的 Web 应用普遍存在 NoSQL 注入漏洞。
 
 ## ⛔ 深入参考（必读）
+
+
 - 完整利用命令和 payload → 读 [references/attack-techniques.md](references/attack-techniques.md)
 
 ---
@@ -49,6 +51,7 @@ mongosh --host TARGET --port 27017 --eval "db.serverStatus()"
 ```
 
 **关键判断**：
+
 - 连接成功且无认证提示 → 未授权访问，直接进入 Phase 3
 - 返回 `Authentication failed` → 需要认证，进入 Phase 2
 - `db.version()` → 确定版本，决定可用攻击路径（eval 在 4.2 后移除）
@@ -239,7 +242,7 @@ db.grantRolesToUser("attacker", [{role: "root", db: "admin"}])
 ## 工具速查
 
 | 工具 | 用途 |
-|------|------|
+| ------|------|
 | mongosh / mongo | MongoDB 客户端（mongosh 为新版，mongo 为旧版） |
 | mongodump | 数据库全量导出（BSON 格式） |
 | mongoexport | 集合 JSON/CSV 导出 |

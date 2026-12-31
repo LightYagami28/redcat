@@ -45,6 +45,7 @@ KeePass < 2.54: `Execute command line / URL` trigger action resolves placeholder
 ## Variant 2: Targeted Field References by Keyword
 
 `{REF:<WantedField>@<SearchIn>:<SearchText>}` resolves fields from any entry matching search:
+
 - `{REF:T@T:vcenter}` — title of first entry w/ title containing "vcenter"
 - `{REF:U@T:vcenter}` — username; `{REF:P@T:vcenter}` — password
 

@@ -9,8 +9,8 @@ project_dir: D:/PrivateProject/xhs-search-reverse
 
 ## 基本信息
 
-- 目标 URL: https://www.xiaohongshu.com/search_result?keyword=...
-- 真实接口: POST https://edith.xiaohongshu.com/api/sns/web/v1/search/notes
+- 目标 URL: <https://www.xiaohongshu.com/search_result?keyword=>...
+- 真实接口: POST <https://edith.xiaohongshu.com/api/sns/web/v1/search/notes>
 - 加密参数: x-t + x-s (XYS_ 前缀) + x-s-common + x-rap-param
 - 三签名 (不是文档说的双签名)
 - 技术栈: Vue + axios + webpack chunk + obfuscator.io + **双层 JSVMP (`_ace_*` decoy + `_sabo_*` production)** + RAP hijacker (function Sanji, 360KB 字节码)
@@ -28,7 +28,7 @@ project_dir: D:/PrivateProject/xhs-search-reverse
    - **5 个 `__rap_*` 全局**: `__rap_hijack_installed__` / `__rap_app_id__` ("xhs-pc-web") / `__rap_report__` / `__rap_last_sign_cost__` (ms) / `__rap_last_transform_cost__`
 3. Phase 1 触发搜索 -> reqid=596 (2026-06-10) 抓到完整 request headers (4 个签名头 + 完整 cookie 链)
 4. Phase 2 _webmsxyw 实测调用 -> 返回 `{X-s: "XYW_eyJzaWduU3ZuIjoiNTYi...", X-t: <ts>}` (XYW_ 前缀, signSvn:56, signType:x2 完整结构)
-   - 对比生产抓包 XYS_ -> _webmsxyw 是 decoy 路径 (但**单独调有完整 sign payload**, 可能 SDK/老接口兼容用, 后端是否接受待验证)
+   - 对比生产抓包 XYS_-> _webmsxyw 是 decoy 路径 (但**单独调有完整 sign payload**, 可能 SDK/老接口兼容用, 后端是否接受待验证)
 5. Phase 2 探针精确化 (Rule 36):
    - `String(XHR.prototype.send)` = **137 字符全是 `_sabo_*`** trampoline
    - `String(window.fetch)` = 跟 send **完全一致** (同一 trampoline)
@@ -43,7 +43,7 @@ project_dir: D:/PrivateProject/xhs-search-reverse
 ## 踩坑记录 (核心价值, 站点会变, 坑型不变)
 
 1. **信了文档说的双签名**: 漏抓 x-rap-param 导致 sign 校验失败。修复: 抓包完整 dump 所有 x-* 头, 不依赖文档。
-2. **调 window._webmsxyw 当生产函数**: 返回 XYW_ 前缀, 与抓包的 XYS_ 不符。Rule 33: decoy + real 共存, 必须对比 axios 拦截器实际发的 header。**v1.5 update**: 实测 _webmsxyw() 单独调能返回完整 sign payload, 不是空壳, 可能是 SDK 兼容路径 — Rule 37 决策树第 2 档优先尝试这条路。
+2. **调 window._webmsxyw 当生产函数**: 返回 XYW_前缀, 与抓包的 XYS_ 不符。Rule 33: decoy + real 共存, 必须对比 axios 拦截器实际发的 header。**v1.5 update**: 实测 _webmsxyw() 单独调能返回完整 sign payload, 不是空壳, 可能是 SDK 兼容路径 — Rule 37 决策树第 2 档优先尝试这条路。
 3. **chrome-devtools-mcp 后启 js-reverse-mcp**: js-reverse 报 launchPersistentContext failed (user-data-dir 冲突)。修复 (v1.5 Rule 38): 一次只挂一个浏览器 MCP, dump chunk 直接用 chrome-devtools 的 `evaluate_script` + `fetch()` 拉取, 或者直接 curl 走 CDN。
 4. **装 XHR.setRequestHeader Hook 后 navigate, 期待抓到 RAP 输出**: 抓到 0 个请求。**根因 (v1.5 修正)**: 不是 Hook 装晚了, 而是 RAP 接管的是 `XMLHttpRequest.prototype.send` 整体替换 (137B `_sabo_*` trampoline), `setRequestHeader` 仍是 `[native code]` 不会被调用。修复: hook send 或在 trampoline 入口处下断点。
 5. **PyExecJS 顶层用 this.sign = sign**: TypeError: Cannot set properties of undefined。原因: PyExecJS V8 严格模式下顶层 this === undefined。修复: 用 globalThis / self / global 兜底链。
@@ -60,7 +60,7 @@ project_dir: D:/PrivateProject/xhs-search-reverse
 ## 签名字段映射表 (v1.5 实测填充)
 
 | Header | 字段 | 来源 | 实测值 (sample-596) | 动态性 | 失效信号 |
-|---|---|---|---|---|---|
+| ---|---|---|---|---|---|
 | x-t | (整体) | Date.now() 毫秒 | 1781053952245 | 动 | 时区/时钟漂移 |
 | x-s | 前缀 4B | hardcoded | `"XYS_"` | 静 | SDK 灰度切到 XYW_ |
 | x-s | 主体 ~280B base64 | Sanji 接管的 XHR.send (走 `_sabo_d156d` -> mns2) | `2UQhPsHC...` | 动 | 算法升级 |
@@ -76,7 +76,7 @@ project_dir: D:/PrivateProject/xhs-search-reverse
 由 Phase 0 评估 + Phase 4 Step 1 部分逆推 (待 Step 1 完成后用 `property_access_hook` 全量 trace 才能 100% 确认):
 
 | 输入 | 来源 | 用于 | 备注 |
-|---|---|---|---|
+| ---|---|---|---|
 | a1 | cookie | x-s-common 主体 | 设备指纹种子 |
 | webId | cookie | x-s-common 主体 | 同上 |
 | xsecappid | cookie | header 直传 | `"xhs-pc-web"` 静态 |
@@ -125,7 +125,7 @@ python main.py 成都咖啡
 ## 抓包样本
 
 | reqid | 时间戳 | 关键词 | x-s head | 备注 |
-|---|---|---|---|---|
+| ---|---|---|---|---|
 | 574 | 1781018840372 | 成都咖啡 | XYS_2UQ...PAZ... | Phase 1 基础对比 |
 | 637 | 1781018841197 | 成都咖啡 | XYS_2UQ...P/Z... | 825ms 后重发 |
 | 596 | 1781053952245 | 成都咖啡 | XYS_2UQ...JdPI... | Phase 4 dump session 抓的, headers 完整 + x-rap-param |

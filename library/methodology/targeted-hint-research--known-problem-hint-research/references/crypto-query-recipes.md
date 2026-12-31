@@ -38,7 +38,7 @@ https://s.jina.ai/{url-encoded-query}?site=eprint.iacr.org&site=crypto.stackexch
 Turn local evidence into attack-shaped searches:
 
 | Local clue | Query seed |
-|---|---|
+| ---|---|
 | small exponent, no padding, small message | `RSA small e no padding integer root implementation` |
 | same modulus, different exponents | `RSA common modulus attack writeup implementation` |
 | same message to multiple moduli | `Hastad broadcast attack bounds eprint` |

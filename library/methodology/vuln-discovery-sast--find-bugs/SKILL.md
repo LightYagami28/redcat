@@ -12,6 +12,7 @@ Systematic approach for analyzing C/C++ codebases to discover remotely exploitab
 **Objective:** Identify vulnerabilities that could lead to **memory corruption, information disclosure, denial of service, or remote code execution**.
 
 **Philosophy:**
+
 - Do not jump directly to conclusions
 - Follow the structured 9-step methodology below
 - Explain reasoning at each stage

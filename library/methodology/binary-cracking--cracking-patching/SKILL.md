@@ -73,8 +73,9 @@ print(pe.get_offset_from_rva(0x1234))
 After patching: if integrity/self-checksum/signing exist → also patch the verifier (`CheckSumMappedFile`/`MapFileAndCheckSum`) or resign with a test cert: `signtool sign /f test.pfx target.exe`.
 
 ## 3. License / Trial / Nag — patch point per model
+
 | Model | Patch point |
-|-------|-------------|
+| -------|-------------|
 | Day-based trial (registry/file timestamp) | time-compare function, or write expiry = `0x7FFFFFFF` |
 | Nag screen | hook `MessageBoxW` → IDOK / patch caller |
 | Offline serial | reverse algorithm → keygen (I4), or patch the compare branch |

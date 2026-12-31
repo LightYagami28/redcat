@@ -52,6 +52,7 @@ except ExceptionGroup as eg:
 ```
 
 This is safer than `gather(return_exceptions=True)` because:
+
 - Failures are explicit and grouped.
 - Siblings are automatically cancelled on first failure.
 - No accidental swallowing of cancellation signals.
@@ -64,5 +65,5 @@ This is safer than `gather(return_exceptions=True)` because:
 
 ## References
 
-- https://docs.python.org/3/library/asyncio-task.html
-- https://docs.python.org/3/library/asyncio-exceptions.html#exception-groups
+- <https://docs.python.org/3/library/asyncio-task.html>
+- <https://docs.python.org/3/library/asyncio-exceptions.html#exception-groups>

@@ -33,7 +33,7 @@ Source: BishopFox Sliver Wiki (https://github.com/BishopFox/sliver/wiki) and con
 | `--http HOST` / `--dns ZONE.` / `--wg HOST` | Select alternative C2 channels |
 | `--os windows|linux|darwin` | Target operating system |
 | `--arch amd64|386|arm64` | Target architecture |
-| `--format exe|shellcode|shared|service|elf` | Output format |
+| `--format exe |shellcode|shared|service|elf` | Output format |
 | `--save PATH` | Output directory |
 | `--tcp-pivot HOST:PORT` | Build an implant that connects to a TCP pivot |
 | `generate stager --lhost HOST --lport PORT --arch amd64 --format c` | Generate a stager |

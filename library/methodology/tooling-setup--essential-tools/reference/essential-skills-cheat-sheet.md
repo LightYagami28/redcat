@@ -40,6 +40,7 @@ Cookie: session=wiener:AbCdEfGh...
 ## Burp Suite Quick Commands
 
 **Scanner configurations**:
+
 - Fast: `Audit checks → All except time-based detection`
 - Thorough: `Audit checks → All`
 - Custom (XSS focus): `Cross-site scripting (reflected/stored/DOM)` only
@@ -73,7 +74,7 @@ CSRF          : check token presence + validation + SameSite + method downgrade
 ### Likely-vuln-by-feature
 
 | Feature | Likely class |
-|---------|---|
+| ---------|---|
 | Login / auth | SQLi, brute force, timing |
 | Search | SQLi, XSS |
 | Comments / UGC | Stored XSS, CSRF |
@@ -88,7 +89,7 @@ CSRF          : check token presence + validation + SameSite + method downgrade
 ## Encoding by Context
 
 | Context | Encoding | Example |
-|---|---|---|
+| ---|---|---|
 | URL parameter | URL | `?search=%3Cscript%3E` |
 | HTML body | HTML entities | `<div>&#60;script&#62;</div>` |
 | JS string | Unicode escape | `var x='<script>';` |
@@ -166,6 +167,6 @@ SQL XML keyword      : &#85;NION &#83;ELECT  ==  UNION SELECT
 
 ## Resources
 
-- Web Security Academy (essential skills): https://portswigger.net/web-security/essential-skills
-- OWASP Testing Guide: https://owasp.org/www-project-web-security-testing-guide/
+- Web Security Academy (essential skills): <https://portswigger.net/web-security/essential-skills>
+- OWASP Testing Guide: <https://owasp.org/www-project-web-security-testing-guide/>
 - [Quick Start](./essential-skills-quickstart.md), [Resources](./essential-skills-resources.md), [Index](./essential-skills-index.md)

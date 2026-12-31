@@ -1,5 +1,6 @@
 <!-- ../detectors/risky-service.md -->
 ---
+
 name: risky-service
 description: Flag allow rules that permit cleartext / legacy / unauthenticated services (Telnet, FTP, HTTP-mgmt, SMBv1, NetBIOS, rsh/rlogin, TFTP, SNMPv1/v2c, LDAP-cleartext).
 ---

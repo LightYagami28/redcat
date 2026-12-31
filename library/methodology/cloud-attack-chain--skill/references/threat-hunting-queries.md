@@ -8,6 +8,8 @@ compromise, privilege escalation, persistence, and evasion.
 ## AWS CloudTrail Hunting Queries
 
 ### Privilege Escalation Indicators
+
+
 - `CreatePolicyVersion` / `AttachUserPolicy` / `AttachRolePolicy` / `PutUserPolicy` → IAM policy changes
 - `CreateAccessKey` for users other than the caller → credential minting for other principals
 - `UpdateAssumeRolePolicy` → trust policy modification (backdoor cross-account access)
@@ -18,6 +20,8 @@ compromise, privilege escalation, persistence, and evasion.
 - `iam:AddUserToGroup` where group has admin policies → group-based escalation
 
 ### Persistence Indicators
+
+
 - `CreateAccessKey` → new long-lived credentials (especially for service accounts)
 - `CreateTrustAnchor` (IAM Roles Anywhere) → external CA-based persistent access
 - `PutRule` / `PutTargets` (EventBridge) → automated trigger creation
@@ -28,6 +32,8 @@ compromise, privilege escalation, persistence, and evasion.
 - `CreatePermissionSet` (SSO) → new privileged permission set
 
 ### Evasion Indicators
+
+
 - `StopLogging` / `DeleteTrail` / `UpdateTrail` → CloudTrail manipulation
 - `PutEventSelectors` with `readWriteType: WriteOnly` → blind to read operations
 - `DeleteFlowLogs` → VPC flow log removal
@@ -38,6 +44,8 @@ compromise, privilege escalation, persistence, and evasion.
 - `ModifySnapshotAttribute` to external account → silent data exfil via snapshot
 
 ### Lateral Movement Indicators
+
+
 - `AssumeRole` chains: A → B → C in short timeframe → role chaining
 - `SendCommand` (SSM) → remote command execution across instances
 - `SendSSHPublicKey` (EC2 Instance Connect) → SSH key injection
@@ -46,6 +54,8 @@ compromise, privilege escalation, persistence, and evasion.
 - `AssumeRoleWithSAML` from unknown assertion → SAML abuse
 
 ### Exfiltration Indicators
+
+
 - Bulk `GetObject` (S3) from single IP in short timeframe → data download
 - `Decrypt` (KMS) spikes → encrypted data access
 - `GetSecretValue` (Secrets Manager) bulk access → credential harvesting
@@ -54,6 +64,8 @@ compromise, privilege escalation, persistence, and evasion.
 - `CopySnapshot` to external account → cross-account exfil
 
 ### Organizations / SSO Indicators
+
+
 - `CreatePolicy` (type SCP/RCP) or `AttachPolicy` → guardrail modification
 - `DetachPolicy` → SCP removal from OU
 - `LeaveOrganization` → attempt to strip all SCPs
@@ -65,6 +77,7 @@ compromise, privilege escalation, persistence, and evasion.
 ## Azure Activity Log Hunting Queries
 
 ### Privilege Escalation Indicators
+
 - `Microsoft.Authorization/roleAssignments/write` → RBAC assignment creation
 - `Microsoft.Authorization/roleDefinitions/write` → custom role creation/modification
 - `Microsoft.Authorization/elevateAccess/action` → Elevated Access Toggle (Global Admin → all subs)
@@ -73,6 +86,8 @@ compromise, privilege escalation, persistence, and evasion.
 - App Registration modifications: new credentials added, permissions granted, redirect URIs changed
 
 ### PIM-Specific Indicators
+
+
 - `Microsoft.Authorization/roleAssignmentScheduleRequests/write` → PIM activation request
 - `Microsoft.Authorization/roleManagementPolicies/write` → PIM policy modification (approval/MFA removal)
 - Eligible role activation outside business hours → suspicious timing
@@ -80,6 +95,8 @@ compromise, privilege escalation, persistence, and evasion.
 - `Microsoft.Authorization/roleEligibilityScheduleRequests/write` → new eligible assignment creation
 
 ### Conditional Access Indicators
+
+
 - `Microsoft.Aad/ConditionalAccess/Policies/write` → CA policy modification
 - `Microsoft.Aad/ConditionalAccess/NamedLocations/write` → trusted location manipulation
 - Sign-ins from unexpected locations immediately after named location changes → CA bypass
@@ -88,6 +105,7 @@ compromise, privilege escalation, persistence, and evasion.
 - Device code flow authentication for service accounts → unusual pattern
 
 ### Persistence Indicators
+
 - `Microsoft.ManagedIdentity/Identities/write` → new Managed Identity creation
 - `Microsoft.Aad/Applications/credentials/write` → new app credential (secret/cert)
 - `Microsoft.Aad/ServicePrincipals/credentials/write` → SP credential addition
@@ -101,12 +119,14 @@ compromise, privilege escalation, persistence, and evasion.
 - `Microsoft.Authorization/roleAssignments/write` at MG scope → tenant-wide RBAC
 
 ### Lateral Movement Indicators
+
 - `Microsoft.Compute/virtualMachines/runCommand/action` → VM command execution
 - `Microsoft.DevTestLab/schedules/write` → Intune-like code push
 - Cross-tenant sign-ins (B2B) from unexpected tenants
 - `Microsoft.Synapse/workspaces/integrationRuntimes/write` → data integration abuse
 
 ### Exfiltration Indicators
+
 - `Microsoft.Storage/storageAccounts/listKeys/action` → storage key access
 - Bulk blob downloads from single IP → data exfil
 - `Microsoft.Sql/servers/databases/export/action` → database export
@@ -118,6 +138,7 @@ compromise, privilege escalation, persistence, and evasion.
 ## GCP Audit Log Hunting Queries
 
 ### Privilege Escalation Indicators
+
 - `google.iam.admin.v1.SetIAMPolicy` → IAM binding changes (any resource)
 - `google.iam.admin.v1.CreateServiceAccountKey` → SA key creation (persistence + escalation)
 - `google.iam.admin.v1.CreateServiceAccount` → new SA creation
@@ -128,6 +149,8 @@ compromise, privilege escalation, persistence, and evasion.
 - `compute.projects.setCommonInstanceMetadata` with SSH key changes → project-wide SSH injection
 
 ### Jenga/Confused Deputy Indicators
+
+
 - Cloud Build triggered by Cloud Functions deployment → check if Build SA is default (Editor)
 - Composer environment update followed by Cloud Build activity → ConfusedComposer pattern
 - Cloud Run revision update pulling images from unexpected AR repositories → ImageRunner pattern

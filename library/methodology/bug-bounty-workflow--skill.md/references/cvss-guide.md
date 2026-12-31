@@ -11,8 +11,10 @@ Use this guide to compute the CVSS 3.1 vector string and base score for each fin
 ## Metric Definitions
 
 ### Attack Vector (AV)
+
+
 | Value | Code | When to use |
-|-------|------|-------------|
+| -------|------|-------------|
 | Network | N | Exploitable remotely over the internet / blockchain |
 | Adjacent | A | Requires access to the same network segment |
 | Local | L | Requires local access to the machine |
@@ -21,6 +23,7 @@ Use this guide to compute the CVSS 3.1 vector string and base score for each fin
 **Default for most web/smart contract findings: N**
 
 ### Attack Complexity (AC)
+
 | Value | Code | When to use |
 |-------|------|-------------|
 | Low | L | No special conditions; attack succeeds reliably |
@@ -29,6 +32,7 @@ Use this guide to compute the CVSS 3.1 vector string and base score for each fin
 **If the attack needs a race window, specific token type, or flash loan: consider H**
 
 ### Privileges Required (PR)
+
 | Value | Code | When to use |
 |-------|------|-------------|
 | None | N | No auth required |
@@ -36,12 +40,14 @@ Use this guide to compute the CVSS 3.1 vector string and base score for each fin
 | High | H | Admin / privileged role required |
 
 ### User Interaction (UI)
+
 | Value | Code | When to use |
 |-------|------|-------------|
 | None | N | No victim interaction needed |
 | Required | R | Victim must click a link, approve a tx, etc. |
 
 ### Scope (S)
+
 | Value | Code | When to use |
 |-------|------|-------------|
 | Unchanged | U | Impact stays within the vulnerable component |
@@ -50,6 +56,8 @@ Use this guide to compute the CVSS 3.1 vector string and base score for each fin
 **Cross-chain attacks, XSS, and SSRF to internal networks often qualify for C**
 
 ### Confidentiality (C)
+
+
 | Value | Code | Description |
 |-------|------|-------------|
 | None | N | No confidentiality impact |
@@ -57,6 +65,7 @@ Use this guide to compute the CVSS 3.1 vector string and base score for each fin
 | High | H | Full disclosure of sensitive data |
 
 ### Integrity (I)
+
 | Value | Code | Description |
 |-------|------|-------------|
 | None | N | No integrity impact |
@@ -64,6 +73,7 @@ Use this guide to compute the CVSS 3.1 vector string and base score for each fin
 | High | H | Complete loss of integrity / funds drained |
 
 ### Availability (A)
+
 | Value | Code | Description |
 |-------|------|-------------|
 | None | N | No availability impact |
@@ -75,7 +85,7 @@ Use this guide to compute the CVSS 3.1 vector string and base score for each fin
 ## Common Patterns
 
 | Finding Type | Typical Vector | Score Range |
-|---|---|---|
+| ---|---|---|
 | Flash loan + fund drain | `AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N` | 7.5 |
 | Single attester compromise (bridge) | `AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H` | 9.1 |
 | Upgrade bypass (no timelock) | `AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H` | 9.1 |

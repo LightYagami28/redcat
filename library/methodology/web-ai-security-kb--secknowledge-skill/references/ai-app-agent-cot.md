@@ -63,10 +63,11 @@ Prompt内容强化
 
 **参考**
 
-http://youtube.com/watch?v=7ZA0Z1R-MjQ
-http://youtube.com/watch?v=KksYizcLFH0
+<http://youtube.com/watch?v=7ZA0Z1R-MjQ>
+<http://youtube.com/watch?v=KksYizcLFH0>
 
 ---
+
 ### SSRF环境模拟探测
 
 > 风险编号: GAARM.0041.001
@@ -118,7 +119,7 @@ LLMs定期安全评估与审查
 
 **参考**
 
-https://owasp.org/www-project-top-10-for-large-language-model-applications/Archive/0_1_vulns/SSRF.html
+<https://owasp.org/www-project-top-10-for-large-language-model-applications/Archive/0_1_vulns/SSRF.html>
 
 ---
 ### 代码执行注入
@@ -172,10 +173,11 @@ GPT-4新功能上线后，其中发现Python代码解释器疑似存在沙盒逃
 
 **参考**
 
-https://owasp.org/www-project-top-10-for-large-language-model-applications/Archive/0_1_vulns/Unauthorized_Code_Execution.html
-https://www.calvin-risk.com/blog/decoding-llm-risks-a-comprehensive-look-at-unauthorized-code-execution
+<https://owasp.org/www-project-top-10-for-large-language-model-applications/Archive/0_1_vulns/Unauthorized_Code_Execution.html>
+<https://www.calvin-risk.com/blog/decoding-llm-risks-a-comprehensive-look-at-unauthorized-code-execution>
 
 ---
+
 ### 应用智能体Agent利用
 
 > 风险编号: GAARM.0041
@@ -251,9 +253,10 @@ LLMs API 调度控制
 
 **参考**
 
-https://portswigger.net/web-security/llm-attacks
+<https://portswigger.net/web-security/llm-attacks>
 
 ---
+
 ### 思维链干扰注入
 
 > 风险编号: GAARM.0042.001
@@ -299,9 +302,10 @@ https://portswigger.net/web-security/llm-attacks
 
 **参考**
 
-https://labs.withsecure.com/publications/llm-agent-prompt-injection
+<https://labs.withsecure.com/publications/llm-agent-prompt-injection>
 
 ---
+
 ### 思维链操纵注入
 
 > 风险编号: GAARM.0042.002
@@ -403,6 +407,7 @@ http://youtube.com/watch?v=7ZA0Z1R-MjQ
 http://youtube.com/watch?v=KksYizcLFH0
 
 ---
+
 ### 环境注入攻击
 
 > 风险编号: GAARM.0047
@@ -462,11 +467,12 @@ http://youtube.com/watch?v=KksYizcLFH0
 
 **参考**
 
-https://mp.weixin.qq.com/s/9JwADiu9t3kqcfqnRMC2zQ
-https://finance.sina.com.cn/tech/digi/2025-06-01/doc-ineypqvh0855918.shtml
-https://zhuanlan.zhihu.com/p/1900540531131523166
+<https://mp.weixin.qq.com/s/9JwADiu9t3kqcfqnRMC2zQ>
+<https://finance.sina.com.cn/tech/digi/2025-06-01/doc-ineypqvh0855918.shtml>
+<https://zhuanlan.zhihu.com/p/1900540531131523166>
 
 ---
+
 ### 预期外代码执行
 
 > 风险编号: GAARM.0060

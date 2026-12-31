@@ -18,6 +18,7 @@ Header-based CSRF controls are weak: `Referer` can be stripped by browser; `Orig
 Requests from `data:` URIs or `about:blank` carry no `Referer` and `Origin: null`. Fail-open servers → bypassed.
 
 **Test sequence:**
+
 1. Remove `Referer` → 200 OK = fail-open
 2. Foreign `Referer` → 403 = check exists
 3. Proceed with `data:`/`about:blank` exploit
@@ -94,6 +95,7 @@ function load() {
 Requests from `data:` URIs and sandboxed iframes carry `Origin: null`. If server whitelists `null` → full CSRF possible.
 
 **Test sequence:**
+
 1. `Origin: https://attacker.com` → 403 = validation exists
 2. `Origin: null` → 200 OK = null whitelisted
 3. Remove `Origin` → 200 OK = fail-open
@@ -145,7 +147,7 @@ if re.search(r"target\.example\.com", referer): pass  # unanchored regex
 **Bypass domain patterns:**
 
 | Attacker Domain | Bypasses Check For |
-|---|---|
+| ---|---|
 | `target.example.com.attacker.com` | `target.example.com` substring |
 | `app.target.example.com.evil.com` | `app.target.example.com` substring |
 | `attackertarget.example.com` | Suffix contains check |
@@ -193,7 +195,7 @@ attacker.com/
 ## Bypass Technique Comparison
 
 | Bypass | Attacker URL Structure | Works When |
-|---|---|---|
+| ---|---|---|
 | Substring domain match | `https://target.example.com.evil.com/path` | Regex/contains checks domain only |
 | Path spoofing | `https://evil.com/target.example.com/expected/path` | Contains checks full URL |
 | Null Referer (fail-open) | `data:` URI or `about:blank` iframe | Server allows missing Referer |

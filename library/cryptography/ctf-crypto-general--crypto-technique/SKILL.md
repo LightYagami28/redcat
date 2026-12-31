@@ -91,6 +91,7 @@ Typical red flags:
 Dump and inspect all available cryptographic parameters.
 
 **RSA:**
+
 - Public exponent `e`, modulus `n`, ciphertext `c`.
 - If private key available: extract `p`, `q`, `d`, `dp`, `dq`, `qinv`.
 - Check: is `n` factorable? Is `e` small? Is `d` abnormally small?
@@ -173,6 +174,7 @@ See `references/ecc-technique.md`.
 - Curve is singular? → Reduce to additive/multiplicative group.
 
 Tool families:
+
 - `offensive-tools/cryptography/sagemath/` — ECDLP solving, singular curve reduction.
 - `offensive-tools/cracking/hashcat/` — brute-force nonce spaces if small enough.
 
@@ -187,6 +189,7 @@ Use lattice techniques when:
 - Mathematical constraint system suggests linear algebra solution.
 
 Tool families:
+
 - `offensive-tools/cryptography/sagemath/` — LLL lattice reduction, Coppersmith's method.
 - `offensive-tools/cryptography/sagemath/` combined with `python-patterns` for custom constraint modeling.
 
@@ -214,6 +217,7 @@ See `references/symmetric-cipher-technique.md`.
 - **AES-GCM nonce reuse?** → Recover authentication key, forge arbitrary ciphertexts.
 
 Tool families:
+
 - `offensive-tools/cryptography/cyberchef/` — mode-specific decryption workflows, plaintext recovery.
 - Custom Python (cryptography library) for cipher mode exploitation.
 

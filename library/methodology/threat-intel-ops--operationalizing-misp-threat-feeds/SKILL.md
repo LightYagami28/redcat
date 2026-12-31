@@ -51,6 +51,7 @@ The detection-engineering payoff comes from MISP's export formats and PyMISP. MI
   docker compose up -d
   # Web UI on https://localhost; default admin: admin@admin.test / admin
   ```
+
 - A MISP **Auth Key** (UI: Administration -> List Auth Keys -> Add).
 - PyMISP:
   ```bash
@@ -70,7 +71,7 @@ The detection-engineering payoff comes from MISP's export formats and PyMISP. MI
 ## MITRE ATT&CK Mapping
 
 | Technique ID | Technique Name | Relevance |
-|--------------|----------------|-----------|
+| --------------|----------------|-----------|
 | T1589 | Gather Victim Identity Information | Feeds capture adversary reconnaissance indicators; operationalizing them detects/contextualizes such activity. |
 | T1071.001 | Application Layer Protocol: Web Protocols | C2 domain/URL IOCs from feeds become Suricata/Sigma detections for malicious HTTP(S). |
 | T1071.004 | Application Layer Protocol: DNS | Malicious-domain IOCs feed DNS-based detection (Wazuh/Suricata). |
@@ -79,6 +80,7 @@ The detection-engineering payoff comes from MISP's export formats and PyMISP. MI
 ## Workflow
 
 ### 1. Add and enable a feed
+
 Register a reputable source and turn it on.
 ```python
 # add_feed.py (PyMISP) — register the CIRCL OSINT feed
@@ -95,6 +97,7 @@ print(misp.add_feed(feed, pythonify=True))
 ```
 
 ### 2. Cache enabled feeds for real-time correlation
+
 Caching loads feed IOCs into Redis so lookups are instant.
 ```python
 # Cache all enabled feeds (equivalent to "Enable caching" in the UI)
@@ -104,6 +107,7 @@ print(misp.fetch_feed(1))
 ```
 
 ### 3. Enable warninglists to reduce false positives
+
 Turn on known-good lists so non-actionable indicators are flagged.
 ```python
 # Enable the common false-positive warninglists
@@ -115,6 +119,7 @@ for wl in misp.warninglists(pythonify=True):
 ```
 
 ### 4. Authenticate and search for fresh IOCs
+
 Pull recently published, TLP-scoped, to-IDS attributes only.
 ```python
 from pymisp import PyMISP
@@ -131,6 +136,7 @@ print(f"{len(attrs)} actionable IOCs")
 ```
 
 ### 5. Export Suricata/Snort rules via the REST API
+
 MISP renders matching attributes directly as IDS rules.
 ```bash
 # Suricata rules for all to_ids network IOCs (NIDS export)
@@ -144,6 +150,7 @@ curl -s -k -H "Authorization: YOUR_AUTH_KEY" -H "Accept: application/json" \
 ```
 
 ### 6. Deploy the Suricata rules
+
 Load and reload.
 ```bash
 cp misp_suricata.rules /etc/suricata/rules/
@@ -152,6 +159,7 @@ suricatasc -c reload-rules                    # hot reload
 ```
 
 ### 7. Generate Wazuh CDB lists from IOCs
+
 Convert MISP domains/IPs into a Wazuh CDB lookup list referenced by a rule.
 ```python
 # Build a Wazuh CDB list (key:value per line) from the searched attributes
@@ -166,6 +174,7 @@ with open("misp_iocs.cdb", "w") as fh:
 ```
 
 ### 8. Generate Sigma rules from MISP intelligence
+
 Emit a Sigma rule matching the exported domains.
 ```python
 import yaml
@@ -183,6 +192,7 @@ with open("misp_domains.yml", "w") as fh:
 ```
 
 ### 9. Convert and deploy Sigma to your SIEM backend
+
 Use `sigma-cli` to compile to the target backend (Splunk, Elastic, etc.).
 ```bash
 sigma convert -t splunk -p splunk_windows misp_domains.yml > misp_domains.spl
@@ -190,6 +200,7 @@ sigma convert -t elasticsearch misp_domains.yml > misp_domains.eql
 ```
 
 ### 10. Schedule the pipeline and run the bundled helper
+
 `agent.py` searches MISP and writes Suricata/Sigma/Wazuh artifacts in one pass; schedule it via cron.
 ```bash
 python scripts/agent.py --url https://localhost --key YOUR_AUTH_KEY \
@@ -200,14 +211,14 @@ python scripts/agent.py --url https://localhost --key YOUR_AUTH_KEY \
 ## Tools and Resources
 
 | Tool | Purpose | Source |
-|------|---------|--------|
-| MISP | Threat-intelligence platform | https://www.misp-project.org/ |
-| misp-docker | Maintained container deployment | https://github.com/MISP/misp-docker |
-| PyMISP | Python client for the MISP REST API | https://github.com/MISP/PyMISP |
-| MISP warninglists | Known-good lists for FP reduction | https://github.com/MISP/misp-warninglists |
-| MISP automation docs | REST API + export formats | https://www.circl.lu/doc/misp/automation/ |
-| sigma-cli | Sigma rule conversion | https://github.com/SigmaHQ/sigma-cli |
-| Wazuh CDB lists | IOC lookup lists for Wazuh | https://documentation.wazuh.com/ |
+| ------|---------|--------|
+| MISP | Threat-intelligence platform | <https://www.misp-project.org/> |
+| misp-docker | Maintained container deployment | <https://github.com/MISP/misp-docker> |
+| PyMISP | Python client for the MISP REST API | <https://github.com/MISP/PyMISP> |
+| MISP warninglists | Known-good lists for FP reduction | <https://github.com/MISP/misp-warninglists> |
+| MISP automation docs | REST API + export formats | <https://www.circl.lu/doc/misp/automation/> |
+| sigma-cli | Sigma rule conversion | <https://github.com/SigmaHQ/sigma-cli> |
+| Wazuh CDB lists | IOC lookup lists for Wazuh | <https://documentation.wazuh.com/> |
 
 ## Validation Criteria
 

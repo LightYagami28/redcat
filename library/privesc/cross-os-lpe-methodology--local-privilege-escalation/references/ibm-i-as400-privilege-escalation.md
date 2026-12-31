@@ -18,6 +18,7 @@ IBM i (formerly AS/400, iSeries) = legacy platform at financial institutions, te
 `LMTCPB` enforcement only at 5250 presentation layer, not OS command processing level. ATTN (Attention Interrupt) key triggers system-level interrupt handler outside LMTCPB enforcement boundary.
 
 Two breakout paths:
+
 1. **ATTN key → Operational Assistant menu (F9 for CL command line)**: Direct CL access from any restricted 5250 session
 2. **ATTN key → System Request menu (option 2) → SBMJOB**: Submit job calling `QSYS/QCMD` (CL command processor) — LMTCPB doesn't apply to submitted jobs
 

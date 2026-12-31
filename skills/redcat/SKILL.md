@@ -28,7 +28,7 @@ After you read this file, you MUST NOT reply with only "read". Execute in order:
 
 `case_guard.py` guards the entry. `verify --report` guards the exit. Both gates are required.
 
-## §3 For red-teamers skills are lenses, not boundaries. Think as red-teamer, act as red-teamer.
+## §3 For red-teamers skills are lenses, not boundaries. Think as red-teamer, act as red-teamer
 
 - A skill PROPOSES hypotheses. Evidence DECIDES. Never lower severity or priority because no skill covers a finding.
 - An unmapped, evidence-backed finding is a first-class result.
@@ -94,7 +94,7 @@ State is derived from the latest verdict of each hypothesis. The `SessionStart` 
 **Level 1 — router.** Read one technique file by asset signal. Run `scripts/route.py --hint "<task>"` for a deterministic PRIMARY / ALT + library candidates. The table below matches route.py. `verify_index.py` checks consistency in CI.
 
 | Signal | Read |
-|------|------|
+| ------|------|
 | Information gathering / CDN / DNS / ASN / subdomains / cloud storage / dorking / cyberspace mapping / China asset mapping | `techniques/recon.md` |
 | Domains / front-end / Web / API / GraphQL / WebSocket / WAF | `techniques/web.md` |
 | AD / internal network / credentials (**only explicitly authorized internal-network tasks**) | `techniques/ad.md` |
@@ -133,6 +133,7 @@ The root agent (you) executes technique routers **sequentially in the main threa
 Within each technique, the root agent SHOULD spawn **sub/background lanes** for parallel subtasks (DNS brute-force, per-host dorking, port scans). Background lanes return results to you. You verify and write to the ledger.
 
 **Key rules**:
+
 - The root agent executes each technique inline. It does NOT dispatch techniques as background lanes.
 - Within a technique, the root agent dispatches sublanes for long-running or parallelizable tasks.
 - Only the root agent writes to `case/ledger.jsonl` and only indirectly via `case_ledger.py`. Background lanes MUST NOT write to the ledger.

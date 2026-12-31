@@ -115,6 +115,7 @@ Task(subagent_type="general-purpose", prompt=<ComposeAgent JSON .prompt field>)
 - **Agent teams** (TeamCreate) = persistent coordinated teams with shared task lists, messaging, multi-turn
 
 **Team Guidelines:**
+
 - Use for 3+ independently workable criteria at Extended+
 - Large complex coding tasks benefit most
 - Each teammate works independently on assigned tasks via shared task list
@@ -169,6 +170,7 @@ Task(subagent_type="general-purpose", prompt="...")  # or specialized agent type
 - Examples: "Research X and produce report", "Refactor these 5 files", "Debug why test Y fails"
 
 ### Decision Rule
+
 **Ask:** "Can this be answered in one LLM call with no tool use?" → Lightweight. Else → Full.
 
 | Signal | Tier |

@@ -143,7 +143,7 @@ service art-test enable
 service art-test start
 ```
 
-### Atomic Test 3: Create Systemd Service file, Enable the service , Modify and Reload the service.
+### Atomic Test 3: Create Systemd Service file, Enable the service , Modify and Reload the service
 
 This test creates a systemd service unit file and enables it to autostart on boot. Once service is created and enabled, it also modifies this same service file showcasing both Creation and Modification of system process.
 

@@ -170,6 +170,7 @@ level: high
 ```
 
 **IOCs / EDR:**
+
 - CVE-2025-6019: a loop device backed by a user XFS image mounted in `/tmp`/`/run` **without nosuid**;
   a SUID-root `bash` copy on a loop mount; `udisksctl loop-setup`/D-Bus `Filesystem.Resize|Check` from
   a non-admin; the tight `/proc/mounts` polling loop (the "sniper").

@@ -64,7 +64,7 @@ Create progress tasks with TaskCreate:
 ## Report Modes
 
 | Mode | Target audience | What it includes |
-|------|----------------|-----------------|
+| ------|----------------|-----------------|
 | `combined` (default) | Mixed — technical and management | Full technical detail + executive sections with plain-language explanations. Recommended when audience is unknown. |
 | `technical` | Security team, developers | Full technical detail, commands, payloads, reproduction steps |
 | `executive` | C-level, managers, non-technical | Summary, business impact, risk ratings, no raw payloads or commands |
@@ -127,6 +127,7 @@ ls -lt "$RECON_OUT/screenshots/" 2>/dev/null   # gowitness screenshots
 ```
 
 For each screenshot/evidence file, write a 1-2 sentence explanation:
+
 - **What** is visible in the screenshot
 - **Why** it demonstrates the vulnerability (what makes it a confirmed finding vs. a hypothesis)
 
@@ -281,6 +282,7 @@ Use these as baseline — adjust based on actual exploitability and scope:
 ## PHASE 4 & 5 — Double Review
 
 **Review #1 — Technical accuracy:**
+
 - Every finding has: name, criticality, CVSS score + vector, affected endpoint, description, impact, recommendation, evidence
 - CVSS scores are consistent with the actual exploitability demonstrated
 - Evidence correctly described — screenshots match their finding
@@ -288,6 +290,7 @@ Use these as baseline — adjust based on actual exploitability and scope:
 - No finding is listed without confirmed exploitation evidence
 
 **Review #2 — Language, clarity, and formatting:**
+
 - All text is clear and consistent in language and style
 - Executive sections use no jargon without explanation
 - No spelling or grammatical errors
@@ -359,6 +362,7 @@ to management.]
 ## MCP Integration
 
 ### Notion (`mcp__Notion__*`)
+
 - `notion-create-pages` — create main page and subpages per finding
 - `notion-update-page` — update pages with additional evidence after review
 - `notion-create-comment` — add review observations

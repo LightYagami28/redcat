@@ -70,6 +70,7 @@ Junction tables, audit logs, and metadata tables often lack RLS even when the ma
 ### SECURITY DEFINER Functions
 
 `SECURITY DEFINER` functions bypass RLS entirely. If created in the `public` schema, they're callable via the REST API by anyone. Always:
+
 - Keep them in a `private` schema
 - Set `SET search_path = ''`
 - Validate all inputs inside the function

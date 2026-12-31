@@ -126,7 +126,7 @@ Set-Location "PathToAtomicsFolder"
 This will attempt to start a C2 session using the DNS protocol. You will need to have a listener set up and create DNS records prior to executing this command.
 The following blogs have more information.
 
-https://github.com/iagox86/dnscat2
+<https://github.com/iagox86/dnscat2>
 
 https://github.com/lukebaggett/dnscat2-powershell
 

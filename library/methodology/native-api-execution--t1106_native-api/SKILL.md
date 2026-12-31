@@ -125,7 +125,7 @@ Steps taken with this technique
 3. Change the memory page permissions to Execute/Read with VirtualProtect
 4. Use syscall to execute the entrypoint of the shellcode
 
-- PoC Credit: (https://github.com/Ne0nd0g/go-shellcode#syscall)
+- PoC Credit: (<https://github.com/Ne0nd0g/go-shellcode#syscall>)
 
 **Supported Platforms:** windows
 

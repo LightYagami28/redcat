@@ -1,6 +1,8 @@
 # Smart Contract Attack Vectors
 
 ## EVM / Solidity
+
+
 - Reentrancy: single, cross-function, cross-contract, read-only
 - Integer overflow/underflow (pre-0.8, unchecked blocks)
 - Signature replay: missing chainId, nonce, deadline
@@ -16,6 +18,8 @@
 - Denial of service: unbounded loop, forced revert, block gas limit
 
 ## Move / Aptos
+
+
 - Capability copied or dropped unexpectedly
 - borrow_global_mut without ownership check
 - Object type confusion (attacker passes wrong object type)
@@ -27,6 +31,8 @@
 - Generic type T not constrained to expected coin type
 
 ## Solana / Anchor
+
+
 - Missing account owner check
 - Missing signer check
 - Missing has_one or constraint
@@ -36,6 +42,8 @@
 - Non-canonical bump seed
 
 ## TRON
+
+
 - TRC20 transferFrom without allowance check
 - int overflow in mulDiv (pre-0.8 patterns)
 - block.number used as timestamp
@@ -43,6 +51,8 @@
 - eth_call pending block tag fallthrough
 
 ## Cross-Chain / Bridges
+
+
 - Message replay across domains
 - Missing destination domain validation
 - Attester/relayer single point of failure

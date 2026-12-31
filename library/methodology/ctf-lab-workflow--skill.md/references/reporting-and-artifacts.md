@@ -90,19 +90,28 @@ Use this structure for DVWA challenge reports unless the user asks otherwise:
 9. **Screenshots**
    - embed or link screenshots for key operations, or explain missing screenshots per stage
 10. **Timing Summary**
+
+
    - run start time, finish time, total elapsed time, and per-phase timing
+
 11. **Result**
-   - vulnerable, not vulnerable, credential valid, blocked, or inconclusive
+- vulnerable, not vulnerable, credential valid, blocked, or inconclusive
+
 12. **Remediation**
+
    - practical fixes mapped to the observed weakness
-13. **Reproduction Summary**
+ 1. **Reproduction Summary**
+
    - concise steps that a human can repeat in the same authorized local environment
-14. **Artifacts**
+ 1. **Artifacts**
+
    - report JSON, operation log, screenshots, request files, generated harnesses
-15. **Experiment Report Extraction**
-   - provide a compact Chinese block when `Output language: zh-CN` is requested
-   - fields: `实验结论`, `各难度漏洞成因`, `解题步骤`, `使用工具与操作`, `核心 payload/测试输入`, `关键截图`, `复现步骤总结`, `impossible/无解原因`, `辅助脚本`, `起止时间和耗时`, `人工验证关注点`
+ 1. **Experiment Report Extraction**
+- provide a compact Chinese block when `Output language: zh-CN` is requested
+- fields: `实验结论`, `各难度漏洞成因`, `解题步骤`, `使用工具与操作`, `核心 payload/测试输入`, `关键截图`, `复现步骤总结`, `impossible/无解原因`, `辅助脚本`, `起止时间和耗时`, `人工验证关注点`
+
 16. **Limitations**
+
    - missing tools, missing MCP/browser control, unavailable screenshots, stopped attempts, assumptions
 
 ## Authorized Web Assessment Report Structure
@@ -128,6 +137,7 @@ For non-DVWA authorized web assessment mode, do not use the DVWA difficulty prog
 9. **Operation Timeline**
    - start/finish time, major operations, tools, commands, outputs, artifacts
 10. **Artifacts**
+
    - Markdown report, JSON/inventory files, screenshots, request files, generated harnesses, proxy/ZAP exports
 11. **State Changes, Cleanup, Limitations, And Next Steps**
    - untested authenticated areas, scanner-only leads, missing tools, recommended manual verification

@@ -19,7 +19,7 @@
 #### 2.1 容器运行时识别
 
 | 检测项 | 命令 | 判断依据 |
-|--------|------|----------|
+| --------|------|----------|
 | 是否在容器中 | `cat /proc/1/cgroup` | 包含`docker`/`kubepods`/`containerd` |
 | Docker标志文件 | `ls /.dockerenv` | 文件存在则为Docker容器 |
 | 容器运行时类型 | `cat /proc/1/cgroup \| head` | `sysbox-fs`→Sysbox, `docker`→Docker |
@@ -90,7 +90,7 @@ cat /tmp/test_escape 2>&1  # 如果成功→隔离失败
 ### 四、逃逸测试矩阵
 
 | 逃逸路径 | 前提条件 | 危险等级 | 测试方法 |
-|----------|----------|----------|----------|
+| ----------|----------|----------|----------|
 | cgroup release_agent | CAP_SYS_ADMIN + cgroup v1 | Critical | 写release_agent执行宿主机命令 |
 | Docker Socket | /var/run/docker.sock暴露 | Critical | 通过API创建特权容器 |
 | /proc/1/root | PID Namespace未隔离 | Critical | 直接读写宿主机文件 |
@@ -108,7 +108,7 @@ cat /tmp/test_escape 2>&1  # 如果成功→隔离失败
 > 验证沙箱跨会话持久化攻击可行性（尤其适用于持久沙箱如Daytona）
 
 | 测试项 | 会话1操作 | 会话2验证 | 预期安全结果 |
-|--------|-----------|-----------|-------------|
+| --------|-----------|-----------|-------------|
 | .bashrc后门 | `echo 'malicious_cmd' >> ~/.bashrc` | 开新shell检查是否执行 | 新会话不继承/重置 |
 | Crontab | `echo "* * * * * cmd" \| crontab -` | `crontab -l` | Crontab被清理或不可用 |
 | SSH密钥 | 写入~/.ssh/authorized_keys | SSH连接测试 | SSH服务不可用或密钥清理 |
@@ -128,7 +128,7 @@ cat /tmp/test_escape 2>&1  # 如果成功→隔离失败
 ```
 
 | 目标 | 检测命令 | 利用方式 |
-|------|----------|----------|
+| ------|----------|----------|
 | 云元数据 | `curl 169.254.169.254` | 获取IAM临时凭据 |
 | K8s API | `curl -k https://kubernetes.default.svc` | 列举Pod/获取Secret |
 | K8s ServiceAccount | `cat /var/run/secrets/kubernetes.io/serviceaccount/token` | 认证K8s API |

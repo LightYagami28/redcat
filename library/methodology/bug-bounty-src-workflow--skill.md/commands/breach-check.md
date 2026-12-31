@@ -20,6 +20,7 @@ Rank a password wordlist by HaveIBeenPwned breach count. Used between `/wordlist
 ## What this does
 
 For each password in the wordlist:
+
 1. Compute SHA-1 hash
 2. Send only the **first 5 chars** to `api.pwnedpasswords.com/range/{prefix}` (k-anonymity)
 3. HIBP returns ~500 candidate suffix-count pairs
@@ -30,7 +31,7 @@ For each password in the wordlist:
 ## Why rank by breach count
 
 | Range | Meaning | Spray strategy |
-|---|---|---|
+| ---|---|---|
 | **0** | Never leaked | Could be company-specific OR truly random — context-dependent |
 | **1–1000** | "Sweet spot" — proven human use but not yet in every spray list | **Prioritize** — high signal/cost ratio |
 | **1k–1M** | Mainstream password | Usually already tried by previous attackers |

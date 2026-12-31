@@ -22,6 +22,7 @@ References `skills/csv-injection/`.
 ## Detection criteria
 
 **Prong A (response-based):**
+
 - `Content-Type: text/csv` — High confidence (export endpoint)
 - `Content-Type: application/vnd.ms-excel` — High confidence
 - `Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` — High confidence
@@ -30,6 +31,7 @@ References `skills/csv-injection/`.
 - Cell value starting with `=[A-Za-z]` or `+[A-Za-z]` or `@[A-Za-z]` in CSV body — Medium confidence
 
 **Prong B (request-based):**
+
 - Export path or parameter pattern — Low confidence
 - Formula probe pattern in parameters (`=UPPER(`, `%09=`, `=cmd|`) — Medium confidence
 

@@ -91,6 +91,7 @@ netexec smb <dc_fqdn> --generate-krb5-file krb5.conf
 ### RID to Principal Mapping
 
 Map RIDs to principals later via LDAP/BloodHound once you have any authenticated foothold. Common patterns:
+
 - RID 1000+ typically corresponds to computer accounts
 - Computer account names often follow patterns like `HOSTNAME$`
 

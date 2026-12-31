@@ -24,6 +24,7 @@ A structured methodology for authorized penetration testers to move from observa
 ## Scope & Authorization Gate
 
 **Before any testing guidance is given, confirm:**
+
 - The target is within the tester's authorized scope (bug bounty program, signed pentest agreement, or owned environment).
 - The engagement type (black-box / grey-box / white-box).
 - Any out-of-scope restrictions (e.g., no DoS, no production data exfil).
@@ -56,6 +57,7 @@ Phase 5: Adaptive Payload Refinement (new payloads derived from responses)
 **Goal:** Understand how the application normally handles the parameter before any modification.
 
 Collect and record:
+
 - **Parameter location**: query string, POST body, JSON field, header, cookie, path segment
 - **Data type hint**: numeric, string, boolean, base64, JWT, serialized object, UUID
 - **Reflected in response?**: exact, partial, encoded, absent
@@ -64,6 +66,7 @@ Collect and record:
 - **Context of reflection**: HTML body, HTML attribute, JS string, JSON value, HTTP header value
 
 Ask the tester to provide:
+
 1. The raw request (with sensitive values redacted or fuzzed with `FUZZ` marker)
 2. The raw baseline response
 3. Any observable differences when the parameter is removed or empty
@@ -77,7 +80,7 @@ Ask the tester to provide:
 Use the observations from Phase 1 to answer:
 
 | Question | What to look for |
-|---|---|
+| ---|---|
 | Does the value appear in the response? | Reflection = potential XSS/SSTI/header injection |
 | Does changing the value change response length/time? | Data-driven = potential SQLi/IDOR/logic flaw |
 | Does the value appear in an error message? | Stack trace, DB error, path disclosure |
@@ -95,6 +98,7 @@ Null/empty:                         (empty), null, undefined
 ```
 
 Analyze response deltas, not just the response content. Look at:
+
 - Response body length diff
 - Status code change
 - Time-to-response (blind indicators)
@@ -102,6 +106,7 @@ Analyze response deltas, not just the response content. Look at:
 - Set-Cookie changes
 
 **Verdict after Phase 2:**
+
 - ✅ **Controllable** — parameter influences response in a detectable way → proceed to Phase 3
 - ❌ **Not controllable** — no observable influence → document and move to next parameter
 - ⚠️ **Uncertain** — possible blind behavior → note and test with OOB/time-based in Phase 4
@@ -141,6 +146,7 @@ Read the behavioral fingerprints file for detailed classification trees:
 **Goal:** Generate a small, targeted set of *initial* payloads specific to the classified vector and the *application's observed context*.
 
 **Rules for initial payload generation:**
+
 1. Payloads must be derived from the context observed in Phase 1 (encoding, reflection point, data type).
 2. Use the *minimum footprint* — prefer detection payloads over exploitation payloads at this stage.
 3. Adapt to encoding: if the application URL-encodes `<`, generate payloads that use alternate encoding.
@@ -150,10 +156,12 @@ For detailed payload templates per vector, see:
 → `references/payload-templates.md`
 
 **Example — XSS in HTML attribute context:**
+
 - Baseline: `<input value="FUZZ">` → value reflects raw
 - Initial probes: `"`, `"><script>`, `" onmouseover="`, `" autofocus onfocus="`
 
 **Example — SQLi in numeric parameter:**
+
 - Baseline: `id=5` → returns row data
 - Initial probes: `5'`, `5 AND 1=1`, `5 AND 1=2`, `5 AND SLEEP(3)--`, `5 ORDER BY 10--`
 
@@ -168,6 +176,7 @@ This is the core intelligence loop. For each response:
 ### 5a. Response Classification
 
 Classify each probe's response as one of:
+
 - **HIT** — behavior confirms vulnerability (error, reflection, time delay, logic change)
 - **FILTERED** — input was received but modified/blocked in response (WAF, encoding, stripping)
 - **BLIND** — no visible indicator but OOB or timing suggests processing
@@ -178,6 +187,7 @@ Classify each probe's response as one of:
 Based on response class:
 
 **If FILTERED:**
+
 - Identify *exactly what was filtered*: which character, keyword, or pattern was removed/encoded
 - Generate bypass payloads that avoid the filtered component
 - Examples:
@@ -186,14 +196,17 @@ Based on response class:
   - `../` stripped → try `....//`, `..%2F`, `%2e%2e%2f`
 
 **If HIT:**
+
 - Escalate to exploitation payload for the confirmed vector
 - Adjust payload to extract useful proof: `alert(document.domain)`, `SLEEP(5)`, server-side callback
 
 **If BLIND:**
+
 - Move to OOB (Out-of-Band) techniques: DNS callback, Burp Collaborator URL
 - Use time-based confirmation as secondary signal
 
 **If MISS:**
+
 - Re-examine Phase 1 observations — parameter may not be reflected server-side
 - Consider alternate parameter locations (headers, cookies, hidden params)
 
@@ -221,6 +234,7 @@ Rationale: Confirmed time-based; now fingerprint DB then extract via error-based
 ## Engagement Documentation Anchors
 
 After each phase, prompt the tester to record:
+
 - **Phase 2:** "Parameter confirmed controllable / not controllable — document in finding log"
 - **Phase 3:** "Attack vector classified as [X] based on [Y behavior] — attach request/response"
 - **Phase 4:** "Initial probes sent — attach request/response pairs to finding"

@@ -23,6 +23,7 @@ Reflection ≠ execution. A payload reflected in an HTTP response means NOTHING 
 ## Process
 
 ### Step 1: CF/WAF Detection
+
 ```bash
 # Check if target is behind CF
 curl -sI "https://TARGET" | grep -i "cf-ray\|cloudflare\|server: cloudflare"
@@ -196,6 +197,7 @@ For rejected:
 - **Leave camofox running** if other agents need it. Don't stop unless you're the last agent in the pipeline.
 
 ## Brain Integration
+
 Record verification results. Track which targets have strict CSP (save future agents the trouble).
 
 ## Top-Tier Operator Standard

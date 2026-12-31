@@ -26,6 +26,7 @@ chmod +x install.sh && ./install.sh --opencode    # skills + commands
 ```
 
 The installer will:
+
 1. Symlink domain skills to `.opencode/skills/`
 2. Copy commands to `.opencode/commands/`
 3. Optionally write MCP server config to `opencode.json`
@@ -44,7 +45,7 @@ opencode
 ### Skills (9 domains)
 
 | Skill | Domain |
-|---|---|
+| ---|---|
 | `bug-bounty` | Master workflow — recon to report, all vuln classes, LLM testing, chains |
 | `bb-methodology` | Hunting mindset + 5-phase non-linear workflow + tool routing + session discipline |
 | `web2-recon` | Subdomain enum, live host discovery, URL crawling, nuclei |
@@ -90,7 +91,7 @@ opencode
 OpenCode doesn't have slash commands. Use natural language:
 
 | Task | Say |
-|------|-----|
+| ------|-----|
 | Run recon | "recon target.com" or "run recon on target.com" |
 | Start hunting | "hunt target.com" or "start hunting target.com" |
 | Validate finding | "validate this finding" or "run validation" |
@@ -172,6 +173,7 @@ python3 -m tools.memory_gc --rotate
 ## API Keys
 
 Same as Claude Code version. See main README.md for:
+
 - Chaos API (subdomain discovery)
 - Optional keys (VirusTotal, SecurityTrails, etc.)
 
@@ -190,7 +192,7 @@ Same as Claude Code version. See main README.md for:
 ## Differences from Claude Code
 
 | Feature | Claude Code | OpenCode |
-|---------|-------------|----------|
+| ---------|-------------|----------|
 | Commands | `/recon target.com` | "recon target.com" |
 | Skills location | `~/.claude/skills/` | `.opencode/skills/` (in project) |
 | Commands location | `~/.claude/commands/` | `.opencode/commands/` (in project) |
@@ -200,15 +202,21 @@ Same as Claude Code version. See main README.md for:
 ## Troubleshooting
 
 ### Skills not loading
+
+
 1. Check symlinks: `ls -la .opencode/skills/`
 2. Restart OpenCode in this project directory
 
 ### Commands not working
+
+
 1. Check commands: `ls -la .opencode/commands/`
 2. Make sure you're running OpenCode from the project root
 3. Check OpenCode logs for errors
 
 ### MCP servers not connecting
+
+
 1. Check `opencode.json` (or `~/.config/opencode/config.json`) syntax — ensure `mcp` key uses `command` array + `environment` (not `args`/`env`)
 2. Verify Java is in your PATH: `java --version`
 3. Test the proxy jar manually: `java -jar /path/to/mcp-proxy-all.jar --sse-url http://127.0.0.1:9876`

@@ -103,6 +103,7 @@ Evidence must identify principal SID/name, exact ACE/right, target DN, collectio
 ---
 
 ## Phase 3 — Validate Principal and Authentication Path
+
 ```bash
 # Confirm the account and groups without requesting secrets.
 netexec ldap <DC_FQDN> -d <DOMAIN> -u '<USER>' -p '<PASSWORD>' --users \

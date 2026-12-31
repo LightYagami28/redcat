@@ -20,7 +20,7 @@ Reference companion to `SKILL.md`. Load when you need the full `whcli` flag surf
 Streams every request captured by a token to a local target (or just to stdout). Long-polls / websockets against `https://webhook.site`.
 
 | Flag | Env equivalent | Default | Purpose |
-|---|---|---|---|
+| ---|---|---|---|
 | `--token=<UUID>` | `WH_TOKEN` | required | Token UUID to subscribe to. |
 | `--target=<URL>` | `WH_TARGET` | none (stdout only) | Local URL each request is replayed against. Method, headers, and body are preserved. |
 | `--api-key=<KEY>` | `WH_API_KEY` | optional | Account API key. Needed for private tokens, higher rate limits, and protected tokens. |
@@ -43,7 +43,7 @@ Env vars injected into each spawned command include: `WH_REQUEST_ID`, `WH_METHOD
 ### Global
 
 | Flag | Purpose |
-|---|---|
+| ---|---|
 | `--help`, `-h` | Per-command help. |
 | `--version`, `-v` | Print version. |
 | `WH_LOG_LEVEL=debug` (env) | Verbose logs (websocket frames, retry decisions). |
@@ -69,12 +69,12 @@ Prefer env vars over flags in shared shells so the API key never lands in `ps`/`
 Base URL: `https://webhook.site`. Header: `Api-Key: <KEY>` (required for write/private actions; many read endpoints accept anonymous calls subject to rate limits).
 
 | Method | Path | Purpose |
-|---|---|---|
+| ---|---|---|
 | `POST` | `/token` | Create a new token. JSON body fields include `default_status`, `default_content`, `default_content_type`, `timeout`, `cors`, `expiry`, `password`, `actions` (true/false). Returns `uuid`, `alias`, dashboard URL. |
 | `GET` | `/token/<UUID>` | Get token metadata. |
 | `PUT` | `/token/<UUID>` | Update token settings (default response, password, etc.). |
 | `DELETE` | `/token/<UUID>` | Delete the token (and all requests). |
-| `GET` | `/token/<UUID>/requests` | Paginated request list. Query: `sorting=newest|oldest`, `per_page=N`, `page=N`, `query=`, `date_from=`, `date_to=`. |
+| `GET` | `/token/<UUID>/requests` | Paginated request list. Query: `sorting=newest|oldest`,`per_page=N`, `page=N`, `query=`, `date_from=`, `date_to=`. |
 | `GET` | `/token/<UUID>/request/<REQ_UUID>` | Single request (parsed). |
 | `GET` | `/token/<UUID>/request/<REQ_UUID>/raw` | Raw request body. |
 | `DELETE` | `/token/<UUID>/request` | Purge all requests for a token. |
@@ -206,7 +206,7 @@ For DOM/screenshot evidence prefer XSS Hunter; webhook.site captures the fetch b
 ## 6. Comparison vs Related OAST / Callback Tools
 
 | Tool | Channels | Hosted | Self-host | Pros | Cons |
-|---|---|---|---|---|---|
+| ---|---|---|---|---|---|
 | **webhook.site** | HTTP, DNS (DNSHook), email | yes | yes (open-source) | Full request UI, Custom Actions, JSON API, `whcli` forward/exec, instant setup. | Third-party SaaS by default; free tier capped at 100 req / 7-day expiry; not stealthy. |
 | **interactsh** | HTTP, DNS, SMTP, LDAP | oast.pro, oast.fun | yes | Multi-protocol, self-host trivial, ProjectDiscovery ecosystem integration. | No request inspector UI by default — relies on `interactsh-client` or third-party UIs. |
 | **XSS Hunter (Express)** | HTTP via JS payload | xsshunter.com / self-host | yes | DOM snapshot, screenshot, full execution context for XSS. | XSS-only; heavier setup. |

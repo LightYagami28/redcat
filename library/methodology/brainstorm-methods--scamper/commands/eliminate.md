@@ -15,6 +15,7 @@ Challenge assumptions about what's necessary. Consider what could be removed wit
 ## Current Components
 
 **What currently exists?**
+
 1. [Component 1]
 2. [Component 2]
 3. [Component 3]
@@ -26,30 +27,40 @@ Challenge assumptions about what's necessary. Consider what could be removed wit
 ## Elimination Analysis
 
 ### Features/Components to Remove
+
+
 | Component | Why We Think It's Needed | What If Removed? |
-|-----------|-------------------------|-----------------|
+| -----------|-------------------------|-----------------|
 | [component] | [assumption] | [possibility] |
 | [component] | [assumption] | [possibility] |
 | [component] | [assumption] | [possibility] |
 
 ### Steps/Processes to Remove
+
+
 | Step | Why It Exists | Without It? |
 |------|---------------|-------------|
 | [step] | [reason] | [what happens] |
 | [step] | [reason] | [what happens] |
 
 ### Rules/Constraints to Remove
+
+
 | Rule | Original Reason | If Eliminated? |
 |------|-----------------|----------------|
 | [rule] | [why it exists] | [new possibility] |
 | [rule] | [why it exists] | [new possibility] |
 
 ### Costs to Remove
+
+
 | Cost | Why We Pay It | Elimination Strategy |
 |------|---------------|---------------------|
 | [cost] | [reason] | [how to eliminate] |
 
 ### Complexity to Remove
+
+
 | Complex Element | Simpler Version | Trade-off |
 |-----------------|-----------------|-----------|
 | [complex] | [simple] | [what changes] |
@@ -81,6 +92,7 @@ Challenge assumptions about what's necessary. Consider what could be removed wit
 ---
 
 **Top Elimination Ideas**
+
 1. [Best idea]
 2. [Second idea]
 3. [Third idea]

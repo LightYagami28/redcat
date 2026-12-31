@@ -10,7 +10,7 @@
 Bounty Forge spins up **8 specialized security agents in parallel**, each attacking a different surface of your target. Findings are deduplicated, gate-evaluated, CVSS-scored, and formatted into a submission-ready report — in minutes.
 
 | Agent | Covers |
-|---|---|
+| ---|---|
 | Web / API | Auth bypass, IDOR, XSS, SSRF, SQLi, CSV injection, open redirect, path traversal, parameter pollution, GraphQL, CORS |
 | Smart Contract | EVM, Move/Aptos, Solana, TRON — structural & chain-specific bugs |
 | Access Control | Role bypass, init hijack, confused deputy, proxy admin |
@@ -72,6 +72,7 @@ Windows (Claude.app / PowerShell):
 3. Launch Claude with code execution enabled from the same session so it inherits the environment.
 
 Notes:
+
 - If you are using the web/app variant, go to **Settings → Capabilities** and toggle **Code execution** on. Some deployments require you to enable a "subagent" or "local tooling" checkbox; consult your Claude distribution docs.
 - Always start Claude from the shell that has your project environment loaded so `deepseek export`, `nmap`, and other tools are available to the skill.
 - For privacy and safety, grant execution permission only for trusted skills and projects.
@@ -142,6 +143,7 @@ For persistence, add the same variables to your PowerShell profile.
 ```
 audit contracts/
 ```
+
 ```
 run bountyforge on src/usdc.move --platform immunefi --cvss --file-output
 ```

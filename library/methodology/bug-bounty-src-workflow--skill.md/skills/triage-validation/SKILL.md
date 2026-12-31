@@ -37,6 +37,7 @@ Complete this template:
 Go to the program page. Find "Vulnerability Types" or "Out of Scope."
 
 Common tiers:
+
 - **Critical**: Any-user ATO without interaction, RCE, SQLi with data exfil, admin auth bypass
 - **High**: Mass PII exfil, privilege escalation, internal SSRF with data, stored XSS all users
 - **Medium**: IDOR on specific user non-critical data, XSS on sensitive page requiring click
@@ -49,6 +50,7 @@ Common tiers:
 ### Q3: Is the root cause in an in-scope asset?
 
 Confirm:
+
 - Vulnerable domain is on the in-scope list (not `*.internal.target.com`)
 - It's a production asset (not staging/dev unless explicitly in scope)
 - It's not a third-party service the company just uses (not Stripe, Salesforce, Google Auth)
@@ -69,6 +71,7 @@ Confirm:
 ### Q5: Is this already known or accepted behavior?
 
 Search:
+
 1. Program's HackerOne/Bugcrowd disclosed reports: Ctrl+F endpoint name + bug class
 2. GitHub issues on target repo: `is:issue label:security ENDPOINT_NAME`
 3. Changelog/CHANGELOG.md — does it mention this behavior?
@@ -108,6 +111,7 @@ For any finding made under an authenticated hunt, record the answer to each:
 ```
 
 Why this matters:
+
 - **IDOR / BOLA**: must work with session A reading session B's data — if it
   only works with no auth, that's "missing auth" not IDOR (different bug,
   different severity).
@@ -134,6 +138,7 @@ Blank answers auto-fail on auth-related findings.
 Run in sequence. ALL 4 must PASS.
 
 ### Gate 0: Reality Check (30 seconds)
+
 ```
 [ ] Bug is REAL — confirmed with actual HTTP requests, not code reading alone
 [ ] Bug is IN SCOPE — checked program scope page explicitly
@@ -142,6 +147,7 @@ Run in sequence. ALL 4 must PASS.
 ```
 
 ### Gate 1: Impact Validation (2 minutes)
+
 ```
 [ ] Can answer: "What can attacker DO that they couldn't before?"
 [ ] Answer is more than "see non-sensitive data" (unless program pays for info disclosure)
@@ -150,6 +156,7 @@ Run in sequence. ALL 4 must PASS.
 ```
 
 ### Gate 2: Deduplication Check (5 minutes)
+
 ```
 [ ] Searched HackerOne Hacktivity for this program + similar bug title/endpoint
 [ ] Searched GitHub issues for target repo
@@ -159,6 +166,7 @@ Run in sequence. ALL 4 must PASS.
 ```
 
 ### Gate 3: Report Quality (10 minutes)
+
 ```
 [ ] Title: [Bug Class] in [Endpoint] allows [actor] to [impact]
 [ ] Steps to Reproduce: copy-pasteable HTTP request
@@ -208,7 +216,7 @@ Pre-account takeover (usually — very specific conditions required)
 These pass basic gut-check but consistently come back N/A. Each row has a **specific signal** that tells you to kill it *before* writing the report.
 
 | Finding | Why it N/As | Kill signal — if you see this, stop |
-|---|---|---|
+| ---|---|---|
 | Reflected XSS | CSP blocks execution; sandbox context; no session access | Dalfox found `alert(1)` but no cookie in response; `Content-Security-Policy` header present |
 | SSRF — DNS callback only | No internal data reached; programs require HTTP response with data | Interactsh/Collaborator got DNS ping but no HTTP reply with internal content |
 | IDOR — own data only | Attacker == victim; no cross-account access proven | User ID in response matches your own test account |
@@ -252,7 +260,7 @@ Build the chain first, prove it works end to end, THEN report.
 ### Common Score Examples
 
 | Finding | Score | Severity | Vector |
-|---|---|---|---|
+| ---|---|---|---|
 | IDOR read PII, any user, auth required | 6.5 | Medium | AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N |
 | IDOR write/delete, any user | 7.5 | High | AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N |
 | Auth bypass → admin panel | 9.8 | Critical | AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H |

@@ -50,7 +50,7 @@ ghunt login
 ## Commands
 
 | Command | Target | Output |
-|---------|--------|--------|
+| ---------|--------|--------|
 | `ghunt email <email>` | Gmail address | Profile, Gaia ID, services |
 | `ghunt gaia <id>` | Google Gaia ID | Same as email |
 | `ghunt drive <url>` | Google Drive link | File metadata, owner |
@@ -71,6 +71,7 @@ ghunt login
 ### Linked Services
 
 Whether the account has active:
+
 - **Google Maps** — reviews posted (with location data)
 - **YouTube** — channel (links to public videos/comments)
 - **Google Calendar** — public calendars (may contain events/locations)

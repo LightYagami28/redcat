@@ -5,7 +5,7 @@ XSS in AEM comes from two layers: server-side template choices (JSP vs HTL) and 
 ## Server-side template safety
 
 | Template | XSS-safe default | Notes |
-|---|---|---|
+| ---|---|---|
 | JSP | **No** | Legacy core code; devs must sanitize each field programmatically. Most missed-sanitization XSS lives here. |
 | Sightly / HTL | **Yes** | Auto-escapes by context. Disabled per-expression with `@context=unsafe`. |
 

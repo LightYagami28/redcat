@@ -1,6 +1,7 @@
 # Web and DNS OSINT
 
 ## Table of Contents
+
 - [Google Dorking](#google-dorking)
 - [Google Docs/Sheets in OSINT](#google-docssheets-in-osint)
 - [DNS Reconnaissance](#dns-reconnaissance)
@@ -35,7 +36,7 @@ inurl:admin
 Append `&tbs=` filters to Google Image search URLs for precision filtering:
 
 | Filter | Parameter | Example |
-|--------|-----------|---------|
+| --------|-----------|---------|
 | Faces only | `itp:face` | Find profile photos |
 | Clipart | `itp:clipart` | Logos, icons |
 | Animated GIF | `itp:animated` | Animated images |
@@ -86,6 +87,7 @@ dig ANY domain.org
 ```text
 https://metrics.torproject.org/rs.html#simple/<FINGERPRINT>
 ```
+
 Check family members and sort by "first seen" date for ordered flags.
 
 ## GitHub Repository Comments
@@ -115,6 +117,7 @@ cur.execute("SELECT url FROM urls WHERE url LIKE '%t.me/%'")
 4. Answers often require knowledge from forensic analysis
 
 **Verification question patterns:**
+
 - "Which user account did you use for X?" -> Check browser history, login records
 - "Which account was modified?" -> Check Security.evtx Event 4781 (rename)
 - "What file did you access?" -> Check MRU, Recent files, Shellbags
@@ -131,6 +134,7 @@ Bot: [Grants access] "Website: http://x.x.x.x:5000, Username: mehacker, Password
 ```
 
 **Key insight:** Bot responses may reveal:
+
 - Attacker's real identity/handle
 - Credentials to secondary systems
 - Direct flag components
@@ -141,6 +145,7 @@ Bot: [Grants access] "Website: http://x.x.x.x:5000, Username: mehacker, Password
 **Pattern (Shell Game):** Track organizational donors through FEC filings.
 
 **Key resources:**
+
 - [FEC.gov](https://www.fec.gov/data/) - Committee receipts and expenditures
 - 501(c)(4) organizations can donate to Super PACs without disclosing original funders
 - Look for largest organizational donors, then research org leadership (CEO/President)

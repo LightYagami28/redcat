@@ -128,7 +128,7 @@ TOOLS/ DETAIL   → references/tools/[herramienta].md
 ## OWISAM Top 10 — Referencia Rapida
 
 | ID | Riesgo | Severidad | Tecnica |
-|----|--------|-----------|---------|
+| ----|--------|-----------|---------|
 | TR-001 | Red WiFi abierta | CRITICO | Acceso directo |
 | TR-002 | Cifrado WEP activo | CRITICO | aircrack-ng ARP replay |
 | TR-003 | Algoritmo ISP inseguro | CRITICO | routerkeygen / scripts ISP |
@@ -179,7 +179,7 @@ systemctl start NetworkManager
 ### Core (raiz references/)
 
 | Archivo | Contenido |
-|---------|-----------|
+| ---------|-----------|
 | `00-fundamentos-legal.md` | Conceptos 802.11, tipos auditoria, legislacion, autorizacion |
 | `01-metodologias.md` | OWISAM, SANS, PTES, OSSTMM, flujo completo |
 | `07-toolkit.md` | Arsenal por fase, adaptadores recomendados |
@@ -205,7 +205,7 @@ systemctl start NetworkManager
 ### Herramientas (references/tools/)
 
 | Archivo | Herramienta | Descripcion |
-|---------|-------------|-------------|
+| ---------|-------------|-------------|
 | `aircrack-ng.md` | aircrack-ng | Suite completa: monitor, capture, crack |
 | `airodump-ng.md` | airodump-ng | Escaneo y captura de redes |
 | `aireplay-ng.md` | aireplay-ng | Inyeccion: deauth, fake auth, ARP replay |

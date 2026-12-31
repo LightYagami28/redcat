@@ -25,6 +25,7 @@ CORB prevents cross-origin responses with certain MIME types (`application/json`
 ### Example
 
 API callback endpoint accepting community ID + user ID:
+
 - UID matches session → `text/html` (empty page) → `onload`
 - UID incorrect → `application/json` → CORB blocks → `onerror`
 
@@ -86,6 +87,7 @@ Server sets `X-Frame-Options: deny` conditionally (when UID doesn't match sessio
 ### Example
 
 Social plugin widget accepting user ID:
+
 - UID matches session → iframe loads, sends `postMessage`
 - UID incorrect → `X-Frame-Options: deny`, iframe blocked, no message
 
@@ -239,7 +241,7 @@ enumerateUsers();
 ### Additional Leak Signals
 
 | Probe | Information Leaked |
-|---|---|
+| ---|---|
 | `username.sandbox.target.example.com` resolves | User account exists with sandbox |
 | `username.dev.target.example.com` resolves | User has developer/internal access |
 | Analytics/tracking script loads | User currently logged in |
@@ -252,7 +254,7 @@ enumerateUsers();
 ### Error-Based Oracles
 
 | Element | Oracle | Detects |
-|---|---|---|
+| ---|---|---|
 | `<script>` | `onload` / `onerror` | Endpoint existence, Content-Type, CORB status |
 | `<img>` | `onload` / `onerror` | Image existence, valid image response |
 | `<link rel="stylesheet">` | `onload` / `onerror` | CSS resource existence |

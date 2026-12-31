@@ -76,7 +76,7 @@ The following tests are from [Atomic Red Team](https://github.com/redcanaryco/at
 Thanks to @OrOneEqualsOne for this quick C2 method.
 This is to test to see if a C2 session can be established using an SSL socket.
 More information about this technique, including how to set up the listener, can be found here:
-https://medium.com/walmartlabs/openssl-server-reverse-shell-from-windows-client-aee2dbfa0926
+<https://medium.com/walmartlabs/openssl-server-reverse-shell-from-windows-client-aee2dbfa0926>
 
 Upon successful execution, powershell will make a network connection to 127.0.0.1 over 443.
 

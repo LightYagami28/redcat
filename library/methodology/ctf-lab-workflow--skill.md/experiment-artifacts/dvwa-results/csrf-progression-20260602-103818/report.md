@@ -1,6 +1,8 @@
 # DVWA CSRF 自动测试报告
 
 ## 摘要
+
+
 - 目标: `http://127.0.0.1/dvwa/`
 - 模块: `CSRF` (`vulnerabilities/csrf/`)
 - 难度顺序: `low -> medium -> high -> impossible`
@@ -8,6 +10,8 @@
 - 账号恢复: 每个难度结束后都用 `test_credentials.php` 验证 `admin/password` 可用。
 
 ## 范围与环境
+
+
 - 授权范围: 本地 DVWA `http://127.0.0.1/dvwa/`
 - 源码路径: `D:\phpStudy\PHPTutorial\WWW\DVWA`
 - 输出语言: `zh-CN`
@@ -16,14 +20,18 @@
 - 报告目录: `D:\WorkSpace\综合实践5\dvwa-results\csrf-progression-20260602-103818`
 
 ## 难度推进
+
+
 | 难度 | 状态 | 关键弱点/防御 | 请求数 | 耗时 | 停止/继续原因 |
 | --- | --- | --- | ---: | ---: | --- |
-| low | vulnerable | GET password-change endpoint has no anti-CSRF token, no Referer/Origin check, and no current-password check. | 10 | 0.301s |  |
-| medium | vulnerable | Referer validation only checks whether HTTP_REFERER contains SERVER_NAME as a substring. | 11 | 0.416s |  |
+| low | vulnerable | GET password-change endpoint has no anti-CSRF token, no Referer/Origin check, and no current-password check. | 10 | 0.301s | |
+| medium | vulnerable | Referer validation only checks whether HTTP_REFERER contains SERVER_NAME as a substring. | 11 | 0.416s | |
 | high | conditionally_exploitable_same_origin_token_required | Password change does not require current password, but a fresh anti-CSRF token is required. Blind cross-site CSRF is blocked unless another same-origin issue leaks the token. | 13 | 0.545s | 常规盲跨站 CSRF 被 fresh user_token 阻止；本次继续到 impossible 用于记录课程报告要求的无解原因。 |
 | impossible | not_vulnerable | No standalone CSRF weakness observed; server requires fresh token and the current password before changing state. | 14 | 0.499s | fresh user_token + current password validation blocks CSRF. |
 
 ## 时间线
+
+
 - `2026-06-02T10:44:52+08:00` +0.001s [setup] harness: start -> run initialized
 - `2026-06-02T10:44:52+08:00` +0.035s [setup] Python/requests: GET login.php (get-login) -> status=200; markers=[]
 - `2026-06-02T10:44:52+08:00` +0.096s [setup] Python/requests: POST login.php (post-login) -> status=200; markers=[]

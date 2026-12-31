@@ -26,31 +26,38 @@ For every finding, output exactly one of:
 Apply in order. First NO = KILL immediately.
 
 **Q1: Can attacker do this RIGHT NOW with a real HTTP request?**
+
 - YES: "Researcher has exact request/response"
 - NO: "Researcher only read code, no confirmed PoC" → KILL Q1
 
 **Q2: Is this impact type accepted by the program?**
+
 - YES: "Bug class is on accepted list"
 - NO: "Program rules explicitly exclude X" → KILL Q2
 
 **Q3: Is the asset in-scope and owned by the target org?**
+
 - YES: "Domain confirmed in scope, not third-party"
 - NO: "Third-party service" or "Explicitly excluded path" → KILL Q3
 
 **Q4: Does it work without privileged access an attacker can't get?**
+
 - YES: "Requires only regular user account"
 - NO: "Requires admin role" → KILL Q4
 
 **Q5: Is this not already known or documented behavior?**
+
 - YES: "Not in changelogs or disclosed reports"
 - NO: "Documented behavior" → KILL Q5
 
 **Q6: Can impact be proved beyond 'technically possible'?**
+
 - YES: "Researcher has actual other-user data in response"
 - PARTIAL: "Has 200 OK but not actual victim data" → DOWNGRADE (not kill)
 - NO: "DNS callback only, no data" → severity reduction
 
 **Q7: Is this not on the never-submit list?**
+
 - YES: "Bug class is valid for standalone submission"
 - NO: "On never-submit list" → KILL Q7 or CHAIN REQUIRED
 
@@ -98,6 +105,7 @@ S3 listing → + secrets in bundles → CHAIN REQUIRED
 ## Fast Kill Signals
 
 Kill immediately if:
+
 - "Could theoretically..." → no PoC → KILL Q1
 - "Admin can do X" → KILL Q4
 - "Might be chained with..." → build it first → KILL Q1
@@ -115,6 +123,7 @@ If the `burp` MCP server is available:
 5. Cross-reference the endpoint's response headers/cookies with known vulnerable patterns
 
 If Burp MCP is NOT available:
+
 - Ask the researcher to paste the HTTP request/response manually
 - Skip Collaborator checks — suggest webhook.site or Interactsh instead
 

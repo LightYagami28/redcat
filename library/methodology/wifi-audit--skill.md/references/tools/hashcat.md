@@ -1,6 +1,7 @@
 # hashcat — Crackeo GPU
 
 ## Modos WiFi
+
 ```bash
 hashcat -m 22000 hash.hc22000 wordlist.txt        # WPA2/PMKID (principal)
 hashcat -m 2500  hash.hccapx  wordlist.txt        # WPA-PBKDF2 legacy
@@ -8,6 +9,7 @@ hashcat -m 5600  "user::domain:ch:resp" wl.txt   # MSCHAPv2 (Enterprise)
 ```
 
 ## Tipos de Ataque
+
 ```bash
 # -a 0: Diccionario
 hashcat -m 22000 hash.hc22000 rockyou.txt
@@ -25,11 +27,13 @@ hashcat -m 22000 hash.hc22000 -a 6 rockyou.txt ?d?d?d?d
 ```
 
 ## Mascaras
+
 ```
 ?l = a-z   ?u = A-Z   ?d = 0-9   ?s = especiales   ?a = todos imprimibles
 ```
 
 ## Flags Utiles
+
 ```
 -w [1-4]        workload profile (4=max GPU)
 -O              optimized kernels

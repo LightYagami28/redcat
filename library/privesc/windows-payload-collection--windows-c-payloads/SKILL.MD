@@ -16,7 +16,7 @@ Ready-to-compile C snippets for Windows Local Privilege Escalation and post-expl
 ## Quick Reference
 
 | Payload | Use Case | Privileges Needed |
-|---------|----------|-------------------|
+| ---------|----------|-------------------|
 | `addadmin.c` | Create local admin user | None (already admin) |
 | `uac_fodhelper.c` | UAC bypass via registry hijack | Medium integrity |
 | `uac_ctfmon.c` | UAC bypass via activation context cache | Medium integrity |
@@ -297,6 +297,7 @@ int wmain(void) {
 ```
 
 **Protection levels:**
+
 - `PROTECTION_LEVEL_WINDOWS_LIGHT` (2)
 - `PROTECTION_LEVEL_ANTIMALWARE_LIGHT` (3)
 - `PROTECTION_LEVEL_LSA_LIGHT` (4)
@@ -353,6 +354,7 @@ int wmain(void) {
 ```
 
 **Operational notes:**
+
 1. Steal `LOCAL SERVICE` token from `Schedule` or `WdiServiceHost` using `SeImpersonatePrivilege`
 2. Impersonate before touching the device so ACL checks pass
 3. Map an RWX section with `VirtualAlloc`, copy your token duplication stub there
@@ -365,7 +367,7 @@ int wmain(void) {
 
 - Ron Bowes – "Fodhelper UAC Bypass Deep Dive" (2024)
 - SplinterCode – "AMSI Bypass 2023: The Smallest Patch Is Still Enough" (BlackHat Asia 2023)
-- CreateProcessAsPPL: https://github.com/2x7EQ13/CreateProcessAsPPL
+- CreateProcessAsPPL: <https://github.com/2x7EQ13/CreateProcessAsPPL>
 - Microsoft Docs – STARTUPINFOEX / InitializeProcThreadAttributeList
 - DarkReading – "Novel Exploit Chain Enables Windows UAC Bypass" (2024)
 - Avast Threat Labs – "Lazarus Deploys New FudModule Rootkit" (2024)

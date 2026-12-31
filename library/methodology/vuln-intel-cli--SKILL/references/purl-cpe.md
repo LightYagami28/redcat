@@ -71,6 +71,7 @@ vulncheck cpe "cpe:2.3:a:apache:log4j:2.14.1:*:*:*:*:*:*:*" --json
 ```
 
 CPE format: `cpe:2.3:<part>:<vendor>:<product>:<version>:*:*:*:*:*:*:*`
+
 - `part`: `a` (application), `o` (OS), `h` (hardware)
 
 ## Batch CPE Lookup

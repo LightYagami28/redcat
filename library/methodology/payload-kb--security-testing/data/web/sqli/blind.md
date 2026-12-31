@@ -87,7 +87,7 @@ sqlmap -u "http://target.com?id=1" --technique=B --dbs
 #### 4. 不同数据库延时函数
 
 | 数据库 | 延时函数 |
-|--------|----------|
+| --------|----------|
 | MySQL | SLEEP(5), BENCHMARK() |
 | MSSQL | WAITFOR DELAY '0:0:5' |
 | PostgreSQL | pg_sleep(5) |

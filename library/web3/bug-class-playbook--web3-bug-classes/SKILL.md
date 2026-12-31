@@ -94,6 +94,7 @@ function deposit(uint256 amount) external {
 ```
 
 ### Grep Patterns
+
 ```bash
 # List all balance/supply variables
 grep -rn "totalSupply\|totalShares\|totalAssets\|totalDebt\|totalCollateral\|cumulativeReward\|rewardPerShare" contracts/ | grep -v "//\|test"
@@ -108,6 +109,8 @@ grep -rn "\breturn\b" contracts/ -B3 | grep -B3 "if\b"
 ```
 
 ### Kill Signals
+
+
 - Only one variable is involved (no pair to desync)
 - Both paths update all state vars identically
 - Transfer happens AFTER state update in every path (correct CEI)
@@ -116,7 +119,7 @@ grep -rn "\breturn\b" contracts/ -B3 | grep -B3 "if\b"
 ### Real Paid Examples
 
 | Protocol | Root Cause |
-|----------|-----------|
+| ----------|-----------|
 | Yeet | `startUnstake` decrements totalSupply before transfer → phantom yield |
 | Alchemix V3 | `claimRedemption` fast path skips 3 state updates → phantom collateral |
 | Folks Finance | Rewards accrue to `algoBalance` not `TOTAL_ACTIVE_STAKE` → underflow |
@@ -212,6 +215,7 @@ grep -rn "function mint\b\|function burn\b\|function emergencyWithdraw\b\|functi
 ```
 
 ### Roles Audit Checklist
+
 ```
 For every privileged role:
 □ Who can GRANT this role?
@@ -224,6 +228,7 @@ For every privileged role:
 ```
 
 ### Kill Signals
+
 - Function has correct modifier AND modifier uses `require` (not silent `if`)
 - Upgrade functions have `onlyOwner` or role check in `_authorizeUpgrade`
 - `_disableInitializers()` is present in implementation constructor
@@ -232,7 +237,7 @@ For every privileged role:
 ### Real Paid Examples
 
 | Protocol | Payout | Bug |
-|----------|--------|-----|
+| ----------|--------|-----|
 | Wormhole | $10M | Uninitialized UUPS proxy → anyone calls initialize() |
 | ZeroLend | n/a | split() uses existence check not ownership check |
 | Alchemix | n/a | poke() missing onlyNewEpoch → infinite FLUX inflation |

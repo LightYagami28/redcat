@@ -522,7 +522,7 @@ RISK MATRIX:
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------|------------|
 | Purdue Reference Model | Hierarchical architecture model (Levels 0-5) for organizing industrial control systems, defining security zones from physical process to enterprise IT |
 | IEC 62443 | International standard series for industrial automation and control systems (IACS) security, defining security levels, zones, conduits, and security requirements |
 | Zone | A grouping of logical or physical assets that share common security requirements, defined by IEC 62443-3-2 |
@@ -548,6 +548,7 @@ RISK MATRIX:
 **Context**: A water utility has all OT devices on a single VLAN. Passive network monitoring reveals HMIs, PLCs, historians, and a domain controller all sharing the same Layer 2 broadcast domain. There is no DMZ between the corporate network and the OT environment.
 
 **Approach**:
+
 1. Deploy passive monitoring on the SPAN port to capture a complete communication baseline over 2-4 weeks
 2. Map all device-to-device communication flows with protocols and data volumes
 3. Classify assets into Purdue levels based on their function and communication patterns

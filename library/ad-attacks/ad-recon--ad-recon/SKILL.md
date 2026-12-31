@@ -94,6 +94,7 @@ mcp__Notion__*           — publish final recon report
 ```
 
 ### 3. Manual fallbacks (no tools required)
+
 ```bash
 rpcclient -U "" -N <DC_IP> -c "enumdomusers"
 ldapsearch -x -H ldap://<DC_IP> -b "" -s base namingContexts
@@ -150,6 +151,7 @@ bash "$SCRIPTS/ad_enum.sh" "$DC_IP" "$DOMAIN" "$OUT" --phase=2
 **What it runs:**
 
 ### Null sessions
+
 - `enum4linux-ng -A` — users, groups, shares, password policy, OS info
 - `rpcclient -U "" -N` — `enumdomusers`, `enumdomgroups`, `querydominfo`
 - `smbclient -L //<DC_IP> -N` — list shares

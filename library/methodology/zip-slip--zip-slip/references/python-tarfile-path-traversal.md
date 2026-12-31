@@ -41,7 +41,7 @@ build_exploit(
 )
 ```
 
-4. **Deliver archive** via app's normal file-handling interface.
+1. **Deliver archive** via app's normal file-handling interface.
 
 5. **Trigger code execution.** Restart app, import module, or wait for scheduler/cron.
 

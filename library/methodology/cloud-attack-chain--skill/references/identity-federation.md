@@ -1,6 +1,8 @@
 # Identity Federation Abuse — SAML, OIDC, and Federation Backdoors
 
 ## Table of Contents
+
+
 1. [Golden SAML](#golden-saml)
 2. [Silver SAML (2024)](#silver-saml)
 3. [Azure AD Federation Backdoor](#federation-backdoor)
@@ -15,12 +17,16 @@
 Originally discovered by CyberArk (Shaked Reiner, 2017). Used in the SolarWinds/SUNBURST attack (2020) — the most significant cloud breach in history.
 
 ### Attack Requirements
+
+
 1. Access to AD FS server (or the token-signing certificate and DKM key)
 2. Token-signing certificate (typically in AD FS configuration database)
 3. DKM (Distributed Key Manager) master key for decrypting the certificate
 4. IdP name, target SPN, user attributes to forge
 
 ### Attack Chain
+
+
 1. Compromise AD FS server (or extract certificate from backup/DKM)
 2. Extract token-signing certificate + private key
 3. Forge SAML assertion with arbitrary user identity (e.g., Global Admin UPN)
@@ -28,12 +34,16 @@ Originally discovered by CyberArk (Shaked Reiner, 2017). Used in the SolarWinds/
 5. Gain access as the impersonated user
 
 ### Key Properties
+
+
 - **Bypasses MFA completely** — MFA is evaluated by the IdP, forged token claims MFA was performed
 - **Works against ALL federated services simultaneously** — one certificate, every relying party
 - **Extremely difficult to detect** — forged tokens are cryptographically valid
 - **Survives password resets** — doesn't depend on user credentials
 
 ### Tooling
+
+
 - **shimit** (CyberArk) — Original Golden SAML tool
 - **ADFSDump** — Extract AD FS config and certs
 - **ADFSpoof** — Forge SAML tokens from extracted materials
@@ -41,6 +51,8 @@ Originally discovered by CyberArk (Shaked Reiner, 2017). Used in the SolarWinds/
 - **ShockNAwe** (Secureworks) — Advanced SAML token forging
 
 ### Detection Signals
+
+
 - SAML tokens with abnormal claims or timing
 - Token signing certificate access outside of AD FS
 - Login events without corresponding AD FS authentication events
@@ -53,13 +65,16 @@ Originally discovered by CyberArk (Shaked Reiner, 2017). Used in the SolarWinds/
 The cloud-side evolution of Golden SAML, presented by Semperis (Eric Woodruff) at Black Hat USA 2024 Arsenal.
 
 ### Key Difference from Golden SAML
+
 Silver SAML forges authentication responses from **Entra ID directly**, without requiring on-prem AD FS compromise. It targets cloud-native federation where Entra ID acts as the SAML IdP.
 
 ### Attack Requirements
+
 1. Access to Entra ID token-signing certificate (extractable by Global Admin or through app registration certificate manipulation)
 2. Target application's SAML configuration (entityID, ACS URL)
 
 ### Tool
+
 **Silver SAML Forger** — Released at Black Hat 2024 Arsenal. Generates valid SAML responses for any configured relying party.
 
 ---
@@ -67,11 +82,14 @@ Silver SAML forges authentication responses from **Entra ID directly**, without 
 ## Azure AD Federation Backdoor
 
 ### AADInternals Federation Backdoor
+
 `ConvertTo-AADIntBackdoor` adds a malicious federated domain to an Entra ID tenant, pointing to an attacker-controlled Identity Provider.
 
 **Result:** Any-user impersonation — the attacker's IdP returns SAML tokens for any UPN in the tenant. This provides persistent, undetectable access that survives password resets, MFA changes, and Conditional Access policy updates.
 
 ### Detection
+
+
 - Unexpected federated domains in tenant configuration
 - Federation configurations pointing to unknown IdP endpoints
 - `Set-MsolDomainFederationSettings` events in audit logs
@@ -86,6 +104,8 @@ GitLab CI, OIDC/SAML providers) to impersonate GCP Service Accounts without long
 This is GCP's answer to AWS OIDC federation and Azure Workload Identity.
 
 ### How WIF Works
+
+
 1. Create a Workload Identity Pool (logical grouping of external identities)
 2. Add a Provider to the pool (AWS, Azure AD, OIDC, SAML)
 3. Map external identity attributes to GCP attributes via attribute conditions
@@ -111,6 +131,8 @@ Same OIDC misconfiguration pattern as AWS: if provider conditions don't check `a
 for specific repo/branch, any GitHub/GitLab project can obtain GCP SA tokens.
 
 ### What to Check in WIF Configurations
+
+
 1. `attributeCondition` present and specific? (not empty, not broad wildcards)
 2. External provider scope narrowed? (specific AWS account + role, specific GitHub org + repo)
 3. Target SA permissions minimal? (the SA being impersonated)
@@ -125,6 +147,7 @@ Azure's implementation of workload identity for external workloads. Allows GitHu
 Terraform Cloud, GCP, AWS, and other OIDC/SAML providers to obtain Azure tokens without client secrets.
 
 ### How It Works
+
 1. Create a federated identity credential on an App Registration or User-Assigned Managed Identity
 2. Configure the external issuer (e.g., `https://token.actions.githubusercontent.com` for GitHub)
 3. Set subject and audience constraints

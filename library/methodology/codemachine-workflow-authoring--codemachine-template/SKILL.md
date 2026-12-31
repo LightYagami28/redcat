@@ -214,7 +214,7 @@ description: "Creates implementation plan from requirements"
 **Directive actions:**
 
 | `action` | Effect |
-|----------|--------|
+| ----------|--------|
 | `complete` / `continue` | Advance to next step |
 | `loop` | Return N steps back (requires module with `loopSteps`) |
 | `checkpoint` | Pause and await user confirmation |
@@ -246,7 +246,7 @@ Use in prompts as `{{placeholder_name}}` — expands to full file contents at ru
 **Built-in runtime placeholders** (no registration needed, always available):
 
 | Placeholder | Value |
-|-------------|-------|
+| -------------|-------|
 | `{{date}}` | Current date |
 | `{{project_name}}` | Active project name |
 | `{{selected_track}}` | User's selected track ID |
@@ -256,6 +256,7 @@ Use in prompts as `{{placeholder_name}}` — expands to full file contents at ru
 ## Validation Constraints
 
 Before declaring a template complete, verify:
+
 - `name` and `version` in `codemachine.json` — non-empty
 - Each agent: `id`, `name`, `description` all non-empty
 - `promptPath` — non-empty string or non-empty array
@@ -286,6 +287,7 @@ node <skill>/assets/validate-workflow.mjs <path/to/x.workflow.js> [--config <pkg
 
 It loads the package config exactly like `registerImportedAgents`, evaluates the
 workflow with the real global helpers, then validates. It surfaces:
+
 - module-evaluation throws (unknown agent/module id) — the #1 silent-vanish cause
 - invalid `modelReasoningEffort` (e.g. `'xhigh'`)
 - bad step `type`, `promptPath`, module `behavior`
@@ -346,12 +348,16 @@ codemachine run "backend-dev[input:.codemachine/artifacts/plan.md,tail:100]"
 ## Resources
 
 ### references/
+
+
 - `references/workflow-schema.md` — complete TypeScript WorkflowTemplate interface + all option types; load when writing complex workflows or debugging validation errors
 - `references/agent-config-schema.md` — full AgentDefinition, ModuleDefinition, SubAgentDefinition schemas; load when agent config has unusual requirements (conditional chains, MCP, nested conditions)
 - `references/prompt-patterns.md` — prompt structure patterns, XML-style controller prompts, directive variants, artifact hierarchy conventions; load when writing or reviewing prompt files
 - `references/orchestration-patterns.md` — interactive/autonomous/continuous/hybrid patterns, controller pattern, engine registry, CLI reference; load when designing the overall workflow execution model
 
 ### assets/
+
+
 - `assets/codemachine.json` — manifest template
 - `assets/main.agents.js` — annotated agent config template
 - `assets/sub.agents.js` — sub-agent config template

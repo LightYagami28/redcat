@@ -26,7 +26,7 @@ Pick payload family based on what actually exists.
 ## Payload Failure Triage
 
 | Symptom | Likely cause | Fix |
-|---|---|---|
+| ---|---|---|
 | No callback | wrong IP/port or blocked egress | re-check route and port, try allowed egress port |
 | Callback then immediate drop | payload syntax/runtime mismatch | switch payload family to available interpreter |
 | Command executes but no interactive terminal | no PTY | run PTY upgrade sequence |

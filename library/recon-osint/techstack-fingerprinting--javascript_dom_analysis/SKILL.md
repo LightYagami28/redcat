@@ -155,6 +155,7 @@ Angular: Extract from ng-version attribute
 Test for exposed source map files.
 
 **Process:**
+
 1. For each JavaScript file found
 2. Check for `.map` suffix or `sourceMappingURL` comment
 3. If accessible, note as security finding

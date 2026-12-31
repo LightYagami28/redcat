@@ -66,6 +66,7 @@ mitre_attack:
 Gather comprehensive information about the target system:
 
 **Linux Enumeration:**
+
 - `id && whoami` - Current user and group memberships
 - `uname -a` - Kernel version for kernel exploit identification
 - `cat /etc/os-release` - Distribution and version
@@ -79,6 +80,7 @@ Gather comprehensive information about the target system:
 - Run `linpeas.sh` for automated comprehensive enumeration
 
 **Windows Enumeration:**
+
 - `whoami /priv` - Current user privileges (look for SeImpersonatePrivilege, SeDebugPrivilege)
 - `systeminfo` - OS version, hotfix level, architecture
 - `wmic service get name,pathname,startmode` - Unquoted service paths
@@ -148,7 +150,7 @@ Document the complete escalation path and business impact:
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------|------------|
 | **SUID Binary** | A Linux binary with the Set User ID bit enabled, which executes with the file owner's privileges (typically root) regardless of who runs it |
 | **SeImpersonatePrivilege** | A Windows privilege that allows a process to impersonate another user's security token, commonly abused by service accounts to escalate to SYSTEM |
 | **Kernel Exploit** | An exploit targeting a vulnerability in the operating system kernel to gain ring-0 or root/SYSTEM-level access |

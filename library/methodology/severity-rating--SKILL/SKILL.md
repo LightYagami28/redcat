@@ -30,7 +30,7 @@ This skill eliminates these via **structured, evidence-based severity assignment
 ## Priority Definitions
 
 | Priority | Label | Definition | Impact Threshold |
-|---|---|---|---|
+| ---|---|---|---|
 | **P1** | Critical | Direct, immediate compromise of confidentiality, integrity, or availability. No/minimal user interaction. Affects sensitive data or critical systems at scale. | Full data breach, RCE, auth bypass, ATO at scale, unauthorized fund transfer |
 | **P2** | High | Significant compromise with minimal prerequisites. Targets high-value functions or achieves broad impact with limited user interaction. | Stored XSS to any user, app-wide CSRF, SSRF internal high impact, OAuth ATO, 2FA bypass |
 | **P3** | Medium | Real security impact with constraints — limited scope, specific conditions required, or non-critical functions affected. Demonstrable but bounded. | Reflected XSS (non-self), IDOR view sensitive (iterable), subdomain takeover, session fixation (remote) |
@@ -89,7 +89,7 @@ Context modifiers **bidirectional** — can raise OR lower severity based on spe
 #### Modifiers That Can RAISE Severity
 
 | Modifier | When to Upgrade | Example |
-|---|---|---|
+| ---|---|---|
 | **Data sensitivity** | Affected data more sensitive than VRT baseline assumes | IDOR exposing PHI/medical records vs. generic PII — upgrade P3 to P2 |
 | **Scale of impact** | Vuln affects all users or tenants, not one | IDOR affecting every user account via sequential IDs vs. single record |
 | **Criticality of target** | Target is financial system, healthcare platform, critical infrastructure | XSS on banking platform where session cookies enable fund transfers |
@@ -107,6 +107,7 @@ Context modifiers **bidirectional** — can raise OR lower severity based on spe
 | **Strong mitigations in place** | Partial mitigations reduce real-world exploitability | SQLi behind WAF blocking most payloads — still exploitable but harder |
 
 **Adjustment rules:**
+
 - Upgrades need **concrete evidence** of elevated impact — not "this could be worse because..."
 - Downgrades need **specific constraints** reducing exploitability — not "probably isn't that bad"
 - Max adjustment: **one level** in either direction from VRT baseline without exceptional justification

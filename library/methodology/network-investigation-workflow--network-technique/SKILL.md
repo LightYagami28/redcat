@@ -71,6 +71,7 @@ Use scan-first workflow.
 - Separate discovery and validation phases; don’t jump to intrusive probing immediately.
 
 Tool families:
+
 - Discovery breadth: `offensive-tools/network/masscan/`, `offensive-tools/network/rustscan/`
 - Validation depth: `offensive-tools/network/nmap/`
 
@@ -84,6 +85,7 @@ Use metadata-first + packet drilldown workflow.
 - When evidence spans Zeek, firewall, proxy, DNS, endpoint, and packet logs, normalize into one schema before correlation.
 
 Tool families:
+
 - Metadata and protocol logs: `offensive-tools/forensic/zeek/`
 - Packet capture or replay context: `offensive-tools/forensic/tcpdump/`
 - Deep packet reconstruction: `offensive-tools/network/wireshark/`
@@ -100,6 +102,7 @@ Use proxy/MITM workflow.
 - Use interception to validate request/response behavior and trust boundaries.
 
 Tool families:
+
 - HTTP(S) interception and replay: `offensive-tools/network/mitmproxy/`
 - L2/LAN interception scenarios: `offensive-tools/network/bettercap/`
 
@@ -112,6 +115,7 @@ Use tunnel/pivot workflow.
 - After tunnel is established, route arbitrary tools through it with proxychains — avoids rebuilding the pivot for each tool.
 
 Tool families:
+
 - HTTP tunnel + SOCKS pivoting: `offensive-tools/network/chisel/`
 - Tool routing through SOCKS proxy: proxychains or equivalent OS routing tool (no dedicated repo skill yet)
 
@@ -124,6 +128,7 @@ Use auth-abuse workflow.
 - Cover the full modern vector set, not only LLMNR/NBT-NS: mDNS spoofing, WPAD (LLMNR + DHCP option 252), IPv6/DHCPv6 takeover (rogue RA + link-local DNS, mitm6-style), and coerced auth (PetitPotam / PrinterBug / DFSCoerce). See `references/scenario-playbooks.md` Playbook E.
 
 Tool families:
+
 - Poisoning/relay context: `offensive-tools/network/responder/`
 - Supporting protocol evidence: `offensive-tools/forensic/zeek/`, `offensive-tools/network/wireshark/`
 
@@ -136,6 +141,7 @@ Use netcat workflow.
 - Keep sessions documented; netcat leaves no persistent state.
 
 Tool families:
+
 - `offensive-tools/network/netcat/`
 
 ### Case H: “Windows/Active Directory network enumeration after credential capture”
@@ -148,6 +154,7 @@ Use credential-validation and lateral enumeration workflow.
 - Use spray carefully: lockout policies are common in AD environments.
 
 Tool families:
+
 - `offensive-tools/windows/crackmapexec/` — SMB/WinRM/LDAP credential validation, share enumeration, command execution, hash spraying
 
 ### Case G: “Wireless/RF traffic capture or network presence on 802.11/BLE”
@@ -160,6 +167,7 @@ Use wireless investigation workflow.
 - BLE enumeration uses a separate adapter and tool family.
 
 Tool families:
+
 - `offensive-tools/wireless/kismet/` — passive 802.11/BLE survey and logging
 - `offensive-tools/wireless/aircrack-ng/` — capture, deauth, handshake collection
 - `offensive-tools/wireless/wifite/` — automated multi-target WPA handshake collection

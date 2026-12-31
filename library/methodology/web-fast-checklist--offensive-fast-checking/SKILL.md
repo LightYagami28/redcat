@@ -467,4 +467,4 @@ A combination of my own methodology and the Web Application Hacker's Handbook Ta
 
 ## Key References
 
-- Source checklist: https://github.com/SnailSploit/offensive-checklist/blob/main/fast-checking.md
+- Source checklist: <https://github.com/SnailSploit/offensive-checklist/blob/main/fast-checking.md>

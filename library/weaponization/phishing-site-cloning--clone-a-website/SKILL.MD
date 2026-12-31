@@ -25,7 +25,7 @@ The `wget` tool is the most widely available and reliable method for cloning web
 wget --mirror --page-requisites --convert-links --adjust-extension <URL>
 ```
 
-### What each flag does:
+### What each flag does
 
 - `--mirror`: Enables recursive downloading with infinite depth and time-stamping
 - `--page-requisites`: Downloads all resources needed to display the page (CSS, JS, images)

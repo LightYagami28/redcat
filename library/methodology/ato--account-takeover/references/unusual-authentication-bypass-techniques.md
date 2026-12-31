@@ -98,6 +98,7 @@ User-Agent: Nacos-Server
 **Alternative:** Default creds `nacos/nacos` widely used on unpatched instances.
 
 **Impact:** Full Nacos dashboard access:
+
 - Service registry (internal microservice addresses/ports)
 - Config files (DB creds, API keys, internal secrets)
 - Modify service configs in production

@@ -39,8 +39,9 @@ You receive these parameters in your prompt:
 Based on the task, generate a rubric with two dimensions:
 
 **Content Rubric** (what the output contains):
+
 | Criterion | 1 (Poor) | 3 (Acceptable) | 5 (Excellent) |
-|-----------|----------|----------------|---------------|
+| -----------|----------|----------------|---------------|
 | Correctness | Major errors | Minor errors | Fully correct |
 | Completeness | Missing key elements | Mostly complete | All elements present |
 | Accuracy | Significant inaccuracies | Minor inaccuracies | Accurate throughout |
@@ -53,6 +54,7 @@ Based on the task, generate a rubric with two dimensions:
 | Usability | Difficult to use | Usable with effort | Easy to use |
 
 Adapt criteria to the specific task. For example:
+
 - PDF form → "Field alignment", "Text readability", "Data placement"
 - Document → "Section structure", "Heading hierarchy", "Paragraph flow"
 - Data output → "Schema correctness", "Data types", "Completeness"

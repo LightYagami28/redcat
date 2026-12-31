@@ -3,6 +3,8 @@
 Use this reference for framework-, library-, and product-specific web vulnerabilities that can short-circuit normal exploit development.
 
 ## Table of Contents
+
+
 - [When to use this file](#when-to-use-this-file)
 - [High-value targets](#high-value-targets)
 - [Common exploit classes](#common-exploit-classes)
@@ -12,6 +14,7 @@ Use this reference for framework-, library-, and product-specific web vulnerabil
 ## When to use this file
 
 Load this file when you already fingerprinted the stack or strongly suspect a product family, for example:
+
 - Next.js
 - Uvicorn / FastAPI
 - WeasyPrint
@@ -22,6 +25,7 @@ Load this file when you already fingerprinted the stack or strongly suspect a pr
 ## High-value targets
 
 Typical web CTF CVE buckets:
+
 - auth or middleware bypasses
 - SSRF and internal fetch abuse
 - CRLF and header injection
@@ -33,6 +37,7 @@ Typical web CTF CVE buckets:
 ## Common exploit classes
 
 Patterns that repeat across products:
+
 - request metadata trusted too early (`Host`, middleware flags, forwarded headers)
 - header/body boundary confusion
 - parser inconsistency between validation function and transport function
@@ -66,16 +71,19 @@ Affects any Java application using Log4j 2.0-beta9 through 2.14.1. The logger ev
 ## Modern framework pivots
 
 React Server Components / Next.js:
+
 - If responses or requests expose `Next-Action`, `text/x-component`, Flight payloads, or App Router server-action behavior, check React Server Components handling before generic Node payload iteration.
 - CVE-2025-55182 affects the React Server Components server-function protocol and is surfaced through frameworks such as Next.js. In CTFs, treat it as a stack-fingerprinted deserialization/Flight-protocol lane, not as a blind spray.
 - CVE-2025-29927 (Next.js middleware auth bypass, < 15.2.3 / 14.2.25 / 13.5.9 / 12.3.5): send `x-middleware-subrequest: middleware:middleware:middleware:middleware:middleware` (15.x) or `x-middleware-subrequest: pages/_middleware` (12.x–13.x) to skip middleware and reach protected routes directly. Confirm by requesting a middleware-gated path with and without the header and diffing status/body.
 - Useful proof signals are server-action responses, redirect/error headers, a harmless callback, or a controlled file-read/command echo in the challenge container.
 
 Framework routing:
+
 - Compare middleware checks with final route handlers, especially around encoded slashes, trailing dots, locale/basePath prefixes, rewrite rules, and method overrides.
 - For serverless and edge runtimes, check whether the edge layer authenticates one normalized URL while the origin receives another.
 
 Document and media processors:
+
 - If upload handling invokes PDF/image/Office converters, model both the parser and the fetcher: local file reads, SSRF, attachment embedding, metadata execution, and archive expansion are separate lanes.
 
 ## AD-integrated web apps (web → domain pivots)
@@ -114,8 +122,9 @@ route the loot into the AD phase (`active-directory-technique`).
 5. if negative, fall back to generic references instead of CVE thrash
 
 Primary external anchors for current RSC/Next.js issues:
+
 - React advisory: https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components
-- Next.js advisory: https://github.com/vercel/next.js/security/advisories/GHSA-9qr9-h5gf-34mp
+- Next.js advisory: <https://github.com/vercel/next.js/security/advisories/GHSA-9qr9-h5gf-34mp>
 
 ## See also
 

@@ -156,7 +156,7 @@ caido/custom-workflows/
 Each workflow folder contains exactly 4 files:
 
 | File | Purpose |
-|------|---------|
+| ------|---------|
 | `definition.json` | Caido workflow graph: trigger node → in-scope filter → HTTPQL pre-filter → JavaScript node → end. Contains the JS code inline in the `code` input. |
 | `javascript.ts` | Standalone copy of the detection logic (same code as embedded in definition.json). This is the source of truth for editing. |
 | `manifest.json` | Workflow metadata: `id` (slug), `name`, `version`, `author`, `description`, `url`. |
@@ -193,6 +193,7 @@ Node 3: In Scope filter
 The exception is `hunt-auto-auth-renewal`, which is a utility workflow with no HTTPQL node and uses the older 4-node structure.
 
 The `definition.json` encodes this as:
+
 - `kind`: always `"passive"`
 - `edition`: always `2`
 - `id`: a UUID (unique per workflow)
@@ -225,7 +226,7 @@ export async function run({ request, response }, sdk) { ... }
 ### Request Object
 
 | Method | Returns | Notes |
-|--------|---------|-------|
+| --------|---------|-------|
 | `request.getHost()` | `string` | Hostname without port |
 | `request.getPort()` | `number` | |
 | `request.getPath()` | `string` | URL path without query string |
@@ -449,7 +450,7 @@ Every `javascript.ts` starts with a standard metadata comment:
 ## Workflow Categories
 
 | Category | Count | Colour | Description |
-|----------|-------|--------|-------------|
+| ----------|-------|--------|-------------|
 | Access Control | 6 | `#f97316` / `#3b82f6` / `#f59e0b` | Admin interfaces, business logic, IDOR, mass assignment, race conditions, rate limiting |
 | Authentication | 9 | `#a855f7` | Account takeover, cryptographic exploitation, JWT, MFA/OTP, OAuth/OIDC, SAML, session cookies, type juggling, auth tokens in URLs |
 | Session Management | 1 | `#22c55e` | Auto auth token renewal |
@@ -468,7 +469,7 @@ Every `javascript.ts` starts with a standard metadata comment:
 ## Colour Semantics
 
 | Hex | Meaning | Usage |
-|-----|---------|-------|
+| -----|---------|-------|
 | `#ef4444` | Red — Critical | High-confidence detections (API keys, SQL errors, path traversal, XSS) |
 | `#f97316` | Orange — Warning | Medium-confidence or surface mapping (CRLF, SSTI, command injection) |
 | `#f59e0b` | Amber — Surface | Attack surface identification (SSRF params, CSRF endpoints, cache poison) |
@@ -480,7 +481,7 @@ Every `javascript.ts` starts with a standard metadata comment:
 ## Dedup Strategy Reference
 
 | Strategy | Key Format | Used By |
-|----------|-----------|---------|
+| ----------|-----------|---------|
 | per-host-path | `detect:hunt-<id>:<host>:<path>` | Most workflows (default) |
 | per-host | `detect:hunt-<id>:<host>` | CORS, HSTS, subdomain takeover, tech fingerprint, HTTP/2, request smuggling |
 | per-host-path-slug | `detect:hunt-<id>:<host>:<path>:<slug>` | Multi-detection workflows (admin interface, JWT, security headers) |

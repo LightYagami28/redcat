@@ -10,14 +10,17 @@ SQLi remains one of the most durable and impactful vulnerability classes. Modern
 ## Attack Surface
 
 **Databases**
+
 - Classic relational: MySQL/MariaDB, PostgreSQL, MSSQL, Oracle
 - Newer surfaces: JSON/JSONB operators, full-text/search, geospatial, window functions, CTEs, lateral joins
 
 **Integration Paths**
+
 - ORMs, query builders, stored procedures
 - Search servers, reporting/exporters
 
 **Input Locations**
+
 - Path/query/body/header/cookie
 - Mixed encodings (URL, JSON, XML, multipart)
 - Identifier vs value: table/column names (require quoting/escaping) vs literals (quotes/CAST requirements)
@@ -28,17 +31,21 @@ SQLi remains one of the most durable and impactful vulnerability classes. Modern
 ## Detection Channels
 
 **Error-Based**
+
 - Provoke type/constraint/parser errors revealing stack/version/paths
 
 **Boolean-Based**
+
 - Pair requests differing only in predicate truth
 - Diff status/body/length/ETag
 
 **Time-Based**
+
 - `SLEEP`/`pg_sleep`/`WAITFOR`
 - Use subselect gating to avoid global latency noise
 
 **Out-of-Band (OAST)**
+
 - DNS/HTTP callbacks via DB-specific primitives
 
 ## DBMS Primitives
@@ -124,20 +131,25 @@ SQLi remains one of the most durable and impactful vulnerability classes. Modern
 ## Bypass Techniques
 
 **Whitespace/Spacing**
+
 - `/**/`, `/**/!00000`, comments, newlines, tabs
 - `0xe3 0x80 0x80` (ideographic space)
 
 **Keyword Splitting**
+
 - `UN/**/ION`, `U%4eION`, backticks/quotes, case folding
 
 **Numeric Tricks**
+
 - Scientific notation, signed/unsigned, hex (`0x61646d696e`)
 
 **Encodings**
+
 - Double URL encoding, mixed Unicode normalizations (NFKC/NFD)
 - `char()`/`CONCAT_ws` to build tokens
 
 **Clause Relocation**
+
 - Subselects, derived tables, CTEs (`WITH`), lateral joins to hide payload shape
 
 ## Testing Methodology

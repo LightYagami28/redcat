@@ -208,7 +208,7 @@ When evaluating an AI system for security:
 
 ## Resources
 
-- OWASP ML Top 10: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+- OWASP ML Top 10: <https://owasp.org/www-project-top-10-for-large-language-model-applications/>
 - Google SAIF: https://safety.google/
 - AI Security Best Practices: Various industry guidelines
 

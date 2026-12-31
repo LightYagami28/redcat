@@ -74,6 +74,7 @@ gsutil mb -p $PROJECT -l $REGION gs://${PROJECT}-shor
 ```
 
 Image paths (used throughout):
+
 - **Base** : `${REGION}-docker.pkg.dev/${PROJECT}/shor/shor-worker-base:latest`
 - **Worker**: `${REGION}-docker.pkg.dev/${PROJECT}/shor/shor-scan-worker:latest`
 - **Web**  : `${REGION}-docker.pkg.dev/${PROJECT}/shor/shor-web:latest`
@@ -198,6 +199,7 @@ gcloud builds submit \
 ```
 
 The base contains (all compiled against Chainguard Wolfi glibc — NOT Alpine musl):
+
 - **Go tools**: httpx, subfinder, nuclei, dnsx, naabu, katana, ffuf, dalfox, kxss,
   gau, waybackurls, gitleaks, osv-scanner, nosqli, interactsh-client
 - **Python venv**: semgrep, arjun, wafw00f, playwright, sqlmap, commix, sstimap,
@@ -460,7 +462,7 @@ Show the numbers, then ask:
 Check and fix in order:
 
 | Tool | Check | Fix |
-|---|---|---|
+| ---|---|---|
 | **gcloud** | `gcloud auth list` → active account | `gcloud auth login` |
 | **GCP project** | `gcloud config get-value project` | `gcloud config set project shor-x-sinas` |
 
@@ -522,7 +524,7 @@ Run silently on each cloned repo. Report a concise summary to the user.
 | Backend language | `find . -name 'Program.cs' -o -name 'main.go' -o -name 'app.py' -o -name 'index.js'` | Identify stack |
 | Frontend / UI | `find . -name 'package.json' ! -path '*/node_modules/*'` | If missing → ask for UI repo |
 | Auth pattern | `grep -rl 'Authorization\|Bearer\|ApiKey\|OIDC\|OAuth' --include='*.cs' --include='*.py' --include='*.ts'` | Note → used in 4d |
-| Routes / endpoints | `grep -rl '\[Route\]\|@app.route\|router\.\(get\|post\)' ` | Note for attack surface |
+| Routes / endpoints | `grep -rl '\[Route\]\|@app.route\|router\.\(get\|post\)'` | Note for attack surface |
 | Database | `grep -rl 'MongoDB\|Postgres\|MySQL\|Redis'` | Note for injection config |
 | Docker / Compose | `ls docker-compose*.yml Dockerfile* 2>/dev/null` | If present → reuse in 4c |
 | Secrets in code | `grep -rEil '(password\|secret\|api.?key)\s*[:=]\s*["'"'"'][^"'"'"']{6,}'` | **Warn user immediately** |
@@ -535,13 +537,14 @@ If a frontend repo is missing:
 ### 3c — Compute recommendation (white-box specific)
 
 After the analysis, count:
+
 - Total lines of code: `find /tmp/shor-analysis -name '*.cs' -o -name '*.ts' -o -name '*.py' | xargs wc -l 2>/dev/null | tail -1`
 - Number of service repos
 
 Then give a specific recommendation:
 
 | Codebase size | Recommendation |
-|---|---|
+| ---|---|
 | < 10k LOC, 1–2 repos | Local is fine — 8 GB RAM sufficient |
 | 10k–50k LOC, 2–3 repos | Local works but cloud is faster |
 | > 50k LOC or 3+ repos | **Cloud strongly recommended** — static analysis + 10 parallel agents will OOM a laptop |
@@ -580,6 +583,7 @@ SHOR_TOKEN=$(gcloud secrets versions access latest \
 ```
 
 Fixes:
+
 - `gcloud auth login` → re-auth
 - `gcloud config set project shor-x-sinas` → set project
 - `gh auth login` → GitHub auth
@@ -947,7 +951,7 @@ gcloud compute firewall-rules delete <FIREWALL_RULE> --project=shor-x-sinas
 All calls: `Authorization: Bearer <shor-engine-trigger-token>`.
 
 | Method | Path | Body | Returns |
-|---|---|---|---|
+| ---|---|---|---|
 | `POST` | `/external/projects` | `{name, targetUrl, mode, repoRef?, authConfig?}` | `{projectId}` |
 | `POST` | `/external/scans` | `{projectId, provider?}` | `{scanId, status}` |
 | `GET` | `/external/scans/:id` | — | `{scanId, status, progress, findingCount, startedAt, finishedAt}` |

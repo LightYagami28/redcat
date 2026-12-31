@@ -212,7 +212,7 @@ find extracted/ -name "*.xml" | xargs grep -l "." | xargs cat 2>/dev/null
 ### Key backup paths to check
 
 | Path | Content |
-|------|---------|
+| ------|---------|
 | `extracted/apps/<package>/sp/*.xml` | SharedPreferences — app settings, tokens |
 | `extracted/apps/<package>/db/*.db` | App databases |
 | `extracted/shared/0/Pictures/` | Device camera roll — may show documents |
@@ -295,7 +295,7 @@ objection -g <package_name> explore
 ## Quick pivots by symptom
 
 | Symptom | Action |
-|---------|--------|
+| ---------|--------|
 | `strings` finds `flag{` in APK | Done — submit |
 | `SecretKeySpec` + short string in dex | AES hardcoded key → decrypt with Python |
 | Large image in `assets/` | Stego → zsteg / visual inspection |

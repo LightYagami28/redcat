@@ -57,7 +57,9 @@ The Stakeholder-Specific Vulnerability Categorization (SSVC) framework, develope
 ## SSVC Decision Points
 
 ### 1. Exploitation Status
+
 Assess current exploitation activity:
+
 - **None** - No evidence of active exploitation
 - **PoC** - Proof-of-concept exists publicly
 - **Active** - Active exploitation observed in the wild (check CISA KEV)
@@ -69,23 +71,31 @@ curl -s "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerab
 ```
 
 ### 2. Technical Impact
+
 Determine scope of compromise if exploited:
+
 - **Partial** - Limited to a subset of system functionality or data
 - **Total** - Full control of the affected system, complete data access
 
 ### 3. Automatability
+
 Evaluate if exploitation can be automated at scale:
+
 - **No** - Requires manual, targeted exploitation per victim
 - **Yes** - Can be scripted or worm-like propagation is possible
 
 ### 4. Mission Prevalence
+
 How widespread is the affected product in your environment:
+
 - **Minimal** - Limited deployment, non-critical systems
 - **Support** - Supports mission-critical functions indirectly
 - **Essential** - Directly enables core mission capabilities
 
 ### 5. Public Well-Being Impact
+
 Potential consequences for physical safety and public welfare:
+
 - **Minimal** - Negligible impact on safety or public services
 - **Material** - Noticeable degradation of public services
 - **Irreversible** - Loss of life, major property damage, or critical infrastructure failure
@@ -93,7 +103,7 @@ Potential consequences for physical safety and public welfare:
 ## SSVC Decision Outcomes
 
 | Outcome | Action Required | SLA |
-|---------|----------------|-----|
+| ---------|----------------|-----|
 | **Track** | Monitor, remediate in normal patch cycle | 90 days |
 | **Track*** | Monitor closely, prioritize in next patch window | 60 days |
 | **Attend** | Escalate to senior management, accelerate remediation | 14 days |
@@ -102,6 +112,7 @@ Potential consequences for physical safety and public welfare:
 ## Workflow
 
 ### Step 1: Ingest Vulnerability Data
+
 ```python
 import requests
 import json
@@ -117,6 +128,7 @@ epss_response = requests.get(epss_url, params={"cve": "CVE-2024-3400"}).json()
 ```
 
 ### Step 2: Evaluate Each Decision Point
+
 ```python
 def evaluate_exploitation(cve_id, kev_set):
     """Determine exploitation status from CISA KEV and EPSS data."""
@@ -146,6 +158,7 @@ def evaluate_automatability(cvss_vector, cve_description):
 ```
 
 ### Step 3: Apply SSVC Decision Tree
+
 ```python
 def ssvc_decision(exploitation, tech_impact, automatability, mission_prevalence, public_wellbeing):
     """CISA SSVC decision tree implementation."""
@@ -168,6 +181,7 @@ def ssvc_decision(exploitation, tech_impact, automatability, mission_prevalence,
 ```
 
 ### Step 4: Generate Triage Report
+
 ```bash
 # Run the SSVC triage script against scan results
 python3 scripts/process.py --input scan_results.csv --output ssvc_triage_report.json
@@ -179,6 +193,7 @@ cat ssvc_triage_report.json | python3 -m json.tool | head -50
 ## Integration with Vulnerability Scanners
 
 ### Import from Nessus CSV
+
 ```bash
 # Export Nessus scan as CSV, then process
 python3 scripts/process.py \
@@ -188,6 +203,7 @@ python3 scripts/process.py \
 ```
 
 ### Import from OpenVAS
+
 ```bash
 # Export OpenVAS results as XML
 python3 scripts/process.py \

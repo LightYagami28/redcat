@@ -276,6 +276,7 @@ hashcat -m 31300 -a 0 -O hashes.txt $WORDLIST -r rules/best64.rule --username
 ```
 
 目标说明:
+
 - 仅影响使用 RC4 密钥的计算机账户
 - AES 密钥不受此攻击影响
 - 主要目标: Pre-Windows 2000 计算机、手动设置弱密码的机器账户
@@ -322,6 +323,7 @@ hashcat -m 7500 asreq_hashes.txt $WORDLIST -r rules/best64.rule
 ```
 
 与 AS-REP Roasting 对比:
+
 - AS-REP Roasting 需要目标禁用预认证
 - ASREQroast 针对正常启用预认证的用户
 - ASREQroast 需要 MITM 位置

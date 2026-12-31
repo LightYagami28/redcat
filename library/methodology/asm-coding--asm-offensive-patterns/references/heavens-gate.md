@@ -3,10 +3,12 @@
 ## What is Heaven's Gate?
 
 In WoW64 processes (32-bit executables running on 64-bit Windows), there are **two layers** of hooks:
+
 1. 32-bit ntdll.dll (in SysWoW64) — most AV/EDR products hook here
 2. 64-bit ntdll.dll — largely unhooked by 32-bit tools
 
 Heaven's Gate exploits a **far jump/call or far return** to switch the CPU's code segment selector:
+
 - CS = 0x23 → 32-bit (IA-32 compatibility mode)
 - CS = 0x33 → 64-bit (IA-32e / long mode)
 
@@ -83,7 +85,7 @@ BITS 64
 ## Detection & Limitations
 
 | Limitation | Notes |
-|---|---|
+| ---|---|
 | WoW64 processes only | 64-bit native processes already run in long mode — no switch needed |
 | CFG enforcement | Control Flow Guard may reject the far jump/return target |
 | Windows 10/11 mitigations | Some builds enforce segment limits; test per target OS |

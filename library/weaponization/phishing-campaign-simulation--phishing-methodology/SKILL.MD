@@ -46,7 +46,7 @@ A comprehensive guide for conducting authorized phishing assessments and securit
 Use these techniques to generate similar-looking domains:
 
 | Technique | Example | Description |
-|-----------|---------|-------------|
+| -----------|---------|-------------|
 | **Keyword** | `zelster.com-management.com` | Add important keywords |
 | **Hyphenated** | `www-zelster.com` | Replace dot with hyphen |
 | **New TLD** | `zelster.org` | Use different TLD |
@@ -73,6 +73,7 @@ Single-bit modifications can change domains (e.g., `windows.com` → `windnws.co
 ### Trusted Domain Acquisition
 
 Search expired domains at `expireddomains.net` and verify their reputation using:
+
 - FortiGuard web filter
 - Palo Alto URL filtering
 
@@ -192,7 +193,7 @@ v=DMARC1; p=none
 ### Testing Email Configuration
 
 1. **mail-tester.com** - Send test email to provided address
-2. **check-auth@verifier.port25.com** - Verify authentication headers
+2. **<check-auth@verifier.port25.com>** - Verify authentication headers
 3. **Gmail test** - Check `Authentication-Results` header for `spf=pass` and `dkim=pass`
 
 ### Blacklist Removal
@@ -225,6 +226,7 @@ v=DMARC1; p=none
 ```
 
 **Best practices:**
+
 - Add tracking image
 - Use realistic signatures from public emails
 - Keep subject lines normal and expected
@@ -246,18 +248,21 @@ Import CSV with columns: `firstname`, `lastname`, `email`
 ### MFA Bypass Methods
 
 **Proxy MitM** (evilginx2, CredSniper, muraena):
+
 1. Impersonate real login form
 2. Forward credentials to real site
 3. Capture 2FA codes in real-time
 4. Steal session cookies
 
 **VNC-based** (EvilnoVNC):
+
 - Send victim to VNC session with real browser
 - Observe all interactions including MFA
 
 ### High-Touch Identity Compromise
 
 **Help-Desk MFA Reset Attack:**
+
 1. Recon target's personal/corporate details
 2. Call help-desk impersonating target
 3. Provide PII to pass verification
@@ -265,6 +270,7 @@ Import CSV with columns: `firstname`, `lastname`, `email`
 5. Immediately pivot with valid credentials
 
 **Detection:**
+
 - Monitor for `deleteMFA` + `addMFA` within minutes
 - Require step-up auth for identity recovery
 - Implement call-back verification
@@ -272,6 +278,7 @@ Import CSV with columns: `firstname`, `lastname`, `email`
 ### At-Scale Deception
 
 **SEO Poisoning:**
+
 - Fake search results (e.g., `chromium-update[.]site`)
 - First-stage loaders (JS/HTA/ISO)
 - Silent loaders deploy RAT/ransomware
@@ -292,11 +299,13 @@ Import CSV with columns: `firstname`, `lastname`, `email`
 ### Mobile Phishing
 
 **Device-gated phishing:**
+
 - Check for `ontouchstart` in JavaScript
 - Serve 500 to desktop crawlers
 - Full phishing flow only for mobile
 
 **WhatsApp device-linking:**
+
 - Fake QR code pages
 - Victim scans, attacker gains linked device access
 

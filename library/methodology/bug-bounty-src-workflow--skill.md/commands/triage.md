@@ -17,6 +17,7 @@ Use this before spending time writing a full report. If triage passes, run `/val
 ```
 
 Describe the finding in one sentence. Example:
+
 - "I can read other users' orders by changing user_id in /api/orders/{id}"
 - "The /api/export endpoint returns 200 with data even with no auth header"
 - "I found X-Forwarded-Host is reflected in the password reset email"
@@ -59,6 +60,7 @@ Q7: Is this NOT on the never-submit list?
 
 If the bug class involves IDOR, BOLA, auth bypass, ATO, or privilege escalation,
 you must prove it across identities:
+
 - Session A reading Session B's data
 - Fresh session repro
 - Anonymous vs authenticated delta
@@ -68,6 +70,7 @@ Blank answers fail this check. If you cannot prove cross-account impact, kill it
 ### Common N/A classes
 
 Typical scanner hits that still need a real PoC:
+
 - Reflected XSS without a session consequence
 - SSRF with DNS only, no HTTP data
 - IDOR on your own data
@@ -109,9 +112,11 @@ If you can't build the chain today → KILL IT.
 **GO:** "All 7 pass. Run /validate for full check, then /report."
 
 **KILL [reason]:**
+
 - "Q1 fails — no HTTP request yet"
 - "Q4 fails — requires admin access"
 - "Q7 fails — open redirect alone is not submittable. Chain it with OAuth theft first."
 
 **DOWNGRADE:**
+
 - "Q6 — you have 200 status but not actual other-user data. Reproduce with two accounts and show victim's PII in the response before reporting."

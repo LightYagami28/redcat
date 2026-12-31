@@ -3,6 +3,7 @@
 ## 1. Linux x86-64 Direct Syscall
 
 ### ABI
+
 ```
 RAX = syscall number
 RDI = arg1, RSI = arg2, RDX = arg3, R10 = arg4, R8 = arg5, R9 = arg6
@@ -11,12 +12,14 @@ Clobbered: RCX, R11
 ```
 
 ### Common shellcode syscalls
+
+
 | Nr | Name | Typical use |
-|---|---|---|
-| 0  | read | stdin/socket |
-| 1  | write | output |
-| 2  | open | file open |
-| 3  | close | fd cleanup |
+| ---|---|---|
+| 0 | read | stdin/socket |
+| 1 | write | output |
+| 2 | open | file open |
+| 3 | close | fd cleanup |
 | 11 | munmap | unmap |
 | 32 | dup2 | redirect fd |
 | 33 | dup2 (x86) | — |
@@ -25,6 +28,7 @@ Clobbered: RCX, R11
 | 322 | execveat | execute fd |
 
 ### execve /bin/sh (x64, PIC)
+
 ```nasm
 BITS 64
     xor   rax, rax
@@ -49,6 +53,7 @@ It exposes a `SYSCALL;RET` gadget (and other clock/gettimeofday thunks).
 Dispatching via this gadget makes RIP appear to be in a legitimate kernel-exported page.
 
 ### Finding the gadget
+
 ```c
 // via auxiliary vector
 uintptr_t vdso_base = getauxval(AT_SYSINFO_EHDR);
@@ -58,6 +63,7 @@ uintptr_t vdso_base = getauxval(AT_SYSINFO_EHDR);
 ```
 
 ### Minimal Go Plan9 vDSO stub
+
 ```nasm
 TEXT ·vdsoSyscall6(SB),NOSPLIT,$0-56
     MOVQ  num+0(FP),  AX
@@ -97,6 +103,7 @@ Focus on OPSEC (clean log entries, timing, process names) rather than ABI tricks
 ## 4. macOS ARM64 Syscall Patterns
 
 ### Syscall ABI
+
 ```
 x16 = (class << 24) | number
   class 0 = Mach (0x00000xxx)
@@ -108,15 +115,18 @@ svc #0x80
 ```
 
 ### BSD syscall numbers (common)
+
+
 | x16 low | Name |
-|---|---|
+| ---|---|
 | 0x3B | execve |
-| 0x04 | write  |
-| 0x05 | open   |
-| 0x06 | close  |
-| 0x01 | exit   |
+| 0x04 | write |
+| 0x05 | open |
+| 0x06 | close |
+| 0x01 | exit |
 
 ### execve /bin/sh (ARM64 macOS, PIC)
+
 ```nasm
 BITS 64  ; aarch64
 
@@ -134,6 +144,7 @@ sh_str:
 ```
 
 ### write syscall
+
 ```nasm
     mov  x0,  #1               ; fd=stdout
     adr  x1,  msg

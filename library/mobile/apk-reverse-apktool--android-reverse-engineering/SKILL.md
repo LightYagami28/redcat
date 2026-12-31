@@ -31,6 +31,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/android-reverse-engineering/scripts/check-deps
 ```
 
 The output contains machine-readable lines:
+
 - `INSTALL_REQUIRED:<dep>` — must be installed before proceeding
 - `INSTALL_OPTIONAL:<dep>` — recommended but not blocking
 
@@ -41,6 +42,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/android-reverse-engineering/scripts/install-de
 ```
 
 The install script detects the OS and package manager, then:
+
 - Installs without sudo when possible (downloads to `~/.local/share/`, symlinks in `~/.local/bin/`)
 - Uses sudo and the system package manager when necessary (apt, dnf, pacman)
 - If sudo is needed but unavailable or the user declines, it prints the exact manual command and exits with code 2 — show these instructions to the user
@@ -66,6 +68,7 @@ For **AAB** files (Android App Bundles): the script uses bundletool to generate 
 For **DEX** files: jadx handles them natively. For Fernflower, dex2jar is used as an intermediate step (same as APK files).
 
 Options:
+
 - `-o <dir>` — Custom output directory (default: `<filename>-decompiled`)
 - `--deobf` — Enable deobfuscation (recommended for obfuscated apps)
 - `--no-res` — Skip resources, decompile code only (faster)
@@ -74,7 +77,7 @@ Options:
 **Engine selection strategy**:
 
 | Situation | Engine |
-|---|---|
+| ---|---|
 | First pass on any APK/AAB | `jadx` (fastest, handles resources) |
 | JAR/AAR library analysis | `fernflower` (better Java output) |
 | jadx output has warnings/broken code | `both` (compare and pick best per class) |
@@ -144,6 +147,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/android-reverse-engineering/scripts/find-api-c
 ```
 
 Additional options:
+
 - `--context N` — Show N lines of context around each match (recommended: `--context 3`)
 - `--report FILE` — Export results as a structured Markdown report
 - `--dedup` — Deduplicate results by endpoint/URL
@@ -179,6 +183,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/android-reverse-engineering/scripts/find-api-c
 ```
 
 Then, for each discovered endpoint, read the surrounding source code to extract:
+
 - HTTP method and path
 - Base URL
 - Path parameters, query parameters, request body
@@ -214,6 +219,7 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/android-reverse-engineering/scripts/find-api-c
 ```
 
 Look for and flag:
+
 - **Disabled certificate pinning** — custom `TrustManager` that trusts all certs, `ALLOW_ALL_HOSTNAME_VERIFIER`
 - **Exposed secrets** — hardcoded passwords, API keys, encryption keys in source code
 - **Debug flags left on** — `BuildConfig.DEBUG` checks, staging URLs, verbose logging

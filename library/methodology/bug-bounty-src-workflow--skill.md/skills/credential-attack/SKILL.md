@@ -24,16 +24,19 @@ Credential attack is a **parallel branch** to `/hunt`, not a replacement. Both c
 ```
 
 **Run it when:**
+
 - Target has a discoverable login endpoint (web form / O365 / Okta / OAuth)
 - Program scope **explicitly permits** authentication testing or credential testing
 - You can stomach a 30-min-to-multi-hour run (with conservative defaults)
 
 **Skip it when:**
+
 - Program policy lists "credential stuffing", "brute force", or "password attacks" as out-of-scope (this is the majority)
 - Target only has SSO via a provider you don't control (e.g., "Login with Google")
 - The login endpoint is rate-limited so aggressively that even 1 attempt/30min triggers alerts
 
 **KILL signals (don't even start):**
+
 - No login surface in recon output
 - WAF (Cloudflare with Bot Management, Akamai) on every auth endpoint
 - Program runs an active red-team — they'll see your spray immediately
@@ -57,7 +60,7 @@ Crawls the target website with `cewler`, deduplicates, applies hashcat rules to 
 **Mode selection:**
 
 | Mode | Rules | When |
-|---|---|---|
+| ---|---|---|
 | `minimal` | top10_2025 (10 rules) | Cautious spray, paranoid program |
 | `balanced` *(default)* | best66 (66 rules) | Standard — best signal/noise |
 | `aggressive` | OneRuleToRuleThemAll (52k) | **Offline cracking only**, NOT spray (too many candidates) |
@@ -65,7 +68,7 @@ Crawls the target website with `cewler`, deduplicates, applies hashcat rules to 
 **Filter selection:**
 
 | Filter | When |
-|---|---|
+| ---|---|
 | `strict` *(default)* | API-doc-heavy sites (Twilio, Stripe). Drops CSS hex colors, URL slugs, random API tokens that cewler harvests as "words" |
 | `loose` | Marketing sites without API examples — keeps everything cewler found |
 
@@ -97,11 +100,13 @@ Sends only first 5 chars of SHA-1 to HIBP (k-anonymity), enriches each password 
 `theHarvester` (search engines + CT logs) → derive names from email local-parts → `username-anarchy` permutations.
 
 **Default mode is conservative:**
+
 - Sources: `duckduckgo,brave,yahoo,mojeek,crtsh,certspotter,hackertarget,otx`
 - No LinkedIn-specific scraping
 - No paid OSINT (DeHashed, IntelX, Shodan)
 
 **Opt-in flags:**
+
 - `--with-linkedin` — adds CrossLinked (Google/Bing dorks against `site:linkedin.com`). **Read program policy first** — some BBPs forbid employee identification.
 - `--with-pydictor-social` — pydictor generates name-derived password candidates (`john2025`, `john!2024`).
 
@@ -178,6 +183,7 @@ Our `tools/_spray_http_form.py` and `_spray_oauth.py` enforce spray order.
 ### http-form mode
 
 Checked in this order:
+
 1. `--success-regex <body-regex>` matches response → success
 2. `--fail-regex <body-regex>` set AND body does NOT match → success
 3. HTTP redirect (3xx) to a path that is NOT the login page → success (heuristic)

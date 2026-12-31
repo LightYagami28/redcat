@@ -14,6 +14,7 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 ---
 
 ## S: SUBSTITUTE
+
 *What can be replaced with something else?*
 
 | Component | Substitute With | New Possibility |
@@ -23,6 +24,7 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 | [element] | [replacement] | [what it enables] |
 
 **Questions to explore:**
+
 - What materials could be substituted?
 - What other ingredients or components?
 - What other process could be used?
@@ -31,15 +33,17 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 ---
 
 ## C: COMBINE
+
 *What can be merged, blended, or bundled together?*
 
 | Combine This | With This | Result |
-|--------------|-----------|--------|
+| --------------|-----------|--------|
 | [element A] | [element B] | [new thing] |
 | [element A] | [element B] | [new thing] |
 | [element A] | [element B] | [new thing] |
 
 **Questions to explore:**
+
 - What ideas, features, or components can be combined?
 - What if we combined purposes or objectives?
 - What if we merged with another product/service?
@@ -48,15 +52,17 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 ---
 
 ## A: ADAPT
+
 *What can be copied, borrowed, or modified from elsewhere?*
 
 | Source | Idea to Adapt | How to Apply |
-|--------|---------------|--------------|
+| --------|---------------|--------------|
 | [where it's from] | [the concept] | [application here] |
 | [where it's from] | [the concept] | [application here] |
 | [where it's from] | [the concept] | [application here] |
 
 **Questions to explore:**
+
 - What else is like this? What could I copy?
 - What ideas from other industries apply?
 - What from the past could be adapted?
@@ -65,24 +71,32 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 ---
 
 ## M: MODIFY / MAGNIFY / MINIMIZE
+
 *What can be changed, enlarged, or reduced?*
 
 ### Modify
+
+
 | Element | Modification | Effect |
 |---------|--------------|--------|
 | [element] | [change] | [result] |
 
 ### Magnify
+
+
 | Element | Make Bigger/More | Effect |
 |---------|------------------|--------|
 | [element] | [amplification] | [result] |
 
 ### Minimize
+
+
 | Element | Make Smaller/Less | Effect |
 |---------|-------------------|--------|
 | [element] | [reduction] | [result] |
 
 **Questions to explore:**
+
 - What if we made it bigger, stronger, faster?
 - What if we exaggerated it?
 - What if we made it smaller, lighter, slower?
@@ -91,15 +105,17 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 ---
 
 ## P: PUT TO OTHER USES
+
 *What else could this be used for?*
 
 | Current Use | New Use | New Market/Context |
-|-------------|---------|-------------------|
+| -------------|---------|-------------------|
 | [how it's used now] | [different use] | [who would want it] |
 | [how it's used now] | [different use] | [who would want it] |
 | [how it's used now] | [different use] | [who would want it] |
 
 **Questions to explore:**
+
 - Who else could use this?
 - In what other contexts would this work?
 - What if it were used by a different market?
@@ -108,15 +124,17 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 ---
 
 ## E: ELIMINATE
+
 *What can be removed, omitted, or simplified?*
 
 | Element to Remove | Why We Think We Need It | What If Gone? |
-|-------------------|------------------------|---------------|
+| -------------------|------------------------|---------------|
 | [element] | [assumed reason] | [possibility] |
 | [element] | [assumed reason] | [possibility] |
 | [element] | [assumed reason] | [possibility] |
 
 **Questions to explore:**
+
 - What's not really necessary?
 - What if we removed a rule or constraint?
 - What would happen with less?
@@ -125,6 +143,7 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 ---
 
 ## R: REVERSE / REARRANGE
+
 *What can be flipped, reordered, or turned inside out?*
 
 | Current State | Reversed/Rearranged | Possibility |
@@ -134,6 +153,7 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 | [how it is now] | [flipped version] | [what opens up] |
 
 **Questions to explore:**
+
 - What if we did it in reverse order?
 - What if we swapped roles?
 - What if we turned it inside out or upside down?
@@ -146,7 +166,7 @@ Work through each of the seven prompts, generating multiple ideas for each. Quan
 **Top Ideas Generated**
 
 | Idea | From (S/C/A/M/P/E/R) | Feasibility | Impact |
-|------|---------------------|-------------|--------|
+| ------|---------------------|-------------|--------|
 | [best idea] | [letter] | High/Med/Low | High/Med/Low |
 | [second idea] | [letter] | High/Med/Low | High/Med/Low |
 | [third idea] | [letter] | High/Med/Low | High/Med/Low |

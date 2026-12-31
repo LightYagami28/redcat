@@ -19,15 +19,19 @@ Work through the four core questions honestly and specifically. Focus on events 
 *Before the event, what did we think would happen?*
 
 **Goals/Objectives**
+
 - [What were we trying to achieve?]
 
 **Plan**
+
 - [What was the plan to achieve it?]
 
 **Success Criteria**
+
 - [How would we know if we succeeded?]
 
 **Assumptions**
+
 - [What did we assume would be true?]
 
 ---
@@ -37,16 +41,19 @@ Work through the four core questions honestly and specifically. Focus on events 
 *Facts only—what occurred, not why*
 
 **Timeline**
+
 | Time | Event |
-|------|-------|
+| ------|-------|
 | [When] | [What happened] |
 | [When] | [What happened] |
 | [When] | [What happened] |
 
 **Outcomes**
+
 - [What results did we get?]
 
 **Compared to Expected**
+
 | Expected | Actual | Gap |
 |----------|--------|-----|
 | [expectation] | [reality] | [+/-] |
@@ -58,19 +65,23 @@ Work through the four core questions honestly and specifically. Focus on events 
 *Analysis of the gap between expected and actual*
 
 **What Went Well** (sustain these)
+
 | Success | Contributing Factors |
 |---------|---------------------|
 | [what worked] | [why it worked] |
 
 **What Didn't Go Well** (improve these)
+
 | Problem | Root Cause |
 |---------|-----------|
 | [what failed] | [why it failed] |
 
 **Surprises**
+
 - [Things we didn't anticipate]
 
 **Assumptions Tested**
+
 | Assumption | Validated? | Learning |
 |------------|------------|----------|
 | [assumption] | Yes/No/Partial | [what we learned] |
@@ -82,16 +93,19 @@ Work through the four core questions honestly and specifically. Focus on events 
 *Specific actions to sustain or improve*
 
 **Sustain** (keep doing these)
+
 | Action | Owner | How to Protect It |
 |--------|-------|-------------------|
 | [what to continue] | [who] | [mechanism] |
 
 **Improve** (change these)
+
 | Action | Owner | By When |
 |--------|-------|---------|
 | [what to change] | [who] | [deadline] |
 
 **Stop** (eliminate these)
+
 | Action | Owner | Replacement |
 |--------|-------|-------------|
 | [what to stop] | [who] | [alternative] |
@@ -100,6 +114,7 @@ Work through the four core questions honestly and specifically. Focus on events 
 
 **Key Takeaways**
 Top 3 lessons from this review:
+
 1. [Lesson]
 2. [Lesson]
 3. [Lesson]

@@ -32,6 +32,7 @@ wlan.fc.type_subtype == 0x08 && wlan.ssid == "NombreRed"
 ```
 
 ## Uso desde CLI
+
 ```bash
 # Captura directa
 wireshark -i wlan0mon -k

@@ -102,6 +102,7 @@ echo | openssl s_client -connect {domain}:443 -servername {domain} 2>/dev/null |
 ```
 
 **Process:**
+
 1. Extract SAN extension
 2. Parse DNS names
 3. Filter for relevant domains
@@ -222,7 +223,7 @@ JARM is a TLS server fingerprinting tool that sends specific TLS ClientHello pac
 ## Technology Signals from Certificates
 
 | Signal | Indicates | Confidence |
-|--------|-----------|------------|
+| --------|-----------|------------|
 | Amazon issuer | AWS infrastructure | 95% |
 | Cloudflare issuer | Cloudflare proxy | 95% |
 | GTS issuer | Google Cloud | 90% |

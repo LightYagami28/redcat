@@ -1,6 +1,6 @@
 # RFC 9111 — HTTP Caching (Security-Focused Extract)
 
-> Full specification: RFC 9111 (https://www.rfc-editor.org/rfc/rfc9111)
+> Full specification: RFC 9111 (<https://www.rfc-editor.org/rfc/rfc9111>)
 > Sections included: 1 (Introduction), 2 (Overview of Cache Operation), 3 (Storing Responses), 4 (Constructing Responses from Caches), 5 (Field Definitions), 6 (Relationship to Applications), 7 (Security Considerations)
 > Sections omitted: 8 (IANA Considerations), 9 (References), Appendix (Collected ABNF), Appendix B (Changes from RFC 7234), Acknowledgements, Index
 
@@ -56,6 +56,7 @@ Caches MUST NOT combine trailer fields with header fields.
 ### 3.2. Updating Stored Header Fields
 
 When updating stored response header fields from another response, cache MUST add each header field, replacing existing values, with exceptions for:
+
 - Fields excepted from storage
 - Fields cache's stored response depends upon
 - Fields automatically processed and removed by recipient
@@ -102,6 +103,7 @@ response_is_fresh = (freshness_lifetime > current_age)
 #### 4.2.1. Calculating Freshness Lifetime
 
 Evaluation order (first match):
+
 1. If shared cache and s-maxage present: use its value
 2. If max-age present: use its value
 3. If Expires present: use its value minus Date header field value
@@ -139,6 +141,7 @@ When cache cannot serve fresh response, it can use conditional request mechanism
 #### 4.3.1. Sending Validation Request
 
 Cache:
+
 - MUST send relevant entity tags (via If-Match, If-None-Match, or If-Range) if provided in stored response(s)
 - SHOULD send Last-Modified value (via If-Modified-Since) if request is not for subrange and single stored response is being validated
 

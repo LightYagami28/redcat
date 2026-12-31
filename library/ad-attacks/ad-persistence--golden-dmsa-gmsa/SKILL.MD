@@ -201,9 +201,9 @@ Rubeus.exe ptt /ticket:<base64-ticket>
 
 | Tool | Purpose | Repository |
 |------|---------|------------|
-| GoldenDMSA | Primary attack tool | https://github.com/Semperis/GoldenDMSA |
+| GoldenDMSA | Primary attack tool | <https://github.com/Semperis/GoldenDMSA> |
 | GoldenGMSA | Alternative implementation | https://github.com/Semperis/GoldenGMSA |
-| Mimikatz | Secret extraction, PTH | https://github.com/gentilkiwi/mimikatz |
+| Mimikatz | Secret extraction, PTH | <https://github.com/gentilkiwi/mimikatz> |
 | Rubeus | Kerberos abuse, PTT | https://github.com/GhostPack/Rubeus |
 
 ## Common Issues & Troubleshooting
@@ -219,6 +219,7 @@ Rubeus.exe ptt /ticket:<base64-ticket>
 - Check if account is actually a gMSA/dMSA (userAccountControl flags)
 
 ### "Password derivation fails"
+
 - Verify KDS Root Key GUID matches the key ID
 - Ensure SID format is correct (S-1-5-...)
 - Check .NET version compatibility (≥ 4.7.2)

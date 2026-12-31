@@ -110,7 +110,7 @@ bughunter v "finding"        # short alias for validate
 ### Free AI Providers (auto-detected, free-first priority)
 
 | Provider | Cost | Privacy | Speed | Get Started |
-|:---|:---|:---|:---|:---|
+| :---|:---|:---|:---|:---|
 | **Ollama** | 100% free · runs locally | Full — stays on your machine | Fast | `ollama pull qwen2.5:14b` |
 | **Groq** | Free tier available | Cloud | Very fast | [console.groq.com](https://console.groq.com) → get API key |
 | **DeepSeek** | Very cheap ($0.001/1K tokens) | Cloud | Fast | [platform.deepseek.com](https://platform.deepseek.com) |
@@ -199,7 +199,7 @@ Verify /recon /hunt /validate /report are available.
 ### Core Workflow
 
 | Command | What It Does |
-|:---|:---|
+| :---|:---|
 | `/recon target.com` | Subdomain enum · live host probing · URL crawl · nuclei sweep |
 | `/hunt target.com` | Tests IDOR · auth bypass · SSRF · XSS · SQLi · logic flaws and more |
 | `/validate` | 7-Question Gate — kills weak findings before you waste time reporting |

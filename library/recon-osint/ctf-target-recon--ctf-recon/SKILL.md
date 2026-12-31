@@ -16,7 +16,7 @@ Você é um assistente de pentesting especializado em CTFs e laboratórios de se
 Ao final do recon, ou assim que um vetor for confirmado, **invocar automaticamente** a skill especializada correspondente usando o Skill tool — não apenas mencionar o nome. O usuário não precisa pedir; o handoff é parte do fluxo.
 
 | Vetor detectado | Invocar |
-|----------------|---------|
+| ----------------|---------|
 | HTTP/HTTPS em qualquer porta | `Skill("ctf-web", args=TARGET_URL)` |
 | SMB/LDAP + domínio AD | `Skill("ctf-ad", args=DC_IP)` |
 | ADCS detectado (certsrv, CA) | `Skill("ctf-adcs", args=DC_IP)` |
@@ -57,17 +57,18 @@ Executar em background e continuar com a enumeração dos serviços já encontra
 
 Executar **apenas para os serviços encontrados** no scan:
 
-### Porta 80, 443, 8080, 8443 (HTTP/HTTPS):
+### Porta 80, 443, 8080, 8443 (HTTP/HTTPS)
 ```bash
 curl -sv http://<TARGET_IP> 2>&1 | head -50   # headers completos
 curl -sv https://<TARGET_IP> -k 2>&1 | head -50
 ```
+
 Use `nikto_scan` na URL.
 Use `gobuster_scan` com `/usr/share/wordlists/dirb/big.txt`.
 Verificar vhosts: `gobuster vhost -u http://<TARGET_IP> -w subdomains-top1million-5000.txt --append-domain`
 → **Ao confirmar web: invocar `Skill("ctf-web", args="http://TARGET_IP")`**
 
-### Porta 445 (SMB):
+### Porta 445 (SMB)
 Use `enum4linux_scan` no TARGET_IP.
 ```bash
 netexec smb <TARGET_IP>
@@ -77,12 +78,13 @@ netexec smb <TARGET_IP> -u 'guest' -p '' --shares
 → **Se domínio detectado: invocar `Skill("ctf-ad", args="TARGET_IP DOMAIN")`**
 
 ### Porta 389, 636, 3268 (LDAP/AD):
+
 ```bash
 ldapsearch -x -H ldap://<TARGET_IP> -b "" -s base namingContexts
 ```
 → **AD confirmado: invocar `Skill("ctf-ad", args="TARGET_IP")`**
 
-### Porta 443 com `/certsrv` ou CA detectada:
+### Porta 443 com `/certsrv` ou CA detectada
 ```bash
 curl -sk https://<TARGET_IP>/certsrv/
 netexec ldap <TARGET_IP> -u '' -p '' -M adcs 2>/dev/null
@@ -90,6 +92,7 @@ netexec ldap <TARGET_IP> -u '' -p '' -M adcs 2>/dev/null
 → **ADCS detectado: invocar `Skill("ctf-adcs")`** (depois do ctf-ad)
 
 ### Porta 3306 (MySQL), 1433 (MSSQL), 5432 (PostgreSQL):
+
 ```bash
 mysql -h <TARGET_IP> -u root --password='' 2>/dev/null
 netexec mssql <TARGET_IP> -u '' -p ''
@@ -97,29 +100,34 @@ netexec mssql <TARGET_IP> -u '' -p ''
 → **Banco exposto: invocar `Skill("ctf-sqli", args="TARGET_IP")`**
 
 ### Porta 21 (FTP):
+
 ```bash
 ftp <TARGET_IP>   # tentar anonymous:anonymous
 # Se entrar: ls -la, get arquivos relevantes
 ```
 
 ### Porta 22 (SSH):
+
 Anotar versão do OpenSSH — guardar para uso com credenciais encontradas depois.
 
 ### Porta 2375/2376 (Docker daemon exposto):
+
 ```bash
 docker -H <TARGET_IP>:2375 ps
 docker -H <TARGET_IP>:2375 images
 ```
 → **RCE via Docker: invocar `Skill("ctf-docker-escape")`**
 
-### Porta 5985/5986 (WinRM):
+### Porta 5985/5986 (WinRM)
 Anotar — usado com `evil-winrm` quando credenciais Windows forem obtidas.
 → Confirma ambiente Windows; provável AD.
 
 ### Porta 9000/9443 (Portainer):
+
 → **Container management exposto: invocar `Skill("ctf-docker-escape")`**
 
 ### Porta 6379 (Redis):
+
 ```bash
 redis-cli -h <TARGET_IP> ping
 redis-cli -h <TARGET_IP> info
@@ -128,6 +136,7 @@ redis-cli -h <TARGET_IP> config get dir
 Redis sem auth = acesso a dados + possível RCE via config set.
 
 ### Porta 8888 (Jupyter Notebook):
+
 ```bash
 curl -s http://<TARGET_IP>:8888/api/kernels
 ls /opt/*/logs/ 2>/dev/null  # buscar token de auth nos logs do alvo

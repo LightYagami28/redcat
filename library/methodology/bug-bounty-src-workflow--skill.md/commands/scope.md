@@ -81,7 +81,7 @@ dig +short api.target.com CNAME
 ### Step 3: Wildcard Interpretation
 
 | Scope Pattern | Covers | Does NOT Cover |
-|---|---|---|
+| ---|---|---|
 | `*.target.com` | `api.target.com`, `app.target.com` | `target.com` itself |
 | `target.com` | `target.com` only | `api.target.com` |
 | `*.target.com` + `target.com` | Both | Sub-subdomains like `a.api.target.com` (depends on program) |

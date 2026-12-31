@@ -53,6 +53,7 @@ call rax
 ## 3. Stack-Based Strings (avoid .data section)
 
 ### Classic push approach (x86-32)
+
 ```nasm
 xor  eax, eax
 push eax              ; null terminator
@@ -63,6 +64,7 @@ mov  edi, esp         ; ptr to string
 ```
 
 ### x64 approach (8-byte chunks)
+
 ```nasm
 xor  rax, rax
 push rax                           ; null terminator
@@ -73,6 +75,7 @@ mov  rcx, rsp                      ; arg1 = ptr to string
 ```
 
 ### Inline xor-byte trick (avoid null bytes in string pushes)
+
 ```nasm
 ; encode "cmd\0" as XOR'd bytes to avoid static match
 db 0x62 ^ 0x01  ; 'c' ^ 1 = 0x62
@@ -121,6 +124,7 @@ An egg hunter searches virtual memory for a 4–8 byte magic marker (the "egg") 
 Used when the injection buffer is small but a larger payload sits elsewhere in memory.
 
 ### x64 egg hunter (NtAccessCheckAndAuditAlarm trick for safe page probing)
+
 ```nasm
 ; egg = 0x5050504050505050 (repeated 2x before the real payload)
 egg_hunter:
@@ -155,6 +159,7 @@ egg_hunter:
 All API names resolved by computing a hash from the ASCII string in the export table:
 
 ### DJB2 hash (common in PIC shellcode)
+
 ```nasm
 ; input: RSI = ptr to null-terminated ASCII function name
 ; output: EAX = DJB2 hash
@@ -176,6 +181,7 @@ djb2_hash:
 ```
 
 ### Case-insensitive variant (AND 0xDF to uppercase)
+
 ```nasm
     and   cl, 0xDF          ; convert lowercase to uppercase before hashing
     add   eax, ecx
@@ -188,7 +194,7 @@ djb2_hash:
 Many injection vectors are string-based (strcpy, WriteFile) and stop at null bytes.
 
 | Problem | Solution |
-|---|---|
+| ---|---|
 | `MOV EAX, 0` contains 0x00 bytes | `XOR EAX, EAX` |
 | `PUSH 0` | `XOR EBX, EBX; PUSH EBX` |
 | Short JMP with 0x00 offset | Use NOP to shift; or longer form |

@@ -44,6 +44,7 @@ radiff2 -j old_binary new_binary | python3 -m json.tool | head -80
 ```
 
 **Focus strategy:**
+
 1. Run `radiff2 -C` → note function names with the most changed basic blocks
 2. Load both versions in `radare2` or Ghidra in side-by-side windows
 3. Priority: functions where an `if` or bounds check was added (typical security patch)
@@ -68,6 +69,7 @@ Version Tracking correlates functions between two Ghidra projects and scores mat
 ```
 
 **What to look for in changed functions:**
+
 - Added `if (len > MAX)` → likely buffer overflow fix
 - Added null pointer check before dereference → use-after-free or null-deref fix
 - Added `free(ptr)` path → memory leak fix
@@ -157,6 +159,7 @@ sigmake libssl.pat libssl.sig
 ```
 
 **Community FID databases:**
+
 - Ghidra-extensions repo: various libc, MSVC CRT, OpenSSL versions
 
 ### 3.3 Ghidra BSim (large-scale similarity search)
@@ -182,14 +185,17 @@ Generates Ghidra function ID entries from loaded binaries without the full FID w
 ## Category 4: Practical Tips
 
 **When FLIRT/FID recovers names but something looks off:**
+
 - The lib version may differ — check `strings binary | grep -i "openssl\|version"` to pin the exact version
 - Inlined functions won't match — their bodies are absorbed into callers; this is expected
 
 **When diffing without any symbols:**
+
 - Use string anchors: find a unique string in old binary → locate the same string in new binary → compare surrounding functions
 - Export tables (DLLs/SOs): exported function offsets are usually stable; diff by export name
 
 **When the patch adds a new function not in the old binary:**
+
 - Ghidra VT shows it as UNMATCHED in the destination
 - Check its call sites: it is often a new sanitizer called from an existing function
 

@@ -41,7 +41,7 @@ ATO = unauthorized access to user accounts via exploitation of auth, session man
 ## Key Terminology
 
 | Term | Definition |
-|------|-----------|
+| ------|-----------|
 | **ATO** | Account Takeover — gaining unauthorized access to another user's account |
 | **Password Reset Token** | One-time code/link used to verify identity during password recovery |
 | **Host Header Poisoning** | Modifying HTTP Host header to redirect server-generated links |
@@ -55,7 +55,7 @@ ATO = unauthorized access to user accounts via exploitation of auth, session man
 ## Common Authentication Endpoints
 
 | Endpoint Pattern | Purpose |
-|-----------------|---------|
+| -----------------|---------|
 | `/login`, `/signin` | User authentication |
 | `/register`, `/signup` | Account creation |
 | `/forgot-password`, `/reset` | Password reset initiation |

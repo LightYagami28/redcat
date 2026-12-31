@@ -1,7 +1,7 @@
 # SameSite Cookie Bypass Techniques
 
 | SameSite Value | When Cookie is Sent |
-|---|---|
+| ---|---|
 | None | All cross-site requests |
 | Lax | Top-level GET navigations only |
 | Strict | Same-site requests only |
@@ -98,7 +98,7 @@ setTimeout(function() {
 ### Framework Compatibility
 
 | Framework | Query/Form Parameter | Header |
-|---|---|---|
+| ---|---|---|
 | Symfony | `_method` | `X-HTTP-Method-Override` |
 | Rails | `_method` | `X-HTTP-Method-Override` |
 | Laravel | `_method` | `X-HTTP-Method-Override` |
@@ -135,6 +135,7 @@ setTimeout(function() {
 `SameSite=Lax` (and `SameSite=Strict`) only restricts **cross-site** requests. "Same-site" = same registrable domain (eTLD+1). If attacker controls or finds XSS on any subdomain of same registrable domain, requests from that subdomain are treated as same-site.
 
 Grafana relied on `SameSite=Lax` cookies and Content-Type validation as CSRF defense. Both bypassed:
+
 1. Sibling subdomain XSS made requests same-site
 2. Go's JSON decoder ignores trailing `=`, so JSON body sent as `application/x-www-form-urlencoded` was accepted as valid JSON
 

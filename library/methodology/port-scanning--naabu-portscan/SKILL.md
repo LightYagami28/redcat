@@ -12,7 +12,7 @@ metadata:
 
 naabu 是 ProjectDiscovery 出品的高速端口扫描器。核心优势：**极致速度**（SYN 扫描 + 高并发）+ **轻量简洁** + **管道友好**（与 httpx/nuclei 无缝衔接）。
 
-项目地址：https://github.com/projectdiscovery/naabu
+项目地址：<https://github.com/projectdiscovery/naabu>
 
 ## 工具选择策略
 
@@ -144,7 +144,7 @@ naabu -host target.com -silent
 ## 与 nmap 对比决策
 
 | 场景 | 推荐工具 | 原因 |
-|------|---------|------|
+| ------|---------|------|
 | 快速端口发现 | **naabu** | 速度快 10x+ |
 | 批量目标/网段 | **naabu** | 并发性能优越 |
 | 服务版本识别 | **nmap** (`-sV`) | naabu 不做版本识别 |

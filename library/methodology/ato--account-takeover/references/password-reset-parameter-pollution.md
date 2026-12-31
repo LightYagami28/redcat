@@ -49,7 +49,7 @@ curl -sk "https://target.example.com/api/v4/version"
 **Parameter resolution by technology:**
 
 | Technology | Behaviour with duplicates |
-|---|---|
+| ---|---|
 | PHP | Last value wins |
 | JSP (Java Servlet) | First value wins |
 | ASP.NET | All values concatenated with comma |
@@ -106,7 +106,7 @@ curl -X POST https://target.example.com/api/forgot-password \
 GitLab CE/EE 16.1.0–16.7.1 accepted `user[email]` as array. GitLab looked up account using first email, sent reset token to **all** addresses in array. CVSS 10.0 — unauthenticated, no user interaction required.
 
 | Branch | Unpatched | Patched |
-|---|---|---|
+| ---|---|---|
 | 16.1.x | 16.1.0 – 16.1.5 | 16.1.6 |
 | 16.2.x | 16.2.0 – 16.2.8 | 16.2.9 |
 | 16.3.x | 16.3.0 – 16.3.6 | 16.3.7 |
@@ -190,7 +190,7 @@ curl -X POST "https://target.example.com/dream-auth/forgot" \
 **Parameter resolution quick reference:**
 
 | Technology | First duplicate | Last duplicate | Both |
-|---|---|---|---|
+| ---|---|---|---|
 | JSP | ✓ first | | |
 | PHP | | ✓ last | |
 | ASP.NET | | | ✓ concatenated |

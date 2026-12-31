@@ -72,8 +72,9 @@ vulncheck index browse <index-name>                          # interactive docum
 `--all` walks `next_cursor` end-to-end — use for full-index dumps. For 30+ additional filter flags (CIDR, ASN, threat actor, ransomware, MITRE ID, etc.) run `vulncheck index list --help` or dump the surface via `vulncheck commands | jq '.root.subcommands[] | select(.name=="index")'`.
 
 **Common indices:**
+
 | Index | Contents |
-|-------|----------|
+| -------|----------|
 | `vulncheck-nvd2` | NVD CVE data enriched by VulnCheck |
 | `vulncheck-kev` | VulnCheck Known Exploited Vulnerabilities |
 | `cisa-kev` | CISA KEV catalog |

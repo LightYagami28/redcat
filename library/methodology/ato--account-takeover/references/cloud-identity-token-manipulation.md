@@ -164,7 +164,7 @@ Replace session cookie or Authorization header with `AccessToken`. App resolves 
 Cognito assigns different `Username` values per auth method:
 
 | Auth method | Username format |
-|---|---|
+| ---|---|
 | Email/password | UUID, e.g. `3b84472e-...` |
 | Google OAuth | `google_107427578229...` |
 
@@ -530,7 +530,7 @@ aws cognito-idp get-user \
 ## Key Takeaways
 
 | Issue | Attack primitive | Remediation |
-|---|---|---|
+| ---|---|---|
 | Email writable without verification | Variants 1, 2, 5, 6, 7 | Mark `email` non-writable in client WriteAttributes; Lambda trigger to re-verify on change |
 | App uses `email` not `sub` for identity | Variants 1, 7 | Identify users by immutable `sub` claim from JWT |
 | `email_verified` not checked | Variant 7 | Always gate access on `email_verified: true`; re-verify on email change |

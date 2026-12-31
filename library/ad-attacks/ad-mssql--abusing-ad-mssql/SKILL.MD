@@ -256,7 +256,7 @@ This allows you to escalate from MSSQL service account to SYSTEM.
 ## Tools Reference
 
 | Tool | Purpose | Platform |
-|------|---------|----------|
+| ------|---------|----------|
 | MSSQLPwner | Enumeration, link abuse, NTLM relay | Python |
 | PowerUpSQL | Full MSSQL enumeration and abuse | PowerShell |
 | SharpSQLPwn | Linked server exploitation | .NET |

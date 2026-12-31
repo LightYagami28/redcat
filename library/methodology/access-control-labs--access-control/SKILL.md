@@ -25,6 +25,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 - Understanding bypass techniques
 
 ## Prerequisites
+
 - Burp Suite Professional
 - Burp Collaborator / interactsh
 - Browser with proxy configured
@@ -56,6 +57,7 @@ Change `Admin=false` to `Admin=true` or `roleid=2`.
 ---
 
 ### Lab 4: Role modified in profile 🟢 APPRENTICE
+
 ```json
 {"email":"a@b.com","roleid":2}
 ```
@@ -76,7 +78,7 @@ Find victim's GUID in blog posts/comments, then: `/my-account?id=VICTIM-GUID`.
 ```http
 GET /my-account?id=carlos HTTP/1.1
 ```
-Response body contains API key BEFORE the 302 redirect fires.
+Response body contains API key BEFORE the 302 redirect fires
 ---
 
 ### Lab 8: Password disclosure 🟡 PRACTITIONER
@@ -87,6 +89,7 @@ Response body contains API key BEFORE the 302 redirect fires.
 ```http
 GET /download-transcript/2.txt HTTP/1.1
 ```
+
 Change `1.txt` to `2.txt` etc to download other users' chat transcripts.
 ---
 

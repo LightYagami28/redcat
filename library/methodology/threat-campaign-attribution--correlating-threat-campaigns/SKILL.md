@@ -42,6 +42,7 @@ mitre_attack:
 ## When to Use
 
 Use this skill when:
+
 - Multiple unrelated-appearing incidents share IOCs (same C2 IP, same malware hash, similar TTPs)
 - An ISAC partner shares indicators from an incident that match your own historical events
 - Building a campaign report linking adversary activity over weeks or months to a single operation
@@ -60,6 +61,7 @@ Use this skill when:
 ### Step 1: Collect and Normalize Events
 
 Gather all candidate events for correlation from:
+
 - Internal SIEM (raw events, alert history)
 - TIP (historical indicators and events)
 - ISAC sharing (partner-submitted events in MISP or TAXII)
@@ -72,23 +74,27 @@ Normalize all events to STIX 2.1 schema with consistent timestamp (UTC), indicat
 Apply systematic pivot analysis across four dimensions:
 
 **Infrastructure pivots**:
+
 - Same IP address or /24 subnet across events
 - Same domain registrant email or WHOIS organization
 - Same ASN or hosting provider with same account fingerprint
 - Same SSL certificate fingerprint or serial number across C2 domains
 
 **Capability pivots**:
+
 - Same malware hash or YARA signature match
 - Same C2 communication protocol (Cobalt Strike beacon config, Sliver implant parameters)
 - Same exploit code or weaponized document template
 - Same obfuscation method or packer fingerprint
 
 **Temporal pivots**:
+
 - Events occurring within same time window (operational hours suggesting same timezone)
 - Sequential events with logical kill chain progression
 - Malware compilation timestamps clustering in same date range
 
 **Victimology pivots**:
+
 - Same target sector (healthcare, energy, financial)
 - Same target geography
 - Same targeted technology (specific ERP vendor, VPN appliance brand)
@@ -125,6 +131,7 @@ def calculate_campaign_confidence(events: list) -> float:
 ### Step 4: Build Campaign Graph
 
 In OpenCTI or Maltego, construct campaign graph:
+
 - Campaign object (STIX) as central node
 - Intrusion Set → uses → Malware objects
 - Intrusion Set → uses → Infrastructure objects
@@ -137,6 +144,7 @@ Label each relationship with evidence reference and confidence.
 ### Step 5: Produce Campaign Intelligence Report
 
 Structure the campaign report:
+
 1. **Campaign name**: Assign descriptive codename based on targeting theme or tooling
 2. **Timeline**: First/last observed dates with activity phases
 3. **Attribution**: Suspected threat actor with confidence level
@@ -148,7 +156,7 @@ Structure the campaign report:
 ## Key Concepts
 
 | Term | Definition |
-|------|-----------|
+| ------|-----------|
 | **Campaign** | STIX object representing a grouping of adversarial behaviors with common objectives over a defined time period |
 | **Intrusion Set** | STIX object grouping related intrusion activity by common objectives, even when actor identity is uncertain |
 | **Pivot** | Using a single data point (IOC, infrastructure, TTP) to discover related events or adversary artifacts |

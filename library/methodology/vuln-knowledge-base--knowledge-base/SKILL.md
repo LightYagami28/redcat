@@ -8,6 +8,7 @@ description: "Searchable vulnerability knowledge base with disclosed reports, pa
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
 Centralized repository for:
+
 - Disclosed bug bounty reports (from HackerOne, Bugcrowd, etc.)
 - Payload collections and bypass techniques
 - Methodology references
@@ -17,12 +18,15 @@ Centralized repository for:
 ## Usage
 
 ### Via Dashboard
-Open http://127.0.0.1:5000/knowledge-base
+
+Open <http://127.0.0.1:5000/knowledge-base>
+
 - Browse by bug class
 - Search by keyword, tag, or content
 - Add entries manually
 
 ### Via API
+
 ```bash
 # Search knowledge base
 curl http://127.0.0.1:5000/api/knowledge-base?q=xss+bypass
@@ -35,6 +39,7 @@ curl http://127.0.0.1:5000/api/knowledge-base
 ```
 
 ### Via CLI (database direct)
+
 ```bash
 # Search for SSRF payloads
 python3 -c "
@@ -60,6 +65,7 @@ add_to_knowledge_base(
 ```
 
 ### AI Training Data Export
+
 ```bash
 # Export KB + findings as OpenAI-compatible training data
 python3 tools/ai_training_data.py --format openai --output training.jsonl
@@ -71,6 +77,7 @@ python3 tools/ai_training_data.py --stats
 ## Adding Entries
 
 KB entries should include:
+
 - Title (descriptive)
 - Bug class (xss, ssrf, sqli, etc.)
 - Severity (if applicable)

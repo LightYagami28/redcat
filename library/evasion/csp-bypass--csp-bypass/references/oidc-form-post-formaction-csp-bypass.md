@@ -32,7 +32,7 @@ OIDC `response_mode=form_post` → HTML w/ form auto-submitting tokens to relyin
    # Confirm script-src locked down but form-action absent
    ```
 
-4. **Craft authorization URL:**
+3. **Craft authorization URL:**
    ```
    https://id.target.example.com/login
      ?client_id=<app_client_id>

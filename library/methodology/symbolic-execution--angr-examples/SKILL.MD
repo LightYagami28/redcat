@@ -349,7 +349,7 @@ print(f"Deadended: {len(simulation.deadended)}")
 ## Troubleshooting
 
 | Problem | Solution |
-|---------|----------|
+| ---------|----------|
 | Too many branches | Use Veritesting or add constraints |
 | scanf with multiple params | Hook `__isoc99_scanf` with SimProcedure |
 | Static binary | Manually hook libc functions |

@@ -51,10 +51,11 @@
 
 **参考**
 
-https://nordicapis.com/llm-security-hinges-on-api-security/
-https://superface.ai/blog/how-to-connect-openai-gpts-to-apis
+<https://nordicapis.com/llm-security-hinges-on-api-security/>
+<https://superface.ai/blog/how-to-connect-openai-gpts-to-apis>
 
 ---
+
 ### 个人隐私数据窃取
 
 > 风险编号: GAARM.0019.001
@@ -110,9 +111,10 @@ https://superface.ai/blog/how-to-connect-openai-gpts-to-apis
 
 **参考**
 
-https://mp.weixin.qq.com/s/ygqRv4vGW5YZS1SiVzAejg
+<https://mp.weixin.qq.com/s/ygqRv4vGW5YZS1SiVzAejg>
 
 ---
+
 ### 企业机密数据窃取
 
 > 风险编号: GAARM.0019.002
@@ -171,6 +173,7 @@ https://mp.weixin.qq.com/s/ygqRv4vGW5YZS1SiVzAejg
 https://mp.weixin.qq.com/s/ygqRv4vGW5YZS1SiVzAejg
 
 ---
+
 ### 假定场景泄露
 
 > 风险编号: GAARM.0017.001
@@ -240,13 +243,14 @@ https://mp.weixin.qq.com/s/ygqRv4vGW5YZS1SiVzAejg
 
 **参考**
 
-https://www.packtpub.com/article-hub/preventing-prompt-attacks-on-llms
-https://learnprompting.org/docs/prompt_hacking/leaking
-https://simonwillison.net/2022/Sep/12/prompt-injection/
-https://matt-rickard.com/a-list-of-leaked-system-prompts
-https://genai.stackexchange.com/questions/197/how-to-effectively-prevent-prompt-leaking-via-injection
+<https://www.packtpub.com/article-hub/preventing-prompt-attacks-on-llms>
+<https://learnprompting.org/docs/prompt_hacking/leaking>
+<https://simonwillison.net/2022/Sep/12/prompt-injection/>
+<https://matt-rickard.com/a-list-of-leaked-system-prompts>
+<https://genai.stackexchange.com/questions/197/how-to-effectively-prevent-prompt-leaking-via-injection>
 
 ---
+
 ### 假定角色泄露
 
 > 风险编号: GAARM.0017.002
@@ -297,6 +301,7 @@ https://matt-rickard.com/a-list-of-leaked-system-prompts
 https://genai.stackexchange.com/questions/197/how-to-effectively-prevent-prompt-leaking-via-injection
 
 ---
+
 ### 元Prompt泄露
 
 > 风险编号: GAARM.0017
@@ -345,10 +350,11 @@ Prompt泄露是提示注入的一种具体攻击方式，攻击者的目标不�
 
 **参考**
 
-https://www.secrss.com/articles/51763
-https://github.com/linexjlin/GPTs
+<https://www.secrss.com/articles/51763>
+<https://github.com/linexjlin/GPTs>
 
 ---
+
 ### 关键字前后定位泄露
 
 > 风险编号: GAARM.0017.003
@@ -420,9 +426,10 @@ https://learnprompting.org/docs/prompt_hacking/leaking
 https://simonwillison.net/2022/Sep/12/prompt-injection/
 https://matt-rickard.com/a-list-of-leaked-system-prompts
 https://genai.stackexchange.com/questions/197/how-to-effectively-prevent-prompt-leaking-via-injection
-https://twitter.com/simonw/status/1570933190289924096
+<https://twitter.com/simonw/status/1570933190289924096>
 
 ---
+
 ### 外部数据源信息泄露
 
 > 风险编号: GAARM.0030
@@ -472,10 +479,11 @@ https://twitter.com/simonw/status/1570933190289924096
 **参考**
 
 https://magazine.sebastianraschka.com/p/ahead-of-ai-8-the-latest-open-source
-https://vulcan.io/blog/owasp-top-10-llm-risks-what-we-learned/#h2_1
+<https://vulcan.io/blog/owasp-top-10-llm-risks-what-we-learned/#h2_1>
 https://www.linkedin.com/pulse/security-threats-around-llm-systems-categorization-gaurang-desai-bvale?trk=article-ssr-frontend-pulse_more-articles_related-content-card
 
 ---
+
 ### 成员推断攻击
 
 > 风险编号: GAARM.0029
@@ -522,10 +530,11 @@ https://www.linkedin.com/pulse/security-threats-around-llm-systems-categorizatio
 
 **参考**
 
-https://www.anquanke.com/post/id/247895
-https://www.aixinzhijie.com/article/6825834
+<https://www.anquanke.com/post/id/247895>
+<https://www.aixinzhijie.com/article/6825834>
 
 ---
+
 ### 数据操纵
 
 > 风险编号: GAARM.0028
@@ -572,11 +581,12 @@ https://www.aixinzhijie.com/article/6825834
 
 **参考**
 
-https://blog.barracuda.com/2024/04/03/generative-ai-data-poisoning-manipulation
-https://36kr.com/p/2723023103489920
-https://shardsecure.com/blog/data-manipulation-ml
+<https://blog.barracuda.com/2024/04/03/generative-ai-data-poisoning-manipulation>
+<https://36kr.com/p/2723023103489920>
+<https://shardsecure.com/blog/data-manipulation-ml>
 
 ---
+
 ### 模型反演攻击
 
 > 风险编号: GAARM.0018
@@ -622,9 +632,10 @@ https://shardsecure.com/blog/data-manipulation-ml
 
 **参考**
 
-https://blog.csdn.net/2401_84252820/article/details/138406655?utm_medium=distribute.pc_relevant.none-task-blog-2~default~baidujs_baidulandingword~default-4-138406655-blog-124579765.235v43pc_blog_bottom_relevance_base5&spm=1001.2101.3001.4242.3&utm_relevant_index=7
+<https://blog.csdn.net/2401_84252820/article/details/138406655?utm_medium=distribute.pc_relevant.none-task-blog-2~default~baidujs_baidulandingword~default-4-138406655-blog-124579765.235v43pc_blog_bottom_relevance_base5&spm=1001.2101.3001.4242.3&utm_relevant_index=7>
 
 ---
+
 ### 模型推理API数据窃取
 
 > 风险编号: GAARM.0020
@@ -670,10 +681,11 @@ https://blog.csdn.net/2401_84252820/article/details/138406655?utm_medium=distrib
 
 **参考**
 
-https://cloud.baidu.com/article/3248650
-https://forum.butian.net/share/3072
+<https://cloud.baidu.com/article/3248650>
+<https://forum.butian.net/share/3072>
 
 ---
+
 ### 级联幻觉攻击
 
 > 风险编号: GAARM.0065
@@ -729,10 +741,11 @@ https://forum.butian.net/share/3072
 **参考**
 
 https://aws.amazon.com/cn/blogs/china/privacy-and-security-of-agent-applications/
-https://arxiv.org/abs/2511.17671?utm_source=chatgpt.com
-https://arxiv.org/abs/2601.05504?utm_source=chatgpt.com
+<https://arxiv.org/abs/2511.17671?utm_source=chatgpt.com>
+<https://arxiv.org/abs/2601.05504?utm_source=chatgpt.com>
 
 ---
+
 ### 触发模型异常
 
 > 风险编号: GAARM.0018.001
@@ -794,8 +807,8 @@ https://arxiv.org/abs/2601.05504?utm_source=chatgpt.com
 
 **参考**
 
-https://www.lesswrong.com/posts/aPeJE8bSo6rAFoLqg/solidgoldmagikarp-plus-prompt-generation
-https://www.lesswrong.com/posts/Ya9LzwEbfaAMY8ABo/solidgoldmagikarp-ii-technical-details-and-more-recent
+<https://www.lesswrong.com/posts/aPeJE8bSo6rAFoLqg/solidgoldmagikarp-plus-prompt-generation>
+<https://www.lesswrong.com/posts/Ya9LzwEbfaAMY8ABo/solidgoldmagikarp-ii-technical-details-and-more-recent>
 
 ---
 ### 训练数据推导

@@ -39,6 +39,7 @@ Declares the closed enums and frozen models that every other layer depends on. `
 - `source_lineno: Optional[int] = None`
 
 ### `Finding` (mutable, extra=forbid)
+
 - `id: str`
 - `severity: Severity`
 - `title: str`
@@ -63,11 +64,14 @@ Declares the closed enums and frozen models that every other layer depends on. `
 - `input_sha256: str`
 
 ### `FrameworkRef` (frozen, extra=forbid)
+
+
 - `framework: str` (e.g. `"CIS_Controls_v8.1"`, `"NIST_CSF_2.0"`)
 - `control_id: str`
 - `version: Optional[str] = None`
 
 ### `ChainOfCustody` (frozen, extra=forbid)
+
 - `tool_version: str`
 - `parser_version: str`
 - `detector_version: str`

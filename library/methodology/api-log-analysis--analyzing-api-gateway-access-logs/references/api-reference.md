@@ -34,7 +34,7 @@ df.set_index("timestamp").resample("1min").size()
 ## OWASP API Top 10 Patterns
 
 | Risk | Detection Pattern |
-|------|-------------------|
+| ------|-------------------|
 | BOLA (API1) | User accessing > 50 unique resource IDs |
 | Broken Auth (API2) | > 100 401/403 from single IP |
 | Excessive Data (API3) | Response size > 10x average |
@@ -53,6 +53,6 @@ path_traversal = r"\.\./\.\./|/etc/passwd"
 
 ### References
 
-- OWASP API Security Top 10: https://owasp.org/API-Security/
-- AWS API Gateway logging: https://docs.aws.amazon.com/apigateway/latest/developerguide/
-- pandas: https://pandas.pydata.org/docs/
+- OWASP API Security Top 10: <https://owasp.org/API-Security/>
+- AWS API Gateway logging: <https://docs.aws.amazon.com/apigateway/latest/developerguide/>
+- pandas: <https://pandas.pydata.org/docs/>

@@ -12,6 +12,7 @@ This skill enables Android security testing using Shizuku, an open-source servic
 ## When to Use This Skill
 
 Use this skill when you need to:
+
 - Perform security auditing on an un-rooted Android device
 - Enumerate system processes, sockets, and configurations
 - Collect logs, Wi-Fi credentials, or process information for DFIR

@@ -28,6 +28,7 @@ Formula: Is [TVL * 10%] > [hours I'll spend * hourly rate]? If not, skip.
 ```
 
 Only proceed if score >= 6/10:
+
 - TVL > $10M: +2
 - Immunefi Critical >= $50K: +2
 - No top-tier audit on current version: +2
@@ -46,6 +47,7 @@ grep -rn "\breturn\b" contracts/ -B3 | grep -B3 "if\b"
 ```
 
 Check: For each early return in claim/redeem/withdraw functions:
+
 - Which state variables are updated in the normal path?
 - Are ALL of them also updated in the early return path?
 - If A updated but B isn't → potential desync bug
@@ -114,6 +116,7 @@ grep -rn "secondsAgo\|TWAP\|cardinality" contracts/ -A5
 ```
 
 Check:
+
 - Is staleness checked? (`require(block.timestamp - updatedAt <= MAX_AGE)`)
 - Is Pyth confidence interval checked? (`require(conf * 10 <= price)`)
 - Is TWAP window > 1800 seconds (30 min)?
@@ -126,6 +129,7 @@ grep -rn "function transfer\|function transferFrom" contracts/ -A15
 ```
 
 Check:
+
 - Does `mint()` call the same validation as `deposit()`?
 - Does `transfer()` move lock records along with shares?
 - Is there a `_decimalsOffset()` virtual shares defense against first-depositor attack?
@@ -169,6 +173,7 @@ grep -rn "0x360894\|_IMPLEMENTATION_SLOT\|EIP1967" contracts/
 ```
 
 Check:
+
 - `_disableInitializers()` in implementation constructor?
 - Implementation can't be initialized directly by attacker?
 - Storage layout compatible between versions?

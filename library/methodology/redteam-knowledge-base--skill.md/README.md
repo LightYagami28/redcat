@@ -11,6 +11,7 @@
 ```
 
 或者直接说你想看的内容，比如：
+
 - "域渗透中 ADCS 怎么打"
 - "进程注入有哪些技术，对比一下"
 - "Cobalt Strike 怎么配重定向器"
@@ -41,7 +42,7 @@ references/
 ## 资料来源
 
 | 来源 | 说明 | 规模 |
-|---|---|---|
+| ---|---|---|
 | CRTO I | Zero Point Security — Cobalt Strike 红队操作 | 29 章，160 截图 |
 | CRTO II / CRTL | Zero Point Security — 高级 OPSEC 与 EDR 规避 | 8 章，76 节 |
 | MalDev Academy 2024 | Windows 恶意软件开发全栈 | 92 主模块 + 32 更新模块 |
@@ -51,7 +52,7 @@ references/
 ## 覆盖技术栈
 
 | 阶段 | 核心技术 |
-|---|---|
+| ---|---|
 | 初始入侵 | 钓鱼、VBA宏、远程模板、HTML走私、Web漏洞、密码喷洒 |
 | 代码执行 | DLL/Shellcode注入、APC注入、线程劫持、映射注入、函数踩踏、PPID伪造 |
 | 持久化 | 计划任务、注册表、WMI事件订阅、COM劫持、Beacon持久化 |
@@ -68,6 +69,7 @@ references/
 ## 维护
 
 更新内容时直接在 `references/` 目录下编辑对应文件。保持结构一致：
+
 - h2 主标题
 - h3 子标题
 - 代码块用 \`\`\`

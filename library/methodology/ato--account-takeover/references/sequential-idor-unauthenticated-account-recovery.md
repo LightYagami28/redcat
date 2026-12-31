@@ -19,12 +19,15 @@ Locked-account checkpoint pages accessible w/o auth. Sequential numeric ID in UR
 2. **Confirm unauthenticated access.** Request checkpoint without session cookies. 200 response with account-specific content confirms missing auth.
 3. **Enumerate accounts at scale.** Iterate sequentially through user IDs. Record IDs returning checkpoint pages (not 404/redirect).
 4. **Identify vulnerable lock states.** Sample distribution from 1M-account enumeration:
- - Captcha only (~0.1%) — no security impact
- - Verify via existing email/SMS (~0.2%) — not exploitable
- - **Update email then verify (~0.17%) — exploitable**: allows new email without prior identity verification
+
+- Captcha only (~0.1%) — no security impact
+- Verify via existing email/SMS (~0.2%) — not exploitable
+- **Update email then verify (~0.17%) — exploitable**: allows new email without prior identity verification
  - **Update phone then verify (~3.88%) — exploitable**: allows new phone; may disclose existing number
+
+
 5. **Submit attacker-controlled contact.** POST new email/phone. No auth or CSRF required.
-6. **Complete password reset.** Use standard reset flow with newly registered attacker contact.
+2. **Complete password reset.** Use standard reset flow with newly registered attacker contact.
 
 ## Example Requests and Responses
 

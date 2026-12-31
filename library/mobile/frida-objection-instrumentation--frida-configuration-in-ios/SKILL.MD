@@ -12,6 +12,7 @@ A comprehensive skill for iOS mobile security testing using Frida instrumentatio
 ## When to Use This Skill
 
 Use this skill when the user:
+
 - Needs to perform iOS application security testing
 - Wants to hook or trace Objective-C/Swift methods
 - Needs to bypass jailbreak or Frida detection
@@ -62,6 +63,7 @@ frida -U <app-bundle> -l scripts/hook-objc.js
 ```
 
 The script hooks common patterns:
+
 - Login/Authentication methods
 - Data storage (NSUserDefaults)
 - Crypto operations
@@ -144,6 +146,7 @@ frida -U <app> -l scripts/memory-scan.js
 ```
 
 Available functions (use in Frida console):
+
 - `findString(str)` - Search for strings in memory
 - `findBytes(pattern)` - Search for byte patterns
 - `dumpMemory(address, size)` - Dump memory region
@@ -155,6 +158,7 @@ Available functions (use in Frida console):
 ## Script Reference
 
 ### enumerate-classes.js
+
 Lists all Objective-C classes in the target app.
 
 **Usage:**
@@ -163,10 +167,12 @@ frida -U <app> -l scripts/enumerate-classes.js
 ```
 
 **Configuration:**
+
 - Set `filterClass` variable to filter by substring
 - Leave empty to list all classes
 
 ### enumerate-methods.js
+
 Lists all methods for a specific Objective-C class.
 
 **Usage:**
@@ -175,13 +181,16 @@ frida -U <app> -l scripts/enumerate-methods.js
 ```
 
 **Configuration:**
+
 - Set `specificClass` to target class name
 - Set `filterMethod` to filter methods by substring
 
 ### hook-objc.js
+
 Hooks common Objective-C methods for security testing.
 
 **Pre-configured hooks:**
+
 - `LoginViewController.authenticate:`
 - `AuthManager.validatePassword:`
 - `NSUserDefaults` methods
@@ -202,11 +211,13 @@ frida -U <app> -l scripts/hook-swift.js
 ```
 
 **Configuration:**
+
 - Set `MODULE_NAME` to the dylib name
 - Set `FUNCTION_NAME` to the mangled Swift symbol
 - Use `frida-trace` to discover mangled names
 
 ### simple-fuzzer.js
+
 Standalone fuzzer without fpicker dependency.
 
 **Usage:**
@@ -215,12 +226,14 @@ frida -U <app> -l scripts/simple-fuzzer.js
 ```
 
 **Configuration:**
+
 - `TARGET_MODULE` - App binary name
 - `TARGET_FUNCTION` - Function to fuzz
 - `ITERATIONS` - Number of fuzz iterations
 - `MAX_PAYLOAD_SIZE` - Maximum payload size
 
 **Mutation strategies:**
+
 - Buffer overflow (long strings)
 - Format string bugs
 - Null bytes and boundary characters
@@ -231,15 +244,18 @@ frida -U <app> -l scripts/simple-fuzzer.js
 - Random binary data
 
 ### advanced-fuzzer.js
+
 Fuzzer with crash monitoring and signal handlers.
 
 **Features:**
+
 - Exception handler for crashes
 - Hooks dangerous functions (abort, malloc, free)
 - Timeout detection for hangs
 - Detailed crash reporting with backtraces
 
 ### memory-scan.js
+
 Memory inspection and manipulation toolkit.
 
 **Exported functions:**

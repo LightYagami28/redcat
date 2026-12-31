@@ -11,6 +11,7 @@ The analyst has specialised playbooks under this tree. Load the one
 matching your current hunting lane — don't load them all at once.
 
 ## Taint / source-review playbooks
+
 Use when you have source code and are hunting a specific weakness class.
 
 | Skill                                       | Use for                                                        |
@@ -28,6 +29,7 @@ Use when you have source code and are hunting a specific weakness class.
 | `/skills/analyst/prompt-injection/SKILL.md` | LLM prompts built from untrusted input                         |
 
 ## Chain playbooks
+
 Use when you have a bag of individual findings and want to combine them
 into a critical impact chain.
 
@@ -39,6 +41,8 @@ into a critical impact chain.
 | `/skills/analyst/chains/idor-to-priv-esc/SKILL.md` | IDOR on settings → role elevation                      |
 
 ## Workflow
+
+
 1. `kg_stats` — see what you already know.
 2. Identify the target's language / framework.
 3. Load the matching vuln-class skill (one or two per iteration).

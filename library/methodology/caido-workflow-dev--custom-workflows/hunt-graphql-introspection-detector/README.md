@@ -12,11 +12,13 @@ Passively maps GraphQL attack surface across five detection layers. Identifies G
 ## Detection criteria
 
 **A — Request-side endpoint detection:**
+
 - Path matches: `/graphql`, `/gql`, `/api/graphql`, `/v1/graphql`, `/graphql/v1`, `/query`, `/__graphql`
 - POST with `Content-Type: application/json` and body containing `"query":` field
 - GET with `?query=` parameter containing `{`, `__typename`, `mutation`, or `subscription`
 
 **B — Response-side GraphQL detection:**
+
 - `"__typename"` in JSON response — definitive GraphQL type resolution indicator
 - `"__schema"` in JSON response — full introspection data exposed
 - `"queryType"` in JSON response — partial schema introspection
@@ -25,13 +27,16 @@ Passively maps GraphQL attack surface across five detection layers. Identifies G
 - `Cannot query field '<x>' on type '<y>'` — type system errors leak schema information
 
 **C — GraphQL IDE / Playground detection:**
+
 - HTML body containing: `<title>GraphiQL</title>`, `id="graphiql"`, `graphql-playground`, `altair`, `graphql-voyager`
 
 **D — Batch query and alias patterns:**
+
 - POST body is a JSON array (`[{...}]`) with `"query"` fields — batch query support
 - Single query body with 3+ GraphQL aliases — alias abuse surface
 
 **E — Introspection blocked (endpoint still confirmed):**
+
 - Error messages: `introspection is not allowed`, `introspection has been disabled`, `Introspection not supported`
 
 ## Signal output

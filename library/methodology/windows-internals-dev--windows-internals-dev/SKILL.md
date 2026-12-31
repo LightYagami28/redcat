@@ -40,7 +40,7 @@ If the question is "what function do I call" — wrong skill. If the question is
 Everything below is a pointer into a reference file. Load only what you need.
 
 | Domain | File | Covers |
-|--------|------|--------|
+| --------|------|--------|
 | **Process/thread state blocks** | `references/peb-teb.md` | PEB, TEB, LDR data, InMemoryOrderModuleList, ApiSetMap, module walking, hash-based resolution |
 | **PE / COFF** | `references/pe-format.md` | DOS/NT headers, sections, exports (incl. forwarded), imports, relocations, TLS callbacks, .pdata, COFF object files |
 | **Syscalls** | `references/syscalls.md` | Syscall ABI (x64/ARM64), SSN resolution strategies, direct/indirect dispatch, gate variants, stub layout |
@@ -58,7 +58,7 @@ Everything below is a pointer into a reference file. Load only what you need.
 Non-negotiable invariants. Violating any of these causes silent corruption that surfaces later.
 
 | Invariant | Rule |
-|---|---|
+| ---|---|
 | Stack alignment | `rsp % 16 == 0` at every `call` site |
 | Shadow space | 32 bytes reserved by caller before every `call` (`sub rsp, 0x28` min with alignment) |
 | Integer args (1–4) | `rcx`, `rdx`, `r8`, `r9` |
@@ -98,7 +98,7 @@ ARM64EC (x64 emulation compatible) uses a modified register mapping — x0..x15 
 These are the 12 offsets you will look up most often. Full layouts in `references/peb-teb.md`.
 
 | Structure | Field | Offset | Notes |
-|---|---|---|---|
+| ---|---|---|---|
 | TEB | ProcessEnvironmentBlock | 0x60 | PEB pointer |
 | TEB | ThreadLocalStoragePointer | 0x58 | TLS slot array |
 | TEB | LastErrorValue | 0x68 | GetLastError storage |

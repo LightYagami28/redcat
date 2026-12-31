@@ -12,7 +12,7 @@ metadata:
 
 zombie 专注于**暴力破解的效率和覆盖面**——支持 20+ 协议、内置智能字典生成、支持凭据喷洒模式（一个密码试所有用户，避免锁定）。
 
-项目地址：https://github.com/chainreactors/zombie
+项目地址：<https://github.com/chainreactors/zombie>
 
 ## 基本用法
 

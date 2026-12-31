@@ -1,7 +1,7 @@
 <!-- ../detectors/admin-timeout-excess.md -->
 ---
 name: admin-timeout-excess
-description: Flag FortiGate admin idle-timeout set above the framework ceiling. High when `set admintimeout` under `config system global` exceeds 15 minutes (PCI DSS v4.0.1 §8.2.8).
+description: Flag FortiGate admin idle-timeout set above the framework ceiling. High when `set admintimeout` under `config system global` exceeds 15 minutes (PCI DSS v4.0.1 §8.2.8)
 ---
 
 # Admin Timeout Excess

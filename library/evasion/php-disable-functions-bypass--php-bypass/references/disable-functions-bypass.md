@@ -139,6 +139,7 @@ $ffi->pclose($fp);
 **原理**：利用 PHP 引擎本身的内存漏洞绕过 disable_functions。
 
 **适用版本**：
+
 - PHP 7.0-7.4.x (多个 CVE)
 - PHP Backtrace UAF: 7.0-7.4.x, 8.0-8.0.7
 

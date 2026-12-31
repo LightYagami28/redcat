@@ -94,6 +94,7 @@ reg query HKLM\Software\Microsoft\Windows NT\CurrentVersion\Terminal Server\Inst
 ```
 
 **Exploitation**:
+
 - **Exploit 1**: If you can write to any HKLM Run key, add a payload that executes when another user logs in
 - **Exploit 2**: If you can overwrite binaries referenced in HKLM Run keys, backdoor them
 
@@ -171,6 +172,7 @@ reg query HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot /v AlternateShell
 ```
 
 **Exploitation**:
+
 - **Exploit 1**: Change AlternateShell to a custom shell
 - **Exploit 2**: If you can write to PATH before `C:\Windows\system32`, create a backdoored `cmd.exe`
 - **Exploit 3**: Modify `boot.ini` to auto-start Safe Mode (Windows XP)
@@ -187,6 +189,7 @@ reg query "HKCU\SOFTWARE\Wow6432Node\Microsoft\Active Setup\Installed Components
 ```
 
 **Key values**:
+
 - **IsInstalled**: `0` = won't execute, `1` = executes once per user
 - **StubPath**: The command to execute
 

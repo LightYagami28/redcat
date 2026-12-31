@@ -78,6 +78,7 @@ Full SDLS/SDLS-EP layout, CryptoLib CVEs, cFS CVE table, OpenC3 exploit shape, a
 Relevant when a challenge asks you to force a receiver to report a specific position/time, or to compute the signal a target receiver would see. Do this only in a shielded lab or over a wired feed; **transmitting on L1 in open air is illegal** in most jurisdictions.
 
 **Standard toolchain:**
+
 - `gps-sdr-sim` (Osqzss) — offline: RINEX ephemeris + target lat/lon/alt/time → IQ `.bin` for HackRF / BladeRF / USRP. Fixed-scene, easy to reproduce.
 - `bladeGPS` — real-time GPS signal generation on BladeRF; supports live coordinate updates.
 - `GNSS-SDR` — open-source software-defined receiver; use to decode your own generated signal and to consume live ephemeris via UDP protobuf streams.
@@ -93,6 +94,7 @@ hackrf_transfer -t out.bin -f 1575420000 -s 2600000 -a 1 -x 0
 ```
 
 **Key operational rules (from GPSPATRON / bladeRF field tests):**
+
 - **Sample rate must match end-to-end.** `gps-sdr-sim` defaults to `-s 2600000`; `GNSS-SDR` config `SignalSource.sampling_frequency=4000000` — mismatch = channel loss-of-lock even though signal is technically present.
 - **Spoofing alone rarely wins against a live receiver.** Real satellites already have correlator lock. Either: (a) jam L1 first (broadband CW near 1575.42), let the receiver drop lock, then broadcast the spoof — receiver reacquires on your signal; or (b) do a smooth **takeover** by matching amplitude/Doppler of the real signal (advanced).
 - **Multi-band receivers** (RTK, dual-frequency automotive): spoofing only L1 usually fails because the receiver cross-checks with L2/L5. Attack multi-band or accept partial spoof.
@@ -100,6 +102,7 @@ hackrf_transfer -t out.bin -f 1575420000 -s 2600000 -a 1 -x 0
 - **OSNMA (Galileo Open Service NMA)** authenticates the navigation message — basic bit-modification spoofing fails. **Meaconing** (record real signals, replay with delay) bypasses NMA at the signal level because the bits are unchanged; delay-and-replay attacks add symbol errors that OSNMA does catch, so precise timing hardware is required.
 
 **Detection in a challenge target:**
+
 - Sudden position jump / velocity discontinuity.
 - SNR of visible satellites unusually uniform (real constellations have geometry-dependent variance).
 - Ephemeris data age inconsistent with observed sat set.

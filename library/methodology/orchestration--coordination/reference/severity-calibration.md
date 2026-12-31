@@ -37,6 +37,7 @@ Each rule: the inflated claim → the precondition it omits → the calibrated v
 ## How to use (validator / refuter)
 
 For each proposed finding, before ACCEPT:
+
 1. If it is CORS / Azure-auth / an enabler / a scanner-version-Critical / a CVE-backed claim, apply the matching rule above.
 2. If the omitted precondition is unmet → **downgrade** to the calibrated band, or **REJECT** if the claimed impact collapses entirely.
 3. Record the calibration rationale in the finding's `calibration` field (rendered by the report) — see `formats/transilience-report-style/pentest-report.md` §7.

@@ -570,7 +570,7 @@ NOVELTY & CLASSIFICATION:
 ## Red Flags: STOP and Reconsider
 
 | You're thinking... | Reality |
-|---|---|
+| ---|---|
 | "I verified it statically, that's enough" | No. If it doesn't work against a running system, it doesn't ship. |
 | "Root can read secret data — CRITICAL!" | Root is inside the trust boundary. By-design. |
 | "Same key = same output — key reuse vuln!" | That's the mathematical definition of the algorithm. |

@@ -80,6 +80,7 @@ grep -rn 'configure(\|setup(\|initialize(\|registerDefaults\|setupNetworking\|co
 ```
 
 Look for:
+
 - URLSession/Alamofire/AFNetworking client setup
 - Base URL configuration
 - Dependency injection container setup (Swinject, etc.)
@@ -275,12 +276,15 @@ grep -rn 'SecItemCopyMatching\|kSecAttrAccount' output/
 When code is obfuscated (SwiftShield, iXGuard, etc.):
 
 ### What gets obfuscated
+
 - Class names → random strings
 - Method names (Swift, not Objective-C selectors)
 - Property names
 - Module names
 
 ### What does NOT get obfuscated
+
+
 - **String literals** — URLs, keys, error messages remain readable
 - **UIKit/SwiftUI class names** — `UIViewController`, `View`, `Button` keep their names
 - **System framework APIs** — Foundation, UIKit, etc. retain names
@@ -316,7 +320,7 @@ Result: `LoginViewController → LoginViewModel → AuthService → POST /auth/l
 ## 13. Tools and Commands Summary
 
 | Goal | Command |
-|---|---|
+| ---|---|
 | Find entry point | `grep -rn 'AppDelegate\|@main' output/` |
 | Find lifecycle methods | `grep -rn 'viewDidLoad\|viewWillAppear' output/` |
 | Find button handlers | `grep -rn 'addTarget\|@IBAction\|#selector' output/` |

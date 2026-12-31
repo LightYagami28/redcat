@@ -16,6 +16,7 @@ metadata:
 ## When to invoke
 
 **Trigger phrases:**
+
 - "should I hunt this program"
 - "is this H1 worth it"
 - "pick me a Bugcrowd target"
@@ -29,6 +30,8 @@ metadata:
 Score each from 1-5. Hunt programs scoring **≥ 25/35**.
 
 ### 1. Payout History (weight: ×2)
+
+
 - Look at the **last 50 disclosed reports** on the program page
 - Median bounty for the severity you're confident in
 - Programs paying **only minimums** are red flag — they downgrade aggressively
@@ -37,6 +40,8 @@ Score each from 1-5. Hunt programs scoring **≥ 25/35**.
 - **1/5**: minimums only, or "swag/rep only"
 
 ### 2. Response Time
+
+
 - HackerOne shows **avg time to first response** and **avg time to triage**
 - Bugcrowd shows similar in program stats
 - **5/5**: first response < 24h, triage < 3 days
@@ -44,6 +49,8 @@ Score each from 1-5. Hunt programs scoring **≥ 25/35**.
 - **1/5**: response > 1 week — your dupe risk skyrockets
 
 ### 3. Scope Size
+
+
 - Count **in-scope assets** (domains, mobile apps, APIs, smart contracts)
 - Bigger scope = more attack surface, but more competition
 - **5/5**: wide scope `*.target.com` with subsidiary domains
@@ -51,7 +58,9 @@ Score each from 1-5. Hunt programs scoring **≥ 25/35**.
 - **1/5**: one URL, no subdomains
 
 ### 4. Scope Quality (out-of-scope analysis)
+
 Read the OOS list carefully. Red flags:
+
 - "Self-XSS won't be paid" (fine, standard)
 - "No subdomain takeover" → kills entire vuln class
 - "No reports about CSP / cookie flags / missing headers" (good — saves time)
@@ -60,6 +69,8 @@ Read the OOS list carefully. Red flags:
 - **1/5**: too many vuln classes excluded
 
 ### 5. Competition Level
+
+
 - Public programs: high competition, dupes likely
 - Private invitation: lower competition, higher payout typical
 - **Signal of saturation:** if disclosed reports show heavy clustering on the same paths, the program is "hunted dry" for the easy stuff
@@ -68,6 +79,8 @@ Read the OOS list carefully. Red flags:
 - **1/5**: public, > 3 years old (low-hanging gone)
 
 ### 6. Tech Stack Match
+
+
 - Are you strong in the tech they use?
 - E.g., if you're a GraphQL/JS specialist and the target is a Java/Spring monolith, that's a mismatch
 - **5/5**: stack matches your top 2 skills
@@ -75,6 +88,8 @@ Read the OOS list carefully. Red flags:
 - **1/5**: tech you've never touched
 
 ### 7. Program Hygiene
+
+
 - Has the program **closed reports as N/A or Informative > 30%**?
 - Have they downgraded severities controversially? (check disclosed activity)
 - Does the manager respond to triagers?
@@ -135,7 +150,7 @@ echo "target.com" | httpx -tech-detect -title -status-code -json
 ### 5. Decision
 
 | Total Score (out of 35) | Decision |
-|---|---|
+| ---|---|
 | 30-35 | **Hunt immediately** — high ROI expected |
 | 25-29 | **Hunt with focus** — pick 1-2 strong vuln classes |
 | 20-24 | **Time-box 1 week** — pull out if nothing found |
@@ -192,6 +207,7 @@ echo "target.com" | httpx -tech-detect -title -status-code -json
 ## Always-rejected check
 
 Before committing, verify the program does NOT auto-reject:
+
 - Missing security headers (X-Frame-Options, CSP without exploit)
 - Theoretical CSRF on state-changing forms without PoC
 - Self-XSS

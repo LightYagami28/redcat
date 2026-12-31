@@ -88,6 +88,7 @@ As of recent CE releases, when both an AD domain and its synced Entra ID tenant 
 ## Workflow
 
 ### Step 1: Deploy BloodHound CE and log in
+
 Bring up the stack, retrieve the generated password, and reset it on first login.
 
 ```bash
@@ -152,6 +153,7 @@ curl -s -X POST "http://localhost:8080/api/v2/file-upload/$JOB/end" \
 ```
 
 ### Step 5: Mark owned principals
+
 In the UI, search for each compromised account/computer, open the node, and toggle **Mark as Owned**. Owned principals seed pathfinding queries (`{owned:true}`).
 
 ### Step 6: Run built-in analysis queries

@@ -11,7 +11,7 @@ Code obfuscation makes reverse engineering harder by transforming code to be dif
 #### Known iOS Obfuscation Tools
 
 | Tool | Vendor | Detection Indicators |
-|------|--------|---------------------|
+| ------|--------|---------------------|
 | **iXGuard** | GuardSquare | `iXGuard`, `GuardSquare` strings; heavily renamed classes |
 | **SwiftShield** | Open source | `SwiftShield` strings; renamed Swift classes |
 | **Obfuscator-LLVM** | Open source | Control flow flattening; switch-based dispatch; bogus control flow |
@@ -42,6 +42,7 @@ grep -cE '^[A-Za-z0-9+/]{40,}=*$' strings-raw.txt
 ```
 
 **Control Flow Flattening (OLLVM):**
+
 - Functions contain large switch statements dispatching to blocks
 - State variable incremented/modified before each switch case
 - All basic blocks at the same nesting level
@@ -273,7 +274,7 @@ if (pid >= 0) {
 #### Known Detection Libraries
 
 | Library | Detection Method |
-|---------|-----------------|
+| ---------|-----------------|
 | **IOSSecuritySuite** | Comprehensive Swift library |
 | **DTTJailbreakDetection** | Simple file-based checks |
 | **Talsec freeRASP** | Multi-layered detection |
@@ -298,6 +299,7 @@ otool -l binary | grep -A4 "LC_ENCRYPTION_INFO"
 #### Decryption Methods
 
 For authorized security testing:
+
 - **frida-ios-dump**: Dumps decrypted binary from memory at runtime
 - **Clutch**: Legacy tool; may not work on newer iOS
 - **bfdecrypt**: Frida-based decryption
@@ -305,7 +307,7 @@ For authorized security testing:
 ## Protection Score Assessment
 
 | Score | Level | Typical Indicators |
-|-------|-------|-------------------|
+| -------|-------|-------------------|
 | 15-20 | Heavily Protected | Obfuscation + anti-debug + injection prevention + integrity checks + jailbreak detection |
 | 10-14 | Well Protected | Multiple protection layers; organized security approach |
 | 5-9 | Moderately Protected | Some protections; gaps in coverage |

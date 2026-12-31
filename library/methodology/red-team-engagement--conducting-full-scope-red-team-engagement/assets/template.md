@@ -3,7 +3,7 @@
 ## Document Control
 
 | Field | Value |
-|---|---|
+| ---|---|
 | Engagement ID | RT-2025-XXX |
 | Client Name | [Organization Name] |
 | Report Date | YYYY-MM-DD |
@@ -23,7 +23,7 @@
 ### 1.2 Key Findings Summary
 
 | # | Finding | Severity | Detected |
-|---|---|---|---|
+| ---|---|---|---|
 | 1 | [Finding Title] | Critical | No |
 | 2 | [Finding Title] | High | Yes |
 | 3 | [Finding Title] | High | No |
@@ -54,12 +54,14 @@ The red team achieved [X of Y] defined objectives, with [Z]% of activities detec
 ### 2.1 Engagement Scope
 
 **In-Scope:**
+
 - Network ranges: [CIDR ranges]
 - Domains: [domains]
 - Physical locations: [if applicable]
 - Personnel: [if social engineering in scope]
 
 **Out-of-Scope:**
+
 - [Systems/networks excluded]
 - [Actions prohibited]
 
@@ -73,6 +75,7 @@ The red team achieved [X of Y] defined objectives, with [Z]% of activities detec
 ### 2.3 Threat Profile
 
 **Emulated Adversary:** [Threat Actor Name]
+
 - MITRE ATT&CK Group: [Group ID]
 - Known Targets: [industries/regions]
 - Typical TTPs: [summary of techniques]
@@ -97,12 +100,13 @@ Day 26-28: Cleanup and evidence collection
 **Objective:** Identify attack surface and high-value targets
 
 | Action | Technique | Result |
-|---|---|---|
+| ---|---|---|
 | Subdomain enumeration | T1593 | Found XX subdomains |
 | Employee enumeration | T1589.002 | Identified XX employees |
 | Credential search | T1589.001 | Found XX breached credentials |
 
 **Key Discoveries:**
+
 - [Discovery 1 with evidence]
 - [Discovery 2 with evidence]
 
@@ -113,6 +117,7 @@ Day 26-28: Cleanup and evidence collection
 **Vector Used:** [T1566.001 Spearphishing / T1190 Exploit / etc.]
 
 **Detailed Walkthrough:**
+
 1. [Step 1 with screenshot reference]
 2. [Step 2 with screenshot reference]
 3. [Step 3 with screenshot reference]
@@ -124,7 +129,7 @@ Day 26-28: Cleanup and evidence collection
 **Objective:** Escalate privileges and establish persistence
 
 | Action | Technique | Host | Result | Detected |
-|---|---|---|---|---|
+| ---|---|---|---|---|
 | Credential dump | T1003.001 | WS-XXX | Obtained X creds | Yes/No |
 | Kerberoasting | T1558.003 | DC01 | Cracked X SPNs | Yes/No |
 | Scheduled task | T1053.005 | WS-XXX | Persistence set | Yes/No |
@@ -227,14 +232,20 @@ Navigator JSON file: `engagement_navigator.json`
 ## 7. Recommendations
 
 ### 7.1 Immediate (0-30 days)
+
+
 1. [Critical remediation action]
 2. [Critical remediation action]
 
 ### 7.2 Short-Term (30-90 days)
+
+
 1. [High-priority improvement]
 2. [High-priority improvement]
 
 ### 7.3 Long-Term (90-180 days)
+
+
 1. [Strategic improvement]
 2. [Strategic improvement]
 
@@ -243,6 +254,8 @@ Navigator JSON file: `engagement_navigator.json`
 ## 8. Appendices
 
 ### Appendix A: Tools Used
+
+
 | Tool | Purpose | Version |
 |---|---|---|
 | Havoc | C2 Framework | 0.7 |
@@ -251,6 +264,8 @@ Navigator JSON file: `engagement_navigator.json`
 | BloodHound | AD Reconnaissance | 4.3 |
 
 ### Appendix B: IOCs for Deconfliction
+
+
 | Type | Value | Context |
 |---|---|---|
 | IP | X.X.X.X | C2 Server |
@@ -259,6 +274,8 @@ Navigator JSON file: `engagement_navigator.json`
 | User-Agent | [string] | C2 Callback |
 
 ### Appendix C: Cleanup Confirmation
+
+
 - [ ] All implants removed
 - [ ] All persistence mechanisms removed
 - [ ] All created accounts deleted

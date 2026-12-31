@@ -111,7 +111,7 @@ Identify the technologies, frameworks, and services used by the target:
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------|------------|
 | **OSINT** | Open Source Intelligence; intelligence collected from publicly available sources including websites, social media, public records, and government data |
 | **Passive Reconnaissance** | Information gathering without directly interacting with target systems, leaving no footprint in target logs |
 | **Active Reconnaissance** | Information gathering that involves direct interaction with target systems (scanning, probing) and may be logged |

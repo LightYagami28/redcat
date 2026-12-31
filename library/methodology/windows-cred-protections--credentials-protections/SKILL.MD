@@ -12,7 +12,7 @@ This skill helps you assess and understand Windows credential protection mechani
 ## Quick Reference
 
 | Protection | Registry Key | Default Status | Bypass Difficulty |
-|------------|--------------|----------------|-------------------|
+| ------------|--------------|----------------|-------------------|
 | WDigest | `HKLM\...\WDigest\UseLogonCredential` | Enabled (XP-8) | Easy (registry) |
 | LSA PPL | `HKLM\...\LSA\RunAsPPL` | Disabled | Medium (kernel) |
 | Credential Guard | `HKLM\...\LSA\LsaCfgFlags` | Disabled | Hard (VBS required) |
@@ -62,7 +62,7 @@ reg query HKLM\SYSTEM\CurrentControlSet\Control\LSA /v RunAsPPL
 ### Understanding PPL Protection Levels
 
 | Signer | Value | Access Rights |
-|--------|-------|---------------|
+| --------|-------|---------------|
 | WinTcb | 0x61/0x62 | Highest - can access all |
 | Lsa-Light | 0x41 | LSASS default |
 | Antimalware-Light | 0x31 | AV processes |
@@ -170,7 +170,7 @@ Membership in the **Protected Users** AD group provides enhanced credential prot
 ### Protected Groups by Server Version
 
 | Server 2003 | Server 2008 R2 | Server 2016 |
-|-------------|----------------|-------------|
+| -------------|----------------|-------------|
 | Account Operators | Account Operators | Account Operators |
 | Administrators | Administrators | Administrators |
 | Domain Admins | Domain Admins | Domain Admins |

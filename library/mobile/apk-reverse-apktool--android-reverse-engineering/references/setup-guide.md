@@ -246,6 +246,7 @@ bash scripts/setup-frida.sh
 ```
 
 What it does:
+
 1. Checks if a device is connected via adb
 2. Looks for an existing frida-server on the device (most users already have one)
 3. Gets the frida-server version from the device binary
@@ -365,7 +366,7 @@ The `frida-run.sh` script handles this automatically — it uses the venv withou
 ## Troubleshooting
 
 | Problem | Solution |
-|---|---|
+| ---|---|
 | `jadx: command not found` | Ensure the jadx `bin/` directory is in your `$PATH` |
 | `Error: Could not find or load main class` | Java is missing or wrong version — verify with `java -version` |
 | jadx runs out of memory on large APKs | Increase heap: `jadx -Xmx4g -d output app.apk` or set `JAVA_OPTS="-Xmx4g"` |

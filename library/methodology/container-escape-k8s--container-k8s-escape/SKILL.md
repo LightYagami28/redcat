@@ -50,7 +50,7 @@ scripts:
 ## Technique Map
 
 | Technique | ATT&CK | CWE | Reference | Script |
-|-----------|--------|-----|-----------|--------|
+| -----------|--------|-----|-----------|--------|
 | runc working-dir fd leak escape (Leaky Vessels, CVE-2024-21626) | T1611 | CWE-403 | references/runtime-cve-escapes.md | scripts/runc_cwd_escape.py |
 | runc masked-path / `/dev/null` symlink escape (CVE-2025-31133) | T1611 | CWE-367 | references/runtime-cve-escapes.md | scripts/runc_cwd_escape.py |
 | runc `/dev/console` bind-mount + LSM bypass (CVE-2025-52565/52881) | T1611 | CWE-363 | references/runtime-cve-escapes.md | scripts/escape_enum.sh |
@@ -99,7 +99,7 @@ Recommended tooling: `deepce` / `cdk` / `amicontained` (in-container recon), `pe
 ## OPSEC & Detection (summary)
 
 | Technique | Telemetry / IOC | Detection (Sigma/EDR/Falco) | OPSEC note |
-|-----------|-----------------|------------------------------|------------|
+| -----------|-----------------|------------------------------|------------|
 | runc cwd-fd escape (CVE-2024-21626) | container process cwd under `/proc/self/fd/N`; `getcwd` ENOENT errors; host-path access from pid1 | Falco `Container Drift`/unexpected host-fs read; alert on runtime < runc 1.1.12 | No new files needed; works via `-w`/cwd only — very quiet, but lands on real host fs |
 | runc 2025 trio (masked-path/console) | symlink swap of `/dev/null` or `/dev/pts/N`; RW open of `/proc/sysrq-trigger`/`core_pattern` | Falco "Write below /proc/sys"/sysrq; mount race anomalies | Symlink swap is a timing race; on failure may crash host (sysrq) — loud |
 | release_agent / core_pattern | mount of cgroup/cgroup2; write to `*/release_agent` or `/proc/sys/kernel/core_pattern` | Falco `Detect release_agent File Container Escapes`; Sigma on write to core_pattern | Requires CAP_SYS_ADMIN+mount; release_agent is cgroup-v1 only |

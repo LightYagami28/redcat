@@ -18,6 +18,7 @@ Resume hunt on: $ARGUMENTS
 7. Suggest next techniques based on brain patterns
 
 ## Output
+
 ```
 RESUME: target.com
 ═══════════════════
@@ -48,6 +49,7 @@ Actions:
 Resume by value, not chronology.
 
 Priority order:
+
 1. `chain-pending` confirmed feeders with clear next link
 2. validated partials needing one proof artifact
 3. changed assets from `/monitor`

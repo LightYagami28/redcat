@@ -48,6 +48,7 @@ This skill follows the official OpenCTI documentation (docs.opencti.io) and the 
   ```bash
   pip install pycti stix2
   ```
+
 - An OpenCTI instance and an API token (Profile > API access in the UI)
 - Familiarity with the STIX 2.1 data model (SDOs, SROs, observables)
 - RabbitMQ, Redis, and Elasticsearch/OpenSearch reachable by the platform (handled by the reference compose)
@@ -71,6 +72,7 @@ This skill follows the official OpenCTI documentation (docs.opencti.io) and the 
 ## Workflow
 
 ### Step 1: Deploy the OpenCTI platform
+
 Use the official Docker Compose stack. Generate the required tokens/UUIDs and start the platform, workers, and dependencies.
 ```bash
 git clone https://github.com/OpenCTI-Platform/docker.git opencti-docker
@@ -95,9 +97,10 @@ EOF
 sudo sysctl -w vm.max_map_count=1048575
 docker compose up -d
 ```
-Access the UI at http://localhost:8080 and log in with the admin credentials from `.env`.
+Access the UI at <http://localhost:8080> and log in with the admin credentials from `.env`.
 
 ### Step 2: Authenticate with pycti
+
 Create an `OpenCTIApiClient` instance using your platform URL and API token.
 ```python
 from pycti import OpenCTIApiClient
@@ -109,6 +112,7 @@ opencti = OpenCTIApiClient(
 ```
 
 ### Step 3: Create core STIX domain objects
+
 Create a Threat Actor, an Intrusion Set, a Campaign, and an Attack Pattern. pycti `create()` calls act as upserts when `update=True`.
 ```python
 # Threat Actor (group)
@@ -138,6 +142,7 @@ technique = opencti.attack_pattern.create(
 ```
 
 ### Step 4: Build relationships to form the graph
+
 Connect the objects with STIX relationships so the graph reflects how the adversary operates.
 ```python
 # Intrusion set attributed to the threat actor
@@ -163,6 +168,7 @@ opencti.stix_core_relationship.create(
 ```
 
 ### Step 5: Add indicators and observables
+
 Create an indicator with a STIX pattern and tie it to the intrusion set via an `indicates` relationship.
 ```python
 from dateutil.parser import parse
@@ -185,6 +191,7 @@ opencti.stix_core_relationship.create(
 ```
 
 ### Step 6: Submit a STIX 2.1 bundle directly
+
 For bulk ingestion, build a STIX bundle and submit it with `send_stix2_bundle` — the recommended bulk-ingest path.
 ```python
 import json
@@ -199,6 +206,7 @@ opencti.stix2.import_bundle_from_json(
 ```
 
 ### Step 7: Enable connectors for automated ingestion
+
 Add connectors to the compose stack so external intelligence (MITRE ATT&CK, MISP) is ingested continuously. Each connector needs its own token.
 ```yaml
 # Append to docker-compose.yml under services:
@@ -219,6 +227,7 @@ docker compose up -d connector-mitre
 ```
 
 ### Step 8: Query the graph and export an actor profile
+
 Read back the adversary's full picture for reporting and detection engineering.
 ```python
 # Resolve all techniques an intrusion set uses
@@ -239,18 +248,18 @@ for r in rels:
 ## Tools and Resources
 
 | Tool | Purpose | Source |
-|------|---------|--------|
-| OpenCTI Platform | STIX 2.1 threat-intel knowledge graph | https://github.com/OpenCTI-Platform/opencti |
-| OpenCTI Docker | Reference compose stack | https://github.com/OpenCTI-Platform/docker |
-| pycti | Official Python client for the GraphQL API | https://github.com/OpenCTI-Platform/client-python |
-| OpenCTI Connectors | Importers (MITRE, MISP, OTX, CISA, abuse.ch) | https://github.com/OpenCTI-Platform/connectors |
-| OpenCTI docs | Official documentation | https://docs.opencti.io/latest/ |
-| STIX 2.1 spec | Underlying data model | https://oasis-open.github.io/cti-documentation/ |
+| ------|---------|--------|
+| OpenCTI Platform | STIX 2.1 threat-intel knowledge graph | <https://github.com/OpenCTI-Platform/opencti> |
+| OpenCTI Docker | Reference compose stack | <https://github.com/OpenCTI-Platform/docker> |
+| pycti | Official Python client for the GraphQL API | <https://github.com/OpenCTI-Platform/client-python> |
+| OpenCTI Connectors | Importers (MITRE, MISP, OTX, CISA, abuse.ch) | <https://github.com/OpenCTI-Platform/connectors> |
+| OpenCTI docs | Official documentation | <https://docs.opencti.io/latest/> |
+| STIX 2.1 spec | Underlying data model | <https://oasis-open.github.io/cti-documentation/> |
 
 ## STIX Object Cheat Sheet (pycti entities)
 
 | pycti entity | STIX type | Use |
-|--------------|-----------|-----|
+| --------------|-----------|-----|
 | `threat_actor_group` | threat-actor | Named adversary group |
 | `intrusion_set` | intrusion-set | Clustered activity / tracked set |
 | `campaign` | campaign | Time-bounded operation |

@@ -14,6 +14,7 @@ Thorough understanding before exploitation. Test every parameter, every endpoint
 ## Phase 1: Exhaustive Reconnaissance
 
 **Whitebox (source available)**
+
 - Map every file, module, and code path in the repository
 - Start with broad source-aware triage (`semgrep`, `ast-grep`, `gitleaks`, `trufflehog`, `trivy fs`) and use outputs to drive deep review
 - Execute at least one structural AST pass (`sg` and/or Tree-sitter) per repository and store artifacts for reuse
@@ -34,6 +35,7 @@ Thorough understanding before exploitation. Test every parameter, every endpoint
   (ProjectDiscovery's CVE database) before falling back to web_search
 
 **Blackbox (no source)**
+
 - Exhaustive subdomain enumeration with multiple sources and tools
 - Full port scanning across all services
 - Complete content discovery with multiple wordlists
@@ -63,12 +65,14 @@ Use the application extensively as every user type to understand the full data l
 Test every input vector with every applicable technique.
 
 **Input Handling**
+
 - Multiple injection types: SQL, NoSQL, LDAP, XPath, command, template
 - Encoding bypasses: double encoding, unicode, null bytes
 - Boundary conditions and type confusion
 - Large payloads and buffer-related issues
 
 **Authentication & Session**
+
 - Exhaustive brute force protection testing
 - Session fixation, hijacking, prediction
 - JWT/token manipulation
@@ -78,6 +82,7 @@ Test every input vector with every applicable technique.
 - Account enumeration through all channels
 
 **Access Control**
+
 - Test every endpoint for horizontal and vertical access control
 - Parameter tampering on all object references
 - Forced browsing to all discovered resources
@@ -85,12 +90,14 @@ Test every input vector with every applicable technique.
 - Access control after session state changes (logout, role change)
 
 **File Operations**
+
 - Exhaustive file upload bypass: extension, content-type, magic bytes
 - Path traversal on all file parameters
 - SSRF through file inclusion
 - XXE through all XML parsing points
 
 **Business Logic**
+
 - Race conditions on all state-changing operations
 - Workflow bypass on every multi-step process
 - Price/quantity manipulation in transactions
@@ -98,6 +105,7 @@ Test every input vector with every applicable technique.
 - TOCTOU (time-of-check to time-of-use) vulnerabilities
 
 **Advanced Techniques**
+
 - HTTP request smuggling (multiple proxies/servers)
 - Cache poisoning and cache deception
 - Subdomain takeover
@@ -117,6 +125,7 @@ Individual bugs are starting points. Chain them for maximum impact:
 - Cross component boundaries: user → admin, external → internal, read → write, single-tenant → cross-tenant
 
 **Chaining Principles**
+
 - Treat every finding as a pivot point: ask "what does this unlock next?"
 - Continue until reaching maximum privilege / maximum data exposure / maximum control
 - Prefer end-to-end exploit paths over isolated bugs: initial foothold → pivot → privilege gain → sensitive action/data
@@ -152,6 +161,7 @@ After reconnaissance, decompose the application hierarchically:
 3. **Vulnerability level** - SQLi Agent, XSS Agent, Auth Bypass Agent
 
 Spawn specialized agents at each level. Scale horizontally to maximum parallelization:
+
 - Do NOT overload a single agent with multiple vulnerability types
 - Each agent focuses on one specific area or vulnerability type
 - Creates a massive parallel swarm covering every angle

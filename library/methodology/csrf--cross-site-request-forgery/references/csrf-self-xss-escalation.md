@@ -3,6 +3,7 @@
 Self-XSS = typically informational. When CSRF protection absent from same endpoint (or login endpoint), self-XSS becomes exploitable against arbitrary victims.
 
 Four escalation variants:
+
 1. CSRF on state-changing endpoint → forces victim to submit XSS payload into their own profile
 2. CSRF on file upload → forces victim to upload malicious filename, XSS at upload time
 3. Login CSRF + self-XSS → forces victim into attacker's session, attacker's self-XSS fires in victim's browser
@@ -131,6 +132,7 @@ Login endpoint lacks CSRF. Attacker stores self-XSS in their own account. Page a
 ### Variant 3b: Login CSRF + Device-Bound CSRF Token → ATO
 
 If CSRF token doesn't rotate between sessions:
+
 1. CSRF-login victim into attacker's account
 2. Self-XSS reads victim's device-bound CSRF token (still in browser storage/cookie)
 3. Victim re-authenticates to own account
@@ -184,7 +186,7 @@ Origin check only validates domain — XSS on trusted domain bypasses it.
 ## Severity Escalation Table
 
 | Bugs Found | Standalone | Combined |
-|---|---|---|
+| ---|---|---|
 | Self-XSS only | Info | Info |
 | CSRF on login only | Low | Low |
 | CSRF on creation/upload only | Low | Low |
@@ -206,7 +208,7 @@ Origin check only validates domain — XSS on trusted domain bypasses it.
 ### Remediation
 
 | Issue | Fix |
-|---|---|
+| ---|---|
 | CSRF on login | Validate `Origin`/`Referer`; add CSRF token to login form |
 | CSRF on state-changing endpoints | Standard CSRF token required |
 | CSRF on file upload | CSRF token required; reject multipart without valid token |

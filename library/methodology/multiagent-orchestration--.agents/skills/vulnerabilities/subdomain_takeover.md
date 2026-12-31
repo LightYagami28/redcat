@@ -33,6 +33,7 @@ Subdomain takeover lets an attacker serve content from a trusted subdomain by cl
 ### HTTP Fingerprints
 
 Service-specific unclaimed messages (examples):
+
 - **GitHub Pages**: "There isn't a GitHub Pages site here."
 - **Fastly**: "Fastly error: unknown domain"
 - **Heroku**: "No such app" or "There's nothing here, yet."

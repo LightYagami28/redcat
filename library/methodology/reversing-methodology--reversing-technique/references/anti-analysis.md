@@ -270,6 +270,7 @@ EOF
 ```
 
 **Bypass:**
+
 - Set breakpoint on TLS callback addresses before running.
 - In x64dbg: Options → Preferences → Events → TLS Callbacks → Break on TLS callbacks.
 
@@ -325,6 +326,7 @@ if (cpuinfo[2] & (1 << 31)) exit(0);   // Hypervisor bit set = VM
 ```
 
 **Bypass:**
+
 - Configure VMware/VirtualBox to hide hypervisor bit (CPUID masking).
 - In Qiling: CPUID is emulated and hypervisor bit is not set by default.
 
@@ -339,6 +341,7 @@ getifaddrs(&ifap);
 ```
 
 **Bypass:**
+
 - Change VM's MAC address to a non-VM OUI.
 - LD_PRELOAD hook on `getifaddrs` to return a fake interface.
 
@@ -362,6 +365,7 @@ RegOpenKeyEx(HKLM, "SOFTWARE\\VMware, Inc.", ...);
 ```
 
 **Bypass:**
+
 - Linux: mount-bind `/dev/null` over the checked path.
 - Windows: registry virtualization or hook `RegOpenKeyEx`.
 - Qiling: filesystem hooks redirect all checked paths.
@@ -397,6 +401,7 @@ access("/tmp/frida-12345", F_OK);
 ```
 
 **Bypass:**
+
 - Use Frida `gadget` mode (embedded, no injection visible in maps).
 - Use `--runtime=v8` injection mode instead of default.
 - Hook `fopen`/`openat` to redirect `/proc/self/maps` to a sanitized version.
@@ -518,6 +523,7 @@ MBA replaces simple operations with equivalent but complex bitwise/arithmetic ex
 **Identification:** Long chains of bitwise operations (`and`, `or`, `xor`, `not`, shifts) that could be replaced by a single arithmetic operation.
 
 **Bypass options:**
+
 1. **D-810 IDA plugin** — MBA simplification rules.
 2. **GOOMBA Ghidra plugin** — P-Code-level simplification.
 3. **sspam (Python):** `pip install sspam`; `sspam 'expr'` simplifies expressions.
@@ -543,7 +549,7 @@ if s.check() == unsat:
 ## Category 7: Comprehensive Bypass Quick Reference
 
 | Check | Best bypass tool | Approach |
-|-------|-----------------|----------|
+| -------|-----------------|----------|
 | `ptrace(TRACEME)` | pwntools / LD_PRELOAD | Return 0; or NOP the call |
 | `/proc/self/status` TracerPid | LD_PRELOAD fopen | Redirect to `/dev/null` |
 | `rdtsc` / `clock_gettime` timing | Frida / faketime | Freeze timestamp |
@@ -599,6 +605,7 @@ for m in re.finditer(b'\\x6a\\x33[\\xc3\\xcb]', data):
 ```
 
 **Other indicators:**
+
 - Binary is `ET_EXEC` with class `ELF32` but imports suggest 64-bit behavior
 - Unusual CS register manipulation (segment register writes in 32-bit context)
 - `readelf -h binary` → `Class: ELF32`, `Machine: Intel 80386` but binary payload clearly uses 64-bit instructions
@@ -637,6 +644,7 @@ gdb-multiarch ./binary
 Ghidra auto-analyzes based on the ELF header (32-bit). The 64-bit region will be disassembled as 32-bit garbage.
 
 **Workflow:**
+
 1. Import binary normally → analyze as 32-bit x86
 2. Locate the far-jump target address (from static or dynamic analysis)
 3. In Ghidra: right-click at the target address → **Disassemble → Disassemble x86-64 context**  

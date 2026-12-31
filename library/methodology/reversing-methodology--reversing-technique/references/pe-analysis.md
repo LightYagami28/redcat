@@ -14,6 +14,7 @@ Detailed workflow for analyzing Windows PE executables, DLLs, and .NET assemblie
 For each section, record name, virtual size, raw size, entropy, and characteristics flags.
 
 **Red flags:**
+
 - Section with entropy > 7.0 and executable flag — likely packed or encrypted payload
 - Section named `.text` with very high entropy — possible in-place encryption
 - Non-standard section names (`.vmp`, `.themida`, `.aspack`, `.MPRESS`) — known packers
@@ -25,6 +26,7 @@ For each section, record name, virtual size, raw size, entropy, and characterist
 Use `scripts/iat_analyzer.py` or `r2`/`rabin2`/`pefile` to extract the import table.
 
 **Focus areas:**
+
 - *Injection pattern:* VirtualAllocEx + WriteProcessMemory + CreateRemoteThread
 - *Process hollowing:* CreateProcess (suspended) + NtUnmapViewOfSection + WriteProcessMemory + ResumeThread
 - *Manual DLL loading:* LoadLibraryA/W, GetProcAddress (indicates runtime API resolution)
@@ -51,6 +53,7 @@ Use `scripts/iat_analyzer.py` or `r2`/`rabin2`/`pefile` to extract the import ta
 ## Packer identification
 
 Use one of:
+
 - `capa` — reports packing capabilities
 - Detect It Easy (`diec`) — signature-based packer identification
 - Section names and import patterns (manual)
@@ -62,6 +65,7 @@ For UPX: try `upx -d sample.exe` first. If it fails, the sample may be modified 
 ## Config extraction strategy
 
 Many malware families store config in predictable locations:
+
 1. **XOR-encrypted in .data or .rdata** — scan for repeating XOR keys, try common key sizes (1, 4, 8, 16, 32 bytes)
 2. **Base64 in strings** — decode and check for readable config (JSON, XML, key=value)
 3. **Resource section** — extract named resources, check for encrypted blobs
@@ -79,6 +83,7 @@ When triage and import analysis are insufficient:
 5. **String references** — from suspicious strings (URLs, registry paths, mutexes), follow xrefs to containing functions
 
 Tool workflow:
+
 - Quick analysis: `r2 -q -c "aaa; afl; s main; pdf" sample.exe` (see `radare2` skill)
 - Deep analysis: Ghidra headless or GUI for decompilation (see `ghidra` skill)
 - Dynamic: x64dbg for unpacking and runtime analysis (see `x64dbg` skill)

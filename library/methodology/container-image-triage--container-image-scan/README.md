@@ -18,7 +18,7 @@ Classifies container-image vulnerability scan findings from Trivy, Grype, or Sny
 ## Key outputs
 
 | Field | Type | Description |
-|---|---|---|
+| ---|---|---|
 | `action` | string | The recommended decision — `block-deploy`, `fix-by-sla-window`, `track`, or `accept` — plus the specific remediation |
 | `severity` | string | Highest individual finding severity across the scanned image |
 | `key_findings` | array | Per-finding CVE/package/layer, its component classification, and its recommended action |
@@ -48,6 +48,7 @@ finding.severity == low                          -> accept (90d or next base-ima
 **Upstream:** `iac-security` (Dockerfile / Kubernetes manifest that produced the image), `devsecops-pipeline` (CI/CD build trigger)
 
 **Downstream:**
+
 - `cloud-workload-protection` — image is already running as a workload; hand off for runtime behavior
 - `incident-commander` — an unexpected/implanted layer is confirmed; requires a human isolation/quarantine decision
 - `findings-tracker` — `fix-by-sla-window` and `track` findings enter lifecycle management

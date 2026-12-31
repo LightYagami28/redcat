@@ -9,6 +9,7 @@ description: Post-detection pass that identifies possible unreachable allows bas
 **Version pin:** (see ../VERSIONS.md)
 
 ## Role in the pipeline
+
 Runs after `enrich()` (post_process) and before rendering. Mutates the in-memory list of finding dicts in place AND returns the list, so it can chain with other validation passes. Introduced as a CTO-review follow-up on 2026-04-19 to stop shipping high-severity findings on rules that the firewall would never reach.
 
 ## What it does
@@ -32,6 +33,7 @@ Containment helpers used by the cover check:
 - `_ports_contain(outer, inner)` — `any` in outer covers anything; otherwise plain set-subset check.
 
 ## Inputs
+
 - `findings: list[dict]` — serialized Finding payload (post-`enrich()`). Reads `affected_rule_ids`, `severity`, `description`. Mutates `severity`, `description`, `confidence`, `validation_status`.
 - `rules: list[dict]` — serialized NormalizedRule payload. Reads `vendor`, `scope`, `action`, `priority`, `source_lineno`, `source`, `destination`, `destination_ports`, `rule_id`.
 

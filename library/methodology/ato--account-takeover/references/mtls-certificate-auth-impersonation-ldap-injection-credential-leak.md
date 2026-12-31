@@ -3,6 +3,7 @@
 ## Overview
 
 Three classes from X.509 metadata processed without sanitization:
+
 1. **Chain impersonation** — CVE-2023-2422 (Keycloak): iterates all certs in TLS chain instead of only first → appended self-signed cert for different user → authorized as that user.
 2. **Blind LDAP injection** — CVE-2023-33201 (Bouncy Castle): unsanitized Subject CN interpolated into LDAP queries.
 3. **Credential leak via CRLDP** — CVE-2023-28857 (Apereo CAS): attacker-crafted cert CRLDP URL overrides configured LDAP server → app sends bind credentials to attacker host.
@@ -25,6 +26,7 @@ Certificate metadata fields = untrusted input regardless of signature verificati
 Java's `getPeerCertificates()` returns array where only first cert is signature-verified. If server searches full array for matching `client_id`, appending self-signed cert for different user causes server to authorize as that user.
 
 **Steps:**
+
 1. Obtain/generate valid client cert (`client1.crt`) accepted by server.
 2. Generate self-signed cert for target user (`client2`).
 3. Concatenate valid cert+key + self-signed cert to form chain.
@@ -35,6 +37,7 @@ Java's `getPeerCertificates()` returns array where only first cert is signature-
 Bouncy Castle's `X509LDAPCertStoreSpi` constructs LDAP queries using Subject field. Craft cert with Subject CN containing LDAP filter metacharacters.
 
 **Steps:**
+
 1. Issue cert with Subject CN containing LDAP injection (e.g., `CN=Client*)(userPassword=secret`).
 2. Present during mTLS handshake.
 3. Monitor LDAP results/errors for blind injection (attribute enumeration via boolean conditions).
@@ -44,6 +47,7 @@ Bouncy Castle's `X509LDAPCertStoreSpi` constructs LDAP queries using Subject fie
 Apereo CAS checks revocation against LDAP URLs in cert's CRLDP extension. URL from cert overrides configured server, but configured bind credentials still used.
 
 **Steps:**
+
 1. Craft cert with CRLDP pointing to attacker-controlled LDAP server.
 2. Present cert (or inject via `ssl-client-cert` header if mTLS terminated upstream).
 3. Listen on attacker LDAP server — Apereo CAS connects with its LDAP bind credentials.

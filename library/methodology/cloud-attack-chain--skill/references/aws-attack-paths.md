@@ -1,6 +1,8 @@
 # AWS Attack Paths Reference — 58 Validated Privilege Escalation Vectors
 
 ## Table of Contents
+
+
 1. [Direct IAM Policy Manipulation (Paths 1-7)](#direct-iam-policy-manipulation)
 2. [Credential Theft & Account Takeover (Paths 8-10)](#credential-theft)
 3. [PassRole + Service Exploitation (Paths 11-22)](#passrole-exploitation)
@@ -48,6 +50,7 @@
 PassRole is the **single most exploited permission** in AWS. Combined with service creation:
 
 **Common preconditions for ALL PassRole paths (11-22):**
+
 - **Requires:** `iam:PassRole` on the specific target role (not just any role). Check the `Resource` field — `*` means any role, specific ARN means only that role.
 - **Blocked if:** (1) Permission boundary on the calling principal excludes PassRole or the target service action. (2) SCP denies `iam:PassRole` or the service action. (3) PassRole condition key `iam:PassedToService` restricts which services. (4) Target role's trust policy doesn't trust the service being used.
 - **Assumptions:** No permission boundary. No SCP restricting PassRole. Target role trusts the relevant service.
@@ -109,6 +112,7 @@ These REMOVE restrictions rather than adding permissions — equally dangerous:
 ## Trust Policy Manipulation
 
 **Common preconditions for trust policy paths (32-35):**
+
 - **Requires:** `iam:UpdateAssumeRolePolicy` on the specific target role.
 - **Blocked if:** (1) SCP denies `iam:UpdateAssumeRolePolicy`. (2) Permission boundary excludes it. (3) Role is a service-linked role (trust policy immutable).
 - **Assumptions:** Target role is customer-managed, not service-linked.

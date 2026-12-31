@@ -20,6 +20,7 @@ kismet -c file:/tmp/captura.pcapng
 ```
 
 ## Ventajas sobre airodump-ng
+
 ```
 ✓ WIDS integrado (alertas de deauth masivo, rogue APs)
 ✓ GPS → heatmaps de cobertura

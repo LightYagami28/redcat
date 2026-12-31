@@ -15,7 +15,7 @@ archive ever saw under a host, including paths nobody remembers.
 ## Which archive first
 
 | Situation | Go to | Why |
-|---|---|---|
+| ---|---|---|
 | A URL that 404s now | Wayback, then archive.today | Different corpora, different removal pressure |
 | "What did this site say before X" | Wayback CDX with `collapse=digest` | Gives the dates content changed, not every capture |
 | A JS-heavy page or a social post | archive.today | Captures the rendered DOM; Wayback often replays an empty shell |
@@ -224,7 +224,7 @@ The lapse **probable** — one document, no confirmation from the accreditor.
 ## Pivots
 
 | New selector | Goes to |
-|---|---|
+| ---|---|
 | Former staff names, titles, bios | `find-anyone`, `pattern-of-life-from-socials` |
 | Email addresses from pre-form contact pages | `what-an-email-reveals` |
 | Phone numbers and street addresses | `whose-number-is-this` |

@@ -51,6 +51,7 @@ Best candidates: empty-body endpoints, endpoints accepting `{"email":"..."}`, en
 **2nd primitive (POST CSPT2CSRF):** `id` field from JSON response → POST state-changing action; traversal in `id` redirects POST.
 
 **Chain:**
+
 1. Attacker uploads crafted JSON: `"id": "../../target/endpoint"`
 2. Victim loads page → GET CSPT fetches attacker's file
 3. Frontend extracts `id`, constructs POST
@@ -60,7 +61,7 @@ Best candidates: empty-body endpoints, endpoints accepting `{"email":"..."}`, en
 ### Sources
 
 | Source type | Example | Trigger |
-|---|---|---|
+| ---|---|---|
 | URL query parameter | `?id=value` | Page load / user action |
 | URL fragment | `#value` | Page load |
 | Path parameter | `/resource/value/details` | Navigation |
@@ -122,6 +123,7 @@ rules:
 7. Check stored data: DB values loaded by frontend JS
 
 **Notes:**
+
 - CSPT dismissed as low-impact but critical when chained to CSRF
 - SameSite Lax/Strict DO NOT protect — request is same-origin
 - Fix: sanitize input before URL construction; reject/strip `../`

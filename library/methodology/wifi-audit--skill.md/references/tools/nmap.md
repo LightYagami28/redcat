@@ -1,6 +1,7 @@
 # nmap — Reconocimiento Post-Acceso
 
 ## Comandos
+
 ```bash
 nmap -sn 192.168.1.0/24                         # hosts activos
 nmap -F 192.168.1.0/24                          # scan rapido
@@ -12,6 +13,7 @@ nmap --script http-title [RANGO]/24             # titulos paneles web
 ```
 
 ## Flags
+
 ```
 -sn    ping scan (no puertos)
 -sV    version detection

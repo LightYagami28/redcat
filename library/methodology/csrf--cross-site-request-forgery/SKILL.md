@@ -26,7 +26,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-|------------------------|-----------|-----------|
+| ------------------------|-----------|-----------|
 | No CSRF token present on state-changing endpoint | Baseline CSRF — auto-submit HTML form | [csrf-bypass-techniques.md](references/csrf-bypass-techniques.md) |
 | Token present but server accepts any/empty/null value | Token not validated — submit arbitrary token | [csrf-token-validation-bypass.md](references/csrf-token-validation-bypass.md) |
 | Token only checked when non-empty (omitting bypasses check) | Blacklist anti-pattern — omit token entirely | [csrf-token-validation-bypass.md](references/csrf-token-validation-bypass.md) |
@@ -83,7 +83,7 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 ### Core References
 
 | Reference | Covers |
-|-----------|--------|
+| -----------|--------|
 | [csrf-overview.md](references/csrf-overview.md) | Attack surface map, baseline HTML/JSON payloads, detection methodology |
 | [csrf-bypass-techniques.md](references/csrf-bypass-techniques.md) | GET-based state changes, Referer confusion, token reuse — testing methodology |
 | [csrf-defense-bypass-reference.md](references/csrf-defense-bypass-reference.md) | Comprehensive defense-class bypass reference: all major CSRF defense failure modes |

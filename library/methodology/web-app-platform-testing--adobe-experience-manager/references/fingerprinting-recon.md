@@ -7,7 +7,7 @@ Confirm the target runs AEM, determine flavour (AMS vs CS) and version, and read
 Probe these (via `ccurl recon HEAD` / `ccurl web GET`):
 
 | Indicator | Surface |
-|---|---|
+| ---|---|
 | Login page | `/libs/granite/core/content/login.html` (both author + publish) |
 | CRXDE Lite | `/crx/de/index.jsp` |
 | Package Manager | `/crx/packmgr/index.jsp` |

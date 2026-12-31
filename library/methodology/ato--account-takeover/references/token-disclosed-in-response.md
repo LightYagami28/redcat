@@ -28,6 +28,7 @@ https?://[^"]+[?&](token|reset_token|code|key)=[A-Za-z0-9+/=_-]+
 ```
 
 **Endpoints to target:**
+
 - Password reset / forgot-password
 - Registration / signup
 - Email verification / confirmation
@@ -36,12 +37,14 @@ https?://[^"]+[?&](token|reset_token|code|key)=[A-Za-z0-9+/=_-]+
 - OTP/passcode delivery (especially mobile APIs)
 
 **Other disclosure locations:**
+
 - `Location` redirect header
 - Custom headers: `X-Token`, `X-Reset-Code`, `X-Verification`
 - `Set-Cookie` carrying session or activation token
 - `Referer` header leaking to third-party resources
 
 **Multi-tenant gaps:**
+
 - Compare equivalent endpoints for different account types (user vs. Agent, member vs. Admin)
 - Test whether token works across tenant subdomains (cross-tenant scope)
 

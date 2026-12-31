@@ -14,6 +14,8 @@ Fast-kill rug pull detection and deep token security analysis for EVM and Solana
 Check these BEFORE reading a single line of code. If any are true, skip the audit — the token is likely a rug or not worth the time.
 
 ### Hard Kills (Skip Immediately)
+
+
 - **Contract not verified** on Etherscan/Solscan → Cannot audit source = cannot trust
 - **Deployer wallet** has history of rug pulls (check Etherscan deployer page)
 - **Token age < 1 hour** AND no known team → Too early, wait for more data
@@ -23,6 +25,8 @@ Check these BEFORE reading a single line of code. If any are true, skip the audi
 - **Permanent delegate** extension (Token-2022) → Can steal all holder tokens
 
 ### Soft Kills (Proceed with Extreme Caution)
+
+
 - Top holder > 20% of supply (excluding DEX pools)
 - LP not burned or locked in verified contract
 - Contract is upgradeable / proxy with retained admin
@@ -152,6 +156,7 @@ python3 tools/token_scanner.py src/ --recursive --output findings/token-report.m
 ```
 
 The scanner checks all 8 bug classes via regex patterns. It catches:
+
 - Direct mint/balance manipulation
 - Blacklist and transfer restriction patterns
 - Unbounded fee setters
@@ -162,6 +167,7 @@ The scanner checks all 8 bug classes via regex patterns. It catches:
 - Token-2022 dangerous extensions
 
 **Scanner does NOT check:**
+
 - On-chain state (use Etherscan/Solscan for authority verification)
 - Holder distribution (use DEXTools/Birdeye)
 - LP lock status (use Unicrypt/PinkLock/Solscan)
@@ -289,6 +295,7 @@ When you don't have source code, check on-chain:
 ## FULL REFERENCE FILES
 
 For deep dives into specific areas:
+
 - `web3/10-meme-coin-bugs.md` — All 8 bug classes with full code examples and variants
 - `web3/11-solana-token-audit.md` — Solana-specific: SPL authorities, Token-2022, pump.fun, Raydium, Jupiter
 - `web3/12-dex-lp-attacks.md` — DEX & LP manipulation patterns (sandwich, pool sniping, CL position attacks)

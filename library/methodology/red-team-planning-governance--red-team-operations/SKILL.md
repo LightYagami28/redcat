@@ -39,7 +39,7 @@ python scripts/red-team-operations_tool.py --output json
 ### Intent Classification
 
 | Action Type | Classification | Approval Required |
-|---|---|---|
+| ---|---|---|
 | Generate operational execution plan | read_only | No |
 | Document C2 infrastructure design | read_only | No |
 | Produce IOC management checklist | read_only | No |
@@ -77,7 +77,7 @@ python scripts/red-team-operations_tool.py --output json
 ### Lateral Movement Technique Reference
 
 | Technique | MITRE ID | Prerequisite | Detection Risk |
-|---|---|---|---|
+| ---|---|---|---|
 | Pass-the-Hash | T1550.002 | NTLM hash of target account | Medium — SIEM alert on unusual auth |
 | Pass-the-Ticket | T1550.003 | Valid Kerberos TGT or service ticket | Medium — Kerberos event log artifacts |
 | DCSync | T1003.006 | Domain Admin or replication rights | High — specific AD replication calls |

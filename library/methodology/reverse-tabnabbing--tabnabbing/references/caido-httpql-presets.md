@@ -8,17 +8,21 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 ## Presets
 
 ### Attack Surface
+
+
 | Alias | Name |
 |-------|------|
 | `tabnab-surface-ugc-links` | Tabnabbing: User Content Areas with External Links |
 
 ### Vulnerability Indicator
+
 | Alias | Name |
 |-------|------|
 | `tabnab-detect-no-noopener` | Tabnabbing: target=_blank Without noopener |
 | `tabnab-detect-window-open` | Tabnabbing: window.open Without noopener |
 
 ### Workflow Prefilter
+
 | Alias | Name |
 |-------|------|
 | `wf-tabnabbing-surface` | Tabnabbing Surface (Workflow Pre-filter) |

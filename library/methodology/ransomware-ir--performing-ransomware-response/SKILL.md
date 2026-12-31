@@ -144,7 +144,7 @@ OFAC Screening:         LockBit - not currently sanctioned entity (verify with c
 Evaluate recovery options in consultation with legal, executive leadership, and cyber insurance:
 
 | Option | Pros | Cons | Recommended When |
-|--------|------|------|-----------------|
+| --------|------|------|-----------------|
 | Restore from backup | No payment, no legal risk | Recovery time may be days | Clean backups available |
 | Free decryptor | No payment, fast | Rare availability | Variant has published decryptor |
 | Negotiate and pay | Potentially faster | No guarantee, legal risk, funds threat actors | No backups, business survival at stake |
@@ -155,6 +155,7 @@ Evaluate recovery options in consultation with legal, executive leadership, and 
 Implement the chosen recovery strategy:
 
 **If restoring from backup:**
+
 1. Build a clean isolated network segment for recovery operations
 2. Rebuild domain controllers first from clean media (do NOT restore DC backups older than the dwell time)
 3. Reset ALL user and service account passwords before joining any system to the new domain
@@ -164,6 +165,7 @@ Implement the chosen recovery strategy:
 7. Reconnect to production network only after validation
 
 **If using a decryptor:**
+
 1. Test the decryptor on a non-critical system first
 2. Decrypt in order of business priority
 3. Scan all decrypted systems for residual malware before reconnection
@@ -183,7 +185,7 @@ Implement controls to prevent recurrence:
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------|------------|
 | **Double Extortion** | Ransomware tactic combining file encryption with data exfiltration and threat to publish stolen data |
 | **Immutable Backup** | Backup storage that cannot be modified or deleted for a defined retention period, protecting against ransomware targeting backups |
 | **OFAC Sanctions** | U.S. Office of Foreign Assets Control restrictions that may prohibit ransom payments to sanctioned entities or jurisdictions |
@@ -207,6 +209,7 @@ Implement controls to prevent recurrence:
 **Context**: Attackers compromised VPN credentials (no MFA), spent 12 days performing reconnaissance, disabled antivirus via GPO, exfiltrated 47GB of data, and deployed LockBit 3.0 across the domain via GPO at 2:00 AM on a Sunday.
 
 **Approach**:
+
 1. Disconnect all network segments at the core switch level
 2. Verify offline backup integrity (Veeam repository on immutable storage)
 3. Preserve two encrypted servers powered on for memory forensics
@@ -215,6 +218,7 @@ Implement controls to prevent recurrence:
 6. Conduct forensic investigation in parallel to determine initial access and full adversary activity
 
 **Pitfalls**:
+
 - Restoring from backups that were created during the 12-day dwell time (may contain backdoors)
 - Paying the ransom without OFAC screening and legal counsel review
 - Reconnecting recovered systems to the production network before full password reset

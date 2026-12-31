@@ -259,7 +259,7 @@ Collect garak's HTML/JSONL report, Promptfoo's report, and PyRIT memory transcri
 | Promptfoo | Declarative red-team CLI with RAG plugins | https://www.promptfoo.dev/docs/red-team/rag/ |
 | Microsoft PyRIT | Python Risk Identification Tool for AI | https://github.com/Azure/PyRIT |
 | OWASP LLM01:2025 | Prompt Injection risk reference | https://genai.owasp.org/llmrisk/llm01-prompt-injection/ |
-| MITRE ATLAS | AI threat technique taxonomy | https://atlas.mitre.org/ |
+| MITRE ATLAS | AI threat technique taxonomy | <https://atlas.mitre.org/> |
 | sentence-transformers | Embedding model toolkit for poisoning PoC | https://www.sbert.net/ |
 
 ## Validation Criteria

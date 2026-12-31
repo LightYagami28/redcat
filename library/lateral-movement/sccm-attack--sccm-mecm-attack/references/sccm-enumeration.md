@@ -44,7 +44,7 @@ ldapsearch -H ldap://$DC_IP -D "$USER@$DOMAIN" -w "$PASSWORD" \
 ### 关键 LDAP 属性
 
 | 属性 | 说明 |
-|------|------|
+| ------|------|
 | `mSSMSMPName` | Management Point FQDN |
 | `mSSMSSiteCode` | 站点代码 (如 PS1) |
 | `mSSMSDefaultMP` | 是否为默认 MP |

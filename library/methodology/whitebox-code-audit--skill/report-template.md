@@ -70,6 +70,7 @@ This section must contain real, runnable exploit code. No pseudocode. No theoret
 ```bash
 [Exact command]
 ```
+
 Expected output:
 ```
 [What the user should see]
@@ -122,6 +123,7 @@ Expected output:
 [Write 1-2 paragraphs in natural prose describing the real-world impact based on the scenarios above. Describe concrete damage, not abstract CIA triad ratings.]
 
 **Impact Summary:**
+
 - [One-line impact 1]
 - [One-line impact 2]
 - [One-line impact 3]

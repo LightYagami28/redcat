@@ -53,6 +53,7 @@ lateral movement into the broader infrastructure.
    # or manually:
    grep -rn 'self-hosted\|runs-on:' .github/workflows/ | grep -v 'ubuntu-latest\|windows-latest\|macos-latest'
    ```
+
 2. Check the fork PR approval policy: Settings → Actions → Fork pull request workflows.
    "Require approval for first-time contributors" = vulnerable after one merged PR.
 3. Check if `runs-on` uses a matrix or expression that a PR author can modify.

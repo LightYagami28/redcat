@@ -12,6 +12,7 @@ description: Flag FortiGate SSL-VPN auth/idle-timeout above the PCI DSS v4.0.1 ย
 **Vendor scope:** FortiGate (FortiOS)
 
 ## What it checks
+
 Reads `config vpn ssl settings` for `set idle-timeout <seconds>` and `set auth-timeout <seconds>`, and compares each against the PCI DSS v4.0.1 ยง8.2.8 ceiling of 900 seconds (15 minutes). FortiGate defaults are idle-timeout 300 and auth-timeout 28800, so the auth-timeout default alone (8 hours) already exceeds the ceiling. The detector also flags `set tunnel-connect-without-reauth enable`, which lets a client reconnect without re-authenticating and defeats the timeout regardless of its value.
 
 ## Why this matters

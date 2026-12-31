@@ -1,6 +1,7 @@
 # Workflows - Docker Bench Security Assessment
 
 ## Assessment Workflow
+
 ```
 [Run Docker Bench] --> [Parse Results] --> [Prioritize FAIL findings]
         |                    |                      |

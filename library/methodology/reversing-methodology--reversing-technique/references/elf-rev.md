@@ -65,7 +65,7 @@ Evidence rule: if sections and segments disagree, the loader follows segments.
 High-value entries:
 
 | Dynamic entry | Why it matters |
-|---|---|
+| ---|---|
 | `DT_NEEDED` | Direct shared-library dependencies |
 | `DT_RPATH` / `DT_RUNPATH` | Search-path hijack and environment-sensitive loading clues |
 | `DT_SONAME` | DSO identity used by dependents |

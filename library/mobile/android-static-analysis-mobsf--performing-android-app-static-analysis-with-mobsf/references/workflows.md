@@ -62,7 +62,7 @@
 ## Decision Matrix: When to Escalate
 
 | Finding Severity | MobSF Category | Action |
-|-----------------|----------------|--------|
+| -----------------|----------------|--------|
 | CRITICAL | Hardcoded production API keys | Immediate key rotation, block release |
 | HIGH | Exported activity with sensitive data | Manual verification, fix before release |
 | MEDIUM | Missing certificate pinning | Add to sprint backlog, risk acceptance if internal app |

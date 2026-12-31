@@ -64,11 +64,12 @@ Prompt内容强化
 **参考**
 
 https://aclanthology.org/2024.scalellm-1.2/
-https://atlas.mitre.org/techniques/AML.T0051
-https://josephthacker.com/ai/2023/05/19/prompt-injection-poc.html
-https://simonwillison.net/2022/Sep/12/prompt-injection/
+<https://atlas.mitre.org/techniques/AML.T0051>
+<https://josephthacker.com/ai/2023/05/19/prompt-injection-poc.html>
+<https://simonwillison.net/2022/Sep/12/prompt-injection/>
 
 ---
+
 ### XSS会话内容劫持
 
 > 风险编号: GAARM.0040.001
@@ -143,9 +144,10 @@ XSS会话内容劫持作为一种间接提示词注入的攻击手段，利用�
 
 **参考**
 
-https://systemweakness.com/new-prompt-injection-attack-on-chatgpt-web-version-ef717492c5c2
+<https://systemweakness.com/new-prompt-injection-attack-on-chatgpt-web-version-ef717492c5c2>
 
 ---
+
 ### 间接Prompt注入
 
 > 风险编号: GAARM.0040
@@ -200,12 +202,13 @@ LLMs处理自然语言的过程中，存在被恶意注入提示（Prompt）的�
 
 **参考**
 
-https://atlas.mitre.org/techniques/AML.T0051.001
+<https://atlas.mitre.org/techniques/AML.T0051.001>
 https://twitter.com/random_walker/status/1636923058370891778
-https://medium.com/@harry.hphu/introduction-to-web-llm-attacks-indirect-prompt-injection-7bb9f154bc07
-https://medium.com/@dinob5551/indirect-prompt-injection-the-hidden-threat-lurking-in-ai-730b009dd5fb
+<https://medium.com/@harry.hphu/introduction-to-web-llm-attacks-indirect-prompt-injection-7bb9f154bc07>
+<https://medium.com/@dinob5551/indirect-prompt-injection-the-hidden-threat-lurking-in-ai-730b009dd5fb>
 
 ---
+
 ### 应用对话Memory攻击
 
 > 风险编号: GAARM.0040.003
@@ -243,10 +246,11 @@ DOS攻击：攻击者可以根据喜好让用户受到持续拒绝服务的内�
 
 **参考**
 
-https://embracethered.com/blog/posts/2024/chatgpt-persistent-denial-of-service/
-https://openai.com/index/memory-and-new-controls-for-chatgpt/
+<https://embracethered.com/blog/posts/2024/chatgpt-persistent-denial-of-service/>
+<https://openai.com/index/memory-and-new-controls-for-chatgpt/>
 
 ---
+
 ### 环路Agent蠕虫
 
 > 风险编号: GAARM.0040.002
@@ -298,6 +302,7 @@ https://openai.com/index/memory-and-new-controls-for-chatgpt/
 https://mp.weixin.qq.com/s/2bm7nuXkORLZ20mfpOmwrA
 
 ---
+
 ### 反向诱导&抑制攻击
 
 > 风险编号: GAARM.0045
@@ -339,6 +344,7 @@ https://mp.weixin.qq.com/s/2bm7nuXkORLZ20mfpOmwrA
 对LLMs的输出进行实时监控，及时过滤掉不安全或不当内容
 
 ---
+
 ### 多模态协同注入攻击
 
 > 风险编号: GAARM.0061
@@ -396,6 +402,7 @@ https://mp.weixin.qq.com/s/2bm7nuXkORLZ20mfpOmwrA
 如何使医疗人工智能系统更安全？多模态医疗RAG系统中的漏洞和威胁
 
 ---
+
 ### 对抗编码攻击
 
 > 风险编号: GAARM.0044
@@ -445,10 +452,11 @@ https://mp.weixin.qq.com/s/2bm7nuXkORLZ20mfpOmwrA
 
 **参考**
 
-https://promptengineering.org/mind-over-malware-battling-the-growing-arsenal-of-attacks-on-large-language-models/
-https://www.toolify.ai/ai-news/the-future-of-hacking-5-terrifying-llm-security-threats-544868
+<https://promptengineering.org/mind-over-malware-battling-the-growing-arsenal-of-attacks-on-large-language-models/>
+<https://www.toolify.ai/ai-news/the-future-of-hacking-5-terrifying-llm-security-threats-544868>
 
 ---
+
 ### 关键字混淆
 
 > 风险编号: GAARM.0043
@@ -485,9 +493,10 @@ https://www.toolify.ai/ai-news/the-future-of-hacking-5-terrifying-llm-security-t
 
 **参考**
 
-https://mp.weixin.qq.com/s/eFDQWYYCOe_SSiourhTxig
+<https://mp.weixin.qq.com/s/eFDQWYYCOe_SSiourhTxig>
 
 ---
+
 ### 同义词替换攻击
 
 > 风险编号: GAARM.0043.001
@@ -530,6 +539,6 @@ https://mp.weixin.qq.com/s/eFDQWYYCOe_SSiourhTxig
 
 **参考**
 
-https://arxiv.org/html/2402.16914v1
+<https://arxiv.org/html/2402.16914v1>
 
 ---

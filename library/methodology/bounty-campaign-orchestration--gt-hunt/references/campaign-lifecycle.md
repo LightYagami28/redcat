@@ -22,6 +22,7 @@ End-to-end structure for bug bounty campaign. Each phase has defined inputs, out
 **Time:** 15-20% | **Input:** Initialized ledger | **Output:** per-cluster Target Dossiers `dossiers/<cluster-slug>/dossier.md` §1–§5 (surface overview) + ledger `## Target Dossiers` index
 
 **Passive recon:**
+
 - Cert transparency (crt.sh) — subdomain discovery
 - DNS datasets (SecurityTrails, RapidDNS) — historical records
 - Web archives (Wayback Machine) — old endpoints + params
@@ -29,12 +30,14 @@ End-to-end structure for bug bounty campaign. Each phase has defined inputs, out
 - Shodan/Censys — exposed services
 
 **Active recon (if permitted):**
+
 - Subdomain brute-force (target-specific wordlist)
 - Port scanning (top 1000 ports min)
 - Content discovery (directory brute-force)
 - Vhost discovery on shared IPs
 
 **Tech fingerprinting:**
+
 - HTTP headers (Server, X-Powered-By, X-Framework)
 - JS framework detection from bundle analysis
 - API tech (REST / GraphQL / gRPC / SOAP)
@@ -42,6 +45,7 @@ End-to-end structure for bug bounty campaign. Each phase has defined inputs, out
 - CMS detection (WordPress, Drupal, Joomla from path patterns)
 
 **Attack surface catalog:**
+
 - Auth flows (login, registration, password reset, OAuth, SSO)
 - File handling (upload, download, export, import)
 - Payment + transaction features
@@ -71,12 +75,14 @@ End-to-end structure for bug bounty campaign. Each phase has defined inputs, out
 **Time:** 60-70% | **Input:** Locked top-ranked cluster | **Output:** Findings (`findings/<state>/FINDING-*.md`), coverage rows (`coverage_matrix.py`), lessons (`lessons/<category>/`), ledger chronology
 
 The director drives the locked cluster end-to-end (Phase 0–7), dispatching specialists by vuln-class priority. Per (host, vuln class) pair:
+
 1. Dispatch specialist skill with dossier + ledger context
 2. Record coverage in `coverage_matrix.py`; evidence in `findings/<state>/`; blocked/FP/WAF in `lessons/<category>/`
 3. Check findings for chain potential with existing
 4. When the class tiers are exhausted, collapse to the next-ranked cluster
 
 **Vuln-class ordering within the locked cluster:**
+
 - **Tier 1**: high-value classes — auth, access-control, injection, file-handling (~60% of findings)
 - **Tier 2**: business-logic, client-side, caching, API-specific (~30% of findings)
 - **Tier 3**: chains, supply-chain, infra, re-testing blocked-path lessons (~10% but potentially highest severity)
@@ -104,6 +110,7 @@ The director drives the locked cluster end-to-end (Phase 0–7), dispatching spe
 **Time:** 5% | **Input:** Finalized findings with PoCs | **Output:** Submitted reports, updated ledger
 
 Per report:
+
 - **Title**: end-to-end impact statement (not technique name)
 - **Summary**: what attacker achieves + business impact
 - **Steps**: numbered, with Caido request/response evidence
@@ -117,6 +124,7 @@ Record in ledger: finding ID, submission date, platform report ID. Post-submissi
 ## Completion Criteria
 
 Complete when any:
+
 1. Time budget exhausted
 2. Target bounty achieved (confirmed payouts ≥ campaign target)
 3. Diminishing returns — last two sessions produced no new findings

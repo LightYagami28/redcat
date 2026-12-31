@@ -82,6 +82,7 @@ Mitigation applied: Terminal.app patched to ignore `__OSINSTALL_ENVIRONMENT` ent
 Evolution (each mitigated): LaunchAgents persistence, Archive Utility chain, HOME env override.
 
 **Final `--stdin` technique:**
+
 1. Sandboxed app writes `~$exploit.py` (office sandbox allows `~$` prefix)
 2. `open --stdin='~$exploit.py' -a Python`
 3. Python.app launches via `launchd` outside sandbox, reads file as stdin

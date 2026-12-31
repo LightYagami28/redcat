@@ -59,7 +59,7 @@ Keep VulnClaw's existing specialist skills in the loop:
 
 ## Upstream Attribution
 
-Integrated from `Pa55w0rd/secknowledge-skill`: https://github.com/Pa55w0rd/secknowledge-skill
+Integrated from `Pa55w0rd/secknowledge-skill`: <https://github.com/Pa55w0rd/secknowledge-skill>
 
 Upstream author: Pa55w0rd
 

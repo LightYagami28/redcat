@@ -17,6 +17,7 @@ metadata:
 ## When to invoke
 
 **Trigger phrases:**
+
 - "decompile APK"
 - "mobile app"
 - "android security"
@@ -203,6 +204,7 @@ curl -X POST -F "file=@$APK" http://localhost:8000/api/v1/upload \
 ```
 
 MobSF reports:
+
 - Permissions analysis
 - Network security config (CLEARTEXT traffic allowed?)
 - Code analysis (suspicious patterns)
@@ -226,6 +228,7 @@ adb shell am start -W -a android.intent.action.VIEW \
 ```
 
 Common deeplink bugs:
+
 - Open arbitrary URL in WebView (XSS, phishing)
 - IDOR via deeplink (no auth check on the deeplink handler)
 - Authenticated action via deeplink (CSRF-like)
@@ -276,25 +279,32 @@ adb shell content query --uri content://com.target.android.provider/users --wher
 ## Mobile-specific high-payout bugs
 
 ### Firebase misconfig
+
 Mobile apps embed Firebase URLs. Test for:
+
 - Public read: `curl https://target-default-rtdb.firebaseio.com/.json`
 - Public write: `curl -X POST -d '{"x":1}' https://target-default-rtdb.firebaseio.com/test.json`
 
 ### Hardcoded keys
+
 - Twilio (SMS bombing)
 - SendGrid (email spoofing)
 - Mapbox / Google Maps (quota theft, mostly low impact)
 - AWS keys with overbroad IAM
 
 ### Insecure deeplinks
+
+
 - Open redirect via deeplink
 - Authenticated action via deeplink with no token
 
 ### Insecure WebViews
+
 - `setJavaScriptEnabled(true)` + `addJavascriptInterface` → XSS becomes RCE
 - `setAllowFileAccess(true)` → read local files
 
 ### Backup-accessible credentials
+
 - `allowBackup=true` + sensitive data in shared prefs → `adb backup` exfil
 
 ## Output template
@@ -309,6 +319,7 @@ The production Android app `com.target.android` (v3.2.1) embeds an AWS Access Ke
 1. Download APK from Play Store (file SHA256: `abc123...`).
 2. Decompile with jadx:
    ```
+
    jadx -d output target.apk
    ```
 3. Search for hardcoded AWS keys:
@@ -321,6 +332,7 @@ The production Android app `com.target.android` (v3.2.1) embeds an AWS Access Ke
        public static final String AWS_KEY_ID = "AKIAIO...";
        public static final String AWS_SECRET = "wJalrXU...";
    ```
+
 4. Verify the credentials work:
    ```bash
    export AWS_ACCESS_KEY_ID=AKIAIO...
@@ -341,6 +353,8 @@ The production Android app `com.target.android` (v3.2.1) embeds an AWS Access Ke
    ```
 
 ### Impact
+
+
 - Full S3 read/write access to `target-user-uploads`
 - ~50M user-uploaded files including ID documents, receipts
 - GDPR/CCPA breach risk
@@ -348,10 +362,13 @@ The production Android app `com.target.android` (v3.2.1) embeds an AWS Access Ke
 - All current app users distribute this key (in their app install)
 
 ### Suggested fix
+
+
 1. Rotate the AWS credentials immediately
 2. Use AWS Cognito Identity Pools for temporary credentials per user
 3. OR proxy uploads via your backend (server holds credentials, app authenticates to server)
 4. Audit `Constants.java` and all related classes for other embedded secrets
+
 ```
 
 ## Cross-references

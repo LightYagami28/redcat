@@ -7,7 +7,7 @@ Map common network investigation scenarios to the most effective tool families.
 ## Case matrix
 
 | Scenario | Primary family | Secondary family | Why this order |
-|---|---|---|---|
+| ---|---|---|---|
 | Large network exposure census | `masscan` / `rustscan` | `nmap` | Fast breadth first, precision second |
 | Targeted service fingerprinting | `nmap` | `wireshark` | Version/script context before packet deep dive |
 | Suspicious DNS/TLS behavior | `zeek` | `wireshark` | Metadata pivots quickly, packets for confirmation |

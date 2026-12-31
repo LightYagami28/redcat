@@ -122,6 +122,7 @@ detection:
   condition: sel or alt
 level: medium
 ```
+
 IOCs: SYSTEM-integrity `cmd/powershell` whose parent is a service worker (`w3wp`,`sqlservr`);
 4674 "operation on privileged object" bursts; named pipe `\\.\pipe\` create followed immediately by
 `ImpersonateNamedPipeClient`; 4624/4648 local NTLM logon to self; DCOM/OXID RPC to 127.0.0.1.
@@ -137,6 +138,8 @@ IOCs: SYSTEM-integrity `cmd/powershell` whose parent is a service worker (`w3wp`
 - Clean up: remove any dropped `*Potato*.exe`, kill orphaned pipe servers, delete added local users.
 
 ## References
+
+
 - BeichenDream/GodPotato; tylerdotrar/SigmaPotato; itm4n/PrintSpoofer & FullPowers
 - antonioCoco/JuicyPotatoNG & RoguePotato; zcgonvh/EfsPotato; bugch3ck/PrintNotifyPotato; DCOMPotato
 - HackTricks — "RoguePotato, PrintSpoofer, SharpEfsPotato, GodPotato" and "Abusing Tokens" (2025)

@@ -1,6 +1,8 @@
 # Lateral Movement Reference — AWS and Azure
 
 ## Table of Contents
+
+
 1. [AWS Lateral Movement](#aws-lateral-movement)
 2. [Azure Lateral Movement](#azure-lateral-movement)
 3. [Cross-Environment Movement](#cross-environment)
@@ -10,12 +12,15 @@
 ## AWS Lateral Movement
 
 ### SSM SendCommand — Most Powerful Single Permission
+
 `ssm:SendCommand` enables remote code execution on ANY SSM-managed EC2 instance via `AWS-RunShellScript` or `AWS-RunPowerShellScript`. Works on private instances with no internet if VPC endpoints exist. Executes as root/SYSTEM. Produces CloudTrail `SendCommand` events.
 
 **Detection:** CloudTrail `SendCommand` API call. Alert on unusual source principals or target instances.
 
 ### EC2 Instance Connect SSH Key Injection
+
 Documented by Unit 42 in real-world attacks:
+
 1. Compromise initial EC2 → query IMDS for IAM creds
 2. Enumerate other instances + security groups
 3. `ec2-instance-connect:SendSSHPublicKey` → push temp SSH key to target
@@ -25,29 +30,37 @@ Documented by Unit 42 in real-world attacks:
 Often combined with `AuthorizeSecurityGroupIngress` to open SSH on previously firewalled instances.
 
 ### Cross-Account Role Assumption
+
 AWS Organizations creates cross-account roles in child accounts with **guessable names and admin permissions** by default (`OrganizationAccountAccessRole`). Even ReadOnlyAccess in management account → full network recon (VPN shared secrets, on-prem IPs, account hierarchy).
 
 **Role chaining:** Account A → Role B → Role C can reach otherwise inaccessible accounts through transitive trust.
 
 ### IMDS Credential Pivoting
+
 Classic vertical movement: compromise EC2 → curl IMDS → steal temp creds (valid 6-12 hours) → pivot from network plane to cloud plane. **This enabled the Capital One breach (106M customers, $80M penalty).**
 
 ### Lambda Function Chaining
+
 Compromise one Lambda → use execution context to invoke other functions, access databases, interact with S3/DynamoDB. If Lambda has VPC access → network-level lateral movement within VPC.
 
 ### EKS/K8s Pod-to-Cloud
+
 Compromise pod → access IMDS (if IMDSv2 not enforced or pod has hostNetwork) → steal node IAM role creds → escalate within AWS. Alternatively use EKS Pod Identity token exchange.
 
 ### Security Group Manipulation
+
 `AuthorizeSecurityGroupIngress` → open ports on previously protected instances. `AuthorizeSecurityGroupEgress` → enable data exfiltration paths.
 
 ### ECR Image Poisoning
+
 Push backdoored container images to ECR → ECS/EKS pulls on next deploy → code executes with task/pod role permissions.
 
 ### SNS/SQS Interception
+
 Subscribe to SNS topics or poll SQS queues to intercept inter-service messages containing credentials, tokens, or sensitive data.
 
 ### EC2 Snapshot Sharing
+
 `ec2:ModifySnapshotAttribute` → share EBS snapshot to attacker account → mount offline → extract all data including credentials, private keys, database files.
 
 ---
@@ -55,9 +68,11 @@ Subscribe to SNS topics or poll SQS queues to intercept inter-service messages c
 ## Azure Lateral Movement
 
 ### Pass-the-PRT (Primary Refresh Token)
+
 The dominant Azure lateral movement technique. PRTs provide SSO across all Azure/M365 apps, valid 90 days.
 
 **Attack chain:**
+
 1. Compromise Hybrid/Azure AD joined machine
 2. Extract PRT: Mimikatz, pypykatz, or AADInternals `Get-AADIntUserPRTToken`
 3. Import PRT cookie (`x-ms-RefreshTokenCredential`) into Chrome DevTools
@@ -66,23 +81,30 @@ The dominant Azure lateral movement technique. PRTs provide SSO across all Azure
 **Bypasses MFA** because PRT carries MFA claims from original authentication.
 
 ### Pass-the-Cookie / Token Replay
+
 Steal session cookies via AiTM phishing (Evilginx, Modlishka) → import into browser → bypass MFA entirely. Targets: `ESTSAUTH`, `ESTSAUTHPERSISTENT` cookies for Entra ID sessions.
 
 ### Device Code Phishing
+
 Abuse OAuth device code flow to steal tokens. Used by **Storm-2372** and **Midnight Blizzard (APT29)** in real-world campaigns. Attacker generates device code → social-engineers victim to enter code → attacker receives auth token.
 
 ### Intune-Based Code Execution (Mandiant, IBM X-Force)
+
 Principals with `DeviceManagementConfiguration.ReadWrite.All` or Intune Administrator → deploy malicious PowerShell scripts or apps via Intune to managed devices, including Privileged Access Workstations. Scripts execute on next device check-in. **Cloud-to-on-prem lateral movement.**
 
 ### Cross-Tenant Synchronization Abuse (XINTRA)
+
 Weaponize Entra ID Cross-Tenant Sync for tenant-to-tenant movement:
+
 1. Create cross-tenant access policy (`crossTenantAccessPolicy/partners/create`)
 2. Enable cross-tenant sync (`identitySynchronization/basic/update`)
 3. Provision attacker account into victim tenant
 4. Sign in and switch directories
 
 ### Temporary Access Pass Abuse (Dirk-jan Mollema)
+
 Cloud-to-on-prem bridge:
+
 1. Provision TAP for target user
 2. Use TAP to request PRT
 3. Enrich PRT with MFA claim
@@ -90,12 +112,15 @@ Cloud-to-on-prem bridge:
 5. Recover on-prem NT hash
 
 ### Azure AD Connect Exploitation
+
 Compromise sync server → extract sync account credentials (`MSOL_` account with `Directory Synchronization Accounts` role) → full Entra ID read/write including password hash sync.
 
 ### Azure DevOps Pipeline Lateral Movement
+
 Modify pipeline YAML → exfiltrate Service Principal tokens → use SP for Azure resource access. Service Connection credentials can provide Subscription Contributor access.
 
 ### ConsentFix OAuth Phishing (Mitiga, 2025)
+
 Browser-based attack exploiting OAuth authorization code flow to steal tokens, **bypassing phishing-resistant auth and passkeys**. Represents evolution of consent grant phishing.
 
 ---
@@ -103,6 +128,8 @@ Browser-based attack exploiting OAuth authorization code flow to steal tokens, *
 ## Cross-Environment Movement
 
 ### Cloud-to-On-Prem Paths
+
+
 - **Azure:** Intune script deployment, TAP→PRT→TGT chain, AD Connect credential extraction
 - **AWS:** SSM SendCommand to domain-joined instances, VPN config extraction via ReadOnly access
 

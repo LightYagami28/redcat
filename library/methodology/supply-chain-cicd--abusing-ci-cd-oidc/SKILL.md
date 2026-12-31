@@ -257,27 +257,32 @@ rg -rn 'registry\|index-url\|repository' .npmrc .yarnrc pip.conf pyproject.toml
 ## Defensive Review Checklist
 
 **OIDC subject claim strictness:**
+
 - [ ] Trust policies pin to specific repository (not org-wide wildcard)
 - [ ] Trust policies require specific branch or environment in the subject
 - [ ] Environment protection rules are configured for production deployments
 
 **Workflow approval gates:**
+
 - [ ] `pull_request_target` workflows do not check out PR head code
 - [ ] Fork PRs require approval before workflows run
 - [ ] Required reviewers are set on deployment environments
 - [ ] Branch protection prevents direct pushes to release branches
 
 **Runner isolation:**
+
 - [ ] Self-hosted runners are not used on public repositories
 - [ ] Runners are ephemeral (destroyed after each job)
 - [ ] Docker socket is not mounted into CI jobs
 
 **Secrets hygiene:**
+
 - [ ] No long-lived cloud credentials stored as CI secrets (use OIDC)
 - [ ] `GITHUB_TOKEN` permissions are explicitly restricted per-job
 - [ ] Secrets are not available to fork-triggered workflows
 
 **Build integrity:**
+
 - [ ] Third-party actions/images are pinned by SHA, not mutable tag
 - [ ] Cache keys include dependency lock file hashes
 - [ ] Build artifacts are signed and verified before deployment
@@ -316,9 +321,9 @@ rg -rn 'registry\|index-url\|repository' .npmrc .yarnrc pip.conf pyproject.toml
 
 ## ATT&CK Coverage
 
-_Generated from `secskills-core/ttp-index.json` — edit that file, then run
+*Generated from `secskills-core/ttp-index.json` — edit that file, then run
 `python3 scripts/sync_attack.py --write`. Re-verify IDs against the
-current ATT&CK release before citing them in a report._
+current ATT&CK release before citing them in a report.*
 
 **Initial Access** (TA0001)
 

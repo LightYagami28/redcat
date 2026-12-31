@@ -9,6 +9,7 @@ Other agents cover math, economics, and web injection. You own: role bypass, pri
 ### Map the Permission Surface
 
 Before attacking, build a complete permission map:
+
 - Every role, group, or capability: `owner`, `admin`, `minter`, `relayer`, `pauser`, `operator`, `manager`, etc.
 - Every function and its guard (or lack thereof).
 - Every role-granting path: who can grant/revoke what.
@@ -19,6 +20,7 @@ This map is your attack surface. Everything below targets it.
 ### Inconsistent Guards
 
 For every storage variable written by 2+ functions:
+
 - Find the one with the weakest (or no) guard.
 - If function A requires `onlyOwner` but function B writes the same state without it — exploit B.
 - Check inherited functions: parent contract functions sometimes lack child-added guards.
@@ -66,6 +68,7 @@ For every storage variable written by 2+ functions:
 This pattern appeared 3 times in the top 100 reports against a major e-commerce platform.
 
 **Exploitation steps:**
+
 1. Create trial account with your-controlled email
 2. Go to profile → change email to victim's email
 3. Confirmation link sent to YOUR email (not victim's)
@@ -75,6 +78,7 @@ This pattern appeared 3 times in the top 100 reports against a major e-commerce 
 6. Set master password via SSO → take over all accounts using that email
 
 **How to test this on any platform:**
+
 - Create account with email A
 - Change email to email B (victim)
 - Where does confirmation link go? A or B?
@@ -85,6 +89,7 @@ This pattern appeared 3 times in the top 100 reports against a major e-commerce 
 ### OAuth Account Linking Abuse (H100 Proven)
 
 **Exploitation steps:**
+
 1. Attacker initiates OAuth flow with victim's email
 2. OAuth provider sends code to victim (if they have access)
 3. OR: Attacker already has OAuth account linked to victim's email
@@ -94,6 +99,7 @@ This pattern appeared 3 times in the top 100 reports against a major e-commerce 
 ### Password Reset Without User Interaction (H100 Proven)
 
 **Exploitation steps:**
+
 1. Find password reset endpoint that doesn't require email confirmation
 2. Directly set new password via API
 3. Account takeover without any user interaction

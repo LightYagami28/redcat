@@ -15,7 +15,7 @@ The WiX Toolset is an open-source framework for creating Windows Installer packa
 
 ## Prerequisites
 
-- WiX Toolset installed (download from https://wixtoolset.org)
+- WiX Toolset installed (download from <https://wixtoolset.org>)
 - Basic understanding of Windows Installer concepts
 - XML editing capability
 
@@ -24,6 +24,7 @@ The WiX Toolset is an open-source framework for creating Windows Installer packa
 A WiX source file contains the following key elements:
 
 ### Product Element
+
 Defines the product being installed:
 - `Id`: Unique identifier (use `*` for auto-generation)
 - `UpgradeCode`: GUID for upgrade tracking
@@ -33,21 +34,27 @@ Defines the product being installed:
 - `Language`: Locale identifier
 
 ### Package Element
+
 Configures the installer package:
+
 - `InstallerVersion`: Required version (e.g., "200" for Windows Installer 2.0+)
 - `Compressed`: Whether to compress the package
 - `Comments`: Optional description
 
 ### Directory Structure
+
 Defines where files will be installed:
+
 - `TARGETDIR`: Root installation directory
 - `ProgramFilesFolder`: Standard program files location
 - `INSTALLLOCATION`: Custom installation folder
 
 ### Components
+
 Group files and resources that should be installed together. Each component needs a unique GUID.
 
 ### Features
+
 Define installable feature groups that users can select during installation.
 
 ## Building an MSI

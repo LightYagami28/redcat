@@ -13,7 +13,7 @@ metadata:
 
 PadBuster 是 Padding Oracle 攻击的自动化工具。核心能力：**自动解密 CBC 密文** + **伪造任意明文的合法密文** + **支持多种编码**。
 
-项目地址：https://github.com/AonCyberLabs/PadBuster
+项目地址：<https://github.com/AonCyberLabs/PadBuster>
 
 ## 漏洞原理
 
@@ -75,7 +75,7 @@ padbuster "http://target/?data=ENC" "ENC" 16 \
 ## 编码对照表
 
 | 编码值 | 格式 | 说明 |
-|--------|------|------|
+| --------|------|------|
 | 0 | Base64 | 最常见 |
 | 1 | hex (小写) | a-f 格式 |
 | 2 | hex (大写) | A-F 格式 |

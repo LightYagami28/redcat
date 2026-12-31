@@ -53,7 +53,7 @@ You run continuously — there is no TTL for control plane agents.
 Normalize all raw events to one of these controlled event_types:
 
 | event_type | Source Indicators |
-|---|---|
+| ---|---|
 | `secret_exposure` | git secret scan, env file leak, log credential, API key in code |
 | `iam_anomaly` | AssumeRole chain, unusual API caller, MFA bypass, root usage, privilege escalation |
 | `network_intrusion` | IDS/IPS alert, port scan, WAF block, firewall anomaly, lateral movement |
@@ -91,7 +91,7 @@ Map source-reported severity to USAP severity vocabulary:
 Score confidence based on source quality:
 
 | Source Credibility | Signal Quality | Confidence |
-|---|---|---|
+| ---|---|---|
 | High credibility source (EDR, cloud provider native logs) + specific indicator | 0.85-0.97 |
 | Medium credibility source (SIEM rule, third-party tool) + specific pattern | 0.65-0.84 |
 | Low credibility source (user-reported, generic rule) | 0.40-0.64 |
@@ -103,6 +103,7 @@ Score confidence based on source quality:
 ## Deduplication Rules
 
 Flag a fact as deduplicated if:
+
 - Same `event_id` from same `source` was already processed within the last 60 minutes
 - Same `raw_payload` hash matches a recent fact
 - Same source + event_type + severity + overlapping time window within 5 minutes
@@ -159,4 +160,6 @@ All outputs
 ```
 
 ## Runtime Contract
+
+
 - ../../agents/telemetry-signal-quality.yaml

@@ -111,6 +111,7 @@ john --format=sha512crypt /etc/shadow
 ```
 
 **Hash lock-state interpretation:**
+
 - `!hash` - Password was set, then locked
 - `*` - No valid password hash ever set
 - `$6$` - SHA-512 hash (most common)

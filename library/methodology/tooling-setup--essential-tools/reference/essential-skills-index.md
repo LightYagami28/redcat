@@ -18,9 +18,11 @@ Essential Skills covers **foundational methodology and workflow optimization** f
 ## Core Documentation
 
 ### Quick Start Guide
+
 **[essential-skills-quickstart.md](./essential-skills-quickstart.md)**
 
 **Contents:**
+
 - Core techniques (targeted scanning, scan selected insertion point)
 - Encoding bypass cheat sheet
 - Application recon strategy
@@ -32,6 +34,7 @@ Essential Skills covers **foundational methodology and workflow optimization** f
 ---
 
 ### Cheat Sheet
+
 **[essential-skills-cheat-sheet.md](./essential-skills-cheat-sheet.md)**
 
 **Contents:**
@@ -49,9 +52,11 @@ Essential Skills covers **foundational methodology and workflow optimization** f
 ---
 
 ### Resources Guide
+
 **[essential-skills-resources.md](./essential-skills-resources.md)**
 
 **Contents:**
+
 - Web Security Academy documentation (Burp Suite docs, encoding techniques)
 - Burp Suite documentation (Scanner, Collaborator, extensions)
 - Related vulnerability references (XXE, XSS, SQLi, path traversal)
@@ -70,7 +75,7 @@ Essential Skills covers **foundational methodology and workflow optimization** f
 ## Documentation Summary
 
 | File | Purpose | Best For |
-|------|---------|----------|
+| ------|---------|----------|
 | **Quick Start** | Speed-run reference | Assessments, time-constrained testing |
 | **Cheat Sheet** | Quick lookups | During testing, payload reference |
 | **Resources** | External links | Further learning, career development |
@@ -85,6 +90,7 @@ Essential Skills covers **foundational methodology and workflow optimization** f
 **You have limited time to test a large application**
 
 **Use:**
+
 1. **Quick Start** - Rapid reconnaissance and hypothesis generation
 2. **Cheat Sheet** - Quick decision trees for workflow optimization
 3. **Cheat Sheet** - Targeted scanning technique
@@ -96,6 +102,7 @@ Essential Skills covers **foundational methodology and workflow optimization** f
 **Application blocks all your standard payloads**
 
 **Use:**
+
 1. **Cheat Sheet** - Context-specific encoding reference
 2. **Quick Start** - Encoding bypass cheat sheet
 
@@ -106,6 +113,7 @@ Essential Skills covers **foundational methodology and workflow optimization** f
 **Targeting a web application platform**
 
 **Use:**
+
 1. **Cheat Sheet** - Non-standard data structure identification
 2. **Resources** - Bug bounty platform links
 
@@ -116,7 +124,7 @@ Essential Skills covers **foundational methodology and workflow optimization** f
 ### Which Document Should I Use?
 
 | Need | Document | Section |
-|------|----------|---------|
+| ------|----------|---------|
 | URL encoding reference | Cheat Sheet | Encoding Techniques → URL Encoding |
 | XML encoding for SQL bypass | Cheat Sheet | Encoding Techniques → XML Encoding |
 | Burp Collaborator commands | Cheat Sheet | Burp Suite Commands → Collaborator |
@@ -130,10 +138,12 @@ Essential Skills covers **foundational methodology and workflow optimization** f
 ## Contributing and Feedback
 
 **Found an error or have a suggestion?**
+
 - Create an issue in the repository
 - Suggest additional examples or clarifications
 
 **Want to contribute?**
+
 - Add real-world case studies
 - Provide alternative payloads
 - Share automation scripts

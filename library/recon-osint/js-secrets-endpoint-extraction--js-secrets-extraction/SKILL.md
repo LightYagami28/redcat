@@ -52,6 +52,7 @@ curl --max-time 30 --connect-timeout 10 -sI "https://target.com/static/js/main.1
 ```
 
 **Real-world case**: Enterprise Angular SPA admin, 2 JS bundles (250KB each) exposed:
+
 - Internal API URL (apiv3.empresa.com.br)
 - Firebase API key (AIzaSy...2GXA)
 - Encryption keys (AD5oDjsJaTJOzLe1Llj9mz)
@@ -108,6 +109,8 @@ for name, pat in patterns.items():
     if matches:
         print(f"[{name}] {matches[:5]}")
 ```
+
+
 - Cloudinary upload endpoint
 
 ## Secret Regex Patterns Catalog
@@ -182,8 +185,9 @@ grep -Eo '["\x60]/api/v1/[a-zA-Z0-9_\-/]+["\x60]' /tmp/*.js
 ```
 
 ### Real Field Patterns
+
 | Pattern | Platform | Example | Secret? |
-|---------|----------|---------|---------|
+| ---------|----------|---------|---------|
 | `*.fly.dev` | Fly.io | `ht-prod-backend.fly.dev` | ✅ Backend URL |
 | `*.azurewebsites.net` | Azure | `consigpro-api-prod-...` | ✅ Backend URL |
 | `*.onrender.com` | Render | `clickcity-api.onrender.com` | ✅ Backend URL |

@@ -17,6 +17,7 @@ metadata:
 ## When to invoke
 
 **Trigger phrases:**
+
 - "fuzz directories"
 - "find hidden paths"
 - "discover parameters"
@@ -317,7 +318,7 @@ After fuzzing, focus on:
 ## Speed vs accuracy
 
 | Mode | Threads | Wordlist size | Time | Coverage |
-|---|---|---|---|---|
+| ---|---|---|---|---|
 | Stealth | 10 | 10k | 30 min | Medium |
 | Standard | 50 | 100k | 1 hr | High |
 | Aggressive | 200 | 1M+ | 4+ hr | Maximum |
@@ -327,6 +328,7 @@ For most BB programs, **stealth or standard**. Aggressive can trigger WAF / rate
 ## When fuzzing is forbidden
 
 Some programs say "no automated scanning". You can still:
+
 - Manually test high-value paths (the list above)
 - Use JS-mined endpoints (passive discovery)
 - Use historical URLs (Wayback / gau)

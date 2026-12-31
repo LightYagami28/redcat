@@ -139,6 +139,7 @@ GET /zzzzzzzzzzz HTTP/2    → 1ms
 ## Validation and Impact Demonstration
 
 **What this enables:**
+
 - **Username/account enumeration**: confirm identifier exists despite uniform error responses
 - **Config and feature flag discovery**: map internal flags, A/B states, disabled endpoints
 - **Blind injection confirmation**: confirm successful injection into uniform-response systems (NoSQL, GraphQL)

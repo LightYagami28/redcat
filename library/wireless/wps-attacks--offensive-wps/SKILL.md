@@ -46,7 +46,7 @@ sudo bully -b AA:BB:CC:DD:EE:FF -d -v 3 wlan0mon
 ```
 
 | Chipset | Vulnerable? |
-|---|---|
+| ---|---|
 | Ralink (RT chipsets) | Yes — most older D-Link, TP-Link, Edimax |
 | Realtek (RTL8xxx) | Yes — many TRENDnet, Belkin |
 | Broadcom (older firmware) | Often yes — specific model + firmware revs |
@@ -89,6 +89,7 @@ Most modern APs lock WPS after a few failed PINs. Detect lockout:
 - WPS `Locked` flag in beacon switches to `Yes`
 
 Strategies:
+
 - **Wait it out**: many APs auto-unlock after 60–600 seconds. Set `-r` accordingly.
 - **Reboot the AP**: physically resets state. Only works if you have authorization for that disruption.
 - **Spread attempts across time of day**: low-traffic windows to avoid coincident legitimate WPS use that triggers admin attention.
@@ -104,6 +105,7 @@ Strategies:
 WPS PBC opens a 120-second window after the user presses the button on the AP. During this window any client requesting WPS is paired without PIN.
 
 Attack viability:
+
 - Practically: requires either physical access to push the button (= you've already won) or social engineering ("the IT guy will press the button at 14:00")
 - Some buggy APs have a permanent PBC window — test by sending PBC association
 
@@ -166,4 +168,4 @@ sudo reaver -i wlan0mon -b <BSSID> -L -N -d 15 -t 30 -r 3:30 -vv
 - bully: github.com/aanarchyy/bully
 - WPS 2.0 spec (Wi-Fi Alliance)
 - "Pixie Dust Attack" (Bongard, 2014) — original disclosure
-- Source: https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md
+- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

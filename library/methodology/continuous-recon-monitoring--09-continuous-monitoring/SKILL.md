@@ -17,6 +17,7 @@ metadata:
 ## When to invoke
 
 **Trigger phrases:**
+
 - "monitor target"
 - "alert on new subdomain"
 - "watch this program"
@@ -25,7 +26,7 @@ metadata:
 ## What we monitor
 
 | Signal | Why it matters | Frequency |
-|---|---|---|
+| ---|---|---|
 | New subdomains | New attack surface, often less tested | Nightly |
 | Subdomain takeover candidates | Free critical if found early | Nightly |
 | JS file hash changes | New endpoints, removed mitigations | Daily |
@@ -40,6 +41,7 @@ metadata:
 ## Two deployment models
 
 ### A. Cron-based (your VPS, $5/month)
+
 ```
 ┌────────────────────────────────────────┐
 │ DigitalOcean / Linode / Hetzner VPS    │
@@ -51,6 +53,7 @@ metadata:
 ```
 
 ### B. GitHub Actions (free, no VPS)
+
 ```
 ┌────────────────────────────────────────┐
 │ GitHub Actions                         │
@@ -293,6 +296,7 @@ jobs:
 ```
 
 Configure secrets in GitHub repo settings:
+
 - `DISCORD_WEBHOOK`
 - `CHAOS_KEY`
 - (any other API keys)

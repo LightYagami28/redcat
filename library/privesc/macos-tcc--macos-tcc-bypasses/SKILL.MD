@@ -46,6 +46,7 @@ Create apps with legitimate names (Finder, Chrome) in `Info.plist` to request TC
 ### 4. SSH Bypass
 
 SSH historically had Full Disk Access by default. To disable:
+
 - List SSH in TCC but disable it (removing doesn't remove privileges)
 - Modern macOS requires Full Disk Access to enable SSH
 

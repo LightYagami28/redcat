@@ -40,7 +40,7 @@ If the immediate state change is not actionable, discard the current dead-end le
 For each operation, test these illegal state transitions:
 
 | Operation | Illegal Transition | Vulnerability Class |
-|-----------|-------------------|-------------------|
+| -----------|-------------------|-------------------|
 | Read | A-B data access | IDOR |
 | Write | Unvalidated input execution | SQLi, XSS, SSTI |
 | Write | State variable overflow | Race condition |

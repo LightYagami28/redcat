@@ -181,7 +181,7 @@ Track modifications to these critical groups:
 ## Tools for AD Investigation
 
 | Tool | Purpose |
-|------|---------|
+| ------|---------|
 | **BloodHound** | Attack path mapping and privilege escalation analysis |
 | **Pingcastle** | AD security assessment and risk scoring |
 | **Purple Knight** | AD vulnerability scanning by Semperis |

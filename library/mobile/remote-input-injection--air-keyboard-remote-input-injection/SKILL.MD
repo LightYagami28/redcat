@@ -20,6 +20,7 @@ This skill helps you discover and exploit the unauthenticated remote input injec
 ## When to Use This Skill
 
 Use this skill when:
+
 - You're conducting mobile pentesting and need to test for remote control vulnerabilities
 - You've identified Air Keyboard or similar remote keyboard apps on a target device
 - You need to demonstrate the impact of unauthenticated network services on mobile devices
@@ -114,6 +115,7 @@ python scripts/inject_keystrokes.py 192.168.1.50 "test" --protocol websocket
 ```
 
 **What it does:**
+
 - Attempts WebSocket first (most common)
 - Falls back to TCP if WebSocket fails
 - Reports which protocol succeeded
@@ -129,6 +131,7 @@ python scripts/android_dos.py <target_ip>
 ```
 
 **What it does:**
+
 - Sends malformed data to trigger OpenSSL exception
 - Crashes the background service (DoS)
 - Useful for demonstrating the impact of missing exception handling
@@ -166,6 +169,7 @@ python scripts/inject_keystrokes.py 192.168.1.50 "https://phishing.example.com"
 ### Scenario 2: Data Exfiltration
 
 If the user has a text field open (notes, email, etc.), you can:
+
 - Type commands that copy sensitive data to clipboard
 - Open apps that might reveal information
 - Trigger actions that send data to your server
@@ -173,6 +177,7 @@ If the user has a text field open (notes, email, etc.), you can:
 ### Scenario 3: Persistence Testing
 
 Use this vulnerability to demonstrate how an attacker could:
+
 - Install malicious profiles
 - Configure malicious settings
 - Set up backdoors through legitimate app interfaces

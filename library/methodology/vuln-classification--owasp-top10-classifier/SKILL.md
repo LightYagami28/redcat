@@ -32,7 +32,7 @@ It does not run scanners and does not invent findings. It only classifies.
 ## Identity
 
 | Intent | Classification |
-|---|---|
+| ---|---|
 | Classify a single finding | `detect` |
 | Re-classify after evidence update | `detect` |
 | Refuse classification (out-of-scope) | `report` |
@@ -57,7 +57,7 @@ A classification output is only complete when:
 ## OWASP 2025 keyword map
 
 | Category | Keywords (case-insensitive) | CWE anchors |
-|---|---|---|
+| ---|---|---|
 | **A01 Broken access control** | `access-control`, `idor`, `path traversal`, `bola`, `directory traversal`, `csrf` | CWE-22, CWE-285, CWE-639 |
 | **A02 Cryptographic failures** | `crypto`, `tls`, `mac`, `weak hash`, `md5`, `plaintext password` | CWE-327, CWE-330 |
 | **A03 Injection** | `sql`, `nosql`, `cmd-inject`, `command injection`, `xxe`, `xss`, `dom`, `template-inject`, `ldap-inject` | CWE-79, CWE-89, CWE-77, CWE-91 |

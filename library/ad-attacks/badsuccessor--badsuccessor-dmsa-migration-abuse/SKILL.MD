@@ -53,6 +53,7 @@ Get-BadSuccessorOUPermissions.ps1 -Domain contoso.local
 ```
 
 The script checks each OU's `nTSecurityDescriptor` for:
+
 - `ADS_RIGHT_DS_CREATE_CHILD` (0x0001)
 - Object class: `msDS-DelegatedManagedServiceAccount` (GUID: 31ed51fa-77b1-4175-884a-5c6f3f6f34e8)
 
@@ -84,7 +85,7 @@ Set-ADServiceAccount attacker_dMSA -Replace @{msDS-DelegatedMSAState=2}
 Several PoCs automate this workflow:
 
 | Tool | Language | Purpose |
-|------|----------|----------|
+| ------|----------|----------|
 | [SharpSuccessor](https://github.com/logangoins/SharpSuccessor) | C# | Full exploitation + password retrieval |
 | [BadSuccessor.ps1](https://github.com/LuemmelSec/Pentest-Tools-Collection/blob/main/tools/ActiveDirectory/BadSuccessor.ps1) | PowerShell | Scripted exploitation |
 | [NetExec badsuccessor](https://github.com/Pennyw0rth/NetExec) | Python | Module for nxc |

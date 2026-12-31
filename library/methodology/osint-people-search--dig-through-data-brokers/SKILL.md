@@ -51,7 +51,7 @@ Apparent corroboration across brokers is worth close to nothing.
 ## Triage: what to reach for first
 
 | What you hold | Better than a broker | Use a broker for |
-|---|---|---|
+| ---|---|---|
 | Name + city | Local property and court records, voter file where public | Generating a candidate address list to check against those records |
 | Phone number | Carrier/line-type lookup via `whose-number-is-this` | Reverse lookup to a candidate name, then confirm elsewhere |
 | Email address | `what-an-email-reveals` | Reverse lookup to a candidate name |
@@ -226,7 +226,7 @@ Skip trace on a judgment debtor: name plus a last-known city.
 ## Pivots
 
 | Selector produced | Feed into |
-|---|---|
+| ---|---|
 | Candidate name from a reverse lookup | `find-anyone` |
 | Email address | `what-an-email-reveals` |
 | Phone number | `whose-number-is-this` |

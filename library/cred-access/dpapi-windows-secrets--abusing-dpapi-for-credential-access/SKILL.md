@@ -189,9 +189,9 @@ donpapi collect -u alice -p 'Password123!' -d corp.local --target 10.0.0.0/24
 |------|---------|------|
 | SharpDPAPI | Windows DPAPI triage/decryption (C#) | https://github.com/GhostPack/SharpDPAPI |
 | SharpChrome | Chromium logins/cookies/state-key decryption | https://github.com/GhostPack/SharpDPAPI |
-| Mimikatz | Original DPAPI (`dpapi::*`) implementation | https://github.com/gentilkiwi/mimikatz |
+| Mimikatz | Original DPAPI (`dpapi::*`) implementation | <https://github.com/gentilkiwi/mimikatz> |
 | Impacket dpapi.py | Remote/offline DPAPI decryption (Python) | https://github.com/fortra/impacket |
-| DonPAPI | Mass remote DPAPI looting | https://github.com/login-securite/DonPAPI |
+| DonPAPI | Mass remote DPAPI looting | <https://github.com/login-securite/DonPAPI> |
 | HackTricks DPAPI | Technique reference | https://book.hacktricks.wiki/en/windows-hardening/windows-local-privilege-escalation/dpapi-extracting-passwords.html |
 
 ## Detection and OPSEC Notes

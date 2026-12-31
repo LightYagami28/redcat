@@ -30,6 +30,7 @@ outputs: [custom_tooling, exploit_code]
 ## Languages & Use Cases
 
 ### Python (Primary — Offensive Tooling)
+
 ```python
 # Exploit development with pwntools
 from pwn import *
@@ -56,6 +57,7 @@ from keystone import *  # assembly
 ```
 
 ### C/C++ (Systems & Exploit Dev)
+
 ```c
 // Shellcode development
 // Position-independent code, null-free
@@ -75,6 +77,7 @@ from keystone import *  # assembly
 ```
 
 ### Go (Offensive Tooling & C2)
+
 ```go
 // Implant development (cross-compile, static binary)
 // C2 communication (HTTP/DNS/named pipes)
@@ -85,6 +88,7 @@ from keystone import *  # assembly
 ```
 
 ### Rust (High-Performance Security Tools)
+
 ```rust
 // Memory-safe exploit tooling
 // High-performance scanners
@@ -93,6 +97,7 @@ from keystone import *  # assembly
 ```
 
 ### PowerShell (Windows Post-Exploitation)
+
 ```powershell
 # AMSI bypass, ETW patching
 # In-memory execution (reflection)
@@ -101,6 +106,7 @@ from keystone import *  # assembly
 ```
 
 ### Assembly (x86/x64/ARM)
+
 ```nasm
 ; Shellcode
 ; ROP gadgets
@@ -112,6 +118,7 @@ from keystone import *  # assembly
 ## Design Patterns for Security Tools
 
 ### Scanner Architecture
+
 ```python
 import asyncio
 from dataclasses import dataclass
@@ -143,6 +150,7 @@ class Scanner:
 ```
 
 ### C2 Communication Pattern
+
 ```python
 import base64, json, time, random
 from cryptography.fernet import Fernet
@@ -170,6 +178,7 @@ class Beacon:
 ```
 
 ### Network Protocol Implementation
+
 ```python
 import struct
 
@@ -241,6 +250,7 @@ key = kdf.derive(password)
 ## Advanced: Exploit Development Patterns
 
 ### Custom Fuzzer Architecture
+
 ```python
 import os, signal, subprocess, struct, random
 from multiprocessing import Pool
@@ -298,6 +308,7 @@ class CoverageFuzzer:
 ```
 
 ### C2 Implant Architecture (Go)
+
 ```go
 package main
 
@@ -386,6 +397,7 @@ func (b *Beacon) Execute(task *Task) *Result {
 ```
 
 ### Network Protocol Fuzzer
+
 ```python
 import socket, struct, random, itertools
 from dataclasses import dataclass, field
@@ -447,6 +459,7 @@ class ProtocolFuzzer:
 ```
 
 ### Windows API Wrapper (Rust — Safe Offensive Tooling)
+
 ```rust
 use std::ptr;
 use windows_sys::Win32::System::Memory::*;
@@ -500,6 +513,7 @@ impl Drop for ProcessInjector {
 ```
 
 ### Async Port Scanner
+
 ```python
 import asyncio, socket, struct
 from typing import AsyncIterator

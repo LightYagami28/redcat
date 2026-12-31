@@ -36,6 +36,7 @@ PKCE (Proof Key for Code Exchange) is security extension to OAuth 2.0 authorizat
 7. Attacker receives valid access token for victim's account.
 
 **Ways to influence code_challenge:**
+
 - Open redirect on authorization endpoint allows attacker to forward code to their own server.
 - Authorization URL constructed from victim-controlled redirect flow where parameters pass through unvalidated.
 - Code appears in `Referer` header when victim's browser loads resource on redirect page.

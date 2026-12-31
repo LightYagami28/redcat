@@ -3,6 +3,7 @@
 ## Why Call-Stack Spoofing Matters
 
 When an EDR intercepts a syscall (via kernel callback, APC scan, or periodic stack walk):
+
 - It calls `RtlCaptureStackBackTrace` / `RtlVirtualUnwind` on the thread stack
 - Expects to see: `ntdll!ZwXxx -> KernelBase!... -> BaseThreadInitThunk -> RtlUserThreadStart`
 - Any RX page outside known modules is immediate IOC
@@ -15,6 +16,7 @@ Goal: Make the unwinder traverse a synthesized frame chain that looks like a leg
 
 Stack unwinding on x64 uses **RUNTIME_FUNCTION** entries in the `.pdata` section.
 Each entry maps a range of code to an UNWIND_INFO structure describing:
+
 - Register saves (PUSH_NONVOL)
 - Stack allocation (ALLOC_LARGE / ALLOC_SMALL)
 - Frame pointer register (SET_FPREG)
@@ -28,10 +30,12 @@ Each entry maps a range of code to an UNWIND_INFO structure describing:
 ## 1. Draugr-Style Spoofing
 
 ### Concept
+
 Switch RSP to a heap buffer, build synthetic frames bottom-up (thread-bottom -> ... -> trampoline),
 execute the syscall, then restore RSP.
 
 ### SpoofContext Structure
+
 ```c
 typedef struct {
     uintptr_t JmpRbxGadget;           // JMP [RBX] in KernelBase (trampoline)
@@ -59,6 +63,7 @@ typedef struct {
 ```
 
 ### Assembly Sketch (Plan9)
+
 ```
 PUSHQ R12           ; save real RSP
 MOVQ  SP, R12
@@ -76,6 +81,7 @@ CALL  R15                      ; R15 = syscall;ret gadget
 ```
 
 ### Finding Return Addresses
+
 Scan `KernelBase!BaseThreadInitThunk` for a CALL offset (byte 0xFF or 0xE8 followed by the target).
 The return address must point to the instruction *after* the CALL.
 
@@ -88,6 +94,7 @@ Diverge the **unwinder's metadata path** from the **execution path**.
 The CPU executes one code flow; the unwinder sees a different one.
 
 ### DESYNC Mechanism
+
 ```
 Execution path:
   our_code -> CALL R15 (syscall;ret) -> returns to AddRspX;RET gadget
@@ -101,6 +108,7 @@ The `AddRspX;RET` gadget appears to the unwinder as if it were called from `JmpR
 because it was placed where the unwinder's `RtlVirtualUnwind` expects `NextRetAddr`.
 
 ### DesyncContext Structure
+
 ```c
 typedef struct {
     uintptr_t AddRspXGadget;          // ADD RSP, X; RET in ntdll or KernelBase
@@ -133,6 +141,7 @@ typedef struct {
 ## 3. Eclipse Bypass
 
 ### What Eclipse Checks
+
 Eclipse walks the fake stack and verifies that each return address is **preceded by a CALL instruction**:
 ```
 *(ret_addr - 5) == 0xE8   (CALL rel32)
@@ -141,6 +150,8 @@ Eclipse walks the fake stack and verifies that each return address is **preceded
 If a return address lacks a CALL instruction before it, Eclipse flags it as spoofed.
 
 ### Defense
+
+
 - All gadget addresses used as return addresses must be **call-preceded** in their source module
 - Source gadgets from modules Eclipse typically doesn't harden: `wininet.dll`, `user32.dll`
 - Cascade: `wininet` return -> `user32` return -> `kernelbase` return -> `kernelbase` return
@@ -154,6 +165,7 @@ No pre-built heap frame — instead, intercept the thread at the exact moment it
 and overwrite the real call frames on the thread's existing stack.
 
 ### Steps
+
 ```
 1. Set Dr0 = &ntdll!NtTargetFunction
 2. Configure Dr7: bit0=1 (local enable), bits 16-17 = 00 (execute breakpoint)
@@ -167,11 +179,15 @@ and overwrite the real call frames on the thread's existing stack.
 ```
 
 ### Advantages over Draugr/DESYNC
+
+
 - No dependency on correct frame-size calculation
 - Works with any call chain — no pre-switch to heap buffer
 - Survives CFG checks on the calling path
 
 ### Disadvantages
+
+
 - VEH is visible in the vectored handler list (IOC)
 - Dr7 modification visible via `GetThreadContext`
 - Single-threaded; concurrent syscalls on same thread need careful Dr7 management
@@ -219,11 +235,15 @@ process.thread.Ext.call_stack_summary:"dsdmo.dll|ntdll.dll|..."
 The rule no longer matches because `dsdmo.dll` is a legitimate Microsoft-signed module.
 
 ### Advantages
+
+
 - No heap buffer, no frame-size calculation, no RSP switching
 - Works alongside indirect syscalls and existing call chains
 - Minimal code change: trigger one extra LoadLibrary before the sensitive operation
 
 ### Limitations
+
+
 - Gadget DLL must be present on the target system (Windows version dependent)
 - EDR vendor may add the gadget DLL to their signature pattern
 - Only helps with call-stack signature rules; does not help with content-based detection
@@ -236,11 +256,15 @@ Intel CET shadow stack validates return addresses at every `RET`.
 Implications for stack spoofing techniques:
 
 ### What breaks under CET
+
+
 - Draugr/DESYNC: Synthetic frames on heap buffer contain return addresses that were never
   pushed by a matching `CALL` → shadow stack mismatch → `STATUS_STACK_BUFFER_OVERRUN`
 - Return-address overwrites: `RET` compares main stack vs shadow stack → fault
 
 ### What survives CET
+
+
 - **LayeredSyscall (VEH+HWBP)**: Exception dispatch resets the CET context;
   `NtContinue` properly updates the shadow stack
 - **NtContinue-based chains** (Ekko/Cronos sleep): `NtContinue` is CET-aware —
@@ -251,5 +275,6 @@ Implications for stack spoofing techniques:
   the subsequent `SYSCALL;RET` in ntdll matches ntdll's own `CALL` pair
 
 ### Practical recommendation
+
 On CET-enabled targets, prefer VEH+HWBP (LayeredSyscall) or call-gadget insertion
 over Draugr/DESYNC. For sleep obfuscation, use `NtContinue`-based techniques (Ekko).

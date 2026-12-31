@@ -24,7 +24,7 @@ Scans Android APKs for Firebase misconfigurations and hardcoded secrets by decom
 ## Exploitation Decision Tree
 
 | Observation / Indicator | Technique | Reference |
-|------------------------|-----------|-----------|
+| ------------------------|-----------|-----------|
 | `google-services.json` or `AIza…` key in APK | Extract config, test all Firebase endpoints | [vulnerabilities.md](references/vulnerabilities.md) |
 | `https://<id>.firebaseio.com/.json` returns data | Unauthenticated Realtime DB read/write | [vulnerabilities.md](references/vulnerabilities.md) |
 | Firestore `/documents` endpoint returns collections | Unauthenticated Firestore access | [vulnerabilities.md](references/vulnerabilities.md) |

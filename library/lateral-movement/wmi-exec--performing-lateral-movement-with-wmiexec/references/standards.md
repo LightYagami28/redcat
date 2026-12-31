@@ -13,7 +13,7 @@
 ## Tools
 
 - Impacket wmiexec.py: https://github.com/fortra/impacket
-- CrackMapExec: https://github.com/byt3bl33d3r/CrackMapExec
+- CrackMapExec: <https://github.com/byt3bl33d3r/CrackMapExec>
 - SharpWMI: https://github.com/GhostPack/SharpWMI
 
 ## Detection Resources

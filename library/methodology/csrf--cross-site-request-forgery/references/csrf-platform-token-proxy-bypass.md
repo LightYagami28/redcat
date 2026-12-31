@@ -3,6 +3,7 @@
 Some platforms have internal subsystems (ad management flows, form builders, async dialog loaders) that auto-attach user's CSRF token to POST requests dispatched internally. Attacker controlling where these subsystems send their requests = CSRF bypass without touching token directly.
 
 Two variants:
+
 1. **Feature flag / whitelist client-side only** — inject restricted parameters to enable feature that auto-injects platform CSRF token into outbound POSTs
 2. **Dialog/async proxy endpoint** — attacker-controlled redirect parameter causes platform's async system to forward authenticated POST (including CSRF token) to attacker-chosen endpoint
 
@@ -13,11 +14,13 @@ Two variants:
 Platforms supporting "continued flow" features auto-append CSRF token to every outbound POST. Access may be whitelist-restricted but if restriction is client-side only → bypass by injecting feature's JSON keys directly into API request.
 
 **How to identify:**
+
 - Find "whitelisted users" or "beta" features in docs or JS source
 - Query existing resource listings as JSON for undocumented config keys
 - Test whether those keys can be added when creating new resource via API
 
 **Exploitation flow:**
+
 1. Discover restricted feature config keys from platform's JSON response
 2. Add keys with modified values to API request for new resource (bypasses client-side whitelist)
 3. Configure form/flow to POST to sensitive endpoint:

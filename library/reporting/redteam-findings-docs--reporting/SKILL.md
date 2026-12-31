@@ -451,7 +451,7 @@ Internet ──[SQLi]──> WEB01:443 (svc_web)
 When individual findings chain together, combined severity often exceeds individual scores:
 
 | Chain Pattern | Individual Severities | Combined | Reason |
-|--------------|----------------------|----------|--------|
+| --------------|----------------------|----------|--------|
 | Info Disclosure + Credential Access | Medium + High | CRITICAL | Credentials enable full access |
 | PrivEsc + Lateral Movement | High + High | CRITICAL | Domain-wide impact |
 | Web Vuln + PrivEsc + Cred Dump + Lateral | High + High + High + High | CRITICAL | Full kill chain, external to DA |
@@ -460,7 +460,7 @@ When individual findings chain together, combined severity often exceeds individ
 ## 4. Common Post-Exploit CVSS v4.0 Scores
 
 | Finding Type | CVSS 4.0 | Vector |
-|-------------|----------|--------|
+| -------------|----------|--------|
 | LSASS dump / credential theft | 8.4 | AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:H/SI:N/SA:N |
 | PrivEsc to SYSTEM (token impersonation) | 8.5 | AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N |
 | PrivEsc to SYSTEM (kernel exploit) | 8.5 | AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N |

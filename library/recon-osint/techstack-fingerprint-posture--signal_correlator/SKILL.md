@@ -3,6 +3,7 @@
 Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
 
 ## Overview
+
 Cross-validates signals from multiple sources for consistency, identifying corroborating evidence and detecting contradictions across data collection domains.
 
 ## Metadata
@@ -14,6 +15,7 @@ Cross-validates signals from multiple sources for consistency, identifying corro
 - **Execution Mode**: Parallel with other correlation skills
 
 ## Purpose
+
 Analyzes raw signals from Phase 2 data collection and inferred technologies from Phase 3 to identify patterns of agreement, detect inconsistencies, and strengthen findings through multi-source validation.
 
 ## Input Requirements
@@ -43,19 +45,24 @@ Analyzes raw signals from Phase 2 data collection and inferred technologies from
 ```
 
 ### Optional Inputs
+
+
 - `correlation_rules`: Custom correlation logic (defaults to built-in rules)
 - `signal_weights`: Importance weighting by source type (defaults to equal weights)
 
 ## Operations
 
 ### Operation: correlate_signals
+
 Cross-validates signals across all collection sources to identify corroborating evidence.
 
 **Input Parameters**:
+
 - `raw_signals`: Object containing all collected signals by category
 - `inferred_technologies`: Technologies identified in Phase 3
 
 **Process**:
+
 1. **Group signals by technology** - Organize all signals that reference same technology
 2. **Identify cross-source agreement** - Find signals from different skills pointing to same tech
 3. **Detect source diversity** - Count number of independent sources per technology
@@ -99,10 +106,12 @@ Cross-validates signals across all collection sources to identify corroborating 
 Identifies contradictory signals that suggest conflicting technologies or versions.
 
 **Input Parameters**:
+
 - `raw_signals`: All collected signals
 - `inferred_technologies`: Technologies from inference phase
 
 **Process**:
+
 1. **Scan for mutually exclusive technologies** - Check for incompatible combinations
 2. **Detect version conflicts** - Find different versions reported by different sources
 3. **Identify temporal inconsistencies** - Archive data vs current data mismatches
@@ -157,13 +166,16 @@ Identifies contradictory signals that suggest conflicting technologies or versio
 ```
 
 ### Operation: validate_inference_quality
+
 Assesses the quality of technology inferences based on evidence diversity and strength.
 
 **Input Parameters**:
+
 - `inferred_technologies`: Technologies from Phase 3
 - `raw_signals`: Supporting signal data
 
 **Process**:
+
 1. **Check evidence diversity** - Ensure evidence from multiple domains
 2. **Validate evidence strength** - Assess reliability of each evidence source
 3. **Detect single-source dependencies** - Flag technologies with only one evidence type
@@ -194,17 +206,21 @@ Assesses the quality of technology inferences based on evidence diversity and st
 ## Correlation Rules
 
 ### Strong Corroboration Patterns
+
+
 - **3+ independent sources** from different domains → Strong corroboration
 - **Technical signal + job posting** → Strong corroboration
 - **HTTP header + JavaScript global** → Strong corroboration
 - **DNS record + TLS certificate** → Strong corroboration
 
 ### Weak Corroboration Patterns
+
 - **2 sources from same domain** (e.g., both HTML analysis) → Weak corroboration
 - **Job posting only** → Weak corroboration (needs technical validation)
 - **Archive data only** → Weak corroboration (may be outdated)
 
 ### Conflict Detection Patterns
+
 - **Version mismatches** → Check temporal order (upgrade vs downgrade)
 - **Framework conflicts** → Check URL paths (different tech per section)
 - **Server conflicts** → Check subdomains (different servers per service)
@@ -213,6 +229,7 @@ Assesses the quality of technology inferences based on evidence diversity and st
 ## Signal Weighting
 
 ### Source Reliability Weights
+
 ```json
 {
   "http_fingerprinting": 0.95,
@@ -227,6 +244,8 @@ Assesses the quality of technology inferences based on evidence diversity and st
 ```
 
 ### Signal Strength Classification
+
+
 - **Strong**: Explicit identifiers (headers, meta tags, globals)
 - **Medium**: Indirect indicators (URL patterns, cookies, DOM attributes)
 - **Weak**: Speculative (job postings without technical confirmation)
@@ -234,6 +253,7 @@ Assesses the quality of technology inferences based on evidence diversity and st
 ## Output Format
 
 ### Success Output
+
 ```json
 {
   "status": "success",
@@ -253,6 +273,7 @@ Assesses the quality of technology inferences based on evidence diversity and st
 ```
 
 ### Error Output
+
 ```json
 {
   "status": "error",
@@ -265,16 +286,22 @@ Assesses the quality of technology inferences based on evidence diversity and st
 ## Error Handling
 
 ### Insufficient Data
+
+
 - **IF < 10 total signals** → Return error, cannot correlate
 - **IF single source only** → Proceed but flag all as low confidence
 - **IF no inferred technologies** → Skip correlation, return empty results
 
 ### Conflicting Signals
+
+
 - **DETECT conflicts** → Pass to conflict_resolver skill
 - **DOCUMENT ambiguity** → Include in output for transparency
 - **NEVER suppress conflicts** → Always report for manual review
 
 ### Performance Issues
+
+
 - **Timeout**: 30 seconds max execution time
 - **Large datasets**: Sample if > 1000 signals (stratified sampling)
 - **Memory limit**: Stream processing for large signal sets
@@ -282,9 +309,13 @@ Assesses the quality of technology inferences based on evidence diversity and st
 ## Dependencies
 
 ### Required Skills
+
+
 - None (operates on outputs from Phase 2 & 3)
 
 ### Required Libraries
+
+
 - Standard JSON parsing
 - Pattern matching utilities
 - Statistical correlation functions

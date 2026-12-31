@@ -105,6 +105,7 @@ grep -rn '@Inject' sources/
 ```
 
 To trace a call flow through Dagger/Hilt:
+
 1. Find where an interface is used (e.g., `ApiService` injected into a repository)
 2. Find the `@Provides` or `@Binds` method that creates the implementation
 3. Follow the implementation to the actual HTTP call
@@ -123,6 +124,7 @@ grep -rn 'startKoin\|KoinApplication\|androidContext' sources/
 ```
 
 To trace a call flow through Koin:
+
 1. Find `startKoin` in the Application class to locate module declarations
 2. In the module, find `single { }` or `factory { }` blocks that provide network-related classes
 3. Follow `by inject()` usage in Activities/ViewModels to see where those classes are consumed
@@ -241,11 +243,14 @@ grep -rn 'BuildConfig\.API\|BuildConfig\.BASE\|BuildConfig\.SERVER' sources/
 When code is obfuscated (ProGuard/R8):
 
 ### What gets obfuscated
+
+
 - Class names -> `a`, `b`, `c`
 - Method names -> `a()`, `b()`, `c()`
 - Field names -> `f1234a`, `f1235b`
 
 ### What does NOT get obfuscated
+
 - **String literals** — URLs, keys, error messages remain readable
 - **Android framework classes** — `Activity`, `Fragment`, `Intent` keep their names
 - **Library public APIs** — Retrofit annotations, OkHttp builders retain names
@@ -279,7 +284,7 @@ Result: `LoginActivity -> ViewModel -> Repository -> Retrofit @POST("auth/login"
 ## 11. Tools and Commands Summary
 
 | Goal | Command |
-|---|---|
+| ---|---|
 | Find entry points | `grep 'android:name' resources/AndroidManifest.xml` |
 | Find lifecycle methods | `grep -rn 'onCreate\|onResume' sources/` |
 | Find click handlers | `grep -rn 'setOnClickListener\|onClick' sources/` |

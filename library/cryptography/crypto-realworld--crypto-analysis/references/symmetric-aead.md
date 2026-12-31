@@ -123,6 +123,7 @@ level: high
 ---
 
 ## 6. References
+
 - "Invisible Salamanders Are Not What You Think" — https://soatok.blog/2024/09/10/invisible-salamanders-are-not-what-you-think/
 - Len, Grubbs, Ristenpart, "Partitioning Oracle Attacks", USENIX Security 2021 — https://www.usenix.org/system/files/sec21-len.pdf
 - Menda, Len, Grubbs, Ristenpart (2023), "Context Discovery and Commitment Attacks…"

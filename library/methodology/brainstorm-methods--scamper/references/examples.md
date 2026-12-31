@@ -7,48 +7,60 @@
 ---
 
 ### S: SUBSTITUTE
+
+
 | Current | Substitute | Possibility |
-|---------|------------|-------------|
+| ---------|------------|-------------|
 | Baristas | Self-serve machines | Lower cost, faster service |
 | Coffee | Tea/matcha/adaptogen drinks | Health-conscious positioning |
 | Tables and chairs | Standing bars, no seating | Smaller footprint, faster turnover |
 | Cash register | App-only ordering | Skip the line |
 
 ### C: COMBINE
+
+
 | Combine A | With B | Result |
-|-----------|--------|--------|
+| -----------|--------|--------|
 | Coffee shop | Coworking space | Pay for time, unlimited coffee |
 | Coffee shop | Library | Quiet focus space with drinks |
 | Coffee shop | Laundromat | Productive wait time |
 | Morning coffee | Fitness | Pre-workout café at gym |
 
 ### A: ADAPT
+
+
 | From | Idea | Application |
-|------|------|-------------|
+| ------|------|-------------|
 | Chipotle | Assembly line customization | Build-your-own drink bar |
 | Wine bars | Tasting flights | Coffee flight samplers |
 | Subscription boxes | Recurring delivery | Coffee subscription with café credits |
 | Airline lounges | Premium, calm space | Business-focused "executive café" |
 
 ### M: MODIFY
+
+
 | Element | Modification | Effect |
-|---------|--------------|--------|
+| ---------|--------------|--------|
 | Cup size | Only one (large) size | Simplicity, premium feel |
 | Hours | 24/7 operation | Night owl market |
 | Volume | Whisper-quiet policy | Focus-seeking customers |
 | Menu | Only 3 drinks | Mastery, faster service |
 
 ### P: PUT TO OTHER USES
+
+
 | Current Use | New Use | Market |
-|-------------|---------|--------|
+| -------------|---------|--------|
 | Morning coffee | Evening dessert destination | Post-dinner crowd |
 | Individual drinks | Coffee catering | Office deliveries |
 | Café space | Event venue | Private parties, book clubs |
 | Barista knowledge | Coffee education | Workshops, certifications |
 
 ### E: ELIMINATE
+
+
 | Eliminate | Result |
-|-----------|--------|
+| -----------|--------|
 | Wifi | Conversation-focused café |
 | All seating | Standing-only express |
 | Food | Pure coffee focus, lower complexity |
@@ -56,14 +68,17 @@
 | Menu boards | Surprise drink (trust the barista) |
 
 ### R: REVERSE
+
+
 | Current | Reversed | Possibility |
-|---------|----------|-------------|
+| ---------|----------|-------------|
 | Come to café | Café comes to you | Mobile coffee cart |
 | Buy what you want | Surprise subscription | Discover new drinks |
 | Individual drinks | Family-size carafe | Group-friendly |
 | Morning focus | Night-only café | After-dark atmosphere |
 
 **Top Ideas**:
+
 1. Pay-for-time coworking café (combine)
 2. Whisper-quiet focus café (modify)
 3. Coffee tasting flights (adapt)
@@ -125,6 +140,7 @@
 | Linear flow | Choose your path | Self-directed discovery |
 
 **Top Ideas**:
+
 1. Pre-populated template for instant value (reverse)
 2. Role-based 3-step onboarding (modify)
 3. "Quick win" mission with badge (combine + adapt)
@@ -184,6 +200,7 @@
 | Annual lump sum | Pay as you risk | Daily/weekly rates |
 
 **Top Ideas**:
+
 1. Smart home + insurance bundle for prevention (combine)
 2. Return unused premium to savings (combine)
 3. Pay-as-you-risk dynamic pricing (reverse)
@@ -193,7 +210,7 @@
 ## SCAMPER Quick Reference
 
 | Letter | Quick Prompt |
-|--------|--------------|
+| --------|--------------|
 | **S**ubstitute | What else? Who else? What other place/time/material? |
 | **C**ombine | What can we merge? What if we bundled? |
 | **A**dapt | What can we copy? What's similar elsewhere? |

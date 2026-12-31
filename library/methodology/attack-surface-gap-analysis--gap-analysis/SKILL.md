@@ -11,6 +11,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 > "Most dangerous endpoints are ones you never tested. JavaScript knows they exist. Caido says you never hit them. That gap is your untested attack surface."
 
 This skill compares two data sets:
+
 - **Declared endpoints**: API routes, fetch calls, XHR targets, GraphQL ops found in JS by jxscout and javascript-analysis agent
 - **Observed endpoints**: HTTP requests captured in Caido's proxy history
 
@@ -39,6 +40,7 @@ Contains **API Endpoint -> Field Inventory** table produced by javascript-analys
 ```
 
 Also contains:
+
 - **Intended Unauthenticated Flows** (routes without auth guards in JS routing)
 - **Client-Side Gating** (admin routes hidden by UI but potentially accessible server-side)
 
@@ -113,6 +115,7 @@ npx -y tsx ${CLAUDE_PLUGIN_ROOT}/skills/caido-mode/caido-client.ts search 'req.h
 Set difference: **declared** minus **observed**.
 
 For each unhit endpoint, record:
+
 - **Path**: Normalized endpoint path
 - **Method**: HTTP method if known from JS (GET/POST/PUT/DELETE/PATCH), or "UNKNOWN"
 - **Source**: Which JS file or jxscout match produced this endpoint
@@ -127,7 +130,7 @@ Also ID **partially observed** endpoints: paths in Caido but with different meth
 Apply cumulative scoring to each gap endpoint:
 
 | Indicator | Score | Pattern Examples |
-|-----------|-------|-----------------|
+| -----------|-------|-----------------|
 | **Admin/management path** | +5 | `/admin`, `/manage`, `/internal`, `/dashboard/admin`, `/backoffice`, `/ops` |
 | **Auth-related path** | +4 | `/auth`, `/login`, `/oauth`, `/token`, `/password`, `/mfa`, `/session`, `/verify` |
 | **Payment/financial path** | +4 | `/payment`, `/billing`, `/charge`, `/refund`, `/subscription`, `/invoice`, `/balance` |
@@ -179,7 +182,7 @@ For each DISPATCH hypothesis, include detailed entry:
 ## EXPLOITATION DECISION TREE
 
 | Observation | Action | Reference |
-|-------------|--------|-----------|
+| -------------|--------|-----------|
 | JS declares endpoint not seen in Caido at all | DISPATCH: unhit surface, needs active probing | [gap-analysis-overview.md](references/gap-analysis-overview.md) |
 | JS declares fields not seen in observed request bodies | ENRICH: potential mass assignment / hidden params | [js-endpoint-extraction.md](references/js-endpoint-extraction.md) |
 | JS declares admin routes with client-side gating | DISPATCH: BFLA candidate — server auth may be absent | [hidden-endpoint-patterns.md](references/hidden-endpoint-patterns.md) |
@@ -191,6 +194,7 @@ For each DISPATCH hypothesis, include detailed entry:
 ## FALSE POSITIVE CONSIDERATIONS
 
 Not every gap exploitable:
+
 - **Feature-flagged endpoints**: JS may contain code for unreleased features. Endpoint may not exist server-side.
 - **Deprecated endpoints**: JS bundles may reference old API versions removed.
 - **Role-restricted endpoints**: Some endpoints only reachable by specific user roles not available to tester.
@@ -203,7 +207,7 @@ Cross-reference client-side gating patterns from JS analysis application model. 
 ## TECHNIQUE REFERENCE INDEX
 
 | Reference | Covers |
-|-----------|--------|
+| -----------|--------|
 | [gap-analysis-overview.md](references/gap-analysis-overview.md) | Core concept, worked example, set difference methodology |
 | [js-endpoint-extraction.md](references/js-endpoint-extraction.md) | Parsing JS analysis output, jxscout match queries, path normalization |
 | [priority-scoring-framework.md](references/priority-scoring-framework.md) | Detailed scoring rubric with real-world examples |
@@ -214,7 +218,7 @@ Cross-reference client-side gating patterns from JS analysis application model. 
 These skills and agent definitions document tools and data sources gap-analysis depends on. Load or reference as needed:
 
 | Skill / Agent | Path | Relationship |
-|---------------|------|-------------|
+| ---------------|------|-------------|
 | **jxscout-static-analysis** | `${CLAUDE_PLUGIN_ROOT}/skills/jxscout-static-analysis/SKILL.md` | Authoritative reference for `get-matches`, `list-match-kinds`, and all 20+ match kinds. Use this for jxscout CLI syntax. |
 | **jxscout-findings** | `${CLAUDE_PLUGIN_ROOT}/skills/jxscout-findings/SKILL.md` | Triage and classification of jxscout findings (EXPLOIT/INVESTIGATE/NOTE/FALSE POSITIVE). Cross-reference when assessing gap priority. |
 | **jxscout-relationships** | `${CLAUDE_PLUGIN_ROOT}/skills/jxscout-relationships/SKILL.md` | JS file relationship mapping and lazy-loaded chunk discovery. Helps identify which JS bundles contain endpoint declarations. |

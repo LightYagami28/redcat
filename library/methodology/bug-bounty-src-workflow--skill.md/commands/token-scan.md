@@ -122,6 +122,7 @@ Look for: auto-swap with amountOutMin=0, rebase on every transfer.
 ## Output
 
 The scanner produces:
+
 - **Risk score** (0-100) based on finding severity
 - **Verdict** (CLEAN / LOW RISK / MEDIUM RISK / HIGH RISK / CRITICAL RISK)
 - **Individual findings** with file:line, code snippet, and recommendation

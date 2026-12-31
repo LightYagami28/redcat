@@ -23,6 +23,7 @@ crunch 8 8 0123456789 | hashcat -m 22000 hash.hc22000 --stdin
 ```
 
 ## Estimacion de Tamaño
+
 ```
 8 digitos:    100,000,000 lineas (~800MB)
 6 alfanum:    2,176,782,336 lineas (~19GB)

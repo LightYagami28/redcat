@@ -28,6 +28,8 @@ allowed-tools: Read,Grep,Glob,Bash
 ## Static Evasion
 
 ### AI Evasion Pipeline (Trae + Skills iteration)
+
+
 - **Signal**: payload detected by AV static signatures
 - **Hypothesis**: LLM source-code restructuring + a sandbox feedback loop can produce a different lossless binary every time
 - **Verify**: original payload → LLM restructures the source code → automated sandbox testing (VirusTotal/GreyNoise/local EDR) → compare detection results → iterate and optimize → per-build binary diversity
@@ -35,6 +37,8 @@ allowed-tools: Read,Grep,Glob,Bash
 - **Escalate**: use different variants across campaigns → reduce signature detectability
 
 ### LLVM IR Obfuscation + LLM Rule Reverse-Inference
+
+
 - **Signal**: EDR YARA rules or static signature matches
 - **Hypothesis**: an LLM analyzing AV YARA rules can reverse-infer the detection features, and IR-level obfuscation bypasses them
 - **Verify**: custom LLVM pass inserts bogus control flow / control-flow flattening at IR level → LLM analyzes AV YARA rules to reverse-infer detection features → LLM batch-generates variants → observe in sandbox → compare differences → infer detection logic → generate the next generation of bypass variants
@@ -42,6 +46,8 @@ allowed-tools: Read,Grep,Glob,Bash
 - **Escalate**: keep iterating → counter rule updates
 
 ### Ankou Poly Engine
+
+
 - **Signal**: need different implants across multiple operations
 - **Hypothesis**: a local LLM can rewrite the implant source each time, keeping functionality but changing structure
 - **Verify**: Ollama/LM Studio local LLM reads the implant source → rewrites structure while keeping functionality → each compile produces a meaningfully different binary
@@ -49,6 +55,8 @@ allowed-tools: Read,Grep,Glob,Bash
 - **Escalate**: large-scale deploy → a different binary per target
 
 ### COFF Mixing (object-file-level hiding)
+
+
 - **Signal**: need to hide malicious code at the compile/link stage
 - **Hypothesis**: spreading malicious code across multiple COFF objects instead of a single malicious segment defeats PE structure static analysis
 - **Verify**: at compile/link stage, mix malicious COFF objects with benign ones → malicious code spread across multiple COFFs → the final binary is a normal build artifact with no anomalous PE features
@@ -56,6 +64,8 @@ allowed-tools: Read,Grep,Glob,Bash
 - **Escalate**: supply-chain/build-time-level hiding → bypass all PE-level detection
 
 ### Egg Hunt No-Syscall On Disk
+
+
 - **Signal**: AV static scans detect syscall bytes (0F 05)
 - **Hypothesis**: embed random egg markers at compile time to replace syscalls, then swap in the real bytes at runtime
 - **Verify**: at compile time, embed an 8-byte random egg in the syscall stub instead of 0F05 → at runtime, SW4_HatchEggs() scans the .text section and replaces eggs with real syscall bytes
@@ -67,6 +77,8 @@ allowed-tools: Read,Grep,Glob,Bash
 ## User-Mode EDR Countermeasures
 
 ### AMSI WRITE RAID (zero-VirtualProtect bypass)
+
+
 - **Signal**: AMSI detects PowerShell/.NET payloads
 - **Hypothesis**: the AMSI call chain contains memory entries already marked Read/Write that can be overwritten directly without VirtualProtect
 - **Verify**: find the RW-marked memory entry in the AMSI call chain → overwrite AmsiScanBuffer directly → do not change any memory protection attributes → EDR cannot detect by hooking VirtualProtect → the same class of flaw exists in both clr.dll (PowerShell v5) and coreclr.dll (PowerShell v7) → bypass CFG: indirect call via guard_dispatch_icall_fptr
@@ -74,6 +86,8 @@ allowed-tools: Read,Grep,Glob,Bash
 - **Escalate**: AMSI bypassed → execute any PowerShell payload
 
 ### AMSI 5-Layer Composite Bypass
+
+
 - **Signal**: a single AMSI bypass technique is detected
 - **Hypothesis**: a multi-layer combination keeps backups when any layer fails
 - **Verify**: (1) patch offset 0x14 instead of the entry point (2) zero-length buffer (3) hardware breakpoint bypass (4) DLL loading blocks DEBUG_PROCESS/NtCreateSection hooks (5) Transactional NTFS disk-load bypass
@@ -81,6 +95,8 @@ allowed-tools: Read,Grep,Glob,Bash
 - **Escalate**: defense in depth → even EDR updates must break through each layer one by one
 
 ### Full ETW Disablement
+
+
 - **Signal**: EDR relies on ETW telemetry (almost all modern EDRs)
 - **Hypothesis**: kernel callback removal of the ETW TI provider can cut off the EDR telemetry source
 - **Verify**: enumerate ETW providers → find the Threat Intelligence provider registered by the EDR → use RTCore64.sys arbitrary physical memory read/write → overwrite the ETW TI provider callback pointer
@@ -88,6 +104,8 @@ allowed-tools: Read,Grep,Glob,Bash
 - **Escalate**: ETW blinded → perform high-detection-risk operations
 
 ### PowerShell Evasion System
+
+
 - **Signal**: PowerShell scripts blocked by triple detection: AMSI + ScriptBlock logging + CLM
 - **Hypothesis**: AMSI Provider reflection patching + ScriptBlock logging bypass + CLM bypass can be combined
 - **Verify**: AMSI Provider reflection patching (covers both script and assembly::load() scenarios) → ScriptBlock logging bypass → FullBypass AMSI+CLM combined bypass → get a FullLanguage-mode reverse shell

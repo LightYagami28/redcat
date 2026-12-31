@@ -14,6 +14,7 @@ Optimize for fast feedback on critical security issues. Skip exhaustive enumerat
 ## Phase 1: Rapid Orientation
 
 **Whitebox (source available)**
+
 - Focus on recent changes: git diffs, new commits, modified files—these are most likely to contain fresh bugs
 - Run a fast static triage on changed files first (`semgrep`, then targeted `sg` queries)
 - Run at least one lightweight AST pass (`sg` or Tree-sitter) so structural mapping is not skipped
@@ -24,6 +25,7 @@ Optimize for fast feedback on critical security issues. Skip exhaustive enumerat
 - Check if security controls were modified or bypassed
 
 **Blackbox (no source)**
+
 - Map authentication and critical user flows
 - Identify exposed endpoints and entry points
 - Skip deep content discovery—test what's immediately accessible
@@ -40,6 +42,7 @@ Test in priority order:
 6. **Exposed secrets** - hardcoded credentials, API keys, config files
 
 Skip for quick scans:
+
 - Exhaustive subdomain enumeration
 - Full directory bruteforcing
 - Low-severity information disclosure

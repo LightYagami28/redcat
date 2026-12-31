@@ -48,7 +48,7 @@ Methodology for comparing findings across multiple recon waves on the same targe
 ### Delta Categories
 
 | Category | Label | Meaning | Example |
-|----------|-------|---------|---------|
+| ----------|-------|---------|---------|
 | NEW | ++ | Finding that didn't exist in any prior wave | `Port 3306 (MySQL) now OPEN` |
 | REGRESSION | -- | Service that was accessible but is now blocked | `XMLRPC 200 -> 405 (hardened)` |
 | PERSISTENT | == | Vulnerability unchanged across all waves | `CORS still reflecting since wave6` |
@@ -58,6 +58,7 @@ Methodology for comparing findings across multiple recon waves on the same targe
 ### REVERSED — Special Category
 
 Reversed findings are regressions that later reverted to the original vulnerable state. This happens when:
+
 - A WAF rule was applied temporarily then removed (common on GoDaddy/Cloudflare shared hosting)
 - A plugin security update was rolled back
 - Infrastructure was redeployed without the hardening
@@ -67,7 +68,7 @@ Reversed findings are regressions that later reverted to the original vulnerable
 ### Fields to Compare Per Target
 
 | Field | How to Check | What Delta Means |
-|-------|-------------|------------------|
+| -------|-------------|------------------|
 | XMLRPC status | HTTP status of POST /xmlrpc.php | 200 -> 405 = REGRESSION (hardened) |
 | CORS headers | ACAO + ACAC on /wp/v2/users | Reflecting -> No headers = REGRESSION |
 | WP Users | Count from /wp/v2/users | Count change = CHANGE |

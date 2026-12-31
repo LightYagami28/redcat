@@ -36,7 +36,7 @@ Use fingerprints as clustering pivots, not final proof:
 C2 often checks in at configurable intervals with optional jitter. Build an interval table:
 
 | Feature | Suspicious when |
-|---|---|
+| ---|---|
 | Inter-arrival time | Regular interval or randomized bounded jitter |
 | Byte symmetry | Small request, small predictable response over long window |
 | Destination stability | Same host/URI path with repeated cadence |

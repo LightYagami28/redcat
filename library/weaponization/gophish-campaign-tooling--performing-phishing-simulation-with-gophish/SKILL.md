@@ -61,6 +61,7 @@ mitre_f3:
 Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
 
 ## Overview
+
 GoPhish is an open-source phishing simulation framework used by security teams to conduct authorized phishing awareness campaigns. It provides campaign management, email template creation, landing page cloning, and comprehensive reporting. This skill covers deploying GoPhish, creating realistic phishing scenarios, and analyzing campaign results to measure and improve organizational resilience.
 
 
@@ -72,7 +73,8 @@ GoPhish is an open-source phishing simulation framework used by security teams t
 - When validating security controls through hands-on testing
 
 ## Prerequisites
-- GoPhish binary or Docker image (https://github.com/gophish/gophish)
+
+- GoPhish binary or Docker image (<https://github.com/gophish/gophish>)
 - SMTP server or relay for sending test emails
 - Written authorization from management for phishing simulation
 - Target email list (HR-approved)
@@ -82,12 +84,15 @@ GoPhish is an open-source phishing simulation framework used by security teams t
 ## Key Concepts
 
 ### GoPhish Architecture
+
+
 - **Admin Panel**: Web UI for campaign management (default port 3333)
 - **Phishing Server**: Serves landing pages and tracks clicks (default port 80/443)
 - **SMTP Configuration**: Outbound email sending profile
 - **Campaign Engine**: Orchestrates email delivery, tracking, and reporting
 
 ### Campaign Components
+
 1. **Sending Profile**: SMTP server configuration for outbound email
 2. **Email Template**: The phishing email content with tracking
 3. **Landing Page**: The fake page users are directed to
@@ -97,6 +102,7 @@ GoPhish is an open-source phishing simulation framework used by security teams t
 ## Workflow
 
 ### Step 1: Deploy GoPhish
+
 ```bash
 # Docker deployment
 docker pull gophish/gophish
@@ -110,40 +116,50 @@ chmod +x gophish
 ```
 
 ### Step 2: Configure Sending Profile
+
+
 - Name: "Internal Mail Server"
-- SMTP From: awareness-test@yourdomain.com
+- SMTP From: <awareness-test@yourdomain.com>
 - Host: smtp.yourdomain.com:587
 - Username/Password: Service account credentials
 - Enable TLS
 
 ### Step 3: Create Email Template
+
+
 - Use realistic scenarios: password reset, IT notification, HR update
 - Include GoPhish tracking pixel: `{{.Tracker}}`
 - Include phishing link: `{{.URL}}`
 - Personalize with `{{.FirstName}}`, `{{.LastName}}`, `{{.Position}}`
 
 ### Step 4: Create Landing Page
+
 - Clone legitimate login page using GoPhish's import feature
 - Enable credential capture (for authorized testing only)
 - Configure redirect to training page after submission
 - Add SSL certificate for HTTPS
 
 ### Step 5: Import Users and Launch Campaign
+
+
 - Import CSV with: First Name, Last Name, Email, Position
 - Set campaign schedule (stagger sends to avoid detection)
 - Launch and monitor in real-time
 
 ### Step 6: Analyze Results with process.py
+
 Use the automation script to pull campaign data via GoPhish API and generate detailed analytics reports.
 
 ## Tools & Resources
-- **GoPhish**: https://getgophish.com/
-- **GoPhish API Docs**: https://docs.getgophish.com/api-documentation/
-- **GoPhish GitHub**: https://github.com/gophish/gophish
-- **Evilginx2** (for advanced AiTM testing): https://github.com/kgretzky/evilginx2
-- **King Phisher**: https://github.com/rsmusllp/king-phisher
+- **GoPhish**: <https://getgophish.com/>
+- **GoPhish API Docs**: <https://docs.getgophish.com/api-documentation/>
+- **GoPhish GitHub**: <https://github.com/gophish/gophish>
+- **Evilginx2** (for advanced AiTM testing): <https://github.com/kgretzky/evilginx2>
+- **King Phisher**: <https://github.com/rsmusllp/king-phisher>
 
 ## Validation
+
+
 - Successfully deploy GoPhish and access admin panel
 - Create and send a test phishing email to a test mailbox
 - Capture simulated credentials on landing page

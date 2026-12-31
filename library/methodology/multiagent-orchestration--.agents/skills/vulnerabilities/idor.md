@@ -10,24 +10,29 @@ Object-level authorization failures (BOLA/IDOR) lead to cross-account data expos
 ## Attack Surface
 
 **Scope**
+
 - Horizontal access: access another subject's objects of the same type
 - Vertical access: access privileged objects/actions (admin-only, staff-only)
 - Cross-tenant access: break isolation boundaries in multi-tenant systems
 - Cross-service access: token or context accepted by the wrong service
 
 **Reference Locations**
+
 - Paths, query params, JSON bodies, form-data, headers, cookies
 - JWT claims, GraphQL arguments, WebSocket messages, gRPC messages
 
 **Identifier Forms**
+
 - Integers, UUID/ULID/CUID, Snowflake, slugs
 - Composite keys (e.g., `{orgId}:{userId}`)
 - Opaque tokens, base64/hex-encoded blobs
 
 **Relationship References**
+
 - parentId, ownerId, accountId, tenantId, organization, teamId, projectId, subscriptionId
 
 **Expansion/Projection Knobs**
+
 - `fields`, `include`, `expand`, `projection`, `with`, `select`, `populate`
 - Often bypass authorization in resolvers or serializers
 
@@ -45,6 +50,7 @@ Object-level authorization failures (BOLA/IDOR) lead to cross-account data expos
 ## Reconnaissance
 
 **Parameter Analysis**
+
 - Pagination/cursors: `page[offset]`, `page[limit]`, `cursor`, `nextPageToken` (often reveal or accept cross-tenant/state)
 - Directory/list endpoints as seeders: search/list/suggest/export often leak object IDs for secondary exploitation
 - Find undocumented params with `arjun -u <url>` (GET) or `arjun -u <url> -m POST` —
@@ -52,6 +58,7 @@ Object-level authorization failures (BOLA/IDOR) lead to cross-account data expos
   that frequently widen the IDOR surface.
 
 **Enumeration Techniques**
+
 - Alternate types: `{"id":123}` vs `{"id":"123"}`, arrays vs scalars, objects vs scalars
 - Edge values: null/empty/0/-1/MAX_INT, scientific notation, overflows
 - Duplicate keys/parameter pollution: `id=1&id=2`, JSON duplicate keys `{"id":1,"id":2}` (parser precedence)
@@ -59,6 +66,7 @@ Object-level authorization failures (BOLA/IDOR) lead to cross-account data expos
 - Path traversal-like in virtual file systems: `/files/user_123/../../user_456/report.csv`
 
 **UUID/Opaque ID Sources**
+
 - Logs, exports, JS bundles, analytics endpoints, emails, public activity
 - Time-based IDs (UUIDv1, ULID) may be guessable within a window
 
@@ -139,20 +147,24 @@ query IDOR {
 ## Bypass Techniques
 
 **Parser & Transport**
+
 - Content-type switching: `application/json` ↔ `application/x-www-form-urlencoded` ↔ `multipart/form-data`
 - Method tunneling: `X-HTTP-Method-Override`, `_method=PATCH`; or using GET on endpoints incorrectly accepting state changes
 - JSON duplicate keys/array injection to bypass naive validators
 
 **Parameter Pollution**
+
 - Duplicate parameters in query/body to influence server-side precedence (`id=123&id=456`); try both orderings
 - Mix case/alias param names so gateway and backend disagree (userId vs userid)
 
 **Cache & Gateway**
+
 - CDN/proxy key confusion: responses keyed without Authorization or tenant headers expose cached objects to other users
 - Manipulate Vary and Accept headers
 - Redirect chains and 304/206 behaviors can leak content across tenants
 
 **Race Windows**
+
 - Time-of-check vs time-of-use: change the referenced ID between validation and execution using parallel requests
 
 **Blind Channels**

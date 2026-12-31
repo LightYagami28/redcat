@@ -57,6 +57,7 @@ curl -s -X POST http://localhost:8888/notify \
 ## Suggestion Engine Logic
 
 Based on current access level and host OS:
+
 1. If user-level → suggest privesc (check sudo, SUID, kernel, services)
 2. If root/SYSTEM → suggest credential harvesting (hashes, SSH keys, configs)
 3. If on AD domain → suggest lateral movement (PTH, delegation, ACLs)

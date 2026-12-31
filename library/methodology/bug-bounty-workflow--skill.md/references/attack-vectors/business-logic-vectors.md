@@ -1,6 +1,8 @@
 # Business Logic Attack Vectors
 
 ## State Machine
+
+
 - Skip workflow state (pending → completed without approved)
 - Replay completed transition
 - Reverse completed action to recover assets
@@ -9,6 +11,8 @@
 - OAuth account linking abuse: link attacker's OAuth to victim's primary account
 
 ## Limits & Caps
+
+
 - Rate limit bypass (IP headers, parallel accounts)
 - Allowance decrement race (TOCTOU)
 - Max withdrawal split into sub-limit chunks
@@ -16,6 +20,8 @@
 - GraphQL batching to bypass rate limits (1000 queries in one request)
 
 ## Payments & Deposits
+
+
 - Negative or zero amount accepted
 - Price captured at order time, fulfilled at different price
 - Coupon stacking beyond intended limits
@@ -25,12 +31,16 @@
 - CD key / license key extraction via API enumeration
 
 ## Rewards & Incentives
+
+
 - Self-referral across accounts
 - Circular referral chain
 - Double-claim via revert/reset
 - Airdrop Sybil: multiple wallets, one entity
 
 ## Cross-Feature
+
+
 - Deprecated endpoint bypasses new validation
 - Webhook triggers privileged action when crafted
 - Import/export bypasses create/update validation
@@ -40,6 +50,8 @@
 - Template rendering: SSTI via email templates, markdown renderers
 
 ## Identity & Account
+
+
 - Account merge to combine limits
 - Delete + re-register to reset flags
 - Pending action hijack (token not bound to requesting account)

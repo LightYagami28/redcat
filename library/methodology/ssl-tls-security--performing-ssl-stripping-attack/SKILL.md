@@ -199,7 +199,7 @@ ping -c 1 192.168.1.1
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------|------------|
 | **SSL Stripping** | Downgrade attack that intercepts HTTP-to-HTTPS redirects, maintaining encrypted connection to the server while serving cleartext HTTP to the victim |
 | **HSTS (HTTP Strict Transport Security)** | HTTP response header that instructs browsers to only connect via HTTPS for a specified duration, preventing SSL stripping in subsequent visits |
 | **HSTS Preloading** | Submission of domains to browser-maintained lists that enforce HTTPS from the very first connection, closing the first-visit vulnerability window |
@@ -222,6 +222,7 @@ ping -c 1 192.168.1.1
 **Context**: A bank deployed HSTS on their online banking portal (banking.example.com) six months ago and wants to verify it effectively prevents SSL stripping. The assessment is authorized to test from a workstation on the same VLAN as the test environment using dedicated test accounts.
 
 **Approach**:
+
 1. Verify HSTS header presence and values: `curl -sI https://banking.example.com | grep -i strict` reveals `max-age=31536000; includeSubDomains; preload`
 2. Check HSTS preload status: confirmed the domain is on Chrome and Firefox preload lists
 3. Set up Bettercap with ARP spoofing and SSL stripping against a test workstation
@@ -231,6 +232,7 @@ ping -c 1 192.168.1.1
 7. Test subdomain api.banking.example.com -- not on preload list, SSL stripping succeeds on first visit before HSTS header is cached
 
 **Pitfalls**:
+
 - Testing with a browser that already has HSTS cached for the target domain and concluding HSTS works, when a first-time visitor might be vulnerable
 - Not testing subdomains separately -- `includeSubDomains` only works after the parent domain's HSTS header is received
 - Forgetting to test mobile applications which may not respect HSTS headers at all

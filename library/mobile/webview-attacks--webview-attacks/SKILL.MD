@@ -25,6 +25,7 @@ aapt dump xmltree app.apk AndroidManifest.xml | grep -A5 "exported"
 ## Attack Surface Overview
 
 WebViews are a high-value target because they:
+
 - Can access app cookies, local storage, and session data
 - May expose native functionality via JavaScript bridges
 - Often have misconfigured file access settings
@@ -64,6 +65,7 @@ Look for exported activities with VIEW+BROWSABLE intent filters:
 ```
 
 **Red flags:**
+
 - `android:exported="true"` with VIEW intent
 - Custom schemes that route to WebView activities
 - Multiple intent-filter paths (one for external browser, one for internal WebView)
@@ -86,7 +88,7 @@ Note the bridge object names (e.g., `javascriptBridge`, `xbridge`, `AndroidInter
 Check these critical settings in the decompiled code:
 
 | Setting | Method | Risk if Enabled |
-|---------|--------|----------------|
+| ---------|--------|----------------|
 | File access | `setAllowFileAccess(true)` | Read `file://` paths |
 | Universal file URL access | `setAllowUniversalAccessFromFileURLs(true)` | Cross-origin file access (deprecated) |
 | File URL access | `setAllowFileAccessFromFileURLs(true)` | File scheme cross-origin (deprecated) |
@@ -94,6 +96,7 @@ Check these critical settings in the decompiled code:
 | Mixed content | `setMixedContentMode()` | HTTP content in HTTPS context |
 
 **Default behavior:**
+
 - Android R+: `setAllowFileAccess()` defaults to `false`
 - Jelly Bean+: Universal/file URL access defaults to `false`
 - JavaScript defaults to `false`
@@ -210,6 +213,7 @@ xbridge.invokeMethod(payload);
 ```
 
 **Common handler names to try:**
+
 - `toBase64`, `fromBase64`
 - `readFile`, `writeFile`
 - `getCookies`, `setCookies`

@@ -6,7 +6,7 @@
 ## 代码审计分类
 
 | 类型 | 工具/项目 | 语言 |
-|------|-----------|------|
+| ------|-----------|------|
 | Java审计 | java-audit-skills | Java |
 | PHP审计 | PHP Code Audit Skill | PHP |
 | 通用审计 | Code Audit (55+漏洞类型) | 多语言 |
@@ -17,14 +17,20 @@
 ## 常见漏洞类型（55+）
 
 ### 注入类
+
+
 - SQL注入、NoSQL注入、命令注入、LDAP注入、XPath注入
 - 模板注入（SSTI）、反序列化、XXE
 
 ### 认证/授权类
+
+
 - 硬编码凭据、弱密码策略、Session固定
 - JWT攻击、OAuth滥用、权限提升
 
 ### 数据处理类
+
+
 - 路径遍历、文件上传、文件包含
 - SSRF、XXE、开放重定向
 - 敏感信息泄露
@@ -32,32 +38,38 @@
 ### 框架特定
 
 **Spring:**
+
 - SPEL注入
 - Actuator未授权访问
 - Spring Security绕过
 
 **Django:**
+
 - 模板注入
 - ORM注入
 - DEBUG模式泄露
 
 **Laravel:**
+
 - 反序列化（CVE-2021-3129）
 - Debug模式泄露
 - Env文件泄露
 
 **PHP:**
+
 - 伪协议利用
 - 变量覆盖（extract）
 - 反序列化（__wakeup/__destruct）
 - 文件包含
 
 **Node.js:**
+
 - 原型链污染
 - 模板注入（EJS/Pug/Jade）
 - 命令注入（child_process）
 
 **Python:**
+
 - SSTI（Jinja2/Twig）
 - 反序列化（pickle）
 - 命令注入（os.system/subprocess）
@@ -95,6 +107,7 @@
 ## 危险函数清单
 
 ### PHP
+
 ```php
 // 命令执行
 system(), exec(), passthru(), shell_exec(), popen(), proc_open()
@@ -115,6 +128,7 @@ echo, print, printf
 ```
 
 ### Python
+
 ```python
 # 命令执行
 os.system(), os.popen(), subprocess.call(), subprocess.Popen()
@@ -128,6 +142,7 @@ cursor.execute("SELECT * FROM users WHERE id=" + user_id)
 ```
 
 ### Java
+
 ```java
 // 命令执行
 Runtime.getRuntime().exec()
@@ -190,6 +205,7 @@ select call, "Potential command injection via string concatenation"
 - 4大审计维度：代码安全、数据安全、接口安全、业务逻辑
 
 ### 小程序特有风险
+
 ```
 1. API密钥泄露（app.js, config.js）
 2. 接口未授权（无token验证）

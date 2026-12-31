@@ -6,12 +6,13 @@ description: ffuf fuzzing syntax with matcher/filter strategy and non-interactiv
 # ffuf CLI Playbook
 
 Official docs:
-- https://github.com/ffuf/ffuf
+- <https://github.com/ffuf/ffuf>
 
 Canonical syntax:
 `ffuf -w <wordlist> -u <url_with_FUZZ> [flags]`
 
 High-signal flags:
+
 - `-u <url>` target URL containing `FUZZ`
 - `-w <wordlist>` wordlist input (supports `KEYWORD` mapping via `-w file:KEYWORD`)
 - `-mc <codes>` match status codes
@@ -33,6 +34,7 @@ Agent-safe baseline for automation:
 `ffuf -w wordlist.txt -u https://target.tld/FUZZ -mc 200,204,301,302,307,401,403,405 -ac -t 20 -rate 50 -timeout 10 -noninteractive -of json -o ffuf.json`
 
 Common patterns:
+
 - Basic path fuzzing:
   `ffuf -w /path/wordlist.txt -u https://target.tld/FUZZ -mc 200,204,301,302,307,401,403 -ac -t 40 -rate 200 -noninteractive`
 - Vhost fuzzing:
@@ -47,17 +49,20 @@ Common patterns:
   `ffuf -w wordlist.txt -u https://target.tld/FUZZ -x http://127.0.0.1:48080 -mc 200,301,302,403 -ac -noninteractive`
 
 Critical correctness rules:
+
 - `FUZZ` must appear exactly at the mutation point in URL/header/body.
 - If using `-w file:KEYWORD`, that same `KEYWORD` must be present in URL/header/body.
 - Always include `-noninteractive` in agent/script execution to prevent ffuf console mode from swallowing subsequent shell commands.
 - Save structured output with `-of json -o <file>` for deterministic parsing.
 
 Usage rules:
+
 - Prefer explicit matcher/filter strategy (`-mc`/`-fc`/`-fs`) over default-only output.
 - Start conservative (`-rate`, `-t`) and scale only if target tolerance is known.
 - Do not use `-h`/`--help` during normal execution unless absolutely necessary.
 
 Failure recovery:
+
 - If ffuf drops into interactive mode, send `C-c` and rerun with `-noninteractive`.
 - If response noise is too high, tighten `-mc/-fc/-fs` instead of increasing load.
 - If runtime is too long, lower `-rate/-t` and tighten scope.

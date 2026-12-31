@@ -1,6 +1,7 @@
 # API Reference: Cloud Storage Access Pattern Analysis
 
 ## AWS CLI - CloudTrail Lookup
+
 ```bash
 aws cloudtrail lookup-events \
   --lookup-attributes AttributeKey=ResourceType,AttributeValue=AWS::S3::Object \
@@ -9,6 +10,7 @@ aws cloudtrail lookup-events \
 ```
 
 ## CloudTrail S3 Data Event Structure
+
 ```json
 {
   "EventTime": "2024-01-15T10:30:00Z",
@@ -19,8 +21,10 @@ aws cloudtrail lookup-events \
 ```
 
 ## Key S3 Event Names
+
+
 | Event | Meaning |
-|-------|---------|
+| -------|---------|
 | GetObject | Object download |
 | PutObject | Object upload |
 | DeleteObject | Object deletion |
@@ -29,14 +33,17 @@ aws cloudtrail lookup-events \
 | PutBucketPolicy | Policy modification |
 
 ## Detection Thresholds
+
+
 | Anomaly | Threshold | Severity |
-|---------|-----------|----------|
+| ---------|-----------|----------|
 | Bulk download | >100 GetObject/hr per user | Critical |
 | After-hours | Access outside 08:00-18:00 UTC | Medium |
 | New source IP | IP not in 30-day baseline | High |
 | Enumeration | >20 ListBucket per user | High |
 
 ## boto3 CloudTrail Client (alternative)
+
 ```python
 import boto3
 client = boto3.client("cloudtrail")

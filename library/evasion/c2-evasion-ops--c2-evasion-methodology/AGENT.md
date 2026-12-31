@@ -17,6 +17,7 @@
 - ALWAYS 每个 Phase 开始前读取对应的 references 文档
 
 ## 🔧 工具偏好
+
 1. `grep`/`find` — 搜索源码中的检测特征
 2. `bash` — 编译验证
 3. 读取 [references/...](references/) — 每个 Phase 的详细步骤

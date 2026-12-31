@@ -6,14 +6,16 @@ description: Subfinder passive subdomain enumeration syntax, source controls, an
 # Subfinder CLI Playbook
 
 Official docs:
+
 - https://docs.projectdiscovery.io/opensource/subfinder/usage
-- https://docs.projectdiscovery.io/opensource/subfinder/running
-- https://github.com/projectdiscovery/subfinder
+- <https://docs.projectdiscovery.io/opensource/subfinder/running>
+- <https://github.com/projectdiscovery/subfinder>
 
 Canonical syntax:
 `subfinder [flags]`
 
 High-signal flags:
+
 - `-d <domain>` single domain
 - `-dL <file>` domain list
 - `-all` include all sources
@@ -35,6 +37,7 @@ Agent-safe baseline for automation:
 `subfinder -d example.com -all -recursive -rl 20 -timeout 30 -silent -oJ -o subfinder.jsonl`
 
 Common patterns:
+
 - Standard passive enum:
   `subfinder -d example.com -silent -o subs.txt`
 - Broad-source passive enum:
@@ -47,17 +50,20 @@ Common patterns:
   `subfinder -d example.com -all -recursive -proxy http://127.0.0.1:48080 -silent -oJ -o subfinder_proxy.jsonl`
 
 Critical correctness rules:
+
 - `-cs` is useful only with JSON output (`-oJ`).
 - Many sources require API keys in provider config; low results can be config-related, not target-related.
 - `-nW` performs active resolution/filtering and can drop passive-only hits.
 - Keep passive enum first, then validate with `httpx`.
 
 Usage rules:
+
 - Keep output files explicit when chaining to `httpx`/`nuclei`.
 - Use `-rl/-rls` when providers throttle aggressively.
 - Do not use `-h`/`--help` for routine tasks unless absolutely necessary.
 
 Failure recovery:
+
 - If results are unexpectedly low, rerun with `-all` and verify provider config/API keys.
 - If provider errors appear, lower `-rl` and apply `-rls` per source.
 - If runs take too long, lower scope or split domain batches.

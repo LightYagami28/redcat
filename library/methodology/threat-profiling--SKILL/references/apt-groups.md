@@ -5,7 +5,7 @@ Reference for selecting specific APT groups to emulate. Use this when the client
 ## APT29 (Cozy Bear / Nobelium / Midnight Blizzard)
 
 | Field | Detail |
-|-------|--------|
+| -------|--------|
 | **Attribution** | Russia (SVR) |
 | **Targets** | Government, technology, think tanks, diplomatic |
 | **Motivation** | Espionage |
@@ -13,8 +13,9 @@ Reference for selecting specific APT groups to emulate. Use this when the client
 | **Notable** | SolarWinds supply chain (2020), OAuth abuse, cloud targeting |
 
 **Key TTPs:**
-| ID | Technique |
-|----|-----------|
+
+| ID | Technique |
+| ----|-----------|
 | T1195.002 | Supply Chain Compromise: Compromise Software Supply Chain |
 | T1078.004 | Valid Accounts: Cloud Accounts |
 | T1550.001 | Use Alternate Authentication Material: Application Access Token |
@@ -117,7 +118,7 @@ Reference for selecting specific APT groups to emulate. Use this when the client
 Quick lookup for engagement scoping:
 
 | Target Industry | Primary Threat | Secondary Threat |
-|----------------|---------------|-----------------|
+| ----------------|---------------|-----------------|
 | Financial | FIN7, Lazarus | APT41 |
 | Government | APT29, APT28 | Lazarus |
 | Technology | APT41, APT29 | FIN7 |

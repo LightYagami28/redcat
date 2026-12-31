@@ -40,6 +40,7 @@ or
 - Affected rule protects a crown-jewel asset listed in the questionnaire.
 
 **Never change severity:**
+
 - Based on vibes or risk appetite. Always tie to a specific factor in the engagement context.
 - Beyond one step. Critical → Medium in one move is suspicious; prefer Critical → High, then let the operator decide.
 

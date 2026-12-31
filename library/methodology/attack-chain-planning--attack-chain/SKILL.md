@@ -26,7 +26,7 @@ description: Use for authorized multi-stage attack-path planning and orchestrati
 以下场景**必须**先经过本 Skill 做全链路规划，再分发到具体子 Skill 执行：
 
 | 场景 | 为什么需要编排 |
-|------|--------------|
+| ------|--------------|
 | "帮我做一次完整的渗透测试" | 需要规划从信息收集到报告的全流程 |
 | "从外网打到域控" | 跨越边界突破→提权→横向→AD 多个阶段 |
 | "HW 攻防演练" | 需要完整攻击链 + 隐蔽性 + 痕迹清理 |
@@ -41,6 +41,7 @@ description: Use for authorized multi-stage attack-path planning and orchestrati
 | "钓鱼 + 后渗透" | 初始访问 + 后续利用组合 |
 
 **单阶段任务不需要经过本 Skill**：
+
 - 只做端口扫描 → 直接去 `pentest-tools/`
 - 只做 SQL 注入 → 直接去 `pentest-tools/`
 - 只做 APK 逆向 → 直接去 `apk-reverse/`
@@ -113,6 +114,7 @@ nmap -sV -sC -iL targets.txt -oA nmap_results
 ```
 
 **实战要点**：
+
 - 通过企查查/天眼查获取子公司列表，扩大攻击面
 - 关注测试环境（test.、dev.、staging.）和新上线系统
 - 证书透明度日志（crt.sh）发现隐藏域名
@@ -137,6 +139,7 @@ done
 ```
 
 **高价值目标**：
+
 - 云服务 AK/SK（阿里云、AWS、Azure）
 - 数据库连接字符串
 - JWT 密钥
@@ -154,6 +157,7 @@ done
 ```
 
 **信息来源**：
+
 - 脉脉/LinkedIn 部门架构
 - 企业公众号/官网团队介绍
 - 招聘信息（技术栈暴露）
@@ -180,7 +184,7 @@ wpscan --url https://target.com --enumerate p,t,u
 ### 2.1 Web 漏洞利用（高频突破点）
 
 | 漏洞类型 | 检测工具 | 利用方式 |
-|---------|---------|---------|
+| ---------|---------|---------|
 | SQL 注入 | sqlmap | 数据提取 → 写 shell → OS 命令 |
 | SSTI | sstimap | 模板注入 → RCE |
 | 文件上传 | 手工 + Burp | Webshell → 反弹 shell |
@@ -203,11 +207,13 @@ nuclei -l alive.txt -severity critical,high -tags cve,sqli,rce -o vulns.txt
 ### 2.2 供应链攻击
 
 **攻击路径**：
+
 1. 识别目标使用的第三方组件/服务商
 2. 攻击供应商获取代码签名/更新推送权限
 3. 通过合法更新通道投递恶意载荷
 
 **常见入口**：
+
 - 开源组件投毒（npm/pip/maven）
 - SaaS 服务商 API 滥用
 - 外包人员权限利用
@@ -225,6 +231,7 @@ nuclei -l alive.txt -severity critical,high -tags cve,sqli,rce -o vulns.txt
 ```
 
 **载荷类型**：
+
 - Office 宏文档（.docm/.xlsm）
 - LNK 快捷方式（伪装 PDF）
 - HTML 走私（HTML Smuggling）
@@ -232,6 +239,7 @@ nuclei -l alive.txt -severity critical,high -tags cve,sqli,rce -o vulns.txt
 - OneNote 嵌入脚本
 
 **OAuth 钓鱼**（2025 新趋势）：
+
 - 构造恶意 OAuth 应用请求权限
 - 用户授权后获取邮箱/文件访问权限
 - 无需密码，绕过 MFA
@@ -239,7 +247,7 @@ nuclei -l alive.txt -severity critical,high -tags cve,sqli,rce -o vulns.txt
 ### 2.4 近源渗透（Physical Access）
 
 | 手法 | 工具 | 效果 |
-|------|------|------|
+| ------|------|------|
 | BadUSB | Rubber Ducky / WiFi Ducky | 键盘注入 → 反弹 shell |
 | 恶意充电宝 | O.MG Cable | 伪装数据线植入后门 |
 | WiFi 钓鱼 | Fluxion / WiFi Pineapple | 伪造热点 → 凭据捕获 |
@@ -454,7 +462,7 @@ certipy req -u user@domain -p password -ca CA-NAME -template VulnTemplate
 ### 5.1 Windows 持久化
 
 | 技术 | 隐蔽性 | 检测难度 |
-|------|:---:|:---:|
+| ------|:---:|:---:|
 | 计划任务 | 中 | 低 |
 | 注册表 Run 键 | 低 | 低 |
 | WMI 事件订阅 | 高 | 高 |
@@ -547,7 +555,7 @@ systemctl enable update.service
 ### 6.3 C2 框架选择
 
 | 框架 | 特点 | 适用场景 |
-|------|------|---------|
+| ------|------|---------|
 | Cobalt Strike | 成熟稳定，团队协作 | 大型红队行动 |
 | Sliver | 开源，Go 编写 | 预算有限 |
 | Havoc | 现代化，模块化 | 需要定制 |
@@ -600,7 +608,7 @@ touch -t 202301010000 /path/to/file
 ### 典型失败案例
 
 | 失败原因 | 后果 | 教训 |
-|---------|------|------|
+| ---------|------|------|
 | 未清除 Mimikatz 内存 dump | 蓝队溯源完整攻击路径 | 操作后立即清理 |
 | C2 域名被威胁情报标记 | 首次连接即被拦截 | 使用新注册域名 + 域前置 |
 | 钓鱼邮件触发 DLP 告警 | 蓝队提前预警 | 测试邮件网关规则 |
@@ -611,21 +619,27 @@ touch -t 202301010000 /path/to/file
 ## 工具速查表
 
 ### 信息收集
+
 `subfinder` `amass` `httpx` `naabu` `katana` `gau` `dnsx` `nmap` `whatweb` `wpscan`
 
 ### 漏洞利用
+
 `nuclei` `sqlmap` `sstimap` `xsstrike` `burpsuite` `metasploit`
 
 ### 权限提升
+
 `winPEAS` `linpeas` `GodPotato` `PrintSpoofer` `watson`
 
 ### 横向移动
+
 `mimikatz` `crackmapexec/netexec` `impacket` `bloodhound` `certipy` `coercer` `responder` `evil-winrm`
 
 ### C2 框架
+
 `cobalt-strike` `sliver` `havoc` `mythic` `adaptixc2`
 
 ### 近源渗透
+
 `fluxion` `aircrack-ng` `proxmark3` `rubber-ducky` `wifi-pineapple`
 
 ---
@@ -633,7 +647,7 @@ touch -t 202301010000 /path/to/file
 ## 与本包其他 Skill 的关系
 
 | 需求 | 路由到 |
-|------|--------|
+| ------|--------|
 | Web 漏洞深度利用 | `pentest-tools/SKILL.md` |
 | 内网 AD 攻击详细步骤 | `pentest-tools/references/network-attack-defense.md` |
 | 逆向分析恶意样本 | `reverse-engineering/SKILL.md` |

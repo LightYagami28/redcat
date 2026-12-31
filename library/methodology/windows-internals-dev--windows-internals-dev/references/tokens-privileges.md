@@ -7,7 +7,7 @@ Every thread runs under a security context represented by an access token. Token
 Undocumented but stable layout (`nt!_TOKEN`). Offsets vary between builds — use symbols when precision matters.
 
 | Field | Purpose |
-|---|---|
+| ---|---|
 | `TokenSource` | SOURCE_NAME and LUID tying token to logon session |
 | `TokenType` | 1 = primary, 2 = impersonation |
 | `ImpersonationLevel` | Anonymous/Identification/Impersonation/Delegation |
@@ -79,7 +79,7 @@ typedef struct _SID {
 Text form `S-R-IA-SA1-SA2-...`. Common authorities:
 
 | Value | Authority | Notes |
-|---|---|---|
+| ---|---|---|
 | 0 | NULL | S-1-0-0 Nobody |
 | 1 | WORLD | S-1-1-0 Everyone |
 | 2 | LOCAL | S-1-2-0 local logon |
@@ -109,7 +109,7 @@ Well-known NT authority SIDs:
 Integrity levels (authority 16):
 
 | SID | Level | RID | Value |
-|---|---|---|---|
+| ---|---|---|---|
 | S-1-16-0 | Untrusted | 0x0000 | 0 |
 | S-1-16-4096 | Low | 0x1000 | 4096 |
 | S-1-16-8192 | Medium | 0x2000 | 8192 |
@@ -149,7 +149,7 @@ High-value privileges for offensive work:
 | `SeAssignPrimaryTokenPrivilege` | `CreateProcessAsUser` / `CreateProcessWithTokenW` with an arbitrary token (usually paired with SeImpersonate) |
 | `SeTcbPrivilege` | "Act as part of the OS" — required for `LogonUser` with arbitrary credentials into an interactive session, and some token-manipulation operations like `LsaLogonUser` with `MSV1_0_S4U_LOGON` into privileged packages |
 | `SeLoadDriverPrivilege` | `NtLoadDriver` — load a kernel driver (BYOVD pivot) |
-| `SeBackupPrivilege` | Read-any-file regardless of DACL (opens with `FILE_FLAG_BACKUP_SEMANTICS` and `READ_CONTROL|ACCESS_SYSTEM_SECURITY`) — dumps `SAM`/`SECURITY`/`SYSTEM` hives |
+| `SeBackupPrivilege` | Read-any-file regardless of DACL (opens with `FILE_FLAG_BACKUP_SEMANTICS` and `READ_CONTROL|ACCESS_SYSTEM_SECURITY`) — dumps`SAM`/`SECURITY`/`SYSTEM` hives |
 | `SeRestorePrivilege` | Write-any-file + set owner to any SID — file-system pivots |
 | `SeTakeOwnershipPrivilege` | Change Owner in security descriptor |
 | `SeSecurityPrivilege` | Read/write SACL, read security event log |

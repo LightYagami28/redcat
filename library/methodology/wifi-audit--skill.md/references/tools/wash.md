@@ -9,6 +9,7 @@ wash -i wlan0mon -c 6              # canal especifico
 ```
 
 ## Columnas
+
 ```
 BSSID     MAC del AP
 Channel   Canal WiFi
@@ -20,6 +21,7 @@ ESSID     Nombre de la red
 ```
 
 ## Notas
+
 ```
 Lck=Yes: bloqueado por intentos previos → esperar ~1h
 WPS 2.0: mas resistente a Pixie Dust, PIN BF sigue funcionando

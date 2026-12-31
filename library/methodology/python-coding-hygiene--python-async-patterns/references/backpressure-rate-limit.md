@@ -37,4 +37,4 @@ async def consumer():
 
 ## References
 
-- https://docs.python.org/3/library/asyncio-queue.html
+- <https://docs.python.org/3/library/asyncio-queue.html>

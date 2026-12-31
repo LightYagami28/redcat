@@ -19,6 +19,7 @@ macOS extracts AppleDouble sidecar files (`._<filename>`) from zip archives and 
 Does not require valid code signature or notarization — only prevents quarantine attribute from being set.
 
 **Flow:**
+
 1. Create arbitrary payload `.app` bundle (unsigned, unnotarized)
 2. Craft AppleDouble file encoding `com.apple.acl.text = "everyone deny write,writeattr,writeextattr,writesecurity,chown"` (magic `0x00051607`)
 3. Patch AppleDouble if produced via `ditto` (strips `com.apple.acl.text`)
@@ -48,7 +49,7 @@ Patched in macOS Ventura. Fix: Gatekeeper evaluates downloads regardless of ACL 
 macOS/iOS use DER-encoded entitlements (ASN.1 X.690) to control kernel APIs. `libCoreEntitlements` implements three independent DER traversal functions that disagree on whether to use declared sequence length to bound traversal:
 
 | Function | Used By | Respects Sequence Length? |
-|---|---|---|
+| ---|---|---|
 | `recursivelyValidateEntitlements` | CEValidate — pre-load order/structure check | No — ignores it |
 | `der_vm_iterate` | CEContextIsSubset — provisioning profile match | Yes — correct |
 | `der_vm_execute_nocopy` | CEContextQuery — kernel runtime lookup | No — ignores it |
@@ -95,11 +96,13 @@ offset = strtoull(value, NULL, 10);  // truncated to lower 32 bits
 ```
 
 Setting `checksum/offset = 4294967296` (`0x100000000`):
+
 - Integrity check reads new TOC hash from heap offset `0x100000000`
 - Signature check truncates to `0x00000000`, reads original TOC hash from offset `0`
 - Both checks pass simultaneously. Same truncated path used by notarization lookup.
 
 **Impact chains:**
+
 1. **Gatekeeper bypass** — modified package appears notarized; no user warning
 2. **SIP bypass via vendor-signed packages** — `system_installd` (entitlement `com.apple.rootless.install.heritable`) installs vendor-signed packages to SIP-protected paths; modified vendor package can grant arbitrary TCC permissions, read data vaults (Mail, Messages, Safari), or load unsigned kexts on Intel
 3. **LPE via auto-update helpers** — apps verifying `.pkg` then passing to privileged installer daemon vulnerable to TOCTOU swap between verify + install

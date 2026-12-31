@@ -19,6 +19,7 @@ Claude Code is a free command-line tool from Anthropic (the company behind Claud
 **Do I need to be a professional hacker to use this?**
 
 No. This tool is designed to help at every level:
+
 - **Beginners** get AI guidance at each step — it explains what to test and why
 - **Mid-level hunters** get time-saving automation for the repetitive parts (recon, reporting)
 - **Experienced hunters** get an autonomous loop that runs while they focus on creative bugs
@@ -30,6 +31,7 @@ That said, you should understand the basics of how websites work (HTTP requests,
 **Is this free?**
 
 Yes. The plugin is free and open source (MIT license). You do need:
+
 - A free [Claude Code](https://claude.ai/claude-code) account
 - Some free API keys for better recon (Chaos, VirusTotal — optional but recommended)
 - External tools that `install_tools.sh` installs for free (subfinder, httpx, nuclei, etc.)
@@ -47,6 +49,7 @@ macOS and Linux. Windows is not officially supported but may work with WSL (Wind
 **Where do I find targets to hunt?**
 
 Sign up on a bug bounty platform:
+
 - [HackerOne](https://hackerone.com) — largest platform, many public programs
 - [Bugcrowd](https://bugcrowd.com) — large selection of programs
 - [Intigriti](https://intigriti.com) — popular in Europe
@@ -104,6 +107,7 @@ If you're serious about bug bounty, install Burp Suite Community Edition (free).
 **What platforms can I submit reports to?**
 
 The `/report` command generates reports formatted for:
+
 - HackerOne
 - Bugcrowd
 - Intigriti
@@ -140,6 +144,7 @@ The tool has a built-in scope checker (`/scope <asset>`) that tells you whether 
 **Does this tool store my findings or send data anywhere?**
 
 No. Everything stays local on your machine:
+
 - Hunt memory is stored in `~/.claude/projects/[project]/hunt-memory/`
 - Audit logs stay in the same directory
 - Nothing is sent to any server outside of your normal Claude Code usage
@@ -199,6 +204,7 @@ chmod +x install.sh && ./install.sh   # reinstall skills + commands
 **Where do I report bugs or ask for help?**
 
 Open an issue on [GitHub](https://github.com/shuvonsec/claude-bug-bounty/issues). Include:
+
 - What command you ran
 - What you expected to happen
 - What actually happened

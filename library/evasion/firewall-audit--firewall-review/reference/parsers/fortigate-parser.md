@@ -17,6 +17,7 @@ The `fwrr launch` orchestrator dispatches this parser when a file in `Pre-requis
 - FortiOS 6.4 / 7.0 / 7.2 / 7.4 exports
 
 ## Gotchas (v0.1 limitations)
+
 - **VDOMs** — multi-VDOM devices wrap each VDOM in a `config vdom` / `edit <name>` / `config firewall policy` tree. The parser captures each VDOM as a distinct scope; rules from `root` VDOM are NOT merged with customer VDOMs. A single firewall can legitimately have wildly different policies per VDOM and the auditor needs to see them separately.
 - **Implicit deny:** FortiGate has an implicit deny at end-of-policy per VDOM; the `default-deny-presence` detector does NOT trust it (must be explicit to be audit-grade).
 - `config firewall address` / `addrgrp` / `service` / `service-group` objects are captured by name on raw; the `object-group-expansion` detector (C.8) handles effective-policy rerun.

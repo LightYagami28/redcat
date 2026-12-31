@@ -45,7 +45,7 @@ static void io_put_identity(struct io_uring_task *tctx, struct io_kiocb *req)
 7. **Clean return via Telefork**: `fork()` + `msleep()` from interrupt context; child returns to userspace as root
 
 | Constraint | Bypass |
-|---|---|
+| ---|---|
 | `CONFIG_HARDENED_USERCOPY` | Use `timerfd_ctx` — no `copy_from_user` across slab slot boundary needed |
 | `CONFIG_SLAB_FREELIST_HARDENED` | Leak `s->random` by filling slab and freeing `timerfd_ctx`; NULL ptr reveals XOR key |
 | overlayfs / no `O_DIRECT` | Use `/etc/resolv.conf` (accessible via `O_DIRECT` in containers) |
@@ -96,6 +96,7 @@ static void *io_mem_alloc(size_t size)
 | No special privileges | `io_uring_setup()` + `mmap()` require no capabilities |
 
 **Full chain:**
+
 - Stage 1: Cross-cache verify (ring spray + forge flags + alloc `memfd`)
 - Stage 2: KASLR leak via provided-buffer side-channel (256 `IORING_OP_RECVMSG` w/ candidate bytes for `f_op`)
 - Stage 3: Heap leak via self-pointer write (forge `f_op->fadvise` to `netdev_init` → `INIT_LIST_HEAD` writes addr of forged file into itself)
@@ -134,6 +135,7 @@ zcat /proc/config.gz 2>/dev/null | grep -E 'SLAB_FREELIST_HARDENED|HARDENED_USER
 ```
 
 Blue team indicators of ring spray:
+
 - Burst of `io_uring_setup` + `mmap` syscalls from unprivileged process
 - `io_uring_register(IO_URING_REGISTER_FILES)` immediately followed by fd close
 - Large number of linked SQEs with `IOSQE_LINK`

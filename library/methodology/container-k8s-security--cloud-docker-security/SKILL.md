@@ -21,11 +21,13 @@ review_status: peer_reviewed
 
 
 ## Philosophy
+
 Docker images are snapshots of a system; registries are artifact stores. The
 assessment evaluates what is embedded in images, how they are built, and what
 the runtime allows.
 
 Operator rules:
+
 1. **Image layers are evidence.** Hidden credentials, secrets, and source code
    persist in layers even if removed in later layers.
 2. **Registry enumeration is recon.** Pull access reveals image tags, sizes,
@@ -40,7 +42,7 @@ Operator rules:
 ## MITRE ATT&CK Mapping
 
 | Tactic | Technique | Context |
-|---|---|---|
+| ---|---|---|
 | TA0007 — Discovery | T1613 — Container and Resource Discovery | Image tags, manifests, layer history, registry enumeration |
 | TA0006 — Credential Access | T1552 — Unsecured Credentials | Secrets in image layers, environment variables, build args |
 | TA0004 — Privilege Escalation | T1610 — Escape to Host | Docker socket abuse, privileged container, hostPath mounts |
@@ -131,6 +133,7 @@ docker history <image:tag> --no-trunc | grep -i arg
 ```
 
 Common misconfigurations:
+
 - `USER` not set (runs as root)
 - Secrets added before `COPY` layers (leak in history)
 - Build secrets not using `--mount=type=secret`

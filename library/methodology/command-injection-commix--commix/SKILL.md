@@ -37,7 +37,7 @@ commix --url="http://target.com/?ip=1" --os-shell
 ## Core Flags
 
 | Flag | Purpose |
-|------|---------|
+| ------|---------|
 | `--url <url>` | Target URL (`*` marks injection point) |
 | `--data <data>` | POST body (`*` marks injection point) |
 | `-r <file>` | Burp-format raw request file |
@@ -66,7 +66,7 @@ commix --url="http://target.com/?ip=1" --os-shell
 ## Injection Techniques
 
 | Code | Technique | When to Use |
-|------|-----------|-------------|
+| ------|-----------|-------------|
 | `classic` | Output visible in response | Default — fastest when output reflected |
 | `timebased` | Response delay reveals success | Blind injection, no output visible |
 | `file-based` | Output written to accessible file | Semi-blind with web-writable dir |
@@ -94,7 +94,7 @@ commix --url="http://target.com/?ip=1" \
 ```
 
 | Tamper | Effect |
-|--------|--------|
+| --------|--------|
 | `space2ifs` | Replace spaces with `$IFS` |
 | `base64encode` | Base64-encode payload |
 | `hexencode` | Hex-encode payload |

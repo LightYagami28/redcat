@@ -116,7 +116,7 @@ START: Select Initial Access Vector
 ## TTPs Execution Checklist
 
 | Phase | TTP | Tool | Status |
-|---|---|---|---|
+| ---|---|---|---|
 | Recon | T1593 - Open Website Search | Amass, Recon-ng | [ ] |
 | Recon | T1589 - Victim Identity Info | theHarvester, LinkedIn | [ ] |
 | Initial Access | T1566.001 - Spearphishing | GoPhish, custom | [ ] |

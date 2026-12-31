@@ -22,6 +22,7 @@ Infer backend technologies by analyzing HTTP headers, cookies, error pages, DNS 
 ## Input
 
 Raw signals from Phase 2:
+
 - `http_signals` - Server headers, X-Powered-By, cookies
 - `dns_signals` - Service verification TXT records
 - `repository_signals` - Dependencies, Dockerfiles
@@ -32,7 +33,7 @@ Raw signals from Phase 2:
 ### Web Servers
 
 | Technology | Detection Signals | Weight |
-|------------|-------------------|--------|
+| ------------|-------------------|--------|
 | nginx | Server: nginx, nginx error pages | 35-40 |
 | Apache | Server: Apache, Apache error pages | 35-40 |
 | Microsoft IIS | Server: Microsoft-IIS | 40 |
@@ -54,7 +55,7 @@ Raw signals from Phase 2:
 ### Backend Frameworks
 
 | Technology | Detection Signals | Implies | Weight |
-|------------|-------------------|---------|--------|
+| ------------|-------------------|---------|--------|
 | Express.js | X-Powered-By: Express | Node.js | 40 |
 | NestJS | Nest patterns, repo analysis | Node.js, TypeScript | 35 |
 | Fastify | Fastify patterns | Node.js | 35 |
@@ -275,6 +276,7 @@ def infer_backend_technologies(signals):
 ## Version Detection
 
 ### From Headers
+
 ```
 Server: nginx/1.18.0 → nginx 1.18.0
 X-Powered-By: PHP/8.1.0 → PHP 8.1.0
@@ -282,6 +284,7 @@ X-AspNet-Version: 4.0.30319 → ASP.NET 4.x
 ```
 
 ### From Dependencies
+
 ```json
 // package.json
 "express": "^4.18.2" → Express.js 4.18.x

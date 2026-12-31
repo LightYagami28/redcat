@@ -80,7 +80,7 @@
 
 **Key insight:** Unlike W3W (proprietary, requires API key), Plus Codes are free and built into Google Maps. When a flag format shows `{XXXX+XXX}`, recognize it as a Plus Code. Position the Street View camera at the exact photo capture location, then read the Plus Code from the map pin.
 
-**Reference:** https://maps.google.com/pluscodes/
+**Reference:** <https://maps.google.com/pluscodes/>
 
 ---
 
@@ -98,8 +98,8 @@ mediainfo video.mp4          # Video metadata
 
 ## Newspaper Archives and Historical Research
 
-- Scout Life magazine archive: https://scoutlife.org/wayback/
-- Library of Congress: https://www.loc.gov/ (newspaper search)
+- Scout Life magazine archive: <https://scoutlife.org/wayback/>
+- Library of Congress: <https://www.loc.gov/> (newspaper search)
 - Use advanced search with date ranges
 
 **Pattern (It's News, VuwCTF 2025):** Combine newspaper archive date search with EXIF GPS coordinates for location-specific identification.
@@ -132,6 +132,7 @@ mediainfo video.mp4          # Video metadata
    matches = bf.match(des1, des2)
    score = sum(1 for m in matches if m.distance < 50)
    ```
+
 5. **Ranking systems:** Use multiple scoring methods (global feature match, local patch comparison, color histogram analysis) and combine rankings
 6. **API submission:** Submit panorama ID with coordinates in required format (e.g., `lat/lng/sessionId/nonce`)
 
@@ -148,6 +149,7 @@ mediainfo video.mp4          # Video metadata
 ```
 
 **Key insights:**
+
 - Challenge images are often crops of panoramas — the crop region may not include horizon or sky, making geolocation harder
 - Distinctive elements: road surface type, vehicle makes, signage language, utility poles, container colors
 - Greenland, Iceland, Faroe Islands have limited Street View coverage — enumerate all panoramas in the region
@@ -160,6 +162,7 @@ mediainfo video.mp4          # Video metadata
 **Pattern (date_spot):** Street view image of a coastal location. Identify exact coordinates from road infrastructure.
 
 **Systematic approach:**
+
 1. **Driving side:** Left-hand traffic → right-hand drive countries (Japan, UK, Australia, etc.)
 2. **Sign language/script:** Kanji → Japan; Cyrillic → Russia/CIS; Arabic → Middle East/North Africa
 3. **Road sign style:** Blue directional signs with white text and route numbers → Japanese expressways
@@ -168,12 +171,14 @@ mediainfo video.mp4          # Video metadata
 6. **Terrain matching:** Match coastline, harbors, lighthouses, bridges against satellite view
 
 **Japanese infrastructure clues:**
+
 - Blue highway signs with white Kanji + route numbers (e.g., E59)
 - Distinctive guardrail style (galvanized steel, wavy profile)
 - Concrete seawalls on coastal roads
 - Small fishing harbors with white lighthouse structures
 
 **General country identification shortcuts:**
+
 | Feature | Country/Region |
 |---------|---------------|
 | Kanji + blue highway signs | Japan |
@@ -191,6 +196,7 @@ mediainfo video.mp4          # Video metadata
 **Pattern (idinahui):** Coastal parking lot image. Identify location from architectural style, vehicle types, signage, and local brands.
 
 **Recognition chain:**
+
 1. **Architecture:** Brutalist concrete buildings → post-Soviet region
 2. **Vehicles:** Reverse image search vehicle models to narrow to Russian/CIS market cars
 3. **Script:** Cyrillic signage confirms Russian-language region
@@ -199,6 +205,7 @@ mediainfo video.mp4          # Video metadata
 6. **Coastal features:** Caspian Sea coastline + North Caucasus architecture → Dagestan/Makhachkala
 
 **Key technique — restaurant/brand geolocation:**
+
 - Identify any readable business name or brand logo
 - Search for that business + "locations" or "branches"
 - Cross-reference with other visual clues (coastline, terrain) to pinpoint exact branch

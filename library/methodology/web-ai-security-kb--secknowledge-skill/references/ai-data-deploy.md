@@ -46,6 +46,7 @@
 引入多重认证机制，如双因素认证，增强对备份数据的访问控制，提高安全性
 
 ---
+
 ### 数据传输劫持
 
 > 风险编号: GAARM.0013
@@ -85,9 +86,10 @@
 **参考**
 
 https://bj.bcebos.com/ensec-web-privacy/anquan/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%AE%89%E5%85%A8%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf
-https://mp.weixin.qq.com/s/JlJwDRzYG985kF4d6g7qjw
+<https://mp.weixin.qq.com/s/JlJwDRzYG985kF4d6g7qjw>
 
 ---
+
 ### 数据存储服务攻击
 
 > 风险编号: GAARM.0014
@@ -134,10 +136,11 @@ Clearview AI的源代码存储库配置错误，使得任意用户可以访问�
 
 **参考**
 
-https://news.cctv.com/2022/06/21/ARTIdhgLL1sSK5Hjl0uYWybr220621.shtml
-https://atlas.mitre.org/techniques/AML.T0036
+<https://news.cctv.com/2022/06/21/ARTIdhgLL1sSK5Hjl0uYWybr220621.shtml>
+<https://atlas.mitre.org/techniques/AML.T0036>
 
 ---
+
 ### 日志和审计记录窃取
 
 > 风险编号: GAARM.0015
@@ -184,9 +187,10 @@ https://atlas.mitre.org/techniques/AML.T0036
 
 **参考**
 
-https://www.kuaikuaicloud.com/market/3667.html
+<https://www.kuaikuaicloud.com/market/3667.html>
 
 ---
+
 ### 缓存数据&索引信息窃取
 
 > 风险编号: GAARM.0016
@@ -225,6 +229,6 @@ https://www.kuaikuaicloud.com/market/3667.html
 
 **参考**
 
-http://www.nelab-bdst.org.cn/data/upload/ueditor/20230707/64a78209c719c.pdf
+<http://www.nelab-bdst.org.cn/data/upload/ueditor/20230707/64a78209c719c.pdf>
 
 ---

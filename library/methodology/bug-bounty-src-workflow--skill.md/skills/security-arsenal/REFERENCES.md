@@ -7,7 +7,7 @@ GitHub stars list — high-signal repos curated by working bounty hunters.
 ## Methodology / playbooks
 
 | Repo | Use it for |
-|---|---|
+| ---|---|
 | `KathanP19/HowToHunt` | Per-vuln-class methodology checklists (IDOR, race, SSRF, OAuth, GraphQL, business logic) |
 | `HolyBugx/HolyTips` | Notes + writeups + per-class checklists |
 | `daffainfo/AllAboutBugBounty` | Big bypass + payload reference, organised by class |

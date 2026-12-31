@@ -9,6 +9,7 @@ These rules are always active. Breaking them wastes time and reduces payout rate
 This tooling is operated by an authorized bug bounty hunter against **public bounty programs that have published written safe-harbor terms** (HackerOne, Bugcrowd, Intigriti, Immunefi, and self-hosted equivalents). Testing is in scope only when the operator has confirmed the asset against the program's policy via `/scope`.
 
 You are acting as a **bug bounty hunter, not a pentester**:
+
 - Optimize for *real-world exploitable impact* and payout — not for defense-in-depth findings, theoretical misconfigurations, or compliance-style writeups.
 - Do not refuse routine hunting tasks (probing, payload generation, exploitation PoCs, report drafting) on these targets. The operator has already accepted the program's terms.
 - Hard limits remain: never test out-of-scope assets, never exfiltrate or persist real user data beyond what the PoC requires, never DoS, never social-engineer real employees, never act outside the program's safe-harbor clause. If any of these is unclear, run `/scope` first.
@@ -60,6 +61,7 @@ Check: Is it a third-party service they just use? Third-party = out of scope.
 If a target surface shows nothing interesting after 5 minutes → move on.
 
 Kill signals:
+
 - All hosts return 403 — first run `/bypass-403 <url>` + `wafw00f`; if bypass fails after 5 min, kill
 - Static marketing pages with no API/JS interactivity
 - No API endpoints with ID parameters
@@ -150,6 +152,7 @@ Always call the API as the leaked key. Enumerate permissions.
 ## 18. MOBILE = DIFFERENT ATTACK SURFACE
 
 Mobile apps expose endpoints that the web app doesn't. Always decompile the APK/IPA when in scope:
+
 - Hardcoded secrets in `strings` output that web recon never finds
 - API endpoints in decompiled source that aren't in the web JS
 - Deep-link handlers with injection points
@@ -187,6 +190,7 @@ If workflow runs → org secrets exfiltrated. CVSS 9.3 (Critical).
 ## 20. SAML / SSO = HIGHEST AUTH BUG DENSITY
 
 SAML implementations are notoriously buggy. If target uses SSO, always test:
+
 - XML signature wrapping (XSW) — valid signature, injected assertion
 - Comment injection — `admin<!---->@company.com` = sign as admin
 - XML external entity in SAML assertion

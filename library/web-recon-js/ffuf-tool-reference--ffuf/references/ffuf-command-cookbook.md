@@ -7,6 +7,7 @@ Comprehensive command reference. Patterns are starting points — reorder flags,
 ### FUZZ Keyword
 
 `FUZZ` is placeholder replaced from your wordlist. Place it anywhere:
+
 - URLs: `https://target.com/FUZZ`
 - Headers: `-H "Host: FUZZ"`
 - POST data: `-d "username=admin&password=FUZZ"`
@@ -80,6 +81,8 @@ ffuf -w wordlist.txt -u https://target.com -H "X-Custom-Header: FUZZ" -ac
 ## Filtering and Matching
 
 ### Matchers (include results)
+
+
 - `-mc` status codes (default: 200-299,301,302,307,401,403,405,500)
 - `-ml` line count
 - `-mr` regex
@@ -88,6 +91,8 @@ ffuf -w wordlist.txt -u https://target.com -H "X-Custom-Header: FUZZ" -ac
 - `-mw` word count
 
 ### Filters (exclude results)
+
+
 - `-fc` status codes (`-fc 404,403,401`)
 - `-fl` line count
 - `-fr` regex (`-fr "error"`)
@@ -198,7 +203,7 @@ status = "200-299,301,302,307,401,403,405,500"
 ## Quick Reference Card
 
 | Task | Pattern |
-|------|---------|
+| ------|---------|
 | Directory | `ffuf -w wordlist.txt -u https://target.com/FUZZ -ac` |
 | Subdomain | `ffuf -w subdomains.txt -u https://FUZZ.target.com -ac` |
 | Param name | `ffuf -w params.txt -u "https://target.com/page?FUZZ=value" -ac` |

@@ -20,7 +20,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 ### Quick identification picks
 
 | Symptom in IDA/Ghidra | Likely Obfuscation | Start With |
-|---|---|---|
+| ---|---|---|
 | Flat CFG, single giant switch | Control flow flattening | Symbolic execution to recover CFG |
 | Only `mov` instructions | movfuscator | demovfuscation / trace-based lifting |
 | pushad/pushfd → VM entry | VM protector | Handler table extraction |
@@ -38,11 +38,13 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 Dead code that never affects program output, added to increase analysis time.
 
 **Identification**:
+
 - Instructions that write to registers/memory never read afterward
 - Function calls whose return values are discarded and have no side effects
 - Loops with invariant bounds that compute unused results
 
 **Removal strategy**:
+
 1. Compute def-use chains (IDA/Ghidra data flow analysis)
 2. Mark instructions with no downstream use as dead
 3. Verify removal doesn't change program behavior (trace comparison)
@@ -59,6 +61,7 @@ Conditional branches where the condition is always true or always false, but thi
 | Hash-based | `CRC32(constant) == known_value` | True |
 
 **Deobfuscation**:
+
 - Abstract interpretation: prove the condition is constant
 - Symbolic execution: Z3 proves `∀x: predicate(x) = True`
 - Pattern matching: recognize known opaque predicate families
@@ -181,7 +184,7 @@ All computation reduced to `mov` instructions only (Turing-complete via memory-m
 ### 4.3 Demovfuscation
 
 | Approach | Description |
-|---|---|
+| ---|---|
 | demovfuscator (tool) | Static analysis, recovers original operations from mov patterns |
 | Trace + taint analysis | Run with Pin/DynamoRIO, taint inputs, observe computation |
 | Symbolic execution | Treat entire function as constraint system |

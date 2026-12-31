@@ -14,6 +14,7 @@ def shannon_entropy(text):
 ```
 
 ### Threshold Values
+
 | Entropy | Classification |
 |---------|---------------|
 | < 2.5 | Normal domain (e.g., "google") |
@@ -60,7 +61,7 @@ index=dns query_type="TXT"
 
 ### Log Fields (dns.log)
 | Column | Field | Description |
-|--------|-------|-------------|
+| --------|-------|-------------|
 | 0 | ts | Timestamp |
 | 2 | id.orig_h | Source IP |
 | 4 | id.resp_h | DNS server IP |

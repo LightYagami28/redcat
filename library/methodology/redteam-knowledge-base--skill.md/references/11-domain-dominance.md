@@ -78,6 +78,7 @@ beacon> ls \\web.dev.cyberbotic.io\c$
 ```
 
 **OPSEC 检测点：**
+
 - 对 LSASS 的读写句柄（AccessMask: 0x1038）
 - 命令行日志中 `echo ... > \\\\.\\pipe\\...` 模式
 
@@ -117,6 +118,7 @@ beacon> execute-assembly Rubeus.exe asktgt /user:jking /aes256:<HASH> /domain:DE
 ```
 
 **OPSEC 关键点：**
+
 - RC4 (0x17) 被视为遗留加密，产生 4768 事件
 - AES256 (0x12) 更隐蔽，与正常 TGT 请求几乎无法区分
 - Rubeus 从异常进程生成 Kerberos 流量（通常仅 LSASS）
@@ -329,6 +331,7 @@ beacon> execute-assembly Certify.exe cas
 ### ESC1 — 配置错误的证书模板
 
 **漏洞条件：**
+
 1. `ENROLLEE_SUPPLIES_SUBJECT` 已启用（请求者可提供任意 SAN）
 2. 证书用途包含 `Client Authentication`
 3. 低权限用户具有注册权限
@@ -358,6 +361,7 @@ sudo proxychains ntlmrelayx.py -t http://dc-2.dev.cyberbotic.io/certsrv/certfnsh
 ```
 
 **前提条件：**
+
 - PortBender 捕获 445 流量重定向到 8445
 - 反向端口转发到 Team Server
 - SOCKS 代理供 ntlmrelayx 发送流量
@@ -423,6 +427,7 @@ beacon> dcsync dev.cyberbotic.io DEV\Administrator
 ```
 
 **输出：**
+
 - NTLM Hash
 - aes256_hmac / aes128_hmac
 - des_cbc_md5
@@ -498,7 +503,7 @@ beacon> execute-assembly Rubeus.exe asktgt /user:target_user /domain:target.doma
 ### 信任类型
 
 | TrustType | 方向 | 传递性 |
-|-----------|------|--------|
+| -----------|------|--------|
 | WINDOWS_ACTIVE_DIRECTORY | 双向（森林内） | 传递 |
 | FOREST_TRANSITIVE | 单向/双向 | 传递 |
 | EXTERNAL | 单向/双向 | 不传递 |
@@ -660,7 +665,7 @@ impacket-psexec <user>:<pass>@<target_ip>
 ### 凭据材料类型与利用方式
 
 | 格式 | 利用方法 |
-|------|----------|
+| ------|----------|
 | 明文密码 | make_token, runas, evil-winrm, impacket |
 | NTLM Hash | pth, impacket -hashes, xfreerdp /pth |
 | AES256 Hash | Rubeus asktgt (更好的 OPSEC) |

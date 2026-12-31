@@ -126,7 +126,7 @@ dig targetcorp.com TXT +short
 ### Target Selection Matrix
 
 | Group | Count | Pretext | Attack Vector |
-|-------|-------|---------|--------------|
+| -------|-------|---------|--------------|
 | Finance | 15 | Invoice approval | Phishing (credential harvest) |
 | IT Help Desk | 8 | Password reset | Vishing |
 | Executives | 5 | Board meeting update | Spear phishing |
@@ -259,7 +259,7 @@ If you notice any further issues, please call the help desk at [real number]."
 ### Vishing Metrics to Track
 
 | Metric | Description |
-|--------|-------------|
+| --------|-------------|
 | Call answered | Target picked up the phone |
 | Engaged | Target continued conversation past initial question |
 | Information disclosed | Target provided credentials, employee ID, or PII |
@@ -330,7 +330,7 @@ Physical Assessment:
 ### Risk Scoring
 
 | Attack Vector | Success Rate | Risk Level | Priority |
-|--------------|-------------|------------|----------|
+| --------------|-------------|------------|----------|
 | Phishing (credential harvest) | 15.9% | High | P1 |
 | Vishing (info disclosure) | 39.1% | Critical | P1 |
 | Physical tailgating | 60% | High | P2 |
@@ -342,7 +342,7 @@ Physical Assessment:
 ### Remediation Priorities
 
 | Priority | Recommendation | Timeline |
-|----------|---------------|----------|
+| ----------|---------------|----------|
 | P1 | Deploy phishing-resistant MFA (FIDO2/WebAuthn) | 30 days |
 | P1 | Implement targeted security awareness training | 14 days |
 | P1 | Deploy email gateway with URL rewriting | 30 days |
@@ -354,7 +354,7 @@ Physical Assessment:
 ## Tools Reference
 
 | Tool | Purpose |
-|------|---------|
+| ------|---------|
 | GoPhish | Phishing campaign management platform |
 | Evilginx2 | MFA bypass via reverse proxy phishing |
 | Social Engineer Toolkit (SET) | Social engineering attack framework |
@@ -365,8 +365,8 @@ Physical Assessment:
 
 ## References
 
-- GoPhish: https://getgophish.com/
-- Evilginx2: https://github.com/kgretzky/evilginx2
-- Social Engineer Toolkit: https://github.com/trustedsec/social-engineer-toolkit
+- GoPhish: <https://getgophish.com/>
+- Evilginx2: <https://github.com/kgretzky/evilginx2>
+- Social Engineer Toolkit: <https://github.com/trustedsec/social-engineer-toolkit>
 - Verizon DBIR: https://www.verizon.com/business/resources/reports/dbir/
 - NIST SP 800-61: Computer Security Incident Handling Guide

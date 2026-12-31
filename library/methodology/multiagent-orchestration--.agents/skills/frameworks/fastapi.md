@@ -10,20 +10,24 @@ Security testing for FastAPI/Starlette applications. Focus on dependency injecti
 ## Attack Surface
 
 **Core Components**
+
 - ASGI middlewares: CORS, TrustedHost, ProxyHeaders, Session, exception handlers, lifespan events
 - Routers and sub-apps: APIRouter prefixes/tags, mounted apps (StaticFiles, admin), `include_router`, versioned paths
 - Dependency injection: `Depends`, `Security`, `OAuth2PasswordBearer`, `HTTPBearer`, scopes
 
 **Data Handling**
+
 - Pydantic models: v1/v2, unions/Annotated, custom validators, extra fields policy, coercion
 - File operations: UploadFile, File, FileResponse, StaticFiles mounts
 - Templates: Jinja2Templates rendering
 
 **Channels**
+
 - HTTP (sync/async), WebSocket, SSE/StreamingResponse
 - BackgroundTasks and task queues
 
 **Deployment**
+
 - Uvicorn/Gunicorn, reverse proxies/CDN, TLS termination, header trust
 
 ## High-Value Targets
@@ -52,6 +56,7 @@ Extract: paths, parameters, securitySchemes, scopes, servers. Endpoints with `in
 **Dependency Mapping**
 
 For each route, identify:
+
 - Router-level dependencies (applied to all routes)
 - Route-level dependencies (per endpoint)
 - Which dependencies enforce auth vs just parse input
@@ -61,40 +66,47 @@ For each route, identify:
 ### Authentication & Authorization
 
 **Dependency Injection Gaps**
+
 - Routes missing security dependencies present on other routes
 - `Depends` used instead of `Security` (ignores scope enforcement)
 - Token presence treated as authentication without signature verification
 - `OAuth2PasswordBearer` only yields a token string—verify routes don't treat presence as auth
 
 **JWT Misuse**
+
 - Decode without verify: test unsigned tokens, attacker-signed tokens
 - Algorithm confusion: HS256/RS256 cross-use if not pinned
 - `kid` header injection for custom key lookup paths
 - Missing issuer/audience validation, cross-service token reuse
 
 **Session Weaknesses**
+
 - SessionMiddleware with weak `secret_key`
 - Session fixation via predictable signing
 - Cookie-based auth without CSRF protection
 
 **OAuth/OIDC**
+
 - Device/PKCE flows: verify strict PKCE S256 and state/nonce enforcement
 
 ### Access Control
 
 **IDOR via Dependencies**
+
 - Object IDs in path/query not validated against caller
 - Tenant headers trusted without binding to authenticated user
 - BackgroundTasks acting on IDs without re-validating ownership at execution time
 - Export/import pipelines with IDOR and cross-tenant leaks
 
 **Scope Bypass**
+
 - Minimal scope satisfaction (any valid token accepted)
 - Router vs route scope enforcement inconsistency
 
 ### Input Handling
 
 **Pydantic Exploitation**
+
 - Type coercion: strings to ints/bools, empty strings to None, truthiness edge cases
 - Extra fields: `extra = "allow"` permits injecting control fields (role, ownerId, scope)
 - Union types and `Annotated`: craft shapes hitting unintended validation branches
@@ -106,6 +118,7 @@ application/json ↔ application/x-www-form-urlencoded ↔ multipart/form-data
 Different content types hit different validators or code paths (parser differentials).
 
 **Parameter Manipulation**
+
 - Case variations in header/cookie names
 - Duplicate parameters exploiting DI precedence
 - Method override via `X-HTTP-Method-Override` (upstream respects, app doesn't)
@@ -113,12 +126,14 @@ Different content types hit different validators or code paths (parser different
 ### CORS & CSRF
 
 **CORS Misconfiguration**
+
 - Overly broad `allow_origin_regex`
 - Origin reflection without validation
 - Credentialed requests with permissive origins
 - Verify preflight vs actual request deltas
 
 **CSRF Exposure**
+
 - No built-in CSRF in FastAPI/Starlette
 - Cookie-based auth without origin validation
 - Missing SameSite attribute
@@ -126,6 +141,7 @@ Different content types hit different validators or code paths (parser different
 ### Proxy & Host Trust
 
 **Header Spoofing**
+
 - ProxyHeadersMiddleware without network boundary: spoof `X-Forwarded-For/Proto` to influence auth/IP gating
 - Absent TrustedHostMiddleware: Host header poisoning in password reset links, absolute URL generation
 - Cache key confusion: missing Vary on Authorization/Cookie/Tenant

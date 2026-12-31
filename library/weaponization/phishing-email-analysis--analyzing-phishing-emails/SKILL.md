@@ -85,7 +85,7 @@ Received: from smtp.sketchy-vps.ru ([185.220.101.5])
 
 - **Trace the originating IP**: the bottom hop's `[bracketed IP]`. Geolocate
   and WHOIS it (`whois 185.220.101.5`), check reputation, and reconcile it
-  against the claimed sender. A "From: ceo@contoso.com" that originates on a
+  against the claimed sender. A "From: <ceo@contoso.com>" that originates on a
   Russian VPS is your finding.
 - **Spot forged hops**: attackers prepend fake `Received` lines to fabricate a
   reputable origin. Only hops added by servers you trust are reliable — trust
@@ -271,7 +271,7 @@ One report is rarely the only recipient. Find the rest before you close.
 
 ## ATT&CK Coverage
 
-_Generated from `secskills-core/ttp-index.json` — edit that file, then run
+*Generated from `secskills-core/ttp-index.json` — edit that file, then run
 `python3 scripts/sync_attack.py --write`. Re-verify IDs against the
 current ATT&CK release before citing them in a report._
 

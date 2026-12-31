@@ -8,14 +8,16 @@ description: Strix Katana 爬虫命令手册,覆盖深度、JS 抓取与稳定�
 **放弃之前，先谷歌一下如何解决这个问题。**
 
 Official docs:
+
 - https://docs.projectdiscovery.io/opensource/katana/usage
 - https://docs.projectdiscovery.io/opensource/katana/running
-- https://github.com/projectdiscovery/katana
+- <https://github.com/projectdiscovery/katana>
 
 Canonical syntax:
 `katana [flags]`
 
 High-signal flags:
+
 - `-u, -list <url|file>` target URL(s)
 - `-d, -depth <n>` crawl depth
 - `-jc, -js-crawl` parse JavaScript-discovered endpoints
@@ -42,6 +44,7 @@ Agent-safe baseline for automation:
 `mkdir -p crawl && katana -u https://target.tld -d 3 -jc -kf robotstxt -c 10 -p 10 -rl 50 -timeout 10 -retry 1 -ef png,jpg,jpeg,gif,svg,css,woff,woff2,ttf,eot,map -silent -j -o crawl/katana.jsonl`
 
 Common patterns:
+
 - Fast crawl baseline:
   `katana -u https://target.tld -d 3 -jc -silent`
 - Deeper JS-aware crawl:
@@ -54,6 +57,7 @@ Common patterns:
   `katana -u https://target.tld -hl -sc -ho proxy-server=http://127.0.0.1:48080 -j -o crawl/katana_proxy.jsonl`
 
 Critical correctness rules:
+
 - `-kf` must be followed by one of `all`, `robotstxt`, or `sitemapxml`.
 - Use documented `-hl` for headless mode.
 - `-proxy` expects a single proxy URL string (for example `http://127.0.0.1:8080`).
@@ -62,6 +66,7 @@ Critical correctness rules:
 - If writing to a file, ensure parent directory exists before `-o`.
 
 Usage rules:
+
 - Keep `-d`, `-c`, `-p`, and `-rl` explicit for reproducible runs.
 - Use `-ef` early to reduce static-file noise before fuzzing.
 - Prefer `-proxy` over environment proxy variables when proxying only Katana traffic.
@@ -69,6 +74,7 @@ Usage rules:
 - Do not use `-h`/`--help` for routine runs unless absolutely necessary.
 
 Failure recovery:
+
 - If crawl runs too long, lower `-d` and optionally add `-ct`.
 - If memory spikes, disable `-jsl` and lower `-c/-p`.
 - If headless fails with Chrome errors, drop `-sc` or install system Chrome.

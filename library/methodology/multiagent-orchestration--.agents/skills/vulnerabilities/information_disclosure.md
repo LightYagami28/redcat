@@ -121,19 +121,27 @@ Information leaks accelerate exploitation by revealing code, configuration, iden
 ## Exploitation Chains
 
 ### Credential Extraction
+
+
 - DVCS/config dumps exposing secrets (DB, SMTP, JWT, cloud)
 - Keys → cloud control plane access
 
 ### Version to CVE
+
+
 1. Derive precise component versions from headers/errors/bundles
 2. Map to known CVEs and confirm reachability
 3. Execute minimal proof targeting disclosed component
 
 ### Path Disclosure to LFI
+
+
 1. Paths from stack traces/templates reveal filesystem layout
 2. Use LFI/traversal to fetch config/keys
 
 ### Schema to Auth Bypass
+
+
 1. Schema reveals hidden fields/endpoints
 2. Attempt requests with those fields; confirm missing authorization
 

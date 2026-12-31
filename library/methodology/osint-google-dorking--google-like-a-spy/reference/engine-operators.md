@@ -12,7 +12,7 @@ know.
 ## The core set
 
 | Operator | Google | Bing | DuckDuckGo | Yandex | Independent crawlers |
-|---|---|---|---|---|---|
+| ---|---|---|---|---|---|
 | `"phrase"` | Yes, still rewritten | Yes, more literal | Yes | Yes | Yes, usually the most literal of all |
 | `site:` | Yes; host, domain, or TLD | Yes; most literal enumeration | Yes | Yes; also `host:` and `rhost:` | Generally yes |
 | `-term` | Yes | Yes | Yes | Yes, and `~~` for exclusion | Generally yes |

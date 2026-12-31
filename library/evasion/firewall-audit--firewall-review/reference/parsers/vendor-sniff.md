@@ -41,6 +41,7 @@ Anything else returns `("unknown", 0.0)`. Empty / unreadable / whitespace-only f
 - **Backward-compat bypass.** Files inside a legacy per-vendor sub-directory (`cisco-asa/`, `cisco-ios/`, `fortigate/`, `palo-alto/`, `azure-nsg/`, `aws-sg/`, `iptables/` — see `_LEGACY_VENDOR_DIRS` in `launch.py`) are accepted on folder name alone and the sniff is **not** called. Old engagements pre-dating auto-detection keep working unchanged.
 
 ## When to modify
+
 - **New vendor support:** add a `_VENDOR_RE` (or JSON `_is_<vendor>` helper) and an ordered branch in `detect_vendor`. Place above any vendor whose signature it could overlap with (e.g. a new XML vendor must sit below or differentiate from the PAN-OS XML branch).
 - **Confidence retuning:** edit the literal score in the matching branch. Be aware `/launch` enforces 0.75 — anything below is silently skipped.
 - **CLI:** `python -m fwrr.parsers._sniff <path...>` prints `<path>\t<vendor>\t<confidence>` and exits 1 if any file scored below 0.75.

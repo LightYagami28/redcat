@@ -9,7 +9,7 @@ Use this pattern only when the loader already has indirect syscalls. `VirtualPro
 ## Required properties
 
 | Property | Why it matters |
-|---|---|
+| ---|---|
 | Indirect syscall for `NtWriteVirtualMemory` | Avoids usermode hook telemetry on the write path |
 | Self-target (`HANDLE = -1`) | Keeps the write local; kernel handles COW silently |
 | Patch both `NtTraceEvent` and `EtwEventWrite` | Covers native and Win32 ETW emission sites |

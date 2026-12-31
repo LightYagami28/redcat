@@ -32,13 +32,13 @@ curl -s -X POST http://localhost:8888/notify \
 ## Sources
 
 | Source | URL | Type |
-|--------|-----|------|
-| **tl;dr sec** | https://tldrsec.com | Newsletter/RSS - comprehensive security roundup |
-| **No Security** | https://no.security | Caleb Sima's security insights |
-| **Krebs on Security** | https://krebsonsecurity.com | Investigative security journalism |
-| **The Hacker News** | https://thehackernews.com | Security news and analysis |
-| **Schneier on Security** | https://schneier.com | Bruce Schneier's security blog |
-| **Risky Business** | https://risky.biz | Security podcast/news |
+| --------|-----|------|
+| **tl;dr sec** | <https://tldrsec.com> | Newsletter/RSS - comprehensive security roundup |
+| **No Security** | <https://no.security> | Caleb Sima's security insights |
+| **Krebs on Security** | <https://krebsonsecurity.com> | Investigative security journalism |
+| **The Hacker News** | <https://thehackernews.com> | Security news and analysis |
+| **Schneier on Security** | <https://schneier.com> | Bruce Schneier's security blog |
+| **Risky Business** | <https://risky.biz> | Security podcast/news |
 
 **Custom sources:** Add to `USER/SKILLCUSTOMIZATIONS/SECUpdates/sources.json`
 
@@ -98,6 +98,8 @@ curl -s -X POST http://localhost:8888/notify \
 ## Category Definitions
 
 ### 🔴 Security News (Breaches & Incidents)
+
+
 - Data breaches and leaks
 - Active exploits and attacks
 - Ransomware incidents
@@ -106,6 +108,8 @@ curl -s -X POST http://localhost:8888/notify \
 - Company security incidents
 
 ### 🔬 Security Research
+
+
 - New CVEs and vulnerabilities
 - Security research papers
 - New attack techniques
@@ -114,6 +118,8 @@ curl -s -X POST http://localhost:8888/notify \
 - Bug bounty findings
 
 ### 💡 Security Ideas
+
+
 - Industry trends and analysis
 - Security strategy and opinions
 - Career and hiring trends
@@ -156,6 +162,7 @@ Within each category, rank items by:
 ```
 
 **On each run:**
+
 1. Load last-check.json
 2. Fetch each source
 3. Compare content hash to detect new items
@@ -167,6 +174,7 @@ Within each category, rank items by:
 ## Process Flow
 
 ### Step 1: Check State
+
 ```bash
 # Read last check timestamp
 cat State/last-check.json
@@ -177,7 +185,7 @@ cat State/last-check.json
 Launch parallel agents to fetch each source:
 
 | Agent | Source | Method |
-|-------|--------|--------|
+| -------|--------|--------|
 | Agent 1 | tldrsec.com | WebFetch latest newsletter |
 | Agent 2 | no.security | WebFetch recent posts |
 | Agent 3 | krebsonsecurity.com | WebFetch recent articles |
@@ -187,6 +195,7 @@ Launch parallel agents to fetch each source:
 ### Step 3: Parse & Categorize
 
 For each item found:
+
 1. Determine category (News/Research/Ideas)
 2. Extract headline and 1-2 sentence summary
 3. Note source
@@ -275,7 +284,7 @@ For each item found:
 ## Anti-Patterns
 
 | ❌ Bad | ✅ Good |
-|--------|---------|
+| --------|---------|
 | Long paragraph summaries | 1-2 crisp sentences |
 | "Read more at..." | Summary + source attribution |
 | Unranked list dumps | Importance-ordered items |

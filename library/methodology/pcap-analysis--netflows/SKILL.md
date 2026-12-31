@@ -12,6 +12,7 @@ You are helping the user extract and analyze network flows from packet capture f
 ## Tool Overview
 
 NetFlows analyzes pcap/pcapng files to:
+
 - Extract unique TCP and UDP flows (destination IP:port pairs)
 - Build a DNS resolution table from DNS responses in the capture
 - Automatically resolve IP addresses to hostnames where possible
@@ -40,24 +41,28 @@ When the user asks to analyze network flows, extract destinations, or identify w
 ## Usage
 
 ### Basic Analysis
+
 Analyze a pcap file showing all flows:
 ```bash
 netflows capture.pcap
 ```
 
 ### Filter by Source IP
+
 Extract flows from a specific device:
 ```bash
 netflows capture.pcap --source-ip 192.168.1.100
 ```
 
 ### Multiple Files
+
 Analyze multiple capture files:
 ```bash
 netflows capture1.pcap capture2.pcapng
 ```
 
 ### Output Formats
+
 ```bash
 # Human-readable colored output (default)
 netflows capture.pcap --format text
@@ -72,12 +77,15 @@ netflows capture.pcap --format quiet
 ## Parameters
 
 **Input:**
+
 - `pcap_files`: One or more pcap/pcapng files to analyze (required)
 
 **Filtering:**
+
 - `-s, --source-ip`: Filter flows originating from this IP address
 
 **Output:**
+
 - `--format text|json|quiet`: Output format (default: text)
 - `-v, --verbose`: Enable verbose output
 
@@ -101,12 +109,14 @@ netflows capture.pcap --format json | jq '.data[].flow_summary'
 ## Output Information
 
 **Text format includes:**
+
 - DNS mappings discovered (IP -> hostname)
 - TCP flows with hostname resolution status
 - UDP flows with hostname resolution status
 - Consolidated flow summary (hostname:port or ip:port)
 
 **JSON format includes:**
+
 - `dns_mappings`: Dictionary of IP to hostname mappings
 - `tcp_flows`: List of TCP flow objects with hostname, ip, port
 - `udp_flows`: List of UDP flow objects with hostname, ip, port

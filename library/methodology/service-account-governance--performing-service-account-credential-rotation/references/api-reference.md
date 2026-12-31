@@ -3,7 +3,7 @@
 ## AWS IAM CLI Key Rotation
 
 | Command | Description |
-|---------|-------------|
+| ---------|-------------|
 | `aws iam create-access-key --user-name <user>` | Create new access key |
 | `aws iam list-access-keys --user-name <user>` | List existing keys |
 | `aws iam update-access-key --access-key-id <id> --status Inactive` | Deactivate old key |
@@ -20,7 +20,7 @@
 ## HashiCorp Vault Database Secrets Engine
 
 | Endpoint | Method | Description |
-|----------|--------|-------------|
+| ----------|--------|-------------|
 | `/v1/database/creds/{role}` | GET | Generate dynamic database credentials |
 | `/v1/database/config/{name}` | POST | Configure database connection |
 | `/v1/database/roles/{name}` | POST | Create dynamic credential role |
@@ -44,7 +44,7 @@
 ## Python Libraries
 
 | Library | Version | Purpose |
-|---------|---------|---------|
+| ---------|---------|---------|
 | `subprocess` | stdlib | Execute AWS/Azure/GCP CLI commands |
 | `requests` | >=2.28 | HashiCorp Vault HTTP API calls |
 | `hvac` | >=2.1 | HashiCorp Vault Python client |
@@ -52,7 +52,7 @@
 
 ## References
 
-- AWS Secrets Manager Rotation: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
-- HashiCorp Vault Database Engine: https://developer.hashicorp.com/vault/docs/secrets/databases
-- Azure Key Vault Rotation: https://learn.microsoft.com/en-us/azure/key-vault/secrets/tutorial-rotation
-- GCP Key Rotation: https://cloud.google.com/iam/docs/key-rotation
+- AWS Secrets Manager Rotation: <https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html>
+- HashiCorp Vault Database Engine: <https://developer.hashicorp.com/vault/docs/secrets/databases>
+- Azure Key Vault Rotation: <https://learn.microsoft.com/en-us/azure/key-vault/secrets/tutorial-rotation>
+- GCP Key Rotation: <https://cloud.google.com/iam/docs/key-rotation>

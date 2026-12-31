@@ -86,6 +86,7 @@ Compromised device session-revoked may continue streaming live video/audio. Atta
 ## Variant 3: Magic Link / Nonce Sessions Survive Credential Change
 
 Mobile-to-browser auth handoff, donation flows, "login as" admin features generate URL with nonce + user ID. URL creates session that:
+
 - Bypasses password + 2FA
 - Not bound to device/browser
 - Not invalidated by password change, "logout all", 2FA changes
@@ -237,10 +238,12 @@ Apps bolting on new API framework (e.g., Grape) alongside existing controller au
 ### Architecture
 
 App (Rails monolith) has two auth paths:
+
 1. **Regular controllers**: `before_actions` to auth + check TTL each request.
 2. **API (Grape-based)**: separate Warden auth scheme mirroring regular but missing optional TTL check.
 
 When session expired due to inactivity:
+
 - Regular pages redirect to `/login`, invalidate session.
 - API requests accept expired session, return 200.
 
@@ -339,6 +342,7 @@ CVSS: 4.5 (Medium) — CWE-525.
 LTI launch returns hidden form POST with `signatureVerified` field. Server doesn't validate signature server-side — trusts client boolean.
 
 **Attack steps:**
+
 1. Intercept LTI launch (Caido).
 2. Find `signatureVerified=false`.
 3. Modify to `signatureVerified=true`.

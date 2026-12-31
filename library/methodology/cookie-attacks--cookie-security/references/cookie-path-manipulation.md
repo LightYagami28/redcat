@@ -5,6 +5,7 @@
 ## Path Is Not Security Boundary
 
 `Path=/admin` = cookie only **sent** w/ `/admin` sub-path requests. However:
+
 - Page at `/public` embeds `/admin` in iframe, reads `document.cookie` (same origin, no restriction)
 - JS on any same-origin page uses `fetch('/admin')` to access cookies
 - `Path` is not part of Same-Origin Policy
@@ -23,6 +24,7 @@ document.getElementById('admin').onload = function() {
 ## Cookie Ordering Manipulation
 
 Multiple same-name cookies w/ different `Path` — browsers send in order:
+
 1. **More-specific path first** — `Path=/app/settings` before `Path=/app` before `Path=/`
 2. **Same path: earlier creation time first** (RFC 6265)
 
@@ -71,7 +73,7 @@ curl -si "https://example.com/app/" \
 ## Framework Duplicate Cookie Handling
 
 | Framework | Behavior |
-|-----------|----------|
+| -----------|----------|
 | Express.js (Node) | First wins |
 | Flask (Python) | First wins |
 | Django (Python) | Last wins |

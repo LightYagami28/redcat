@@ -22,7 +22,7 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 1. Internal network first principle: zero command line. All information gathering uses BOF/native API/direct LDAP, spawning no cmd.exe or powershell.exe processes
 2. Collect > Move > Escalate — see the full picture first (BloodHound); do not escalate privileges the moment you get a shell
 3. OPSEC is not "be quiet", it is "look normal" — in-memory operations, native API calls, and LDAP traffic are normal admin behavior
-4. Reference: https://lolol.farm/ — combined index of LOLBins/LOLDrivers/LOLRMM/LOT Tunnels/LOLEXFIL. BOF collections: TrustedSec CS-Situational-Awareness-BOF, ajpc500/BOFs, outflanknl/C2-Tool-Collection
+4. Reference: <https://lolol.farm/> — combined index of LOLBins/LOLDrivers/LOLRMM/LOT Tunnels/LOLEXFIL. BOF collections: TrustedSec CS-Situational-Awareness-BOF, ajpc500/BOFs, outflanknl/C2-Tool-Collection
 
 ---
 
@@ -31,6 +31,8 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 > Goal: gather enough information to build the internal network topology, identity relationships, and attack paths without being detected.
 
 ### BloodHound CE Full Collection
+
+
 - **Signal**: hosts in a Windows domain
 - **Hypothesis**: the domain contains abusable ACLs, certificate templates, delegation relationships, or cross-domain trusts
 - **Verify**: SharpHound v4.3+ collection (new edges: `DCSync`/`SyncLAPSPassword`/`DumpSMSAPassword`/`AddKeyCredentialLink`/`WriteSPN`) → AzureHound collection for Entra ID → BloodHound analyzes shortest paths to DA/domain controllers/CA
@@ -78,6 +80,8 @@ allowed-tools: Read,Grep,Glob,Bash,WebFetch
 - **Escalate**: targets selected → enter the lateral movement phase
 
 ### Network Topology Inference (native API, no process creation)
+
+
 - **Signal**: you only know your own machine and need to infer the internal network structure
 - **Hypothesis**: ARP/routing/DNS/DHCP information can all be obtained via native APIs, without spawning separate processes
 - **Verify**: all via BOF or direct API calls:

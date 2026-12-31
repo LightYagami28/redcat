@@ -16,7 +16,9 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 ## The Weaponization Workflow
 
 ### 1. Safety Audit (Isolated Environment)
+
 Before executing any public exploit script:
+
 - **Run in an isolated environment first** (container or VM with no credentials mounted). A clean-looking PoC may still exfiltrate environment variables or SSH keys at runtime.
 - Check `requirements.txt`, `setup.py`, `install.sh`, and any package manifest for typosquatted or malicious dependencies and build hooks that execute at install time.
 - Look for obfuscation: Base64 blocks, `eval()`, `exec()`, reversed strings.
@@ -25,11 +27,14 @@ Before executing any public exploit script:
 - Load `references/backdoor-patterns.md` for the full pattern list.
 
 ### 2. Modernization & Translation
+
+
 - **Python 2 → 3**: Fix `print` statements, replace `urllib2` with `requests`, handle bytes/strings encode/decode.
 - **LLM-assisted porting**: Using an LLM to translate or adapt PoC code is acceptable; review output for hallucinated API calls or function signatures that do not exist in the target library version.
 - **Shellcode**: Strip hardcoded shellcode; replace with parameterized payload injection (e.g., `msfvenom`-generated blob via `--payload` flag).
 
 ### 3. Reliability & Generalization
+
 - **Hardcoded constraints**: Eliminate hardcoded IPs, ports, and offsets. Implement `argparse` or click to allow parameterized inputs (`--target`, `--port`, `--lhost`, `--lport`).
 - **Error handling**: Avoid raw stack traces on network timeouts. Handle `ConnectionRefusedError`, HTTP 404s, and unexpected payload formats cleanly.
 - **Verification mode**: Add a `--check` flag that securely tests if the vulnerability is present without actually firing the payload or dropping the shell.

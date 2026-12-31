@@ -21,6 +21,7 @@ review_status: peer_reviewed
 ASREPRoasting is an **offline password audit for accounts that do not require Kerberos pre-authentication**. If `DONT_REQ_PREAUTH` is set, the KDC can return AS-REP data encrypted with key material derived from the user's password before the requester proves knowledge of that password. That material can then be cracked offline.
 
 Operator rules:
+
 1. **Scope first** — only test approved domains, DCs, OUs, accounts, and windows.
 2. **Enumerate before requesting** — find the misconfiguration with LDAP before producing KDC roast events.
 3. **Request once, crack offline** — do not turn ASREPRoasting into spraying or repeated online attempts.
@@ -61,7 +62,7 @@ klist
 `DONT_REQ_PREAUTH` is a `userAccountControl` bit:
 
 | Item | Value | Meaning |
-|---|---:|---|
+| ---|---:|---|
 | `DONT_REQ_PREAUTH` | `4194304` / `0x400000` | Kerberos pre-authentication is not required. |
 | LDAP bitwise OID | `1.2.840.113556.1.4.803` | Match accounts where a bit is set. |
 | Disabled bit | `2` / `0x2` | Exclude disabled accounts from normal impact counts. |

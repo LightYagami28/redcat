@@ -33,6 +33,7 @@ Get-ADTrust -Identity <target-domain> -Properties SelectiveAuthentication,SIDFil
 ```
 
 **Key trust attributes to check:**
+
 - `TrustDirection`: Inbound (they trust you), Outbound (you trust them), or Bidirectional
 - `SelectiveAuthentication`: If disabled, cross-forest abuse is easier
 - `SIDFiltering*`: If disabled, SID History attacks are viable
@@ -175,6 +176,7 @@ Rubeus.exe s4u /ticket:<interrealm_tgt.kirbi> /impersonate:<EXTERNAL>\<target-us
 Microsoft has released patches (CVE-2024-26248, CVE-2024-29056) that enforce PAC signature validation on inter-forest tickets.
 
 ### Compatibility Mode (Unpatched DCs)
+
 - Forged inter-realm PAC/SIDHistory/S4U paths still work
 - Most common in older environments
 - Exploitation techniques above work as documented

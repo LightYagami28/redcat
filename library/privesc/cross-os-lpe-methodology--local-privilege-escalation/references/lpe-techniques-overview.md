@@ -13,6 +13,7 @@
 ## Technique 1: DLL Hijacking (Windows)
 
 DLL search order (user PATH variant ends at attacker-controlled dir):
+
 1. App install dir → CWD → System32 → 16-bit sys dir → Windows dir → system PATH → **user PATH** ← attacker-controlled
 
 ```cmd
@@ -42,6 +43,7 @@ Note: MSI repair custom actions often run as SYSTEM directly. SYSTEM's `%TEMP%` 
 ## Technique 2: Symlink and Junction Attacks (Windows)
 
 Tools:
+
 - `CreateSymlink.exe` — [symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools); creates file symlinks via `\RPC Control\` object dir + mount point, bypasses `SeCreateSymbolicLinkPrivilege`
 - `mklink /J` — built-in, no special privs for directory junctions
 
@@ -122,7 +124,7 @@ Prereq: container has `x11` plug connected, terminal open on same display.
 ## Validation
 
 | Technique | Validation | Expected |
-|---|---|---|
+| ---|---|---|
 | DLL hijack (user PATH) | `whoami` in spawned shell | `NT AUTHORITY\SYSTEM` after schtasks |
 | DLL hijack (MSI repair) | `whoami` in spawned shell | `NT AUTHORITY\SYSTEM` directly |
 | Symlink deletion | Verify target file removed | Critical system file deleted |

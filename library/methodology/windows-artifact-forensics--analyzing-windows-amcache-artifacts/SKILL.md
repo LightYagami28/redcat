@@ -96,7 +96,7 @@ AmcacheParser.exe -f "D:\Evidence\Amcache.hve" --csv "D:\Evidence\Output" -i --m
 AmcacheParser produces multiple CSV files in the output directory:
 
 | Output File | Contents |
-|-------------|----------|
+| -------------|----------|
 | `Amcache_AssociatedFileEntries.csv` | File entries with SHA-1 hashes, paths, sizes, and timestamps |
 | `Amcache_UnassociatedFileEntries.csv` | Orphaned file entries from older Amcache format |
 | `Amcache_ProgramEntries.csv` | Installed program metadata (name, publisher, version, install date) |
@@ -181,6 +181,7 @@ Key columns in ProgramEntries:
 ```
 
 Look for:
+
 - Remote access tools (AnyDesk, TeamViewer, ngrok, Chisel)
 - Hacking tools (Mimikatz, PsExec, Cobalt Strike)
 - Tunneling utilities (plink, socat, WireGuard)
@@ -226,7 +227,7 @@ Combine Amcache data with other artifacts for a comprehensive timeline:
 ## Key Concepts
 
 | Term | Definition |
-|------|------------|
+| ------|------------|
 | **Amcache.hve** | A Windows registry hive at `C:\Windows\appcompat\Programs\Amcache.hve` that stores metadata about applications, files, and drivers for application compatibility purposes |
 | **Associated File Entry** | An Amcache record linked to a specific program installation, containing file path, size, hash, and timestamps |
 | **Unassociated File Entry** | An orphaned Amcache record from an older format that is not linked to a program entry; common on Windows 7/8 systems |

@@ -59,10 +59,10 @@ The following tests are from [Atomic Red Team](https://github.com/redcanaryco/at
 Query Windows Registry.
 Upon successful execution, cmd.exe will perform multiple reg queries. Some will succeed and others will fail (dependent upon OS).
 References:
-https://blog.cylance.com/windows-registry-persistence-part-2-the-run-keys-and-search-order
+<https://blog.cylance.com/windows-registry-persistence-part-2-the-run-keys-and-search-order>
 https://blog.cylance.com/windows-registry-persistence-part-1-introduction-attack-phases-and-windows-services
 http://www.handgrep.se/repository/cheatsheets/postexploitation/WindowsPost-Exploitation.pdf
-https://www.offensive-security.com/wp-content/uploads/2015/04/wp.Registry_Quick_Find_Chart.en_us.pdf
+<https://www.offensive-security.com/wp-content/uploads/2015/04/wp.Registry_Quick_Find_Chart.en_us.pdf>
 
 **Supported Platforms:** windows
 **Elevation Required:** Yes
@@ -130,7 +130,7 @@ Get-ChildItem -Path "HKLM:SOFTWARE\Microsoft\Windows\CurrentVersion\Group Policy
 
 This test is designed to enumerate the COM objects listed in HKCR, then output their methods and CLSIDs to a text file.
 An adversary could then use this information to identify COM objects that might be vulnerable to abuse, such as using them to spawn arbitrary processes.
-See: https://www.mandiant.com/resources/hunting-com-objects
+See: <https://www.mandiant.com/resources/hunting-com-objects>
 
 **Supported Platforms:** windows
 

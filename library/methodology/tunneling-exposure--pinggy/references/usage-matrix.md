@@ -5,7 +5,7 @@ Use this reference when the user asks for all Pinggy use cases, protocol selecti
 ## Protocol-to-Use Mapping
 
 | Protocol | Best for | Avoid when |
-|---|---|---|
+| ---|---|---|
 | HTTP(S) | Web apps, APIs, webhooks, request replay, header manipulation, Basic/Bearer auth, IP allowlist. | End-to-end privacy is required; Pinggy terminates HTTP(S). |
 | TCP | SSH, databases, raw services, callback listeners, arbitrary client/server protocols. | Browser-friendly HTTPS URL is required. |
 | TLS | End-to-end encrypted HTTPS/TLS where local service owns certificates/SNI. | Need Pinggy web debugger/header modification. |
@@ -85,7 +85,7 @@ Use this for reachability and handler testing; do not use Pinggy as covert persi
 ## Integration Cheat Sheet
 
 | Local tool | How Pinggy helps |
-|---|---|
+| ---|---|
 | Burp Suite / ZAP | Send provider traffic to local app, then inspect/replay in Burp or Pinggy debugger. |
 | mitmproxy | Script request/response mutation while Pinggy supplies the public URL. |
 | curl / httpie / jq | Validate Pinggy URLs, debugger APIs, webhook payloads, and API responses. |

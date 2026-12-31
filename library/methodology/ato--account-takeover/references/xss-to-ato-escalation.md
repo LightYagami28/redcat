@@ -16,7 +16,7 @@ CSRF protection ineffective when XSS present on same origin — CSRF tokens in p
 ```
 
 | Pattern | DOM Query |
-|---|---|
+| ---|---|
 | Hidden input | `document.querySelector('input[name*="csrf"]').value` |
 | Meta tag | `document.querySelector('meta[name*="csrf"]').content` |
 | Cookie (JS-readable) | `document.cookie.match(/csrf=([^;]+)/)[1]` |
@@ -82,6 +82,7 @@ After OAuth redirect, popup lands on `target.example.com/api/sso/...` — same o
 ## Chain 3: Stored XSS + CSRF Bypass + SameSite Strict Bypass + Cookie Fixation
 
 **Chain summary:**
+
 1. **Stored XSS:** param on cart/similar stored without sanitization; CSP allows `unsafe-inline`+`unsafe-eval`.
 2. **CSRF to trigger XSS:** No CSRF token on cart add → attacker page auto-submits form.
 3. **SameSite Strict bypass:** SSO redirect chain through auth provider re-adds cookies — server-side redirects are same-site from browser's perspective.
@@ -206,7 +207,7 @@ fetch("https://app.example.com/account/settings", {credentials: 'include'})
 ### Detection Patterns
 
 | Indicator | What to Check |
-|-----------|--------------|
+| -----------|--------------|
 | `postMessage` listener without origin validation | Is `event.origin` validated against allowlist? |
 | Dynamic script loading from message data | Is `event.origin`/`event.data` used in script `src`? |
 | COOP bypass via `window.name` | `window.name` assignment + `window.open` with same name |

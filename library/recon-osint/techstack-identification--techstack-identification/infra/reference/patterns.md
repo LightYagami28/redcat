@@ -17,7 +17,7 @@ Consolidated from `cloud_infra_detector`, `cdn_waf_fingerprinter`, `dns_intellig
 ### MX (email)
 
 | Pattern | Service |
-|---------|---------|
+| ---------|---------|
 | `aspmx.l.google.com`, `googlemail.com` | Google Workspace |
 | `mail.protection.outlook.com` | Microsoft 365 |
 | `pphosted.com` / `mimecast.com` | Proofpoint / Mimecast |
@@ -57,7 +57,7 @@ PaaS implies underlying cloud (Heroku/Vercel → AWS, Railway → GCP, etc.).
 ## CDN / WAF / Bot Management
 
 | Product | Headers / Cookies | CNAME / IP |
-|---------|-------------------|-----------|
+| ---------|-------------------|-----------|
 | Cloudflare (CDN+WAF+DDoS+Bot) | `CF-RAY`, `CF-Cache-Status`, `Server: cloudflare`, cookies `__cfduid`, `cf_clearance`, `__cf_bm` | `*.cloudflare.com` |
 | Akamai | `X-Akamai-*` | `akamaiedge.net`, `edgekey.net` |
 | Fastly | `X-Served-By: cache-*`, `X-Cache`, `X-Timer` | `fastly.net` |

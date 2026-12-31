@@ -34,7 +34,7 @@ This skill helps you audit, harden, and detect backdoors in Linux Pluggable Auth
 ### PAM Realms
 
 | Realm | Purpose |
-|-------|--------|
+| -------|--------|
 | `auth` | Validates user identity (passwords, tokens) |
 | `account` | Account verification (group membership, time restrictions) |
 | `password` | Password updates and complexity checks |
@@ -43,7 +43,7 @@ This skill helps you audit, harden, and detect backdoors in Linux Pluggable Auth
 ### PAM Controls
 
 | Control | Behavior |
-|---------|----------|
+| ---------|----------|
 | `required` | Failure causes eventual failure after all modules checked |
 | `requisite` | Immediate termination on failure |
 | `sufficient` | Success bypasses remaining checks in realm |
@@ -86,11 +86,13 @@ grep -R "pam_.*\.so" /etc/pam.d/ | grep -E 'plg|selinux|custom|exec'
 ### Technique 1: Trojanized pam_unix.so
 
 Attackers replace the legitimate `pam_unix.so` with a modified version that:
+
 - Captures credentials to a hidden log file
 - Implements magic password bypass
 - Maintains original functionality to avoid detection
 
 **Detection:**
+
 - Compare MD5/SHA256 against distro package
 - Check for unexpected file modifications
 - Look for world-writable permissions in `/lib/security/`
@@ -105,6 +107,7 @@ session optional pam_exec.so quiet /usr/local/bin/.ssh_hook.sh
 ```
 
 **Detection:**
+
 - Audit all `pam_exec` entries in PAM configs
 - Verify executables exist and are legitimate
 - Check for hidden scripts in unusual locations

@@ -81,7 +81,7 @@ Most real targets span multiple categories. Apply these rules:
 ### Language-Based Signals
 
 | Language | Likely Categories |
-|---|---|
+| ---|---|
 | C | Kernel, Native Memory, Parsers, Container Runtime |
 | C++ | Browser, Native Memory, Parsers, Distributed |
 | Java | Java Platform, Distributed, Enterprise, CI/CD |

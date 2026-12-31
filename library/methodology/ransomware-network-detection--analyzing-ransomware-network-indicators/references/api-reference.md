@@ -3,7 +3,7 @@
 ## Zeek conn.log Fields
 
 | Field | Description | Example |
-|-------|-------------|---------|
+| -------|-------------|---------|
 | `ts` | Connection timestamp (epoch) | 1609459200.123 |
 | `uid` | Unique connection ID | CYxTKo2zkGkGbfJFi |
 | `id.orig_h` | Source IP | 192.168.1.100 |
@@ -76,7 +76,7 @@ zeek-cut ts id.orig_h id.resp_h id.resp_p orig_bytes resp_bytes < conn.log
 ## MITRE ATT&CK Mapping
 
 | Technique | ID | Network Indicator |
-|-----------|----|--------------------|
+| -----------|----|--------------------|
 | Application Layer Protocol | T1071 | C2 beaconing patterns |
 | Encrypted Channel | T1573 | TOR/encrypted C2 traffic |
 | Exfiltration Over C2 Channel | T1041 | High outbound byte ratio |

@@ -33,6 +33,7 @@ python3 revshellgen.py
 ## Why RevShellGen
 
 Compared to static cheat sheets, RevShellGen provides:
+
 - interface-driven payload selection
 - runtime-friendly shell catalog (bash/python/powershell/socat/etc.)
 - URL/Base64 encoding options
@@ -52,7 +53,7 @@ Compared to static cheat sheets, RevShellGen provides:
 ## Payload Family Selection
 
 | Target runtime | Suggested payload |
-|---|---|
+| ---|---|
 | Linux with bash + /dev/tcp | bash |
 | Python available, shell constrained | python |
 | Netcat with mkfifo possible | netcat mkfifo |

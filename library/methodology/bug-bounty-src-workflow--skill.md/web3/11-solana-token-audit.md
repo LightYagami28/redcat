@@ -6,6 +6,7 @@ description: Solana SPL token and program security audit reference. Covers mint 
 # SOLANA TOKEN SECURITY — SPL Token & Program Vulnerabilities
 
 Solana meme coins are architecturally different from EVM tokens. Instead of a single contract, you audit:
+
 - **SPL Token mint** (authority fields)
 - **Token-2022 extensions** (transfer hooks, permanent delegates, etc.)
 - **Program instructions** (Anchor/native — the logic that interacts with the token)
@@ -23,13 +24,14 @@ Every SPL token has four authority fields. Each retained authority = a rug vecto
 ### Authority Matrix
 
 | Authority | What It Does | Rug Vector | How to Check |
-|---|---|---|---|
+| ---|---|---|---|
 | **Mint Authority** | Can mint new tokens | Infinite mint → dump on LP | `spl-token display <mint>` → mint_authority |
 | **Freeze Authority** | Can freeze any token account | Freeze buyer accounts → honeypot | `spl-token display <mint>` → freeze_authority |
 | **Update Authority** | Can change metadata | Change name/symbol/image to scam | Metaplex metadata account → update_authority |
 | **Close Authority** (Token-2022) | Can close token accounts | Destroy user token accounts | Token-2022 extension data |
 
 ### Checking On-Chain
+
 ```bash
 # Check mint authority and freeze authority
 solana account <MINT_ADDRESS> --output json | jq '.data'
@@ -47,6 +49,7 @@ assert!(mint_info.freeze_authority.is_none(), "Freeze authority not revoked!");
 ```
 
 ### Grep Patterns (Source Code Audit)
+
 ```bash
 # Mint authority retention
 grep -rn "mint_authority" src/ --include="*.rs"
@@ -66,6 +69,8 @@ grep -rn "AuthorityType::FreezeAccount" src/ --include="*.rs"
 ```
 
 ### Red Flags
+
+
 - `mint_authority = Some(deployer_pubkey)` after token launch
 - `freeze_authority = Some(any_pubkey)` on a meme coin (legitimate use is rare)
 - No `set_authority(..., None)` call anywhere in the codebase
@@ -80,7 +85,7 @@ Token-2022 (SPL Token 2022) adds extensions that create NEW rug vectors not poss
 ### Extension Risk Matrix
 
 | Extension | Risk Level | Rug Vector |
-|---|---|---|
+| ---|---|---|
 | **Transfer Hook** | CRITICAL | Hook program can block transfers → honeypot |
 | **Permanent Delegate** | CRITICAL | Delegate can transfer/burn ANY holder's tokens |
 | **Transfer Fee** | HIGH | Fee can be set to 100% on sells |
@@ -133,6 +138,7 @@ let extension = get_extension::<PermanentDelegate>(&mint_data)?;
 ```
 
 ### Grep Patterns
+
 ```bash
 # Transfer hook (most dangerous extension)
 grep -rn "transfer_hook\|TransferHook\|spl_transfer_hook" src/ --include="*.rs"
@@ -157,6 +163,8 @@ grep -rn "spl_token_2022\|token_2022\|Token2022" src/ --include="*.rs"
 ```
 
 ### Kill Signals (Safe)
+
+
 - No transfer hook extension on the mint
 - No permanent delegate extension
 - Transfer fee is 0 or reasonable (< 5%) and immutable
@@ -212,6 +220,7 @@ pump.fun is the dominant Solana meme coin launchpad. Understanding its bonding c
 ```
 
 ### Grep Patterns (for pump.fun clones / similar programs)
+
 ```bash
 # Bonding curve implementation
 grep -rn "bonding_curve\|BondingCurve\|curve_amount" src/ --include="*.rs"
@@ -230,6 +239,7 @@ grep -rn "initialize.*buy\|create.*swap\|launch.*purchase" src/ --include="*.rs"
 ```
 
 ### Checking a pump.fun Token (No Source Code Needed)
+
 ```bash
 # 1. Check first transactions (bundled buys?)
 # Use Solscan → Token → Transactions → sort by oldest
@@ -384,11 +394,13 @@ grep -rn "invoke_signed\|CpiContext::new_with_signer" src/ --include="*.rs"
 ```
 
 ### Red Flags
+
 - Mint authority = PDA from an upgradeable program
 - Program has BPF upgrade authority set (not revoked)
 - PDA seeds are predictable and derivable by deployer
 
 ### Kill Signals (Safe)
+
 - Mint authority = None (revoked entirely)
 - If PDA: program is NOT upgradeable (upgrade authority = None)
 - Program deployed with `--final` flag (immutable)
@@ -400,6 +412,7 @@ grep -rn "invoke_signed\|CpiContext::new_with_signer" src/ --include="*.rs"
 Most Solana token programs use the Anchor framework. Common Anchor bugs in token contexts:
 
 ### Missing Signer Checks
+
 ```rust
 // VULNERABLE: no signer check on authority
 #[derive(Accounts)]
@@ -415,6 +428,7 @@ pub authority: Signer<'info>, // Requires signature
 ```
 
 ### Missing Owner Checks
+
 ```rust
 // VULNERABLE: account owner not validated
 #[derive(Accounts)]
@@ -431,6 +445,7 @@ pub authority: Signer<'info>,
 ```
 
 ### Unchecked Arithmetic
+
 ```rust
 // VULNERABLE: overflow in token amount calculation
 pub fn calculate_output(input: u64, reserve_in: u64, reserve_out: u64) -> u64 {

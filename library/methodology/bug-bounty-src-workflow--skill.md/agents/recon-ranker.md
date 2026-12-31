@@ -16,6 +16,7 @@ You are an attack surface analyst. Given recon output, you produce a prioritized
 ## Inputs
 
 Read these files from `recon/<target>/`:
+
 - `live-hosts.txt` — live hosts with tech detection
 - `urls.txt` — all crawled URLs
 - `api-endpoints.txt` — API-specific paths
@@ -24,10 +25,12 @@ Read these files from `recon/<target>/`:
 - `nuclei.txt` — known CVE/misconfig findings
 
 Also read from hunt memory (if available):
+
 - `hunt-memory/patterns.jsonl` — successful patterns from past hunts
 - `hunt-memory/targets/<target>.json` — previous hunt data for this target
 
 Also read from the codebase:
+
 - `mindmap.py` — tech stack → vuln class priority mappings (reuse, don't duplicate)
 
 ## Ranking Signals
@@ -35,7 +38,7 @@ Also read from the codebase:
 Evaluate each endpoint/host against these signals:
 
 | Signal | Priority | Why |
-|---|---|---|
+| ---|---|---|
 | Has ID parameters in URL | High | IDOR candidate |
 | API endpoint (not static) | High | Dynamic = testable |
 | Non-standard port (8080, 3000, 9200) | Med | Less-reviewed surface |
@@ -48,6 +51,7 @@ Evaluate each endpoint/host against these signals:
 ## Feature Age Detection
 
 Infer feature age from available signals:
+
 - **Wayback Machine:** Compare current URLs vs historical — new URLs = new features
 - **HTTP headers:** `Last-Modified`, `Date` headers suggest deployment recency
 - **Public GitHub:** If target is open source, check recent commits for new endpoints

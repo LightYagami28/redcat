@@ -1,6 +1,6 @@
 # RFC 7643 — SCIM Core Schema (Security-Focused Extract)
 
-> Full specification: RFC 7643 (https://www.rfc-editor.org/rfc/rfc7643)
+> Full specification: RFC 7643 (<https://www.rfc-editor.org/rfc/rfc7643>)
 > Sections included: 1 (Introduction), 2 (Schema), 3 (Common Attributes), 4 (Core Resources), 5 (Service Provider Config), 7 (Attribute Characteristics), 9 (Security Considerations)
 > Sections omitted: 8 (JSON examples), 10 (IANA), 11 (References)
 
@@ -21,7 +21,7 @@ Defaults if not stated: required=false, caseExact=false, mutability=readWrite, r
 ### 2.3. Data Types
 
 | SCIM Data Type | "type" | JSON Type |
-|---|---|---|
+| ---|---|---|
 | String | "string" | String |
 | Boolean | "boolean" | true/false |
 | Decimal | "decimal" | Number |
@@ -76,18 +76,24 @@ Schema: `urn:ietf:params:scim:schemas:core:2.0:ServiceProviderConfig`. All mutab
 ## 7. Attribute Characteristics
 
 ### mutability
+
+
 - **readOnly**: SHALL NOT be modified
 - **readWrite**: MAY be updated/read (DEFAULT)
 - **immutable**: MAY be set at creation; SHALL NOT be updated afterward
 - **writeOnly**: MAY be updated; SHALL NOT be returned
 
 ### returned
+
+
 - **always**: Always returned (e.g., "id")
 - **never**: Never returned (e.g., passwords)
 - **default**: Returned by default (DEFAULT)
 - **request**: Returned only if modified or explicitly requested
 
 ### uniqueness
+
+
 - **none**: No uniqueness enforced (DEFAULT)
 - **server**: SHOULD be unique within SCIM endpoint/tenancy
 - **global**: SHOULD be globally unique

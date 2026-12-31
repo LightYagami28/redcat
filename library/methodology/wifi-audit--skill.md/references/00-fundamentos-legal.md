@@ -13,7 +13,7 @@ verificacion de controles de deteccion (WIDS/WIPS).
 ## Tipos de Auditoria
 
 | Dimension | Variante | Info inicial |
-|-----------|---------|-------------|
+| -----------|---------|-------------|
 | **Conocimiento** | Black Box | Solo ubicacion fisica |
 | | Grey Box | SSIDs conocidos, rangos IP |
 | | White Box | Credenciales, topologia, planos |
@@ -30,7 +30,7 @@ verificacion de controles de deteccion (WIDS/WIPS).
 ## Conceptos 802.11 Esenciales
 
 | Termino | Definicion |
-|---------|-----------|
+| ---------|-----------|
 | SSID | Nombre logico de la red WiFi |
 | BSSID | MAC fisica del Access Point |
 | ESSID | SSID en redes con multiples APs |
@@ -45,7 +45,7 @@ verificacion de controles de deteccion (WIDS/WIPS).
 ### Protocolos de seguridad
 
 | Protocolo | Ano | Estado | Vulnerabilidad |
-|-----------|-----|--------|---------------|
+| -----------|-----|--------|---------------|
 | WEP | 1997 | ROTO | RC4 + IVs predecibles; crack < 5 min |
 | WPA-TKIP | 2003 | OBSOLETO | TKIP depreciado |
 | WPA2-PSK | 2004 | Dominante | Vulnerable a diccionario offline |
@@ -60,7 +60,7 @@ verificacion de controles de deteccion (WIDS/WIPS).
 > **CRITICO:** Cualquier prueba sin autorizacion escrita es delito penal.
 
 | Pais | Ley | Articulo |
-|------|-----|---------|
+| ------|-----|---------|
 | Peru | Ley 30096 (Delitos Informaticos) | Art. 2, 3 |
 | Mexico | Codigo Penal Federal | Art. 211 bis 1-7 |
 | Colombia | Ley 1273/2009 | Art. 269A |
@@ -119,7 +119,7 @@ FIRMAS:
 ## Certificaciones Relevantes
 
 | Cert | Entidad | Enfoque |
-|------|---------|---------|
+| ------|---------|---------|
 | OSWP | Offensive Security | WiFi pentesting practico — MUY recomendado |
 | CWSP | CWNP | WiFi security enterprise |
 | GAWN | SANS/GIAC | Wireless assessment enterprise |

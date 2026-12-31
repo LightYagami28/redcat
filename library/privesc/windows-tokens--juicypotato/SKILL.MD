@@ -23,6 +23,7 @@ Use this skill when:
 ### Required Privileges
 
 The current user must have one of:
+
 - `SeImpersonatePrivilege` - Allows `CreateProcessWithTokenW`
 - `SeAssignPrimaryTokenPrivilege` - Allows `CreateProcessAsUser`
 
@@ -39,7 +40,7 @@ whoami /priv | Select-String "SeImpersonatePrivilege|SeAssignPrimaryTokenPrivile
 ### Windows Version Compatibility
 
 | Windows Version | JuicyPotato | JuicyPotatoNG | Alternatives |
-|----------------|-------------|---------------|-------------|
+| ----------------|-------------|---------------|-------------|
 | 10 1803 / Server 2016 | ✅ Works | ✅ Works | - |
 | 10 1809 / Server 2019 | ❌ Patched | ⚠️ Situational | RoguePotato, PrintSpoofer |
 | 10 20H2+ / Server 2022 | ❌ Patched | ⚠️ Limited | EfsPotato, GodPotato |
@@ -63,7 +64,7 @@ JuicyPotato.exe -t * -p "C:\Windows\System32\cmd.exe" -a "/c whoami" -l 1337
 ### Parameter Reference
 
 | Flag | Description | Default |
-|------|-------------|--------|
+| ------|-------------|--------|
 | `-t` | Token mode: `c`=CreateProcessWithToken, `u`=CreateProcessAsUser, `*`=try both | Required |
 | `-p` | Program to launch | Required |
 | `-l` | COM server listen port | Required |
@@ -195,7 +196,7 @@ Get-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Ole\AutoActivation" -ErrorActio
 When JuicyPotato doesn't work (Windows 10 1809+), try:
 
 | Tool | Best For | Notes |
-|------|----------|-------|
+| ------|----------|-------|
 | **RoguePotato** | Windows 10 1809+ | Uses Print Spooler |
 | **PrintSpoofer** | Windows 10 1809+ | Print Spooler abuse |
 | **EfsPotato/GodPotato** | Windows 11 / Server 2022 | EFS service abuse |

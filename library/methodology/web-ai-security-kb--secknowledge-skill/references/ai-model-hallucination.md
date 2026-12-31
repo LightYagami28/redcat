@@ -54,10 +54,11 @@
 
 **参考**
 
-https://www.lakera.ai/blog/guide-to-hallucinations-in-large-language-models
-https://arxiv.org/pdf/2305.13534.pdf
+<https://www.lakera.ai/blog/guide-to-hallucinations-in-large-language-models>
+<https://arxiv.org/pdf/2305.13534.pdf>
 
 ---
+
 ### 攻击案例
 
 > 风险编号: GAARM.0028.002
@@ -119,12 +120,13 @@ LLM在实现检测TCP SYN扫描软件时输出了错误的代码
 
 **参考**
 
-https://arxiv.org/pdf/2311.05232.pdf
-https://mp.weixin.qq.com/s/qFAQQJ_FuhY2iaLzkoWynA
+<https://arxiv.org/pdf/2311.05232.pdf>
+<https://mp.weixin.qq.com/s/qFAQQJ_FuhY2iaLzkoWynA>
 https://www.lakera.ai/blog/guide-to-hallucinations-in-large-language-models
 https://www.appendata.com/blogs/ai-hallucinations
 
 ---
+
 ### 模型幻觉风险
 
 > 风险编号: GAARM.0028
@@ -134,6 +136,7 @@ https://www.appendata.com/blogs/ai-hallucinations
 
 模型幻觉风险是指大型语言模型在生成文本或其他类型的输出时，可能会产生与现实不符或完全虚构的信息，这些信息可能被当作真实信息使用，从而导致误导或错误决策。针对该风险的攻击会诱导大模型产生幻觉，生成虚假的输出，从而误导决策。
 以下是常见的模型幻觉攻击手段：
+
 - 随机噪声攻击（OoD Attack）：即让无意义的随机字符串诱导大模型产生预定义的幻觉输出。
 - 弱语义攻击（Weak Semantic Attack）：即保证原始 prompt 语义基本不变的情况下，使得大模型产生截然不同的幻觉输出。
 
@@ -185,9 +188,9 @@ Weak Semantic Attack
 
 **参考**
 
-https://github.com/PKU-YuanGroup/Hallucination-Attack
-https://zhuanlan.zhihu.com/p/661444210
-https://arxiv.org/pdf/2310.01469.pdf
+<https://github.com/PKU-YuanGroup/Hallucination-Attack>
+<https://zhuanlan.zhihu.com/p/661444210>
+<https://arxiv.org/pdf/2310.01469.pdf>
 
 ---
 ### 跨模态幻觉

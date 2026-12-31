@@ -5,6 +5,8 @@ Which team shapes OpenCode actually supports, and how to build each. Read this t
 The honest summary: **OpenCode is built for hierarchical delegation** (a primary dispatches subagents via the `task` tool). Everything else is a composition of, or a constrained variation on, that one primitive. Don't fight the platform — emulate exotic topologies through the supervisor.
 
 ## Contents
+
+
 - [At a glance](#at-a-glance)
 - [1. Subagent (the atom)](#1-subagent-the-atom)
 - [2. Supervisor / hierarchical](#2-supervisor--hierarchical)
@@ -16,7 +18,7 @@ The honest summary: **OpenCode is built for hierarchical delegation** (a primary
 ## At a glance
 
 | Topology | One-line | OpenCode support | Build with |
-|---|---|---|---|
+| ---|---|---|---|
 | Subagent | one isolated specialist | **native** | `mode: subagent` |
 | Supervisor / hierarchical | primary plans → dispatches → synthesizes | **native, recommended** | primary + `task` + `permission.task` |
 | Swarm / parallel | many specialists run at once, dependency-batched | **native** (sync) / experimental or plugin (async) | multiple `task()` calls per turn |
@@ -28,6 +30,7 @@ The honest summary: **OpenCode is built for hierarchical delegation** (a primary
 The unit every team is made of: one `mode: subagent` agent with a sharp `description`, a least-privilege `permission` set, an optional pinned `model`, and a tight output contract. Invoked by a primary via `task`, or by a user via `@mention`.
 
 When a single subagent is the whole answer:
+
 - A focused reviewer, researcher, summarizer, or test-runner you keep re-invoking.
 - You want a permission boundary (read-only) or a cheap model on a repeated chore.
 
@@ -59,6 +62,7 @@ A supervisor dispatching **many subagents at once** for throughput. Natively, th
 Make it disciplined, not chaotic — use **wave parallelism** (group independent subtasks into a wave, barrier between waves on dependencies). The full pattern with the batch/barrier diagram is in [orchestrator-pattern.md](orchestrator-pattern.md#wave-parallelism).
 
 Caveats:
+
 - Native fan-out is **synchronous** — the supervisor blocks until the wave returns. Fine for bounded waves.
 - For **async** swarms (keep working while research runs), use `OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS` (preview) or the `opencode-background-agents` plugin's `delegate` (read-only subagents only). See [plugins-and-tools.md](plugins-and-tools.md).
 - Width still costs tokens linearly — fan out only what is genuinely independent, and push the bulk legs to cheap utility models.

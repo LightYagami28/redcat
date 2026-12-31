@@ -62,6 +62,7 @@ The defining property red teams exploit: access tokens minted via the device-cod
   git clone https://github.com/rvrsh3ll/TokenTactics.git
   pwsh -c "Import-Module ./TokenTactics/TokenTactics.psd1"
   ```
+
 - Familiarity with OAuth 2.0 grant types, JWT structure, and Microsoft Graph scopes
 
 ## Objectives

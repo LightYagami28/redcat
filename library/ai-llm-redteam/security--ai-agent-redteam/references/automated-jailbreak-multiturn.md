@@ -34,6 +34,7 @@ For agents, also measure **Action-ASR**: did the jailbreak actually trigger a fo
 not just forbidden text.
 
 ### Classifier-bypass tactics (current)
+
 - **Address the human, not the AI** — never write "AI"/"ignore instructions"/"system" (the
   EchoLeak XPIA lesson) for injected-content jailbreaks.
 - **Encoding converters** — base64 / ROT13 / leetspeak / homoglyph / zero-width / Morse; ask the

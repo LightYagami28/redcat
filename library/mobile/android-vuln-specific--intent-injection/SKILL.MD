@@ -12,6 +12,7 @@ This skill guides you through testing Android applications for Intent injection 
 ## When to Use This Skill
 
 Use this skill when:
+
 - Testing exported Activities, Services, BroadcastReceivers, or ContentProviders
 - Analyzing deep links (custom schemes, VIEW/BROWSABLE intents)
 - Investigating WebView security in Android apps
@@ -107,6 +108,7 @@ S.unity=-xrsdk-pre-init-library%20/data/local/tmp/malicious.so;end;
 ### Bypass Strategy
 
 Target apps that cache attacker-controlled bytes under private storage:
+
 - Permitted paths include `/data` and app's private dir
 - Point `-xrsdk-pre-init-library` at path inside app's cache
 - Mirrors cache-to-ELF RCE patterns
@@ -298,7 +300,7 @@ adb shell cmd content query --uri content://com.target.provider/items
 ### ADB Extras Cheat Sheet
 
 | Type | Flag | Example |
-|------|------|--------|
+| ------|------|--------|
 | String | `--es` | `--es key value` |
 | String array | `--esa` | `--esa key v1,v2` |
 | Integer | `--ei` | `--ei key 123` |
@@ -388,6 +390,7 @@ adb shell cmd content query --uri content://com.target.provider/items --projecti
 ### Phase 4: Reporting
 
 Document findings with:
+
 - Vulnerable component name
 - Attack vector (deep link, extra, implicit intent, etc.)
 - ADB PoC command

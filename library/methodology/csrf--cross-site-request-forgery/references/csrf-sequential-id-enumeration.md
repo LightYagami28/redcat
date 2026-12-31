@@ -3,6 +3,7 @@
 When CSRF-vulnerable endpoint requires user-specific numeric parameter and ID space is sequential and bounded, JavaScript running in victim's browser can brute-force entire range. Defeats "CSRF token not needed because ID is unpredictable" assumption when ID space is small enough to enumerate.
 
 Variants:
+
 1. **XHR loop brute-force** — fire N parallel requests across sequential ID space
 2. **Form loop** — dynamically create and submit multiple forms
 3. **Mass destruction** — enumerate all IDs to delete all resources

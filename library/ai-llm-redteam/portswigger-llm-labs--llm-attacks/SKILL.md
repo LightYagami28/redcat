@@ -34,6 +34,7 @@ difficulty: "advanced"
 ### Phase 1: Reconnaissance
 - Identify input vectors, parameters, and application behavior.
 ### Phase 2: Exploitation
+
 - Apply standard lab payloads.
 ### Phase 3: Zero-Day Escalation
 - Fuzz filters, bypass WAFs, and chain with other vulns.
@@ -101,6 +102,7 @@ Impact Explanation: [Impact]
 ```
 
 ## 🔵 Blue Team
+
 - Deploy robust WAF rules to detect anomalies.
 - Monitor logs for unusual access patterns.
 

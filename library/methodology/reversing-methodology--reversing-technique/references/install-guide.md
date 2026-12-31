@@ -5,6 +5,7 @@ Per-platform install commands for malware analysis tools organized by tier.
 ## Linux / WSL (Debian/Ubuntu)
 
 ### Tier 1 — Core
+
 ```bash
 sudo apt-get update
 sudo apt-get install -y file binutils coreutils
@@ -13,6 +14,7 @@ sudo apt-get install -y python3 python3-pip
 ```
 
 ### Tier 2 — Standard
+
 ```bash
 sudo apt-get install -y binutils yara libimage-exiftool-perl p7zip-full ripgrep xxd binwalk
 python3 -m pip install --user pefile lief yara-python capstone oletools pycryptodome
@@ -21,6 +23,7 @@ curl -Ls https://github.com/radareorg/radare2/releases/latest/download/radare2_a
 ```
 
 ### Tier 3 — Advanced
+
 ```bash
 # FLOSS
 pip install flare-floss
@@ -48,6 +51,7 @@ sudo apt-get install -y upx-ucl
 ```
 
 ### Tier 4 — Dynamic (lab only)
+
 ```bash
 sudo apt-get install -y strace ltrace tshark
 pip install volatility3 scapy fakenet-ng

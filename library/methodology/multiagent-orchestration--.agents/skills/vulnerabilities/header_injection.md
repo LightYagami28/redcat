@@ -10,18 +10,21 @@ Header injection turns user input into protocol-level control: response splittin
 ## Attack Surface
 
 **Input shapes that reach headers**
+
 - Query/body/path values echoed into `Set-Cookie`, `Location`, `Content-Type`, `Content-Disposition`, `Link`, custom `X-*`
 - Request headers re-emitted into responses (Referer, User-Agent, X-Forwarded-*, custom correlation IDs)
 - Webhook / callback flows where the server constructs outbound requests using user-supplied URLs (Host, Referer)
 - Outbound email headers (To/From/Subject) populated from user input
 
 **Code patterns that enable injection**
+
 - Direct concatenation of user input into header values without CR/LF stripping
 - Frameworks that accept header values as strings and serialize verbatim (no normalization)
 - Proxy chains trusting `X-Forwarded-*` / `Forwarded` / `X-Real-IP` set by an upstream that anyone can spoof
 - `X-HTTP-Method-Override` and similar method-shaping headers respected past auth layers
 
 **Transports and parser layers**
+
 - HTTP/1.0, HTTP/1.1, HTTP/2, HTTP/3 each parse framing differently
 - CDN / reverse proxy → application server (where each side may disagree on framing)
 - Chunked transfer encoding boundaries and multipart/form-data delimiters

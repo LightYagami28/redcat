@@ -19,7 +19,7 @@ description: 前端 JavaScript 客户端攻击面审计工具。用于审计 Vue
 ## 审计类别
 
 | 类别 | Source | Sink/风险点 |
-|------|--------|-------------|
+| ------|--------|-------------|
 | DOM XSS | `location/search/hash`、API 响应、postMessage、storage | `innerHTML`、`v-html`、`dangerouslySetInnerHTML`、`document.write`、模板编译 |
 | JS 执行 | URL/storage/API | `eval`、`new Function`、字符串 `setTimeout`、动态 import |
 | 开放跳转 | query `redirect/returnUrl/next` | `location.href/replace/assign`、`window.open` |
@@ -33,7 +33,7 @@ description: 前端 JavaScript 客户端攻击面审计工具。用于审计 Vue
 ### 明确降噪/默认不报漏洞
 
 | 项目 | 处理方式 |
-|------|----------|
+| ------|----------|
 | CORS 响应头 | JS 静态审计中通常无法准确认定；除非有可复现跨域读取敏感数据链路，否则不报漏洞。即使记录也不得高于中危，优先归类为后端 API 验证项。 |
 | 点击劫持 / 缺失 XFO / 缺失 `frame-ancestors` | 默认加固项，不进漏洞详情；如有明确受害者交互 + 敏感状态改变 PoC，最高中危。 |
 | 缺失/宽松 CSP | 默认加固项；只有与可利用 XSS 链路组合时，按 XSS 本身评级，不按 CSP 缺失评级。 |

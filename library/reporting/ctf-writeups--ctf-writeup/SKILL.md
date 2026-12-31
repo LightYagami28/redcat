@@ -122,6 +122,7 @@ Before finalizing the writeup, verify:
 ## Quality Guidelines
 
 **DO:**
+
 - Explain just enough for fast verification
 - Include one complete solving path, not multiple alternative routes
 - Include one complete script that goes all the way to the final flag
@@ -130,6 +131,7 @@ Before finalizing the writeup, verify:
 - Keep the main path front-loaded so a reader can validate it quickly
 
 **DON'T:**
+
 - Copy-paste raw terminal dumps without explanation
 - Paste several partial snippets that force the reader to reconstruct the final solve
 - Leave placeholder text in the final writeup

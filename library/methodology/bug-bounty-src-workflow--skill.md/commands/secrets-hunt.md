@@ -18,7 +18,7 @@ Find leaked API keys, tokens, and credentials — verified when possible.
 ## Scanners (best installed wins; the script runs whichever it finds)
 
 | Scanner | Strength |
-|---|---|
+| ---|---|
 | `trufflehog` | Verifies live keys against the issuer API (AWS/Slack/Stripe/GH/...) |
 | `noseyparker` | Fast on massive git histories with low false-positive rate |
 | `gitleaks` | Opinionated rule pack — solid default for repos |
@@ -47,6 +47,7 @@ When a hit comes back, verify the key works the right way before submitting:
 ## Output
 
 `findings/secrets/<timestamp>/` containing:
+
 - `trufflehog.jsonl` — verified hits (high-confidence)
 - `noseyparker.jsonl` — match groups across the history
 - `gitleaks.json` — opinionated default-rule hits

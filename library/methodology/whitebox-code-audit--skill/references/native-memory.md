@@ -23,6 +23,7 @@
 ### 1. Heap Corruption
 
 **Hunt for:**
+
 - Use-after-free (UAF): object freed then accessed via dangling pointer
 - Double free: same pointer freed twice
 - Heap buffer overflow: writing past allocated buffer on heap
@@ -37,6 +38,7 @@ Allocation(N) → Write(N+M) (overflow)
 ```
 
 **Key questions:**
+
 - Where are objects allocated and freed?
 - Can an attacker trigger free while references remain?
 - Are there callback/handler patterns where objects may be freed mid-operation?
@@ -45,6 +47,7 @@ Allocation(N) → Write(N+M) (overflow)
 ### 2. Stack Corruption
 
 **Hunt for:**
+
 - Stack buffer overflow via `strcpy`, `sprintf`, `gets`, unbounded `scanf`
 - Stack buffer overflow via incorrect size calculations
 - Format string vulnerabilities (`printf(user_input)`)
@@ -60,6 +63,7 @@ printf(user_controlled_string) → format string → arbitrary read/write
 ### 3. Integer Vulnerabilities
 
 **Hunt for:**
+
 - Integer overflow in size/length calculations
 - Signed/unsigned confusion (negative length treated as large positive)
 - Integer truncation (64-bit → 32-bit, 32-bit → 16-bit)
@@ -78,6 +82,7 @@ If negative: massive positive value → OOB access
 ### 4. Out-of-Bounds (OOB) Access
 
 **Hunt for:**
+
 - Array index without bounds checking
 - Pointer arithmetic errors
 - Off-by-one in loop termination
@@ -87,6 +92,7 @@ If negative: massive positive value → OOB access
 ### 5. Type Confusion
 
 **Hunt for:**
+
 - Unsafe casts between incompatible types
 - Union type confusion (reading as wrong variant)
 - C++ vtable corruption / virtual dispatch confusion
@@ -113,6 +119,7 @@ Result: Thread A acts on stale assumption
 ### 7. Lifetime / Ownership Bugs
 
 **Hunt for:**
+
 - Objects returned to caller after internal free
 - Callback invocations after object destruction
 - Iterator invalidation (modifying collection during iteration)
@@ -142,7 +149,7 @@ See `references/parsers.md` for detailed parser audit methodology.
 Understanding the allocator is critical for exploitability assessment:
 
 | Allocator | Key Exploitation Techniques |
-|---|---|
+| ---|---|
 | glibc ptmalloc2 | tcache poisoning, fastbin dup, unsorted bin attack, house of * techniques |
 | jemalloc | Region-based exploitation, magazine corruption |
 | Windows Heap | LFH exploitation, segment heap attacks |

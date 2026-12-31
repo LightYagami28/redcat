@@ -8,14 +8,17 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 ## Presets
 
 ### Attack Surface
+
+
 | Alias | Name |
-|-------|------|
+| -------|------|
 | `revproxy-detect-proxy-headers` | Reverse Proxy Fingerprint Headers |
 | `revproxy-surface-restricted` | Proxy-Restricted Endpoints (403/401) |
 | `revproxy2-surface-h2h3` | Reverse Proxy: HTTP/2 and HTTP/3 Support |
 | `revproxy2-surface-xss-sub` | Reverse Proxy: XSS Indicators on Subdomain Traffic |
 
 ### Vulnerability Indicator
+
 | Alias | Name |
 |-------|------|
 | `revproxy-confirm-acl-bypass` | Successful ACL Bypass (403-to-200) |
@@ -25,6 +28,7 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 | `revproxy2-detect-wildcard` | Reverse Proxy: Wildcard TLS Certificate |
 
 ### Exploitability Signal
+
 | Alias | Name |
 |-------|------|
 | `revproxy-detect-waf-bypass` | WAF Bypass via URL Encoding Differentials |
@@ -32,6 +36,7 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 | `revproxy2-detect-first-req` | Reverse Proxy: Cross-Subdomain Response Mismatch |
 
 ### Workflow Prefilter
+
 | Alias | Name |
 |-------|------|
 | `wf-reverse-proxy-misconfig` | Reverse Proxy Misconfiguration (Workflow Pre-filter) |

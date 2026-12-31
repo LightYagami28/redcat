@@ -78,6 +78,7 @@ async function probe(term) {
 ```http
 GET /search?uid=INVALID_GARBAGE_VALUE&q=test HTTP/1.1
 ```
+
 200 with user's results → fallback confirmed.
 
 ## Validation

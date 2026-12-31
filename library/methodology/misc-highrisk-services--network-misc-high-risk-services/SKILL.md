@@ -34,6 +34,7 @@ searchsploit --nmap nmap-misc-highrisk.xml
 ```
 
 Prioritize:
+
 - known unauthenticated RCE services;
 - legacy trust services;
 - admin panels with default/weak auth;
@@ -50,6 +51,7 @@ nmap -p 8009 --script ajp-request <target>
 ```
 
 Safe proof:
+
 - AJP open and version/banner;
 - whether scripts indicate request support;
 - one non-sensitive file request only if owner approves.
@@ -132,6 +134,7 @@ Do not interact with live desktops unless explicitly authorized.
 ## Phase 9 — Exploit gating and evidence
 
 Before exploit execution, document:
+
 - affected host/port/service/version;
 - safe proof command and output;
 - CVE or misconfiguration reference;
@@ -162,7 +165,7 @@ frequent in real engagements, split it into a dedicated skill later.
 ## MITRE ATT&CK Mapping
 
 | Technique | ID | Notes |
-|---|---:|---|
+| ---|---:|---|
 | Network Service Discovery | T1046 | Odd-port and legacy-service triage |
 | Exploit Public-Facing Application | T1190 | AJP/distcc/legacy service exploitation risk |
 | Remote Services | T1021 | R-services, X11, VNC, SVN |

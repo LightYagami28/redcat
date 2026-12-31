@@ -62,7 +62,7 @@ Activity / Fragment / Service
 
 | Hook 点 | 原因 | 捕获内容 | 结果 |
 | --- | --- | --- | --- |
-| Hook1 |  |  |  |
+| Hook1 | |  |  |
 
 - URL：
 - Headers：
@@ -75,12 +75,12 @@ Activity / Fragment / Service
 
 | 项目 | 内容 |
 | --- | --- |
-| Java native 入口 |  |
-| SO 名称 |  |
+| Java native 入口 | |
+| SO 名称 | |
 | JNI 类型 | static / dynamic |
-| 输入参数 |  |
+| 输入参数 | |
 | 输出角色 | 最终 sign / 中间 token / 其他 |
-| 是否需要 deeper RE |  |
+| 是否需要 deeper RE | |
 
 ## Burp 重放基线
 
@@ -99,6 +99,7 @@ Activity / Fragment / Service
 - 当前闭环程度：
 - 剩余阻塞：
 - 下一步建议：
+
 ```
 
 ## Minimum Required Fields

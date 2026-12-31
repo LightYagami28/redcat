@@ -3,6 +3,7 @@
 ## Core Scapy Functions
 
 ### Reading Packets
+
 ```python
 from scapy.all import rdpcap, sniff, wrpcap
 
@@ -17,6 +18,7 @@ wrpcap("output.pcap", packets)
 ```
 
 ### Packet Layer Access
+
 ```python
 from scapy.all import IP, TCP, UDP, DNS, DNSQR, ICMP
 
@@ -32,6 +34,7 @@ pkt[ICMP].type          # ICMP type (8=echo request, 0=echo reply)
 ```
 
 ### Packet Crafting
+
 ```python
 from scapy.all import IP, TCP, sr1, send
 
@@ -50,8 +53,10 @@ dns = IP(dst="8.8.8.8") / UDP(dport=53) / DNS(rd=1, qd=DNSQR(qname="example.com"
 ## Protocol Fields Reference
 
 ### TCP Flags
+
+
 | Flag | Value | Meaning |
-|------|-------|---------|
+| ------|-------|---------|
 | S | 0x02 | SYN |
 | SA | 0x12 | SYN-ACK |
 | A | 0x10 | ACK |
@@ -60,14 +65,17 @@ dns = IP(dst="8.8.8.8") / UDP(dport=53) / DNS(rd=1, qd=DNSQR(qname="example.com"
 | P | 0x08 | PSH |
 
 ### ICMP Types
+
+
 | Type | Meaning |
-|------|---------|
+| ------|---------|
 | 0 | Echo Reply |
 | 3 | Destination Unreachable |
 | 8 | Echo Request |
 | 11 | Time Exceeded |
 
 ## BPF Filter Syntax
+
 ```
 tcp port 443              # TCP traffic on port 443
 host 10.0.0.1             # All traffic to/from IP

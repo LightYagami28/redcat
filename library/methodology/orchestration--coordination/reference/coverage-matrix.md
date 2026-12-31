@@ -15,7 +15,7 @@ Applicability is decided **by code**, per cell: `tools/enumerate_cells.py` evalu
 `class_id` is the stable key used in `coverage.json`, the THINK schema, and the validator. Technique-ref points at the scenario/skill that covers the technique.
 
 | class_id | Taxonomy | Class — what it is | Applicability trigger | Technique ref |
-|----------|----------|--------------------|-----------------------|---------------|
+| ----------|----------|--------------------|-----------------------|---------------|
 | `API1-BOLA` | API'23 | Broken Object Level Auth (cross-tenant object access) | any object-by-id endpoint | `api-security/.../rest/owasp-bola-bopla.md` |
 | `API2-BROKEN-AUTH` | API'23 | Broken Authentication | any auth surface | `authentication/SKILL.md` |
 | `API3-BOPLA` | API'23 | Broken Object Property Level Auth / mass-assignment | JSON create/update bodies | `api-security/.../rest/mass-assignment.md` |
@@ -48,7 +48,7 @@ These cover a **mobile app artifact** enumerated from `recon/inventory/mobile-su
 `proof_mode` says what closing the cell **as a negative** requires — `static` (the artifact suffices), `runtime` (a running instance is required), or `either`. `coverage_gate.py` rejects a `blocked_on: "device"` deferral on anything that is not `runtime`: a missing device cannot excuse work the static route could still do. Deferrals citing other blockers (no test tenant, no credentials, no released build) remain available to every cell.
 
 | class_id | Scope | Class — what it is | Applicability trigger | proof_mode |
-|----------|-------|--------------------|-----------------------|------------|
+| ----------|-------|--------------------|-----------------------|------------|
 | `MAS-STORAGE-LOCAL` | unit | Sensitive data in local storage (prefs/SQLite/Realm/files/Keychain item) | any local store unit | runtime |
 | `MAS-CRYPTO-WEAK` | unit | Weak crypto primitive at a call-site (ECB, static IV, MD5/SHA-1, seeded RNG) | any crypto call-site | static |
 | `MAS-PLATFORM-IPC` | unit | Exported component / deep link / URL scheme reachable by a third-party app | any exported component | runtime |

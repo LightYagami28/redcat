@@ -28,6 +28,7 @@ Get-Process | ForEach-Object {
 ### 2. Fuzz Named Pipe Input to Trigger Null Deref
 
 Using IO Ninja or custom pipe server:
+
 1. Create named pipe server on target product's pipe name (SYSTEM service connects to it for IPC)
 2. Open product's GUI component → triggers client connection from SYSTEM process
 3. Echo back first 16 bytes received, repeated multiple times (or send truncated/zeroed input)

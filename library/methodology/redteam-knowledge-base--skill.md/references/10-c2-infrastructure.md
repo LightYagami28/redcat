@@ -11,12 +11,14 @@
 红队是使用战术、技术和程序（TTPs）模拟真实世界威胁的过程，目标是衡量用于防御环境的用户、流程和技术的有效性。
 
 **红队 vs 渗透测试：**
+
 - 渗透测试：关注技术栈、识别漏洞、无特定目标
 - 红队：有明确目标、模拟真实威胁、强调隐蔽性、最小权限原则
 
 ### 攻击生命周期
 
 **Lockheed Martin 网络杀伤链（7 阶段）：**
+
 1. 侦察（Reconnaissance）
 2. 武器化（Weaponisation）
 3. 投递（Delivery）
@@ -26,6 +28,7 @@
 7. 目标行动（Actions on Objectives）
 
 **Mandiant 定向攻击生命周期（8 阶段）：**
+
 1. 初始侦察 → 2. 初始入侵 → 3. 建立立足点 → 4. 权限提升 → 5. 内部侦察 → 6. 横向移动 → 7. 维持存在 → 8. 完成任务
 
 ### OPSEC 行动安全
@@ -44,33 +47,39 @@
 ```
 
 **监听器类型：**
+
 - **出口监听器（Egress）**：HTTP/S、DNS
 - **点对点监听器（P2P）**：SMB、TCP
 
 **HTTP 监听器：**
+
 - Beacon 通过 HTTP GET/POST 收发 C2 消息
 - 需配置 HTTP Hosts（IP/域名）
 
 **DNS 监听器：**
+
 - 通过 A/AAAA/TXT 记录收发数据
 - 默认使用 TXT 记录（承载数据最多）
 - 需配置 NS 记录指向 Team Server
 
 **SMB 监听器：**
+
 - 命名管道通信，默认管道名 `\\.\pipe\msagent_<hex>`
 - OPSEC：默认管道名已被大量签名，应模拟常见应用管道名
 
 **TCP 监听器：**
+
 - 绑定指定端口，可限制仅 localhost
 
 **Pivot 监听器：**
+
 - 在现有 Beacon 上创建（beacon_reverse_tcp）
 - 让现有 Beacon 绑定端口，新 Beacon 发起连接
 
 ### Beacon 载荷格式
 
 | 格式 | 说明 |
-|------|------|
+| ------|------|
 | HTML Application | HTA 文件（x86 only） |
 | MS Office Macro | VBA 代码（x86/x64） |
 | Stager Payload | C/C#/PowerShell/Python/VBA stager |
@@ -127,12 +136,14 @@ WantedBy=multi-user.target
 ```
 
 **关键原则：**
+
 1. C2 服务器不应有来自互联网的直接入站访问
 2. C2 服务器的密钥/凭据不应出现在重定向器上
 3. 重定向器上不存储数据，流量仅通过它传输
 4. 重定向器可以是 VM，也可以是 CDN/AWS Lambda/Azure Functions/CloudFlare Workers
 
 **网络隔离示例（Snap Labs）：**
+
 - 受害者网络 → 仅 HTTPS 443 → 公共区域
 - 攻击区 → 仅 SSH 22 → 公共区域
 - 公共区域无法主动发起连接到任一区域
@@ -254,6 +265,7 @@ python3 cs2modrewrite.py \
 ```
 
 **参数说明：**
+
 - `-i`：Malleable C2 配置文件
 - `-c`：Team Server 位置
 - `-r`：无效流量重定向 URL
@@ -262,6 +274,7 @@ python3 cs2modrewrite.py \
 ### C2 弹性（C2 Resiliency）
 
 **主机轮换策略：**
+
 | 策略 | 说明 |
 |------|------|
 | round-robin | 按顺序循环 |
@@ -270,6 +283,7 @@ python3 cs2modrewrite.py \
 | rotate | 定时轮换（按时间长度切换） |
 
 **多重定向器配置：**
+
 - 在 Listener HTTP Hosts 中添加多个重定向器 IP
 - Beacon 签到失败后自动切换到备用主机
 - 可配合不同轮换策略用于短程和长程 C2
@@ -277,10 +291,12 @@ python3 cs2modrewrite.py \
 ### Beacon Staging
 
 **Staged vs Stageless：**
+
 - Staged：stager 下载完整 payload（OPSEC 较差）
 - Stageless：完整 payload 直接执行
 
 **Staging URI 校验和：**
+
 - x86 staging: URI 字符十进制和 ÷ 256 余数 = 92
 - x64 staging: URI 字符十进制和 ÷ 256 余数 = 93
 
@@ -299,12 +315,14 @@ Team Server ←→ Controller ←→ Client ←→ Beacon
 ```
 
 **工作原理：**
+
 1. External C2 Listener 在 Team Server 暴露端口（默认 2222）
 2. 第三方 Controller 通过 TCP 连接交换数据
 3. Controller 与 Client 通过任意协议通信（HTTP/DNS/SSH/FTP 等）
 4. Client 加载 SMB Beacon 到内存并连接命名管道
 
 **实现库：**
+
 - [external_c2_framework](https://github.com/Und3rf10w/external_c2_framework)（Python）
 - [ExternalC2.NET](https://github.com/rasta-mouse/ExternalC2.NET)（.NET）
 - [external_c2](https://github.com/outflanknl/external_c2)（C++）

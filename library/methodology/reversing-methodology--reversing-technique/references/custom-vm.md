@@ -11,6 +11,7 @@ A custom VM appears when a binary bundles a bytecode blob alongside a dispatcher
 ### 1.1 Recognition
 
 **Indicators:**
+
 - Large `switch(opcode)` or jump table dispatching to small handlers
 - Loop reading from a byte buffer with an advancing instruction pointer
 - Register array (`R[0]..R[N]`) and a separate memory/stack array
@@ -50,6 +51,7 @@ while (1) {
 Opcodes are relative virtual addresses pointing to handler functions. No integer switch — each opcode is a 4-byte RVA.
 
 **Analysis:**
+
 1. Find the handler table (array of RVAs at a fixed data offset).
 2. Follow each RVA to its handler function.
 3. Map: `handler_address → mnemonic`.
@@ -171,6 +173,7 @@ strace ./binary 2>&1 | head -20
 ```
 
 **Analysis:**
+
 1. Locate `fork()` + `ptrace(PTRACE_TRACEME)` in the child.
 2. Find the `waitpid`/`waitid` loop in the parent.
 3. Map signal type → computation: each signal handler extracts `EAX` from the trap to determine the operation.
@@ -194,6 +197,7 @@ __asm { int 3 }         // Triggers EXCEPTION_DEBUG_EVENT in parent
 ```
 
 **Analysis:**
+
 1. Trace `WaitForDebugEvent` loop to find the switch on `dwDebugEventCode`.
 2. Map each exception code to its operation.
 3. Reconstruct algorithm from sequence of operations.
@@ -237,6 +241,7 @@ strace -e trace=mmap ./binary 2>&1 | grep "PROT_EXEC"
 ```
 
 **Analysis:**
+
 1. Break on the `jmp rax` / `call rax` that enters the shellcode.
 2. Dump the RWX region at that moment: `gdb -ex 'b *0xADDR' -ex 'run' -ex 'dump memory shellcode.bin addr addr+size'`
 3. Disassemble: `ndisasm -b 64 shellcode.bin` or load in Ghidra/r2.
@@ -472,6 +477,7 @@ print(recovered)
 **Best for:** Pure arithmetic obfuscation — trace a sequence of instructions, invert them, emulate on the known output to recover the input.
 
 **Workflow:**
+
 1. Trace non-jump instructions (sub, add, xor, rol, ror) in the obfuscated routine.
 2. Invert: reverse order; swap `add ↔ sub`, `rol ↔ ror`; `xor` is self-inverse.
 3. Assemble with Keystone and emulate with Unicorn on the known target value.

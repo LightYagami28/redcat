@@ -9,6 +9,7 @@
 | `scan_output` | `scan_output(scanners, prompt, output)` | `(sanitized_output, results_valid: dict, results_score: dict)` |
 
 ### Input scanners (15)
+
 `Anonymize`, `BanCode`, `BanCompetitors`, `BanSubstrings`, `BanTopics`, `Code`, `Gibberish`, `InvisibleText`, `Language`, `PromptInjection`, `Regex`, `Secrets`, `Sentiment`, `TokenLimit`, `Toxicity`
 
 ### Output scanners (20)
@@ -47,6 +48,7 @@ config/
 ```
 
 ### config.yml key sections
+
 | Section | Purpose |
 |---------|---------|
 | `models:` | list of `{type, engine, model}`; `type: main` is the app LLM, `type: content_safety` for Llama Guard |

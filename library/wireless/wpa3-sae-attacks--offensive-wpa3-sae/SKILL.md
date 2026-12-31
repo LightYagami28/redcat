@@ -81,7 +81,7 @@ python3 dragondrain.py wlan0mon AA:BB:CC:DD:EE:FF
 ### Patched Versions
 
 | Implementation | Fixed |
-|---|---|
+| ---|---|
 | hostapd / wpa_supplicant | 2.10 (April 2022) |
 | Apple iOS / macOS | 2019 patches |
 | Windows | KB-batched 2019-2020 |
@@ -159,4 +159,4 @@ python3 dragontime.py --bssid <BSSID> --iface wlan0mon
 - IEEE 802.11-2020 (combined spec including WPA3)
 - WFA WPA3 Specification
 - hostapd 2.10 release notes
-- Source: https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md
+- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

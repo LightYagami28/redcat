@@ -78,6 +78,7 @@ hashcat -m 22000 hash.hc22000 wordlist.txt -r rules/OneRuleToRuleThemAll.rule
 ```
 
 Useful wordlists:
+
 - `rockyou.txt` (classic)
 - `weakpass_3` / `weakpass_4` (huge breach corpus)
 - `crackstation.txt`
@@ -133,7 +134,7 @@ When OKC is enabled (common in WPA2-Enterprise too), the AP caches the PMK from 
 ## Detection Considerations
 
 | Signal | Defender View |
-|---|---|
+| ---|---|
 | Deauth burst | WIDS rule: >N deauth/sec with malformed reason codes |
 | PMKID flood (hcxdumptool default sends many association requests) | WIDS rule: rapid associations from a single MAC |
 | Monitor-mode interface | Some enterprise WIDS deployments fingerprint adjacent monitor radios |
@@ -176,4 +177,4 @@ hashcat -m 22000 hash.hc22000 -a 3 ?d?d?d?d?d?d?d?d?d?d
 - hcxtools: github.com/ZerBea/hcxtools
 - ZerBea PMKID research (original 2018 disclosure)
 - 802.11i-2004 (WPA2 spec)
-- Source: https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md
+- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

@@ -43,6 +43,7 @@ Allowed creds: <none|DOMAIN\\user|user@domain>
 Out-of-scope actions: <spray|relay|ticket|DCSync|writes|other>
 EOF
 ```
+
 Evidence rules:
 - Save raw output, then derive notes/CSVs; never overwrite originals.
 - Redact passwords, hashes, tickets, private keys, LAPS values, and recovery keys.

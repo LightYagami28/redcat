@@ -22,6 +22,7 @@ Authoritative source: [Microsoft PE Format documentation](https://learn.microsof
 ```
 
 When the kernel loader maps a PE into memory:
+
 - Each section's `VirtualAddress` is the RVA where the section begins
 - Memory addresses inside the image = `DllBase + RVA`
 - `RawDataAddress` (file offset) and `VirtualAddress` (memory RVA) differ because section alignment differs in file vs memory (`FileAlignment` typically 0x200, `SectionAlignment` typically 0x1000)
@@ -58,7 +59,7 @@ typedef struct _IMAGE_NT_HEADERS64 {
 ### IMAGE_FILE_HEADER
 
 | Offset | Field | Notes |
-|--------|-------|-------|
+| --------|-------|-------|
 | 0x00 | Machine | 0x8664 (AMD64), 0xAA64 (ARM64), 0x14C (i386) |
 | 0x02 | NumberOfSections | |
 | 0x04 | TimeDateStamp | Unix epoch (can be randomized for reproducible builds) |
@@ -70,7 +71,7 @@ typedef struct _IMAGE_NT_HEADERS64 {
 ### IMAGE_OPTIONAL_HEADER64 — key fields
 
 | Offset (from OptHdr base) | Field | Notes |
-|---|---|---|
+| ---|---|---|
 | 0x00 | Magic | 0x20B = PE32+ (x64), 0x10B = PE32 (x86) |
 | 0x10 | AddressOfEntryPoint | RVA |
 | 0x18 | ImageBase | Preferred load address (may be relocated) |
@@ -105,7 +106,7 @@ The DataDirectory array begins at OptionalHeader + 0x70. Offset 0x88 in this tab
 ### DllCharacteristics flags to know
 
 | Bit | Name | Meaning |
-|-----|------|---------|
+| -----|------|---------|
 | 0x0020 | HIGH_ENTROPY_VA | 64-bit ASLR |
 | 0x0040 | DYNAMIC_BASE | ASLR enabled |
 | 0x0080 | FORCE_INTEGRITY | Required for kernel callbacks registration |
@@ -153,6 +154,7 @@ typedef struct _IMAGE_SECTION_HEADER {
 | IMAGE_SCN_MEM_WRITE | 0x80000000 | Writable |
 
 **Typical page protections at load time**:
+
 - `.text` (code) → PAGE_EXECUTE_READ (RX, **not** RWX)
 - `.rdata` (const data, IAT, exports) → PAGE_READONLY (R) — **except** IAT which becomes PAGE_READWRITE during loader resolution then RX/R
 - `.data` → PAGE_READWRITE (RW)
@@ -161,7 +163,7 @@ typedef struct _IMAGE_SECTION_HEADER {
 ### Standard section names
 
 | Name | Purpose |
-|------|---------|
+| ------|---------|
 | .text | Executable code |
 | .data | Initialized read-write data |
 | .rdata | Initialized read-only data (strings, const, imports, exports) |
@@ -255,6 +257,7 @@ Both `OriginalFirstThunk` (INT) and `FirstThunk` (IAT) point to parallel arrays 
 Loader walks INT, resolves each name/ordinal, overwrites the parallel IAT slot with the resolved function address. After loader init, reading an IAT slot returns a function pointer.
 
 **Offensive relevance**:
+
 - Hooking imports = patching IAT slots. Unhooking = restoring original IAT.
 - Reflective loading skips IAT population by design — must implement import resolution manually.
 - Delay-load imports (DataDirectory[13]) resolve lazily on first call via `__delayLoadHelper2`.
@@ -346,12 +349,14 @@ VOID NTAPI TlsCallback(PVOID DllHandle, DWORD Reason, PVOID Reserved);
 ### Callback execution order
 
 At **process init**, for a statically-linked .exe:
+
 1. All TLS callbacks of all statically-imported DLLs fire with DLL_PROCESS_ATTACH
 2. Main exe's TLS callbacks fire
 3. CRT init runs
 4. Main exe entry point runs
 
 **For a DLL loaded via LoadLibrary**:
+
 1. TLS callbacks fire with DLL_PROCESS_ATTACH (for the **current** thread only)
 2. DllMain fires
 3. For each **subsequent** thread created: callbacks fire with DLL_THREAD_ATTACH
@@ -361,6 +366,7 @@ At **process init**, for a statically-linked .exe:
 ### Malware relevance
 
 TLS callbacks run before the entry point and before most debuggers break. Classic anti-analysis:
+
 - Place `IsDebuggerPresent` check in first TLS callback
 - Place unpacking stub in TLS callback
 - Run before `main()` — debugger breakpoints at `main` are bypassed
@@ -409,6 +415,7 @@ The entire gadget discovery pipeline for DESYNC stack spoofing operates on `.pda
 ## COFF Object Files (BOFs)
 
 A COFF `.obj` file is a **subset** of PE:
+
 - No `IMAGE_DOS_HEADER`
 - No `IMAGE_NT_HEADERS` — file starts directly with `IMAGE_FILE_HEADER`
 - No IAT / import table — unresolved symbols are marked in the symbol table

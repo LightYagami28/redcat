@@ -30,7 +30,7 @@ eyewitness -f urls.txt --web -d output/eyewitness
 ## Core Flags
 
 | Flag | Description |
-|------|-------------|
+| ------|-------------|
 | `-f <file>` | Input file with URLs/hosts |
 | `-x <xml>` | Nmap XML output file |
 | `--web` | HTTP screenshotting (default) |
@@ -72,6 +72,7 @@ eyewitness -f hosts.txt --rdp -d rdp_report/
 ## Output
 
 EyeWitness produces:
+
 - `report.html` — categorized screenshots with HTTP headers, page titles, response codes
 - `Matches/` — signature-based categories (login pages, Cisco, Citrix, VMware, etc.)
 - `Screenshots/` — raw screenshot images (PNG)

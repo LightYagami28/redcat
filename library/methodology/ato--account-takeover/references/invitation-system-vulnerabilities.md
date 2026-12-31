@@ -27,6 +27,7 @@ Invite lifecycle attack surface: token generation, delivery, acceptance, post-ac
 ```
 
 **Checklist:**
+
 - [ ] Intercept responses to all invite/share/collaborate flows
 - [ ] Look for tokens, UUIDs, codes in response body or `Set-Cookie` headers
 - [ ] Test whether invite acceptance validates email matches original recipient
@@ -52,28 +53,34 @@ email=owner@victim.example.com&password=attackerchosen&token=INVITE-TOKEN-HERE
 ## Variant 3: Seven Token Hijacking Attack Vectors
 
 ### 3.1 HTTP Token Interception
+
 ```
 http://target.example.com/team/org/?invite_token=67fbhv7595bchfbf
 ```
 
 ### 3.2 Token Leakage via Referer Header
+
 Token in URL leaks via `Referer` when victim clicks outbound link on acceptance page.
 
 ### 3.3 Token Not Bound to Email
+
 ```http
 GET /team/org/?invite_token=67fbhv7595bchfbf
 Cookie: session=attacker_session
 ```
 
 ### 3.4 Organization Substitution (IDOR)
+
 ```http
 GET /team/targetorg/?invite_token=67fbhv7595bchfbf
 ```
 
 ### 3.5 Token Algorithm Prediction
+
 Request multiple invitations, decode from base64/hex, look for patterns (timestamps, sequential IDs). Check JS source for client-side token generation.
 
 ### 3.6 Cross-Account Token Acceptance
+
 ```http
 POST /api/invitations/accept
 Cookie: session=victim_session
@@ -83,6 +90,7 @@ Content-Type: application/json
 ```
 
 ### 3.7 Role Escalation via Invitation
+
 ```http
 POST /api/invitations/accept
 Content-Type: application/json
@@ -112,7 +120,7 @@ Content-Type: application/json
 - Test cascading revocation: if A invites admin B and B invites C, does removing A affect B and C?
 
 | Signal | Meaning |
-|--------|---------|
+| --------|---------|
 | Pending invites remain valid after inviter removal | No invitation lifecycle management |
 | Accepted members retain privileges | No cascading access revocation |
 | No audit trail linking invitations to inviters | Difficult to identify privilege propagation |

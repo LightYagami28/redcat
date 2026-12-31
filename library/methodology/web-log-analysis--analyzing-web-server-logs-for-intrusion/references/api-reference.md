@@ -1,6 +1,7 @@
 # API Reference: Web Server Log Intrusion Analysis
 
 ## Combined Log Format (Apache/Nginx)
+
 ```
 <ip> <ident> <authuser> [<date>] "<method> <uri> <proto>" <status> <size> "<referer>" "<user-agent>"
 ```
@@ -18,6 +19,7 @@ data = match.groupdict()
 ```
 
 ## GeoIP2 Python Library
+
 ```python
 import geoip2.database
 reader = geoip2.database.Reader("GeoLite2-City.mmdb")
@@ -30,8 +32,10 @@ reader.close()
 ```
 
 ## Attack Signature Categories
+
+
 | Type | Example Pattern | Severity |
-|------|----------------|----------|
+| ------|----------------|----------|
 | SQLi | `UNION SELECT`, `OR 1=1`, `SLEEP()` | Critical |
 | LFI | `../../etc/passwd`, `php://filter` | High |
 | XSS | `<script>`, `onerror=`, `javascript:` | High |
@@ -39,6 +43,8 @@ reader.close()
 | Brute Force | >50 POST /login from same IP | High |
 
 ## Scanner User-Agent Signatures
+
+
 | Tool | UA Pattern |
 |------|-----------|
 | Nikto | `Nikto/2.x` |

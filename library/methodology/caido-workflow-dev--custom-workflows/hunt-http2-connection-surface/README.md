@@ -12,20 +12,24 @@ Identifies hosts with HTTP/2 or HTTP/3 protocol support that creates attack surf
 ## Detection criteria
 
 **A) HTTP/2 and HTTP/3 support:**
+
 - `Alt-Svc: h2` — HTTP/2 advertised
 - `Alt-Svc: h3` or `Alt-Svc: h3=":443"` — HTTP/3 (QUIC) advertised; removes IP-address match requirement for connection coalescing
 - `Upgrade: h2` or `Upgrade: h2c` — HTTP/2 upgrade offered over cleartext
 
 **B) Connection coalescing risk factors:**
+
 - `Set-Cookie` with wildcard `Domain=.example.com` combined with HTTP/2 — browsers may reuse a single HTTP/2 connection for multiple origins sharing the wildcard TLS certificate
 - `:status` pseudo-header present in response — HTTP/2 binary framing indicator
 
 **C) Proxy layer indicators:**
+
 - `Server: envoy` — Envoy proxy detected; common in connection routing misconfiguration scenarios
 - `Via` header combined with HTTP/2 — proxy-terminated HTTP/2 where the downstream proxy may mishandle framing
 - `CF-Ray` (Cloudflare) or `X-CDN` combined with `Alt-Svc: h3` — CDN-terminated QUIC
 
 **D) HTTP/2-specific features:**
+
 - `Alt-Svc: h3=":443"` specifically — QUIC on standard port; coalescing does not require IP match
 
 ## Signal output

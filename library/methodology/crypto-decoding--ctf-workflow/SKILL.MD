@@ -31,6 +31,7 @@ When you encounter a crypto challenge, work through these steps in order:
 Many CTF crypto tasks are layered transforms: base encoding + simple substitution + compression. Start by peeling layers:
 
 **Try these in order:**
+
 1. Run the `identify_encoding.sh` script on your input
 2. Check for Base64: `A-Za-z0-9+/=` (padding `=` is common)
 3. Check for Base32: `A-Z2-7=` (often lots of `=` padding)
@@ -41,6 +42,7 @@ Many CTF crypto tasks are layered transforms: base encoding + simple substitutio
 If output almost parses but looks like garbage, suspect compression:
 
 **Look for magic bytes:**
+
 - gzip: `1f 8b`
 - zlib: often `78 01/9c/da`
 - zip: `50 4b 03 04`
@@ -56,29 +58,29 @@ If you have a fixed-length string that looks like a hash:
 
 1. Google the hash (surprisingly effective)
 2. Try online lookup services:
-   - https://crackstation.net/
-   - https://md5decrypt.net/
-   - https://hashes.org/search.php
-   - https://www.onlinehashcrack.com/
-   - https://gpuhash.me/
-   - http://hashtoolkit.com/reverse-hash
+   - <https://crackstation.net/>
+   - <https://md5decrypt.net/>
+   - <https://hashes.org/search.php>
+   - <https://www.onlinehashcrack.com/>
+   - <https://gpuhash.me/>
+   - <http://hashtoolkit.com/reverse-hash>
 
 ## Step 2: Classical Cipher Analysis
 
 ### Substitution / monoalphabetic
 
-- Use Boxentriq cryptogram solver: https://www.boxentriq.com/code-breaking/cryptogram
-- Use quipqiup: https://quipqiup.com/
+- Use Boxentriq cryptogram solver: <https://www.boxentriq.com/code-breaking/cryptogram>
+- Use quipqiup: <https://quipqiup.com/>
 
 ### Caesar / ROT / Atbash
 
-- Use Nayuki auto breaker: https://www.nayuki.io/page/automatic-caesar-cipher-breaker-javascript
-- Atbash: http://rumkin.com/tools/cipher/atbash.php
+- Use Nayuki auto breaker: <https://www.nayuki.io/page/automatic-caesar-cipher-breaker-javascript>
+- Atbash: <http://rumkin.com/tools/cipher/atbash.php>
 
 ### Vigenère
 
-- https://www.dcode.fr/vigenere-cipher
-- https://www.guballa.de/vigenere-solver
+- <https://www.dcode.fr/vigenere-cipher>
+- <https://www.guballa.de/vigenere-solver>
 
 ### Bacon cipher
 
@@ -104,46 +106,47 @@ Runes are frequently substitution alphabets; search for "futhark cipher" and try
 
 **Typical hint**: Two Base64 strings (token + key).
 
-- Decoder/notes: https://asecuritysite.com/encryption/ferdecode
+- Decoder/notes: <https://asecuritysite.com/encryption/ferdecode>
 - In Python: `from cryptography.fernet import Fernet`
 
 ### Shamir Secret Sharing
 
 If you see multiple shares and a threshold `t` is mentioned, it is likely Shamir.
 
-- Online reconstructor (handy for CTFs): http://christian.gen.co/secrets/
+- Online reconstructor (handy for CTFs): <http://christian.gen.co/secrets/>
 
 ### OpenSSL salted formats
 
 CTFs sometimes give `openssl enc` outputs (header often begins with `Salted__`).
 
 Bruteforce helpers:
+
 - https://github.com/glv2/bruteforce-salted-openssl
-- https://github.com/carlospolop/easy_BFopensslCTF
+- <https://github.com/carlospolop/easy_BFopensslCTF>
 
 ## Step 4: Advanced Tools
 
 ### General toolset
 
-- **RsaCtfTool**: https://github.com/Ganapati/RsaCtfTool
-- **featherduster**: https://github.com/nccgroup/featherduster
-- **cryptovenom**: https://github.com/lockedbyte/cryptovenom
+- **RsaCtfTool**: <https://github.com/Ganapati/RsaCtfTool>
+- **featherduster**: <https://github.com/nccgroup/featherduster>
+- **cryptovenom**: <https://github.com/lockedbyte/cryptovenom>
 
 ### Automated decoding
 
-- **Ciphey**: https://github.com/Ciphey/Ciphey
-- **python-codext** (tries many bases/encodings): https://github.com/dhondta/python-codext
+- **Ciphey**: <https://github.com/Ciphey/Ciphey>
+- **python-codext** (tries many bases/encodings): <https://github.com/dhondta/python-codext>
 
 ### Online helpers
 
-- **CyberChef** (magic, decode, convert): https://gchq.github.io/CyberChef/
-- **dCode** (ciphers/encodings playground): https://www.dcode.fr/tools-list
-- **Boxentriq** (substitution solvers): https://www.boxentriq.com/code-breaking
+- **CyberChef** (magic, decode, convert): <https://gchq.github.io/CyberChef/>
+- **dCode** (ciphers/encodings playground): <https://www.dcode.fr/tools-list>
+- **Boxentriq** (substitution solvers): <https://www.boxentriq.com/code-breaking>
 
 ### Practice platforms
 
-- **CryptoHack** (hands-on crypto challenges): https://cryptohack.org/
-- **Cryptopals** (classic modern crypto pitfalls): https://cryptopals.com/
+- **CryptoHack** (hands-on crypto challenges): <https://cryptohack.org/>
+- **Cryptopals** (classic modern crypto pitfalls): <https://cryptopals.com/>
 
 ## Recommended Local Setup
 
@@ -154,6 +157,7 @@ pip install pycryptodome gmpy2 sympy pwntools z3-solver
 ```
 
 **Tools to have available:**
+
 - Python + `pycryptodome` for symmetric primitives and fast prototyping
 - SageMath for modular arithmetic, CRT, lattices, and RSA/ECC work
 - Z3 for constraint-based challenges (when the crypto reduces to constraints)

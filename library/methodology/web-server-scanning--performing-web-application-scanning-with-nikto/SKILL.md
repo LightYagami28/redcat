@@ -33,6 +33,7 @@ mitre_attack:
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
 ## Overview
+
 Nikto is an open-source web server and web application scanner that tests against over 7,000 potentially dangerous files/programs, checks for outdated versions of over 1,250 servers, and identifies version-specific problems on over 270 servers. It performs comprehensive tests including XSS, SQL injection, server misconfigurations, default credentials, and known vulnerable CGI scripts.
 
 
@@ -44,6 +45,8 @@ Nikto is an open-source web server and web application scanner that tests agains
 - When validating security controls through hands-on testing
 
 ## Prerequisites
+
+
 - Nikto installed (Perl-based, included in Kali Linux)
 - Written authorization to scan target web servers
 - Network access to target web applications
@@ -52,6 +55,8 @@ Nikto is an open-source web server and web application scanner that tests agains
 ## Core Concepts
 
 ### What Nikto Detects
+
+
 - Server misconfigurations and dangerous default files
 - Outdated server software versions with known CVEs
 - Common CGI vulnerabilities and dangerous scripts
@@ -62,8 +67,9 @@ Nikto is an open-source web server and web application scanner that tests agains
 - Information disclosure through headers and error pages
 
 ### Nikto vs Other Web Scanners
+
 | Feature | Nikto | OWASP ZAP | Burp Suite | Nuclei |
-|---------|-------|-----------|------------|--------|
+| ---------|-------|-----------|------------|--------|
 | License | Open Source | Open Source | Commercial | Open Source |
 | Focus | Server/Config | App Logic | Full Pentest | Template-Based |
 | Speed | Fast | Medium | Slow | Very Fast |
@@ -74,6 +80,7 @@ Nikto is an open-source web server and web application scanner that tests agains
 ## Workflow
 
 ### Step 1: Basic Scanning
+
 ```bash
 # Basic scan against a target
 nikto -h https://target.example.com
@@ -92,6 +99,7 @@ nikto -h targets.txt
 ```
 
 ### Step 2: Advanced Scanning Options
+
 ```bash
 # Comprehensive scan with all tuning options
 nikto -h https://target.example.com \
@@ -158,6 +166,7 @@ nikto -h https://target.example.com \
 ```
 
 ### Step 4: Scan Multiple Targets
+
 ```bash
 # Create targets file (one per line)
 cat > targets.txt << 'EOF'
@@ -175,6 +184,7 @@ cat targets.txt | parallel -j 5 "nikto -h {} -output {/}_report.html -Format htm
 ```
 
 ### Step 5: SSL/TLS Assessment
+
 ```bash
 # Comprehensive SSL scan
 nikto -h https://target.example.com -ssl \
@@ -192,6 +202,7 @@ nikto -h https://target.example.com -ssl \
 ```
 
 ### Step 6: Integration with Other Tools
+
 ```bash
 # Pipe Nmap results into Nikto
 nmap -p 80,443,8080 --open -oG - 192.168.1.0/24 | \
@@ -213,6 +224,8 @@ for item in tree.findall('.//item'):
 ## Interpreting Results
 
 ### Severity Classification
+
+
 - **OSVDB/CVE References**: Cross-reference with NVD for CVSS scores
 - **Server Information Disclosure**: Version banners, technology stack
 - **Dangerous HTTP Methods**: PUT, DELETE, TRACE enabled
@@ -221,12 +234,16 @@ for item in tree.findall('.//item'):
 - **Missing Security Headers**: CSP, X-Frame-Options, HSTS
 
 ### Common False Positives
+
+
 - Generic checks triggered by custom 404 pages
 - Anti-CSRF tokens flagged as form vulnerabilities
 - CDN/WAF responses misidentified as vulnerable
 - Load balancer health check pages
 
 ## Best Practices
+
+
 1. Always obtain written authorization before scanning
 2. Run Nikto in conjunction with application-level scanners (ZAP, Burp)
 3. Use -Pause flag to reduce load on production servers
@@ -237,6 +254,8 @@ for item in tree.findall('.//item'):
 8. Use appropriate evasion settings only for authorized IDS testing
 
 ## Common Pitfalls
+
+
 - Running Nikto without authorization (legal liability)
 - Treating Nikto as a complete web application scanner (it focuses on server/config issues)
 - Not validating results leading to false positive reports
@@ -244,6 +263,8 @@ for item in tree.findall('.//item'):
 - Ignoring SSL/TLS findings as "informational"
 
 ## Related Skills
+
+
 - scanning-infrastructure-with-nessus
 - scanning-apis-for-security-vulnerabilities
 - performing-network-vulnerability-assessment

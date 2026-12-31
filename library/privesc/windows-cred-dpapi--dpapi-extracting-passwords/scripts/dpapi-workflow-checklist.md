@@ -20,7 +20,7 @@
 ## Tool Selection Matrix
 
 | Scenario | Best Tool | Alternative |
-|----------|-----------|-------------|
+| ----------|-----------|-------------|
 | Current user session | SharpDPAPI /unprotect | Mimikatz |
 | Have password/hash | SharpDPAPI /password or /ntlm | Impacket dpapi.py |
 | Domain admin | SharpDPAPI /pvk | Mimikatz backupkeys |
@@ -91,7 +91,7 @@ SharpDPAPI.exe triage /credkey:SHA1_HEX
 ## Common Issues & Solutions
 
 | Issue | Solution |
-|-------|----------|
+| -------|----------|
 | "Access denied" | Run as Administrator or SYSTEM |
 | "Master key not found" | Check path, verify SID is correct |
 | "Decryption failed" | Verify password/hash is correct, check for entropy |

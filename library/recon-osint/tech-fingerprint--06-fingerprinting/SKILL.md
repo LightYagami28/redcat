@@ -16,6 +16,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 ## When to invoke
 
 **Trigger phrases:**
+
 - "what's running on X"
 - "fingerprint this host"
 - "tech stack of target"
@@ -24,7 +25,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 ## What we identify
 
 | Layer | Signals | Tools |
-|---|---|---|
+| ---|---|---|
 | Web server | Nginx, Apache, IIS, Caddy | httpx, nmap, headers |
 | Backend lang | Node, Python, Java, .NET, Go, PHP, Ruby | headers, cookies, errors |
 | Framework | Express, Django, Spring, Rails, Laravel, FastAPI | error pages, default routes |

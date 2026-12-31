@@ -25,6 +25,7 @@ finer-grained CFG successor that relies on CET; it reduces valid transfer points
 hashing the callee prototype, but the backward edge still hinges entirely on the CET shadow stack.
 
 ### Fingerprinting (do this first)
+
 ```c
 // SetProcessMitigationPolicy / GetProcessMitigationPolicy enums of interest:
 PROCESS_MITIGATION_DEP_POLICY                  dep;    // ProcessDEPPolicy
@@ -33,6 +34,7 @@ PROCESS_MITIGATION_CONTROL_FLOW_GUARD_POLICY   cfg;    // ProcessControlFlowGuar
 PROCESS_MITIGATION_USER_SHADOW_STACK_POLICY    cet;    // ProcessUserShadowStackPolicy (EnableUserShadowStack, .._StrictMode, AuditUserShadowStack)
 GetProcessMitigationPolicy(GetCurrentProcess(), ProcessUserShadowStackPolicy, &cet, sizeof cet);
 ```
+
 PowerShell: `Get-ProcessMitigation -Name target.exe` (UserShadowStack = ON/OFF/AUDIT).
 Per-image opt-in is recorded in the PE load-config (`GuardFlags`,
 `IMAGE_DLLCHARACTERISTICS_EX_CET_COMPAT`). A module compiled without `/CETCOMPAT` does **not**

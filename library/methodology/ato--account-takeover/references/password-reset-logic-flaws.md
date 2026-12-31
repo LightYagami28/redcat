@@ -9,6 +9,7 @@ Server-side logic errors in password reset/change flows enabling ATO without val
 Some apps fail to re-validate reset token at form submission. Token only checked when user visits reset URL, not when submitting new password.
 
 **Attack:**
+
 1. Request reset for own account → obtain valid reset URL with token.
 2. Visit reset URL, intercept form submission.
 3. Delete token parameter (or blank value) from POST body.
@@ -16,6 +17,7 @@ Some apps fail to re-validate reset token at form submission. Token only checked
 5. Submit — app may accept and reset victim's password.
 
 **Variants to test:**
+
 - Delete value, keep parameter: `token=`
 - Delete entire token parameter
 - Keep only `username` in body
@@ -53,11 +55,13 @@ f_tok=<token>&form=[{"name":"Contact.NewPassword","value":"AttackerPass123!","re
 If server changes password without validating current → field enforced client-side only.
 
 **Testing:**
+
 - Intercept change requests, ID current/new password params.
 - Test removing current password field (vs emptying).
 - Test empty string, null, different data types.
 
 **Notes:**
+
 - Requires active session for target (XSS, fixation, CSRF).
 - With XSS → full ATO chain.
 
@@ -68,6 +72,7 @@ If server changes password without validating current → field enforced client-
 Some reset flows expose URL in browser address bar or redirect parameters before OTP verification. Endpoint then accepts static/zero-filled OTP.
 
 **Reset flow exposing URL:**
+
 1. User enters email at `https://target.example.com/reset-password`.
 2. Browser redirects to OTP page containing reset URL in `ld`, `redirect`, `next`, `url`:
    ```
@@ -90,12 +95,14 @@ https://target.example.com/resetpassword?e=BASE64_EMAIL&otpcode=000000
 If server accepts zero-filled OTP without validation → reset form presented.
 
 **Values to try for `otp`, `otpcode`, `code`, `token`:**
+
 - `000000` (zero-filled)
 - `111111`, `123456` (defaults)
 - Empty: `&otpcode=`
 - No parameter (omit)
 
 **Testing:**
+
 1. Capture full URL at each reset step, including OTP pages.
 2. Look for reset URLs in query parameters.
 3. If OTP numeric, check rate limits. 6-digit = 1M possibilities — brute-forceable without rate limit.
@@ -115,6 +122,7 @@ Invalid `key` → confirmation endpoint:
 Iterating `userid=1`, `userid=2`, etc. with any invalid key → every email disclosed.
 
 **Reproduction:**
+
 1. Request own reset — note `userid` in link.
 2. Submit confirmation with `userid=<target>&key=<invalid-random>`.
 3. Observe: `{"valid": false, "email": "<victim-email>"}`.
@@ -166,6 +174,7 @@ Intercept response in Caido, change `false`→`true`. Client grants access regar
 ```
 
 **Key design flaws:**
+
 - Client-side 2FA = critical error — must be server-enforced.
 - Response manipulation (false→true) frequently effective — always check if security decisions made client-side.
 
@@ -256,6 +265,7 @@ Update profile email to match another user's → two accounts share email with d
 App generates reset link dynamically using incoming `Host` header.
 
 **Attack flow:**
+
 1. Submit forgot-password form for victim.
 2. Intercept, replace `Host` with `attacker.com`.
    - If `Host` filtered: try `X-Forwarded-Host: attacker.com`
@@ -269,12 +279,14 @@ App generates reset link dynamically using incoming `Host` header.
 ## 8. Remember-Me Cookie Cracking (Offline, Bypasses MFA)
 
 **Common weak constructions:**
+
 - `base64(username:password)` — trivially reversible
 - `base64(username:md5(password))` — offline crackable
 - `md5(username + timestamp)` — guessable if timestamp range known
 - `username + ":" + md5(password)` without salt
 
 **Testing:**
+
 1. Create test account, enable "remember me".
 2. Decode cookie (Base64, hex, URL).
 3. Identify structure: contains username? Changes when password changes?
@@ -287,11 +299,13 @@ App generates reset link dynamically using incoming `Host` header.
 ## 9. Password Change Endpoint Brute-Force (Bypassing Login Rate Limits)
 
 **Conditions:**
+
 - Accepts `username`/`user` in POST body vs deriving from session.
 - Accessible without active session for target.
 - Different/no lockout vs main login.
 
 **Attack:**
+
 1. Log in to own account, capture normal change request.
 2. Submit change requests with victim's username, brute-force `current-password`.
 3. Distinguish correct vs incorrect by response differences.
@@ -303,7 +317,7 @@ App generates reset link dynamically using incoming `Host` header.
 ## Quick Reference: Test Checklist
 
 | Attack | Where to look | Key manipulation |
-|--------|--------------|-----------------|
+| --------|--------------|-----------------|
 | Token validation bypass | POST /reset-password | Remove `token`; change `username` |
 | Current password field removal | POST /change-password (JSON) | Remove `currentValue` from JSON |
 | OTP zero/default bypass | Reset URL in `ld`/`redirect` | Append `&otpcode=000000` |

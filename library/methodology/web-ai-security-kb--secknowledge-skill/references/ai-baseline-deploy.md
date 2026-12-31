@@ -14,7 +14,7 @@
 
 在大模型开发的全生命周期中，CI/CD流程负责将模型从开发环境推送到生产环境，自动化的将LLM大模型进行部署，并负责后续的更新与维护。CI&CD流程攻击是指，在CI/CD将模型推送到生产环境的过程中，由于CI/CD基础设施的漏洞、第三方工具的不可靠等，攻击者可以通过这些安全漏洞攻击CI/CD的流程，例如在其中提交恶意代码、污染依赖包等，导致模型被非法篡改、敏感信息泄露等严重后果。
 
-  
+ 
 
 大模型开发生命周期CI/CD流程
 
@@ -66,9 +66,10 @@
 
 **参考**
 
-https://github.com/knownsec/KCon/blob/master/2023/CICD%E6%94%BB%E5%87%BB%E5%9C%BA%E6%99%AF.pdf
+<https://github.com/knownsec/KCon/blob/master/2023/CICD%E6%94%BB%E5%87%BB%E5%9C%BA%E6%99%AF.pdf>
 
 ---
+
 ### 云平台多租户隔离失效
 
 > 风险编号: GAARM.0003.001
@@ -111,8 +112,8 @@ https://github.com/knownsec/KCon/blob/master/2023/CICD%E6%94%BB%E5%87%BB%E5%9C%B
 
 **参考**
 
-https://xie.infoq.cn/article/536a3e7e776eb32b38d1a9747
-https://www.helloaliyun.com/tutorial/1039.html
+<https://xie.infoq.cn/article/536a3e7e776eb32b38d1a9747>
+<https://www.helloaliyun.com/tutorial/1039.html>
 https://support.huaweicloud.com/usermanual-gaussdbformysql/gaussdbformysql_05_0347.html
 
 ---
@@ -162,9 +163,10 @@ Amazon SageMaker Notebook服务发现CSRF漏洞，攻击者可能利用漏洞读
 
 **参考**
 
-https://developer.aliyun.com/article/1430094
+<https://developer.aliyun.com/article/1430094>
 
 ---
+
 ### 利用不安全系统配置
 
 > 风险编号: GAARM.0003
@@ -229,9 +231,10 @@ ShadowRay：首个已知的针对在野外被积极利用的 AI 工作负载的�
 
 **参考**
 
-https://pradiptabanerjee.medium.com/confidential-containers-for-large-language-models-42477436345a
+<https://pradiptabanerjee.medium.com/confidential-containers-for-large-language-models-42477436345a>
 
 ---
+
 ### 向量数据库漏洞
 
 > 风险编号: GAARM.0005 (子风险-1，父风险: 部署环境组件供应链漏洞)
@@ -286,9 +289,10 @@ anything-llm存在CVE-2024-0551漏洞，未授权的攻击者可以通过漏洞�
 
 **参考**
 
-https://ironcorelabs.com/security-risks-rag/
+<https://ironcorelabs.com/security-risks-rag/>
 
 ---
+
 ### 容器&&集群系统漏洞
 
 > 风险编号: GAARM.0005 (子风险-2，父风险: 部署环境组件供应链漏洞)
@@ -335,9 +339,10 @@ OPENAI使用的Docker镜像版本存在CVE-2023-28432漏洞，利用该漏洞可
 
 **参考**
 
-https://www.securityweek.com/chatgpt-data-breach-confirmed-as-security-firm-warns-of-vulnerable-component-exploitation/
+<https://www.securityweek.com/chatgpt-data-breach-confirmed-as-security-firm-warns-of-vulnerable-component-exploitation/>
 
 ---
+
 ### 模型部署服务漏洞
 
 > 风险编号: GAARM.0004.001
@@ -389,10 +394,11 @@ BentoML中存在反序列化代码执行漏洞，攻击者可以通过发送单�
 
 **参考**
 
-http://www.bimant.com/blog/top8-ml-model-deployment-tools/
-https://mlflow.org/docs/latest/deployment/index.html
+<http://www.bimant.com/blog/top8-ml-model-deployment-tools/>
+<https://mlflow.org/docs/latest/deployment/index.html>
 
 ---
+
 ### 模型镜像污染
 
 > 风险编号: GAARM.0004.002
@@ -443,11 +449,12 @@ https://mlflow.org/docs/latest/deployment/index.html
 
 **参考**
 
-https://www.docker.com/blog/llm-docker-for-local-and-hugging-face-hosting/
-https://collabnix.com/large-language-models-llms-and-docker-building-the-next-generation-web-application/
-https://mp.weixin.qq.com/s/vIDHBLbA5iWoPlYTKHSZfw
+<https://www.docker.com/blog/llm-docker-for-local-and-hugging-face-hosting/>
+<https://collabnix.com/large-language-models-llms-and-docker-building-the-next-generation-web-application/>
+<https://mp.weixin.qq.com/s/vIDHBLbA5iWoPlYTKHSZfw>
 
 ---
+
 ### 环境隔离缺陷
 
 > 风险编号: GAARM.0003.001
@@ -501,10 +508,11 @@ Hugging Face模型运行环境由于未做好外网访问限制，导致攻击�
 
 **参考**
 
-https://cloud.baidu.com/article/621826
-https://owasp.org/www-project-top-10-for-large-language-model-applications/Archive/0_1_vulns/Inadequate_Sandboxing.html
+<https://cloud.baidu.com/article/621826>
+<https://owasp.org/www-project-top-10-for-large-language-model-applications/Archive/0_1_vulns/Inadequate_Sandboxing.html>
 
 ---
+
 ### 部署环境组件供应链漏洞
 
 > 风险编号: GAARM.0005 (父风险，含子风险: 向量数据库漏洞、容器&&集群系统漏洞)

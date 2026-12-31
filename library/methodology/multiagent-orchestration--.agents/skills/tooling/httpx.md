@@ -6,14 +6,15 @@ description: ProjectDiscovery httpx probing syntax, exact probe flags, and autom
 # httpx CLI Playbook
 
 Official docs:
-- https://docs.projectdiscovery.io/opensource/httpx/usage
-- https://docs.projectdiscovery.io/opensource/httpx/running
-- https://github.com/projectdiscovery/httpx
+- <https://docs.projectdiscovery.io/opensource/httpx/usage>
+- <https://docs.projectdiscovery.io/opensource/httpx/running>
+- <https://github.com/projectdiscovery/httpx>
 
 Canonical syntax:
 `httpx [flags]`
 
 High-signal flags:
+
 - `-u, -target <url>` single target
 - `-l, -list <file>` target list
 - `-nf, -no-fallback` probe both HTTP and HTTPS
@@ -42,6 +43,7 @@ Agent-safe baseline for automation:
 `httpx -l hosts.txt -sc -title -server -td -fr -timeout 10 -retries 1 -rl 50 -t 25 -silent -j -o httpx.jsonl`
 
 Common patterns:
+
 - Quick live+fingerprint check:
   `httpx -l hosts.txt -sc -title -server -td -silent -o httpx.txt`
 - Probe known admin paths:
@@ -56,6 +58,7 @@ Common patterns:
   `httpx -l hosts.txt -fr -sr -srd recon/httpx_store -sc -title -server -cl -ct -location -probe -silent`
 
 Critical correctness rules:
+
 - For machine parsing, prefer `-j -o <file>`.
 - Keep `-rl` and `-t` explicit for reproducible throughput.
 - Use `-nf` when you need dual-scheme probing from host-only input.
@@ -63,12 +66,14 @@ Critical correctness rules:
 - Use `-sr -srd <dir>` when later steps need raw response artifacts (JS/route extraction, grepping, replay).
 
 Usage rules:
+
 - Use `-silent` for pipeline-friendly output.
 - Use `-mc/-fc` when downstream steps depend on specific response classes.
 - Prefer `-proxy` flag over global proxy env vars when only httpx traffic should be proxied.
 - Do not use `-h`/`--help` for routine runs unless absolutely necessary.
 
 Failure recovery:
+
 - If too many timeouts occur, reduce `-rl/-t` and/or increase `-timeout`.
 - If output is noisy, add `-fc` filters or `-fd` duplicate filtering.
 - If HTTPS-only probing misses HTTP services, rerun with `-nf` (and avoid `-nfs`).

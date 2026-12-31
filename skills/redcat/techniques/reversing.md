@@ -28,6 +28,8 @@ allowed-tools: Read,Grep,Glob,Bash
 ## Android (APK/AAB)
 
 ### Hardening Detection and Unpacking
+
+
 - **Signal**: APK file
 - **Hypothesis**: The app may use hardening (Bangcle/360/Tencent Legu/ijiami/Dingxiang/NAGA/Alibaba Jaq)
 - **Verify**: `apkid` detects the hardening type → choose the unpacking tool by hardening: Bangcle→FART unpacker / 360→FRIDA-DEXDump / Tencent Legu→Youpk / generic→Frida .dump_dex() → memory dump the full DEX → `jadx` decompile
@@ -35,6 +37,8 @@ allowed-tools: Read,Grep,Glob,Bash
 - **Escalate**: DEX → decompile → source code analysis
 
 ### Sensitive Info Extraction
+
+
 - **Signal**: Decompiled code
 - **Hypothesis**: The APK contains hardcoded API Key/Token/encryption keys/endpoint URLs
 - **Verify**: `grep -rE "AKIA|AIza|sk-|api_key|secret|token|password|private|BEGIN.*KEY" jadx_output/` → JNI so library `strings lib/*.so | grep -E "http|https|api|key|token"` → traverse assets files → Firebase/Google Cloud config analysis
@@ -42,6 +46,8 @@ allowed-tools: Read,Grep,Glob,Bash
 - **Escalate**: Credential verification → backend API access → privilege escalation
 
 ### JNI/SO Layer Analysis
+
+
 - **Signal**: The app's critical logic is in the native layer (.so files)
 - **Hypothesis**: The native layer contains encryption algorithms, signature checks, anti-debug logic
 - **Verify**: `readelf -a libnative.so` symbol table analysis → `Ghidra/IDA` disassembly → Frida hook JNI functions (Java_* prefix) → dynamic debug `android_server` + IDA remote debug
@@ -49,6 +55,8 @@ allowed-tools: Read,Grep,Glob,Bash
 - **Escalate**: Encryption algorithm recovery → API request signature forgery → unauthorized access
 
 ### Network Traffic Interception and API Extraction
+
+
 - **Signal**: The app uses HTTPS communication, need to extract the complete API endpoints
 - **Hypothesis**: HTTP traffic can be extracted via certificate pinning bypass/proxy configuration
 - **Verify**: Frida script bypasses SSL Pinning → mitmproxy/Burp proxy capture → extract all API endpoints + request body format + auth header pattern → mobile APIs usually connect directly to the backend, bypassing CDN/WAF
@@ -60,6 +68,8 @@ allowed-tools: Read,Grep,Glob,Bash
 ## iOS (IPA)
 
 ### Decrypt IPA
+
+
 - **Signal**: Encrypted IPA downloaded from the App Store
 - **Hypothesis**: FairPlay-encrypted binaries can be decrypted to obtain an unencrypted version
 - **Verify**: Jailbroken device → `bfdecrypt`/`Clutch`/`frida-ios-dump` decrypt → export the unencrypted IPA → extract the Mach-O executable
@@ -67,6 +77,8 @@ allowed-tools: Read,Grep,Glob,Bash
 - **Escalate**: Class structure analysis → method hook → logic audit
 
 ### Keychain/UserDefaults Sensitive Data Extraction
+
+
 - **Signal**: iOS app uses Keychain or UserDefaults to store sensitive data
 - **Hypothesis**: Keychain and UserDefaults can be dumped after jailbreak
 - **Verify**: `Keychain-Dumper` dumps all Keychain entries → `plutil` parses the UserDefaults plist → extract saved Tokens/passwords/API Keys
@@ -78,6 +90,8 @@ allowed-tools: Read,Grep,Glob,Bash
 ## Windows (EXE/DLL)
 
 ### .NET Decompile/Deobfuscation
+
+
 - **Signal**: .NET PE file (mscoree/mscorlib references)
 - **Hypothesis**: .NET assemblies can be decompiled; obfuscation can be handled with deobfuscation tools
 - **Verify**: `Detect It Easy` identifies the obfuscator type (ConfuserEx/Obfuscar/Agile.NET) → `de4dot` deobfuscate → `dnSpy/dnSpyEx` decompile + dynamic debug → IL modification + repack
@@ -85,6 +99,8 @@ allowed-tools: Read,Grep,Glob,Bash
 - **Escalate**: Source code audit → logic analysis → vulnerability discovery/credential extraction
 
 ### Binary Patch Diff to Reverse the Vulnerability
+
+
 - **Signal**: Pre- and post-patch binary files of a product (.exe/.dll/.sys)
 - **Hypothesis**: Patch Diff can reverse the fixed vulnerability
 - **Verify**: Ghidriff performs function-level Diff of old/new binaries via the Ghidra ProgramAPI → 8 matcher chains match level by level → AutoPiff encodes vulnerability-fix semantic patterns with 58 YAML rules + decompilation reachability tracing score → automatically downloads pre/post-patch binaries from the Microsoft symbol server
@@ -92,6 +108,8 @@ allowed-tools: Read,Grep,Glob,Bash
 - **Escalate**: Vulnerability root cause analysis → PoC construction → exploitation
 
 ### Native Binary Reversing (C/C++/Rust)
+
+
 - **Signal**: Non-.NET Windows PE file or Linux ELF
 - **Hypothesis**: The binary contains auditable algorithms, keys, or protocol implementations
 - **Verify**: Ghidra/IDA Pro disassembly → x64dbg/windbg dynamic debug → Frida hook key functions → symbol recovery (if applicable) → cross-reference tracing of sensitive APIs (CryptEncrypt/SendRequest/recv)
@@ -103,6 +121,8 @@ allowed-tools: Read,Grep,Glob,Bash
 ## Firmware/IoT
 
 ### Firmware Extraction and Unpacking
+
+
 - **Signal**: Router/camera/IoT device firmware file (.bin/.img/.ubi/.squashfs)
 - **Hypothesis**: The firmware contains file systems, config files, hardcoded credentials
 - **Verify**: `binwalk -Me firmware.bin` auto extract → `unsquashfs` unpack the file system → `strings` search keywords → look for /etc/shadow /etc/passwd config files

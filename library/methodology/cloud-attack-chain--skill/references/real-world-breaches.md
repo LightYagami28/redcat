@@ -5,6 +5,8 @@ misconfiguration pattern. This makes abstract risk concrete: "This config has th
 that caused [breach] affecting [N] records with [M] financial impact."
 
 ## Table of Contents
+
+
 1. [IMDS / Metadata Service Exploitation](#imds-breaches)
 2. [Public Storage (S3/GCS/Blob)](#public-storage-breaches)
 3. [Overpermissioned IAM / Wildcard Policies](#overperm-iam-breaches)
@@ -23,6 +25,8 @@ that caused [breach] affecting [N] records with [M] financial impact."
 ## IMDS / Metadata Service Exploitation
 
 ### Capital One Breach (2019)
+
+
 - **Pattern**: SSRF → IMDSv1 → SA/role credential theft → S3 data exfil
 - **Root cause**: WAF misconfiguration allowed SSRF on EC2 running with overpermissioned IAM role.
   IMDSv2 not enforced. Instance role had `s3:GetObject` + `s3:ListBucket` on sensitive data buckets.
@@ -34,6 +38,8 @@ that caused [breach] affecting [N] records with [M] financial impact."
 - **Map to findings**: Any EC2/VM without IMDSv2 enforcement + broad IAM role + internet-facing
 
 ### F5 Labs IMDS Campaign (March 2025)
+
+
 - **Pattern**: Automated large-scale SSRF scanning targeting IMDS endpoints
 - **Attack**: 4-day campaign using common SSRF parameters (url, dest, file, redirect, target, uri)
   systematically targeting EC2 IMDS at scale
@@ -41,6 +47,8 @@ that caused [breach] affecting [N] records with [M] financial impact."
 - **Lesson**: IMDS exploitation is now automated and commodity — not targeted, not sophisticated
 
 ### CVE-2025-53767 — Azure IMDS Cross-Tenant
+
+
 - **Pattern**: SSRF → Azure IMDS → Managed Identity token → cross-tenant lateral movement
 - **Attack**: SSRF in Azure OpenAI service exploited to retrieve MI tokens, then used for
   cross-tenant resource access
@@ -52,12 +60,16 @@ that caused [breach] affecting [N] records with [M] financial impact."
 ## Public Storage (S3/GCS/Blob)
 
 ### Twitch Source Code Leak (2021)
+
+
 - **Pattern**: Misconfigured server/storage access controls
 - **Attack**: Entire Twitch source code, internal tools, creator payment data exfiltrated
 - **Impact**: 125GB of data including source code, payment records for streamers, internal security tools
 - **Lesson**: Storage access controls must be audited continuously, not set-and-forget
 
 ### Uber S3 Data Exposure (2016)
+
+
 - **Pattern**: Hardcoded AWS keys in GitHub repo → S3 access → 57M records
 - **Root cause**: Developers committed AWS access keys to a public GitHub repository.
   Keys had access to S3 buckets containing rider and driver data.
@@ -67,11 +79,15 @@ that caused [breach] affecting [N] records with [M] financial impact."
 - **Map to findings**: Any hardcoded credentials in code/templates + broad S3/GCS/Blob access
 
 ### Booz Allen Hamilton S3 Exposure (2017)
+
+
 - **Pattern**: Public S3 bucket containing classified defense data
 - **Impact**: 60,000+ classified DoD files publicly accessible. Top Secret/SCI clearance data exposed.
 - **Lesson**: S3 bucket ACLs defaulted to public. No bucket policy enforcement.
 
 ### LA Times Cryptomining via Public S3 (2018)
+
+
 - **Pattern**: Writable public S3 bucket hosting website assets
 - **Attack**: Attackers found public-writable S3 bucket → injected cryptomining JavaScript →
   every LA Times visitor mined cryptocurrency for attackers
@@ -80,6 +96,8 @@ that caused [breach] affecting [N] records with [M] financial impact."
   buckets serving web content
 
 ### Numerous GCS Public Bucket Exposures
+
+
 - **Pattern**: `allUsers` with storage roles on GCS buckets
 - Multiple documented cases of patient health records, financial data, and PII exposed
   through misconfigured GCS bucket permissions

@@ -16,7 +16,7 @@ strings binary | grep -E "NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2"
 **Strong indicators by bundler:**
 
 | Bundler | Indicator string / pattern |
-|---|---|
+| ---|---|
 | `pkg` (vercel) | `pkg/prelude`, `PKG_ENTRYPOINT`, `"/snapshot/"` paths in strings |
 | Node.js SEA (v20+) | `NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2:<0/1>` sentinel |
 | `nexe` | `NEXE_PAYLOAD_SENTINEL`, `__nexe` |
@@ -33,6 +33,7 @@ A `pkg`-produced binary is:
 ```
 
 The payload section contains:
+
 - A virtual filesystem (VFS) of JS source files or snapshot
 - The entry point path
 
@@ -164,7 +165,7 @@ strings binary | grep -iE "require\(|\.\/index|\/app\.|main\.js"
 Most `pkg`-bundled production code applies a JS obfuscator:
 
 | Obfuscator | Indicator | Deobfuscation |
-|---|---|---|
+| ---|---|---|
 | `javascript-obfuscator` | `_0x` variable names, hex string arrays | `de4js.com`, `deobfuscate.io`, or `synchrony` |
 | `UglifyJS` | Single-char variable names, no whitespace | prettier + rename pass |
 | Custom eval packer | `eval(function(p,a,c,k,e,d){...})` | Run in isolated Node.js REPL + intercept eval |
@@ -208,6 +209,7 @@ strace -e trace=network,file node extracted.js 2>&1 | head -100
 ## Category 4: Anti-Analysis in Bundled Executables
 
 Some bundled executables detect analysis:
+
 - Check `process.env.NODE_ENV` — some bundles activate debug/safe mode under known env vars
 - Check `process.argv[0]` — expect the original binary name; launching as `node script.js` may bypass checks
 - Integrity check on the VFS snapshot — modifying extracted JS and re-bundling may fail CRC validation

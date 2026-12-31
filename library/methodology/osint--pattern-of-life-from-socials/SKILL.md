@@ -203,7 +203,7 @@ separate adjacent countries. Reported with the sample window stated.
 ## Pivots
 
 | You now have | Take it to |
-|---|---|
+| ---|---|
 | Handle and variants | `hunt-a-handle` |
 | Avatar, banner, posted photo | `find-the-original-image`, `is-this-photo-real` |
 | Photo needing place or time | `geolocate-from-pixels` |

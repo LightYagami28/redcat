@@ -78,9 +78,9 @@ The following tests are from [Atomic Red Team](https://github.com/redcanaryco/at
 
 Creates Wpbbin.exe in %systemroot%. This technique can be used for UEFI-based pre-OS boot persistence mechanisms.
 
-- https://grzegorztworek.medium.com/using-uefi-to-inject-executable-files-into-bitlocker-protected-drives-8ff4ca59c94c
-- http://download.microsoft.com/download/8/a/2/8a2fb72d-9b96-4e2d-a559-4a27cf905a80/windows-platform-binary-table.docx
-- https://github.com/tandasat/WPBT-Builder
+- <https://grzegorztworek.medium.com/using-uefi-to-inject-executable-files-into-bitlocker-protected-drives-8ff4ca59c94c>
+- <http://download.microsoft.com/download/8/a/2/8a2fb72d-9b96-4e2d-a559-4a27cf905a80/windows-platform-binary-table.docx>
+- <https://github.com/tandasat/WPBT-Builder>
 
 **Supported Platforms:** windows
 **Elevation Required:** Yes

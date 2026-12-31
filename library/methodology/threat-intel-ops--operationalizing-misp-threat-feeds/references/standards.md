@@ -3,7 +3,7 @@
 ## MITRE ATT&CK
 
 | ID | Name | Rationale |
-|----|------|-----------|
+| ----|------|-----------|
 | T1589 | Gather Victim Identity Information | Feeds catalog adversary reconnaissance/identity indicators; operationalizing them detects and contextualizes such activity. |
 | T1071.001 | Application Layer Protocol: Web Protocols | C2 domain/URL IOCs become Suricata/Sigma web detections. |
 | T1071.004 | Application Layer Protocol: DNS | Malicious-domain IOCs drive DNS-based Wazuh/Suricata detection. |
@@ -21,5 +21,5 @@
 - **STIX 2.1 / TAXII 2.1.** Interoperable representation/transport of CTI that MISP can import/export.
 - **NIST SP 800-150 — Guide to Cyber Threat Information Sharing.** Frames the feed-ingestion and sharing lifecycle this skill operationalizes.
 - **SigmaHQ specification.** Detection rule format generated from MISP attributes.
-- MISP automation & REST return formats: https://www.circl.lu/doc/misp/automation/
-- PyMISP documentation: https://pymisp.readthedocs.io/
+- MISP automation & REST return formats: <https://www.circl.lu/doc/misp/automation/>
+- PyMISP documentation: <https://pymisp.readthedocs.io/>

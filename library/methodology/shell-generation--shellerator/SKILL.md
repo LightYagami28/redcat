@@ -37,7 +37,7 @@ shellerator -l
 ## Core Flags
 
 | Flag | Purpose |
-|------|---------|
+| ------|---------|
 | `-r` | Reverse-shell mode |
 | `-b` | Bind-shell mode |
 | `-w` | Web-shell mode |

@@ -199,6 +199,7 @@ hf mf csetuid --uid <8_hex>              # Set UID on magic card
 Crypto1 is broken. Key recovery takes seconds to minutes.
 
 **Attack hierarchy:**
+
 1. **Default keys** -- FFFFFFFFFFFF, A0A1A2A3A4A5, D3F7D3F7D3F7. Many
    deployments never change them.
 2. **Nested attack** -- one known key recovers all sector keys.
@@ -256,7 +257,7 @@ NDEF records (phishing URLs, rogue Wi-Fi provisioning).
 ## Common Findings
 
 | Finding | Severity | Notes |
-|---|---|---|
+| ---|---|---|
 | Static BLE pairing / Just Works | High | Passive eavesdropping, MITM |
 | Unencrypted GATT characteristics | High | No pairing required to read |
 | Replay of static BLE commands | High | No nonce or session binding |

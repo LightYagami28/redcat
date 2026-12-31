@@ -10,6 +10,7 @@ codebase has escape hatches (raw queries, dynamic table names, LIKE
 fragments) where taint tracking pays off.
 
 ## 1. Sources
+
 Anything accepting untrusted input: query params, form bodies, headers,
 cookies, JWT claims, file contents parsed as config, message-queue payloads.
 
@@ -52,6 +53,7 @@ ORMs parameterize values but NOT identifiers. If the code does:
 ```python
 cursor.execute(f"SELECT * FROM {tenant}_users WHERE id=%s", (uid,))
 ```
+
 the table name is user-controlled. Check whether `tenant` is validated
 against an allowlist. If not, this is trivial RCE on Postgres
 (`; DROP ... ; COPY ... TO PROGRAM 'bash -c ...' --`).
@@ -89,6 +91,7 @@ curl "https://target.com/search?q=1' AND (SELECT 1 FROM (SELECT COUNT(*),CONCAT(
 ```
 
 `validate_finding` contract:
+
 - success_patterns: `version\(\)`, `mysql`, `postgres`, `sleep.*5`,
   `syntax error near`, `ORA-01756`
 - negative_command: same URL with `q=1` (no payload)
@@ -109,6 +112,7 @@ Vector for the 9.8: `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`.
 ## 9. Chain promotion
 
 SQL injection often enables:
+
 - Credential dump → `auth_as` edge → internal user node
 - File read → `leaks` edge → secret node (config.php, .env)
 - xp_cmdshell → `enables` edge → new shell/rce node

@@ -22,6 +22,7 @@ const payload = jwt.verify(token, secret, {
 Next.js middleware runs at the edge and is convenient for auth checks, but it is **not a reliable sole auth layer**. CVE-2025-29927 demonstrated that middleware could be completely bypassed via a spoofed `x-middleware-subrequest` header.
 
 Always verify auth again in:
+
 - Server Actions
 - Route Handlers (`app/api/`)
 - Data access functions / database queries
@@ -56,6 +57,7 @@ export async function deleteItem(input: unknown) {
 ```
 
 Every Server Action needs three things at the top:
+
 1. **Input validation** (Zod or similar runtime schema)
 2. **Authentication** (verify the user is logged in)
 3. **Authorization** (verify the user owns the resource)

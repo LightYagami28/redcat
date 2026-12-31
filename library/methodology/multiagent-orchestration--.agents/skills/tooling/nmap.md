@@ -6,14 +6,15 @@ description: Canonical Nmap CLI syntax, two-pass scanning workflow, and sandbox-
 # Nmap CLI Playbook
 
 Official docs:
-- https://nmap.org/book/man-briefoptions.html
-- https://nmap.org/book/man.html
-- https://nmap.org/book/man-performance.html
+- <https://nmap.org/book/man-briefoptions.html>
+- <https://nmap.org/book/man.html>
+- <https://nmap.org/book/man-performance.html>
 
 Canonical syntax:
 `nmap [Scan Type(s)] [Options] {target specification}`
 
 High-signal flags:
+
 - `-n` skip DNS resolution
 - `-Pn` skip host discovery when ICMP/ping is filtered
 - `-sS` SYN scan (root/privileged)
@@ -33,6 +34,7 @@ Agent-safe baseline for automation:
 `nmap -n -Pn --open --top-ports 100 -T4 --max-retries 1 --host-timeout 90s -oA nmap_quick <host>`
 
 Common patterns:
+
 - Fast first pass:
   `nmap -n -Pn --top-ports 100 --open -T4 --max-retries 1 --host-timeout 90s <host>`
 - Very small important-port pass:
@@ -43,6 +45,7 @@ Common patterns:
   `nmap -n -Pn -sT --top-ports 100 --open --host-timeout 90s <host>`
 
 Critical correctness rules:
+
 - Always set target scope explicitly.
 - Prefer two-pass scanning: discovery pass, then enrichment pass.
 - Always set a timeout boundary with `--host-timeout`; add `--script-timeout` whenever NSE scripts are involved.
@@ -52,12 +55,14 @@ Critical correctness rules:
 - Prefer `naabu` for broad port discovery; use `nmap` for scoped verification/enrichment.
 
 Usage rules:
+
 - Add `-n` by default in automation to avoid DNS delays.
 - Use `-oA` for reusable artifacts.
 - Prefer `-p 22,80,443,8080,8443` or `--top-ports 100` before considering larger sweeps.
 - Do not use `-h`/`--help` for routine usage unless absolutely necessary.
 
 Failure recovery:
+
 - If host appears down unexpectedly, rerun with `-Pn`.
 - If scan stalls, tighten scope (`-p` or smaller `--top-ports`) and lower retries.
 - If scripts run too long, add `--script-timeout`.

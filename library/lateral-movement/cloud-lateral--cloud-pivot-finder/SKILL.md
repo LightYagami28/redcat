@@ -171,6 +171,7 @@ Actions:
 5. Report findings
 
 ### Example 3: Subdomain Takeover Scan
+
 User says: "Check for subdomain takeover on these 50 subdomains"
 
 Actions:

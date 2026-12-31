@@ -13,6 +13,7 @@ description: Renders the audit-grade PDF deliverable from approved findings + en
 Runs during `fwrr report <engagement-dir>`. Consumes `findings.final.jsonl` + engagement metadata, renders the 10-section audit PDF via Jinja2 templates, and writes `deliverables/report.pdf`. The PDF embeds the chain-of-custody manifest (tool / parser / detector / skill-set hash + input SHA256) on every page footer.
 
 ## Failure modes
+
 - Approved finding missing a framework citation -> render aborts; auditor must re-run review.
 - Template render error -> partial PDF NOT written; custody.jsonl records `pdf_render_aborted`.
 - WeasyPrint font fallback used -> warning logged; PDF still emitted (deterministic output is priority over typography).

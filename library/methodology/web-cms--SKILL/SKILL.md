@@ -19,11 +19,13 @@ review_status: peer_reviewed
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
 ## Philosophy
+
 CMS testing is ecosystem testing. Core may be patched while plugins, themes,
 modules, admin workflows, old readmes, backup files, and upload handlers expose
 real risk. Identify the platform, build an evidence-backed component inventory,
 map it to known issues, then prove only the minimum impact authorized by scope.
 Order of operations:
+
 1. **Fingerprint** CMS family, base path, version, WAF/cache, admin surface.
 2. **Inventory** core plus plugins/themes/modules/extensions with confidence.
 3. **Triage** exact versions against CVEs and vendor advisories.
@@ -35,9 +37,11 @@ Order of operations:
 CMS findings often become critical through chains: exposed readme -> vulnerable
 plugin -> upload bypass; LFI -> config secrets; editor role -> template edit ->
 RCE. Prove each link and stop at the authorization boundary.
+
 ---
 ## Triggers / When to Use
 Use when you see:
+
 - WordPress: `/wp-login.php`, `/wp-admin/`, `/wp-content/`, `/wp-json/`,
   `/xmlrpc.php`, `wp-includes`, `wp-sitemap.xml`, WordPress generator.
 - Drupal: `/user/login`, `/core/`, `/sites/default/`, `Drupal.settings`,
@@ -51,7 +55,9 @@ Use when you see:
 Route adjacent cases: upload/LFI -> `web-file-inclusion-upload`; login/session ->
 `web-auth-session`; REST/GraphQL -> `web-api-graphql`; admin XSS -> `web-xss`;
 baseline mapping -> `web-methodology` / `recon-web-discovery`.
+
 ---
+
 ## Phase 0 — Scope and Evidence Setup
 ```bash
 export TARGET='https://<TARGET>'
@@ -60,6 +66,7 @@ mkdir -p "$OUT"/{raw,scans,screens,evidence}
 printf '%s\n' "$TARGET" | tee "$OUT/target.txt"
 curl -skI "$TARGET" | tee "$OUT/raw/headers.txt"
 ```
+
 Record allowed hosts, accounts, rate limits, credential-test approval, and RCE
 proof rules. If exploitation is not explicit, stay read-only.
 ---
@@ -75,9 +82,11 @@ for p in /robots.txt /sitemap.xml /wp-sitemap.xml /readme.html /license.txt \
   curl -skL -m 8 -o "$OUT/raw/${p//\//_}" -w '%{http_code} %{size_download} '$p'\n' "$TARGET$p"
 done | tee "$OUT/scans/common-files.txt"
 ```
+
 Capture CMS family, base path/subdirectory, version evidence, public sensitive
-files, cache/CDN/WAF behavior, and confidence level.
+files, cache/CDN/WAF behavior, and confidence level
 ---
+
 ## Phase 2 — Admin Panels and Known CMS Paths
 ```bash
 cat > "$OUT/cms-paths.txt" <<'EOF'
@@ -102,10 +111,12 @@ while read -r p; do
   curl -sk -o /dev/null -w '%{http_code} %{size_download} %{redirect_url} '$p'\n' "$TARGET$p"
 done < "$OUT/cms-paths.txt" | tee "$OUT/scans/cms-paths-status.txt"
 ```
+
 An admin panel is not a finding by itself. Report it only when paired with
 unauthorized access, sensitive disclosure, weak approved credentials, missing
-MFA requirement, or exploitable component behavior.
+MFA requirement, or exploitable component behavior
 ---
+
 ## Phase 3 — WordPress Workflow
 Key paths: uploads `/wp-content/uploads/YYYY/MM/`; plugins
 `/wp-content/plugins/<slug>/`; themes `/wp-content/themes/<theme>/`; config
@@ -123,6 +134,7 @@ for i in 1 2 3 4 5; do curl -skI "$TARGET/?author=$i" | sed "s|$| author=$i|"; d
 wpscan --url "$TARGET" --enumerate vp,vt,u --plugins-detection mixed \
   --random-user-agent --max-threads 5 --output "$OUT/scans/wpscan.txt"
 ```
+
 Triage priorities: vulnerable plugins/themes, upload/file-read bugs, exposed
 backups/config, REST/API auth bypasses, XML-RPC exposure, and admin/editor
 capabilities. Verify `xmlrpc.php` with `system.listMethods` only; do not use
@@ -130,6 +142,7 @@ multicall brute force or pingback amplification without explicit authorization.
 With approved admin creds in a lab, theme/plugin edit RCE proof must be a minimal
 marker and immediately restored.
 ---
+
 ## Phase 4 — Drupal Workflow
 Signals: `/user/login`, `/core/`, `/sites/default/`, `/sites/default/files/`,
 `CHANGELOG.txt`, `/admin/modules`. Drupal 7-era PHP Filter could evaluate PHP;
@@ -142,11 +155,13 @@ droopescan scan drupal --url "$TARGET" | tee "$OUT/scans/droopescan-drupal.txt"
 nuclei -u "$TARGET" -tags drupal,cms -severity info,low,medium,high,critical \
   -o "$OUT/scans/nuclei-drupal.txt"
 ```
+
 For Drupalgeddon-style CVEs, confirm exact version and patch level before any
 exploit. With approved admin creds, avoid module install/config import unless
 RCE proof is explicitly authorized. If PHP Filter is already enabled in a lab,
-create a temporary marker page, capture it, then delete it.
+create a temporary marker page, capture it, then delete it
 ---
+
 ## Phase 5 — Joomla Workflow
 Signals: `/administrator/`, Joomla generator, XML manifests, `README.txt`, robots
 paths. Joomla 4.0.0-4.2.7 is associated with CVE-2023-23752 unauthenticated API
@@ -162,9 +177,11 @@ curl -skL "$TARGET/api/v1/users?public=true" | tee "$OUT/raw/joomla-api-users.js
 curl -skL "$TARGET/api/index.php/v1/config/application?public=true" \
   | tee "$OUT/raw/joomla-api-config.json"
 ```
+
 With approved administrator access, template editing may execute PHP. Back up the
-file, add a harmless marker, request once, restore, and verify marker removal.
+file, add a harmless marker, request once, restore, and verify marker removal
 ---
+
 ## Phase 6 — Magento / Adobe Commerce Workflow
 Lean on routes, static assets, headers, and APIs.
 ```bash
@@ -178,10 +195,12 @@ curl -sk "$TARGET/graphql" -H 'Content-Type: application/json' \
 nuclei -u "$TARGET" -tags magento,cms -severity info,low,medium,high,critical \
   -o "$OUT/scans/nuclei-magento.txt"
 ```
+
 Prioritize exposed admin/downloader, unpatched Adobe Commerce CVEs, `app/etc/env.php`
 via LFI/source leak, GraphQL disclosure, unauthenticated API flaws, and provided
-admin creds. Avoid payment/order mutation unless explicitly authorized.
+admin creds. Avoid payment/order mutation unless explicitly authorized
 ---
+
 ## Phase 7 — Generic CVE and Component Triage
 ```bash
 cat "$OUT"/scans/* 2>/dev/null | grep -Eio \
@@ -194,9 +213,10 @@ cat > "$OUT/evidence/cve-triage.md" <<'EOF'
 |---|---|---:|---|---|---|---|
 EOF
 ```
+
 Exact component + version beats scanner guesses. A directory path alone is low
 confidence; confirm with manifests, readmes, asset versions, behavior, or UI.
-Read exploit templates/scripts before use; prefer safe check-mode/manual probes.
+Read exploit templates/scripts before use; prefer safe check-mode/manual probes
 ---
 ## Concrete Default/Admin Credential Checks
 Only if rules of engagement allow credential checks. Use provided creds first;

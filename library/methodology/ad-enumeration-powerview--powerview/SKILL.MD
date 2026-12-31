@@ -37,6 +37,7 @@ Get-NetGroupMember -Identity "Domain Admins" -Recurse  # Group members
 ```
 
 ### Computer Enumeration
+
 ```powershell
 Get-NetComputer                  # List all computers
 Get-NetComputer -Unconstrained   # Unconstrained delegation

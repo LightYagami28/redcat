@@ -22,7 +22,7 @@ This skill helps you understand and analyze Linux privilege escalation vectors t
 ### Understanding set*uid Functions
 
 | Function | Behavior | Privilege Requirements |
-|----------|----------|------------------------|
+| ----------|----------|------------------------|
 | `setuid(uid)` | Sets euid to uid. For privileged processes, also sets ruid and suid. | Root or CAP_SETUID for arbitrary values |
 | `setreuid(ruid, euid)` | Sets both ruid and euid. | Root or CAP_SETUID for arbitrary values |
 | `setresuid(ruid, euid, suid)` | Sets all three IDs. | Root or CAP_SETUID for arbitrary values |
@@ -166,6 +166,7 @@ Use the `analyze_suid.sh` script to find and analyze SUID binaries:
 ## When to Use This Skill
 
 Use this skill when:
+
 - Analyzing SUID binaries for privilege escalation
 - Understanding why a process has unexpected privileges
 - Debugging setuid/setreuid/setresuid behavior

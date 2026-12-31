@@ -31,6 +31,7 @@ NetFlow, sFlow, IPFIX, cloud flow logs, or Zeek `conn.log` can replace full pack
 ## 4) Pivot discipline
 
 Use stable pivots in this order:
+
 - time window → host pair → protocol → session identifier → payload/artifact.
 
 Never pivot only on a single IOC string without confirming context.

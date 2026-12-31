@@ -26,6 +26,8 @@ license: Apache-2.0
 **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
 
 ## When to Use
+
+
 - When responding to a security incident involving compromised Windows systems.
 - When performing threat hunting across Active Directory environments for signs of lateral movement.
 - When conducting post-breach forensic analysis to reconstruct attacker activity timeline.
@@ -35,6 +37,8 @@ license: Apache-2.0
 **When NOT to use**: For Linux/macOS log analysis, use appropriate syslog/auditd skills. For memory forensics, use `volatility-memory-forensics`.
 
 ## Prerequisites
+
+
 - Access to Windows Event Log files (.evtx) — either live system or acquired forensic images
 - Chainsaw, Hayabusa, or EvtxECmd for automated parsing
 - Sigma rules repository for threat detection
@@ -261,6 +265,7 @@ $AllEvents |
 ```
 
 #### Decision Point 🔀
+
 ```mermaid
 flowchart TD
     A[Collect .evtx files from affected systems] --> B[Run Chainsaw/Hayabusa automated scan]
@@ -279,12 +284,16 @@ flowchart TD
 ## 🔵 Blue Team Detection & Defense
 
 ### Proactive Logging Configuration
+
+
 - **Enable PowerShell Script Block Logging**: `GPO → Computer Configuration → Administrative Templates → Windows Components → Windows PowerShell → Turn on PowerShell Script Block Logging`
 - **Enable Process Command Line Auditing**: `GPO → Computer Configuration → Administrative Templates → System → Audit Process Creation → Include command line in process creation events`
 - **Deploy Sysmon**: Install with SwiftOnSecurity or Olaf Hartong config for comprehensive endpoint telemetry
 - **Forward to SIEM**: Configure Windows Event Forwarding (WEF) or agent-based collection to centralize logs
 
 ### Critical Alerts to Configure
+
+
 - Multiple 4625 (failed logons) followed by 4624 (success) from same source = brute force
 - 4769 with encryption type 0x17 from non-service accounts = Kerberoasting
 - 7045 with PSEXESVC or random service names = lateral movement
@@ -292,6 +301,8 @@ flowchart TD
 - 4698 (scheduled task) with encoded commands or remote URLs = persistence
 
 ## Key Concepts
+
+
 | Concept | Description |
 |---------|-------------|
 | Event ID 4624 | Successful logon event — LogonType field reveals HOW the logon occurred (interactive, network, RDP, etc.) |
@@ -304,6 +315,7 @@ flowchart TD
 | DCSync | Active Directory attack replicating domain credentials by abusing DS-Replication permissions (Event ID 4662) |
 
 ## Output Format
+
 ```
 Forensic Analysis Report — Windows Event Log Investigation
 ============================================================
@@ -335,12 +347,15 @@ Recommendations:
 ```
 
 ## 🛡️ Remediation & Mitigation Strategy
+
+
 - **Input Validation:** Sanitize and strictly type-check all inputs.
 - **Least Privilege:** Constrain component execution bounds.
 
 
 ## 📚 Shared Resources
 > For cross-cutting methodology applicable to all vulnerability classes, see:
+>
 > - [`_shared/references/elite-chaining-strategy.md`](../_shared/references/elite-chaining-strategy.md) — Exploit chaining methodology and high-payout chain patterns
 > - [`_shared/references/elite-report-writing.md`](../_shared/references/elite-report-writing.md) — HackerOne-optimized report writing, CWE quick reference
 > - [`_shared/references/real-world-bounties.md`](../_shared/references/real-world-bounties.md) — Verified disclosed bounties by vulnerability class

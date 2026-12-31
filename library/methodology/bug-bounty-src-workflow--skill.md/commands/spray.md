@@ -9,7 +9,7 @@ Live credential spray against an authentication endpoint. **The most dangerous t
 ## Modes
 
 | Mode | Use case | Engine |
-|---|---|---|
+| ---|---|---|
 | `http-form` | Custom login page (POST username/password) | Built-in Python + urllib |
 | `oauth` | OAuth password grant (`grant_type=password`) | Built-in Python + urllib |
 | `o365` | Microsoft 365 / Azure AD | `trevorspray` |
@@ -75,6 +75,7 @@ For Microsoft 365 / Azure AD smart lockout: defaults are designed to stay well u
 ## Success detection (http-form mode)
 
 The script checks these in order:
+
 1. `--success-regex` matches response body → success
 2. `--fail-regex` set + body does NOT match → success
 3. HTTP redirect (3xx) to a path that is NOT the login page → success (heuristic)
