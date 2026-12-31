@@ -12,10 +12,10 @@
     "Connection": "keep-alive"
   },
   "params": {
-    "password_new": "dvwa_csrf_tmp_high_20260602",
-    "password_conf": "dvwa_csrf_tmp_high_20260602",
+    "password_new": "REDACTED",
+    "password_conf": "REDACTED",
     "Change": "Change",
-    "user_token": "invalid-token"
+    "user_token": "REDACTED"
   },
   "data": null,
   "json": null,

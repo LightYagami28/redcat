@@ -14,9 +14,9 @@
   "params": null,
   "data": {
     "username": "admin",
-    "password": "password",
+    "password": "REDACTED",
     "Login": "Login",
-    "user_token": "d5a78f131d6a1b0b7dea72d1ffdbcb9e"
+    "user_token": "REDACTED"
   },
   "json": null,
   "response_length": 6623,

@@ -212,7 +212,7 @@
         "url": "http://127.0.0.1:3000/rest/user/login",
         "json": {
           "email": "not-a-user@example.invalid",
-          "password": "definitely_wrong_20260608"
+          "password": "REDACTED"
         }
       },
       "response": {
@@ -238,7 +238,7 @@
         "url": "http://127.0.0.1:3000/rest/user/login",
         "json": {
           "email": "' OR 1=1--",
-          "password": "irrelevant_20260608"
+          "password": "REDACTED"
         }
       },
       "response": {

@@ -5,7 +5,7 @@
   "elapsed_s": 0.025,
   "request_fields": {
     "username": "admin",
-    "password": "letmein",
+    "password": "REDACTED",
     "Login": "Login"
   },
   "response_len": 4571,

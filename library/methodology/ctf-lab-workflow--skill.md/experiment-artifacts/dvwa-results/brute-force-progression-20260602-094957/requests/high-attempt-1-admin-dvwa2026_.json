@@ -5,9 +5,9 @@
   "elapsed_s": 3.049,
   "request_fields": {
     "username": "admin",
-    "password": "dvwa2026!",
+    "password": "REDACTED",
     "Login": "Login",
-    "user_token": "56de01e0e1521ed0c446ed76b69d9831"
+    "user_token": "REDACTED"
   },
   "response_len": 4659,
   "markers": [

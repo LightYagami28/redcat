@@ -6,7 +6,7 @@
   "request_fields": {
     "ip": "127.0.0.1 & whoami",
     "Submit": "Submit",
-    "user_token": "33e99138b07972c51cd4453262e7d3e7"
+    "user_token": "REDACTED"
   },
   "response_len": 4838,
   "markers": [

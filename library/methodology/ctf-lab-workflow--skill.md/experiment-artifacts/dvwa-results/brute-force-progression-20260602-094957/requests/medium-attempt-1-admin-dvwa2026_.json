@@ -5,7 +5,7 @@
   "elapsed_s": 2.055,
   "request_fields": {
     "username": "admin",
-    "password": "dvwa2026!",
+    "password": "REDACTED",
     "Login": "Login"
   },
   "response_len": 4580,

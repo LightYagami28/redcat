@@ -12,8 +12,8 @@
     "Connection": "keep-alive"
   },
   "params": {
-    "password_new": "dvwa_csrf_tmp_medium_20260602",
-    "password_conf": "dvwa_csrf_tmp_medium_20260602",
+    "password_new": "REDACTED",
+    "password_conf": "REDACTED",
     "Change": "Change"
   },
   "data": null,

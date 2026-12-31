@@ -5,7 +5,7 @@
   "elapsed_s": 2.052,
   "request_fields": {
     "username": "admin",
-    "password": "123456",
+    "password": "REDACTED",
     "Login": "Login"
   },
   "response_len": 4580,

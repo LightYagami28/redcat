@@ -353,7 +353,7 @@
           "request_fields": {
             "ip": "127.0.0.1",
             "Submit": "Submit",
-            "user_token": "5f6c896fc418050abfb99244df613d95"
+            "user_token": "REDACTED"
           },
           "response_len": 5156,
           "markers": [
@@ -376,7 +376,7 @@
           "request_fields": {
             "ip": "not_an_ip_20260602",
             "Submit": "Submit",
-            "user_token": "e40dd773da6e381b6e13ddc7a2e81050"
+            "user_token": "REDACTED"
           },
           "response_len": 4838,
           "markers": [
@@ -399,7 +399,7 @@
           "request_fields": {
             "ip": "127.0.0.1 & whoami",
             "Submit": "Submit",
-            "user_token": "33e99138b07972c51cd4453262e7d3e7"
+            "user_token": "REDACTED"
           },
           "response_len": 4838,
           "markers": [
@@ -422,7 +422,7 @@
           "request_fields": {
             "ip": "127.0.0.1|whoami",
             "Submit": "Submit",
-            "user_token": "5ad39fe2ca0c325414f067e176d9e89d"
+            "user_token": "REDACTED"
           },
           "response_len": 4838,
           "markers": [

@@ -5,9 +5,9 @@
   "elapsed_s": 0.052,
   "request_fields": {
     "username": "admin",
-    "password": "password",
+    "password": "REDACTED",
     "Login": "Login",
-    "user_token": "c4799d65ff82b1df31a19d52cc4f3f33"
+    "user_token": "REDACTED"
   },
   "response_len": 6623,
   "markers": [

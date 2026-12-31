@@ -12,8 +12,8 @@
     "Connection": "keep-alive"
   },
   "params": {
-    "password_new": "dvwa_low_mismatch_a",
-    "password_conf": "dvwa_low_mismatch_b",
+    "password_new": "REDACTED",
+    "password_conf": "REDACTED",
     "Change": "Change"
   },
   "data": null,

@@ -5,9 +5,9 @@
   "elapsed_s": 0.045,
   "request_fields": {
     "username": "admin",
-    "password": "letmein",
+    "password": "REDACTED",
     "Login": "Login",
-    "user_token": "bc607ae564e53acc54bc0ee06fe9f464"
+    "user_token": "REDACTED"
   },
   "response_len": 4659,
   "markers": [

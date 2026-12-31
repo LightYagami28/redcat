@@ -34,7 +34,7 @@
       "authenticated_marker": true,
       "cookies": {
         "security": "impossible",
-        "PHPSESSID": "j6fahhh6g2q6cscm61rhmmp5h6"
+        "PHPSESSID": "REDACTED"
       }
     },
     {
@@ -55,7 +55,7 @@
     {
       "index": 1,
       "username": "admin",
-      "password": "__definitely_wrong_20260602__",
+      "password": "REDACTED",
       "status": 200,
       "length": 4571,
       "success_marker": false,
@@ -65,7 +65,7 @@
     {
       "index": 2,
       "username": "admin",
-      "password": "123456",
+      "password": "REDACTED",
       "status": 200,
       "length": 4571,
       "success_marker": false,
@@ -75,7 +75,7 @@
     {
       "index": 3,
       "username": "admin",
-      "password": "admin",
+      "password": "REDACTED",
       "status": 200,
       "length": 4571,
       "success_marker": false,
@@ -85,7 +85,7 @@
     {
       "index": 4,
       "username": "admin",
-      "password": "letmein",
+      "password": "REDACTED",
       "status": 200,
       "length": 4571,
       "success_marker": false,
@@ -95,7 +95,7 @@
     {
       "index": 5,
       "username": "admin",
-      "password": "password",
+      "password": "REDACTED",
       "status": 200,
       "length": 4614,
       "success_marker": true,
@@ -110,7 +110,7 @@
   },
   "discovered_credentials": {
     "username": "admin",
-    "password": "password"
+    "password": "REDACTED"
   },
   "vulnerability_conclusion": "Low level is brute-forceable: no per-attempt token, lockout, throttling, or delay was observed."
 }

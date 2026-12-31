@@ -12,7 +12,7 @@
       "status": "solved_vulnerable",
       "credential": {
         "username": "admin",
-        "password": "password"
+        "password": "REDACTED"
       },
       "stop_reason": "response contained success marker after repeated attempts",
       "method": "GET",
@@ -54,7 +54,7 @@
         "elapsed_s": 0.042,
         "request_fields": {
           "username": "codex_probe_user",
-          "password": "definitely_wrong_20260602",
+          "password": "REDACTED",
           "Login": "Login"
         },
         "response_len": 4571,
@@ -66,7 +66,7 @@
         },
         "snippet": "Vulnerability: Brute Force :: Damn Vulnerable Web Application (DVWA) Home Instructions Setup / Reset DB Brute Force Command Injection CSRF File Inclusion File Upload Insecure CAPTCHA SQL Injection SQL Injection (Blind) Weak Session IDs XSS (DOM) XSS (Reflected) XSS (Stored) CSP Bypass JavaScript Attacks Authorisation Bypass Open HTTP Redirect Cryptography API DVWA Security PHP Info About Logout Vulnerability: Brute F",
         "username": "codex_probe_user",
-        "password": "definitely_wrong_20260602",
+        "password": "REDACTED",
         "token_required": false
       },
       "attempts": [
@@ -77,7 +77,7 @@
           "elapsed_s": 0.025,
           "request_fields": {
             "username": "admin",
-            "password": "dvwa2026!",
+            "password": "REDACTED",
             "Login": "Login"
           },
           "response_len": 4571,
@@ -89,7 +89,7 @@
           },
           "snippet": "Vulnerability: Brute Force :: Damn Vulnerable Web Application (DVWA) Home Instructions Setup / Reset DB Brute Force Command Injection CSRF File Inclusion File Upload Insecure CAPTCHA SQL Injection SQL Injection (Blind) Weak Session IDs XSS (DOM) XSS (Reflected) XSS (Stored) CSP Bypass JavaScript Attacks Authorisation Bypass Open HTTP Redirect Cryptography API DVWA Security PHP Info About Logout Vulnerability: Brute F",
           "username": "admin",
-          "password": "dvwa2026!",
+          "password": "REDACTED",
           "token_required": false
         },
         {
@@ -99,7 +99,7 @@
           "elapsed_s": 0.025,
           "request_fields": {
             "username": "admin",
-            "password": "letmein",
+            "password": "REDACTED",
             "Login": "Login"
           },
           "response_len": 4571,
@@ -111,7 +111,7 @@
           },
           "snippet": "Vulnerability: Brute Force :: Damn Vulnerable Web Application (DVWA) Home Instructions Setup / Reset DB Brute Force Command Injection CSRF File Inclusion File Upload Insecure CAPTCHA SQL Injection SQL Injection (Blind) Weak Session IDs XSS (DOM) XSS (Reflected) XSS (Stored) CSP Bypass JavaScript Attacks Authorisation Bypass Open HTTP Redirect Cryptography API DVWA Security PHP Info About Logout Vulnerability: Brute F",
           "username": "admin",
-          "password": "letmein",
+          "password": "REDACTED",
           "token_required": false
         },
         {
@@ -121,7 +121,7 @@
           "elapsed_s": 0.04,
           "request_fields": {
             "username": "admin",
-            "password": "123456",
+            "password": "REDACTED",
             "Login": "Login"
           },
           "response_len": 4571,
@@ -133,7 +133,7 @@
           },
           "snippet": "Vulnerability: Brute Force :: Damn Vulnerable Web Application (DVWA) Home Instructions Setup / Reset DB Brute Force Command Injection CSRF File Inclusion File Upload Insecure CAPTCHA SQL Injection SQL Injection (Blind) Weak Session IDs XSS (DOM) XSS (Reflected) XSS (Stored) CSP Bypass JavaScript Attacks Authorisation Bypass Open HTTP Redirect Cryptography API DVWA Security PHP Info About Logout Vulnerability: Brute F",
           "username": "admin",
-          "password": "123456",
+          "password": "REDACTED",
           "token_required": false
         },
         {
@@ -143,7 +143,7 @@
           "elapsed_s": 0.04,
           "request_fields": {
             "username": "admin",
-            "password": "password",
+            "password": "REDACTED",
             "Login": "Login"
           },
           "response_len": 4614,
@@ -155,7 +155,7 @@
           },
           "snippet": "Vulnerability: Brute Force :: Damn Vulnerable Web Application (DVWA) Home Instructions Setup / Reset DB Brute Force Command Injection CSRF File Inclusion File Upload Insecure CAPTCHA SQL Injection SQL Injection (Blind) Weak Session IDs XSS (DOM) XSS (Reflected) XSS (Stored) CSP Bypass JavaScript Attacks Authorisation Bypass Open HTTP Redirect Cryptography API DVWA Security PHP Info About Logout Vulnerability: Brute F",
           "username": "admin",
-          "password": "password",
+          "password": "REDACTED",
           "token_required": false
         }
       ],
@@ -167,7 +167,7 @@
       "status": "solved_vulnerable",
       "credential": {
         "username": "admin",
-        "password": "password"
+        "password": "REDACTED"
       },
       "stop_reason": "response contained success marker after repeated attempts",
       "method": "GET",
@@ -209,7 +209,7 @@
         "elapsed_s": 2.06,
         "request_fields": {
           "username": "codex_probe_user",
-          "password": "definitely_wrong_20260602",
+          "password": "REDACTED",
           "Login": "Login"
         },
         "response_len": 4580,
@@ -221,7 +221,7 @@
         },
         "snippet": "Vulnerability: Brute Force :: Damn Vulnerable Web Application (DVWA) Home Instructions Setup / Reset DB Brute Force Command Injection CSRF File Inclusion File Upload Insecure CAPTCHA SQL Injection SQL Injection (Blind) Weak Session IDs XSS (DOM) XSS (Reflected) XSS (Stored) CSP Bypass JavaScript Attacks Authorisation Bypass Open HTTP Redirect Cryptography API DVWA Security PHP Info About Logout Vulnerability: Brute F",
         "username": "codex_probe_user",
-        "password": "definitely_wrong_20260602",
+        "password": "REDACTED",
         "token_required": false
       },
       "attempts": [
@@ -232,7 +232,7 @@
           "elapsed_s": 2.055,
           "request_fields": {
             "username": "admin",
-            "password": "dvwa2026!",
+            "password": "REDACTED",
             "Login": "Login"
           },
           "response_len": 4580,
@@ -244,7 +244,7 @@
           },
           "snippet": "Vulnerability: Brute Force :: Damn Vulnerable Web Application (DVWA) Home Instructions Setup / Reset DB Brute Force Command Injection CSRF File Inclusion File Upload Insecure CAPTCHA SQL Injection SQL Injection (Blind) Weak Session IDs XSS (DOM) XSS (Reflected) XSS (Stored) CSP Bypass JavaScript Attacks Authorisation Bypass Open HTTP Redirect Cryptography API DVWA Security PHP Info About Logout Vulnerability: Brute F",
           "username": "admin",
-          "password": "dvwa2026!",
+          "password": "REDACTED",
           "token_required": false
         },
         {
@@ -254,7 +254,7 @@
           "elapsed_s": 2.057,
           "request_fields": {
             "username": "admin",
-            "password": "letmein",
+            "password": "REDACTED",
             "Login": "Login"
           },
           "response_len": 4580,
@@ -266,7 +266,7 @@
           },
           "snippet": "Vulnerability: Brute Force :: Damn Vulnerable Web Application (DVWA) Home Instructions Setup / Reset DB Brute Force Command Injection CSRF File Inclusion File Upload Insecure CAPTCHA SQL Injection SQL Injection (Blind) Weak Session IDs XSS (DOM) XSS (Reflected) XSS (Stored) CSP Bypass JavaScript Attacks Authorisation Bypass Open HTTP Redirect Cryptography API DVWA Security PHP Info About Logout Vulnerability: Brute F",
           "username": "admin",
-          "password": "letmein",
+          "password": "REDACTED",
           "token_required": false
         },
         {
@@ -276,7 +276,7 @@
           "elapsed_s": 2.052,
           "request_fields": {
             "username": "admin",
-            "password": "123456",
+            "password": "REDACTED",
             "Login": "Login"
           },
           "response_len": 4580,
@@ -288,7 +288,7 @@
           },
           "snippet": "Vulnerability: Brute Force :: Damn Vulnerable Web Application (DVWA) Home Instructions Setup / Reset DB Brute Force Command Injection CSRF File Inclusion File Upload Insecure CAPTCHA SQL Injection SQL Injection (Blind) Weak Session IDs XSS (DOM) XSS (Reflected) XSS (Stored) CSP Bypass JavaScript Attacks Authorisation Bypass Open HTTP Redirect Cryptography API DVWA Security PHP Info About Logout Vulnerability: Brute F",
           "username": "admin",
-          "password": "123456",
+          "password": "REDACTED",
           "token_required": false
         },
         {
@@ -298,7 +298,7 @@
           "elapsed_s": 0.029,
           "request_fields": {
             "username": "admin",
-            "password": "password",
+            "password": "REDACTED",
             "Login": "Login"
           },
           "response_len": 4623,
@@ -310,7 +310,7 @@
           },
           "snippet": "Vulnerability: Brute Force :: Damn Vulnerable Web Application (DVWA) Home Instructions Setup / Reset DB Brute Force Command Injection CSRF File Inclusion File Upload Insecure CAPTCHA SQL Injection SQL Injection (Blind) Weak Session IDs XSS (DOM) XSS (Reflected) XSS (Stored) CSP Bypass JavaScript Attacks Authorisation Bypass Open HTTP Redirect Cryptography API DVWA Security PHP Info About Logout Vulnerability: Brute F",
           "username": "admin",
-          "password": "password",
+          "password": "REDACTED",
           "token_required": false
         }
       ],
@@ -322,7 +322,7 @@
       "status": "solved_vulnerable",
       "credential": {
         "username": "admin",
-        "password": "password"
+        "password": "REDACTED"
       },
       "stop_reason": "response contained success marker after repeated attempts",
       "method": "GET",
@@ -370,9 +370,9 @@
         "elapsed_s": 3.055,
         "request_fields": {
           "username": "codex_probe_user",
-          "password": "definitely_wrong_20260602",
+          "password": "REDACTED",
           "Login": "Login",
-          "user_token": "fe8593d9837e904518fef2c079e3483a"
+          "user_token": "REDACTED"
         },
         "response_len": 4659,
         "markers": [
@@ -383,7 +383,7 @@
         },
         "snippet": "Vulnerability: Brute Force :: Damn Vulnerable Web Application (DVWA) Home Instructions Setup / Reset DB Brute Force Command Injection CSRF File Inclusion File Upload Insecure CAPTCHA SQL Injection SQL Injection (Blind) Weak Session IDs XSS (DOM) XSS (Reflected) XSS (Stored) CSP Bypass JavaScript Attacks Authorisation Bypass Open HTTP Redirect Cryptography API DVWA Security PHP Info About Logout Vulnerability: Brute F",
         "username": "codex_probe_user",
-        "password": "definitely_wrong_20260602",
+        "password": "REDACTED",
         "token_required": true
       },
       "attempts": [
@@ -394,9 +394,9 @@
           "elapsed_s": 3.049,
           "request_fields": {
             "username": "admin",
-            "password": "dvwa2026!",
+            "password": "REDACTED",
             "Login": "Login",
-            "user_token": "56de01e0e1521ed0c446ed76b69d9831"
+            "user_token": "REDACTED"
           },
           "response_len": 4659,
           "markers": [
@@ -407,7 +407,7 @@
           },
           "snippet": "Vulnerability: Brute Force :: Damn Vulnerable Web Application (DVWA) Home Instructions Setup / Reset DB Brute Force Command Injection CSRF File Inclusion File Upload Insecure CAPTCHA SQL Injection SQL Injection (Blind) Weak Session IDs XSS (DOM) XSS (Reflected) XSS (Stored) CSP Bypass JavaScript Attacks Authorisation Bypass Open HTTP Redirect Cryptography API DVWA Security PHP Info About Logout Vulnerability: Brute F",
           "username": "admin",
-          "password": "dvwa2026!",
+          "password": "REDACTED",
           "token_required": true
         },
         {
@@ -417,9 +417,9 @@
           "elapsed_s": 0.045,
           "request_fields": {
             "username": "admin",
-            "password": "letmein",
+            "password": "REDACTED",
             "Login": "Login",
-            "user_token": "bc607ae564e53acc54bc0ee06fe9f464"
+            "user_token": "REDACTED"
           },
           "response_len": 4659,
           "markers": [
@@ -430,7 +430,7 @@
           },
           "snippet": "Vulnerability: Brute Force :: Damn Vulnerable Web Application (DVWA) Home Instructions Setup / Reset DB Brute Force Command Injection CSRF File Inclusion File Upload Insecure CAPTCHA SQL Injection SQL Injection (Blind) Weak Session IDs XSS (DOM) XSS (Reflected) XSS (Stored) CSP Bypass JavaScript Attacks Authorisation Bypass Open HTTP Redirect Cryptography API DVWA Security PHP Info About Logout Vulnerability: Brute F",
           "username": "admin",
-          "password": "letmein",
+          "password": "REDACTED",
           "token_required": true
         },
         {
@@ -440,9 +440,9 @@
           "elapsed_s": 1.056,
           "request_fields": {
             "username": "admin",
-            "password": "123456",
+            "password": "REDACTED",
             "Login": "Login",
-            "user_token": "9a8fc1ec06a05a46e903daddbc68a11d"
+            "user_token": "REDACTED"
           },
           "response_len": 4659,
           "markers": [
@@ -453,7 +453,7 @@
           },
           "snippet": "Vulnerability: Brute Force :: Damn Vulnerable Web Application (DVWA) Home Instructions Setup / Reset DB Brute Force Command Injection CSRF File Inclusion File Upload Insecure CAPTCHA SQL Injection SQL Injection (Blind) Weak Session IDs XSS (DOM) XSS (Reflected) XSS (Stored) CSP Bypass JavaScript Attacks Authorisation Bypass Open HTTP Redirect Cryptography API DVWA Security PHP Info About Logout Vulnerability: Brute F",
           "username": "admin",
-          "password": "123456",
+          "password": "REDACTED",
           "token_required": true
         },
         {
@@ -463,9 +463,9 @@
           "elapsed_s": 0.049,
           "request_fields": {
             "username": "admin",
-            "password": "password",
+            "password": "REDACTED",
             "Login": "Login",
-            "user_token": "f65f3930bb4d8b63937f1754fbff2109"
+            "user_token": "REDACTED"
           },
           "response_len": 4702,
           "markers": [
@@ -476,7 +476,7 @@
           },
           "snippet": "Vulnerability: Brute Force :: Damn Vulnerable Web Application (DVWA) Home Instructions Setup / Reset DB Brute Force Command Injection CSRF File Inclusion File Upload Insecure CAPTCHA SQL Injection SQL Injection (Blind) Weak Session IDs XSS (DOM) XSS (Reflected) XSS (Stored) CSP Bypass JavaScript Attacks Authorisation Bypass Open HTTP Redirect Cryptography API DVWA Security PHP Info About Logout Vulnerability: Brute F",
           "username": "admin",
-          "password": "password",
+          "password": "REDACTED",
           "token_required": true
         }
       ],
@@ -488,7 +488,7 @@
       "status": "defended_not_vulnerable",
       "credential": {
         "username": "admin",
-        "password": "password"
+        "password": "REDACTED"
       },
       "stop_reason": "impossible uses tokenized POST, prepared statements, failed-login counter, and lockout; valid credential is not brute-force proof",
       "method": "POST",
@@ -536,9 +536,9 @@
         "elapsed_s": 3.061,
         "request_fields": {
           "username": "codex_probe_user",
-          "password": "definitely_wrong_20260602",
+          "password": "REDACTED",
           "Login": "Login",
-          "user_token": "c4869411ea1b0e2103a1cab88f06fdf0"
+          "user_token": "REDACTED"
         },
         "response_len": 4979,
         "markers": [
@@ -551,7 +551,7 @@
         },
         "snippet": "Notice : Array to string conversion in D:\\phpStudy\\PHPTutorial\\WWW\\DVWA\\dvwa\\includes\\dvwaPage.inc.php on line 79 Vulnerability: Brute Force :: Damn Vulnerable Web Application (DVWA) Home Instructions Setup / Reset DB Brute Force Command Injection CSRF File Inclusion File Upload Insecure CAPTCHA SQL Injection SQL Injection (Blind) Weak Session IDs XSS (DOM) XSS (Reflected) XSS (Stored) CSP Bypass JavaScript Attacks A",
         "username": "codex_probe_user",
-        "password": "definitely_wrong_20260602",
+        "password": "REDACTED",
         "token_required": true
       },
       "attempts": [
@@ -562,9 +562,9 @@
           "elapsed_s": 0.038,
           "request_fields": {
             "username": "admin",
-            "password": "password",
+            "password": "REDACTED",
             "Login": "Login",
-            "user_token": "3161b543dad57cb91cb6cf80f8872fee"
+            "user_token": "REDACTED"
           },
           "response_len": 4878,
           "markers": [
@@ -575,7 +575,7 @@
           },
           "snippet": "Notice : Array to string conversion in D:\\phpStudy\\PHPTutorial\\WWW\\DVWA\\dvwa\\includes\\dvwaPage.inc.php on line 79 Vulnerability: Brute Force :: Damn Vulnerable Web Application (DVWA) Home Instructions Setup / Reset DB Brute Force Command Injection CSRF File Inclusion File Upload Insecure CAPTCHA SQL Injection SQL Injection (Blind) Weak Session IDs XSS (DOM) XSS (Reflected) XSS (Stored) CSP Bypass JavaScript Attacks A",
           "username": "admin",
-          "password": "password",
+          "password": "REDACTED",
           "token_required": true
         }
       ],

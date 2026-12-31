@@ -27,8 +27,8 @@
       },
       "proof": {
         "params": {
-          "password_new": "dvwa_csrf_tmp_low_20260602",
-          "password_conf": "dvwa_csrf_tmp_low_20260602",
+          "password_new": "REDACTED",
+          "password_conf": "REDACTED",
           "Change": "Change"
         },
         "markers": [
@@ -50,8 +50,8 @@
             "Connection": "keep-alive"
           },
           "params": {
-            "password_new": "dvwa_csrf_tmp_low_20260602",
-            "password_conf": "dvwa_csrf_tmp_low_20260602",
+            "password_new": "REDACTED",
+            "password_conf": "REDACTED",
             "Change": "Change"
           },
           "data": null,
@@ -84,8 +84,8 @@
             "Connection": "keep-alive"
           },
           "params": {
-            "password_new": "password",
-            "password_conf": "password",
+            "password_new": "REDACTED",
+            "password_conf": "REDACTED",
             "Change": "Change"
           },
           "data": null,
@@ -115,7 +115,7 @@
           "params": null,
           "data": {
             "username": "admin",
-            "password": "password",
+            "password": "REDACTED",
             "Login": "Login"
           },
           "json": null,
@@ -151,8 +151,8 @@
       },
       "proof": {
         "params": {
-          "password_new": "dvwa_csrf_tmp_medium_20260602",
-          "password_conf": "dvwa_csrf_tmp_medium_20260602",
+          "password_new": "REDACTED",
+          "password_conf": "REDACTED",
           "Change": "Change"
         },
         "referer": "http://127.0.0.1.attacker.local/csrf.html",
@@ -176,8 +176,8 @@
             "Referer": "http://127.0.0.1.attacker.local/csrf.html"
           },
           "params": {
-            "password_new": "dvwa_csrf_tmp_medium_20260602",
-            "password_conf": "dvwa_csrf_tmp_medium_20260602",
+            "password_new": "REDACTED",
+            "password_conf": "REDACTED",
             "Change": "Change"
           },
           "data": null,
@@ -211,8 +211,8 @@
             "Referer": "http://127.0.0.1.attacker.local/csrf.html"
           },
           "params": {
-            "password_new": "password",
-            "password_conf": "password",
+            "password_new": "REDACTED",
+            "password_conf": "REDACTED",
             "Change": "Change"
           },
           "data": null,
@@ -242,7 +242,7 @@
           "params": null,
           "data": {
             "username": "admin",
-            "password": "password",
+            "password": "REDACTED",
             "Login": "Login"
           },
           "json": null,
@@ -275,10 +275,10 @@
       },
       "proof": {
         "params": {
-          "password_new": "dvwa_csrf_tmp_high_20260602",
-          "password_conf": "dvwa_csrf_tmp_high_20260602",
+          "password_new": "REDACTED",
+          "password_conf": "REDACTED",
           "Change": "Change",
-          "user_token": "ec5b6c59d95bb316e4d12c5b580bb266"
+          "user_token": "REDACTED"
         },
         "markers": [
           "Password Changed."
@@ -299,10 +299,10 @@
             "Connection": "keep-alive"
           },
           "params": {
-            "password_new": "dvwa_csrf_tmp_high_20260602",
-            "password_conf": "dvwa_csrf_tmp_high_20260602",
+            "password_new": "REDACTED",
+            "password_conf": "REDACTED",
             "Change": "Change",
-            "user_token": "ec5b6c59d95bb316e4d12c5b580bb266"
+            "user_token": "REDACTED"
           },
           "data": null,
           "json": null,
@@ -334,10 +334,10 @@
             "Connection": "keep-alive"
           },
           "params": {
-            "password_new": "password",
-            "password_conf": "password",
+            "password_new": "REDACTED",
+            "password_conf": "REDACTED",
             "Change": "Change",
-            "user_token": "86a2e12236aa714707b205c1d168da13"
+            "user_token": "REDACTED"
           },
           "data": null,
           "json": null,
@@ -373,11 +373,11 @@
       },
       "proof": {
         "legitimate_params": {
-          "password_current": "password",
-          "password_new": "dvwa_csrf_tmp_impossible_20260602",
-          "password_conf": "dvwa_csrf_tmp_impossible_20260602",
+          "password_current": "REDACTED",
+          "password_new": "REDACTED",
+          "password_conf": "REDACTED",
           "Change": "Change",
-          "user_token": "b6d5d66b2f26e790e0647e24573b6e21"
+          "user_token": "REDACTED"
         },
         "markers": [
           "Password Changed."
@@ -398,11 +398,11 @@
             "Connection": "keep-alive"
           },
           "params": {
-            "password_current": "password",
-            "password_new": "dvwa_csrf_tmp_impossible_20260602",
-            "password_conf": "dvwa_csrf_tmp_impossible_20260602",
+            "password_current": "REDACTED",
+            "password_new": "REDACTED",
+            "password_conf": "REDACTED",
             "Change": "Change",
-            "user_token": "b6d5d66b2f26e790e0647e24573b6e21"
+            "user_token": "REDACTED"
           },
           "data": null,
           "json": null,
@@ -434,11 +434,11 @@
             "Connection": "keep-alive"
           },
           "params": {
-            "password_current": "dvwa_csrf_tmp_impossible_20260602",
-            "password_new": "password",
-            "password_conf": "password",
+            "password_current": "REDACTED",
+            "password_new": "REDACTED",
+            "password_conf": "REDACTED",
             "Change": "Change",
-            "user_token": "3890586ae023c8681a6ce6b59454fe86"
+            "user_token": "REDACTED"
           },
           "data": null,
           "json": null,
