@@ -9,7 +9,7 @@ echo ""
 
 # Check service registration
 echo "1. Checking service registration:"
-$ADB_CMD shell service list | grep -i shizuku
+"$ADB_CMD" shell service list | grep -i shizuku
 if [ $? -eq 0 ]; then
     echo "   ✓ Shizuku service is registered"
 else
@@ -19,7 +19,7 @@ echo ""
 
 # Check running service
 echo "2. Checking running service:"
-$ADB_CMD shell dumpsys activity service moe.shizuku.privileged.api 2>/dev/null | head -5
+"$ADB_CMD" shell dumpsys activity service moe.shizuku.privileged.api 2>/dev/null | head -5
 if [ $? -eq 0 ]; then
     echo "   ✓ Service appears to be running"
 else
@@ -29,7 +29,7 @@ echo ""
 
 # Check for rish
 echo "3. Checking for rish shell:"
-$ADB_CMD shell ls -la /data/local/tmp/rish 2>/dev/null
+"$ADB_CMD" shell ls -la /data/local/tmp/rish 2>/dev/null
 if [ $? -eq 0 ]; then
     echo "   ✓ rish is installed"
 else
@@ -39,7 +39,7 @@ echo ""
 
 # Check ADB debugging status
 echo "4. Checking ADB debugging status:"
-$ADB_CMD shell settings get global adb_enabled
+"$ADB_CMD" shell settings get global adb_enabled
 if [ $? -eq 0 ]; then
     echo "   ADB enabled status retrieved"
 else

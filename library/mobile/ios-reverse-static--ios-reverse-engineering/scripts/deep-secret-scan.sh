@@ -219,7 +219,7 @@ scan_secret() {
   local values=""
   if [[ -n "$case_flag" ]]; then
     # shellcheck disable=SC2086,SC2068
-    values=$(grep -rohEi $case_flag ${INCLUDES[@]} "$value_regex" "$ANALYSIS_DIR" 2>/dev/null | sort -u || true)
+    values=$(grep -rohEi "$case_flag" "${INCLUDES[@]}" "$value_regex" "$ANALYSIS_DIR" 2>/dev/null | sort -u || true)
   else
     # shellcheck disable=SC2086,SC2068
     values=$(grep -rohE ${INCLUDES[@]} "$value_regex" "$ANALYSIS_DIR" 2>/dev/null | sort -u || true)
@@ -332,7 +332,7 @@ indicator() {
   local results=""
   if [[ -n "$case_flag" ]]; then
     # shellcheck disable=SC2086,SC2068
-    results=$(grep -rlEi $case_flag ${INCLUDES[@]} "$regex" "$ANALYSIS_DIR" 2>/dev/null | wc -l | tr -d ' ' || echo 0)
+    results=$(grep -rlEi "$case_flag" "${INCLUDES[@]}" "$regex" "$ANALYSIS_DIR" 2>/dev/null | wc -l | tr -d ' ' || echo 0)
   else
     # shellcheck disable=SC2086,SC2068
     results=$(grep -rlE ${INCLUDES[@]} "$regex" "$ANALYSIS_DIR" 2>/dev/null | wc -l | tr -d ' ' || echo 0)

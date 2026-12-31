@@ -292,4 +292,4 @@ if [[ -n "$OUTPUT_DIR" ]]; then
 fi
 
 rm -f "$LOGCAT_TMP"
-exit $EXIT_CODE
+exit "$EXIT_CODE"

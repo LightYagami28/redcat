@@ -42,20 +42,20 @@ check_process() {
     
     echo ""
     echo "Raw capability sets:"
-    cat /proc/$pid/status | grep Cap
+    cat /proc/"$pid"/status | grep Cap
     
     echo ""
     echo "Decoded capabilities:"
     while IFS=': ' read -r name value; do
         if [[ $name =~ ^Cap ]]; then
-            decoded=$(capsh --decode=$value 2>/dev/null || echo "Unable to decode")
+            decoded=$(capsh --decode="$value" 2>/dev/null || echo "Unable to decode")
             echo "$name: $decoded"
         fi
     done < <(cat /proc/$pid/status | grep Cap)
     
     echo ""
     echo "Process info:"
-    ps -p $pid -o pid,comm,user,args 2>/dev/null || echo "Unable to get process info"
+    ps -p "$pid" -o pid,comm,user,args 2>/dev/null || echo "Unable to get process info"
 }
 
 check_binary() {
@@ -103,7 +103,7 @@ decode_capability() {
     local hex=$1
     echo "=== Decoding Capability Hex: $hex ==="
     echo ""
-    capsh --decode=$hex 2>/dev/null || echo "Unable to decode"
+    capsh --decode="$hex" 2>/dev/null || echo "Unable to decode"
 }
 
 full_audit() {

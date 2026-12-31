@@ -18,20 +18,20 @@ if [[ "$PID" == "self" ]]; then
     cat /proc/self/gid_map 2>/dev/null || echo "Cannot read gid_map"
 else
     echo "Process $PID namespace:"
-    ls -l /proc/$PID/ns/user 2>/dev/null || echo "Cannot access namespace"
+    ls -l /proc/"$PID"/ns/user 2>/dev/null || echo "Cannot access namespace"
     echo ""
     echo "UID mapping:"
-    cat /proc/$PID/uid_map 2>/dev/null || echo "Cannot read uid_map"
+    cat /proc/"$PID"/uid_map 2>/dev/null || echo "Cannot read uid_map"
     echo ""
     echo "GID mapping:"
-    cat /proc/$PID/gid_map 2>/dev/null || echo "Cannot read gid_map"
+    cat /proc/"$PID"/gid_map 2>/dev/null || echo "Cannot read gid_map"
 fi
 
 echo ""
 echo "=== Analysis ==="
 
 # Check if root is root on host
-if grep -q "^0[[:space:]]*0[[:space:]]" /proc/$PID/uid_map 2>/dev/null; then
+if grep -q "^0[[:space:]]*0[[:space:]]" /proc/"$PID"/uid_map 2>/dev/null; then
     echo "⚠️  WARNING: Root (UID 0) maps to root on host"
     echo "   This namespace has NO user isolation"
 else
@@ -40,4 +40,4 @@ fi
 
 echo ""
 echo "=== Setgroups status ==="
-cat /proc/$PID/setgroups 2>/dev/null || echo "Cannot read setgroups"
+cat /proc/"$PID"/setgroups 2>/dev/null || echo "Cannot read setgroups"

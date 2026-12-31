@@ -263,7 +263,7 @@ run_classdump() {
   fi
 
   # Run ipsw class-dump, output headers to directory
-  if $ipsw_cmd class-dump ${cd_args[@]+"${cd_args[@]}"} -H -o "$dest/class-dump" "$binary" 2>"$dest/class-dump/errors.log"; then
+  if "$ipsw_cmd" class-dump "${cd_args[@]+"${cd_args[@]}""} -H -o ""$dest"/class-dump" ""$binary"" 2>""$dest"/class-dump/errors.log"; then
     local count
     count=$(find "$dest/class-dump" -name "*.h" 2>/dev/null | wc -l | tr -d ' ')
     echo "  Headers extracted: $count"
@@ -279,7 +279,7 @@ run_classdump() {
     echo "  [WARN] ipsw class-dump failed (binary may be encrypted or unsupported)"
     echo "  See $dest/class-dump/errors.log for details"
     # Try alternative: dump all to single file (ObjC only)
-    $ipsw_cmd class-dump ${cd_args[@]+"${cd_args[@]}"} "$binary" > "$dest/class-dump/all-headers.h" 2>/dev/null || true
+    "$ipsw_cmd" class-dump "${cd_args[@]+"${cd_args[@]}""} ""$binary"" > ""$dest"/class-dump/all-headers.h" 2>/dev/null || true
     if [[ -s "$dest/class-dump/all-headers.h" ]]; then
       echo "  Partial output saved to class-dump/all-headers.h"
     fi
@@ -356,7 +356,7 @@ ipsw_macho_info() {
   local archarg
   archarg=$(_ipsw_arch_arg "$binary")
   # shellcheck disable=SC2086
-  ipsw macho info --no-color $archarg $flags "$binary" 2>/dev/null || true
+  ipsw macho info --no-color "$archarg" "$flags" "$binary" 2>/dev/null || true
 }
 
 # --- Helper: analyze Mach-O binary ---

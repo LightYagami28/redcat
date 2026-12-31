@@ -44,14 +44,14 @@ EOF
 
 # Compile
 echo "Compiling..."
-gcc -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker Info.plist ${APP_NAME}.c -o ${APP_NAME}
+gcc -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker Info.plist "${APP_NAME}".c -o "${APP_NAME}"
 
 if [ $? -eq 0 ]; then
     echo "Compilation successful"
     
     # Sign with entitlements
     echo "Signing with entitlements..."
-    codesign -s "$CERT_NAME" --entitlements entitlements.xml ${APP_NAME}
+    codesign -s "$CERT_NAME" --entitlements entitlements.xml "${APP_NAME}"
     
     if [ $? -eq 0 ]; then
         echo "Signing successful"

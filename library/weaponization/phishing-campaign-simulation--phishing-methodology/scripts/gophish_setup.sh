@@ -37,8 +37,8 @@ ln -s /snap/bin/certbot /usr/bin/certbot
 echo ""
 
 echo "[2/7] Downloading GoPhish..."
-mkdir -p $GOPHISH_DIR
-cd $GOPHISH_DIR
+mkdir -p "$GOPHISH_DIR"
+cd "$GOPHISH_DIR"
 GOPHISH_VERSION="v0.11.0"
 wget -q "https://github.com/gophish/gophish/releases/download/${GOPHISH_VERSION}/gophish-${GOPHISH_VERSION}-linux-amd64.tar.gz"
 tar -xzf "gophish-${GOPHISH_VERSION}-linux-amd64.tar.gz"
@@ -47,9 +47,9 @@ echo ""
 
 echo "[3/7] Generating TLS certificate..."
 certbot certonly --standalone -d "$DOMAIN"
-mkdir -p $SSL_DIR
-cp "/etc/letsencrypt/live/$DOMAIN/privkey.pem" $SSL_DIR/key.pem
-cp "/etc/letsencrypt/live/$DOMAIN/fullchain.pem" $SSL_DIR/key.crt
+mkdir -p "$SSL_DIR"
+cp "/etc/letsencrypt/live/$DOMAIN/privkey.pem" "$SSL_DIR"/key.pem
+cp "/etc/letsencrypt/live/$DOMAIN/fullchain.pem" "$SSL_DIR"/key.crt
 echo ""
 
 echo "[4/7] Configuring GoPhish..."
@@ -80,7 +80,7 @@ EOF
 echo ""
 
 echo "[5/7] Creating service file..."
-mkdir -p $LOG_DIR
+mkdir -p "$LOG_DIR"
 cat > /etc/init.d/gophish << 'EOF'
 #!/bin/bash
 # /etc/init.d/gophish

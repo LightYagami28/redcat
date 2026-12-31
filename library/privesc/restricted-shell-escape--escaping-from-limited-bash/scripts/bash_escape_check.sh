@@ -52,7 +52,7 @@ echo ""
 # Check what we can execute
 echo "[6] Available Commands:"
 for cmd in bash sh zsh python python3 perl ruby nc netcat curl wget vim vi nano cat ls pwd id whoami; do
-    if command -v $cmd &> /dev/null; then
+    if command -v "$cmd" &> /dev/null; then
         echo "  [OK] $cmd"
     else
         echo "  [X] $cmd"

@@ -50,7 +50,7 @@ if command -v nsenter &> /dev/null; then
     # Try different namespace combinations
     for ns_opts in "--all" "--mount --uts --ipc --net --pid" "--pid --mount"; do
         echo "Trying: nsenter --target 1 $ns_opts -- bash"
-        if nsenter --target 1 $ns_opts -- /bin/bash -c "echo 'Success!'; id; exit" 2>/dev/null; then
+        if nsenter --target 1 "$ns_opts" -- /bin/bash -c "echo 'Success!'; id; exit" 2>/dev/null; then
             echo ""
             echo "[SUCCESS] nsenter worked with: $ns_opts"
             echo "Run manually: nsenter --target 1 $ns_opts -- bash"

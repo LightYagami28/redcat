@@ -152,7 +152,7 @@ if [ "$QUICK_MODE" = false ]; then
                 
                 # Decode if possible
                 if command -v capsh &> /dev/null; then
-                    decoded=$(capsh --decode=$cap_eff 2>/dev/null | cut -d'=' -f2 || echo "unable to decode")
+                    decoded=$(capsh --decode="$cap_eff" 2>/dev/null | cut -d'=' -f2 || echo "unable to decode")
                     log "  Decoded: $decoded"
                 fi
                 log ""

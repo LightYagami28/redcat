@@ -103,21 +103,21 @@ search_files() {
 
   # Class-dump headers
   if [[ -d "$ANALYSIS_DIR/class-dump" ]]; then
-    results+=$(grep -rl $case_flag "$pattern" "$ANALYSIS_DIR/class-dump/" 2>/dev/null | head -5 || true)
-    results+=$(grep -rn $case_flag "$pattern" "$ANALYSIS_DIR/class-dump/" 2>/dev/null | head -10 || true)
+    results+=$(grep -rl "$case_flag" "$pattern" "$ANALYSIS_DIR/class-dump/" 2>/dev/null | head -5 || true)
+    results+=$(grep -rn "$case_flag" "$pattern" "$ANALYSIS_DIR/class-dump/" 2>/dev/null | head -10 || true)
   fi
 
   # Strings
   if [[ -f "$ANALYSIS_DIR/strings-raw.txt" ]]; then
-    results+=$(grep $case_flag "$pattern" "$ANALYSIS_DIR/strings-raw.txt" 2>/dev/null | head -10 || true)
+    results+=$(grep "$case_flag" "$pattern" "$ANALYSIS_DIR/strings-raw.txt" 2>/dev/null | head -10 || true)
   fi
 
   # Symbols
   if [[ -f "$ANALYSIS_DIR/symbols.txt" ]]; then
-    results+=$(grep $case_flag "$pattern" "$ANALYSIS_DIR/symbols.txt" 2>/dev/null | head -10 || true)
+    results+=$(grep "$case_flag" "$pattern" "$ANALYSIS_DIR/symbols.txt" 2>/dev/null | head -10 || true)
   fi
   if [[ -f "$ANALYSIS_DIR/symbols-demangled.txt" ]]; then
-    results+=$(grep $case_flag "$pattern" "$ANALYSIS_DIR/symbols-demangled.txt" 2>/dev/null | head -5 || true)
+    results+=$(grep "$case_flag" "$pattern" "$ANALYSIS_DIR/symbols-demangled.txt" 2>/dev/null | head -5 || true)
   fi
 
   echo "$results"
@@ -164,7 +164,7 @@ macho_load_commands() {
   fi
   if command -v ipsw &>/dev/null; then
     local archarg; archarg=$(_macho_info_arch_arg "$binary")
-    ipsw macho info --no-color $archarg -l "$binary" 2>/dev/null || true
+    ipsw macho info --no-color "$archarg" -l "$binary" 2>/dev/null || true
     return
   fi
   return 0

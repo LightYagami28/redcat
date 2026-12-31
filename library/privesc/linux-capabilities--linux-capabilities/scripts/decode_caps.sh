@@ -24,7 +24,7 @@ echo ""
 # Try capsh first
 if command -v capsh &> /dev/null; then
     echo "Decoded capabilities:"
-    capsh --decode=$HEX_VALUE 2>/dev/null
+    capsh --decode="$HEX_VALUE" 2>/dev/null
 else
     echo "Error: capsh not found. Install libcap2-bin package."
     echo "  apt install libcap2-bin  # Debian/Ubuntu"
@@ -37,7 +37,7 @@ echo "Capability breakdown:"
 
 # Parse the output and show individual capabilities
 if command -v capsh &> /dev/null; then
-    decoded=$(capsh --decode=$HEX_VALUE 2>/dev/null | grep -oP 'cap_\w+' | sort -u)
+    decoded=$(capsh --decode="$HEX_VALUE" 2>/dev/null | grep -oP 'cap_\w+' | sort -u)
     if [ -n "$decoded" ]; then
         echo "$decoded" | while read cap; do
             echo "  - $cap"

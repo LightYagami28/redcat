@@ -80,4 +80,4 @@ echo "Entering namespace. Type 'exit' to return."
 echo ""
 
 # Execute
-$CMD
+"$CMD"

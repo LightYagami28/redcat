@@ -35,7 +35,7 @@ echo ""
 
 # Check if package exists
 echo "Checking if package exists..."
-$ADB_CMD shell pm list packages | grep -q "$PACKAGE"
+"$ADB_CMD" shell pm list packages | grep -q "$PACKAGE"
 if [ $? -ne 0 ]; then
     echo "✗ Package not found: $PACKAGE"
     exit 1
@@ -45,7 +45,7 @@ echo ""
 
 # Show package info
 echo "Package information:"
-$ADB_CMD shell dumpsys package "$PACKAGE" 2>/dev/null | grep -E "(packageName|versionCode|versionName)" | head -5
+"$ADB_CMD" shell dumpsys package "$PACKAGE" 2>/dev/null | grep -E "(packageName|versionCode|versionName)" | head -5
 echo ""
 
 # Uninstall for current user
@@ -56,7 +56,7 @@ read -p "Proceed? (y/N) " -n 1 -r
 echo ""
 
 if [[ $REPLY =~ ^[Yy]$ ]]; then
-    $ADB_CMD shell pm uninstall --user 0 "$PACKAGE"
+    "$ADB_CMD" shell pm uninstall --user 0 "$PACKAGE"
     if [ $? -eq 0 ]; then
         echo "✓ Package uninstalled successfully"
     else

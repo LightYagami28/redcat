@@ -235,4 +235,4 @@ case $EXIT_CODE in
   *) echo "FRIDA_RESULT=error (exit=$EXIT_CODE)" ;;
 esac
 
-exit $EXIT_CODE
+exit "$EXIT_CODE"

@@ -469,7 +469,7 @@ case "$TOOL_NAME" in
 
     # Import and analyze the binary
     echo "  [*] Importing binary into Ghidra project..."
-    $GHIDRA_CMD "$GHIDRA_PROJECT" "$GHIDRA_PROJECT_NAME" \
+    "$GHIDRA_CMD" "$GHIDRA_PROJECT" "$GHIDRA_PROJECT_NAME" \
       -import "$BINARY_ABS" \
       -overwrite \
       2>"$OUTPUT_DIR/ghidra-import-log.txt" || true

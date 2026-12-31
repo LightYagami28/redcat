@@ -22,7 +22,7 @@ echo ""
 
 # Check SPF
 echo "[1/5] Checking SPF Record..."
-SPF=$(dig +short TXT $DOMAIN | grep -i "v=spf1" || echo "NOT FOUND")
+SPF=$(dig +short TXT "$DOMAIN" | grep -i "v=spf1" || echo "NOT FOUND")
 if [ -n "$SPF" ]; then
     echo "✓ SPF Record Found:"
     echo "  $SPF"
@@ -33,7 +33,7 @@ echo ""
 
 # Check DMARC
 echo "[2/5] Checking DMARC Record..."
-DMARC=$(dig +short TXT _dmarc.$DOMAIN || echo "NOT FOUND")
+DMARC=$(dig +short TXT _dmarc."$DOMAIN" || echo "NOT FOUND")
 if [ -n "$DMARC" ]; then
     echo "✓ DMARC Record Found:"
     echo "  $DMARC"
@@ -44,7 +44,7 @@ echo ""
 
 # Check DKIM
 echo "[3/5] Checking DKIM Record..."
-DKIM=$(dig +short TXT default._domainkey.$DOMAIN || echo "NOT FOUND")
+DKIM=$(dig +short TXT default._domainkey."$DOMAIN" || echo "NOT FOUND")
 if [ -n "$DKIM" ]; then
     echo "✓ DKIM Record Found:"
     echo "  ${DKIM:0:80}..."
@@ -55,7 +55,7 @@ echo ""
 
 # Check MX
 echo "[4/5] Checking MX Records..."
-MX=$(dig +short MX $DOMAIN || echo "NOT FOUND")
+MX=$(dig +short MX "$DOMAIN" || echo "NOT FOUND")
 if [ -n "$MX" ]; then
     echo "✓ MX Records Found:"
     echo "$MX" | while read line; do
@@ -68,9 +68,9 @@ echo ""
 
 # Check rDNS
 echo "[5/5] Checking rDNS (PTR) Record..."
-IP=$(dig +short $DOMAIN | head -1)
+IP=$(dig +short "$DOMAIN" | head -1)
 if [ -n "$IP" ]; then
-    RDNS=$(dig +short -x $IP || echo "NOT FOUND")
+    RDNS=$(dig +short -x "$IP" || echo "NOT FOUND")
     if [ -n "$RDNS" ]; then
         echo "✓ rDNS Record Found: $RDNS"
     else

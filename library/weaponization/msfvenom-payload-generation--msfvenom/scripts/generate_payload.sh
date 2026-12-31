@@ -267,13 +267,13 @@ done
 # Generate payload based on platform
 case $PLATFORM in
     windows)
-        generate_windows $TYPE
+        generate_windows "$TYPE"
         ;;
     linux)
-        generate_linux $TYPE
+        generate_linux "$TYPE"
         ;;
     macos|osx)
-        generate_macos $TYPE
+        generate_macos "$TYPE"
         ;;
     php)
         generate_php

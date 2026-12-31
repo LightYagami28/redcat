@@ -166,7 +166,7 @@ if [[ "$ext_lower" == "aab" ]]; then
   AAB_APKS_FILE="$AAB_TMP_DIR/output.apks"
 
   echo "Generating universal APK from AAB..."
-  $BUNDLETOOL_CMD build-apks \
+  "$BUNDLETOOL_CMD" build-apks \
     --bundle="$INPUT_FILE_ABS" \
     --output="$AAB_APKS_FILE" \
     --mode=universal 2>&1

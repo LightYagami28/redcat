@@ -35,7 +35,7 @@ DTRACE_PID=$!
 sleep "$DURATION"
 
 # Stop dtrace
-kill $DTRACE_PID 2>/dev/null || true
+kill "$DTRACE_PID" 2>/dev/null || true
 wait $DTRACE_PID 2>/dev/null || true
 
 echo ""

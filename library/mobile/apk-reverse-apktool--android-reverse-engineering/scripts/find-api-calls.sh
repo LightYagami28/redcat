@@ -111,7 +111,7 @@ run_grep() {
   local pattern="$1"
   local results=""
   # shellcheck disable=SC2086
-  results=$(grep $GREP_OPTS $CONTEXT_FLAG $case_flag -E "$pattern" "$SOURCE_DIR" 2>/dev/null || true)
+  results=$(grep "$GREP_OPTS" "$CONTEXT_FLAG" "$case_flag" -E "$pattern" "$SOURCE_DIR" 2>/dev/null || true)
 
   if [[ -n "$results" ]]; then
     if [[ "$DEDUP" == true ]]; then
