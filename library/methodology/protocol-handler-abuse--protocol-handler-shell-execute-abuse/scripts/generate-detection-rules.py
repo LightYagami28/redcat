@@ -132,23 +132,23 @@ def generate_regex_rules() -> str:
 
 ## File scheme detection (case-insensitive)
 # Matches: [text](file://\\\\path) or <file://\\\\path>
-(\x3C|\[[^\x5d]+\]\()file:(\x2f|\x5c\x5c){4}
+(\\x3C|\\[[^\\x5d]+\\]\\()file:(\\x2f|\\x5c\\x5c){4}
 
 ## MS-AppInstaller scheme detection (case-insensitive)
 # Matches: [text](ms-appinstaller://path) or <ms-appinstaller://path>
-(\x3C|\[[^\x5d]+\]\()ms-appinstaller:(\x2f|\x5c\x5c){2}
+(\\x3C|\\[[^\\x5d]+\\]\\()ms-appinstaller:(\\x2f|\\x5c\\x5c){2}
 
 ## Generic non-HTTP scheme detection
 # Matches any scheme that is not http:// or https://
-(\x3C|\[[^\x5d]+\]\()(?!https?://)[a-z]+://
+(\\x3C|\\[[^\\x5d]+\\]\\()(?!https?://)[a-z]+://
 
 ## Markdown file with dangerous content
 # Combined pattern for .md files with protocol handler abuse
-(?i)\.md.*?(\x3C|\[[^\x5d]+\]\()(file|ms-appinstaller|ftp|gopher|javascript)://
+(?i)\\.md.*?(\\x3C|\\[[^\\x5d]+\\]\\()(file|ms-appinstaller|ftp|gopher|javascript)://
 
 ## Network transfer detection
 # File extensions commonly used for document delivery
-(?i)\.(md|markdown|txt|doc|docx|pdf|html|htm)
+(?i)\\.(md|markdown|txt|doc|docx|pdf|html|htm)
 
 ## Usage examples:
 
@@ -159,10 +159,10 @@ if pattern.search(content):
     print("Suspicious file:// link detected")
 
 # grep
-# grep -iE '(\x3C|\[[^\x5d]+\]\()file:(\x2f|\x5c\x5c){4}' file.md
+# grep -iE '(\\x3C|\\[[^\\x5d]+\\]\\()file:(\\x2f|\\x5c\\x5c){4}' file.md
 
 # PowerShell
-# Select-String -Path "*.md" -Pattern '(\x3C|\[[^\x5d]+\]\()file:(\x2f|\x5c\x5c){4}' -CaseSensitive:$false
+# Select-String -Path "*.md" -Pattern '(\\x3C|\\[[^\\x5d]+\\]\\()file:(\\x2f|\\x5c\\x5c){4}' -CaseSensitive:$false
 """
     
     return rules

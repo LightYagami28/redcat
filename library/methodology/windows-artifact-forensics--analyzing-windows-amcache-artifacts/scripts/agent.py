@@ -19,8 +19,8 @@ except ImportError:
 
 AMCACHE_FILE_KEY = "Root\InventoryApplicationFile"
 AMCACHE_APP_KEY = "Root\InventoryApplication"
-AMCACHE_DEVICE_KEY = "Root\InventoryDevicePnp"
-AMCACHE_DRIVER_KEY = "Root\InventoryDriverBinary"
+AMCACHE_DEVICE_KEY = r"Root\InventoryDevicePnp"
+AMCACHE_DRIVER_KEY = r"Root\InventoryDriverBinary"
 
 SUSPICIOUS_PATHS = [
     "\\temp\\", "\\tmp\\", "\\appdata\\local\\temp",
