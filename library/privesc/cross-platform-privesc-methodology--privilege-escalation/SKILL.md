@@ -11,9 +11,15 @@ metadata:
 
 # Privilege Escalation Knowledge Base
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Privilege escalation raises access from a low-privilege foothold to SYSTEM/root or administrative context. Windows and Linux have fundamentally different escalation paths. Always enumerate before exploiting — automated tools identify the fastest route.
+Privilege escalation raises access from a low-privilege foothold to SYSTEM/root
+or administrative context. Windows and Linux have fundamentally different
+escalation paths. Always enumerate before exploiting — automated tools identify
+the fastest route.
 
 ## Quick Reference
 
@@ -519,9 +525,14 @@ Privilege Escalation ─┬─► Credential Access
 
 **Next steps after privilege escalation:**
 
-- **SYSTEM on Windows** → Dump LSASS, SAM/SECURITY hives → Credential Access skill
-- **SYSTEM on Domain-joined host** → Extract cached domain credentials → Credential Access skill
-- **root on Linux** → Read /etc/shadow, SSH keys, extract secrets → Credential Access skill
+- **SYSTEM on Windows** → Dump LSASS, SAM/SECURITY hives → Credential Access
+  skill
+- **SYSTEM on Domain-joined host** → Extract cached domain credentials →
+  Credential Access skill
+- **root on Linux** → Read /etc/shadow, SSH keys, extract secrets → Credential
+  Access skill
 - **Local Admin** → Install persistence mechanism → Persistence
-- **Service account → SYSTEM** → Pivot to credential extraction before moving laterally → Credential Access → Lateral Movement skill
-- **Need domain escalation** → Use extracted creds for AD attacks → Credential Access skill
+- **Service account → SYSTEM** → Pivot to credential extraction before moving
+  laterally → Credential Access → Lateral Movement skill
+- **Need domain escalation** → Use extracted creds for AD attacks → Credential
+  Access skill

@@ -7,7 +7,9 @@ description: Security research skill for understanding and testing macOS MDM/DEP
 
 **Google how to solve the problem before giving up.**
 
-A security research skill for understanding and testing vulnerabilities in macOS Mobile Device Management (MDM) and Device Enrollment Program (DEP) enrollment processes.
+A security research skill for understanding and testing vulnerabilities in macOS
+Mobile Device Management (MDM) and Device Enrollment Program (DEP) enrollment
+processes.
 
 ## ⚠️ Legal and Ethical Notice
 
@@ -16,19 +18,28 @@ A security research skill for understanding and testing vulnerabilities in macOS
 - Only use on systems you own or have explicit written authorization to test
 - Unauthorized access to MDM systems may violate computer crime laws
 - This research should be conducted in controlled, isolated environments
-- Always obtain proper authorization before testing any organization's MDM infrastructure
+- Always obtain proper authorization before testing any organization's MDM
+  infrastructure
 
 ## Overview
 
-This skill covers research into macOS MDM/DEP enrollment vulnerabilities, specifically the ability to retrieve enrollment profiles for arbitrary serial numbers through binary instrumentation. The research is based on [Duo Labs' MDM research](https://duo.com/labs/research/mdm-me-maybe).
+This skill covers research into macOS MDM/DEP enrollment vulnerabilities,
+specifically the ability to retrieve enrollment profiles for arbitrary serial
+numbers through binary instrumentation. The research is based on [Duo Labs' MDM
+research](https://duo.com/labs/research/mdm-me-maybe).
 
 ### Key Concepts
 
-**Device Enrollment Program (DEP):** Apple's program that allows organizations to automatically enroll devices into their MDM solution.
+**Device Enrollment Program (DEP):** Apple's program that allows organizations
+to automatically enroll devices into their MDM solution.
 
-**Mobile Device Management (MDM):** Systems that manage and configure mobile devices, installing certificates, applications, WiFi passwords, VPN configurations, and other sensitive data.
+**Mobile Device Management (MDM):** Systems that manage and configure mobile
+devices, installing certificates, applications, WiFi passwords, VPN
+configurations, and other sensitive data.
 
-**The Vulnerability:** Only a serial number belonging to an organization is needed to enroll a device. If the enrollment process isn't properly protected, attackers could potentially retrieve sensitive organizational data.
+**The Vulnerability:** Only a serial number belonging to an organization is
+needed to enroll a device. If the enrollment process isn't properly protected,
+attackers could potentially retrieve sensitive organizational data.
 
 ## Core Components
 
@@ -42,10 +53,13 @@ This skill covers research into macOS MDM/DEP enrollment vulnerabilities, specif
 
 ### DEP Check-in Process
 
-1. `cloudconfigurationd` sends encrypted, signed JSON payload to `iprofiles.apple.com/macProfile`
-2. Payload includes device serial number and action "RequestProfileConfiguration"
+1. `cloudconfigurationd` sends encrypted, signed JSON payload to
+   `iprofiles.apple.com/macProfile`
+2. Payload includes device serial number and action
+   "RequestProfileConfiguration"
 3. Uses "Absinthe" encryption scheme (complex, internally documented)
-4. Utilizes `CPFetchActivationRecord` and `CPGetActivationRecord` from Configuration Profiles framework
+4. Utilizes `CPFetchActivationRecord` and `CPGetActivationRecord` from
+   Configuration Profiles framework
 5. `CPFetchActivationRecord` coordinates with `cloudconfigurationd` through XPC
 
 ## Research Methodologies
@@ -57,13 +71,16 @@ This skill covers research into macOS MDM/DEP enrollment vulnerabilities, specif
 **Limitations:**
 - Payload encryption prevents modification without decryption key
 - SSL/TLS security measures complicate interception
-- `MCCloudConfigAcceptAnyHTTPSCertificate` can bypass certificate validation but not payload encryption
+- `MCCloudConfigAcceptAnyHTTPSCertificate` can bypass certificate validation but
+  not payload encryption
 
-**When to use:** Initial reconnaissance, understanding the request/response flow.
+**When to use:** Initial reconnaissance, understanding the request/response
+flow.
 
 ### Method 2: Binary Instrumentation (Recommended)
 
-**Approach:** Use LLDB to attach to `cloudconfigurationd` and modify the serial number in memory before encryption.
+**Approach:** Use LLDB to attach to `cloudconfigurationd` and modify the serial
+number in memory before encryption.
 
 **Requirements:**
 - System Integrity Protection (SIP) must be disabled
@@ -85,7 +102,8 @@ This skill covers research into macOS MDM/DEP enrollment vulnerabilities, specif
 
 ### Information Disclosure
 
-By providing a DEP-registered serial number, sensitive organizational information can be retrieved:
+By providing a DEP-registered serial number, sensitive organizational
+information can be retrieved:
 
 - **Certificates:** Organization's code signing and authentication certificates
 - **Applications:** List of managed applications and their configurations
@@ -102,7 +120,8 @@ This vulnerability represents a dangerous entry point if:
 
 ## Using the Automation Script
 
-The `lldb-instrumentation.py` script automates the binary instrumentation process.
+The `lldb-instrumentation.py` script automates the binary instrumentation
+process.
 
 ### Prerequisites
 
@@ -136,9 +155,11 @@ python scripts/lldb-instrumentation.py --serial-number <TARGET_SERIAL> --output 
 
 1. **Monitor Enrollment Logs:** Watch for unexpected enrollment attempts
 2. **Protect Serial Numbers:** Treat serial numbers as sensitive information
-3. **Implement Additional Authentication:** Don't rely solely on serial number verification
+3. **Implement Additional Authentication:** Don't rely solely on serial number
+   verification
 4. **Regular Security Audits:** Test your MDM enrollment process regularly
-5. **Use Apple Business Manager:** Properly configure device ownership and enrollment
+5. **Use Apple Business Manager:** Properly configure device ownership and
+   enrollment
 
 ### For Security Researchers
 
@@ -151,7 +172,8 @@ python scripts/lldb-instrumentation.py --serial-number <TARGET_SERIAL> --output 
 ## References
 
 - [Duo Labs MDM Research](https://duo.com/labs/research/mdm-me-maybe)
-- [Apple Configuration Profile Reference](https://developer.apple.com/enterprise/documentation/Configuration-Profile-Reference.pdf)
+- [Apple Configuration Profile
+  Reference](https://developer.apple.com/enterprise/documentation/Configuration-Profile-Reference.pdf)
 - [Apple DEP Documentation](https://developer.apple.com/programs/dep/)
 
 ## Related Research Areas
@@ -201,4 +223,5 @@ After understanding the vulnerability:
 
 ---
 
-**Remember:** This skill is for authorized security research only. Always operate within legal and ethical boundaries.
+**Remember:** This skill is for authorized security research only. Always
+operate within legal and ethical boundaries.

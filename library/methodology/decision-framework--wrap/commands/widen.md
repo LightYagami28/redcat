@@ -1,10 +1,12 @@
 # Widen Your Options
 
-Generate more options to escape narrow framing. Counter the tendency to see decisions as "whether or not" instead of "which of many."
+Generate more options to escape narrow framing. Counter the tendency to see
+decisions as "whether or not" instead of "which of many."
 
 ## Instructions
 
-Take the current decision framing and expand it to include more options. Use specific techniques to discover overlooked alternatives.
+Take the current decision framing and expand it to include more options. Use
+specific techniques to discover overlooked alternatives.
 
 ### Output Format
 
@@ -86,7 +88,8 @@ Take the current decision framing and expand it to include more options. Use spe
 
 **Old frame**: "Should we do X or Y?"
 
-**New frame**: "Given we want [outcome], which of these [N] paths best achieves it?"
+**New frame**: "Given we want [outcome], which of these [N] paths best achieves
+it?"
 
 ## Guidelines
 

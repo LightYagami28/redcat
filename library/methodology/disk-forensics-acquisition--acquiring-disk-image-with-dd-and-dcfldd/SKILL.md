@@ -26,12 +26,16 @@ mitre_attack:
 
 # Acquiring Disk Image with dd and dcfldd
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
 - When you need to create a forensic copy of a suspect drive for investigation
-- During incident response when preserving volatile disk evidence before analysis
+- During incident response when preserving volatile disk evidence before
+  analysis
 - When law enforcement or legal proceedings require a verified bit-for-bit copy
 - Before performing any destructive analysis on a storage device
 - When acquiring images from physical drives, USB devices, or memory cards
@@ -39,7 +43,8 @@ mitre_attack:
 ## Prerequisites
 
 - Linux-based forensic workstation (SIFT, Kali, or any Linux distro)
-- `dd` (pre-installed on all Linux systems) or `dcfldd` (enhanced forensic version)
+- `dd` (pre-installed on all Linux systems) or `dcfldd` (enhanced forensic
+  version)
 - Write-blocker hardware or software write-blocking configured
 - Destination drive with sufficient storage (larger than source)
 - Root/sudo privileges on the forensic workstation
@@ -221,16 +226,24 @@ tar -czf /cases/case-2024-001/acquisition_package.tar.gz \
 ## Common Scenarios
 
 **Scenario 1: Acquiring a Suspect Laptop Hard Drive**
-Connect the drive via a Tableau T35u hardware write-blocker, identify as `/dev/sdb`, use dcfldd with SHA-256 hashing, split into 4GB segments for DVD archival, verify hashes match, document in case notes.
+Connect the drive via a Tableau T35u hardware write-blocker, identify as
+`/dev/sdb`, use dcfldd with SHA-256 hashing, split into 4GB segments for DVD
+archival, verify hashes match, document in case notes.
 
 **Scenario 2: Imaging a USB Flash Drive from a Compromised Workstation**
-Use software write-blocking with `blockdev --setro`, acquire with dcfldd including MD5 and SHA-256 dual hashing, image is small enough for single file, verify and store on encrypted case drive.
+Use software write-blocking with `blockdev --setro`, acquire with dcfldd
+including MD5 and SHA-256 dual hashing, image is small enough for single file,
+verify and store on encrypted case drive.
 
 **Scenario 3: Remote Acquisition Over Network**
-Use dd piped through netcat or ssh for remote acquisition: `ssh root@remote "dd if=/dev/sda bs=4096" | dd of=remote_image.dd bs=4096`, hash both ends independently to verify transfer integrity.
+Use dd piped through netcat or ssh for remote acquisition: `ssh root@remote "dd
+if=/dev/sda bs=4096" | dd of=remote_image.dd bs=4096`, hash both ends
+independently to verify transfer integrity.
 
 **Scenario 4: Acquiring from a Failing Drive**
-Use `ddrescue` first to recover readable sectors, then use dd with `conv=noerror,sync` to fill gaps with zeros, document which sectors were unreadable in the error log.
+Use `ddrescue` first to recover readable sectors, then use dd with
+`conv=noerror,sync` to fill gaps with zeros, document which sectors were
+unreadable in the error log.
 
 ## Output Format
 

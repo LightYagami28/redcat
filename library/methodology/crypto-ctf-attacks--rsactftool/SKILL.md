@@ -10,9 +10,14 @@ metadata:
 
 # RsaCtfTool
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Multi-attack RSA solver for weak RSA scenarios. Best used as a **triage engine**: feed known key material, run constrained attacks first, escalate only when signal supports it.
+Multi-attack RSA solver for weak RSA scenarios. Best used as a **triage
+engine**: feed known key material, run constrained attacks first, escalate only
+when signal supports it.
 
 ## Core workflow
 
@@ -43,9 +48,12 @@ RsaCtfTool --dumpkey --ext --key key.pub
 
 ## Attack selection heuristics
 
-- Start with **non-factorization** attacks when evidence indicates weak `d`, broadcast, shared `n`, or partial leakage.
-- Prioritize **factorization** when `n` structure suggests close primes, smoothness, reused factors, or vulnerable keygen.
-- Use **scenario-specific** methods when custom prime construction or non-standard modulus generation is suspected.
+- Start with **non-factorization** attacks when evidence indicates weak `d`,
+  broadcast, shared `n`, or partial leakage.
+- Prioritize **factorization** when `n` structure suggests close primes,
+  smoothness, reused factors, or vulnerable keygen.
+- Use **scenario-specific** methods when custom prime construction or
+  non-standard modulus generation is suspected.
 
 ## Practical attack loop
 
@@ -67,18 +75,25 @@ RsaCtfTool --publickey key.pub --decryptfile ct.bin
 
 ## Output validation checklist
 
-- Decrypted bytes decode cleanly (UTF-8/ASCII) or have expected binary structure.
+- Decrypted bytes decode cleanly (UTF-8/ASCII) or have expected binary
+  structure.
 - PKCS#1 padding assumptions are consistent with implementation.
-- If multiple candidate plaintexts appear, test all against oracle verification or remote service.
+- If multiple candidate plaintexts appear, test all against oracle verification
+  or remote service.
 - Never trust a single lucky decode without re-encryption consistency checks.
 
 ## Boundaries
 
-- Tool scope is RSA semiprime attacks on weak public keys (standard asymmetric key scenarios).
-- Hash cracking (MD5/SHA/bcrypt) is intentionally out of scope here (covered by `hashcat` skills).
+- Tool scope is RSA semiprime attacks on weak public keys (standard asymmetric
+  key scenarios).
+- Hash cracking (MD5/SHA/bcrypt) is intentionally out of scope here (covered by
+  `hashcat` skills).
 
 ## Resources
 
-- `references/factorization-attacks.md` — RSA attacks based on factoring `n` (Fermat, Pollard variants, ECM, QS, etc.).
-- `references/non-factorization-attacks.md` — RSA attacks without directly factoring `n` (Wiener, Hastad, Boneh-Durfee, partial leaks, lattice).
-- `references/challenge-specific-attacks.md` — scenario-specific attacks for non-standard RSA key patterns and triage patterns.
+- `references/factorization-attacks.md` — RSA attacks based on factoring `n`
+  (Fermat, Pollard variants, ECM, QS, etc.).
+- `references/non-factorization-attacks.md` — RSA attacks without directly
+  factoring `n` (Wiener, Hastad, Boneh-Durfee, partial leaks, lattice).
+- `references/challenge-specific-attacks.md` — scenario-specific attacks for
+  non-standard RSA key patterns and triage patterns.

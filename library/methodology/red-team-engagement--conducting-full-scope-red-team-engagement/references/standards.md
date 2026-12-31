@@ -89,22 +89,30 @@
 ### Exfiltration (TA0010)
 
 - **T1041** - Exfiltration Over C2 Channel
-- **T1048.003** - Exfiltration Over Alternative Protocol: Exfiltration Over Unencrypted Non-C2 Protocol
+- **T1048.003** - Exfiltration Over Alternative Protocol: Exfiltration Over
+  Unencrypted Non-C2 Protocol
 
 ## NIST References
 
-- **NIST SP 800-115** - Technical Guide to Information Security Testing and Assessment
-- **NIST SP 800-53 Rev. 5** - Security and Privacy Controls (CA-8: Penetration Testing)
-- **NIST SP 800-53A** - Assessing Security and Privacy Controls (CA-8 assessment procedures)
+- **NIST SP 800-115** - Technical Guide to Information Security Testing and
+  Assessment
+- **NIST SP 800-53 Rev. 5** - Security and Privacy Controls (CA-8: Penetration
+  Testing)
+- **NIST SP 800-53A** - Assessing Security and Privacy Controls (CA-8 assessment
+  procedures)
 - **NIST CSF 2.0** - Identify, Protect, Detect, Respond, Recover functions
 
 ## Industry Frameworks
 
-- **PTES** - Penetration Testing Execution Standard (Pre-engagement, Intelligence Gathering, Threat Modeling, Vulnerability Analysis, Exploitation, Post-Exploitation, Reporting)
+- **PTES** - Penetration Testing Execution Standard (Pre-engagement,
+  Intelligence Gathering, Threat Modeling, Vulnerability Analysis, Exploitation,
+  Post-Exploitation, Reporting)
 - **OSSTMM** - Open Source Security Testing Methodology Manual v3
-- **TIBER-EU** - European Central Bank Threat Intelligence-Based Ethical Red Teaming
+- **TIBER-EU** - European Central Bank Threat Intelligence-Based Ethical Red
+  Teaming
 - **CBEST** - Bank of England intelligence-led penetration testing framework
-- **CREST** - Council of Registered Ethical Security Testers certification standards
+- **CREST** - Council of Registered Ethical Security Testers certification
+  standards
 - **STAR** - Simulated Targeted Attack and Response (Bank of Canada)
 
 ## Compliance Alignments

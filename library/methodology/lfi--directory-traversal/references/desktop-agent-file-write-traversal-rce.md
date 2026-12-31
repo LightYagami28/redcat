@@ -6,14 +6,21 @@ Severity: P1 (SYSTEM RCE)
 
 ## Overview
 
-Desktop mgmt agent platforms expose APIs for OS deployment workflows: upload files + create app packages. Unsanitized `applicationName` param → traversal → write any uploaded file to arbitrary Windows path. Agent runs as `NT AUTHORITY\SYSTEM` → combine arbitrary file write with first-order DLL hijacking → code exec as SYSTEM.
+Desktop mgmt agent platforms expose APIs for OS deployment workflows: upload
+files + create app packages. Unsanitized `applicationName` param → traversal →
+write any uploaded file to arbitrary Windows path. Agent runs as `NT
+AUTHORITY\SYSTEM` → combine arbitrary file write with first-order DLL hijacking
+→ code exec as SYSTEM.
 
-Two-step (upload-then-place) chain applies wherever file mgmt API decouples upload from placement, with placement accepting user-controlled path.
+Two-step (upload-then-place) chain applies wherever file mgmt API decouples
+upload from placement, with placement accepting user-controlled path.
 
 ## Indicators of Vulnerability
 
-- `/files`/`/upload` accepts arbitrary file types (no extension/MIME restriction)
-- Second endpoint (app/package creation) accepts user-controlled name/path used for dir
+- `/files`/`/upload` accepts arbitrary file types (no extension/MIME
+  restriction)
+- Second endpoint (app/package creation) accepts user-controlled name/path used
+  for dir
 - Server runs as high-priv Windows service (`NT AUTHORITY\SYSTEM`)
 - OS deployment / software distribution module enabled
 
@@ -25,9 +32,13 @@ curl -s http://<target>:8020/configurations/version
 
 ## Exploitation Methodology
 
-**Stage 1 — Upload:** POST malicious DLL/EXE to upload endpoint. No type restrictions. Server returns `fileID`.
-**Stage 2 — Place (path traversal):** POST to app creation endpoint with `..\\` traversal in `applicationName`. Server creates folder + writes `fileID` file. If target dir exists (e.g., `system32`), write still proceeds.
-**Stage 3 — Execute:** written file owned by `NT AUTHORITY\SYSTEM`. Target DLL missing from service load path → loads on next service restart.
+**Stage 1 — Upload:** POST malicious DLL/EXE to upload endpoint. No type
+restrictions. Server returns `fileID`.
+**Stage 2 — Place (path traversal):** POST to app creation endpoint with `..\\`
+traversal in `applicationName`. Server creates folder + writes `fileID` file. If
+target dir exists (e.g., `system32`), write still proceeds.
+**Stage 3 — Execute:** written file owned by `NT AUTHORITY\SYSTEM`. Target DLL
+missing from service load path → loads on next service restart.
 Key: AFW not Arbitrary File Overwrite — existing files can't be overwritten.
 
 ## Example Requests
@@ -68,11 +79,13 @@ Content-Type: application/json
 }
 ```
 
-Result: `malicious.dll` written to `C:\windows\system32\` as `NT AUTHORITY\SYSTEM`.
+Result: `malicious.dll` written to `C:\windows\system32\` as `NT
+AUTHORITY\SYSTEM`.
 
 ## DLL Hijacking for Code Execution
 
-1. Run Process Monitor against target service during restart → identify DLL load failures (`NAME NOT FOUND` on `.dll`)
+1. Run Process Monitor against target service during restart → identify DLL load
+   failures (`NAME NOT FOUND` on `.dll`)
 2. Confirm missing DLL name + search path
 3. Compile DLL payload with exact missing name
 4. Upload (Step 1) + write to identified path (Step 2)
@@ -99,8 +112,13 @@ icacls C:\Users\Public\test-traversal\malicious.dll
 
 ## Key Takeaways
 
-- Upload-then-place pattern exploitable wherever placement accepts user-controlled paths — test all directory/package/application-name params for `..\\`
+- Upload-then-place pattern exploitable wherever placement accepts
+  user-controlled paths — test all directory/package/application-name params for
+  `..\\`
 - No file type restriction on upload = critical enabling condition
-- SYSTEM-context writes + first-order DLL hijacking = reliable, low-noise RCE without overwriting existing files
-- AFW ≠ AFO: can't overwrite protected binaries, but fills gaps in DLL search path
-- Enumerate all params in deployment/packaging/app-mgmt APIs for traversal, not just upload endpoints
+- SYSTEM-context writes + first-order DLL hijacking = reliable, low-noise RCE
+  without overwriting existing files
+- AFW ≠ AFO: can't overwrite protected binaries, but fills gaps in DLL search
+  path
+- Enumerate all params in deployment/packaging/app-mgmt APIs for traversal, not
+  just upload endpoints

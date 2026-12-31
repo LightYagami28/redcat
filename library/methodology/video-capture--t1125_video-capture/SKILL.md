@@ -34,15 +34,27 @@ severity_boost: {}
 
 # T1125 Video Capture
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## High-Level Description
 
-An adversary can leverage a computer's peripheral devices (e.g., integrated cameras or webcams) or applications (e.g., video call services) to capture video recordings for the purpose of gathering information. Images may also be captured from devices or applications, potentially in specified intervals, in lieu of video files.
+An adversary can leverage a computer's peripheral devices (e.g., integrated
+cameras or webcams) or applications (e.g., video call services) to capture video
+recordings for the purpose of gathering information. Images may also be captured
+from devices or applications, potentially in specified intervals, in lieu of
+video files.
 
-Malware or scripts may be used to interact with the devices through an available API provided by the operating system or an application to capture video or images. Video or image files may be written to disk and exfiltrated later. This technique differs from Screen Capture due to use of specific devices or applications for video recording rather than capturing the victim's screen.
+Malware or scripts may be used to interact with the devices through an available
+API provided by the operating system or an application to capture video or
+images. Video or image files may be written to disk and exfiltrated later. This
+technique differs from Screen Capture due to use of specific devices or
+applications for video recording rather than capturing the victim's screen.
 
-In macOS, there are a few different malware samples that record the user's webcam such as FruitFly and Proton.
+In macOS, there are a few different malware samples that record the user's
+webcam such as FruitFly and Proton.
 
 ## Kill Chain Phase
 
@@ -62,7 +74,9 @@ In macOS, there are a few different malware samples that record the user's webca
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Registry artefact when application use webcam
 
@@ -79,11 +93,16 @@ reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\C
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Video Capture by examining the target platforms (Windows, macOS, Linux).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Video Capture by examining the target platforms (Windows,
+   macOS, Linux).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1125 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1125 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -108,5 +127,6 @@ No specific mitigations documented for this technique.
 ## References
 
 - [objective-see 2017 review](https://objective-see.com/blog/blog_0x25.html)
-- [Atomic Red Team - T1125](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1125)
+- [Atomic Red Team -
+  T1125](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1125)
 - [MITRE ATT&CK - T1125](https://attack.mitre.org/techniques/T1125)

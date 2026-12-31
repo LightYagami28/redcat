@@ -15,7 +15,8 @@ Canonical syntax:
 High-signal flags:
 
 - `-u <url>` target URL containing `FUZZ`
-- `-w <wordlist>` wordlist input (supports `KEYWORD` mapping via `-w file:KEYWORD`)
+- `-w <wordlist>` wordlist input (supports `KEYWORD` mapping via `-w
+  file:KEYWORD`)
 - `-mc <codes>` match status codes
 - `-fc <codes>` filter status codes
 - `-fs <size>` filter by body size
@@ -32,7 +33,9 @@ High-signal flags:
 - `-o <file> -of <json|ejson|md|html|csv|ecsv>` structured output
 
 Agent-safe baseline for automation:
-`ffuf -w wordlist.txt -u https://target.tld/FUZZ -mc 200,204,301,302,307,401,403,405 -ac -t 20 -rate 50 -timeout 10 -noninteractive -of json -o ffuf.json`
+`ffuf -w wordlist.txt -u https://target.tld/FUZZ -mc
+200,204,301,302,307,401,403,405 -ac -t 20 -rate 50 -timeout 10 -noninteractive
+-of json -o ffuf.json`
 
 Common patterns:
 
@@ -52,26 +55,33 @@ Common patterns:
 Critical correctness rules:
 
 - `FUZZ` must appear exactly at the mutation point in URL/header/body.
-- If using `-w file:KEYWORD`, that same `KEYWORD` must be present in URL/header/body.
-- Always include `-noninteractive` in agent/script execution to prevent ffuf console mode from swallowing subsequent shell commands.
+- If using `-w file:KEYWORD`, that same `KEYWORD` must be present in
+  URL/header/body.
+- Always include `-noninteractive` in agent/script execution to prevent ffuf
+  console mode from swallowing subsequent shell commands.
 - Save structured output with `-of json -o <file>` for deterministic parsing.
 
 Usage rules:
 
-- Prefer explicit matcher/filter strategy (`-mc`/`-fc`/`-fs`) over default-only output.
-- Start conservative (`-rate`, `-t`) and scale only if target tolerance is known.
+- Prefer explicit matcher/filter strategy (`-mc`/`-fc`/`-fs`) over default-only
+  output.
+- Start conservative (`-rate`, `-t`) and scale only if target tolerance is
+  known.
 - Do not use `-h`/`--help` during normal execution unless absolutely necessary.
 
 Failure recovery:
 
-- If ffuf drops into interactive mode, send `C-c` and rerun with `-noninteractive`.
-- If response noise is too high, tighten `-mc/-fc/-fs` instead of increasing load.
+- If ffuf drops into interactive mode, send `C-c` and rerun with
+  `-noninteractive`.
+- If response noise is too high, tighten `-mc/-fc/-fs` instead of increasing
+  load.
 - If runtime is too long, lower `-rate/-t` and tighten scope.
 
 If uncertain, query web_search with:
 `site:github.com/ffuf/ffuf <flag> README`
 
-Alternate tool for path/file enumeration: `dirsearch -u <url> -e php,html,js,json`
+Alternate tool for path/file enumeration: `dirsearch -u <url> -e
+php,html,js,json`
 ships with curated wordlists, sane defaults, and built-in recursion. Reach
 for ffuf when you need surgical fuzzing of any input position (header,
 body, vhost) or precise filter control; reach for dirsearch for a quick

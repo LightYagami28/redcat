@@ -47,11 +47,26 @@ severity_boost:
 
 ## High-Level Description
 
-Adversaries may gather credentials from the proc filesystem or `/proc`. The proc filesystem is a pseudo-filesystem used as an interface to kernel data structures for Linux based systems managing virtual memory. For each process, the `/proc/<PID>/maps` file shows how memory is mapped within the process’s virtual address space. And `/proc/<PID>/mem`, exposed for debugging purposes, provides access to the process’s virtual address space.
+Adversaries may gather credentials from the proc filesystem or `/proc`. The proc
+filesystem is a pseudo-filesystem used as an interface to kernel data structures
+for Linux based systems managing virtual memory. For each process, the
+`/proc/<PID>/maps` file shows how memory is mapped within the process’s virtual
+address space. And `/proc/<PID>/mem`, exposed for debugging purposes, provides
+access to the process’s virtual address space.
 
-When executing with root privileges, adversaries can search these memory locations for all processes on a system that contain patterns indicative of credentials. Adversaries may use regex patterns, such as <code>grep -E "^[0-9a-f-]\* r" /proc/"$pid"/maps | cut -d' ' -f 1</code>, to look for fixed strings in memory structures or cached hashes. When running without privileged access, processes can still view their own virtual memory locations. Some services or programs may save credentials in clear text inside the process’s memory.
+When executing with root privileges, adversaries can search these memory
+locations for all processes on a system that contain patterns indicative of
+credentials. Adversaries may use regex patterns, such as <code>grep -E
+"^[0-9a-f-]\* r" /proc/"$pid"/maps | cut -d' ' -f 1</code>, to look for fixed
+strings in memory structures or cached hashes. When running without privileged
+access, processes can still view their own virtual memory locations. Some
+services or programs may save credentials in clear text inside the process’s
+memory.
 
-If running as or with the permissions of a web browser, a process can search the `/maps` & `/mem` locations for common website credential patterns (that can also be used to find adjacent memory within the same structure) in which hashes or cleartext credentials may be located.
+If running as or with the permissions of a web browser, a process can search the
+`/maps` & `/mem` locations for common website credential patterns (that can also
+be used to find adjacent memory within the same structure) in which hashes or
+cleartext credentials may be located.
 
 ## Kill Chain Phase
 
@@ -70,12 +85,16 @@ If running as or with the permissions of a web browser, a process can search the
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Dump individual process memory with sh (Local)
 
-Using `/proc/$PID/mem`, where $PID is the target process ID, use shell utilities to
-copy process memory to an external file so it can be searched or exfiltrated later.
+Using `/proc/$PID/mem`, where $PID is the target process ID, use shell utilities
+to
+copy process memory to an external file so it can be searched or exfiltrated
+later.
 
 **Supported Platforms:** linux
 **Elevation Required:** Yes
@@ -97,8 +116,10 @@ grep -i "PASS" "#{output_file}"
 
 ### Atomic Test 2: Dump individual process memory with sh on FreeBSD (Local)
 
-Using `/proc/$PID/mem`, where $PID is the target process ID, use shell utilities to
-copy process memory to an external file so it can be searched or exfiltrated later.
+Using `/proc/$PID/mem`, where $PID is the target process ID, use shell utilities
+to
+copy process memory to an external file so it can be searched or exfiltrated
+later.
 On FreeBSD procfs must be mounted.
 
 **Supported Platforms:** linux
@@ -120,8 +141,10 @@ strings "#{output_file}" | grep -i PASS
 
 ### Atomic Test 3: Dump individual process memory with Python (Local)
 
-Using `/proc/$PID/mem`, where $PID is the target process ID, use a Python script to
-copy a process's heap memory to an external file so it can be searched or exfiltrated later.
+Using `/proc/$PID/mem`, where $PID is the target process ID, use a Python script
+to
+copy a process's heap memory to an external file so it can be searched or
+exfiltrated later.
 On FreeBSD procfs must be mounted.
 
 **Supported Platforms:** linux
@@ -142,10 +165,13 @@ grep -i "PASS" "#{output_file}"
 
 ### Atomic Test 4: Capture Passwords with MimiPenguin
 
-MimiPenguin is a tool inspired by MimiKatz that targets Linux systems affected by CVE-2018-20781 (Ubuntu-based distros and certain versions of GNOME Keyring).
-Upon successful execution on an affected system, MimiPenguin will retrieve passwords from memory and output them to a specified file.
+MimiPenguin is a tool inspired by MimiKatz that targets Linux systems affected
+by CVE-2018-20781 (Ubuntu-based distros and certain versions of GNOME Keyring).
+Upon successful execution on an affected system, MimiPenguin will retrieve
+passwords from memory and output them to a specified file.
 See <https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-20781>.
-See <https://www.tecmint.com/mimipenguin-hack-login-passwords-of-linux-users/#:~:text=Mimipenguin%20is%20a%20free%20and,tested%20on%20various%20Linux%20distributions>.
+See
+<https://www.tecmint.com/mimipenguin-hack-login-passwords-of-linux-users/#:~:text=Mimipenguin%20is%20a%20free%20and,tested%20on%20various%20Linux%20distributions>.
 
 **Supported Platforms:** linux
 **Elevation Required:** Yes
@@ -157,7 +183,8 @@ cat #{output_file}
 
 **Dependencies:**
 
-- MimiPenguin script must exist on disk at specified location (#{MimiPenguin_Location})
+- MimiPenguin script must exist on disk at specified location
+  (#{MimiPenguin_Location})
 - Strings must be installed
 - Python2 must be installed
 - Libc-bin must be installed
@@ -166,21 +193,27 @@ cat #{output_file}
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Proc Filesystem by examining the target platforms (Linux).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Proc Filesystem by examining the target platforms (Linux).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1003.007 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1003.007 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1027 Password Policies
 
-Ensure that root accounts have complex, unique passwords across all systems on the network.
+Ensure that root accounts have complex, unique passwords across all systems on
+the network.
 
 ### M1026 Privileged Account Management
 
-Follow best practices in restricting access to privileged accounts to avoid hostile programs from accessing sensitive information.
+Follow best practices in restricting access to privileged accounts to avoid
+hostile programs from accessing sensitive information.
 
 ## Detection
 
@@ -200,10 +233,14 @@ Follow best practices in restricting access to privileged accounts to avoid host
 
 ## References
 
-- [atomic-red proc file system](https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1003.007/T1003.007.md)
+- [atomic-red proc file
+  system](https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1003.007/T1003.007.md)
 - [baeldung Linux proc map 2022](https://www.baeldung.com/linux/proc-id-maps)
-- [Polop Linux PrivEsc Gitbook](https://book.hacktricks.xyz/linux-hardening/privilege-escalation#proc-usdpid-maps-and-proc-usdpid-mem)
+- [Polop Linux PrivEsc
+  Gitbook](https://book.hacktricks.xyz/linux-hardening/privilege-escalation#proc-usdpid-maps-and-proc-usdpid-mem)
 - [MimiPenguin GitHub May 2017](https://github.com/huntergregal/mimipenguin)
-- [Picus Labs Proc cump 2022](https://www.picussecurity.com/resource/the-mitre-attck-t1003-os-credential-dumping-technique-and-its-adversary-use)
-- [Atomic Red Team - T1003.007](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1003.007)
+- [Picus Labs Proc cump
+  2022](https://www.picussecurity.com/resource/the-mitre-attck-t1003-os-credential-dumping-technique-and-its-adversary-use)
+- [Atomic Red Team -
+  T1003.007](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1003.007)
 - [MITRE ATT&CK - T1003.007](https://attack.mitre.org/techniques/T1003/007)

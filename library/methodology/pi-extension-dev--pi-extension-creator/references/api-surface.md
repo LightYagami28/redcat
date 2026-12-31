@@ -32,7 +32,8 @@ import { spawn } from "node:child_process";
 import path from "node:path";
 ```
 
-If maintaining older extensions, check the repo before changing imports. Public examples may still use `@mariozechner/*` or `@sinclair/typebox`.
+If maintaining older extensions, check the repo before changing imports. Public
+examples may still use `@mariozechner/*` or `@sinclair/typebox`.
 
 ## Factory
 
@@ -46,9 +47,12 @@ export default function myExtension(pi: ExtensionAPI) {
 }
 ```
 
-Async factories are allowed, but Pi waits for them before normal startup. Use async factories only for required startup discovery such as model/provider listing.
+Async factories are allowed, but Pi waits for them before normal startup. Use
+async factories only for required startup discovery such as model/provider
+listing.
 
-Do not start long-lived resources in the factory. Start them lazily and close them from `session_shutdown`.
+Do not start long-lived resources in the factory. Start them lazily and close
+them from `session_shutdown`.
 
 ## Events
 
@@ -76,7 +80,8 @@ pi.on("tool_call", async (event, ctx) => {
 });
 ```
 
-Use event returns only where Pi documents a return shape. For gates, return `{ block: true, reason }` or mutate the event input in place when rewriting.
+Use event returns only where Pi documents a return shape. For gates, return `{
+block: true, reason }` or mutate the event input in place when rewriting.
 
 Useful event choices:
 
@@ -103,7 +108,8 @@ Useful event choices:
 
 ## Tools
 
-Register tools with `pi.registerTool`. Tools may be registered at load time, on `session_start`, or later from commands/events.
+Register tools with `pi.registerTool`. Tools may be registered at load time, on
+`session_start`, or later from commands/events.
 
 ```ts
 const Params = Type.Object({
@@ -132,14 +138,21 @@ Tool result rules:
 
 - `content` is what the model sees.
 - `details` is persisted and can support reconstruction or custom rendering.
-- **Throw** to signal tool failure — Pi sets `isError: true` automatically. Returning `{ isError: true }` from `execute()` has no effect. In a `tool_result` event handler, returning `{ isError: true }` patches the result correctly.
-- `terminate: true` is for final structured-output tools that should end the agent loop.
+- **Throw** to signal tool failure — Pi sets `isError: true` automatically.
+  Returning `{ isError: true }` from `execute()` has no effect. In a
+  `tool_result` event handler, returning `{ isError: true }` patches the result
+  correctly.
+- `terminate: true` is for final structured-output tools that should end the
+  agent loop.
 - Include compact, actionable text. Put bulky structured state in `details`.
-- Truncate large output: use `truncateHead`/`truncateTail` from `@earendil-works/pi-coding-agent` (defaults: 2000 lines / 50 KB). Save full output to a temp file and include the path in `content` when truncating.
+- Truncate large output: use `truncateHead`/`truncateTail` from
+  `@earendil-works/pi-coding-agent` (defaults: 2000 lines / 50 KB). Save full
+  output to a temp file and include the path in `content` when truncating.
 
 For subprocess tools:
 
-- Pass `signal` (from the `execute` parameters or `ctx.signal`) to the process or kill on abort.
+- Pass `signal` (from the `execute` parameters or `ctx.signal`) to the process
+  or kill on abort.
 - Return stdout/stderr summaries, exit code, and decisive artifacts.
 - Truncate deterministically and include where the full output was saved.
 
@@ -158,9 +171,11 @@ async execute(_id, params, _signal, _onUpdate, ctx) {
 }
 ```
 
-Use `withFileMutationQueue` whenever your tool reads then writes the same file, or when it may run in parallel with built-in `edit`/`write` on the same file.
+Use `withFileMutationQueue` whenever your tool reads then writes the same file,
+or when it may run in parallel with built-in `edit`/`write` on the same file.
 
-For session-resume compat, use `prepareArguments` to fold old call shapes into the current schema:
+For session-resume compat, use `prepareArguments` to fold old call shapes into
+the current schema:
 
 ```ts
 pi.registerTool({
@@ -198,7 +213,8 @@ pi.registerCommand("example", {
 });
 ```
 
-Use commands for user-controlled operations, settings views, diagnostics, reload flows, and editor helpers.
+Use commands for user-controlled operations, settings views, diagnostics, reload
+flows, and editor helpers.
 
 Use `input` event transforms for syntax that should work in normal prompts:
 
@@ -214,13 +230,15 @@ pi.on("input", async (event) => {
 });
 ```
 
-Keep input transforms predictable. Do not hide network calls or destructive behavior inside prompt rewrites.
+Keep input transforms predictable. Do not hide network calls or destructive
+behavior inside prompt rewrites.
 
 Input handlers must return one of:
 
 - `{ action: "continue" }` to let normal prompt processing continue.
 - `{ action: "transform", text, images? }` to replace the user input.
-- `{ action: "handled" }` when the extension fully handled the input and no model turn should start.
+- `{ action: "handled" }` when the extension fully handled the input and no
+  model turn should start.
 
 ## UI
 
@@ -241,7 +259,8 @@ ctx.ui.setStatus("my-ext", ctx.ui.theme.fg("dim", "my-ext idle"));
 ctx.ui.setWidget("my-ext", ["My Extension", "Ready"], { placement: "belowEditor" });
 ```
 
-Use `ctx.mode === "tui"` before custom components, keyboard handling, custom editors, games, or overlay-style UI.
+Use `ctx.mode === "tui"` before custom components, keyboard handling, custom
+editors, games, or overlay-style UI.
 
 Always provide non-interactive behavior:
 
@@ -251,7 +270,9 @@ Always provide non-interactive behavior:
 
 ## State
 
-`ctx.signal` — the current agent abort signal (defined during turn events; undefined when idle). Pass to `fetch`, `pi.exec`, subprocess helpers, and timers to support Esc-cancellation:
+`ctx.signal` — the current agent abort signal (defined during turn events;
+undefined when idle). Pass to `fetch`, `pi.exec`, subprocess helpers, and timers
+to support Esc-cancellation:
 
 ```ts
 pi.on("tool_result", async (event, ctx) => {
@@ -260,7 +281,8 @@ pi.on("tool_result", async (event, ctx) => {
 });
 ```
 
-Closure state is acceptable for per-process caches only. Anything needed after `/reload`, `/resume`, restart, or fork must be reconstructable.
+Closure state is acceptable for per-process caches only. Anything needed after
+`/reload`, `/resume`, restart, or fork must be reconstructable.
 
 Tool-backed persistence:
 
@@ -283,11 +305,14 @@ pi.on("session_start", async (_event, ctx) => {
 });
 ```
 
-Use `pi.appendEntry(customType, data)` for extension-owned state that is not tied to a tool result. Pair it with a custom renderer if users should inspect it.
+Use `pi.appendEntry(customType, data)` for extension-owned state that is not
+tied to a tool result. Pair it with a custom renderer if users should inspect
+it.
 
 ## Rendering
 
-Use custom rendering when default output is too noisy or the tool has durable structured state.
+Use custom rendering when default output is too noisy or the tool has durable
+structured state.
 
 Tool rendering:
 
@@ -336,7 +361,8 @@ Guard mode-specific code explicitly.
 
 ## Additional API
 
-These are available from `ExtensionAPI` (the `pi` object) and are not covered in earlier sections.
+These are available from `ExtensionAPI` (the `pi` object) and are not covered in
+earlier sections.
 
 ```ts
 // Run a shell command (non-interactive, captures output)
@@ -391,7 +417,9 @@ const trusted = ctx.isProjectTrusted();
 
 ### ExtensionCommandContext
 
-Command handlers receive `ExtensionCommandContext`, which extends `ExtensionContext` with session-control methods. These **cannot** be called from event handlers (risk of deadlock).
+Command handlers receive `ExtensionCommandContext`, which extends
+`ExtensionContext` with session-control methods. These **cannot** be called from
+event handlers (risk of deadlock).
 
 ```ts
 pi.registerCommand("my-cmd", {
@@ -417,7 +445,10 @@ Use these defaults:
 
 - Gate denial: return `{ block: true, reason }`.
 - Recoverable tool failure: return `{ content, details, isError: true }`.
-- Programming/runtime failure inside a tool: throw and let Pi report the failed tool call.
-- Event handler exceptions are logged; `tool_call` errors fail safe and block the tool.
+- Programming/runtime failure inside a tool: throw and let Pi report the failed
+  tool call.
+- Event handler exceptions are logged; `tool_call` errors fail safe and block
+  the tool.
 
-Error content should tell the agent what can be retried, what is blocked, and what evidence was collected.
+Error content should tell the agent what can be retried, what is blocked, and
+what evidence was collected.

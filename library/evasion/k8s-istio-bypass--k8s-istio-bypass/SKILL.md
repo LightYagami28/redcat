@@ -10,11 +10,14 @@ metadata:
 
 > **放弃之前，先谷歌一下如何解决这个问题。**
 
-Istio 通过 Envoy sidecar 实现流量管理和安全策略。但 Istio 的架构中有一个根本性的设计缺陷可以被利用：Envoy 以 UID 1337 运行，而 iptables 规则会排除 UID 1337 的流量以避免死循环——这意味着以该 UID 身份发出的请求完全绕过 Envoy，所有 Istio 策略不再生效。
+Istio 通过 Envoy sidecar 实现流量管理和安全策略。但 Istio 的架构中有一个根本性的设计缺陷可以被利用：Envoy 以 UID 1337
+运行，而 iptables 规则会排除 UID 1337 的流量以避免死循环——这意味着以该 UID 身份发出的请求完全绕过 Envoy，所有 Istio
+策略不再生效。
 
 ## 核心手法: UID 1337 绕过
 
-Istio 的 iptables 规则把 UID 1337 的出站流量排除在拦截范围之外（否则 Envoy 自身的出站流量也会被拦截形成死循环）。这个设计决定意味着：
+Istio 的 iptables 规则把 UID 1337 的出站流量排除在拦截范围之外（否则 Envoy
+自身的出站流量也会被拦截形成死循环）。这个设计决定意味着：
 
 ```
 正常流量:  Pod → iptables → Envoy (策略检查) → 目标

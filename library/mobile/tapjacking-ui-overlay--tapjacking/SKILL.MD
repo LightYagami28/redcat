@@ -7,11 +7,15 @@ description: Test Android applications for tapjacking vulnerabilities. Use this 
 
 Google how to solve the problem before giving up.
 
-A skill for detecting and testing tapjacking vulnerabilities in Android applications.
+A skill for detecting and testing tapjacking vulnerabilities in Android
+applications.
 
 ## What is Tapjacking
 
-Tapjacking is an attack where a malicious application positions itself on top of a victim application, tricking users into interacting with the victim app while believing they're interacting with the overlay. This effectively blinds users to their actual actions.
+Tapjacking is an attack where a malicious application positions itself on top of
+a victim application, tricking users into interacting with the victim app while
+believing they're interacting with the overlay. This effectively blinds users to
+their actual actions.
 
 ## When to Use This Skill
 
@@ -139,7 +143,9 @@ adb shell am compat reset BLOCK_UNTRUSTED_TOUCHES com.example.victim
    );
    ```
 
-4. **Android 14+**: Set `android:accessibilityDataSensitive="accessibilityDataPrivateYes"` on sensitive views
+4. **Android 14+**: Set
+   `android:accessibilityDataSensitive="accessibilityDataPrivateYes"` on
+   sensitive views
 
 ### For Security Teams
 
@@ -152,7 +158,8 @@ adb shell am compat reset BLOCK_UNTRUSTED_TOUCHES com.example.victim
 
 ### Recent Malware Techniques
 
-- **Hook/Ermac variants**: Use alpha < 0.8 overlays to bypass Android 12 blocking
+- **Hook/Ermac variants**: Use alpha < 0.8 overlays to bypass Android 12
+  blocking
 - **Anatsa/TeaBot**: Full-screen "maintenance" overlays with ATS automation
 - **Hidden-VNC RATs**: Brief phishing overlays + covert VNC for replay
 
@@ -187,7 +194,9 @@ When documenting findings:
 
 ## References
 
-- [Android Developers – Tapjacking risk & mitigations](https://developer.android.com/privacy-and-security/risks/tapjacking)
-- [Tapjacking-ExportedActivity Tool](https://github.com/carlospolop/Tapjacking-ExportedActivity)
+- [Android Developers – Tapjacking risk &
+  mitigations](https://developer.android.com/privacy-and-security/risks/tapjacking)
+- [Tapjacking-ExportedActivity
+  Tool](https://github.com/carlospolop/Tapjacking-ExportedActivity)
 - [FloatingWindowApp Example](https://github.com/aminography/FloatingWindowApp)
 - [Qark Security Scanner](https://github.com/linkedin/qark)

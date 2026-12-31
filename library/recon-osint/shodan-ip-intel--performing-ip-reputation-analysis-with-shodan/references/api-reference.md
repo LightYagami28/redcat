@@ -2,7 +2,8 @@
 
 ## Libraries Used
 
-- **shodan**: Shodan API client for IP host lookup, port scanning, vulnerability data
+- **shodan**: Shodan API client for IP host lookup, port scanning, vulnerability
+  data
 - **requests**: HTTP client for AbuseIPDB API reputation checks
 
 ## CLI Interface

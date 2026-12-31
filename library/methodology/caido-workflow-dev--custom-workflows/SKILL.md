@@ -6,13 +6,20 @@ tags: [worker, caido, detection, workflows]
 
 # OpenHunt Caido Custom Workflows
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## Overview
 
-This directory contains 97 passive Caido workflows that form a detection net for the OpenHunt security testing pipeline. All workflows run as **passive intercept handlers** — they observe proxied traffic and create **findings** (signals, not confirmed vulnerabilities) via the Caido SDK.
+This directory contains 97 passive Caido workflows that form a detection net for
+the OpenHunt security testing pipeline. All workflows run as **passive intercept
+handlers** — they observe proxied traffic and create **findings** (signals, not
+confirmed vulnerabilities) via the Caido SDK.
 
-Every workflow writes findings with `reporter: "openhunt-detect"` and uses deduplication keys to avoid flooding the findings tab with repeats.
+Every workflow writes findings with `reporter: "openhunt-detect"` and uses
+deduplication keys to avoid flooding the findings tab with repeats.
 
 ## Directory Structure
 
@@ -166,8 +173,10 @@ Each workflow folder contains exactly 4 files:
 
 ### Trigger Types
 
-- **88 workflows** use `on-intercept-response` — they analyze responses after they arrive from the server.
-- **1 workflow** (`hunt-auto-auth-renewal`) uses `on-intercept-request` — it modifies outgoing requests to inject fresh auth tokens.
+- **88 workflows** use `on-intercept-response` — they analyze responses after
+  they arrive from the server.
+- **1 workflow** (`hunt-auto-auth-renewal`) uses `on-intercept-request` — it
+  modifies outgoing requests to inject fresh auth tokens.
 
 ### Standard Graph Structure (definition.json)
 
@@ -190,17 +199,22 @@ Node 3: In Scope filter
                               └─→ Node 1: Passive End
 ```
 
-The exception is `hunt-auto-auth-renewal`, which is a utility workflow with no HTTPQL node and uses the older 4-node structure.
+The exception is `hunt-auto-auth-renewal`, which is a utility workflow with no
+HTTPQL node and uses the older 4-node structure.
 
 The `definition.json` encodes this as:
 
 - `kind`: always `"passive"`
 - `edition`: always `2`
 - `id`: a UUID (unique per workflow)
-- `graph.nodes[2]`: trigger — `definition_id: "caido/on-intercept-response"` (or `"caido/on-intercept-request"`)
-- `graph.nodes[3]`: scope check — `definition_id: "caido/in-scope"`, input refs the trigger's request
-- `graph.nodes[5]`: HTTPQL filter — `definition_id: "caido/matches-httpql"`, pre-filters traffic before JS execution
-- `graph.nodes[4]`: JS node — `definition_id: "caido/http-code-js"`, inputs ref trigger's request and response
+- `graph.nodes[2]`: trigger — `definition_id: "caido/on-intercept-response"` (or
+  `"caido/on-intercept-request"`)
+- `graph.nodes[3]`: scope check — `definition_id: "caido/in-scope"`, input refs
+  the trigger's request
+- `graph.nodes[5]`: HTTPQL filter — `definition_id: "caido/matches-httpql"`,
+  pre-filters traffic before JS execution
+- `graph.nodes[4]`: JS node — `definition_id: "caido/http-code-js"`, inputs ref
+  trigger's request and response
 
 ### manifest.json Format
 
@@ -311,7 +325,8 @@ export async function run({ request, response }, sdk) {
 
 ### 2. Findings with Deduplication
 
-Every workflow builds a deduplication key from a prefix + contextual data to avoid repeat findings:
+Every workflow builds a deduplication key from a prefix + contextual data to
+avoid repeat findings:
 
 ```typescript
 // Per host + path dedup (most common — 60+ workflows)
@@ -361,7 +376,8 @@ await sdk.findings.create({
 
 ### 4. Multi-Finding Pattern
 
-Workflows that detect multiple things in one pass collect findings in an array, then create them:
+Workflows that detect multiple things in one pass collect findings in an array,
+then create them:
 
 ```typescript
 const findings = [];
@@ -549,7 +565,8 @@ export async function run({ request, response }, sdk) {
 
 ### Step 3: Create definition.json
 
-Use this template — replace `<NAME>`, `<DESCRIPTION>`, `<UUID>`, and paste the full JS code into the `data` field of the code input:
+Use this template — replace `<NAME>`, `<DESCRIPTION>`, `<UUID>`, and paste the
+full JS code into the `data` field of the code input:
 
 ```json
 {
@@ -580,10 +597,12 @@ Use this template — replace `<NAME>`, `<DESCRIPTION>`, `<UUID>`, and paste the
 
 For request-trigger workflows (like auto-auth-renewal), change:
 
-- Node 2: `definition_id: "caido/on-intercept-request"`, alias: `"on_intercept_request"`
+- Node 2: `definition_id: "caido/on-intercept-request"`, alias:
+  `"on_intercept_request"`
 - Node 3 input ref: `"$on_intercept_request.request"`
 - Node 4 request input ref: `"$on_intercept_request.request"`
-- Node 4 response input: `{ "data": "", "kind": "string" }` (empty — no response available)
+- Node 4 response input: `{ "data": "", "kind": "string" }` (empty — no response
+  available)
 - Omit Node 5 (HTTPQL filter) — utility workflows use the 4-node structure
 
 ### Step 4: Create manifest.json
@@ -650,16 +669,21 @@ node caido/tests/static-validator.mjs
 
 The mock SDK (`caido/tests/mock-sdk.mjs`) provides:
 
-- `MockRequest` — builder pattern: `new MockRequest().host('example.com').path('/admin').build()`
-- `MockResponse` — builder pattern: `new MockResponse().status(200).header('content-type', 'text/html').body('<html>...').build()`
-- `MockSDK` — tracks `findings.created[]` and `findings.existsKeys` for assertions
+- `MockRequest` — builder pattern: `new
+  MockRequest().host('example.com').path('/admin').build()`
+- `MockResponse` — builder pattern: `new
+  MockResponse().status(200).header('content-type',
+  'text/html').body('<html>...').build()`
+- `MockSDK` — tracks `findings.created[]` and `findings.existsKeys` for
+  assertions
 
 ## Naming Conventions
 
 - **Folder name**: `hunt-<descriptive-slug>` (all lowercase, hyphens)
 - **Manifest ID**: matches folder name exactly
 - **Finding title prefix**: always `DETECT:` followed by the detection name
-- **Dedup key prefix**: always `detect:hunt-<short-id>:` followed by scope components
+- **Dedup key prefix**: always `detect:hunt-<short-id>:` followed by scope
+  components
 - **Reporter**: always `openhunt-detect`
 
 ## Integration with Caido Plugins
@@ -667,12 +691,19 @@ The mock SDK (`caido/tests/mock-sdk.mjs`) provides:
 Plugins that consume findings from these workflows should:
 
 1. **Filter by reporter**: Query findings where `reporter === 'openhunt-detect'`
-2. **Parse finding titles**: All titles start with `DETECT:` — the rest identifies the detection type
-3. **Use dedup keys**: The `dedupeKey` field uniquely identifies each finding instance
-4. **Extract structured data from descriptions**: Findings follow the format `Host: ...\nPath: ...\nConfidence: ...\n<details>\nNext step: ...\nSkill: ...`
-5. **Reference the category table** in the README.md to understand workflow groupings and colour semantics
+2. **Parse finding titles**: All titles start with `DETECT:` — the rest
+   identifies the detection type
+3. **Use dedup keys**: The `dedupeKey` field uniquely identifies each finding
+   instance
+4. **Extract structured data from descriptions**: Findings follow the format
+   `Host: ...\nPath: ...\nConfidence: ...\n<details>\nNext step: ...\nSkill:
+   ...`
+5. **Reference the category table** in the README.md to understand workflow
+   groupings and colour semantics
 
 ## Relationship to Other Skills
 
-- `skills/caido-mode/` — CLI tool for interacting with Caido's API (search history, replay, findings, scopes)
-- `skills/` — The security testing skills referenced in finding descriptions via `Skill:` lines
+- `skills/caido-mode/` — CLI tool for interacting with Caido's API (search
+  history, replay, findings, scopes)
+- `skills/` — The security testing skills referenced in finding descriptions via
+  `Skill:` lines

@@ -1,18 +1,53 @@
 # Attack-Class Coverage Matrix
 
-The completion contract for **coverage-style engagements** (web / API / cloud / network pentests, as opposed to flag/CTF hunts). A flag engagement is done when the flag submits; a coverage engagement is done when **every applicable (surface-unit × attack-class) cell has been covered or genuinely negated** — enforced deterministically by code, not agent narrative.
+The completion contract for **coverage-style engagements** (web / API / cloud /
+network pentests, as opposed to flag/CTF hunts). A flag engagement is done when
+the flag submits; a coverage engagement is done when **every applicable
+(surface-unit × attack-class) cell has been covered or genuinely negated** —
+enforced deterministically by code, not agent narrative.
 
-The **machine-readable catalog is [`coverage-matrix.json`](coverage-matrix.json)** — 39 classes (24 web/API + 15 mobile MASVS), each with a `scope` (`unit` | `host` | `asset`), a code-evaluable `applies_when` predicate over surface flags, and a `negative_kind` (`active_probe` | `reachability` | `none`). This markdown is the human companion; `tools/validate_catalog.py` keeps the two in class_id-parity. `tools/enumerate_cells.py` reads the catalog + the discovered surface (`recon/inventory/surface.json` for web, `hosts/<ip>/host.json` for network, `recon/inventory/mobile-surface.json` for a mobile app bundle) to code-produce the applicable-cell work-list `OUTPUT_DIR/applicability/cells.json`; each engagement records coverage as a per-cell `units_tested` ledger in `OUTPUT_DIR/coverage.json`; and `tools/coverage_gate.py` joins the two against real on-disk evidence.
+The **machine-readable catalog is
+[`coverage-matrix.json`](coverage-matrix.json)** — 39 classes (24 web/API + 15
+mobile MASVS), each with a `scope` (`unit` | `host` | `asset`), a code-evaluable
+`applies_when` predicate over surface flags, and a `negative_kind`
+(`active_probe` | `reachability` | `none`). This markdown is the human
+companion; `tools/validate_catalog.py` keeps the two in class_id-parity.
+`tools/enumerate_cells.py` reads the catalog + the discovered surface
+(`recon/inventory/surface.json` for web, `hosts/<ip>/host.json` for network,
+`recon/inventory/mobile-surface.json` for a mobile app bundle) to code-produce
+the applicable-cell work-list `OUTPUT_DIR/applicability/cells.json`; each
+engagement records coverage as a per-cell `units_tested` ledger in
+`OUTPUT_DIR/coverage.json`; and `tools/coverage_gate.py` joins the two against
+real on-disk evidence.
 
-Companion to `ATTACK_INDEX.md` (which inventories *what techniques the library covers*). This file defines *what an engagement must cover before it may be called COMPLETE*. The api-security fingerprint decision tree (`skills/api-security/reference/api-security-principles.md`) tells you where to START once a symptom appears; this matrix defines DONE — including the classes that emit **no fingerprint until actively probed** and are therefore missed by symptom-driven routing.
+Companion to `ATTACK_INDEX.md` (which inventories *what techniques the library
+covers*). This file defines *what an engagement must cover before it may be
+called COMPLETE*. The api-security fingerprint decision tree
+(`skills/api-security/reference/api-security-principles.md`) tells you where to
+START once a symptom appears; this matrix defines DONE — including the classes
+that emit **no fingerprint until actively probed** and are therefore missed by
+symptom-driven routing.
 
 ## Scoping rule
 
-Applicability is decided **by code**, per cell: `tools/enumerate_cells.py` evaluates each class's `applies_when` predicate against the flags of every surface unit / listener / asset (18 agent-set flags the recon agent records, plus 7 code-derived flags — `http_listener`, `tls_listener`, `version_fingerprinted`, `has_api`, `is_apex`, `serves_js`, `mobile_app` — that the agent cannot fabricate). A `unit`-scope class emits one cell per matching surface unit; `host`-scope one cell per distinct open listener (`host:port`); `asset`-scope one cell per asset. `coverage_ratio = passed_cells / applicable_cells`. **The gate is a hard 100% gate**: `tools/coverage_gate.py` FAILs (exit 1) unless `coverage_ratio == 1.0` with no missing / extra / dangling / false-NA / surface-undercount cells. Marking a code-applicable cell `NA` is a hard fabrication FAIL. (This replaces the old 0.80 soft bar; `validator-role.md` check 8 now runs the gate.)
+Applicability is decided **by code**, per cell: `tools/enumerate_cells.py`
+evaluates each class's `applies_when` predicate against the flags of every
+surface unit / listener / asset (18 agent-set flags the recon agent records,
+plus 7 code-derived flags — `http_listener`, `tls_listener`,
+`version_fingerprinted`, `has_api`, `is_apex`, `serves_js`, `mobile_app` — that
+the agent cannot fabricate). A `unit`-scope class emits one cell per matching
+surface unit; `host`-scope one cell per distinct open listener (`host:port`);
+`asset`-scope one cell per asset. `coverage_ratio = passed_cells /
+applicable_cells`. **The gate is a hard 100% gate**: `tools/coverage_gate.py`
+FAILs (exit 1) unless `coverage_ratio == 1.0` with no missing / extra / dangling
+/ false-NA / surface-undercount cells. Marking a code-applicable cell `NA` is a
+hard fabrication FAIL. (This replaces the old 0.80 soft bar; `validator-role.md`
+check 8 now runs the gate.)
 
 ## Class catalog
 
-`class_id` is the stable key used in `coverage.json`, the THINK schema, and the validator. Technique-ref points at the scenario/skill that covers the technique.
+`class_id` is the stable key used in `coverage.json`, the THINK schema, and the
+validator. Technique-ref points at the scenario/skill that covers the technique.
 
 | class_id | Taxonomy | Class — what it is | Applicability trigger | Technique ref |
 | ---------- | ---------- | -------------------- | ----------------------- | --------------- |
@@ -43,9 +78,22 @@ Applicability is decided **by code**, per cell: `tools/enumerate_cells.py` evalu
 
 ### Mobile app bundle (MASVS-2023)
 
-These cover a **mobile app artifact** enumerated from `recon/inventory/mobile-surface.json`. They are disjoint from the classes above by construction: every predicate requires the code-derived `mobile_app` flag, and a mobile asset never acquires `http_listener`/`tls_listener`/`is_apex`/`serves_js`/`has_api` — so an app enumerates no web class except the unconditional `API8-MISCONFIG`. **The backend API the app talks to is a separate web asset** with its own `surface.json` and the ordinary 24 classes; that split is deliberate, because a mobile engagement that only tests the bundle leaves the real risk untested.
+These cover a **mobile app artifact** enumerated from
+`recon/inventory/mobile-surface.json`. They are disjoint from the classes above
+by construction: every predicate requires the code-derived `mobile_app` flag,
+and a mobile asset never acquires
+`http_listener`/`tls_listener`/`is_apex`/`serves_js`/`has_api` — so an app
+enumerates no web class except the unconditional `API8-MISCONFIG`. **The backend
+API the app talks to is a separate web asset** with its own `surface.json` and
+the ordinary 24 classes; that split is deliberate, because a mobile engagement
+that only tests the bundle leaves the real risk untested.
 
-`proof_mode` says what closing the cell **as a negative** requires — `static` (the artifact suffices), `runtime` (a running instance is required), or `either`. `coverage_gate.py` rejects a `blocked_on: "device"` deferral on anything that is not `runtime`: a missing device cannot excuse work the static route could still do. Deferrals citing other blockers (no test tenant, no credentials, no released build) remain available to every cell.
+`proof_mode` says what closing the cell **as a negative** requires — `static`
+(the artifact suffices), `runtime` (a running instance is required), or
+`either`. `coverage_gate.py` rejects a `blocked_on: "device"` deferral on
+anything that is not `runtime`: a missing device cannot excuse work the static
+route could still do. Deferrals citing other blockers (no test tenant, no
+credentials, no released build) remain available to every cell.
 
 | class_id | Scope | Class — what it is | Applicability trigger | proof_mode |
 | ---------- | ------- | -------------------- | ----------------------- | ------------ |
@@ -65,11 +113,19 @@ These cover a **mobile app artifact** enumerated from `recon/inventory/mobile-su
 | `MAS-RESILIENCE-INTEGRITY` | asset | Code-signing / repackaging integrity (signature scheme, debug cert, repack+resign) | every app | static |
 | `MAS-PRIVACY-DATA` | asset | Declared-vs-actual data collection, trackers, PII egress | every app | runtime |
 
-Every asset-scope MAS class applies to **every** app — an agent cannot switch one off. An app with no biometric gate closes `MAS-AUTH-LOCAL` as a corroborated negative ("no local authenticator present, objection biometrics-bypass N/A, log attached"), which is honest and enforceable; an agent-controlled applicability switch would not be. Per-class technique detail: [`mobile-security/reference/masvs-class-map.md`](../../mobile-security/reference/masvs-class-map.md).
+Every asset-scope MAS class applies to **every** app — an agent cannot switch
+one off. An app with no biometric gate closes `MAS-AUTH-LOCAL` as a corroborated
+negative ("no local authenticator present, objection biometrics-bypass N/A, log
+attached"), which is honest and enforceable; an agent-controlled applicability
+switch would not be. Per-class technique detail:
+[`mobile-security/reference/masvs-class-map.md`](../../mobile-security/reference/masvs-class-map.md).
 
 ## Instance-file contract — `OUTPUT_DIR/coverage.json`
 
-Owned by the INTEGRATE agent (sole writer, mirroring the `experiments.md` ownership rule). One row per `class_id`, carrying a per-cell `units_tested` ledger — the code-produced applicable-cell set lives separately in `applicability/cells.json`, so the scoreboard can never fabricate the work-list:
+Owned by the INTEGRATE agent (sole writer, mirroring the `experiments.md`
+ownership rule). One row per `class_id`, carrying a per-cell `units_tested`
+ledger — the code-produced applicable-cell set lives separately in
+`applicability/cells.json`, so the scoreboard can never fabricate the work-list:
 
 ```json
 {
@@ -86,17 +142,52 @@ Owned by the INTEGRATE agent (sole writer, mirroring the `experiments.md` owners
 }
 ```
 
-Per-cell rules enforced deterministically by `coverage_gate.py` (scoped to the cell's own asset dir — no cross-asset contamination):
+Per-cell rules enforced deterministically by `coverage_gate.py` (scoped to the
+cell's own asset dir — no cross-asset contamination):
 
-- **covered** requires an `e_id` present in `experiments.md` **and** a `VALID`/`REPAIRED` finding in `artifacts/validated/` whose `class_id` + `unit_refs` + `asset_tag` match the cell. A cell whose only candidates were REJECTED/DROPPED stays uncovered ("reject and keep searching").
-- **covered_negative** is a genuinely-clean probe. `active_probe` negatives need a non-agent corroborator (a `tools/NNN_*.md` whose `Experiment: E-NNN` header cites the raw tool output, or a `corroborator` file that exists). `reachability` negatives (only `XC-SUBDOMAIN-ORIGIN`) need ≥ `min_vantages` distinct **verified** regions from `logs/activity/source-ips.jsonl` (auto-`detected` `verified:false` rows are excluded).
-- **deferred** is the honest resting state for a cell the tester cannot reach through no fault of their own (MFA/OTP-gated post-auth, IP-allowlist). It requires **both** a `deferral_reason` and a `client_input_request` whose path resolves to a real on-disk CIR file (`blocked_on` ∈ `otp|mfa|test_account|allowlist` is optional). A `deferred` cell is never counted as passed and never a silent miss: the gate buckets it into `deferred_cells`, computes `coverage_ratio` over the *resolvable* (non-deferred) cells, and keeps `complete` false until the parent orchestrator passes `--accept-deferrals` (an all-deferred scope never completes). An **unsubstantiated** `deferred` (missing reason or a CIR that does not resolve) is a hard miss — it cannot dodge the gate. See the `authenticated-session-acquisition` skill and the preflight cred-reach probe.
-- **NA** on a code-applicable cell is a hard fabrication FAIL — the code, not the agent, decides applicability.
+- **covered** requires an `e_id` present in `experiments.md` **and** a
+  `VALID`/`REPAIRED` finding in `artifacts/validated/` whose `class_id` +
+  `unit_refs` + `asset_tag` match the cell. A cell whose only candidates were
+  REJECTED/DROPPED stays uncovered ("reject and keep searching").
+- **covered_negative** is a genuinely-clean probe. `active_probe` negatives need
+  a non-agent corroborator (a `tools/NNN_*.md` whose `Experiment: E-NNN` header
+  cites the raw tool output, or a `corroborator` file that exists).
+  `reachability` negatives (only `XC-SUBDOMAIN-ORIGIN`) need ≥ `min_vantages`
+  distinct **verified** regions from `logs/activity/source-ips.jsonl`
+  (auto-`detected` `verified:false` rows are excluded).
+- **deferred** is the honest resting state for a cell the tester cannot reach
+  through no fault of their own (MFA/OTP-gated post-auth, IP-allowlist). It
+  requires **both** a `deferral_reason` and a `client_input_request` whose path
+  resolves to a real on-disk CIR file (`blocked_on` ∈
+  `otp|mfa|test_account|allowlist` is optional). A `deferred` cell is never
+  counted as passed and never a silent miss: the gate buckets it into
+  `deferred_cells`, computes `coverage_ratio` over the *resolvable*
+  (non-deferred) cells, and keeps `complete` false until the parent orchestrator
+  passes `--accept-deferrals` (an all-deferred scope never completes). An
+  **unsubstantiated** `deferred` (missing reason or a CIR that does not resolve)
+  is a hard miss — it cannot dodge the gate. See the
+  `authenticated-session-acquisition` skill and the preflight cred-reach probe.
+- **NA** on a code-applicable cell is a hard fabrication FAIL — the code, not
+  the agent, decides applicability.
 
 ## How the loop uses it
 
-1. **Bootstrap / recon** emit the structured surface into `recon/inventory/surface.json` (schema `surface/v2`) and seed the `coverage.json` class rows.
-2. **THINK** (coverage mode) runs `enumerate_cells.py` + `coverage_gate.py --emit-open` — the OPEN backlog is the exact code-computed remaining `(class_id @ scope_key)` cells — and spends ≥1 mission/batch on the highest-value open cell(s), setting the mission's `covers_cells`. The wildcard slot is preserved.
-3. **INTEGRATE** validates each candidate inline, writes the matching `units_tested` entries (coverage-by-VALID), runs `coverage_gate.py`, and reports `coverage_ratio` + `applicable_pending` (= the gate's `missing_cells` count) + `coverage_complete`.
-4. The loop is coverage-complete only when the gate's `coverage_complete` is true (`coverage_ratio == 1.0`, no missing/extra/dangling/false-NA cells). "Ran out of hypotheses" is not done.
-5. **Engagement validator** check 8 re-runs the gate (hard 100%); at the engagement level, `finalizeEngagement` runs `network_coverage_map.py` (swept-host tail) + the gate over the whole tree and BLOCKS the deliverable unless every applicable cell is covered.
+1. **Bootstrap / recon** emit the structured surface into
+   `recon/inventory/surface.json` (schema `surface/v2`) and seed the
+   `coverage.json` class rows.
+2. **THINK** (coverage mode) runs `enumerate_cells.py` + `coverage_gate.py
+   --emit-open` — the OPEN backlog is the exact code-computed remaining
+   `(class_id @ scope_key)` cells — and spends ≥1 mission/batch on the
+   highest-value open cell(s), setting the mission's `covers_cells`. The
+   wildcard slot is preserved.
+3. **INTEGRATE** validates each candidate inline, writes the matching
+   `units_tested` entries (coverage-by-VALID), runs `coverage_gate.py`, and
+   reports `coverage_ratio` + `applicable_pending` (= the gate's `missing_cells`
+   count) + `coverage_complete`.
+4. The loop is coverage-complete only when the gate's `coverage_complete` is
+   true (`coverage_ratio == 1.0`, no missing/extra/dangling/false-NA cells).
+   "Ran out of hypotheses" is not done.
+5. **Engagement validator** check 8 re-runs the gate (hard 100%); at the
+   engagement level, `finalizeEngagement` runs `network_coverage_map.py`
+   (swept-host tail) + the gate over the whole tree and BLOCKS the deliverable
+   unless every applicable cell is covered.

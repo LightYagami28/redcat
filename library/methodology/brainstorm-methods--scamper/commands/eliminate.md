@@ -1,10 +1,12 @@
 # ELIMINATE
 
-Generate ideas by asking what can be removed, omitted, simplified, or streamlined.
+Generate ideas by asking what can be removed, omitted, simplified, or
+streamlined.
 
 ## Instructions
 
-Challenge assumptions about what's necessary. Consider what could be removed without losing core value—and what new value might emerge from subtraction.
+Challenge assumptions about what's necessary. Consider what could be removed
+without losing core value—and what new value might emerge from subtraction.
 
 ### Output Format
 

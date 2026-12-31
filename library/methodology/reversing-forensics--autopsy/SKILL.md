@@ -12,7 +12,8 @@ metadata:
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-GUI disk forensics over The Sleuth Kit — deleted files, browser artifacts, registry, keyword search, timeline.
+GUI disk forensics over The Sleuth Kit — deleted files, browser artifacts,
+registry, keyword search, timeline.
 
 ## Installation
 
@@ -61,7 +62,8 @@ autopsy
 | **PhotoRec Carver** | Carve deleted/unallocated files | Deleted file recovery |
 
 **Recommended minimal set for fast triage:**
-`Recent Activity` + `File Type Identification` + `Keyword Search` + `Embedded File Extractor` + `PhotoRec Carver`
+`Recent Activity` + `File Type Identification` + `Keyword Search` + `Embedded
+File Extractor` + `PhotoRec Carver`
 
 ---
 
@@ -139,7 +141,8 @@ password:
 \b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b   # IP addresses
 ```
 
-Results appear under `Results → Keyword Hits`. Click entry → view source file + highlighted match.
+Results appear under `Results → Keyword Hits`. Click entry → view source file +
+highlighted match.
 
 ### Browser artifact analysis
 

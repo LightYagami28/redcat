@@ -22,28 +22,47 @@ mitre_attack:
 ---
 # Fleet Hunting with Velociraptor
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > **Authorized Use Only:** Velociraptor agents provide deep endpoint visibility and remote collection. Deploy only on assets you own or are authorized to monitor, in accordance with your monitoring policy and applicable law.
 
 ## Overview
 
-Velociraptor is an open-source endpoint visibility and digital-forensics platform from Rapid7/Velocidex. A single Go binary acts as server, client (agent), and CLI depending on how it is invoked and configured. Its power comes from **VQL (Velociraptor Query Language)** — an SQL-like language whose plugins query the live state of an endpoint (processes, files, registry, event logs, WMI, network connections, prefetch, etc.). VQL queries are packaged into reusable **Artifacts**, and Artifacts are run at scale as **Hunts** that fan out across every connected client and stream results back to the server as structured rows.
+Velociraptor is an open-source endpoint visibility and digital-forensics
+platform from Rapid7/Velocidex. A single Go binary acts as server, client
+(agent), and CLI depending on how it is invoked and configured. Its power comes
+from **VQL (Velociraptor Query Language)** — an SQL-like language whose plugins
+query the live state of an endpoint (processes, files, registry, event logs,
+WMI, network connections, prefetch, etc.). VQL queries are packaged into
+reusable **Artifacts**, and Artifacts are run at scale as **Hunts** that fan out
+across every connected client and stream results back to the server as
+structured rows.
 
-This makes Velociraptor ideal for fleet-wide threat hunting: a hypothesis ("are any hosts running suspicious PowerShell?") becomes a VQL artifact, deployed as a hunt, with results aggregated centrally in minutes. It also supports offline collectors (standalone executables that collect and bundle artifacts on air-gapped or unmanaged hosts) and live forensic notebooks.
+This makes Velociraptor ideal for fleet-wide threat hunting: a hypothesis ("are
+any hosts running suspicious PowerShell?") becomes a VQL artifact, deployed as a
+hunt, with results aggregated centrally in minutes. It also supports offline
+collectors (standalone executables that collect and bundle artifacts on
+air-gapped or unmanaged hosts) and live forensic notebooks.
 
 ## When to Use
 
-- Hunting for a TTP across hundreds or thousands of endpoints from a single console.
-- Collecting forensic artifacts on demand during incident response without re-imaging.
+- Hunting for a TTP across hundreds or thousands of endpoints from a single
+  console.
+- Collecting forensic artifacts on demand during incident response without
+  re-imaging.
 - Continuously monitoring for an indicator using client-side event artifacts.
 - Generating standalone offline collectors for hosts you cannot enroll.
 
 ## Prerequisites
 
 - A Linux or Windows host for the server (Linux recommended for production).
-- The Velociraptor binary from the official release page: <https://github.com/Velocidex/velociraptor/releases>
-- Outbound/inbound connectivity from clients to the server frontend port (default 8000) and admin GUI (default 8889).
+- The Velociraptor binary from the official release page:
+  <https://github.com/Velocidex/velociraptor/releases>
+- Outbound/inbound connectivity from clients to the server frontend port
+  (default 8000) and admin GUI (default 8889).
 - Make the binary executable on Linux:
 
   ```bash
@@ -66,13 +85,16 @@ This makes Velociraptor ideal for fleet-wide threat hunting: a hypothesis ("are 
 |----|------------------------|--------------------------|
 | T1059 | Command and Scripting Interpreter | A primary hunt target — VQL artifacts surface anomalous interpreter execution (PowerShell, cmd, wscript) across the fleet for detection and triage. |
 
-Velociraptor is a defensive hunting platform; the mapping reflects the adversary behavior the hunts are designed to detect.
+Velociraptor is a defensive hunting platform; the mapping reflects the adversary
+behavior the hunts are designed to detect.
 
 ## Workflow
 
 ### 1. Generate the server configuration
 
-The interactive generator writes a server config (TLS, datastore paths, GUI users, frontend URL). Use `config generate` for a self-signed lab build or the interactive `-i` wizard for production.
+The interactive generator writes a server config (TLS, datastore paths, GUI
+users, frontend URL). Use `config generate` for a self-signed lab build or the
+interactive `-i` wizard for production.
 
 ```bash
 # Non-interactive: dump a default server config
@@ -92,13 +114,15 @@ velociraptor --config server.config.yaml user add admin --role administrator
 
 ### 3. Start the server frontend and GUI
 
-The frontend accepts client connections; the GUI is served per the config (default <https://127.0.0.1:8889>).
+The frontend accepts client connections; the GUI is served per the config
+(default <https://127.0.0.1:8889>).
 
 ```bash
 velociraptor --config server.config.yaml frontend -v
 ```
 
-For a quick all-in-one local lab (server + frontend + a local client in one process):
+For a quick all-in-one local lab (server + frontend + a local client in one
+process):
 
 ```bash
 velociraptor gui
@@ -106,7 +130,8 @@ velociraptor gui
 
 ### 4. Generate the client configuration and deploy agents
 
-Derive the client config from the server config and run it as the client on each endpoint.
+Derive the client config from the server config and run it as the client on each
+endpoint.
 
 ```bash
 # Produce the client config (embeds server URL + CA)
@@ -116,7 +141,8 @@ velociraptor --config server.config.yaml config client > client.config.yaml
 velociraptor --config client.config.yaml client -v
 ```
 
-On Windows, build an MSI/service installer from the GUI ("Server Artifacts" > deployment) or run:
+On Windows, build an MSI/service installer from the GUI ("Server Artifacts" >
+deployment) or run:
 
 ```cmd
 velociraptor.exe --config client.config.yaml service install
@@ -124,7 +150,8 @@ velociraptor.exe --config client.config.yaml service install
 
 ### 5. Test VQL interactively before hunting
 
-Validate a query locally with `query` (`-q`) before deploying it fleet-wide. VQL is SQL-like: `SELECT ... FROM plugin(...) WHERE ...`.
+Validate a query locally with `query` (`-q`) before deploying it fleet-wide. VQL
+is SQL-like: `SELECT ... FROM plugin(...) WHERE ...`.
 
 ```bash
 # List running processes with their command lines
@@ -153,7 +180,10 @@ velociraptor artifacts collect Windows.System.Pslist --output results.zip
 
 ### 7. Launch a fleet-wide hunt (GUI workflow)
 
-In the GUI: **Hunt Manager** > **New Hunt** > select the artifact (e.g. `Windows.Detection.Powershell` or a custom one) and parameters > **Launch**. The hunt fans out to every matching client; results stream into the hunt's results table and can be exported as CSV/JSON. Equivalent server-side VQL:
+In the GUI: **Hunt Manager** > **New Hunt** > select the artifact (e.g.
+`Windows.Detection.Powershell` or a custom one) and parameters > **Launch**. The
+hunt fans out to every matching client; results stream into the hunt's results
+table and can be exported as CSV/JSON. Equivalent server-side VQL:
 
 ```sql
 -- Create a hunt programmatically via a server VQL notebook
@@ -165,7 +195,8 @@ SELECT hunt(
 
 ### 8. Build a custom artifact
 
-Custom artifacts are YAML documents containing parameters and VQL `sources`. Save in the GUI's Artifact editor or import via `artifacts`:
+Custom artifacts are YAML documents containing parameters and VQL `sources`.
+Save in the GUI's Artifact editor or import via `artifacts`:
 
 ```yaml
 name: Custom.Hunt.SuspiciousPowershell
@@ -182,7 +213,9 @@ sources:
 
 ### 9. Generate an offline collector
 
-For unmanaged/air-gapped hosts, build a standalone collector from the GUI ("Server Artifacts" > `Server.Utils.CreateCollector`) or via VQL; it produces a single executable that collects chosen artifacts into a ZIP for later import.
+For unmanaged/air-gapped hosts, build a standalone collector from the GUI
+("Server Artifacts" > `Server.Utils.CreateCollector`) or via VQL; it produces a
+single executable that collects chosen artifacts into a ZIP for later import.
 
 ## Tools and Resources
 

@@ -43,17 +43,35 @@ severity_boost: {}
 
 # T1082 System Information Discovery
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## High-Level Description
 
-An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture. Adversaries may use this information to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions. This behavior is distinct from Local Storage Discovery which is an adversary's discovery of local drive, disks and/or volumes.
+An adversary may attempt to get detailed information about the operating system
+and hardware, including version, patches, hotfixes, service packs, and
+architecture. Adversaries may use this information to shape follow-on behaviors,
+including whether or not the adversary fully infects the target and/or attempts
+specific actions. This behavior is distinct from Local Storage Discovery which
+is an adversary's discovery of local drive, disks and/or volumes.
 
-Tools such as Systeminfo can be used to gather detailed system information. If running with privileged access, a breakdown of system data can be gathered through the <code>systemsetup</code> configuration tool on macOS. Adversaries may leverage a Network Device CLI on network devices to gather detailed system information (e.g. <code>show version</code>). On ESXi servers, threat actors may gather system information from various esxcli utilities, such as `system hostname get` and `system version get`.
+Tools such as Systeminfo can be used to gather detailed system information. If
+running with privileged access, a breakdown of system data can be gathered
+through the <code>systemsetup</code> configuration tool on macOS. Adversaries
+may leverage a Network Device CLI on network devices to gather detailed system
+information (e.g. <code>show version</code>). On ESXi servers, threat actors may
+gather system information from various esxcli utilities, such as `system
+hostname get` and `system version get`.
 
-Infrastructure as a Service (IaaS) cloud providers such as AWS, GCP, and Azure allow access to instance and virtual machine information via APIs. Successful authenticated API calls can return data such as the operating system platform and status of a particular instance or the model view of a virtual machine.
+Infrastructure as a Service (IaaS) cloud providers such as AWS, GCP, and Azure
+allow access to instance and virtual machine information via APIs. Successful
+authenticated API calls can return data such as the operating system platform
+and status of a particular instance or the model view of a virtual machine.
 
-System Information Discovery combined with information gathered from other forms of discovery and reconnaissance can drive payload development and concealment.
+System Information Discovery combined with information gathered from other forms
+of discovery and reconnaissance can drive payload development and concealment.
 
 ## Kill Chain Phase
 
@@ -63,7 +81,8 @@ System Information Discovery combined with information gathered from other forms
 
 ## What to Check
 
-- [ ] Identify if System Information Discovery technique is applicable to target environment
+- [ ] Identify if System Information Discovery technique is applicable to target
+  environment
 - [ ] Check ESXi systems for indicators of System Information Discovery
 - [ ] Check IaaS systems for indicators of System Information Discovery
 - [ ] Check Linux systems for indicators of System Information Discovery
@@ -73,11 +92,14 @@ System Information Discovery combined with information gathered from other forms
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: System Information Discovery
 
-Identify System Info. Upon execution, system info and time info will be displayed.
+Identify System Info. Upon execution, system info and time info will be
+displayed.
 
 **Supported Platforms:** windows
 
@@ -115,7 +137,8 @@ cat #{output_file} 2>/dev/null
 
 ### Atomic Test 4: Linux VM Check via Hardware
 
-Identify virtual machine hardware. This technique is used by the Pupy RAT and other malware.
+Identify virtual machine hardware. This technique is used by the Pupy RAT and
+other malware.
 
 **Supported Platforms:** linux
 **Elevation Required:** Yes
@@ -133,7 +156,8 @@ if [ -x "$(command -v lscpu)" ]; then sudo lscpu | grep -i "Xen\|KVM\|Microsoft"
 
 ### Atomic Test 5: Linux VM Check via Kernel Modules
 
-Identify virtual machine guest kernel modules. This technique is used by the Pupy RAT and other malware.
+Identify virtual machine guest kernel modules. This technique is used by the
+Pupy RAT and other malware.
 
 **Supported Platforms:** linux
 **Elevation Required:** Yes
@@ -150,11 +174,16 @@ sudo lsmod | grep -i "hv_vmbus\|hv_blkvsc\|hv_netvsc\|hv_utils\|hv_storvsc"
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to System Information Discovery by examining the target platforms (ESXi, IaaS, Linux).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to System Information Discovery by examining the target platforms
+   (ESXi, IaaS, Linux).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1082 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1082 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -178,13 +207,19 @@ No specific mitigations documented for this technique.
 
 ## References
 
-- [Amazon Describe Instance](https://docs.aws.amazon.com/cli/latest/reference/ssm/describe-instance-information.html)
-- [Google Instances Resource](https://cloud.google.com/compute/docs/reference/rest/v1/instances)
+- [Amazon Describe
+  Instance](https://docs.aws.amazon.com/cli/latest/reference/ssm/describe-instance-information.html)
+- [Google Instances
+  Resource](https://cloud.google.com/compute/docs/reference/rest/v1/instances)
 - [Varonis](https://www.varonis.com/blog/vmware-esxi-in-the-line-of-ransomware-fire)
-- [Crowdstrike Hypervisor Jackpotting Pt 2 2021](https://www.crowdstrike.com/en-us/blog/hypervisor-jackpotting-ecrime-actors-increase-targeting-of-esxi-servers/)
-- [Microsoft Virutal Machine API](https://docs.microsoft.com/en-us/rest/api/compute/virtualmachines/get)
-- [20 macOS Common Tools and Techniques](https://labs.sentinelone.com/20-common-tools-techniques-used-by-macos-threat-actors-malware/)
+- [Crowdstrike Hypervisor Jackpotting Pt 2
+  2021](https://www.crowdstrike.com/en-us/blog/hypervisor-jackpotting-ecrime-actors-increase-targeting-of-esxi-servers/)
+- [Microsoft Virutal Machine
+  API](https://docs.microsoft.com/en-us/rest/api/compute/virtualmachines/get)
+- [20 macOS Common Tools and
+  Techniques](https://labs.sentinelone.com/20-common-tools-techniques-used-by-macos-threat-actors-malware/)
 - [OSX.FairyTale](https://www.sentinelone.com/blog/trail-osx-fairytale-adware-playing-malware/)
 - [US-CERT-TA18-106A](https://www.us-cert.gov/ncas/alerts/TA18-106A)
-- [Atomic Red Team - T1082](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1082)
+- [Atomic Red Team -
+  T1082](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1082)
 - [MITRE ATT&CK - T1082](https://attack.mitre.org/techniques/T1082)

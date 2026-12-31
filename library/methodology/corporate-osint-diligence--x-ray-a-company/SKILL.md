@@ -6,9 +6,13 @@ disable-model-invocation: true
 
 # X-ray a company
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Take a brand, a website, or an invoice and produce a defensible picture of who you
+Take a brand, a website, or an invoice and produce a defensible picture of who
+you
 are actually dealing with. Four layers — legal entity, people, infrastructure,
 reputation and risk — worked in that order. Skipping the first ruins everything
 after it: the trading name on the contract, the brand on the website, and the
@@ -21,7 +25,8 @@ Write the target, the decision the work supports, the risk areas in scope, the
 jurisdictions involved, and what is out of bounds. Read
 [../../ETHICS.md](../../ETHICS.md). Corporate research on public filings is
 broadly lawful and often mandatory, but two limits bite. Stay passive toward the
-company's own systems — reading DNS and certificate logs is OSINT, authenticating
+company's own systems — reading DNS and certificate logs is OSINT,
+authenticating
 or probing is not. And named individuals inside the company are still data
 subjects: an officer's directorships are fair game, their family is not.
 
@@ -42,11 +47,14 @@ one, you do not have a subject.
 | A group name only | Find any one member entity, then walk the chain in both directions |
 
 Run `who-really-owns-it` for the registry mechanics. Record legal name,
-registration number, jurisdiction, incorporation date, status, registered office,
+registration number, jurisdiction, incorporation date, status, registered
+office,
 officers, and share capital. Prefer the number over the name downstream — names
-change, numbers don't. Standard traps: an operating company and a holding company
+change, numbers don't. Standard traps: an operating company and a holding
+company
 with near-identical names; a dissolved entity still trading under its old brand;
-a brand held by an IP entity in a different jurisdiction from the trading entity;
+a brand held by an IP entity in a different jurisdiction from the trading
+entity;
 a website run by a marketing entity that would not be liable for the product.
 
 **Done when** you can name the entity that would be a party to your contract,
@@ -55,7 +63,8 @@ brand.
 
 ## Step 3 — Group structure and beneficial ownership
 
-Walk up to the ultimate parent and down to the subsidiaries. Sources: filed group
+Walk up to the ultimate parent and down to the subsidiaries. Sources: filed
+group
 accounts and subsidiary lists, listed-company exhibits enumerating subsidiaries,
 beneficial ownership registers, and the shared-officer and shared-address pivots
 in `who-really-owns-it`. Cross-border chains are the norm, not a red flag. What
@@ -64,7 +73,8 @@ jurisdiction that publishes nothing. Record it as far as it goes and state where
 it stopped — "traced to a Cayman entity whose register is not public" is a
 finding, not a failure.
 
-Beneficial ownership breaks down four predictable ways: nominees, legally recorded
+Beneficial ownership breaks down four predictable ways: nominees, legally
+recorded
 and economically irrelevant; trusts and foundations, which most registers do not
 pierce; layering, where no single register sees the whole chain; and thresholds,
 blind by construction to four people each holding just under the line.
@@ -81,7 +91,8 @@ matters to the decision run `find-anyone`, and run the officer-name pivot in
 trail of dissolved companies, or one on twenty unrelated boards, is a different
 risk profile from one with a coherent career.
 
-Employee enumeration — headcount and function mix from professional networks, job
+Employee enumeration — headcount and function mix from professional networks,
+job
 postings, and the team page — tests whether the company is operationally what it
 claims. Platform counts include stale and duplicate profiles, exclude non-users,
 and skew hard by country and industry: use the shape of the workforce, not the
@@ -92,20 +103,25 @@ checked, and the workforce claim is corroborated or flagged.
 
 ## Step 5 — Digital estate
 
-Run `recon-a-domain-passively` as the entry point; it covers `who-owns-this-domain`,
-`find-hidden-subdomains`, and `find-exposed-servers`. What diligence wants from it,
+Run `recon-a-domain-passively` as the entry point; it covers
+`who-owns-this-domain`,
+`find-hidden-subdomains`, and `find-exposed-servers`. What diligence wants from
+it,
 as opposed to security testing: registration dates contradicting the claimed
 founding date, infrastructure shared with unrelated brands under one operator,
-subdomains revealing unannounced products or partners, and job-posting evidence of
+subdomains revealing unannounced products or partners, and job-posting evidence
+of
 the real stack. Check `secrets-in-git-history` for public repositories and
 `what-leaked-about-you` for breach exposure of the email domain.
 
-**Done when** the domain portfolio is enumerated, registration dates are compared
+**Done when** the domain portfolio is enumerated, registration dates are
+compared
 to the corporate timeline, and discrepancies are written down.
 
 ## Step 6 — Litigation, insolvency, procurement, and disclosure
 
-- **Litigation.** Court dockets and judgment databases for the entity, its former
+- **Litigation.** Court dockets and judgment databases for the entity, its
+  former
   names, and its subsidiaries. Read the disposition, not the filing — being sued
   is not liability, and a settlement tells you less than a judgment.
 - **Insolvency.** Insolvency registers and statutory gazettes carry winding-up
@@ -116,7 +132,8 @@ to the corporate timeline, and discrepancies are written down.
   under-used. Debarment and exclusion lists sit alongside them.
 
 Calibrate financial findings to the filing regime first. A listed company files
-audited statements, segment detail, related-party transactions, and risk factors.
+audited statements, segment detail, related-party transactions, and risk
+factors.
 A small private company in most jurisdictions files an abridged, often unaudited
 balance sheet with no profit-and-loss and no turnover figure — so absence of
 revenue disclosure there is the legal norm, not evasion. What *is* meaningful:
@@ -125,7 +142,8 @@ charges registered against assets, and accounts that do not square with the
 claimed scale of operations. Named sources per risk area:
 [reference/diligence-checklist.md](reference/diligence-checklist.md).
 
-**Done when** litigation, insolvency, and procurement each have a sourced finding
+**Done when** litigation, insolvency, and procurement each have a sourced
+finding
 or a recorded "searched these databases, nothing found", and financial findings
 are framed against what this entity type was required to disclose.
 
@@ -134,7 +152,8 @@ are framed against what this entity type was required to disclose.
 Its own step with its own record, because it is the one a regulator or a court
 will ask you to evidence. Screen the entity, its parents and subsidiaries, and
 every named individual. Primary publishers: OFAC's sanctions list search, the EU
-consolidated list, the UK sanctions list, the UN consolidated list. OpenSanctions
+consolidated list, the UK sanctions list, the UN consolidated list.
+OpenSanctions
 aggregates sanctions and PEP datasets across jurisdictions and is the practical
 start for a cross-jurisdiction sweep; OCCRP Aleph is a research index, for
 investigative rather than compliance screening. PEP status is a risk factor, not
@@ -142,9 +161,12 @@ wrongdoing, and it extends to close associates and family — exactly where
 automated screening is weakest.
 
 Adverse media means a structured search of news and regulatory announcements
-against the entity, its former names, and its principals, in the local language of
-every jurisdiction in the chain. An English-only search on a company with a foreign
-parent is close to worthless. Record search terms and date range so the negative is
+against the entity, its former names, and its principals, in the local language
+of
+every jurisdiction in the chain. An English-only search on a company with a
+foreign
+parent is close to worthless. Record search terms and date range so the negative
+is
 evidentially meaningful.
 
 **Done when** every entity and person in the chain is screened against sanctions
@@ -197,7 +219,8 @@ gaps section, and a stated overall confidence.
 
 ## Confidence grading
 
-- **Confirmed** — on a filing at the primary registry or regulator, or in a court
+- **Confirmed** — on a filing at the primary registry or regulator, or in a
+  court
   record, with the document retrieved and dated.
 - **Probable** — from a reputable aggregator or a single credible report,
   consistent with the primary record and uncontradicted.
@@ -244,7 +267,8 @@ invoice.
 ## Legal notes
 
 KYB, AML, and sanctions-compliance obligations impose source and record-keeping
-requirements this workflow does not discharge on its own; for a regulated purpose
+requirements this workflow does not discharge on its own; for a regulated
+purpose
 your record must show what you searched, when, and with what result. Registry
 data often carries reuse conditions and rate limits — use the published APIs and
 bulk products rather than scraping. Officer residential addresses and dates of

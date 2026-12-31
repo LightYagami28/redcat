@@ -41,7 +41,9 @@ severity_boost: {}
 
 ## High-Level Description
 
-An adversary may exfiltrate data in fixed size chunks instead of whole files or limit packet sizes below certain thresholds. This approach may be used to avoid triggering network data transfer threshold alerts.
+An adversary may exfiltrate data in fixed size chunks instead of whole files or
+limit packet sizes below certain thresholds. This approach may be used to avoid
+triggering network data transfer threshold alerts.
 
 ## Kill Chain Phase
 
@@ -51,7 +53,8 @@ An adversary may exfiltrate data in fixed size chunks instead of whole files or 
 
 ## What to Check
 
-- [ ] Identify if Data Transfer Size Limits technique is applicable to target environment
+- [ ] Identify if Data Transfer Size Limits technique is applicable to target
+  environment
 - [ ] Check Linux systems for indicators of Data Transfer Size Limits
 - [ ] Check macOS systems for indicators of Data Transfer Size Limits
 - [ ] Check Windows systems for indicators of Data Transfer Size Limits
@@ -62,7 +65,9 @@ An adversary may exfiltrate data in fixed size chunks instead of whole files or 
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Data Transfer Size Limits
 
@@ -101,17 +106,24 @@ $file.Close()
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Data Transfer Size Limits by examining the target platforms (Linux, macOS, Windows).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Data Transfer Size Limits by examining the target platforms
+   (Linux, macOS, Windows).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1030 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1030 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1031 Network Intrusion Prevention
 
-Network intrusion detection and prevention systems that use network signatures to identify traffic for specific adversary command and control infrastructure and malware can be used to mitigate activity at the network level.
+Network intrusion detection and prevention systems that use network signatures
+to identify traffic for specific adversary command and control infrastructure
+and malware can be used to mitigate activity at the network level.
 
 ## Detection
 
@@ -131,6 +143,8 @@ Network intrusion detection and prevention systems that use network signatures t
 
 ## References
 
-- [University of Birmingham C2](https://arxiv.org/ftp/arxiv/papers/1408/1408.1136.pdf)
-- [Atomic Red Team - T1030](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1030)
+- [University of Birmingham
+  C2](https://arxiv.org/ftp/arxiv/papers/1408/1408.1136.pdf)
+- [Atomic Red Team -
+  T1030](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1030)
 - [MITRE ATT&CK - T1030](https://attack.mitre.org/techniques/T1030)

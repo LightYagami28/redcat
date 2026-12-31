@@ -2,30 +2,53 @@
 
 ## Overview
 
-Video transcoding pipelines enforcing Constant Frame Rate (CFR) output vulnerable to resource exhaustion via crafted MP4 files with manipulated presentation timestamps. Small MP4 (4 MB) claims extremely long duration by exploiting mismatch between `timeScale` header values and actual frame timestamps. CFR conversion generates frames to fill every second of claimed duration → transcoder may produce GB-to-TB output from MB input — 20,000%+ amplification per upload.
+Video transcoding pipelines enforcing Constant Frame Rate (CFR) output
+vulnerable to resource exhaustion via crafted MP4 files with manipulated
+presentation timestamps. Small MP4 (4 MB) claims extremely long duration by
+exploiting mismatch between `timeScale` header values and actual frame
+timestamps. CFR conversion generates frames to fill every second of claimed
+duration → transcoder may produce GB-to-TB output from MB input — 20,000%+
+amplification per upload.
 
 ## Indicators of Vulnerability
 
 - Target accepts video uploads and transcodes to multiple formats/resolutions
-- Transcoding pipeline enforces CFR output (converts VFR input to fixed frame rate)
-- Duration pre-validation derived from MP4 metadata headers (`MOOV → TRAK → MDIA → MDHD`) not actual frame timestamps
-- Upload endpoint doesn't enforce tight duration limits before queuing transcoding jobs
-- Platform enters prolonged "Processing" state on crafted inputs rather than rejecting immediately
-- File size limits enforced but duration limits not independently validated from frame-level data
+- Transcoding pipeline enforces CFR output (converts VFR input to fixed frame
+  rate)
+- Duration pre-validation derived from MP4 metadata headers (`MOOV → TRAK → MDIA
+  → MDHD`) not actual frame timestamps
+- Upload endpoint doesn't enforce tight duration limits before queuing
+  transcoding jobs
+- Platform enters prolonged "Processing" state on crafted inputs rather than
+  rejecting immediately
+- File size limits enforced but duration limits not independently validated from
+  frame-level data
 
 ## Exploitation Methodology
 
-1. **Understand MP4 timestamp internals.** MP4 tracks timing through three timestamp types and `timeScale` divisor. Decoded duration calculated from frame-level data, not header metadata box.
+1. **Understand MP4 timestamp internals.** MP4 tracks timing through three
+   timestamp types and `timeScale` divisor. Decoded duration calculated from
+   frame-level data, not header metadata box.
 
-2. **Identify timeScale mismatch opportunity.** `MDHD` box records `timeScale` and `duration`. Transcoder re-derives duration from actual Presentation Timestamps (PTS) in sample table. Mismatch between header-reported and PTS-derived duration = attack vector.
+2. **Identify timeScale mismatch opportunity.** `MDHD` box records `timeScale`
+   and `duration`. Transcoder re-derives duration from actual Presentation
+   Timestamps (PTS) in sample table. Mismatch between header-reported and
+   PTS-derived duration = attack vector.
 
-3. **Craft deceptive MP4.** Create MP4 with minimal actual frame data (few MB) but PTS values spanning extremely long duration (hours, days). Metadata box claims shorter duration to bypass coarse pre-upload validation.
+3. **Craft deceptive MP4.** Create MP4 with minimal actual frame data (few MB)
+   but PTS values spanning extremely long duration (hours, days). Metadata box
+   claims shorter duration to bypass coarse pre-upload validation.
 
-4. **Upload crafted file.** Platform's metadata validation reads short duration from `MDHD` and accepts file.
+4. **Upload crafted file.** Platform's metadata validation reads short duration
+   from `MDHD` and accepts file.
 
-5. **Transcoder consumes resources.** Pipeline recalculates duration from actual PTS values, generates frames for full claimed duration. CFR mode must produce fixed frames/second across entire timeline → output storage and compute scale linearly with claimed duration.
+5. **Transcoder consumes resources.** Pipeline recalculates duration from actual
+   PTS values, generates frames for full claimed duration. CFR mode must produce
+   fixed frames/second across entire timeline → output storage and compute scale
+   linearly with claimed duration.
 
-6. **Assess abort behavior.** Even abandoned jobs represent wasted compute and I/O.
+6. **Assess abort behavior.** Even abandoned jobs represent wasted compute and
+   I/O.
 
 ## Example Requests and Responses
 
@@ -184,8 +207,17 @@ Conclusion:
 
 ## Key Takeaways
 
-- File size is not reliable indicator of video duration. Platforms must derive duration from actual frame-level PTS data, not `MDHD` header metadata, before queuing transcoding jobs.
-- CFR conversion is amplification mechanism: any pipeline converting VFR to CFR and trusting PTS-derived duration generates output proportional to claimed timeline regardless of how few source frames exist.
-- `MDHD` duration and PTS-derived duration are independently controlled in valid MP4 container without breaking file format spec.
-- Single small upload can consume terabytes of storage and hours of compute. Even platforms eventually aborting overlong jobs waste significant resources before abort threshold.
-- Remediation: enforce maximum duration derived from frame data (not metadata) before dispatching transcoding job; per-job resource limits (CPU time, output size cap) enforced at worker level.
+- File size is not reliable indicator of video duration. Platforms must derive
+  duration from actual frame-level PTS data, not `MDHD` header metadata, before
+  queuing transcoding jobs.
+- CFR conversion is amplification mechanism: any pipeline converting VFR to CFR
+  and trusting PTS-derived duration generates output proportional to claimed
+  timeline regardless of how few source frames exist.
+- `MDHD` duration and PTS-derived duration are independently controlled in valid
+  MP4 container without breaking file format spec.
+- Single small upload can consume terabytes of storage and hours of compute.
+  Even platforms eventually aborting overlong jobs waste significant resources
+  before abort threshold.
+- Remediation: enforce maximum duration derived from frame data (not metadata)
+  before dispatching transcoding job; per-job resource limits (CPU time, output
+  size cap) enforced at worker level.

@@ -1,6 +1,8 @@
 # Implementation Examples — Indirect Syscall Patterns (C + Rust)
 
-Practical design patterns distilled from Ashura and Beacon Wraith implementations. Use this file when implementing production-grade syscall dispatchers with explicit mode switching and robust arg handling.
+Practical design patterns distilled from Ashura and Beacon Wraith
+implementations. Use this file when implementing production-grade syscall
+dispatchers with explicit mode switching and robust arg handling.
 
 ## Table of Contents
 

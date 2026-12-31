@@ -7,7 +7,10 @@ when-to-use: "Use when: runtime instrumentation — Frida hooks (native/ObjC/Jav
 
 # RE Dynamic - Hooking & Emulation
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## 1. Frida Script Generator
 
@@ -73,7 +76,8 @@ if (Java.available) {
 
 ### Timing: hook native module on load (important)
 
-Never assume a `.so` is loaded. Hook `android_dlopen_ext`/`dlopen`, install hooks in `onLeave` (after constructors). Dedupe by module base.
+Never assume a `.so` is loaded. Hook `android_dlopen_ext`/`dlopen`, install
+hooks in `onLeave` (after constructors). Dedupe by module base.
 
 ```javascript
 function hookModuleLoad(moduleName, callback) {
@@ -107,12 +111,14 @@ Polling (`setInterval`) only as a last-resort fallback.
 
 ### Do NOT blindly hook init/constructors
 
-Don't advise hooking `.init`/`.init_array`/constructors/`JNI_OnLoad` blindly (crashes before target logic runs). Order:
+Don't advise hooking `.init`/`.init_array`/constructors/`JNI_OnLoad` blindly
+(crashes before target logic runs). Order:
 
 1. Stable exported function after module load
 2. `RegisterNatives`/`dlsym`/first business function
 3. `JNI_OnLoad` only if anti-debug/registration happens there
-4. Constructors only with strong evidence; prefer hooking the **dispatcher** (`call_constructors`/`call_array`) to log the sequence before patching
+4. Constructors only with strong evidence; prefer hooking the **dispatcher**
+   (`call_constructors`/`call_array`) to log the sequence before patching
 
 ### Guidelines & logging
 
@@ -123,12 +129,16 @@ Don't advise hooking `.init`/`.init_array`/constructors/`JNI_OnLoad` blindly (cr
 
 ## 2. Unicorn Emulation Debugger
 
-Emulate a code fragment/function offline — no full binary run. Use to: decode data by emulating the algorithm, bypass environment deps (JNI/syscalls/libc), trace suspicious logic without the real device.
+Emulate a code fragment/function offline — no full binary run. Use to: decode
+data by emulating the algorithm, bypass environment deps (JNI/syscalls/libc),
+trace suspicious logic without the real device.
 
 ### Principles
 
-1. **Load raw** — don't parse ELF/PE headers; map bytes into memory (only map needed segments when code references absolute addresses)
-2. **Identify deps** — hook external calls (JNI/syscall/libc/imports) and simulate responses
+1. **Load raw** — don't parse ELF/PE headers; map bytes into memory (only map
+   needed segments when code references absolute addresses)
+2. **Identify deps** — hook external calls (JNI/syscall/libc/imports) and
+   simulate responses
 3. **Use callbacks heavily** — `UC_HOOK_CODE/BLOCK/MEM_*/INTR`
 4. **Iterative fix** — crash → read callback → map/hook/fix regs → rerun
 5. **Minimal trace** — block-level over instruction-level; counters/summaries
@@ -143,11 +153,14 @@ Emulate a code fragment/function offline — no full binary run. Use to: decode 
 | C++ runtime | operator new/__cxa_throw | hook + simulate |
 | Library | pthread_mutex_lock/dlopen | return success/stub |
 
-Hook pattern: `UC_HOOK_CODE` — when PC hits a known import address, run the Python simulation, then set PC=LR.
+Hook pattern: `UC_HOOK_CODE` — when PC hits a known import address, run the
+Python simulation, then set PC=LR.
 
 ### Callback types
 
-`UC_HOOK_CODE` (import intercept / narrow trace) · `UC_HOOK_BLOCK` (preferred trace) · `UC_HOOK_MEM_UNMAPPED` (auto-map) · `UC_HOOK_MEM_READ|WRITE` (data-range trace) · `UC_HOOK_INTR` (syscalls)
+`UC_HOOK_CODE` (import intercept / narrow trace) · `UC_HOOK_BLOCK` (preferred
+trace) · `UC_HOOK_MEM_UNMAPPED` (auto-map) · `UC_HOOK_MEM_READ|WRITE`
+(data-range trace) · `UC_HOOK_INTR` (syscalls)
 
 ### Iterative loop
 

@@ -40,28 +40,43 @@ mitre_attack:
 
 ## When to Use
 
-- When assessing PLC security as part of an IEC 62443 component security evaluation (IEC 62443-4-2)
-- When validating firmware integrity after a suspected compromise or supply chain attack
-- When evaluating the security of a new PLC platform before deployment in critical infrastructure
-- When performing vulnerability research on industrial control system devices in an authorized lab
-- When responding to an incident where PLC logic or firmware tampering is suspected
+- When assessing PLC security as part of an IEC 62443 component security
+  evaluation (IEC 62443-4-2)
+- When validating firmware integrity after a suspected compromise or supply
+  chain attack
+- When evaluating the security of a new PLC platform before deployment in
+  critical infrastructure
+- When performing vulnerability research on industrial control system devices in
+  an authorized lab
+- When responding to an incident where PLC logic or firmware tampering is
+  suspected
 
-**Do not use** on live production PLCs without explicit authorization and safety controls in place. Firmware extraction and analysis should be performed on lab devices or offline backups. Never upload PLC firmware to public analysis services. See performing-ics-penetration-testing for authorized live testing procedures.
+**Do not use** on live production PLCs without explicit authorization and safety
+controls in place. Firmware extraction and analysis should be performed on lab
+devices or offline backups. Never upload PLC firmware to public analysis
+services. See performing-ics-penetration-testing for authorized live testing
+procedures.
 
 ## Prerequisites
 
-- Isolated lab environment with the target PLC hardware or an emulated environment
-- PLC programming software for the target platform (Siemens TIA Portal, Rockwell Studio 5000, Schneider EcoStruxure)
+- Isolated lab environment with the target PLC hardware or an emulated
+  environment
+- PLC programming software for the target platform (Siemens TIA Portal, Rockwell
+  Studio 5000, Schneider EcoStruxure)
 - Firmware extraction tools (binwalk, firmware-mod-kit, JTAG/SWD debugger)
-- Static analysis tools (Ghidra, IDA Pro, Binary Ninja with ARM/MIPS/PowerPC support)
-- Understanding of PLC architecture (real-time OS, ladder logic execution, I/O scanning)
+- Static analysis tools (Ghidra, IDA Pro, Binary Ninja with ARM/MIPS/PowerPC
+  support)
+- Understanding of PLC architecture (real-time OS, ladder logic execution, I/O
+  scanning)
 - Reference copy of known-good firmware for integrity comparison
 
 ## Workflow
 
 ### Step 1: Acquire PLC Firmware for Analysis
 
-Extract or obtain PLC firmware through authorized methods. This can be done by downloading from the vendor, extracting from a lab device, or obtaining from a project backup.
+Extract or obtain PLC firmware through authorized methods. This can be done by
+downloading from the vendor, extracting from a lab device, or obtaining from a
+project backup.
 
 ```python
 #!/usr/bin/env python3
@@ -231,7 +246,8 @@ if __name__ == "__main__":
 
 ### Step 2: Perform Static Analysis of Firmware Image
 
-Use binwalk for firmware unpacking and Ghidra for disassembly to identify security issues in the firmware binary.
+Use binwalk for firmware unpacking and Ghidra for disassembly to identify
+security issues in the firmware binary.
 
 ```bash
 # Step 2a: Unpack firmware image with binwalk
@@ -272,7 +288,9 @@ analyzeHeadless /tmp/ghidra_project PLC_FW \
 
 ### Step 3: Analyze PLC Communication Stack Security
 
-Examine how the PLC handles industrial protocol requests, focusing on authentication bypass, buffer overflows in packet parsing, and command injection vulnerabilities.
+Examine how the PLC handles industrial protocol requests, focusing on
+authentication bypass, buffer overflows in packet parsing, and command injection
+vulnerabilities.
 
 ```python
 #!/usr/bin/env python3
@@ -478,11 +496,16 @@ if __name__ == "__main__":
 
 ## Tools & Systems
 
-- **Binwalk**: Firmware analysis tool for scanning, extracting, and analyzing embedded firmware images
-- **Ghidra**: NSA-developed reverse engineering framework supporting ARM, MIPS, PowerPC architectures common in PLCs
-- **EMUX/FIRMADYNE**: Firmware emulation frameworks for dynamic analysis of embedded device firmware
-- **PLCinject**: Research tool for analyzing PLC logic injection vulnerabilities (use only in authorized lab settings)
-- **OpenPLC**: Open-source PLC platform useful as a test target for security research
+- **Binwalk**: Firmware analysis tool for scanning, extracting, and analyzing
+  embedded firmware images
+- **Ghidra**: NSA-developed reverse engineering framework supporting ARM, MIPS,
+  PowerPC architectures common in PLCs
+- **EMUX/FIRMADYNE**: Firmware emulation frameworks for dynamic analysis of
+  embedded device firmware
+- **PLCinject**: Research tool for analyzing PLC logic injection vulnerabilities
+  (use only in authorized lab settings)
+- **OpenPLC**: Open-source PLC platform useful as a test target for security
+  research
 
 ## Output Format
 

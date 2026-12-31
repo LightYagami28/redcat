@@ -1,6 +1,7 @@
 # Symmetric Cipher Technique Reference
 
-Methodology for attacking block ciphers (AES, DES, etc.), stream ciphers, and cipher mode weaknesses.
+Methodology for attacking block ciphers (AES, DES, etc.), stream ciphers, and
+cipher mode weaknesses.
 
 ---
 
@@ -14,7 +15,8 @@ Methodology for attacking block ciphers (AES, DES, etc.), stream ciphers, and ci
 - Plaintext blocks are deterministic (same plaintext → same ciphertext).
 
 **Why it's weak:**
-ECB does not hide plaintext patterns. Identical plaintext blocks encrypt to identical ciphertext blocks.
+ECB does not hide plaintext patterns. Identical plaintext blocks encrypt to
+identical ciphertext blocks.
 
 **Attacks:**
 
@@ -51,7 +53,8 @@ for i in range(256):
 - Ciphertext blocks have visible repetition.
 - Image encryption shows pattern (ECB penguin vulnerability).
 
-**Tool**: `offensive-tools/cryptography/cyberchef/` (plaintext recovery via mode-specific decryption).
+**Tool**: `offensive-tools/cryptography/cyberchef/` (plaintext recovery via
+mode-specific decryption).
 
 ---
 
@@ -118,7 +121,8 @@ c_2 = m_2 XOR ks
 c_1 XOR c_2 = m_1 XOR m_2
 ```
 
-Given two ciphertexts, you get plaintext XOR. Often enough to recover both plaintexts.
+Given two ciphertexts, you get plaintext XOR. Often enough to recover both
+plaintexts.
 
 **Operational:**
 
@@ -155,7 +159,8 @@ for i in range(len(known)):
 - You have two ciphertexts with authentication tags.
 
 **Why it's weak:**
-GCM authentication key `H` is derived from key but not nonce. Reusing nonce leaks `H`.
+GCM authentication key `H` is derived from key but not nonce. Reusing nonce
+leaks `H`.
 
 **Operational:**
 
@@ -199,7 +204,8 @@ tag_forge = ghash(ct_forge, A, H)
 - Example: RC4 first byte is biased towards 0.
 
 **Why it works:**
-RC4 initialization is weak; output is not uniformly random. Exploit bias to recover key or plaintext.
+RC4 initialization is weak; output is not uniformly random. Exploit bias to
+recover key or plaintext.
 
 **Operational:**
 
@@ -242,7 +248,8 @@ plt.show()
 - You have plaintext/ciphertext pairs or known plaintext.
 
 **Why it works:**
-LFSR is linear over GF(2). Given enough plaintext/ciphertext, solve linear system to recover feedback polynomial.
+LFSR is linear over GF(2). Given enough plaintext/ciphertext, solve linear
+system to recover feedback polynomial.
 
 **Operational:**
 
@@ -293,7 +300,8 @@ except:
 - Plaintext password is guessable or leaked.
 
 **Why it's weak:**
-Weak KDF makes brute-force feasible. Test candidate passwords against derived key.
+Weak KDF makes brute-force feasible. Test candidate passwords against derived
+key.
 
 **Operational:**
 
@@ -327,7 +335,8 @@ for length in range(1, 10):
 - Implementation uses password-based encryption.
 - KDF uses weak hash or low iteration count.
 
-**Tool**: `offensive-tools/cracking/hashcat/` or `offensive-tools/cracking/john/` for brute-force.
+**Tool**: `offensive-tools/cracking/hashcat/` or
+`offensive-tools/cracking/john/` for brute-force.
 
 ---
 
@@ -353,14 +362,16 @@ weak_keys_des = [
 
 **When to suspect:**
 
-- Implementation uses DES, Blowfish, or another cipher with known weak-key classes.
+- Implementation uses DES, Blowfish, or another cipher with known weak-key
+  classes.
 - Key is guessable or constrained.
 
 ---
 
 ## Category 4: Reduced-Round Block Cipher Attacks
 
-When a custom cipher uses a small number of rounds (1–3) and lacks a proper key schedule, meet-in-the-middle or byte-independent key recovery is feasible.
+When a custom cipher uses a small number of rounds (1–3) and lacks a proper key
+schedule, meet-in-the-middle or byte-independent key recovery is feasible.
 
 ### 4.1 Byte-Independent Key Recovery (2-Round AES Variant)
 
@@ -368,20 +379,27 @@ When a custom cipher uses a small number of rounds (1–3) and lacks a proper ke
 
 - Custom cipher derived from AES with only 1–2 rounds.
 - Key schedule is absent or trivial (key = two independent halves `k0 || k1`).
-- Decryption structure: `AddRoundKey(k1) → InvMixCols → InvShiftRows → SubBytes → AddRoundKey(k0)`.
+- Decryption structure: `AddRoundKey(k1) → InvMixCols → InvShiftRows → SubBytes
+  → AddRoundKey(k0)`.
 
 **Why it works:**
-After undoing the global mixing operations (`InvMixCols`, `InvShiftRows`) on the ciphertext, each byte of the resulting intermediate state depends only on the corresponding byte of `k0` and `k1`. Two chosen plaintexts with known byte values constrain each key byte pair independently → enumerate `256×256 = 65536` candidates per byte position with 2 plaintexts.
+After undoing the global mixing operations (`InvMixCols`, `InvShiftRows`) on the
+ciphertext, each byte of the resulting intermediate state depends only on the
+corresponding byte of `k0` and `k1`. Two chosen plaintexts with known byte
+values constrain each key byte pair independently → enumerate `256×256 = 65536`
+candidates per byte position with 2 plaintexts.
 
 **Attack workflow:**
 
-1. Register/encrypt two chosen plaintexts `PT[0]` and `PT[1]` with known byte patterns.
+1. Register/encrypt two chosen plaintexts `PT[0]` and `PT[1]` with known byte
+   patterns.
 2. Collect corresponding ciphertexts `CT[0]` and `CT[1]`.
 3. Compute intermediate state: `CP[i] = InvShiftRows(InvMixCols(CT[i]))`.
 4. For each byte index `j` and each pair `(b0, b1)` in `[0,255]×[0,255]`:
    - Check if `b1 == CP[i][j] XOR S_BOX[PT[i][j] XOR b0]` for both plaintexts.
    - If consistent for both, add `(b0, b1)` to `candidates[j]`.
-5. Enumerate candidates depth-first; validate full 32-byte key candidate by decrypting a known block.
+5. Enumerate candidates depth-first; validate full 32-byte key candidate by
+   decrypting a known block.
 
 ```python
 from Crypto.Util.Padding import pad, unpad
@@ -441,11 +459,14 @@ traverse(0, [], [])
 
 **When this applies:**
 
-- Double-DES or double-block-cipher (two passes through same cipher with independent keys).
-- Cipher has 2 independent keys; brute-forcing both would be 2^(2k) but MITM reduces to 2^k.
+- Double-DES or double-block-cipher (two passes through same cipher with
+  independent keys).
+- Cipher has 2 independent keys; brute-forcing both would be 2^(2k) but MITM
+  reduces to 2^k.
 
 **Why it works:**
-Encrypt from plaintext side with all possible k1, decrypt from ciphertext side with all possible k2. Intersection gives (k1, k2) pairs.
+Encrypt from plaintext side with all possible k1, decrypt from ciphertext side
+with all possible k2. Intersection gives (k1, k2) pairs.
 
 ```python
 # Offline MITM for double cipher
@@ -476,14 +497,18 @@ for k2 in tqdm(range(key_space)):
 
 ## Category 5: Classical Polyalphabetic Cipher Attacks
 
-Classical ciphers (Vigenère, Polybius square, rotor-based) are broken by exploiting key repetition and letter frequency. The same principle applies to alphanumeric variants and custom alphabets.
+Classical ciphers (Vigenère, Polybius square, rotor-based) are broken by
+exploiting key repetition and letter frequency. The same principle applies to
+alphanumeric variants and custom alphabets.
 
 ### 5.1 Vigenère / Polybius Square — Frequency Analysis Attack
 
 **What this looks like (Optimistic-style):**
 
-- A Polybius square (N×N grid, e.g., 6×6) is built from a keyword that reorders the alphabet.
-- Encryption: `c_i = offset(pt_char_i) + offset(key_char_{i mod L})` where `offset()` maps position in the grid to a numeric value.
+- A Polybius square (N×N grid, e.g., 6×6) is built from a keyword that reorders
+  the alphabet.
+- Encryption: `c_i = offset(pt_char_i) + offset(key_char_{i mod L})` where
+  `offset()` maps position in the grid to a numeric value.
 - Decryption is linear: subtract key character's offset.
 - Key of length L repeats: every L-th character shares the same key character.
 
@@ -568,7 +593,8 @@ for L_test in range(2, 50):
 
 ### 5.3 Recovering Keyword from Polybius Square Construction
 
-If the grid keyword is unknown, treat it as a short additional Vigenère key and brute-force or infer from context.
+If the grid keyword is unknown, treat it as a short additional Vigenère key and
+brute-force or infer from context.
 
 ```python
 # If keyword length is small (e.g., 4-10 chars), enumerate:
@@ -643,10 +669,15 @@ Q9: Is the keystream generated by an LFSR or bit-based shift register?
 
 ### 6.1 Hash Length Extension Attack
 
-**Pattern:** A server MACs data as `tag = H(secret || message)` using a Merkle-Damgard hash (MD5, SHA-1, SHA-256). Given `tag` and `message`, an attacker can forge a valid tag for `message || pad || extension` without knowing `secret`.
+**Pattern:** A server MACs data as `tag = H(secret || message)` using a
+Merkle-Damgard hash (MD5, SHA-1, SHA-256). Given `tag` and `message`, an
+attacker can forge a valid tag for `message || pad || extension` without knowing
+`secret`.
 
 **Why it works:**
-Merkle-Damgard resumes from any intermediate hash state. The `tag` encodes the state after processing `secret || message`. Appending `extension` and continuing hashing produces a valid tag for the extended message.
+Merkle-Damgard resumes from any intermediate hash state. The `tag` encodes the
+state after processing `secret || message`. Appending `extension` and continuing
+hashing produces a valid tag for the extended message.
 
 **Prerequisites:**
 
@@ -720,15 +751,22 @@ for secret_len in range(1, 33):
 
 ### 7.1 Length-Based Plaintext Recovery
 
-**Pattern:** Server compresses request data before encrypting. An attacker who can inject chosen prefixes into the plaintext and observe ciphertext length can recover secret bytes one at a time: the correct byte makes the compressed+encrypted output shorter.
+**Pattern:** Server compresses request data before encrypting. An attacker who
+can inject chosen prefixes into the plaintext and observe ciphertext length can
+recover secret bytes one at a time: the correct byte makes the
+compressed+encrypted output shorter.
 
 **Why it works:**
-LZ-family compression (DEFLATE, LZW, zlib) replaces repeated substrings with references. If the injected prefix shares a substring with the secret, the compressed output is shorter.
+LZ-family compression (DEFLATE, LZW, zlib) replaces repeated substrings with
+references. If the injected prefix shares a substring with the secret, the
+compressed output is shorter.
 
 **Preconditions:**
 
-- Server compresses before encrypting (e.g., TLS CRIME, HTTPS with `Content-Encoding: deflate`).
-- Attacker can inject chosen data into the same compression context as the secret.
+- Server compresses before encrypting (e.g., TLS CRIME, HTTPS with
+  `Content-Encoding: deflate`).
+- Attacker can inject chosen data into the same compression context as the
+  secret.
 - Attacker can observe ciphertext length (not content).
 
 **Operational:**
@@ -772,15 +810,19 @@ recovered = recover_secret(b"Cookie: session=", 0, string.printable)
 
 **Important constraints:**
 
-- Block-cipher padding can quantize lengths to block boundaries. Pad your probe to minimize quantization noise.
-- CBC mode may round up to 16-byte blocks; adjust candidate evaluation accordingly.
+- Block-cipher padding can quantize lengths to block boundaries. Pad your probe
+  to minimize quantization noise.
+- CBC mode may round up to 16-byte blocks; adjust candidate evaluation
+  accordingly.
 - Stream ciphers (RC4, ChaCha20) have exact lengths — directly readable.
 
 **When to suspect:**
 
 - Protocol description says data is compressed before encryption.
-- Ciphertext length varies based on how much overlap exists between request and response.
-- TLS 1.2 or earlier with `DEFLATE` content encoding and attacker-controlled request injection.
+- Ciphertext length varies based on how much overlap exists between request and
+  response.
+- TLS 1.2 or earlier with `DEFLATE` content encoding and attacker-controlled
+  request injection.
 
 ---
 
@@ -788,7 +830,9 @@ recovered = recover_secret(b"Cookie: session=", 0, string.printable)
 
 ### 8.1 Berlekamp-Massey: Recover Feedback Polynomial from Keystream
 
-**Pattern:** A keystream is generated by an LFSR of unknown degree `L`. With at least `2L` bits of known keystream (from known-plaintext XOR with ciphertext), Berlekamp-Massey recovers the minimal feedback polynomial.
+**Pattern:** A keystream is generated by an LFSR of unknown degree `L`. With at
+least `2L` bits of known keystream (from known-plaintext XOR with ciphertext),
+Berlekamp-Massey recovers the minimal feedback polynomial.
 
 ```python
 from sage.all import berlekamp_massey, GF
@@ -829,10 +873,14 @@ for _ in range(1024):
 
 ### 8.2 Combined LFSR Correlation Attack
 
-**Pattern:** A keystream is the XOR of several short LFSRs. Each LFSR is weakly correlated with the output (probability > 0.5). Brute-force each LFSR independently.
+**Pattern:** A keystream is the XOR of several short LFSRs. Each LFSR is weakly
+correlated with the output (probability > 0.5). Brute-force each LFSR
+independently.
 
 **Why it works:**
-If `P(output_bit == LFSR_i bit) = p > 0.5`, maximum-likelihood decoding over enough bits identifies the initial state of LFSR_i in `O(2^L_i)` time rather than the joint `O(2^(L_1 + L_2 + ...))`.
+If `P(output_bit == LFSR_i bit) = p > 0.5`, maximum-likelihood decoding over
+enough bits identifies the initial state of LFSR_i in `O(2^L_i)` time rather
+than the joint `O(2^(L_1 + L_2 + ...))`.
 
 ```python
 from sage.all import GF
@@ -880,9 +928,16 @@ print(f"Best LFSR initial state: {best_state} (correlation: {best_score:.4f})")
 
 ## Common Pitfalls
 
-1. **ECB assumption**: Not all blocks of same plaintext encrypt identically if iv/counter differs.
-2. **CTR nonce scope**: Some systems call "nonce" what others call "IV." Confirm what's being reused.
-3. **Padding oracle signal-to-noise**: Real oracle timings are noisy. Collect many samples before committing.
-4. **Polybius offset direction**: Some implementations add offsets, others XOR or concatenate. Inspect the encryption function before building the inverse.
-5. **Reduced-round key recovery per-byte assumption**: Only valid when InvMixCols+InvShiftRows are applied to the full ciphertext first. If the intermediate step crosses byte boundaries, per-byte independence breaks.
-6. **Key schedule**: Some ciphers (DES) have special properties; check if key is weak.
+1. **ECB assumption**: Not all blocks of same plaintext encrypt identically if
+   iv/counter differs.
+2. **CTR nonce scope**: Some systems call "nonce" what others call "IV." Confirm
+   what's being reused.
+3. **Padding oracle signal-to-noise**: Real oracle timings are noisy. Collect
+   many samples before committing.
+4. **Polybius offset direction**: Some implementations add offsets, others XOR
+   or concatenate. Inspect the encryption function before building the inverse.
+5. **Reduced-round key recovery per-byte assumption**: Only valid when
+   InvMixCols+InvShiftRows are applied to the full ciphertext first. If the
+   intermediate step crosses byte boundaries, per-byte independence breaks.
+6. **Key schedule**: Some ciphers (DES) have special properties; check if key is
+   weak.

@@ -18,6 +18,7 @@
 ## Supporting References
 
 - SpecterOps BloodHound CE documentation — <https://bloodhound.specterops.io/>
-- SharpHound collection methods — <https://bloodhound.specterops.io/collect-data/ce-collection/sharphound-flags>
+- SharpHound collection methods —
+  <https://bloodhound.specterops.io/collect-data/ce-collection/sharphound-flags>
 - AzureHound usage — <https://github.com/SpecterOps/AzureHound>
 - MITRE ATT&CK Enterprise — <https://attack.mitre.org/>

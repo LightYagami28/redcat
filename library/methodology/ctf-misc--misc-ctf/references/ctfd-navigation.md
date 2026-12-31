@@ -1,10 +1,14 @@
 # Preserved source: ctfd-navigation.md
 
-This reference is a debrandized preservation copy of imported CTF-skill material. It keeps technical techniques, code patterns, workflows, and decision cues while removing challenge, platform, and competition branding. Treat it as a domain knowledge bank loaded after the concise SKILL.md routing guidance.
+This reference is a debrandized preservation copy of imported CTF-skill
+material. It keeps technical techniques, code patterns, workflows, and decision
+cues while removing challenge, platform, and competition branding. Treat it as a
+domain knowledge bank loaded after the concise SKILL.md routing guidance.
 
 # CTFd Platform Navigation (No Browser)
 
-Programmatic interaction with CTFd-based CTF platforms via REST API. Eliminates browser dependency during competitions.
+Programmatic interaction with CTFd-based CTF platforms via REST API. Eliminates
+browser dependency during competitions.
 
 ## Table of Contents
 
@@ -53,9 +57,11 @@ curl -s "$CTF_URL/login" | grep -oE 'name="nonce"'
 
 ## Authentication
 
-CTFd supports two auth methods: session cookies (login flow) and API tokens (recommended).
+CTFd supports two auth methods: session cookies (login flow) and API tokens
+(recommended).
 
-**Important:** When CTFd is detected, **ask the user for their API token**. Tokens are not provided by default — the user must generate one
+**Important:** When CTFd is detected, **ask the user for their API token**.
+Tokens are not provided by default — the user must generate one
 
 ### Method 1: API Token (Recommended)
 
@@ -94,7 +100,8 @@ curl -sb cookies.txt -c cookies.txt -X POST "$CTF_URL/login" \
 curl -s -b cookies.txt "$CTF_URL/api/v1/users/me" | jq.
 ```
 
-**Key insight:** The nonce is a CSRF token required for form-based login. API token auth bypasses this entirely — always prefer tokens when available.
+**Key insight:** The nonce is a CSRF token required for form-based login. API
+token auth bypasses this entirely — always prefer tokens when available.
 
 -
 
@@ -164,7 +171,8 @@ curl -s -H "Authorization: Token $CTF_TOKEN" "$CTF_URL/api/v1/challenges/$CHALL_
 
 ## Download Challenge Files
 
-CTFd serves files with token-signed URLs. Extract them from challenge details and download:
+CTFd serves files with token-signed URLs. Extract them from challenge details
+and download:
 
 ```bash
 # Get file URLs from challenge
@@ -181,7 +189,9 @@ for f in $FILES; do
 done
 ```
 
-**Key insight:** File URLs include a query-string token (`?token=...`) that authenticates the download. The token is time-limited — re-fetch the challenge details if downloads return 403.
+**Key insight:** File URLs include a query-string token (`?token=...`) that
+authenticates the download. The token is time-limited — re-fetch the challenge
+details if downloads return 403.
 
 -
 
@@ -205,7 +215,8 @@ curl -s -X POST -H "Authorization: Token $CTF_TOKEN" \
 | `ratelimited` | Too many attempts (default: 10/min) |
 | `paused` | CTF is paused |
 
-**Key insight:** Rate limit is 10 incorrect submissions per minute per user. Space out brute-force attempts or you get locked out temporarily.
+**Key insight:** Rate limit is 10 incorrect submissions per minute per user.
+Space out brute-force attempts or you get locked out temporarily.
 
 -
 

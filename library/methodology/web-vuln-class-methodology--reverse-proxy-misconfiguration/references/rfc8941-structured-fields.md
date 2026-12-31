@@ -8,13 +8,20 @@
 
 ## 1. Introduction
 
-Structured Fields define set of data types and associated algorithms intended to make it easier and safer to define and handle HTTP header and trailer fields. It provides common syntax that is more restrictive than traditional HTTP field values.
+Structured Fields define set of data types and associated algorithms intended to
+make it easier and safer to define and handle HTTP header and trailer fields. It
+provides common syntax that is more restrictive than traditional HTTP field
+values.
 
 ### 1.1. Intentionally Strict Processing
 
-Structured Fields processing is intentionally strict. If value does not conform to defined grammar exactly, parsing fails entirely than attempting to recover. This design prevents parsing differentials that lead to security vulnerabilities such as request smuggling and cache poisoning.
+Structured Fields processing is intentionally strict. If value does not conform
+to defined grammar exactly, parsing fails entirely than attempting to recover.
+This design prevents parsing differentials that lead to security vulnerabilities
+such as request smuggling and cache poisoning.
 
-Key rule: if document implementing structured fields contains parsing failure, entire field is discarded. There is no attempt to recover or use partial data.
+Key rule: if document implementing structured fields contains parsing failure,
+entire field is discarded. There is no attempt to recover or use partial data.
 
 ---
 
@@ -27,7 +34,8 @@ When defining new HTTP field that uses Structured Fields, specification MUST:
 - Define semantics of field value and its members
 - Specify error handling behavior for field
 
-Structured field value SHOULD NOT be used as replacement for existing field definition unless new field has different name.
+Structured field value SHOULD NOT be used as replacement for existing field
+definition unless new field has different name.
 
 ---
 
@@ -42,7 +50,8 @@ sf-list       = list-member *( OWS "," OWS list-member )
 list-member   = sf-item / inner-list
 ```
 
-Empty List is represented by not sending header field at all (empty string is parsing error).
+Empty List is represented by not sending header field at all (empty string is
+parsing error).
 
 #### 3.1.1. Inner Lists
 
@@ -76,11 +85,14 @@ member-key     = key
 member-value   = sf-item / inner-list
 ```
 
-If key appears multiple times, last value wins (all entries are retained but only last is used for lookup). This is important for security: implementations MUST handle duplicate keys consistently.
+If key appears multiple times, last value wins (all entries are retained but
+only last is used for lookup). This is important for security: implementations
+MUST handle duplicate keys consistently.
 
 ### 3.3. Items
 
-Basic data type in Structured Fields. Item can be one of: Integer, Decimal, String, Token, Byte Sequence, or Boolean, along with optional Parameters.
+Basic data type in Structured Fields. Item can be one of: Integer, Decimal,
+String, Token, Byte Sequence, or Boolean, along with optional Parameters.
 
 ```
 sf-item = bare-item parameters
@@ -89,7 +101,9 @@ bare-item = sf-integer / sf-decimal / sf-string / sf-token / sf-binary / sf-bool
 
 #### 3.3.1. Integers
 
-Integers have range of -999,999,999,999,999 to 999,999,999,999,999 (15 digits). This range is chosen to be safely representable in both 64-bit integers and IEEE 754 double-precision floats.
+Integers have range of -999,999,999,999,999 to 999,999,999,999,999 (15 digits).
+This range is chosen to be safely representable in both 64-bit integers and IEEE
+754 double-precision floats.
 
 ```
 sf-integer = ["-"] 1*15DIGIT
@@ -114,7 +128,9 @@ unescaped = %x20-21 / %x23-5B / %x5D-7E   ; visible ASCII except " and \
 escaped   = "\" ( DQUOTE / "\" )
 ```
 
-Important: only `"` and `\` may be escaped. Strings MUST NOT contain characters outside range 0x20-0x7E. This restriction prevents injection of control characters.
+Important: only `"` and `\` may be escaped. Strings MUST NOT contain characters
+outside range 0x20-0x7E. This restriction prevents injection of control
+characters.
 
 #### 3.3.4. Tokens
 
@@ -146,19 +162,24 @@ boolean    = "0" / "1"
 
 ### 4.1. Serializing Structured Fields
 
-Serialization is process of converting structured field value from its data model into textual representation.
+Serialization is process of converting structured field value from its data
+model into textual representation.
 
 Key serialization rules:
 
-- Each serializer function takes specific data type and returns ASCII string or raises error
-- If serialization fails (e.g., value out of range), entire field MUST NOT be sent
-- Serialization produces canonical form; different inputs MAY produce same output
+- Each serializer function takes specific data type and returns ASCII string or
+  raises error
+- If serialization fails (e.g., value out of range), entire field MUST NOT be
+  sent
+- Serialization produces canonical form; different inputs MAY produce same
+  output
 
 ### 4.2. Parsing Structured Fields
 
 Parsing converts textual representation into structured data model.
 
-**Critical error handling rule:** If parsing fails at any point, entire field value MUST be discarded. There is no error recovery or partial parsing.
+**Critical error handling rule:** If parsing fails at any point, entire field
+value MUST be discarded. There is no error recovery or partial parsing.
 
 Parsing algorithm:
 
@@ -177,7 +198,8 @@ Key parsing subroutines:
 
 #### 4.2.2. Parsing Dictionary
 
-1. Parse first member-key, optionally "=" and member-value (default: Boolean true)
+1. Parse first member-key, optionally "=" and member-value (default: Boolean
+   true)
 2. Parse parameters
 3. While there is more input: expect OWS, comma, OWS, then parse next member
 4. If trailing comma exists without subsequent member, FAIL
@@ -225,16 +247,34 @@ Key parsing subroutines:
 
 ## 6. Security Considerations
 
-Structured fields are designed to be parsed and serialized in strict and deterministic way. Because ambiguous or loosely-specified field value syntax has been root cause of many HTTP security vulnerabilities (including request smuggling, response splitting, and cache poisoning), structured fields intentionally provide no room for variation in parsing.
+Structured fields are designed to be parsed and serialized in strict and
+deterministic way. Because ambiguous or loosely-specified field value syntax has
+been root cause of many HTTP security vulnerabilities (including request
+smuggling, response splitting, and cache poisoning), structured fields
+intentionally provide no room for variation in parsing.
 
 Key security properties:
 
-- **Strict parsing with total failure**: If any portion of structured field value cannot be parsed, entire value is discarded. This prevents attackers from exploiting parser differentials between HTTP implementations.
-- **No control characters in strings**: Strings cannot contain characters below 0x20 or above 0x7E, preventing injection of CR, LF, NUL, and other control characters.
-- **Canonical serialization**: serialization algorithm produces single canonical form, reducing serialization differentials.
-- **Bounded numeric ranges**: Integer and decimal ranges are bounded to values safely representable in common programming types, preventing overflow attacks.
-- **No ambiguous escaping**: Only `\` and `"` can be escaped in strings, preventing confusion about escape semantics.
+- **Strict parsing with total failure**: If any portion of structured field
+  value cannot be parsed, entire value is discarded. This prevents attackers
+  from exploiting parser differentials between HTTP implementations.
+- **No control characters in strings**: Strings cannot contain characters below
+  0x20 or above 0x7E, preventing injection of CR, LF, NUL, and other control
+  characters.
+- **Canonical serialization**: serialization algorithm produces single canonical
+  form, reducing serialization differentials.
+- **Bounded numeric ranges**: Integer and decimal ranges are bounded to values
+  safely representable in common programming types, preventing overflow attacks.
+- **No ambiguous escaping**: Only `\` and `"` can be escaped in strings,
+  preventing confusion about escape semantics.
 
-**Differential parsing risk:** Despite these protections, if implementation does not strictly follow parsing algorithm (e.g., by being lenient about certain syntax violations), it could produce different interpretation than strict parser. This differential can be exploited in same way as traditional HTTP parsing differentials. Therefore, implementations MUST follow parsing algorithm exactly as specified.
+**Differential parsing risk:** Despite these protections, if implementation does
+not strictly follow parsing algorithm (e.g., by being lenient about certain
+syntax violations), it could produce different interpretation than strict
+parser. This differential can be exploited in same way as traditional HTTP
+parsing differentials. Therefore, implementations MUST follow parsing algorithm
+exactly as specified.
 
-Structured fields do not address security issues in semantics of field values themselves. Applications MUST still validate that parsed values are within expected ranges and semantically correct.
+Structured fields do not address security issues in semantics of field values
+themselves. Applications MUST still validate that parsed values are within
+expected ranges and semantically correct.

@@ -21,7 +21,8 @@ python agent.py detect --phishlet office365.yaml
 
 ### `parse_phishlet(phishlet_path)` — Analyze phishlet configuration
 
-Extracts proxy hosts, auth tokens, credential fields. Determines MFA bypass capability.
+Extracts proxy hosts, auth tokens, credential fields. Determines MFA bypass
+capability.
 
 ### `analyze_session_log(log_file)` — Parse Evilginx session captures
 

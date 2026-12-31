@@ -13,13 +13,17 @@ description: 前端 JavaScript 前后端交互 API 安全审计工具。用于�
 
 ## 核心目标
 
-1. 严格提取所有前后端交互 API，不遗漏 wrapper、二次封装、字符串拼接、模板字面量、OpenAPI 生成客户端、GraphQL、WebSocket、SignalR、ASP.NET 特殊调用。
-2. **全量 API 台账是硬性产物**：不论是否动态验证、不论风险高低、不论参数是否完整，每个发现的接口都必须进入 `api_inventory_full.*` 和报告“完整 API 台账”章节；不能只写高危、只写已验证、只写摘要。
+1. 严格提取所有前后端交互 API，不遗漏 wrapper、二次封装、字符串拼接、模板字面量、OpenAPI
+   生成客户端、GraphQL、WebSocket、SignalR、ASP.NET 特殊调用。
+2. **全量 API 台账是硬性产物**：不论是否动态验证、不论风险高低、不论参数是否完整，每个发现的接口都必须进入
+   `api_inventory_full.*` 和报告“完整 API 台账”章节；不能只写高危、只写已验证、只写摘要。
 3. 对每个接口还原：`方法 + baseURL + 路径 + 参数来源 + 认证上下文 + 调用位置 + 响应关键字段 + 安全测试建议`。
 4. 请求参数逻辑必须尽量从代码中恢复，不能只写“参数未知”；确实未知时也要给出字段缺失原因、候选参数来源和手工发包占位建议。
-5. 对授权 Host 上的接口，默认必须构造测试参数做动态请求验证；无有效登录态也要执行 `NoAuth` 请求，不能仅因“无登录态”标记 `StaticOnly`。
+5. 对授权 Host 上的接口，默认必须构造测试参数做动态请求验证；无有效登录态也要执行 `NoAuth` 请求，不能仅因“无登录态”标记
+   `StaticOnly`。
 6. 对**无身份凭证也返回具体业务信息**或业务成功响应的接口，必须单独列入报告并给出响应证据。
-7. 对**删除/清空/停用/重置/批量修改类接口**，优先做低副作用动态探测：无认证请求、缺失/非法/不存在 ID、`dryRun/validateOnly` 参数、测试 canary 参数；只有在无授权 Host、用户明确禁止发包、或无法构造低副作用探测时，才标为 `StaticOnly`。
+7. 对**删除/清空/停用/重置/批量修改类接口**，优先做低副作用动态探测：无认证请求、缺失/非法/不存在 ID、`dryRun/validateOnly`
+   参数、测试 canary 参数；只有在无授权 Host、用户明确禁止发包、或无法构造低副作用探测时，才标为 `StaticOnly`。
 
 ---
 
@@ -30,11 +34,14 @@ description: 前端 JavaScript 前后端交互 API 安全审计工具。用于�
 只要提供了授权测试 Host，就不能停留在静态台账：
 
 - 每个接口至少生成并尽量执行一条动态验证请求。
-- 没有有效登录态时，仍然执行 `NoAuth`：删除 Cookie、Authorization、X-Token、CSRF、租户头等认证字段，观察后端是否返回登录拦截、权限拒绝、参数错误、业务数据或成功响应。
-- 对所有 `POST` 且 `Content-Type: application/json` 或 body 形态未知的接口，除基于代码恢复出的参数请求外，至少额外执行一次空 JSON `{}`
+- 没有有效登录态时，仍然执行 `NoAuth`：删除
+  Cookie、Authorization、X-Token、CSRF、租户头等认证字段，观察后端是否返回登录拦截、权限拒绝、参数错误、业务数据或成功响应。
+- 对所有 `POST` 且 `Content-Type: application/json` 或 body
+  形态未知的接口，除基于代码恢复出的参数请求外，至少额外执行一次空 JSON `{}`
   请求，用于识别“空体也会返回业务数据/业务状态”的接口，不能因为未还原参数而跳过这一步。
 - 有弱口令/普通用户/人工登录态时，继续执行 `WeakCredentialAuth` 或 `LowPriv`。
-- 有可控参数时，构造 `ParamTamper` 请求，观察后端是否真正校验 `id/userId/tenantId/orgId/roleId/fileId/path/url/status/isAdmin`。
+- 有可控参数时，构造 `ParamTamper` 请求，观察后端是否真正校验
+  `id/userId/tenantId/orgId/roleId/fileId/path/url/status/isAdmin`。
 - 动态请求的响应必须入报告：HTTP 状态、业务 `code/msg/success/data`、关键字段摘要、是否后端成功、是否泄露业务数据。
 
 ### 测试参数构造规则
@@ -43,10 +50,14 @@ description: 前端 JavaScript 前后端交互 API 安全审计工具。用于�
 
 1. 使用前端默认值、表单初始值、分页参数、路由参数、TS 类型、mock 示例中的字段。
 2. 查询类接口优先使用低影响参数：`pageNum=1&pageSize=10`、`keyword=test`、`status=`、`id=1`。
-3. 详情/文件类接口若缺少 ID，尝试从列表接口响应、路由参数、前端示例、mock 数据中取一个候选 ID；没有 ID 时使用 `1/0/-1/999999999` 并记录为占位探测。
-4. 对 `POST` JSON 接口，若参数无法稳定还原、或希望先判断是否存在默认列表/默认响应，至少补发一次空 JSON `{}`；该请求可与 `NoAuth`、`LowPriv` 等模式组合记录。
-5. 写操作/高副作用接口使用 canary 和低副作用参数：`id=-1/0/999999999`、`name=audit_probe_{timestamp}`、`remark=security_test_noop`、`dryRun=true`、`validateOnly=true`、`preview=true`、`force=false`。
-6. 文件上传、导入、执行任务类接口优先发送缺文件、空文件名、非法 ID 或 `dryRun/preview` 请求，观察是否先鉴权、是否返回业务成功、是否暴露路径/任务 ID；不要上传真实敏感文件。
+3. 详情/文件类接口若缺少 ID，尝试从列表接口响应、路由参数、前端示例、mock 数据中取一个候选 ID；没有 ID 时使用
+   `1/0/-1/999999999` 并记录为占位探测。
+4. 对 `POST` JSON 接口，若参数无法稳定还原、或希望先判断是否存在默认列表/默认响应，至少补发一次空 JSON `{}`；该请求可与
+   `NoAuth`、`LowPriv` 等模式组合记录。
+5. 写操作/高副作用接口使用 canary
+   和低副作用参数：`id=-1/0/999999999`、`name=audit_probe_{timestamp}`、`remark=security_test_noop`、`dryRun=true`、`validateOnly=true`、`preview=true`、`force=false`。
+6. 文件上传、导入、执行任务类接口优先发送缺文件、空文件名、非法 ID 或 `dryRun/preview`
+   请求，观察是否先鉴权、是否返回业务成功、是否暴露路径/任务 ID；不要上传真实敏感文件。
 
 ### 高副作用接口动态探测规则
 
@@ -55,7 +66,8 @@ description: 前端 JavaScript 前后端交互 API 安全审计工具。用于�
 - `NoAuth` 原样请求或缺少必要参数请求，用于判断是否先鉴权。
 - 使用不存在 ID / 非法 ID / 空数组 / canary 字段，触发参数校验或权限校验。
 - 如果接口支持 `dryRun`、`validateOnly`、`preview`、`checkOnly`、`force=false`，优先使用这些参数。
-- 若后端对低副作用探测返回业务成功，例如 `success=true`、`code=0/200`、返回任务 ID、创建/更新后的对象、下载地址、文件路径，必须作为“后端成功响应”写入报告，并标记需要人工确认是否发生真实状态变更。
+- 若后端对低副作用探测返回业务成功，例如 `success=true`、`code=0/200`、返回任务
+  ID、创建/更新后的对象、下载地址、文件路径，必须作为“后端成功响应”写入报告，并标记需要人工确认是否发生真实状态变更。
 
 只有以下情况才允许 `StaticOnly`：
 
@@ -65,7 +77,8 @@ description: 前端 JavaScript 前后端交互 API 安全审计工具。用于�
 
 `StaticOnly` 必须写明具体阻断原因和建议的人工验证步骤，不能使用“无有效登录态”作为唯一理由。
 
-禁止在报告中使用类似“`StaticOnly` 表示因无有效登录态或接口含写操作，未进行动态请求验证，仅做静态提取登记”的笼统注释；这会掩盖应执行的 NoAuth 和低副作用探测。
+禁止在报告中使用类似“`StaticOnly` 表示因无有效登录态或接口含写操作，未进行动态请求验证，仅做静态提取登记”的笼统注释；这会掩盖应执行的
+NoAuth 和低副作用探测。
 
 ---
 
@@ -78,7 +91,8 @@ description: 前端 JavaScript 前后端交互 API 安全审计工具。用于�
 - `/js-route-guard-audit` 输出的后台路由、权限码、菜单、按钮权限、隐藏页面、运行时登录流、弱口令小字典结果及关联 API。
 - `source_path` 中源码、`dist/`、`.map`、`.env*`、`config*.js/json`、内嵌配置、生成客户端代码。
 - `output_path/deobfuscated/` 中的还原 JS。
-- `output_path/runtime_assets/` 中登录页、登录提交、登录成功首屏和高价值后台路由触发的 JS/chunk/source map/HAR/资源清单。
+- `output_path/runtime_assets/` 中登录页、登录提交、登录成功首屏和高价值后台路由触发的 JS/chunk/source
+  map/HAR/资源清单。
 
 ---
 
@@ -202,7 +216,8 @@ baseURL 的解析顺序：
 - `qs.stringify()` / URLSearchParams
 - spread 合并：`{ ...query, tenantId, deptId }`
 - 条件拼接：`if (id) params.id = id`
-- 请求拦截器追加：`tenantId`, `orgId`, `Authorization`, `csrf`, `nonce`, `timestamp`, `sign`
+- 请求拦截器追加：`tenantId`, `orgId`, `Authorization`, `csrf`, `nonce`, `timestamp`,
+  `sign`
 - source map、mock、注释、示例请求
 - GraphQL variables 和 operation 定义
 
@@ -269,7 +284,8 @@ baseURL 的解析顺序：
 
 ### 登录态运行时输入
 
-如果 `runtime_assets/login_flow.md` 或 `/js-route-guard-audit` 表明弱口令/人工辅助登录成功，必须把登录后认证上下文纳入 API 验证输入，并明确区分验证模式：
+如果 `runtime_assets/login_flow.md` 或 `/js-route-guard-audit`
+表明弱口令/人工辅助登录成功，必须把登录后认证上下文纳入 API 验证输入，并明确区分验证模式：
 
 | 模式 | 用途 |
 | ------ | ------ |
@@ -386,7 +402,8 @@ baseURL 的解析顺序：
 
 若返回值中出现以下字段，必须重点关注：
 
-- `url`, `path`, `filePath`, `fileUrl`, `docPath`, `ossKey`, `objectKey`, `downloadUrl`, `previewUrl`
+- `url`, `path`, `filePath`, `fileUrl`, `docPath`, `ossKey`, `objectKey`,
+  `downloadUrl`, `previewUrl`
 
 处理要求：
 
@@ -524,9 +541,11 @@ baseURL 的解析顺序：
 
 - `参数来源` 必须写清来自函数签名、表单模型、路由参数、TS 类型、mock、默认值、interceptor 注入或未知原因。
 - `调用位置` 尽量包含文件:行号；构建产物至少包含 bundle 文件名、函数名/关键字符串/offset。
-- `风险标签` 可多选：`Admin`、`User`、`Role`、`Tenant`、`File`、`Export`、`Import`、`Upload`、`Config`、`Log`、`Task`、`WriteAction`、`NoAuthCandidate`、`LowPrivCandidate`、`Unknown`。
+- `风险标签`
+  可多选：`Admin`、`User`、`Role`、`Tenant`、`File`、`Export`、`Import`、`Upload`、`Config`、`Log`、`Task`、`WriteAction`、`NoAuthCandidate`、`LowPrivCandidate`、`Unknown`。
 - `验证状态` 是动态验证状态，不影响是否进入台账。
-- 如果接口数量很大，`api_audit/{project_name}_js_api_audit_*.md` 仍必须包含全量表；最终总报告也必须附带或嵌入全量台账，不能只给“见高危接口”。
+- 如果接口数量很大，`api_audit/{project_name}_js_api_audit_*.md`
+  仍必须包含全量表；最终总报告也必须附带或嵌入全量台账，不能只给“见高危接口”。
 
 状态取值：
 
@@ -582,7 +601,8 @@ baseURL 的解析顺序：
 | ID | 模式 | 请求摘要 | 成功判定字段 | 响应关键字段 | 影响 | 证据文件 |
 |----|------|----------|--------------|--------------|------|----------|
 
-响应关键字段要具体，例如 `total=23`、`records[0].username=...`、`data.token存在`、`taskId=...`、`fileUrl=...`；敏感值脱敏，但不能只写“有响应”。
+响应关键字段要具体，例如
+`total=23`、`records[0].username=...`、`data.token存在`、`taskId=...`、`fileUrl=...`；敏感值脱敏，但不能只写“有响应”。
 
 ### 7. LowPriv / ParamTamper 候选清单
 
@@ -596,7 +616,9 @@ baseURL 的解析顺序：
 | ID | 方法 | URL | 触发页面/路由 | 认证上下文来源 | 响应特征 | 后续风险判断 |
 |----|------|-----|---------------|----------------|----------|--------------|
 
-重点覆盖登录后自动请求的 `userInfo/menu/permission/router/config`，以及少量高价值后台读取接口。若没有成功登录或因验证码/MFA跳过，写 `N/A` 并说明原因。
+重点覆盖登录后自动请求的
+`userInfo/menu/permission/router/config`，以及少量高价值后台读取接口。若没有成功登录或因验证码/MFA跳过，写
+`N/A` 并说明原因。
 
 ### 8. 高副作用接口探测台账
 
@@ -702,8 +724,10 @@ Accept: */*
 - [ ] 最终报告或 API 审计报告没有只列高危/已验证接口；未验证接口也进入完整 API 台账。
 - [ ] 授权 Host 存在时，每个接口至少构造并尽量执行一条动态验证请求；无登录态也已执行 NoAuth。
 - [ ] 对所有 `POST` JSON 或 body 形态未知接口，已额外尝试空 JSON `{}` 探测，或明确说明为何不能发送该请求。
-- [ ] 写操作/高副作用接口已尝试 NoAuth、非法/不存在 ID、canary 或 dryRun/validateOnly 等低副作用探测；未执行时有明确阻断原因。
-- [ ] 若存在运行时登录流，已把登录后 token/cookie/storage/header 和新增 chunk/source map 纳入 API 提取与验证模式。
+- [ ] 写操作/高副作用接口已尝试 NoAuth、非法/不存在 ID、canary 或 dryRun/validateOnly
+  等低副作用探测；未执行时有明确阻断原因。
+- [ ] 若存在运行时登录流，已把登录后 token/cookie/storage/header 和新增 chunk/source map 纳入 API
+  提取与验证模式。
 - [ ] 参数已从函数签名、表单、状态、路由、TS 类型、FormData、序列化逻辑中尽量恢复。
 - [ ] 已单独列出 NoAuth 有效响应接口，并给出具体响应证据字段。
 - [ ] 已单独列出所有后端业务成功响应，包含 HTTP 状态、业务 code/msg、关键 data 字段和影响判断。

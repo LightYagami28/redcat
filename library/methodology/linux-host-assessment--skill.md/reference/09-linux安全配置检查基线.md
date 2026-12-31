@@ -2163,7 +2163,8 @@ IPv6配置：
   # grep "^restrict" /etc/ntp.conf 
   ```
   
-- 通过grep命令查看/etc/ntp.conf中server|pool的配置（<IP or domain name>表示具体的服务器IP或域名），获取ntp服务器配置：
+- 通过grep命令查看/etc/ntp.conf中server|pool的配置（<IP or domain
+  name>表示具体的服务器IP或域名），获取ntp服务器配置：
 
   ```bash
   # grep -E "^(server|pool)" /etc/ntp.conf

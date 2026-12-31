@@ -7,7 +7,8 @@ description: macOS persistence and auto-start location guide. Use this skill whe
 
 **Google how to solve the problem before giving up.**
 
-This skill provides comprehensive guidance on macOS persistence mechanisms and auto-start locations for security testing and analysis.
+This skill provides comprehensive guidance on macOS persistence mechanisms and
+auto-start locations for security testing and analysis.
 
 > **⚠️ IMPORTANT**: Only use these techniques on systems you own or have explicit authorization to test. Unauthorized access is illegal.
 
@@ -133,7 +134,8 @@ cat ~/.zshrc | tail -5
 
 ## 3. Login Items
 
-**Location**: `~/Library/Application Support/com.apple.backgroundtaskmanagementagent`
+**Location**: `~/Library/Application
+Support/com.apple.backgroundtaskmanagementagent`
 
 **Trigger**: User login
 
@@ -420,6 +422,9 @@ sed -i '' '/malicious_command/d' ~/.zshrc
 ## References
 
 - [Beyond the good ol' LaunchAgents](https://theevilbit.github.io/beyond/)
-- [HackTricks macOS Persistence](https://book.hacktricks.xyz/pentesting/mac-os/mac-os-persistence)
-- [SpecterOps Audio Unit Plug-ins](https://posts.specterops.io/audio-unit-plug-ins-89d3434a882)
-- [Objective-See Finder Sync Extensions](https://objective-see.org/blog/blog_0x11.html)
+- [HackTricks macOS
+  Persistence](https://book.hacktricks.xyz/pentesting/mac-os/mac-os-persistence)
+- [SpecterOps Audio Unit
+  Plug-ins](https://posts.specterops.io/audio-unit-plug-ins-89d3434a882)
+- [Objective-See Finder Sync
+  Extensions](https://objective-see.org/blog/blog_0x11.html)

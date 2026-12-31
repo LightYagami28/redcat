@@ -40,18 +40,23 @@ mitre_attack:
 
 Use this skill when:
 
-- SOC analysts need to investigate QRadar offenses and correlate events across multiple log sources
-- Detection engineers build custom correlation rules to identify multi-stage attacks
-- Alert tuning is required to reduce false positive offenses and improve signal quality
+- SOC analysts need to investigate QRadar offenses and correlate events across
+  multiple log sources
+- Detection engineers build custom correlation rules to identify multi-stage
+  attacks
+- Alert tuning is required to reduce false positive offenses and improve signal
+  quality
 - The team migrates from basic event monitoring to behavior-based correlation
 
-**Do not use** for log source onboarding or parsing — that requires QRadar administrator access and DSM editor knowledge.
+**Do not use** for log source onboarding or parsing — that requires QRadar
+administrator access and DSM editor knowledge.
 
 ## Prerequisites
 
 - IBM QRadar SIEM 7.5+ with offense management enabled
 - AQL knowledge for ad-hoc event and flow queries
-- Log sources normalized with proper QID mappings (Windows, firewall, proxy, endpoint)
+- Log sources normalized with proper QID mappings (Windows, firewall, proxy,
+  endpoint)
 - User role with offense management, rule creation, and AQL search permissions
 - Reference sets/maps configured for whitelist and watchlist management
 
@@ -59,7 +64,8 @@ Use this skill when:
 
 ### Step 1: Investigate an Offense with AQL
 
-Open an offense in QRadar and query contributing events using AQL (Ariel Query Language):
+Open an offense in QRadar and query contributing events using AQL (Ariel Query
+Language):
 
 ```sql
 SELECT DATEFORMAT(startTime, 'yyyy-MM-dd HH:mm:ss') AS event_time,
@@ -89,7 +95,8 @@ LIMIT 1000
 
 ### Step 2: Build a Custom Correlation Rule
 
-Create a multi-condition rule detecting brute force followed by successful login:
+Create a multi-condition rule detecting brute force followed by successful
+login:
 
 **Rule 1 — Brute Force Detection (Building Block):**
 
@@ -220,7 +227,8 @@ LIMIT 20
 Apply tuning:
 
 - Add high-frequency false positive sources to reference set exclusions
-- Increase event thresholds on noisy rules (e.g., 10 failed logins -> 25 for service accounts)
+- Increase event thresholds on noisy rules (e.g., 10 failed logins -> 25 for
+  service accounts)
 - Set offense coalescing to group related events under a single offense
 
 ### Step 6: Build Custom Dashboard for Correlation Monitoring
@@ -261,19 +269,29 @@ ORDER BY day
 
 ## Tools & Systems
 
-- **IBM QRadar SIEM**: Enterprise SIEM platform with event correlation, offense management, and AQL query engine
-- **QRadar Pulse**: Dashboard framework for building custom visualizations of offense and event metrics
-- **QRadar API**: RESTful API for automating reference set management, offense operations, and rule deployment
-- **QRadar Use Case Manager**: App for mapping detection rules to MITRE ATT&CK framework coverage
-- **QRadar Assistant**: AI-powered analysis tool helping analysts investigate offenses with natural language
+- **IBM QRadar SIEM**: Enterprise SIEM platform with event correlation, offense
+  management, and AQL query engine
+- **QRadar Pulse**: Dashboard framework for building custom visualizations of
+  offense and event metrics
+- **QRadar API**: RESTful API for automating reference set management, offense
+  operations, and rule deployment
+- **QRadar Use Case Manager**: App for mapping detection rules to MITRE ATT&CK
+  framework coverage
+- **QRadar Assistant**: AI-powered analysis tool helping analysts investigate
+  offenses with natural language
 
 ## Common Scenarios
 
-- **Brute Force to Compromise**: Correlate failed auth events with subsequent successful login from same source
-- **Lateral Movement Chain**: Track authentication events across multiple internal hosts from a single source
-- **C2 Beaconing**: Correlate periodic DNS queries with low-entropy payloads to unusual domains
-- **Privilege Escalation**: Correlate user account changes (group additions) with prior suspicious authentication
-- **Data Exfiltration**: Correlate large outbound flow volumes with prior internal reconnaissance activity
+- **Brute Force to Compromise**: Correlate failed auth events with subsequent
+  successful login from same source
+- **Lateral Movement Chain**: Track authentication events across multiple
+  internal hosts from a single source
+- **C2 Beaconing**: Correlate periodic DNS queries with low-entropy payloads to
+  unusual domains
+- **Privilege Escalation**: Correlate user account changes (group additions)
+  with prior suspicious authentication
+- **Data Exfiltration**: Correlate large outbound flow volumes with prior
+  internal reconnaissance activity
 
 ## Output Format
 

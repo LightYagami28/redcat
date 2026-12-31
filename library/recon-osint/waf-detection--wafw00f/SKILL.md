@@ -12,9 +12,13 @@ metadata:
 
 # wafw00f
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-WAF fingerprinting via crafted HTTP probes. Use before content discovery, injection testing, or active scanning to know what protection is in place.
+WAF fingerprinting via crafted HTTP probes. Use before content discovery,
+injection testing, or active scanning to know what protection is in place.
 
 ## Quick start
 
@@ -44,7 +48,8 @@ wafw00f -v https://target.com
 [-] No WAF detected by the generic detection
 ```
 
-No detection does not mean no WAF — some WAFs are passive (log-only) or use custom signatures not in wafw00f's database.
+No detection does not mean no WAF — some WAFs are passive (log-only) or use
+custom signatures not in wafw00f's database.
 
 ## Integration in workflow
 
@@ -54,4 +59,5 @@ Run after initial HTTP fingerprinting and before:
 - Active injection testing (SQLi, XSS)
 - Nuclei scanning
 
-Result informs bypass strategy — see `offensive-techniques/web-exploit-technique/references/waf-bypass.md`.
+Result informs bypass strategy — see
+`offensive-techniques/web-exploit-technique/references/waf-bypass.md`.

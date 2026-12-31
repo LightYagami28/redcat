@@ -2,7 +2,8 @@
 
 ## Cloudflare
 
-**Detection**: `cf-ray` header, `__cfduid`/`__cf_bm` cookies, "Attention Required!" page, "challenge-platform" in response.
+**Detection**: `cf-ray` header, `__cfduid`/`__cf_bm` cookies, "Attention
+Required!" page, "challenge-platform" in response.
 
 **Inspection Limits**: ~128KB body (free tier).
 
@@ -15,7 +16,8 @@
 5. `%0A` newline injection in headers
 
 **SQLi**: `/*!50000UNION*/+/*!50000SELECT*/` versioned comments often bypass.
-**XSS**: `<svg/onload=alert(1)>`, `<details/open/ontoggle=alert(1)>`, `String.fromCharCode()` for strings.
+**XSS**: `<svg/onload=alert(1)>`, `<details/open/ontoggle=alert(1)>`,
+`String.fromCharCode()` for strings.
 
 ---
 
@@ -23,7 +25,8 @@
 
 **Detection**: `x-amzn-RequestId` header, AWS-formatted 403.
 
-**Inspection Limits**: 8KB default (lowest among major cloud WAFs); configurable 16/32/64KB.
+**Inspection Limits**: 8KB default (lowest among major cloud WAFs); configurable
+16/32/64KB.
 
 **Top Bypasses**:
 
@@ -39,7 +42,8 @@ Check actual limit by testing padding sizes (8/16/32/64KB).
 
 ## Akamai (Kona Site Defender)
 
-**Detection**: `AkamaiGHost` header, `Reference #XX.XXXXXXXX.XXXXXXXXXX.XXXXXXXX` in error page.
+**Detection**: `AkamaiGHost` header, `Reference
+#XX.XXXXXXXX.XXXXXXXXXX.XXXXXXXX` in error page.
 
 **Top Bypasses**:
 
@@ -53,7 +57,8 @@ Check actual limit by testing padding sizes (8/16/32/64KB).
 
 ## Imperva / Incapsula
 
-**Detection**: `incap_ses_*` cookies, `visid_incap_*` cookies, `_Incapsula_Resource` path.
+**Detection**: `incap_ses_*` cookies, `visid_incap_*` cookies,
+`_Incapsula_Resource` path.
 
 **Top Bypasses**:
 
@@ -67,7 +72,8 @@ Check actual limit by testing padding sizes (8/16/32/64KB).
 
 ## F5 BIG-IP ASM
 
-**Detection**: `TS` cookies (`TS01xxxxxx`), `BigIP`/`BIGipServer` in headers, `F5` in errors.
+**Detection**: `TS` cookies (`TS01xxxxxx`), `BigIP`/`BIGipServer` in headers,
+`F5` in errors.
 
 **Top Bypasses**:
 
@@ -93,14 +99,16 @@ Check actual limit by testing padding sizes (8/16/32/64KB).
 **CRS Rules**:
 
 - Rule 942100 (SQLi): `CASE WHEN ... THEN ... END` bypasses `UNION SELECT`
-- Rule 941100 (XSS): `<svg><animate onbegin=alert(1)>` or `<math><mi><table><mglyph><svg><mtext><style><img src onerror=alert(1)>`
+- Rule 941100 (XSS): `<svg><animate onbegin=alert(1)>` or
+  `<math><mi><table><mglyph><svg><mtext><style><img src onerror=alert(1)>`
 - Anomaly scoring: minimal single-keyword payloads stay below threshold
 
 ---
 
 ## Azure WAF (App Gateway / Front Door)
 
-**Detection**: `x-ms-*` headers, `Microsoft-Azure-Application-Gateway` in headers.
+**Detection**: `x-ms-*` headers, `Microsoft-Azure-Application-Gateway` in
+headers.
 **Limit**: 128KB default body inspection.
 
 **Top Bypasses**:
@@ -109,7 +117,8 @@ Check actual limit by testing padding sizes (8/16/32/64KB).
 2. URL encoding + Unicode normalization chains
 3. CRLF header injection
 4. Custom rule regex gaps
-5. `Content-Type: application/xml` when endpoint expects JSON (.NET backends accept both)
+5. `Content-Type: application/xml` when endpoint expects JSON (.NET backends
+   accept both)
 
 ---
 
@@ -117,22 +126,28 @@ Check actual limit by testing padding sizes (8/16/32/64KB).
 
 **Detection**: `barra_counter_session` cookie, "Barracuda" in errors.
 
-**Top Bypasses**: Double URL encoding, null byte (`%00`), body padding >64KB, HPP with same-field different-name params, `%252e%252e%252f` path traversal.
+**Top Bypasses**: Double URL encoding, null byte (`%00`), body padding >64KB,
+HPP with same-field different-name params, `%252e%252e%252f` path traversal.
 
 ---
 
 ## Sucuri WAF
 
-**Detection**: `x-sucuri-id` header, "Access Denied - Sucuri Website Firewall" page.
+**Detection**: `x-sucuri-id` header, "Access Denied - Sucuri Website Firewall"
+page.
 
-**Top Bypasses**: Case randomization (rulesets case-sensitive), hex/Unicode entities, uncommon HTML tags/event handlers, `Content-Type: text/plain` (skips body inspection).
+**Top Bypasses**: Case randomization (rulesets case-sensitive), hex/Unicode
+entities, uncommon HTML tags/event handlers, `Content-Type: text/plain` (skips
+body inspection).
 
 ---
 
 ## FortiWeb / NetScaler / General
 
-- **FortiWeb**: Content-Type swap, HPP second-occurrence, chunked TE, Unicode normalization.
-- **Citrix NetScaler**: Body padding, URL encoding variations, method override, charset tricks.
+- **FortiWeb**: Content-Type swap, HPP second-occurrence, chunked TE, Unicode
+  normalization.
+- **Citrix NetScaler**: Body padding, URL encoding variations, method override,
+  charset tricks.
 
 ---
 

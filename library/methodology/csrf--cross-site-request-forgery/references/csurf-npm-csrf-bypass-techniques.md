@@ -4,8 +4,10 @@
 
 Two bypass techniques:
 
-1. **Cookie tossing via subdomain XSS** — read `_csrf` secret, forge matching token, deliver via GET query parameter
-2. **Forged token via broken HMAC** — compute valid token using empty secret, no subdomain XSS required
+1. **Cookie tossing via subdomain XSS** — read `_csrf` secret, forge matching
+   token, deliver via GET query parameter
+2. **Forged token via broken HMAC** — compute valid token using empty secret, no
+   subdomain XSS required
 
 ## How csurf Works
 
@@ -29,7 +31,8 @@ Token format: `salt-hmac_value` (or `salt.hmac_value`).
 1. Secret in `_csrf` cookie in clear text — no signature/encryption
 2. No cookie signature checking — attacker can set arbitrary `_csrf` values
 3. `XSRF-TOKEN` cookie not validated — removing it → 200 OK
-4. Token accepted from GET/POST params — `req.body._csrf`, `req.query._csrf`, multiple headers
+4. Token accepted from GET/POST params — `req.body._csrf`, `req.query._csrf`,
+   multiple headers
 
 ### Step 1: Calculate valid token
 
@@ -57,13 +60,15 @@ document.cookie = "XSRF-TOKEN=attacker-pBdvpVWmRdpgaTY_hv7yvjLW3GU; domain=victi
 </form>
 ```
 
-Browser sends tossed `_csrf` cookie (attacker's secret); GET parameter fallback (`req.query._csrf`) validates against it.
+Browser sends tossed `_csrf` cookie (attacker's secret); GET parameter fallback
+(`req.query._csrf`) validates against it.
 
 ---
 
 ## Variant 2: Forged Token via Broken HMAC (No XSS Required)
 
-Flawed validation splits on separator and verifies only part of token — attacker computes HMAC over predictable value with empty key.
+Flawed validation splits on separator and verifies only part of token — attacker
+computes HMAC over predictable value with empty key.
 
 ```python
 import hmac, hashlib, base64

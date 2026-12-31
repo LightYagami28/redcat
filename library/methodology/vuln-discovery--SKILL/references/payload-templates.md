@@ -462,7 +462,8 @@ X-Host: attacker.com
 
 ## 9. Adaptive Refinement Patterns {#adaptive}
 
-These patterns apply *across all vector types* when initial payloads are filtered.
+These patterns apply *across all vector types* when initial payloads are
+filtered.
 
 ### WAF Evasion Framework
 
@@ -495,7 +496,9 @@ Level 9: Whitespace variants    <script\t>, <script\n>, <script/onerror>
 ```
 
 **Step 3: Context shifting**
-If the blocked payload doesn't work in one context, probe whether the same value appears in a different response context (headers, JSON, HTML attribute vs body) and adapt accordingly.
+If the blocked payload doesn't work in one context, probe whether the same value
+appears in a different response context (headers, JSON, HTML attribute vs body)
+and adapt accordingly.
 
 **Step 4: Alternative syntax**
 For every blocked element, enumerate syntactic alternatives:

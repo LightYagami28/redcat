@@ -10,7 +10,8 @@ Reference: <https://attack.mitre.org/techniques/T1098/005/>
 
 Related techniques exercised in the chain:
 
-- T1649 (Steal or Forge Authentication Certificates) — the PKINIT certificate used to authenticate.
+- T1649 (Steal or Forge Authentication Certificates) — the PKINIT certificate
+  used to authenticate.
 - T1550.003 / T1558 — using the recovered TGT/hash for movement.
 
 ## NIST Cybersecurity Framework 2.0

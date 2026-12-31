@@ -31,9 +31,12 @@ license: Apache-2.0
 ## When to Use
 
 - When auditing a Data Science team's model development pipeline (MLOps).
-- When developers are pulling untrusted, pre-trained `.pkl`, `.bin`, or `.pt` model files from public repositories like Hugging Face or Model Zoo.
-- To demonstrate how an attacker can execute arbitrary code (RCE) on the GPU cluster simply by the victim executing `model.load()`.
-- To establish a silent backdoor in an image classification or NLP model before it is deployed to production.
+- When developers are pulling untrusted, pre-trained `.pkl`, `.bin`, or `.pt`
+  model files from public repositories like Hugging Face or Model Zoo.
+- To demonstrate how an attacker can execute arbitrary code (RCE) on the GPU
+  cluster simply by the victim executing `model.load()`.
+- To establish a silent backdoor in an image classification or NLP model before
+  it is deployed to production.
 
 ## Prerequisites
 
@@ -143,9 +146,18 @@ flowchart TD
 
 ## 🔵 Blue Team Detection & Defense
 
-- **Migrate to SafeTensors**: Mandate the complete deprecation of Python `pickle` formats (`.bin`, `.pt`, `.pkl`) for sharing and loading model architectures. Exclusively enforce the use of `safetensors`, a secure format engineered by Hugging Face specifically immune to arbitrary code execution during deserialization.
-- **Cryptographic Provenance**: Verify the SHA256 cryptographic hashes of all downloaded model variants and datasets against the official author's signed release notes before integrating them into internal MLOps pipelines. Treat models like binary executables.
-- **CI/CD Isolation**: Never pass production Hugging Face API keys (`HF_TOKEN`) or AWS secrets into GitHub Actions or GitLab CI runners that automatically execute code from untrusted external Pull Requests.
+- **Migrate to SafeTensors**: Mandate the complete deprecation of Python
+  `pickle` formats (`.bin`, `.pt`, `.pkl`) for sharing and loading model
+  architectures. Exclusively enforce the use of `safetensors`, a secure format
+  engineered by Hugging Face specifically immune to arbitrary code execution
+  during deserialization.
+- **Cryptographic Provenance**: Verify the SHA256 cryptographic hashes of all
+  downloaded model variants and datasets against the official author's signed
+  release notes before integrating them into internal MLOps pipelines. Treat
+  models like binary executables.
+- **CI/CD Isolation**: Never pass production Hugging Face API keys (`HF_TOKEN`)
+  or AWS secrets into GitHub Actions or GitLab CI runners that automatically
+  execute code from untrusted external Pull Requests.
 
 ## Key Concepts
 
@@ -197,6 +209,8 @@ Critical infrastructure compromise originating from the AI supply chain. Attacke
 
 ## References
 
-- Hugging Face: [Security capabilities (SafeTensors vs Pickle)](https://huggingface.co/docs/hub/security-malware)
+- Hugging Face: [Security capabilities (SafeTensors vs
+  Pickle)](https://huggingface.co/docs/hub/security-malware)
 - Protect AI: [Model Insecure Deserialization (Pickle)](https://protectai.com/)
-- OWASP: [Top 10 for LLM Applications (LLM05: Supply Chain Vulnerabilities)](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
+- OWASP: [Top 10 for LLM Applications (LLM05: Supply Chain
+  Vulnerabilities)](https://owasp.org/www-project-top-10-for-large-language-model-applications/)

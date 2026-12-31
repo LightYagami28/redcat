@@ -1,6 +1,9 @@
 # Preserved source: games-and-vms-2.md
 
-This reference is a debrandized preservation copy of imported CTF-skill material. It keeps technical techniques, code patterns, workflows, and decision cues while removing challenge, platform, and competition branding. Treat it as a domain knowledge bank loaded after the concise SKILL.md routing guidance.
+This reference is a debrandized preservation copy of imported CTF-skill
+material. It keeps technical techniques, code patterns, workflows, and decision
+cues while removing challenge, platform, and competition branding. Treat it as a
+domain knowledge bank loaded after the concise SKILL.md routing guidance.
 
 # CTF Misc - Games, VMs & Constraint Solving (Part 2)
 
@@ -19,9 +22,11 @@ This reference is a debrandized preservation copy of imported CTF-skill material
 
 ## Cookie Checkpoint Game Brute-Forcing
 
-**Pattern:** Server-side game where selecting tiles increases score. Incorrect choice resets the game. Score tracked via session cookies.
+**Pattern:** Server-side game where selecting tiles increases score. Incorrect
+choice resets the game. Score tracked via session cookies.
 
-**Technique:** Save cookies before each guess, restore on failure to avoid resetting progress.
+**Technique:** Save cookies before each guess, restore on failure to avoid
+resetting progress.
 
 ```python
 import requests
@@ -53,13 +58,17 @@ def solve():
                 s.cookies.update(checkpoint)
 ```
 
-**Key insight:** Session cookies act as save states. Preserving and restoring cookies on failure enables deterministic brute-forcing without game reset penalties.
+**Key insight:** Session cookies act as save states. Preserving and restoring
+cookies on failure enables deterministic brute-forcing without game reset
+penalties.
 
 -
 
 ## Flask Session Cookie Game State Leakage
 
-**Pattern:** Flask game stores correct answers in signed session cookies. Use `flask-unsign -d` to decode the cookie and reveal server-side game state without playing.
+**Pattern:** Flask game stores correct answers in signed session cookies. Use
+`flask-unsign -d` to decode the cookie and reveal server-side game state without
+playing.
 
 ```bash
 # Decode Flask session cookie (no secret needed for reading)
@@ -76,15 +85,19 @@ flask-unsign -d -c '<cookie_value>'
 }
 ```
 
-**Key insight:** Flask session cookies are signed but not encrypted by default. `flask-unsign -d` decodes them without the secret key, exposing server-side game state including correct answers.
+**Key insight:** Flask session cookies are signed but not encrypted by default.
+`flask-unsign -d` decodes them without the secret key, exposing server-side game
+state including correct answers.
 
-**Detection:** Base64-looking session cookies with periods (`.`) separating segments. Flask uses `itsdangerous` signing format.
+**Detection:** Base64-looking session cookies with periods (`.`) separating
+segments. Flask uses `itsdangerous` signing format.
 
 -
 
 ## WebSocket Game Manipulation + Cryptic Hint Decoding
 
-**Pattern:** Browser-based maze game with invisible walls. Checkpoints verified server-side via WebSocket. Cryptic hint encodes target coordinates.
+**Pattern:** Browser-based maze game with invisible walls. Checkpoints verified
+server-side via WebSocket. Cryptic hint encodes target coordinates.
 
 **Technique:**
 
@@ -110,13 +123,17 @@ teleport(1883, 404);
 - "not found" / "not available" → HTTP 404
 - Port numbers, protocol defaults, or ASCII values as coordinates
 
-**Key insight:** Browser-based games expose their state in the JS console. Modify `player.x`/`player.y` or equivalent properties directly, then call the progress verification function.
+**Key insight:** Browser-based games expose their state in the JS console.
+Modify `player.x`/`player.y` or equivalent properties directly, then call the
+progress verification function.
 
 -
 
 ## Server Time-Only Validation Bypass
 
-**Pattern:** Side-scrolling game requiring traversal of a map. Server validates that enough time has elapsed (map_length / speed) but doesn't verify actual movement.
+**Pattern:** Side-scrolling game requiring traversal of a map. Server validates
+that enough time has elapsed (map_length / speed) but doesn't verify actual
+movement.
 
 ```python
 import requests
@@ -136,13 +153,18 @@ r = s.post(f"{TARGET}/api/win", json={'session_id': session_id})
 print(r.json().get('flag'))
 ```
 
-**Key insight:** When servers validate only elapsed time (not player position, inputs, or movement), start a session, sleep for the required duration, then submit the win request. Always check if the game API has start/win endpoints that can be called directly.
+**Key insight:** When servers validate only elapsed time (not player position,
+inputs, or movement), start a session, sleep for the required duration, then
+submit the win request. Always check if the game API has start/win endpoints
+that can be called directly.
 
 -
 
 ## De Bruijn Sequence for Substring Coverage
 
-**Pattern:** Server generates random n-bit binary code each round. Input must contain the code as a substring. Pass 20+ rounds with a single fixed input under a character limit.
+**Pattern:** Server generates random n-bit binary code each round. Input must
+contain the code as a substring. Pass 20+ rounds with a single fixed input under
+a character limit.
 
 ```python
 def de_bruijn(k, n):
@@ -169,21 +191,27 @@ payload = seq + seq[:11]  # Linearize: 4096 + 11 = 4107 chars
 # Every possible 12-bit code appears as a substring
 ```
 
-**Key insight:** De Bruijn sequence B(k, n) contains all k^n possible n-length strings over alphabet k as substrings, with cyclic length k^n. To linearize (non-cyclic), append the first n-1 characters. Total length = k^n + n - 1. Send the same string every round — it contains every possible code.
+**Key insight:** De Bruijn sequence B(k, n) contains all k^n possible n-length
+strings over alphabet k as substrings, with cyclic length k^n. To linearize
+(non-cyclic), append the first n-1 characters. Total length = k^n + n - 1. Send
+the same string every round — it contains every possible code.
 
-**Detection:** Must find arbitrary n-bit pattern as substring of limited-length input. Character budget matches de Bruijn length (k^n + n - 1).
+**Detection:** Must find arbitrary n-bit pattern as substring of limited-length
+input. Character budget matches de Bruijn length (k^n + n - 1).
 
 -
 
 ## Brainfuck Interpreter Instrumentation
 
-**Pattern:** Large Brainfuck program (10K+ instructions) validates a flag character-by-character. Full reverse engineering is impractical.
+**Pattern:** Large Brainfuck program (10K+ instructions) validates a flag
+character-by-character. Full reverse engineering is impractical.
 
 **Per-character brute-force via instrumentation:**
 
 1. Instrument a Brainfuck interpreter to track tape cell values
 2. Identify a "wrong count" cell that increments per incorrect character
-3. For each position, try all printable ASCII — pick the character that doesn't increment the wrong counter
+3. For each position, try all printable ASCII — pick the character that doesn't
+   increment the wrong counter
 
 ```python
 def run_bf_instrumented(code, input_bytes, max_steps=500000):
@@ -218,13 +246,18 @@ for pos in range(40):
             break
 ```
 
-**Key insight:** Brainfuck programs that validate input character-by-character can be brute-forced without understanding the program logic. Instrument the interpreter to observe tape state, find the cell that tracks validation progress, and optimize per-character search. ~3800 runs completes in minutes.
+**Key insight:** Brainfuck programs that validate input character-by-character
+can be brute-forced without understanding the program logic. Instrument the
+interpreter to observe tape state, find the cell that tracks validation
+progress, and optimize per-character search. ~3800 runs completes in minutes.
 
 -
 
 ## WASM Linear Memory Manipulation
 
-**Pattern:** Browser game compiled to WebAssembly with win conditions requiring luck (e.g., 15 consecutive coin flips). WASM linear memory is flat and unprotected.
+**Pattern:** Browser game compiled to WebAssembly with win conditions requiring
+luck (e.g., 15 consecutive coin flips). WASM linear memory is flat and
+unprotected.
 
 **Direct memory patching in Node.js:**
 
@@ -242,9 +275,14 @@ mem.setInt32(0x102898, 100, true);  // win chance = 100%
 const result = instance.exports.flipCoin();
 ```
 
-**Key insight:** Unlike WAT patching (modifying the binary), memory manipulation patches runtime state after loading. All WASM variables live in flat linear memory at fixed offsets. Use `wasm-objdump -x game.wasm` or search for known constants to find variable offsets. No need to understand the full game logic — just set the state to "about to win".
+**Key insight:** Unlike WAT patching (modifying the binary), memory manipulation
+patches runtime state after loading. All WASM variables live in flat linear
+memory at fixed offsets. Use `wasm-objdump -x game.wasm` or search for known
+constants to find variable offsets. No need to understand the full game logic —
+just set the state to "about to win".
 
-**Detection:** WASM game requiring statistically impossible sequences (streaks, perfect scores). Game logic is in `.wasm` file loadable in Node.js.
+**Detection:** WASM game requiring statistically impossible sequences (streaks,
+perfect scores). Game logic is in `.wasm` file loadable in Node.js.
 
 -
 
@@ -260,4 +298,6 @@ const result = instance.exports.flipCoin();
 
 -
 
-See also: [games-and-vms.md](games-and-vms.md) for WASM patching, Roblox reversing, PyInstaller, Z3, K8s RBAC, floating-point exploitation, custom assembly sandbox escape, and multi-phase crypto games.
+See also: [games-and-vms.md](games-and-vms.md) for WASM patching, Roblox
+reversing, PyInstaller, Z3, K8s RBAC, floating-point exploitation, custom
+assembly sandbox escape, and multi-phase crypto games.

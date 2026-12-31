@@ -9,7 +9,10 @@ description: Active Directory Skeleton Key attack methodology for authentication
 
 ## Overview
 
-The **Skeleton Key attack** injects a master password into the LSASS process of domain controllers, allowing authentication as **any domain user** while their real passwords continue to work. This is a powerful persistence technique that bypasses normal AD authentication.
+The **Skeleton Key attack** injects a master password into the LSASS process of
+domain controllers, allowing authentication as **any domain user** while their
+real passwords continue to work. This is a powerful persistence technique that
+bypasses normal AD authentication.
 
 ### Key Characteristics
 
@@ -17,7 +20,8 @@ The **Skeleton Key attack** injects a master password into the LSASS process of 
 - **Persistence**: Must be reapplied after each reboot
 - **Default master password**: `mimikatz` (configurable)
 - **Affected protocols**: NTLM and Kerberos RC4 (etype 0x17)
-- **Limitations**: AES-only realms or accounts enforcing AES will not accept the skeleton key
+- **Limitations**: AES-only realms or accounts enforcing AES will not accept the
+  skeleton key
 
 ## Execution Methods
 
@@ -33,7 +37,8 @@ mimikatz # misc::skeleton
 
 ### PPL-Protected LSASS
 
-When RunAsPPL, Credential Guard, or Windows 11 Secure LSASS is enabled, a kernel driver is required:
+When RunAsPPL, Credential Guard, or Windows 11 Secure LSASS is enabled, a kernel
+driver is required:
 
 ```powershell
 # In Mimikatz
@@ -43,13 +48,16 @@ mimikatz # !processprotect /process:lsass.exe /remove
 mimikatz # misc::skeleton
 ```
 
-**Important**: The skeleton key must be applied to **all domain controllers** in multi-DC environments. After injection, authenticate with any domain account using the master password (default: `mimikatz`).
+**Important**: The skeleton key must be applied to **all domain controllers** in
+multi-DC environments. After injection, authenticate with any domain account
+using the master password (default: `mimikatz`).
 
 ### Compatibility Considerations
 
 - May conflict with third-party LSA authentication packages
 - May conflict with smart-card or MFA providers
-- Use `/letaes` switch to avoid Kerberos/AES hooks if compatibility issues arise:
+- Use `/letaes` switch to avoid Kerberos/AES hooks if compatibility issues
+  arise:
   ```
   mimikatz # misc::skeleton /letaes
   ```
@@ -101,7 +109,8 @@ Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | Where-Object {$_.messa
 
 1. **Enable LSASS Protection**
    - Keep RunAsPPL, Credential Guard, or Secure LSASS enabled on DCs
-   - Forces attackers into kernel-mode driver deployment (more telemetry, harder exploitation)
+   - Forces attackers into kernel-mode driver deployment (more telemetry, harder
+     exploitation)
 
 2. **Disable Legacy RC4**
    - Configure Kerberos tickets to use AES only
@@ -119,12 +128,17 @@ Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | Where-Object {$_.messa
 
 1. **Immediate**: Reboot all domain controllers to clear the skeleton key
 2. **Investigation**: Check for `mimidrv.sys` or similar unsigned drivers
-3. **Forensics**: Analyze Event ID 7045 timestamps to identify initial compromise
+3. **Forensics**: Analyze Event ID 7045 timestamps to identify initial
+   compromise
 4. **Remediation**: Review and harden LSASS protection settings
 
 ## References
 
-- [Netwrix – Skeleton Key attack in Active Directory (2022)](https://blog.netwrix.com/2022/11/29/skeleton-key-attack-active-directory/)
-- [TheHacker.recipes – Skeleton key (2026)](https://www.thehacker.recipes/ad/persistence/skeleton-key/)
-- [TheHacker.Tools – Mimikatz misc::skeleton module](https://tools.thehacker.recipes/mimikatz/modules/misc/skeleton)
-- [Windows credentials protections](../stealing-credentials/credentials-protections.md)
+- [Netwrix – Skeleton Key attack in Active Directory
+  (2022)](https://blog.netwrix.com/2022/11/29/skeleton-key-attack-active-directory/)
+- [TheHacker.recipes – Skeleton key
+  (2026)](https://www.thehacker.recipes/ad/persistence/skeleton-key/)
+- [TheHacker.Tools – Mimikatz misc::skeleton
+  module](https://tools.thehacker.recipes/mimikatz/modules/misc/skeleton)
+- [Windows credentials
+  protections](../stealing-credentials/credentials-protections.md)

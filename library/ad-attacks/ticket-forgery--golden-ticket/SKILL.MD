@@ -7,21 +7,30 @@ description: How to create and use Golden Ticket attacks in Active Directory env
 
 > Google how to solve the problem before giving up.
 
-A **Golden Ticket** attack involves creating a legitimate-looking **Ticket Granting Ticket (TGT)** that impersonates any user by using the **NTLM hash of the Active Directory krbtgt account**. This technique enables access to any service or machine within the domain as the impersonated user.
+A **Golden Ticket** attack involves creating a legitimate-looking **Ticket
+Granting Ticket (TGT)** that impersonates any user by using the **NTLM hash of
+the Active Directory krbtgt account**. This technique enables access to any
+service or machine within the domain as the impersonated user.
 
 ## Key Concepts
 
-- **krbtgt account credentials are never automatically updated** - once compromised, the hash remains valid indefinitely
-- Golden Tickets are **forged offline** - no interaction with domain controllers required
-- Requires **domain admin privileges** or equivalent access to obtain the krbtgt hash
-- **AES encryption keys (AES128/AES256)** are strongly recommended over RC4/NTLM for operational security
+- **krbtgt account credentials are never automatically updated** - once
+  compromised, the hash remains valid indefinitely
+- Golden Tickets are **forged offline** - no interaction with domain controllers
+  required
+- Requires **domain admin privileges** or equivalent access to obtain the krbtgt
+  hash
+- **AES encryption keys (AES128/AES256)** are strongly recommended over RC4/NTLM
+  for operational security
 
 ## Acquiring the krbtgt Hash
 
-To create a Golden Ticket, you first need the NTLM hash of the krbtgt account. Common methods:
+To create a Golden Ticket, you first need the NTLM hash of the krbtgt account.
+Common methods:
 
 ### 1. LSASS Process Extraction
-Extract from the Local Security Authority Subsystem Service on a Domain Controller.
+Extract from the Local Security Authority Subsystem Service on a Domain
+Controller.
 
 ### 2. NTDS.dit File
 Extract from the NT Directory Services database on any Domain Controller.
@@ -152,7 +161,8 @@ Get-DomainPolicy | select -expand KerberosPolicy
 ```
 
 **Diamond Tickets:**
-For advanced evasion, consider Diamond Tickets which address the 4769/4768 correlation issue.
+For advanced evasion, consider Diamond Tickets which address the 4769/4768
+correlation issue.
 
 ## Mitigation Strategies
 
@@ -172,7 +182,8 @@ Get-WinEvent -FilterHashtable @{Logname='Security';ID=4769} |
 
 ### Defensive Measures
 
-1. **Regularly rotate krbtgt password** - Requires twice (to invalidate existing tickets)
+1. **Regularly rotate krbtgt password** - Requires twice (to invalidate existing
+   tickets)
 2. **Enable Kerberos pre-authentication**
 3. **Monitor for 4769 without 4768** patterns
 4. **Implement Kerberos ticket lifetime policies**
@@ -181,12 +192,17 @@ Get-WinEvent -FilterHashtable @{Logname='Security';ID=4769} |
 
 ## References
 
-- [How to Attack Kerberos - Tarlogic](https://www.tarlogic.com/blog/how-to-attack-kerberos/)
-- [Kerberos Golden Tickets - IREd Team](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/kerberos-golden-tickets)
+- [How to Attack Kerberos -
+  Tarlogic](https://www.tarlogic.com/blog/how-to-attack-kerberos/)
+- [Kerberos Golden Tickets - IREd
+  Team](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/kerberos-golden-tickets)
 
 ## Important Notes
 
-- **Authorization Required**: Only use these techniques in authorized penetration testing engagements
-- **OpSec Considerations**: AES encryption is preferred over RC4 for operational security
+- **Authorization Required**: Only use these techniques in authorized
+  penetration testing engagements
+- **OpSec Considerations**: AES encryption is preferred over RC4 for operational
+  security
 - **Detection Risk**: Golden Tickets are detectable with proper monitoring
-- **krbtgt Rotation**: If compromised, rotate krbtgt password twice to invalidate all Golden Tickets
+- **krbtgt Rotation**: If compromised, rotate krbtgt password twice to
+  invalidate all Golden Tickets

@@ -2,9 +2,12 @@
 
 ## Core Concept
 
-Modern web apps declare API surface in JS bundles — fetch calls, XHR, route defs, GraphQL ops. JS-analysis agent and jxscout extract these. Caido captures actual HTTP traffic through proxy.
+Modern web apps declare API surface in JS bundles — fetch calls, XHR, route
+defs, GraphQL ops. JS-analysis agent and jxscout extract these. Caido captures
+actual HTTP traffic through proxy.
 
-**Gap** = endpoints declared in JS with no corresponding Caido traffic. Never exercised because:
+**Gap** = endpoints declared in JS with no corresponding Caido traffic. Never
+exercised because:
 
 - crawler missed UI flow triggering request
 - endpoint requires specific user interaction (button click, form submit)
@@ -15,10 +18,18 @@ Modern web apps declare API surface in JS bundles — fetch calls, XHR, route de
 
 Unhit endpoints are #1 source of undiscovered vulns in mature engagements:
 
-1. **Admin endpoints behind client-side guards**: JS checks `user.role === 'admin'` before rendering admin panel. `/api/admin/users` never called during crawling as regular user. Server may not enforce same check — classic BFLA.
-2. **Undocumented internal APIs**: JS bundles reference `/api/internal/debug` or `/api/v1/metrics`. Never appear in Swagger docs or crawl traffic, but exist server-side and may lack auth.
-3. **Legacy API versions**: JS references both `/api/v2/users` (current) and `/api/v1/users` (legacy). Only v2 tested. V1 may have weaker controls from before security review.
-4. **Hidden parameters**: JS sends `name, email, phone, avatar, birthday, address` to `PUT /api/profile`, but crawler only observed `name, email`. Additional fields are mass assignment candidates.
+1. **Admin endpoints behind client-side guards**: JS checks `user.role ===
+   'admin'` before rendering admin panel. `/api/admin/users` never called during
+   crawling as regular user. Server may not enforce same check — classic BFLA.
+2. **Undocumented internal APIs**: JS bundles reference `/api/internal/debug` or
+   `/api/v1/metrics`. Never appear in Swagger docs or crawl traffic, but exist
+   server-side and may lack auth.
+3. **Legacy API versions**: JS references both `/api/v2/users` (current) and
+   `/api/v1/users` (legacy). Only v2 tested. V1 may have weaker controls from
+   before security review.
+4. **Hidden parameters**: JS sends `name, email, phone, avatar, birthday,
+   address` to `PUT /api/profile`, but crawler only observed `name, email`.
+   Additional fields are mass assignment candidates.
 
 ## Worked Example
 
@@ -62,11 +73,16 @@ PUT /api/v1/profile → fields [phone, avatar, birthday, address] not seen in Ca
 ## Path Normalization Rules
 
 1. **Strip query parameters**: `/api/users?page=1&limit=10` → `/api/users`
-2. **Collapse numeric segments**: `/api/users/123/posts/456` → `/api/users/{id}/posts/{id}`
-3. **Collapse UUID segments**: `/api/users/a1b2c3d4-e5f6-7890-abcd-ef1234567890` → `/api/users/{id}`
-4. **Preserve version prefixes**: `/api/v1/users` and `/api/v2/users` are different endpoints
+2. **Collapse numeric segments**: `/api/users/123/posts/456` →
+   `/api/users/{id}/posts/{id}`
+3. **Collapse UUID segments**: `/api/users/a1b2c3d4-e5f6-7890-abcd-ef1234567890`
+   → `/api/users/{id}`
+4. **Preserve version prefixes**: `/api/v1/users` and `/api/v2/users` are
+   different endpoints
 5. **Lowercase**: `/API/Users` → `/api/users`
 6. **Strip trailing slashes**: `/api/users/` → `/api/users`
-7. **Handle slug-like segments conservatively**: `/api/posts/my-first-post` — keep as-is unless pattern suggests dynamic param
+7. **Handle slug-like segments conservatively**: `/api/posts/my-first-post` —
+   keep as-is unless pattern suggests dynamic param
 
-Two paths match if normalized forms are identical. Partial matches (same path, different method) flagged separately as "partially observed."
+Two paths match if normalized forms are identical. Partial matches (same path,
+different method) flagged separately as "partially observed."

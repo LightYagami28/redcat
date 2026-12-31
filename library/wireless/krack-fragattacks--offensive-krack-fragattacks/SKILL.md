@@ -5,9 +5,14 @@ description: "KRACK (CVE-2017-13077..082) and FragAttacks (CVE-2020-24586..588 +
 
 # KRACK & FragAttacks
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Two attack families against WPA2 client implementations. Both well-disclosed (KRACK 2017, FragAttacks 2021) and largely patched on modern OSes — but the embedded/IoT long tail keeps them in scope for many engagements.
+Two attack families against WPA2 client implementations. Both well-disclosed
+(KRACK 2017, FragAttacks 2021) and largely patched on modern OSes — but the
+embedded/IoT long tail keeps them in scope for many engagements.
 
 ## When These Apply
 
@@ -27,7 +32,9 @@ Modern Win11 / iOS 16+ / Android 13+ / hostapd-2.10 are mitigated.
 
 ## KRACK — Key Reinstallation
 
-The 4-way handshake's M3 retransmission causes the supplicant to reinstall the same PTK with reset nonce/replay counters. Frames encrypted under the reused keystream become decryptable.
+The 4-way handshake's M3 retransmission causes the supplicant to reinstall the
+same PTK with reset nonce/replay counters. Frames encrypted under the reused
+keystream become decryptable.
 
 ```bash
 # Vanhoef's official test scripts
@@ -51,7 +58,9 @@ Not a PSK recovery — you don't get the wireless password from KRACK.
 
 ## FragAttacks — Frame Splicing
 
-FragAttacks abuse 802.11 fragmentation and aggregation to inject frames that mix encrypted and plaintext fragments, or to splice attacker-controlled fragments into legitimate frames.
+FragAttacks abuse 802.11 fragmentation and aggregation to inject frames that mix
+encrypted and plaintext fragments, or to splice attacker-controlled fragments
+into legitimate frames.
 
 ```bash
 git clone https://github.com/vanhoefm/fragattacks
@@ -70,14 +79,16 @@ sudo ./test-fragattacks.py wlan0 --interface wlan0
 
 ### Practical Outcomes
 
-- Inject malicious frames that the client treats as legitimate (HTTP redirect, DNS poison)
+- Inject malicious frames that the client treats as legitimate (HTTP redirect,
+  DNS poison)
 - Read decrypted fragments from cached state
 - Cross-protect data exfil via crafted A-MSDU
 
 ## Targeting Workflow
 
 1. Identify the in-scope client (MAC, OS, vendor)
-2. Estimate patch likelihood — if modern OS, likely patched; if embedded, likely vulnerable
+2. Estimate patch likelihood — if modern OS, likely patched; if embedded, likely
+   vulnerable
 3. Run the test suite from a controlled AP setup
 4. Report each vulnerable variant separately with the matching CVE
 
@@ -95,7 +106,8 @@ sudo ./krack-test-client.py --interface wlan0
 ## Detection
 
 - WIPS may flag deauth-driven roams to attacker AP
-- Test scripts generate distinctive frame patterns; modern WIPS recognizes Vanhoef's tooling
+- Test scripts generate distinctive frame patterns; modern WIPS recognizes
+  Vanhoef's tooling
 - Successful exploitation is essentially silent at protocol level
 
 ## Reporting
@@ -104,7 +116,8 @@ For each vulnerable CVE:
 
 - Client model + firmware version (be specific)
 - Variant tested + result (vulnerable / patched / partial)
-- Practical impact in the engagement context (decryption only, or injection viable?)
+- Practical impact in the engagement context (decryption only, or injection
+  viable?)
 - Remediation: vendor patch URL, mitigation (WPA3 + PMF blocks most)
 
 ---
@@ -113,6 +126,8 @@ For each vulnerable CVE:
 
 - KRACK: krackattacks.com (Vanhoef)
 - FragAttacks: fragattacks.com (Vanhoef)
-- Original papers: USENIX Security 2017 (KRACK), USENIX Security 2021 (FragAttacks)
+- Original papers: USENIX Security 2017 (KRACK), USENIX Security 2021
+  (FragAttacks)
 - CISA advisories tracking embedded vendor patches
-- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>
+- Source:
+  <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

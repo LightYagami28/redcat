@@ -2,7 +2,9 @@
 
 ## Overview
 
-Auth bypass beyond SQLi/brute-force. Patterns: refresh token endpoint misconfigs, SSO redirect URI weaknesses, JSON type confusion, UI vs API policy gaps, HTTP method overrides, product-specific bypass headers.
+Auth bypass beyond SQLi/brute-force. Patterns: refresh token endpoint
+misconfigs, SSO redirect URI weaknesses, JSON type confusion, UI vs API policy
+gaps, HTTP method overrides, product-specific bypass headers.
 
 ---
 
@@ -10,7 +12,8 @@ Auth bypass beyond SQLi/brute-force. Patterns: refresh token endpoint misconfigs
 
 - App uses Bearer auth with `/refresh/tokenlogin`
 - Endpoint requires `Authorization: Bearer <token>` AND `username` in body
-- **Bug:** Deleting Authorization header + changing `username` creates valid token for ANY username
+- **Bug:** Deleting Authorization header + changing `username` creates valid
+  token for ANY username
 - **Impact:** Unauth user generates auth tokens for any account
 
 ```http
@@ -21,14 +24,17 @@ POST /refresh/tokenlogin
 # Response: {"token": "valid_token_for_victim"}
 ```
 
-**Testing:** ID refresh/token-renewal endpoints. Remove/empty Authorization, supply arbitrary username. Valid token returned → endpoint not validating identity before issuing creds.
+**Testing:** ID refresh/token-renewal endpoints. Remove/empty Authorization,
+supply arbitrary username. Valid token returned → endpoint not validating
+identity before issuing creds.
 
 ---
 
 ## Technique 2: Improper SSO Configuration — Unvalidated redirect_uri
 
 - `redirect_uri` not validated server-side
-- After IdP auth, code redirected to attacker URI → capture code, exchange for session
+- After IdP auth, code redirected to attacker URI → capture code, exchange for
+  session
 
 ```
 # Original:
@@ -38,21 +44,25 @@ GET /oauth/authorize?redirect_uri=https://internal.target.example.com/callback
 GET /oauth/authorize?redirect_uri=https://attacker.com/steal
 ```
 
-**Testing:** Intercept OAuth authorization. Modify `redirect_uri` to attacker domain. Complete SSO. Observe if code delivered to modified URI.
+**Testing:** Intercept OAuth authorization. Modify `redirect_uri` to attacker
+domain. Complete SSO. Observe if code delivered to modified URI.
 
 ---
 
 ## Technique 3: JSON Type Confusion (NoSQL Injection via Object)
 
-Login endpoint accepting JSON: substitute object for password string → NoSQL operator injection:
+Login endpoint accepting JSON: substitute object for password string → NoSQL
+operator injection:
 
 ```json
 {"username": "admin", "password": {"$ne": null}}
 ```
 
-If MongoDB/NoSQL backend, `$ne: null` matches any non-null password → bypass auth for any username.
+If MongoDB/NoSQL backend, `$ne: null` matches any non-null password → bypass
+auth for any username.
 
-**Testing:** Set `Content-Type: application/json`. Replace password with MongoDB query operator. Also test: `{"$gt": ""}`, `{"$regex": ".*"}`.
+**Testing:** Set `Content-Type: application/json`. Replace password with MongoDB
+query operator. Also test: `{"$gt": ""}`, `{"$regex": ".*"}`.
 
 ---
 
@@ -65,7 +75,8 @@ POST /api/setpassword
 {"password": "a"}  // Single character accepted by API even though form requires 8+
 ```
 
-**Testing:** Skip form, POST directly to API with weak password. Accepted → policy is client-side only.
+**Testing:** Skip form, POST directly to API with weak password. Accepted →
+policy is client-side only.
 
 ---
 
@@ -78,7 +89,9 @@ POST /admin/disable-2fa
 X-HTTP-Method-Override: GET
 ```
 
-Endpoints may have different auth/authz checks per method. Method override headers (`X-HTTP-Method-Override`, `X-Method-Override`, `_method` param) route around method-specific access controls.
+Endpoints may have different auth/authz checks per method. Method override
+headers (`X-HTTP-Method-Override`, `X-Method-Override`, `_method` param) route
+around method-specific access controls.
 
 **Testing:** For sensitive endpoints, test alt methods + override techniques.
 
@@ -103,4 +116,6 @@ User-Agent: Nacos-Server
 - Config files (DB creds, API keys, internal secrets)
 - Modify service configs in production
 
-**Testing:** When Nacos discovered, try `Nacos-Server` UA before credential attacks. Nacos commonly exposed internally + integrated into CI/CD → lateral movement.
+**Testing:** When Nacos discovered, try `Nacos-Server` UA before credential
+attacks. Nacos commonly exposed internally + integrated into CI/CD → lateral
+movement.

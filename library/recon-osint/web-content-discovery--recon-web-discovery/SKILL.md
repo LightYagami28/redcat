@@ -17,25 +17,38 @@ review_status: peer_reviewed
 
 # Web Application Discovery
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## Philosophy
 
-Active recon found ports 80/443/8080/8443 open. That's the start of web discovery, not the end. The actual attack surface is **paths, parameters, and virtual hosts** — and operators routinely miss 80% of it because they ran one wordlist against `/` and called it done.
+Active recon found ports 80/443/8080/8443 open. That's the start of web
+discovery, not the end. The actual attack surface is **paths, parameters, and
+virtual hosts** — and operators routinely miss 80% of it because they ran one
+wordlist against `/` and called it done.
 
 Discipline:
 
-1. **Fingerprint first** (server + framework + WAF) — wordlist choice depends on stack.
-2. **Crawl before brute-force** — robots.txt, sitemap, JS files, and the app's own links surface real paths the wordlist will never guess.
+1. **Fingerprint first** (server + framework + WAF) — wordlist choice depends on
+   stack.
+2. **Crawl before brute-force** — robots.txt, sitemap, JS files, and the app's
+   own links surface real paths the wordlist will never guess.
 3. **Recurse on hits** — every directory you find is a new root to fuzz.
-4. **Don't forget vhosts** — a single IP often serves multiple apps via `Host:` header. Subdomain enum (DNS) and vhost fuzzing (Host header) are different and complementary.
-5. **Filter the noise** — `-fs/--filter-size`, `-fc/--filter-code`, `-mr/-mc/match-*` flags exist because the response size of "not found" varies per app.
+4. **Don't forget vhosts** — a single IP often serves multiple apps via `Host:`
+   header. Subdomain enum (DNS) and vhost fuzzing (Host header) are different
+   and complementary.
+5. **Filter the noise** — `-fs/--filter-size`, `-fc/--filter-code`,
+   `-mr/-mc/match-*` flags exist because the response size of "not found" varies
+   per app.
 
 ---
 
 ## Phase 1 — Technology Fingerprinting
 
-Before brute-forcing, learn the stack. PHP target → fuzz `.php` extensions; .NET target → `.aspx`/`.asmx`; Java → `.jsp`/`.do`/`.action`.
+Before brute-forcing, learn the stack. PHP target → fuzz `.php` extensions; .NET
+target → `.aspx`/`.asmx`; Java → `.jsp`/`.do`/`.action`.
 
 ```bash
 # whatweb — fast, works against single host or list
@@ -190,7 +203,9 @@ x8 -u https://<TARGET>/api/admin.php -w params.txt
 
 ## Phase 5 — Virtual Host Fuzzing
 
-A VHost is a different site served by the same IP, distinguished only by `Host:` header. Subdomain DNS enum will not find vhosts that don't have public DNS records — vhost fuzzing will.
+A VHost is a different site served by the same IP, distinguished only by `Host:`
+header. Subdomain DNS enum will not find vhosts that don't have public DNS
+records — vhost fuzzing will.
 
 ### Establish baseline (404 response shape for an invalid vhost)
 
@@ -216,7 +231,8 @@ gobuster vhost -u https://<TARGET_IP> -w subs.txt --domain <DOMAIN> --append-dom
 
 ## Phase 6 — Visual Recon (Screenshots at Scale)
 
-When you've discovered hundreds of hosts/vhosts, screenshots are the fastest triage.
+When you've discovered hundreds of hosts/vhosts, screenshots are the fastest
+triage.
 
 ```bash
 # aquatone — classic, headless Chrome screenshots + HTML report
@@ -230,7 +246,8 @@ gowitness report serve         # browse output
 eyewitness --web -f live_hosts.txt -d eyewitness-out
 ```
 
-The HTML report sorts visually similar pages together — admin login pages cluster, default-install pages cluster, custom apps stand out.
+The HTML report sorts visually similar pages together — admin login pages
+cluster, default-install pages cluster, custom apps stand out.
 
 ---
 
@@ -257,28 +274,55 @@ ffuf -request upload.req -request-proto https \
 
 ## Pitfalls
 
-1. **Soft 404s break wordlist scans.** Many apps return 200 OK with a "page not found" body. Always identify the soft-404 baseline (size / line count / word count) and filter on it (`-fs/-fl/-fw`).
+1. **Soft 404s break wordlist scans.** Many apps return 200 OK with a "page not
+   found" body. Always identify the soft-404 baseline (size / line count / word
+   count) and filter on it (`-fs/-fl/-fw`).
 
-2. **Rate matters — both ways.** Default ffuf `-t 40` will tip a small WAF or shared host into rate-limit mode, after which everything looks 403. Drop to `-t 10` and add `-p 0.1` (request delay) on production. Conversely, on private CTF/lab boxes you can crank to `-t 200`.
+2. **Rate matters — both ways.** Default ffuf `-t 40` will tip a small WAF or
+   shared host into rate-limit mode, after which everything looks 403. Drop to
+   `-t 10` and add `-p 0.1` (request delay) on production. Conversely, on
+   private CTF/lab boxes you can crank to `-t 200`.
 
-3. **Wordlist size is rarely the bottleneck — wordlist *fit* is.** Don't fuzz `directory-list-megaultimate.txt` against a Spring Boot admin API; use `actuator-endpoints.txt`. SecLists organises by app/framework — match the stack identified in Phase 1.
+3. **Wordlist size is rarely the bottleneck — wordlist *fit* is.** Don't fuzz
+   `directory-list-megaultimate.txt` against a Spring Boot admin API; use
+   `actuator-endpoints.txt`. SecLists organises by app/framework — match the
+   stack identified in Phase 1.
 
-4. **JS endpoint extraction beats wordlist brute-force on modern SPAs.** A React/Vue app's API surface is in the bundle, not the URL space. Crawl + linkfinder + manual review of `app.[hash].js` is higher yield than 1M-line wordlist runs.
+4. **JS endpoint extraction beats wordlist brute-force on modern SPAs.** A
+   React/Vue app's API surface is in the bundle, not the URL space. Crawl +
+   linkfinder + manual review of `app.[hash].js` is higher yield than 1M-line
+   wordlist runs.
 
-5. **Vhost baseline drift.** If you fuzz vhosts and the baseline 404 size *changes mid-scan*, the app is doing dynamic content (timestamp, CSRF token) — switch from `-fs` to `-fl` (lines) or `-fw` (words) which are usually stable.
+5. **Vhost baseline drift.** If you fuzz vhosts and the baseline 404 size
+   *changes mid-scan*, the app is doing dynamic content (timestamp, CSRF token)
+   — switch from `-fs` to `-fl` (lines) or `-fw` (words) which are usually
+   stable.
 
-6. **Burp / Caido scope misconfig.** When you proxy fuzzers through Burp, a misconfigured target scope sends every fuzz hit to Burp's logger and bloats the project file in minutes. Either turn off proxying for fuzzers, or set a tight Burp scope first.
+6. **Burp / Caido scope misconfig.** When you proxy fuzzers through Burp, a
+   misconfigured target scope sends every fuzz hit to Burp's logger and bloats
+   the project file in minutes. Either turn off proxying for fuzzers, or set a
+   tight Burp scope first.
 
-7. **Recursive scans run forever on misconfigured targets.** A symlink loop, calendar app, or generated path can trap feroxbuster in infinite recursion. Set `-d 2` or `-d 3` and `--time-limit 30m` until you trust the target.
+7. **Recursive scans run forever on misconfigured targets.** A symlink loop,
+   calendar app, or generated path can trap feroxbuster in infinite recursion.
+   Set `-d 2` or `-d 3` and `--time-limit 30m` until you trust the target.
 
 ---
 
 ## OPSEC Notes
 
-- **Artifacts left:** every fuzz tool has a recognisable User-Agent. Set `-H 'User-Agent: Mozilla/5.0 ...'` on engagements where blending matters.
-- **Noise level:** brute-force directory scans at default thread counts trigger generic "WebApp Scanner" signatures in any modern WAF and most SIEM rule packs. Common signatures: `WEB-MISC` (Snort), `App-WordlistScanner` (Cloudflare), `dirbuster` UA strings.
-- **Defender visibility:** access-log spikes from a single source IP, hits to long lists of known wordlist paths (`/admin`, `/.git`, `/config.php.bak`) in a short window.
-- **Lower-noise alternative:** crawl + JS endpoint mining + wordlists derived from the site itself (cewl) produce far fewer 404s and look much more like a real client.
+- **Artifacts left:** every fuzz tool has a recognisable User-Agent. Set `-H
+  'User-Agent: Mozilla/5.0 ...'` on engagements where blending matters.
+- **Noise level:** brute-force directory scans at default thread counts trigger
+  generic "WebApp Scanner" signatures in any modern WAF and most SIEM rule
+  packs. Common signatures: `WEB-MISC` (Snort), `App-WordlistScanner`
+  (Cloudflare), `dirbuster` UA strings.
+- **Defender visibility:** access-log spikes from a single source IP, hits to
+  long lists of known wordlist paths (`/admin`, `/.git`, `/config.php.bak`) in a
+  short window.
+- **Lower-noise alternative:** crawl + JS endpoint mining + wordlists derived
+  from the site itself (cewl) produce far fewer 404s and look much more like a
+  real client.
 
 ---
 
@@ -286,7 +330,11 @@ ffuf -request upload.req -request-proto https \
 
 What a defender with proper tooling sees:
 
-- WAF logs: high 404 rate, recognisable wordlist tokens (`/wp-admin`, `/.git/HEAD`, `/.env`, `/phpinfo.php`).
-- IDS/WAF signatures: `ET WEB_SPECIFIC_APPS dirbuster`, Cloudflare `OWASP Path-Traversal` rules.
-- Auth-protected endpoints: spike in `401`/`403` from one IP — easy to baseline-alert on.
-- Vhost fuzzing leaves identical-IP-different-Host log patterns rare in normal traffic.
+- WAF logs: high 404 rate, recognisable wordlist tokens (`/wp-admin`,
+  `/.git/HEAD`, `/.env`, `/phpinfo.php`).
+- IDS/WAF signatures: `ET WEB_SPECIFIC_APPS dirbuster`, Cloudflare `OWASP
+  Path-Traversal` rules.
+- Auth-protected endpoints: spike in `401`/`403` from one IP — easy to
+  baseline-alert on.
+- Vhost fuzzing leaves identical-IP-different-Host log patterns rare in normal
+  traffic.

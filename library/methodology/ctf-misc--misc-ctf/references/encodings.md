@@ -1,6 +1,9 @@
 # Preserved source: encodings.md
 
-This reference is a debrandized preservation copy of imported CTF-skill material. It keeps technical techniques, code patterns, workflows, and decision cues while removing challenge, platform, and competition branding. Treat it as a domain knowledge bank loaded after the concise SKILL.md routing guidance.
+This reference is a debrandized preservation copy of imported CTF-skill
+material. It keeps technical techniques, code patterns, workflows, and decision
+cues while removing challenge, platform, and competition branding. Treat it as a
+domain knowledge bank loaded after the concise SKILL.md routing guidance.
 
 # CTF Misc - Encodings & Media
 
@@ -27,11 +30,14 @@ This reference is a debrandized preservation copy of imported CTF-skill material
 - [Multi-Stage URL Encoding Chain]
 - [Esoteric Languages](#esoteric-languages)
   - [Whitespace Language Parser]
-  - [Custom Brainfuck Variants (Themed Esolangs)](#custom-brainfuck-variants-themed-esolangs)
+  - [Custom Brainfuck Variants (Themed
+    Esolangs)](#custom-brainfuck-variants-themed-esolangs)
   - [Multi-Layer Esoteric Language Chains]
 - [base65536 CJK Unicode Binary Encoding]
 
-See also: [encodings-advanced.md](encodings-advanced.md) - Verilog/HDL, Gray code, binary tree encoding, RTF custom tags, SMS PDU decoding, multi-encoding solvers, UTF-9, pixel binary encoding, hex Sudoku + QR, TOPKEK, MaxiCode
+See also: [encodings-advanced.md](encodings-advanced.md) - Verilog/HDL, Gray
+code, binary tree encoding, RTF custom tags, SMS PDU decoding, multi-encoding
+solvers, UTF-9, pixel binary encoding, hex Sudoku + QR, TOPKEK, MaxiCode
 
 -
 
@@ -75,11 +81,14 @@ for v in values:
 # struct.pack('>d', v)
 ```
 
-**Key insight:** If challenge gives a list of numbers (mix of integers, decimals, scientific notation), try packing each as IEEE 754 float32 (`struct.pack('>f', v)`) — the 4 bytes often spell ASCII text.
+**Key insight:** If challenge gives a list of numbers (mix of integers,
+decimals, scientific notation), try packing each as IEEE 754 float32
+(`struct.pack('>f', v)`) — the 4 bytes often spell ASCII text.
 
 ### UTF-16 Endianness Reversal
 
-**Pattern:** Text "turned to Japanese" - mojibake from UTF-16 endianness mismatch.
+**Pattern:** Text "turned to Japanese" - mojibake from UTF-16 endianness
+mismatch.
 
 **Fix:** Reverse the encoding/decoding order:
 
@@ -91,11 +100,13 @@ fixed = mojibake.encode('utf-16-be').decode('utf-16-le')
 fixed = mojibake.encode('utf-16-le').decode('utf-16-be')
 ```
 
-**Identification:** Text appears as CJK characters (Japanese/Chinese), the prompt mentions "translation" or "endian".
+**Identification:** Text appears as CJK characters (Japanese/Chinese), the
+prompt mentions "translation" or "endian".
 
 ### BCD (Binary-Coded Decimal) Encoding
 
-**Pattern:** prompt wording hints at ratio (e.g., "1.5x" = 1.5:1 byte ratio). Each nibble encodes one decimal digit.
+**Pattern:** prompt wording hints at ratio (e.g., "1.5x" = 1.5:1 byte ratio).
+Each nibble encodes one decimal digit.
 
 ```python
 def bcd_decode(data):
@@ -110,7 +121,8 @@ ascii_text = ''.join(chr(int(decoded[i:i+2])) for i in range(0, len(decoded), 2)
 
 **Pattern:** Recursive decoding with troll flags as decoys.
 
-**Critical rule:** When data is all hex chars (0-9, a-f), decode as **hex FIRST**, not base64 (which also accepts those chars).
+**Critical rule:** When data is all hex chars (0-9, a-f), decode as **hex
+FIRST**, not base64 (which also accepts those chars).
 
 ```python
 def auto_decode(data):
@@ -128,7 +140,8 @@ def auto_decode(data):
     return data
 ```
 
-**Ignore troll flags** — check for "keep decoding" or "REAL_DATA_FOLLOWS:" markers.
+**Ignore troll flags** — check for "keep decoding" or "REAL_DATA_FOLLOWS:"
+markers.
 
 ### URL Encoding
 
@@ -215,19 +228,25 @@ finder_pattern = [
 
 ### QR Code Chunk Reassembly
 
-**Pattern:** QR code split into grid of chunks (e.g., 5x5 of 9x9 pixels), shuffled.
+**Pattern:** QR code split into grid of chunks (e.g., 5x5 of 9x9 pixels),
+shuffled.
 
 **Solving approach:**
 
-1. **Fix known chunks:** Use structural patterns - finder patterns (3 corners), timing patterns, alignment patterns - to place ~50% of chunks
-2. **Extract codeword constraints:** For each candidate payload length, use QR spec to identify which pixels are invariant across encodings
-3. **Backtracking search:** Assign remaining chunks under pixel constraints until QR decodes successfully
+1. **Fix known chunks:** Use structural patterns - finder patterns (3 corners),
+   timing patterns, alignment patterns - to place ~50% of chunks
+2. **Extract codeword constraints:** For each candidate payload length, use QR
+   spec to identify which pixels are invariant across encodings
+3. **Backtracking search:** Assign remaining chunks under pixel constraints
+   until QR decodes successfully
 
 **Tools:** `segno` (Python QR library), `zbarimg` for decoding.
 
 ### QR Code Chunk Reassembly via Indexed Directories
 
-**Pattern:** QR code split into numbered chunks stored in separate directories. Directory names encode the chunk index as base64 (e.g., `MDAx` → `001` → index 1).
+**Pattern:** QR code split into numbered chunks stored in separate directories.
+Directory names encode the chunk index as base64 (e.g., `MDAx` → `001` → index
+1).
 
 **Solving approach:**
 
@@ -262,13 +281,18 @@ canvas.save('reconstructed_qr.png')
 # 3. Decode with zbarimg or pyzbar
 ```
 
-**Key insight:** Unlike the variant (shuffled chunks requiring structural analysis), indexed chunks just need sorting. The challenge is recognizing that directory names are base64-encoded indices. Check `base64 -d` on folder names when they look like random strings.
+**Key insight:** Unlike the variant (shuffled chunks requiring structural
+analysis), indexed chunks just need sorting. The challenge is recognizing that
+directory names are base64-encoded indices. Check `base64 -d` on folder names
+when they look like random strings.
 
 -
 
 ## Multi-Stage URL Encoding Chain
 
-**Pattern:** Flag is hidden behind a chain of URLs, each encoded differently. Follow the breadcrumbs across external resources (GitHub Gists, Pastebin, etc.), decoding at each hop.
+**Pattern:** Flag is hidden behind a chain of URLs, each encoded differently.
+Follow the breadcrumbs across external resources (GitHub Gists, Pastebin, etc.),
+decoding at each hop.
 
 **Common encoding layers per hop:**
 
@@ -294,9 +318,14 @@ hop3 = "hgsynt{...}"
 flag = codecs.decode(hop3, 'rot_13')
 ```
 
-**Key insight:** Each resource contains a hint about the next encoding (e.g., "Three letters follow" hints at 3-character encoding like hex). Look for contextual clues in surrounding text (poetry, comments, filenames) that indicate the encoding type.
+**Key insight:** Each resource contains a hint about the next encoding (e.g.,
+"Three letters follow" hints at 3-character encoding like hex). Look for
+contextual clues in surrounding text (poetry, comments, filenames) that indicate
+the encoding type.
 
-**Detection:** the prompt mentions "trail", "breadcrumbs", "follow", or "scavenger hunt". First resource contains what looks like encoded data rather than a direct flag.
+**Detection:** the prompt mentions "trail", "breadcrumbs", "follow", or
+"scavenger hunt". First resource contains what looks like encoded data rather
+than a direct flag.
 
 -
 
@@ -312,7 +341,9 @@ flag = codecs.decode(hop3, 'rot_13')
 
 ### Whitespace Language Parser
 
-**Pattern:** File contains only S (space), T (tab), L (linefeed) characters — or visible substitutes. Stack-based virtual machine (VM) with PUSH, OUTPUT, and EXIT instructions.
+**Pattern:** File contains only S (space), T (tab), L (linefeed) characters — or
+visible substitutes. Stack-based virtual machine (VM) with PUSH, OUTPUT, and
+EXIT instructions.
 
 **Instruction set (IMP = Instruction Modification Parameter):**
 
@@ -356,13 +387,17 @@ def solve_whitespace(content):
     return output
 ```
 
-**Identification:** File with only whitespace characters, or the prompt mentions "invisible code", "blank page", or uses S/T/L substitution. Try [Whitespace interpreter online](https://vii5ard.github.io/whitespace/) for quick testing.
+**Identification:** File with only whitespace characters, or the prompt mentions
+"invisible code", "blank page", or uses S/T/L substitution. Try [Whitespace
+interpreter online](https://vii5ard.github.io/whitespace/) for quick testing.
 
 -
 
 ### Custom Brainfuck Variants (Themed Esolangs)
 
-**Pattern:** File contains repetitive themed words (e.g., "arch", "linux", "btw") used as substitutes for Brainfuck operations. Common in Easy/Misc challenges.
+**Pattern:** File contains repetitive themed words (e.g., "arch", "linux",
+"btw") used as substitutes for Brainfuck operations. Common in Easy/Misc
+challenges.
 
 **Identification:**
 
@@ -401,22 +436,26 @@ bf = ''.join(mapping.get(w, '') for w in words)
 
 **Real example:** `.archbtw` extension, "I use Arch Linux BTW" meme theme.
 
-**Tips:** Try swapping `+`/`-` or `>`/`<` if output is not ASCII. Verify output starts with known flag format.
+**Tips:** Try swapping `+`/`-` or `>`/`<` if output is not ASCII. Verify output
+starts with known flag format.
 
 -
 
 ### Multi-Layer Esoteric Language Chains
 
-Challenges may stack multiple esoteric languages requiring sequential interpretation:
+Challenges may stack multiple esoteric languages requiring sequential
+interpretation:
 
-1. **Piet:** Visual programming language using colored pixel blocks. Execute PNG images as code:
+1. **Piet:** Visual programming language using colored pixel blocks. Execute PNG
+   images as code:
 
 ```bash
 npiet challenge.png         # npiet interpreter
 # Or: java -jar PietDev.jar challenge.png
 ```
 
-1. **Malbolge:** Extremely difficult esoteric language. Decode output from previous layer:
+1. **Malbolge:** Extremely difficult esoteric language. Decode output from
+   previous layer:
 
 ```bash
 # Piet output → base64 decode → Malbolge source
@@ -424,15 +463,22 @@ echo "piet_output" | base64 -d > program.mal
 malbolge program.mal        # Or use online interpreter
 ```
 
-Common esoteric chains: Piet → base64 → Malbolge, Brainfuck → Ook → Whitespace, JSFuck → standard JS.
+Common esoteric chains: Piet → base64 → Malbolge, Brainfuck → Ook → Whitespace,
+JSFuck → standard JS.
 
-**Key insight:** When a PNG file doesn't contain obvious visual stego, try interpreting it as Piet code. Use `file` + visual inspection to identify the first layer, then decode sequentially.
+**Key insight:** When a PNG file doesn't contain obvious visual stego, try
+interpreting it as Piet code. Use `file` + visual inspection to identify the
+first layer, then decode sequentially.
 
 -
 
 ## base65536 CJK Unicode Binary Encoding
 
-**Pattern:** A blob that looks like a wall of Chinese characters (CJK Unified Ideographs) is actually a **base65536** encoding: each character carries two bytes of data, mapping 0x0000..0xFFFF to a picked subset of 65,536 Unicode codepoints. Detect by `file` reporting "Unicode text, UTF-8" with mostly CJK codepoints; decode with the `base65536` npm package or the Python port.
+**Pattern:** A blob that looks like a wall of Chinese characters (CJK Unified
+Ideographs) is actually a **base65536** encoding: each character carries two
+bytes of data, mapping 0x0000..0xFFFF to a picked subset of 65,536 Unicode
+codepoints. Detect by `file` reporting "Unicode text, UTF-8" with mostly CJK
+codepoints; decode with the `base65536` npm package or the Python port.
 
 ```bash
 # Node.js / npm path
@@ -450,4 +496,10 @@ file out.bin
 # common outcome: "Zip archive data" or "ELF 64-bit"
 ```
 
-**Key insight:** base64 expands 3 bytes → 4 chars; base65536 expands 2 bytes → 1 *Unicode codepoint*, and since a codepoint renders as 1–4 UTF-8 bytes the encoded stream actually *expands* by ~2× on disk — but visually it looks compact, which is the CTF trick. Any wall of Unicode that lacks variance across the Basic Multilingual Plane and is dominated by CJK, Hangul, or Tibetan is a candidate. Also check base1024 (BMP), base2048, base4096, and base32768 for related tricks.
+**Key insight:** base64 expands 3 bytes → 4 chars; base65536 expands 2 bytes → 1
+*Unicode codepoint*, and since a codepoint renders as 1–4 UTF-8 bytes the
+encoded stream actually *expands* by ~2× on disk — but visually it looks
+compact, which is the CTF trick. Any wall of Unicode that lacks variance across
+the Basic Multilingual Plane and is dominated by CJK, Hangul, or Tibetan is a
+candidate. Also check base1024 (BMP), base2048, base4096, and base32768 for
+related tricks.

@@ -1,6 +1,9 @@
 # Caido SDK CLI Overview
 
-Full SDK CLI for [Caido](https://caido.io) built on official [`@caido/sdk-client`](https://github.com/caido/sdk-js). Search HTTP history, edit/replay requests, manage scopes/filters/environments, create findings, export curl, control intercept, fuzz — all from terminal.
+Full SDK CLI for [Caido](https://caido.io) built on official
+[`@caido/sdk-client`](https://github.com/caido/sdk-js). Search HTTP history,
+edit/replay requests, manage scopes/filters/environments, create findings,
+export curl, control intercept, fuzz — all from terminal.
 
 ## HTTPQL Reference
 
@@ -8,7 +11,10 @@ Caido's query language for HTTP history.
 
 **CRITICAL**: String values MUST be quoted. Integer values are NOT quoted.
 
-**CRITICAL**: No `NOT` keyword. Never write `NOT expr`. Use the negated operator variant: `ne` (not equals), `ncont` (not contains), `nlike` (not like), `nregex` (not regex). Wrong: `NOT req.path.cont:"/admin"`. Right: `req.path.ncont:"/admin"`.
+**CRITICAL**: No `NOT` keyword. Never write `NOT expr`. Use the negated operator
+variant: `ne` (not equals), `ncont` (not contains), `nlike` (not like), `nregex`
+(not regex). Wrong: `NOT req.path.cont:"/admin"`. Right:
+`req.path.ncont:"/admin"`.
 
 ### Fields
 
@@ -76,15 +82,25 @@ req.method.ne:"OPTIONS"
 
 ## Connection Overrides & Replay-Tab Lookup
 
-`replay` / `send-raw` / `edit` accept connection overrides for virtual-host and upstream-routing tests: `--sni <host>`, `--connect-host <host>`, `--connect-port <port>`, `--connect-tls`, `--connect-no-tls`. Connect to one host while preserving the HTTP request `Host` + SNI of another.
+`replay` / `send-raw` / `edit` accept connection overrides for virtual-host and
+upstream-routing tests: `--sni <host>`, `--connect-host <host>`, `--connect-port
+<port>`, `--connect-tls`, `--connect-no-tls`. Connect to one host while
+preserving the HTTP request `Host` + SNI of another.
 
-`--raw` accepts a string with `\r\n` escapes (auto-normalized to CRLF bytes), `@file` to read from disk, or `-` for stdin. `send-raw --name` renames the new replay tab; `--collection <id>` files the session under a collection.
+`--raw` accepts a string with `\r\n` escapes (auto-normalized to CRLF bytes),
+`@file` to read from disk, or `-` for stdin. `send-raw --name` renames the new
+replay tab; `--collection <id>` files the session under a collection.
 
-Replay-tab lookup commands operate on an existing session by ID or name: `get-session`, `replay-entries` (alias `session-entries`), `edit-session`.
+Replay-tab lookup commands operate on an existing session by ID or name:
+`get-session`, `replay-entries` (alias `session-entries`), `edit-session`.
 
 ## Evidence Collection (Durable vs Ghost)
 
-Only atomic `replay` produces durable replay entries persisted to Caido's database and visible in the UI. `edit`, `edit-session`, and resending into an already-created session route through `client.replay.send()` on an existing session and produce **ghost entries** — entry IDs returned, but the UI shows "This resource does not exist."
+Only atomic `replay` produces durable replay entries persisted to Caido's
+database and visible in the UI. `edit`, `edit-session`, and resending into an
+already-created session route through `client.replay.send()` on an existing
+session and produce **ghost entries** — entry IDs returned, but the UI shows
+"This resource does not exist."
 
 Durable evidence workflow:
 
@@ -94,7 +110,9 @@ npx -y tsx caido-client.ts replay <request-id> --collection <collection-id>
 npx -y tsx caido-client.ts rename-session <session-id> "01 - baseline 200"
 ```
 
-`edit` / `edit-session` remain useful for iterative exploitation where persistence is not needed. Always verify the entry renders in the Caido UI, not only via API. See the `caido-replay` skill + `CLAUDE.md` Applied Learning.
+`edit` / `edit-session` remain useful for iterative exploitation where
+persistence is not needed. Always verify the entry renders in the Caido UI, not
+only via API. See the `caido-replay` skill + `CLAUDE.md` Applied Learning.
 
 ## SDK Architecture
 
@@ -116,7 +134,9 @@ lib/
     info.ts              # viewer, plugins, health, setup, auth-status
 ```
 
-**No raw fetch anywhere** — features not in high-level SDK use `client.graphql.query()`/`client.graphql.mutation()` with typed `gql` documents via urql.
+**No raw fetch anywhere** — features not in high-level SDK use
+`client.graphql.query()`/`client.graphql.mutation()` with typed `gql` documents
+via urql.
 
 ### Command → SDK mapping
 

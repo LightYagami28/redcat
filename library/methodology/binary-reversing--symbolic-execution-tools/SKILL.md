@@ -8,13 +8,19 @@ description: >-
 
 # SKILL: Symbolic Execution Tools — Expert Analysis Playbook
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## 0. RELATED ROUTING
 
-- [anti-debugging-techniques](../anti-debugging-techniques/SKILL.md) when anti-debug checks need to be symbolically bypassed
-- [code-obfuscation-deobfuscation](../code-obfuscation-deobfuscation/SKILL.md) when using symbolic execution for deobfuscation
-- [vm-and-bytecode-reverse](../vm-and-bytecode-reverse/SKILL.md) when applying angr to custom VM challenges
+- [anti-debugging-techniques](../anti-debugging-techniques/SKILL.md) when
+  anti-debug checks need to be symbolically bypassed
+- [code-obfuscation-deobfuscation](../code-obfuscation-deobfuscation/SKILL.md)
+  when using symbolic execution for deobfuscation
+- [vm-and-bytecode-reverse](../vm-and-bytecode-reverse/SKILL.md) when applying
+  angr to custom VM challenges
 
 ### Advanced Reference
 
@@ -311,7 +317,8 @@ state = proj.factory.entry_state(
 )
 ```
 
-This dramatically speeds up execution: concrete code runs natively via Unicorn, switching to symbolic only when symbolic variables are involved.
+This dramatically speeds up execution: concrete code runs natively via Unicorn,
+switching to symbolic only when symbolic variables are involved.
 
 ---
 

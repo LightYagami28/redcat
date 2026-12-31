@@ -16,7 +16,10 @@ triggers:
 
 # Recon — Asset Discovery
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > Sub-skill of `offensive-osint`. Load `osint-methodology` for pipeline and triage context.
 > Authorized targets only.
@@ -25,24 +28,34 @@ triggers:
 
 ## BEHAVIORAL CONTRACT
 
-**When triggered:** Subdomain enumeration, asset discovery, DNS records, CT logs, WHOIS/RDAP, or passive reconnaissance is needed.
+**When triggered:** Subdomain enumeration, asset discovery, DNS records, CT
+logs, WHOIS/RDAP, or passive reconnaissance is needed.
 
 **Execute:**
 
-1. Run the passive subdomain-source stack (§1) in parallel across all listed sources. If crt.sh is down, follow the fallback chain.
-2. Complement passive results with common-prefix candidates from the prefix wordlist (§2).
-3. Run WHOIS/RDAP (§3) on the root domain. Extract registrant org/email for pivoting.
-4. Catalog DNS records (§4) for every discovered domain/subdomain. Parse TXT records for SaaS tenancy inference using the verification token table.
+1. Run the passive subdomain-source stack (§1) in parallel across all listed
+   sources. If crt.sh is down, follow the fallback chain.
+2. Complement passive results with common-prefix candidates from the prefix
+   wordlist (§2).
+3. Run WHOIS/RDAP (§3) on the root domain. Extract registrant org/email for
+   pivoting.
+4. Catalog DNS records (§4) for every discovered domain/subdomain. Parse TXT
+   records for SaaS tenancy inference using the verification token table.
 5. Check autodiscover for M365 confirmation (§4).
-6. Deduplicate all discovered assets by typed key. Tag each with confidence level per `osint-methodology` §2.
+6. Deduplicate all discovered assets by typed key. Tag each with confidence
+   level per `osint-methodology` §2.
 
-**Output:** Asset list with typed keys (subdomain, ip, domain) per `osint-methodology` §8 taxonomy.
+**Output:** Asset list with typed keys (subdomain, ip, domain) per
+`osint-methodology` §8 taxonomy.
 
 **Severity rules:** DNS AXFR success = CRITICAL. Missing CAA = LOW.
 
-**Gating rules:** Passive first. Active prefix sweep only when authorized. Brute-force (puredns) only with explicit operator approval.
+**Gating rules:** Passive first. Active prefix sweep only when authorized.
+Brute-force (puredns) only with explicit operator approval.
 
-**Chain to:** Feed discovered subdomains to `web-surface` for probing. Feed discovered emails to `people-breach-intel` for breach lookup. Feed discovered IPs to `cloud-and-infra` for infrastructure analysis.
+**Chain to:** Feed discovered subdomains to `web-surface` for probing. Feed
+discovered emails to `people-breach-intel` for breach lookup. Feed discovered
+IPs to `cloud-and-infra` for infrastructure analysis.
 
 ---
 
@@ -68,7 +81,8 @@ dig @<ns-host> <target-domain> AXFR
 
 Most NSs reject; those that don't = full zone disclosure (CRITICAL).
 
-**Brute-force tier:** puredns against [assetnote.io](https://wordlists.assetnote.io/) wordlists.
+**Brute-force tier:** puredns against
+[assetnote.io](https://wordlists.assetnote.io/) wordlists.
 
 ### 1.1 crt.sh Down? Fallback Chain
 
@@ -107,7 +121,9 @@ curl -sk -A "Mozilla/5.0" "https://anubisdb.com/anubis/subdomains/${D}" | jq -r 
 
 ## 2. Common-Prefix Wordlist
 
-119 prefixes. Passive enum misses 20-40% of high-value subdomains. Pair with active prefix probe when authorized (detectability: low -- single A-record query per host).
+119 prefixes. Passive enum misses 20-40% of high-value subdomains. Pair with
+active prefix probe when authorized (detectability: low -- single A-record query
+per host).
 
 ```text
 www mail webmail owa autodiscover ftp vpn sslvpn gateway api app portal
@@ -153,22 +169,29 @@ whois target.example
 curl -sk "https://rdap.org/domain/${D}" | jq .
 ```
 
-What to extract: registrant org/email, registrar (pivot for related domains), created/updated dates (bulk registration patterns), nameservers (NS reuse pivot), status flags.
+What to extract: registrant org/email, registrar (pivot for related domains),
+created/updated dates (bulk registration patterns), nameservers (NS reuse
+pivot), status flags.
 
-**Historical WHOIS:** Services like WhoisXMLAPI, SecurityTrails, and DomainTools archive past WHOIS snapshots. Historical records reveal previous registrant info hidden by current privacy services, ownership transfers, and infrastructure changes.
+**Historical WHOIS:** Services like WhoisXMLAPI, SecurityTrails, and DomainTools
+archive past WHOIS snapshots. Historical records reveal previous registrant info
+hidden by current privacy services, ownership transfers, and infrastructure
+changes.
 
 ```bash
 # SecurityTrails historical WHOIS (API key required)
 curl -sk "https://api.securitytrails.com/v1/history/${D}/whois" -H "APIKEY: ${ST_KEY}" | jq '.result[] | {date: .first_seen, registrant: .registrant}'
 ```
 
-**Reverse WHOIS:** Pivot from a known registrant name, email, or org to discover all domains they own:
+**Reverse WHOIS:** Pivot from a known registrant name, email, or org to discover
+all domains they own:
 
 - WhoisXMLAPI reverse WHOIS: search by registrant email or org name
 - DomainTools reverse WHOIS: same capability, different corpus
 - SecurityTrails: `GET /v1/domain/search?filter[whois_email]={email}`
 
-This is a high-value pivot — a single registrant email can reveal dozens of related domains not discoverable through DNS or CT alone.
+This is a high-value pivot — a single registrant email can reveal dozens of
+related domains not discoverable through DNS or CT alone.
 
 ---
 
@@ -221,7 +244,8 @@ done
 | `zoom_verify_<id>`                          | Zoom                     |
 | `zscaler-verification-<id>-<date>-<random>` | Zscaler (ZIA/ZPA/ZDX)    |
 
-Each discovered tenancy is a separate attack surface (own credentials, own MFA posture).
+Each discovered tenancy is a separate attack surface (own credentials, own MFA
+posture).
 
 **Autodiscover-as-M365-confirmation:**
 
@@ -229,7 +253,8 @@ Each discovered tenancy is a separate attack surface (own credentials, own MFA p
 dig +short A "autodiscover.target.example"
 ```
 
-If IP lands in `40.96.0.0/13`, `52.96.0.0/14`, `13.107.0.0/16` → `M365_CONFIRMED` even when MX is wrapped by Mimecast/Proofpoint.
+If IP lands in `40.96.0.0/13`, `52.96.0.0/14`, `13.107.0.0/16` →
+`M365_CONFIRMED` even when MX is wrapped by Mimecast/Proofpoint.
 
 **CAA records (cert issuance control):**
 
@@ -237,16 +262,22 @@ If IP lands in `40.96.0.0/13`, `52.96.0.0/14`, `13.107.0.0/16` → `M365_CONFIRM
 dig +short CAA "${D}"
 ```
 
-Absence = LOW (any CA can mis-issue). Presence + restrictive list = good posture.
+Absence = LOW (any CA can mis-issue). Presence + restrictive list = good
+posture.
 
 ## Structured Outrider run contract
 
 Follow the shared run-contract instructions in `../_shared/run-contract.md`.
 
 - Contract skill identifier: `recon-asset-discovery`.
-- Consume `skill_request` version 1 and produce `skill_result` version 1 when participating in an Outrider run.
-- Use evidence IDs for all claims; do not cite unregistered local paths as claim evidence.
+- Consume `skill_request` version 1 and produce `skill_result` version 1 when
+  participating in an Outrider run.
+- Use evidence IDs for all claims; do not cite unregistered local paths as claim
+  evidence.
 - Discoveries are observations and do not expand scope or approval.
-- Do not claim final finding validation; use `finding_candidate` only when a human-reviewed candidate should be handed off.
-- Do not directly edit `manifest.json`, `scope.yaml`, `run.jsonl`, `evidence.jsonl`, or `approvals.jsonl`.
-- Use policy-gated MCP with the explicit `run_dir`; the Python control layer and MCP boundary must reevaluate current controls.
+- Do not claim final finding validation; use `finding_candidate` only when a
+  human-reviewed candidate should be handed off.
+- Do not directly edit `manifest.json`, `scope.yaml`, `run.jsonl`,
+  `evidence.jsonl`, or `approvals.jsonl`.
+- Use policy-gated MCP with the explicit `run_dir`; the Python control layer and
+  MCP boundary must reevaluate current controls.

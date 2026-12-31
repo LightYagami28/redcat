@@ -2,15 +2,25 @@
 
 ## Overview
 
-Static site generators expose image optimization endpoints (`/_next/image`, `/.netlify/images`, `/_gatsby/image`, `/_ipx`) accepting `url` param that proxy remote requests. When CDN domain appears in `script-src`, attacker weaponizes proxy to serve arbitrary JS from trusted origin — bypassing even `script-src 'none'`. Browser CSP engine sees trusted CDN origin; backend fetched attacker-controlled content.
+Static site generators expose image optimization endpoints (`/_next/image`,
+`/.netlify/images`, `/_gatsby/image`, `/_ipx`) accepting `url` param that proxy
+remote requests. When CDN domain appears in `script-src`, attacker weaponizes
+proxy to serve arbitrary JS from trusted origin — bypassing even `script-src
+'none'`. Browser CSP engine sees trusted CDN origin; backend fetched
+attacker-controlled content.
 
 ## Indicators of Vulnerability
 
-- App built with Next.js, Gatsby, Netlify, Nuxt, or framework with built-in image CDN
-- Accessible endpoints: `/_next/image?url=`, `/.netlify/images?url=`, `/_gatsby/image/<url>`, `/_ipx/w_200/<url>`, or generic `/images?src=`, `/resize?url=`
-- CDN domain (or wildcard like `*.netlify.app`) in `Content-Security-Policy: script-src`
+- App built with Next.js, Gatsby, Netlify, Nuxt, or framework with built-in
+  image CDN
+- Accessible endpoints: `/_next/image?url=`, `/.netlify/images?url=`,
+  `/_gatsby/image/<url>`, `/_ipx/w_200/<url>`, or generic `/images?src=`,
+  `/resize?url=`
+- CDN domain (or wildcard like `*.netlify.app`) in `Content-Security-Policy:
+  script-src`
 - Image proxy forwards `Content-Type` from upstream
-- No domain allowlist on `url` param, or allowlist bypassable via URL parser confusion
+- No domain allowlist on `url` param, or allowlist bypassable via URL parser
+  confusion
 
 ## Variant 1: Open Image Proxy Serving Arbitrary Content-Type
 
@@ -105,7 +115,10 @@ curl -v "$PROXY_URL"
 
 ## Key Takeaways
 
-- Image CDN proxy endpoints reliable CSP bypass vector when domain in `script-src` — relay arbitrary `Content-Type`.
-- URL parser confusion (userinfo `@` trick, suffix matching, percent-encoding) defeats domain allowlists.
+- Image CDN proxy endpoints reliable CSP bypass vector when domain in
+  `script-src` — relay arbitrary `Content-Type`.
+- URL parser confusion (userinfo `@` trick, suffix matching, percent-encoding)
+  defeats domain allowlists.
 - Wildcard CSP entries like `*.netlify.app` multiply attack surface.
-- Domain-based allowlisting weaker than nonce/hash; `'strict-dynamic'` removes this surface.
+- Domain-based allowlisting weaker than nonce/hash; `'strict-dynamic'` removes
+  this surface.

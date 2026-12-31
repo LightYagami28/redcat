@@ -48,4 +48,5 @@ Guidelines:
 - keep fuzz target deterministic
 - minimize allocations in the fuzz function
 
-Keep fuzz targets side-effect free (no network/filesystem by default) to preserve reproducibility and shrinking quality.
+Keep fuzz targets side-effect free (no network/filesystem by default) to
+preserve reproducibility and shrinking quality.

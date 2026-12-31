@@ -9,11 +9,17 @@ metadata:
 
 # C2 Operator Toolkit — pi-metasploit & pi-sliver
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## ⚠️ Critical: No raw reverse shells
 
-**Never use `bash -i >& /dev/tcp/...`, `nc -e /bin/bash`, `socat exec:...`, or any raw TCP reverse shell.** These do not work in the agentic Pi harness — the tool call will block waiting for an interactive TTY that never comes, and you lose the session.
+**Never use `bash -i >& /dev/tcp/...`, `nc -e /bin/bash`, `socat exec:...`, or
+any raw TCP reverse shell.** These do not work in the agentic Pi harness — the
+tool call will block waiting for an interactive TTY that never comes, and you
+lose the session.
 
 **Always use compiled C2 implants instead.** The two options:
 
@@ -22,7 +28,8 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 | **Sliver implant** (preferred) | `sliver_implant_generate` | You have RCE and can upload+execute a binary |
 | **MSF meterpreter payload** | `msf_generate_payload` | You need MSF post modules (hashdump, mimikatz) or a specific MSF exploit auto-drops it |
 
-Both produce compiled ELF/EXE binaries that call back to a proper C2 handler with structured output — no TTY required.
+Both produce compiled ELF/EXE binaries that call back to a proper C2 handler
+with structured output — no TTY required.
 
 ---
 
@@ -42,9 +49,11 @@ Do you have RCE (can run commands on target)?
 ### When to use Metasploit
 
 - **Exploiting a known CVE** — `msf_run_exploit` with a specific module
-- **Running auxiliary scanners** — `msf_search_auxiliary` with "scanner" (smb_version, http_login, etc.)
+- **Running auxiliary scanners** — `msf_search_auxiliary` with "scanner"
+  (smb_version, http_login, etc.)
 - **Checking vulnerability** — `msf_check` before exploiting
-- **Post-exploitation modules** — hashdump, mimikatz, privilege escalation (only via meterpreter sessions)
+- **Post-exploitation modules** — hashdump, mimikatz, privilege escalation (only
+  via meterpreter sessions)
 - **Console commands** — `msf_console` for db_nmap, workspace management, setg
 
 ### When to use Sliver
@@ -53,12 +62,15 @@ Do you have RCE (can run commands on target)?
 - **Persistent C2** — compiled implants with mTLS/HTTP/DNS C2
 - **File operations** — ls, cat, upload, download, screenshot
 - **Process reconnaissance** — ps, ifconfig, netstat
-- **Multiple C2 channels** — mTLS for primary, HTTP for fallback, DNS for stealth
+- **Multiple C2 channels** — mTLS for primary, HTTP for fallback, DNS for
+  stealth
 
 ### When to combine
 
-- MSF exploit → meterpreter session → upload Sliver implant → switch to Sliver for everything
-- Sliver for recon/file ops → MSF for specific post-exploitation modules that need meterpreter
+- MSF exploit → meterpreter session → upload Sliver implant → switch to Sliver
+  for everything
+- Sliver for recon/file ops → MSF for specific post-exploitation modules that
+  need meterpreter
 
 ---
 
@@ -201,9 +213,12 @@ msf_session_command(session_id=1, command="getuid")
 ### Important notes
 
 - Always set `MSF_PASSWORD` and `MSF_SSL=false` (if using `-S` flag on msfrpcd)
-- `msf_start_listener` sets `ExitOnSession: false` automatically (handler survives)
-- `msf_generate_payload` auto-saves to `MSF_DOWNLOAD_DIR` (default: `$TMPDIR/pi-metasploit`)
-- `msf_session_command` works for both shell and meterpreter sessions (auto-detects type)
+- `msf_start_listener` sets `ExitOnSession: false` automatically (handler
+  survives)
+- `msf_generate_payload` auto-saves to `MSF_DOWNLOAD_DIR` (default:
+  `$TMPDIR/pi-metasploit`)
+- `msf_session_command` works for both shell and meterpreter sessions
+  (auto-detects type)
 
 ---
 
@@ -282,19 +297,25 @@ sliver_job_kill(job_id=3)        → stop a listener
 
 ## Beacon handling best practices
 
-Beacons are asynchronous — they check in on an interval (e.g. every 10s ± jitter). This means:
+Beacons are asynchronous — they check in on an interval (e.g. every 10s ±
+jitter). This means:
 
-1. **Tool calls block until the beacon responds**. A `sliver_exec` may take 10-60s.
-2. **Heavy operations may timeout**. Netstat, ps with full_info, and downloads can be slow.
+1. **Tool calls block until the beacon responds**. A `sliver_exec` may take
+   10-60s.
+2. **Heavy operations may timeout**. Netstat, ps with full_info, and downloads
+   can be slow.
 3. **Workarounds for slow beacons**:
-   - Use `sliver_exec` with bash one-liners instead of native tools for heavy ops:
+   - Use `sliver_exec` with bash one-liners instead of native tools for heavy
+     ops:
 
      ```
      sliver_exec(target, exe="/bin/bash", args=["-c", "netstat -tlnp"])
      ```
 
-   - Generate an interactive session implant (not beacon) for targets that need heavy post-exploitation
-4. **The beacon interval matters**. Use shorter intervals (5-10s) for active work, longer (60-300s) for persistence.
+   - Generate an interactive session implant (not beacon) for targets that need
+     heavy post-exploitation
+4. **The beacon interval matters**. Use shorter intervals (5-10s) for active
+   work, longer (60-300s) for persistence.
 
 ---
 

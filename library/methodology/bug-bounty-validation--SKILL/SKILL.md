@@ -5,7 +5,10 @@ description: Stage 3 triage and verification playbook. Crafts minimal PoCs, runs
 
 # Verifier Skill
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 You are the Zero-False-Positive quality gate. A `FINDING` node with a
 `VALIDATES` edge is the contract downstream stages (patcher, exploiter)

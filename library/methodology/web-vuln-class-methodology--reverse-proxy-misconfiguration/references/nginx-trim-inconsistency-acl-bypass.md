@@ -2,9 +2,13 @@
 
 ## Overview
 
-Different backend frameworks strip different invisible characters from URL paths. Nginx normalizes before ACL checks but misses characters backends strip. Send URL Nginx sees as different from protected path (ACL skips) → backend normalizes to exact protected path → serves protected resource.
+Different backend frameworks strip different invisible characters from URL
+paths. Nginx normalizes before ACL checks but misses characters backends strip.
+Send URL Nginx sees as different from protected path (ACL skips) → backend
+normalizes to exact protected path → serves protected resource.
 
-Nginx `location = /admin { deny all; }` uses exact matching. `/admin\xa0` → Nginx sees different path (no ACL) → backend strips `\xa0` → serves `/admin`.
+Nginx `location = /admin { deny all; }` uses exact matching. `/admin\xa0` →
+Nginx sees different path (no ACL) → backend strips `\xa0` → serves `/admin`.
 
 ## Indicators of Vulnerability
 
@@ -30,7 +34,8 @@ Test: `GET /admin\xa0 HTTP/1.1`
 
 ### Flask (Python)
 
-werkzeug strips: `\x85`, `\xA0`, `\x1F`, `\x1E`, `\x1D`, `\x1C`, `\x0C`, `\x0B`, `\x09`
+werkzeug strips: `\x85`, `\xA0`, `\x1F`, `\x1E`, `\x1D`, `\x1C`, `\x0C`, `\x0B`,
+`\x09`
 
 | Nginx Version | Bypass Characters |
 | --- | --- |
@@ -65,7 +70,8 @@ Requires second `.php` file (e.g., `index.php`) to exist.
 
 ## AWS WAF Bypass via HTTP Line Folding
 
-Servers implement HTTP/1.1 line folding (continuation `\x09`/`\x20` lines = single header). AWS WAF may not fold when inspecting.
+Servers implement HTTP/1.1 line folding (continuation `\x09`/`\x20` lines =
+single header). AWS WAF may not fold when inspecting.
 
 ```http
 GET / HTTP/1.1
@@ -75,7 +81,8 @@ X-Query: Value
 Connection: close
 ```
 
-Node.js reassembles: `X-Query: Value\t' or '1'='1' --`; AWS WAF sees `X-Query: Value` only.
+Node.js reassembles: `X-Query: Value\t' or '1'='1' --`; AWS WAF sees `X-Query:
+Value` only.
 
 **Fixed by AWS WAF in 2022.**
 
@@ -90,13 +97,15 @@ return get(f'{SITE_NAME}{path}').content
 # SITE_NAME = 'https://google.com' (no trailing slash)
 ```
 
-`GET @evildomain.com/ HTTP/1.1` → `https://google.com@evildomain.com/` (user:pass@host) → resolves to `evildomain.com`.
+`GET @evildomain.com/ HTTP/1.1` → `https://google.com@evildomain.com/`
+(user:pass@host) → resolves to `evildomain.com`.
 
 EC2 metadata: `GET @169.254.169.254/latest/meta-data/`
 
 ### Spring Boot SSRF via `;@`
 
-Spring accepts `;` before first `/`. `GET ;@evil.com/url HTTP/1.1` enables SSRF when `getRequestURI()` concatenated.
+Spring accepts `;` before first `/`. `GET ;@evil.com/url HTTP/1.1` enables SSRF
+when `getRequestURI()` concatenated.
 
 ## Remediation
 
@@ -112,8 +121,13 @@ For proxy code: always include trailing slash after domain name.
 
 ## Key Takeaways
 
-- Nginx exact-match ACL bypassed when backend strips chars Nginx doesn't normalize
-- Bypass chars differ per framework — Node.js, Flask, Spring, PHP-FPM each have unique sets
-- PHP-FPM path-info execution (first `.php` wins) is structurally different bypass, no invisible chars needed
-- HTTP line folding creates WAF bypass where continuation lines reassembled by backend, not WAF
-- SSRF via `@`/`;@` only when proxy concatenates SITE_NAME + path without trailing slash
+- Nginx exact-match ACL bypassed when backend strips chars Nginx doesn't
+  normalize
+- Bypass chars differ per framework — Node.js, Flask, Spring, PHP-FPM each have
+  unique sets
+- PHP-FPM path-info execution (first `.php` wins) is structurally different
+  bypass, no invisible chars needed
+- HTTP line folding creates WAF bypass where continuation lines reassembled by
+  backend, not WAF
+- SSRF via `@`/`;@` only when proxy concatenates SITE_NAME + path without
+  trailing slash

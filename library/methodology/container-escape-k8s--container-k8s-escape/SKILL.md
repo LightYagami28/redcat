@@ -33,18 +33,27 @@ scripts:
 
 # Container Breakout & Kubernetes Escape
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Activate
 
-- You have code execution inside a container/pod and want to break out to the host node
-- Auditing a Kubernetes cluster for RBAC privilege-escalation and lateral-movement paths
-- Assessing runc/containerd/BuildKit/Docker runtime versions against known escape CVEs
-- A pod is privileged, has dangerous capabilities, hostPath/hostPID/hostNetwork, or a mounted docker.sock
+- You have code execution inside a container/pod and want to break out to the
+  host node
+- Auditing a Kubernetes cluster for RBAC privilege-escalation and
+  lateral-movement paths
+- Assessing runc/containerd/BuildKit/Docker runtime versions against known
+  escape CVEs
+- A pod is privileged, has dangerous capabilities, hostPath/hostPID/hostNetwork,
+  or a mounted docker.sock
 - Attacking GPU/AI workloads using the NVIDIA Container Toolkit
 - Testing ingress-nginx / admission-controller exposure for unauthenticated RCE
-- Post-escape: pivoting from one node to full cluster takeover (kubelet, SA tokens, etcd, cloud IMDS)
-- Building Falco/Sigma detections for container-escape behavior (defensive validation)
+- Post-escape: pivoting from one node to full cluster takeover (kubelet, SA
+  tokens, etcd, cloud IMDS)
+- Building Falco/Sigma detections for container-escape behavior (defensive
+  validation)
 
 ## Technique Map
 
@@ -91,8 +100,10 @@ python3 scripts/kubelet_exec.py --node 10.0.0.5 --pod kube-system/etcd-master \
         --container etcd --cmd 'cat /var/lib/etcd/...' --token "$SA_TOKEN"
 ```
 
-Recommended tooling: `deepce` / `cdk` / `amicontained` (in-container recon), `peirates` (K8s pivot),
-`kube-hunter` (cluster scan), `kubeletctl` (kubelet API), `crictl` (post-escape node control),
+Recommended tooling: `deepce` / `cdk` / `amicontained` (in-container recon),
+`peirates` (K8s pivot),
+`kube-hunter` (cluster scan), `kubeletctl` (kubelet API), `crictl` (post-escape
+node control),
 `falco` (defensive validation of every technique below).
 
 ## OPSEC & Detection (summary)
@@ -111,9 +122,22 @@ Recommended tooling: `deepce` / `cdk` / `amicontained` (in-container recon), `pe
 
 ## Deep Dives
 
-- references/runtime-cve-escapes.md — runc CVE-2024-21626 (working-dir fd leak), the Nov-2025 runc trio (CVE-2025-31133/52565/52881 masked-path & `/dev/console`), and the BuildKit Leaky Vessels CVEs, with full PoCs and version matrices.
-- references/privileged-misconfig-escape.md — `--privileged`/capability escapes: cgroup-v1 `release_agent`, `core_pattern`, `hostPID`+`nsenter`, mounted docker/containerd sockets, and `hostPath`/`/` mounts, with complete scripts.
-- references/nvidia-gpu-escape.md — NVIDIAScape (CVE-2025-23266 `LD_PRELOAD` OCI-hook) and the CVE-2024-0132 / CVE-2025-23359 TOCTOU mount escapes in the NVIDIA Container Toolkit; build-and-run PoCs.
-- references/k8s-rbac-escalation.md — RBAC privilege escalation (wildcards, `escalate`/`bind`, `pods/exec`, impersonation), SA-token harvest, the `nodes/proxy` GET → kubelet WebSocket exec RCE, and open kubelet :10250.
-- references/ingress-admission-attacks.md — IngressNightmare (CVE-2025-1974 + the annotation-injection chain), admission-webhook abuse, and how a controller SA leads to cluster-wide secret theft.
-- references/node-host-pivot.md — post-escape playbook: from one node to the whole cluster — etcd looting, kubelet/crictl, SA-token mining across pods, cloud IMDS role theft, and the defensive counterweight.
+- references/runtime-cve-escapes.md — runc CVE-2024-21626 (working-dir fd leak),
+  the Nov-2025 runc trio (CVE-2025-31133/52565/52881 masked-path &
+  `/dev/console`), and the BuildKit Leaky Vessels CVEs, with full PoCs and
+  version matrices.
+- references/privileged-misconfig-escape.md — `--privileged`/capability escapes:
+  cgroup-v1 `release_agent`, `core_pattern`, `hostPID`+`nsenter`, mounted
+  docker/containerd sockets, and `hostPath`/`/` mounts, with complete scripts.
+- references/nvidia-gpu-escape.md — NVIDIAScape (CVE-2025-23266 `LD_PRELOAD`
+  OCI-hook) and the CVE-2024-0132 / CVE-2025-23359 TOCTOU mount escapes in the
+  NVIDIA Container Toolkit; build-and-run PoCs.
+- references/k8s-rbac-escalation.md — RBAC privilege escalation (wildcards,
+  `escalate`/`bind`, `pods/exec`, impersonation), SA-token harvest, the
+  `nodes/proxy` GET → kubelet WebSocket exec RCE, and open kubelet :10250.
+- references/ingress-admission-attacks.md — IngressNightmare (CVE-2025-1974 +
+  the annotation-injection chain), admission-webhook abuse, and how a controller
+  SA leads to cluster-wide secret theft.
+- references/node-host-pivot.md — post-escape playbook: from one node to the
+  whole cluster — etcd looting, kubelet/crictl, SA-token mining across pods,
+  cloud IMDS role theft, and the defensive counterweight.

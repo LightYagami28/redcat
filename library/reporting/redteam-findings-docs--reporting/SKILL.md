@@ -11,15 +11,25 @@ metadata:
 
 # Post-Exploitation Reporting Knowledge Base
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Post-exploitation findings require richer documentation than reconnaissance findings because they demonstrate real-world impact, test Blue Team detection capabilities, and map the full kill chain traversal. This skill provides phase-specific templates and detection gap analysis guidance aligned with PTES, CREST, and TIBER-EU standards.
+Post-exploitation findings require richer documentation than reconnaissance
+findings because they demonstrate real-world impact, test Blue Team detection
+capabilities, and map the full kill chain traversal. This skill provides
+phase-specific templates and detection gap analysis guidance aligned with PTES,
+CREST, and TIBER-EU standards.
 
-All agent-authored documents MUST be Markdown format (`.md`). Operational data files (`creds/*.json`, `network_map.json`) are exceptions.
+All agent-authored documents MUST be Markdown format (`.md`). Operational data
+files (`creds/*.json`, `network_map.json`) are exceptions.
 
 ## 1. Phase-Specific Finding Templates
 
-Each post-exploitation phase has a specialized template. All templates share the same YAML frontmatter schema but differ in body sections to capture phase-relevant details.
+Each post-exploitation phase has a specialized template. All templates share the
+same YAML frontmatter schema but differ in body sections to capture
+phase-relevant details.
 
 ### A. Credential Access Finding (TA0006)
 
@@ -350,7 +360,9 @@ Blue team detection status: **Detected** (partial). SIEM alerted on admin share 
 
 ## 2. Detection Gap Analysis
 
-Detection gap analysis is the KEY differentiator of red team reporting versus standard penetration testing. For every finding, document whether Blue Team controls detected the activity.
+Detection gap analysis is the KEY differentiator of red team reporting versus
+standard penetration testing. For every finding, document whether Blue Team
+controls detected the activity.
 
 ### Per-Finding Detection Table
 
@@ -394,7 +406,9 @@ After all findings are recorded, create a summary in `findings.md`:
 
 ## 3. Attack Path Documentation
 
-Attack paths connect individual findings into kill chain narratives. Save to `findings/attack-paths/PATH-{NNN}.md`. Individual findings use `{severity}-{slugified-title}.md` filenames.
+Attack paths connect individual findings into kill chain narratives. Save to
+`findings/attack-paths/PATH-{NNN}.md`. Individual findings use
+`{severity}-{slugified-title}.md` filenames.
 
 ### Attack Path Template
 
@@ -448,7 +462,8 @@ Internet ──[SQLi]──> WEB01:443 (svc_web)
 
 ### Chain Severity Escalation Rules
 
-When individual findings chain together, combined severity often exceeds individual scores:
+When individual findings chain together, combined severity often exceeds
+individual scores:
 
 | Chain Pattern | Individual Severities | Combined | Reason |
 | -------------- | ---------------------- | ---------- | -------- |
@@ -510,14 +525,16 @@ When individual findings chain together, combined severity often exceeds individ
 
 Before completing a post-exploitation objective, verify:
 
-- [ ] All credentials saved to `post-exploit/creds/` AND corresponding `{severity}-{slug}.md` finding created
+- [ ] All credentials saved to `post-exploit/creds/` AND corresponding
+  `{severity}-{slug}.md` finding created
 - [ ] Each privilege escalation step documented with before/after whoami output
 - [ ] Each lateral movement hop has terminal log evidence
 - [ ] Detection Gap Analysis completed for every finding
 - [ ] Evidence files saved to `findings/evidence/FIND-{NNN}_{description}.txt`
 - [ ] Findings appended to `findings.md` with one-line summaries
 - [ ] Timeline entries appended to `timeline.jsonl`
-- [ ] Attack path documented in `findings/attack-paths/PATH-{NNN}.md` if multi-step chain
+- [ ] Attack path documented in `findings/attack-paths/PATH-{NNN}.md` if
+  multi-step chain
 - [ ] OPPLAN objective status updated via `update_objective`
 
 ## 7. File Organization
@@ -550,4 +567,6 @@ post-exploit/
 └── network_map.json          # Operational data
 ```
 
-The `findings/` directory contains deliverable documents (Markdown). The `post-exploit/` directory contains operational data files (JSON/text) used during the engagement.
+The `findings/` directory contains deliverable documents (Markdown). The
+`post-exploit/` directory contains operational data files (JSON/text) used
+during the engagement.

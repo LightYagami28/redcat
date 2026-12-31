@@ -43,17 +43,29 @@ severity_boost: {}
 
 # T1119 Automated Collection
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## High-Level Description
 
-Once established within a system or network, an adversary may use automated techniques for collecting internal data. Methods for performing this technique could include use of a Command and Scripting Interpreter to search for and copy information fitting set criteria such as file type, location, or name at specific time intervals.
+Once established within a system or network, an adversary may use automated
+techniques for collecting internal data. Methods for performing this technique
+could include use of a Command and Scripting Interpreter to search for and copy
+information fitting set criteria such as file type, location, or name at
+specific time intervals.
 
-In cloud-based environments, adversaries may also use cloud APIs, data pipelines, command line interfaces, or extract, transform, and load (ETL) services to automatically collect data.
+In cloud-based environments, adversaries may also use cloud APIs, data
+pipelines, command line interfaces, or extract, transform, and load (ETL)
+services to automatically collect data.
 
 This functionality could also be built into remote access tools.
 
-This technique may incorporate use of other techniques such as File and Directory Discovery and Lateral Tool Transfer to identify and move files, as well as Cloud Service Dashboard and Cloud Storage Object Discovery to identify resources in cloud environments.
+This technique may incorporate use of other techniques such as File and
+Directory Discovery and Lateral Tool Transfer to identify and move files, as
+well as Cloud Service Dashboard and Cloud Storage Object Discovery to identify
+resources in cloud environments.
 
 ## Kill Chain Phase
 
@@ -63,7 +75,8 @@ This technique may incorporate use of other techniques such as File and Director
 
 ## What to Check
 
-- [ ] Identify if Automated Collection technique is applicable to target environment
+- [ ] Identify if Automated Collection technique is applicable to target
+  environment
 - [ ] Check IaaS systems for indicators of Automated Collection
 - [ ] Check Linux systems for indicators of Automated Collection
 - [ ] Check macOS systems for indicators of Automated Collection
@@ -74,11 +87,14 @@ This technique may incorporate use of other techniques such as File and Director
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Automated Collection Command Prompt
 
-Automated Collection. Upon execution, check the users temp directory (%temp%) for the folder T1119_command_prompt_collection
+Automated Collection. Upon execution, check the users temp directory (%temp%)
+for the folder T1119_command_prompt_collection
 to see what was collected.
 
 **Supported Platforms:** windows
@@ -91,7 +107,8 @@ for /R c:\ %f in (*.docx) do copy /Y %f %temp%\T1119_command_prompt_collection
 
 ### Atomic Test 2: Automated Collection PowerShell
 
-Automated Collection. Upon execution, check the users temp directory (%temp%) for the folder T1119_powershell_collection
+Automated Collection. Upon execution, check the users temp directory (%temp%)
+for the folder T1119_powershell_collection
 to see what was collected.
 
 **Supported Platforms:** windows
@@ -103,7 +120,8 @@ Get-ChildItem -Recurse -Include *.doc | % {Copy-Item $_.FullName -destination $e
 
 ### Atomic Test 3: Recon information for export with PowerShell
 
-collect information for exfiltration. Upon execution, check the users temp directory (%temp%) for files T1119\_\*.txt
+collect information for exfiltration. Upon execution, check the users temp
+directory (%temp%) for files T1119\_\*.txt
 to see what was collected.
 
 **Supported Platforms:** windows
@@ -116,7 +134,8 @@ Get-Process > $env:TEMP\T1119_3.txt
 
 ### Atomic Test 4: Recon information for export with Command Prompt
 
-collect information for exfiltration. Upon execution, check the users temp directory (%temp%) for files T1119\_\*.txt
+collect information for exfiltration. Upon execution, check the users temp
+directory (%temp%) for files T1119\_\*.txt
 to see what was collected.
 
 **Supported Platforms:** windows
@@ -132,21 +151,34 @@ tree C:\AtomicRedTeam\atomics > %TEMP%\T1119_4.txt
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Automated Collection by examining the target platforms (IaaS, Linux, macOS).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Automated Collection by examining the target platforms (IaaS,
+   Linux, macOS).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1119 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1119 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1029 Remote Data Storage
 
-Encryption and off-system storage of sensitive information may be one way to mitigate collection of files, but may not stop an adversary from acquiring the information if an intrusion persists over a long period of time and the adversary is able to discover and access the data through other means.
+Encryption and off-system storage of sensitive information may be one way to
+mitigate collection of files, but may not stop an adversary from acquiring the
+information if an intrusion persists over a long period of time and the
+adversary is able to discover and access the data through other means.
 
 ### M1041 Encrypt Sensitive Information
 
-Encryption and off-system storage of sensitive information may be one way to mitigate collection of files, but may not stop an adversary from acquiring the information if an intrusion persists over a long period of time and the adversary is able to discover and access the data through other means. Strong passwords should be used on certain encrypted documents that use them to prevent offline cracking through Brute Force techniques.
+Encryption and off-system storage of sensitive information may be one way to
+mitigate collection of files, but may not stop an adversary from acquiring the
+information if an intrusion persists over a long period of time and the
+adversary is able to discover and access the data through other means. Strong
+passwords should be used on certain encrypted documents that use them to prevent
+offline cracking through Brute Force techniques.
 
 ## Detection
 
@@ -166,6 +198,8 @@ Encryption and off-system storage of sensitive information may be one way to mit
 
 ## References
 
-- [Mandiant UNC3944 SMS Phishing 2023](https://www.mandiant.com/resources/blog/unc3944-sms-phishing-sim-swapping-ransomware)
-- [Atomic Red Team - T1119](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1119)
+- [Mandiant UNC3944 SMS Phishing
+  2023](https://www.mandiant.com/resources/blog/unc3944-sms-phishing-sim-swapping-ransomware)
+- [Atomic Red Team -
+  T1119](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1119)
 - [MITRE ATT&CK - T1119](https://attack.mitre.org/techniques/T1119)

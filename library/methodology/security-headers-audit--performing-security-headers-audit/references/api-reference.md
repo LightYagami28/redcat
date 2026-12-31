@@ -39,6 +39,7 @@
 ## References
 
 - OWASP Secure Headers: <https://owasp.org/www-project-secure-headers/>
-- MDN Security Headers: <https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers>
+- MDN Security Headers:
+  <https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers>
 - HSTS Preload: <https://hstspreload.org/>
 - CSP reference: <https://content-security-policy.com/>

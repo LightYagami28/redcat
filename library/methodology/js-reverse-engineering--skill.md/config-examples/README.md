@@ -60,4 +60,5 @@ AI 会调 mcp__reverse-skill__camoufox_install_helper(host='claude-code')
 
 ## 重启 host
 
-新增 / 改动 MCP 配置后**必须重启 host**（Claude Code 用 `claude --restart`；Claude Desktop 退出再开；Cursor / Cline 重载插件）。Skill 是文件系统的，不需要重启。
+新增 / 改动 MCP 配置后**必须重启 host**（Claude Code 用 `claude --restart`；Claude Desktop
+退出再开；Cursor / Cline 重载插件）。Skill 是文件系统的，不需要重启。

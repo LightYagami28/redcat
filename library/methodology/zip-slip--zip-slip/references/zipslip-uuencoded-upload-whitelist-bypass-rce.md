@@ -2,7 +2,13 @@
 
 ## Overview
 
-Oracle EBS 12.2's `BneUploaderService` servlet accepts uuencoded file uploads that are decoded and unzipped without path traversal sanitization → classic ZipSlip arbitrary file write. `WLFilter` URL whitelist blocks requests to newly written files — including JSP webshells written to webroot. Bypass: overwrite existing Perl CGI script (`txkFNDWRR.pl`) already in whitelist, executed via `weblogic.servlet.CGIServlet` for any `.pl` request → unauthenticated RCE (P1, CVSS 9.8) without valid credentials.
+Oracle EBS 12.2's `BneUploaderService` servlet accepts uuencoded file uploads
+that are decoded and unzipped without path traversal sanitization → classic
+ZipSlip arbitrary file write. `WLFilter` URL whitelist blocks requests to newly
+written files — including JSP webshells written to webroot. Bypass: overwrite
+existing Perl CGI script (`txkFNDWRR.pl`) already in whitelist, executed via
+`weblogic.servlet.CGIServlet` for any `.pl` request → unauthenticated RCE (P1,
+CVSS 9.8) without valid credentials.
 
 ## Indicators of Vulnerability
 
@@ -38,7 +44,8 @@ else:
 # doUnZip writes zip entry paths verbatim — ../  not stripped
 ```
 
-`bne:uueupload=true` multipart field causes servlet to append `.uue` to upload filename, triggering uudecode branch.
+`bne:uueupload=true` multipart field causes servlet to append `.uue` to upload
+filename, triggering uudecode branch.
 
 ### Step 3: Why JSP Webshells Fail (WLFilter)
 
@@ -142,8 +149,17 @@ curl -sk https://target.example.com:8000/OA_HTML/txkFNDWRR.pl -H "CMD: ps aux"
 
 ## Key Takeaways
 
-- **Why**: `doUnZip` writes zip entry paths verbatim (CWE-22); uuencode branch provides non-obvious upload path bypassing WAF rules targeting standard zip uploads.
-- **Content-type transformation hides zip**: uuencode→unzip pipeline hides zip from perimeter WAF.
-- **WLFilter whitelist bypass generalizes**: Whenever security filter blocks new file access by URL whitelist, bypass class = "overwrite existing whitelisted file whose handler re-executes content on each request." CGI scripts and SSI templates prime candidates; compiled assets w/ caching poor candidates.
-- **Severity**: P1 — unauthenticated RCE as application service account w/ direct access to EBS data estate.
-- **Fallback**: If `txkFNDWRR.pl` patched or CGI path differs, FORMS WebLogic server webroot may accept JSP webshells through its own URL namespace w/o WLFilter coverage.
+- **Why**: `doUnZip` writes zip entry paths verbatim (CWE-22); uuencode branch
+  provides non-obvious upload path bypassing WAF rules targeting standard zip
+  uploads.
+- **Content-type transformation hides zip**: uuencode→unzip pipeline hides zip
+  from perimeter WAF.
+- **WLFilter whitelist bypass generalizes**: Whenever security filter blocks new
+  file access by URL whitelist, bypass class = "overwrite existing whitelisted
+  file whose handler re-executes content on each request." CGI scripts and SSI
+  templates prime candidates; compiled assets w/ caching poor candidates.
+- **Severity**: P1 — unauthenticated RCE as application service account w/
+  direct access to EBS data estate.
+- **Fallback**: If `txkFNDWRR.pl` patched or CGI path differs, FORMS WebLogic
+  server webroot may accept JSP webshells through its own URL namespace w/o
+  WLFilter coverage.

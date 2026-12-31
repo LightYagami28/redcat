@@ -1,6 +1,7 @@
 # Authenticated Request Templates
 
-These are example `req.txt` templates for common authenticated fuzzing scenarios.
+These are example `req.txt` templates for common authenticated fuzzing
+scenarios.
 
 ## Template 1: JWT Bearer Token API Request
 
@@ -209,8 +210,13 @@ Authorization: Bearer TOKEN
 
 ## Pro Tips
 
-1. **Content-Length**: ffuf will automatically adjust `Content-Length` header if needed
-2. **Multiple FUZZ points**: Use custom keywords like `USER_ID`, `DOC_ID` with `-w wordlist.txt:KEYWORD`
-3. **Testing your req.txt**: Run with a single-value wordlist first to verify it works
-4. **Token expiration**: Some tokens expire quickly - have a refresh strategy ready
-5. **HTTPS by default**: Use `-request-proto http` if needed for HTTP-only targets
+1. **Content-Length**: ffuf will automatically adjust `Content-Length` header if
+   needed
+2. **Multiple FUZZ points**: Use custom keywords like `USER_ID`, `DOC_ID` with
+   `-w wordlist.txt:KEYWORD`
+3. **Testing your req.txt**: Run with a single-value wordlist first to verify it
+   works
+4. **Token expiration**: Some tokens expire quickly - have a refresh strategy
+   ready
+5. **HTTPS by default**: Use `-request-proto http` if needed for HTTP-only
+   targets

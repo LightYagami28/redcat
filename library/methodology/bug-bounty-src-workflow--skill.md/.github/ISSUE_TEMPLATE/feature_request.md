@@ -12,7 +12,8 @@ assignees: shuvonsec
 
 ## Why does this matter?
 
-<!-- What does it enable? What bug class does it catch? Is it backed by a real finding? -->
+<!-- What does it enable? What bug class does it catch? Is it backed by a real
+finding? -->
 
 ## Proposed Approach
 
@@ -24,4 +25,5 @@ assignees: shuvonsec
 
 ## References
 
-<!-- Writeups, CVEs, HackerOne disclosed reports, or other evidence this technique works -->
+<!-- Writeups, CVEs, HackerOne disclosed reports, or other evidence this
+technique works -->

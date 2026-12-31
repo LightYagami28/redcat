@@ -10,7 +10,8 @@
 
 ## ✅ ALWAYS
 
-- 先读取技术库 [references/evasion-techniques-db.json](references/evasion-techniques-db.json)
+- 先读取技术库
+  [references/evasion-techniques-db.json](references/evasion-techniques-db.json)
 - ALWAYS 列出所有适用技术，让用户确认后再整合
 - ALWAYS 每个技术整合后单独编译验证
 - ALWAYS 输出变更报告（原文件、应用技术列表、修改的 API/字符串、风险评估）

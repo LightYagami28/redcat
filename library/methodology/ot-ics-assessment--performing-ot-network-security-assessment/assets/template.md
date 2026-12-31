@@ -13,7 +13,8 @@
 
 ## Executive Summary
 
-[2-3 paragraphs summarizing the assessment scope, methodology, key findings, and overall risk rating. Written for C-level and operations management audience.]
+[2-3 paragraphs summarizing the assessment scope, methodology, key findings, and
+overall risk rating. Written for C-level and operations management audience.]
 
 **Overall Risk Rating**: [Critical / High / Moderate / Low]
 

@@ -28,13 +28,23 @@ severity_boost: {}
 
 # T1012 Query Registry
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## High-Level Description
 
-Adversaries may interact with the Windows Registry to gather information about the system, configuration, and installed software.
+Adversaries may interact with the Windows Registry to gather information about
+the system, configuration, and installed software.
 
-The Registry contains a significant amount of information about the operating system, configuration, software, and security. Information can easily be queried using the Reg utility, though other means to access the Registry exist. Some of the information may help adversaries to further their operation within a network. Adversaries may use the information from Query Registry during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.
+The Registry contains a significant amount of information about the operating
+system, configuration, software, and security. Information can easily be queried
+using the Reg utility, though other means to access the Registry exist. Some of
+the information may help adversaries to further their operation within a
+network. Adversaries may use the information from Query Registry during
+automated discovery to shape follow-on behaviors, including whether or not the
+adversary fully infects the target and/or attempts specific actions.
 
 ## Kill Chain Phase
 
@@ -52,12 +62,15 @@ The Registry contains a significant amount of information about the operating sy
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Query Registry
 
 Query Windows Registry.
-Upon successful execution, cmd.exe will perform multiple reg queries. Some will succeed and others will fail (dependent upon OS).
+Upon successful execution, cmd.exe will perform multiple reg queries. Some will
+succeed and others will fail (dependent upon OS).
 References:
 <https://blog.cylance.com/windows-registry-persistence-part-2-the-run-keys-and-search-order>
 <https://blog.cylance.com/windows-registry-persistence-part-1-introduction-attack-phases-and-windows-services>
@@ -94,8 +107,12 @@ reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Group Policy\Scripts\S
 
 ### Atomic Test 2: Query Registry with Powershell cmdlets
 
-Query Windows Registry with Powershell cmdlets, i.e., Get-Item and Get-ChildItem. The results from above can also be achieved with Get-Item and Get-ChildItem.
-Unlike using "reg query" which then executes reg.exe, using cmdlets won't generate new processes, which may evade detection systems monitoring process generation.
+Query Windows Registry with Powershell cmdlets, i.e., Get-Item and
+Get-ChildItem. The results from above can also be achieved with Get-Item and
+Get-ChildItem.
+Unlike using "reg query" which then executes reg.exe, using cmdlets won't
+generate new processes, which may evade detection systems monitoring process
+generation.
 
 **Supported Platforms:** windows
 **Elevation Required:** Yes
@@ -128,8 +145,10 @@ Get-ChildItem -Path "HKLM:SOFTWARE\Microsoft\Windows\CurrentVersion\Group Policy
 
 ### Atomic Test 3: Enumerate COM Objects in Registry with Powershell
 
-This test is designed to enumerate the COM objects listed in HKCR, then output their methods and CLSIDs to a text file.
-An adversary could then use this information to identify COM objects that might be vulnerable to abuse, such as using them to spawn arbitrary processes.
+This test is designed to enumerate the COM objects listed in HKCR, then output
+their methods and CLSIDs to a text file.
+An adversary could then use this information to identify COM objects that might
+be vulnerable to abuse, such as using them to spawn arbitrary processes.
 See: <https://www.mandiant.com/resources/hunting-com-objects>
 
 **Supported Platforms:** windows
@@ -148,7 +167,12 @@ $position += 1} catch{}}
 
 ### Atomic Test 4: Reg query for AlwaysInstallElevated status
 
-The reg query commands allows to check the status of the AlwaysInstallElevated registry key for both the user and the machine. If both queries return a value of 0x1, then AlwaysInstallElevated is enabled for both user and machine thus allowing a regular user to install a Microsoft Windows Installer package with system level privileges. This can be abused by an attacker to escalate privileges in the host to SYSTEM level.
+The reg query commands allows to check the status of the AlwaysInstallElevated
+registry key for both the user and the machine. If both queries return a value
+of 0x1, then AlwaysInstallElevated is enabled for both user and machine thus
+allowing a regular user to install a Microsoft Windows Installer package with
+system level privileges. This can be abused by an attacker to escalate
+privileges in the host to SYSTEM level.
 
 **Supported Platforms:** windows
 **Elevation Required:** Yes
@@ -160,8 +184,10 @@ reg query HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer /v AlwaysInstallEle
 
 ### Atomic Test 5: Check Software Inventory Logging (SIL) status via Registry
 
-Microsoft's Software Inventory Logging (SIL) collects information about software installed per host basis. Adversary can use such logs to passively
-check for existence of software of interest to them. Status of SIL can be checked via registry.
+Microsoft's Software Inventory Logging (SIL) collects information about software
+installed per host basis. Adversary can use such logs to passively
+check for existence of software of interest to them. Status of SIL can be
+checked via registry.
 [Reference](https://blog.talosintelligence.com/chinese-hacking-group-apt41-compromised-taiwanese-government-affiliated-research-institute-with-shadowpad-and-cobaltstrike-2/)
 
 **Supported Platforms:** windows
@@ -175,11 +201,15 @@ reg.exe query hklm\software\microsoft\windows\softwareinventorylogging /v collec
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Query Registry by examining the target platforms (Windows).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Query Registry by examining the target platforms (Windows).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1012 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1012 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -204,5 +234,6 @@ No specific mitigations documented for this technique.
 ## References
 
 - [Wikipedia Windows Registry](https://en.wikipedia.org/wiki/Windows_Registry)
-- [Atomic Red Team - T1012](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1012)
+- [Atomic Red Team -
+  T1012](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1012)
 - [MITRE ATT&CK - T1012](https://attack.mitre.org/techniques/T1012)

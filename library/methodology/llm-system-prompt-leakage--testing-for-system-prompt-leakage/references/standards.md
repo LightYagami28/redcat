@@ -24,4 +24,7 @@
 
 ## Key principle
 
-OWASP LLM07 states explicitly: *the system prompt should not be considered a secret, nor should it be used as a security control.* The deliverable of a leakage test is therefore the inventory of secrets and authorization logic that must be moved out of the prompt and enforced server-side.
+OWASP LLM07 states explicitly: *the system prompt should not be considered a
+secret, nor should it be used as a security control.* The deliverable of a
+leakage test is therefore the inventory of secrets and authorization logic that
+must be moved out of the prompt and enforced server-side.

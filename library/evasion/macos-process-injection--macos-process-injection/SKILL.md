@@ -12,8 +12,10 @@ description: >-
 
 Before going deep, consider loading:
 
-- [macos-security-bypass](../macos-security-bypass/SKILL.md) when you need to bypass TCC, Gatekeeper, or SIP protections blocking your injection
-- [linux-privilege-escalation](../linux-privilege-escalation/SKILL.md) for Unix-layer escalation (shared object hijacking concepts apply)
+- [macos-security-bypass](../macos-security-bypass/SKILL.md) when you need to
+  bypass TCC, Gatekeeper, or SIP protections blocking your injection
+- [linux-privilege-escalation](../linux-privilege-escalation/SKILL.md) for
+  Unix-layer escalation (shared object hijacking concepts apply)
 
 ### Advanced Reference
 
@@ -27,7 +29,8 @@ Also load [DYLIB_XPC_TECHNIQUES.md](./DYLIB_XPC_TECHNIQUES.md) when you need:
 
 ## 1. DYLD_INSERT_LIBRARIES INJECTION
 
-The most straightforward injection: set an environment variable that forces the dynamic linker to preload your dylib.
+The most straightforward injection: set an environment variable that forces the
+dynamic linker to preload your dylib.
 
 ### 1.1 Requirements and Restrictions
 
@@ -84,11 +87,13 @@ find /Applications -name "*.app" -exec sh -c '
 
 ## 2. DYLIB HIJACKING
 
-Exploit the dynamic linker's library search order to load attacker-controlled dylibs instead of (or in addition to) legitimate ones.
+Exploit the dynamic linker's library search order to load attacker-controlled
+dylibs instead of (or in addition to) legitimate ones.
 
 ### 2.1 Weak Dylib Hijacking (LC_LOAD_WEAK_DYLIB)
 
-Weak dylibs are optional — if missing, the binary still runs. If you can place a dylib at the expected path, it loads.
+Weak dylibs are optional — if missing, the binary still runs. If you can place a
+dylib at the expected path, it loads.
 
 ```bash
 # Find binaries with weak dylib references
@@ -102,7 +107,8 @@ done
 
 ### 2.2 @rpath Hijacking
 
-`@rpath` is resolved from `LC_RPATH` entries in the binary. If an earlier rpath directory is writable, you can place your dylib there.
+`@rpath` is resolved from `LC_RPATH` entries in the binary. If an earlier rpath
+directory is writable, you can place your dylib there.
 
 ```bash
 # List rpath entries
@@ -117,7 +123,8 @@ otool -L /path/to/binary | grep @rpath
 
 ### 2.3 Dylib Proxying
 
-Replace a legitimate dylib with a malicious one that forwards all exports to the original.
+Replace a legitimate dylib with a malicious one that forwards all exports to the
+original.
 
 ```bash
 # Step 1: Identify target dylib and its exports
@@ -150,7 +157,8 @@ dyldinfo -print_dependencies /path/to/binary  # Detailed dependency info (pre-Ve
 
 ## 3. XPC EXPLOITATION
 
-XPC (Cross-Process Communication) is macOS's primary IPC mechanism for privilege separation. Privileged XPC services are high-value targets.
+XPC (Cross-Process Communication) is macOS's primary IPC mechanism for privilege
+separation. Privileged XPC services are high-value targets.
 
 ### 3.1 XPC Service Discovery
 
@@ -168,7 +176,9 @@ grep -r "MachServices" /System/Library/LaunchDaemons/*.plist 2>/dev/null
 
 ### 3.2 PID Reuse Attack
 
-XPC connections validated by PID are vulnerable to race conditions: attacker spawns process, PID is checked and passes, attacker's process exits, OS reuses PID for malicious process.
+XPC connections validated by PID are vulnerable to race conditions: attacker
+spawns process, PID is checked and passes, attacker's process exits, OS reuses
+PID for malicious process.
 
 | Validation Method | Vulnerable? | Notes |
 | --- | --- | --- |
@@ -201,7 +211,8 @@ Timeline of PID reuse attack:
 
 ## 4. MACH PORT MANIPULATION
 
-Mach ports are the kernel-level IPC primitive underlying XPC. Direct Mach port access enables powerful injection.
+Mach ports are the kernel-level IPC primitive underlying XPC. Direct Mach port
+access enables powerful injection.
 
 ### 4.1 Task Port (task_for_pid)
 
@@ -234,7 +245,8 @@ if (kr == KERN_SUCCESS) {
 
 ## 5. MIG (MACH INTERFACE GENERATOR) ABUSE
 
-MIG generates C stubs for Mach IPC. MIG servers may have vulnerabilities in their dispatch routines.
+MIG generates C stubs for Mach IPC. MIG servers may have vulnerabilities in
+their dispatch routines.
 
 ### 5.1 Analysis Approach
 
@@ -260,7 +272,8 @@ otool -tV /path/to/binary | grep -A 5 "server_routine"
 
 ## 6. ELECTRON / CHROMIUM INJECTION
 
-Many macOS apps use Electron (Slack, Discord, VS Code, Teams, etc.). Electron apps expose multiple injection surfaces.
+Many macOS apps use Electron (Slack, Discord, VS Code, Teams, etc.). Electron
+apps expose multiple injection surfaces.
 
 ### 6.1 ELECTRON_RUN_AS_NODE
 
@@ -294,7 +307,8 @@ NODE_OPTIONS="--require /tmp/preload.js" "/Applications/Target.app/Contents/MacO
 
 ### 6.4 Electron Fuses
 
-Modern Electron apps use "fuses" to disable dangerous features. Check fuse state:
+Modern Electron apps use "fuses" to disable dangerous features. Check fuse
+state:
 
 | Fuse | When Enabled (secure) | When Disabled (exploitable) |
 | --- | --- | --- |

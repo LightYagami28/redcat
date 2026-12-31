@@ -2,14 +2,19 @@
 
 ## Overview
 
-CRLF injection in response header + CSP restricts `script-src` to `'self'` → standard XSS fails. Nested response splitting turns CRLF into `script-src 'self'` gadget: browser loads 2nd request to same vulnerable endpoint w/ `Content-Type: text/javascript` injected → response treated as same-origin script CSP permits.
+CRLF injection in response header + CSP restricts `script-src` to `'self'` →
+standard XSS fails. Nested response splitting turns CRLF into `script-src
+'self'` gadget: browser loads 2nd request to same vulnerable endpoint w/
+`Content-Type: text/javascript` injected → response treated as same-origin
+script CSP permits.
 
 ## Indicators of Vulnerability
 
 - URL param/header value reflected unsanitized into response header
 - `%0d%0a` (CRLF) → new header; `%0d%0a%0d%0a` → body injection
 - CSP: `script-src 'self'`
-- Double-encoded CRLF (`%250d%250a`) → server decodes 2nd time, re-triggers injection when URL fetched as resource
+- Double-encoded CRLF (`%250d%250a`) → server decodes 2nd time, re-triggers
+  injection when URL fetched as resource
 
 ## Exploitation Methodology
 
@@ -32,7 +37,8 @@ CRLF injection in response header + CSP restricts `script-src` to `'self'` → s
    curl -s -I https://target.example.com/ | grep -i content-security-policy
    ```
 
-4. **Construct outer injection.** Double CRLF → body w/ `<script src="...">`. `src` → same vulnerable endpoint w/ double-encoded CRLF.
+4. **Construct outer injection.** Double CRLF → body w/ `<script src="...">`.
+   `src` → same vulnerable endpoint w/ double-encoded CRLF.
 
    ```
    # Outer payload:
@@ -42,7 +48,9 @@ CRLF injection in response header + CSP restricts `script-src` to `'self'` → s
    /static/file?type=text%2Fhtml%0d%0a%0d%0a%3Cscript+src%3D%22%2Fstatic%2Ffile%3Ftype%3Dtext%2Fjavascript%250d%250a%250d%250aalert(origin)%22%3E%3C%2Fscript%3E
    ```
 
-5. **Nested behavior:** browser fetches `src`; server decodes `%250d%250a` → `%0d%0a` → `\r\n` → 2nd CRLF injection → `Content-Type: text/javascript`. CSP permits (same origin).
+5. **Nested behavior:** browser fetches `src`; server decodes `%250d%250a` →
+   `%0d%0a` → `\r\n` → 2nd CRLF injection → `Content-Type: text/javascript`. CSP
+   permits (same origin).
 
 6. **Apply truncation** to prevent trailing junk causing JS syntax error.
 
@@ -140,9 +148,12 @@ https://target.example.com/static/file?type=text%2Fhtml%0d%0a%0d%0a%3Cscript+src
 
 ## Key Takeaways
 
-- CRLF in header-reflected params bypasses `script-src 'self'` — browser fetches script from same origin.
-- Where: params reflected into `Content-Type`, `Location`, `Set-Cookie`, custom response headers.
-- Truncation required: without it, JS + original body = syntax error. Content-Length injection most reliable when header absent.
+- CRLF in header-reflected params bypasses `script-src 'self'` — browser fetches
+  script from same origin.
+- Where: params reflected into `Content-Type`, `Location`, `Set-Cookie`, custom
+  response headers.
+- Truncation required: without it, JS + original body = syntax error.
+  Content-Length injection most reliable when header absent.
 - Severity: P2.
 
 ## Bonus: Header-Only CRLF Injection

@@ -7,7 +7,8 @@ description: macOS privilege escalation techniques and triage. Use this skill wh
 
 **Google how to solve the problem before giving up.**
 
-A comprehensive guide to macOS privilege escalation techniques, from user interaction attacks to kernel-level vulnerabilities.
+A comprehensive guide to macOS privilege escalation techniques, from user
+interaction attacks to kernel-level vulnerabilities.
 
 ## Quick Triage Checklist
 
@@ -31,7 +32,8 @@ log stream --info --predicate 'eventMessage CONTAINS "security_authtrampoline"' 
 
 ### Sudo Hijacking via PATH
 
-macOS preserves the user's `PATH` when executing `sudo`, unlike Linux. This allows hijacking binaries in user-writable directories:
+macOS preserves the user's `PATH` when executing `sudo`, unlike Linux. This
+allows hijacking binaries in user-writable directories:
 
 **Target locations:**
 
@@ -56,7 +58,8 @@ chmod +x /opt/homebrew/bin/ls
 
 ### Dock Impersonation
 
-Create fake applications that appear in the Dock to trick users into granting privileges:
+Create fake applications that appear in the Dock to trick users into granting
+privileges:
 
 **Key steps:**
 
@@ -102,7 +105,8 @@ printf '%s\n' "$pw" | sudo -S cp /tmp/payload /Library/LaunchDaemons/
 
 ### AuthorizationExecuteWithPrivileges Abuse
 
-Deprecated in 10.7 but still functional on Sonoma/Sequoia. Many updaters use `/usr/libexec/security_authtrampoline` with untrusted paths.
+Deprecated in 10.7 but still functional on Sonoma/Sequoia. Many updaters use
+`/usr/libexec/security_authtrampoline` with untrusted paths.
 
 **Detection:**
 ```bash
@@ -117,7 +121,8 @@ log stream --info --predicate 'eventMessage CONTAINS "security_authtrampoline"'
 
 ### Privileged Helper / XPC Triage
 
-Modern macOS privilege escalations often involve root LaunchDaemons exposing Mach/XPC services.
+Modern macOS privilege escalations often involve root LaunchDaemons exposing
+Mach/XPC services.
 
 **Use the bundled script:** `scripts/privileged-helper-triage.sh`
 
@@ -132,7 +137,9 @@ Modern macOS privilege escalations often involve root LaunchDaemons exposing Mac
 
 **Affected versions:** Sonoma < 14.5, Ventura < 13.6.7, Monterey < 12.7.5
 
-**Vulnerability:** User-initiated installs via `Installer.app` execute PKG scripts as root inside the current user's environment. Shell scripts (`#!/bin/zsh`) load `~/.zshenv` as root.
+**Vulnerability:** User-initiated installs via `Installer.app` execute PKG
+scripts as root inside the current user's environment. Shell scripts
+(`#!/bin/zsh`) load `~/.zshenv` as root.
 
 **Logic bomb pattern:**
 ```bash
@@ -166,7 +173,8 @@ sudo launchctl bootstrap system /Library/LaunchDaemons/com.example.plist
 
 ### XNU SMR Credential Race (CVE-2025-24118)
 
-**Vulnerability:** Race in `kauth_cred_proc_update` allows corruption of `proc_ro.p_ucred` pointer.
+**Vulnerability:** Race in `kauth_cred_proc_update` allows corruption of
+`proc_ro.p_ucred` pointer.
 
 **PoC structure:**
 ```c
@@ -191,11 +199,14 @@ while (1) getgid();
 
 ### NSPredicate/XPC Expression Smuggling (CVE-2023-23530/23531)
 
-**Vulnerability:** Apple daemons accept NSPredicate objects over XPC, validating only `expressionType` field.
+**Vulnerability:** Apple daemons accept NSPredicate objects over XPC, validating
+only `expressionType` field.
 
-**Impact:** Code execution in root/system XPC services (e.g., `coreduetd`, `contextstored`) when combined with sandbox escape.
+**Impact:** Code execution in root/system XPC services (e.g., `coreduetd`,
+`contextstored`) when combined with sandbox escape.
 
-**Detection:** Look for XPC endpoints that deserialize predicates without robust visitor validation.
+**Detection:** Look for XPC endpoints that deserialize predicates without robust
+visitor validation.
 
 ## TCC - Root Privilege Escalation
 
@@ -203,7 +214,8 @@ while (1) getgid();
 
 **Prerequisites:** Application with Full Disk Access (FDA) granted
 
-**Technique:** Any user can create and mount Time Machine snapshots, accessing all files from that point in time.
+**Technique:** Any user can create and mount Time Machine snapshots, accessing
+all files from that point in time.
 
 **Steps:**
 ```bash
@@ -221,7 +233,8 @@ mkdir /tmp/snap
 ls /tmp/snap/Users/admin_user
 ```
 
-**Use case:** Access files from before a security update, or read protected files from a snapshot.
+**Use case:** Access files from before a security update, or read protected
+files from a snapshot.
 
 ## Sensitive Information
 
@@ -231,11 +244,15 @@ For sensitive file locations useful in privilege escalation, see:
 
 ## References
 
-- [Microsoft "Migraine" SIP bypass (CVE-2023-32369)](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection/)
+- [Microsoft "Migraine" SIP bypass
+  (CVE-2023-32369)](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection/)
 - [CVE-2025-24118 SMR credential race](https://github.com/jprx/CVE-2025-24118)
-- [CVE-2024-27822: macOS PackageKit Privilege Escalation](https://khronokernel.com/macos/2024/06/03/CVE-2024-27822.html)
-- [CVE-2024-30165: AWS Client VPN for macOS Local Privilege Escalation](https://blog.emkay64.com/macos/CVE-2024-30165-finding-and-exploiting-aws-client-vpn-on-macos-for-local-privilege-escalation/)
-- [CVE-2020-9771 Original Report](https://theevilbit.github.io/posts/cve_2020_9771/)
+- [CVE-2024-27822: macOS PackageKit Privilege
+  Escalation](https://khronokernel.com/macos/2024/06/03/CVE-2024-27822.html)
+- [CVE-2024-30165: AWS Client VPN for macOS Local Privilege
+  Escalation](https://blog.emkay64.com/macos/CVE-2024-30165-finding-and-exploiting-aws-client-vpn-on-macos-for-local-privilege-escalation/)
+- [CVE-2020-9771 Original
+  Report](https://theevilbit.github.io/posts/cve_2020_9771/)
 
 ## Related Skills
 

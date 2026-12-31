@@ -9,7 +9,10 @@ metadata:
 
 # Tech Stack Fingerprinting
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 > Knowing it's Spring Boot 2.5 → CVE-2022-22965 candidate. Knowing it's "Java" → useless.
 
@@ -266,15 +269,21 @@ Use this to decide what to hunt next:
 
 ## Common pitfalls
 
-1. **Trusting `Server:` header alone.** It's often reverse-proxy, not the actual app.
+1. **Trusting `Server:` header alone.** It's often reverse-proxy, not the actual
+   app.
 2. **Missing JS-based SPA detection.** SPA = different attack surface.
-3. **Not checking *all* origin endpoints.** Same domain may have multiple stacks behind path-based routing.
-4. **Treating Cloudflare as the app.** WAF can mislead — try origin IP if findable.
+3. **Not checking *all* origin endpoints.** Same domain may have multiple stacks
+   behind path-based routing.
+4. **Treating Cloudflare as the app.** WAF can mislead — try origin IP if
+   findable.
 5. **Skipping the error pages.** Stack traces > Wappalyzer fingerprints any day.
 
 ## Pro tips
 
-- **Bring up devtools in the browser.** Network tab shows headers + cookies in seconds.
-- **Note `_next/`, `__nuxt/`, `_remix/` paths.** They signal SSR frameworks → unique bug classes.
+- **Bring up devtools in the browser.** Network tab shows headers + cookies in
+  seconds.
+- **Note `_next/`, `__nuxt/`, `_remix/` paths.** They signal SSR frameworks →
+  unique bug classes.
 - **Save fingerprint to `loot/<target>/fingerprint.yaml`.** Re-use for re-tests.
-- **Run fingerprinting weekly on active targets.** Tech stack updates create new attack windows.
+- **Run fingerprinting weekly on active targets.** Tech stack updates create new
+  attack windows.

@@ -7,13 +7,18 @@ description: "Client-Side Template Injection methodology for AngularJS, Vue, Mav
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-CSTI is SSTI’s browser cousin: the **framework compiles attacker-controlled template syntax** and runs expressions as JS in the victim’s browser (XSS), not as server code exec. Confirm the sink is a **template compiler**, not plain `innerHTML` text.
+CSTI is SSTI’s browser cousin: the **framework compiles attacker-controlled
+template syntax** and runs expressions as JS in the victim’s browser (XSS), not
+as server code exec. Confirm the sink is a **template compiler**, not plain
+`innerHTML` text.
 
 ## Quick Workflow
 
-1. Fingerprint framework: `ng-app`, `angular`, `v-`, Vue devtools, `x-data` (Alpine)
+1. Fingerprint framework: `ng-app`, `angular`, `v-`, Vue devtools, `x-data`
+   (Alpine)
 2. Reflect unique marker; probe `{{7*7}}` / `${7*7}` / `[7*7]`
-3. If evaluated → framework-specific XSS payload; else try directive sinks (`ng-focus`, `v-html`)
+3. If evaluated → framework-specific XSS payload; else try directive sinks
+   (`ng-focus`, `v-html`)
 4. Mind CSP / `ng-csp`; use event+filter gadgets when needed
 5. Distinguish runtime-only Vue (no client compile) vs full build with compiler
 
@@ -78,7 +83,8 @@ Alternate sinks:
 "><div v-html="''.constructor.constructor('alert(1)')()"></div>
 ```
 
-Enumerate helpers in rendered scope — names vary by build. See PortSwigger Vue gadget research.
+Enumerate helpers in rendered scope — names vary by build. See PortSwigger Vue
+gadget research.
 
 ---
 

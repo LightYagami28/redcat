@@ -1,6 +1,7 @@
 # Arduino Pin Planning
 
-Load this when the task involves GPIO assignment, wiring tables, buses, or bring-up.
+Load this when the task involves GPIO assignment, wiring tables, buses, or
+bring-up.
 
 ## Pin planning workflow
 
@@ -17,17 +18,22 @@ Load this when the task involves GPIO assignment, wiring tables, buses, or bring
 
 ## Voltage-domain guardrails
 
-- `5V` AVR and many classic Arduino boards can often read and drive `5V` logic directly.
-- `3.3V` boards and modules must not be treated as `5V` tolerant unless documentation explicitly says so.
-- For mixed-voltage designs, mention level shifting and common ground explicitly.
-- External power for motors, servos, relay coils, and LED strips is the default expectation, not an optional footnote.
+- `5V` AVR and many classic Arduino boards can often read and drive `5V` logic
+  directly.
+- `3.3V` boards and modules must not be treated as `5V` tolerant unless
+  documentation explicitly says so.
+- For mixed-voltage designs, mention level shifting and common ground
+  explicitly.
+- External power for motors, servos, relay coils, and LED strips is the default
+  expectation, not an optional footnote.
 
 ## Board-family cautions
 
 ### Classic AVR (`Uno`, `Nano`, `Mega`)
 
 - Treat `D0` and `D1` as serial-sensitive pins.
-- Document PWM and analog assumptions; do not imply every digital pin can do PWM.
+- Document PWM and analog assumptions; do not imply every digital pin can do
+  PWM.
 - Keep RAM limits in mind when choosing displays, buffers, and protocol stacks.
 
 ### `Uno R4 WiFi`
@@ -35,8 +41,10 @@ Load this when the task involves GPIO assignment, wiring tables, buses, or bring
 - GPIO reference voltage is `5V`.
 - `D0`/`D1` are UART pins; avoid using them casually.
 - `A4`/`A5` are on the primary `I2C` bus.
-- The Qwiic/STEMMA connector uses the secondary `I2C` bus and `Wire1`, and is `3.3V` only.
-- Built-in features such as the LED matrix, DAC, RTC, CAN, and HID can consume pins, buses, or debugging attention; mention them when relevant.
+- The Qwiic/STEMMA connector uses the secondary `I2C` bus and `Wire1`, and is
+  `3.3V` only.
+- Built-in features such as the LED matrix, DAC, RTC, CAN, and HID can consume
+  pins, buses, or debugging attention; mention them when relevant.
 
 ### ESP32-based boards
 
@@ -47,13 +55,15 @@ Load this when the task involves GPIO assignment, wiring tables, buses, or bring
 ### Native USB boards
 
 - Keep UART pins separate from USB serial assumptions.
-- Document which serial object is intended for debug output when the board exposes more than one path.
+- Document which serial object is intended for debug output when the board
+  exposes more than one path.
 
 ### RP2040-based boards (`Nano RP2040 Connect`, `Pico`)
 
 - ADC available only on GPIO `26`–`29`.
 - All GPIO pins support PWM.
-- `I2C`, `SPI`, and `UART` can be remapped to multiple pin sets via hardware peripherals.
+- `I2C`, `SPI`, and `UART` can be remapped to multiple pin sets via hardware
+  peripherals.
 - `3.3V` logic; no `5V` tolerant pins.
 
 ### SAMD-based boards (`Zero`, `MKR` family, `Nano 33 IoT`)
@@ -83,7 +93,8 @@ Use a compact table or bullet list with:
 - board pin / GPIO
 - voltage domain
 - direction
-- note: pull-up, pull-down, PWM, bus role, input-only, current draw, or boot sensitivity
+- note: pull-up, pull-down, PWM, bus role, input-only, current draw, or boot
+  sensitivity
 
 Example:
 
@@ -94,11 +105,14 @@ Example:
 ## Mapping heuristics
 
 - analog sensor -> ADC-capable pin
-- switch / PIR / break-beam -> stable digital input with explicit pull-up or pull-down
+- switch / PIR / break-beam -> stable digital input with explicit pull-up or
+  pull-down
 - `I2C` sensors -> shared bus with address notes
-- `SPI` display or radio -> reserve the whole bus before assigning convenience pins elsewhere
+- `SPI` display or radio -> reserve the whole bus before assigning convenience
+  pins elsewhere
 - servo, buzzer, dimmable LED -> PWM-capable output
 
 ## Documentation rule
 
-Never ship code with pin constants only. Always include matching human wiring notes and power assumptions.
+Never ship code with pin constants only. Always include matching human wiring
+notes and power assumptions.

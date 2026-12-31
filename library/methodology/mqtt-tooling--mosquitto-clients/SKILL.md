@@ -9,9 +9,13 @@ metadata:
 
 # Mosquitto Clients
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Small, sharp MQTT tooling for quick broker interaction without writing a custom client first.
+Small, sharp MQTT tooling for quick broker interaction without writing a custom
+client first.
 
 ## When to use mosquitto-clients
 
@@ -48,17 +52,20 @@ mosquitto_sub -h broker.local -p 8883 --cafile ca.pem -t '#' -v
 
 ## Practical Notes
 
-- Start with a broad read-only subscription pattern like `#` only in controlled environments.
+- Start with a broad read-only subscription pattern like `#` only in controlled
+  environments.
 - Use `-v` so topic names and payloads stay paired in output.
 - Pair with packet capture or device docs when topic semantics are unclear.
 
 ## Caveats
 
 - Publishing to a live broker can trigger real actions.
-- Some brokers enforce ACLs, retained messages, or TLS requirements that change what you see.
+- Some brokers enforce ACLs, retained messages, or TLS requirements that change
+  what you see.
 - Topic wildcards are powerful and noisy; use them intentionally.
 
 ## Resources
 
 No bundled `scripts/`, `references/`, or `assets/`.
-Use the Mosquitto man pages for TLS, session, retained-message, and last-will options.
+Use the Mosquitto man pages for TLS, session, retained-message, and last-will
+options.

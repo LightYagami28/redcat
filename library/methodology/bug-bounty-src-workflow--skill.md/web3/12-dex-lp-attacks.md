@@ -5,9 +5,12 @@ description: DEX and liquidity pool attack patterns for meme coin markets. Cover
 
 # DEX & LP ATTACKS — Liquidity Pool Manipulation
 
-Attack patterns targeting the DEX layer of meme coin markets. These are bugs in how tokens interact with DEX infrastructure — not external MEV (which is a market issue, not a bug bounty target).
+Attack patterns targeting the DEX layer of meme coin markets. These are bugs in
+how tokens interact with DEX infrastructure — not external MEV (which is a
+market issue, not a bug bounty target).
 
-Focus: **contract-level bugs** that enable or amplify LP manipulation, pool sniping, and liquidity drain.
+Focus: **contract-level bugs** that enable or amplify LP manipulation, pool
+sniping, and liquidity drain.
 
 ---
 
@@ -17,14 +20,17 @@ Focus: **contract-level bugs** that enable or amplify LP manipulation, pool snip
 
 ### What It Is
 
-When a new liquidity pool is created (Uniswap `createPair` + `addLiquidity`, Raydium `initialize`), the creation transaction is visible in the mempool. Snipers:
+When a new liquidity pool is created (Uniswap `createPair` + `addLiquidity`,
+Raydium `initialize`), the creation transaction is visible in the mempool.
+Snipers:
 
 1. Monitor mempool for pool creation transactions
 2. Bundle a buy transaction in the same block (or next block)
 3. Get tokens at the initial price before any other buyers
 4. Sell after organic buys drive the price up
 
-This is a **bug bounty target** when the token contract itself creates conditions that amplify sniping damage.
+This is a **bug bounty target** when the token contract itself creates
+conditions that amplify sniping damage.
 
 ### Contract-Level Bugs That Enable Sniping
 
@@ -105,7 +111,9 @@ grep -rn "open_trading\|enable_trading\|start_trading" src/ --include="*.rs"
 
 ### What It Is
 
-After adding liquidity, the creator receives LP tokens. If these aren't locked or burned, the creator can remove liquidity at any time — instantly crashing the token price to near-zero.
+After adding liquidity, the creator receives LP tokens. If these aren't locked
+or burned, the creator can remove liquidity at any time — instantly crashing the
+token price to near-zero.
 
 ### Contract-Level Bugs
 
@@ -191,9 +199,11 @@ grep -rn "remove_liquidity\|withdraw_liquidity\|close_position" src/ --include="
 
 ### What It Is
 
-Standard sandwich: attacker frontrun-buys before a large trade, backrun-sells after. This is external MEV and not a bug bounty target.
+Standard sandwich: attacker frontrun-buys before a large trade, backrun-sells
+after. This is external MEV and not a bug bounty target.
 
-**Bug bounty target:** when the token contract amplifies sandwich profitability through:
+**Bug bounty target:** when the token contract amplifies sandwich profitability
+through:
 
 - Zero slippage in auto-swaps
 - Tax mechanics that create predictable price impact
@@ -275,7 +285,8 @@ grep -rn "transfer.*pair\|_transfer.*uniswapPair\|_transfer.*pancakePair" src/ -
 
 ### What It Is
 
-Concentrated liquidity lets LPs provide liquidity in specific price ranges. Meme coin creators exploit this:
+Concentrated liquidity lets LPs provide liquidity in specific price ranges. Meme
+coin creators exploit this:
 
 - Open position in narrow range around launch price
 - Organic buys push price above range → position is 100% ETH/SOL
@@ -322,7 +333,8 @@ grep -rn "LbPair\|lb_pair\|DLMM\|meteora" src/ --include="*.rs"
 
 ### What It Is
 
-Some token contracts have a `migrate()` or `setNewPair()` function. This lets the owner:
+Some token contracts have a `migrate()` or `setNewPair()` function. This lets
+the owner:
 
 1. Create a new LP pair (with a different token or different DEX)
 2. Remove liquidity from the old pair
@@ -382,7 +394,8 @@ grep -rn "migrate_pool\|close_pool\|transfer_pool_authority" src/ --include="*.r
 
 ### What It Is
 
-Meme coins typically have thin liquidity ($10K-$100K). Flash loans can temporarily distort pool reserves:
+Meme coins typically have thin liquidity ($10K-$100K). Flash loans can
+temporarily distort pool reserves:
 
 1. Flash borrow large amount of paired asset (ETH/SOL)
 2. Swap into meme coin pool → crash price
@@ -390,7 +403,8 @@ Meme coins typically have thin liquidity ($10K-$100K). Flash loans can temporari
 4. Swap back → restore price
 5. Repay flash loan
 
-**Bug bounty target** when a protocol reads the meme coin price from the pool (as oracle) and can be exploited.
+**Bug bounty target** when a protocol reads the meme coin price from the pool
+(as oracle) and can be exploited.
 
 ### Contract-Level Bugs
 
@@ -432,7 +446,8 @@ grep -rn "TWAP\|twap\|priceCumulative\|price0Cumulative\|observe" src/ --include
 
 ### What It Is
 
-A meme coin trades on multiple DEXs (e.g., Uniswap + SushiSwap, or Raydium + Orca). If the token contract:
+A meme coin trades on multiple DEXs (e.g., Uniswap + SushiSwap, or Raydium +
+Orca). If the token contract:
 
 - Has different tax rates for different DEX pairs
 - Routes internal swaps through only one DEX
@@ -499,4 +514,5 @@ grep -rn "router1\|router2\|_routers\|secondaryRouter" src/ --include="*.sol"
 
 ---
 
--> BACK TO: [10-meme-coin-bugs.md](10-meme-coin-bugs.md) — Meme coin vulnerability taxonomy
+-> BACK TO: [10-meme-coin-bugs.md](10-meme-coin-bugs.md) — Meme coin
+vulnerability taxonomy

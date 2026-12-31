@@ -5,11 +5,17 @@ description: "Create, validate, and structure CodeMachine AI orchestrator workfl
 
 # codemachine-template
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Overview
 
-CodeMachine is a CLI orchestrator that wraps AI coding engines (Claude Code, Codex, Cursor, etc.) into structured multi-agent workflows defined as JavaScript ES modules. This skill guides creation of correct, production-quality CodeMachine workflow packages from scratch.
+CodeMachine is a CLI orchestrator that wraps AI coding engines (Claude Code,
+Codex, Cursor, etc.) into structured multi-agent workflows defined as JavaScript
+ES modules. This skill guides creation of correct, production-quality
+CodeMachine workflow packages from scratch.
 
 ## Package Structure
 
@@ -47,7 +53,8 @@ Required: `name`, `version`. Optional: `description`, `paths` (custom layout).
 
 ### Step 2 — Define agents (`config/main.agents.js`)
 
-Use `import.meta.dirname` for portable paths. Exactly one agent gets `role: 'controller'` only if it drives interactive conversation before automation.
+Use `import.meta.dirname` for portable paths. Exactly one agent gets `role:
+'controller'` only if it drives interactive conversation before automation.
 
 ```javascript
 import path from 'path';
@@ -79,7 +86,8 @@ export default [
 
 ### Step 3 — Define sub-agents if needed (`config/sub.agents.js`)
 
-Sub-agents run in parallel via `codemachine run "agent-a & agent-b"` from an orchestrator prompt.
+Sub-agents run in parallel via `codemachine run "agent-a & agent-b"` from an
+orchestrator prompt.
 
 ```javascript
 import path from 'path';
@@ -117,7 +125,8 @@ export default [
 
 ### Step 5 — Build the workflow file (`templates/workflows/my-workflow.workflow.js`)
 
-Global helpers are injected at runtime: `resolveStep`, `resolveModule`, `resolveFolder`, `separator`, `controller`.
+Global helpers are injected at runtime: `resolveStep`, `resolveModule`,
+`resolveFolder`, `separator`, `controller`.
 
 ```javascript
 export default {
@@ -182,7 +191,8 @@ export default {
 
 ### Step 6 — Write prompt files
 
-Every agent prompt `.md` must have YAML frontmatter and write `directive.json` to signal completion:
+Every agent prompt `.md` must have YAML frontmatter and write `directive.json`
+to signal completion:
 
 ```markdown
 ---
@@ -221,7 +231,8 @@ description: "Creates implementation plan from requirements"
 | `error` | Halt workflow with failure |
 | `stop` | Terminate workflow successfully |
 
-Directive must be written to `.codemachine/memory/directive.json` as a file — chat messages are not detected.
+Directive must be written to `.codemachine/memory/directive.json` as a file —
+chat messages are not detected.
 
 ### Step 7 — Wire inter-agent data with placeholders (`config/placeholders.js`)
 
@@ -240,7 +251,8 @@ export default {
 };
 ```
 
-Use in prompts as `{{placeholder_name}}` — expands to full file contents at runtime.
+Use in prompts as `{{placeholder_name}}` — expands to full file contents at
+runtime.
 
 **Built-in runtime placeholders** (no registration needed, always available):
 
@@ -259,24 +271,29 @@ Before declaring a template complete, verify:
 - `name` and `version` in `codemachine.json` — non-empty
 - Each agent: `id`, `name`, `description` all non-empty
 - `promptPath` — non-empty string or non-empty array
-- `modelReasoningEffort` — **only `'low'|'medium'|'high'`** if present. CodeMachine's
+- `modelReasoningEffort` — **only `'low'|'medium'|'high'`** if present.
+  CodeMachine's
   validator hard-rejects any other value (e.g. `'xhigh'`) and the template then
   **silently disappears from the picker** — no error shown to the user.
 - `executeOnce`, `interactive` — boolean if present
 - Exactly zero or one agent with `role: 'controller'`
 - Modules have `behavior: { type: 'loop', action: 'stepBack' }`
-- Module agents defined in `modules.js` must NOT be duplicated in `main.agents.js`
+- Module agents defined in `modules.js` must NOT be duplicated in
+  `main.agents.js`
 - Sub-agents use `mirrorPath`, not `promptPath`
 - Every step agent writes `directive.json` (chat alone won't advance workflow)
 - `resolveModule` loopSteps ≤ total preceding steps (can't loop past step 0)
-- Every `resolveStep('id')` / `resolveModule('id')` id MUST exist in the package's
+- Every `resolveStep('id')` / `resolveModule('id')` id MUST exist in the
+  package's
   `config/main.agents.js` / `config/modules.js`. The resolver **throws at module
   evaluation** on an unknown id (`Unknown main agent: …`) → template fails to load.
 
 ## Validating a workflow (catch picker-silent failures)
 
-The CodeMachine picker drops any workflow whose module evaluation throws OR whose
-template fails `validateWorkflowTemplate` — **without printing why**. To diagnose,
+The CodeMachine picker drops any workflow whose module evaluation throws OR
+whose
+template fails `validateWorkflowTemplate` — **without printing why**. To
+diagnose,
 run the bundled validator (a faithful port of the CLI's `validator.ts` + the
 `resolveStep`/`resolveModule` throw-on-unknown-id behaviour):
 
@@ -287,7 +304,8 @@ node <skill>/assets/validate-workflow.mjs <path/to/x.workflow.js> [--config <pkg
 It loads the package config exactly like `registerImportedAgents`, evaluates the
 workflow with the real global helpers, then validates. It surfaces:
 
-- module-evaluation throws (unknown agent/module id) — the #1 silent-vanish cause
+- module-evaluation throws (unknown agent/module id) — the #1 silent-vanish
+  cause
 - invalid `modelReasoningEffort` (e.g. `'xhigh'`)
 - bad step `type`, `promptPath`, module `behavior`
 - loop bounds that rewind past step 0
@@ -335,23 +353,38 @@ codemachine run "backend-dev[input:.codemachine/artifacts/plan.md,tail:100]"
 
 ## Common Mistakes
 
-- Using `promptPath` instead of `mirrorPath` for sub-agents → sub-agents won't load
+- Using `promptPath` instead of `mirrorPath` for sub-agents → sub-agents won't
+  load
 - Forgetting to write `directive.json` in prompt → workflow hangs indefinitely
-- `loopSteps: 3` when only 2 steps precede the module → loops past start, crashes
+- `loopSteps: 3` when only 2 steps precede the module → loops past start,
+  crashes
 - Multiple agents with `role: 'controller'` → only first is recognized
-- `chainedPromptsPath` with a bare string path (not a `ChainedPathEntry` object or array) for multiple sequential prompts → only first step runs; use an array for multiple chained steps
+- `chainedPromptsPath` with a bare string path (not a `ChainedPathEntry` object
+  or array) for multiple sequential prompts → only first step runs; use an array
+  for multiple chained steps
 - `resolveFolder` without spread operator (`...resolveFolder(...)`) → type error
-- `resolveFolder` files without numeric prefix (`01-`, `02-`) → not loaded in correct order
-- Defining a module agent in `main.agents.js` AND `modules.js` → ID conflict; keep in `modules.js` only
+- `resolveFolder` files without numeric prefix (`01-`, `02-`) → not loaded in
+  correct order
+- Defining a module agent in `main.agents.js` AND `modules.js` → ID conflict;
+  keep in `modules.js` only
 
 ## Resources
 
 ### references/
 
-- `references/workflow-schema.md` — complete TypeScript WorkflowTemplate interface + all option types; load when writing complex workflows or debugging validation errors
-- `references/agent-config-schema.md` — full AgentDefinition, ModuleDefinition, SubAgentDefinition schemas; load when agent config has unusual requirements (conditional chains, MCP, nested conditions)
-- `references/prompt-patterns.md` — prompt structure patterns, XML-style controller prompts, directive variants, artifact hierarchy conventions; load when writing or reviewing prompt files
-- `references/orchestration-patterns.md` — interactive/autonomous/continuous/hybrid patterns, controller pattern, engine registry, CLI reference; load when designing the overall workflow execution model
+- `references/workflow-schema.md` — complete TypeScript WorkflowTemplate
+  interface + all option types; load when writing complex workflows or debugging
+  validation errors
+- `references/agent-config-schema.md` — full AgentDefinition, ModuleDefinition,
+  SubAgentDefinition schemas; load when agent config has unusual requirements
+  (conditional chains, MCP, nested conditions)
+- `references/prompt-patterns.md` — prompt structure patterns, XML-style
+  controller prompts, directive variants, artifact hierarchy conventions; load
+  when writing or reviewing prompt files
+- `references/orchestration-patterns.md` —
+  interactive/autonomous/continuous/hybrid patterns, controller pattern, engine
+  registry, CLI reference; load when designing the overall workflow execution
+  model
 
 ### assets/
 
@@ -360,6 +393,10 @@ codemachine run "backend-dev[input:.codemachine/artifacts/plan.md,tail:100]"
 - `assets/sub.agents.js` — sub-agent config template
 - `assets/modules.js` — module config template
 - `assets/placeholders.js` — placeholder registry template
-- `assets/workflow.workflow.js` — full workflow template with all optional fields
-- `assets/prompt-template.md` — prompt file template with frontmatter and directive
-- `assets/validate-workflow.mjs` — workflow validator (port of CLI validator.ts + resolvers); run before declaring any workflow done to catch picker-silent load/validation failures
+- `assets/workflow.workflow.js` — full workflow template with all optional
+  fields
+- `assets/prompt-template.md` — prompt file template with frontmatter and
+  directive
+- `assets/validate-workflow.mjs` — workflow validator (port of CLI validator.ts
+  + resolvers); run before declaring any workflow done to catch picker-silent
+  load/validation failures

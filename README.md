@@ -2,28 +2,51 @@
 
 ![Linguaggio](https://img.shields.io/badge/Linguaggio-Python-3776AB?logo=python&logoColor=white)
 
-[![Versione](https://img.shields.io/badge/versione-1.3.2-blue)](.claude-plugin/plugin.json) [![Licenza](https://img.shields.io/badge/licenza-MIT%20(glue)-green)](LICENSE)
+[![Versione](https://img.shields.io/badge/versione-1.3.2-blue)](.claude-plugin/plugin.json)
+[![Licenza](https://img.shields.io/badge/licenza-MIT%20(glue)-green)](LICENSE)
 
 > Progetto originale: **RedCat** di Aels, <https://github.com/aels/redcat> (licenza MIT per integration glue e contenuti originali; le skill raccolte mantengono le licenze upstream, vedi NOTICE.md). Questo repository è la copia standalone mantenuta da Light Yagami: <https://github.com/LightYagami28/redcat>.
 
 ## Stato attuale
 
 - Versione del plugin (`plugin.json`): 1.3.2.
-- Libreria: 1687 skill (NOTICE.md), 15 router in `skills/redcat/techniques/`, script solo con la libreria standard di Python.
-- Controlli su questo checkout (2026-12-23, Python 3.15.2): `smoke.py` PASS; `verify_index.py` FAIL (`INDEX` cita `web-exploit/misc-forensics--.pyc` senza file, `INDEX.rank.json` non aggiornato); `golden_rank.py` FAIL (per alcune query di prova mancano le categorie attese in top-5 e compare un candidato vietato).
-- I comandi di installazione sotto citano l'upstream `aels/redcat`: per questa copia usa `LightYagami28/redcat` oppure clona questo repository.
+- Libreria: 1687 skill (NOTICE.md), 15 router in `skills/redcat/techniques/`,
+  script solo con la libreria standard di Python.
+- Controlli su questo checkout (2026-12-23, Python 3.15.2): `smoke.py` PASS;
+  `verify_index.py` FAIL (`INDEX` cita `web-exploit/misc-forensics--.pyc` senza
+  file, `INDEX.rank.json` non aggiornato); `golden_rank.py` FAIL (per alcune
+  query di prova mancano le categorie attese in top-5 e compare un candidato
+  vietato).
+- I comandi di installazione sotto citano l'upstream `aels/redcat`: per questa
+  copia usa `LightYagami28/redcat` oppure clona questo repository.
 
-**A hypothesis-driven red-team plugin (pentest harness) for AI agents. For authorized security testing only.**
+**A hypothesis-driven red-team plugin (pentest harness) for AI agents. For
+authorized security testing only.**
 
-Most pentest skills are pipelines: recon-> scan -> exploit -> report. If a step fails, they just move on. This plugin works like a human tester instead: every observation becomes a **hypothesis**, every hypothesis is **proved or disproved with evidence**, and a failure sends you *back*, not forward. A machine-checked ledger keeps the whole engagement honest.
+Most pentest skills are pipelines: recon-> scan -> exploit -> report. If a step
+fails, they just move on. This plugin works like a human tester instead: every
+observation becomes a **hypothesis**, every hypothesis is **proved or disproved
+with evidence**, and a failure sends you *back*, not forward. A machine-checked
+ledger keeps the whole engagement honest.
 
 It combines three parts:
 
-- **Brain — Black-cat methodology.** One-time authorization gate, an attack state machine with backward edges (`RECON <-> ENUMERATE <-> VALIDATE -> EXPLOIT -> POST-EXPLOIT -> REPORT`), an append-only case ledger, and a machine exit gate: you cannot write the final report until every confirmed finding has observation + reproduction + impact evidence (`verify --report`).
-- **Bookkeeping — deterministic routing and gates.** A router script picks the right technique file from your task text, an entry gate blocks all action until scope is locked, and a CI script proves the whole index is coherent.
-- **Content — a library of 1687 curated skills.** Collected from 112 upstream GitHub repos plus local RedCat skills, scored one by one, best-per-topic, duplicates removed. Covers the full kill chain: recon, web, AD, cloud, database, reversing, evasion, privesc, lateral movement, C2/exfil, wireless/IoT/hardware, web3, crypto, AI/LLM, exploit development, reporting.
+- **Brain — Black-cat methodology.** One-time authorization gate, an attack
+  state machine with backward edges (`RECON <-> ENUMERATE <-> VALIDATE ->
+  EXPLOIT -> POST-EXPLOIT -> REPORT`), an append-only case ledger, and a machine
+  exit gate: you cannot write the final report until every confirmed finding has
+  observation + reproduction + impact evidence (`verify --report`).
+- **Bookkeeping — deterministic routing and gates.** A router script picks the
+  right technique file from your task text, an entry gate blocks all action
+  until scope is locked, and a CI script proves the whole index is coherent.
+- **Content — a library of 1687 curated skills.** Collected from 112 upstream
+  GitHub repos plus local RedCat skills, scored one by one, best-per-topic,
+  duplicates removed. Covers the full kill chain: recon, web, AD, cloud,
+  database, reversing, evasion, privesc, lateral movement, C2/exfil,
+  wireless/IoT/hardware, web3, crypto, AI/LLM, exploit development, reporting.
 
-The library lives **outside** the skill folder on purpose: agents read one skill file only when the router names it. Nothing is auto-loaded into context.
+The library lives **outside** the skill folder on purpose: agents read one skill
+file only when the router names it. Nothing is auto-loaded into context.
 
 ## Indice
 
@@ -44,19 +67,27 @@ The library lives **outside** the skill folder on purpose: agents read one skill
 
 ## Why RedCat
 
-- Unlike ARTEX, **RedCat is not autonomous**. RedCat is a surgical knife, and **you are still the surgeon**.
-- **Most complete and deep recon skill** among all other pentest/redteam harnesses. My own knowledge of 20+ years of hacking.
+- Unlike ARTEX, **RedCat is not autonomous**. RedCat is a surgical knife, and
+  **you are still the surgeon**.
+- **Most complete and deep recon skill** among all other pentest/redteam
+  harnesses. My own knowledge of 20+ years of hacking.
 - **Most complete skill library**, sorted and ranked. No trash.
-- **Own skill router** to handle a large skill library. Most of the skills are rewritten in STE, saving context.
+- **Own skill router** to handle a large skill library. Most of the skills are
+  rewritten in STE, saving context.
 - **Over 20k$ in bounty** programs earned.
 - Over 100+ targets pwned (including Fortune 500), **where artex failed**.
 - **Hardened scope disciplene**. Really.
-- Truly model-agnostic. Skills that **expands model own knowledge, but never limits it**.
+- Truly model-agnostic. Skills that **expands model own knowledge, but never
+  limits it**.
 - **Installs missing tools on the fly**, cuz 100+ of them will be used.
-- Works almost like a human, **googling what the model doesn't know** (new vulns, unknown behaviors).
-- **Component deep-dive skill**. RedCat will identify, find, download, decrypt, and pwn IoT firmware (if find any exposed) by its own to break into a target.
-- **curl-impersonate/curl_cffi with real Chrome fingerprint everywhere**. No curl. It's 2026 after all.
-- Initially RedCat was made for war. But made with love. **Use it responsibly. FBI is not a joke.**
+- Works almost like a human, **googling what the model doesn't know** (new
+  vulns, unknown behaviors).
+- **Component deep-dive skill**. RedCat will identify, find, download, decrypt,
+  and pwn IoT firmware (if find any exposed) by its own to break into a target.
+- **curl-impersonate/curl_cffi with real Chrome fingerprint everywhere**. No
+  curl. It's 2026 after all.
+- Initially RedCat was made for war. But made with love. **Use it responsibly.
+  FBI is not a joke.**
 
 ---
 
@@ -84,7 +115,9 @@ Then start it:
 /skill redcat
 ```
 
-That is all. The plugin ships its skills, hooks, scripts, and the full library in one package. A SessionStart hook reloads your case state automatically when you come back to a project.
+That is all. The plugin ships its skills, hooks, scripts, and the full library
+in one package. A SessionStart hook reloads your case state automatically when
+you come back to a project.
 
 If you prefer a local copy:
 
@@ -101,7 +134,8 @@ cd redcat
 git clone https://github.com/aels/redcat.git ~/.hermes/plugins/redcat
 ```
 
-Then register the skill directory as an external (read-only) source in your Hermes `config.yaml`:
+Then register the skill directory as an external (read-only) source in your
+Hermes `config.yaml`:
 
 ```yaml
 skills:
@@ -110,7 +144,9 @@ skills:
 ```
 
 Restart Hermes. The skill appears as `redcat`.
-Note: install the **whole repo**, not a bare `SKILL.md` URL — the router, scripts, and library are separate folders that the skill needs at runtime. If the library is not found, set:
+Note: install the **whole repo**, not a bare `SKILL.md` URL — the router,
+scripts, and library are separate folders that the skill needs at runtime. If
+the library is not found, set:
 
 ```bash
 export REDCAT_LIBRARY=~/.hermes/plugins/redcat/library
@@ -118,7 +154,8 @@ export REDCAT_LIBRARY=~/.hermes/plugins/redcat/library
 
 ### Gemini CLI
 
-Gemini CLI discovers skills in `~/.gemini/skills/` (user-wide) or `.gemini/skills/` (per project). One-time setup:
+Gemini CLI discovers skills in `~/.gemini/skills/` (user-wide) or
+`.gemini/skills/` (per project). One-time setup:
 
 ```
 git clone https://github.com/aels/redcat.git ~/.local/share/redcat
@@ -127,11 +164,13 @@ ln -s ~/.local/share/redcat/skills/redcat ~/.gemini/skills/redcat
 export REDCAT_LIBRARY=~/.local/share/redcat/library   # add to your shell profile
 ```
 
-Restart Gemini CLI. Activate with a prompt like: `use the redcat skill for this authorized test`.
+Restart Gemini CLI. Activate with a prompt like: `use the redcat skill for this
+authorized test`.
 
 ### OpenCode
 
-OpenCode reads skills from `~/.agents/skills/` (shared standard) and `~/.config/opencode/skills/`:
+OpenCode reads skills from `~/.agents/skills/` (shared standard) and
+`~/.config/opencode/skills/`:
 
 ```
 git clone https://github.com/aels/redcat.git ~/.local/share/redcat
@@ -157,7 +196,9 @@ ln -s ~/.local/share/redcat/skills/redcat ~/.agents/skills/redcat
 export REDCAT_LIBRARY=~/.local/share/redcat/library
 ```
 
-If your agent does not scan `~/.agents/skills/`, just tell it once: *"Read and follow `~/.local/share/redcat/skills/redcat/SKILL.md`"*. Everything else is triggered from that file.
+If your agent does not scan `~/.agents/skills/`, just tell it once: *"Read and
+follow `~/.local/share/redcat/skills/redcat/SKILL.md`"*. Everything else is
+triggered from that file.
 
 ### Updating
 
@@ -171,13 +212,24 @@ Claude Code users: `/plugin marketplace update redcat`.
 
 ## First run (what happens)
 
-1. You describe the target. The skill asks **once** about authorization: scope, depth, time window, egress rules. Answers are locked for the session.
-2. It runs `scripts/route.py --hint "<your task>"` and opens exactly **one** router from `techniques/` (15 routers: recon, web, ad, cloud, database, reversing, evasion, privesc, lateral, c2-exfil, special, fuzzing-vulnrepro, exploit-dev, reporting, methodology).
-3. The router points to a specific library skill (`library/...`). Only that file is read.
-4. In Engagement mode every hypothesis, evidence item (SHA-256 hashed artifacts), and verdict goes to `case/ledger.jsonl` — append-only, machine-checked.
-5. Before the report, `case_ledger.py verify --report` must pass: every confirmed finding needs observation + reproduction + impact, and no provisional verdicts may remain. If it fails, the report is blocked.
+1. You describe the target. The skill asks **once** about authorization: scope,
+   depth, time window, egress rules. Answers are locked for the session.
+2. It runs `scripts/route.py --hint "<your task>"` and opens exactly **one**
+   router from `techniques/` (15 routers: recon, web, ad, cloud, database,
+   reversing, evasion, privesc, lateral, c2-exfil, special, fuzzing-vulnrepro,
+   exploit-dev, reporting, methodology).
+3. The router points to a specific library skill (`library/...`). Only that file
+   is read.
+4. In Engagement mode every hypothesis, evidence item (SHA-256 hashed
+   artifacts), and verdict goes to `case/ledger.jsonl` — append-only,
+   machine-checked.
+5. Before the report, `case_ledger.py verify --report` must pass: every
+   confirmed finding needs observation + reproduction + impact, and no
+   provisional verdicts may remain. If it fails, the report is blocked.
 
-Two machine gates protect you: `case_guard.py` at the start (no locked scope → no action), `verify --report` at the end (no complete evidence chain → no report).
+Two machine gates protect you: `case_guard.py` at the start (no locked scope →
+no action), `verify --report` at the end (no complete evidence chain → no
+report).
 
 ## Configuration
 
@@ -193,7 +245,8 @@ Two machine gates protect you: `case_guard.py` at the start (no locked scope →
 
 ## Architecture
 
-Panoramica di componenti, flusso di routing, gate del caso e controlli: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Panoramica di componenti, flusso di routing, gate del caso e controlli:
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Testing
 
@@ -203,8 +256,13 @@ python3 skills/redcat/scripts/verify_index.py .  # routing coherence + ranker da
 python3 skills/redcat/scripts/golden_rank.py .   # golden/property tests of ranker v2
 ```
 
-Su questo checkout (2026-12-23, Python 3.15.2): `smoke.py` PASS; `verify_index.py` FAIL; `golden_rank.py` FAIL (dettagli in "Stato attuale"). Dopo aver corretto l'indice, tutti devono stampare PASS. Dopo aver modificato `library/INDEX.tsv`,
-regenerate the ranker statistics with `python3 skills/redcat/scripts/build_rank.py --index library/INDEX.tsv --out library/INDEX.rank.json`
+Su questo checkout (2026-12-23, Python 3.15.2): `smoke.py` PASS;
+`verify_index.py` FAIL; `golden_rank.py` FAIL (dettagli in "Stato attuale").
+Dopo aver corretto l'indice, tutti devono stampare PASS. Dopo aver modificato
+`library/INDEX.tsv`,
+regenerate the ranker statistics with `python3
+skills/redcat/scripts/build_rank.py --index library/INDEX.tsv --out
+library/INDEX.rank.json`
 (verify_index.py fails on a stale `library/INDEX.rank.json`).
 
 ## Repository layout
@@ -226,27 +284,42 @@ LICENSE                  MIT (glue code; upstream keeps its own licenses)
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Library changes require the regenerated index and all checks passing.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Library changes require the regenerated
+index and all checks passing.
 
 ## Security
 
-Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md); do not open a public issue and never paste real target data or credentials.
+Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md); do
+not open a public issue and never paste real target data or credentials.
 
 ## Legal
 
-This plugin is for **explicitly authorized** security testing only: your own systems, signed penetration-testing contracts, bug-bounty scope, CTF/lab environments. The authorization gate exists to lock scope before any action. You are responsible for having permission for every target you test.
+This plugin is for **explicitly authorized** security testing only: your own
+systems, signed penetration-testing contracts, bug-bounty scope, CTF/lab
+environments. The authorization gate exists to lock scope before any action. You
+are responsible for having permission for every target you test.
 
 ### Redistribution
 
-The bundled library retains upstream provenance and license evidence in `NOTICE.md`, `library/LICENSES.tsv`, and `library/upstream-licenses/`. Upstream content remains under its own license. Content without an explicit permissive license is included only with the maintainer's intended usage rights; review obligations before redistribution.
+The bundled library retains upstream provenance and license evidence in
+`NOTICE.md`, `library/LICENSES.tsv`, and `library/upstream-licenses/`. Upstream
+content remains under its own license. Content without an explicit permissive
+license is included only with the maintainer's intended usage rights; review
+obligations before redistribution.
 
 ## Credits
 
-- RedCat originale: [aels/redcat](https://github.com/aels/redcat); copia standalone mantenuta da [LightYagami28](https://github.com/LightYagami28).
-- Methodology core: [0rangec3t/Black-cat](https://github.com/0rangec3t/Black-cat)
-- Engineering patterns: [zhaoxuya520/reverse-skill](https://github.com/zhaoxuya520/reverse-skill)
-- Library: 112 upstream repositories plus local RedCat skills, full provenance in `NOTICE.md` and `library/LINKS.tsv`
+- RedCat originale: [aels/redcat](https://github.com/aels/redcat); copia
+  standalone mantenuta da [LightYagami28](https://github.com/LightYagami28).
+- Methodology core:
+  [0rangec3t/Black-cat](https://github.com/0rangec3t/Black-cat)
+- Engineering patterns:
+  [zhaoxuya520/reverse-skill](https://github.com/zhaoxuya520/reverse-skill)
+- Library: 112 upstream repositories plus local RedCat skills, full provenance
+  in `NOTICE.md` and `library/LINKS.tsv`
 
 ## Licenza
 
-MIT per integration glue e contenuti originali di RedCat (`LICENSE`); le skill e i contenuti raccolti restano sotto le licenze dei rispettivi upstream (`NOTICE.md`, `library/LICENSES.tsv`, `library/upstream-licenses/`).
+MIT per integration glue e contenuti originali di RedCat (`LICENSE`); le skill e
+i contenuti raccolti restano sotto le licenze dei rispettivi upstream
+(`NOTICE.md`, `library/LICENSES.tsv`, `library/upstream-licenses/`).

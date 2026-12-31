@@ -12,9 +12,12 @@ description: >-
 
 ## 0. RELATED ROUTING
 
-- [rsa-attack-techniques](../rsa-attack-techniques/SKILL.md) for RSA-specific attacks that use lattice methods (Coppersmith, Boneh-Durfee)
-- [symmetric-cipher-attacks](../symmetric-cipher-attacks/SKILL.md) for LCG state recovery via lattice
-- [classical-cipher-analysis](../classical-cipher-analysis/SKILL.md) when lattice methods apply to classical cipher analysis
+- [rsa-attack-techniques](../rsa-attack-techniques/SKILL.md) for RSA-specific
+  attacks that use lattice methods (Coppersmith, Boneh-Durfee)
+- [symmetric-cipher-attacks](../symmetric-cipher-attacks/SKILL.md) for LCG state
+  recovery via lattice
+- [classical-cipher-analysis](../classical-cipher-analysis/SKILL.md) when
+  lattice methods apply to classical cipher analysis
 
 ### Quick application guide
 
@@ -46,7 +49,8 @@ where b₁, ..., bₙ are linearly independent vectors in ℝᵐ.
 
 - **SVP** (Shortest Vector Problem): Find the shortest non-zero vector in L
 - **CVP** (Closest Vector Problem): Given target t, find v ∈ L closest to t
-- **SVP is NP-hard** in general, but LLL finds an approximately short vector in polynomial time
+- **SVP is NP-hard** in general, but LLL finds an approximately short vector in
+  polynomial time
 
 ### 1.2 Lattice Quality Metrics
 
@@ -65,7 +69,8 @@ Takes a lattice basis B and produces a **reduced basis** B' where:
 
 - Vectors are nearly orthogonal
 - First vector is approximately short (within 2^((n-1)/2) factor of SVP)
-- Runs in polynomial time: O(n^5 · d · log³ B) where d = dimension, B = max entry size
+- Runs in polynomial time: O(n^5 · d · log³ B) where d = dimension, B = max
+  entry size
 
 ### 2.2 SageMath Usage
 
@@ -125,7 +130,8 @@ from fpylll import BKZ
 BKZ.reduction(A, BKZ.Param(block_size=20))
 ```
 
-Rule of thumb: start with LLL, increase to BKZ if needed. BKZ block size 20-40 is usually sufficient for CTF.
+Rule of thumb: start with LLL, increase to BKZ if needed. BKZ block size 20-40
+is usually sufficient for CTF.
 
 ---
 
@@ -148,7 +154,8 @@ roots = f.small_roots(X=2^100, beta=1.0, epsilon=1/30)
 **Parameters**:
 
 - `X`: upper bound on the root
-- `beta`: N = p^beta (beta=1.0 for modular root of N itself; beta=0.5 for root mod unknown factor p ≈ √N)
+- `beta`: N = p^beta (beta=1.0 for modular root of N itself; beta=0.5 for root
+  mod unknown factor p ≈ √N)
 - `epsilon`: smaller = better results but slower (try 1/30 to 1/100)
 
 ### 4.2 Stereotyped Message Attack (RSA)
@@ -214,7 +221,8 @@ f = 1 + x * (A + y)  # mod e
 
 ### 5.1 Problem Statement
 
-Given: signatures (rᵢ, sᵢ) where nonces kᵢ have known bias (leaked MSBs or LSBs).
+Given: signatures (rᵢ, sᵢ) where nonces kᵢ have known bias (leaked MSBs or
+LSBs).
 
 DSA equation: `s = k⁻¹(H(m) + xr) mod q`
 
@@ -290,7 +298,8 @@ def ecdsa_reused_nonce(r, s1, s2, h1, h2, q):
 
 ### 6.1 Low-Density Attack
 
-Knapsack: given weights a₁,...,aₙ and target S, find x₁,...,xₙ ∈ {0,1} such that Σxᵢaᵢ = S.
+Knapsack: given weights a₁,...,aₙ and target S, find x₁,...,xₙ ∈ {0,1} such that
+Σxᵢaᵢ = S.
 
 **Density** d = n / max(log₂ aᵢ). If d < 0.9408, lattice attack works.
 

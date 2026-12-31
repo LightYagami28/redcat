@@ -1,10 +1,12 @@
 # COMBINE
 
-Generate ideas by asking what can be merged, blended, integrated, or bundled together.
+Generate ideas by asking what can be merged, blended, integrated, or bundled
+together.
 
 ## Instructions
 
-Look for opportunities to combine features, functions, ideas, or components. Consider both similar and very different things.
+Look for opportunities to combine features, functions, ideas, or components.
+Consider both similar and very different things.
 
 ### Output Format
 

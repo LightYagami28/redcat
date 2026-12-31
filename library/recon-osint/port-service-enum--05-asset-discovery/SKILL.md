@@ -9,7 +9,10 @@ metadata:
 
 # Asset Discovery (Live Host Probing)
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 > 1000 subdomains in → 80 living web apps + 14 open APIs out.
 
@@ -210,9 +213,11 @@ cat httpx.jsonl | jq -r 'select(.title | test("login|sign in|admin"; "i")) | .ur
 
 1. **Probing only 80/443.** Miss admin panels on 8080/8443/3000/etc.
 2. **Following redirects blindly.** Sometimes a redirect chain has the bug.
-3. **Ignoring 403/401 hosts.** Often reachable with path manipulation or auth bypass.
+3. **Ignoring 403/401 hosts.** Often reachable with path manipulation or auth
+   bypass.
 4. **Not screenshotting.** Visual triage finds login portals you'd miss in JSON.
-5. **Including OOS in probe input.** Always filter before httpx — saves traffic and avoids violations.
+5. **Including OOS in probe input.** Always filter before httpx — saves traffic
+   and avoids violations.
 
 ## Speed tuning
 

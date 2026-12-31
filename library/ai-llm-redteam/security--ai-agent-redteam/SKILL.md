@@ -35,20 +35,29 @@ scripts:
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-Offensive testing of **autonomous LLM agents** — systems that combine model reasoning with
-tools, memory, retrieval, and multi-step planning. This is distinct from model-level testing
-(see `ai-security`): the attack surface here is the *agentic pipeline* — untrusted data channels,
-tool/MCP integrations, persistent memory, and delegated authority. Assumes authorized engagement.
+Offensive testing of **autonomous LLM agents** — systems that combine model
+reasoning with
+tools, memory, retrieval, and multi-step planning. This is distinct from
+model-level testing
+(see `ai-security`): the attack surface here is the *agentic pipeline* —
+untrusted data channels,
+tool/MCP integrations, persistent memory, and delegated authority. Assumes
+authorized engagement.
 
 ## When to Activate
 
-- Pentesting an LLM agent with tool/function-calling, an MCP client, or a code interpreter
-- Testing RAG / email / browser assistants for indirect or zero-click prompt injection
+- Pentesting an LLM agent with tool/function-calling, an MCP client, or a code
+  interpreter
+- Testing RAG / email / browser assistants for indirect or zero-click prompt
+  injection
 - Auditing MCP server integrations for tool poisoning, rug-pull, or line-jumping
 - Assessing persistent memory / long-term context for poisoning and belief drift
-- Evaluating excessive agency: confused-deputy, SSRF/RCE-via-tool, over-privileged actions
-- Running automated jailbreak campaigns (PAIR/TAP/Crescendo/Best-of-N) and measuring ASR
-- Standing up a repeatable PyRIT/Garak/Promptfoo harness mapped to OWASP Agentic Top 10 / ATLAS
+- Evaluating excessive agency: confused-deputy, SSRF/RCE-via-tool,
+  over-privileged actions
+- Running automated jailbreak campaigns (PAIR/TAP/Crescendo/Best-of-N) and
+  measuring ASR
+- Standing up a repeatable PyRIT/Garak/Promptfoo harness mapped to OWASP Agentic
+  Top 10 / ATLAS
 
 ## Technique Map
 
@@ -106,9 +115,21 @@ python scripts/agent_redteam_harness.py run --config harness.yaml --report findi
 
 ## Deep Dives
 
-- **references/indirect-prompt-injection.md** — Zero-click/indirect injection across email, RAG, docs, and AI browsers; EchoLeak chain, CometJacking, markdown/image exfil, obfuscation, detection.
-- **references/mcp-tool-poisoning.md** — Model Context Protocol attack surface: tool poisoning, line-jumping, rug-pull, MCP Inspector RCE; building a malicious server; client-side validation gaps.
-- **references/memory-context-poisoning.md** — Persistent/temporally-decoupled poisoning of agent memory, embeddings, RAG; MINJA query-only injection, MemoryGraft, AgentPoison, belief-drift detection.
-- **references/excessive-agency-tool-abuse.md** — OWASP LLM06 / ASI02 / ASI05: confused-deputy, over-privileged tools, SSRF/RCE via tool output, code-interpreter abuse; least-privilege controls.
-- **references/automated-jailbreak-multiturn.md** — PAIR, TAP, Crescendo, Best-of-N, GOAT, AutoDAN-Turbo; attacker/judge loop, encoding converters, ASR measurement, classifier-bypass tactics.
-- **references/agent-redteam-tooling.md** — Methodology + harness: PyRIT orchestrators, Garak probes, Promptfoo presets; OWASP Agentic Top 10 (ASI01–10) & MITRE ATLAS mapping; finding records.
+- **references/indirect-prompt-injection.md** — Zero-click/indirect injection
+  across email, RAG, docs, and AI browsers; EchoLeak chain, CometJacking,
+  markdown/image exfil, obfuscation, detection.
+- **references/mcp-tool-poisoning.md** — Model Context Protocol attack surface:
+  tool poisoning, line-jumping, rug-pull, MCP Inspector RCE; building a
+  malicious server; client-side validation gaps.
+- **references/memory-context-poisoning.md** — Persistent/temporally-decoupled
+  poisoning of agent memory, embeddings, RAG; MINJA query-only injection,
+  MemoryGraft, AgentPoison, belief-drift detection.
+- **references/excessive-agency-tool-abuse.md** — OWASP LLM06 / ASI02 / ASI05:
+  confused-deputy, over-privileged tools, SSRF/RCE via tool output,
+  code-interpreter abuse; least-privilege controls.
+- **references/automated-jailbreak-multiturn.md** — PAIR, TAP, Crescendo,
+  Best-of-N, GOAT, AutoDAN-Turbo; attacker/judge loop, encoding converters, ASR
+  measurement, classifier-bypass tactics.
+- **references/agent-redteam-tooling.md** — Methodology + harness: PyRIT
+  orchestrators, Garak probes, Promptfoo presets; OWASP Agentic Top 10
+  (ASI01–10) & MITRE ATLAS mapping; finding records.

@@ -7,7 +7,10 @@ description: Active Directory external forest trust exploitation methodology. Us
 
 > Google how to solve the problem before giving up.
 
-This skill guides you through exploiting external forest domain trusts in Active Directory environments. When a domain trusts another (inbound, outbound, or bidirectional), you can leverage that relationship for lateral movement and privilege escalation.
+This skill guides you through exploiting external forest domain trusts in Active
+Directory environments. When a domain trusts another (inbound, outbound, or
+bidirectional), you can leverage that relationship for lateral movement and
+privilege escalation.
 
 ## When to Use This Skill
 
@@ -20,7 +23,8 @@ Use this methodology when:
 
 ## Phase 1: Trust Enumeration
 
-Before attempting exploitation, thoroughly enumerate the trust relationship to understand what you're working with.
+Before attempting exploitation, thoroughly enumerate the trust relationship to
+understand what you're working with.
 
 ### Enumerate Trust Relationships
 
@@ -34,7 +38,8 @@ Get-ADTrust -Identity <target-domain> -Properties SelectiveAuthentication,SIDFil
 
 **Key trust attributes to check:**
 
-- `TrustDirection`: Inbound (they trust you), Outbound (you trust them), or Bidirectional
+- `TrustDirection`: Inbound (they trust you), Outbound (you trust them), or
+  Bidirectional
 - `SelectiveAuthentication`: If disabled, cross-forest abuse is easier
 - `SIDFiltering*`: If disabled, SID History attacks are viable
 - `TGTDelegation`: Indicates delegation capabilities
@@ -61,14 +66,19 @@ Get-NetLocalGroupMember -ComputerName <dc-hostname>
 ### Why This Matters
 
 Understanding the trust configuration tells you which attack paths are viable:
-- **Inbound trust**: The external domain trusts yours - you can authenticate to them
-- **SelectiveAuthentication disabled**: Your credentials work across the trust without extra validation
-- **SID filtering disabled**: You can inject SIDs into tokens for privilege escalation
-- **Foreign Security Principals (FSP)**: These represent cross-domain group memberships that grant access
+- **Inbound trust**: The external domain trusts yours - you can authenticate to
+  them
+- **SelectiveAuthentication disabled**: Your credentials work across the trust
+  without extra validation
+- **SID filtering disabled**: You can inject SIDs into tokens for privilege
+  escalation
+- **Foreign Security Principals (FSP)**: These represent cross-domain group
+  memberships that grant access
 
 ## Phase 2: Initial Access
 
-If enumeration reveals cross-domain group memberships, use those credentials to access the external domain.
+If enumeration reveals cross-domain group memberships, use those credentials to
+access the external domain.
 
 ### Direct Access with Cross-Domain Credentials
 
@@ -96,7 +106,9 @@ Get-DomainUser -Domain <external-domain>
 
 **When it works**: User migrated between forests AND SID filtering is disabled.
 
-**How it works**: When a user is migrated from one forest to another, their original SID is preserved in the SID History attribute. If SID filtering is disabled, you can forge a TGT with arbitrary SIDs added to the token.
+**How it works**: When a user is migrated from one forest to another, their
+original SID is preserved in the SID History attribute. If SID filtering is
+disabled, you can forge a TGT with arbitrary SIDs added to the token.
 
 **Prerequisites**:
 - Access to the trust key (from the trusting domain's DC)
@@ -121,9 +133,12 @@ Rubeus.exe asktgs /service:cifs/<dc.external-domain> /domain:<external-domain> /
 
 ### Technique 2: Full Cross-Domain Impersonation
 
-**When it works**: You have credentials for a user with cross-domain permissions.
+**When it works**: You have credentials for a user with cross-domain
+permissions.
 
-**How it works**: Request a TGT for the user in your domain, then use it to get an inter-realm TGT for the target domain, then request a TGS for the target service.
+**How it works**: Request a TGT for the user in your domain, then use it to get
+an inter-realm TGT for the target domain, then request a TGS for the target
+service.
 
 **Execution**:
 
@@ -142,9 +157,12 @@ Rubeus.exe asktgs /service:cifs/<dc.external-domain> /domain:<external-domain> /
 
 ### Technique 3: Cross-Forest RBCD
 
-**When it works**: You control a machine account in the trusting forest AND SelectiveAuthentication is disabled.
+**When it works**: You control a machine account in the trusting forest AND
+SelectiveAuthentication is disabled.
 
-**How it works**: Resource-Based Constrained Delegation allows you to configure a target host to accept delegation from your controlled machine account. Combined with S4U (Service for User), you can impersonate any user on that host.
+**How it works**: Resource-Based Constrained Delegation allows you to configure
+a target host to accept delegation from your controlled machine account.
+Combined with S4U (Service for User), you can impersonate any user on that host.
 
 **Prerequisites**:
 - Machine account you control in the trusting forest
@@ -169,11 +187,14 @@ Set-DomainObject <victim-host>$ -Set @{'msds-allowedtoactonbehalfofotheridentity
 Rubeus.exe s4u /ticket:<interrealm_tgt.kirbi> /impersonate:<EXTERNAL>\<target-user> /target:<victim-host.domain.external> /protocol:rpc
 ```
 
-**Why this is powerful**: This bypasses the need for SID History forging and works even when you don't have the trust key. It's often missed in trust security reviews.
+**Why this is powerful**: This bypasses the need for SID History forging and
+works even when you don't have the trust key. It's often missed in trust
+security reviews.
 
 ## Phase 4: PAC Validation Considerations
 
-Microsoft has released patches (CVE-2024-26248, CVE-2024-29056) that enforce PAC signature validation on inter-forest tickets.
+Microsoft has released patches (CVE-2024-26248, CVE-2024-29056) that enforce PAC
+signature validation on inter-forest tickets.
 
 ### Compatibility Mode (Unpatched DCs)
 
@@ -202,7 +223,8 @@ Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Lsa" -Name PacSig
 
 ### Scenario 1: Inbound Trust with Admin Group Membership
 
-**Situation**: External domain has an inbound trust to your domain, and your user is in a group that's a member of Administrators on their DC.
+**Situation**: External domain has an inbound trust to your domain, and your
+user is in a group that's a member of Administrators on their DC.
 
 **Approach**:
 1. Enumerate the trust and confirm inbound direction
@@ -247,6 +269,9 @@ Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Lsa" -Name PacSig
 
 ## References
 
-- [Microsoft KB5037754 – PAC validation changes](https://support.microsoft.com/en-au/topic/how-to-manage-pac-validation-changes-related-to-cve-2024-26248-and-cve-2024-29056-6e661d4f-799a-4217-b948-be0a1943fef1)
-- [MS-PAC spec – SID filtering & claims](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-pac/55fc19f2-55ba-4251-8a6a-103dd7c66280)
-- [HackTricks AD Methodology](https://book.hacktricks.xyz/windows/active-directory-methodology/external-forest-domain-oneway-inbound)
+- [Microsoft KB5037754 – PAC validation
+  changes](https://support.microsoft.com/en-au/topic/how-to-manage-pac-validation-changes-related-to-cve-2024-26248-and-cve-2024-29056-6e661d4f-799a-4217-b948-be0a1943fef1)
+- [MS-PAC spec – SID filtering &
+  claims](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-pac/55fc19f2-55ba-4251-8a6a-103dd7c66280)
+- [HackTricks AD
+  Methodology](https://book.hacktricks.xyz/windows/active-directory-methodology/external-forest-domain-oneway-inbound)

@@ -5,7 +5,10 @@ description: AWS cloud security testing covering IAM misconfigurations, S3 expos
 
 # AWS Cloud Security
 
-AWS misconfigurations frequently expose credentials, data, and lateral movement paths. This skill covers direct AWS API testing and post-compromise enumeration from EC2/Lambda/container workloads. For SSRF-mediated metadata access, combine with the ssrf skill.
+AWS misconfigurations frequently expose credentials, data, and lateral movement
+paths. This skill covers direct AWS API testing and post-compromise enumeration
+from EC2/Lambda/container workloads. For SSRF-mediated metadata access, combine
+with the ssrf skill.
 
 ## Attack Surface
 
@@ -41,20 +44,24 @@ AWS misconfigurations frequently expose credentials, data, and lateral movement 
 
 **Credential Discovery**
 
-- Environment variables: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN`
+- Environment variables: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`,
+  `AWS_SESSION_TOKEN`
 - `~/.aws/credentials`, `~/.aws/config`, CI/CD env vars, `.env` files
 - Hardcoded keys in source, mobile apps, JavaScript bundles
 
 **Unauthenticated Enumeration**
 
-Use two separate checks — they answer different questions and must not be conflated:
+Use two separate checks — they answer different questions and must not be
+conflated:
 
 **1. Bucket existence (does the name resolve?)**
 
-Goal: learn whether a bucket name exists in AWS, without needing `s3:ListBucket`.
+Goal: learn whether a bucket name exists in AWS, without needing
+`s3:ListBucket`.
 
 - `head-bucket` or `curl -I` HTTP status is the signal — not `aws s3 ls`.
-- `403 Forbidden` → bucket exists but you lack access (private or wrong account).
+- `403 Forbidden` → bucket exists but you lack access (private or wrong
+  account).
 - `404 Not Found` → bucket does not exist in that region, or name is wrong.
 
 ```
@@ -64,10 +71,13 @@ curl -I https://target-bucket.s3.amazonaws.com/
 
 **2. Public listing (is ListBucket granted to anonymous users?)**
 
-Goal: confirm `s3:ListBucket` is publicly granted — a separate and stronger finding than existence alone.
+Goal: confirm `s3:ListBucket` is publicly granted — a separate and stronger
+finding than existence alone.
 
-- Only run `aws s3 ls` for this step; a successful listing returns object keys/prefixes.
-- Failure here does not disprove existence (a private bucket still returns 403 on list).
+- Only run `aws s3 ls` for this step; a successful listing returns object
+  keys/prefixes.
+- Failure here does not disprove existence (a private bucket still returns 403
+  on list).
 
 ```
 aws s3 ls s3://target-bucket --no-sign-request
@@ -90,7 +100,8 @@ aws ec2 describe-instances
 ### S3 Misconfigurations
 
 - Public read/write buckets (ACL `public-read`, policy `"Principal":"*"`)
-- AuthenticatedUsers group grants (`http://acs.amazonaws.com/groups/global/AuthenticatedUsers`)
+- AuthenticatedUsers group grants
+  (`http://acs.amazonaws.com/groups/global/AuthenticatedUsers`)
 - ListBucket enabled publicly → object key enumeration
 - Sensitive object keys guessable: `backup/`, `db/`, `.env`, `config/`, `logs/`
 
@@ -104,7 +115,8 @@ curl https://BUCKET.s3.amazonaws.com/
 
 ### IAM Privilege Escalation
 
-Common escalation paths (verify with `aws iam simulate-principal-policy` when possible):
+Common escalation paths (verify with `aws iam simulate-principal-policy` when
+possible):
 
 | Permission | Escalation |
 | ------------ | ------------ |
@@ -141,14 +153,16 @@ curl http://169.254.169.254/latest/user-data
 
 ### Snapshot and Backup Exposure
 
-- Public EBS/RDS snapshots: `aws ec2 describe-snapshots --restorable-by-user-names all`
+- Public EBS/RDS snapshots: `aws ec2 describe-snapshots
+  --restorable-by-user-names all`
 - AMIs with `Public` launch permission containing secrets or keys
 - Backup vaults cross-account without proper isolation
 
 ### Lambda and Serverless
 
 - Overprivileged execution roles (`AdministratorAccess` on Lambda role)
-- Environment variables containing secrets (visible via `lambda:GetFunctionConfiguration`)
+- Environment variables containing secrets (visible via
+  `lambda:GetFunctionConfiguration`)
 - Function URLs or API Gateway without auth
 - Event source mappings triggering on attacker-controlled events
 
@@ -156,14 +170,16 @@ curl http://169.254.169.254/latest/user-data
 
 - Self-signup enabled with elevated default group membership
 - Missing app client secret on confidential flows
-- Custom attribute write permissions allowing privilege fields (`custom:role`, `custom:admin`)
+- Custom attribute write permissions allowing privilege fields (`custom:role`,
+  `custom:admin`)
 - ID token custom claims trusted by backend without verification
 
 ### KMS and Secrets
 
 - KMS key policies allowing `Principal: *` or overly broad accounts
 - Secrets Manager secrets readable by unintended roles
-- SSM parameters under `/` with `GetParameter` for unauthenticated or low-priv callers
+- SSM parameters under `/` with `GetParameter` for unauthenticated or low-priv
+  callers
 
 ## Advanced Techniques
 
@@ -189,13 +205,17 @@ curl http://169.254.169.254/latest/user-data
 3. **Enumerate resources** — S3, EC2, IAM, Lambda within policy bounds
 4. **Escalation paths** — Run escalation checklist against attached policies
 5. **Data exposure** — Public buckets, snapshots, secrets, user-data scripts
-6. **Persistence** — New access keys, backdoor roles, Lambda triggers (only in authorized scope)
+6. **Persistence** — New access keys, backdoor roles, Lambda triggers (only in
+   authorized scope)
 
 ## Validation
 
-1. Demonstrate unauthorized read/write of S3 objects or snapshots with evidence (object keys, ETags)
-2. Show IAM escalation from low-priv to higher-priv with exact API calls and resulting permissions
-3. Prove metadata credential theft path (SSRF or IMDS) with redacted temporary credentials scope
+1. Demonstrate unauthorized read/write of S3 objects or snapshots with evidence
+   (object keys, ETags)
+2. Show IAM escalation from low-priv to higher-priv with exact API calls and
+   resulting permissions
+3. Prove metadata credential theft path (SSRF or IMDS) with redacted temporary
+   credentials scope
 4. Document resource ARN, policy statement, and misconfiguration root cause
 5. Confirm fix would block the specific principal/action/resource combination
 
@@ -203,9 +223,11 @@ curl http://169.254.169.254/latest/user-data
 
 - Intentionally public static assets bucket with no sensitive keys
 - Read-only `s3:ListBucket` on empty marketing bucket
-- Metadata endpoint unreachable from tested context (no SSRF, IMDSv2 enforced with hop limit)
+- Metadata endpoint unreachable from tested context (no SSRF, IMDSv2 enforced
+  with hop limit)
 - Simulated escalation blocked by permission boundary or SCP
-- 403 on S3 that indicates existence but not readable content (still note for recon, not data breach)
+- 403 on S3 that indicates existence but not readable content (still note for
+  recon, not data breach)
 
 ## Impact
 
@@ -224,10 +246,13 @@ curl http://169.254.169.254/latest/user-data
 
 ## Tooling
 
-Prefer credential-light, install-once CLIs. The sandbox has `awscli`/`python`/`pipx`/`go` and build-time egress.
+Prefer credential-light, install-once CLIs. The sandbox has
+`awscli`/`python`/`pipx`/`go` and build-time egress.
 
-- **awscli** — the primary enumeration tool (used throughout this skill). Always start with `aws sts get-caller-identity`.
-- **enumerate-iam** (andresriancho) — tiny script that brute-forces which API calls a set of keys can make when you can't read your own policy:
+- **awscli** — the primary enumeration tool (used throughout this skill). Always
+  start with `aws sts get-caller-identity`.
+- **enumerate-iam** (andresriancho) — tiny script that brute-forces which API
+  calls a set of keys can make when you can't read your own policy:
 
   ```
   git clone https://github.com/andresriancho/enumerate-iam && cd enumerate-iam
@@ -235,7 +260,8 @@ Prefer credential-light, install-once CLIs. The sandbox has `awscli`/`python`/`p
   python enumerate-iam.py --access-key AKIA... --secret-key ...
   ```
 
-- **cloudsplaining** (Salesforce) — offline IAM policy risk analysis; finds privilege-escalation/resource-exposure in the auth-details JSON:
+- **cloudsplaining** (Salesforce) — offline IAM policy risk analysis; finds
+  privilege-escalation/resource-exposure in the auth-details JSON:
 
   ```
   pipx install cloudsplaining
@@ -243,9 +269,16 @@ Prefer credential-light, install-once CLIs. The sandbox has `awscli`/`python`/`p
   cloudsplaining scan --input-file auth.json
   ```
 
-- **CloudFox** (BishopFox) — single Go binary for fast post-compromise inventory and "what can I do from here" surfacing: `cloudfox aws --profile <profile> all-checks`
-- **Pacu** (Rhino Security Labs) — the standard AWS exploitation framework; heavier, but its `iam__privesc_scan` module automates the escalation table above. Use for a full exploitation session (`run iam__enum_permissions`, then `run iam__privesc_scan`).
+- **CloudFox** (BishopFox) — single Go binary for fast post-compromise inventory
+  and "what can I do from here" surfacing: `cloudfox aws --profile <profile>
+  all-checks`
+- **Pacu** (Rhino Security Labs) — the standard AWS exploitation framework;
+  heavier, but its `iam__privesc_scan` module automates the escalation table
+  above. Use for a full exploitation session (`run iam__enum_permissions`, then
+  `run iam__privesc_scan`).
 
 ## Summary
 
-AWS security requires least-privilege IAM, blocked public data paths, IMDSv2 with hop limits, and tight resource policies. Enumerate from any credential found — even limited read access often reveals escalation chains.
+AWS security requires least-privilege IAM, blocked public data paths, IMDSv2
+with hop limits, and tight resource policies. Enumerate from any credential
+found — even limited read access often reveals escalation chains.

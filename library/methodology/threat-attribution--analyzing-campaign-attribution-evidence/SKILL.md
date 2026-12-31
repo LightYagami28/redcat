@@ -27,15 +27,25 @@ mitre_attack:
 ---
 # Analyzing Campaign Attribution Evidence
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Overview
 
-Campaign attribution analysis involves systematically evaluating evidence to determine which threat actor or group is responsible for a cyber operation. This skill covers collecting and weighting attribution indicators using the Diamond Model and ACH (Analysis of Competing Hypotheses), analyzing infrastructure overlaps, TTP consistency, malware code similarities, operational timing patterns, and language artifacts to build confidence-weighted attribution assessments.
+Campaign attribution analysis involves systematically evaluating evidence to
+determine which threat actor or group is responsible for a cyber operation. This
+skill covers collecting and weighting attribution indicators using the Diamond
+Model and ACH (Analysis of Competing Hypotheses), analyzing infrastructure
+overlaps, TTP consistency, malware code similarities, operational timing
+patterns, and language artifacts to build confidence-weighted attribution
+assessments.
 
 ## When to Use
 
-- When investigating security incidents that require analyzing campaign attribution evidence
+- When investigating security incidents that require analyzing campaign
+  attribution evidence
 - When building detection rules or threat hunting queries for this domain
 - When SOC analysts need structured procedures for this analysis type
 - When validating security monitoring coverage for related attack techniques
@@ -52,22 +62,33 @@ Campaign attribution analysis involves systematically evaluating evidence to det
 
 ### Attribution Evidence Categories
 
-1. **Infrastructure Overlap**: Shared C2 servers, domains, IP ranges, hosting providers
-2. **TTP Consistency**: Matching ATT&CK techniques and sub-techniques across campaigns
-3. **Malware Code Similarity**: Shared code bases, compilers, PDB paths, encryption routines
-4. **Operational Patterns**: Timing (working hours, time zones), targeting patterns, operational tempo
-5. **Language Artifacts**: Embedded strings, variable names, error messages in specific languages
-6. **Victimology**: Target sector, geography, and organizational profile consistency
+1. **Infrastructure Overlap**: Shared C2 servers, domains, IP ranges, hosting
+   providers
+2. **TTP Consistency**: Matching ATT&CK techniques and sub-techniques across
+   campaigns
+3. **Malware Code Similarity**: Shared code bases, compilers, PDB paths,
+   encryption routines
+4. **Operational Patterns**: Timing (working hours, time zones), targeting
+   patterns, operational tempo
+5. **Language Artifacts**: Embedded strings, variable names, error messages in
+   specific languages
+6. **Victimology**: Target sector, geography, and organizational profile
+   consistency
 
 ### Confidence Levels
 
-- **High Confidence**: Multiple independent evidence categories converge on same actor
-- **Moderate Confidence**: Several evidence categories match, some ambiguity remains
+- **High Confidence**: Multiple independent evidence categories converge on same
+  actor
+- **Moderate Confidence**: Several evidence categories match, some ambiguity
+  remains
 - **Low Confidence**: Limited evidence, possible false flags or shared tooling
 
 ### Analysis of Competing Hypotheses (ACH)
 
-Structured analytical method that evaluates evidence against multiple competing hypotheses. Each piece of evidence is scored as consistent, inconsistent, or neutral with respect to each hypothesis. The hypothesis with the least inconsistent evidence is favored.
+Structured analytical method that evaluates evidence against multiple competing
+hypotheses. Each piece of evidence is scored as consistent, inconsistent, or
+neutral with respect to each hypothesis. The hypothesis with the least
+inconsistent evidence is favored.
 
 ## Workflow
 
@@ -239,7 +260,9 @@ def generate_attribution_report(analyzer):
 
 ## References
 
-- [Diamond Model of Intrusion Analysis](https://www.activeresponse.org/wp-content/uploads/2013/07/diamond.pdf)
+- [Diamond Model of Intrusion
+  Analysis](https://www.activeresponse.org/wp-content/uploads/2013/07/diamond.pdf)
 - [MITRE ATT&CK Groups](https://attack.mitre.org/groups/)
-- [Analysis of Competing Hypotheses](https://www.cia.gov/static/9a5f1162fd0932c29e985f0159f56c07/Tradecraft-Primer-apr09.pdf)
+- [Analysis of Competing
+  Hypotheses](https://www.cia.gov/static/9a5f1162fd0932c29e985f0159f56c07/Tradecraft-Primer-apr09.pdf)
 - [Threat Attribution Framework](https://www.mandiant.com/resources/reports)

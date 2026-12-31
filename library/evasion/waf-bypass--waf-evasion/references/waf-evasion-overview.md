@@ -8,9 +8,13 @@
 
 - `%2f` = `/`, `%2e` = `.`, `%09` = horizontal tab, `%5c` = `\`
 
-**Why it works**: WAF signatures look for `../` or `%2e%2e%2f` (adjacent dots). Tab between two dots → never adjacent → WAF sees `.<TAB>.` and misses it. Path-normalising parsers (IIS, Nginx/Windows, some Java containers) strip intra-segment whitespace + treat `\` as separator → real traversal.
+**Why it works**: WAF signatures look for `../` or `%2e%2e%2f` (adjacent dots).
+Tab between two dots → never adjacent → WAF sees `.<TAB>.` and misses it.
+Path-normalising parsers (IIS, Nginx/Windows, some Java containers) strip
+intra-segment whitespace + treat `\` as separator → real traversal.
 
-**Applicability**: CSPT (highest value — try first), path traversal, LFI, SSRF via redirect.
+**Applicability**: CSPT (highest value — try first), path traversal, LFI, SSRF
+via redirect.
 
 ```
 # Single traversal
@@ -27,7 +31,8 @@ GET /viewpost/%2f%2e%09%2e%5c%2f%2e%09%2e%5c%2fredirect%3fu=https:%2f%2fattacker
 
 ## Tier 1: Body Padding (Payload Size Overflow)
 
-WAFs inspect request bodies up to a limit. Front-load garbage to push real payload past inspection window.
+WAFs inspect request bodies up to a limit. Front-load garbage to push real
+payload past inspection window.
 
 | WAF | Default Limit | Notes |
 | ----- | -------------- | ------- |
@@ -187,7 +192,9 @@ in&password='
 
 ```
 
-Variations: `Transfer-Encoding: chunked, identity`, `Transfer-Encoding : chunked` (space before colon), `Transfer-encoding: chunked` (lowercase), `Transfer-Encoding: CHUNKED`.
+Variations: `Transfer-Encoding: chunked, identity`, `Transfer-Encoding :
+chunked` (space before colon), `Transfer-encoding: chunked` (lowercase),
+`Transfer-Encoding: CHUNKED`.
 
 ---
 
@@ -205,7 +212,8 @@ username=admin&username=admin' OR 1=1--
 | Django/Rails/Node Express | Uses LAST |
 | Flask/Go | Uses FIRST |
 
-Strategy: WAF checks first → put benign first + payload last (works against PHP/Django/Rails).
+Strategy: WAF checks first → put benign first + payload last (works against
+PHP/Django/Rails).
 
 ---
 

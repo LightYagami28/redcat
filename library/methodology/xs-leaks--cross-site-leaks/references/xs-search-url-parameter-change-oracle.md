@@ -4,15 +4,24 @@
 
 ## Overview
 
-Search endpoints adding/removing URL parameters on empty results (e.g., `f=tweets`) → observable cross-origin via `window.location.href` polling when attacker holds window reference. OR operator batching (50 terms/request) + binary search = enumerate arbitrary tokenizable content from private data in ~300 requests. Requires victim to be authenticated during attack.
+Search endpoints adding/removing URL parameters on empty results (e.g.,
+`f=tweets`) → observable cross-origin via `window.location.href` polling when
+attacker holds window reference. OR operator batching (50 terms/request) +
+binary search = enumerate arbitrary tokenizable content from private data in
+~300 requests. Requires victim to be authenticated during attack.
 
 ## Indicators of Vulnerability
 
-- Search endpoint changes URL on empty vs. non-empty results (adds/removes param, changes path)
-- Search accepts user-scoping param (`from:<username>`, `user:`, `author:`) for private account
-- URL change cross-origin readable: attacker retains `window` reference; reads `window.location.href` or listens for `onhashchange`/`popstate`
-- No `Cross-Origin-Opener-Policy: same-origin` → opener retains window reference across navigations
-- No CSRF token or SameSite restriction on search → cross-origin query via `window.open`
+- Search endpoint changes URL on empty vs. non-empty results (adds/removes
+  param, changes path)
+- Search accepts user-scoping param (`from:<username>`, `user:`, `author:`) for
+  private account
+- URL change cross-origin readable: attacker retains `window` reference; reads
+  `window.location.href` or listens for `onhashchange`/`popstate`
+- No `Cross-Origin-Opener-Policy: same-origin` → opener retains window reference
+  across navigations
+- No CSRF token or SameSite restriction on search → cross-origin query via
+  `window.open`
 
 ## Exploitation Methodology
 
@@ -123,7 +132,8 @@ Cookie: session=<victim_session>
 Final URL: https://search.target.example.com/search?q=1234+OR+1235+OR+1236+from%3Avictim_username&src=typd
 ```
 
-Unchanged URL → at least one of `1234`, `1235`, `1236` in victim's private content.
+Unchanged URL → at least one of `1234`, `1235`, `1236` in victim's private
+content.
 
 ### No-results case
 
@@ -140,21 +150,30 @@ Final URL: https://search.target.example.com/search?f=tweets&q=9876+OR+9877+OR+9
 ## Validation and Impact Demonstration
 
 1. Log in as test user with known private content containing "canary1234".
-2. From attacker page (no target session), open search for `canary1234 from:test_username`.
+2. From attacker page (no target session), open search for `canary1234
+   from:test_username`.
 3. After load, read `window.location.href` → no `f=tweets` → term found.
 4. Repeat with absent term → `f=tweets` present.
-5. Document request count for known candidate set to prove practical exploitability.
+5. Document request count for known candidate set to prove practical
+   exploitability.
 
 **What this enables:**
 
 - Extract words, numbers, phrases from private user content
-- Reconstruct sensitive tokenizable values (credit card fragments, phone segments, bank account numbers)
-- Enumerate mentioned usernames, hashtags, URLs, timestamps from private accounts
+- Reconstruct sensitive tokenizable values (credit card fragments, phone
+  segments, bank account numbers)
+- Enumerate mentioned usernames, hashtags, URLs, timestamps from private
+  accounts
 
 ## Key Takeaways
 
-- Any observable URL diff (single added parameter) between result states = binary XS-Leak oracle when attacker holds cross-origin window reference.
-- OR operator batching: 50+ candidates per request dramatically reduces total request budget.
-- `window.length` vs. URL polling: both require cross-origin window reference → broken by `Cross-Origin-Opener-Policy: same-origin`.
-- Remediation: normalize search URLs regardless of result count (remove conditional param change); `COOP: same-origin`; rate-limit authenticated search.
+- Any observable URL diff (single added parameter) between result states =
+  binary XS-Leak oracle when attacker holds cross-origin window reference.
+- OR operator batching: 50+ candidates per request dramatically reduces total
+  request budget.
+- `window.length` vs. URL polling: both require cross-origin window reference →
+  broken by `Cross-Origin-Opener-Policy: same-origin`.
+- Remediation: normalize search URLs regardless of result count (remove
+  conditional param change); `COOP: same-origin`; rate-limit authenticated
+  search.
 - Oracle is session-scoped — no signal for unauthenticated visitors.

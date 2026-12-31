@@ -2,21 +2,26 @@
 
 ## What is Reverse Proxy Misconfiguration?
 
-Misconfigurations in Nginx, Caddy, Apache, HAProxy leading to directory traversal, unauthorized access to internal resources, IP spoofing, or server-side template injection. Common vectors: `alias`, `root`, header trust, template directives.
+Misconfigurations in Nginx, Caddy, Apache, HAProxy leading to directory
+traversal, unauthorized access to internal resources, IP spoofing, or
+server-side template injection. Common vectors: `alias`, `root`, header trust,
+template directives.
 
 ## Attack Surface
 
 - Nginx `alias` directives with off-by-slash errors
 - Nginx `root` directives without root location block
 - Caddy servers with `templates` directive processing untrusted input
-- Any proxy trusting client-supplied IP headers (X-Forwarded-For, X-Real-IP, True-Client-IP)
+- Any proxy trusting client-supplied IP headers (X-Forwarded-For, X-Real-IP,
+  True-Client-IP)
 - Proxy-to-backend path normalization mismatches
 
 ## Key Techniques
 
 ### HTTP Header Spoofing
 
-Headers are regular HTTP headers — clients can set or override when proxies don't filter/validate.
+Headers are regular HTTP headers — clients can set or override when proxies
+don't filter/validate.
 
 **X-Forwarded-For** — originating client IP through proxy chain:
 
@@ -30,7 +35,8 @@ Proper Nginx override: `proxy_set_header X-Forwarded-For $remote_addr;`
 
 **True-Client-IP** — Akamai standard for original client IP.
 
-If app trusts these for access control/rate limiting without proxy validation → IP spoof → bypass restrictions.
+If app trusts these for access control/rate limiting without proxy validation →
+IP spoof → bypass restrictions.
 
 ### Nginx Off-By-Slash
 
@@ -47,7 +53,8 @@ location /styles {
 }
 ```
 
-`/styles../secret.txt` → `/path/css/../secret.txt` = `/path/secret.txt` → directory traversal.
+`/styles../secret.txt` → `/path/css/../secret.txt` = `/path/secret.txt` →
+directory traversal.
 
 ### Nginx Missing Root Location
 
@@ -68,7 +75,8 @@ server {
 
 ### Caddy Template Injection
 
-`templates` directive processes Go template expressions in responses, including from untrusted input:
+`templates` directive processes Go template expressions in responses, including
+from untrusted input:
 
 ```
 :80 {
@@ -110,10 +118,14 @@ bypass-url-parser -u /path/urls -t 30 -T 5 -H "Cookie: me_iz=admin"
 
 ## Detection Methodology
 
-1. Test Nginx alias traversal: find `location` + `alias` → try `/location../etc/passwd`
-2. Check missing root location: request `/nginx.conf`, `/server.conf` against server root
-3. Test header spoofing: set `X-Forwarded-For: 127.0.0.1` → check if access controls change
-4. Caddy: inject Go template in headers/params (`{{7*7}}`, `{{readFile "/etc/passwd"}}`)
+1. Test Nginx alias traversal: find `location` + `alias` → try
+   `/location../etc/passwd`
+2. Check missing root location: request `/nginx.conf`, `/server.conf` against
+   server root
+3. Test header spoofing: set `X-Forwarded-For: 127.0.0.1` → check if access
+   controls change
+4. Caddy: inject Go template in headers/params (`{{7*7}}`, `{{readFile
+   "/etc/passwd"}}`)
 5. Run gixy/Gixy-Next for static Nginx config analysis
 6. Use Kyubi for automated alias traversal detection
 
@@ -128,8 +140,12 @@ bypass-url-parser -u /path/urls -t 30 -T 5 -H "Cookie: me_iz=admin"
 
 ## Key Takeaways
 
-- Nginx `alias` missing trailing slash on `location` → directory traversal via `../`
+- Nginx `alias` missing trailing slash on `location` → directory traversal via
+  `../`
 - Global `root` without catch-all `location /` → server config file exposure
-- Proxy forwarding client-supplied IP headers without overriding → IP spoof → ACL/rate-limit bypass
-- Caddy `templates` + untrusted headers/params → arbitrary file read or env var disclosure
-- Static analysis (gixy, Gixy-Next, Kyubi) catches many issues; supplement with manual header trust/path traversal testing
+- Proxy forwarding client-supplied IP headers without overriding → IP spoof →
+  ACL/rate-limit bypass
+- Caddy `templates` + untrusted headers/params → arbitrary file read or env var
+  disclosure
+- Static analysis (gixy, Gixy-Next, Kyubi) catches many issues; supplement with
+  manual header trust/path traversal testing

@@ -10,9 +10,11 @@
 
 ## Principle
 
-A sink match is NOT a finding. A sink is a location where dangerous behavior CAN occur.
+A sink match is NOT a finding. A sink is a location where dangerous behavior CAN
+occur.
 
-A finding requires: **attacker-controlled input → traverses trust boundary → reaches sink → causes exploitable behavior**.
+A finding requires: **attacker-controlled input → traverses trust boundary →
+reaches sink → causes exploitable behavior**.
 
 ---
 
@@ -54,7 +56,8 @@ A finding requires: **attacker-controlled input → traverses trust boundary →
 | Ruby | `ActiveRecord.where()` with string interpolation |
 | Node.js | `sequelize.query()` with string concat, raw MongoDB queries |
 
-Also: NoSQL injection (`$where`, `$gt`, `$regex` in MongoDB), LDAP injection, XPath injection.
+Also: NoSQL injection (`$where`, `$gt`, `$regex` in MongoDB), LDAP injection,
+XPath injection.
 
 ---
 
@@ -64,7 +67,8 @@ Also: NoSQL injection (`$where`, `$gt`, `$regex` in MongoDB), LDAP injection, XP
 
 - Any file operation using user-controlled path components
 - `../` sequences, null bytes in paths, symbolic link following
-- Archive extraction (zip slip): `ZipEntry.getName()`, `tarfile.extract()`, `archive/zip`
+- Archive extraction (zip slip): `ZipEntry.getName()`, `tarfile.extract()`,
+  `archive/zip`
 - Path joining without canonicalization
 
 ### File Write → Code Execution
@@ -192,8 +196,13 @@ Also: NoSQL injection (`$where`, `$gt`, `$regex` in MongoDB), LDAP injection, XP
 
 ## Usage Rules
 
-1. **Never report a sink match as a finding.** Always trace from attacker input to the sink.
-2. **Check for mitigations.** Sanitization, parameterization, sandboxing, or other defenses may neutralize the sink.
-3. **Consider the trust model.** A `system()` call in a local dev tool is different from one in a network-facing service.
-4. **Prioritize by reachability.** A sink in dead code or behind authentication is lower priority than one on an unauthenticated endpoint.
-5. **Cross-reference with target class.** Some sinks are irrelevant for certain target classes (e.g., SQL injection in a kernel module).
+1. **Never report a sink match as a finding.** Always trace from attacker input
+   to the sink.
+2. **Check for mitigations.** Sanitization, parameterization, sandboxing, or
+   other defenses may neutralize the sink.
+3. **Consider the trust model.** A `system()` call in a local dev tool is
+   different from one in a network-facing service.
+4. **Prioritize by reachability.** A sink in dead code or behind authentication
+   is lower priority than one on an unauthenticated endpoint.
+5. **Cross-reference with target class.** Some sinks are irrelevant for certain
+   target classes (e.g., SQL injection in a kernel module).

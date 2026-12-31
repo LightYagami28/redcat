@@ -2,7 +2,13 @@
 
 ## Overview
 
-Family of DoS vulnerabilities across Go `net/http`, Node.js/llhttp, Hyper for Rust, and Puma for Rails caused by improper handling of HTTP/1.1 chunk extensions. Two types: (1) no limit on extension size (Node.js — CVE-2024-22019), allowing unlimited data streaming with no timeout or body-size check; (2) high per-chunk limit exploitable with 1-byte chunks (Go — CVE-2023-39326), amplifying server-side reads 4096x — forcing >1 GB I/O per single HTTP request.
+Family of DoS vulnerabilities across Go `net/http`, Node.js/llhttp, Hyper for
+Rust, and Puma for Rails caused by improper handling of HTTP/1.1 chunk
+extensions. Two types: (1) no limit on extension size (Node.js —
+CVE-2024-22019), allowing unlimited data streaming with no timeout or body-size
+check; (2) high per-chunk limit exploitable with 1-byte chunks (Go —
+CVE-2023-39326), amplifying server-side reads 4096x — forcing >1 GB I/O per
+single HTTP request.
 
 ## Indicators of Vulnerability
 
@@ -12,13 +18,17 @@ Family of DoS vulnerabilities across Go `net/http`, Node.js/llhttp, Hyper for Ru
 - Puma version below 6.4.2 (v6) or 5.6.8 (v5)
 - Hyper (Rust) below 1.1.0
 - Server accepts `Transfer-Encoding: chunked` on POST/PUT endpoints
-- No WAF or reverse proxy (nginx >= 1.19.2, Apache httpd) terminating chunked encoding before backend
+- No WAF or reverse proxy (nginx >= 1.19.2, Apache httpd) terminating chunked
+  encoding before backend
 
 ## Exploitation Methodology
 
-1. **Fingerprint server.** Retrieve response headers to identify HTTP library/runtime and version.
+1. **Fingerprint server.** Retrieve response headers to identify HTTP
+   library/runtime and version.
 
-2. **Confirm chunked encoding accepted.** Send minimal valid chunked POST. 200 or application-level response (not 400/411) confirms server parses chunked bodies.
+2. **Confirm chunked encoding accepted.** Send minimal valid chunked POST. 200
+   or application-level response (not 400/411) confirms server parses chunked
+   bodies.
 
 3. **Select attack variant.**
 
@@ -26,9 +36,12 @@ Family of DoS vulnerabilities across Go `net/http`, Node.js/llhttp, Hyper for Ru
 - Node.js/llhttp: stream unbounded chunk extension with no terminator.
 - Puma/Hyper: same pattern as Go.
 
-1. **Deliver payload over persistent TCP connection.** For Go: stream all 262,144 chunks in one request. For Node.js: hold connection open, continue writing extension data.
+1. **Deliver payload over persistent TCP connection.** For Go: stream all
+   262,144 chunks in one request. For Node.js: hold connection open, continue
+   writing extension data.
 
-2. **Observe resource exhaustion.** CPU and memory spike; legitimate requests stall or time out.
+2. **Observe resource exhaustion.** CPU and memory spike; legitimate requests
+   stall or time out.
 
 ## Example Requests and Responses
 
@@ -50,7 +63,12 @@ bundle show puma
 
 ### Go CVE-2023-39326 — 4096x Amplification Payload
 
-Each chunk carries 1 byte of data preceded by ~4096-byte extension. Go's `bufio.Reader` reads full 4097-byte line per chunk but `chunkedReader.Read` returns `n=1`. Server's auto-discard loop (`io.CopyN` with `maxPostHandlerReadBytes` ≈ 262,144 bytes) iterates 262,144 times — each consuming 4097 bytes — total server-side read of 4096 × 262,144 = **1 GB** per request.
+Each chunk carries 1 byte of data preceded by ~4096-byte extension. Go's
+`bufio.Reader` reads full 4097-byte line per chunk but `chunkedReader.Read`
+returns `n=1`. Server's auto-discard loop (`io.CopyN` with
+`maxPostHandlerReadBytes` ≈ 262,144 bytes) iterates 262,144 times — each
+consuming 4097 bytes — total server-side read of 4096 × 262,144 = **1 GB** per
+request.
 
 ```
 POST / HTTP/1.1
@@ -88,7 +106,9 @@ func removeChunkExtension(p []byte) ([]byte, error) {
 
 ### Node.js CVE-2024-22019 — Unbounded Extension Stream
 
-`llhttp_settings_t` had `on_chunk_extension_name` and `on_chunk_extension_value` callbacks set to `nullptr`. No length counter incremented → neither max-body-size checks nor request timeouts applied to extension data.
+`llhttp_settings_t` had `on_chunk_extension_name` and `on_chunk_extension_value`
+callbacks set to `nullptr`. No length counter incremented → neither
+max-body-size checks nor request timeouts applied to extension data.
 
 ```
 POST / HTTP/1.1
@@ -155,8 +175,18 @@ time curl -s -o /dev/null -X POST \
 
 ## Key Takeaways
 
-- Root cause across all affected libraries: RFC 9112 guidance to "limit total length of chunk extensions" is **SHOULD** (advisory), not **MUST** — enforcement skipped by implementors.
-- Go's 4096x amplification: interaction between `chunkedReader.Read` reporting only data bytes (`n=1`) and server's auto-discard loop iterating `maxPostHandlerReadBytes` times — 1 GB forced read from single request = P2 High.
-- Node.js/llhttp variant unbounded — attacker controls total data read, limited only by connection throughput.
-- Vulnerability does NOT trigger in Go when `ResponseController.EnableFullDuplex` is active (Go 1.21+, rarely used).
-- Fixes: upgrade to Go >= 1.21.5/1.20.12 (CVE-2023-39326), Node.js February 2024 release (CVE-2024-22019), Puma >= 6.4.2/5.6.8 (CVE-2024-21647), Hyper >= 1.1.0; or place reverse proxy (nginx >= 1.19.2, Apache httpd) terminating chunked encoding in front of backend.
+- Root cause across all affected libraries: RFC 9112 guidance to "limit total
+  length of chunk extensions" is **SHOULD** (advisory), not **MUST** —
+  enforcement skipped by implementors.
+- Go's 4096x amplification: interaction between `chunkedReader.Read` reporting
+  only data bytes (`n=1`) and server's auto-discard loop iterating
+  `maxPostHandlerReadBytes` times — 1 GB forced read from single request = P2
+  High.
+- Node.js/llhttp variant unbounded — attacker controls total data read, limited
+  only by connection throughput.
+- Vulnerability does NOT trigger in Go when
+  `ResponseController.EnableFullDuplex` is active (Go 1.21+, rarely used).
+- Fixes: upgrade to Go >= 1.21.5/1.20.12 (CVE-2023-39326), Node.js February 2024
+  release (CVE-2024-22019), Puma >= 6.4.2/5.6.8 (CVE-2024-21647), Hyper >=
+  1.1.0; or place reverse proxy (nginx >= 1.19.2, Apache httpd) terminating
+  chunked encoding in front of backend.

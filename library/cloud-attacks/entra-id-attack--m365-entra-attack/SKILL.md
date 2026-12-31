@@ -11,17 +11,21 @@ report_count: 1
 
 Trigger when:
 
-- Target uses M365 / Entra ID (autodiscover.* records, login.microsoftonline.com redirects, "Microsoft Office 365" in tech-stack notes)
+- Target uses M365 / Entra ID (autodiscover.* records, login.microsoftonline.com
+  redirects, "Microsoft Office 365" in tech-stack notes)
 - You have a list of corporate emails or stealer-leaked creds
-- Engagement involves "credential spray", "password spray", "Entra attack", "ATO via M365"
-- You see `*.onmicrosoft.com`, `*-my.sharepoint.com`, `enterpriseregistration.*`, `enterpriseenrollment.*` in recon
+- Engagement involves "credential spray", "password spray", "Entra attack", "ATO
+  via M365"
+- You see `*.onmicrosoft.com`, `*-my.sharepoint.com`,
+  `enterpriseregistration.*`, `enterpriseenrollment.*` in recon
 - Client mentions "Conditional Access", "MFA bypass", "compliant device"
 
 DO NOT use for:
 
 - On-prem-only Active Directory (use a separate AD-attack skill)
 - Service-to-service token attacks (different threat model)
-- Phishing-required attack chains (covered by phishing skills) — but you can prep for the credential-validation step here
+- Phishing-required attack chains (covered by phishing skills) — but you can
+  prep for the credential-validation step here
 
 ---
 
@@ -36,13 +40,17 @@ msftrecon -d sister-brand-school.example
 
 Key fields in output:
 
-- **Tenant ID** (different domains may share OR have separate tenants — always test all owned domains)
-- **Federation Information.Namespace Type** = `Managed` (cloud-only, ROPC works) | `Federated` (ADFS, different attack)
+- **Tenant ID** (different domains may share OR have separate tenants — always
+  test all owned domains)
+- **Federation Information.Namespace Type** = `Managed` (cloud-only, ROPC works)
+  | `Federated` (ADFS, different attack)
 - **SharePoint Detected** (Yes = OneDrive enum vector available)
 - **Communication Services Teams/Skype** (post-auth lateral targets)
 - **Admin Consent Endpoint accessible** (consent-phishing surface)
 
-**Red flag:** if the org has multiple Entra tenants for sister domains, each is a separate attack surface with its own user list, lockout policy, and CA configuration. Don't assume one spray covers all.
+**Red flag:** if the org has multiple Entra tenants for sister domains, each is
+a separate attack surface with its own user list, lockout policy, and CA
+configuration. Don't assume one spray covers all.
 
 ---
 
@@ -62,7 +70,10 @@ Key fields in output:
 | 700016 | App not in tenant | None | User in different tenant — adjust target |
 | 90002 | Tenant does not exist | None | Tenant typo / dead tenant |
 
-**Critical insight:** any code in {53003, 50076, 50079, 50158, 530003} means **the password is correct** — Microsoft only returns these AFTER successful credential validation. Document as a confirmed-valid finding even if you can't get a token.
+**Critical insight:** any code in {53003, 50076, 50079, 50158, 530003} means
+**the password is correct** — Microsoft only returns these AFTER successful
+credential validation. Document as a confirmed-valid finding even if you can't
+get a token.
 
 ---
 
@@ -72,15 +83,20 @@ Key fields in output:
 
 - 10 failed sign-ins in 10 minutes → 1-minute lockout
 - 20 failed sign-ins → progressively longer lockouts (exponential backoff)
-- Counter shared across **ALL auth flows** (ROPC + SAML + IMAP + EWS + SMTP + device-code)
+- Counter shared across **ALL auth flows** (ROPC + SAML + IMAP + EWS + SMTP +
+  device-code)
 
 **Engagement discipline:**
 
-- Hard cap: ≤2 password attempts per user **lifetime per engagement** (some engagements: 1)
+- Hard cap: ≤2 password attempts per user **lifetime per engagement** (some
+  engagements: 1)
 - State file with atomic writes — never let two test runs race the counter
-- Kill switch: stop run if more than N LOCKED responses observed (suggests pre-existing attacker activity OR you miscounted; either way pause)
+- Kill switch: stop run if more than N LOCKED responses observed (suggests
+  pre-existing attacker activity OR you miscounted; either way pause)
 
-**Mathematical guarantee:** with 1 attempt per user, **you cannot cause Smart Lockout** (1 < 10). Any AADSTS50053 you see is therefore pre-existing → use this for active-attacker detection (see `mid-engagement-ir-detection` skill).
+**Mathematical guarantee:** with 1 attempt per user, **you cannot cause Smart
+Lockout** (1 < 10). Any AADSTS50053 you see is therefore pre-existing → use this
+for active-attacker detection (see `mid-engagement-ir-detection` skill).
 
 ---
 
@@ -92,14 +108,16 @@ Key fields in output:
 GET /getuserrealm.srf?login=<email>&xml=1
 ```
 
-Returns identical XML for any email matching tenant's owned domain. **Tenant-level only, not user-level.**
+Returns identical XML for any email matching tenant's owned domain.
+**Tenant-level only, not user-level.**
 
 ```http
 POST /common/GetCredentialType
 {"username":"<email>", "isOtherIdpSupported":true, ...}
 ```
 
-Returns `AADSTS1659001` (missing flowToken) without proper session — can't enumerate.
+Returns `AADSTS1659001` (missing flowToken) without proper session — can't
+enumerate.
 
 ```http
 GET /autodiscover/autodiscover.json/v1.0/<email>?Protocol=AutodiscoverV1
@@ -119,17 +137,26 @@ Host: <tenant>-my.sharepoint.com
 - **302 → user EXISTS** (auth-required redirect to Authenticate.aspx)
 - **404 → user does NOT exist** (404 FILE NOT FOUND)
 - ZERO authentication attempt → ZERO lockout impact
-- Bonus: `Sprequestduration` header faster (~40ms) for existing users vs ~600ms for non-existent — secondary timing oracle
+- Bonus: `Sprequestduration` header faster (~40ms) for existing users vs ~600ms
+  for non-existent — secondary timing oracle
 
 **Caveats:**
 
-- Only works if SharePoint is provisioned for the tenant (check msftrecon `SharePoint Detected: Yes`)
-- Microsoft is hardening these endpoints over time — re-verify before relying on it
-- Some users may exist in Entra without OneDrive provisioning (license-dependent) — false negatives possible
+- Only works if SharePoint is provisioned for the tenant (check msftrecon
+  `SharePoint Detected: Yes`)
+- Microsoft is hardening these endpoints over time — re-verify before relying on
+  it
+- Some users may exist in Entra without OneDrive provisioning
+  (license-dependent) — false negatives possible
 
-**2026-05-17 re-verification (authorized-engagement revalidation):** The OneDrive enum primitive STILL WORKS as of 2026-05-17. Calibration: licensed users return HTTP 200 with ~57KB body; nonexistent users / shared-mailbox accounts return 404 with 0 bytes. The /personal/ root path (without /_layouts/15/onedrive.aspx) returns the same differential.
+**2026-05-17 re-verification (authorized-engagement revalidation):** The
+OneDrive enum primitive STILL WORKS as of 2026-05-17. Calibration: licensed
+users return HTTP 200 with ~57KB body; nonexistent users / shared-mailbox
+accounts return 404 with 0 bytes. The /personal/ root path (without
+/_layouts/15/onedrive.aspx) returns the same differential.
 
-**Killer use case: license differential = account-class signal.** Cross-reference OneDrive 200/404 with ROPC AADSTS50034/50126:
+**Killer use case: license differential = account-class signal.**
+Cross-reference OneDrive 200/404 with ROPC AADSTS50034/50126:
 
 | OneDrive | ROPC | Classification |
 | --- | --- | --- |
@@ -139,13 +166,20 @@ Host: <tenant>-my.sharepoint.com
 | 404 | AADSTS50034 | Doesn't exist in tenant |
 | 404 | AADSTS50076 | Edge case (functional account WITH MFA enforced — rare) |
 
-The OneDrive-404 + ROPC-50126 combination is **the signal for "functional account that might bypass MFA"** — admins frequently exempt these from CA policies because they're used by automation that can't satisfy MFA. Discovered usefulness on authorized-engagement revalidation: identified `noreply@`, `purchase@`, `accounts@`, `postmaster@`, `transport@` as functional-account candidates (typical for any conglomerate tenant).
+The OneDrive-404 + ROPC-50126 combination is **the signal for "functional
+account that might bypass MFA"** — admins frequently exempt these from CA
+policies because they're used by automation that can't satisfy MFA. Discovered
+usefulness on authorized-engagement revalidation: identified `noreply@`,
+`purchase@`, `accounts@`, `postmaster@`, `transport@` as functional-account
+candidates (typical for any conglomerate tenant).
 
 **ROPC AADSTS50034 / AADSTS50126 differential:**
 
 - AADSTS50034 (user not exist) does NOT increment Smart Lockout counter
 - AADSTS50126 (wrong password) DOES increment
-- So a 1-attempt-per-user spray can be used as a coarse user-existence enumerator (each AADSTS50034 = miss, each AADSTS50126 = hit + 1 attempt burned)
+- So a 1-attempt-per-user spray can be used as a coarse user-existence
+  enumerator (each AADSTS50034 = miss, each AADSTS50126 = hit + 1 attempt
+  burned)
 
 ---
 
@@ -164,7 +198,11 @@ The OneDrive-404 + ROPC-50126 combination is **the signal for "functional accoun
 | SAML SSO via different SP | Sometimes | Each enterprise app has its own CA policy; an app with weaker CA = pivot |
 | Geo-bypass via VPN | Sometimes | If "trusted location" CA policy includes corp HQ IPs, use a VPN exit there |
 
-**Key insight from this engagement:** in a tenant with universal CA policy (compliant device + MFA), all the above paths return AADSTS53003 with the same flow. The cred is valid, but unusable from external. **Phishing-completed cookie steal is the only realistic adversary path.** Document this clearly so the client understands the threat model.
+**Key insight from this engagement:** in a tenant with universal CA policy
+(compliant device + MFA), all the above paths return AADSTS53003 with the same
+flow. The cred is valid, but unusable from external. **Phishing-completed cookie
+steal is the only realistic adversary path.** Document this clearly so the
+client understands the threat model.
 
 ---
 
@@ -223,7 +261,9 @@ def attempt(email, password):
 
 ### ⚠ CRITICAL TRAP — AADSTS50076 body contains literal `"access_token"` substring
 
-When CA policy requires MFA and ROPC cannot satisfy it, Entra returns an error body that INCLUDES a `claims` field listing CA policy IDs as a step-up challenge:
+When CA policy requires MFA and ROPC cannot satisfy it, Entra returns an error
+body that INCLUDES a `claims` field listing CA policy IDs as a step-up
+challenge:
 
 ```json
 {
@@ -235,11 +275,20 @@ When CA policy requires MFA and ROPC cannot satisfy it, Entra returns an error b
 }
 ```
 
-**The `"access_token"` substring appears inside the CA claims challenge JSON.** A loose substring check `if "access_token" in raw_body:` will false-positive every MFA-blocked attempt as a successful token issuance.
+**The `"access_token"` substring appears inside the CA claims challenge JSON.**
+A loose substring check `if "access_token" in raw_body:` will false-positive
+every MFA-blocked attempt as a successful token issuance.
 
-**Always parse JSON, then check `if "access_token" in parsed_dict:`** — never substring-match on OAuth error bodies. This was discovered in the 2026-05-17 authorized-engagement revalidation where a substring check produced 7 false-positive "CA bypasses" on Sway/Yammer/Bookings/Tunnel client_ids that were actually all enforcing MFA correctly.
+**Always parse JSON, then check `if "access_token" in parsed_dict:`** — never
+substring-match on OAuth error bodies. This was discovered in the 2026-05-17
+authorized-engagement revalidation where a substring check produced 7
+false-positive "CA bypasses" on Sway/Yammer/Bookings/Tunnel client_ids that were
+actually all enforcing MFA correctly.
 
-The `claims.access_token.capolids` values are tenant-internal Conditional Access policy IDs — useful recon enrichment, but NOT a token. Document them in engagement notes as "CA policy IDs that fired" — they're a defender-side breadcrumb, not an attacker-side win.
+The `claims.access_token.capolids` values are tenant-internal Conditional Access
+policy IDs — useful recon enrichment, but NOT a token. Document them in
+engagement notes as "CA policy IDs that fired" — they're a defender-side
+breadcrumb, not an attacker-side win.
 
 **Pace:**
 
@@ -251,7 +300,9 @@ The `claims.access_token.capolids` values are tenant-internal Conditional Access
 
 ## SAML SSO browser flow (for definitive cred validation when CA blocks ROPC)
 
-When ROPC returns AADSTS53003, you've proven the password. To prove it across BOTH auth paths (and capture Microsoft's CA-block page as evidence), walk SAML SSO via Playwright:
+When ROPC returns AADSTS53003, you've proven the password. To prove it across
+BOTH auth paths (and capture Microsoft's CA-block page as evidence), walk SAML
+SSO via Playwright:
 
 ```python
 import asyncio
@@ -297,21 +348,27 @@ async def saml_validate(target_sp_url, username, password, screenshot_dir):
         return "UNCLEAR"
 ```
 
-Microsoft's `ConvergedConditionalAccess` page (PageID in source) is the definitive evidence of CA-block.
+Microsoft's `ConvergedConditionalAccess` page (PageID in source) is the
+definitive evidence of CA-block.
 
 ---
 
 ## Active-attacker detection via lockout differential
 
-If you see `AADSTS50053` (LOCKED) on multiple users despite your 1-attempt-per-user cap:
+If you see `AADSTS50053` (LOCKED) on multiple users despite your
+1-attempt-per-user cap:
 
 1. **You did not cause these locks** (math: 1 < 10).
 2. **An external attacker is actively spraying the tenant.**
-3. **Cluster the locked users alphabetically — if they cluster, attacker is using a sorted username list.**
-4. **Diff lockout count between spray-start and spray-end** — new locks during your session = attacker is active *right now*.
-5. **Document the locked email list as a finding** (SOC actionable — they pull sign-in logs for those users).
+3. **Cluster the locked users alphabetically — if they cluster, attacker is
+   using a sorted username list.**
+4. **Diff lockout count between spray-start and spray-end** — new locks during
+   your session = attacker is active *right now*.
+5. **Document the locked email list as a finding** (SOC actionable — they pull
+   sign-in logs for those users).
 
-This is the **highest-impact byproduct** of any M365 spray engagement. Always track and report.
+This is the **highest-impact byproduct** of any M365 spray engagement. Always
+track and report.
 
 ---
 
@@ -319,12 +376,16 @@ This is the **highest-impact byproduct** of any M365 spray engagement. Always tr
 
 - `<BrandName>@<Year>` — `<Brand>@2026`, `Tata@2026`
 - `<BrandName>@123` — `<Brand>@123` (very common)
-- `<PlantCity>@<Year>` — `<City1>@2026`, `<City2>@2026` (production plant cities)
-- `<EmployeeID-as-password>` — common in legacy apps (PAN number, employee code, phone last4)
+- `<PlantCity>@<Year>` — `<City1>@2026`, `<City2>@2026` (production plant
+  cities)
+- `<EmployeeID-as-password>` — common in legacy apps (PAN number, employee code,
+  phone last4)
 - `Password@<year>`, `Welcome@<year>`, `Admin@<year>` — generic defaults
 - `<BrandName>@<Y2-digits>` — `<Brand>@26`
 
-**Engagement caveat:** when client provides leaked-cred dumps (stealer logs), use those FIRST. Each leaked cred is 1 cap-attempt against the strongest known guess for that user.
+**Engagement caveat:** when client provides leaked-cred dumps (stealer logs),
+use those FIRST. Each leaked cred is 1 cap-attempt against the strongest known
+guess for that user.
 
 ---
 
@@ -348,7 +409,8 @@ Every M365 attempt logs to JSONL:
 2026-05-08 <src-ip> <ISP-AS> <operator-handle> Round 2 spray
 ```
 
-These three artifacts are deliverable evidence for the report. They survive into the next engagement as state.
+These three artifacts are deliverable evidence for the report. They survive into
+the next engagement as state.
 
 ---
 
@@ -366,19 +428,26 @@ For the report:
 **Finding: Valid M365 cred — `<user>:<password>` (CA-blocked)**
 
 - Subject: Confirmed valid credential
-- Evidence: ROPC AADSTS53003 + SAML SSO `ConvergedConditionalAccess` page screenshot
-- Microsoft documentation excerpt: "AADSTS53003 returned only after password validation"
+- Evidence: ROPC AADSTS53003 + SAML SSO `ConvergedConditionalAccess` page
+  screenshot
+- Microsoft documentation excerpt: "AADSTS53003 returned only after password
+  validation"
 - Recommendation: force password reset, audit org-wide for similar pattern
 
 ---
 
 ## Anti-patterns (don't do these)
 
-- **DON'T use the leaked cred for the user across multiple resources** — burns the cap with no marginal benefit when CA blocks all paths
-- **DON'T retry after AADSTS50053** — account is locked, you'll just see lockout again
-- **DON'T spray more than ~30 attempts/sec to login.microsoftonline.com** — Microsoft can flag the IP for sustained credential-stuffing pattern
-- **DON'T forget to test ALL Entra tenants** — sister domains often have separate tenants with different password policies
-- **DON'T retract a CA-block finding** — AADSTS53003 means the password is correct; that's the whole point
+- **DON'T use the leaked cred for the user across multiple resources** — burns
+  the cap with no marginal benefit when CA blocks all paths
+- **DON'T retry after AADSTS50053** — account is locked, you'll just see lockout
+  again
+- **DON'T spray more than ~30 attempts/sec to login.microsoftonline.com** —
+  Microsoft can flag the IP for sustained credential-stuffing pattern
+- **DON'T forget to test ALL Entra tenants** — sister domains often have
+  separate tenants with different password policies
+- **DON'T retract a CA-block finding** — AADSTS53003 means the password is
+  correct; that's the whole point
 
 ---
 
@@ -390,14 +459,36 @@ brew install pandoc                                       # for report generatio
 go install -v github.com/projectdiscovery/...             # PD toolkit for general recon
 ```
 
-Pre-built `m365_validator.py` template at engagement working directory `engagement_log/m365_validator.py`. Adapt the `attempt()` function to your engagement.
+Pre-built `m365_validator.py` template at engagement working directory
+`engagement_log/m365_validator.py`. Adapt the `attempt()` function to your
+engagement.
 
 ---
 
 ## Related Skills & Chains
 
-- **`hunt-mfa-bypass`** — AADSTS50053 (lockout) vs AADSTS50126 (bad password) vs AADSTS50076 (MFA required) is a free factor-presence oracle. Chain primitive: M365 AADSTS50053 lockout differential observed → user has MFA but no CA enforcement on legacy auth → `hunt-mfa-bypass` factor-probe (SMS fallback, voice fallback, OAuth device-code flow, ROPC against legacy endpoint) → Conditional Access bypass via legacy-protocol path.
-- **`hunt-ntlm-info`** — On-prem NTLM topology leak feeds the Entra spray. Chain primitive: SharePoint/Exchange/IIS anon NTLM Type-2 → AV_PAIR decode yields `corp.example.com` → `m365-entra-attack` resolves Entra tenant via openid-configuration → ROPC spray with realistic UPN format.
-- **`okta-attack`** — Hybrid orgs run Okta-as-IdP federated into Entra. Chain primitive: M365 `getuserrealm` returns `NameSpaceType: Federated` with AuthURL pointing to `*.okta.com` → pivot to `okta-attack` for tenant enumeration → Okta ATO → SAML assertion to Entra → full M365 access.
-- **`hunt-saml`** — Federated tenants accept signed SAML assertions; XSW or signature-stripping on the federated IdP bypasses Entra's controls entirely. Chain primitive: `getuserrealm` reveals federation → IdP fingerprinted (ADFS / Okta / PingFederate) → `hunt-saml` XSW1-XSW8 against IdP's `/adfs/ls/` or equivalent → forged assertion → Entra grants access.
-- **`redteam-report-template`** — M365 findings need clear tenant/user/CA-policy framing because the blast radius is "every Microsoft service the org uses." Chain primitive: validated finding from this skill → run through `triage-validation` 7-Question Gate → package via `redteam-report-template` with explicit blast-radius (which apps, which users, which data) for client deliverable.
+- **`hunt-mfa-bypass`** — AADSTS50053 (lockout) vs AADSTS50126 (bad password) vs
+  AADSTS50076 (MFA required) is a free factor-presence oracle. Chain primitive:
+  M365 AADSTS50053 lockout differential observed → user has MFA but no CA
+  enforcement on legacy auth → `hunt-mfa-bypass` factor-probe (SMS fallback,
+  voice fallback, OAuth device-code flow, ROPC against legacy endpoint) →
+  Conditional Access bypass via legacy-protocol path.
+- **`hunt-ntlm-info`** — On-prem NTLM topology leak feeds the Entra spray. Chain
+  primitive: SharePoint/Exchange/IIS anon NTLM Type-2 → AV_PAIR decode yields
+  `corp.example.com` → `m365-entra-attack` resolves Entra tenant via
+  openid-configuration → ROPC spray with realistic UPN format.
+- **`okta-attack`** — Hybrid orgs run Okta-as-IdP federated into Entra. Chain
+  primitive: M365 `getuserrealm` returns `NameSpaceType: Federated` with AuthURL
+  pointing to `*.okta.com` → pivot to `okta-attack` for tenant enumeration →
+  Okta ATO → SAML assertion to Entra → full M365 access.
+- **`hunt-saml`** — Federated tenants accept signed SAML assertions; XSW or
+  signature-stripping on the federated IdP bypasses Entra's controls entirely.
+  Chain primitive: `getuserrealm` reveals federation → IdP fingerprinted (ADFS /
+  Okta / PingFederate) → `hunt-saml` XSW1-XSW8 against IdP's `/adfs/ls/` or
+  equivalent → forged assertion → Entra grants access.
+- **`redteam-report-template`** — M365 findings need clear tenant/user/CA-policy
+  framing because the blast radius is "every Microsoft service the org uses."
+  Chain primitive: validated finding from this skill → run through
+  `triage-validation` 7-Question Gate → package via `redteam-report-template`
+  with explicit blast-radius (which apps, which users, which data) for client
+  deliverable.

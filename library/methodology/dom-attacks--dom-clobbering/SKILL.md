@@ -6,22 +6,37 @@ tags: [worker]
 
 # DOM Clobbering
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-DOM clobbering overrides JS globals by naming injected HTML elements with `id`/`name` attrs that shadow runtime properties. Effective when `<script>` blocked by sanitizer/CSP but HTML attrs allowed — enables XSS, CSP bypass, logic bypass, persistent DoS.
+DOM clobbering overrides JS globals by naming injected HTML elements with
+`id`/`name` attrs that shadow runtime properties. Effective when `<script>`
+blocked by sanitizer/CSP but HTML attrs allowed — enables XSS, CSP bypass, logic
+bypass, persistent DoS.
 
 ## Reconnaissance & Detection
 
-- Find HTML injection points where `<script>` blocked but other HTML renders: rich-text editors, URL/hyperlink fields, comment fields, profile bios
-- Confirm `id`/`name` attrs survive sanitization: inject `<a id="test">` and check `window.test` in console
-- Enumerate client-side JS for unsafe global access: `window.x`, `document.x`, bare `x`, `config.url`, `settings.apiKey`, `script.src = obj.prop`
-- Check `Content-Security-Policy` for `strict-dynamic` with `nonce-` — expands script.src gadget surface
-- ID sanitizer: DOMPurify version (check `DOMPurify.version`), sanitize-html, custom allowlist
-- Check if `id`/`name` values allowlisted — sanitizers permitting `id` on elements but not restricting values vs browser globals are clobberable
+- Find HTML injection points where `<script>` blocked but other HTML renders:
+  rich-text editors, URL/hyperlink fields, comment fields, profile bios
+- Confirm `id`/`name` attrs survive sanitization: inject `<a id="test">` and
+  check `window.test` in console
+- Enumerate client-side JS for unsafe global access: `window.x`, `document.x`,
+  bare `x`, `config.url`, `settings.apiKey`, `script.src = obj.prop`
+- Check `Content-Security-Policy` for `strict-dynamic` with `nonce-` — expands
+  script.src gadget surface
+- ID sanitizer: DOMPurify version (check `DOMPurify.version`), sanitize-html,
+  custom allowlist
+- Check if `id`/`name` values allowlisted — sanitizers permitting `id` on
+  elements but not restricting values vs browser globals are clobberable
 
 ## Caido HTTPQL Presets
 
-Pre-imported preset aliases surface this skill's attack surface, detection signals, and exploitability markers in Caido HTTP history. See [references/caido-httpql-presets.md](references/caido-httpql-presets.md) for alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
+Pre-imported preset aliases surface this skill's attack surface, detection
+signals, and exploitability markers in Caido HTTP history. See
+[references/caido-httpql-presets.md](references/caido-httpql-presets.md) for
+alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
 
 ## Exploitation Decision Tree
 
@@ -43,13 +58,26 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 
 ## Methodology
 
-1. **Find HTML injection** — Spot fields where HTML renders but `<script>` blocked; confirm `id`/`name` attrs survive sanitization by injecting test element and inspecting `window` in DevTools
-2. **Map JS sinks** — Review inline scripts and `.js` files for global access: `window.x`, `document.x`, `config.prop`, `script.src = obj.path`; note property chain depth
-3. **Check CSP** — Run `ccurl recon HEAD https://target.example.com -- -i | grep -i csp`; if `strict-dynamic` + `nonce-` present, enable DOM Invader clobbering detection, hunt `script.src` sinks
-4. **Pick technique from Decision Tree** — Match property depth and sanitizer to payload family (1-level anchor, dual-anchor collection, form/output, nested iframe, DOMPurify error)
-5. **Craft and inject payload** — Build HTML clobbering payload; for `script.src` gadgets append `?` to URL to absorb path suffix appended by script
-6. **Demonstrate impact** — Confirm JS execution (XSS), script load from attacker server (CSP bypass), or `TypeError: document.X is not a function` in console (DoS); capture as PoC
-7. **Document chain** — Record injection point, sanitizer, sink pattern, payload, clobbering depth, impact tier
+1. **Find HTML injection** — Spot fields where HTML renders but `<script>`
+   blocked; confirm `id`/`name` attrs survive sanitization by injecting test
+   element and inspecting `window` in DevTools
+2. **Map JS sinks** — Review inline scripts and `.js` files for global access:
+   `window.x`, `document.x`, `config.prop`, `script.src = obj.path`; note
+   property chain depth
+3. **Check CSP** — Run `ccurl recon HEAD https://target.example.com -- -i | grep
+   -i csp`; if `strict-dynamic` + `nonce-` present, enable DOM Invader
+   clobbering detection, hunt `script.src` sinks
+4. **Pick technique from Decision Tree** — Match property depth and sanitizer to
+   payload family (1-level anchor, dual-anchor collection, form/output, nested
+   iframe, DOMPurify error)
+5. **Craft and inject payload** — Build HTML clobbering payload; for
+   `script.src` gadgets append `?` to URL to absorb path suffix appended by
+   script
+6. **Demonstrate impact** — Confirm JS execution (XSS), script load from
+   attacker server (CSP bypass), or `TypeError: document.X is not a function` in
+   console (DoS); capture as PoC
+7. **Document chain** — Record injection point, sanitizer, sink pattern,
+   payload, clobbering depth, impact tier
 
 > **Adapt to context.** Methodology is preferred starting framework, not rigid checklist. Use target-specific knowledge — architecture, framework, observed behaviour, prior findings — to re-prioritise, skip steps, modify techniques. If documented techniques yield no results, step back: what is target's stack, what unusual behaviours observed, what untested variations apply? Generate and test those hypotheses before concluding.
 
@@ -83,4 +111,5 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 
 ## Cross-References
 
-- [`poc-testing`](../poc-testing/SKILL.md) — host HTML markup with named anchors clobbering JS globals.
+- [`poc-testing`](../poc-testing/SKILL.md) — host HTML markup with named anchors
+  clobbering JS globals.

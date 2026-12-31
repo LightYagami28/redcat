@@ -72,11 +72,16 @@ bbhunter v4.3
 
 ## What Is This?
 
-A professional bug bounty hunting toolkit that works **with or without a Claude subscription**. Give it a target — it handles recon, tests for vulnerabilities, validates findings through a strict gate, and writes submission-ready reports for HackerOne, Bugcrowd, Intigriti, and Immunefi.
+A professional bug bounty hunting toolkit that works **with or without a Claude
+subscription**. Give it a target — it handles recon, tests for vulnerabilities,
+validates findings through a strict gate, and writes submission-ready reports
+for HackerOne, Bugcrowd, Intigriti, and Immunefi.
 
-**It remembers everything.** Patterns found on one target inform the next. Sessions pick up where they left off.
+**It remembers everything.** Patterns found on one target inform the next.
+Sessions pick up where they left off.
 
-Works as a [Claude Code](https://claude.ai/claude-code) plugin **or** as a fully standalone CLI (`bughunter`) powered by free AI providers.
+Works as a [Claude Code](https://claude.ai/claude-code) plugin **or** as a fully
+standalone CLI (`bughunter`) powered by free AI providers.
 
 ---
 
@@ -118,7 +123,8 @@ bughunter v "finding"        # short alias for validate
 | OpenAI | Paid | Cloud | Fast | [platform.openai.com](https://platform.openai.com) |
 | **OpenRouter** | Subscription / pay-as-you-go | Cloud | Fast | [openrouter.ai/keys](https://openrouter.ai/keys) → get API key |
 
-BugHunter auto-detects providers in this order: **Ollama → Groq → DeepSeek → … → OpenRouter → Claude → OpenAI**
+BugHunter auto-detects providers in this order: **Ollama → Groq → DeepSeek → … →
+OpenRouter → Claude → OpenAI**
 
 Switch providers anytime: `bughunter setup`
 
@@ -326,7 +332,9 @@ Nine specialists, each built for one job:
 
 </div>
 
-Every tool in the pipeline is gated on whether it's installed — missing tools are skipped, not errors. Auth headers set once carry through httpx · katana · ffuf · nuclei · dalfox automatically.
+Every tool in the pipeline is gated on whether it's installed — missing tools
+are skipped, not errors. Auth headers set once carry through httpx · katana ·
+ffuf · nuclei · dalfox automatically.
 
 ---
 
@@ -422,7 +430,8 @@ brew install go python3 jq
 sudo apt install golang python3 jq
 ```
 
-**Scanning tools** (installs subfinder · httpx · nuclei · katana · ffuf · gau · dnsx · nmap · dalfox and more):
+**Scanning tools** (installs subfinder · httpx · nuclei · katana · ffuf · gau ·
+dnsx · nmap · dalfox and more):
 
 ```bash
 chmod +x install_tools.sh && ./install_tools.sh
@@ -494,7 +503,8 @@ git push origin feature/your-contribution
 
 <div align="center">
 
-[GitHub](https://github.com/shuvonsec) · [Twitter](https://x.com/shuvonsec) · [shuvonsec@gmail.com](mailto:shuvonsec@gmail.com)
+[GitHub](https://github.com/shuvonsec) · [Twitter](https://x.com/shuvonsec) ·
+[shuvonsec@gmail.com](mailto:shuvonsec@gmail.com)
 
 <br>
 

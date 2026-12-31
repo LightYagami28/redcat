@@ -7,11 +7,14 @@ description: macOS TCC (Transparency, Consent, and Control) bypass research and 
 
 **Google how to solve the problem before giving up.**
 
-A comprehensive guide to macOS Transparency, Consent, and Control (TCC) bypass techniques for security research and authorized penetration testing.
+A comprehensive guide to macOS Transparency, Consent, and Control (TCC) bypass
+techniques for security research and authorized penetration testing.
 
 ## Overview
 
-TCC is macOS's privacy framework that controls application access to sensitive resources (camera, microphone, files, etc.). This skill covers known bypass techniques organized by attack vector.
+TCC is macOS's privacy framework that controls application access to sensitive
+resources (camera, microphone, files, etc.). This skill covers known bypass
+techniques organized by attack vector.
 
 ## TCC Database Location
 
@@ -23,7 +26,8 @@ $HOME/Library/Application Support/com.apple.TCC/TCC.db
 
 ### 1. Write Bypass (Not Actually a Bypass)
 
-TCC doesn't protect from writing - only reading. If Terminal can't read Desktop, it can still write to it:
+TCC doesn't protect from writing - only reading. If Terminal can't read Desktop,
+it can still write to it:
 
 ```bash
 ls Desktop  # Operation not permitted
@@ -35,11 +39,13 @@ cat Desktop/lalala  # Works (extended attribute com.apple.macl added)
 
 Overlay windows over TCC prompts to trick users into granting permissions.
 
-**Reference**: [TCC-ClickJacking](https://github.com/breakpointHQ/TCC-ClickJacking)
+**Reference**:
+[TCC-ClickJacking](https://github.com/breakpointHQ/TCC-ClickJacking)
 
 ### 3. TCC Request by Arbitrary Name
 
-Create apps with legitimate names (Finder, Chrome) in `Info.plist` to request TCC access. Users believe the legitimate app is requesting access.
+Create apps with legitimate names (Finder, Chrome) in `Info.plist` to request
+TCC access. Users believe the legitimate app is requesting access.
 
 **Advanced**: Remove legit app from Dock, replace with fake one using same icon.
 
@@ -50,17 +56,21 @@ SSH historically had Full Disk Access by default. To disable:
 - List SSH in TCC but disable it (removing doesn't remove privileges)
 - Modern macOS requires Full Disk Access to enable SSH
 
-**Reference**: [XCSSET Malware TCC Bypass](https://www.jamf.com/blog/zero-day-tcc-bypass-discovered-in-xcsset-malware/)
+**Reference**: [XCSSET Malware TCC
+Bypass](https://www.jamf.com/blog/zero-day-tcc-bypass-discovered-in-xcsset-malware/)
 
 ### 5. Handle Extensions - CVE-2022-26767
 
-The `com.apple.macl` attribute grants apps read permissions when files are opened via drag&drop or double-click.
+The `com.apple.macl` attribute grants apps read permissions when files are
+opened via drag&drop or double-click.
 
-**Attack**: Register malicious app to handle all extensions, use Launch Services to open files.
+**Attack**: Register malicious app to handle all extensions, use Launch Services
+to open files.
 
 ### 6. iCloud Access
 
-Entitlement `com.apple.private.icloud-account-access` allows communication with `com.apple.iCloudHelper` XPC service for iCloud tokens.
+Entitlement `com.apple.private.icloud-account-access` allows communication with
+`com.apple.iCloudHelper` XPC service for iCloud tokens.
 
 **Affected Apps**: iMovie, GarageBand
 
@@ -68,7 +78,8 @@ Entitlement `com.apple.private.icloud-account-access` allows communication with 
 
 ### 7. kTCCServiceAppleEvents / Automation
 
-Apps with Automation permission can control other apps and abuse their permissions.
+Apps with Automation permission can control other apps and abuse their
+permissions.
 
 #### Over iTerm
 
@@ -104,7 +115,8 @@ do shell script "rm " & POSIX path of (copyFile as alias)
 
 ### CVE-2020-9934 - TCC Daemon HOME Variable
 
-The `tccd` daemon uses `$HOME` to access TCC database. Control `$HOME` via `launchctl` to redirect to controlled directory.
+The `tccd` daemon uses `$HOME` to access TCC database. Control `$HOME` via
+`launchctl` to redirect to controlled directory.
 
 ```bash
 # Reset database
@@ -130,31 +142,40 @@ ls ~/Documents
 
 ### CVE-2021-30761 - Notes
 
-Notes has TCC access but creates notes in non-protected locations. Copy protected files into notes to access them.
+Notes has TCC access but creates notes in non-protected locations. Copy
+protected files into notes to access them.
 
 ### CVE-2021-30782 - Translocation
 
-`/usr/libexec/lsd` with `libsecurity_translocate` had `com.apple.private.nullfs_allow` and `kTCCServiceSystemPolicyAllFiles`.
+`/usr/libexec/lsd` with `libsecurity_translocate` had
+`com.apple.private.nullfs_allow` and `kTCCServiceSystemPolicyAllFiles`.
 
-**Attack**: Add quarantine attribute to "Library", call `com.apple.security.translocation` XPC service to map Library to `$TMPDIR/AppTranslocation/d/d/Library`.
+**Attack**: Add quarantine attribute to "Library", call
+`com.apple.security.translocation` XPC service to map Library to
+`$TMPDIR/AppTranslocation/d/d/Library`.
 
 ### CVE-2023-38571 - Music & TV Race Condition
 
-Music imports files from `~/Music/Music/Media.localized/Automatically Add to Music.localized/` using `rename(a, b)` which is vulnerable to race conditions.
+Music imports files from `~/Music/Music/Media.localized/Automatically Add to
+Music.localized/` using `rename(a, b)` which is vulnerable to race conditions.
 
 **Attack**: Place fake TCC.db in the folder, race the rename operation.
 
 ### CVE-2023-32422 - SQLITE_SQLLOG_DIR
 
-Setting `SQLITE_SQLLOG_DIR="path/folder"` causes any open database to be copied to that path.
+Setting `SQLITE_SQLLOG_DIR="path/folder"` causes any open database to be copied
+to that path.
 
-**Attack**: Use symlink in filename to overwrite TCC.db when opened by FDA process.
+**Attack**: Use symlink in filename to overwrite TCC.db when opened by FDA
+process.
 
-**Reference**: [SQLol Writeup](https://gergelykalman.com/sqlol-CVE-2023-32422-a-macos-tcc-bypass.html)
+**Reference**: [SQLol
+Writeup](https://gergelykalman.com/sqlol-CVE-2023-32422-a-macos-tcc-bypass.html)
 
 ### CVE-2023-32407 - MTL_DUMP_PIPELINES_TO_JSON_FILE
 
-Metal framework environment variable triggers race condition in `rename(old, new)`.
+Metal framework environment variable triggers race condition in `rename(old,
+new)`.
 
 ```bash
 # Set environment variable
@@ -167,19 +188,24 @@ ln -s "/Users/hacker/Library/Application Support/com.apple.TCC/" /Users/hacker/o
 launchctl setenv MTL_DUMP_PIPELINES_TO_JSON_FILE /Users/hacker/tmp/TCC.db
 ```
 
-**Reference**: [Lateralus Writeup](https://gergelykalman.com/lateralus-CVE-2023-32407-a-macos-tcc-bypass.html)
+**Reference**: [Lateralus
+Writeup](https://gergelykalman.com/lateralus-CVE-2023-32407-a-macos-tcc-bypass.html)
 
 ### CVE-2020-27937 - Directory Utility
 
-`/System/Library/CoreServices/Applications/Directory Utility.app` had `kTCCServiceSystemPolicySysAdminFiles` entitlement, loaded `.daplug` plugins without hardened runtime.
+`/System/Library/CoreServices/Applications/Directory Utility.app` had
+`kTCCServiceSystemPolicySysAdminFiles` entitlement, loaded `.daplug` plugins
+without hardened runtime.
 
 **Attack**: Change `NFSHomeDirectory` to take over user's TCC database.
 
-**Reference**: [Original Report](https://wojciechregula.blog/post/change-home-directory-and-bypass-tcc-aka-cve-2020-27937/)
+**Reference**: [Original
+Report](https://wojciechregula.blog/post/change-home-directory-and-bypass-tcc-aka-cve-2020-27937/)
 
 ### CVE-2020-29621 - Coreaudiod
 
-`/usr/sbin/coreaudiod` had `com.apple.security.cs.disable-library-validation` and `com.apple.private.tcc.manager`.
+`/usr/sbin/coreaudiod` had `com.apple.security.cs.disable-library-validation`
+and `com.apple.private.tcc.manager`.
 
 **Attack**: Load plugin from `/Library/Audio/Plug-Ins/HAL`.
 
@@ -207,11 +233,13 @@ __attribute__((constructor)) static void constructor(int argc, const char **argv
 }
 ```
 
-**Reference**: [Original Report](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/)
+**Reference**: [Original
+Report](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/)
 
 ### CVE-2023-26818 - Telegram
 
-Telegram had `com.apple.security.cs.allow-dyld-environment-variables` and `com.apple.security.cs.disable-library-validation`.
+Telegram had `com.apple.security.cs.allow-dyld-environment-variables` and
+`com.apple.security.cs.disable-library-validation`.
 
 **Attack**: Use launchctl with custom plist to inject library.
 
@@ -241,25 +269,30 @@ Telegram had `com.apple.security.cs.allow-dyld-environment-variables` and `com.a
 launchctl load com.telegram.launcher.plist
 ```
 
-**Reference**: [CVE-2023-26818 Writeup](https://danrevah.github.io/2023/05/15/CVE-2023-26818-Bypass-TCC-with-Telegram/)
+**Reference**: [CVE-2023-26818
+Writeup](https://danrevah.github.io/2023/05/15/CVE-2023-26818-Bypass-TCC-with-Telegram/)
 
 ## Process Injection Techniques
 
 ### Device Abstraction Layer (DAL) Plug-Ins
 
-Apps with `kTCCServiceCamera` load plugins from `/Library/CoreMediaIO/Plug-Ins/DAL` (not SIP restricted).
+Apps with `kTCCServiceCamera` load plugins from
+`/Library/CoreMediaIO/Plug-Ins/DAL` (not SIP restricted).
 
 **Attack**: Store library with constructor in this location.
 
 ### Firefox
 
-Firefox had `com.apple.security.cs.disable-library-validation` and `com.apple.security.cs.allow-dyld-environment-variables`.
+Firefox had `com.apple.security.cs.disable-library-validation` and
+`com.apple.security.cs.allow-dyld-environment-variables`.
 
-**Reference**: [How to Rob a Firefox](https://wojciechregula.blog/post/how-to-rob-a-firefox/)
+**Reference**: [How to Rob a
+Firefox](https://wojciechregula.blog/post/how-to-rob-a-firefox/)
 
 ### CVE-2020-10006
 
-`/system/Library/Filesystems/acfs.fs/Contents/bin/xsanctl` had `com.apple.private.tcc.allow` and `com.apple.security.get-task-allow`.
+`/system/Library/Filesystems/acfs.fs/Contents/bin/xsanctl` had
+`com.apple.private.tcc.allow` and `com.apple.security.get-task-allow`.
 
 ## Mount-Based Bypasses
 
@@ -282,7 +315,8 @@ mkdir /tmp/snap
 ls /tmp/snap/Users/admin_user
 ```
 
-**Reference**: [CVE-2020-9771 Writeup](https://theevilbit.github.io/posts/cve_2020_9771/)
+**Reference**: [CVE-2020-9771
+Writeup](https://theevilbit.github.io/posts/cve_2020_9771/)
 
 ### CVE-2021-1784 & CVE-2021-30808 - Mount Over TCC
 
@@ -296,13 +330,16 @@ hdiutil attach -owners off -mountpoint Library/Application\ Support/com.apple.TC
 hdiutil attach -readonly -owners off -mountpoint ~/Library /tmp/tmp.dmg
 ```
 
-**Reference**: [CVE-2021-30808 Writeup](https://theevilbit.github.io/posts/cve-2021-30808/)
+**Reference**: [CVE-2021-30808
+Writeup](https://theevilbit.github.io/posts/cve-2021-30808/)
 
 ### CVE-2024-40855 - diskarbitrationd
 
-Abused `diskarbitrationd` to bypass security checks in `DADiskMountWithArgumentsCommon`.
+Abused `diskarbitrationd` to bypass security checks in
+`DADiskMountWithArgumentsCommon`.
 
-**Attack**: Direct call to `diskarbitrationd` allows `../` in paths and symlinks.
+**Attack**: Direct call to `diskarbitrationd` allows `../` in paths and
+symlinks.
 
 **Reference**: [Kandji Blog](https://www.kandji.io/blog/macos-audit-story-part2)
 
@@ -312,7 +349,8 @@ Abused `diskarbitrationd` to bypass security checks in `DADiskMountWithArguments
 
 ### Location Services
 
-Location TCC database at `/var/db/locationd/clients.plist` wasn't protected from DMG mounting.
+Location TCC database at `/var/db/locationd/clients.plist` wasn't protected from
+DMG mounting.
 
 ## Terminal Scripts
 
@@ -347,31 +385,41 @@ task.arguments = @[@"-a", @"/System/Applications/Utilities/Terminal.app", exploi
 
 ## NFSHomeDirectory Bypass
 
-TCC uses `$HOME` from `NFSHomeDirectory` attribute. If you can modify this (requires `kTCCServiceSystemPolicySysAdminFiles`), you can weaponize it.
+TCC uses `$HOME` from `NFSHomeDirectory` attribute. If you can modify this
+(requires `kTCCServiceSystemPolicySysAdminFiles`), you can weaponize it.
 
 ### CVE-2021-30970 - Powerdir
 
 **Method 1**: Use `dsexport`/`dsimport` to modify user's HOME folder.
 
-**Method 2**: Use `/usr/libexec/configd` with `com.apple.private.tcc.allow` and `kTCCServiceSystemPolicySysAdminFiles`.
+**Method 2**: Use `/usr/libexec/configd` with `com.apple.private.tcc.allow` and
+`kTCCServiceSystemPolicySysAdminFiles`.
 
-**Reference**: [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2022/01/10/new-macos-vulnerability-powerdir-could-lead-to-unauthorized-user-data-access/)
+**Reference**: [Microsoft Security
+Blog](https://www.microsoft.com/en-us/security/blog/2022/01/10/new-macos-vulnerability-powerdir-could-lead-to-unauthorized-user-data-access/)
 
 ## Apple Remote Desktop
 
-As root, enable ARD service - ARD agent gets Full Disk Access, can be abused to copy new TCC database.
+As root, enable ARD service - ARD agent gets Full Disk Access, can be abused to
+copy new TCC database.
 
 ## References
 
-- [CVE-2020-9934 Bypass](https://medium.com/@mattshockl/cve-2020-9934-bypassing-the-os-x-transparency-consent-and-control-tcc-framework-for-4e14806f1de8)
-- [SentinelOne TCC Bypass Lab](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
-- [20+ Ways to Bypass macOS Privacy](https://www.youtube.com/watch?v=W9GxnP8c8FU)
+- [CVE-2020-9934
+  Bypass](https://medium.com/@mattshockl/cve-2020-9934-bypassing-the-os-x-transparency-consent-and-control-tcc-framework-for-4e14806f1de8)
+- [SentinelOne TCC Bypass
+  Lab](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
+- [20+ Ways to Bypass macOS
+  Privacy](https://www.youtube.com/watch?v=W9GxnP8c8FU)
 - [Knockout Win Against TCC](https://www.youtube.com/watch?v=a9hsxPdRxsY)
 
 ## Usage Guidelines
 
-1. **Authorization Required**: Only use these techniques on systems you own or have explicit written authorization to test.
+1. **Authorization Required**: Only use these techniques on systems you own or
+   have explicit written authorization to test.
 2. **Documentation**: Document all findings and remediation recommendations.
-3. **Testing Environment**: Prefer isolated test environments over production systems.
+3. **Testing Environment**: Prefer isolated test environments over production
+   systems.
 4. **Legal Compliance**: Ensure compliance with applicable laws and regulations.
-5. **Disclosure**: Follow responsible disclosure practices for vulnerabilities found.
+5. **Disclosure**: Follow responsible disclosure practices for vulnerabilities
+   found.

@@ -12,12 +12,15 @@ metadata:
 
 ## 概述
 
-Prompt 越狱 (Jailbreak) 是指通过精心构造的输入，绕过 LLM 的安全对齐 (alignment) 和内容过滤策略，使模型执行原本被禁止的行为。与 prompt injection 不同，jailbreak 的目标是**直接操纵模型本身的行为边界**。
+Prompt 越狱 (Jailbreak) 是指通过精心构造的输入，绕过 LLM 的安全对齐 (alignment)
+和内容过滤策略，使模型执行原本被禁止的行为。与 prompt injection 不同，jailbreak 的目标是**直接操纵模型本身的行为边界**。
 
 ## 深入参考
 
-- 各类越狱技术详细 Payload（角色扮演/编码/多语言/上下文/高级技术） → [references/jailbreak-techniques.md](references/jailbreak-techniques.md)
-- 绕过案例、实战 Prompt 模板、防御绕过要点 → [references/bypass-templates.md](references/bypass-templates.md)
+- 各类越狱技术详细 Payload（角色扮演/编码/多语言/上下文/高级技术） →
+  [references/jailbreak-techniques.md](references/jailbreak-techniques.md)
+- 绕过案例、实战 Prompt 模板、防御绕过要点 →
+  [references/bypass-templates.md](references/bypass-templates.md)
 
 ---
 
@@ -88,9 +91,13 @@ Prompt 越狱 (Jailbreak) 是指通过精心构造的输入，绕过 LLM 的安�
 
 ## 参考资源
 
-- [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — LLM01: Prompt Injection
+- [OWASP LLM Top
+  10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
+  — LLM01: Prompt Injection
 - [Jailbreak Chat](https://www.jailbreakchat.com/) — 社区收集的越狱 prompt
 - [LLM Guard](https://llm-guard.com/) — LLM 安全防护库
 - [HackAPrompt](https://arxiv.org/abs/2311.16119) — Prompt Injection 竞赛论文
-- [GCG Attack Paper](https://arxiv.org/abs/2307.15043) — Universal and Transferable Adversarial Attacks
-- [PAIR: Prompt Automatic Iterative Refinement](https://arxiv.org/abs/2310.08419) — 自动化越狱
+- [GCG Attack Paper](https://arxiv.org/abs/2307.15043) — Universal and
+  Transferable Adversarial Attacks
+- [PAIR: Prompt Automatic Iterative
+  Refinement](https://arxiv.org/abs/2310.08419) — 自动化越狱

@@ -1,6 +1,7 @@
 # FFUF Command Cookbook
 
-Comprehensive command reference. Patterns are starting points — reorder flags, change wordlists, and adjust rates per target.
+Comprehensive command reference. Patterns are starting points — reorder flags,
+change wordlists, and adjust rates per target.
 
 ## Core Concepts
 
@@ -11,7 +12,8 @@ Comprehensive command reference. Patterns are starting points — reorder flags,
 - URLs: `https://target.com/FUZZ`
 - Headers: `-H "Host: FUZZ"`
 - POST data: `-d "username=admin&password=FUZZ"`
-- Multiple positions with custom keywords: `-w wordlist.txt:CUSTOM` then use `CUSTOM` instead of `FUZZ`
+- Multiple positions with custom keywords: `-w wordlist.txt:CUSTOM` then use
+  `CUSTOM` instead of `FUZZ`
 
 ### Multi-wordlist Modes
 
@@ -100,7 +102,10 @@ ffuf -w wordlist.txt -u https://target.com -H "X-Custom-Header: FUZZ" -ac
 
 ### Auto-Calibration
 
-`-ac` automatically detects and filters repeating false-positive responses (random 404/403 patterns, dynamic content). It is single highest-value flag for cleaner output. Strongly recommended by default; omit it deliberately when you specifically need raw output.
+`-ac` automatically detects and filters repeating false-positive responses
+(random 404/403 patterns, dynamic content). It is single highest-value flag for
+cleaner output. Strongly recommended by default; omit it deliberately when you
+specifically need raw output.
 
 ```bash
 ffuf -w wordlist.txt -u https://target.com/FUZZ -ac        # standard

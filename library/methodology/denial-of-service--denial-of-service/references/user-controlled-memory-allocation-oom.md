@@ -2,13 +2,20 @@
 
 ## Overview
 
-DoS class where user-controlled input — header value, serialized integer, Content-Length, or large request body — directly governs server-side memory allocation before any size limit is applied. Single crafted request sufficient across all three variants documented here.
+DoS class where user-controlled input — header value, serialized integer,
+Content-Length, or large request body — directly governs server-side memory
+allocation before any size limit is applied. Single crafted request sufficient
+across all three variants documented here.
 
 Three variants:
 
-1. **Go `net/textproto` header parsing** — unbounded `[]byte` growth from long HTTP header (CVE-2023-45290)
-2. **Java array/collection initialization** — user-supplied integer to `new T[n]` triggers `OutOfMemoryError` (CVE-2021-2344 / CVE-2021-2371 / CVE-2021-2376 / CVE-2021-2378 / Java SE 8u301)
-3. **Apache `mod_sed` buffer doubling overflow** — 32-bit integer overflow in APR allocator at ~2 GB (CVE-2022-30522)
+1. **Go `net/textproto` header parsing** — unbounded `[]byte` growth from long
+   HTTP header (CVE-2023-45290)
+2. **Java array/collection initialization** — user-supplied integer to `new
+   T[n]` triggers `OutOfMemoryError` (CVE-2021-2344 / CVE-2021-2371 /
+   CVE-2021-2376 / CVE-2021-2378 / Java SE 8u301)
+3. **Apache `mod_sed` buffer doubling overflow** — 32-bit integer overflow in
+   APR allocator at ~2 GB (CVE-2022-30522)
 
 **Severity:** P2 High — process crash or OOM kill; single crafted request.
 
@@ -16,10 +23,14 @@ Three variants:
 
 ## Indicators of Vulnerability
 
-- Go HTTP server below 1.22.1 / 1.21.8 with no reverse proxy enforcing header size limits
-- Java application deserializing user-supplied data into `readInt()` → `new T[n]`, or accepting `byte[]` request bodies via Spring `ByteArrayHttpMessageConverter`
+- Go HTTP server below 1.22.1 / 1.21.8 with no reverse proxy enforcing header
+  size limits
+- Java application deserializing user-supplied data into `readInt()` → `new
+  T[n]`, or accepting `byte[]` request bodies via Spring
+  `ByteArrayHttpMessageConverter`
 - Apache httpd 2.4.53 with `mod_sed` enabled, processing large bodies
-- Any endpoint allocating buffer, array, or collection whose capacity derives from attacker-controlled input without bounds-checking
+- Any endpoint allocating buffer, array, or collection whose capacity derives
+  from attacker-controlled input without bounds-checking
 
 ---
 
@@ -27,7 +38,8 @@ Three variants:
 
 **CVE:** CVE-2023-45290
 **Affected:** Go stdlib `net/textproto` — all versions before Go 1.22.1 / 1.21.8
-**Also affected:** `net/http`, `net/smtp`, `net/mail`; third-party frameworks (Gin, Echo, Fiber, Chi)
+**Also affected:** `net/http`, `net/smtp`, `net/mail`; third-party frameworks
+(Gin, Echo, Fiber, Chi)
 
 ### Root Cause
 
@@ -53,7 +65,8 @@ func (r *Reader) readLineSlice() ([]byte, error) {
 }
 ```
 
-512 MB header value → 512 MB allocated before any handler or middleware runs. `http.Server.MaxHeaderBytes` limited total bytes but not per-line before fix.
+512 MB header value → 512 MB allocated before any handler or middleware runs.
+`http.Server.MaxHeaderBytes` limited total bytes but not per-line before fix.
 
 ### Fix (Go 1.22.1 / 1.21.8)
 
@@ -122,8 +135,10 @@ select call, "textproto.Reader.ReadMIMEHeader called without io.LimitReader wrap
 
 ## Variant 2: Java Array/Collection Initialization OOM
 
-**CVEs:** CVE-2021-2344, CVE-2021-2371, CVE-2021-2376, CVE-2021-2378 (WebLogic July 2021 CPU); Java SE 8u301
-**Affected:** Java SE stdlib, Oracle WebLogic, Spring Framework (unfixed by design), Alibaba Sentinel
+**CVEs:** CVE-2021-2344, CVE-2021-2371, CVE-2021-2376, CVE-2021-2378 (WebLogic
+July 2021 CPU); Java SE 8u301
+**Affected:** Java SE stdlib, Oracle WebLogic, Spring Framework (unfixed by
+design), Alibaba Sentinel
 
 ### Root Cause
 
@@ -132,7 +147,8 @@ byte[] buffer = new byte[userControlledSize];   // array — one contiguous allo
 HashMap map   = new HashMap(userControlledSize); // collection — internal array allocation
 ```
 
-`Integer.MAX_VALUE - 2` (2,147,483,645) → JVM requests ~2 GB → `OutOfMemoryError`. Extends `Error`, not `Exception` — not reliably catchable.
+`Integer.MAX_VALUE - 2` (2,147,483,645) → JVM requests ~2 GB →
+`OutOfMemoryError`. Extends `Error`, not `Exception` — not reliably catchable.
 
 ### Impact by Scope
 
@@ -209,7 +225,8 @@ newsize = (newsize + ((1 << 12) - 1)) & ~((1 << 12) - 1);  // 4 KB alignment
 newbuffer = apr_pcalloc(pool, newsize);  // NULL on overflow → ap_abort_on_oom()
 ```
 
-Buffer at ~2 GB → doubling requests 4 GB → wraps to 0 on 32-bit → `ap_abort_on_oom()` aborts worker.
+Buffer at ~2 GB → doubling requests 4 GB → wraps to 0 on 32-bit →
+`ap_abort_on_oom()` aborts worker.
 
 **Vulnerable config:**
 
@@ -280,7 +297,8 @@ curl -sI http://target.example.com/ | grep -i server
 grep -r "Sed\|mod_sed" /etc/apache2/ /etc/httpd/
 ```
 
-**EXPLOIT:** `dd if=/dev/zero bs=1M count=2048 | curl -X POST -d @- http://target.example.com/endpoint`
+**EXPLOIT:** `dd if=/dev/zero bs=1M count=2048 | curl -X POST -d @-
+http://target.example.com/endpoint`
 
 **POC evidence:** Apache error log `child pid XXXX exit signal Aborted (6)`
 
@@ -288,8 +306,18 @@ grep -r "Sed\|mod_sed" /etc/apache2/ /etc/httpd/
 
 ## Key Takeaways
 
-1. **Memory allocation gated by attacker input is always DoS primitive.** HTTP header, deserialized integer, Content-Length, or POST body — same outcome: unbounded allocation → OOM crash.
-2. **Language-level error handling doesn't save you.** OOM kills arrive from OS kernel. Java `OutOfMemoryError` extends `Error`, not `Exception`. C-based runtimes call `abort()` on NULL allocation.
-3. **Single-request severity.** All three variants crash with at most one request. Rate limiting and auth are ineffective — allocation occurs before handler logic.
-4. **Reverse proxies as first line of defense.** nginx, Caddy, HAProxy enforce header/body size limits at edge, mitigating all three variants regardless of backend patch status.
-5. **Scope of vulnerable allocation determines persistence.** Java instance field holding 2 GB persists until GC — potentially permanent DoS after attacker disconnects.
+1. **Memory allocation gated by attacker input is always DoS primitive.** HTTP
+   header, deserialized integer, Content-Length, or POST body — same outcome:
+   unbounded allocation → OOM crash.
+2. **Language-level error handling doesn't save you.** OOM kills arrive from OS
+   kernel. Java `OutOfMemoryError` extends `Error`, not `Exception`. C-based
+   runtimes call `abort()` on NULL allocation.
+3. **Single-request severity.** All three variants crash with at most one
+   request. Rate limiting and auth are ineffective — allocation occurs before
+   handler logic.
+4. **Reverse proxies as first line of defense.** nginx, Caddy, HAProxy enforce
+   header/body size limits at edge, mitigating all three variants regardless of
+   backend patch status.
+5. **Scope of vulnerable allocation determines persistence.** Java instance
+   field holding 2 GB persists until GC — potentially permanent DoS after
+   attacker disconnects.

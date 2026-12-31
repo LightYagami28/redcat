@@ -34,8 +34,10 @@ Controller agent (PO) approves each step transition via MCP `workflow-signals`.
 
 Required agent MCP config:
 
-- Controller: `mcp: [{ server: 'workflow-signals', only: ['approve_step_transition', 'get_pending_proposal'] }]`
-- Step agents: `mcp: [{ server: 'workflow-signals', only: ['propose_step_completion'] }]`
+- Controller: `mcp: [{ server: 'workflow-signals', only:
+  ['approve_step_transition', 'get_pending_proposal'] }]`
+- Step agents: `mcp: [{ server: 'workflow-signals', only:
+  ['propose_step_completion'] }]`
 
 ### 3. Continuous (zero-touch batch)
 
@@ -112,7 +114,8 @@ export default {
 };
 ```
 
-Loop flow: tester writes `{ "action": "loop" }` → gate module triggers → workflow rewinds 2 steps → developer reruns with `fix_instructions.md` context.
+Loop flow: tester writes `{ "action": "loop" }` → gate module triggers →
+workflow rewinds 2 steps → developer reruns with `fix_instructions.md` context.
 
 ## CLI Reference
 
@@ -180,7 +183,8 @@ codemachine mcp
 | `Escape` | Close dialog |
 | `Ctrl+T` | Toggle dark/light theme |
 
-Status symbols: `·` disabled, `❯` ready, `‖` active/paused, `✗` failed, `◉` awaiting input
+Status symbols: `·` disabled, `❯` ready, `‖` active/paused, `✗` failed, `◉`
+awaiting input
 
 ## Runner Modes
 

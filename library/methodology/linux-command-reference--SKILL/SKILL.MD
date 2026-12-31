@@ -7,12 +7,14 @@ description: Essential Linux commands for security auditing, incident response, 
 
 **Google how to solve the problem before giving up.**
 
-A comprehensive collection of Linux commands for security professionals, incident responders, and system administrators.
+A comprehensive collection of Linux commands for security professionals,
+incident responders, and system administrators.
 
 ## Quick Start
 
 **What do you need to do?**
-- 🔍 **Find vulnerabilities**: SUID/SGID files, writable directories, recent files
+- 🔍 **Find vulnerabilities**: SUID/SGID files, writable directories, recent
+  files
 - 📊 **Analyze logs**: journalctl queries, grep patterns for sensitive data
 - 🌐 **Network investigation**: lsof, iptables, nmap scripts
 - 🔐 **Extract data**: passwords, hashes, emails, credit cards, SSNs
@@ -470,7 +472,8 @@ journalctl _PID=1234 _SYSTEMD_UNIT=nginx.service
 
 ## eBPF Analysis (Rootkit Detection)
 
-Modern rootkits (TripleCross, BPFDoor) persist as hidden eBPF programs. Use these commands to detect them.
+Modern rootkits (TripleCross, BPFDoor) persist as hidden eBPF programs. Use
+these commands to detect them.
 
 ```bash
 # List all eBPF programs, attach points, PIDs, map IDs
@@ -626,16 +629,24 @@ nmap --script-help "(default or version) and smb"
 
 ## Tips
 
-1. **Always redirect errors**: Use `2>/dev/null` to suppress permission denied errors when searching
-2. **Filter system paths**: Exclude `/proc`, `/sys`, `/dev`, `/run`, `/var/log`, `/boot` when searching
-3. **Sort by time**: Use `-printf "%T@ %Tc | %p \n"` with `sort -n -r` for time-sorted results
+1. **Always redirect errors**: Use `2>/dev/null` to suppress permission denied
+   errors when searching
+2. **Filter system paths**: Exclude `/proc`, `/sys`, `/dev`, `/run`, `/var/log`,
+   `/boot` when searching
+3. **Sort by time**: Use `-printf "%T@ %Tc | %p \n"` with `sort -n -r` for
+   time-sorted results
 4. **Use RAM for temp files**: `/dev/shm/` is volatile and disappears on reboot
-5. **Take evidence before cleanup**: Always export logs before running `journalctl --vacuum`
-6. **eBPF correlation**: Compare `bpftool prog` output with expected NIC/cgroup attachments
+5. **Take evidence before cleanup**: Always export logs before running
+   `journalctl --vacuum`
+6. **eBPF correlation**: Compare `bpftool prog` output with expected NIC/cgroup
+   attachments
 7. **Grep binary files**: Use `cat -v` or `tr` to convert binary before grepping
 
 ## References
 
-- [eBPFmon: A new tool for exploring and interacting with eBPF applications](https://redcanary.com/blog/linux-security/ebpfmon/)
-- [How to use the journalctl command to view Linux logs](https://www.hostinger.com/tutorials/journalctl-command)
-- [HackTricks Linux Privilege Escalation](https://book.hacktricks.xyz/linux-hardening/privilege-escalation)
+- [eBPFmon: A new tool for exploring and interacting with eBPF
+  applications](https://redcanary.com/blog/linux-security/ebpfmon/)
+- [How to use the journalctl command to view Linux
+  logs](https://www.hostinger.com/tutorials/journalctl-command)
+- [HackTricks Linux Privilege
+  Escalation](https://book.hacktricks.xyz/linux-hardening/privilege-escalation)

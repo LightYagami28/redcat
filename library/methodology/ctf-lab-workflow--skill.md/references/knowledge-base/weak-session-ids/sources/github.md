@@ -6,16 +6,20 @@
 
 ## Local Source Location
 
-- File: `D:\WorkSpace\综合实践5\1earn\1earn\Security\RedTeam\Web安全\靶场\DVWA-WalkThrough.md`
+- File:
+  `D:\WorkSpace\综合实践5\1earn\1earn\Security\RedTeam\Web安全\靶场\DVWA-WalkThrough.md`
 - Section: `Weak_Session_IDs`
 - Lines: `2798-2978`
 
 ## How This Source Is Used
 
 - Treat this file as local working notes derived from the public guide source.
-- The process below is a complete local paraphrase/checklist for solving the DVWA lab module.
-- Use the source link for attribution and to inspect exact third-party wording when needed.
-- Do not assume the final answer blindly; observe the live DVWA page, source code, and responses first.
+- The process below is a complete local paraphrase/checklist for solving the
+  DVWA lab module.
+- Use the source link for attribution and to inspect exact third-party wording
+  when needed.
+- Do not assume the final answer blindly; observe the live DVWA page, source
+  code, and responses first.
 
 ## Module Mapping
 
@@ -53,37 +57,45 @@
 ### High
 
 1. Generate many IDs and check whether hashes hide a predictable counter/source.
-2. Test likely transforms such as MD5 of incrementing numbers if source review suggests it.
+2. Test likely transforms such as MD5 of incrementing numbers if source review
+   suggests it.
 3. Report predictability only when the transform and source are demonstrated.
 
 ### Impossible
 
 1. Collect a larger sample and check for strong randomness.
-2. Report no practical prediction if values are generated from secure random bytes.
+2. Report no practical prediction if values are generated from secure random
+   bytes.
 3. Include sample size and analysis method.
 
 ## Local Images
 
 ![GitHub WalkThrough weak-session-ids 1](./images/github-01.png)
 
-Original: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa58.png
+Original:
+D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa58.png
 
 ![GitHub WalkThrough weak-session-ids 2](./images/github-02.png)
 
-Original: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa59.png
+Original:
+D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa59.png
 
 ![GitHub WalkThrough weak-session-ids 3](./images/github-03.png)
 
-Original: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa60.png
+Original:
+D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa60.png
 
 ![GitHub WalkThrough weak-session-ids 4](./images/github-04.png)
 
-Original: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa61.png
+Original:
+D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa61.png
 
 ![GitHub WalkThrough weak-session-ids 5](./images/github-05.png)
 
-Original: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa62.png
+Original:
+D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa62.png
 
 ![GitHub WalkThrough weak-session-ids 6](./images/github-06.png)
 
-Original: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa63.png
+Original:
+D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa63.png

@@ -7,14 +7,18 @@ description: How to work with Linux user namespaces for Docker security testing 
 
 Google how to solve the problem before giving up.
 
-A skill for working with Linux user namespaces in Docker security testing and privilege escalation scenarios.
+A skill for working with Linux user namespaces in Docker security testing and
+privilege escalation scenarios.
 
 ## What User Namespaces Do
 
-User namespaces provide **isolation of user and group ID mappings**, allowing each namespace to have its own set of UIDs/GIDs. This enables:
+User namespaces provide **isolation of user and group ID mappings**, allowing
+each namespace to have its own set of UIDs/GIDs. This enables:
 
-- Processes in different namespaces to have different privileges despite sharing the same numeric IDs
-- Containers to run with root-like capabilities (UID 0) inside the namespace without full root on the host
+- Processes in different namespaces to have different privileges despite sharing
+  the same numeric IDs
+- Containers to run with root-like capabilities (UID 0) inside the namespace
+  without full root on the host
 - Fine-grained control over privileges through restricted ID mapping ranges
 
 ## Key Commands
@@ -91,15 +95,18 @@ sudo service docker restart
 
 ### Capability Recovery
 
-When entering a new user namespace, **you regain all capabilities** (CapEff: 000001ffffffffff) **within that namespace**. However:
+When entering a new user namespace, **you regain all capabilities** (CapEff:
+000001ffffffffff) **within that namespace**. However:
 
-- You can only use capabilities **related to the namespace** (e.g., mount filesystems)
+- You can only use capabilities **related to the namespace** (e.g., mount
+  filesystems)
 - You **cannot** use capabilities that affect the host or other namespaces
 - This alone is **not sufficient** for Docker container escape
 
 ### ID-Mapped Mounts
 
-ID-mapped mounts attach user namespace mappings to mounts, remapping file ownership when accessed through that mount:
+ID-mapped mounts attach user namespace mappings to mounts, remapping file
+ownership when accessed through that mount:
 
 - **Does not change on-disk ownership**
 - Makes files appear owned by your mapped UID/GID within the namespace
@@ -108,7 +115,8 @@ ID-mapped mounts attach user namespace mappings to mounts, remapping file owners
 
 ### Unprivileged UID/GID Mapping Rules
 
-When writing to `uid_map`/`gid_map` **without CAP_SETUID/CAP_SETGID** in the parent namespace:
+When writing to `uid_map`/`gid_map` **without CAP_SETUID/CAP_SETGID** in the
+parent namespace:
 
 1. Only a **single mapping** is allowed for the caller's effective UID/GID
 2. For `gid_map`, you **must first disable `setgroups(2)`**:
@@ -161,7 +169,8 @@ cat /proc/self/status | grep Cap
 
 When `unshare` fails with `bash: fork: Cannot allocate memory`:
 
-**Cause**: The process creating the namespace doesn't enter it; only children do. When PID 1 exits, the namespace cleans up and disables PID allocation.
+**Cause**: The process creating the namespace doesn't enter it; only children
+do. When PID 1 exits, the namespace cleans up and disables PID allocation.
 
 **Solution**: Use the `-f` flag to fork after creating the namespace:
 
@@ -178,12 +187,15 @@ unshare -fp /bin/bash
 **Requirements**:
 
 - You must be **root** to enter another process's namespace
-- You need a **descriptor** pointing to the namespace (e.g., `/proc/self/ns/user`)
+- You need a **descriptor** pointing to the namespace (e.g.,
+  `/proc/self/ns/user`)
 
 ## References
 
-- [Linux User Namespaces Manual](https://man7.org/linux/man-pages/man7/user_namespaces.7.html)
-- [mount_setattr Manual](https://man7.org/linux/man-pages/man2/mount_setattr.2.html)
+- [Linux User Namespaces
+  Manual](https://man7.org/linux/man-pages/man7/user_namespaces.7.html)
+- [mount_setattr
+  Manual](https://man7.org/linux/man-pages/man2/mount_setattr.2.html)
 
 ## When to Use This Skill
 

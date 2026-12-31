@@ -12,15 +12,24 @@ Execute in order. Skipping any step degrades next session.
 
 One fact, one home — update the store that owns each fact, not the ledger:
 
-- **Coverage** (`coverage_matrix.py`, `state/coverage/<host>/`): every endpoint × vuln-class × auth-context tested, including negatives ("tested for XSS, not vulnerable — output HTML-encoded")
-- **Findings** (`findings/<state>/FINDING-*.md`): all confirmed vulns with FINDING-NNN IDs, severity, status, evidence; the ledger + dossier §6 carry Finding-ID + one-line status only
-- **Blocked / FP / WAF lessons** (`lessons/<category>/`): blocked techniques with specific mechanism + retry condition
-- **Attack surface** (Target Dossier §1–§5, `dossiers/<cluster-slug>/dossier.md`): new assets discovered
-- **Ledger** (via hunt-manager): dispatches, verdicts, chains, session log, `## Target Dossiers` index
+- **Coverage** (`coverage_matrix.py`, `state/coverage/<host>/`): every endpoint
+  × vuln-class × auth-context tested, including negatives ("tested for XSS, not
+  vulnerable — output HTML-encoded")
+- **Findings** (`findings/<state>/FINDING-*.md`): all confirmed vulns with
+  FINDING-NNN IDs, severity, status, evidence; the ledger + dossier §6 carry
+  Finding-ID + one-line status only
+- **Blocked / FP / WAF lessons** (`lessons/<category>/`): blocked techniques
+  with specific mechanism + retry condition
+- **Attack surface** (Target Dossier §1–§5,
+  `dossiers/<cluster-slug>/dossier.md`): new assets discovered
+- **Ledger** (via hunt-manager): dispatches, verdicts, chains, session log, `##
+  Target Dossiers` index
 
 ### 2. Record Open Hypotheses
 
-Every untested idea into the ledger's `## Pending Dispatches` (queued work); cluster-specific leads also land in the dossier's §6 Hunt Leads. Each must include:
+Every untested idea into the ledger's `## Pending Dispatches` (queued work);
+cluster-specific leads also land in the dossier's §6 Hunt Leads. Each must
+include:
 
 - Specific target + endpoint
 - Technique to apply
@@ -28,7 +37,9 @@ Every untested idea into the ledger's `## Pending Dispatches` (queued work); clu
 - Estimated effort
 - Priority tag: `[HIGH]`, `[MEDIUM]`, `[LOW]`
 
-Good: `[HIGH] Test /api/v2/orders for race condition — balance deduction and order creation appear non-atomic based on two separate API calls in JS source. P1 if confirmed. Estimated: 1 hour.`
+Good: `[HIGH] Test /api/v2/orders for race condition — balance deduction and
+order creation appear non-atomic based on two separate API calls in JS source.
+P1 if confirmed. Estimated: 1 hour.`
 
 Bad: `Test more endpoints for bugs.`
 
@@ -77,7 +88,8 @@ Bad: `Test more endpoints for bugs.`
 
 ### 6. Save Ledger
 
-Write updated ledger to disk. If version controlled, commit with session-describing message.
+Write updated ledger to disk. If version controlled, commit with
+session-describing message.
 
 ---
 
@@ -88,24 +100,31 @@ Write updated ledger to disk. If version controlled, commit with session-describ
 Read each store (linked by Finding ID, host, dossier path):
 
 - **Scope** — ledger: in/out of scope
-- **Target Dossiers** — ledger `## Target Dossiers` index → per-cluster `dossiers/<cluster-slug>/dossier.md` (surface §1–§5, Hunt Leads §6)
-- **Coverage** — `coverage_matrix.py` (`state/coverage/<host>/`): what tested with which class/auth-context (build "done" set)
-- **Findings** — `findings/<state>/FINDING-*.md`: confirmed vulns (avoid re-testing; look for chains)
-- **Lessons** — `lessons/<category>/`: blocked/FP/WAF to avoid (unless retry conditions met)
-- **Pending Dispatches** — ledger: prioritized work queue; `state/intel-ranking.json`: cluster ranking + which is locked
+- **Target Dossiers** — ledger `## Target Dossiers` index → per-cluster
+  `dossiers/<cluster-slug>/dossier.md` (surface §1–§5, Hunt Leads §6)
+- **Coverage** — `coverage_matrix.py` (`state/coverage/<host>/`): what tested
+  with which class/auth-context (build "done" set)
+- **Findings** — `findings/<state>/FINDING-*.md`: confirmed vulns (avoid
+  re-testing; look for chains)
+- **Lessons** — `lessons/<category>/`: blocked/FP/WAF to avoid (unless retry
+  conditions met)
+- **Pending Dispatches** — ledger: prioritized work queue;
+  `state/intel-ranking.json`: cluster ranking + which is locked
 - **Last session log** — ledger: what happened, what promised for this session
 
 ### 2. Check Scope Changes
 
 Compare current scope vs ledger program details:
 
-- Assets added → new cluster/dossier + HIGH-priority `## Pending Dispatches` for initial testing
+- Assets added → new cluster/dossier + HIGH-priority `## Pending Dispatches` for
+  initial testing
 - Assets removed → mark affected findings + coverage rows "Out of Scope"
 - Bounty table changed → re-rank EV-clusters (`state/intel-ranking.json`)
 
 ### 3. Review Findings for New Chain Opportunities
 
-Re-read all findings. New chain patterns apparent → `## Pending Dispatches` with HIGH priority.
+Re-read all findings. New chain patterns apparent → `## Pending Dispatches` with
+HIGH priority.
 
 ### 4. Verify Authentication State
 
@@ -115,18 +134,25 @@ Re-read all findings. New chain patterns apparent → `## Pending Dispatches` wi
 
 ### 5. Pick Highest-Priority Action
 
-Top item from the ledger's `## Pending Dispatches` (locked cluster first). If unavailable tools → move to next, record why deferred.
+Top item from the ledger's `## Pending Dispatches` (locked cluster first). If
+unavailable tools → move to next, record why deferred.
 
 ---
 
 ## Anti-Patterns
 
-- **Starting fresh recon each session** — trust the Target Dossiers (§1–§5); re-run only if last session > 2 weeks ago
-- **Not recording negative results** — record EVERY test in `coverage_matrix.py` including "Not Vulnerable"
-- **Losing valid auth tokens** — record token details + expiry in session log; verify validity before tests
-- **Vague dispatches** — every queued dispatch needs: target, endpoint, technique, hypothesis, estimated effort
-- **Skipping scope check** — verify scope vs program page at start of every session
-- **Abandoning chain analysis** — before submitting P3 or below, spend 15 min reviewing all findings for complementary primitives
+- **Starting fresh recon each session** — trust the Target Dossiers (§1–§5);
+  re-run only if last session > 2 weeks ago
+- **Not recording negative results** — record EVERY test in `coverage_matrix.py`
+  including "Not Vulnerable"
+- **Losing valid auth tokens** — record token details + expiry in session log;
+  verify validity before tests
+- **Vague dispatches** — every queued dispatch needs: target, endpoint,
+  technique, hypothesis, estimated effort
+- **Skipping scope check** — verify scope vs program page at start of every
+  session
+- **Abandoning chain analysis** — before submitting P3 or below, spend 15 min
+  reviewing all findings for complementary primitives
 
 ---
 

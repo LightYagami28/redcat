@@ -2,24 +2,32 @@
 
 Chain: **info disclosure → credential theft → JSON CSRF → account takeover**.
 
-Multi-role collaborative platform used JSON API requests for account updates with no CSRF token beyond API key. Shared content notification endpoint leaked other users' API keys, user IDs, and emails. Combining info leak with JSON CSRF via XMLHttpRequest enabled full ATO.
+Multi-role collaborative platform used JSON API requests for account updates
+with no CSRF token beyond API key. Shared content notification endpoint leaked
+other users' API keys, user IDs, and emails. Combining info leak with JSON CSRF
+via XMLHttpRequest enabled full ATO.
 
 ---
 
 ## Indicators
 
 - State-changing API endpoints use PUT/PATCH/POST with JSON body
-- Authorization relies on API key transmitted in JSON body rather than session-bound CSRF token
-- Shared or collaborative features produce notification responses including verbose user data (API keys, user IDs, emails) belonging to other users
+- Authorization relies on API key transmitted in JSON body rather than
+  session-bound CSRF token
+- Shared or collaborative features produce notification responses including
+  verbose user data (API keys, user IDs, emails) belonging to other users
 - No `SameSite` cookie protection, or cookies allow cross-site requests
 
 ---
 
 ## Exploitation Methodology
 
-1. Identify state-changing endpoints using PUT/POST with JSON body; confirm they use API key parameter instead of CSRF token
-2. Discover info-leak endpoints in shared/collaborative features that expose other users' API keys
-3. Use leaked API key to craft JSON CSRF payload via XHR — PUT requests require XHR (HTML forms only support GET/POST)
+1. Identify state-changing endpoints using PUT/POST with JSON body; confirm they
+   use API key parameter instead of CSRF token
+2. Discover info-leak endpoints in shared/collaborative features that expose
+   other users' API keys
+3. Use leaked API key to craft JSON CSRF payload via XHR — PUT requests require
+   XHR (HTML forms only support GET/POST)
 
 ---
 
@@ -62,8 +70,14 @@ xhr.send(JSON.stringify({
 
 ## Key Takeaways
 
-- **JSON CSRF requires XHR** — HTML forms only support GET/POST; PUT/PATCH require JavaScript XHR or fetch
-- **SameSite cookie policy can block this attack** — verify cookie attributes before testing
-- **Info-leak endpoints in collaborative features are common source of credential exposure** — shared documents, notifications, comment threads often include verbose user metadata
-- **API keys in request bodies are not CSRF protection** — if API key obtainable via another vulnerability, it provides no CSRF defense
-- **Check Content-Type enforcement** — if endpoint accepts `text/plain` in addition to `application/json`, form-based CSRF may also work
+- **JSON CSRF requires XHR** — HTML forms only support GET/POST; PUT/PATCH
+  require JavaScript XHR or fetch
+- **SameSite cookie policy can block this attack** — verify cookie attributes
+  before testing
+- **Info-leak endpoints in collaborative features are common source of
+  credential exposure** — shared documents, notifications, comment threads often
+  include verbose user metadata
+- **API keys in request bodies are not CSRF protection** — if API key obtainable
+  via another vulnerability, it provides no CSRF defense
+- **Check Content-Type enforcement** — if endpoint accepts `text/plain` in
+  addition to `application/json`, form-based CSRF may also work

@@ -95,7 +95,8 @@ echo "cp /bin/bash /tmp/bash; chmod +s /tmp/bash; chmod +x /tmp/bash;" | socat -
 
 ### 1.3 Root 特权套接字信号触发提权
 
-某些特权守护进程暴露了 root 拥有的 UNIX 套接字，该套接字接受不受信任的输入，并将特权操作与线程 ID 和信号耦合。如果协议允许非特权客户端影响目标本地线程，可能触发特权代码路径。
+某些特权守护进程暴露了 root 拥有的 UNIX 套接字，该套接字接受不受信任的输入，并将特权操作与线程 ID
+和信号耦合。如果协议允许非特权客户端影响目标本地线程，可能触发特权代码路径。
 
 #### 攻击模式
 
@@ -155,7 +156,8 @@ D-Bus 上的服务由其暴露的**对象**和**接口**定义：
 
 - **对象**：类比为标准面向对象语言中的类实例，每个实例由一个**对象路径**唯一标识（类似于文件系统路径）
 - **接口**：定义对象支持的方法、信号和属性
-- **关键接口**：`org.freedesktop.DBus.Introspectable`，具有 `Introspect` 方法，返回对象支持的方法、信号和属性的 XML 表示
+- **关键接口**：`org.freedesktop.DBus.Introspectable`，具有 `Introspect`
+  方法，返回对象支持的方法、信号和属性的 XML 表示
 
 ---
 
@@ -419,7 +421,8 @@ pkaction --verbose
 对于真正的权限提升分类，通常需要**一起检查三个层次**：
 
 1. **激活元数据**（`.service` 文件或 `SystemdService=`）：了解将实际运行的二进制文件和单元
-2. **D-Bus XML 策略**（`/etc/dbus-1/system.d/`、`/usr/share/dbus-1/system.d/`）：了解谁可以 `own`、`send_destination` 或 `receive_sender`
+2. **D-Bus XML 策略**（`/etc/dbus-1/system.d/`、`/usr/share/dbus-1/system.d/`）：了解谁可以
+   `own`、`send_destination` 或 `receive_sender`
 3. **Polkit 操作文件**（`/usr/share/polkit-1/actions/*.policy`）：了解默认授权模型
 
 **关键命令**：
@@ -440,7 +443,8 @@ pkaction --verbose
 
 **代理服务风险**：
 
-一个**以 root 运行的代理**通过其自身预先建立的连接将请求转发到另一个 D-Bus 服务，如果原始调用者身份未被重新验证，可能会意外地使后端将每个请求视为来自 UID 0。
+一个**以 root 运行的代理**通过其自身预先建立的连接将请求转发到另一个 D-Bus
+服务，如果原始调用者身份未被重新验证，可能会意外地使后端将每个请求视为来自 UID 0。
 
 ---
 
@@ -450,7 +454,8 @@ pkaction --verbose
 
 **漏洞背景**：
 
-在 HTB 主机 "oouch" 中，作为用户 `qtc`，在 Docker 容器 `aeb4525789d8` 中，文件 `/code/oouch/routes.py` 包含以下关键代码：
+在 HTB 主机 "oouch" 中，作为用户 `qtc`，在 Docker 容器 `aeb4525789d8` 中，文件
+`/code/oouch/routes.py` 包含以下关键代码：
 
 ```python
 if primitive_xss.search(form.textfield.data):
@@ -675,7 +680,8 @@ busctl call <service> <path> <interface> <method> <low-risk-args>
 grep -R --color -nE '<allow (own|send_destination|receive_sender)="[^"]*"' /etc/dbus-1/system.d /usr/share/dbus-1/system.d
 ```
 
-1. **对危险方法要求 Polkit**：即使是 root 代理也应将**调用者**PID 传递给 `polkit_authority_check_authorization_sync()`，而不是传递自己的
+1. **对危险方法要求 Polkit**：即使是 root 代理也应将**调用者**PID 传递给
+   `polkit_authority_check_authorization_sync()`，而不是传递自己的
 
 2. **放弃权限**：在长时间运行的辅助程序中使用 `sd_pid_get_owner_uid()` 在连接到总线后切换命名空间
 

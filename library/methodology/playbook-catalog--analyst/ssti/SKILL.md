@@ -7,8 +7,10 @@ description: Hunt server-side template injection across Jinja2/Twig/Freemarker/V
 
 ## High-signal checks
 
-- Look for template rendering with user input in `render_template_string`, `Template(...)`, `twig->createTemplate`, `Freemarker Template.process`.
-- Confirm user-controlled payload reaches a template context key or template source string.
+- Look for template rendering with user input in `render_template_string`,
+  `Template(...)`, `twig->createTemplate`, `Freemarker Template.process`.
+- Confirm user-controlled payload reaches a template context key or template
+  source string.
 
 ## Fast probes
 
@@ -26,4 +28,5 @@ description: Hunt server-side template injection across Jinja2/Twig/Freemarker/V
 
 ## Validation
 
-Use `validate_finding` with a positive execution signal and a benign negative control.
+Use `validate_finding` with a positive execution signal and a benign negative
+control.

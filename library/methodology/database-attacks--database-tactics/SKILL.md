@@ -14,9 +14,12 @@ metadata:
 
 ## ⛔ 深入参考（必读）
 
-- Redis 攻击（未授权/写文件/主从复制RCE）→ [references/redis-attack.md](references/redis-attack.md)
-- MSSQL 攻击（xp_cmdshell/CLR/提权）→ [references/mssql-attack.md](references/mssql-attack.md)
-- PostgreSQL 攻击（命令执行/文件读写/提权）→ [references/postgresql-attack.md](references/postgresql-attack.md)
+- Redis 攻击（未授权/写文件/主从复制RCE）→
+  [references/redis-attack.md](references/redis-attack.md)
+- MSSQL 攻击（xp_cmdshell/CLR/提权）→
+  [references/mssql-attack.md](references/mssql-attack.md)
+- PostgreSQL 攻击（命令执行/文件读写/提权）→
+  [references/postgresql-attack.md](references/postgresql-attack.md)
 
 ---
 
@@ -100,7 +103,8 @@ CONFIG GET dbfilename
 - 主从复制 RCE
 - Lua 沙箱逃逸
 
-→ 密码爆破 / Cluster / Sentinel 详情 → [references/redis-attack.md](references/redis-attack.md)
+→ 密码爆破 / Cluster / Sentinel 详情 →
+[references/redis-attack.md](references/redis-attack.md)
 
 ## MSSQL 速查
 

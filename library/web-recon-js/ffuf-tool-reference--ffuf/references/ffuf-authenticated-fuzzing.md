@@ -1,6 +1,9 @@
 # FFUF Authenticated Fuzzing (Raw Request Workflow)
 
-`--request` flag accepts raw HTTP request file and replaces `FUZZ` (or custom keywords) inside it. This is cleanest way to fuzz authenticated endpoints — copying complex auth headers, cookies, CSRF tokens, and JSON bodies onto command line is brittle.
+`--request` flag accepts raw HTTP request file and replaces `FUZZ` (or custom
+keywords) inside it. This is cleanest way to fuzz authenticated endpoints —
+copying complex auth headers, cookies, CSRF tokens, and JSON bodies onto command
+line is brittle.
 
 ## Workflow
 
@@ -49,12 +52,16 @@ ffuf --request req.txt -w endpoints.txt:ENDPOINT -w ids.txt:ID -mode pitchfork -
 
 ### Raw request over HTTPS
 
-`--request-proto https` (defaults to https for `https://` schemes; set explicitly when capturing from non-TLS sources or when ffuf misinterprets file).
+`--request-proto https` (defaults to https for `https://` schemes; set
+explicitly when capturing from non-TLS sources or when ffuf misinterprets file).
 
 ## Tips
 
 - FUZZ can appear in path, headers, AND body simultaneously
-- Always include `-ac` for authenticated fuzzing — auth-gated 404 and "object not found" responses produce lot of noise
-- Use `-replay-proxy http://127.0.0.1:8080` to send only matching requests to Caido for evidence/replay
+- Always include `-ac` for authenticated fuzzing — auth-gated 404 and "object
+  not found" responses produce lot of noise
+- Use `-replay-proxy http://127.0.0.1:8080` to send only matching requests to
+  Caido for evidence/replay
 - For CSRF-protected sites: capture fresh request per session; tokens expire
-- Pre-built request templates for JWT / OAuth / session cookie / API-key auth: see `resources/REQUEST_TEMPLATES.md`
+- Pre-built request templates for JWT / OAuth / session cookie / API-key auth:
+  see `resources/REQUEST_TEMPLATES.md`

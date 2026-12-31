@@ -4,7 +4,10 @@ description: Active vulnerability hunt against a target by invoking tools/hunt.p
 
 # /hunt
 
-Active vulnerability hunting on a target. **Always invoke the production script directly** — do not re-interpret the methodology below as instructions to execute step-by-step. The methodology is reference material; the script is the entry point.
+Active vulnerability hunting on a target. **Always invoke the production script
+directly** — do not re-interpret the methodology below as instructions to
+execute step-by-step. The methodology is reference material; the script is the
+entry point.
 
 ## Run This (the only required step)
 
@@ -21,8 +24,11 @@ python3 tools/hunt.py --target target.com --quick
 
 That's it. The script:
 
-1. Reads `recon/<target>/` (subdomains, live hosts, URLs, gf-classified candidates).
-2. Runs `tools/vuln_scanner.sh recon/<target>/` — XSS (dalfox), SQLi (linear-scaling verifier), SSTI math-canary probes, race conditions, RCE PoC, MFA/SAML checks.
+1. Reads `recon/<target>/` (subdomains, live hosts, URLs, gf-classified
+   candidates).
+2. Runs `tools/vuln_scanner.sh recon/<target>/` — XSS (dalfox), SQLi
+   (linear-scaling verifier), SSTI math-canary probes, race conditions, RCE PoC,
+   MFA/SAML checks.
 3. Writes results to `findings/<target>/` with a `summary.txt`.
 
 Output you should see (not a loop):
@@ -55,7 +61,9 @@ bbhunt v4.3
 [✓] HUNT COMPLETE — Summary Dashboard
 ```
 
-Pass `--no-banner` for piped / CI output. Pipe through `python3 tools/dashboard.py --tail --kind scan --target target.com` for a live phase-by-phase progress dashboard instead of streaming logs.
+Pass `--no-banner` for piped / CI output. Pipe through `python3
+tools/dashboard.py --tail --kind scan --target target.com` for a live
+phase-by-phase progress dashboard instead of streaming logs.
 
 ## Usage
 
@@ -68,13 +76,18 @@ Pass `--no-banner` for piped / CI output. Pipe through `python3 tools/dashboard.
 /hunt targets.txt                      (multi-target — one domain per line)
 ```
 
-`--vuln-class`, `--source-code`, `--chrome`, and multi-target are manual-mode flags that switch you out of the scripted pipeline and into the methodology below. They are not arguments to `tools/hunt.py`.
+`--vuln-class`, `--source-code`, `--chrome`, and multi-target are manual-mode
+flags that switch you out of the scripted pipeline and into the methodology
+below. They are not arguments to `tools/hunt.py`.
 
 ## Troubleshooting: "/hunt is looping / not actually hunting"
 
-Symptom: `/recon` finishes, `recon/<target>/` is populated, but `/hunt target.com` just re-reads files, re-plans, and never invokes any scanner. Common on free / weaker models.
+Symptom: `/recon` finishes, `recon/<target>/` is populated, but `/hunt
+target.com` just re-reads files, re-plans, and never invokes any scanner. Common
+on free / weaker models.
 
-Cause: The model is reading the methodology prose below and trying to re-implement it step-by-step instead of running the production script.
+Cause: The model is reading the methodology prose below and trying to
+re-implement it step-by-step instead of running the production script.
 
 Fix (run this directly in a shell — no prompt needed):
 
@@ -88,12 +101,15 @@ If `tools/vuln_scanner.sh` reports missing tools, install them first:
 bash tools/install_tools.sh
 ```
 
-If you're on a free OpenRouter model and the agent keeps narrating instead of executing, add this to your prompt:
+If you're on a free OpenRouter model and the agent keeps narrating instead of
+executing, add this to your prompt:
 > Run `python3 tools/hunt.py --target target.com --scan-only` and report the output. Do not re-implement the steps. Do not narrate the methodology. Run the command.
 
 ## Session Isolation
 
-**One session per target.** Claude accumulates context — testing two targets in one session causes cross-contamination where payloads, assumptions, and findings from target A affect target B.
+**One session per target.** Claude accumulates context — testing two targets in
+one session causes cross-contamination where payloads, assumptions, and findings
+from target A affect target B.
 
 ```bash
 claude  →  /hunt targetA.com   # Terminal 1
@@ -120,16 +136,19 @@ done < targets.txt
 
 ## Source Code Mode (--source-code)
 
-`tools/hunt.py` does not consume source code directly. For `--source-code`, treat it as a manual workflow:
+`tools/hunt.py` does not consume source code directly. For `--source-code`,
+treat it as a manual workflow:
 
 1. Grep for hardcoded secrets and API keys.
 2. Map routes → controllers; flag endpoints missing auth decorators.
 3. Grep for dangerous sinks: `eval`, `exec`, `unserialize`, raw SQL concat.
-4. Cross-reference findings against the live endpoints in `recon/<target>/live/urls.txt`.
+4. Cross-reference findings against the live endpoints in
+   `recon/<target>/live/urls.txt`.
 
 ## Chrome MCP Mode (--chrome)
 
-Requires Chrome MCP configured in Claude Code settings. Enables flows the headless scanner can't reach:
+Requires Chrome MCP configured in Claude Code settings. Enables flows the
+headless scanner can't reach:
 
 - OAuth / SSO / 2FA flows that require JS
 - DOM-based XSS (invisible to curl probes)
@@ -143,7 +162,10 @@ This is manual; not driven by `tools/hunt.py`.
 
 # Reference Methodology (manual deep-dive — only when `--vuln-class` or `--source-code` is set)
 
-Everything below is reference material for the manual flow. **Do not execute these as steps when running plain `/hunt target.com`** — the production script above already covers them. Use this section only when working a specific endpoint, bug class, or chain by hand.
+Everything below is reference material for the manual flow. **Do not execute
+these as steps when running plain `/hunt target.com`** — the production script
+above already covers them. Use this section only when working a specific
+endpoint, bug class, or chain by hand.
 
 ## Phase 1: Read Before Touching (15 min)
 
@@ -163,7 +185,8 @@ HackerOne Hacktivity for this program:
 - `https://hackerone.com/hacktivity?querystring=TARGET_NAME+IDOR`
 - `https://hackerone.com/hacktivity?querystring=TARGET_NAME+SSRF`
 
-Extract from each report: which endpoint, which bug class, what parameter, what check was missing, what they paid.
+Extract from each report: which endpoint, which bug class, what parameter, what
+check was missing, what they paid.
 
 ## Phase 1.5: WAF Fingerprint (1 min)
 
@@ -181,7 +204,8 @@ curl -sIk "https://$TARGET" | grep -iE "set-cookie:.*(cf_|incap_ses|visid_incap|
 
 WAF → bypass strategy:
 
-- **Cloudflare** — find origin IP first (crt.sh, SecurityTrails, Shodan); then payload encoding
+- **Cloudflare** — find origin IP first (crt.sh, SecurityTrails, Shodan); then
+  payload encoding
 - **AWS WAF** — SQL `/**/` comment split, oversized body bypass
 - **Imperva** — unicode overlong `%c0%2e`, parameter pollution
 - **F5 BIG-IP** — double-slash path `//admin`, strip `TS*` cookie
@@ -230,7 +254,8 @@ curl -s "https://crt.sh/?q=%25.$TARGET&output=json" | jq -r '.[].name_value' | s
 
 ### IDOR
 
-Create two accounts (attacker + victim). Log in as attacker, perform actions, note all IDs in requests. Replay with attacker's token but victim's IDs.
+Create two accounts (attacker + victim). Log in as attacker, perform actions,
+note all IDs in requests. Replay with attacker's token but victim's IDs.
 
 ```bash
 # HTTP method variation:
@@ -295,7 +320,8 @@ When you confirm bug A, immediately check for B and C:
 | OAuth no PKCE | CSRF on OAuth flow | Auth code reuse |
 | Race on coupons | Race on credits/wallet | Race on rate limits |
 
-3 rules before pursuing B: confirm A is real first (exact HTTP request + response); B must be a DIFFERENT bug; B must pass Gate 0 independently.
+3 rules before pursuing B: confirm A is real first (exact HTTP request +
+response); B must be a DIFFERENT bug; B must pass Gate 0 independently.
 
 ## Phase 5: Document Findings
 
@@ -319,7 +345,8 @@ Create `targets/<target>/SESSION.md`:
 
 ## 20-Minute Rotation Rule
 
-Every 20 min ask: "Am I making progress?" No → rotate to next endpoint or vuln class. **Fresh context finds more bugs than brute force.**
+Every 20 min ask: "Am I making progress?" No → rotate to next endpoint or vuln
+class. **Fresh context finds more bugs than brute force.**
 
 ## Stop Signals (move on if you see these)
 
@@ -330,7 +357,8 @@ Every 20 min ask: "Am I making progress?" No → rotate to next endpoint or vuln
 
 ## Getting Specific Results (Anti-Vague Rule)
 
-If Claude gives you a generic message like "try testing for XSS" or "check for IDOR", that is not useful. Demand specificity:
+If Claude gives you a generic message like "try testing for XSS" or "check for
+IDOR", that is not useful. Demand specificity:
 
 ```
 Give me the EXACT curl command to test endpoint X.
@@ -340,4 +368,6 @@ Do not describe what to do — show the command.
 
 ## Auto-Memory (runs at session end)
 
-When the hunt session ends, run `/remember` to log a summary to hunt memory so `/pickup` picks it up next time. Runs silently — non-fatal. Keeps memory populated without requiring a manual note.
+When the hunt session ends, run `/remember` to log a summary to hunt memory so
+`/pickup` picks it up next time. Runs silently — non-fatal. Keeps memory
+populated without requiring a manual note.

@@ -22,9 +22,12 @@ description: Master grep command arsenal for Web3 smart contract auditing. Use w
 
 **Tier System:**
 
-- **Tier 1** — Near privileged code, external calls, or state changes with no guards → Investigate first
-- **Tier 2** — Interesting patterns that need context before judging → Investigate after Tier 1
-- **Tier 3** — Informational only (documentation, test files, comments) → Skip unless Tier 1+2 exhausted
+- **Tier 1** — Near privileged code, external calls, or state changes with no
+  guards → Investigate first
+- **Tier 2** — Interesting patterns that need context before judging →
+  Investigate after Tier 1
+- **Tier 3** — Informational only (documentation, test files, comments) → Skip
+  unless Tier 1+2 exhausted
 
 ---
 
@@ -44,8 +47,10 @@ grep -rn "def admin_\|router\..*admin\|function.*[Aa]dmin" src/ --include="*.sol
 **Red flags:**
 
 - `tx.origin` used for auth → Tier 1 (phishing vector)
-- Modifier uses `if (condition) { _; }` without else → Tier 1 (silent bypass — function still executes for unauthorized callers)
-- `onlyOwner` count << total external function count → likely missing guards on siblings
+- Modifier uses `if (condition) { _; }` without else → Tier 1 (silent bypass —
+  function still executes for unauthorized callers)
+- `onlyOwner` count << total external function count → likely missing guards on
+  siblings
 
 ### Block 2 — Reentrancy
 
@@ -60,8 +65,10 @@ grep -rn "nonReentrant\|ReentrancyGuard" src/ --include="*.sol"
 
 **Red flags:**
 
-- `.call{value:}` or `safeTransfer` BEFORE state updates in same function → Tier 1 (CEI violation)
-- `onERC721Received`/`onERC1155Received` hooks present → check for reentrancy path
+- `.call{value:}` or `safeTransfer` BEFORE state updates in same function → Tier
+  1 (CEI violation)
+- `onERC721Received`/`onERC1155Received` hooks present → check for reentrancy
+  path
 - External calls present but `nonReentrant` missing → verify CEI is followed
 
 ### Block 3 — Oracle / Price
@@ -78,7 +85,8 @@ grep -rn "block\.timestamp" src/ --include="*.sol" | grep -v "//\|test\|Test" | 
 **Red flags:**
 
 - `slot0()` used for price → Tier 1 (Uniswap V3 spot, flash-loan manipulable)
-- `getReserves()` used for price → Tier 1 (Uniswap V2 spot, flash-loan manipulable)
+- `getReserves()` used for price → Tier 1 (Uniswap V2 spot, flash-loan
+  manipulable)
 - `latestRoundData` without `updatedAt` check → Tier 1 (stale Chainlink price)
 - `latestAnswer` → Tier 1 (deprecated, no round validation)
 
@@ -112,7 +120,8 @@ grep -rn "abi\.decode\|abi\.encodePacked" src/ --include="*.sol" | head -20
 
 - `delegatecall` with user-controlled target → Tier 1 (arbitrary code execution)
 - `abi.decode` on user-supplied calldata without length validation → Tier 1
-- Array params in batch functions without dedup check → Tier 1 (double-count attack)
+- Array params in batch functions without dedup check → Tier 1 (double-count
+  attack)
 
 ### Block 6 — Token Handling
 
@@ -127,8 +136,10 @@ grep -rn "try.*permit\|catch.*permit" src/ --include="*.sol"
 
 **Red flags:**
 
-- `token.transfer()` without `SafeERC20.safeTransfer()` → Tier 1 (return value unchecked, fails silently on old USDT)
-- `balanceOf(address(this))` for pricing/shares → Tier 1 (donation attack vector)
+- `token.transfer()` without `SafeERC20.safeTransfer()` → Tier 1 (return value
+  unchecked, fails silently on old USDT)
+- `balanceOf(address(this))` for pricing/shares → Tier 1 (donation attack
+  vector)
 - `permit()` without try/catch wrapper → Tier 2 (frontrun DoS possible)
 
 ### Block 7 — ERC4626 / Vault
@@ -142,9 +153,11 @@ grep -rn "shares.*supply\|totalSupply\|mint.*shares" src/ --include="*.sol" | he
 
 **Red flags:**
 
-- ERC4626 present but `_decimalsOffset()` NOT present → Tier 1 (first depositor inflation)
+- ERC4626 present but `_decimalsOffset()` NOT present → Tier 1 (first depositor
+  inflation)
 - `totalAssets()` uses `balanceOf(address(this))` → Tier 1 (donation attack)
-- `mint()` or `deposit()` called without same validation path → Tier 1 (MetaPool bug: mint skipped receipt check)
+- `mint()` or `deposit()` called without same validation path → Tier 1 (MetaPool
+  bug: mint skipped receipt check)
 
 ### Block 8 — Proxy / Upgradeable
 
@@ -158,9 +171,12 @@ grep -rn "StorageSlot\|ERC1967\|TransparentProxy\|UUPSUpgradeable" src/ --includ
 
 **Red flags:**
 
-- `_authorizeUpgrade()` without `onlyOwner` or role check → Tier 1 (anyone can upgrade)
-- `initialize()` without `initializer` modifier → Tier 1 (re-initialization possible)
-- Proxy present but `_disableInitializers()` NOT in impl constructor → Tier 1 (impl attackable)
+- `_authorizeUpgrade()` without `onlyOwner` or role check → Tier 1 (anyone can
+  upgrade)
+- `initialize()` without `initializer` modifier → Tier 1 (re-initialization
+  possible)
+- Proxy present but `_disableInitializers()` NOT in impl constructor → Tier 1
+  (impl attackable)
 
 ### Block 9 — Signature / Replay
 
@@ -174,9 +190,11 @@ grep -rn "keccak256.*abi\.encode" src/ --include="*.sol" | head -20
 
 **Red flags:**
 
-- `ecrecover` present but `chainId`/`DOMAIN_SEPARATOR` NOT present → Tier 1 (cross-chain replay)
+- `ecrecover` present but `chainId`/`DOMAIN_SEPARATOR` NOT present → Tier 1
+  (cross-chain replay)
 - `ecrecover` without nonce → Tier 1 (same-chain replay)
-- `ecrecover` return not checked against `address(0)` → Tier 1 (invalid sigs succeed)
+- `ecrecover` return not checked against `address(0)` → Tier 1 (invalid sigs
+  succeed)
 
 ### Block 10 — State Completeness / Access
 
@@ -191,10 +209,14 @@ grep -rn "cached\|_cache\|lastKnown\|storedBalance" src/ --include="*.sol"
 
 **Red flags:**
 
-- Role defined but `grantRole()` call for that role NOT found anywhere → Tier 1 (role permanently empty)
-- Array-based function: `flag = true` OUTSIDE/AFTER loop → Tier 1 (empty array bypass)
-- `} catch { revert }` on critical path → Tier 2 (liveness DoS if external changes)
-- Cache variable initialized to 0 with no first-access guard → Tier 1 (uninitialized cache)
+- Role defined but `grantRole()` call for that role NOT found anywhere → Tier 1
+  (role permanently empty)
+- Array-based function: `flag = true` OUTSIDE/AFTER loop → Tier 1 (empty array
+  bypass)
+- `} catch { revert }` on critical path → Tier 2 (liveness DoS if external
+  changes)
+- Cache variable initialized to 0 with no first-access guard → Tier 1
+  (uninitialized cache)
 
 ---
 
@@ -355,12 +377,15 @@ grep -rn "tradingEnabled\|tradingActive\|enableTrading\|openTrading" src/ --incl
 
 **Red flags:**
 
-- `_mint()` callable by owner without MAX_SUPPLY cap → Tier 1 (infinite mint rug)
+- `_mint()` callable by owner without MAX_SUPPLY cap → Tier 1 (infinite mint
+  rug)
 - `_balances[x] +=` outside of _mint → Tier 1 (hidden balance inflation)
 - `blacklist` mapping with owner setter → Tier 1 (honeypot: block sells)
-- `_sellFee` with `setFee()` and no `require(fee <= MAX)` → Tier 1 (fee set to 99% = rug)
+- `_sellFee` with `setFee()` and no `require(fee <= MAX)` → Tier 1 (fee set to
+  99% = rug)
 - `maxTxAmount` with setter to 0 → Tier 1 (honeypot: block all transfers)
-- `renounceOwnership` override that doesn't call `_transferOwnership(address(0))` → Tier 1 (fake renounce)
+- `renounceOwnership` override that doesn't call
+  `_transferOwnership(address(0))` → Tier 1 (fake renounce)
 - `migrateLP` or `setPair` → Tier 1 (LP drain / pair swap rug)
 - `approve` override that doesn't call `_approve` → Tier 1 (silent honeypot)
 
@@ -407,7 +432,8 @@ grep -rn "virtualReserve\|bonding_curve\|graduate" src/ --include="*.sol" --incl
 **Red flags:**
 
 - Auto-LP tokens sent to `owner` (not `address(0xdead)`) → Tier 1 (LP drain)
-- `swapExactTokensForETH(..., 0, ...)` → Tier 1 (zero slippage = guaranteed sandwich)
+- `swapExactTokensForETH(..., 0, ...)` → Tier 1 (zero slippage = guaranteed
+  sandwich)
 - `.sync()` after direct pair transfer → Tier 1 (price manipulation)
 - `_rebase()` inside `_transfer()` → Tier 2 (MEV amplification)
 - `virtualReserve` with setter → Tier 2 (bonding curve manipulation)

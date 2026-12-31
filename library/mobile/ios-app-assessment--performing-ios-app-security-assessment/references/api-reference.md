@@ -2,7 +2,10 @@
 
 ## Overview
 
-Automates iOS application security testing using Frida dynamic instrumentation, Objection runtime exploration, SSL pinning bypass, keychain extraction, and IPA static analysis. Covers OWASP MASVS categories including STORAGE, NETWORK, AUTH, RESILIENCE, and PLATFORM. For authorized penetration testing only.
+Automates iOS application security testing using Frida dynamic instrumentation,
+Objection runtime exploration, SSL pinning bypass, keychain extraction, and IPA
+static analysis. Covers OWASP MASVS categories including STORAGE, NETWORK, AUTH,
+RESILIENCE, and PLATFORM. For authorized penetration testing only.
 
 ## Dependencies
 
@@ -47,23 +50,35 @@ At least one of `--bundle-id` or `--ipa` is required.
 
 ### `analyze_ipa_static(ipa_path, output_dir)`
 
-Extracts and statically analyzes an IPA package. Checks Info.plist for ATS configuration, URL schemes, and background modes. Scans binary strings for hardcoded API keys, secrets, AWS credentials, Firebase URLs, and private keys. Inspects provisioning profile for debug entitlements.
+Extracts and statically analyzes an IPA package. Checks Info.plist for ATS
+configuration, URL schemes, and background modes. Scans binary strings for
+hardcoded API keys, secrets, AWS credentials, Firebase URLs, and private keys.
+Inspects provisioning profile for debug entitlements.
 
 ### `run_frida_script(target_bundle, script_source, device_type, timeout_sec)`
 
-Executes a Frida JavaScript payload against a target iOS app. Attempts to attach to a running process first, falls back to spawning the app. Collects messages sent from the Frida script via the `send()` API.
+Executes a Frida JavaScript payload against a target iOS app. Attempts to attach
+to a running process first, falls back to spawning the app. Collects messages
+sent from the Frida script via the `send()` API.
 
 ### `run_objection_command(bundle_id, command)`
 
-Runs a single Objection command against the target app using subprocess. Returns stdout, stderr, and return code. Handles timeout and missing installation gracefully.
+Runs a single Objection command against the target app using subprocess. Returns
+stdout, stderr, and return code. Handles timeout and missing installation
+gracefully.
 
 ### `assess_keychain_security(bundle_id)`
 
-Dumps keychain items via Objection and analyzes accessibility attributes. Flags items using insecure attributes (kSecAttrAccessibleAlways, kSecAttrAccessibleAfterFirstUnlock) and passwords lacking biometric/passcode access control.
+Dumps keychain items via Objection and analyzes accessibility attributes. Flags
+items using insecure attributes (kSecAttrAccessibleAlways,
+kSecAttrAccessibleAfterFirstUnlock) and passwords lacking biometric/passcode
+access control.
 
 ### `generate_report(findings, target_app, output_path)`
 
-Aggregates all findings into a JSON report with severity breakdown (critical/high/medium/low) and metadata including timestamp and target identifier.
+Aggregates all findings into a JSON report with severity breakdown
+(critical/high/medium/low) and metadata including timestamp and target
+identifier.
 
 ## Frida Script Payloads
 

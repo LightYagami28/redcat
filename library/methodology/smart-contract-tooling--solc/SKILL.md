@@ -11,7 +11,8 @@ metadata:
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-Direct Solidity compilation when you want the compiler, not the framework's interpretation of it.
+Direct Solidity compilation when you want the compiler, not the framework's
+interpretation of it.
 
 ## When to use solc
 
@@ -48,9 +49,12 @@ solc --standard-json < input.json > output.json
 
 ## Practical Notes
 
-- Match the compiler version to the contract's pragma and real deployment assumptions.
-- Record optimizer settings; they materially affect bytecode, findings, and source maps.
-- Use framework-native compilation for large projects, then fall back to raw `solc` when you need explicit control.
+- Match the compiler version to the contract's pragma and real deployment
+  assumptions.
+- Record optimizer settings; they materially affect bytecode, findings, and
+  source maps.
+- Use framework-native compilation for large projects, then fall back to raw
+  `solc` when you need explicit control.
 
 ## Caveats
 
@@ -61,4 +65,5 @@ solc --standard-json < input.json > output.json
 ## Resources
 
 No bundled `scripts/`, `references/`, or `assets/`.
-Use the official Solidity compiler docs for standard JSON schema, optimizer controls, and remapping behavior.
+Use the official Solidity compiler docs for standard JSON schema, optimizer
+controls, and remapping behavior.

@@ -10,9 +10,13 @@ metadata:
 
 # WinPEAS
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Windows Privilege Escalation Awesome Suite — comprehensive system enumeration for privilege escalation assessment.
+Windows Privilege Escalation Awesome Suite — comprehensive system enumeration
+for privilege escalation assessment.
 
 ## Quick Start
 
@@ -148,7 +152,8 @@ Review marked sections first — these are most likely escalation vectors.
 ## Post-WinPEAS Workflow
 
 1. **Identify low-hanging fruit** — unquoted paths, weak perms, plaintext creds
-2. **Verify exploitability** — test each finding (e.g., can you actually write to that directory?)
+2. **Verify exploitability** — test each finding (e.g., can you actually write
+   to that directory?)
 3. **Develop exploit** — craft batch/PowerShell/C# for the specific vector
 4. **Execute** — run exploit, verify SYSTEM/Admin shell
 5. **Repeat** — re-run WinPEAS at new privilege level, find further vectors

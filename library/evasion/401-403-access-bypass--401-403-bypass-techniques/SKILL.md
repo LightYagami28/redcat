@@ -10,17 +10,23 @@ description: >-
 
 ## 0. RELATED ROUTING
 
-- [authbypass-authentication-flaws](../authbypass-authentication-flaws/SKILL.md) — broader auth bypass (login flaws, session handling)
-- [waf-bypass-techniques](../waf-bypass-techniques/SKILL.md) — when bypass is WAF-specific rather than access control
-- [http-host-header-attacks](../http-host-header-attacks/SKILL.md) — Host header manipulation for routing bypass
-- [request-smuggling](../request-smuggling/SKILL.md) — smuggle past access controls entirely
-- [http2-specific-attacks](../http2-specific-attacks/SKILL.md) — h2c smuggling to bypass proxy ACLs
+- [authbypass-authentication-flaws](../authbypass-authentication-flaws/SKILL.md)
+  — broader auth bypass (login flaws, session handling)
+- [waf-bypass-techniques](../waf-bypass-techniques/SKILL.md) — when bypass is
+  WAF-specific rather than access control
+- [http-host-header-attacks](../http-host-header-attacks/SKILL.md) — Host header
+  manipulation for routing bypass
+- [request-smuggling](../request-smuggling/SKILL.md) — smuggle past access
+  controls entirely
+- [http2-specific-attacks](../http2-specific-attacks/SKILL.md) — h2c smuggling
+  to bypass proxy ACLs
 
 ---
 
 ## 1. PATH MANIPULATION BYPASSES
 
-The core idea: the reverse proxy/WAF checks one path format, but the backend normalizes differently.
+The core idea: the reverse proxy/WAF checks one path format, but the backend
+normalizes differently.
 
 ### 1.1 Trailing Slash / Missing Slash
 
@@ -39,7 +45,8 @@ The core idea: the reverse proxy/WAF checks one path format, but the backend nor
 /aDmIn      → 200  ✓
 ```
 
-Works when: proxy rule is case-sensitive but backend is case-insensitive (common on Windows/IIS).
+Works when: proxy rule is case-sensitive but backend is case-insensitive (common
+on Windows/IIS).
 
 ### 1.3 URL Encoding
 
@@ -168,7 +175,8 @@ MOVE /admin HTTP/1.1       → WebDAV method
 
 ### 3.1 URL Rewrite Headers (Nginx/IIS)
 
-These headers tell the backend the "real" URL, bypassing proxy-level path checks:
+These headers tell the backend the "real" URL, bypassing proxy-level path
+checks:
 
 ```http
 GET / HTTP/1.1
@@ -190,7 +198,8 @@ X-Remote-Addr | X-Client-IP | True-Client-IP | Cluster-Client-IP
 X-ProxyUser-IP | X-Custom-IP-Authorization | Forwarded: for=127.0.0.1
 ```
 
-IP encoding variants: `0177.0.0.1` (octal), `2130706433` (decimal), `0x7f000001` (hex), `localhost`
+IP encoding variants: `0177.0.0.1` (octal), `2130706433` (decimal), `0x7f000001`
+(hex), `localhost`
 
 ### 3.3 Other Header Tricks
 

@@ -1,6 +1,7 @@
 # Foundry Forks, Traces, and Minimal Proofs
 
-Load when you need a local proof on a fork or test deployment and want the shortest reproducible transaction sequence.
+Load when you need a local proof on a fork or test deployment and want the
+shortest reproducible transaction sequence.
 
 ## Fork-first workflow
 
@@ -23,7 +24,9 @@ Use trace verbosity intentionally:
 - `-vvvv` — execution traces for all tests, setup traces for failing tests
 - `-vvvvv` — execution and setup traces for all tests
 
-Storage diffs are not surfaced by verbosity; use `vm.record` + `vm.accesses(addr)` in the test or `forge inspect <contract> storage-layout` to enumerate slots.
+Storage diffs are not surfaced by verbosity; use `vm.record` +
+`vm.accesses(addr)` in the test or `forge inspect <contract> storage-layout` to
+enumerate slots.
 
 Read traces for:
 

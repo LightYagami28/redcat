@@ -6,18 +6,38 @@ tags: [worker]
 
 # Application Bending
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Application bending = discovery methodology, not vuln class. Uses proxy match & replace rules to systematically alter HTTP responses and requests, revealing hidden app features, client-side authz flaws, undocumented API endpoints. Treats every boolean field, status code, and role identifier as potential gate that can be flipped to expose new attack surface. Real vuln is not client-side change but what exposed functionality reveals: new endpoints, admin features, premium functionality lacking server-side authz.
+Application bending = discovery methodology, not vuln class. Uses proxy match &
+replace rules to systematically alter HTTP responses and requests, revealing
+hidden app features, client-side authz flaws, undocumented API endpoints. Treats
+every boolean field, status code, and role identifier as potential gate that can
+be flipped to expose new attack surface. Real vuln is not client-side change but
+what exposed functionality reveals: new endpoints, admin features, premium
+functionality lacking server-side authz.
 
 ## Reconnaissance & Detection
 
-- Identify app framework (React, Angular, Vue, Next.js) — SPAs with client-side rendering = primary targets because they make UI decisions based on API response data
-- Capture baseline API responses; identify fields controlling rendering: boolean flags (`isAdmin`, `isPremium`, `canEdit`, `featureEnabled`), role strings (`role`, `tier`, `plan`), permission arrays, feature flag objects
-- Look for JSON config endpoints: `/api/config`, `/api/features`, `/api/settings`, `/api/user/permissions` — often contain most impactful fields to tamper with
-- Identify status codes used for access control: 403 (forbidden), 401 (unauthorized), 402 (payment required) — may hide response bodies containing useful data
-- Check for client-side routing guards: React Router `PrivateRoute`, Angular route guards, Vue navigation guards — may check local state derived from tampered responses
-- Monitor Caido HTTP history for responses containing `"false"`, `"enabled"`, `"admin"`, `"premium"`, `"feature"` — tampering candidates
+- Identify app framework (React, Angular, Vue, Next.js) — SPAs with client-side
+  rendering = primary targets because they make UI decisions based on API
+  response data
+- Capture baseline API responses; identify fields controlling rendering: boolean
+  flags (`isAdmin`, `isPremium`, `canEdit`, `featureEnabled`), role strings
+  (`role`, `tier`, `plan`), permission arrays, feature flag objects
+- Look for JSON config endpoints: `/api/config`, `/api/features`,
+  `/api/settings`, `/api/user/permissions` — often contain most impactful fields
+  to tamper with
+- Identify status codes used for access control: 403 (forbidden), 401
+  (unauthorized), 402 (payment required) — may hide response bodies containing
+  useful data
+- Check for client-side routing guards: React Router `PrivateRoute`, Angular
+  route guards, Vue navigation guards — may check local state derived from
+  tampered responses
+- Monitor Caido HTTP history for responses containing `"false"`, `"enabled"`,
+  `"admin"`, `"premium"`, `"feature"` — tampering candidates
 
 ## Exploitation Decision Tree
 
@@ -35,14 +55,29 @@ Application bending = discovery methodology, not vuln class. Uses proxy match & 
 
 ## Methodology
 
-1. **Capture baseline** — Browse app normally, capture all API responses in Caido. Identify JSON fields containing booleans, roles, permissions, feature flags, tier info. Document baseline UI state.
-2. **Create match & replace rules** — In Caido, create response body match & replace rules targeting identified fields. Start broad (all `false` to `true`), narrow to specific fields if broad rule breaks functionality.
-3. **Browse with rules active** — Navigate every section with rules active. Compare UI to baseline — note every new menu item, button, page, and API call appearing.
-4. **Document new attack surface** — For each newly visible feature, capture API endpoints called, params sent, data displayed. These = real findings — undocumented endpoints to test for server-side authz.
-5. **Disable rules and test server-side** — Turn off match & replace rules, directly call each discovered endpoint. If server returns data or performs actions without proper authz, this = broken access control vuln.
-6. **Test status code gates** — Create rules to change 403/401/402 responses to 200. Check if forbidden endpoints return useful data in response body normally hidden by status code.
-7. **Test security header removal** — Remove `X-Frame-Options`, `Content-Security-Policy`, `X-Content-Type-Options` via header match & replace rules to assess impact of their absence.
-8. **Iterate per role** — Repeat entire process for each user role (free user, paid user, admin, support agent) to identify role-specific hidden features.
+1. **Capture baseline** — Browse app normally, capture all API responses in
+   Caido. Identify JSON fields containing booleans, roles, permissions, feature
+   flags, tier info. Document baseline UI state.
+2. **Create match & replace rules** — In Caido, create response body match &
+   replace rules targeting identified fields. Start broad (all `false` to
+   `true`), narrow to specific fields if broad rule breaks functionality.
+3. **Browse with rules active** — Navigate every section with rules active.
+   Compare UI to baseline — note every new menu item, button, page, and API call
+   appearing.
+4. **Document new attack surface** — For each newly visible feature, capture API
+   endpoints called, params sent, data displayed. These = real findings —
+   undocumented endpoints to test for server-side authz.
+5. **Disable rules and test server-side** — Turn off match & replace rules,
+   directly call each discovered endpoint. If server returns data or performs
+   actions without proper authz, this = broken access control vuln.
+6. **Test status code gates** — Create rules to change 403/401/402 responses to
+   200. Check if forbidden endpoints return useful data in response body
+   normally hidden by status code.
+7. **Test security header removal** — Remove `X-Frame-Options`,
+   `Content-Security-Policy`, `X-Content-Type-Options` via header match &
+   replace rules to assess impact of their absence.
+8. **Iterate per role** — Repeat entire process for each user role (free user,
+   paid user, admin, support agent) to identify role-specific hidden features.
 
 ## Technique Reference Index
 

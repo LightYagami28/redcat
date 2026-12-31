@@ -42,15 +42,24 @@ severity_boost:
 
 # T1069.001 Local Groups
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > **Sub-technique of:** T1069
 
 ## High-Level Description
 
-Adversaries may attempt to find local system groups and permission settings. The knowledge of local system permission groups can help adversaries determine which groups exist and which users belong to a particular group. Adversaries may use this information to determine which users have elevated permissions, such as the users found within the local administrators group.
+Adversaries may attempt to find local system groups and permission settings. The
+knowledge of local system permission groups can help adversaries determine which
+groups exist and which users belong to a particular group. Adversaries may use
+this information to determine which users have elevated permissions, such as the
+users found within the local administrators group.
 
-Commands such as <code>net localgroup</code> of the Net utility, <code>dscl . -list /Groups</code> on macOS, and <code>groups</code> on Linux can list local groups.
+Commands such as <code>net localgroup</code> of the Net utility, <code>dscl .
+-list /Groups</code> on macOS, and <code>groups</code> on Linux can list local
+groups.
 
 ## Kill Chain Phase
 
@@ -70,7 +79,9 @@ Commands such as <code>net localgroup</code> of the Net utility, <code>dscl . -l
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Permission Groups Discovery (Local)
 
@@ -89,7 +100,8 @@ cat /etc/group
 
 ### Atomic Test 2: Basic Permission Groups Discovery Windows (Local)
 
-Basic Permission Groups Discovery for Windows. This test will display some errors if run on a computer not connected to a domain. Upon execution, domain
+Basic Permission Groups Discovery for Windows. This test will display some
+errors if run on a computer not connected to a domain. Upon execution, domain
 information will be displayed.
 
 **Supported Platforms:** windows
@@ -101,7 +113,8 @@ net localgroup "Administrators"
 
 ### Atomic Test 3: Permission Groups Discovery PowerShell (Local)
 
-Permission Groups Discovery utilizing PowerShell. This test will display some errors if run on a computer not connected to a domain. Upon execution, domain
+Permission Groups Discovery utilizing PowerShell. This test will display some
+errors if run on a computer not connected to a domain. Upon execution, domain
 information will be displayed.
 
 **Supported Platforms:** windows
@@ -113,7 +126,8 @@ Get-LocalGroupMember -Name "Administrators"
 
 ### Atomic Test 4: SharpHound3 - LocalAdmin
 
-This module runs the Windows executable of SharpHound in order to remotely list members of the local Administrators group (SAMR)
+This module runs the Windows executable of SharpHound in order to remotely list
+members of the local Administrators group (SAMR)
 
 **Supported Platforms:** windows
 
@@ -124,12 +138,14 @@ New-Item -Path "#{output_path}" -ItemType Directory > $null
 
 **Dependencies:**
 
-- SharpHound binary must exist on disk and at specified location (#{sharphound_path}).
+- SharpHound binary must exist on disk and at specified location
+  (#{sharphound_path}).
   And the computer must be domain joined (implicit authentication).
 
 ### Atomic Test 5: Wmic Group Discovery
 
-Utilizing wmic.exe to enumerate groups on the local system. Upon execution, information will be displayed of local groups on system.
+Utilizing wmic.exe to enumerate groups on the local system. Upon execution,
+information will be displayed of local groups on system.
 
 **Supported Platforms:** windows
 
@@ -141,11 +157,16 @@ wmic group get name
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Local Groups by examining the target platforms (Linux, macOS, Windows).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Local Groups by examining the target platforms (Linux, macOS,
+   Windows).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1069.001 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1069.001 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -169,5 +190,6 @@ No specific mitigations documented for this technique.
 
 ## References
 
-- [Atomic Red Team - T1069.001](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1069.001)
+- [Atomic Red Team -
+  T1069.001](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1069.001)
 - [MITRE ATT&CK - T1069.001](https://attack.mitre.org/techniques/T1069/001)

@@ -69,7 +69,8 @@ type SubAgentDefinition = {
 }
 ```
 
-Key difference: `mirrorPath` (not `promptPath`). Sub-agents are invoked via `codemachine run` inside orchestrator prompts, not as workflow steps.
+Key difference: `mirrorPath` (not `promptPath`). Sub-agents are invoked via
+`codemachine run` inside orchestrator prompts, not as workflow steps.
 
 ## config/modules.js — ModuleDefinition
 
@@ -82,7 +83,9 @@ type ModuleDefinition = AgentDefinition & {
 }
 ```
 
-Modules are regular agents that can trigger loop-back via `directive.json`. They appear in the workflow via `resolveModule()` which adds loop metadata to the step.
+Modules are regular agents that can trigger loop-back via `directive.json`. They
+appear in the workflow via `resolveModule()` which adds loop metadata to the
+step.
 
 ## config/placeholders.js — PlaceholderRegistry
 
@@ -157,7 +160,8 @@ Built-in: `swagger`, `friendly`, `analytical`.
 | `mistral` | devstral-2 | No |
 | `auggie` | auto | No |
 
-Resolution cascade: engine registry → `main.agents.js` → `workflow.js` step override → CLI flag.
+Resolution cascade: engine registry → `main.agents.js` → `workflow.js` step
+override → CLI flag.
 Fallback: `opencode` → `claude` → `codex` → `cursor` → `ccr`
 
 ## .codemachine/ runtime state

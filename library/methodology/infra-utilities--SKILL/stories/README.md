@@ -1,6 +1,7 @@
 # Browser Stories — YAML User Story Format
 
-Stories are declarative YAML files that define user journeys for automated validation. Each story has a URL, a sequence of steps, and assertions to verify.
+Stories are declarative YAML files that define user journeys for automated
+validation. Each story has a URL, a sequence of steps, and assertions to verify.
 
 ## Format
 
@@ -23,11 +24,15 @@ stories:
 
 ## Key Principles
 
-1. **LLM-readable targets** — describe elements in natural language ("First story title link"), not CSS selectors (`.story-link:first-child`). UIReviewer agents use accessibility snapshots to find elements by description.
+1. **LLM-readable targets** — describe elements in natural language ("First
+   story title link"), not CSS selectors (`.story-link:first-child`). UIReviewer
+   agents use accessibility snapshots to find elements by description.
 
-2. **One file per page/flow** — group related stories in a single YAML file. Each file targets one URL or closely related flow.
+2. **One file per page/flow** — group related stories in a single YAML file.
+   Each file targets one URL or closely related flow.
 
-3. **Assertions are binary** — each assertion produces PASS or FAIL. No fuzzy matching.
+3. **Assertions are binary** — each assertion produces PASS or FAIL. No fuzzy
+   matching.
 
 ## Actions
 
@@ -53,7 +58,8 @@ stories:
 
 ## Running Stories
 
-Stories are executed by the **ReviewStories** workflow, which fans each story out to a parallel UIReviewer agent:
+Stories are executed by the **ReviewStories** workflow, which fans each story
+out to a parallel UIReviewer agent:
 
 ```
 # Run all stories in a file

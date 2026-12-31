@@ -1,28 +1,38 @@
 # Hash Cracking, KDF Strength & Post-Quantum Readiness
 
-Two coupled topics: offensive password/hash recovery (identification, GPU economics, KDF
-grading) and forward-looking post-quantum exposure assessment ("harvest now, decrypt
+Two coupled topics: offensive password/hash recovery (identification, GPU
+economics, KDF
+grading) and forward-looking post-quantum exposure assessment ("harvest now,
+decrypt
 later"). Both are about *how long a secret stays secret*.
 ATT&CK: T1110.002 (Brute Force: Password Cracking), T1600 (Weaken Encryption).
-CWE-916 (Weak Password Hash / Insufficient Computational Effort), CWE-327 (Broken/Risky
+CWE-916 (Weak Password Hash / Insufficient Computational Effort), CWE-327
+(Broken/Risky
 Crypto Algorithm), CWE-326 (Inadequate Encryption Strength).
 
 ---
 
 ## 1. Theory / mechanism
 
-**Hash cracking** = identify the algorithm, then run dictionary / rule / mask / brute on
-GPUs. The single biggest lever is *whether the storage scheme is a fast hash or a
+**Hash cracking** = identify the algorithm, then run dictionary / rule / mask /
+brute on
+GPUs. The single biggest lever is *whether the storage scheme is a fast hash or
+a
 memory-hard KDF*:
 
-- **Fast hashes** (MD5, SHA-1, SHA-256, NTLM, raw-keccak): billions–tens-of-billions of
+- **Fast hashes** (MD5, SHA-1, SHA-256, NTLM, raw-keccak):
+  billions–tens-of-billions of
   guesses/sec per GPU → effectively any human password falls.
-- **Memory-hard / iterated KDFs** (bcrypt, scrypt, Argon2id, PBKDF2 w/ high iters): designed
+- **Memory-hard / iterated KDFs** (bcrypt, scrypt, Argon2id, PBKDF2 w/ high
+  iters): designed
   to resist GPU parallelism → orders of magnitude slower, defensible if cost is high enough.
 
-**Post-quantum exposure**: Shor's algorithm breaks RSA/ECC/DH once a cryptographically
-relevant quantum computer exists. The active threat *today* is **Harvest Now, Decrypt
-Later (HNDL)** — adversaries record encrypted traffic now to decrypt later. Any secret with
+**Post-quantum exposure**: Shor's algorithm breaks RSA/ECC/DH once a
+cryptographically
+relevant quantum computer exists. The active threat *today* is **Harvest Now,
+Decrypt
+Later (HNDL)** — adversaries record encrypted traffic now to decrypt later. Any
+secret with
 a confidentiality lifetime past ~2030 is in scope.
 
 ---
@@ -31,9 +41,12 @@ a confidentiality lifetime past ~2030 is in scope.
 
 ### Cracking economics
 
-- **RTX 4090** (hashcat v6.2.6): ~300 GH/s NTLM, ~200 kH/s bcrypt (OC) — >2× the 3090.
-- **RTX 5090** (Blackwell, 2025): ~3,800 kH/s WPA2 (~46% over 4090); ~65% faster on bcrypt.
-- **bcrypt cost reality:** hashcat's `-m 3200` benchmark uses **cost factor 5**, which is
+- **RTX 4090** (hashcat v6.2.6): ~300 GH/s NTLM, ~200 kH/s bcrypt (OC) — >2× the
+  3090.
+- **RTX 5090** (Blackwell, 2025): ~3,800 kH/s WPA2 (~46% over 4090); ~65% faster
+  on bcrypt.
+- **bcrypt cost reality:** hashcat's `-m 3200` benchmark uses **cost factor 5**,
+  which is
   no longer realistic — strong deployments in 2025 use **cost 10+** (≥1024 iterations).
   Argon2id and bcrypt remain effective GPU brakes; fast hashes do not.
 - hashcat mode quick-ref (still current):
@@ -45,25 +58,33 @@ a confidentiality lifetime past ~2030 is in scope.
 ### Post-quantum (NIST finalized Aug 14 2024)
 
 - **FIPS 203 = ML-KEM** (Kyber) — KEM, replaces RSA/ECDH key establishment.
-- **FIPS 204 = ML-DSA** (Dilithium) — signatures, replaces ECDSA/RSA in certs/tokens.
+- **FIPS 204 = ML-DSA** (Dilithium) — signatures, replaces ECDSA/RSA in
+  certs/tokens.
 - **FIPS 205 = SLH-DSA** (SPHINCS+) — hash-based signature backup.
-- **Hybrid TLS 1.3** combining **X25519 + ML-KEM-768** is *already in production* in major
+- **Hybrid TLS 1.3** combining **X25519 + ML-KEM-768** is *already in
+  production* in major
   browsers/CDNs (advertised in the `supported_groups` extension); ANSSI/BSI recommend
   hybrid now; NSA CNSA 2.0 mandates PQC for NSS by 2025, exclusive by 2035.
-- NIST IR 8547 (transition guidance): ML-KEM is the only approved PQ key-establishment.
-- Operational bottleneck = **crypto-agility**; HSMs gaining ML-KEM/ML-DSA support 2025-26.
+- NIST IR 8547 (transition guidance): ML-KEM is the only approved PQ
+  key-establishment.
+- Operational bottleneck = **crypto-agility**; HSMs gaining ML-KEM/ML-DSA
+  support 2025-26.
 
-Sources: gist Chick3nman hashcat v6.2.6 RTX 4090; onlinehashcrack/ tutorials.technology
+Sources: gist Chick3nman hashcat v6.2.6 RTX 4090; onlinehashcrack/
+tutorials.technology
 GPU benchmark tables 2025-26; specopssoft bcrypt RTX 5090 research; NIST FIPS
-203/204/205 (Aug 2024); NIST IR 8547; CSA "AI Infrastructure PQ — Harvest Now Decrypt
+203/204/205 (Aug 2024); NIST IR 8547; CSA "AI Infrastructure PQ — Harvest Now
+Decrypt
 Later"; Palo Alto NIST PQC migration guide.
 
 ---
 
 ## 3. Complete working code & commands
 
-`scripts/hash_triage.py` identifies hashes (regex + entropy heuristics), maps to hashcat
-`-m` / john format, grades KDF strength, and emits a crack plan. PQ posture is read by
+`scripts/hash_triage.py` identifies hashes (regex + entropy heuristics), maps to
+hashcat
+`-m` / john format, grades KDF strength, and emits a crack plan. PQ posture is
+read by
 `scripts/tls_audit.py` (checks negotiated group for ML-KEM hybrids).
 
 ```bash
@@ -113,11 +134,14 @@ def grade_kdf(scheme, params):
 
 ## 4. Detection
 
-- **Offline cracking** generates **zero target telemetry** — defensive value is in the
+- **Offline cracking** generates **zero target telemetry** — defensive value is
+  in the
   *finding*: flag fast-hash password storage, low bcrypt cost, low PBKDF2 iteration counts.
-- If cracking pivots to **online** spraying it becomes T1110.001 — detectable as auth
+- If cracking pivots to **online** spraying it becomes T1110.001 — detectable as
+  auth
   failures; Sigma on failed-logon bursts per source.
-- **PQ / HNDL** defensive detection: inventory long-lived-confidential data still protected
+- **PQ / HNDL** defensive detection: inventory long-lived-confidential data
+  still protected
   by classical-only TLS; alert on negotiated groups lacking an ML-KEM hybrid for sensitive
   services.
 
@@ -137,9 +161,11 @@ level: medium
 
 ## 5. OPSEC
 
-- Cracking is offline and silent; the OPSEC concern is **loot handling** — encrypt cracked
+- Cracking is offline and silent; the OPSEC concern is **loot handling** —
+  encrypt cracked
   credential lists at rest, restrict to the engagement vault, purge on close-out.
-- Never spray recovered creds against live auth without explicit ROE (that is a separate,
+- Never spray recovered creds against live auth without explicit ROE (that is a
+  separate,
   noisy, in-scope-only action).
 - PQ assessment is passive measurement of negotiated parameters — no footprint.
 
@@ -149,7 +175,8 @@ level: medium
 
 - hashcat RTX 4090 v6.2.6 benchmarks — gist.github.com/Chick3nman
 - GPU cracking benchmarks 2025/26 — onlinehashcrack.com, tutorials.technology
-- bcrypt vs RTX 5090 — specopssoft.com/blog/bcrypt-is-new-gen-hardware-and-ai-making-password-hacking-faster/
+- bcrypt vs RTX 5090 —
+  specopssoft.com/blog/bcrypt-is-new-gen-hardware-and-ai-making-password-hacking-faster/
 - NIST FIPS 203 (ML-KEM), 204 (ML-DSA), 205 (SLH-DSA), Aug 2024
 - NIST IR 8547 — Transition to Post-Quantum Cryptography Standards
 - CSA — "AI Infrastructure, Post-Quantum, Harvest Now Decrypt Later"

@@ -1,6 +1,7 @@
 # Quick Lookup Workflow
 
-Fast single-agent research for a targeted question about a technology. Use when you need a specific answer, not a full briefing.
+Fast single-agent research for a targeted question about a technology. Use when
+you need a specific answer, not a full briefing.
 
 ## Voice Notification
 
@@ -11,18 +12,21 @@ curl -s -X POST http://localhost:8888/notify \
   > /dev/null 2>&1 &
 ```
 
-Running the **QuickLookup** workflow in the **deep-research** skill to answer a specific question...
+Running the **QuickLookup** workflow in the **deep-research** skill to answer a
+specific question...
 
 ## Prerequisites
 
-- Specific question about a technology (e.g., "What are FusionAuth's default admin endpoints?", "Does GraphQL Yoga support batched queries?")
+- Specific question about a technology (e.g., "What are FusionAuth's default
+  admin endpoints?", "Does GraphQL Yoga support batched queries?")
 - Technology name and version (if known)
 
 ## When to Use
 
 - Specialist needs one piece of information to proceed
 - Director needs to decide whether to dispatch a specialist
-- Intelligence-analyst needs to understand a specific behavior observed in traffic
+- Intelligence-analyst needs to understand a specific behavior observed in
+  traffic
 - A full Investigate workflow would be overkill for the question
 
 ## Execution
@@ -59,7 +63,8 @@ Keep it concise. 100-200 words max.
 
 1. Verify any URLs returned
 2. Return the answer directly — no briefing document needed for quick lookups
-3. If the answer reveals significant attack surface, recommend escalating to the full Investigate workflow
+3. If the answer reveals significant attack surface, recommend escalating to the
+   full Investigate workflow
 
 ```markdown
 ## Quick Lookup: [Question]
@@ -78,4 +83,5 @@ Keep it concise. 100-200 words max.
 
 ## Done
 
-Question answered. If the answer reveals deeper complexity, recommend the full Investigate workflow.
+Question answered. If the answer reveals deeper complexity, recommend the full
+Investigate workflow.

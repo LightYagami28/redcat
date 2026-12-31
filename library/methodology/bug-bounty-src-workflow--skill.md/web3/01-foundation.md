@@ -15,9 +15,11 @@ description: Hunter mindset, recon setup, and target scoring for Web3 bug bounty
 ### The Core Mental Shift
 
 You are NOT looking for "vulnerabilities" in the abstract.
-You are looking for **specific actions an attacker can take TODAY that result in profit**.
+You are looking for **specific actions an attacker can take TODAY that result in
+profit**.
 
-Everything flows from one question: **"What can I STEAL, FREEZE, or DESTROY — and what do I END UP WITH?"**
+Everything flows from one question: **"What can I STEAL, FREEZE, or DESTROY —
+and what do I END UP WITH?"**
 
 ### The Bug Validation Template
 
@@ -33,7 +35,8 @@ I am an attacker. I will:
 6. NET ROI: I gained X at cost of Y. Is Y << X?
 ```
 
-If you can't fill in steps 2 and 3 with specific function calls → **it's not a real bug. Stop. Move on.**
+If you can't fill in steps 2 and 3 with specific function calls → **it's not a
+real bug. Stop. Move on.**
 
 ### 10 Attacker Questions (Ask For Every External Function)
 
@@ -65,19 +68,24 @@ Before spending time on a PoC, try to KILL the finding:
 
 ### 5-Minute Rule
 
-If you've been on the same function for 5 minutes with no clear attack path → **STOP.**
+If you've been on the same function for 5 minutes with no clear attack path →
+**STOP.**
 Add it to a low-priority list. Move to the next function.
 Top hunters: 95% fast-reject + 5% deep dives on confirmed leads.
 
 ### Depth Over Breadth
 
-Don't review 10 protocols in one week. Pick ONE. Spend 3-5 days becoming the expert.
-Protocol-specific knowledge compounds. The Curve expert found 5 bugs. The 10-protocol tourist found 0.
+Don't review 10 protocols in one week. Pick ONE. Spend 3-5 days becoming the
+expert.
+Protocol-specific knowledge compounds. The Curve expert found 5 bugs. The
+10-protocol tourist found 0.
 
 ### Inconsistency Is Proof
 
-If `functionA()` has a security check, and `functionB()` doesn't — **that IS the report.**
-You don't need to fully understand why. The inconsistency proves the developer intended the check.
+If `functionA()` has a security check, and `functionB()` doesn't — **that IS the
+report.**
+You don't need to fully understand why. The inconsistency proves the developer
+intended the check.
 
 ---
 
@@ -140,7 +148,8 @@ For each finding, note its status:
   - Variants, escalations, related attack paths = in-scope and uncovered
 - **Partially Fixed:** Verify fix actually closes ALL attack paths
 
-Find audits: GitHub repo, protocol docs, Immunefi page, Google "[protocol] audit report"
+Find audits: GitHub repo, protocol docs, Immunefi page, Google "[protocol] audit
+report"
 
 ### Step 4 — Crown Jewels (2 min)
 
@@ -151,7 +160,8 @@ Work backward from impact to code:
 - "Steal deposits" → find: withdrawal functions, access control on transfer
 - "Mint infinite tokens" → find: mint functions, who calls them, what checks
 - "Freeze all funds" → find: emergency functions, time locks, role assignments
-- "Steal all rewards" → find: reward distribution, distributor role, harvest functions
+- "Steal all rewards" → find: reward distribution, distributor role, harvest
+  functions
 
 ### Step 5 — Architecture + Fund Flow (3 min)
 

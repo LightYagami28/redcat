@@ -6,7 +6,10 @@ verified: 2026-07-26
 
 # Analyzing Shellcode
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 Shellcode is code with no container — no PE/ELF header, no imports table, no
 fixed load address — so it must find everything it needs at runtime. That
@@ -19,7 +22,8 @@ even before you know what the payload does.
 - A raw blob of position-independent code with no PE/ELF/Mach-O header
 - A payload carved from an exploit, a macro, a loader, or a JS/HTA dropper
 - A `\x`-escaped, `0x`-prefixed, base64, or XOR-obfuscated byte buffer
-- A suspected Metasploit stager (reverse_tcp/https) or Cobalt Strike beacon stage
+- A suspected Metasploit stager (reverse_tcp/https) or Cobalt Strike beacon
+  stage
 - An egg-hunter or GetPC/decoder stub found while triaging a larger binary
 - Bytes recovered from network capture, RWX memory, or a document stream
 
@@ -256,7 +260,8 @@ Then route the work:
 - *"It starts at offset 0."* Often it does not — a length prefix, alignment
   sled, or GetPC block precedes the entry. Use `/findsc` or read for the true
   first instruction.
-- *"The disassembler auto-analyzed it, so the listing is right."* On a headerless
+- *"The disassembler auto-analyzed it, so the listing is right."* On a
+  headerless
   blob the analyzer guesses the entry and treats data as code. Define the real
   entry and processor, or the whole listing is misaligned.
 
@@ -270,22 +275,30 @@ current ATT&CK release before citing them in a report.*
 
 **Defense Evasion** (TA0005)
 
-- [T1027](https://attack.mitre.org/techniques/T1027/) Obfuscated Files or Information — see also `analyzing-malware`, `analyzing-binaries`
-- [T1140](https://attack.mitre.org/techniques/T1140/) Deobfuscate/Decode Files or Information — see also `analyzing-malware`, `analyzing-binaries`
-- [T1620](https://attack.mitre.org/techniques/T1620/) Reflective Code Loading — see also `analyzing-malware`
+- [T1027](https://attack.mitre.org/techniques/T1027/) Obfuscated Files or
+  Information — see also `analyzing-malware`, `analyzing-binaries`
+- [T1140](https://attack.mitre.org/techniques/T1140/) Deobfuscate/Decode Files
+  or Information — see also `analyzing-malware`, `analyzing-binaries`
+- [T1620](https://attack.mitre.org/techniques/T1620/) Reflective Code Loading —
+  see also `analyzing-malware`
 
-Detection content for any of these: `engineering-detections`. Proactive search: `hunting-threats`. Post-compromise: `responding-to-incidents`.
+Detection content for any of these: `engineering-detections`. Proactive search:
+`hunting-threats`. Post-compromise: `responding-to-incidents`.
 
 <!-- attack:end -->
 
 ## References
 
 - `analyzing-binaries` — disassembler workflow for the decoded stage
-- `analyzing-malware` — sample triage, containment, family ID, and the dropped stage
+- `analyzing-malware` — sample triage, containment, family ID, and the dropped
+  stage
 - `analyzing-memory-images` — carving shellcode out of a memory dump first
-- `writing-yara-rules` — authoring a durable signature for the decoder or decoded stage
-- `engineering-detections` — turning a decoder/resolver signature into deployed rules
+- `writing-yara-rules` — authoring a durable signature for the decoder or
+  decoded stage
+- `engineering-detections` — turning a decoder/resolver signature into deployed
+  rules
 - `reporting-security-findings` — writing up the analysis
 - scdbg, speakeasy, Unicorn, Qiling for emulation
 - radare2/rizin (`rasm2`/`pd`), Cutter for static disassembly of raw blobs
-- x64dbg/x32dbg with blob_runner / shellcode2exe / jmp2it to run under a debugger
+- x64dbg/x32dbg with blob_runner / shellcode2exe / jmp2it to run under a
+  debugger

@@ -12,14 +12,19 @@ description: >-
 
 Before going deep, consider loading:
 
-- [windows-privilege-escalation](../windows-privilege-escalation/SKILL.md) when privesc tools are blocked by AV
-- [windows-lateral-movement](../windows-lateral-movement/SKILL.md) when lateral movement tools trigger EDR
-- [active-directory-kerberos-attacks](../active-directory-kerberos-attacks/SKILL.md) when Rubeus/Mimikatz are detected
-- [active-directory-acl-abuse](../active-directory-acl-abuse/SKILL.md) for non-binary AD attacks (less AV-sensitive)
+- [windows-privilege-escalation](../windows-privilege-escalation/SKILL.md) when
+  privesc tools are blocked by AV
+- [windows-lateral-movement](../windows-lateral-movement/SKILL.md) when lateral
+  movement tools trigger EDR
+- [active-directory-kerberos-attacks](../active-directory-kerberos-attacks/SKILL.md)
+  when Rubeus/Mimikatz are detected
+- [active-directory-acl-abuse](../active-directory-acl-abuse/SKILL.md) for
+  non-binary AD attacks (less AV-sensitive)
 
 ### Advanced Reference
 
-Also load [AMSI_BYPASS_TECHNIQUES.md](./AMSI_BYPASS_TECHNIQUES.md) when you need:
+Also load [AMSI_BYPASS_TECHNIQUES.md](./AMSI_BYPASS_TECHNIQUES.md) when you
+need:
 
 - Detailed AMSI bypass code patterns (memory patching, reflection)
 - PowerShell-specific AMSI bypasses
@@ -29,7 +34,8 @@ Also load [AMSI_BYPASS_TECHNIQUES.md](./AMSI_BYPASS_TECHNIQUES.md) when you need
 
 ## 1. AMSI BYPASS OVERVIEW
 
-AMSI (Antimalware Scan Interface) inspects PowerShell, .NET, VBScript, JScript, and Office macros at runtime.
+AMSI (Antimalware Scan Interface) inspects PowerShell, .NET, VBScript, JScript,
+and Office macros at runtime.
 
 ### Key AMSI Bypass Categories
 
@@ -56,7 +62,8 @@ powershell -Version 2
 
 ## 2. ETW BYPASS
 
-ETW (Event Tracing for Windows) feeds telemetry to EDR. Patching `EtwEventWrite` stops .NET assembly load events.
+ETW (Event Tracing for Windows) feeds telemetry to EDR. Patching `EtwEventWrite`
+stops .NET assembly load events.
 
 ### Patch EtwEventWrite
 
@@ -129,7 +136,9 @@ Marshal.Copy(sc, 0, addr, sc.Length);
 EnumWindows(addr, IntPtr.Zero);
 ```
 
-**Callback APIs for shellcode execution**: `EnumWindows`, `EnumChildWindows`, `EnumFonts`, `EnumDesktops`, `CertEnumSystemStore`, `EnumDateFormats` — all accept function pointers that can point to shellcode.
+**Callback APIs for shellcode execution**: `EnumWindows`, `EnumChildWindows`,
+`EnumFonts`, `EnumDesktops`, `CertEnumSystemStore`, `EnumDateFormats` — all
+accept function pointers that can point to shellcode.
 
 ---
 
@@ -178,7 +187,8 @@ ResumeThread(pi.hThread);
 
 ### Direct Syscalls (SysWhispers / HellsGate)
 
-EDR hooks `ntdll.dll` functions. Direct syscalls bypass hooks by invoking the kernel directly.
+EDR hooks `ntdll.dll` functions. Direct syscalls bypass hooks by invoking the
+kernel directly.
 
 ```
 Normal: User code → ntdll.dll (HOOKED) → kernel

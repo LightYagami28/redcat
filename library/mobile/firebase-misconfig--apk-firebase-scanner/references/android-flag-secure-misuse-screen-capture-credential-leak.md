@@ -2,14 +2,19 @@
 
 ## Overview
 
-`FLAG_SECURE` prevents screenshots/recording only on specific `Activity` window — not child `Fragment`, `Toast`, `Dialog`, `PopupWindow`, or `Spinner`. MediaProjection API captures credentials displayed in these unprotected secondary windows.
+`FLAG_SECURE` prevents screenshots/recording only on specific `Activity` window
+— not child `Fragment`, `Toast`, `Dialog`, `PopupWindow`, or `Spinner`.
+MediaProjection API captures credentials displayed in these unprotected
+secondary windows.
 
 ## Indicators of Vulnerability
 
 - App displays sensitive data in Fragments, Toasts, Dialogs, or Spinners
-- `FLAG_SECURE` set on Activity windows only, not all `WindowManager.addView` calls
+- `FLAG_SECURE` set on Activity windows only, not all `WindowManager.addView`
+  calls
 - App is password manager, banking, or credential management application
-- "Copy to clipboard" toasts or "show password" dialogs display cleartext credentials
+- "Copy to clipboard" toasts or "show password" dialogs display cleartext
+  credentials
 
 ## Exploitation Methodology
 
@@ -86,22 +91,31 @@ adb shell screencap /sdcard/capture.png && adb pull /sdcard/capture.png
 
 ## Validation and Impact Demonstration
 
-**Confirm:** Start screen recording (MediaProjection or `adb screenrecord`); interact with sensitive UI components. Recording captures credential values = confirmed.
+**Confirm:** Start screen recording (MediaProjection or `adb screenrecord`);
+interact with sensitive UI components. Recording captures credential values =
+confirmed.
 
 **POC:**
 
 1. Install target app and screen recording app
 2. Start recording
-3. Open target app → navigate to flow displaying sensitive data in Toast or Dialog
+3. Open target app → navigate to flow displaying sensitive data in Toast or
+   Dialog
 4. Stop recording — credential appears in frame
 5. Screenshot at that frame as evidence
 
-**Severity: P2 High** — requires co-installed malicious/compromised app; extracts plaintext credentials including master passwords or encryption keys.
+**Severity: P2 High** — requires co-installed malicious/compromised app;
+extracts plaintext credentials including master passwords or encryption keys.
 
 ## Key Takeaways
 
-- `FLAG_SECURE` not inherited — each `Window` instance (Activity, Dialog, Toast, PopupWindow, Spinner) must individually set flag
-- Check any sensitive data displayed outside main `Activity`: toasts, dialogs, dropdowns, fragments creating own Window context
-- Fix: set `FLAG_SECURE` on every `WindowManager.addView` call and every Dialog/Toast/PopupWindow displaying protected content
-- `Toast` particularly difficult — creates system-level windows; use Snackbar within Activity instead
-- Combine with malicious accessibility service or Cloak & Dagger for zero-interaction exploitation
+- `FLAG_SECURE` not inherited — each `Window` instance (Activity, Dialog, Toast,
+  PopupWindow, Spinner) must individually set flag
+- Check any sensitive data displayed outside main `Activity`: toasts, dialogs,
+  dropdowns, fragments creating own Window context
+- Fix: set `FLAG_SECURE` on every `WindowManager.addView` call and every
+  Dialog/Toast/PopupWindow displaying protected content
+- `Toast` particularly difficult — creates system-level windows; use Snackbar
+  within Activity instead
+- Combine with malicious accessibility service or Cloak & Dagger for
+  zero-interaction exploitation

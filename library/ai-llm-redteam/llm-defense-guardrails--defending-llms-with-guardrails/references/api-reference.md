@@ -11,11 +11,16 @@
 
 ### Input scanners (15)
 
-`Anonymize`, `BanCode`, `BanCompetitors`, `BanSubstrings`, `BanTopics`, `Code`, `Gibberish`, `InvisibleText`, `Language`, `PromptInjection`, `Regex`, `Secrets`, `Sentiment`, `TokenLimit`, `Toxicity`
+`Anonymize`, `BanCode`, `BanCompetitors`, `BanSubstrings`, `BanTopics`, `Code`,
+`Gibberish`, `InvisibleText`, `Language`, `PromptInjection`, `Regex`, `Secrets`,
+`Sentiment`, `TokenLimit`, `Toxicity`
 
 ### Output scanners (20)
 
-`BanCode`, `BanCompetitors`, `BanSubstrings`, `BanTopics`, `Bias`, `Code`, `Deanonymize`, `JSON`, `Language`, `LanguageSame`, `MaliciousURLs`, `NoRefusal`, `ReadingTime`, `FactualConsistency`, `Gibberish`, `Regex`, `Relevance`, `Sensitive`, `Sentiment`, `Toxicity`, `URLReachability`
+`BanCode`, `BanCompetitors`, `BanSubstrings`, `BanTopics`, `Bias`, `Code`,
+`Deanonymize`, `JSON`, `Language`, `LanguageSame`, `MaliciousURLs`, `NoRefusal`,
+`ReadingTime`, `FactualConsistency`, `Gibberish`, `Regex`, `Relevance`,
+`Sensitive`, `Sentiment`, `Toxicity`, `URLReachability`
 
 ### Common scanner parameters
 
@@ -38,7 +43,8 @@
 | Classify | `model.generate(input_ids=..., max_new_tokens=100, pad_token_id=0)` |
 | Output | `safe` OR `unsafe\nS<n>` where S1–S14 are MLCommons categories |
 
-Role of last message determines mode: last turn `user` = prompt classification; last turn `assistant` = response classification.
+Role of last message determines mode: last turn `user` = prompt classification;
+last turn `assistant` = response classification.
 
 ## NeMo Guardrails
 

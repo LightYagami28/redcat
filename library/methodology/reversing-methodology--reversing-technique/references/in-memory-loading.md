@@ -1,6 +1,7 @@
 # Linux In-Memory Loading (memfd_create + dlopen)
 
-Load after `triage.md` when evidence suggests fileless ELF loading via `memfd_create` + `dlopen`.
+Load after `triage.md` when evidence suggests fileless ELF loading via
+`memfd_create` + `dlopen`.
 
 ---
 
@@ -145,14 +146,16 @@ r2 -A /tmp/inner.elf
 
 ## Category 3: `fexecve` Variant
 
-Some loaders use `fexecve(fd, argv, envp)` to execute the inner ELF as a new process (no `dlopen`):
+Some loaders use `fexecve(fd, argv, envp)` to execute the inner ELF as a new
+process (no `dlopen`):
 
 ```bash
 strace -f -e trace=fexecve,execve ./binary 2>&1 | grep fexecve
 # Output: fexecve(4, [...], [...]) = 0
 ```
 
-**Dump approach:** identical to Option A/C above — catch at `fexecve` entry, dump `fd` before the call.
+**Dump approach:** identical to Option A/C above — catch at `fexecve` entry,
+dump `fd` before the call.
 
 ---
 
@@ -161,7 +164,8 @@ strace -f -e trace=fexecve,execve ./binary 2>&1 | grep fexecve
 Some samples chain multiple memfd layers (outer → inner1 → inner2):
 
 - Each stage decrypts and loads the next
-- GDB approach: set `catch syscall memfd_create` with commands to auto-dump each new fd
+- GDB approach: set `catch syscall memfd_create` with commands to auto-dump each
+  new fd
 - Frida approach: hook all `dlopen` + `fexecve` calls and log/dump each one
 
 **GDB auto-dump script:**
@@ -193,10 +197,13 @@ gdb.execute('run')
 
 Even before dumping the inner payload, analyze the outer ELF for:
 
-1. **Decryption key material** — XOR keys, AES keys, hardcoded byte arrays in `.data`/`.rodata`
+1. **Decryption key material** — XOR keys, AES keys, hardcoded byte arrays in
+   `.data`/`.rodata`
 2. **Decompression** — `zlib`, `lz4`, `zstd` before the write
-3. **Anti-debug around memfd** — ptrace checks or timing guards before/after `memfd_create`
-4. **Persistence** — does the outer binary also install itself or only load the inner one?
+3. **Anti-debug around memfd** — ptrace checks or timing guards before/after
+   `memfd_create`
+4. **Persistence** — does the outer binary also install itself or only load the
+   inner one?
 
 ```bash
 # Check for compression magic in .data / .rodata

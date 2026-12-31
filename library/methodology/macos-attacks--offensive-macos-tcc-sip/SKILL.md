@@ -5,25 +5,36 @@ description: "macOS TCC and SIP offensive methodology — Transparency Consent a
 
 # macOS TCC & SIP
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Root ≠ full control on modern macOS. **SIP** blocks system file writes; **TCC** gates privacy data (FDA, camera, mic, screen, Apple Events). Red teams often need both UID escalation and TCC strategy.
+Root ≠ full control on modern macOS. **SIP** blocks system file writes; **TCC**
+gates privacy data (FDA, camera, mic, screen, Apple Events). Red teams often
+need both UID escalation and TCC strategy.
 
-Companion privesc: [`offensive-macos-privesc`](../offensive-macos-privesc/SKILL.md).
+Companion privesc:
+[`offensive-macos-privesc`](../offensive-macos-privesc/SKILL.md).
 
 ## Quick Workflow
 
 1. `csrutil status`; identify SIP flags / Apple Silicon vs Intel
-2. Enumerate your app's TCC grants; identify FDA / Automation / Screen Recording gaps
-3. Prefer **legitimate permission inheritance** (spawn from granted parent) over DB surgery
-4. If root: understand what SIP still blocks; only pursue SIP bypass with clear need
-5. Never casually `csrutil disable` on corporate endpoints — detection + brick risk
+2. Enumerate your app's TCC grants; identify FDA / Automation / Screen Recording
+   gaps
+3. Prefer **legitimate permission inheritance** (spawn from granted parent) over
+   DB surgery
+4. If root: understand what SIP still blocks; only pursue SIP bypass with clear
+   need
+5. Never casually `csrutil disable` on corporate endpoints — detection + brick
+   risk
 
 ---
 
 ## SIP — System Integrity Protection
 
-Protects critical paths even from root: `/System`, `/bin`, `/sbin`, `/usr` (with listed exceptions).
+Protects critical paths even from root: `/System`, `/bin`, `/sbin`, `/usr` (with
+listed exceptions).
 
 ```bash
 csrutil status
@@ -31,11 +42,13 @@ ls -lOd /usr /usr/local /System
 # restricted / sunlnk flags indicate SIP policy
 ```
 
-Policy file: `/System/Library/Sandbox/rootless.conf` — lines prefixed with `*` are exceptions (e.g. `/usr/local`).
+Policy file: `/System/Library/Sandbox/rootless.conf` — lines prefixed with `*`
+are exceptions (e.g. `/usr/local`).
 
 Extended attribute `com.apple.rootless` also SIP-protects individual files.
 
-**SIP also limits:** unsigned kext load, task ports on Apple-signed procs, NVRAM mods, kernel debugging.
+**SIP also limits:** unsigned kext load, task ports on Apple-signed procs, NVRAM
+mods, kernel debugging.
 
 ```bash
 # Disable only from Recovery OS (not a stealth red-team move)
@@ -62,9 +75,12 @@ With SIP bypass an attacker can:
 - Tamper MRT / platform components
 - Ease unsigned kext load (still other barriers)
 
-Historical class: **Migraine** (CVE-2023-32369) — Migration Assistant `rootless.install.heritable` inheritance to patch protected paths. Always version-check.
+Historical class: **Migraine** (CVE-2023-32369) — Migration Assistant
+`rootless.install.heritable` inheritance to patch protected paths. Always
+version-check.
 
-Other themes from HT: Apple-signed installer packages, creating files listed in `rootless.conf` but missing on disk, abusing heritable install entitlements.
+Other themes from HT: Apple-signed installer packages, creating files listed in
+`rootless.conf` but missing on disk, abusing heritable install entitlements.
 
 ```bash
 # What is protected?
@@ -75,7 +91,8 @@ ls -lO /System/Library/LaunchDaemons | head
 
 ## TCC — Transparency, Consent, and Control
 
-Daemon: `tccd` (system + per-user). Permissions tracked by **Bundle ID** and **Developer ID**; **inherited from parent** process.
+Daemon: `tccd` (system + per-user). Permissions tracked by **Bundle ID** and
+**Developer ID**; **inherited from parent** process.
 
 ```bash
 ps -ef | grep tccd
@@ -90,7 +107,8 @@ ps -ef | grep tccd
 | User | `~/Library/Application Support/com.apple.TCC/TCC.db` | Needs FDA (or equiv) to read/write |
 | Location | `/var/db/locationd/clients.plist` | Location clients |
 
-User TCC DB is also **TCC-protected for read** — Terminal without FDA cannot dump it.
+User TCC DB is also **TCC-protected for read** — Terminal without FDA cannot
+dump it.
 
 ```bash
 # If you already have FDA (e.g. approved Terminal)
@@ -101,7 +119,8 @@ sqlite3 /Library/Application\ Support/com.apple.TCC/TCC.db \
   "SELECT service,client,auth_value FROM access WHERE service='kTCCServiceSystemPolicyAllFiles' AND auth_value=2;"
 ```
 
-`auth_value=2` ≈ allowed; `0` ≈ denied. `client_type` 0 = bundle ID, 1 = absolute path.
+`auth_value=2` ≈ allowed; `0` ≈ denied. `client_type` 0 = bundle ID, 1 =
+absolute path.
 
 ```bash
 tccutil reset All com.vendor.app    # user-facing reset (not a bypass)
@@ -125,11 +144,14 @@ tccutil reset All com.vendor.app    # user-facing reset (not a bypass)
 
 ### 1. Inheritance (preferred)
 
-Run payload as child of an app that already has FDA / Automation (e.g. inject into or `open` via approved Terminal, backup tools, IDEs). TCC allows child to inherit.
+Run payload as child of an app that already has FDA / Automation (e.g. inject
+into or `open` via approved Terminal, backup tools, IDEs). TCC allows child to
+inherit.
 
 ### 2. User-assisted grants
 
-Prompt via legitimate APIs; Dock/app impersonation (see privesc skill) to gain FDA through social engineering — still common on engagements.
+Prompt via legitimate APIs; Dock/app impersonation (see privesc skill) to gain
+FDA through social engineering — still common on engagements.
 
 ### 3. Apple Events
 
@@ -143,15 +165,20 @@ HT documents Apple Events as a frequent TCC stepping stone.
 
 ### 4. Mount / snapshot tricks
 
-**CVE-2020-9771 class:** with FDA, mount Time Machine / APFS snapshots and read other users' data via snapshot paths. Root alone without FDA may still be TCC-blocked from some privacy paths — FDA remains the prize.
+**CVE-2020-9771 class:** with FDA, mount Time Machine / APFS snapshots and read
+other users' data via snapshot paths. Root alone without FDA may still be
+TCC-blocked from some privacy paths — FDA remains the prize.
 
 ### 5. Responsible process / XPC attribution bugs
 
-macOS attributes TCC responsibility through XNU mechanisms — historical bypasses spoof responsible PID/bundle so prompts or grants attach to the wrong client. Treat as version-specific; consult HT TCC bypasses subtree for current entries.
+macOS attributes TCC responsibility through XNU mechanisms — historical bypasses
+spoof responsible PID/bundle so prompts or grants attach to the wrong client.
+Treat as version-specific; consult HT TCC bypasses subtree for current entries.
 
 ### 6. Direct DB write
 
-Requires SIP bypass (system DB) or FDA (user DB). After write, restart `tccd` / relogin may be needed:
+Requires SIP bypass (system DB) or FDA (user DB). After write, restart `tccd` /
+relogin may be needed:
 
 ```bash
 # Conceptual — only with appropriate access
@@ -172,7 +199,9 @@ cat ~/Library/Application\ Support/com.apple.TCC/TCC.db
 # List apps with FDA via System Settings UI, or sqlite if permitted
 ```
 
-MDM may push TCC profiles (`MDMOverrides.plist` — SIP/TCC protected). Compatibility allow lists live under platform bundles — readable, useful for understanding enterprise exceptions.
+MDM may push TCC profiles (`MDMOverrides.plist` — SIP/TCC protected).
+Compatibility allow lists live under platform bundles — readable, useful for
+understanding enterprise exceptions.
 
 ---
 
@@ -218,7 +247,9 @@ Root + SIP bypass
 
 ## Key References
 
-- HackTricks — [macOS SIP](https://book.hacktricks.xyz/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-sip)
-- HackTricks — [macOS TCC](https://book.hacktricks.xyz/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-tcc)
+- HackTricks — [macOS
+  SIP](https://book.hacktricks.xyz/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-sip)
+- HackTricks — [macOS
+  TCC](https://book.hacktricks.xyz/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-tcc)
 - Apple Platform Security — TCC & System Integrity Protection
 - Objective See / various TCC research talks (version-specific bypasses)

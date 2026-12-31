@@ -35,30 +35,43 @@ mitre_attack:
 
 # Scanning Containers with Trivy in CI/CD
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
-- When building Docker container images in CI/CD and needing automated vulnerability scanning before registry push
-- When establishing quality gates that prevent images with critical or high CVEs from reaching production
-- When compliance requirements mandate vulnerability scanning of all container images before deployment
-- When scanning IaC files (Dockerfiles, Kubernetes manifests) alongside container image scanning
-- When needing a single tool to scan OS packages, language-specific dependencies, and misconfigurations
+- When building Docker container images in CI/CD and needing automated
+  vulnerability scanning before registry push
+- When establishing quality gates that prevent images with critical or high CVEs
+  from reaching production
+- When compliance requirements mandate vulnerability scanning of all container
+  images before deployment
+- When scanning IaC files (Dockerfiles, Kubernetes manifests) alongside
+  container image scanning
+- When needing a single tool to scan OS packages, language-specific
+  dependencies, and misconfigurations
 
-**Do not use** for runtime container security monitoring (use Falco), for scanning running containers in production (use runtime agents), or when only scanning application source code without containerization (use SAST tools).
+**Do not use** for runtime container security monitoring (use Falco), for
+scanning running containers in production (use runtime agents), or when only
+scanning application source code without containerization (use SAST tools).
 
 ## Prerequisites
 
-- Trivy CLI installed (v0.50+) or access to aquasecurity/trivy-action GitHub Action
+- Trivy CLI installed (v0.50+) or access to aquasecurity/trivy-action GitHub
+  Action
 - Docker daemon available in CI/CD for building and scanning images
-- Container registry credentials for pulling base images and pushing scanned images
+- Container registry credentials for pulling base images and pushing scanned
+  images
 - Trivy vulnerability database accessible (downloaded automatically or cached)
 
 ## Workflow
 
 ### Step 1: Configure Trivy Scanning in GitHub Actions
 
-Set up a GitHub Actions workflow that builds a Docker image and scans it with Trivy before pushing to a container registry.
+Set up a GitHub Actions workflow that builds a Docker image and scans it with
+Trivy before pushing to a container registry.
 
 ```yaml
 # .github/workflows/container-security.yml
@@ -118,7 +131,8 @@ jobs:
 
 ### Step 2: Scan Dockerfiles for Misconfigurations
 
-Trivy detects common Dockerfile security issues such as running as root, using latest tags, and exposing unnecessary ports.
+Trivy detects common Dockerfile security issues such as running as root, using
+latest tags, and exposing unnecessary ports.
 
 ```bash
 # Scan Dockerfile for misconfigurations
@@ -193,7 +207,8 @@ push:
 
 ### Step 4: Configure Trivy Ignore and Exception Handling
 
-Manage false positives and accepted risks through Trivy's ignore file and VEX statements.
+Manage false positives and accepted risks through Trivy's ignore file and VEX
+statements.
 
 ```yaml
 # .trivyignore.yaml
@@ -215,7 +230,8 @@ misconfigurations:
 
 ### Step 5: Implement Database Caching and Offline Scanning
 
-Cache the Trivy vulnerability database in CI/CD to reduce scan times and enable air-gapped environments.
+Cache the Trivy vulnerability database in CI/CD to reduce scan times and enable
+air-gapped environments.
 
 ```yaml
 # GitHub Actions with database caching
@@ -246,7 +262,8 @@ trivy image --skip-db-update --cache-dir /path/to/cache myimage:tag
 
 ### Step 6: Generate SBOM and Scan for License Compliance
 
-Use Trivy to generate Software Bill of Materials alongside vulnerability scanning.
+Use Trivy to generate Software Bill of Materials alongside vulnerability
+scanning.
 
 ```bash
 # Generate SBOM in CycloneDX format
@@ -276,28 +293,40 @@ trivy image --scanners vuln,license --severity HIGH,CRITICAL app:latest
 
 ## Tools & Systems
 
-- **Trivy**: Open-source vulnerability scanner by Aqua Security supporting images, filesystems, repos, and IaC
-- **trivy-action**: Official GitHub Action for running Trivy scans in GitHub Actions workflows
-- **Trivy Operator**: Kubernetes operator that continuously scans cluster workloads with Trivy
-- **Grype**: Alternative image scanner by Anchore for comparison and validation of scan results
-- **Harbor**: Container registry with built-in Trivy integration for automatic image scanning on push
+- **Trivy**: Open-source vulnerability scanner by Aqua Security supporting
+  images, filesystems, repos, and IaC
+- **trivy-action**: Official GitHub Action for running Trivy scans in GitHub
+  Actions workflows
+- **Trivy Operator**: Kubernetes operator that continuously scans cluster
+  workloads with Trivy
+- **Grype**: Alternative image scanner by Anchore for comparison and validation
+  of scan results
+- **Harbor**: Container registry with built-in Trivy integration for automatic
+  image scanning on push
 
 ## Common Scenarios
 
 ### Scenario: Multi-Stage Build with Separate Scan and Push
 
-**Context**: A team builds multi-stage Docker images and needs to scan the final production image before pushing to ECR, while also scanning the build stage for supply chain risks.
+**Context**: A team builds multi-stage Docker images and needs to scan the final
+production image before pushing to ECR, while also scanning the build stage for
+supply chain risks.
 
 **Approach**:
 
 1. Build the Docker image with `--target production` for the final stage
-2. Run Trivy with `--severity CRITICAL,HIGH --exit-code 1 --ignore-unfixed` to block on exploitable issues
+2. Run Trivy with `--severity CRITICAL,HIGH --exit-code 1 --ignore-unfixed` to
+   block on exploitable issues
 3. Generate an SBOM in CycloneDX format and store as a build artifact
 4. Upload SARIF results to GitHub Security tab for visibility
 5. Only push to ECR if the Trivy scan exits with code 0
-6. Tag the pushed image with the scan timestamp and Trivy DB version for audit traceability
+6. Tag the pushed image with the scan timestamp and Trivy DB version for audit
+   traceability
 
-**Pitfalls**: Scanning only the final stage misses vulnerable packages that were present in build stages and may have influenced the build. Run `trivy fs` on the build context separately. Caching the Trivy DB too aggressively (weekly) means newly published CVEs take days to appear in scans.
+**Pitfalls**: Scanning only the final stage misses vulnerable packages that were
+present in build stages and may have influenced the build. Run `trivy fs` on the
+build context separately. Caching the Trivy DB too aggressively (weekly) means
+newly published CVEs take days to appear in scans.
 
 ## Output Format
 

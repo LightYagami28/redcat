@@ -24,7 +24,8 @@ WebView SSL error handler, Conscrypt TrustManagerImpl, Certificate Transparency.
 
 ### `run_frida_bypass(package_name, device_id)` — Dynamic Frida bypass
 
-Injects JavaScript to bypass: TrustManagerImpl.verifyChain, OkHttp CertificatePinner.check,
+Injects JavaScript to bypass: TrustManagerImpl.verifyChain, OkHttp
+CertificatePinner.check,
 WebViewClient.onReceivedSslError.
 
 ### `run_objection_bypass(package_name)` — Objection framework bypass

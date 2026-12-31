@@ -1,12 +1,14 @@
 # Meterpreter 会话、转发与自动化
 
-本文档补充 Metasploit 在拿到 session 之后的操作方法。重点是判断什么时候需要持久交互、什么时候只需要一次性模块，以及如何避免 handler 或 session 管理失控。
+本文档补充 Metasploit 在拿到 session 之后的操作方法。重点是判断什么时候需要持久交互、什么时候只需要一次性模块，以及如何避免 handler
+或 session 管理失控。
 
 ---
 
 ## Session 管理
 
-拿到 shell 后先判断是否需要升级到 Meterpreter。普通 shell 适合执行少量命令；Meterpreter 更适合文件传输、路由、凭据、端口转发和后渗透模块。
+拿到 shell 后先判断是否需要升级到 Meterpreter。普通 shell 适合执行少量命令；Meterpreter
+更适合文件传输、路由、凭据、端口转发和后渗透模块。
 
 ```text
 sessions -l
@@ -39,7 +41,8 @@ set ExitOnSession false
 exploit -j
 ```
 
-如果需要在终端里长期保留 Metasploit，可放在 tmux/screen 中运行；在 Claude Code 内则优先使用 `interactive_session` 保持可读写的交互会话。
+如果需要在终端里长期保留 Metasploit，可放在 tmux/screen 中运行；在 Claude Code 内则优先使用
+`interactive_session` 保持可读写的交互会话。
 
 ---
 
@@ -122,7 +125,8 @@ creds_all
 
 ### Pass-the-Hash with PsExec
 
-PsExec 模块适合已有 SMB 凭据或 NTLM hash 的 Windows 横向。它不是漏洞利用前置枚举；使用前先确认 445 可达、目标允许远程服务创建、凭据具备管理员权限。
+PsExec 模块适合已有 SMB 凭据或 NTLM hash 的 Windows 横向。它不是漏洞利用前置枚举；使用前先确认 445
+可达、目标允许远程服务创建、凭据具备管理员权限。
 
 ```text
 use exploit/windows/smb/psexec
@@ -137,7 +141,8 @@ run
 
 ## Resource script 自动化
 
-`.rc` 文件适合重复搭建 handler、批量设置参数或把多个模块串成固定流程。不要把需要人工判断的后渗透步骤硬编码进 `.rc`，否则失败时很难知道停在哪一步。
+`.rc` 文件适合重复搭建 handler、批量设置参数或把多个模块串成固定流程。不要把需要人工判断的后渗透步骤硬编码进
+`.rc`，否则失败时很难知道停在哪一步。
 
 ```text
 use exploit/multi/handler

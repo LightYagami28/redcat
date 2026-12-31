@@ -1,6 +1,8 @@
 # Emergency Change Management
 
-Zero-day compensating controls bypass the standard Change Advisory Board (CAB) process under the Emergency Change procedure. Requirements for Emergency Change invocation:
+Zero-day compensating controls bypass the standard Change Advisory Board (CAB)
+process under the Emergency Change procedure. Requirements for Emergency Change
+invocation:
 
 | Criterion | Required |
 | --- | --- |
@@ -10,4 +12,5 @@ Zero-day compensating controls bypass the standard Change Advisory Board (CAB) p
 | Post-implementation review scheduled within 72 hours | Yes |
 | Standard CAB retrospective within 5 business days | Yes |
 
-The emergency change record must be created in the ITSM system even if approval is verbal — documentation follows within 2 hours.
+The emergency change record must be created in the ITSM system even if approval
+is verbal — documentation follows within 2 hours.

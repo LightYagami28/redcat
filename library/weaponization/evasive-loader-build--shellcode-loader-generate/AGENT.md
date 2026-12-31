@@ -10,7 +10,9 @@
 
 ## ✅ ALWAYS
 
-- 先读取组件库 [references/loader-components-db.json](references/loader-components-db.json) 再选组件
+- 先读取组件库
+  [references/loader-components-db.json](references/loader-components-db.json)
+  再选组件
 - ALWAYS 4 组件都必须明确选择（storage + allocator + copier + executor）
 - ALWAYS 使用 mingw 或对应交叉编译工具链验证编译
 - ALWAYS 新场景记录到 loader-scenarios.json

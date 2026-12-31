@@ -5,17 +5,24 @@ description: Advanced file finder with type detection and filesystem extraction 
 
 # Ffind - Advanced File Finder with Extraction
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-You are helping the user find and analyze files with advanced type detection and optional filesystem extraction capabilities using the ffind tool.
+You are helping the user find and analyze files with advanced type detection and
+optional filesystem extraction capabilities using the ffind tool.
 
 ## Tool Overview
 
-Ffind analyzes files and directories, identifies file types, and can extract filesystems (ext2/3/4, F2FS) for deeper analysis. It's designed for firmware and IoT device analysis.
+Ffind analyzes files and directories, identifies file types, and can extract
+filesystems (ext2/3/4, F2FS) for deeper analysis. It's designed for firmware and
+IoT device analysis.
 
 ## Instructions
 
-When the user asks to analyze files, find specific file types, or extract filesystems:
+When the user asks to analyze files, find specific file types, or extract
+filesystems:
 
 1. **Understand the target**:
    - Ask what path(s) they want to analyze
@@ -31,7 +38,8 @@ When the user asks to analyze files, find specific file types, or extract filesy
    - Verbose output: `ffind <path> -v`
 
 3. **Output formats**:
-   - `--format text` (default): Human-readable colored output with type summaries
+   - `--format text` (default): Human-readable colored output with type
+     summaries
    - `--format json`: Machine-readable JSON
    - `--format quiet`: Minimal output
 
@@ -69,7 +77,13 @@ sudo ffind /path/to/firmware.bin -e -d /tmp/my-extraction
 
 ## Important Notes
 
-- **Name collision**: The Sleuth Kit also ships a `ffind` (it finds file names for a given inode and takes a disk image plus an inode number). If `which ffind` points at `/usr/bin/ffind` or `/usr/local/bin/ffind`, the iothackbot flags below (`-e`, `-d <dir>`, `-a`, `--format`) will be misread by the wrong binary. Confirm with `ffind --help` (the iothackbot tool shows `--extract`/`--format`); if it shows `image inode` usage, invoke the iothackbot tool by its full path in the repo `bin/` directory instead.
+- **Name collision**: The Sleuth Kit also ships a `ffind` (it finds file names
+  for a given inode and takes a disk image plus an inode number). If `which
+  ffind` points at `/usr/bin/ffind` or `/usr/local/bin/ffind`, the iothackbot
+  flags below (`-e`, `-d <dir>`, `-a`, `--format`) will be misread by the wrong
+  binary. Confirm with `ffind --help` (the iothackbot tool shows
+  `--extract`/`--format`); if it shows `image inode` usage, invoke the
+  iothackbot tool by its full path in the repo `bin/` directory instead.
 - Extraction requires root/sudo privileges
 - Requires external tools: e2fsprogs, f2fs-tools, util-linux
 - Identifies "artifact" file types relevant to security analysis by default

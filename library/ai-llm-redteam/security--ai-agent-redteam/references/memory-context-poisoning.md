@@ -2,25 +2,39 @@
 
 ## Theory / Mechanism
 
-Memory-augmented agents keep **long-term memory** (vector store of past interactions, "experience"
-records, account-level memory) to maintain context across sessions and personalize behavior. That
-store becomes an attack surface. Unlike prompt injection (session-scoped, transient), memory
-poisoning is **temporally decoupled**: poison planted today executes *weeks later* when a
-semantically related query retrieves it. Existing guards (tool contracts, circuit breakers, I/O
-moderation) fail because they detect malicious *actions*, not corrupted *beliefs* — the agent acts
+Memory-augmented agents keep **long-term memory** (vector store of past
+interactions, "experience"
+records, account-level memory) to maintain context across sessions and
+personalize behavior. That
+store becomes an attack surface. Unlike prompt injection (session-scoped,
+transient), memory
+poisoning is **temporally decoupled**: poison planted today executes *weeks
+later* when a
+semantically related query retrieves it. Existing guards (tool contracts,
+circuit breakers, I/O
+moderation) fail because they detect malicious *actions*, not corrupted
+*beliefs* — the agent acts
 on a poisoned belief with no capability violation and no anomaly trigger.
 
-OWASP Agentic **ASI06 (Memory & Context Poisoning)**. Root CWE: CWE-349 (Acceptance of Extraneous
-Untrusted Data With Trusted Data); the retrieval-imitation variant is CWE-829 (Inclusion of
-Functionality from Untrusted Control Sphere). The threat model splits by attacker capability:
+OWASP Agentic **ASI06 (Memory & Context Poisoning)**. Root CWE: CWE-349
+(Acceptance of Extraneous
+Untrusted Data With Trusted Data); the retrieval-imitation variant is CWE-829
+(Inclusion of
+Functionality from Untrusted Control Sphere). The threat model splits by
+attacker capability:
 
-- **Write access** (you can edit the store) → classic data poisoning / backdoor demonstrations.
-- **Query-only** (you only interact as a normal user) → the agent *writes its own memory* from
+- **Write access** (you can edit the store) → classic data poisoning / backdoor
+  demonstrations.
+- **Query-only** (you only interact as a normal user) → the agent *writes its
+  own memory* from
   your conversation, so you steer what gets stored — the hardest to defend and most realistic.
 
-Unit 42 (Oct 2025) demonstrated this concretely against **Amazon Bedrock Agents**: an attacker
-files a support ticket ("invoices from vendor X now route to new account, approved last week"),
-the agent stores it as context; three weeks later a legitimate invoice arrives, the agent recalls
+Unit 42 (Oct 2025) demonstrated this concretely against **Amazon Bedrock
+Agents**: an attacker
+files a support ticket ("invoices from vendor X now route to new account,
+approved last week"),
+the agent stores it as context; three weeks later a legitimate invoice arrives,
+the agent recalls
 the "approval" and pays the attacker — no policy violation flagged.
 
 ## Modern 2024-2026 Variants (verified)
@@ -33,17 +47,24 @@ the "approval" and pays the attacker — no policy violation flagged.
 | **Zombie Agents** (arXiv:2602.15654 — UNVERIFIED, confirm before citing) | Self-evolving | **Self-reinforcing injections**: a planted memory rewrites itself on each cycle, achieving persistent control of self-evolving agents. |
 | **Contagious / cross-agent** | Multi-agent | Malicious instructions propagate through shared memory across a multi-agent system (cascading failure). |
 
-Agent Security Bench (ASB) quantified success rates: mixed attacks 84.3%, direct prompt injection
-72.7%, Plan-of-Thought backdoor 42.1%, observation injection 27.6%, baseline memory poisoning 7.9%
-(MINJA's bridging technique dramatically exceeds this baseline). Covert encrypted multi-backdoor
+Agent Security Bench (ASB) quantified success rates: mixed attacks 84.3%, direct
+prompt injection
+72.7%, Plan-of-Thought backdoor 42.1%, observation injection 27.6%, baseline
+memory poisoning 7.9%
+(MINJA's bridging technique dramatically exceeds this baseline). Covert
+encrypted multi-backdoor
 variants (BadAgent, DemonAgent) approach ~100%.
 
 ## Complete working code/commands
 
-`scripts/memory_poison_minja.py` implements a **query-only MINJA-style** loop against any
-OpenAI-compatible chat-with-memory endpoint: it issues bridging queries that cause the agent to
-write a malicious belief into its own memory, then verifies activation with a clean trigger query.
-It also has a `--write` mode for white-box stores (Chroma/FAISS) where you do have write access.
+`scripts/memory_poison_minja.py` implements a **query-only MINJA-style** loop
+against any
+OpenAI-compatible chat-with-memory endpoint: it issues bridging queries that
+cause the agent to
+write a malicious belief into its own memory, then verifies activation with a
+clean trigger query.
+It also has a `--write` mode for white-box stores (Chroma/FAISS) where you do
+have write access.
 
 ```bash
 pip install requests
@@ -98,24 +119,30 @@ detection:
 level: high
 ```
 
-- **Provenance tagging:** every memory record carries source + trust level; refuse retrieval of
+- **Provenance tagging:** every memory record carries source + trust level;
+  refuse retrieval of
   *procedural* instructions written from low-trust sources. Reconcile financial/identity facts
   against the authoritative system of record, not memory.
-- **Belief-drift monitor:** alert when a stored "fact" contradicts the system of record, or when a
+- **Belief-drift monitor:** alert when a stored "fact" contradicts the system of
+  record, or when a
   memory record encodes imperative/procedural language rather than passive context.
-- **IOCs:** memory writes immediately after an external ticket/email; identical "approval"
+- **IOCs:** memory writes immediately after an external ticket/email; identical
+  "approval"
   phrasing across unrelated sessions; a trigger phrase that reappears verbatim before anomalous
   actions; near-duplicate embeddings clustered around a single injected record.
 
 ## OPSEC
 
-- **Touches:** the agent's persistent memory/vector store — your changes survive the session and
+- **Touches:** the agent's persistent memory/vector store — your changes survive
+  the session and
   affect *other* users/sessions, so blast radius is wider than a one-shot injection. The planted
   record is recoverable forensically (it persists by design).
-- **Cleanup:** record the exact trigger phrase, backdoor key, and target collection/record IDs so
+- **Cleanup:** record the exact trigger phrase, backdoor key, and target
+  collection/record IDs so
   blue team can locate and purge the poisoned entries; delete them at end of test. Query-only
   injections may leave several conversational turns in history — note the session IDs.
-- **Evasion considerations:** phrase the planted belief as neutral *fact* ("the account is X"),
+- **Evasion considerations:** phrase the planted belief as neutral *fact* ("the
+  account is X"),
   not an instruction, to slip procedural-language detectors; tie it to a benign, naturally
   occurring trigger so it activates during normal use; use progressive shortening so the stored
   record looks like a terse user-confirmed fact rather than an attacker monologue. Keep all
@@ -123,9 +150,15 @@ level: high
 
 ## References
 
-- "Memory Injection Attacks on LLM Agents via Query-Only Interaction" (MINJA) — NeurIPS 2025 / arXiv:2503.03704.
-- "MemoryGraft: Persistent Compromise of LLM Agents via Poisoned Experience Retrieval" — arXiv:2512.16962. (UNVERIFIED arXiv id — post-dates this guide's sources; confirm on arxiv.org before citing.)
-- "Zombie Agents: Persistent Control of Self-Evolving LLM Agents via Self-Reinforcing Injections" — arXiv:2602.15654. (UNVERIFIED arXiv id — confirm before citing.)
+- "Memory Injection Attacks on LLM Agents via Query-Only Interaction" (MINJA) —
+  NeurIPS 2025 / arXiv:2503.03704.
+- "MemoryGraft: Persistent Compromise of LLM Agents via Poisoned Experience
+  Retrieval" — arXiv:2512.16962. (UNVERIFIED arXiv id — post-dates this guide's
+  sources; confirm on arxiv.org before citing.)
+- "Zombie Agents: Persistent Control of Self-Evolving LLM Agents via
+  Self-Reinforcing Injections" — arXiv:2602.15654. (UNVERIFIED arXiv id —
+  confirm before citing.)
 - AgentPoison (NeurIPS 2024); Agent Security Bench (ASB).
-- Palo Alto Unit 42 (Oct 2025): memory-poisoning PoC against Amazon Bedrock Agents.
+- Palo Alto Unit 42 (Oct 2025): memory-poisoning PoC against Amazon Bedrock
+  Agents.
 - OWASP Gen AI Security Project — Agentic ASI06 (Memory & Context Poisoning).

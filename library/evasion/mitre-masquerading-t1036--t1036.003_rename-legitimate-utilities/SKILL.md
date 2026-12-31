@@ -57,7 +57,15 @@ severity_boost:
 
 ## High-Level Description
 
-Adversaries may rename legitimate / system utilities to try to evade security mechanisms concerning the usage of those utilities. Security monitoring and control mechanisms may be in place for legitimate utilities adversaries are capable of abusing, including both built-in binaries and tools such as PSExec, AutoHotKey, and IronPython. It may be possible to bypass those security mechanisms by renaming the utility prior to utilization (ex: rename <code>rundll32.exe</code>). An alternative case occurs when a legitimate utility is copied or moved to a different directory and renamed to avoid detections based on these utilities executing from non-standard paths.
+Adversaries may rename legitimate / system utilities to try to evade security
+mechanisms concerning the usage of those utilities. Security monitoring and
+control mechanisms may be in place for legitimate utilities adversaries are
+capable of abusing, including both built-in binaries and tools such as PSExec,
+AutoHotKey, and IronPython. It may be possible to bypass those security
+mechanisms by renaming the utility prior to utilization (ex: rename
+<code>rundll32.exe</code>). An alternative case occurs when a legitimate utility
+is copied or moved to a different directory and renamed to avoid detections
+based on these utilities executing from non-standard paths.
 
 ## Kill Chain Phase
 
@@ -67,7 +75,8 @@ Adversaries may rename legitimate / system utilities to try to evade security me
 
 ## What to Check
 
-- [ ] Identify if Rename Legitimate Utilities technique is applicable to target environment
+- [ ] Identify if Rename Legitimate Utilities technique is applicable to target
+  environment
 - [ ] Check Linux systems for indicators of Rename Legitimate Utilities
 - [ ] Check macOS systems for indicators of Rename Legitimate Utilities
 - [ ] Check Windows systems for indicators of Rename Legitimate Utilities
@@ -78,13 +87,17 @@ Adversaries may rename legitimate / system utilities to try to evade security me
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Masquerading as Windows LSASS process
 
-Copies cmd.exe, renames it, and launches it to masquerade as an instance of lsass.exe.
+Copies cmd.exe, renames it, and launches it to masquerade as an instance of
+lsass.exe.
 
-Upon execution, cmd will be launched by powershell. If using Invoke-AtomicTest, The test will hang until the 120 second timeout cancels the session
+Upon execution, cmd will be launched by powershell. If using Invoke-AtomicTest,
+The test will hang until the 120 second timeout cancels the session
 
 **Supported Platforms:** windows
 
@@ -95,7 +108,8 @@ copy %SystemRoot%\System32\cmd.exe %SystemRoot%\Temp\lsass.exe
 
 ### Atomic Test 2: Masquerading as FreeBSD or Linux crond process
 
-Copies sh process, renames it as crond, and executes it to masquerade as the cron daemon.
+Copies sh process, renames it as crond, and executes it to masquerade as the
+cron daemon.
 
 Upon successful execution, sh is renamed to `crond` and executed.
 
@@ -108,9 +122,11 @@ echo 'sleep 5' | /tmp/crond
 
 ### Atomic Test 3: Masquerading - cscript.exe running as notepad.exe
 
-Copies cscript.exe, renames it, and launches it to masquerade as an instance of notepad.exe.
+Copies cscript.exe, renames it, and launches it to masquerade as an instance of
+notepad.exe.
 
-Upon successful execution, cscript.exe is renamed as notepad.exe and executed from non-standard path.
+Upon successful execution, cscript.exe is renamed as notepad.exe and executed
+from non-standard path.
 
 **Supported Platforms:** windows
 
@@ -121,9 +137,11 @@ cmd.exe /c %APPDATA%\notepad.exe /B
 
 ### Atomic Test 4: Masquerading - wscript.exe running as svchost.exe
 
-Copies wscript.exe, renames it, and launches it to masquerade as an instance of svchost.exe.
+Copies wscript.exe, renames it, and launches it to masquerade as an instance of
+svchost.exe.
 
-Upon execution, no windows will remain open but wscript will have been renamed to svchost and ran out of the temp folder
+Upon execution, no windows will remain open but wscript will have been renamed
+to svchost and ran out of the temp folder
 
 **Supported Platforms:** windows
 
@@ -138,9 +156,11 @@ cmd.exe /c %APPDATA%\svchost.exe "PathToAtomicsFolder\..\ExternalPayloads\T1036.
 
 ### Atomic Test 5: Masquerading - powershell.exe running as taskhostw.exe
 
-Copies powershell.exe, renames it, and launches it to masquerade as an instance of taskhostw.exe.
+Copies powershell.exe, renames it, and launches it to masquerade as an instance
+of taskhostw.exe.
 
-Upon successful execution, powershell.exe is renamed as taskhostw.exe and executed from non-standard path.
+Upon successful execution, powershell.exe is renamed as taskhostw.exe and
+executed from non-standard path.
 
 **Supported Platforms:** windows
 
@@ -153,17 +173,23 @@ cmd.exe /K %APPDATA%\taskhostw.exe
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Rename Legitimate Utilities by examining the target platforms (Linux, macOS, Windows).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Rename Legitimate Utilities by examining the target platforms
+   (Linux, macOS, Windows).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1036.003 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1036.003 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1022 Restrict File and Directory Permissions
 
-Use file system access controls to protect folders such as `C:\Windows\System32`.
+Use file system access controls to protect folders such as
+`C:\Windows\System32`.
 
 ## Detection
 
@@ -183,12 +209,19 @@ Use file system access controls to protect folders such as `C:\Windows\System32`
 
 ## References
 
-- [Twitter ItsReallyNick Masquerading Update](https://x.com/ItsReallyNick/status/1055321652777619457)
-- [Elastic Masquerade Ball](https://www.elastic.co/blog/how-hunt-masquerade-ball)
-- [F-Secure CozyDuke](https://www.f-secure.com/documents/996508/1030745/CozyDuke)
+- [Twitter ItsReallyNick Masquerading
+  Update](https://x.com/ItsReallyNick/status/1055321652777619457)
+- [Elastic Masquerade
+  Ball](https://www.elastic.co/blog/how-hunt-masquerade-ball)
+- [F-Secure
+  CozyDuke](https://www.f-secure.com/documents/996508/1030745/CozyDuke)
 - [LOLBAS Main Site](https://lolbas-project.github.io/)
-- [Huntress Python Malware 2025](https://www.huntress.com/blog/snakes-on-a-domain-an-analysis-of-a-python-malware-loader)
-- [Splunk Detect Renamed PSExec](https://research.splunk.com/endpoint/683e6196-b8e8-11eb-9a79-acde48001122/)
-- [The DFIR Report AutoHotKey 2023](https://thedfirreport.com/2023/02/06/collect-exfiltrate-sleep-repeat/)
-- [Atomic Red Team - T1036.003](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1036.003)
+- [Huntress Python Malware
+  2025](https://www.huntress.com/blog/snakes-on-a-domain-an-analysis-of-a-python-malware-loader)
+- [Splunk Detect Renamed
+  PSExec](https://research.splunk.com/endpoint/683e6196-b8e8-11eb-9a79-acde48001122/)
+- [The DFIR Report AutoHotKey
+  2023](https://thedfirreport.com/2023/02/06/collect-exfiltrate-sleep-repeat/)
+- [Atomic Red Team -
+  T1036.003](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1036.003)
 - [MITRE ATT&CK - T1036.003](https://attack.mitre.org/techniques/T1036/003)

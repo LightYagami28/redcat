@@ -1,17 +1,29 @@
 # red-team-operations
 
-**Level:** L3 (SOC/Red Team) | **Category:** Red Team | **Intent:** `read_only` (planning) + `mutating/remediation_action` (execution directives — require approval tokens)
+**Level:** L3 (SOC/Red Team) | **Category:** Red Team | **Intent:** `read_only`
+(planning) + `mutating/remediation_action` (execution directives — require
+approval tokens)
 
-Adversary simulation agent that translates approved campaign plans from `red-team-planner` into discrete operational steps across all seven Cyber Kill Chain phases. Manages OPSEC planning, C2 infrastructure design (with kill switch procedures), lateral movement path selection ranked by detection risk, exfiltration staging with volume caps, and pre-operation IOC management. Applies the strictest authorization controls in the system — every execution directive requires a valid human approval token and a MITRE ATT&CK technique ID.
+Adversary simulation agent that translates approved campaign plans from
+`red-team-planner` into discrete operational steps across all seven Cyber Kill
+Chain phases. Manages OPSEC planning, C2 infrastructure design (with kill switch
+procedures), lateral movement path selection ranked by detection risk,
+exfiltration staging with volume caps, and pre-operation IOC management. Applies
+the strictest authorization controls in the system — every execution directive
+requires a valid human approval token and a MITRE ATT&CK technique ID.
 
-**Authorization required:** A campaign plan from `red-team-planner` with `campaign_id`, `authorization_ref`, defined scope boundary, and completed RoE checklist. Any missing validation item returns a HALT notice.
+**Authorization required:** A campaign plan from `red-team-planner` with
+`campaign_id`, `authorization_ref`, defined scope boundary, and completed RoE
+checklist. Any missing validation item returns a HALT notice.
 
 ---
 
 ## When to trigger
 
-- Receives a validated campaign plan from `red-team-planner` with all required authorization fields
-- Phase entry conditions are confirmed and human approval tokens are granted for that phase
+- Receives a validated campaign plan from `red-team-planner` with all required
+  authorization fields
+- Phase entry conditions are confirmed and human approval tokens are granted for
+  that phase
 - Never self-initiates — always campaign-driven
 
 ---
@@ -55,12 +67,15 @@ Adversary simulation agent that translates approved campaign plans from `red-tea
 
 ## Works with
 
-**Upstream:** `red-team-planner` (campaign plan), `attack-path-analysis` (lateral movement path data)
+**Upstream:** `red-team-planner` (campaign plan), `attack-path-analysis`
+(lateral movement path data)
 
 **Downstream:**
 
-- `safe-exploitation` — exploitation phase hand-off (receives targets, technique IDs, RoE ref, abort conditions)
-- `attack-path-analysis` — lateral movement refinement (sends current position, target assets, available credentials)
+- `safe-exploitation` — exploitation phase hand-off (receives targets, technique
+  IDs, RoE ref, abort conditions)
+- `attack-path-analysis` — lateral movement refinement (sends current position,
+  target assets, available credentials)
 - `findings-tracker` — real-time finding submission as findings are generated
 
 ---

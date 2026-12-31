@@ -20,12 +20,16 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 
 # Kaido (Caido) Proxy Integration Skill
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
 - When Claude needs to intercept and analyze HTTP traffic through Kaido proxy.
-- When automating request modification and replay attacks against target endpoints.
+- When automating request modification and replay attacks against target
+  endpoints.
 - When Burp Suite is unavailable and Kaido is the primary interception proxy.
 
 ## Prerequisites
@@ -172,5 +176,6 @@ flowchart TD
 
 ## References
 
-- Source: [Critical Thinking Ep. 166](http://www.youtube.com/watch?v=qTX9u-EsjmM) [13:46]
+- Source: [Critical Thinking Ep.
+  166](http://www.youtube.com/watch?v=qTX9u-EsjmM) [13:46]
 - Caido Docs: [https://docs.caido.io/](https://docs.caido.io/)

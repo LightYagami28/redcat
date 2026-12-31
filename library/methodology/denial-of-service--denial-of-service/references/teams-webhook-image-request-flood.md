@@ -2,23 +2,35 @@
 
 ## Overview
 
-Messaging platforms supporting incoming webhooks that render HTML (including `<img>` tags) may perform server-side GET requests to resolve external image URLs when channel is loaded. Without rate limiting, attacker with webhook access floods target server by embedding many broken image references in a single message. Flood amplified by each user loading the affected channel.
+Messaging platforms supporting incoming webhooks that render HTML (including
+`<img>` tags) may perform server-side GET requests to resolve external image
+URLs when channel is loaded. Without rate limiting, attacker with webhook access
+floods target server by embedding many broken image references in a single
+message. Flood amplified by each user loading the affected channel.
 
 ## Indicators of Vulnerability
 
 - Webhook endpoint accepts HTML message bodies with `<img src="..."/>` tags
-- Platform backend fetches external image URLs server-side (not delegated to client browser)
-- No rate limit on outbound image resolution requests per message or channel load
+- Platform backend fetches external image URLs server-side (not delegated to
+  client browser)
+- No rate limit on outbound image resolution requests per message or channel
+  load
 - No validation of external URL destinations in image tags
-- CDN deduplication bypassable via unique query strings on otherwise identical URLs
+- CDN deduplication bypassable via unique query strings on otherwise identical
+  URLs
 
 ## Exploitation Methodology
 
-1. Obtain authenticated webhook access (e.g., Incoming Webhook integration on channel)
-2. Craft HTML message body with many `<img>` tags referencing victim target URL. Append unique query string per image URL to defeat CDN-level caching — without this, platform may coalesce identical URLs into single request
-3. Send crafted message to one or more channels. Each channel load fires all image resolution requests simultaneously
+1. Obtain authenticated webhook access (e.g., Incoming Webhook integration on
+   channel)
+2. Craft HTML message body with many `<img>` tags referencing victim target URL.
+   Append unique query string per image URL to defeat CDN-level caching —
+   without this, platform may coalesce identical URLs into single request
+3. Send crafted message to one or more channels. Each channel load fires all
+   image resolution requests simultaneously
 4. Each user opening/reloading affected channel triggers flood toward victim
-5. Correlate source IPs against platform's known backend egress ranges for attribution
+5. Correlate source IPs against platform's known backend egress ranges for
+   attribution
 
 ## Example Requests and Responses
 
@@ -60,10 +72,14 @@ Multiple channels × multiple users = multiplicative amplification
 ## Validation and Impact Demonstration
 
 **CONFIRM**
-Send single webhook message with one `<img src="http://target.example.com?q=UNIQUE"/>` and verify target receives inbound GET from platform's backend IP range.
+Send single webhook message with one `<img
+src="http://target.example.com?q=UNIQUE"/>` and verify target receives inbound
+GET from platform's backend IP range.
 
 **EXPLOIT**
-Scale to 140 image tags with unique `q=` values, send across multiple channels, trigger loads. Confirm 2,600+ requests arrive in short window from platform's egress IPs.
+Scale to 140 image tags with unique `q=` values, send across multiple channels,
+trigger loads. Confirm 2,600+ requests arrive in short window from platform's
+egress IPs.
 
 **POC**
 
@@ -88,8 +104,13 @@ for _ in range(NUM_MESSAGES):
 
 ## Key Takeaways
 
-- Platforms resolving image URLs server-side act as inadvertent request amplifiers against arbitrary targets.
-- Unique query string (`?q=RANDOM`) essential — CDN caching collapses identical URLs into single request, eliminating flood effect.
-- Flood scales with channels targeted and users loading them — most impactful in large internal deployments.
-- Attribution straightforward: victim logs show platform's backend egress IPs, not attacker's.
-- Typically low severity (requires authenticated webhook access) but practical in internal pentest scenarios.
+- Platforms resolving image URLs server-side act as inadvertent request
+  amplifiers against arbitrary targets.
+- Unique query string (`?q=RANDOM`) essential — CDN caching collapses identical
+  URLs into single request, eliminating flood effect.
+- Flood scales with channels targeted and users loading them — most impactful in
+  large internal deployments.
+- Attribution straightforward: victim logs show platform's backend egress IPs,
+  not attacker's.
+- Typically low severity (requires authenticated webhook access) but practical
+  in internal pentest scenarios.

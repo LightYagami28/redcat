@@ -5,13 +5,20 @@ description: "Evil Twin / KARMA / Mana access point methodology — rogue AP con
 
 # Evil Twin / KARMA / Mana
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Stand up an AP that looks like (or is more attractive than) the legitimate target. Clients associate, you become their gateway, you intercept everything. The classic "captive portal at the airport" attack pattern, scaled to whatever the engagement requires.
+Stand up an AP that looks like (or is more attractive than) the legitimate
+target. Clients associate, you become their gateway, you intercept everything.
+The classic "captive portal at the airport" attack pattern, scaled to whatever
+the engagement requires.
 
 ## Quick Workflow
 
-1. Discover target ESSID(s) clients are looking for (PNL — Preferred Network List)
+1. Discover target ESSID(s) clients are looking for (PNL — Preferred Network
+   List)
 2. Stand up rogue AP advertising matching ESSID(s)
 3. (Optional) Deauth clients off legitimate AP to push them toward yours
 4. Run captive portal / transparent MITM
@@ -82,7 +89,9 @@ EOF
 sudo hostapd-mana /tmp/karma.conf
 ```
 
-Modern clients with MAC randomization probe with random MACs and a randomized PNL — KARMA's universal-yes response is now triggers on probes the client wouldn't actually associate to. Use Mana for better selectivity.
+Modern clients with MAC randomization probe with random MACs and a randomized
+PNL — KARMA's universal-yes response is now triggers on probes the client
+wouldn't actually associate to. Use Mana for better selectivity.
 
 ## Mana — Selective Per-Client Response
 
@@ -100,7 +109,9 @@ EOF
 sudo hostapd-mana /tmp/mana.conf
 ```
 
-Mana tracks MAC → ESSID-probe-list. When that MAC associates, Mana picks one realistic ESSID from its observed probe list and responds consistently. Defeats KARMA-aware client-side mitigations.
+Mana tracks MAC → ESSID-probe-list. When that MAC associates, Mana picks one
+realistic ESSID from its observed probe list and responds consistently. Defeats
+KARMA-aware client-side mitigations.
 
 ## Known Beacons Attack
 
@@ -110,7 +121,9 @@ eaphammer --essid-file likely_essids.txt --hostile-portal
 # likely_essids.txt: airport, cafe, hotel, office defaults from open intel
 ```
 
-Beacons attract spontaneous association from devices whose PNLs include these names. Useful when you don't see probes (modern devices broadcast fewer probes than they used to).
+Beacons attract spontaneous association from devices whose PNLs include these
+names. Useful when you don't see probes (modern devices broadcast fewer probes
+than they used to).
 
 ## Deauth Coercion
 
@@ -121,9 +134,12 @@ Push existing clients off legitimate AP to your evil twin:
 sudo aireplay-ng --deauth 10 -a <legitimate-BSSID> wlan0_mon2
 ```
 
-Combined with stronger signal (closer position) or higher TX power on your AP, the client roams to you on reconnection.
+Combined with stronger signal (closer position) or higher TX power on your AP,
+the client roams to you on reconnection.
 
-**Detection trade-off:** broadcast deauth is loud; targeted single-client deauth is quieter. PMF (802.11w) blocks unencrypted deauth — see `offensive-deauth-disassoc`.
+**Detection trade-off:** broadcast deauth is loud; targeted single-client deauth
+is quieter. PMF (802.11w) blocks unencrypted deauth — see
+`offensive-deauth-disassoc`.
 
 ## Captive Portal / Credential Capture
 
@@ -140,7 +156,8 @@ iptables -t nat -A POSTROUTING -j MASQUERADE
 python3 -m flask run --host=10.10.10.1 --port=8080
 ```
 
-For high-fidelity portals, mirror the legitimate captive portal's HTML/CSS exactly. Most users skim, don't read URLs.
+For high-fidelity portals, mirror the legitimate captive portal's HTML/CSS
+exactly. Most users skim, don't read URLs.
 
 ## Post-Association MITM
 
@@ -154,7 +171,8 @@ mitmproxy --mode transparent --showhost --ssl-insecure
 sudo bettercap -iface wlan0 -eval "set arp.spoof.targets *; arp.spoof on; net.sniff on; http.proxy on"
 ```
 
-Without portal-level CA install, modern HTTPS / HSTS / certificate pinning prevents most TLS interception. Useful targets:
+Without portal-level CA install, modern HTTPS / HSTS / certificate pinning
+prevents most TLS interception. Useful targets:
 
 - Captive portal cleartext flows
 - Apps with broken pinning (run `offensive-mobile` skills against the app)
@@ -163,7 +181,8 @@ Without portal-level CA install, modern HTTPS / HSTS / certificate pinning preve
 
 ## MAC Randomization Defeat
 
-iOS, recent Android, and Windows 11 randomize MACs per network. They still leak per-network stable identifiers in:
+iOS, recent Android, and Windows 11 randomize MACs per network. They still leak
+per-network stable identifiers in:
 
 - Per-SSID MAC consistency (same MAC for same SSID over time)
 - Probe sequence numbers
@@ -185,7 +204,8 @@ hcxdumptool -i wlan0mon --enable_status=15 --rds=2
 | Beacon timing inconsistency vs real AP | Match beacon interval, IE order |
 | Captive portal HTML differs from real portal | Mirror exactly, refresh weekly |
 
-Modern enterprise WIPS will flag KARMA almost immediately. Mana + matched BSSID is harder to detect without active de-cloaking by defenders.
+Modern enterprise WIPS will flag KARMA almost immediately. Mana + matched BSSID
+is harder to detect without active de-cloaking by defenders.
 
 ## Engagement Cheatsheet
 
@@ -219,4 +239,5 @@ mitmproxy --mode transparent --showhost --ssl-insecure
 - airgeddon: github.com/v1s1t0r1sh3r3/airgeddon
 - KARMA / Mana original talks (DEF CON, Sensepost research)
 - "Probing into the Past" research on PNL exploitation
-- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>
+- Source:
+  <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

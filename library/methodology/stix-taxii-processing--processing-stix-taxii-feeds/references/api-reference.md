@@ -2,7 +2,9 @@
 
 ## Overview
 
-Discovers TAXII 2.1 servers, fetches STIX 2.1 bundles with pagination, parses and validates objects by type, extracts IOCs from indicator patterns, and builds relationship graphs.
+Discovers TAXII 2.1 servers, fetches STIX 2.1 bundles with pagination, parses
+and validates objects by type, extracts IOCs from indicator patterns, and builds
+relationship graphs.
 
 ## Dependencies
 
@@ -28,7 +30,8 @@ Fetches all STIX objects from a collection with pagination via `as_pages`.
 
 ### `parse_stix_bundle(bundle_data)`
 
-Parses and categorizes STIX objects: indicators, malware, threat-actors, attack-patterns, campaigns, relationships, identities.
+Parses and categorizes STIX objects: indicators, malware, threat-actors,
+attack-patterns, campaigns, relationships, identities.
 
 - **Returns**: `dict` with `categories` and `parse_errors`
 
@@ -41,7 +44,8 @@ Extracts actionable IOCs from STIX indicator patterns using regex.
 
 ### `build_relationship_graph(parsed_bundle)`
 
-Maps STIX relationship objects into a graph of source -> [{relationship, target}].
+Maps STIX relationship objects into a graph of source -> [{relationship,
+target}].
 
 - **Returns**: `dict[str, list[dict]]`
 

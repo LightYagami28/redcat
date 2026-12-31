@@ -5,9 +5,14 @@ description: Maintain bidirectional netcat-style TCP communications with persist
 
 # OpenCROW I/O - Netcat Async
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Prefer the `opencrow-netcat-mcp` server for session lifecycle, reads, and writes. Fall back to `scripts/ncx` only when you need to inspect or debug the backend directly.
+Prefer the `opencrow-netcat-mcp` server for session lifecycle, reads, and
+writes. Fall back to `scripts/ncx` only when you need to inspect or debug the
+backend directly.
 
 ## MCP First
 
@@ -18,14 +23,17 @@ Prefer the `opencrow-netcat-mcp` server for session lifecycle, reads, and writes
   - `session_read`
   - `session_status`
   - `session_stop`
-- Keep one named session per target flow so the MCP server can report stable artifacts under `/tmp/codex-nc-async/<name>/`.
+- Keep one named session per target flow so the MCP server can report stable
+  artifacts under `/tmp/codex-nc-async/<name>/`.
 
-Use `scripts/ncx` to manage long-lived TCP sessions instead of one-shot `nc` invocations when you are operating outside MCP.
+Use `scripts/ncx` to manage long-lived TCP sessions instead of one-shot `nc`
+invocations when you are operating outside MCP.
 
 ## Workflow
 
 1. Start a named session.
-2. Send one or more payloads while the daemon keeps receiving output asynchronously.
+2. Send one or more payloads while the daemon keeps receiving output
+   asynchronously.
 3. Read logs (`tail` for recent data, `follow` for streaming).
 4. Stop the session when done.
 
@@ -53,7 +61,8 @@ scripts/ncx stop --name demo
 
 ## Operational Rules
 
-- Use one session per target/service flow (`--name` scoped per host+port interaction).
+- Use one session per target/service flow (`--name` scoped per host+port
+  interaction).
 - Prefer `--newline` for interactive text protocols.
 - Read with `--tail` before `--follow` to avoid missing context.
 - Stop sessions explicitly to avoid stale daemons.

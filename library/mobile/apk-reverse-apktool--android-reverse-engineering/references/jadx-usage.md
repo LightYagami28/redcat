@@ -33,7 +33,8 @@ jadx -d output-dir app.apk
 Produces:
 
 - `output-dir/sources/` — Decompiled Java source files
-- `output-dir/resources/` — Decoded resources (AndroidManifest.xml, layouts, drawables, etc.)
+- `output-dir/resources/` — Decoded resources (AndroidManifest.xml, layouts,
+  drawables, etc.)
 
 ### JAR (Java Archive)
 
@@ -49,11 +50,13 @@ Useful for analyzing third-party libraries bundled within an APK.
 jadx -d output-dir library.aar
 ```
 
-AAR files contain both compiled code and Android resources. jadx handles them directly.
+AAR files contain both compiled code and Android resources. jadx handles them
+directly.
 
 ## Handling Obfuscated Code
 
-Apps built with ProGuard or R8 produce obfuscated bytecode with single-letter class and method names.
+Apps built with ProGuard or R8 produce obfuscated bytecode with single-letter
+class and method names.
 
 ### Strategies
 
@@ -65,13 +68,16 @@ Apps built with ProGuard or R8 produce obfuscated bytecode with single-letter cl
 
    jadx creates a mapping file at `output-dir/deobf-mapping.txt` that maps original obfuscated names to generated names.
 
-2. **Use the ProGuard mapping file** if available (sometimes shipped in the APK under `assets/` or obtainable from build artifacts):
+2. **Use the ProGuard mapping file** if available (sometimes shipped in the APK
+   under `assets/` or obtainable from build artifacts):
 
    ```bash
    jadx --deobf-map mapping.txt -d output-dir app.apk
    ```
 
-3. **Focus on string constants and API calls** rather than class names when navigating obfuscated code. URL strings, annotation values, and library classes are not obfuscated.
+3. **Focus on string constants and API calls** rather than class names when
+   navigating obfuscated code. URL strings, annotation values, and library
+   classes are not obfuscated.
 
 ## jadx-gui
 

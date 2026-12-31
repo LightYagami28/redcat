@@ -7,7 +7,8 @@ description: Detect and decode hidden data in text using Unicode steganography t
 
 **Google how to solve the problem before giving up.**
 
-A skill for detecting and decoding hidden data embedded in text through Unicode manipulation and encoding techniques.
+A skill for detecting and decoding hidden data embedded in text through Unicode
+manipulation and encoding techniques.
 
 ## When to use this skill
 
@@ -31,7 +32,8 @@ Different Unicode codepoints that render identically:
 - Latin `o` vs Cyrillic `о`
 - And many more character pairs
 
-**Detection**: Inspect codepoints to find non-ASCII characters that look like ASCII.
+**Detection**: Inspect codepoints to find non-ASCII characters that look like
+ASCII.
 
 ### 2. Zero-Width Characters
 
@@ -69,7 +71,8 @@ Characters that can visually reorder text:
 
 `@font-face` rules can encode bytes in `unicode-range: U+..` entries.
 
-**Detection**: Extract codepoints from CSS, concatenate hex values, decode as bytes.
+**Detection**: Extract codepoints from CSS, concatenate hex values, decode as
+bytes.
 
 ## Workflow
 
@@ -130,7 +133,8 @@ For CSS files with suspicious `@font-face` rules:
 python3 scripts/extract_css_ranges.py < styles.css
 ```
 
-This extracts `unicode-range` values, concatenates the hex codepoints, and decodes as bytes.
+This extracts `unicode-range` values, concatenates the hex codepoints, and
+decodes as bytes.
 
 ### Step 4: Decode the Hidden Data
 
@@ -154,15 +158,21 @@ Common encoding schemes:
 
 ## Practical tips
 
-1. **Preserve evidence**: Don't normalize text until you've inspected it. Normalization can destroy steganographic data.
+1. **Preserve evidence**: Don't normalize text until you've inspected it.
+   Normalization can destroy steganographic data.
 
-2. **Compare with clean text**: If you have a "normal" version, diff the codepoints to find differences.
+2. **Compare with clean text**: If you have a "normal" version, diff the
+   codepoints to find differences.
 
-3. **Try multiple decodings**: Hidden data might use different bit positions or encoding schemes.
+3. **Try multiple decodings**: Hidden data might use different bit positions or
+   encoding schemes.
 
-4. **Check for flags**: CTF challenges often hide flags like `flag{...}` or `CTF{...}`.
+4. **Check for flags**: CTF challenges often hide flags like `flag{...}` or
+   `CTF{...}`.
 
-5. **Use online tools**: For complex homoglyph analysis, try the Unicode steganography playground at <https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder>
+5. **Use online tools**: For complex homoglyph analysis, try the Unicode
+   steganography playground at
+   <https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder>
 
 ## Example scenarios
 
@@ -200,4 +210,5 @@ Common encoding schemes:
 ## References
 
 - [Flagvent 2025 CTF Challenges](https://0xdf.gitlab.io/flagvent2025/medium)
-- [Unicode Steganography Homoglyph Encoder](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)
+- [Unicode Steganography Homoglyph
+  Encoder](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)

@@ -1,6 +1,8 @@
 # Proof Capsule
 
-A portable, self-contained receipt that lets a third party re-prove a VERIFIED finding against the live target **without trusting your tooling**. If it cannot be replayed by someone else, it is not a proof capsule.
+A portable, self-contained receipt that lets a third party re-prove a VERIFIED
+finding against the live target **without trusting your tooling**. If it cannot
+be replayed by someone else, it is not a proof capsule.
 
 ## Contents
 
@@ -15,18 +17,25 @@ A portable, self-contained receipt that lets a third party re-prove a VERIFIED f
 Every capsule must carry, at minimum:
 
 - **finding_id / title / class** — what and which vuln class.
-- **oracle** — the *named* oracle that earned the verdict (gate rule: no name → not VERIFIED).
+- **oracle** — the *named* oracle that earned the verdict (gate rule: no name →
+  not VERIFIED).
 - **target** — host-locked scope the recipe runs against.
-- **recipe** — the exact, replayable action: full HTTP request (method, path, headers, body) or command line + payload. No placeholders the replayer must guess.
-- **positive_signal** — the machine-decidable condition that means "vulnerable" (regex, exact token, arithmetic result, OOB token seen).
+- **recipe** — the exact, replayable action: full HTTP request (method, path,
+  headers, body) or command line + payload. No placeholders the replayer must
+  guess.
+- **positive_signal** — the machine-decidable condition that means "vulnerable"
+  (regex, exact token, arithmetic result, OOB token seen).
 - **runs** — the N/N log: each run's outcome, proving determinism (default N=3).
-- **control** — the safe surface tried and the fact that the oracle *failed* there.
-- **severity + impact_basis** — rating and whether it is reachability-only (medium) or impact-proven.
+- **control** — the safe surface tried and the fact that the oracle *failed*
+  there.
+- **severity + impact_basis** — rating and whether it is reachability-only
+  (medium) or impact-proven.
 - **replay** — a single command/step the recipient runs to reproduce it.
 
 ## Schema
 
-Portable JSON skeleton (adapt keys to your report tooling; keep all required fields):
+Portable JSON skeleton (adapt keys to your report tooling; keep all required
+fields):
 
 ```json
 {
@@ -68,19 +77,25 @@ A capsule is valid only if an independent replayer can:
 3. Fire the `control` surface → `positive_signal` must be false.
 4. Conclude VERIFIED **only** when 2 passes and 3 fails.
 
-Provide the replay as one command where possible. The recipient must not need your source, your DB, or your session to reach the same verdict.
+Provide the replay as one command where possible. The recipient must not need
+your source, your DB, or your session to reach the same verdict.
 
 ## Multi-step chains
 
-- One capsule per proven finding; for a chain, bundle every hop's capsule under a `chain` wrapper with ordered `hops[]`, each independently replayable.
-- A chain is `VERIFIED` only if **every** hop is `VERIFIED`. One `candidate` hop makes the whole chain `candidate`.
-- Carry state between hops explicitly (token/id extracted at hop k feeds hop k+1) so the chain replays end to end.
+- One capsule per proven finding; for a chain, bundle every hop's capsule under
+  a `chain` wrapper with ordered `hops[]`, each independently replayable.
+- A chain is `VERIFIED` only if **every** hop is `VERIFIED`. One `candidate` hop
+  makes the whole chain `candidate`.
+- Carry state between hops explicitly (token/id extracted at hop k feeds hop
+  k+1) so the chain replays end to end.
 
 ## What disqualifies a capsule
 
 - No named oracle → downgrade to `candidate`.
-- Missing or passing control (oracle also fired on the safe surface) → not proven.
+- Missing or passing control (oracle also fired on the safe surface) → not
+  proven.
 - Recipe depends on a stale cached token/session instead of fresh state per run.
-- `positive_signal` is a scanner label or an LLM sentence, not a condition on the target's real response.
+- `positive_signal` is a scanner label or an LLM sentence, not a condition on
+  the target's real response.
 - Runs are < N or not all positive.
 - Recipe contains unresolved placeholders the replayer must invent.

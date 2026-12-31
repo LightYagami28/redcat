@@ -7,7 +7,10 @@ when-to-use: "Use when: fresh machine/VM — isolation setup, toolchain bootstra
 
 # Lab Environment & Toolchain
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## 1. Isolation model
 
@@ -19,11 +22,13 @@ when-to-use: "Use when: fresh machine/VM — isolation setup, toolchain bootstra
 | Kernel debugging | VM + debugger VM (serial/network) | host-only |
 | Cloud / k8s attacks | host or VM | internet |
 
-Rules: disposable snapshots, no host mounts or shared clipboard when detonating, one analysis per VM, revert after each sample.
+Rules: disposable snapshots, no host mounts or shared clipboard when detonating,
+one analysis per VM, revert after each sample.
 
 ## 2. Toolchain bootstrap
 
-Tool versions and alternatives: **TOOLS.md** (collection root). If a tool fails to build/run, check its entry there before debugging.
+Tool versions and alternatives: **TOOLS.md** (collection root). If a tool fails
+to build/run, check its entry there before debugging.
 
 ### Windows (winget)
 
@@ -34,7 +39,8 @@ winget install --id Ghidra.Ghidra -e
 winget install --id Microsoft.PowerShell -e
 ```
 
-x64dbg / Cheat Engine / IDA / WinDbg: download manually (no reliable winget ids) — verify signatures.
+x64dbg / Cheat Engine / IDA / WinDbg: download manually (no reliable winget ids)
+— verify signatures.
 
 ### Python tooling (pipx/pip)
 
@@ -75,25 +81,29 @@ anvil --version                               # foundry EVM fork
 docker version                                # for k8s/container labs
 ```
 
-Windows equivalents: run each GUI once, verify `dnSpyEx` opens a test .NET assembly, `x64dbg` attaches to notepad, `dumpbin /exports` on a system DLL.
+Windows equivalents: run each GUI once, verify `dnSpyEx` opens a test .NET
+assembly, `x64dbg` attaches to notepad, `dumpbin /exports` on a system DLL.
 
 ## 4. Lab quickstarts
 
 ### Windows RE VM
 
 1. Fresh Windows install → snapshot "clean"
-2. Install: winget id list above + x64dbg, WinDbg, ScyllaHide, Cheat Engine, IDA (if licensed), Procmon
+2. Install: winget id list above + x64dbg, WinDbg, ScyllaHide, Cheat Engine, IDA
+   (if licensed), Procmon
 3. Disable Defender real-time (lab) → snapshot "tools"
 
 ### Malware VM
 
-1. Windows + FlareVM (`Invoke-Expression (New-Object Net.WebClient).DownloadString('https://raw.githubusercontent.com/mandiant/flare-vm/main/install.ps1')`)
+1. Windows + FlareVM (`Invoke-Expression (New-Object
+   Net.WebClient).DownloadString('https://raw.githubusercontent.com/mandiant/flare-vm/main/install.ps1')`)
 2. FakeNet-NG configured, no egress; snapshot "detonate"
 3. Linux: REMnux OVA or `remnux` docker images
 
 ### Kernel debug pair
 
-- Target: `bcdedit /dbgsettings serial debugport:1 baudrate:115200` + `/debug on`
+- Target: `bcdedit /dbgsettings serial debugport:1 baudrate:115200` + `/debug
+  on`
 - Host: WinDbg → COM1 @ 115200 (parity settings must match)
 
 ### Mobile lab

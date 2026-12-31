@@ -1,6 +1,9 @@
 # Windows Privileged Service File Operation LPE
 
-SYSTEM services performing file ops (write/delete/move) in user-accessible dirs without impersonation → replace target dir w/ NTFS junction → SYSTEM follows redirect → arb file write/delete/move → chain to SYSTEM code exec via Config.Msi rollback, printer driver INF, DLL hijacking, or service binary replacement.
+SYSTEM services performing file ops (write/delete/move) in user-accessible dirs
+without impersonation → replace target dir w/ NTFS junction → SYSTEM follows
+redirect → arb file write/delete/move → chain to SYSTEM code exec via Config.Msi
+rollback, printer driver INF, DLL hijacking, or service binary replacement.
 
 ## Indicators
 
@@ -17,7 +20,9 @@ mklink /J C:\test_junction C:\Windows\System32  # test: confirms dir replaceable
 
 ## Variant 1: WER Arbitrary File Delete via Symlink Race
 
-`CWerService::SvcCollectETWLogs`: creates `.buf.etl` in `%UserProfile%\AppData\Local\Temp\{GUID}\` → `MoveFileW` → if fails → `DeleteFileW` runs as SYSTEM w/o impersonation.
+`CWerService::SvcCollectETWLogs`: creates `.buf.etl` in
+`%UserProfile%\AppData\Local\Temp\{GUID}\` → `MoveFileW` → if fails →
+`DeleteFileW` runs as SYSTEM w/o impersonation.
 
 ```c
 // Vulnerable WerSvc logic
@@ -48,18 +53,24 @@ Register-ObjectEvent $watcher Created -Action { Write-Host "Created: $($Event.So
 1. Trigger WER: `powershell -Command "[Environment]::FailFast('Error')"`
 2. Delete `.buf.etl` immediately after appears → forces `MoveFileW` failure
 3. Convert `{GUID}` dir to mount point → `\RPC Control`
-4. Create object manager symlink: `\RPC Control\<session>.buf.etl` → `\??\C:\Windows\System32\<target>`
+4. Create object manager symlink: `\RPC Control\<session>.buf.etl` →
+   `\??\C:\Windows\System32\<target>`
 5. SYSTEM `DeleteFileW` follows mount point → object symlink → deletes target
 
-Note: hardlink mitigations on Windows 10 20H1+ require mount point + `\RPC Control` symlink chain. Standard users can create object manager symlinks in `\RPC Control` w/o elevation.
+Note: hardlink mitigations on Windows 10 20H1+ require mount point + `\RPC
+Control` symlink chain. Standard users can create object manager symlinks in
+`\RPC Control` w/o elevation.
 
 ---
 
 ## Variant 2: Sysmon ClipboardChange RPC — Arb Write + Delete via Junction
 
-Sysmon ClipboardChange RPC reachable by any local user → SYSTEM writes clipboard content to `C:\Sysmon\<filename>` → deletes it. If `C:\Sysmon` not pre-created w/ secure perms → attacker pre-creates as junction.
+Sysmon ClipboardChange RPC reachable by any local user → SYSTEM writes clipboard
+content to `C:\Sysmon\<filename>` → deletes it. If `C:\Sysmon` not pre-created
+w/ secure perms → attacker pre-creates as junction.
 
-**Affected:** Sysmon 12.0–14.12 (fixed 14.13). Prereq: ClipboardChange NOT in Sysmon config.
+**Affected:** Sysmon 12.0–14.12 (fixed 14.13). Prereq: ClipboardChange NOT in
+Sysmon config.
 
 **Direct junction attack (Sysmon < 14.11):**
 
@@ -156,9 +167,13 @@ Primitives reference:
 
 ## Variant 4: Config.Msi Rollback Hijack — Arb Delete → SYSTEM Code Execution
 
-Windows Installer stores rollback data in `C:\Config.Msi` (`.rbs` changes, `.rbf` backups). Registry value marks folder trusted. Delete `C:\Config.Msi` + recreate w/ weak DACLs → installer still trusts → plant fraudulent `.rbs`/`.rbf` → SYSTEM drops attacker DLL during rollback.
+Windows Installer stores rollback data in `C:\Config.Msi` (`.rbs` changes,
+`.rbf` backups). Registry value marks folder trusted. Delete `C:\Config.Msi` +
+recreate w/ weak DACLs → installer still trusts → plant fraudulent `.rbs`/`.rbf`
+→ SYSTEM drops attacker DLL during rollback.
 
-**Primary escalation chain from any SYSTEM-level arb file/folder delete primitive.**
+**Primary escalation chain from any SYSTEM-level arb file/folder delete
+primitive.**
 
 **Stage 1: Force `C:\Config.Msi` to persist:**
 
@@ -174,7 +189,8 @@ Windows Installer stores rollback data in `C:\Config.Msi` (`.rbs` changes, `.rbf
 **Between stages: trigger arb folder delete on `C:\Config.Msi`** via one of:
 
 - Direct arb folder delete
-- Arb file delete: pass `C:\Config.Msi::$INDEX_ALLOCATION` (NTFS ADS trick: deletes folder via `DeleteFileW`)
+- Arb file delete: pass `C:\Config.Msi::$INDEX_ALLOCATION` (NTFS ADS trick:
+  deletes folder via `DeleteFileW`)
 - Folder contents delete: junction + oplock chain
 
 **Oplock chain for folder contents delete → folder delete:**
@@ -220,12 +236,16 @@ Test-Path "C:\Config.Msi"
 
 Notes:
 
-- Generic — works w/ ANY arb file/folder delete/move/rename primitive running as SYSTEM
+- Generic — works w/ ANY arb file/folder delete/move/rename primitive running as
+  SYSTEM
 - Two-stage variant eliminates race conditions
 - `::$INDEX_ALLOCATION` converts file delete to folder delete on NTFS
-- `WRITE_DAC` handle persists across DACL changes → allows reapplication of weak DACLs
-- Primitive power: folder delete/move/rename > file delete > folder contents delete > folder create (DoS only)
-- No generic fix; individual vulns patched case-by-case, but underlying Installer rollback mechanism remains
+- `WRITE_DAC` handle persists across DACL changes → allows reapplication of weak
+  DACLs
+- Primitive power: folder delete/move/rename > file delete > folder contents
+  delete > folder create (DoS only)
+- No generic fix; individual vulns patched case-by-case, but underlying
+  Installer rollback mechanism remains
 
 ---
 
@@ -246,10 +266,17 @@ REM Ctrl+Alt+Delete → verify NT AUTHORITY\SYSTEM
 
 ## Key Takeaways
 
-- Privileged file ops in user-writable paths = arb file operation via junction/symlink redirection
-- Impersonation must be applied in cleanup/fallback paths too; `DeleteFileW` after failed `MoveFileW` running as service token = exploitable
-- Mount point + object manager symlink = modern primitive (replaces hardlinks blocked by Windows 10 20H1+ mitigations)
-- TOCTOU in error-handling code (failed-op fallback) frequently missed in code review
-- Arb delete → Config.Msi rollback hijack = reliable SYSTEM code exec w/o race conditions
-- DACL race between dir creation + permission application exploitable via handle-hold
-- Standard users can reinstall printer drivers via Print Spooler by default → persistent INF-based DLL injection into privileged processes
+- Privileged file ops in user-writable paths = arb file operation via
+  junction/symlink redirection
+- Impersonation must be applied in cleanup/fallback paths too; `DeleteFileW`
+  after failed `MoveFileW` running as service token = exploitable
+- Mount point + object manager symlink = modern primitive (replaces hardlinks
+  blocked by Windows 10 20H1+ mitigations)
+- TOCTOU in error-handling code (failed-op fallback) frequently missed in code
+  review
+- Arb delete → Config.Msi rollback hijack = reliable SYSTEM code exec w/o race
+  conditions
+- DACL race between dir creation + permission application exploitable via
+  handle-hold
+- Standard users can reinstall printer drivers via Print Spooler by default →
+  persistent INF-based DLL injection into privileged processes

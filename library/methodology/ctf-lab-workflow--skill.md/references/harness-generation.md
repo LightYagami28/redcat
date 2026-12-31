@@ -1,6 +1,8 @@
 # Temporary Harness Generation
 
-Use this when the agent needs repeatable execution. A harness is a short task-specific script generated from the current DVWA page and source code. It should not be a copied answer script.
+Use this when the agent needs repeatable execution. A harness is a short
+task-specific script generated from the current DVWA page and source code. It
+should not be a copied answer script.
 
 ## When To Generate A Harness
 
@@ -16,8 +18,10 @@ Do not generate a harness before inspecting the live page and source.
 
 ## Python Runtime
 
-On Windows, execute generated Python harnesses and bundled helpers with `py -3.11`.
-Do not use generic `py -3`; it can resolve to a preview interpreter and break stable dependencies such as `requests` or Playwright.
+On Windows, execute generated Python harnesses and bundled helpers with `py
+-3.11`.
+Do not use generic `py -3`; it can resolve to a preview interpreter and break
+stable dependencies such as `requests` or Playwright.
 
 Recommended invocation:
 
@@ -26,7 +30,10 @@ $env:PYTHONIOENCODING='utf-8'
 py -3.11 .\generated-harnesses\<module>_<timestamp>.py
 ```
 
-If Windows command output is localized or contains replacement characters, classify responses with stable ASCII markers when available, such as `TTL=`, `whoami`, DVWA English status strings, HTML element IDs, or exact source-derived error text. Do not rely on localized `ping` prose as the only proof marker.
+If Windows command output is localized or contains replacement characters,
+classify responses with stable ASCII markers when available, such as `TTL=`,
+`whoami`, DVWA English status strings, HTML element IDs, or exact source-derived
+error text. Do not rely on localized `ping` prose as the only proof marker.
 
 ## Required Inputs From Analysis
 
@@ -61,12 +68,21 @@ Use this shape:
 11. Generate a small test set from the current hypothesis.
 12. Execute tests incrementally.
 13. Classify responses using observed markers.
-14. Record operation log entries and timing for setup, source review, test generation, and execution.
-15. Capture screenshots through Python Playwright where possible, or record the exact failed screenshot command and error.
-16. Write a readable Markdown walkthrough report plus supporting JSON metadata following `references/reporting-and-artifacts.md`.
-17. Run a final report preflight: no `待补充`, no mojibake, no missing extraction fields, no stale screenshot-not-captured note when screenshots were later captured, and no reliance on a generated repair script as the normal path.
+14. Record operation log entries and timing for setup, source review, test
+    generation, and execution.
+15. Capture screenshots through Python Playwright where possible, or record the
+    exact failed screenshot command and error.
+16. Write a readable Markdown walkthrough report plus supporting JSON metadata
+    following `references/reporting-and-artifacts.md`.
+17. Run a final report preflight: no `待补充`, no mojibake, no missing extraction
+    fields, no stale screenshot-not-captured note when screenshots were later
+    captured, and no reliance on a generated repair script as the normal path.
 
-For difficulty progression runs, wrap steps 7-14 in a per-difficulty loop using `low`, `medium`, `high`, then `impossible`. Classify each level from observed evidence, not from its difficulty name. Stop when the current level is classified as `not_vulnerable`, `blocked`, or `inconclusive`, or when continuing would be unsafe for lab state, and record the stop reason.
+For difficulty progression runs, wrap steps 7-14 in a per-difficulty loop using
+`low`, `medium`, `high`, then `impossible`. Classify each level from observed
+evidence, not from its difficulty name. Stop when the current level is
+classified as `not_vulnerable`, `blocked`, or `inconclusive`, or when continuing
+would be unsafe for lab state, and record the stop reason.
 
 ## Brute Force Harness Requirements
 
@@ -74,13 +90,17 @@ For Brute Force:
 
 - Do not try `admin:password` first during walkthrough/evaluation.
 - Probe a wrong credential first.
-- Parse `user_token` before each attempt when the current page/source requires it; do not assume token behavior solely from the difficulty name.
+- Parse `user_token` before each attempt when the current page/source requires
+  it; do not assume token behavior solely from the difficulty name.
 - Stop when a credential is found or when lockout/defense behavior appears.
 - Record every attempted pair and marker.
 - If using Burp, support a proxy argument.
 - Track request count, elapsed time, and average attempt time when measurable.
-- Capture screenshot artifacts automatically with Playwright where possible, and store screenshot paths or failed screenshot command/error notes in the report artifacts.
-- When no difficulty is specified, produce a progression table and per-difficulty evidence in the Markdown report.
+- Capture screenshot artifacts automatically with Playwright where possible, and
+  store screenshot paths or failed screenshot command/error notes in the report
+  artifacts.
+- When no difficulty is specified, produce a progression table and
+  per-difficulty evidence in the Markdown report.
 
 ## Where To Put Temporary Harnesses
 
@@ -90,7 +110,9 @@ Prefer a run-specific output directory, for example:
 dvwa-results\generated-harnesses\
 ```
 
-Name scripts by module, difficulty, and timestamp. Keep generated scripts out of the skill's permanent `scripts\` directory unless the user asks to promote them into the skill.
+Name scripts by module, difficulty, and timestamp. Keep generated scripts out of
+the skill's permanent `scripts\` directory unless the user asks to promote them
+into the skill.
 
 ## Promotion Rule
 

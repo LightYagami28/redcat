@@ -6,19 +6,30 @@ tags: [methodology, intelligence]
 
 # Behavioural Analysis — Cross-Request Anomaly Detection
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > "A single request tells you what the server does. Two requests to the same endpoint tell you what the server assumes. When those assumptions don't line up, you've found the fault line."
 
-Passive single-request analysis finds what each response reveals individually. Behavioural analysis finds what **patterns across requests** reveal — inconsistencies indicating broken assumptions, misconfigured controls, or logic flaws.
+Passive single-request analysis finds what each response reveals individually.
+Behavioural analysis finds what **patterns across requests** reveal —
+inconsistencies indicating broken assumptions, misconfigured controls, or logic
+flaws.
 
-This skill defines five anomaly detection patterns. Each uses cross-request heuristics: comparing multiple requests to same endpoint (or endpoint group) to find divergent behavior suggesting exploitable conditions.
+This skill defines five anomaly detection patterns. Each uses cross-request
+heuristics: comparing multiple requests to same endpoint (or endpoint group) to
+find divergent behavior suggesting exploitable conditions.
 
 ---
 
 ## Caido HTTPQL Presets
 
-Pre-imported preset aliases surface this skill's attack surface, detection signals, and exploitability markers in Caido HTTP history. See [references/caido-httpql-presets.md](references/caido-httpql-presets.md) for alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
+Pre-imported preset aliases surface this skill's attack surface, detection
+signals, and exploitability markers in Caido HTTP history. See
+[references/caido-httpql-presets.md](references/caido-httpql-presets.md) for
+alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
 
 ## THE FIVE ANOMALY CLASSES
 
@@ -34,7 +45,8 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 
 ## TOKEN BUDGET
 
-Behavioural analysis runs during Pass 4 of intelligence-analyst methodology. Primarily uses data already gathered in Passes 1-2 (surface map, headers).
+Behavioural analysis runs during Pass 4 of intelligence-analyst methodology.
+Primarily uses data already gathered in Passes 1-2 (surface map, headers).
 
 | Resource | Budget | Notes |
 | ---------- | -------- | ------- |
@@ -42,7 +54,8 @@ Behavioural analysis runs during Pass 4 of intelligence-analyst methodology. Pri
 | Additional body reads | 5 max | Only for response size delta confirmation |
 | Reasoning | No limit | Use extended thinking for pattern detection |
 
-**Rule:** Do NOT re-query entire host's traffic. Use Surface Map and headers data already in context from earlier passes.
+**Rule:** Do NOT re-query entire host's traffic. Use Surface Map and headers
+data already in context from earlier passes.
 
 ---
 
@@ -56,8 +69,10 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
 
 - Collapse numeric path segments: `/users/123` → `/users/{id}`
 - Collapse UUID segments: `/users/abc-123-def` → `/users/{id}`
-- Preserve query parameter keys but collapse values: `/search?q=foo` → `/search?q={val}`
-- Keep method as part of group key: `GET /api/users` and `POST /api/users` are separate groups
+- Preserve query parameter keys but collapse values: `/search?q=foo` →
+  `/search?q={val}`
+- Keep method as part of group key: `GET /api/users` and `POST /api/users` are
+  separate groups
 
 **For each group, record from Pass 1/2 data:**
 
@@ -67,11 +82,13 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
 - Roundtrip times per request
 - Notable headers per request (CORS, rate-limit, auth, cache)
 
-**Minimum group size:** Only analyze groups with 2+ requests. Single-request groups cannot show variance.
+**Minimum group size:** Only analyze groups with 2+ requests. Single-request
+groups cannot show variance.
 
 ### Step 2: Auth Inconsistency Detection
 
-**Target:** Auth-related path groups (`/auth`, `/login`, `/oauth`, `/token`, `/session`, `/password`, `/register`, `/verify`)
+**Target:** Auth-related path groups (`/auth`, `/login`, `/oauth`, `/token`,
+`/session`, `/password`, `/register`, `/verify`)
 
 **Detection algorithm:**
 
@@ -83,7 +100,8 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
    - Are auth headers/cookies present in both?
    - Do response headers differ (Set-Cookie present vs absent)?
 5. If credentials similar but status codes differ: auth state inconsistency
-6. If same credentials produce different results over time: race condition or state bug
+6. If same credentials produce different results over time: race condition or
+   state bug
 
 **Output per anomaly:**
 
@@ -100,7 +118,8 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
 
 ### Step 3: CORS Variance Detection
 
-**Target:** All path groups where any request has `Access-Control-Allow-Origin` in response.
+**Target:** All path groups where any request has `Access-Control-Allow-Origin`
+in response.
 
 **Detection algorithm:**
 
@@ -109,7 +128,8 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
    - All same value (e.g., `*` or fixed origin) → no anomaly
    - Different values across requests → potential origin reflection
 3. If variance detected, check:
-   - Does `Access-Control-Allow-Credentials: true` appear with reflected origins?
+   - Does `Access-Control-Allow-Credentials: true` appear with reflected
+     origins?
    - Do reflected origins include full request `Origin` header value?
    - Does `null` origin get reflected?
 4. If origins reflected but not fully validated: CORS misconfiguration
@@ -129,17 +149,21 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
 
 ### Step 4: Rate Limit Reset Detection
 
-**Target:** Path groups where any request has `X-RateLimit-*`, `RateLimit-*`, or `Retry-After` response headers.
+**Target:** Path groups where any request has `X-RateLimit-*`, `RateLimit-*`, or
+`Retry-After` response headers.
 
 **Detection algorithm:**
 
 1. From Pass 2 headers data, find all requests with rate limit headers
-2. For each rate-limited path, track `remaining` counter across sequential requests
+2. For each rate-limited path, track `remaining` counter across sequential
+   requests
 3. Flag if counter resets without sufficient elapsed time:
    - Counter goes from 2 → 100 between consecutive requests
-   - Counter resets after request with different `X-Forwarded-For` or `User-Agent`
+   - Counter resets after request with different `X-Forwarded-For` or
+     `User-Agent`
    - Counter resets after removing cookie or changing auth token
-4. If reset detected, identify what changed between resetting request and prior one
+4. If reset detected, identify what changed between resetting request and prior
+   one
 5. Read headers of reset pair to confirm trigger
 
 **Output per anomaly:**
@@ -165,7 +189,8 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
    - Mean roundtrip time
    - Standard deviation
    - Min and max roundtrip
-2. Flag paths where: `max / min > 3` (3x timing difference) AND `stddev > 0.5 * mean`
+2. Flag paths where: `max / min > 3` (3x timing difference) AND `stddev > 0.5 *
+   mean`
 3. For flagged paths, identify what differs between fast and slow requests:
    - Different request bodies? (valid vs invalid input → database lookup oracle)
    - Different auth state? (authenticated hits cache, unauthenticated hits DB)
@@ -193,18 +218,26 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
 
 ### Step 6: Response Size Delta Detection
 
-**Target:** Path groups where same endpoint returns significantly different response sizes.
+**Target:** Path groups where same endpoint returns significantly different
+response sizes.
 
 **Detection algorithm:**
 
-1. For each path group, collect response sizes (from Content-Length or search metadata)
-2. Compute variance: if `max_size / min_size > 1.2` (>20% difference), flag group
+1. For each path group, collect response sizes (from Content-Length or search
+   metadata)
+2. Compute variance: if `max_size / min_size > 1.2` (>20% difference), flag
+   group
 3. For flagged groups, compare request details:
-   - Same auth level, different sizes? → conditional data inclusion (information disclosure)
-   - Different auth levels, different sizes? → expected, but check if low-auth gets partial data
-   - Same parameters, different sizes? → server-side caching or state-dependent response
-4. Read truncated bodies (`--max-body-chars 3000`) of smallest and largest responses
-5. Diff response structures to identify what data present in larger response but absent in smaller one
+   - Same auth level, different sizes? → conditional data inclusion (information
+     disclosure)
+   - Different auth levels, different sizes? → expected, but check if low-auth
+     gets partial data
+   - Same parameters, different sizes? → server-side caching or state-dependent
+     response
+4. Read truncated bodies (`--max-body-chars 3000`) of smallest and largest
+   responses
+5. Diff response structures to identify what data present in larger response but
+   absent in smaller one
 
 **Output per anomaly:**
 
@@ -235,11 +268,17 @@ Group all requests from Surface Map (Pass 1) by normalized path pattern:
 
 ## FALSE POSITIVE CONSIDERATIONS
 
-- **Network jitter**: Timing variance of <2x on single pair may be network noise. Require 3+ requests and consistent patterns.
-- **CDN caching**: First request slow (cache miss), subsequent fast (cache hit). Expected, not timing oracle.
-- **Different request bodies**: Response size naturally varies if request asks for different data. Only flag when request is same (or nearly same) and response differs.
-- **Auth-gated features**: Authenticated requests naturally return more data than unauthenticated ones. Only flag size deltas at SAME auth level.
-- **Rate limit window rotation**: Rate limits resetting at top of hour/minute is expected. Only flag resets triggered by header changes.
+- **Network jitter**: Timing variance of <2x on single pair may be network
+  noise. Require 3+ requests and consistent patterns.
+- **CDN caching**: First request slow (cache miss), subsequent fast (cache hit).
+  Expected, not timing oracle.
+- **Different request bodies**: Response size naturally varies if request asks
+  for different data. Only flag when request is same (or nearly same) and
+  response differs.
+- **Auth-gated features**: Authenticated requests naturally return more data
+  than unauthenticated ones. Only flag size deltas at SAME auth level.
+- **Rate limit window rotation**: Rate limits resetting at top of hour/minute is
+  expected. Only flag resets triggered by header changes.
 
 ---
 

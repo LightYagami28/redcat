@@ -6,21 +6,40 @@ tags: [worker]
 
 # Account Takeover
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-ATO = unauthorized access to user account without victim's credentials. Successful exploitation gives attacker full account control — email, profile, linked payment methods, org access. Achieved via password reset flaws, session fixation, IdP misconfig, CSRF chains, IDOR, token disclosure.
+ATO = unauthorized access to user account without victim's credentials.
+Successful exploitation gives attacker full account control — email, profile,
+linked payment methods, org access. Achieved via password reset flaws, session
+fixation, IdP misconfig, CSRF chains, IDOR, token disclosure.
 
 ## Reconnaissance & Detection
 
-- **Auth surface indicators:** login, register, forgot-password, SSO login, MFA enrollment, email verification, account recovery, invitation, admin impersonation endpoints
-- **Technology signals:** OAuth/OIDC discovery (`/.well-known/openid-configuration`), SAML metadata, JWT tokens (`eyJ…`) in responses, AWS Cognito user pool IDs, Okta/Azure AD redirects
-- **Weak session signals:** non-`__Host-` cookies, wildcard `Domain=.target.example.com` cookie scoping, long-lived session tokens, no `Secure`/`HttpOnly` flags
-- **Reset flow signals:** token in GET param, reset URL in Referer, token in JSON response, host header reflected in email link, multiple `email=` params accepted
-- **API signals:** user object returns internal fields (`passwordResetToken`, `emailVerificationToken`, `password` hash), team/workspace endpoints expose other users' documents
+- **Auth surface indicators:** login, register, forgot-password, SSO login, MFA
+  enrollment, email verification, account recovery, invitation, admin
+  impersonation endpoints
+- **Technology signals:** OAuth/OIDC discovery
+  (`/.well-known/openid-configuration`), SAML metadata, JWT tokens (`eyJ…`) in
+  responses, AWS Cognito user pool IDs, Okta/Azure AD redirects
+- **Weak session signals:** non-`__Host-` cookies, wildcard
+  `Domain=.target.example.com` cookie scoping, long-lived session tokens, no
+  `Secure`/`HttpOnly` flags
+- **Reset flow signals:** token in GET param, reset URL in Referer, token in
+  JSON response, host header reflected in email link, multiple `email=` params
+  accepted
+- **API signals:** user object returns internal fields (`passwordResetToken`,
+  `emailVerificationToken`, `password` hash), team/workspace endpoints expose
+  other users' documents
 
 ## Caido HTTPQL Presets
 
-Pre-imported preset aliases surface this skill's attack surface, detection signals, and exploitability markers in Caido HTTP history. See [references/caido-httpql-presets.md](references/caido-httpql-presets.md) for alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
+Pre-imported preset aliases surface this skill's attack surface, detection
+signals, and exploitability markers in Caido HTTP history. See
+[references/caido-httpql-presets.md](references/caido-httpql-presets.md) for
+alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
 
 ## Exploitation Decision Tree
 
@@ -69,21 +88,41 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 
 ## Methodology
 
-1. **Map auth flows** — Enumerate all auth endpoints: login, register, forgot-password, OAuth/SSO redirects, email verification, MFA enrollment, session refresh. See [account-takeover-overview.md](references/account-takeover-overview.md).
+1. **Map auth flows** — Enumerate all auth endpoints: login, register,
+   forgot-password, OAuth/SSO redirects, email verification, MFA enrollment,
+   session refresh. See
+   [account-takeover-overview.md](references/account-takeover-overview.md).
 
-2. **Test password reset thoroughly** — Check token disclosure in responses, host header poisoning, email param pollution, JSON array injection, token binding failures, expiry/reuse logic. See Decision Tree rows 1–6.
+2. **Test password reset thoroughly** — Check token disclosure in responses,
+   host header poisoning, email param pollution, JSON array injection, token
+   binding failures, expiry/reuse logic. See Decision Tree rows 1–6.
 
-3. **Test identity normalization and pre-hijacking** — Register with unicode, dots, spaces, typo-similar variants of existing emails. Attempt registration with existing user's verified email. See rows 7–8 and [account-pre-hijacking.md](references/account-pre-hijacking.md).
+3. **Test identity normalization and pre-hijacking** — Register with unicode,
+   dots, spaces, typo-similar variants of existing emails. Attempt registration
+   with existing user's verified email. See rows 7–8 and
+   [account-pre-hijacking.md](references/account-pre-hijacking.md).
 
-4. **Test session management** — Reuse session cookies after logout, across accounts, after password change. Check SSO fixation and push connection session bypass. See rows 12–14.
+4. **Test session management** — Reuse session cookies after logout, across
+   accounts, after password change. Check SSO fixation and push connection
+   session bypass. See rows 12–14.
 
-5. **Test OAuth/SSO and PKCE** — Verify email claims are ownership-proven; test postMessage origin checks; test PKCE challenge controllability; audit SCIM provisioning and invitation binding. See rows 9–11, 21–22.
+5. **Test OAuth/SSO and PKCE** — Verify email claims are ownership-proven; test
+   postMessage origin checks; test PKCE challenge controllability; audit SCIM
+   provisioning and invitation binding. See rows 9–11, 21–22.
 
-6. **Test client-side chains** — Look for CSRF on sensitive account actions, XSS on parent/sibling domains, self-XSS escalation, postMessage-based token exfiltration. See rows 19–20, 16–18.
+6. **Test client-side chains** — Look for CSRF on sensitive account actions, XSS
+   on parent/sibling domains, self-XSS escalation, postMessage-based token
+   exfiltration. See rows 19–20, 16–18.
 
-7. **Fingerprint platform and apply targeted techniques** — Identify AWS Cognito, Okta, Exchange, SAML, Android apps, enterprise password managers, auth framework CVEs. Pick matching technique from Decision Tree, apply reference guide.
+7. **Fingerprint platform and apply targeted techniques** — Identify AWS
+   Cognito, Okta, Exchange, SAML, Android apps, enterprise password managers,
+   auth framework CVEs. Pick matching technique from Decision Tree, apply
+   reference guide.
 
-8. **Test IDOR and API over-exposure** — Call user profile/settings APIs and inspect all JSON fields; trigger password reset then re-call API; invite another account and check if their document exposes internal fields. See rows 29–30.
+8. **Test IDOR and API over-exposure** — Call user profile/settings APIs and
+   inspect all JSON fields; trigger password reset then re-call API; invite
+   another account and check if their document exposes internal fields. See rows
+   29–30.
 
 > **Adapt to context.** Methodology = starting framework, not rigid checklist. Target-specific knowledge (architecture, framework, observed behaviour, prior findings) overrides — re-prioritise, skip, or modify techniques. If documented techniques yield nothing, step back: what's target's specific tech stack, what unusual behaviours observed, what untested attack variations apply to this vuln class? Generate and test those hypotheses before concluding.
 >
@@ -199,8 +238,13 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 
 ## Resources
 
-- **Reporting:** use the `bug-report-writing` skill (`${CLAUDE_PLUGIN_ROOT}/skills/bug-report-writing/SKILL.md`) for ATO finding report structure and submission
+- **Reporting:** use the `bug-report-writing` skill
+  (`${CLAUDE_PLUGIN_ROOT}/skills/bug-report-writing/SKILL.md`) for ATO finding
+  report structure and submission
 - **Recommended external tools:**
-  - [smuggler](https://github.com/defparam/smuggler) — HTTP request smuggling detection (see `references/web-based-takeover.md`)
-  - [jwt_tool](https://github.com/ticarpi/jwt_tool) — JWT vulnerability testing (see `references/uri-parameter-host-manipulation-jwt-theft-ato.md`)
-  - [unisub](https://github.com/tomnomnom/hacks/tree/master/unisub) — Unicode substitution character finder (see `references/input-normalization-ato.md`)
+  - [smuggler](https://github.com/defparam/smuggler) — HTTP request smuggling
+    detection (see `references/web-based-takeover.md`)
+  - [jwt_tool](https://github.com/ticarpi/jwt_tool) — JWT vulnerability testing
+    (see `references/uri-parameter-host-manipulation-jwt-theft-ato.md`)
+  - [unisub](https://github.com/tomnomnom/hacks/tree/master/unisub) — Unicode
+    substitution character finder (see `references/input-normalization-ato.md`)

@@ -6,7 +6,10 @@ verified: 2026-07-26
 
 # Analyzing Phishing Emails
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 An email is a stack of claims — who sent it, where it came from, that its
 links are safe — and phishing analysis is checking each claim against evidence
@@ -180,7 +183,8 @@ Every link is a claim about where it goes. Resolve it without visiting it.
   `curl -sI hxxp://bit[.]ly/xyz` (read `Location:`, do not follow) or a
   preview service. Chase every hop to the real landing page.
 - **Decode wrapper rewrites** — the real URL is inside the wrapper:
-  - Microsoft **SafeLinks**: `https://*.safelinks.protection.outlook.com/?url=<encoded>&...`
+  - Microsoft **SafeLinks**:
+    `https://*.safelinks.protection.outlook.com/?url=<encoded>&...`
     — URL-decode the `url=` parameter.
   - Proofpoint **URLDefense**: `https://urldefense.com/v3/__<encoded>__;...` —
     decode with the published `urldefense` decoder (v2/v3 schemes differ).
@@ -277,15 +281,20 @@ current ATT&CK release before citing them in a report._
 
 **Reconnaissance** (TA0043)
 
-- [T1598](https://attack.mitre.org/techniques/T1598/) Phishing for Information — see also `performing-social-engineering`
+- [T1598](https://attack.mitre.org/techniques/T1598/) Phishing for Information —
+  see also `performing-social-engineering`
 
 **Initial Access** (TA0001)
 
-- [T1566](https://attack.mitre.org/techniques/T1566/) Phishing — see also `performing-social-engineering`
-- [T1566.001](https://attack.mitre.org/techniques/T1566/001/) Spearphishing Attachment — see also `performing-social-engineering`, `analyzing-malware`
-- [T1566.002](https://attack.mitre.org/techniques/T1566/002/) Spearphishing Link — see also `performing-social-engineering`
+- [T1566](https://attack.mitre.org/techniques/T1566/) Phishing — see also
+  `performing-social-engineering`
+- [T1566.001](https://attack.mitre.org/techniques/T1566/001/) Spearphishing
+  Attachment — see also `performing-social-engineering`, `analyzing-malware`
+- [T1566.002](https://attack.mitre.org/techniques/T1566/002/) Spearphishing Link
+  — see also `performing-social-engineering`
 
-Detection content for any of these: `engineering-detections`. Proactive search: `hunting-threats`. Post-compromise: `responding-to-incidents`.
+Detection content for any of these: `engineering-detections`. Proactive search:
+`hunting-threats`. Post-compromise: `responding-to-incidents`.
 
 <!-- attack:end -->
 

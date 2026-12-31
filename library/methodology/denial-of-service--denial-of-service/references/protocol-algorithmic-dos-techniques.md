@@ -2,16 +2,26 @@
 
 ## Overview
 
-Protocol-level and algorithmic DoS vulnerabilities exploit flaws in input parsing, variable-length field decoding, or attacker-controlled data processed with superlinear time complexity. Unlike volumetric attacks, single crafted packet or URL can destabilize parsers, drain economic resources, or cause stream desynchronization. They arise in blockchain relay middleware, HTTP client libraries, and IoT protocol stacks.
+Protocol-level and algorithmic DoS vulnerabilities exploit flaws in input
+parsing, variable-length field decoding, or attacker-controlled data processed
+with superlinear time complexity. Unlike volumetric attacks, single crafted
+packet or URL can destabilize parsers, drain economic resources, or cause stream
+desynchronization. They arise in blockchain relay middleware, HTTP client
+libraries, and IoT protocol stacks.
 
 ## Indicators of Vulnerability
 
-- IBC callbacks with hardcoded gas limits where relayer pays execution costs on behalf of sender
-- Permissionless relay or meta-transaction infrastructure where third party funds execution without capping attacker-controlled costs
-- URL path normalization using backward scans of output buffer for `../` sequences (O(n²) pattern)
-- Variable-length integer decoders lacking iteration cap matching protocol's maximum byte count
+- IBC callbacks with hardcoded gas limits where relayer pays execution costs on
+  behalf of sender
+- Permissionless relay or meta-transaction infrastructure where third party
+  funds execution without capping attacker-controlled costs
+- URL path normalization using backward scans of output buffer for `../`
+  sequences (O(n²) pattern)
+- Variable-length integer decoders lacking iteration cap matching protocol's
+  maximum byte count
 - Encoder/decoder asymmetry: encoder enforces size limit, decoder does not
-- Protocol parsers where malformed length field advances read pointer without contributing to decoded value
+- Protocol parsers where malformed length field advances read pointer without
+  contributing to decoded value
 - 32-bit builds with `size_t` multiplier accumulation loops
 
 ---
@@ -22,19 +32,25 @@ Protocol-level and algorithmic DoS vulnerabilities exploit flaws in input parsin
 
 ### Exploitation Methodology
 
-IBC Callbacks middleware executes source callback (specified in packet's `memo` field) when relayer processes `MsgAcknowledgement`. Hardcoded `DefaultGasLimitForCallback` (1,000,000 gas) defines max callback gas.
+IBC Callbacks middleware executes source callback (specified in packet's `memo`
+field) when relayer processes `MsgAcknowledgement`. Hardcoded
+`DefaultGasLimitForCallback` (1,000,000 gas) defines max callback gas.
 
 Attack exploits relayer pay/earn asymmetry:
 
-1. Deploy "gas burner" contract consuming near callback limit (990,000 gas) but returning success — no out-of-gas error.
-2. Relayer simulation passes (callback succeeded) → broadcasts and pays ~1,000,000 gas.
-3. Relayer profit: ~0 gas (no ICS-29) or ~300,000 gas (with ICS-29) — far below cost.
+1. Deploy "gas burner" contract consuming near callback limit (990,000 gas) but
+   returning success — no out-of-gas error.
+2. Relayer simulation passes (callback succeeded) → broadcasts and pays
+   ~1,000,000 gas.
+3. Relayer profit: ~0 gas (no ICS-29) or ~300,000 gas (with ICS-29) — far below
+   cost.
 4. Repeat drains relayer's on-chain balance → channel abandonment.
 
 Inspect:
 
 - `app/app.go` — locate `DefaultGasLimitForCallback` (confirm hardcoded)
-- IBC Callbacks middleware — verify no per-callback cost charged to packet sender
+- IBC Callbacks middleware — verify no per-callback cost charged to packet
+  sender
 - ICS-29 fee config — determine relayer fee income
 
 ### Example
@@ -94,15 +110,20 @@ contract GasBurner {
 
 ### Exploitation Methodology
 
-URL path normalization functions resolving `../` per RFC 3986 §5.2.4 exhibit O(n²) complexity when using backward-scan (`memrchr()`) over full output buffer per `/../` encountered:
+URL path normalization functions resolving `../` per RFC 3986 §5.2.4 exhibit
+O(n²) complexity when using backward-scan (`memrchr()`) over full output buffer
+per `/../` encountered:
 
 ```
 n + (n-1) + (n-2) + ... + 1 = O(n²)
 ```
 
-In libcurl `lib/urlapi.c`, `dedotdotify()` (lines 794–898) implements this. Input limit: `CURL_MAX_INPUT_LENGTH` = 8 MB.
+In libcurl `lib/urlapi.c`, `dedotdotify()` (lines 794–898) implements this.
+Input limit: `CURL_MAX_INPUT_LENGTH` = 8 MB.
 
-**Critical:** Processing occurs before any network I/O. Server-side HTTP 414 does not protect local parser. Relevant anywhere untrusted URLs are parsed: SSRF validators, redirect handlers, AI/MCP tool fetch services.
+**Critical:** Processing occurs before any network I/O. Server-side HTTP 414
+does not protect local parser. Relevant anywhere untrusted URLs are parsed: SSRF
+validators, redirect handlers, AI/MCP tool fetch services.
 
 ### Example
 
@@ -150,7 +171,8 @@ for n in sizes:
 | 10,000 | 88,890 bytes | 0.000271s | 22.6x |
 | 50,000 | 488,890 bytes | 0.001383s | 115.3x |
 
-Linear implementation: 10x input → 10x time. Ratios growing faster than n confirm superlinear.
+Linear implementation: 10x input → 10x time. Ratios growing faster than n
+confirm superlinear.
 
 ---
 
@@ -160,11 +182,18 @@ Linear implementation: 10x input → 10x time. Ratios growing faster than n conf
 
 ### Exploitation Methodology
 
-MQTT v3.1.1 Remaining Length field: variable-length encoding capped at four bytes (max 268,435,455). When decoder iterates continuation bytes without enforcing four-byte cap, two failure modes arise:
+MQTT v3.1.1 Remaining Length field: variable-length encoding capped at four
+bytes (max 268,435,455). When decoder iterates continuation bytes without
+enforcing four-byte cap, two failure modes arise:
 
-**Protocol desynchronization (all architectures):** Consuming >4 bytes for Remaining Length shifts read pointer. Payload bytes misinterpreted as length field → stream desynchronized.
+**Protocol desynchronization (all architectures):** Consuming >4 bytes for
+Remaining Length shifts read pointer. Payload bytes misinterpreted as length
+field → stream desynchronized.
 
-**Silent length truncation (32-bit):** In decoders accumulating length via `size_t` multiplier, `mult *= 128` overflows to zero after five iterations on 32-bit. Continuation bytes advance input pointer but add nothing to decoded length.
+**Silent length truncation (32-bit):** In decoders accumulating length via
+`size_t` multiplier, `mult *= 128` overflows to zero after five iterations on
+32-bit. Continuation bytes advance input pointer but add nothing to decoded
+length.
 
 Root cause: encoder enforces four-byte limit; decoder does not.
 
@@ -235,34 +264,59 @@ curl --mqtt-broker mqtt://target.example.com:1883 \
 
 ### Technique 1: IBC Relayer Economic Griefing
 
-**CONFIRM:** Review `app/app.go` for hardcoded `DefaultGasLimitForCallback`. Confirm not supplied by packet sender; relayer pays from own balance.
+**CONFIRM:** Review `app/app.go` for hardcoded `DefaultGasLimitForCallback`.
+Confirm not supplied by packet sender; relayer pays from own balance.
 
-**EXPLOIT:** Deploy gas burner. Send `MsgTransfer` with contract in `memo.src_callback`. Compare relayer gas expenditure vs. fee received.
+**EXPLOIT:** Deploy gas burner. Send `MsgTransfer` with contract in
+`memo.src_callback`. Compare relayer gas expenditure vs. fee received.
 
-**POC:** Repeat 10–20 times, record declining relayer balance. Demonstrate channel abandonment when balance drops below relay minimum. Severity: **High** — attacker with minimal tokens drains infrastructure-critical relayers.
+**POC:** Repeat 10–20 times, record declining relayer balance. Demonstrate
+channel abandonment when balance drops below relay minimum. Severity: **High** —
+attacker with minimal tokens drains infrastructure-critical relayers.
 
 ---
 
 ### Technique 2: URL Path Normalization Quadratic Complexity
 
-**CONFIRM:** Identify normalization function. Check for backward scan (`memrchr`, `lastIndexOf`, `rfind`) inside `../` loop without fixed-segment-count optimization.
-**EXPLOIT:** Run timing benchmark at n = 100, 1,000, 10,000, 50,000. Ratios growing faster than linearly confirm superlinear complexity.
-**POC:** Generate URL at input limit (8 MB for libcurl), record parse time. Severity: **High** in server-side contexts (SSRF validators, redirect handlers, MCP fetch tools).
+**CONFIRM:** Identify normalization function. Check for backward scan
+(`memrchr`, `lastIndexOf`, `rfind`) inside `../` loop without
+fixed-segment-count optimization.
+**EXPLOIT:** Run timing benchmark at n = 100, 1,000, 10,000, 50,000. Ratios
+growing faster than linearly confirm superlinear complexity.
+**POC:** Generate URL at input limit (8 MB for libcurl), record parse time.
+Severity: **High** in server-side contexts (SSRF validators, redirect handlers,
+MCP fetch tools).
 
 ---
 
 ### Technique 3: MQTT Remaining-Length Decoder Integer Overflow
 
-**CONFIRM:** Audit decoder for `mult *= 128` loop. Verify absence of `i < 4` guard. Confirm `mult` type is `size_t`; confirm 32-bit build (or desynchronization impact on all archs).
-**EXPLOIT:** Serve malformed CONNACK. Observe `CURLE_WEIRD_SERVER_REPLY` or unexpected disconnect.
-**POC:** Demonstrate protocol error loop with no recovery without reconnect. Severity: **High** for 32-bit deployments; desynchronization applies to all architectures.
+**CONFIRM:** Audit decoder for `mult *= 128` loop. Verify absence of `i < 4`
+guard. Confirm `mult` type is `size_t`; confirm 32-bit build (or
+desynchronization impact on all archs).
+**EXPLOIT:** Serve malformed CONNACK. Observe `CURLE_WEIRD_SERVER_REPLY` or
+unexpected disconnect.
+**POC:** Demonstrate protocol error loop with no recovery without reconnect.
+Severity: **High** for 32-bit deployments; desynchronization applies to all
+architectures.
 
 ---
 
 ## Key Takeaways
 
-- **Economic griefing** doesn't require crashing — attacking profit model of relay infrastructure causes service abandonment via financial attrition. Any system where third party pays for untrusted sender's execution is a candidate.
-- **Encoder/decoder asymmetry** is high-signal indicator: if encoder enforces spec limit that decoder doesn't, decoder is unconditionally vulnerable to crafted input.
-- **Algorithmic complexity DoS**: demonstrate with timing at multiple input sizes and show scaling curve. Absolute time may be small; amplification ratio reveals class.
-- **Variable-length integer decoding** is attack surface in any protocol using it: MQTT Remaining Length, Protocol Buffers varints, ASN.1 BER length octets, HTTP/2 HPACK integers. Always verify iteration limits match specification's max byte count.
-- **Pre-network-I/O processing** (local URL parsing, local packet decoding) bypasses server-side size limits entirely. Test these paths separately from network-facing controls.
+- **Economic griefing** doesn't require crashing — attacking profit model of
+  relay infrastructure causes service abandonment via financial attrition. Any
+  system where third party pays for untrusted sender's execution is a candidate.
+- **Encoder/decoder asymmetry** is high-signal indicator: if encoder enforces
+  spec limit that decoder doesn't, decoder is unconditionally vulnerable to
+  crafted input.
+- **Algorithmic complexity DoS**: demonstrate with timing at multiple input
+  sizes and show scaling curve. Absolute time may be small; amplification ratio
+  reveals class.
+- **Variable-length integer decoding** is attack surface in any protocol using
+  it: MQTT Remaining Length, Protocol Buffers varints, ASN.1 BER length octets,
+  HTTP/2 HPACK integers. Always verify iteration limits match specification's
+  max byte count.
+- **Pre-network-I/O processing** (local URL parsing, local packet decoding)
+  bypasses server-side size limits entirely. Test these paths separately from
+  network-facing controls.

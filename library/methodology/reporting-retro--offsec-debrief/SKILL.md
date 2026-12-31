@@ -8,7 +8,9 @@ user-invocable: true
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-Generate a structured writeup documenting the full challenge including both the successful attack path and every failure with structured analysis. Update MEMORY.md with generalized lessons.
+Generate a structured writeup documenting the full challenge including both the
+successful attack path and every failure with structured analysis. Update
+MEMORY.md with generalized lessons.
 
 ---
 
@@ -22,7 +24,8 @@ Generate a structured writeup documenting the full challenge including both the 
 
 ### Data Collection (First Step)
 
-Before writing anything, reconstruct the attack history from conversation context, workspace files, and any saved notes.
+Before writing anything, reconstruct the attack history from conversation
+context, workspace files, and any saved notes.
 
 ### Writeup Structure
 
@@ -65,9 +68,11 @@ Visual representation of the successful path:
 
 #### 5. Failure Track (REQUIRED — The Most Important Section)
 
-**This section is where learning happens.** Every failed strategy must be documented with enough structure to extract patterns from.
+**This section is where learning happens.** Every failed strategy must be
+documented with enough structure to extract patterns from.
 
-Review all failed approaches from conversation context and workspace notes. For each failure, document:
+Review all failed approaches from conversation context and workspace notes. For
+each failure, document:
 
 ```markdown
 ## Failure Track
@@ -88,13 +93,17 @@ Review all failed approaches from conversation context and workspace notes. For 
 
 **Rabbit hole types:**
 
-- **Wrong CVE, Right Service** — CVE exists but vulnerable component/module isn't present
-- **Correct Vuln, Wrong Method** — vulnerability is real but exploitation blocked by environment
+- **Wrong CVE, Right Service** — CVE exists but vulnerable component/module
+  isn't present
+- **Correct Vuln, Wrong Method** — vulnerability is real but exploitation
+  blocked by environment
 - **Wrong Layer** — attacking app layer when it's infra, or vice versa
-- **String Filter Bypass** — filter blocks direct approach, needs encoding/traversal
+- **String Filter Bypass** — filter blocks direct approach, needs
+  encoding/traversal
 - **Session Limitation** — tool/technique doesn't work in current session type
 - **Premature Complexity** — tried advanced technique when simple one existed
-- **Unverified Assumption** — proceeded based on something assumed but not confirmed
+- **Unverified Assumption** — proceeded based on something assumed but not
+  confirmed
 
 **Why this structure matters:**
 
@@ -112,7 +121,8 @@ For each phase of the successful attack:
 - All commands used (in code blocks with syntax highlighting)
 - Command output (formatted)
 - Explanation of what each step accomplishes
-- **What signal triggered this approach** (version number, error output, config leak, etc.)
+- **What signal triggered this approach** (version number, error output, config
+  leak, etc.)
 
 ```bash
 # Include comments explaining purpose
@@ -170,7 +180,8 @@ Before finalizing, ensure the writeup includes:
 - [ ] Overview paragraph
 - [ ] Both flags clearly displayed
 - [ ] Attack chain summary
-- [ ] **Failure track with full structure** (trigger, root cause, stop signal, rabbit hole type, rule)
+- [ ] **Failure track with full structure** (trigger, root cause, stop signal,
+  rabbit hole type, rule)
 - [ ] Complete phase-by-phase walkthrough of the successful path
 - [ ] All commands with proper formatting
 - [ ] Key takeaways section
@@ -180,7 +191,8 @@ Before finalizing, ensure the writeup includes:
 
 ## Phase 2: Update MEMORY.md
 
-**After the writeup is saved**, extract generalized lessons and update MEMORY.md.
+**After the writeup is saved**, extract generalized lessons and update
+MEMORY.md.
 
 ### What to capture
 
@@ -199,16 +211,21 @@ Before finalizing, ensure the writeup includes:
 ### How to generalize
 
 - BAD: "On Browsed, Flask on :5000 was the path from git → larry"
-- GOOD: "Localhost-only web services are frequently the bridge between a service account and a real user"
+- GOOD: "Localhost-only web services are frequently the bridge between a service
+  account and a real user"
 - BAD: "Soulmate had Erlang SSH on 127.0.0.1:2222"
 - GOOD: "Non-standard SSH variants on localhost ports are common privesc paths"
 
 ### Rules
 
-- Keep MEMORY.md under 200 lines — consolidate older entries or move details to topic-specific files if approaching the limit
-- Machine-specific details ARE allowed in MEMORY.md (it's a personal journal, not a playbook)
-- Don't add generic advice ("always be thorough") — only specific, actionable rules
-- If unsure whether a pattern is generalizable, record it and wait for confirmation from a second challenge
+- Keep MEMORY.md under 200 lines — consolidate older entries or move details to
+  topic-specific files if approaching the limit
+- Machine-specific details ARE allowed in MEMORY.md (it's a personal journal,
+  not a playbook)
+- Don't add generic advice ("always be thorough") — only specific, actionable
+  rules
+- If unsure whether a pattern is generalizable, record it and wait for
+  confirmation from a second challenge
 
 ---
 

@@ -7,7 +7,9 @@ description: Physical security testing and hardware attack techniques. Use this 
 
 > Google how to solve the problem before giving up.
 
-A comprehensive guide for physical security testing and hardware-based attack techniques. This skill covers BIOS/UEFI manipulation, memory attacks, HID implants, and physical bypass methods.
+A comprehensive guide for physical security testing and hardware-based attack
+techniques. This skill covers BIOS/UEFI manipulation, memory attacks, HID
+implants, and physical bypass methods.
 
 ## When to Use This Skill
 
@@ -34,7 +36,8 @@ Use this skill when:
 6. BIOS settings including passwords will be reset to defaults
 
 **Jumper Reset:**
-1. Locate the CMOS clear jumper on the motherboard (often labeled CLR_CMOS, CLEAR, or JBAT1)
+1. Locate the CMOS clear jumper on the motherboard (often labeled CLR_CMOS,
+   CLEAR, or JBAT1)
 2. Move the jumper from pins 1-2 to pins 2-3
 3. Power on briefly, then power off
 4. Return jumper to original position (1-2)
@@ -82,7 +85,8 @@ sudo python3 chipsec_main.py -module firmware
 
 ### Memory Persistence
 
-RAM retains data for 1-2 minutes after power loss. This can be extended to 10+ minutes with cooling.
+RAM retains data for 1-2 minutes after power loss. This can be extended to 10+
+minutes with cooling.
 
 ### Cold Boot Attack Procedure
 
@@ -182,7 +186,8 @@ sudo chown root:root /mnt/windows/system32/sethc.exe
 sudo cp /mnt/windows/system32/cmd.exe /mnt/windows/system32/utilman.exe
 ```
 
-**Usage:** After reboot, press Shift 5 times (sethc) or click Ease of Access icon to get SYSTEM-level command prompt.
+**Usage:** After reboot, press Shift 5 times (sethc) or click Ease of Access
+icon to get SYSTEM-level command prompt.
 
 ### SAM File Manipulation
 
@@ -470,9 +475,14 @@ After gaining physical access:
 
 ## References
 
-- [Pentest Partners – Framework 13 Reset](https://www.pentestpartners.com/security-blog/framework-13-press-here-to-pwn/)
-- [FrameWiki – Mainboard Reset Guide](https://framewiki.net/guides/mainboard-reset)
-- [SensePost – IR Sensor Bypass](https://sensepost.com/blog/2025/noooooooooo-touch/)
-- [Mobile-Hacker – Evil Crow Cable Wind](https://www.mobile-hacker.com/2025/12/01/plug-play-pwn-hacking-with-evil-crow-cable-wind/)
+- [Pentest Partners – Framework 13
+  Reset](https://www.pentestpartners.com/security-blog/framework-13-press-here-to-pwn/)
+- [FrameWiki – Mainboard Reset
+  Guide](https://framewiki.net/guides/mainboard-reset)
+- [SensePost – IR Sensor
+  Bypass](https://sensepost.com/blog/2025/noooooooooo-touch/)
+- [Mobile-Hacker – Evil Crow Cable
+  Wind](https://www.mobile-hacker.com/2025/12/01/plug-play-pwn-hacking-with-evil-crow-cable-wind/)
 - [BIOS Password Calculator](https://bios-pw.org)
-- [Kon-Boot Documentation](https://www.raymond.cc/blog/login-to-windows-administrator-and-linux-root-account-without-knowing-or-changing-current-password/)
+- [Kon-Boot
+  Documentation](https://www.raymond.cc/blog/login-to-windows-administrator-and-linux-root-account-without-knowing-or-changing-current-password/)

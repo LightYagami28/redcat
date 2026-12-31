@@ -5,7 +5,10 @@ description: Recover deleted, edited, or historical web content from web archive
 
 # Read deleted pages
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 Archives work because removal is a decision made after publication. The
 beginner's mistake is treating the Wayback Machine as a website you browse: the
@@ -64,7 +67,8 @@ become six rows, and those six dates are the story.
 curl -s 'http://web.archive.org/cdx/search/cdx?url=example.com/about/team&output=json&collapse=digest&fl=timestamp,digest,statuscode'
 ```
 
-Full parameters, paging, and a ready enumeration pass: [reference/cdx-cookbook.md](reference/cdx-cookbook.md).
+Full parameters, paging, and a ready enumeration pass:
+[reference/cdx-cookbook.md](reference/cdx-cookbook.md).
 
 ## Replay is not the capture
 

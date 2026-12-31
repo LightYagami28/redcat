@@ -2,16 +2,23 @@
 
 ## Overview
 
-AngularJS 1.x HTML attribute directives (`ng-focus`, `ng-click`, `ng-on-error`) exec JS through Angular interpreter — not `eval()` or inline script (both CSP-blocked). Any CSP-allowed source hosting AngularJS → attacker loads bundle, uses directives to exec arbitrary JS, bypasses policy.
+AngularJS 1.x HTML attribute directives (`ng-focus`, `ng-click`, `ng-on-error`)
+exec JS through Angular interpreter — not `eval()` or inline script (both
+CSP-blocked). Any CSP-allowed source hosting AngularJS → attacker loads bundle,
+uses directives to exec arbitrary JS, bypasses policy.
 
 ---
 
 ## Indicators of Vulnerability
 
-- CSP `script-src` allowlist includes: `self`, `*.google.com`, `www.google-analytics.com`, `www.googletagmanager.com`, `ajax.googleapis.com`, `cdn.jsdelivr.net`, `unpkg.com`, `cdnjs.cloudflare.com`, `ps.containers.piwik.pro`, or any AngularJS-hosting domain
+- CSP `script-src` allowlist includes: `self`, `*.google.com`,
+  `www.google-analytics.com`, `www.googletagmanager.com`, `ajax.googleapis.com`,
+  `cdn.jsdelivr.net`, `unpkg.com`, `cdnjs.cloudflare.com`,
+  `ps.containers.piwik.pro`, or any AngularJS-hosting domain
 - Page HTML contains `ng-app`, `ng-controller`, or `ng-csp`
 - Angular template expressions eval: `{{7*7}}` reflected → `49`
-- `script-src` has nonce but **omits `strict-dynamic`** — allowlisted CDNs usable for dynamically injected `<script>`
+- `script-src` has nonce but **omits `strict-dynamic`** — allowlisted CDNs
+  usable for dynamically injected `<script>`
 - `<script type="application/json">` blocks contain unsanitized user input
 - OAuth error callback params reflected unsanitized
 
@@ -75,7 +82,8 @@ Content-Type: text/html
 
 ## Variant 2: $event.view Pattern (OAuth Callback Reflection)
 
-OAuth callbacks reflect `error_description` unsanitized. If app loads AngularJS from `'self'`:
+OAuth callbacks reflect `error_description` unsanitized. If app loads AngularJS
+from `'self'`:
 
 **$event.view gadget:**
 
@@ -132,7 +140,8 @@ Content-Security-Policy: script-src 'self'; object-src 'none';
 
 ## Variant 3: JSON Script Tag Breakout + AngularJS Expression
 
-`</script>` injection terminates `<script type="application/json">`. Once outside, `{{...}}` evaluated by Angular template engine.
+`</script>` injection terminates `<script type="application/json">`. Once
+outside, `{{...}}` evaluated by Angular template engine.
 
 **Script context breakout payload:**
 
@@ -182,7 +191,8 @@ safe = re.sub(r'</', r'<\\/', json.dumps(user_data))
 
 ## Variant 4: Google-Hosted Scripts as Angular Carriers + Nonce Extraction
 
-Google reCAPTCHA/Analytics bundle AngularJS. Absence of `strict-dynamic` → no nonce needed for allowlisted domains.
+Google reCAPTCHA/Analytics bundle AngularJS. Absence of `strict-dynamic` → no
+nonce needed for allowlisted domains.
 
 **Nonce extraction + script injection:**
 
@@ -269,9 +279,16 @@ document.body.appendChild(script);
 
 ## Key Takeaways
 
-- AngularJS 1.x directives exec through Angular interpreter, not `eval()` — CSP can't block once Angular loaded.
-- Any `script-src` allowlist covering AngularJS-serving domain = bypass; includes reCAPTCHA, Analytics, major CDNs.
-- Absence of `strict-dynamic` in nonce-based CSP = critical — preserves allowlist bypass even w/ nonces.
-- `</script>` parsing escape orthogonal to JSON escaping: `<\/` must be explicitly emitted for user-controlled content in `<script>` regardless of MIME.
-- OAuth callback error params (`error_description`) = high-value injection; callback origin holds auth codes → zero-click ATO.
-- Nonce values readable via `element.nonce` from JS even when CSS attribute selectors blocked.
+- AngularJS 1.x directives exec through Angular interpreter, not `eval()` — CSP
+  can't block once Angular loaded.
+- Any `script-src` allowlist covering AngularJS-serving domain = bypass;
+  includes reCAPTCHA, Analytics, major CDNs.
+- Absence of `strict-dynamic` in nonce-based CSP = critical — preserves
+  allowlist bypass even w/ nonces.
+- `</script>` parsing escape orthogonal to JSON escaping: `<\/` must be
+  explicitly emitted for user-controlled content in `<script>` regardless of
+  MIME.
+- OAuth callback error params (`error_description`) = high-value injection;
+  callback origin holds auth codes → zero-click ATO.
+- Nonce values readable via `element.nonce` from JS even when CSS attribute
+  selectors blocked.

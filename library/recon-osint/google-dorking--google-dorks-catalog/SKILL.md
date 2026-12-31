@@ -13,7 +13,10 @@ category: meta
 
 # Google Dorks Catalog -- Exposed Configs & Secrets
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
@@ -151,7 +154,8 @@ openssl s_client -connect $TARGET:443 -servername $TARGET </dev/null 2>/dev/null
 
 ## Real-World Cases
 
-**Real-world case (redacted)**: SSO certificate revealed ORG_DOMAIN_1, ORG_DOMAIN_2, ORG_DOMAIN_3 that didn't appear in conventional CT searches.
+**Real-world case (redacted)**: SSO certificate revealed ORG_DOMAIN_1,
+ORG_DOMAIN_2, ORG_DOMAIN_3 that didn't appear in conventional CT searches.
 
 ## Pitfalls
 

@@ -7,11 +7,15 @@ description: Active Directory Certificate Services (AD CS) persistence technique
 
 > Google how to solve the problem before giving up.
 
-This skill covers certificate-based persistence techniques in Active Directory environments, based on research from SpecterOps' "Certified Pre-Owned" methodology.
+This skill covers certificate-based persistence techniques in Active Directory
+environments, based on research from SpecterOps' "Certified Pre-Owned"
+methodology.
 
 ## PERSIST1: User Certificate Persistence
 
-When a certificate template allows client authentication, request and steal the certificate to maintain persistence independent of password changes. The default `User` template often permits this.
+When a certificate template allows client authentication, request and steal the
+certificate to maintain persistence independent of password changes. The default
+`User` template often permits this.
 
 ### Enumerate and Request
 
@@ -39,13 +43,17 @@ Rubeus.exe asktgt /user:john /certificate:C:\Temp\cert.pfx /password:CertPass! /
 certipy auth -pfx user.pfx -dc-ip 10.0.0.10
 ```
 
-**Why this works:** Certificates authenticate independently of passwords. Combined with other techniques, this enables persistent access without touching LSASS, even from non-elevated contexts.
+**Why this works:** Certificates authenticate independently of passwords.
+Combined with other techniques, this enables persistent access without touching
+LSASS, even from non-elevated contexts.
 
 ---
 
 ## PERSIST2: Machine Certificate Persistence
 
-With SYSTEM privileges on a host, enroll the machine account for a certificate using the `Machine` template. This enables S4U2Self for local services and provides durable host persistence.
+With SYSTEM privileges on a host, enroll the machine account for a certificate
+using the `Machine` template. This enables S4U2Self for local services and
+provides durable host persistence.
 
 ```bash
 # Request machine certificate as SYSTEM
@@ -59,7 +67,9 @@ Rubeus.exe asktgt /user:HOSTNAME$ /certificate:C:\Temp\host.pfx /password:Passw0
 
 ## PERSIST3: Certificate Renewal Persistence
 
-Extend access by renewing certificates before expiration, obtaining fresh credentials without creating new request artifacts tied to the original principal.
+Extend access by renewing certificates before expiration, obtaining fresh
+credentials without creating new request artifacts tied to the original
+principal.
 
 ```bash
 # Renew using Certipy
@@ -70,13 +80,18 @@ certipy req -u 'john@corp.local' -p 'Passw0rd!' -ca 'CA-SERVER\CA-NAME' \
 certreq -enroll -user -cert <SerialOrID> renew [reusekeys]
 ```
 
-**Operational tip:** Track lifetimes on attacker-held PFX files and renew early. Renewal also updates certificates with modern SID mapping extensions, keeping them usable under stricter DC policies.
+**Operational tip:** Track lifetimes on attacker-held PFX files and renew early.
+Renewal also updates certificates with modern SID mapping extensions, keeping
+them usable under stricter DC policies.
 
 ---
 
 ## PERSIST4: Explicit Certificate Mapping (altSecurityIdentities)
 
-If you can write to a target account's `altSecurityIdentities` attribute, explicitly map an attacker-controlled certificate to that account. This persists across password changes and works under modern DC enforcement with strong mapping formats.
+If you can write to a target account's `altSecurityIdentities` attribute,
+explicitly map an attacker-controlled certificate to that account. This persists
+across password changes and works under modern DC enforcement with strong
+mapping formats.
 
 ### Workflow
 
@@ -115,13 +130,15 @@ certipy auth -pfx attacker_user.pfx -dc-ip 10.0.0.10
 - Subject-only
 - RFC822 email
 
-The certificate chain must build to a root trusted by the DC. Enterprise CAs in NTAuth are typically trusted.
+The certificate chain must build to a root trusted by the DC. Enterprise CAs in
+NTAuth are typically trusted.
 
 ---
 
 ## PERSIST5: Enrollment Agent Persistence
 
-An Enrollment Agent certificate allows minting new logon-capable certificates on behalf of any user. Keep the agent PFX offline as a persistence token.
+An Enrollment Agent certificate allows minting new logon-capable certificates on
+behalf of any user. Keep the agent PFX offline as a persistence token.
 
 ```bash
 # Request Enrollment Agent certificate (requires template rights)
@@ -136,17 +153,21 @@ certipy req -u 'john@corp.local' -p 'Passw0rd!' -ca 'CA-SERVER\CA-NAME' \
            -template 'User' -on-behalf-of 'CORP/victim' -pfx agent.pfx -out victim_onbo.pfx
 ```
 
-**Remediation:** Revocation of the agent certificate or removal of template permissions is required to evict this persistence.
+**Remediation:** Revocation of the agent certificate or removal of template
+permissions is required to evict this persistence.
 
 ---
 
 ## 2025 Strong Certificate Mapping Enforcement
 
-Microsoft KB5014754 introduced Strong Certificate Mapping Enforcement on domain controllers. Since February 11, 2025, DCs default to Full Enforcement, rejecting weak/ambiguous mappings.
+Microsoft KB5014754 introduced Strong Certificate Mapping Enforcement on domain
+controllers. Since February 11, 2025, DCs default to Full Enforcement, rejecting
+weak/ambiguous mappings.
 
 ### Practical Implications
 
-- Pre-2022 certificates lacking the SID mapping extension may fail implicit mapping under Full Enforcement
+- Pre-2022 certificates lacking the SID mapping extension may fail implicit
+  mapping under Full Enforcement
 - Maintain access by:
   - Renewing certificates through AD CS (to obtain SID extension)
   - Planting strong explicit mappings in `altSecurityIdentities` (PERSIST4)
@@ -175,6 +196,9 @@ Monitor and alert on:
 
 ## References
 
-- SpecterOps "Certified Pre-Owned" research: https://specterops.io/assets/resources/Certified_Pre-Owned.pdf
-- Microsoft KB5014754: https://support.microsoft.com/en-au/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers
-- Certipy Command Reference: https://github.com/ly4k/Certipy/wiki/08-%E2%80%90-Command-Reference
+- SpecterOps "Certified Pre-Owned" research:
+  https://specterops.io/assets/resources/Certified_Pre-Owned.pdf
+- Microsoft KB5014754:
+  https://support.microsoft.com/en-au/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers
+- Certipy Command Reference:
+  https://github.com/ly4k/Certipy/wiki/08-%E2%80%90-Command-Reference

@@ -1,12 +1,14 @@
 # Cookie Path Scoping Attacks
 
-`Path` attribute is NOT a security boundary. It controls which requests include cookie in `Cookie` header — does NOT prevent same-origin pages from reading it.
+`Path` attribute is NOT a security boundary. It controls which requests include
+cookie in `Cookie` header — does NOT prevent same-origin pages from reading it.
 
 ## Path Is Not Security Boundary
 
 `Path=/admin` = cookie only **sent** w/ `/admin` sub-path requests. However:
 
-- Page at `/public` embeds `/admin` in iframe, reads `document.cookie` (same origin, no restriction)
+- Page at `/public` embeds `/admin` in iframe, reads `document.cookie` (same
+  origin, no restriction)
 - JS on any same-origin page uses `fetch('/admin')` to access cookies
 - `Path` is not part of Same-Origin Policy
 
@@ -25,7 +27,8 @@ document.getElementById('admin').onload = function() {
 
 Multiple same-name cookies w/ different `Path` — browsers send in order:
 
-1. **More-specific path first** — `Path=/app/settings` before `Path=/app` before `Path=/`
+1. **More-specific path first** — `Path=/app/settings` before `Path=/app` before
+   `Path=/`
 2. **Same path: earlier creation time first** (RFC 6265)
 
 Servers typically use **first** value. Attacker w/ more-specific path wins:
@@ -60,9 +63,12 @@ for (const path of paths) {
 
 ## Testing
 
-1. Enumerate path-scoped cookies — `Set-Cookie` headers in Caido history w/ non-`/` `Path`
-2. Iframe access — embed path from different same-origin page, read `document.cookie`
-3. Cookie ordering — set same-name cookie w/ more-specific path, check `Cookie` header ordering
+1. Enumerate path-scoped cookies — `Set-Cookie` headers in Caido history w/
+   non-`/` `Path`
+2. Iframe access — embed path from different same-origin page, read
+   `document.cookie`
+3. Cookie ordering — set same-name cookie w/ more-specific path, check `Cookie`
+   header ordering
 4. Server behavior — first vs. last value for duplicate names
 
 ```bash
@@ -84,7 +90,10 @@ curl -si "https://example.com/app/" \
 
 ## Key Takeaways
 
-- `Path` = not security boundary — same-origin pages read path-scoped cookies via iframe
-- More-specific path first in ordering → XSS can manipulate by setting cookies w/ specific paths
+- `Path` = not security boundary — same-origin pages read path-scoped cookies
+  via iframe
+- More-specific path first in ordering → XSS can manipulate by setting cookies
+  w/ specific paths
 - Framework first/last value behavior varies — test empirically
-- Defense: `__Host-` prefix (requires `Path=/`) — prevents path-scoped manipulation
+- Defense: `__Host-` prefix (requires `Path=/`) — prevents path-scoped
+  manipulation

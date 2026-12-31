@@ -59,16 +59,19 @@ Attacker modifies *uptr between fetches → bypasses validation
 
 ### Syscalls
 
-- Direct userspace → kernel boundary. Audit argument validation, flag combinations, compat handling.
+- Direct userspace → kernel boundary. Audit argument validation, flag
+  combinations, compat handling.
 
 ### ioctl Handlers
 
-- Highest-value driver target. Complex command dispatch, often insufficient validation.
+- Highest-value driver target. Complex command dispatch, often insufficient
+  validation.
 - Check size validation per command, pointer validation, permission checks.
 
 ### procfs / sysfs / debugfs
 
-- Read: info disclosure. Write: command injection, buffer overflow, integer parsing.
+- Read: info disclosure. Write: command injection, buffer overflow, integer
+  parsing.
 - debugfs often left enabled with overly permissive access.
 
 ### Netlink / Netfilter
@@ -101,9 +104,12 @@ Attacker modifies *uptr between fetches → bypasses validation
 
 ## Exploitation Techniques
 
-- **Object reuse after free:** Free target with function pointer → spray same-size objects → trigger use → hijack control flow
-- **Refcount manipulation:** Find inc/dec imbalance → decrement to zero while reference exists → UAF
-- **Namespace escape:** Find cross-namespace operation → verify check → TOCTOU between check and operation
+- **Object reuse after free:** Free target with function pointer → spray
+  same-size objects → trigger use → hijack control flow
+- **Refcount manipulation:** Find inc/dec imbalance → decrement to zero while
+  reference exists → UAF
+- **Namespace escape:** Find cross-namespace operation → verify check → TOCTOU
+  between check and operation
 
 ## Audit Workflow
 

@@ -2,7 +2,12 @@
 
 ## Overview
 
-Blink `Document::BaseURL()` bug (`crbug.com/751329`): `document.baseURI` on `about:blank` frame returned parent document's URL instead of `about:blank`. `about:blank` relaxes SOP access → `baseURI` readable cross-origin → but returned wrong (parent's) URL including query params and hash. Result: framing target page + navigating its child iframe to `about:blank` → read full cross-origin URL including tokens. Patched Chrome 105 (August 2022).
+Blink `Document::BaseURL()` bug (`crbug.com/751329`): `document.baseURI` on
+`about:blank` frame returned parent document's URL instead of `about:blank`.
+`about:blank` relaxes SOP access → `baseURI` readable cross-origin → but
+returned wrong (parent's) URL including query params and hash. Result: framing
+target page + navigating its child iframe to `about:blank` → read full
+cross-origin URL including tokens. Patched Chrome 105 (August 2022).
 
 ---
 
@@ -36,7 +41,8 @@ if (Document* parent = ParentDocument())
     return parent->BaseURL();
 ```
 
-`about:blank` relaxes SOP controls → `document.baseURI` readable cross-origin → but returns parent's URL.
+`about:blank` relaxes SOP controls → `document.baseURI` readable cross-origin →
+but returns parent's URL.
 
 ### Prerequisites
 
@@ -86,7 +92,8 @@ Host: attacker.example.com
 
 ### Methodology
 
-Enumerate cross-origin accessible properties on `about:blank` frames (e.g., via PortSwigger Hackability Inspector):
+Enumerate cross-origin accessible properties on `about:blank` frames (e.g., via
+PortSwigger Hackability Inspector):
 
 ```javascript
 let frame = document.querySelector('iframe');
@@ -105,7 +112,8 @@ setTimeout(() => {
 }, 500);
 ```
 
-`document.baseURI` on `about:blank` frame returns parent frame's URL = anomaly to exploit. Once confirmed, apply Variant 1.
+`document.baseURI` on `about:blank` frame returns parent frame's URL = anomaly
+to exploit. Once confirmed, apply Variant 1.
 
 ---
 
@@ -165,8 +173,12 @@ Attacker server receives leaked URL with sensitive tokens in request log.
 
 ## Key Takeaways
 
-- 5-year-old unresolved TODO in Blink's `Document::BaseURL()` — patched Chrome 105 (Aug 2022).
+- 5-year-old unresolved TODO in Blink's `Document::BaseURL()` — patched Chrome
+  105 (Aug 2022).
 - Requires target to be frameable AND contain at least one child iframe.
-- `about:blank` navigation already known for CSP bypass (dangling markup); `baseURI` leak was novel escalation enabling cross-origin URL exfiltration.
-- Systematic property enumeration on `about:blank` frames (Hackability Inspector) = effective discovery technique for this vulnerability class.
-- Impact P2: OAuth code theft, session token theft, reset token theft → account takeover when sensitive data in URLs.
+- `about:blank` navigation already known for CSP bypass (dangling markup);
+  `baseURI` leak was novel escalation enabling cross-origin URL exfiltration.
+- Systematic property enumeration on `about:blank` frames (Hackability
+  Inspector) = effective discovery technique for this vulnerability class.
+- Impact P2: OAuth code theft, session token theft, reset token theft → account
+  takeover when sensitive data in URLs.

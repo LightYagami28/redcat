@@ -6,17 +6,25 @@ description: >-
 
 # SKILL: Linux Lateral Movement — Expert Attack Playbook
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## 0. RELATED ROUTING
 
 Before going deep, consider loading:
 
-- [linux-privilege-escalation](../linux-privilege-escalation/SKILL.md) if you need root on the current host before pivoting
-- [linux-security-bypass](../linux-security-bypass/SKILL.md) when restricted shells or security modules block lateral movement tools
-- [container-escape-techniques](../container-escape-techniques/SKILL.md) when the target network includes containerized hosts
-- [kubernetes-pentesting](../kubernetes-pentesting/SKILL.md) when pivoting into a Kubernetes cluster
-- [unauthorized-access-common-services](../unauthorized-access-common-services/SKILL.md) for exploiting discovered internal services (Redis, MongoDB, etc.)
+- [linux-privilege-escalation](../linux-privilege-escalation/SKILL.md) if you
+  need root on the current host before pivoting
+- [linux-security-bypass](../linux-security-bypass/SKILL.md) when restricted
+  shells or security modules block lateral movement tools
+- [container-escape-techniques](../container-escape-techniques/SKILL.md) when
+  the target network includes containerized hosts
+- [kubernetes-pentesting](../kubernetes-pentesting/SKILL.md) when pivoting into
+  a Kubernetes cluster
+- [unauthorized-access-common-services](../unauthorized-access-common-services/SKILL.md)
+  for exploiting discovered internal services (Redis, MongoDB, etc.)
 
 ---
 

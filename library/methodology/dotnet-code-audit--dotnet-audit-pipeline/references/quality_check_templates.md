@@ -4,7 +4,9 @@
 
 质检员完成校验后，必须按照对应模板**逐项填写**所有字段，禁止省略、合并或用一句话概括。每个 `{填写}` 占位符都必须替换为实际内容。
 
-**重要**: 各 skill 已将输出模板外移到 `references/OUTPUT_TEMPLATE*.md` 文件中，采用【填写】占位符的填充式模板。质检时需同时验证输出是否符合对应 skill 的 OUTPUT_TEMPLATE 结构（章节数量、顺序、表格列）。通用输出规范见 `shared/DOTNET_OUTPUT_STANDARD.md`。
+**重要**: 各 skill 已将输出模板外移到 `references/OUTPUT_TEMPLATE*.md`
+文件中，采用【填写】占位符的填充式模板。质检时需同时验证输出是否符合对应 skill 的 OUTPUT_TEMPLATE
+结构（章节数量、顺序、表格列）。通用输出规范见 `shared/DOTNET_OUTPUT_STANDARD.md`。
 
 ---
 
@@ -167,9 +169,13 @@
 
 ### agent-6x 漏洞审计通用校验清单
 
-适用于 agent-6a（SQL）、agent-6b（XXE）、agent-6c（文件上传）、agent-6d（文件读取）、agent-6e（反序列化）、agent-6f（命令/动态代码执行）、agent-6g（SSRF）、agent-6h（配置密钥）、agent-6i（Web 风险）。
+适用于
+agent-6a（SQL）、agent-6b（XXE）、agent-6c（文件上传）、agent-6d（文件读取）、agent-6e（反序列化）、agent-6f（命令/动态代码执行）、agent-6g（SSRF）、agent-6h（配置密钥）、agent-6i（Web
+风险）。
 
-校验前先使用 Skill 工具加载对应 skill（`/dotnet-sql-audit`、`/dotnet-xxe-audit`、`/dotnet-file-upload-audit`、`/dotnet-file-read-audit`、`/dotnet-deserialization-audit`、`/dotnet-command-exec-audit`、`/dotnet-ssrf-audit`、`/dotnet-config-secrets-audit`、`/dotnet-web-risk-audit`），从 skill 上下文中提取输出规范。
+校验前先使用 Skill 工具加载对应
+skill（`/dotnet-sql-audit`、`/dotnet-xxe-audit`、`/dotnet-file-upload-audit`、`/dotnet-file-read-audit`、`/dotnet-deserialization-audit`、`/dotnet-command-exec-audit`、`/dotnet-ssrf-audit`、`/dotnet-config-secrets-audit`、`/dotnet-web-risk-audit`），从
+skill 上下文中提取输出规范。
 
 | # | 校验项 | 预期 | 实际 | 状态 |
 | --- | -------- | ------ | ------ | ------ |

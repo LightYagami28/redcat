@@ -1,6 +1,7 @@
 # Arduino Project Patterns
 
-Load this when designing or reviewing a complete Arduino project instead of an isolated snippet.
+Load this when designing or reviewing a complete Arduino project instead of an
+isolated snippet.
 
 ## Intake checklist
 
@@ -11,15 +12,21 @@ Lock these before writing code:
 3. toolchain: `Arduino IDE 2`, `Arduino CLI`, or `PlatformIO`
 4. required buses: `I2C`, `SPI`, `UART`, `1-Wire`, PWM, interrupts
 5. outputs and current draw: LEDs, relays, buzzers, displays, motors, servos
-6. runtime needs: response time, debounce, sampling cadence, autonomous boot, logging
-7. deliverables: code only, wiring notes, BOM, test plan, debug plan, migration notes
+6. runtime needs: response time, debounce, sampling cadence, autonomous boot,
+   logging
+7. deliverables: code only, wiring notes, BOM, test plan, debug plan, migration
+   notes
 
 ## Toolchain choice
 
-- Choose **Arduino IDE 2** for quick sketches, simple bring-up, or beginner-friendly examples.
-- Choose **Arduino CLI** when the task is automation-oriented but still Arduino-native.
-- Choose **PlatformIO** for multi-file projects, dependency control, unit tests, source-level debugging, CI, or multiple build environments.
-- Choose **Arduino Cloud** when the user needs OTA updates, remote dashboards, or fleet management with minimal infrastructure.
+- Choose **Arduino IDE 2** for quick sketches, simple bring-up, or
+  beginner-friendly examples.
+- Choose **Arduino CLI** when the task is automation-oriented but still
+  Arduino-native.
+- Choose **PlatformIO** for multi-file projects, dependency control, unit tests,
+  source-level debugging, CI, or multiple build environments.
+- Choose **Arduino Cloud** when the user needs OTA updates, remote dashboards,
+  or fleet management with minimal infrastructure.
 
 ## Recommended output bundles
 
@@ -53,16 +60,19 @@ Lock these before writing code:
 - centralize pins, timing constants, feature flags, thresholds, and calibration
 - isolate pure logic from direct hardware calls
 - keep `setup()` for initialization and `loop()` for orchestration
-- use `millis()` scheduling, state machines, or small task-style loops for event-driven behavior
+- use `millis()` scheduling, state machines, or small task-style loops for
+  event-driven behavior
 - make debug logging easy to enable and disable
-- wrap board-specific behavior behind small helpers instead of spreading it everywhere
+- wrap board-specific behavior behind small helpers instead of spreading it
+  everywhere
 
 ## Architecture patterns to avoid
 
 - GPIO numbers scattered across files
 - hardware assumptions hidden inside generic helper names
 - large monolithic `loop()` functions that do everything
-- long blocking delays in projects that read inputs, use networking, or drive multiple outputs
+- long blocking delays in projects that read inputs, use networking, or drive
+  multiple outputs
 - library sprawl for simple peripherals
 - portability claims that ignore board-specific voltage, timers, or buses
 
@@ -89,10 +99,13 @@ Use a staged bring-up path:
 
 ## OTA considerations
 
-- OTA is practical on boards with a network stack: ESP32, Uno R4 WiFi, MKR WiFi, Nano 33 IoT.
+- OTA is practical on boards with a network stack: ESP32, Uno R4 WiFi, MKR WiFi,
+  Nano 33 IoT.
 - Always keep a wired upload fallback; a bad OTA push can brick the update path.
-- Verify that flash space can hold two firmware images (current + incoming) when using partition-based OTA.
-- For `Arduino Cloud`, OTA is built-in; for standalone ESP32, use `ArduinoOTA` or `esp_https_ota`.
+- Verify that flash space can hold two firmware images (current + incoming) when
+  using partition-based OTA.
+- For `Arduino Cloud`, OTA is built-in; for standalone ESP32, use `ArduinoOTA`
+  or `esp_https_ota`.
 
 ## Deliverable checklist
 

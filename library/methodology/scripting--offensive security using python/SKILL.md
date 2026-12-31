@@ -20,14 +20,20 @@ metadata:
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-Use Python to implement, adapt, and reason about authorized offensive security tasks. This skill routes to the right reference for the work — it does not reproduce code verbatim or serve as a Python tutorial.
+Use Python to implement, adapt, and reason about authorized offensive security
+tasks. This skill routes to the right reference for the work — it does not
+reproduce code verbatim or serve as a Python tutorial.
 
 ## Start with authorization and context
 
-1. Confirm the authorized target, scope, and test window before writing or running any script.
-2. Identify what the script needs to do: what input it receives, what output is expected, and what side effects are permitted.
-3. Check which Python libraries are available in the current environment. Do not assume a library is installed.
-4. If a script requires elevated privileges (raw sockets, packet crafting) or active network interaction, say so explicitly before running.
+1. Confirm the authorized target, scope, and test window before writing or
+   running any script.
+2. Identify what the script needs to do: what input it receives, what output is
+   expected, and what side effects are permitted.
+3. Check which Python libraries are available in the current environment. Do not
+   assume a library is installed.
+4. If a script requires elevated privileges (raw sockets, packet crafting) or
+   active network interaction, say so explicitly before running.
 
 ## Select the right reference
 
@@ -44,18 +50,32 @@ Read only the section that matches the current task:
 
 ## Writing good offensive Python
 
-- Prefer focused, single-purpose scripts over monolithic tools. A script that does one thing well is easier to test, audit, and adapt.
-- Add rate-limiting and backoff to any script that sends network requests. Absence of a rate limit is both a safety hazard and a detection risk.
-- Validate and normalize all external input (URLs, IPs, hostnames) at the script boundary. Never pass raw user input to a shell command or SQL query.
-- Use structured output (JSON, CSV) so results can be piped into the next tool or stored for analysis.
-- Handle connection errors, timeouts, and unexpected response codes explicitly. A script that crashes silently on a 403 wastes the test run.
+- Prefer focused, single-purpose scripts over monolithic tools. A script that
+  does one thing well is easier to test, audit, and adapt.
+- Add rate-limiting and backoff to any script that sends network requests.
+  Absence of a rate limit is both a safety hazard and a detection risk.
+- Validate and normalize all external input (URLs, IPs, hostnames) at the script
+  boundary. Never pass raw user input to a shell command or SQL query.
+- Use structured output (JSON, CSV) so results can be piped into the next tool
+  or stored for analysis.
+- Handle connection errors, timeouts, and unexpected response codes explicitly.
+  A script that crashes silently on a 403 wastes the test run.
 
 ## Evidence and coverage
 
-Every script that produces findings should record: target, timestamp, input parameters, raw result, and the interpretation. A result without context is not evidence.
+Every script that produces findings should record: target, timestamp, input
+parameters, raw result, and the interpretation. A result without context is not
+evidence.
 
-Treat script output as a lead until manually confirmed. An automated scan that returns "vulnerable" for a SQLi parameter means the payload reached the server — it does not mean the database was accessed. Follow [references/web-exploitation.md](references/web-exploitation.md) for reproduction steps.
+Treat script output as a lead until manually confirmed. An automated scan that
+returns "vulnerable" for a SQLi parameter means the payload reached the server —
+it does not mean the database was accessed. Follow
+[references/web-exploitation.md](references/web-exploitation.md) for
+reproduction steps.
 
 ## Finish deliberately
 
-When a script completes: summarize what was tested, what was found (with raw evidence), what was not tested, and any errors or coverage gaps. If a finding requires human verification (visual rendering, authentication, out-of-band callback), say so explicitly.
+When a script completes: summarize what was tested, what was found (with raw
+evidence), what was not tested, and any errors or coverage gaps. If a finding
+requires human verification (visual rendering, authentication, out-of-band
+callback), say so explicitly.

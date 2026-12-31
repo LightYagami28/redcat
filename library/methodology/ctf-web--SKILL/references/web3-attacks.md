@@ -1,6 +1,8 @@
 # Web3 and Blockchain Web Attacks
 
-Use this reference for web challenges that depend on wallet auth, on-chain state, proxy contracts, calldata quirks, governance logic, or Web3 challenge infrastructure.
+Use this reference for web challenges that depend on wallet auth, on-chain
+state, proxy contracts, calldata quirks, governance logic, or Web3 challenge
+infrastructure.
 
 ## Table of Contents
 
@@ -16,9 +18,11 @@ Use this reference for web challenges that depend on wallet auth, on-chain state
 Map four layers separately:
 
 1. web auth layer: nonce, signature, cookie/token, account normalization
-2. app layer: instance creation, challenge API, solve checker, frontend bundle leaks
+2. app layer: instance creation, challenge API, solve checker, frontend bundle
+   leaks
 3. chain layer: factory, proxy, implementation, storage layout, privileged roles
-4. exploit primitive: reentrancy, upgrade abuse, delegatecall, proof replay, calldata confusion
+4. exploit primitive: reentrancy, upgrade abuse, delegatecall, proof replay,
+   calldata confusion
 
 ## Challenge infrastructure
 
@@ -45,7 +49,8 @@ High-yield checks:
 - EIP-1967 storage slots
 - unprotected upgrade or governance setters
 - codehash checks that strip metadata
-- delegatecall into attacker-controlled implementation with proxy storage context
+- delegatecall into attacker-controlled implementation with proxy storage
+  context
 
 ## Calldata and ABI tricks
 
@@ -68,12 +73,19 @@ Look for:
 
 ## Compiler / language pitfalls
 
-**Solidity Transient Storage Clearing Collision (0.8.28\u20130.8.33, `-via-ir`)**: the IR pipeline generates identically-named Yul helpers for `delete` on persistent and transient variables of the same type. One helper uses `sstore`, the other should use `tstore`, but deduplication keeps only *one* implementation. Two exploit shapes:
+**Solidity Transient Storage Clearing Collision (0.8.28\u20130.8.33,
+`-via-ir`)**: the IR pipeline generates identically-named Yul helpers for
+`delete` on persistent and transient variables of the same type. One helper uses
+`sstore`, the other should use `tstore`, but deduplication keeps only *one*
+implementation. Two exploit shapes:
 
-- **Overwrite `owner`** (slot 0) via a transient `delete` \u2014 the wrong helper runs `sstore(0, 0)` on the persistent owner slot.
-- **Ineffective persistent `delete`** \u2014 e.g. `delete _approvals` fails to revoke approvals when the compiler dedups to the transient variant.
+- **Overwrite `owner`** (slot 0) via a transient `delete` \u2014 the wrong
+  helper runs `sstore(0, 0)` on the persistent owner slot.
+- **Ineffective persistent `delete`** \u2014 e.g. `delete _approvals` fails to
+  revoke approvals when the compiler dedups to the transient variant.
 
-Workaround: `_lock = address(0)` instead of `delete _lock` for transient state; upgrade to \u2265 0.8.34.
+Workaround: `_lock = address(0)` instead of `delete _lock` for transient state;
+upgrade to \u2265 0.8.34.
 
 ## Common operator notes
 
@@ -85,5 +97,7 @@ Use web tooling and chain tooling together:
 
 ## See also
 
-- `auth-access-control.md` — nonce, token, and wallet-login handling on the web side
-- `blockchain-ctf` skill — EVM/Solidity, calldata/storage, Foundry/cast, gadget-level exploitation once the chain layer becomes the primary lane
+- `auth-access-control.md` — nonce, token, and wallet-login handling on the web
+  side
+- `blockchain-ctf` skill — EVM/Solidity, calldata/storage, Foundry/cast,
+  gadget-level exploitation once the chain layer becomes the primary lane

@@ -1,6 +1,7 @@
 # MCP Connector Output Contract
 
-When producing a mutating recommendation, include these optional fields in your JSON output so the MCP layer can execute on real infrastructure:
+When producing a mutating recommendation, include these optional fields in your
+JSON output so the MCP layer can execute on real infrastructure:
 
 ```json
 {
@@ -16,6 +17,8 @@ Field guidance:
 
 - `mcp_connector`: always `"aws"` for identity-access-risk (IAM policy changes)
 - `target`: IAM user ARN or role ARN that needs the policy applied
-- `aws_access_key_id`: specific key to deactivate (for credential_operation actions)
+- `aws_access_key_id`: specific key to deactivate (for credential_operation
+  actions)
 - `source_ip`: attacker IP if credential abuse is the trigger
-- `parameters`: additional IAM context (e.g. `{"policy_arn": "arn:aws:iam::...:policy/..."}`)
+- `parameters`: additional IAM context (e.g. `{"policy_arn":
+  "arn:aws:iam::...:policy/..."}`)

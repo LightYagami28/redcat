@@ -14,8 +14,10 @@
 1. 读取 agent-2-auth-audit 鉴权映射表，提取 无鉴权、弱鉴权、可绕过鉴权 的路由。
 2. 读取 agent-2-auth-audit 鉴权绕过漏洞，提取 代码层绕过、配置绕过、身份边界缺陷。
 3. 读取 agent-3-vuln-scanner 漏洞报告，提取可导致鉴权绕过或高危组件触发的路由。
-4. 读取 `{output_path}/surface/surface_index.json`，提取 Critical/High sink 的 `category`、`recommended_skill`、`confidence`、`evidence_kind`。
-5. 读取 agent-1-route-mapper 路由主索引（`{output_path}/route_mapper/` 根目录下的 `*_route_mapper_*.md`），通过主索引中的模块链接定位各模块子目录下的详情文件，获取完整参数结构。
+4. 读取 `{output_path}/surface/surface_index.json`，提取 Critical/High sink 的
+   `category`、`recommended_skill`、`confidence`、`evidence_kind`。
+5. 读取 agent-1-route-mapper 路由主索引（`{output_path}/route_mapper/` 根目录下的
+   `*_route_mapper_*.md`），通过主索引中的模块链接定位各模块子目录下的详情文件，获取完整参数结构。
 6. 将剩余 有鉴权 路由（不属于 P0/P1 的全部路由）归入 P2。
 7. 生成路由分级清单，按优先级排序：
 
@@ -83,7 +85,9 @@
 
 ## 注意事项
 
-- **agent-4a 的职责仅为分级，不做筛选**：所有 P0+P1 路由必须全量输出到「待追踪路由列表」，P2 路由全量输出到「P2 - 需鉴权」章节，数量裁剪决策由 agent-5 负责。
+- **agent-4a 的职责仅为分级，不做筛选**：所有 P0+P1 路由必须全量输出到「待追踪路由列表」，P2 路由全量输出到「P2 -
+  需鉴权」章节，数量裁剪决策由 agent-5 负责。
 - 追踪理由不包含具体 CVE 编号或可直接复现的绕过细节，避免干扰后续 agent 的代码审计重心。
 - P1 的绕过方式详情在分组表格中记录，但不传递到「待追踪路由列表」。
-- 推荐专项来自 `surface_index.json.recommended_skill` 或 agent-4b 的 `specialized_surface_targets.md`，用于确保反序列化、命令执行、SSRF、配置密钥、Web 风险都会进入阶段5。
+- 推荐专项来自 `surface_index.json.recommended_skill` 或 agent-4b 的
+  `specialized_surface_targets.md`，用于确保反序列化、命令执行、SSRF、配置密钥、Web 风险都会进入阶段5。

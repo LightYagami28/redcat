@@ -25,7 +25,10 @@ triggers:
 
 # Secrets & Dorks
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 > Sub-skill of `offensive-osint`. Load `osint-methodology` for pipeline and triage context.
 > Authorized targets only. Read-only validators only — never use a validated credential to create, modify, or delete anything.
@@ -34,30 +37,50 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 
 ## BEHAVIORAL CONTRACT
 
-**When triggered:** Secret scanning, leaked credential hunting, GitHub/Google/Bing dorking, API key discovery, or credential verification is needed.
+**When triggered:** Secret scanning, leaked credential hunting,
+GitHub/Google/Bing dorking, API key discovery, or credential verification is
+needed.
 
 **Execute:**
 
-1. Run the 48-pattern secret catalog (§1) against the target corpus — GitHub code, Postman workspaces, JS bodies, sourceMaps, mobile strings, Wayback HTML, paste sites, Stack Exchange code blocks. Process patterns in order (most-specific first) to minimize false positives.
-2. Run the dork corpus (§2) across Google, Bing, Brave, DDG — substitute `{domain}` and `{company}`. Run across multiple engines (they surface different results).
-3. Run GitHub code-search dorks (§3) against the target domain stem, full domain, and company name.
-4. For every secret match: classify by catalog severity, then validate using the matching read-only validator from §4 (if one exists for that provider).
-5. Never validate credentials for which no read-only endpoint exists. Never validate AWS root ARNs (`:root`).
-6. For validated-live credentials: emit `SECRET_LEAK` finding at catalog severity, then chain to `post-discovery` for enumeration (gated on RoE).
+1. Run the 48-pattern secret catalog (§1) against the target corpus — GitHub
+   code, Postman workspaces, JS bodies, sourceMaps, mobile strings, Wayback
+   HTML, paste sites, Stack Exchange code blocks. Process patterns in order
+   (most-specific first) to minimize false positives.
+2. Run the dork corpus (§2) across Google, Bing, Brave, DDG — substitute
+   `{domain}` and `{company}`. Run across multiple engines (they surface
+   different results).
+3. Run GitHub code-search dorks (§3) against the target domain stem, full
+   domain, and company name.
+4. For every secret match: classify by catalog severity, then validate using the
+   matching read-only validator from §4 (if one exists for that provider).
+5. Never validate credentials for which no read-only endpoint exists. Never
+   validate AWS root ARNs (`:root`).
+6. For validated-live credentials: emit `SECRET_LEAK` finding at catalog
+   severity, then chain to `post-discovery` for enumeration (gated on RoE).
 
-**Output:** `SECRET_LEAK` findings per `osint-methodology` §3 schema. Validator results per §4.10 schema (status, provider, account_id, scope, checked_at, detectability).
+**Output:** `SECRET_LEAK` findings per `osint-methodology` §3 schema. Validator
+results per §4.10 schema (status, provider, account_id, scope, checked_at,
+detectability).
 
-**Severity rules:** Per catalog table (§1). False-positive-prone patterns (22 JWT, 23 Bearer, 29 Generic) require context check before emitting.
+**Severity rules:** Per catalog table (§1). False-positive-prone patterns (22
+JWT, 23 Bearer, 29 Generic) require context check before emitting.
 
-**Gating rules:** Read-only validators only. Never create/modify/delete/send. Tag every validation with detectability + checked_at UTC.
+**Gating rules:** Read-only validators only. Never create/modify/delete/send.
+Tag every validation with detectability + checked_at UTC.
 
-**Chain to:** Feed validated-live credentials to `post-discovery` for enumeration workflows. Feed GitHub dork results through §1 catalog for automated secret scanning. Feed all findings to `analysis-and-reporting` for severity classification and attack-path hints.
+**Chain to:** Feed validated-live credentials to `post-discovery` for
+enumeration workflows. Feed GitHub dork results through §1 catalog for automated
+secret scanning. Feed all findings to `analysis-and-reporting` for severity
+classification and attack-path hints.
 
 ---
 
 ## 1. Secret-Pattern Catalog — 48 Patterns
 
-Run against: GitHub code, Postman workspaces, JS bodies, sourcesContent blobs, mobile strings, Wayback HTML, paste sites, Stack Exchange code blocks. **Order matters: most-specific first.**
+Run against: GitHub code, Postman workspaces, JS bodies, sourcesContent blobs,
+mobile strings, Wayback HTML, paste sites, Stack Exchange code blocks. **Order
+matters: most-specific first.**
 
 | #   | Name                      | Regex                                                                                                                | Severity     | Category         |
 | --- | ------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------ | ---------------- |
@@ -112,15 +135,19 @@ Run against: GitHub code, Postman workspaces, JS bodies, sourcesContent blobs, m
 
 **False-positive notes:**
 
-- Patterns 22 (JWT), 23 (Bearer), 29 (Generic) trigger on test/example data. Always check _context_.
-- Pattern 16 (Mailgun loose) and 11 (Stripe test) are intentionally noisy; severity is low.
-- Pattern 24 (Basic auth URL) catches monitoring URLs and CI debug URLs — verify before alerting.
+- Patterns 22 (JWT), 23 (Bearer), 29 (Generic) trigger on test/example data.
+  Always check _context_.
+- Pattern 16 (Mailgun loose) and 11 (Stripe test) are intentionally noisy;
+  severity is low.
+- Pattern 24 (Basic auth URL) catches monitoring URLs and CI debug URLs — verify
+  before alerting.
 
 ---
 
 ## 2. Dork Corpus — 70 Templates, 9 Categories
 
-Substitute `{domain}` = `example.com`, `{company}` = `Acme Corporation`. Run via Google, Bing, Brave, DDG, Yandex — engines surface different results.
+Substitute `{domain}` = `example.com`, `{company}` = `Acme Corporation`. Run via
+Google, Bing, Brave, DDG, Yandex — engines surface different results.
 
 ### 2.1 Files
 
@@ -246,7 +273,8 @@ site:{domain} (filetype:pdf OR filetype:doc) (FOUO OR "controlled unclassified" 
 
 ## 3. GitHub Code-Search Dorks — 13 Dorks
 
-Apply each to `{target}` (root domain stem), `{domain}` (full root domain), and `{company}`:
+Apply each to `{target}` (root domain stem), `{domain}` (full root domain), and
+`{company}`:
 
 ```text
 "{target}" filename:.env
@@ -264,13 +292,16 @@ Apply each to `{target}` (root domain stem), `{domain}` (full root domain), and 
 "@{domain}" password
 ```
 
-For each result: fetch file → run secret catalog → if hit → `SECRET_LEAK` finding with catalog severity, evidence = repo URL + file path + matched secret (truncate, last 4 chars only).
+For each result: fetch file → run secret catalog → if hit → `SECRET_LEAK`
+finding with catalog severity, evidence = repo URL + file path + matched secret
+(truncate, last 4 chars only).
 
 ---
 
 ## 4. Read-Only Secret Validators
 
-**Hard rules:** read-only endpoint only. Never create, modify, delete, or send anything. Tag every validation with detectability and UTC `checked_at`.
+**Hard rules:** read-only endpoint only. Never create, modify, delete, or send
+anything. Tag every validation with detectability and UTC `checked_at`.
 
 ### 4.1 Postman PMAK
 
@@ -288,7 +319,8 @@ sts = boto3.client('sts', aws_access_key_id='AKIA...', aws_secret_access_key='..
 print(sts.get_caller_identity())
 ```
 
-Valid → returns Account ID + ARN + UserId. `:root` ARN = do NOT validate. Detectability: **medium** (CloudTrail logs GetCallerIdentity).
+Valid → returns Account ID + ARN + UserId. `:root` ARN = do NOT validate.
+Detectability: **medium** (CloudTrail logs GetCallerIdentity).
 
 ### 4.3 GitHub PAT
 
@@ -297,7 +329,8 @@ curl -sk -m 10 -H "Authorization: token ghp_..." https://api.github.com/user -D 
 grep -i 'X-OAuth-Scopes' /tmp/h
 ```
 
-`200` → live. Scope in `X-OAuth-Scopes`. `repo` scope = write access. Detectability: low.
+`200` → live. Scope in `X-OAuth-Scopes`. `repo` scope = write access.
+Detectability: low.
 
 ### 4.4 Slack Token
 
@@ -314,7 +347,8 @@ curl -sk -m 10 -H "x-api-key: sk-ant-api03-..." -H "anthropic-version: 2023-06-0
   https://api.anthropic.com/v1/models | jq '.data | length'
 ```
 
-`200` → live. `401` → dead. `403 org_disabled` → key valid but org disabled. Detectability: low.
+`200` → live. `401` → dead. `403 org_disabled` → key valid but org disabled.
+Detectability: low.
 
 ### 4.6 OpenAI API Key
 
@@ -348,7 +382,8 @@ curl -sk -m 10 -H "DD-API-KEY: ..." -H "DD-APPLICATION-KEY: ..." \
   https://api.datadoghq.com/api/v1/validate | jq .
 ```
 
-`200` → both keys valid. `403` → either key invalid. Detectability: low; appears in DataDog audit log.
+`200` → both keys valid. `403` → either key invalid. Detectability: low; appears
+in DataDog audit log.
 
 ### 4.10 Validator Output Schema
 
@@ -363,16 +398,22 @@ curl -sk -m 10 -H "DD-API-KEY: ..." -H "DD-APPLICATION-KEY: ..." \
 }
 ```
 
-After validator confirms live → see `post-discovery` sub-skill for enumeration workflows (NOT read-only).
+After validator confirms live → see `post-discovery` sub-skill for enumeration
+workflows (NOT read-only).
 
 ## Structured Outrider run contract
 
 Follow the shared run-contract instructions in `../_shared/run-contract.md`.
 
 - Contract skill identifier: `secrets-and-dorks`.
-- Consume `skill_request` version 1 and produce `skill_result` version 1 when participating in an Outrider run.
-- Use evidence IDs for all claims; do not cite unregistered local paths as claim evidence.
+- Consume `skill_request` version 1 and produce `skill_result` version 1 when
+  participating in an Outrider run.
+- Use evidence IDs for all claims; do not cite unregistered local paths as claim
+  evidence.
 - Discoveries are observations and do not expand scope or approval.
-- Do not claim final finding validation; use `finding_candidate` only when a human-reviewed candidate should be handed off.
-- Do not directly edit `manifest.json`, `scope.yaml`, `run.jsonl`, `evidence.jsonl`, or `approvals.jsonl`.
-- Use policy-gated MCP with the explicit `run_dir`; the Python control layer and MCP boundary must reevaluate current controls.
+- Do not claim final finding validation; use `finding_candidate` only when a
+  human-reviewed candidate should be handed off.
+- Do not directly edit `manifest.json`, `scope.yaml`, `run.jsonl`,
+  `evidence.jsonl`, or `approvals.jsonl`.
+- Use policy-gated MCP with the explicit `run_dir`; the Python control layer and
+  MCP boundary must reevaluate current controls.

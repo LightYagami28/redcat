@@ -17,18 +17,31 @@ review_status: peer_reviewed
 
 # Subdomain Enumeration
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## Philosophy
 
-A target's *real* attack surface is in subdomains the operator wasn't told about — staging, dev, internal-named, M&A leftovers, abandoned cloud assets. Subdomain enumeration is the bridge between passive OSINT and active scanning.
+A target's *real* attack surface is in subdomains the operator wasn't told about
+— staging, dev, internal-named, M&A leftovers, abandoned cloud assets. Subdomain
+enumeration is the bridge between passive OSINT and active scanning.
 
 The discipline:
 
-1. **Two passes are mandatory.** First pass: passive sources (CT logs, third-party DBs). Second pass: DNS brute-force on a live, resolvable wordlist plus permutation generation off the discoveries.
-2. **Resolve everything.** A name in CT logs that doesn't resolve today is still useful (historical), but only resolved hosts go into active recon scope. Use `dnsx` or `puredns` against a known-good resolver list.
-3. **Filter wildcards.** Many domains return `*.target.com → 1.2.3.4`. Without wildcard filtering, every brute-force attempt looks alive. `puredns` does this natively; bare `dnsenum` does not.
-4. **Iterate.** Permutations off discovered subdomains (`api-staging.target.com → api-staging-eu.target.com`) reveal organisationally-related names no static wordlist contains.
+1. **Two passes are mandatory.** First pass: passive sources (CT logs,
+   third-party DBs). Second pass: DNS brute-force on a live, resolvable wordlist
+   plus permutation generation off the discoveries.
+2. **Resolve everything.** A name in CT logs that doesn't resolve today is still
+   useful (historical), but only resolved hosts go into active recon scope. Use
+   `dnsx` or `puredns` against a known-good resolver list.
+3. **Filter wildcards.** Many domains return `*.target.com → 1.2.3.4`. Without
+   wildcard filtering, every brute-force attempt looks alive. `puredns` does
+   this natively; bare `dnsenum` does not.
+4. **Iterate.** Permutations off discovered subdomains (`api-staging.target.com
+   → api-staging-eu.target.com`) reveal organisationally-related names no static
+   wordlist contains.
 
 ---
 
@@ -57,7 +70,8 @@ wc -l subs_all_passive.txt
 
 ## Phase 2 — Direct Certificate Transparency Queries
 
-Useful when subfinder's CT plug-in misses something or you need historical/time-windowed views.
+Useful when subfinder's CT plug-in misses something or you need
+historical/time-windowed views.
 
 ```bash
 # crt.sh JSON
@@ -78,7 +92,8 @@ censys search "names: <DOMAIN>" --pages 5 -o subs_censys.txt
 
 ## Phase 3 — DNS Brute-Force (Active)
 
-Wordlist-based discovery for names that never appeared in CT or other passive sources.
+Wordlist-based discovery for names that never appeared in CT or other passive
+sources.
 
 ### Resolver hygiene first
 
@@ -124,7 +139,9 @@ gobuster dns -d <DOMAIN> -w /usr/share/seclists/Discovery/DNS/subdomains-top1mil
 
 ## Phase 4 — Permutation / Smart Generation (Second Round)
 
-After Phase 1+3, you have a list of real subdomains. Use them as seeds for permutation — `prod.api.target.com` → `dev.api.target.com`, `api-eu.target.com`, `api-staging.target.com`.
+After Phase 1+3, you have a list of real subdomains. Use them as seeds for
+permutation — `prod.api.target.com` → `dev.api.target.com`, `api-eu.target.com`,
+`api-staging.target.com`.
 
 ### gotator (recommended, very fast)
 
@@ -167,7 +184,8 @@ fierce --domain <DOMAIN>
 dnsrecon -d <DOMAIN> -t std,brt,axfr,srv -D /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt
 ```
 
-If AXFR succeeds, you usually don't need Phase 3/4 — the DNS server hands you every record.
+If AXFR succeeds, you usually don't need Phase 3/4 — the DNS server hands you
+every record.
 
 ---
 
@@ -190,7 +208,9 @@ httpx -l subs_resolved.txt -silent -title -tech-detect -status-code -o subs_live
 
 ## Phase 7 — Subdomain Takeover Detection
 
-A subdomain CNAME pointing to an unclaimed cloud resource (Heroku app, S3 bucket, GitHub Pages site, AWS ELB) is a classic takeover candidate. Worth running on every engagement.
+A subdomain CNAME pointing to an unclaimed cloud resource (Heroku app, S3
+bucket, GitHub Pages site, AWS ELB) is a classic takeover candidate. Worth
+running on every engagement.
 
 ```bash
 # subjack — established, decent fingerprint database
@@ -203,7 +223,8 @@ nuclei -t http/takeovers/ -l subs_live.txt -o takeovers.txt
 subzy run --targets subs_live.txt
 ```
 
-A confirmed takeover is a finding by itself; combined with cookie scope on the parent domain it can become full session hijack against `*.target.com`.
+A confirmed takeover is a finding by itself; combined with cookie scope on the
+parent domain it can become full session hijack against `*.target.com`.
 
 ---
 
@@ -220,28 +241,49 @@ A confirmed takeover is a finding by itself; combined with cookie scope on the p
 
 ## Pitfalls
 
-1. **Wildcard records make brute-force look 100% successful.** Always validate: `dig random-12345.<DOMAIN>`. If it resolves, the domain has a wildcard. Use `puredns` (which detects wildcards) or filter by resolved IP frequency afterward.
+1. **Wildcard records make brute-force look 100% successful.** Always validate:
+   `dig random-12345.<DOMAIN>`. If it resolves, the domain has a wildcard. Use
+   `puredns` (which detects wildcards) or filter by resolved IP frequency
+   afterward.
 
-2. **Stale resolver lists tank everything.** A resolver list six months old is half-broken; another quarter return SERVFAIL on rate-limit. Refresh from `trickest/resolvers` per engagement, validate before using.
+2. **Stale resolver lists tank everything.** A resolver list six months old is
+   half-broken; another quarter return SERVFAIL on rate-limit. Refresh from
+   `trickest/resolvers` per engagement, validate before using.
 
-3. **Massdns/puredns rate limits hurt the resolver, not you.** At 10K QPS you're DDoSing public resolvers and your resolution accuracy collapses to noise. 1000-2000 QPS is the practical sweet spot for puredns.
+3. **Massdns/puredns rate limits hurt the resolver, not you.** At 10K QPS you're
+   DDoSing public resolvers and your resolution accuracy collapses to noise.
+   1000-2000 QPS is the practical sweet spot for puredns.
 
-4. **CT logs include hostnames the target's own DNS has since deleted.** These don't resolve — but the *names* still tell you the org's naming conventions, perfect seeds for permutation generation in Phase 4.
+4. **CT logs include hostnames the target's own DNS has since deleted.** These
+   don't resolve — but the *names* still tell you the org's naming conventions,
+   perfect seeds for permutation generation in Phase 4.
 
-5. **Permutation explodes wordlist size.** Naive altdns + 1000-line wordlist + 50 seeds → 25 million candidate domains. Filter the permutation list (gotator's `-mindup -adv` are good starting flags) before resolution.
+5. **Permutation explodes wordlist size.** Naive altdns + 1000-line wordlist +
+   50 seeds → 25 million candidate domains. Filter the permutation list
+   (gotator's `-mindup -adv` are good starting flags) before resolution.
 
-6. **Subdomain enum is *out of scope* on many engagements.** "*.<domain>.com" sounds in-scope but engagement contracts often only cover specific subdomains. Confirm before active brute-force or takeover testing.
+6. **Subdomain enum is *out of scope* on many engagements.** "*.<domain>.com"
+   sounds in-scope but engagement contracts often only cover specific
+   subdomains. Confirm before active brute-force or takeover testing.
 
-7. **The same subdomain may resolve to different IPs on different DNS providers.** GeoDNS, anycast, and CDN setups mean `dnsx` against 1.1.1.1 produces different output than against 8.8.8.8. For full coverage, rotate resolvers.
+7. **The same subdomain may resolve to different IPs on different DNS
+   providers.** GeoDNS, anycast, and CDN setups mean `dnsx` against 1.1.1.1
+   produces different output than against 8.8.8.8. For full coverage, rotate
+   resolvers.
 
 ---
 
 ## OPSEC Notes
 
-- **Passive Phase 1 + 2:** zero queries to target's own DNS. Invisible to defender DNS logs.
-- **Active Phase 3/4/6:** queries hit public resolvers, which then hit target's authoritative NS. Target's NS sees a *spike* of queries (often thousands per second). Spread over time + multiple resolvers if covertness matters.
-- **AXFR attempts:** a single `dig AXFR` is small and ignored, but several SOC platforms alert on AXFR attempts from non-allow-listed IPs.
-- **Takeover scanning:** subjack/nuclei make HTTP requests to every candidate; logged on the *cloud-provider* side (S3, Heroku, etc.), not the target side.
+- **Passive Phase 1 + 2:** zero queries to target's own DNS. Invisible to
+  defender DNS logs.
+- **Active Phase 3/4/6:** queries hit public resolvers, which then hit target's
+  authoritative NS. Target's NS sees a *spike* of queries (often thousands per
+  second). Spread over time + multiple resolvers if covertness matters.
+- **AXFR attempts:** a single `dig AXFR` is small and ignored, but several SOC
+  platforms alert on AXFR attempts from non-allow-listed IPs.
+- **Takeover scanning:** subjack/nuclei make HTTP requests to every candidate;
+  logged on the *cloud-provider* side (S3, Heroku, etc.), not the target side.
 
 ---
 
@@ -249,6 +291,9 @@ A confirmed takeover is a finding by itself; combined with cookie scope on the p
 
 What a defender with proper tooling sees:
 
-- Authoritative DNS query spikes — 10K+ queries per minute for nonexistent subdomains, single source IP path through public resolvers.
-- AXFR requests from unexpected sources (most BIND configs already log + alert on this).
-- New CT log entries are *the defender's* recon tool too — properly run blue teams monitor crt.sh for their own domain.
+- Authoritative DNS query spikes — 10K+ queries per minute for nonexistent
+  subdomains, single source IP path through public resolvers.
+- AXFR requests from unexpected sources (most BIND configs already log + alert
+  on this).
+- New CT log entries are *the defender's* recon tool too — properly run blue
+  teams monitor crt.sh for their own domain.

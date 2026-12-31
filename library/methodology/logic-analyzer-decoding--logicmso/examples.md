@@ -2,7 +2,8 @@
 
 ## Example 1: Unknown Protocol Analysis
 
-**Scenario**: You captured an unknown digital signal and need to identify the protocol.
+**Scenario**: You captured an unknown digital signal and need to identify the
+protocol.
 
 ### Step 1: Get an overview
 
@@ -32,7 +33,8 @@ python3 skills/logicmso/analyze_protocol.py capture.bin --export transitions.csv
 
 ## Example 2: UART Signal Analysis
 
-**Scenario**: You suspect the signal is UART but need to determine the baud rate.
+**Scenario**: You suspect the signal is UART but need to determine the baud
+rate.
 
 ### Identifying UART
 

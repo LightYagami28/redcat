@@ -5,17 +5,26 @@ description: WS-Discovery protocol scanner for discovering and enumerating ONVIF
 
 # Wsdiscovery - WS-Discovery Protocol Scanner
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-You are helping the user discover and enumerate devices using the WS-Discovery protocol (commonly used by ONVIF cameras and IoT devices) using the wsdiscovery tool.
+You are helping the user discover and enumerate devices using the WS-Discovery
+protocol (commonly used by ONVIF cameras and IoT devices) using the wsdiscovery
+tool.
 
 ## Tool Overview
 
-Wsdiscovery implements the WS-Discovery protocol to discover network devices that support this standard. It's particularly useful for finding ONVIF cameras, network video recorders (NVRs), and other IoT devices that advertise themselves via WS-Discovery.
+Wsdiscovery implements the WS-Discovery protocol to discover network devices
+that support this standard. It's particularly useful for finding ONVIF cameras,
+network video recorders (NVRs), and other IoT devices that advertise themselves
+via WS-Discovery.
 
 ## Instructions
 
-When the user asks to discover ONVIF devices, find network cameras, or scan for WS-Discovery devices:
+When the user asks to discover ONVIF devices, find network cameras, or scan for
+WS-Discovery devices:
 
 1. **Understand the target**:
    - Ask for the target hostname or IP address
@@ -29,7 +38,8 @@ When the user asks to discover ONVIF devices, find network cameras, or scan for 
    - For JSON output: `wsdiscovery <hostname_or_ip> --format json`
 
 3. **Output formats**:
-   - `--format text` (default): Human-readable colored output with device details
+   - `--format text` (default): Human-readable colored output with device
+     details
    - `--format json`: Machine-readable JSON
    - `--format quiet`: Minimal output
 

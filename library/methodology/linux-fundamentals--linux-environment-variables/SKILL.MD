@@ -7,7 +7,8 @@ description: How to manage, configure, and secure Linux environment variables. U
 
 **Google how to solve the problem before giving up.**
 
-A skill for managing Linux environment variables, including security hardening, proxy configuration, and system customization.
+A skill for managing Linux environment variables, including security hardening,
+proxy configuration, and system customization.
 
 ## When to Use This Skill
 
@@ -104,7 +105,8 @@ Bypass proxy for specific hosts:
 export no_proxy="localhost,127.0.0.1,.corp.local,10.0.0.0/8"
 ```
 
-**Note:** Both lowercase and uppercase variants work (`http_proxy`/`HTTP_PROXY`).
+**Note:** Both lowercase and uppercase variants work
+(`http_proxy`/`HTTP_PROXY`).
 
 ### SSL Certificate Configuration
 
@@ -135,7 +137,8 @@ export PS1="\u@\h:\w\$ "
 
 Use the bundled scripts for common tasks:
 
-- `scripts/list-variables.sh` - Display all environment variables in a formatted table
+- `scripts/list-variables.sh` - Display all environment variables in a formatted
+  table
 - `scripts/hide-history.sh` - Configure history hiding for security
 - `scripts/set-proxy.sh` - Configure proxy settings with validation
 
@@ -143,7 +146,8 @@ Use the bundled scripts for common tasks:
 
 ### Variable not persisting
 
-If a variable disappears after closing the terminal, add it to your shell config:
+If a variable disappears after closing the terminal, add it to your shell
+config:
 ```bash
 echo 'export MYVAR="value"' >> ~/.bashrc
 source ~/.bashrc

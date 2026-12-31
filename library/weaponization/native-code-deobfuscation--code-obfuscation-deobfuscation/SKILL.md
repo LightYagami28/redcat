@@ -8,13 +8,19 @@ description: >-
 
 # SKILL: Code Obfuscation & Deobfuscation — Expert Analysis Playbook
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## 0. RELATED ROUTING
 
-- [anti-debugging-techniques](../anti-debugging-techniques/SKILL.md) when the obfuscated binary also has anti-debug layers
-- [symbolic-execution-tools](../symbolic-execution-tools/SKILL.md) when using angr/Z3 for automated deobfuscation
-- [vm-and-bytecode-reverse](../vm-and-bytecode-reverse/SKILL.md) for deep VM protector bytecode analysis
+- [anti-debugging-techniques](../anti-debugging-techniques/SKILL.md) when the
+  obfuscated binary also has anti-debug layers
+- [symbolic-execution-tools](../symbolic-execution-tools/SKILL.md) when using
+  angr/Z3 for automated deobfuscation
+- [vm-and-bytecode-reverse](../vm-and-bytecode-reverse/SKILL.md) for deep VM
+  protector bytecode analysis
 
 ### Quick identification picks
 
@@ -50,7 +56,8 @@ Dead code that never affects program output, added to increase analysis time.
 
 ### 1.2 Opaque Predicates
 
-Conditional branches where the condition is always true or always false, but this is non-obvious.
+Conditional branches where the condition is always true or always false, but
+this is non-obvious.
 
 | Type | Example | Always Evaluates To |
 | --- | --- | --- |
@@ -172,7 +179,8 @@ for block in case_blocks:
 
 ### 4.1 Concept
 
-All computation reduced to `mov` instructions only (Turing-complete via memory-mapped computation tables). Created by Christopher Domas.
+All computation reduced to `mov` instructions only (Turing-complete via
+memory-mapped computation tables). Created by Christopher Domas.
 
 ### 4.2 Identification
 

@@ -2,14 +2,21 @@
 
 ## Overview
 
-Django apps passing unvalidated user input as filter **keys** (not values) into `filter()`/`exclude()` → attackers abuse Django's `__` traversal to read related models. Chaining relationships + field lookups as boolean oracles → extract sensitive fields char-by-char. Affects any Django/DRF app exposing user-controlled filter params without strict allowlisting.
+Django apps passing unvalidated user input as filter **keys** (not values) into
+`filter()`/`exclude()` → attackers abuse Django's `__` traversal to read related
+models. Chaining relationships + field lookups as boolean oracles → extract
+sensitive fields char-by-char. Affects any Django/DRF app exposing
+user-controlled filter params without strict allowlisting.
 
 ## Indicators of Vulnerability
 
-- Endpoints accept filter/search params where **field name** is user-controlled (e.g., `?search_field=...&search_value=...`)
+- Endpoints accept filter/search params where **field name** is user-controlled
+  (e.g., `?search_field=...&search_value=...`)
 - Uses DRF `DjangoFilterBackend` or similar generic filter backends
-- Errors leak Django internals: `django.db.models.query.QuerySet`, field resolution errors
-- Double-underscore syntax in filter params doesn't error (`?field=author__id` returns valid results)
+- Errors leak Django internals: `django.db.models.query.QuerySet`, field
+  resolution errors
+- Double-underscore syntax in filter params doesn't error (`?field=author__id`
+  returns valid results)
 - API differentiates "match found" vs "no match" in body/status
 
 ## Exploitation
@@ -79,7 +86,8 @@ GET /api/v1/items/?field=category__items__owner__groups__user__password__startsw
 
 ## Validation
 
-**CONFIRM:** `?search_field=author__username__startswith&search_value=a` — response differs by match.
+**CONFIRM:** `?search_field=author__username__startswith&search_value=a` —
+response differs by match.
 
 **EXPLOIT:** char-by-char via `__startswith` until full hash recovered.
 
@@ -92,8 +100,12 @@ GET /api/v1/items/?field=category__items__owner__groups__user__password__startsw
 
 ## Key Takeaways
 
-- **Root cause**: user input used as filter **key** (field name), not value; no allowlist of permitted fields
-- Django/DRF with `DjangoFilterBackend`, custom filter logic with `**kwargs` from query params
+- **Root cause**: user input used as filter **key** (field name), not value; no
+  allowlist of permitted fields
+- Django/DRF with `DjangoFilterBackend`, custom filter logic with `**kwargs`
+  from query params
 - P3–P4 for non-sensitive enum; P1 if hashes/tokens/secrets extractable
-- Same pattern: SQLAlchemy, Active Record/Ransack, Sequelize, Strapi (CVE-2023-22894)
-- Beyond `__startswith`: `__in`, `__range`, `__isnull`, `__contains`, `__regex` all useful depending on response differentiation
+- Same pattern: SQLAlchemy, Active Record/Ransack, Sequelize, Strapi
+  (CVE-2023-22894)
+- Beyond `__startswith`: `__in`, `__range`, `__isnull`, `__contains`, `__regex`
+  all useful depending on response differentiation

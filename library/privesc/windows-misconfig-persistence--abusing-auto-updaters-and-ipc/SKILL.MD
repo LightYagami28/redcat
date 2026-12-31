@@ -7,13 +7,16 @@ description: Analyze and document Windows local privilege escalation chains in e
 
 **Google how to solve the problem before giving up.**
 
-This skill helps security researchers and penetration testers analyze, document, and detect privilege escalation vulnerabilities in Windows enterprise software that expose privileged IPC surfaces.
+This skill helps security researchers and penetration testers analyze, document,
+and detect privilege escalation vulnerabilities in Windows enterprise software
+that expose privileged IPC surfaces.
 
 ## When to Use This Skill
 
 Use this skill when:
 
-- Investigating local privilege escalation in endpoint security agents, auto-updaters, or driver utilities
+- Investigating local privilege escalation in endpoint security agents,
+  auto-updaters, or driver utilities
 - Analyzing IPC vulnerabilities (TCP, named pipes, ALPC) in enterprise software
 - Documenting privilege escalation chains for security assessments
 - Creating detection rules for auto-updater hijacking or IPC abuse
@@ -25,7 +28,8 @@ Use this skill when:
 
 ### 1. IPC-Based Enrollment Hijacking
 
-**Pattern**: Low-privileged UI process communicates with SYSTEM service over localhost IPC to force re-enrollment to attacker-controlled server.
+**Pattern**: Low-privileged UI process communicates with SYSTEM service over
+localhost IPC to force re-enrollment to attacker-controlled server.
 
 **Key indicators**:
 
@@ -46,7 +50,8 @@ Use this skill when:
 
 ### 2. Update Channel Hijacking
 
-**Pattern**: Once client talks to attacker server, deliver malicious signed packages that SYSTEM service installs.
+**Pattern**: Once client talks to attacker server, deliver malicious signed
+packages that SYSTEM service installs.
 
 **Common bypasses**:
 
@@ -64,7 +69,8 @@ Use this skill when:
 
 ### 3. Caller Verification Bypass
 
-**Pattern**: Service restricts IPC callers by image path/name; bypass via injection or suspended process spawning.
+**Pattern**: Service restricts IPC callers by image path/name; bypass via
+injection or suspended process spawning.
 
 **Techniques**:
 
@@ -80,7 +86,8 @@ Use this skill when:
 
 ### 4. Browser-to-Localhost CSRF
 
-**Pattern**: Privileged HTTP service on localhost accepts browser requests with weak Origin validation.
+**Pattern**: Privileged HTTP service on localhost accepts browser requests with
+weak Origin validation.
 
 **Indicators**:
 
@@ -98,7 +105,8 @@ Use this skill when:
 
 ### 5. TOCTOU Race Conditions
 
-**Pattern**: File copied, verified, then executed without locking; attacker races to overwrite between verification and execution.
+**Pattern**: File copied, verified, then executed without locking; attacker
+races to overwrite between verification and execution.
 
 **Exploitation**:
 
@@ -113,11 +121,13 @@ Use this skill when:
 
 ### 6. Supply-Chain via Compromised Infrastructure
 
-**Pattern**: Attacker compromises update server/CDN, redirects clients to malicious installers.
+**Pattern**: Attacker compromises update server/CDN, redirects clients to
+malicious installers.
 
 **Chains observed**:
 
-- BYO signed binary + DLL sideloading (e.g., Bitdefender BluetoothService.exe + log.dll)
+- BYO signed binary + DLL sideloading (e.g., Bitdefender BluetoothService.exe +
+  log.dll)
 - NSIS with embedded Lua shellcode injection
 - Trojanized update.exe with reflective loading
 
@@ -232,10 +242,14 @@ When documenting a privilege escalation chain, use this structure:
 
 ## References
 
-- [Netskope CVE-2025-0309 Advisory](https://blog.amberwolf.com/blog/2025/august/advisory---netskope-client-for-windows---local-privilege-escalation-via-rogue-server/)
-- [SensePost Bloatware Pwn](https://sensepost.com/blog/2025/pwning-asus-driverhub-msi-center-acer-control-centre-and-razer-synapse-4/)
-- [Unit 42 Notepad++ Supply Chain](https://unit42.paloaltonetworks.com/notepad-infrastructure-compromise/)
-- [HackTricks Windows Privilege Escalation](https://book.hacktricks.xyz/windows/)
+- [Netskope CVE-2025-0309
+  Advisory](https://blog.amberwolf.com/blog/2025/august/advisory---netskope-client-for-windows---local-privilege-escalation-via-rogue-server/)
+- [SensePost Bloatware
+  Pwn](https://sensepost.com/blog/2025/pwning-asus-driverhub-msi-center-acer-control-centre-and-razer-synapse-4/)
+- [Unit 42 Notepad++ Supply
+  Chain](https://unit42.paloaltonetworks.com/notepad-infrastructure-compromise/)
+- [HackTricks Windows Privilege
+  Escalation](https://book.hacktricks.xyz/windows/)
 
 ## Next Steps
 

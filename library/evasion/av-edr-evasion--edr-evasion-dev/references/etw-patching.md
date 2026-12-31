@@ -1,10 +1,16 @@
 # ETW Byte-Patching via NtWriteVirtualMemory
 
-Use this pattern only when the loader already has indirect syscalls. `VirtualProtect(RX→RW) → write → restore` on `ntdll .text` is a deterministic usermode-hook signal; `NtWriteVirtualMemory` on self is a different path.
+Use this pattern only when the loader already has indirect syscalls.
+`VirtualProtect(RX→RW) → write → restore` on `ntdll .text` is a deterministic
+usermode-hook signal; `NtWriteVirtualMemory` on self is a different path.
 
 ## Why it avoids the earlier detection path
 
-`NtWriteVirtualMemory(-1, self, target_rx_page, patch)` routes the copy through the kernel's `MmCopyVirtualMemory`. On image-backed RX pages, the kernel performs the copy-on-write transition internally, so usermode never calls `VirtualProtect` and never exposes the classic `RX→RW→RX` sequence on `ntdll .text`.
+`NtWriteVirtualMemory(-1, self, target_rx_page, patch)` routes the copy through
+the kernel's `MmCopyVirtualMemory`. On image-backed RX pages, the kernel
+performs the copy-on-write transition internally, so usermode never calls
+`VirtualProtect` and never exposes the classic `RX→RW→RX` sequence on `ntdll
+.text`.
 
 ## Required properties
 
@@ -29,9 +35,11 @@ Use `33 C0 C3` (`xor eax,eax; ret`), not bare `C3`.
 2. `Ep()`: indirect `NtWriteVirtualMemory` on self writes `33 C0 C3`
 3. Run loader-only activity: decrypt, allocation, stomp/setup
 4. `Er()`: indirect `NtWriteVirtualMemory` restores original bytes
-5. Only after restore, call `execute_shellcode` / hand off to long-running beacon
+5. Only after restore, call `execute_shellcode` / hand off to long-running
+   beacon
 
-Critical rule: do not leave the patch active across the beacon lifetime. The safe window is the short loader phase only.
+Critical rule: do not leave the patch active across the beacon lifetime. The
+safe window is the short loader phase only.
 
 ## Failure cases
 
@@ -44,4 +52,8 @@ Critical rule: do not leave the patch active across the beacon lifetime. The saf
 
 ## Implementation note
 
-If the codebase already exposes `HASH_NTWRITEVIRTUALMEMORY`, `HASH_NTTRACEEVENT`, and an indirect `nt_write_virtual_memory()` wrapper, the missing pieces are just: resolve `EtwEventWrite`, save 3 original bytes for both targets, patch, restore, and ensure restore runs before the non-returning handoff.
+If the codebase already exposes `HASH_NTWRITEVIRTUALMEMORY`,
+`HASH_NTTRACEEVENT`, and an indirect `nt_write_virtual_memory()` wrapper, the
+missing pieces are just: resolve `EtwEventWrite`, save 3 original bytes for both
+targets, patch, restore, and ensure restore runs before the non-returning
+handoff.

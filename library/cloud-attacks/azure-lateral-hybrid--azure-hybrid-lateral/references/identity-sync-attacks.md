@@ -4,18 +4,22 @@
 
 ### 架构概述
 
-Azure AD Connect Sync 是微软的"经典"混合身份同步方案，在本地 AD 服务器上安装 Connect Agent，负责将 AD 用户/组/密码哈希同步到 Entra ID。安装时自动创建以下关键主体：
+Azure AD Connect Sync 是微软的"经典"混合身份同步方案，在本地 AD 服务器上安装 Connect Agent，负责将 AD
+用户/组/密码哈希同步到 Entra ID。安装时自动创建以下关键主体：
 
-- **`MSOL_<installationID>`**：本地 AD 账户，拥有 Directory Synchronization Accounts 角色，拥有目录复制（DCSync）权限
+- **`MSOL_<installationID>`**：本地 AD 账户，拥有 Directory Synchronization Accounts
+  角色，拥有目录复制（DCSync）权限
 - **`ADSyncMSA<id>`**：托管服务账户，无特殊默认权限
-- **`ConnectSyncProvisioning_ConnectSync_<id>`**：Entra ID 中的 Service Principal，持有证书认证
+- **`ConnectSyncProvisioning_ConnectSync_<id>`**：Entra ID 中的 Service
+  Principal，持有证书认证
 
 ### 凭据存储与提取
 
 MSOL 账户的密码以 DPAPI 加密形式存储在 Connect Sync 服务器本地的 SQL 数据库中：
 
 - 数据库路径：`C:\Program Files\Microsoft Azure AD Sync\Data\ADSync.mdf`
-- 关键查询：`SELECT private_configuration_xml, encrypted_configuration FROM mms_management_agent;`
+- 关键查询：`SELECT private_configuration_xml, encrypted_configuration FROM
+  mms_management_agent;`
 
 **方法一：AADInternals 提取**
 
@@ -52,12 +56,15 @@ Invoke-Mimikatz -Command '"lsadump::dcsync /user:domain\administrator /domain:do
 
 ### ConnectSyncProvisioning SP 利用
 
-自 2025 年 1 月起，旧版 `Sync_*` 用户不再默认创建，取而代之的是 `ConnectSyncProvisioning_ConnectSync_<id>` Service Principal。该 SP 拥有以下 API 权限：
+自 2025 年 1 月起，旧版 `Sync_*` 用户不再默认创建，取而代之的是
+`ConnectSyncProvisioning_ConnectSync_<id>` Service Principal。该 SP 拥有以下 API 权限：
 
 - `ADSynchronization.ReadWrite.All`
-- `PasswordWriteback.OffboardClient.All` / `RefreshClient.All` / `RegisterClientVersion.All`
+- `PasswordWriteback.OffboardClient.All` / `RefreshClient.All` /
+  `RegisterClientVersion.All`
 
-该 SP 的证书存储在 Connect Sync 服务器上。利用 SharpECUtils 可提取证书（需窃取 `miiserver` 进程的 Token），然后生成 PoP 证明获取 Graph Token，再为 SP 添加新证书实现持久化。
+该 SP 的证书存储在 Connect Sync 服务器上。利用 SharpECUtils 可提取证书（需窃取 `miiserver` 进程的
+Token），然后生成 PoP 证明获取 Graph Token，再为 SP 添加新证书实现持久化。
 
 ```bash
 # 需要从 miiserver 进程窃取 Token 运行
@@ -96,8 +103,10 @@ az rest --url "https://graph.microsoft.com/v1.0/directory/onPremisesSynchronizat
 
 Cloud Sync 是微软推荐的新一代同步方案，使用轻量级 Provisioning Agent 替代 Connect Sync。核心主体：
 
-- **Entra ID 侧**：`On-Premises Directory Synchronization Service Account`，拥有 Directory Synchronization Accounts 角色
-- **AD 侧**：`provAgentgMSA`（gMSA 账户），SamAccountName 格式为 `pGMSA_<id>$@domain.com`，**默认拥有 DCSync 权限**
+- **Entra ID 侧**：`On-Premises Directory Synchronization Service Account`，拥有
+  Directory Synchronization Accounts 角色
+- **AD 侧**：`provAgentgMSA`（gMSA 账户），SamAccountName 格式为
+  `pGMSA_<id>$@domain.com`，**默认拥有 DCSync 权限**
 - **Entra ID 侧**：`AAD DC Administrators` 组（无默认成员，配合 Domain Services 使用）
 
 ### gMSA 凭据提取
@@ -132,7 +141,10 @@ Set-ADServiceAccount -Identity 'pGMSA_<id>$' -PrincipalsAllowedToRetrieveManaged
 
 ### Password Sync DLL 后门（持久化）
 
-使用 dnSpy 修改 `C:\Program Files\Microsoft Azure AD Sync\Bin\Microsoft.Online.Passwordsynchronisation.dll` 中的 `PasswordHashGenerator` 类，在 `CreatePasswordHash` 方法中注入代码将用户哈希外传到攻击者服务器。该后门在密码同步时自动触发。
+使用 dnSpy 修改 `C:\Program Files\Microsoft Azure AD
+Sync\Bin\Microsoft.Online.Passwordsynchronisation.dll` 中的
+`PasswordHashGenerator` 类，在 `CreatePasswordHash`
+方法中注入代码将用户哈希外传到攻击者服务器。该后门在密码同步时自动触发。
 
 ### 枚举命令
 
@@ -208,7 +220,9 @@ Get-Service -Name "AzureADConnectAuthenticationAgent"
 
 ### 架构概述
 
-Federation 使用 AD FS（Active Directory Federation Services）作为身份提供者（IdP），所有认证在本地完成。AD FS 使用 Token Signing 证书签名 SAML Response。SAML Response 中包含用户的 Claims（包括 ImmutableID），Service Provider 验证签名后授权访问。
+Federation 使用 AD FS（Active Directory Federation
+Services）作为身份提供者（IdP），所有认证在本地完成。AD FS 使用 Token Signing 证书签名 SAML Response。SAML
+Response 中包含用户的 Claims（包括 ImmutableID），Service Provider 验证签名后授权访问。
 
 ### Golden SAML 攻击
 
@@ -274,7 +288,8 @@ Set-AADIntAzureADObject -CloudAnchor "User_<ObjectID>" -SourceAnchor "<Immutable
 
 ### 架构概述
 
-Microsoft Entra Domain Services 在 Azure 中部署托管 AD，无需管理 DC。用户从 Entra ID 同步到托管域（需先重置密码触发同步）。
+Microsoft Entra Domain Services 在 Azure 中部署托管 AD，无需管理 DC。用户从 Entra ID
+同步到托管域（需先重置密码触发同步）。
 
 ### 穿越路径（Cloud→AD）
 
@@ -303,7 +318,9 @@ az rest --url "https://management.azure.com/subscriptions/<sub_id>/resourceGroup
 
 ### 架构概述
 
-Azure Arc 使用 GPO 将域内服务器接入 Azure。部署工具包包含 `DeployGPO.ps1`、`EnableAzureArc.ps1` 和 `AzureArcDeployment.psm1`。Service Principal 密钥使用 DPAPI-NG 加密存储在网络共享的 `AzureArcDeploy` 目录中，仅允许 Domain Computers 和 Domain Controllers 安全组解密。
+Azure Arc 使用 GPO 将域内服务器接入 Azure。部署工具包包含 `DeployGPO.ps1`、`EnableAzureArc.ps1` 和
+`AzureArcDeployment.psm1`。Service Principal 密钥使用 DPAPI-NG 加密存储在网络共享的
+`AzureArcDeploy` 目录中，仅允许 Domain Computers 和 Domain Controllers 安全组解密。
 
 ### 攻击路径
 
@@ -335,6 +352,7 @@ az login --service-principal -u <ClientId> -p <DecryptedSecret> --tenant <Tenant
 
 ### Hybrid Misc：强制同步攻击
 
-通过修改 AD 用户的 `ProxyAddress` 属性（添加 Entra ID 管理员的 SMTP 地址）并匹配 UPN，可强制将 Entra ID 用户同步到本地 AD。
+通过修改 AD 用户的 `ProxyAddress` 属性（添加 Entra ID 管理员的 SMTP 地址）并匹配 UPN，可强制将 Entra ID
+用户同步到本地 AD。
 
 **当前限制**：微软已阻止管理员账户的强制同步，且不绕过 MFA。

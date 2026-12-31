@@ -8,18 +8,32 @@ tags: [worker]
 
 # Firebase APK Security Scanner
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Scans Android APKs for Firebase misconfigurations and hardcoded secrets by decompiling APK, extracting embedded config, probing Firebase endpoints (Realtime DB, Firestore, Storage, Auth, Cloud Functions). Successful exploitation can yield unauthenticated database access, credential theft, RCE via hardcoded internal server references.
+Scans Android APKs for Firebase misconfigurations and hardcoded secrets by
+decompiling APK, extracting embedded config, probing Firebase endpoints
+(Realtime DB, Firestore, Storage, Auth, Cloud Functions). Successful
+exploitation can yield unauthenticated database access, credential theft, RCE
+via hardcoded internal server references.
 
 ## Reconnaissance & Detection
 
-- Decompile APK with `apktool` or `jadx`; check for `google-services.json`, `strings.xml` entries matching `AIza[A-Za-z0-9_-]{35}`, or `firebaseio.com` URLs
-- Search for hardcoded constants in `Constant.java`, `Global.java`, `Config.java`, `BuildConfig.java`
-- Check `AndroidManifest.xml` for exported components, declared permissions, receiver/service/provider entries
-- Run MobSF automated analysis — review "Hardcoded Sensitive Information" and "Firebase" sections
-- Test Firebase Auth endpoints with extracted API key to determine what's enabled (open signup, anonymous auth, email enumeration)
-- Probe Firebase database root: `https://<project-id>.firebaseio.com/.json` — non-null response = open read
+- Decompile APK with `apktool` or `jadx`; check for `google-services.json`,
+  `strings.xml` entries matching `AIza[A-Za-z0-9_-]{35}`, or `firebaseio.com`
+  URLs
+- Search for hardcoded constants in `Constant.java`, `Global.java`,
+  `Config.java`, `BuildConfig.java`
+- Check `AndroidManifest.xml` for exported components, declared permissions,
+  receiver/service/provider entries
+- Run MobSF automated analysis — review "Hardcoded Sensitive Information" and
+  "Firebase" sections
+- Test Firebase Auth endpoints with extracted API key to determine what's
+  enabled (open signup, anonymous auth, email enumeration)
+- Probe Firebase database root: `https://<project-id>.firebaseio.com/.json` —
+  non-null response = open read
 
 ## Exploitation Decision Tree
 
@@ -45,13 +59,26 @@ Scans Android APKs for Firebase misconfigurations and hardcoded secrets by decom
 
 ## Methodology
 
-1. **Obtain and decompile APK** — `adb pull`, APK mirror download, or provided file. Decompile with `apktool d target.apk -o decompiled/` and `jadx -d output/ target.apk`.
-2. **Extract Firebase config** — locate `google-services.json`, search `res/values/strings.xml` and `assets/` for `AIza` keys and `firebaseio.com` URLs. Run `{baseDir}/scanner.sh` for automated extraction and testing.
-3. **Scan for hardcoded secrets** — grep constants files for credentials, internal IPs, API URLs. Run MobSF "Hardcoded Sensitive Information" section. Cross-reference discovered internal paths against production domains.
-4. **Test Firebase Auth endpoints** — probe open signup, anonymous auth, email enumeration using extracted API key. If anonymous auth returns token, use it to test database/storage rules.
-5. **Test database and storage** — hit `/.json` (Realtime DB), `/documents` (Firestore), `/o` (Storage) endpoints unauthenticated and with any obtained tokens. Enumerate common collection names.
-6. **Test Cloud Functions** — enumerate function names from APK strings, test each region with GET/POST. Check callable functions with `{"data":{}}`.
-7. **Escalate and document** — for hardcoded IPs, pivot discovered paths to production endpoints; for open databases, download sample records to demonstrate data exposure; capture clean PoC requests/responses for report.
+1. **Obtain and decompile APK** — `adb pull`, APK mirror download, or provided
+   file. Decompile with `apktool d target.apk -o decompiled/` and `jadx -d
+   output/ target.apk`.
+2. **Extract Firebase config** — locate `google-services.json`, search
+   `res/values/strings.xml` and `assets/` for `AIza` keys and `firebaseio.com`
+   URLs. Run `{baseDir}/scanner.sh` for automated extraction and testing.
+3. **Scan for hardcoded secrets** — grep constants files for credentials,
+   internal IPs, API URLs. Run MobSF "Hardcoded Sensitive Information" section.
+   Cross-reference discovered internal paths against production domains.
+4. **Test Firebase Auth endpoints** — probe open signup, anonymous auth, email
+   enumeration using extracted API key. If anonymous auth returns token, use it
+   to test database/storage rules.
+5. **Test database and storage** — hit `/.json` (Realtime DB), `/documents`
+   (Firestore), `/o` (Storage) endpoints unauthenticated and with any obtained
+   tokens. Enumerate common collection names.
+6. **Test Cloud Functions** — enumerate function names from APK strings, test
+   each region with GET/POST. Check callable functions with `{"data":{}}`.
+7. **Escalate and document** — for hardcoded IPs, pivot discovered paths to
+   production endpoints; for open databases, download sample records to
+   demonstrate data exposure; capture clean PoC requests/responses for report.
 
 > **Adapt to context.** Methodology = starting framework, not rigid checklist. Target-specific knowledge (architecture, framework, observed behaviour, prior findings) overrides — re-prioritise, skip, or modify techniques. If documented techniques yield nothing, step back: target's tech stack, unusual behaviours observed, untested attack variations for this vuln class? Generate and test those hypotheses before concluding.
 
@@ -79,4 +106,5 @@ Scans Android APKs for Firebase misconfigurations and hardcoded secrets by decom
 
 ## Resources
 
-- **Scanner script:** `scripts/scanner.sh` — automated APK decompilation, Firebase config extraction, endpoint testing
+- **Scanner script:** `scripts/scanner.sh` — automated APK decompilation,
+  Firebase config extraction, endpoint testing

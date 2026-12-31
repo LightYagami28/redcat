@@ -34,7 +34,8 @@
 
 - Does `<` appear raw in the response source, or is it HTML-encoded (`&lt;`)?
 - Does `"` appear raw or encoded (`&quot;`)?
-- Is the reflection inside a JS string (between quotes)? Look for `var x = "FUZZ";`
+- Is the reflection inside a JS string (between quotes)? Look for `var x =
+  "FUZZ";`
 - Is the reflection in a JSON value returned to a client-side script?
 
 ### Classification Output
@@ -303,7 +304,8 @@ Use ysoserial's `URLDNS` gadget — triggers a DNS lookup only, no code executio
 java -jar ysoserial.jar URLDNS "http://your-collaborator.oastify.com" | base64
 ```
 
-Replace the original serialized blob with this value. If OOB DNS fires → vulnerable.
+Replace the original serialized blob with this value. If OOB DNS fires →
+vulnerable.
 
 ---
 
@@ -325,7 +327,8 @@ Business logic flaws require understanding *intended* behavior first. Ask:
 
 - What is the feature supposed to do?
 - What constraints should the application enforce?
-- Can those constraints be bypassed by modifying values, skipping steps, or repeating actions?
+- Can those constraints be bypassed by modifying values, skipping steps, or
+  repeating actions?
 
 ---
 

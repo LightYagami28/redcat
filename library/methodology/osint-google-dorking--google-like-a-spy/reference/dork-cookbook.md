@@ -3,7 +3,8 @@
 Organised by what you are trying to achieve, not by operator. Substitute
 `example.com` and `Target Name` throughout.
 
-Two rules before you copy anything from here. Run every query in Verbatim mode or
+Two rules before you copy anything from here. Run every query in Verbatim mode
+or
 you do not know what executed. And run the important ones on at least two
 engines — Bing and Yandex honour `site:` and `inurl:` far more literally than
 Google, and the independent crawlers hold pages the majors dropped.

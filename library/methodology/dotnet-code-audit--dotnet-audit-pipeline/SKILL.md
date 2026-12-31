@@ -12,7 +12,9 @@ compatibility: ['asp.net', 'asp.net-core', 'wcf', 'iis']
 
 **放弃之前，先谷歌一下如何解决这个问题。**
 
-本流水线是 [dotnet-offsec-audit](../dotnet-offsec-audit/SKILL.md) 的执行编排层。默认在授权环境中运行，危险利用链必须遵守 [REDTEAM_LAB_BOUNDARY.md](../shared/REDTEAM_LAB_BOUNDARY.md)。
+本流水线是 [dotnet-offsec-audit](../dotnet-offsec-audit/SKILL.md)
+的执行编排层。默认在授权环境中运行，危险利用链必须遵守
+[REDTEAM_LAB_BOUNDARY.md](../shared/REDTEAM_LAB_BOUNDARY.md)。
 
 ## 输入
 
@@ -55,7 +57,8 @@ compatibility: ['asp.net', 'asp.net-core', 'wcf', 'iis']
 
 ## 阶段0：反编译强约束
 
-当存在 `.dll/.exe` 或源码不完整时，按 [DOTNET_DECOMPILE_STRATEGY.md](../shared/DOTNET_DECOMPILE_STRATEGY.md) 先反编译。
+当存在 `.dll/.exe` 或源码不完整时，按
+[DOTNET_DECOMPILE_STRATEGY.md](../shared/DOTNET_DECOMPILE_STRATEGY.md) 先反编译。
 
 ```bash
 mkdir -p {output_path}/decompiled
@@ -78,9 +81,12 @@ python dotnet-offsec-audit/scripts/collect_dotnet_surface.py {source_path} -o {o
 
 - `surface_index.json`: 机器可读的 sink 和证据索引。
 - `attack_surface_matrix.md`: 人工复核矩阵。
-- 每条 finding 必须包含 `recommended_skill`、`confidence`、`evidence_kind`，并兼容旧字段 `category/rule_id/severity_hint/file/line/snippet`。
+- 每条 finding 必须包含 `recommended_skill`、`confidence`、`evidence_kind`，并兼容旧字段
+  `category/rule_id/severity_hint/file/line/snippet`。
 
-用 [DOTNET_ATTACK_SURFACE_TAXONOMY.md](../shared/DOTNET_ATTACK_SURFACE_TAXONOMY.md) 映射后续专项。
+用
+[DOTNET_ATTACK_SURFACE_TAXONOMY.md](../shared/DOTNET_ATTACK_SURFACE_TAXONOMY.md)
+映射后续专项。
 
 ## 阶段2：基础审计并行
 
@@ -131,7 +137,9 @@ python dotnet-offsec-audit/scripts/collect_dotnet_surface.py {source_path} -o {o
 
 ## 阶段6：最终报告
 
-最终交付文件只有 `{output_path}/quality_report.md`，结构参考 [REPORT_TEMPLATE.md](../dotnet-offsec-audit/references/REPORT_TEMPLATE.md) 和 [DOTNET_OUTPUT_STANDARD.md](../shared/DOTNET_OUTPUT_STANDARD.md)。
+最终交付文件只有 `{output_path}/quality_report.md`，结构参考
+[REPORT_TEMPLATE.md](../dotnet-offsec-audit/references/REPORT_TEMPLATE.md) 和
+[DOTNET_OUTPUT_STANDARD.md](../shared/DOTNET_OUTPUT_STANDARD.md)。
 
 强制要求：
 
@@ -144,7 +152,8 @@ python dotnet-offsec-audit/scripts/collect_dotnet_surface.py {source_path} -o {o
 ## 质量门
 
 - `surface_index.json` 覆盖新增 9 大专项分类。
-- `surface_index.json` 字段完整，Critical/High 命中均被 agent-4b 汇入 `specialized_surface_targets.md`。
+- `surface_index.json` 字段完整，Critical/High 命中均被 agent-4b 汇入
+  `specialized_surface_targets.md`。
 - route/auth/component 三类基础报告已完成。
 - P0/P1 目标追踪覆盖率为 100%。
 - P2 目标有明确抽样策略和未覆盖风险说明。

@@ -33,25 +33,33 @@ mitre_attack:
 ---
 # Building Threat Intelligence Feed Integration
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
 Use this skill when:
 
-- SOC teams need automated ingestion of threat intelligence feeds into SIEM platforms
+- SOC teams need automated ingestion of threat intelligence feeds into SIEM
+  platforms
 - Multiple TI sources require normalization into a common format (STIX 2.1)
-- Detection systems need real-time IOC matching against network and endpoint telemetry
+- Detection systems need real-time IOC matching against network and endpoint
+  telemetry
 - TI feed quality assessment and deduplication processes need to be established
 
-**Do not use** for manual IOC lookup — use dedicated enrichment tools (VirusTotal, AbuseIPDB) for ad-hoc queries.
+**Do not use** for manual IOC lookup — use dedicated enrichment tools
+(VirusTotal, AbuseIPDB) for ad-hoc queries.
 
 ## Prerequisites
 
 - MISP instance or Threat Intelligence Platform (TIP) for feed aggregation
 - STIX/TAXII client library (`taxii2-client`, `stix2` Python packages)
-- SIEM platform (Splunk ES, Elastic Security, or Sentinel) with TI framework configured
-- API keys for commercial and open-source feeds (AlienVault OTX, Abuse.ch, CISA AIS)
+- SIEM platform (Splunk ES, Elastic Security, or Sentinel) with TI framework
+  configured
+- API keys for commercial and open-source feeds (AlienVault OTX, Abuse.ch, CISA
+  AIS)
 - Python 3.8+ for feed processing automation
 
 ## Workflow
@@ -306,19 +314,29 @@ index=threat_intel sourcetype="threat_intel_manager"
 
 ## Tools & Systems
 
-- **MISP**: Open-source threat intelligence platform for feed aggregation, correlation, and sharing
-- **AlienVault OTX**: Free threat intelligence sharing platform with community pulse feeds
-- **Abuse.ch**: Suite of free threat feeds (URLhaus, MalwareBazaar, Feodo Tracker, ThreatFox)
-- **OpenCTI**: Open-source cyber threat intelligence platform supporting STIX 2.1 native storage
-- **TAXII2 Client**: Python library for connecting to STIX/TAXII 2.1 servers for automated indicator retrieval
+- **MISP**: Open-source threat intelligence platform for feed aggregation,
+  correlation, and sharing
+- **AlienVault OTX**: Free threat intelligence sharing platform with community
+  pulse feeds
+- **Abuse.ch**: Suite of free threat feeds (URLhaus, MalwareBazaar, Feodo
+  Tracker, ThreatFox)
+- **OpenCTI**: Open-source cyber threat intelligence platform supporting STIX
+  2.1 native storage
+- **TAXII2 Client**: Python library for connecting to STIX/TAXII 2.1 servers for
+  automated indicator retrieval
 
 ## Common Scenarios
 
-- **New Feed Onboarding**: Evaluate feed quality, map fields to STIX, configure automated ingestion pipeline
-- **Multi-SIEM Distribution**: Push normalized IOCs from MISP to Splunk, Elastic, and Sentinel simultaneously
-- **False Positive Reduction**: Score IOCs by source count and age, expire stale indicators automatically
-- **Feed Quality Audit**: Compare detection match rates across feeds to identify highest-value sources
-- **Incident IOC Sharing**: Package investigation IOCs as STIX bundle and share with ISACs via TAXII
+- **New Feed Onboarding**: Evaluate feed quality, map fields to STIX, configure
+  automated ingestion pipeline
+- **Multi-SIEM Distribution**: Push normalized IOCs from MISP to Splunk,
+  Elastic, and Sentinel simultaneously
+- **False Positive Reduction**: Score IOCs by source count and age, expire stale
+  indicators automatically
+- **Feed Quality Audit**: Compare detection match rates across feeds to identify
+  highest-value sources
+- **Incident IOC Sharing**: Package investigation IOCs as STIX bundle and share
+  with ISACs via TAXII
 
 ## Output Format
 

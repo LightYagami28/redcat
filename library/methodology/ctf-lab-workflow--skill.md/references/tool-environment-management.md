@@ -1,6 +1,7 @@
 # Tool Environment Management
 
-Use this file when a new Windows machine needs the same optional security-tool environment, or when the installed tools should be removed cleanly.
+Use this file when a new Windows machine needs the same optional security-tool
+environment, or when the installed tools should be removed cleanly.
 
 ## Install Everything
 
@@ -12,7 +13,9 @@ powershell -ExecutionPolicy Bypass -File .\scripts\windows_tool_setup.ps1
 py -3.11 .\scripts\tool_check.py
 ```
 
-Use `py -3.11` for all Python commands in this skill. Avoid generic `py -3`; on this machine it may resolve to a Python preview build instead of the stable 3.11 environment used by `requests` and Playwright.
+Use `py -3.11` for all Python commands in this skill. Avoid generic `py -3`; on
+this machine it may resolve to a Python preview build instead of the stable 3.11
+environment used by `requests` and Playwright.
 
 The setup script installs or prepares:
 
@@ -85,8 +88,10 @@ java -jar C:\Tools\burp-mcp-server\libs\mcp-proxy-all.jar --sse-url http://127.0
 Expected notes:
 
 - DVWA should resolve to `login.php` with HTTP status `200`.
-- Burp MCP may return HTTP `403` to curl/browser but should accept the stdio proxy connection.
-- If MySQL is configured on a non-default port in phpStudy, check that port instead of `3306`.
+- Burp MCP may return HTTP `403` to curl/browser but should accept the stdio
+  proxy connection.
+- If MySQL is configured on a non-default port in phpStudy, check that port
+  instead of `3306`.
 
 ## Install Minimal Brute Force Environment
 
@@ -96,18 +101,21 @@ For DVWA Brute Force, GUI tools are optional. Use:
 powershell -ExecutionPolicy Bypass -File .\scripts\windows_tool_setup.ps1 -SkipGui -SkipIda -SkipBurpMcp
 ```
 
-This leaves the Python dependencies plus command-line support tools needed for generated harnesses and optional helper smoke tests.
+This leaves the Python dependencies plus command-line support tools needed for
+generated harnesses and optional helper smoke tests.
 
 ## Manual Step For Burp MCP
 
-The script can clone/build the Burp MCP extension JAR, but Burp requires UI loading:
+The script can clone/build the Burp MCP extension JAR, but Burp requires UI
+loading:
 
 1. Start Burp Suite Community.
 2. Open `Extensions`.
 3. Add a Java extension.
 4. Select `C:\Tools\burp-mcp-server\build\libs\burp-mcp-all.jar`.
 5. Open the `MCP` tab and enable the server.
-6. Use `http://127.0.0.1:9876` or `/sse` when configuring an MCP client, depending on the client.
+6. Use `http://127.0.0.1:9876` or `/sse` when configuring an MCP client,
+   depending on the client.
 
 ## Clean Uninstall
 
@@ -133,7 +141,8 @@ The uninstall script:
 - removes `ffuf.exe` from detected Go bin directories
 - removes the PATH entries it added when they are present
 
-By default it does not uninstall Git, Go, Python, or JDK because those are shared developer tools. To remove those prerequisites too:
+By default it does not uninstall Git, Go, Python, or JDK because those are
+shared developer tools. To remove those prerequisites too:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\windows_tool_uninstall.ps1 -RemovePrerequisites
@@ -141,4 +150,5 @@ powershell -ExecutionPolicy Bypass -File .\scripts\windows_tool_uninstall.ps1 -R
 
 ## Manifest
 
-Use `references\tool-install-manifest.json` as the machine-readable source of package IDs, source repositories, install paths, and cleanup targets.
+Use `references\tool-install-manifest.json` as the machine-readable source of
+package IDs, source repositories, install paths, and cleanup targets.

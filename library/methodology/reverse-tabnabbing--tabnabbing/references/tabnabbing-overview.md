@@ -2,7 +2,11 @@
 
 ## What is Tabnabbing?
 
-Reverse tabnabbing: page linked from target site rewrites original page via `window.opener`. When user clicks link opening in new tab (`target="_blank"`), new page gains reference to opener window and can redirect it to phishing page. User was originally on legitimate site — less likely to notice change and may enter credentials on attacker's page.
+Reverse tabnabbing: page linked from target site rewrites original page via
+`window.opener`. When user clicks link opening in new tab (`target="_blank"`),
+new page gains reference to opener window and can redirect it to phishing page.
+User was originally on legitimate site — less likely to notice change and may
+enter credentials on attacker's page.
 
 ## Attack Surface
 
@@ -15,10 +19,12 @@ Reverse tabnabbing: page linked from target site rewrites original page via `win
 
 ### Exploit Flow
 
-1. Attacker posts link to site containing: `window.opener.location = "http://evil.com"`
+1. Attacker posts link to site containing: `window.opener.location =
+   "http://evil.com"`
 2. Victim clicks link, opens in new tab.
 3. JavaScript executes, redirecting background (original) tab to `evil.com`.
-4. Victim switches back to original tab, sees login page (phishing), doesn't check address bar.
+4. Victim switches back to original tab, sees login page (phishing), doesn't
+   check address bar.
 5. Victim enters credentials captured by attacker.
 
 ### Vulnerable Link Patterns
@@ -53,11 +59,14 @@ window.opener.location = "http://evil.com";
 ## Remediation
 
 - Add `rel="noopener noreferrer"` to all `target="_blank"` links.
-- Modern browsers (~2021+) set `noopener` by default, but don't rely on this for older browser support.
+- Modern browsers (~2021+) set `noopener` by default, but don't rely on this for
+  older browser support.
 - Use CSP to restrict navigation.
 - Sanitize user-generated links to enforce `rel="noopener"`.
 
 ## References
 
-- [Reverse Tabnabbing - OWASP - October 20, 2020](https://owasp.org/www-community/attacks/Reverse_Tabnabbing)
-- [Tabnabbing - Wikipedia - May 25, 2010](https://en.wikipedia.org/wiki/Tabnabbing)
+- [Reverse Tabnabbing - OWASP - October 20,
+  2020](https://owasp.org/www-community/attacks/Reverse_Tabnabbing)
+- [Tabnabbing - Wikipedia - May 25,
+  2010](https://en.wikipedia.org/wiki/Tabnabbing)

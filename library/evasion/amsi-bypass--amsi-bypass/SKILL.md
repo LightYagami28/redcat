@@ -28,16 +28,24 @@ license: Apache-2.0
 
 ## When to Use
 
-- When operating on a Windows target during a Red Team engagement where PowerShell or .NET memory execution is required, but an EDR/AV is actively inspecting script contents via AMSI.
-- To execute tools like Mimikatz, Rubeus, SharpHound, or BloodHound directly in memory without dropping detectable binaries to disk.
-- When standard obfuscation fails because AMSI inspects content AFTER deobfuscation at the interpreter level.
-- When needing to load custom .NET assemblies via `Assembly.Load()` which AMSI intercepts.
+- When operating on a Windows target during a Red Team engagement where
+  PowerShell or .NET memory execution is required, but an EDR/AV is actively
+  inspecting script contents via AMSI.
+- To execute tools like Mimikatz, Rubeus, SharpHound, or BloodHound directly in
+  memory without dropping detectable binaries to disk.
+- When standard obfuscation fails because AMSI inspects content AFTER
+  deobfuscation at the interpreter level.
+- When needing to load custom .NET assemblies via `Assembly.Load()` which AMSI
+  intercepts.
 
-**When NOT to use**: If you need to bypass on-disk AV signature detection, use `av-edr-evasion-techniques`. For process injection after bypass, use `process-hollowing`.
+**When NOT to use**: If you need to bypass on-disk AV signature detection, use
+`av-edr-evasion-techniques`. For process injection after bypass, use
+`process-hollowing`.
 
 ## Prerequisites
 
-- Administrative or user-level access on a Windows target (AMSI bypass doesn't always require admin)
+- Administrative or user-level access on a Windows target (AMSI bypass doesn't
+  always require admin)
 - PowerShell 5.1+ or PowerShell Core on the target
 - Understanding of x86/x64 calling conventions for patching techniques
 - For debugging: x64dbg or WinDbg for verifying patches
@@ -262,18 +270,32 @@ flowchart TD
 
 ### Detection Methods
 
-- **ETW (Event Tracing for Windows)**: Even if AMSI is bypassed, ETW providers can still capture PowerShell activity. Monitor `Microsoft-Windows-PowerShell/Operational` and `Microsoft-Antimalware-Scan-Interface` ETW providers.
-- **Sysmon Event ID 7 (Image Loaded)**: Monitor for `amsi.dll` being loaded into unexpected processes. Alert on processes loading amsi.dll followed by immediate suspicious API calls.
-- **Sysmon Event ID 10 (Process Access)**: Monitor for processes accessing `amsi.dll` memory regions with `PAGE_EXECUTE_READWRITE` permissions.
-- **Script Block Logging (Event ID 4104)**: Even with AMSI bypassed, PowerShell Script Block Logging captures the actual deobfuscated content executed. This is the MOST reliable detection source.
-- **Memory Integrity Scanning**: EDRs that perform periodic memory scanning of `amsi.dll` can detect if the `.text` section has been patched by comparing against the known-good hash.
+- **ETW (Event Tracing for Windows)**: Even if AMSI is bypassed, ETW providers
+  can still capture PowerShell activity. Monitor
+  `Microsoft-Windows-PowerShell/Operational` and
+  `Microsoft-Antimalware-Scan-Interface` ETW providers.
+- **Sysmon Event ID 7 (Image Loaded)**: Monitor for `amsi.dll` being loaded into
+  unexpected processes. Alert on processes loading amsi.dll followed by
+  immediate suspicious API calls.
+- **Sysmon Event ID 10 (Process Access)**: Monitor for processes accessing
+  `amsi.dll` memory regions with `PAGE_EXECUTE_READWRITE` permissions.
+- **Script Block Logging (Event ID 4104)**: Even with AMSI bypassed, PowerShell
+  Script Block Logging captures the actual deobfuscated content executed. This
+  is the MOST reliable detection source.
+- **Memory Integrity Scanning**: EDRs that perform periodic memory scanning of
+  `amsi.dll` can detect if the `.text` section has been patched by comparing
+  against the known-good hash.
 
 ### Prevention
 
-- **PowerShell Constrained Language Mode (CLM)**: Prevents the use of .NET Reflection and Add-Type, blocking most reflection-based AMSI bypasses.
-- **Windows Defender Credential Guard**: Protects sensitive APIs and data from usermode patching.
-- **Hypervisor-Protected Code Integrity (HVCI)**: Uses VBS (Virtualization Based Security) to prevent unauthorized kernel and driver code modifications.
-- **AppLocker/WDAC Policies**: Restrict PowerShell to ConstrainedLanguage mode for non-admin users.
+- **PowerShell Constrained Language Mode (CLM)**: Prevents the use of .NET
+  Reflection and Add-Type, blocking most reflection-based AMSI bypasses.
+- **Windows Defender Credential Guard**: Protects sensitive APIs and data from
+  usermode patching.
+- **Hypervisor-Protected Code Integrity (HVCI)**: Uses VBS (Virtualization Based
+  Security) to prevent unauthorized kernel and driver code modifications.
+- **AppLocker/WDAC Policies**: Restrict PowerShell to ConstrainedLanguage mode
+  for non-admin users.
 
 ## Key Concepts
 
@@ -329,8 +351,13 @@ Recommendations:
 
 ## References
 
-- CyberArk: [Bypassing AMSI: A comprehensive guide](https://www.cyberark.com/resources/threat-research-blog/amsi-bypass-redux)
-- SANS: [Living off the Land and AMSI Bypass](https://www.sans.org/white-papers/39900/)
-- Microsoft: [How AMSI helps you defend against malware](https://docs.microsoft.com/en-us/windows/win32/amsi/how-amsi-helps)
-- RastaMouse: [AMSI Bypass Methods Collection](https://rastamouse.me/blog/asb-bypass-pt1/)
-- S3cur3Th1sSh1t: [AMSI Bypass PowerShell](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell)
+- CyberArk: [Bypassing AMSI: A comprehensive
+  guide](https://www.cyberark.com/resources/threat-research-blog/amsi-bypass-redux)
+- SANS: [Living off the Land and AMSI
+  Bypass](https://www.sans.org/white-papers/39900/)
+- Microsoft: [How AMSI helps you defend against
+  malware](https://docs.microsoft.com/en-us/windows/win32/amsi/how-amsi-helps)
+- RastaMouse: [AMSI Bypass Methods
+  Collection](https://rastamouse.me/blog/asb-bypass-pt1/)
+- S3cur3Th1sSh1t: [AMSI Bypass
+  PowerShell](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell)

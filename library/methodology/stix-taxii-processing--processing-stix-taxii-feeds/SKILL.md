@@ -41,15 +41,21 @@ mitre_attack:
 
 Use this skill when:
 
-- Onboarding a new TAXII 2.1 collection from a government feed (CISA AIS, FS-ISAC) or commercial provider
-- Validating that ingested STIX bundles conform to the OASIS STIX 2.1 specification before import
-- Building automated pipelines that parse STIX relationship objects to reconstruct campaign context
+- Onboarding a new TAXII 2.1 collection from a government feed (CISA AIS,
+  FS-ISAC) or commercial provider
+- Validating that ingested STIX bundles conform to the OASIS STIX 2.1
+  specification before import
+- Building automated pipelines that parse STIX relationship objects to
+  reconstruct campaign context
 
-**Do not use** this skill for proprietary vendor feed formats (Recorded Future JSON, CrowdStrike IOC lists) that require vendor-specific parsers rather than STIX processing.
+**Do not use** this skill for proprietary vendor feed formats (Recorded Future
+JSON, CrowdStrike IOC lists) that require vendor-specific parsers rather than
+STIX processing.
 
 ## Prerequisites
 
-- Python 3.9+ with `stix2` library (pip install stix2) and `taxii2-client` library
+- Python 3.9+ with `stix2` library (pip install stix2) and `taxii2-client`
+  library
 - Network access to TAXII 2.1 server endpoint with valid credentials
 - Target TIP or SIEM with import API (MISP, OpenCTI, or Splunk ES)
 
@@ -67,7 +73,8 @@ for collection in api_root.collections:
     print(collection.id, collection.title, collection.can_read)
 ```
 
-Select collections relevant to your threat profile. CISA AIS provides collections segmented by sector (financial, energy, healthcare).
+Select collections relevant to your threat profile. CISA AIS provides
+collections segmented by sector (financial, energy, healthcare).
 
 ### Step 2: Fetch STIX Bundles with Pagination
 
@@ -158,16 +165,31 @@ collection.add_objects(stix2.Bundle(new_indicator))
 
 ## Tools & Systems
 
-- **stix2 (Python)**: Official OASIS Python library for creating, parsing, and validating STIX 2.0/2.1 objects
-- **taxii2-client (Python)**: Client library for TAXII 2.0/2.1 server discovery, collection enumeration, and object retrieval
-- **MISP**: Open-source TIP with native TAXII 2.1 server and client; MISP-TAXII-Server plugin for publishing MISP events
-- **OpenCTI**: CTI platform with built-in TAXII 2.1 connector; supports STIX 2.1 import/export natively
-- **Cabby**: Legacy Python TAXII 1.x client for older government feeds still on TAXII 1.1
+- **stix2 (Python)**: Official OASIS Python library for creating, parsing, and
+  validating STIX 2.0/2.1 objects
+- **taxii2-client (Python)**: Client library for TAXII 2.0/2.1 server discovery,
+  collection enumeration, and object retrieval
+- **MISP**: Open-source TIP with native TAXII 2.1 server and client;
+  MISP-TAXII-Server plugin for publishing MISP events
+- **OpenCTI**: CTI platform with built-in TAXII 2.1 connector; supports STIX 2.1
+  import/export natively
+- **Cabby**: Legacy Python TAXII 1.x client for older government feeds still on
+  TAXII 1.1
 
 ## Common Pitfalls
 
-- **Ignoring `spec_version` field**: STIX 2.0 and 2.1 have incompatible schemas (2.1 adds `confidence`, `object_marking_refs` at bundle level). Always check `spec_version` before parsing.
-- **No pagination handling**: TAXII servers cap responses at 100–1000 objects per request. Missing pagination (via `next` link header) causes silent data loss.
-- **Clock skew on `added_after`**: Server and client time misalignment causes missed objects at interval boundaries. Use UTC exclusively and add 5-minute overlap windows.
-- **Storing raw STIX blobs without indexing**: Storing bundles as opaque JSON prevents querying by indicator type or campaign. Parse into relational or graph database.
-- **Sharing TLP:RED content inadvertently**: Automated pipelines must filter marking definitions before routing to any shared platform or SIEM with broad analyst access.
+- **Ignoring `spec_version` field**: STIX 2.0 and 2.1 have incompatible schemas
+  (2.1 adds `confidence`, `object_marking_refs` at bundle level). Always check
+  `spec_version` before parsing.
+- **No pagination handling**: TAXII servers cap responses at 100–1000 objects
+  per request. Missing pagination (via `next` link header) causes silent data
+  loss.
+- **Clock skew on `added_after`**: Server and client time misalignment causes
+  missed objects at interval boundaries. Use UTC exclusively and add 5-minute
+  overlap windows.
+- **Storing raw STIX blobs without indexing**: Storing bundles as opaque JSON
+  prevents querying by indicator type or campaign. Parse into relational or
+  graph database.
+- **Sharing TLP:RED content inadvertently**: Automated pipelines must filter
+  marking definitions before routing to any shared platform or SIEM with broad
+  analyst access.

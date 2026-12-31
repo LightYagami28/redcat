@@ -303,7 +303,8 @@ DNS 欺骗需要先有 MITM 位置（ARP 投毒等），否则 DNS 查询不经�
 
 ### 概述
 
-NetBIOS Name Overwrite 攻击通过发送 NetBIOS Name Overwrite Demand 包（opcode 0x7）修改目标名称表中的条目。
+NetBIOS Name Overwrite 攻击通过发送 NetBIOS Name Overwrite Demand 包（opcode
+0x7）修改目标名称表中的条目。
 
 ### 限制
 

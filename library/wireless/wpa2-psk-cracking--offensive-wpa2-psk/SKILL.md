@@ -5,13 +5,20 @@ description: "WPA/WPA2-PSK attack methodology — four-way handshake capture via
 
 # WPA/WPA2-PSK Attacks
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-The default mode for almost every consumer and SMB Wi-Fi network. The four-way handshake's PMKID and EAPOL frames give you everything you need to crack offline — no online attempts, no lockout, no detection signal beyond the deauth (which you can avoid with PMKID).
+The default mode for almost every consumer and SMB Wi-Fi network. The four-way
+handshake's PMKID and EAPOL frames give you everything you need to crack offline
+— no online attempts, no lockout, no detection signal beyond the deauth (which
+you can avoid with PMKID).
 
 ## Quick Workflow
 
-1. Identify the target BSSID, channel, and encryption (see `offensive-wifi-recon`)
+1. Identify the target BSSID, channel, and encryption (see
+   `offensive-wifi-recon`)
 2. Try PMKID first (fast, no client interaction)
 3. Fall back to four-way handshake capture if PMKID isn't yielded
 4. Convert capture to hashcat-compatible format
@@ -21,7 +28,8 @@ The default mode for almost every consumer and SMB Wi-Fi network. The four-way h
 
 ## PMKID Attack (Preferred When Possible)
 
-The PMKID is included in the first message of the four-way handshake. Many APs leak it in response to a single association request — no real client needed.
+The PMKID is included in the first message of the four-way handshake. Many APs
+leak it in response to a single association request — no real client needed.
 
 ```bash
 # Setup
@@ -39,7 +47,8 @@ hcxpcapngtool -o hash.hc22000 pmkid.pcapng
 
 `targets.txt` contains BSSIDs (one per line) you're authorized to attack.
 
-If `hash.hc22000` is empty, the AP doesn't yield PMKIDs. Move to four-way handshake.
+If `hash.hc22000` is empty, the AP doesn't yield PMKIDs. Move to four-way
+handshake.
 
 ## Four-Way Handshake Capture
 
@@ -55,9 +64,11 @@ If a client is associated:
 sudo aireplay-ng --deauth 5 -a AA:BB:CC:DD:EE:FF -c 11:22:33:44:55:66 wlan0mon
 ```
 
-The handshake will appear in airodump's top-right corner as `WPA handshake: AA:BB:CC:DD:EE:FF`.
+The handshake will appear in airodump's top-right corner as `WPA handshake:
+AA:BB:CC:DD:EE:FF`.
 
-**Why one client at a time:** broadcast deauth (no `-c`) trips WIDS quickly and is louder. A single 5-deauth burst targeted at one MAC is enough.
+**Why one client at a time:** broadcast deauth (no `-c`) trips WIDS quickly and
+is louder. A single 5-deauth burst targeted at one MAC is enough.
 
 ## Verifying the Capture
 
@@ -66,7 +77,8 @@ hcxpcapngtool -o hash.hc22000 handshake-01.cap
 # Look for "M1+M2 ... AUTHORIZED" or "M2 ... AUTHORIZED" lines
 ```
 
-If the tool reports the M1/M2 pair without proper EAPOL authentication, capture again. Bad / partial handshakes will fail to crack.
+If the tool reports the M1/M2 pair without proper EAPOL authentication, capture
+again. Bad / partial handshakes will fail to crack.
 
 ## Cracking
 
@@ -101,7 +113,8 @@ hashcat -m 22000 hash.hc22000 -a 3 1?d?d?d?d?d?d?d?d?d?d
 
 ### Vendor Default Generators
 
-Some ISP routers derive the PSK from the SSID prefix + serial number suffix using known algorithms:
+Some ISP routers derive the PSK from the SSID prefix + serial number suffix
+using known algorithms:
 
 ```bash
 # UPC-XXXXXXX → upc_keys generates candidate keys
@@ -113,7 +126,9 @@ upc_keys ESSID | hashcat -m 22000 hash.hc22000 -
 
 ### 802.11r FT Cracking
 
-If 802.11r (Fast Transition) is enabled, the AP-to-AP key transit is captureable on the wired side or visible in air during roaming events. The PMK derivation gives an alternative crack path with the same hc22000 format.
+If 802.11r (Fast Transition) is enabled, the AP-to-AP key transit is captureable
+on the wired side or visible in air during roaming events. The PMK derivation
+gives an alternative crack path with the same hc22000 format.
 
 ## Tuning Cracking Performance
 
@@ -128,7 +143,10 @@ hashcat -m 22000 hash.hc22000 wordlist.txt -s 1000000 -l 1000000
 
 ## Opportunistic Key Cache (OKC)
 
-When OKC is enabled (common in WPA2-Enterprise too), the AP caches the PMK from a previous successful association and reuses it on roam — bypassing the full handshake. From an attacker view, OKC handshakes have the same recoverable PMK material; the impact is mostly that you'll see fewer M1/M2 pairs in the air.
+When OKC is enabled (common in WPA2-Enterprise too), the AP caches the PMK from
+a previous successful association and reuses it on roam — bypassing the full
+handshake. From an attacker view, OKC handshakes have the same recoverable PMK
+material; the impact is mostly that you'll see fewer M1/M2 pairs in the air.
 
 ## Detection Considerations
 
@@ -138,7 +156,8 @@ When OKC is enabled (common in WPA2-Enterprise too), the AP caches the PMK from 
 | PMKID flood (hcxdumptool default sends many association requests) | WIDS rule: rapid associations from a single MAC |
 | Monitor-mode interface | Some enterprise WIDS deployments fingerprint adjacent monitor radios |
 
-To minimize: PMKID with `--filtermode=2` (only target your authorized list), single targeted deauth bursts, randomize source MAC between captures.
+To minimize: PMKID with `--filtermode=2` (only target your authorized list),
+single targeted deauth bursts, randomize source MAC between captures.
 
 ## Engagement Cheatsheet
 
@@ -176,4 +195,5 @@ hashcat -m 22000 hash.hc22000 -a 3 ?d?d?d?d?d?d?d?d?d?d
 - hcxtools: github.com/ZerBea/hcxtools
 - ZerBea PMKID research (original 2018 disclosure)
 - 802.11i-2004 (WPA2 spec)
-- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>
+- Source:
+  <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

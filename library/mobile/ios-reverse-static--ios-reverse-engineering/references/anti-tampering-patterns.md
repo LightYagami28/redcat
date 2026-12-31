@@ -1,12 +1,15 @@
 # Anti-Tampering & Protection Patterns Guide
 
-Comprehensive reference for detecting and analyzing security protections, anti-tampering mechanisms, obfuscation, and anti-debugging techniques in iOS applications.
+Comprehensive reference for detecting and analyzing security protections,
+anti-tampering mechanisms, obfuscation, and anti-debugging techniques in iOS
+applications.
 
 ## Protection Categories
 
 ### 1. Obfuscation
 
-Code obfuscation makes reverse engineering harder by transforming code to be difficult to understand while preserving functionality.
+Code obfuscation makes reverse engineering harder by transforming code to be
+difficult to understand while preserving functionality.
 
 #### Known iOS Obfuscation Tools
 
@@ -48,7 +51,8 @@ grep -cE '^[A-Za-z0-9+/]{40,}=*$' strings-raw.txt
 - Functions contain large switch statements dispatching to blocks
 - State variable incremented/modified before each switch case
 - All basic blocks at the same nesting level
-- In decompiled code: `while(1) { switch(state) { case 0: ... state = 3; break; } }`
+- In decompiled code: `while(1) { switch(state) { case 0: ... state = 3; break;
+  } }`
 
 ### 2. Anti-Debugging
 
@@ -135,11 +139,13 @@ if (getppid() != 1) {
 
 ### 3. Dylib Injection Prevention
 
-Prevents runtime code injection via `DYLD_INSERT_LIBRARIES` and other mechanisms.
+Prevents runtime code injection via `DYLD_INSERT_LIBRARIES` and other
+mechanisms.
 
 #### __RESTRICT Segment
 
-A `__RESTRICT,__restrict` section in the Mach-O binary tells dyld to ignore `DYLD_INSERT_LIBRARIES`:
+A `__RESTRICT,__restrict` section in the Mach-O binary tells dyld to ignore
+`DYLD_INSERT_LIBRARIES`:
 
 ```bash
 # Check for __RESTRICT segment
@@ -297,7 +303,8 @@ otool -l binary | grep -A4 "LC_ENCRYPTION_INFO"
 
 #### Impact on Analysis
 
-- **Encrypted (cryptid=1)**: class-dump fails, strings extraction incomplete, disassembly of encrypted sections impossible
+- **Encrypted (cryptid=1)**: class-dump fails, strings extraction incomplete,
+  disassembly of encrypted sections impossible
 - **Decrypted (cryptid=0)**: Full analysis possible
 
 #### Decryption Methods
@@ -322,10 +329,17 @@ For authorized security testing:
 
 When analyzing protection detection results:
 
-1. **Assess protection quality** — Are protections layered? Or single-point-of-failure?
-2. **Identify bypass potential** — Single-function checks are easily patched; distributed checks are harder
-3. **Check for consistency** — Protections that only run once at startup are weaker than continuous checks
-4. **Evaluate obfuscation coverage** — Partial obfuscation may leave sensitive code readable
-5. **Map detection vs response** — Does the app crash? Report to server? Degrade gracefully?
-6. **Consider timing** — Are checks only at launch or periodic? Background checks are stronger
-7. **Note server-side validation** — Client-side jailbreak detection can be bypassed; server-side attestation (DeviceCheck, App Attest) cannot
+1. **Assess protection quality** — Are protections layered? Or
+   single-point-of-failure?
+2. **Identify bypass potential** — Single-function checks are easily patched;
+   distributed checks are harder
+3. **Check for consistency** — Protections that only run once at startup are
+   weaker than continuous checks
+4. **Evaluate obfuscation coverage** — Partial obfuscation may leave sensitive
+   code readable
+5. **Map detection vs response** — Does the app crash? Report to server? Degrade
+   gracefully?
+6. **Consider timing** — Are checks only at launch or periodic? Background
+   checks are stronger
+7. **Note server-side validation** — Client-side jailbreak detection can be
+   bypassed; server-side attestation (DeviceCheck, App Attest) cannot

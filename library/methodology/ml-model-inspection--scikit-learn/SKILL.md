@@ -9,9 +9,13 @@ metadata:
 
 # scikit-learn
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Use this when the artifact is an estimator, pipeline, or tree model rather than a deep-learning checkpoint.
+Use this when the artifact is an estimator, pipeline, or tree model rather than
+a deep-learning checkpoint.
 
 ## When to use scikit-learn
 
@@ -65,17 +69,22 @@ if hasattr(model, "tree_"):
 
 ## Practical Notes
 
-- `joblib` is the common persistence format for sklearn models with large NumPy arrays.
-- Pipelines often carry more insight than the final estimator alone, so inspect `named_steps` early.
-- `feature_names_in_` and `get_feature_names_out()` are high-value clues when reconstructing model inputs.
+- `joblib` is the common persistence format for sklearn models with large NumPy
+  arrays.
+- Pipelines often carry more insight than the final estimator alone, so inspect
+  `named_steps` early.
+- `feature_names_in_` and `get_feature_names_out()` are high-value clues when
+  reconstructing model inputs.
 
 ## Caveats
 
 - `joblib.load` and pickle are unsafe for untrusted files.
 - Cross-version loading is not guaranteed to be stable.
-- Some estimators expose rich introspection, while others offer almost none beyond `get_params()`.
+- Some estimators expose rich introspection, while others offer almost none
+  beyond `get_params()`.
 
 ## Resources
 
 No bundled `scripts/`, `references/`, or `assets/`.
-Use the official scikit-learn persistence and pipeline docs for version and API specifics.
+Use the official scikit-learn persistence and pipeline docs for version and API
+specifics.

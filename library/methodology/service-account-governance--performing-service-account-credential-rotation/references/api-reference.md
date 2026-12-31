@@ -52,7 +52,10 @@
 
 ## References
 
-- AWS Secrets Manager Rotation: <https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html>
-- HashiCorp Vault Database Engine: <https://developer.hashicorp.com/vault/docs/secrets/databases>
-- Azure Key Vault Rotation: <https://learn.microsoft.com/en-us/azure/key-vault/secrets/tutorial-rotation>
+- AWS Secrets Manager Rotation:
+  <https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html>
+- HashiCorp Vault Database Engine:
+  <https://developer.hashicorp.com/vault/docs/secrets/databases>
+- Azure Key Vault Rotation:
+  <https://learn.microsoft.com/en-us/azure/key-vault/secrets/tutorial-rotation>
 - GCP Key Rotation: <https://cloud.google.com/iam/docs/key-rotation>

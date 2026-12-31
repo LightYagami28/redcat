@@ -16,16 +16,25 @@ related_skills:
 
 # GitHub Secret Hunting
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Scan public GitHub repositories for leaked API keys, tokens, passwords, and internal infrastructure details. Developers accidentally push secrets constantly — this skill uses targeted dorking, automated scanning tools, and real-time monitoring to find credentials before the developer notices and revokes them.
+Scan public GitHub repositories for leaked API keys, tokens, passwords, and
+internal infrastructure details. Developers accidentally push secrets constantly
+— this skill uses targeted dorking, automated scanning tools, and real-time
+monitoring to find credentials before the developer notices and revokes them.
 
 ## When to Use
 
 - Target has public repositories under an organization account.
-- JS bundle analysis reveals internal service names — search GitHub for related config files.
-- Need to find valid API keys for cloud services, payment gateways, or third-party integrations.
-- The target uses CI/CD systems that may leak tokens in build logs or workflow files.
+- JS bundle analysis reveals internal service names — search GitHub for related
+  config files.
+- Need to find valid API keys for cloud services, payment gateways, or
+  third-party integrations.
+- The target uses CI/CD systems that may leak tokens in build logs or workflow
+  files.
 - Want real-time monitoring for new secret leaks from the target org.
 
 ## Prerequisites
@@ -174,22 +183,31 @@ exiftool doc.pdf | grep -i "author\|creator\|producer"
 
 ## Pitfalls
 
-- **Most search results are documentation and examples, not real leaks.** Focus on `.env`, `.config`, `.npmrc`, and CI/CD workflow files.
+- **Most search results are documentation and examples, not real leaks.** Focus
+  on `.env`, `.config`, `.npmrc`, and CI/CD workflow files.
 - **Rate limiting on GitHub API is strict.** Use multiple tokens or rotate IPs.
 - **Verified secrets may already be revoked.** Always verify before reporting.
-- **Self-hosted GitLab instances may block external scanning.** Test connectivity first.
-- **Never use found credentials for unauthorized access.** Verify minimally, document, and report.
+- **Self-hosted GitLab instances may block external scanning.** Test
+  connectivity first.
+- **Never use found credentials for unauthorized access.** Verify minimally,
+  document, and report.
 
 ## Verification
 
 1. TruffleHog or GitDorker identifies a potential secret with context.
-2. Verify the secret by making a minimal API call (e.g., `GET /user` for GitHub tokens).
-3. Confirm the secret was committed recently (check commit date) — stale secrets are lower priority.
-4. Check if the repo is public and the secret grants meaningful access (admin vs read-only).
+2. Verify the secret by making a minimal API call (e.g., `GET /user` for GitHub
+   tokens).
+3. Confirm the secret was committed recently (check commit date) — stale secrets
+   are lower priority.
+4. Check if the repo is public and the secret grants meaningful access (admin vs
+   read-only).
 5. Document the exact file path, commit hash, and line number for the report.
 
 ## Related Skills
 
-- **`js-secrets-extraction`** — Find API keys and endpoints in JavaScript bundles that may lead to GitHub repos.
-- **`hardcoded-credential-hunt`** — Detect hardcoded passwords in HTML, JS, and API responses.
-- **`source-leak-hunt`** — Find exposed config files (.env, .git) on live web servers.
+- **`js-secrets-extraction`** — Find API keys and endpoints in JavaScript
+  bundles that may lead to GitHub repos.
+- **`hardcoded-credential-hunt`** — Detect hardcoded passwords in HTML, JS, and
+  API responses.
+- **`source-leak-hunt`** — Find exposed config files (.env, .git) on live web
+  servers.

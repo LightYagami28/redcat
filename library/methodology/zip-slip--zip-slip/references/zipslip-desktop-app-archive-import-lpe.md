@@ -2,15 +2,25 @@
 
 ## Overview
 
-Desktop applications accepting user-supplied ZIP archives as import inputs (component packs, templates, plugin bundles) are susceptible to Zip Slip when extraction routine concatenates destination directory with raw entry filename without validating resulting path. Attacker distributes crafted ZIP with `../` or `..\` traversal entries; victim imports archive → files written outside intended extraction directory. Depending on target paths and privilege level, escalates from arbitrary file write to code execution or persistent access.
+Desktop applications accepting user-supplied ZIP archives as import inputs
+(component packs, templates, plugin bundles) are susceptible to Zip Slip when
+extraction routine concatenates destination directory with raw entry filename
+without validating resulting path. Attacker distributes crafted ZIP with `../`
+or `..\` traversal entries; victim imports archive → files written outside
+intended extraction directory. Depending on target paths and privilege level,
+escalates from arbitrary file write to code execution or persistent access.
 
 ## Indicators of Vulnerability
 
-- App accepts ZIP through import/asset-loading feature (e.g., "Add component", "Import template", "Load plugin pack")
-- No error/warning raised when importing ZIP whose entries contain `../` or `..\`
+- App accepts ZIP through import/asset-loading feature (e.g., "Add component",
+  "Import template", "Load plugin pack")
+- No error/warning raised when importing ZIP whose entries contain `../` or
+  `..\`
 - After import, files appear outside expected output directory
-- App doesn't canonicalize or validate extracted paths against destination root before writing
-- No checks for absolute paths or sensitive directory writes (`System32`, `Startup`, `Program Files`)
+- App doesn't canonicalize or validate extracted paths against destination root
+  before writing
+- No checks for absolute paths or sensitive directory writes (`System32`,
+  `Startup`, `Program Files`)
 
 ## Exploitation Methodology
 
@@ -39,9 +49,11 @@ Targeting specific paths:
 
 ### Step 2 — Deliver and Trigger
 
-1. Package as plausible artifact: "free design template", "component library", "plugin bundle".
+1. Package as plausible artifact: "free design template", "component library",
+   "plugin bundle".
 2. Distribute via email, file-sharing, community forum.
-3. Victim invokes archive import feature (e.g., **Components > Add custom component**).
+3. Victim invokes archive import feature (e.g., **Components > Add custom
+   component**).
 4. Victim selects malicious ZIP — no further interaction required.
 
 ### Step 3 — Confirm Arbitrary File Write
@@ -93,10 +105,16 @@ dir C:\Temp\evil.txt
 
 ## Key Takeaways
 
-- **Root cause**: unsanitized path concatenation — extraction routines joining destination dir with raw ZIP entry name w/o canonicalizing allow traversal to any path process can write.
-- **Desktop archive import frequently overlooked**: templates, plugins, themes, component packs all constitute Zip Slip entry points.
-- **Severity P1** when escalation to code execution achievable (DLL hijack or startup persistence write confirmed); P2 if limited to arbitrary file write w/o clear execution path.
-- **Windows path separators require separate testing**: some apps sanitize `../` but fail on `..\`; test both, including mixed sequences (`..\/`).
+- **Root cause**: unsanitized path concatenation — extraction routines joining
+  destination dir with raw ZIP entry name w/o canonicalizing allow traversal to
+  any path process can write.
+- **Desktop archive import frequently overlooked**: templates, plugins, themes,
+  component packs all constitute Zip Slip entry points.
+- **Severity P1** when escalation to code execution achievable (DLL hijack or
+  startup persistence write confirmed); P2 if limited to arbitrary file write
+  w/o clear execution path.
+- **Windows path separators require separate testing**: some apps sanitize `../`
+  but fail on `..\`; test both, including mixed sequences (`..\/`).
 - **Safe extraction requires canonicalization, not string filtering**:
 
 ```python

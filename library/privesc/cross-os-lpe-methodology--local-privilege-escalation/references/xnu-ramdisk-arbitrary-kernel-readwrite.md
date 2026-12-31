@@ -1,18 +1,27 @@
 # XNU Ramdisk Driver: Arbitrary Kernel Read/Write via Missing Bounds Checks
 
-XNU `memdev.c` `mdevrw` function: attacker-controlled `uio->uio_offset` added directly to ramdisk base address; `uio_resid(uio)` passed as size to `uiomove64` w/o clamping → arbitrary kernel r/w. Requires unsandboxed exec + root; primarily a stable kernel r/w primitive for larger exploit chains (KASLR bypass, PAC bypass, physical memory access).
+XNU `memdev.c` `mdevrw` function: attacker-controlled `uio->uio_offset` added
+directly to ramdisk base address; `uio_resid(uio)` passed as size to `uiomove64`
+w/o clamping → arbitrary kernel r/w. Requires unsandboxed exec + root; primarily
+a stable kernel r/w primitive for larger exploit chains (KASLR bypass, PAC
+bypass, physical memory access).
 
 ## Indicators
 
-- `uio_offset` used w/o validation against device boundaries before adding to buffer base
-- `uio_resid` passed directly as size to `uiomove`/`uiomove64` w/o `min()` against device size
-- Device node openable + read/writable via standard syscalls from target privilege context
+- `uio_offset` used w/o validation against device boundaries before adding to
+  buffer base
+- `uio_resid` passed directly as size to `uiomove`/`uiomove64` w/o `min()`
+  against device size
+- Device node openable + read/writable via standard syscalls from target
+  privilege context
 
 General audit patterns:
 
 - `uiomove`/`uiomove64` callers passing user-controlled sizes w/o clamping
-- `copyin`/`copyout` where dest/src address derived from user-controlled offsets w/o validation
-- `base + user_offset` arithmetic w/o bounds check that result stays within device memory region
+- `copyin`/`copyout` where dest/src address derived from user-controlled offsets
+  w/o validation
+- `base + user_offset` arithmetic w/o bounds check that result stays within
+  device memory region
 
 ---
 
@@ -63,25 +72,37 @@ read(fd, output_buf, READ_SIZE);            // uiomove64 copies kernel memory to
 ```
 
 - **KASLR bypass:** dump kernel text → locate kernel slide
-- **PAC bypass:** stable writes enable overwriting PAC-protected ptrs or forging signed values
-- **Physical memory access:** if ramdisk mapped to physical memory → r/w across entire address space
+- **PAC bypass:** stable writes enable overwriting PAC-protected ptrs or forging
+  signed values
+- **Physical memory access:** if ramdisk mapped to physical memory → r/w across
+  entire address space
 
 ---
 
 ## Validation
 
-**CONFIRM:** Weggli finds `uiomove` callers w/o `min()` against device bounds. Device node accessible from target privilege context.
+**CONFIRM:** Weggli finds `uiomove` callers w/o `min()` against device bounds.
+Device node accessible from target privilege context.
 
-**EXPLOIT:** Open device, seek beyond ramdisk boundary, issue `read()`/`write()`. Verify out-of-device memory accessible.
+**EXPLOIT:** Open device, seek beyond ramdisk boundary, issue
+`read()`/`write()`. Verify out-of-device memory accessible.
 
-**POC:** Read kernel text at known offset from ramdisk base; verify bytes match Mach-O header magic `0xFEEDFACF` → confirms arb kernel read. Write: overwrite known benign kernel variable, observe change.
+**POC:** Read kernel text at known offset from ramdisk base; verify bytes match
+Mach-O header magic `0xFEEDFACF` → confirms arb kernel read. Write: overwrite
+known benign kernel variable, observe change.
 
 ---
 
 ## Key Takeaways
 
-- Missing bounds checks in kernel device drivers = recurring arb kernel r/w class; any driver accepting user-controlled offsets/sizes for memory ops = candidate
-- Weggli semantic search on `uiomove` + `resid`-derived size directly surfaces vulnerable call sites
-- Ramdisk + memory-mapped device drivers underaudited → simpler codebases, but equally powerful primitives (kernel r/w, physical memory access)
-- Even root-required bugs provide stable kernel r/w primitive strengthening exploit chains (KASLR bypass, PAC bypass, kernel code exec)
-- Fix: `min(uio_resid(uio), device_size - uio_offset)` + offset bounds check before memory copy
+- Missing bounds checks in kernel device drivers = recurring arb kernel r/w
+  class; any driver accepting user-controlled offsets/sizes for memory ops =
+  candidate
+- Weggli semantic search on `uiomove` + `resid`-derived size directly surfaces
+  vulnerable call sites
+- Ramdisk + memory-mapped device drivers underaudited → simpler codebases, but
+  equally powerful primitives (kernel r/w, physical memory access)
+- Even root-required bugs provide stable kernel r/w primitive strengthening
+  exploit chains (KASLR bypass, PAC bypass, kernel code exec)
+- Fix: `min(uio_resid(uio), device_size - uio_offset)` + offset bounds check
+  before memory copy

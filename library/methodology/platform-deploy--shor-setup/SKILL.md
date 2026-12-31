@@ -8,7 +8,10 @@ allowed-tools: Bash, Read, Write, Edit, WebSearch, WebFetch
 
 # Shor Setup — Interactive Pentest Wizard
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 **What this skill does**: walks from zero to a running Shor scan in one session.
 Ask ONLY the questions listed in each phase — no extras, no confirmation loops.
@@ -22,7 +25,8 @@ gcloud run services describe shor-web --region us-central1 --project shor-x-sina
 ```
 
 - **URL returned** → Shor is live. Skip to **Phase 1** (scan setup).
-- **Nothing / error** → Shor needs to be deployed first. Work through **Part A** below, then come back to Phase 1.
+- **Nothing / error** → Shor needs to be deployed first. Work through **Part A**
+  below, then come back to Phase 1.
 
 ---
 
@@ -81,7 +85,8 @@ Image paths (used throughout):
 
 ## A3 — Secret Manager: create all secrets
 
-Run this block — it creates the secrets as empty placeholders, then you fill each value:
+Run this block — it creates the secrets as empty placeholders, then you fill
+each value:
 
 ```bash
 # Helper: create a secret and set its value in one step
@@ -120,11 +125,15 @@ gcloud secrets versions access latest --secret=<name> --project=$PROJECT
 
 ## A4 — Database: Supabase
 
-Shor uses Supabase Postgres (avoids Cloud SQL billing risk on GCP account suspension).
+Shor uses Supabase Postgres (avoids Cloud SQL billing risk on GCP account
+suspension).
 
-1. Go to [supabase.com](https://supabase.com) → **New project** → choose any region.
-2. Copy the **postgres password** at creation time (not shown again) → add to `shor-supabase-db-pass`.
-3. From **Project Settings → Database**, copy the **Session pooler** connection string.
+1. Go to [supabase.com](https://supabase.com) → **New project** → choose any
+   region.
+2. Copy the **postgres password** at creation time (not shown again) → add to
+   `shor-supabase-db-pass`.
+3. From **Project Settings → Database**, copy the **Session pooler** connection
+   string.
    The connection string uses the session-pooler host on port 5432 with user `postgres.<ref>`.
 4. Record these values:
 
@@ -145,8 +154,10 @@ Only needed if users will scan private repos.
 4. Callback URL: `<SHOR_URL>/auth/github/callback`.
 5. **Permissions**: `Contents: Read-only`, `Metadata: Read-only`.
 6. **Subscribe to events**: none required.
-7. Generate a **private key** → download the `.pem` → add to `shor-github-app-private-key` secret.
-8. Note the **App ID** and **Client ID** and **Client Secret** → needed for A8 env vars.
+7. Generate a **private key** → download the `.pem` → add to
+   `shor-github-app-private-key` secret.
+8. Note the **App ID** and **Client ID** and **Client Secret** → needed for A8
+   env vars.
 
 ## A6 — Service accounts
 
@@ -198,9 +209,11 @@ gcloud builds submit \
   --project=$PROJECT .
 ```
 
-The base contains (all compiled against Chainguard Wolfi glibc — NOT Alpine musl):
+The base contains (all compiled against Chainguard Wolfi glibc — NOT Alpine
+musl):
 
-- **Go tools**: httpx, subfinder, nuclei, dnsx, naabu, katana, ffuf, dalfox, kxss,
+- **Go tools**: httpx, subfinder, nuclei, dnsx, naabu, katana, ffuf, dalfox,
+  kxss,
   gau, waybackurls, gitleaks, osv-scanner, nosqli, interactsh-client
 - **Python venv**: semgrep, arjun, wafw00f, playwright, sqlmap, commix, sstimap,
   xsstrike, ssrfmap, jwt_tool, paramspider
@@ -284,7 +297,8 @@ gcloud run jobs create shor-migrate \
 gcloud run jobs execute shor-migrate --region $REGION --project $PROJECT --wait
 ```
 
-Migrations are in `apps/web/src/db/migrations/`. They are idempotent — safe to re-run.
+Migrations are in `apps/web/src/db/migrations/`. They are idempotent — safe to
+re-run.
 
 ## A10 — Create the worker Cloud Run Jobs
 
@@ -329,7 +343,8 @@ gcloud run jobs create shor-scan-worker-8gi \
 
 ## A11 — Add your AI provider key (required to run scans)
 
-After first login to the dashboard, Shor mints a tenant + user record. Find the IDs:
+After first login to the dashboard, Shor mints a tenant + user record. Find the
+IDs:
 
 ```bash
 # Connect to Supabase postgres (use the connection string from A4)
@@ -390,7 +405,8 @@ gcloud run jobs update shor-scan-worker-8gi \
   --image ...shor/shor-scan-worker:latest --region $REGION --project $PROJECT
 ```
 
-**Rebuild the base** only when `infra/docker/Dockerfile.base` or `infra/docker/tools.lock` changes:
+**Rebuild the base** only when `infra/docker/Dockerfile.base` or
+`infra/docker/tools.lock` changes:
 
 ```bash
 gcloud builds submit --config .acceptance/cloudbuild.base.yaml \
@@ -538,7 +554,8 @@ If a frontend repo is missing:
 
 After the analysis, count:
 
-- Total lines of code: `find /tmp/shor-analysis -name '*.cs' -o -name '*.ts' -o -name '*.py' | xargs wc -l 2>/dev/null | tail -1`
+- Total lines of code: `find /tmp/shor-analysis -name '*.cs' -o -name '*.ts' -o
+  -name '*.py' | xargs wc -l 2>/dev/null | tail -1`
 - Number of service repos
 
 Then give a specific recommendation:
@@ -651,7 +668,8 @@ Record `PENTEST_REPO=<github-username>/<appname>-pentest`.
 
 ## Phase 4 — White-box: deploy the target
 
-Ask: "Is the target already running at a public URL, or does it need to be deployed?"
+Ask: "Is the target already running at a public URL, or does it need to be
+deployed?"
 
 **Already running** → record `TARGET_URL`, skip to **4d**.
 

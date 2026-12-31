@@ -9,4 +9,6 @@
 | Regulatory notification threshold met | DPO files with regulator | 72 hours (GDPR) | Regulatory portal |
 | Compensating controls deployed successfully | C-level | Within 24 hours | Written executive summary |
 
-Board-level communication must translate technical details into business impact: estimated financial exposure, reputational risk, regulatory exposure, and the specific control actions taken.
+Board-level communication must translate technical details into business impact:
+estimated financial exposure, reputational risk, regulatory exposure, and the
+specific control actions taken.

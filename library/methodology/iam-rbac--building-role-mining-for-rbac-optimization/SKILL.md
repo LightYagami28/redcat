@@ -30,15 +30,26 @@ mitre_attack:
 
 # Building Role Mining for RBAC Optimization
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Overview
 
-Role mining is the process of analyzing existing user-permission assignments to discover optimal roles for a Role-Based Access Control (RBAC) system. Organizations accumulate excessive permissions over time through job changes, project assignments, and ad-hoc access grants, leading to "role explosion" where thousands of granular roles exist with significant overlap. Role mining uses data analysis -- including clustering algorithms, formal concept analysis, and graph-based methods -- to consolidate permissions into a minimal set of roles that accurately represent business functions while enforcing least privilege.
+Role mining is the process of analyzing existing user-permission assignments to
+discover optimal roles for a Role-Based Access Control (RBAC) system.
+Organizations accumulate excessive permissions over time through job changes,
+project assignments, and ad-hoc access grants, leading to "role explosion" where
+thousands of granular roles exist with significant overlap. Role mining uses
+data analysis -- including clustering algorithms, formal concept analysis, and
+graph-based methods -- to consolidate permissions into a minimal set of roles
+that accurately represent business functions while enforcing least privilege.
 
 ## When to Use
 
-- When deploying or configuring building role mining for rbac optimization capabilities in your environment
+- When deploying or configuring building role mining for rbac optimization
+  capabilities in your environment
 - When establishing security controls aligned to compliance requirements
 - When building or improving security architecture for this domain
 - When conducting security assessments that require this implementation
@@ -63,13 +74,19 @@ Role mining is the process of analyzing existing user-permission assignments to 
 
 ### Role Mining Algorithms
 
-**1. Permission Clustering**: Group users with similar permission sets using k-means or hierarchical clustering. Users in the same cluster share a common role.
+**1. Permission Clustering**: Group users with similar permission sets using
+k-means or hierarchical clustering. Users in the same cluster share a common
+role.
 
-**2. Formal Concept Analysis (FCA)**: Mathematical framework that identifies complete set of concepts (user groups sharing exact permission sets) from a binary user-permission matrix.
+**2. Formal Concept Analysis (FCA)**: Mathematical framework that identifies
+complete set of concepts (user groups sharing exact permission sets) from a
+binary user-permission matrix.
 
-**3. Graph-Based Mining**: Model users and permissions as a bipartite graph, then find dense subgraphs representing candidate roles.
+**3. Graph-Based Mining**: Model users and permissions as a bipartite graph,
+then find dense subgraphs representing candidate roles.
 
-**4. Boolean Matrix Decomposition**: Decompose the user-permission matrix U into U ≈ R × P where R maps users to roles and P maps roles to permissions.
+**4. Boolean Matrix Decomposition**: Decompose the user-permission matrix U into
+U ≈ R × P where R maps users to roles and P maps roles to permissions.
 
 ### Role Mining Metrics
 
@@ -257,7 +274,10 @@ After mining candidate roles:
 
 ## References
 
-- [Role Mining: Optimizing RBAC - NIST](https://csrc.nist.gov/projects/role-based-access-control)
+- [Role Mining: Optimizing RBAC -
+  NIST](https://csrc.nist.gov/projects/role-based-access-control)
 - [RBAC Standard - ANSI/INCITS 359-2012](https://www.incits.org/)
-- [Formal Concept Analysis for Role Engineering](https://link.springer.com/chapter/10.1007/978-3-540-73070-6_7)
-- [scikit-learn Clustering Documentation](https://scikit-learn.org/stable/modules/clustering.html)
+- [Formal Concept Analysis for Role
+  Engineering](https://link.springer.com/chapter/10.1007/978-3-540-73070-6_7)
+- [scikit-learn Clustering
+  Documentation](https://scikit-learn.org/stable/modules/clustering.html)

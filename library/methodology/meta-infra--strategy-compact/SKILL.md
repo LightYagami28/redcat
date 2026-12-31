@@ -5,27 +5,42 @@ description: Suggests manual context compaction at logical intervals to preserve
 
 # Strategic Compact for Offensive Security
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-CTF and offsec sessions are long-form by nature — multi-hour engagements with heavy tool output, iterative exploitation, and chained attack paths. Auto-compaction is destructive in this context because it fires at arbitrary points and silently drops exploit state, payload bytes, and enumeration results. This skill teaches when and how to compact strategically so you keep attacking momentum without context rot.
+CTF and offsec sessions are long-form by nature — multi-hour engagements with
+heavy tool output, iterative exploitation, and chained attack paths.
+Auto-compaction is destructive in this context because it fires at arbitrary
+points and silently drops exploit state, payload bytes, and enumeration results.
+This skill teaches when and how to compact strategically so you keep attacking
+momentum without context rot.
 
 ## When to Activate
 
 - Any CTF challenge, HTB machine, or pentest session
-- Session approaching context limits (responses getting shorter, losing track of prior findings)
+- Session approaching context limits (responses getting shorter, losing track of
+  prior findings)
 - After hitting a natural phase boundary (see below)
-- After 3+ failed strategies in the same category — compact the dead-end reasoning
+- After 3+ failed strategies in the same category — compact the dead-end
+  reasoning
 
 ## Why This Matters for Offsec
 
 Auto-compaction in a CTF session can:
 
-- **Mangle CVE payloads** — null bytes, backticks, escape sequences get stripped by markdown summarization
-- **Lose enumeration context** — which ports you already checked, which creds you already tried
-- **Break multi-step exploit chains** — partial state from stage 1 vanishes before stage 2
-- **Repeat failed strategies** — without the failure context, you try the same dead-end again
+- **Mangle CVE payloads** — null bytes, backticks, escape sequences get stripped
+  by markdown summarization
+- **Lose enumeration context** — which ports you already checked, which creds
+  you already tried
+- **Break multi-step exploit chains** — partial state from stage 1 vanishes
+  before stage 2
+- **Repeat failed strategies** — without the failure context, you try the same
+  dead-end again
 
-Strategic compaction at phase boundaries avoids all of this because Neo4j graph data and workspace files persist independently.
+Strategic compaction at phase boundaries avoids all of this because Neo4j graph
+data and workspace files persist independently.
 
 ## CTF Phase Model and Compact Points
 
@@ -54,18 +69,27 @@ Recon --> Enumeration --> Initial Access --> Post-Exploit Enum --> Lateral/Prive
 
 ## Pre-Compact Checklist
 
-**Before running `/compact`, verify all of these. Skipping any item means losing that state permanently:**
+**Before running `/compact`, verify all of these. Skipping any item means losing
+that state permanently:**
 
-1. **Neo4j graph updated** — All findings (ports, creds, vulns, shells) written via `mcp__neo4j__write_cypher`; all attempt outcomes current
-2. **Failed approaches documented** — Every failed or abandoned attempt updated in Neo4j with `outcome: 'failed'` and `output_summary`
-3. **Working exploits saved** — Any exploit script saved to `/workspace/` (not just in conversation history)
-4. **CVE payloads preserved** — Payloads with special characters (null bytes, backticks, binary data) saved to file, not just in chat
-5. **Credential chain documented** — Which creds grant access to which services recorded as `credential` nodes with `AUTHENTICATES_TO` relationships
-6. **Current hypothesis noted** — What you think the next step is — include in compact summary message
+1. **Neo4j graph updated** — All findings (ports, creds, vulns, shells) written
+   via `mcp__neo4j__write_cypher`; all attempt outcomes current
+2. **Failed approaches documented** — Every failed or abandoned attempt updated
+   in Neo4j with `outcome: 'failed'` and `output_summary`
+3. **Working exploits saved** — Any exploit script saved to `/workspace/` (not
+   just in conversation history)
+4. **CVE payloads preserved** — Payloads with special characters (null bytes,
+   backticks, binary data) saved to file, not just in chat
+5. **Credential chain documented** — Which creds grant access to which services
+   recorded as `credential` nodes with `AUTHENTICATES_TO` relationships
+6. **Current hypothesis noted** — What you think the next step is — include in
+   compact summary message
 
 ## Post-Compact Recovery
 
-After compacting, `compact-state.md` (auto-generated by PreCompact hook) provides orientation — target name, actual credential/service data, failed attempts, and recent command history. Run this sequence:
+After compacting, `compact-state.md` (auto-generated by PreCompact hook)
+provides orientation — target name, actual credential/service data, failed
+attempts, and recent command history. Run this sequence:
 
 ```
 1. Read compact-state.md (if it exists)         <- target name + actual data snapshot
@@ -78,17 +102,23 @@ After compacting, `compact-state.md` (auto-generated by PreCompact hook) provide
 4. Read MEMORY.md                               <- auto-loaded, check for target-specific notes
 ```
 
-`compact-state.md` gives you the quick orientation (creds, shells, what failed, recent commands). The recovery Cypher gives the full structured data. Together = full continuity.
+`compact-state.md` gives you the quick orientation (creds, shells, what failed,
+recent commands). The recovery Cypher gives the full structured data. Together =
+full continuity.
 
 ## Compact Summary Messages
 
-Always use `/compact` with a targeted summary. Generic summaries lose critical state.
+Always use `/compact` with a targeted summary. Generic summaries lose critical
+state.
 
 **Bad:** `/compact` (no message)
 **Bad:** `/compact Working on HTB machine`
-**Good:** `/compact Got shell as www-data via SQLi on port 80. Creds for mysql user in DB. Next: enumerate internal services for lateral movement to user tom. Exploit script at /workspace/sqli.py`
+**Good:** `/compact Got shell as www-data via SQLi on port 80. Creds for mysql
+user in DB. Next: enumerate internal services for lateral movement to user tom.
+Exploit script at /workspace/sqli.py`
 
-The summary becomes your session's "load-bearing context" — everything else is rebuilt from Neo4j and files.
+The summary becomes your session's "load-bearing context" — everything else is
+rebuilt from Neo4j and files.
 
 ## What Survives Compaction
 
@@ -104,7 +134,9 @@ The summary becomes your session's "load-bearing context" — everything else is
 
 ## Controlling Auto-Compaction (Claude Code Internals)
 
-Auto-compaction cannot be fully replaced — disabling it causes "prompt is too long" hard errors that permanently kill the session. The correct strategy is to **tune auto-compact as a safety net** and manually compact before it fires.
+Auto-compaction cannot be fully replaced — disabling it causes "prompt is too
+long" hard errors that permanently kill the session. The correct strategy is to
+**tune auto-compact as a safety net** and manually compact before it fires.
 
 ### Token Budget Reality (200K Window)
 
@@ -117,7 +149,8 @@ Auto-compaction cannot be fully replaced — disabling it causes "prompt is too 
 | Auto-compact buffer (reserved, unusable) | ~33K | 16.5% |
 | **Available for conversation** | **~120-133K** | **~60-67%** |
 
-With heavy MCP server load (kali + neo4j), usable context drops to ~120K. Auto-compact fires at ~83.5% usage (~167K tokens used).
+With heavy MCP server load (kali + neo4j), usable context drops to ~120K.
+Auto-compact fires at ~83.5% usage (~167K tokens used).
 
 ### Configuration
 
@@ -135,9 +168,11 @@ export CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=70
 }
 ```
 
-Lower = fires earlier = preserves more context quality. At 70%, you get a larger buffer zone to manually compact before auto takes over.
+Lower = fires earlier = preserves more context quality. At 70%, you get a larger
+buffer zone to manually compact before auto takes over.
 
-**2. Add Compact Instructions to CLAUDE.md** (tells the summarizer what to keep):
+**2. Add Compact Instructions to CLAUDE.md** (tells the summarizer what to
+keep):
 
 ```markdown
 ## Compact Instructions
@@ -151,16 +186,20 @@ When compacting, always preserve:
 - Any CVE identifiers being exploited
 ```
 
-These instructions survive compaction (they're in CLAUDE.md which reloads every turn) and guide the summarizer to keep attack-critical context.
+These instructions survive compaction (they're in CLAUDE.md which reloads every
+turn) and guide the summarizer to keep attack-critical context.
 
 **3. PreCompact hook** (`pre-compact-save.sh` — auto-saves Neo4j state):
 
-The PreCompact hook fires before every compaction (auto or manual). It cannot block compaction, but it queries Neo4j and writes a rich `compact-state.md` so the post-compact agent can orient quickly.
+The PreCompact hook fires before every compaction (auto or manual). It cannot
+block compaction, but it queries Neo4j and writes a rich `compact-state.md` so
+the post-compact agent can orient quickly.
 
 **What it does:**
 
 1. Queries Neo4j via HTTP API (batched — single POST, multiple statements)
-2. Writes `compact-state.md` with: target, services, credentials, shells, flags, in-progress strategies, failed attempts, recent command history
+2. Writes `compact-state.md` with: target, services, credentials, shells, flags,
+   in-progress strategies, failed attempts, recent command history
 3. Creates a `compaction_event` node in Neo4j for audit
 4. Warns on stderr about in-progress strategies (agent sees this in context)
 5. Never writes intel TO Neo4j (beyond the compaction_event marker) — only reads
@@ -194,7 +233,9 @@ Compaction fires
   -> full structured state rebuilt from Neo4j
 ```
 
-`compact-state.md` is a data-rich orientation file — it carries actual credentials, services, failed attempts, and command history so the agent can act immediately. The recovery Cypher gives full structured detail.
+`compact-state.md` is a data-rich orientation file — it carries actual
+credentials, services, failed attempts, and command history so the agent can act
+immediately. The recovery Cypher gives full structured detail.
 
 **4. Disable auto-compact entirely** (NOT recommended — causes hard failures):
 
@@ -204,7 +245,8 @@ claude config set -g autoCompactEnabled false
 # Lives in ~/.claude.json (NOT settings.json)
 ```
 
-If you disable auto-compact, you MUST manually `/compact` before context fills or the session dies with "prompt is too long" — an unrecoverable error.
+If you disable auto-compact, you MUST manually `/compact` before context fills
+or the session dies with "prompt is too long" — an unrecoverable error.
 
 ### Context Quality Degradation Zones
 
@@ -218,7 +260,10 @@ If you disable auto-compact, you MUST manually `/compact` before context fills o
 
 ### "Prompt is Too Long" — What It Is and How to Avoid It
 
-This error is **different from auto-compaction**. It means the total prompt (system + tools + CLAUDE.md + conversation) exceeded the model's hard limit. Once triggered, the session is **permanently dead** — every subsequent input returns the same error.
+This error is **different from auto-compaction**. It means the total prompt
+(system + tools + CLAUDE.md + conversation) exceeded the model's hard limit.
+Once triggered, the session is **permanently dead** — every subsequent input
+returns the same error.
 
 **Causes:**
 
@@ -249,10 +294,14 @@ This error is **different from auto-compaction**. It means the total prompt (sys
 When approaching context limits, use these to decide:
 
 1. **"Am I between phases?"** — If yes, compact. If mid-exploit, ignore.
-2. **"Is my context stale?"** — If you're referencing findings from 100+ messages ago, compact.
-3. **"Did I just fail hard?"** — 3+ failed strategies = compact the dead reasoning.
-4. **"Did I just succeed?"** — Got a shell/flag/creds? Save to Neo4j + workspace, compact.
-5. **"Am I about to pivot?"** — Switching from web to binary? From Linux to AD? Compact.
+2. **"Is my context stale?"** — If you're referencing findings from 100+
+   messages ago, compact.
+3. **"Did I just fail hard?"** — 3+ failed strategies = compact the dead
+   reasoning.
+4. **"Did I just succeed?"** — Got a shell/flag/creds? Save to Neo4j +
+   workspace, compact.
+5. **"Am I about to pivot?"** — Switching from web to binary? From Linux to AD?
+   Compact.
 
 ## Anti-Patterns
 

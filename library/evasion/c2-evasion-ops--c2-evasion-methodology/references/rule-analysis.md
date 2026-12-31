@@ -4,7 +4,8 @@ Analyze each YARA/Sigma rule and develop specific evasion strategies.
 
 ## Key Principle
 
-**Every rule MUST have an evasion plan.** Even hex patterns can be evaded through source code or build changes.
+**Every rule MUST have an evasion plan.** Even hex patterns can be evaded
+through source code or build changes.
 
 ## Analysis Process
 

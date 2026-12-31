@@ -5,11 +5,15 @@ description: Execute a predefined API test plan deterministically with complete 
 
 # API Test Executor
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## Purpose
 
-Run assigned API test cases exactly as scoped and return high-integrity evidence.
+Run assigned API test cases exactly as scoped and return high-integrity
+evidence.
 
 ## Inputs
 
@@ -96,7 +100,8 @@ Run assigned API test cases exactly as scoped and return high-integrity evidence
 ### False-Positive Controls
 
 - For timing signals, compare against matched control payloads.
-- For authz signals, verify with ownership-correct and ownership-incorrect objects.
+- For authz signals, verify with ownership-correct and ownership-incorrect
+  objects.
 - For parser signals, verify semantic effect, not just error shape changes.
 
 ### Severity Calibration Inputs

@@ -10,7 +10,10 @@ metadata:
 
 # Android Mobile Recon
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > Mobile apps are 5 years behind web in security. APK-bundled secrets pay well.
 
@@ -26,7 +29,8 @@ metadata:
 ## Why mobile pays
 
 - Devs hardcode secrets in apps thinking they're "obscured"
-- Mobile APIs often lack the same auth checks as web (assumed only the app calls them)
+- Mobile APIs often lack the same auth checks as web (assumed only the app calls
+  them)
 - Mobile UIs hide endpoints that desktop testers never find
 - Deeplinks expose attack surface
 - WebViews introduce hybrid web bugs in mobile context
@@ -113,7 +117,8 @@ Look for:
 </intent-filter>
 ```
 
-Custom scheme `targetapp://` is callable from web (`<a href="targetapp://...">`) — XSS target.
+Custom scheme `targetapp://` is callable from web (`<a href="targetapp://...">`)
+— XSS target.
 
 **Permissions (overbroad?):**
 
@@ -260,7 +265,8 @@ objection -g com.target.android explore
 frida -U -f com.target.android -l ~/Frida-Scripts/universal-android-ssl-pinning-bypass.js
 ```
 
-Now all the app's HTTPS traffic appears in Burp → you can fuzz endpoints, test for SQLi/XSS/IDOR.
+Now all the app's HTTPS traffic appears in Burp → you can fuzz endpoints, test
+for SQLi/XSS/IDOR.
 
 ### 11. Activity / component abuse
 
@@ -273,7 +279,8 @@ adb shell am start -n com.target.android/.AdminActivity
 adb shell am start -n com.target.android/.PaymentActivity --es amount "-1000"
 ```
 
-If an admin/internal Activity is exported and reachable from any installed app → privilege escalation on device.
+If an admin/internal Activity is exported and reachable from any installed app →
+privilege escalation on device.
 
 ### 12. ContentProvider abuse
 
@@ -290,7 +297,8 @@ adb shell content query --uri content://com.target.android.provider/users --wher
 Mobile apps embed Firebase URLs. Test for:
 
 - Public read: `curl https://target-default-rtdb.firebaseio.com/.json`
-- Public write: `curl -X POST -d '{"x":1}' https://target-default-rtdb.firebaseio.com/test.json`
+- Public write: `curl -X POST -d '{"x":1}'
+  https://target-default-rtdb.firebaseio.com/test.json`
 
 ### Hardcoded keys
 
@@ -375,7 +383,8 @@ The production Android app `com.target.android` (v3.2.1) embeds an AWS Access Ke
 
 1. Rotate the AWS credentials immediately
 2. Use AWS Cognito Identity Pools for temporary credentials per user
-3. OR proxy uploads via your backend (server holds credentials, app authenticates to server)
+3. OR proxy uploads via your backend (server holds credentials, app
+   authenticates to server)
 4. Audit `Constants.java` and all related classes for other embedded secrets
 
 ```

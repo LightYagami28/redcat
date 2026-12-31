@@ -1,6 +1,7 @@
 # Objective Templates — Recon Phase
 
-Copy and customize these templates for common recon objectives. Replace `<TARGET>` with the actual target.
+Copy and customize these templates for common recon objectives. Replace
+`<TARGET>` with the actual target.
 
 ## Passive Recon Objectives (priority 1-5)
 

@@ -7,23 +7,35 @@ description: "Severity classification using Bugcrowd VRT baseline. P1-P5, decisi
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-Single source of truth for vulnerability severity classification across all OpenHunt agents, specialists, skills. Every finding severity assignment MUST follow process defined here.
+Single source of truth for vulnerability severity classification across all
+OpenHunt agents, specialists, skills. Every finding severity assignment MUST
+follow process defined here.
 
-Bugcrowd Vulnerability Rating Taxonomy (VRT) is universal baseline regardless of which bug bounty platform (Bugcrowd, HackerOne, Intigriti, YesWeHack, VDP) finding is submitted to.
+Bugcrowd Vulnerability Rating Taxonomy (VRT) is universal baseline regardless of
+which bug bounty platform (Bugcrowd, HackerOne, Intigriti, YesWeHack, VDP)
+finding is submitted to.
 
 ---
 
 ## Why This Exists
 
-AI agents systematically over-state vulnerability severity. Common failure modes:
+AI agents systematically over-state vulnerability severity. Common failure
+modes:
 
-- **Inflation by class name**: Rating finding P1 because "SQL Injection always Critical" — ignoring that error-based SQLi with no data extraction differs from union-based extraction of user table
-- **Inflation by speculation**: "Attacker could chain this with..." to justify upgrading P4 to P2
-- **Inflation by missing controls**: Rating absent security headers as P3 because "XSS would be easier" — without finding actual XSS
-- **Confusion of dispatch priority with severity**: Director dispatching finding as "Wave 1" doesn't make it P1
-- **CVSS conflation**: Rating CVE as P1 solely because CVSS >= 9.0, without confirming exploitability in target
+- **Inflation by class name**: Rating finding P1 because "SQL Injection always
+  Critical" — ignoring that error-based SQLi with no data extraction differs
+  from union-based extraction of user table
+- **Inflation by speculation**: "Attacker could chain this with..." to justify
+  upgrading P4 to P2
+- **Inflation by missing controls**: Rating absent security headers as P3
+  because "XSS would be easier" — without finding actual XSS
+- **Confusion of dispatch priority with severity**: Director dispatching finding
+  as "Wave 1" doesn't make it P1
+- **CVSS conflation**: Rating CVE as P1 solely because CVSS >= 9.0, without
+  confirming exploitability in target
 
-This skill eliminates these via **structured, evidence-based severity assignment**.
+This skill eliminates these via **structured, evidence-based severity
+assignment**.
 
 ---
 
@@ -37,32 +49,44 @@ This skill eliminates these via **structured, evidence-based severity assignment
 | **P4** | Low | Valid security weakness with limited real-world exploitation potential. Complex preconditions, low-sensitivity data, or narrow scope. | IDOR (GUID/UUID), clickjacking on sensitive action, open redirect (GET), basic SSTI, username enumeration |
 | **P5** | Informational | Configuration weakness or theoretical issue. No demonstrated exploitation. Not reportable standalone. | Missing security headers, self-XSS, banner disclosure, CSRF on logout, CSV injection |
 
-See [VRT Overview]({baseDir}/references/vrt-overview.md) for detailed definitions with platform mapping.
+See [VRT Overview]({baseDir}/references/vrt-overview.md) for detailed
+definitions with platform mapping.
 
 ---
 
 ## The Severity Decision Algorithm
 
-Every severity classification MUST follow these six steps in order. No step skipped.
+Every severity classification MUST follow these six steps in order. No step
+skipped.
 
 ### Step 0 — Intended Functionality Gate (Mass Assignment Only)
 
-Before classifying writable field as mass assignment, verify field not exposed in app UI:
+Before classifying writable field as mass assignment, verify field not exposed
+in app UI:
 
 1. **Search HTTP History** for browser-initiated requests to same endpoint:
-   - HTTPQL: `req.path.eq:"<endpoint>" AND req.raw.cont:"Sec-Fetch-Site: same-origin"`
-   - Also check app-specific path headers (e.g., `X-*-Path`, `Referer`) identifying originating UI page
+   - HTTPQL: `req.path.eq:"<endpoint>" AND req.raw.cont:"Sec-Fetch-Site:
+     same-origin"`
+   - Also check app-specific path headers (e.g., `X-*-Path`, `Referer`)
+     identifying originating UI page
    - Check if any browser request body contains field name
 2. **Search JS bundles** for field name:
    - HTTPQL: `req.path.cont:".js" AND resp.raw.cont:"<field_name>"`
-   - Look for form definitions, profile update calls, API payload construction including field
+   - Look for form definitions, profile update calls, API payload construction
+     including field
 3. **Verdict:**
-   - If field IS sent by browser-initiated requests or defined in JS form code → **NOT VULNERABLE** (intended functionality). STOP. Don't proceed to Step 1.
+   - If field IS sent by browser-initiated requests or defined in JS form code →
+     **NOT VULNERABLE** (intended functionality). STOP. Don't proceed to Step 1.
    - If field NOT found in any UI flow → proceed to Step 1.
 
-**Evidence required:** When stopping at Step 0, cite Caido Request ID of browser-initiated request or JS bundle filename and line containing field reference.
+**Evidence required:** When stopping at Step 0, cite Caido Request ID of
+browser-initiated request or JS bundle filename and line containing field
+reference.
 
-**Why matters:** SPAs commonly use single API endpoint (e.g., PUT /api/profile) across multiple UI pages. Field sent during onboarding may not appear on settings page, but still intended functionality. Check ALL pages that call endpoint, not one tested from.
+**Why matters:** SPAs commonly use single API endpoint (e.g., PUT /api/profile)
+across multiple UI pages. Field sent during onboarding may not appear on
+settings page, but still intended functionality. Check ALL pages that call
+endpoint, not one tested from.
 
 ### Step 1: IDENTIFY Vulnerability Class
 
@@ -70,7 +94,8 @@ Map finding to VRT entry: **Category > Subcategory > Variant**.
 
 - Use most specific match available (variant > subcategory > category)
 - If no exact match, use closest parent entry
-- If VRT entry "Varies" or null, proceed to Step 2 with no default priority — see [Handling "Varies" Entries](#handling-varies-entries)
+- If VRT entry "Varies" or null, proceed to Step 2 with no default priority —
+  see [Handling "Varies" Entries](#handling-varies-entries)
 
 **Record**: `VRT Entry: [Category] > [Subcategory] > [Variant]`
 
@@ -78,13 +103,16 @@ Map finding to VRT entry: **Category > Subcategory > Variant**.
 
 Consult [vrt-taxonomy.md]({baseDir}/references/vrt-taxonomy.md) for exact entry.
 
-Baseline = standard severity for vulnerability class under typical conditions. **Starting point** — context in Step 3 may adjust up or down.
+Baseline = standard severity for vulnerability class under typical conditions.
+**Starting point** — context in Step 3 may adjust up or down.
 
 **Record**: `VRT Baseline: P[X]`
 
 ### Step 3: APPLY Context Modifiers
 
-Context modifiers **bidirectional** — can raise OR lower severity based on specific circumstances. Every adjustment MUST be justified with concrete evidence, not speculation.
+Context modifiers **bidirectional** — can raise OR lower severity based on
+specific circumstances. Every adjustment MUST be justified with concrete
+evidence, not speculation.
 
 #### Modifiers That Can RAISE Severity
 
@@ -108,33 +136,42 @@ Context modifiers **bidirectional** — can raise OR lower severity based on spe
 
 **Adjustment rules:**
 
-- Upgrades need **concrete evidence** of elevated impact — not "this could be worse because..."
-- Downgrades need **specific constraints** reducing exploitability — not "probably isn't that bad"
-- Max adjustment: **one level** in either direction from VRT baseline without exceptional justification
-- Two-level adjustments need documenting why VRT baseline fundamentally mismatched to target context
+- Upgrades need **concrete evidence** of elevated impact — not "this could be
+  worse because..."
+- Downgrades need **specific constraints** reducing exploitability — not
+  "probably isn't that bad"
+- Max adjustment: **one level** in either direction from VRT baseline without
+  exceptional justification
+- Two-level adjustments need documenting why VRT baseline fundamentally
+  mismatched to target context
 
-**Record**: `Context Modifiers: [List applied modifiers and direction, or "None — baseline matches context"]`
+**Record**: `Context Modifiers: [List applied modifiers and direction, or "None
+— baseline matches context"]`
 
 ### Step 4: APPLY Program Constraints
 
 - Check asset's `maxSeverity` cap from `scope.json`
 - Check excluded vulnerability types from program policy
-- Final severity CANNOT exceed `maxSeverity` for asset, regardless of VRT baseline or context modifiers
+- Final severity CANNOT exceed `maxSeverity` for asset, regardless of VRT
+  baseline or context modifiers
 
 **Record**: `Program Cap: P[X] (maxSeverity: [value])` or `Program Cap: No cap`
 
 ### Step 5: VALIDATE Against Anti-Inflation Rules
 
-Run through [Anti-Inflation Rules](#anti-inflation-rules) checklist. If any rule triggers, apply specified correction.
+Run through [Anti-Inflation Rules](#anti-inflation-rules) checklist. If any rule
+triggers, apply specified correction.
 
-**Record**: `Anti-Inflation Check: [Rules checked, any triggered and correction applied]`
+**Record**: `Anti-Inflation Check: [Rules checked, any triggered and correction
+applied]`
 
 ### Step 6: ASSIGN Final Severity
 
 Combine results of Steps 1–5 into final severity assignment.
 
 **Record**: `Final Severity: P[X] — [Critical/High/Medium/Low/Informational]`
-**Record**: `Justification: [1-2 sentences explaining why this severity, referencing VRT entry and any adjustments]`
+**Record**: `Justification: [1-2 sentences explaining why this severity,
+referencing VRT entry and any adjustments]`
 
 ---
 
@@ -169,23 +206,35 @@ Before rating any race condition or resource exhaustion finding above P4:
    - If another user's account/data → victim-targeted
 
 2. **Cross-origin trigger?**
-   - Can race condition be triggered via CSRF, XSS, or link click without victim's auth token?
+   - Can race condition be triggered via CSRF, XSS, or link click without
+     victim's auth token?
    - If no: "attacker" must have victim's credentials, making this self-harm
 
 3. **Classification:**
    - Self-harm only (no cross-origin trigger) → P4 at most (reliability bug)
    - Victim-targeted (cross-origin trigger exists) → rate by actual impact
-   - Self-harm but financial (duplicate charges to own card) → P4 (user can dispute with Stripe; no involuntary victim)
+   - Self-harm but financial (duplicate charges to own card) → P4 (user can
+     dispute with Stripe; no involuntary victim)
 
-4. **Exception:** If race condition bypasses business limit (free trial abuse, coupon reuse, quantity override), IS security finding regardless of self/victim distinction, because platform suffers financial loss.
+4. **Exception:** If race condition bypasses business limit (free trial abuse,
+   coupon reuse, quantity override), IS security finding regardless of
+   self/victim distinction, because platform suffers financial loss.
 
 ---
 
 ## Enumeration Viability Test (R12)
 
-Applies to any finding classified under an enumeration-class VRT line: `Username/Email Enumeration`, `User Enumeration` (Automatic/Manual), resource/object enumeration, existence oracles. Run at Step 5 alongside Anti-Inflation Rules.
+Applies to any finding classified under an enumeration-class VRT line:
+`Username/Email Enumeration`, `User Enumeration` (Automatic/Manual),
+resource/object enumeration, existence oracles. Run at Step 5 alongside
+Anti-Inflation Rules.
 
-An enumeration finding has two parts: (1) the **oracle** — a differential (verbose error, timing, status code, response shape) that distinguishes valid from invalid inputs; (2) the **input source** — where an attacker realistically obtains inputs to feed the oracle. R4 requires BOTH demonstrated. A proven oracle with no realistic input source is theoretical — attacker has nothing to enumerate against.
+An enumeration finding has two parts: (1) the **oracle** — a differential
+(verbose error, timing, status code, response shape) that distinguishes valid
+from invalid inputs; (2) the **input source** — where an attacker realistically
+obtains inputs to feed the oracle. R4 requires BOTH demonstrated. A proven
+oracle with no realistic input source is theoretical — attacker has nothing to
+enumerate against.
 
 **Required:** document a realistic source for the input the attack consumes.
 
@@ -196,23 +245,45 @@ An enumeration finding has two parts: (1) the **oracle** — a differential (ver
 | Sequential ID (integer) | Discovered via testing; predictable range |
 | UUID (122-bit random) | JS bundle leak; HATEOAS response from lower-privilege role; predictable generation (UUIDv1 timestamp); third-party integration that stores UUIDs |
 
-**No documentable source → severity capped at P5 informational.** The differential may be real; the attack scenario is not.
+**No documentable source → severity capped at P5 informational.** The
+differential may be real; the attack scenario is not.
 
-**UUID existence oracle (specific rule):** any "UUID existence oracle" finding requires EITHER (a) a demonstrated UUID enumeration source within the engagement (one of the UUID-row sources above, shown working), OR (b) a documented public source of the target program's UUIDs (e.g., a disclosed bug report citing real UUIDs). Without (a) or (b): **P5**.
+**UUID existence oracle (specific rule):** any "UUID existence oracle" finding
+requires EITHER (a) a demonstrated UUID enumeration source within the engagement
+(one of the UUID-row sources above, shown working), OR (b) a documented public
+source of the target program's UUIDs (e.g., a disclosed bug report citing real
+UUIDs). Without (a) or (b): **P5**.
 
-**Record** (in the Anti-Inflation Check line): `R12 ✓ [input source documented: <source>]` or `R12 → P5 cap [no input source]`.
+**Record** (in the Anti-Inflation Check line): `R12 ✓ [input source documented:
+<source>]` or `R12 → P5 cap [no input source]`.
 
 ---
 
 ## GUID Identifier Acquisition Test (R13)
 
-Applies to any Broken Access Control / IDOR finding where (a) the object is addressed by an unguessable identifier (UUIDv4, random token, opaque ID ≥ ~64 bits) AND (b) the attacker authenticates as themselves (own cookie/token/JWT/session) to read or modify *another* user's object. Run at Step 5 alongside the Anti-Inflation Rules. Sibling of the [Enumeration Viability Test (R12)](#enumeration-viability-test-r12): R12 governs differential *oracles*; R13 governs *authenticated cross-user object access*.
+Applies to any Broken Access Control / IDOR finding where (a) the object is
+addressed by an unguessable identifier (UUIDv4, random token, opaque ID ≥ ~64
+bits) AND (b) the attacker authenticates as themselves (own
+cookie/token/JWT/session) to read or modify *another* user's object. Run at Step
+5 alongside the Anti-Inflation Rules. Sibling of the [Enumeration Viability Test
+(R12)](#enumeration-viability-test-r12): R12 governs differential *oracles*; R13
+governs *authenticated cross-user object access*.
 
-A GUID-keyed IDOR finding has two parts: (1) the **authz gap** — the server returns or modifies object X without verifying the caller owns X; (2) the **target acquisition** — where an attacker realistically obtains a *victim's* identifier to put in the request. R4 (demonstrated impact) requires BOTH. A proven authz gap with no realistic way to learn a victim's GUID is theoretical — the attacker is authenticated but has no one to target.
+A GUID-keyed IDOR finding has two parts: (1) the **authz gap** — the server
+returns or modifies object X without verifying the caller owns X; (2) the
+**target acquisition** — where an attacker realistically obtains a *victim's*
+identifier to put in the request. R4 (demonstrated impact) requires BOTH. A
+proven authz gap with no realistic way to learn a victim's GUID is theoretical —
+the attacker is authenticated but has no one to target.
 
-**Authentication is not acquisition.** The attacker's own cookie / JWT / token / session reveals only the *attacker's own* identifier. It does not disclose any other user's GUID. "The endpoint is authenticated and I can swap the GUID for another and get data back" is necessary but NOT sufficient — the finding must show where a *victim's* GUID comes from.
+**Authentication is not acquisition.** The attacker's own cookie / JWT / token /
+session reveals only the *attacker's own* identifier. It does not disclose any
+other user's GUID. "The endpoint is authenticated and I can swap the GUID for
+another and get data back" is necessary but NOT sufficient — the finding must
+show where a *victim's* GUID comes from.
 
-**Required:** document a realistic source for a *victim's* identifier (mirrors the R12 source table, plus IDOR-specific leak vectors):
+**Required:** document a realistic source for a *victim's* identifier (mirrors
+the R12 source table, plus IDOR-specific leak vectors):
 
 | Identifier type | Acceptable acquisition sources for a *victim's* identifier |
 | --- | --- |
@@ -220,17 +291,27 @@ A GUID-keyed IDOR finding has two parts: (1) the **authz gap** — the server re
 | Random / opaque token | Same as above — must be observable by the attacker, not only by the legitimate owner |
 | Sequential / predictable ID | Trivially obtained — R13 does NOT gate these; they are already P3-class iterable IDOR per VRT |
 
-The source must be reachable **by the attacker**. A GUID that only ever appears inside the victim's own authenticated session — never shared, leaked, enumerable, or echoed to other parties — has no attacker-reachable source.
+The source must be reachable **by the attacker**. A GUID that only ever appears
+inside the victim's own authenticated session — never shared, leaked,
+enumerable, or echoed to other parties — has no attacker-reachable source.
 
-**No documentable victim-identifier source → severity capped at P5 informational (ineligible standalone).** The missing-authz-check observation may be real and worth a defense-in-depth note recommending an object-level authorization check, but it is NOT a reportable BAC finding. If an in-scope endpoint *does* leak victim GUIDs to the attacker, document it — that leak is the acquisition source (and may itself be a chain component handled by the exploit-chaining skill).
+**No documentable victim-identifier source → severity capped at P5 informational
+(ineligible standalone).** The missing-authz-check observation may be real and
+worth a defense-in-depth note recommending an object-level authorization check,
+but it is NOT a reportable BAC finding. If an in-scope endpoint *does* leak
+victim GUIDs to the attacker, document it — that leak is the acquisition source
+(and may itself be a chain component handled by the exploit-chaining skill).
 
-**Record** (in the Anti-Inflation Check line): `R13 ✓ [victim-id source: <source>]` or `R13 → P5 cap [no victim-id source]`.
+**Record** (in the Anti-Inflation Check line): `R13 ✓ [victim-id source:
+<source>]` or `R13 → P5 cap [no victim-id source]`.
 
 ---
 
 ## Handling "Varies" Entries
 
-~20% of VRT entries have no fixed priority (null or "Varies"). Includes Race Condition, Path Traversal, Cache Poisoning, CORS, HTTP Request Smuggling, Privilege Escalation, others.
+~20% of VRT entries have no fixed priority (null or "Varies"). Includes Race
+Condition, Path Traversal, Cache Poisoning, CORS, HTTP Request Smuggling,
+Privilege Escalation, others.
 
 **Process for "Varies" entries:**
 
@@ -249,13 +330,15 @@ The source must be reachable **by the attacker**. A GUID that only ever appears 
 | Cache poisoning | Serve XSS payload to other users | Stored XSS equivalent | P2 |
 | Cache poisoning | Cache non-sensitive error page | Limited impact | P4–P5 |
 
-**Critical rule**: "Varies" is NOT invitation to assume high severity. Means "prove the impact and rate accordingly."
+**Critical rule**: "Varies" is NOT invitation to assume high severity. Means
+"prove the impact and rate accordingly."
 
 ---
 
 ## Severity Output Format
 
-Every severity classification MUST include this structured block in finding output:
+Every severity classification MUST include this structured block in finding
+output:
 
 ```
 ## Severity Classification
@@ -315,14 +398,21 @@ VRT intentionally distinguishes variants of same vulnerability class:
 
 **Match most specific variant**, not subcategory. "IDOR" not automatically P1.
 
-The GUID/UUID variants above assume the attacker can obtain a *victim's* identifier. If the finding does not document a realistic victim-identifier source, the [GUID Identifier Acquisition Test (R13)](#guid-identifier-acquisition-test-r13) caps it at P5 — the P4 baseline does not apply to an unreachable cross-user attack.
+The GUID/UUID variants above assume the attacker can obtain a *victim's*
+identifier. If the finding does not document a realistic victim-identifier
+source, the [GUID Identifier Acquisition Test
+(R13)](#guid-identifier-acquisition-test-r13) caps it at P5 — the P4 baseline
+does not apply to an unreachable cross-user attack.
 
 ### Chain Severity
 
 - Individual findings ALWAYS rated at **standalone severity** by specialist
-- Chain severity is **separate rating** produced ONLY by exploit-chaining skill after demonstrating full chain
-- Chain severity follows VRT for **combined impact class**, not arithmetic on component severities
-- Example: Open redirect (P4) + OAuth redirect_uri manipulation (demonstrated) = Account Takeover = P2. Open redirect remains P4 standalone.
+- Chain severity is **separate rating** produced ONLY by exploit-chaining skill
+  after demonstrating full chain
+- Chain severity follows VRT for **combined impact class**, not arithmetic on
+  component severities
+- Example: Open redirect (P4) + OAuth redirect_uri manipulation (demonstrated) =
+  Account Takeover = P2. Open redirect remains P4 standalone.
 
 ### Platform-Specific Submission
 
@@ -336,13 +426,15 @@ When submitting findings to non-Bugcrowd platforms:
 | P4 | P4 — Low | Low | Low |
 | P5 | P5 — Informational | Do not submit | Do not submit |
 
-Use VRT classification for severity field. Platform-specific CVSS calculators are supplementary, not authoritative.
+Use VRT classification for severity field. Platform-specific CVSS calculators
+are supplementary, not authoritative.
 
 ---
 
 ## C7 Directive — For Specialist Briefs
 
-Include directive in every specialist brief (alongside C6 for critical-thinking):
+Include directive in every specialist brief (alongside C6 for
+critical-thinking):
 
 > **Vulnerability Rating Directive (C7)**: All severity classifications MUST use vulnerability-rating skill. Follow Severity Decision Algorithm: (1) identify VRT category, (2) look up VRT baseline priority from taxonomy, (3) apply context modifiers — can raise or lower but must be evidence-justified, (4) apply program maxSeverity cap, (5) validate against anti-inflation rules, (6) assign final severity with structured Severity Classification block. Don't use informal Critical/High/Medium/Low labels without mapping to P1-P5 via VRT. Don't inflate severity based on hypothetical chains — rate finding as-is.
 
@@ -350,8 +442,16 @@ Include directive in every specialist brief (alongside C6 for critical-thinking)
 
 ## References
 
-- [VRT Overview]({baseDir}/references/vrt-overview.md) — How VRT works, P1-P5 definitions, platform mapping, handling "Varies" entries
-- [VRT Taxonomy]({baseDir}/references/vrt-taxonomy.md) — Full flattened lookup table of all VRT entries sorted by priority
-- Bug Triage (`${CLAUDE_PLUGIN_ROOT}/skills/bug-triage-methodology/SKILL.md` or `${CLAUDE_PLUGIN_ROOT}/skills/bug-triage-methodology/SKILL.md`) — Vulnerability identification and quality gate (uses this skill for severity)
-- Finding Handoff (`${CLAUDE_PLUGIN_ROOT}/skills/finding-handoff/SKILL.md` or `${CLAUDE_PLUGIN_ROOT}/skills/finding-handoff/SKILL.md`) — Finding lifecycle management (uses this skill for severity)
-- Exploit Chaining (`${CLAUDE_PLUGIN_ROOT}/skills/exploit-chaining/SKILL.md` or `${CLAUDE_PLUGIN_ROOT}/skills/exploit-chaining/SKILL.md`) — Chain severity assignment (only path to chain-based severity upgrades)
+- [VRT Overview]({baseDir}/references/vrt-overview.md) — How VRT works, P1-P5
+  definitions, platform mapping, handling "Varies" entries
+- [VRT Taxonomy]({baseDir}/references/vrt-taxonomy.md) — Full flattened lookup
+  table of all VRT entries sorted by priority
+- Bug Triage (`${CLAUDE_PLUGIN_ROOT}/skills/bug-triage-methodology/SKILL.md` or
+  `${CLAUDE_PLUGIN_ROOT}/skills/bug-triage-methodology/SKILL.md`) —
+  Vulnerability identification and quality gate (uses this skill for severity)
+- Finding Handoff (`${CLAUDE_PLUGIN_ROOT}/skills/finding-handoff/SKILL.md` or
+  `${CLAUDE_PLUGIN_ROOT}/skills/finding-handoff/SKILL.md`) — Finding lifecycle
+  management (uses this skill for severity)
+- Exploit Chaining (`${CLAUDE_PLUGIN_ROOT}/skills/exploit-chaining/SKILL.md` or
+  `${CLAUDE_PLUGIN_ROOT}/skills/exploit-chaining/SKILL.md`) — Chain severity
+  assignment (only path to chain-based severity upgrades)

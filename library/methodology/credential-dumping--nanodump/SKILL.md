@@ -10,9 +10,13 @@ metadata:
 
 # nanodump
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Stealthy LSASS minidump tool — syscalls + fork-based techniques to bypass modern EDR solutions.
+Stealthy LSASS minidump tool — syscalls + fork-based techniques to bypass modern
+EDR solutions.
 
 ## Concept
 

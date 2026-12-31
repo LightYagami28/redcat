@@ -1,6 +1,8 @@
 # Hidden Parameters Overview
 
-Web apps have undocumented parameters not exposed in UI. Discovering via fuzzing can reveal debugging interfaces, admin functionality, or injection-vulnerable params.
+Web apps have undocumented parameters not exposed in UI. Discovering via fuzzing
+can reveal debugging interfaces, admin functionality, or injection-vulnerable
+params.
 
 ## Attack Surface
 
@@ -55,5 +57,7 @@ arjun -u https://example.com/ -w params.txt
 
 ## References
 
-- [Hacker tools: Arjun - Intigriti - May 17, 2021](https://blog.intigriti.com/2021/05/17/hacker-tools-arjun-the-parameter-discovery-tool/)
-- [Parameter Discovery: A quick guide - YesWeHack - April 20, 2022](http://web.archive.org/web/20220420123306/https://blog.yeswehack.com/yeswerhackers/parameter-discovery-quick-guide-to-start)
+- [Hacker tools: Arjun - Intigriti - May 17,
+  2021](https://blog.intigriti.com/2021/05/17/hacker-tools-arjun-the-parameter-discovery-tool/)
+- [Parameter Discovery: A quick guide - YesWeHack - April 20,
+  2022](http://web.archive.org/web/20220420123306/https://blog.yeswehack.com/yeswerhackers/parameter-discovery-quick-guide-to-start)

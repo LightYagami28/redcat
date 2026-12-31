@@ -2,11 +2,20 @@
 
 ## Overview
 
-JWT signature verification bypass covers family of vulnerabilities where server issues signed JWTs but fails to cryptographically validate signature on receipt — or where client-side enforcement of JWT validity is trivially circumvented. Across variants root cause is same: server trusts payload's claims without verifying that signature is valid for those claims.
+JWT signature verification bypass covers family of vulnerabilities where server
+issues signed JWTs but fails to cryptographically validate signature on receipt
+— or where client-side enforcement of JWT validity is trivially circumvented.
+Across variants root cause is same: server trusts payload's claims without
+verifying that signature is valid for those claims.
 
-Affected flows include session tokens, invite/email confirmation tokens, password reset links, OAuth-linked identity tokens, email verification links, and SPAs where API endpoints are entirely unauthenticated while authentication is enforced only by client-side JavaScript.
+Affected flows include session tokens, invite/email confirmation tokens,
+password reset links, OAuth-linked identity tokens, email verification links,
+and SPAs where API endpoints are entirely unauthenticated while authentication
+is enforced only by client-side JavaScript.
 
-Successful exploitation enables full account takeover (ATO), privilege escalation via role claim manipulation, and sometimes mass ATO across every account in application.
+Successful exploitation enables full account takeover (ATO), privilege
+escalation via role claim manipulation, and sometimes mass ATO across every
+account in application.
 
 Severity: **P1** — Authentication bypass / account takeover.
 
@@ -14,15 +23,23 @@ Severity: **P1** — Authentication bypass / account takeover.
 
 ## Indicators of Vulnerability
 
-- JWTs appear in URL query parameters (`?token=`, `?verify=`, `?jwt=`, `?code=`), cookies, or `Authorization: Bearer` headers.
-- Modifying any payload claim without touching signature still returns 200 / normal application response.
+- JWTs appear in URL query parameters (`?token=`, `?verify=`, `?jwt=`,
+  `?code=`), cookies, or `Authorization: Bearer` headers.
+- Modifying any payload claim without touching signature still returns 200 /
+  normal application response.
 - Setting `"alg": "none"` and removing signature is accepted by server.
-- application uses well-known default or weak HMAC secret (crackable with `hashcat -m 16500`).
-- Error responses (e.g., failed login) leak user IDs, emails, or timestamps that appear as JWT payload fields.
-- SPA applications redirect to SSO on page load — redirect is client-side JavaScript than server-enforced 401.
-- API endpoints return data (user lists, config, tenant data) without `Authorization` header.
-- JWT payload contains fields like `email`, `user_id`, `sub`, `id`, `role`, `admin`, `created_date`, `iat`.
-- Invite/registration/password-reset flow returns timestamp or created-date alongside token — needed to forge tokens for other users.
+- application uses well-known default or weak HMAC secret (crackable with
+  `hashcat -m 16500`).
+- Error responses (e.g., failed login) leak user IDs, emails, or timestamps that
+  appear as JWT payload fields.
+- SPA applications redirect to SSO on page load — redirect is client-side
+  JavaScript than server-enforced 401.
+- API endpoints return data (user lists, config, tenant data) without
+  `Authorization` header.
+- JWT payload contains fields like `email`, `user_id`, `sub`, `id`, `role`,
+  `admin`, `created_date`, `iat`.
+- Invite/registration/password-reset flow returns timestamp or created-date
+  alongside token — needed to forge tokens for other users.
 
 Shared detection probe (safe, non-destructive):
 
@@ -52,13 +69,18 @@ python3 jwt_tool.py $TOKEN -C -d /usr/share/wordlists/rockyou.txt
 
 ### Context
 
-Server issues session JWTs containing `user_id` (or `sub`) claim. Backend uses JWT library but calls `decode()` instead of `verify()` — or bypasses library and does manual base64 decode — meaning signature is never checked. Any token whose payload parses to valid JSON is accepted regardless of whether signature is correct.
+Server issues session JWTs containing `user_id` (or `sub`) claim. Backend uses
+JWT library but calls `decode()` instead of `verify()` — or bypasses library and
+does manual base64 decode — meaning signature is never checked. Any token whose
+payload parses to valid JSON is accepted regardless of whether signature is
+correct.
 
 ### Step-by-Step Exploit
 
 #### Step 1: Obtain victim's user ID
 
-Attempt login with victim's email and wrong password. Some applications leak user ID in error response:
+Attempt login with victim's email and wrong password. Some applications leak
+user ID in error response:
 
 ```http
 POST /api/v1/login HTTP/1.1
@@ -73,7 +95,8 @@ Content-Type: application/json
 {"error": "invalid credentials", "user_id": "12345"}
 ```
 
-Other ID sources: `/api/v1/users` listing, IDOR on profile endpoints, invite API responses.
+Other ID sources: `/api/v1/users` listing, IDOR on profile endpoints, invite API
+responses.
 
 #### Step 2: Decode attacker's own JWT
 
@@ -108,7 +131,8 @@ forged_token = f"{header}.{new_payload}.{sig}"  # keep original sig (server igno
 print(forged_token)
 ```
 
-Or use jwt.io: paste token, edit payload fields, copy encoded result (even with "Invalid Signature" shown — server won't check).
+Or use jwt.io: paste token, edit payload fields, copy encoded result (even with
+"Invalid Signature" shown — server won't check).
 
 #### Step 4: Use forged session token
 
@@ -125,7 +149,8 @@ Host: target.example.com
 Cookie: session=<forged_token>
 ```
 
-Normal 200 response confirms server is using payload's claims without verifying signature.
+Normal 200 response confirms server is using payload's claims without verifying
+signature.
 
 ### Role Escalation Sub-Variant
 
@@ -154,7 +179,13 @@ python3 jwt_tool.py <token> -X a
 
 ### Context
 
-Invite and email confirmation flows generate one-time JWTs sent via email or returned in API responses. These tokens contain `email`, `id`/`user_id`, and sometimes `created_date`/`iat`. Server validates `created_date` timestamp but not signature. Attacker invites themselves, captures token and timestamp from API response, then modifies payload to target any other user whose invite details are visible (from user listings, API responses, or by triggering invite as admin).
+Invite and email confirmation flows generate one-time JWTs sent via email or
+returned in API responses. These tokens contain `email`, `id`/`user_id`, and
+sometimes `created_date`/`iat`. Server validates `created_date` timestamp but
+not signature. Attacker invites themselves, captures token and timestamp from
+API response, then modifies payload to target any other user whose invite
+details are visible (from user listings, API responses, or by triggering invite
+as admin).
 
 ### Step-by-Step Exploit
 
@@ -252,13 +283,17 @@ Content-Type: application/json
 {"email": "attacker@attacker.com"}
 ```
 
-Capture reset JWT, modify `id`/`sub` to target's ID, re-encode, submit to reset endpoint — new password set for target account.
+Capture reset JWT, modify `id`/`sub` to target's ID, re-encode, submit to reset
+endpoint — new password set for target account.
 
 ### Notes
 
-- Copy exact `created_date`/`iat` from API response; server may validate this field while ignoring signature.
-- SSO integrations and support panel logins may accept same forged JWT, broadening attack surface.
-- User IDs may be enumerable through IDOR on profile endpoints, user listing APIs, or error responses.
+- Copy exact `created_date`/`iat` from API response; server may validate this
+  field while ignoring signature.
+- SSO integrations and support panel logins may accept same forged JWT,
+  broadening attack surface.
+- User IDs may be enumerable through IDOR on profile endpoints, user listing
+  APIs, or error responses.
 
 ---
 
@@ -266,7 +301,10 @@ Capture reset JWT, modify `id`/`sub` to target's ID, re-encode, submit to reset 
 
 ### Context
 
-Application has two concurrent ATO vectors: JWT session tokens with no signature verification, and OAuth flow that trusts client-supplied email addresses without verifying them against IdP's response. User IDs are also leaked in failed-login error responses, providing identifier needed for JWT forgery.
+Application has two concurrent ATO vectors: JWT session tokens with no signature
+verification, and OAuth flow that trusts client-supplied email addresses without
+verifying them against IdP's response. User IDs are also leaked in failed-login
+error responses, providing identifier needed for JWT forgery.
 
 ### Sub-Variant A: JWT User ID Substitution
 
@@ -301,7 +339,8 @@ Authorization: Bearer <forged_token_with_victim_user_id>
 
 #### Step 1: Initiate Google OAuth login flow
 
-Proxy browser through Caido. Click "Login with Google", complete Google's auth as attacker.
+Proxy browser through Caido. Click "Login with Google", complete Google's auth
+as attacker.
 
 #### Step 2: Intercept OAuth callback
 
@@ -327,7 +366,8 @@ Content-Type: application/json
 {"email": "victim@example.com", "google_token": "ya29.xxx", "id": "attacker_google_id"}
 ```
 
-Server trusts client-supplied `email` field than extracting it from validated Google token — granting session access to victim's account.
+Server trusts client-supplied `email` field than extracting it from validated
+Google token — granting session access to victim's account.
 
 ### Reconnaissance Checklist
 
@@ -345,7 +385,13 @@ Server trusts client-supplied `email` field than extracting it from validated Go
 
 ### Context
 
-React/Angular SPAs sometimes implement authentication exclusively in client-side JavaScript: login redirect fires on page load, and UI rendering is gated on presence and contents of JWT in session storage. Server-side APIs, however, perform no authentication checks — returning full data to any request, authenticated or not. Attacker can bypass JS redirect, construct fake JWT with arbitrary claims, store it in session storage, and access fully-rendered admin interface while all API calls succeed without valid signature.
+React/Angular SPAs sometimes implement authentication exclusively in client-side
+JavaScript: login redirect fires on page load, and UI rendering is gated on
+presence and contents of JWT in session storage. Server-side APIs, however,
+perform no authentication checks — returning full data to any request,
+authenticated or not. Attacker can bypass JS redirect, construct fake JWT with
+arbitrary claims, store it in session storage, and access fully-rendered admin
+interface while all API calls succeed without valid signature.
 
 ### Step 1: Bypass Client-Side SSO Redirect
 
@@ -353,7 +399,8 @@ Some SPAs immediately redirect to SSO provider on load. To analyze application:
 
 1. Open DevTools → Sources → find main bundle JS.
 2. Locate redirect code (`window.location.href = ssoUrl` or MSAL redirect).
-3. Use DevTools Overrides to serve modified copy with redirect commented out, or patch it in Sources panel.
+3. Use DevTools Overrides to serve modified copy with redirect commented out, or
+   patch it in Sources panel.
 4. Reload — React app loads without redirecting to SSO.
 
 ```javascript
@@ -390,7 +437,8 @@ grep -o '"https://[^"]*api[^"]*"' bundle.js
 
 ### Step 3: Construct Fake JWT
 
-Use user data returned by unauthenticated API to build JWT that satisfies client-side checks:
+Use user data returned by unauthenticated API to build JWT that satisfies
+client-side checks:
 
 ```javascript
 // JWT structure: base64url(header).base64url(payload).signature
@@ -441,8 +489,10 @@ curl -H "Authorization: Bearer $NONE_JWT" https://target.example.com/api/v1/admi
 
 With fake JWT stored in session storage and redirect patched:
 
-1. Reload app — client-side code reads JWT, parses payload, and renders admin interface.
-2. Trigger admin operations (user management, data export, config changes) — all API calls succeed.
+1. Reload app — client-side code reads JWT, parses payload, and renders admin
+   interface.
+2. Trigger admin operations (user management, data export, config changes) — all
+   API calls succeed.
 3. APIs are completely unauthenticated — they don't inspect JWT at all.
 
 ### Common SPA Authentication Anti-Patterns
@@ -462,11 +512,16 @@ With fake JWT stored in session storage and redirect patched:
 
 ### Context
 
-After signup application sends JWT-based email verification link. Token is standard three-segment JWT (`xxx.yyy.zzz`) embedded in URL (`?token=`, `?verify=`). Server either accepts `alg:none` (no signature required) or uses weak/default HMAC secret that can be brute-forced, allowing attacker to forge verification token for any email address.
+After signup application sends JWT-based email verification link. Token is
+standard three-segment JWT (`xxx.yyy.zzz`) embedded in URL (`?token=`,
+`?verify=`). Server either accepts `alg:none` (no signature required) or uses
+weak/default HMAC secret that can be brute-forced, allowing attacker to forge
+verification token for any email address.
 
 ### Key Indicators
 
-- Verification/reset links contain three base64-encoded segments separated by dots.
+- Verification/reset links contain three base64-encoded segments separated by
+  dots.
 - URL parameters named `token`, `verify`, `jwt`, `code` with JWT-like value.
 - Applications using default or weak Flask/Django/Node JWT secrets.
 - JWT payload contains `email`, `user_id`, `sub`, or `aud` fields.
@@ -475,7 +530,8 @@ After signup application sends JWT-based email verification link. Token is stand
 
 #### Step 1: Capture verification link
 
-Complete signup with attacker-controlled email. Extract JWT from verification link received by email.
+Complete signup with attacker-controlled email. Extract JWT from verification
+link received by email.
 
 #### Step 2: Decode all segments
 
@@ -549,7 +605,8 @@ GET /api/v1/verify?token=<forged_token> HTTP/1.1
 Host: target.example.com
 ```
 
-200 / "Email verified" response confirms bypass. Victim's account is now verified (and optionally accessible) without victim having clicked link.
+200 / "Email verified" response confirms bypass. Victim's account is now
+verified (and optionally accessible) without victim having clicked link.
 
 ### Additional Testing with jwt_tool
 
@@ -631,21 +688,36 @@ curl -i -H "Authorization: Bearer invalid.token.here" \
 
 ## Key Takeaways
 
-1. **Signature validation must happen server-side on every request.** Calling `decode()` instead of `verify()` in JWT libraries is single most common implementation mistake — it skips cryptographic check entirely.
+1. **Signature validation must happen server-side on every request.** Calling
+   `decode()` instead of `verify()` in JWT libraries is single most common
+   implementation mistake — it skips cryptographic check entirely.
 
-2. **`alg: none` must be explicitly rejected.** Libraries that support `alg: none` must have it disabled. Always specify allowed algorithms: `jwt.verify(token, secret, { algorithms: ['HS256'] })`.
+2. **`alg: none` must be explicitly rejected.** Libraries that support `alg:
+   none` must have it disabled. Always specify allowed algorithms:
+   `jwt.verify(token, secret, { algorithms: ['HS256'] })`.
 
-3. **Client-side auth enforcement is not auth enforcement.** JavaScript redirect or UI guard is trivially bypassed. Every API endpoint must independently verify JWT signature with server-held secret or public key.
+3. **Client-side auth enforcement is not auth enforcement.** JavaScript redirect
+   or UI guard is trivially bypassed. Every API endpoint must independently
+   verify JWT signature with server-held secret or public key.
 
-4. **Weak or default HMAC secrets are trivially crackable.** JWT secrets must be long, random, and treated like passwords. Applications using framework defaults (`'secret'`, `'changeme'`, app name) are immediately vulnerable to `hashcat -m 16500`.
+4. **Weak or default HMAC secrets are trivially crackable.** JWT secrets must be
+   long, random, and treated like passwords. Applications using framework
+   defaults (`'secret'`, `'changeme'`, app name) are immediately vulnerable to
+   `hashcat -m 16500`.
 
-5. **Bind tokens to their purpose.** invite confirmation token must not work for password reset. Include `purpose`/`scope` claim and validate it server-side.
+5. **Bind tokens to their purpose.** invite confirmation token must not work for
+   password reset. Include `purpose`/`scope` claim and validate it server-side.
 
-6. **Single-use enforcement.** Confirmation and password-reset JWTs must be invalidated after first use. Replay is often possible without this control.
+6. **Single-use enforcement.** Confirmation and password-reset JWTs must be
+   invalidated after first use. Replay is often possible without this control.
 
-7. **Do not return user IDs or timestamps in unauthenticated responses.** These details enable targeted token forgery for other users.
+7. **Do not return user IDs or timestamps in unauthenticated responses.** These
+   details enable targeted token forgery for other users.
 
-8. **Test all auth mechanisms independently.** JWT session tokens, OAuth callbacks, password-reset flows, email confirmation flows, and SPA API endpoints may each have independent validation failures. Finding one flaw does not preclude others.
+8. **Test all auth mechanisms independently.** JWT session tokens, OAuth
+   callbacks, password-reset flows, email confirmation flows, and SPA API
+   endpoints may each have independent validation failures. Finding one flaw
+   does not preclude others.
 
 ### Remediation (Server-Side)
 

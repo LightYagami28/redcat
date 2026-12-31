@@ -6,7 +6,8 @@ stay safe while collecting.
 
 ## Analytic standards (apply to every product)
 
-Be **objective** (surface your own assumptions, mitigate bias), **independent** of
+Be **objective** (surface your own assumptions, mitigate bias), **independent**
+of
 any agenda, **timely**, and **based on all available sources** while naming the
 gaps. Additionally:
 
@@ -20,7 +21,8 @@ gaps. Additionally:
 
 - Distinguish **information** from **assumptions/judgments**.
 - Consider **alternative hypotheses** explicitly.
-- Use clear argumentation; note **changes** from prior assessments; make accurate
+- Use clear argumentation; note **changes** from prior assessments; make
+  accurate
   judgments given known gaps.
 
 ## The 5W1H method (structuring collection)
@@ -35,22 +37,28 @@ the investigation focused:
   → `domains`, `docs`, `images`, `videos`.
 - **When** — precise timing, full timeline, temporal patterns.
   → archive/wayback tools within `domains`; date-scoped social searches.
-- **Where** — physical (country/city/address/coords) and digital (site/IP/platform)
+- **Where** — physical (country/city/address/coords) and digital
+  (site/IP/platform)
   location, plus jurisdiction. → `maps`, `address`, `ip`.
-- **Why** — stated or inferred motive; why this target/timing/method; root cause.
+- **Why** — stated or inferred motive; why this target/timing/method; root
+  cause.
 - **How** — modus operandi, tools, TTPs, how detection was avoided.
 
 ## OPSEC — not optional
 
 - **Identity segregation:** dedicated non-attributable personas and equipment;
   never personal accounts. Don't cross-link personas or tie them to your identity.
-- **Secure infrastructure:** trusted no-log VPN; a dedicated VM for sensitive work;
+- **Secure infrastructure:** trusted no-log VPN; a dedicated VM for sensitive
+  work;
   Tor Browser for `.onion` and higher anonymity.
-- **Sterile browsing:** separate browser profile per persona; privacy extensions;
+- **Sterile browsing:** separate browser profile per persona; privacy
+  extensions;
   clear cookies/cache/history.
-- **Disciplined conduct:** minimise the personal data you reveal when registering;
+- **Disciplined conduct:** minimise the personal data you reveal when
+  registering;
   unique strong credentials per persona; watch your digital footprint.
-- **Secure data handling:** encrypt case files; define retention and secure-deletion
+- **Secure data handling:** encrypt case files; define retention and
+  secure-deletion
   policy.
 
 **Live-search caveat:** opening a target's own domain, tracker, or shortlink can
@@ -59,7 +67,9 @@ cached/archived views for first contact and route through a VPN.
 
 ## Further reading
 
-Heuer, *Psychology of Intelligence Analysis*; Heuer & Pherson, *Structured Analytic
-Techniques*; Bazzell, *Open Source Intelligence Techniques* and *Extreme Privacy*;
+Heuer, *Psychology of Intelligence Analysis*; Heuer & Pherson, *Structured
+Analytic
+Techniques*; Bazzell, *Open Source Intelligence Techniques* and *Extreme
+Privacy*;
 Baker, *Deep Dive*; UNODC, *Criminal Intelligence: Manual for Analysts*; ODNI
 *ICD 203: Analytic Standards*.

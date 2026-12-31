@@ -6,13 +6,18 @@ user-invocable: true
 
 # Blameless Post-Mortem
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Conduct a thorough, blameless analysis of an incident to understand what happened and prevent recurrence.
+Conduct a thorough, blameless analysis of an incident to understand what
+happened and prevent recurrence.
 
 ## Instructions
 
-Work through each section systematically. Focus on systems and processes, not individuals. The goal is learning, not blame.
+Work through each section systematically. Focus on systems and processes, not
+individuals. The goal is learning, not blame.
 
 ### Output Format
 
@@ -66,7 +71,8 @@ All times in [timezone].
 ## Root Cause Analysis
 
 **Root Cause**
-[The fundamental reason this happened—not the trigger, but why the trigger caused an incident]
+[The fundamental reason this happened—not the trigger, but why the trigger
+caused an incident]
 
 **Trigger**
 [The immediate cause—what set things in motion]
@@ -126,7 +132,8 @@ All times in [timezone].
 
 ## Guidelines
 
-- **Blameless**: "The deploy script didn't validate" not "Alice deployed without checking"
+- **Blameless**: "The deploy script didn't validate" not "Alice deployed without
+  checking"
 - **Thorough timeline**: Include everything, even embarrassing delays
 - **Specific actions**: "Add memory alerting" not "Improve monitoring"
 - **Assigned owners**: Unowned actions don't happen

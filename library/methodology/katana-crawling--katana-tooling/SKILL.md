@@ -5,7 +5,10 @@ description: Katana crawler syntax, depth/js/known-files behavior, and stable co
 
 # Katana Tooling
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > **penkit51 AI** — professional penetration testing skill pack. Authorized testing only.
 
@@ -47,7 +50,10 @@ High-signal flags:
 - `-silent`, `-j, -jsonl`, `-o <file>` output controls
 
 Agent-safe baseline for automation:
-`mkdir -p crawl && katana -u https://target.tld -d 3 -jc -kf robotstxt -c 10 -p 10 -rl 50 -timeout 10 -retry 1 -ef png,jpg,jpeg,gif,svg,css,woff,woff2,ttf,eot,map -silent -j -o crawl/katana.jsonl`
+`mkdir -p crawl && katana -u https://target.tld -d 3 -jc -kf robotstxt -c 10 -p
+10 -rl 50 -timeout 10 -retry 1 -ef
+png,jpg,jpeg,gif,svg,css,woff,woff2,ttf,eot,map -silent -j -o
+crawl/katana.jsonl`
 
 Common patterns:
 
@@ -66,8 +72,10 @@ Critical correctness rules:
 
 - `-kf` must be followed by one of `all`, `robotstxt`, or `sitemapxml`.
 - Use documented `-hl` for headless mode.
-- `-proxy` expects a single proxy URL string (for example `http://127.0.0.1:8080`).
-- `-ho` expects comma-separated Chrome options (example: `-ho --disable-gpu,proxy-server=http://127.0.0.1:8080`).
+- `-proxy` expects a single proxy URL string (for example
+  `http://127.0.0.1:8080`).
+- `-ho` expects comma-separated Chrome options (example: `-ho
+  --disable-gpu,proxy-server=http://127.0.0.1:8080`).
 - For `-kf`, keep depth at least `-d 3` so known files are fully covered.
 - If writing to a file, ensure parent directory exists before `-o`.
 
@@ -75,7 +83,8 @@ Usage rules:
 
 - Keep `-d`, `-c`, `-p`, and `-rl` explicit for reproducible runs.
 - Use `-ef` early to reduce static-file noise before fuzzing.
-- Prefer `-proxy` over environment proxy variables when proxying only Katana traffic.
+- Prefer `-proxy` over environment proxy variables when proxying only Katana
+  traffic.
 - Use `-hc` only for one-time diagnostics, not routine crawling loops.
 - Do not use `-h`/`--help` for routine runs unless absolutely necessary.
 
@@ -145,7 +154,10 @@ High-signal flags:
 - `-silent`, `-j, -jsonl`, `-o <file>` output controls
 
 Agent-safe baseline for automation:
-`mkdir -p crawl && katana -u https://target.tld -d 3 -jc -kf robotstxt -c 10 -p 10 -rl 50 -timeout 10 -retry 1 -ef png,jpg,jpeg,gif,svg,css,woff,woff2,ttf,eot,map -silent -j -o crawl/katana.jsonl`
+`mkdir -p crawl && katana -u https://target.tld -d 3 -jc -kf robotstxt -c 10 -p
+10 -rl 50 -timeout 10 -retry 1 -ef
+png,jpg,jpeg,gif,svg,css,woff,woff2,ttf,eot,map -silent -j -o
+crawl/katana.jsonl`
 
 Common patterns:
 
@@ -164,8 +176,10 @@ Critical correctness rules:
 
 - `-kf` must be followed by one of `all`, `robotstxt`, or `sitemapxml`.
 - Use documented `-hl` for headless mode.
-- `-proxy` expects a single proxy URL string (for example `http://127.0.0.1:8080`).
-- `-ho` expects comma-separated Chrome options (example: `-ho --disable-gpu,proxy-server=http://127.0.0.1:8080`).
+- `-proxy` expects a single proxy URL string (for example
+  `http://127.0.0.1:8080`).
+- `-ho` expects comma-separated Chrome options (example: `-ho
+  --disable-gpu,proxy-server=http://127.0.0.1:8080`).
 - For `-kf`, keep depth at least `-d 3` so known files are fully covered.
 - If writing to a file, ensure parent directory exists before `-o`.
 
@@ -173,7 +187,8 @@ Usage rules:
 
 - Keep `-d`, `-c`, `-p`, and `-rl` explicit for reproducible runs.
 - Use `-ef` early to reduce static-file noise before fuzzing.
-- Prefer `-proxy` over environment proxy variables when proxying only Katana traffic.
+- Prefer `-proxy` over environment proxy variables when proxying only Katana
+  traffic.
 - Use `-hc` only for one-time diagnostics, not routine crawling loops.
 - Do not use `-h`/`--help` for routine runs unless absolutely necessary.
 

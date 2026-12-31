@@ -13,11 +13,16 @@
 - API hints found: `15`
 - ZAP alerts: `0`
 
-This run is a low-risk evidence-collection helper for an authorized assessment. It performs same-origin crawling, browser screenshots, request/form/API hint inventory, security-header review, and optional ZAP spider/passive alert collection. It does not replace agent-led testing and does not run destructive payloads, web shells, password spraying, or ZAP active scan.
+This run is a low-risk evidence-collection helper for an authorized assessment.
+It performs same-origin crawling, browser screenshots, request/form/API hint
+inventory, security-header review, and optional ZAP spider/passive alert
+collection. It does not replace agent-led testing and does not run destructive
+payloads, web shells, password spraying, or ZAP active scan.
 
 ## Scope And Authorization
 
-- The operator supplied `--authorized` for this local or explicitly authorized target.
+- The operator supplied `--authorized` for this local or explicitly authorized
+  target.
 - Requests were constrained to the target origin.
 - Active exploitation and destructive tests were not performed by this helper.
 
@@ -27,7 +32,8 @@ This run is a low-risk evidence-collection helper for an authorized assessment. 
 - Status: `200`
 - Server: `None`
 - Content-Type: `text/html; charset=UTF-8`
-- Missing security headers: `content-security-policy, referrer-policy, permissions-policy, strict-transport-security`
+- Missing security headers: `content-security-policy, referrer-policy,
+  permissions-policy, strict-transport-security`
 
 Security headers observed:
 
@@ -53,9 +59,12 @@ Security headers observed:
 
 Call log:
 
-- navigating to "<http://127.0.0.1:3000/redirect?to=https%3A%2F%2Fgithub.com%2Fjuice-shop%2Fjuice-shop>", waiting until "networkidle"
+- navigating to
+  "<http://127.0.0.1:3000/redirect?to=https%3A%2F%2Fgithub.com%2Fjuice-shop%2Fjuice-shop>",
+  waiting until "networkidle"
 
-- URL: `http://127.0.0.1:3000/redirect?to=https%3A%2F%2Fgithub.com%2Fjuice-shop%2Fjuice-shop`
+- URL:
+  `http://127.0.0.1:3000/redirect?to=https%3A%2F%2Fgithub.com%2Fjuice-shop%2Fjuice-shop`
 - Status: `None`
 - Links discovered: `0`
 - Forms discovered: `0`
@@ -94,16 +103,21 @@ API hints extracted from HTML and same-origin JavaScript:
 
 ## Findings Triage
 
-- `Confirmed`: none from this helper alone; confirmation requires targeted reproduction.
-- `Likely/Possible`: ZAP passive alerts and missing headers should be reviewed and verified.
+- `Confirmed`: none from this helper alone; confirmation requires targeted
+  reproduction.
+- `Likely/Possible`: ZAP passive alerts and missing headers should be reviewed
+  and verified.
 - `Informational`: crawl inventory, forms, scripts, and screenshots.
 
 ## Recommended Next Steps
 
 1. Review the form/API inventory and choose specific vulnerability hypotheses.
-2. Confirm each ZAP passive alert manually or with a targeted browser/request harness.
-3. Enable intrusive active tests only after explicit authorization, rate limits, and rollback/cleanup steps are set.
-4. Add authenticated browser state if the application has login-only functionality.
+2. Confirm each ZAP passive alert manually or with a targeted browser/request
+   harness.
+3. Enable intrusive active tests only after explicit authorization, rate limits,
+   and rollback/cleanup steps are set.
+4. Add authenticated browser state if the application has login-only
+   functionality.
 
 ## Artifacts
 
@@ -113,7 +127,11 @@ API hints extracted from HTML and same-origin JavaScript:
 
 ## Limitations
 
-- This helper is not a full penetration test by itself and should not be treated as the skill's default workflow.
-- It does not bypass authentication, solve CAPTCHA/MFA, or infer business-logic vulnerabilities.
-- It does not run ZAP active scan, password attacks, destructive file upload tests, command execution, or persistence.
-- Single-page applications may require deeper scripted navigation for complete coverage.
+- This helper is not a full penetration test by itself and should not be treated
+  as the skill's default workflow.
+- It does not bypass authentication, solve CAPTCHA/MFA, or infer business-logic
+  vulnerabilities.
+- It does not run ZAP active scan, password attacks, destructive file upload
+  tests, command execution, or persistence.
+- Single-page applications may require deeper scripted navigation for complete
+  coverage.

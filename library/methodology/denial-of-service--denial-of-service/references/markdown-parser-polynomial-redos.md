@@ -2,10 +2,17 @@
 
 ## Overview
 
-O(n²) algorithmic complexity in `cmark-gfm` GFM parser causes sustained CPU saturation — up to 60 seconds per request — from small crafted payload. Flaw in autolink extension's bracket-tracking loop: each `![` pushes bracket onto stack; each subsequent regular character iterates over all accumulated brackets → quadratic work. Distinct from regex ReDoS; complexity lives in `parse_inline()` bracket-tracking logic.
+O(n²) algorithmic complexity in `cmark-gfm` GFM parser causes sustained CPU
+saturation — up to 60 seconds per request — from small crafted payload. Flaw in
+autolink extension's bracket-tracking loop: each `![` pushes bracket onto stack;
+each subsequent regular character iterates over all accumulated brackets →
+quadratic work. Distinct from regex ReDoS; complexity lives in `parse_inline()`
+bracket-tracking logic.
 
-**CVEs:** CVE-2022-39209 (cmark-gfm), CVE-2022-2931 (GitLab), GHSA-4qw4-jpp4-8gvp (commonmarker RubyGem)
-**Fixed in:** cmark-gfm >= 0.29.0.gfm.6, commonmarker >= 0.23.6, GitLab >= 15.3.2
+**CVEs:** CVE-2022-39209 (cmark-gfm), CVE-2022-2931 (GitLab),
+GHSA-4qw4-jpp4-8gvp (commonmarker RubyGem)
+**Fixed in:** cmark-gfm >= 0.29.0.gfm.6, commonmarker >= 0.23.6, GitLab >=
+15.3.2
 
 ---
 
@@ -14,7 +21,8 @@ O(n²) algorithmic complexity in `cmark-gfm` GFM parser causes sustained CPU sat
 - Application accepts markdown input with server-side rendering
 - `Gemfile.lock` contains `commonmarker < 0.23.6`
 - `libcmark-gfm.so` version string reports `< 0.29.0.gfm.6`
-- Go/Haskell/Lua/Perl/Python/R project with GFM dependency not updated since September 2022
+- Go/Haskell/Lua/Perl/Python/R project with GFM dependency not updated since
+  September 2022
 - Response time increases with repeated `![` sequences in request body
 
 ---
@@ -25,11 +33,17 @@ O(n²) algorithmic complexity in `cmark-gfm` GFM parser causes sustained CPU sat
 
 `autolink` extension processes input character by character in `parse_inline()`:
 
-1. Each `![` calls `push_bracket(subject, image=true)` — appends to subject stack
-2. For every subsequent regular character (e.g., `l`), autolink's `match` calls `cmark_inline_parser_in_bracket` which **iterates over all active image brackets**
-3. With n `![l` repetitions: n brackets; each `l` triggers loop over all n → **O(n²) total operations**
+1. Each `![` calls `push_bracket(subject, image=true)` — appends to subject
+   stack
+2. For every subsequent regular character (e.g., `l`), autolink's `match` calls
+   `cmark_inline_parser_in_bracket` which **iterates over all active image
+   brackets**
+3. With n `![l` repetitions: n brackets; each `l` triggers loop over all n →
+   **O(n²) total operations**
 
-At 100,000 repetitions, exhausts one CPU core for ~60 seconds. One request per CPU core achieves full service unavailability. Rate limiting ineffective — attacker needs only one request per available CPU.
+At 100,000 repetitions, exhausts one CPU core for ~60 seconds. One request per
+CPU core achieves full service unavailability. Rate limiting ineffective —
+attacker needs only one request per available CPU.
 
 ### Exploitation Methodology
 
@@ -95,7 +109,8 @@ strings /usr/local/lib/libcmark-gfm.so | grep "gfm\."
 
 cmark-gfm is embedded in:
 
-- **commonmarker** RubyGem (27M+ downloads) — wraps libcmark-gfm as native extension
+- **commonmarker** RubyGem (27M+ downloads) — wraps libcmark-gfm as native
+  extension
 - **gomarkdown** (Go)
 - Haskell, Lua, Perl, Python, R cmark-gfm wrappers
 - Products that vendor or statically link libcmark-gfm
@@ -103,8 +118,10 @@ cmark-gfm is embedded in:
 ### Exploitation Methodology
 
 1. Determine whether target processes markdown
-2. Identify markdown library: inspect `Gemfile.lock`, `go.mod`, `requirements.txt`, `package.json`
-3. If cmark-gfm-based and version < 0.29.0.gfm.6 (or commonmarker < 0.23.6) → vulnerable
+2. Identify markdown library: inspect `Gemfile.lock`, `go.mod`,
+   `requirements.txt`, `package.json`
+3. If cmark-gfm-based and version < 0.29.0.gfm.6 (or commonmarker < 0.23.6) →
+   vulnerable
 4. Locate markdown-accepting endpoint
 5. Apply Variant 1 payload
 
@@ -194,7 +211,15 @@ for n in [100, 500, 1000, 5000, 10000]:
 
 ## Key Takeaways
 
-- `![l` × n produces O(n²) parser operations. ~300 KB payload (100,000 × `![l`) saturates one CPU core for 60 seconds. Rate limiting at request level does not prevent DoS.
-- Supply chain propagation: cmark-gfm is reference GFM implementation embedded in Ruby, Go, Haskell, Lua, Perl, Python, R — same payload works against any unpatched downstream product.
-- Key discovery questions: (1) is rendering server-side? (2) which library? (3) what version? — `Gemfile.lock`, `go.mod`, binary strings confirm exposure without triggering vulnerability.
-- Remediation: upgrade commonmarker >= 0.23.6 / cmark-gfm >= 0.29.0.gfm.6; add input size limits and per-user rate limiting on markdown rendering endpoints as defence-in-depth.
+- `![l` × n produces O(n²) parser operations. ~300 KB payload (100,000 × `![l`)
+  saturates one CPU core for 60 seconds. Rate limiting at request level does not
+  prevent DoS.
+- Supply chain propagation: cmark-gfm is reference GFM implementation embedded
+  in Ruby, Go, Haskell, Lua, Perl, Python, R — same payload works against any
+  unpatched downstream product.
+- Key discovery questions: (1) is rendering server-side? (2) which library? (3)
+  what version? — `Gemfile.lock`, `go.mod`, binary strings confirm exposure
+  without triggering vulnerability.
+- Remediation: upgrade commonmarker >= 0.23.6 / cmark-gfm >= 0.29.0.gfm.6; add
+  input size limits and per-user rate limiting on markdown rendering endpoints
+  as defence-in-depth.

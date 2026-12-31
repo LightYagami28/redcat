@@ -1,12 +1,16 @@
 # Custom VM, Side-Channel, and Emulation Techniques
 
-Methodology for reversing custom bytecode VMs, bypassing nanomites and signal-handler tricks, recovering protected input bytes via side channels, and using emulation frameworks when direct debugging is blocked.
+Methodology for reversing custom bytecode VMs, bypassing nanomites and
+signal-handler tricks, recovering protected input bytes via side channels, and
+using emulation frameworks when direct debugging is blocked.
 
 ---
 
 ## Category 1: Custom VM Reversing
 
-A custom VM appears when a binary bundles a bytecode blob alongside a dispatcher loop. Reverse the opcode switch table first, then write a disassembler to lift the bytecode before reasoning about the algorithm.
+A custom VM appears when a binary bundles a bytecode blob alongside a dispatcher
+loop. Reverse the opcode switch table first, then write a disassembler to lift
+the bytecode before reasoning about the algorithm.
 
 ### 1.1 Recognition
 
@@ -15,7 +19,8 @@ A custom VM appears when a binary bundles a bytecode blob alongside a dispatcher
 - Large `switch(opcode)` or jump table dispatching to small handlers
 - Loop reading from a byte buffer with an advancing instruction pointer
 - Register array (`R[0]..R[N]`) and a separate memory/stack array
-- Opcode fan-out: ~10–40 distinct handlers (less = too simple, more = likely something else)
+- Opcode fan-out: ~10–40 distinct handlers (less = too simple, more = likely
+  something else)
 
 **Common VM structure:**
 
@@ -49,7 +54,8 @@ while (1) {
 
 ### 1.3 RVA-Based Opcode Dispatching
 
-Opcodes are relative virtual addresses pointing to handler functions. No integer switch — each opcode is a 4-byte RVA.
+Opcodes are relative virtual addresses pointing to handler functions. No integer
+switch — each opcode is a 4-byte RVA.
 
 **Analysis:**
 
@@ -62,7 +68,8 @@ Opcodes are relative virtual addresses pointing to handler functions. No integer
 
 ### 1.4 State Machine VM (Large Number of States)
 
-Some VMs have thousands of states (e.g., DFA-style string acceptance). Use BFS to find valid paths without fully understanding the transition logic.
+Some VMs have thousands of states (e.g., DFA-style string acceptance). Use BFS
+to find valid paths without fully understanding the transition logic.
 
 ```python
 from collections import deque
@@ -90,10 +97,12 @@ def find_accepting_path(state_transitions, start_state, accept_state, max_length
 
 ### 1.5 Black-Box ISA Discovery via Fuzzing
 
-When static analysis of the dispatch loop is too complex, discover the instruction set empirically.
+When static analysis of the dispatch loop is too complex, discover the
+instruction set empirically.
 
 **Step 1: Determine instruction alignment.**
-Dump bytecode as bit strings at widths 6–11 bits. Look for repeating boundary markers.
+Dump bytecode as bit strings at widths 6–11 bits. Look for repeating boundary
+markers.
 
 **Step 2: Single-instruction fuzzing.**
 Send one instruction at a time and observe register/memory state changes.
@@ -133,9 +142,12 @@ def add_(a, b, bits=32):                            # ADD via full-adder chain
 
 ### 1.6 Multi-Stage Self-Decrypting Bytecode (Layer Oracle)
 
-Pattern: binary has N layers; each reads 2 key bytes, derives keystream (e.g., SHA-256), XOR-decrypts the next layer, jumps to it. Wrong key → garbage code.
+Pattern: binary has N layers; each reads 2 key bytes, derives keystream (e.g.,
+SHA-256), XOR-decrypts the next layer, jumps to it. Wrong key → garbage code.
 
-**Oracle:** Correct key bytes produce code with exactly 2 `call read@plt` instructions (the next layer's reads). Brute-force all 65536 candidates per layer.
+**Oracle:** Correct key bytes produce code with exactly 2 `call read@plt`
+instructions (the next layer's reads). Brute-force all 65536 candidates per
+layer.
 
 **JIT execution approach (fastest for many layers):**
 
@@ -158,7 +170,9 @@ for (int cand = 0; cand < 65536; cand++) {
 }
 ```
 
-**Performance note:** Fork-per-candidate with copy-on-write is orders of magnitude faster than subprocess + ptrace injection. For 256 layers × 65536 candidates, target ≥1000 candidates/second (JIT) vs ~2/s (Python subprocess).
+**Performance note:** Fork-per-candidate with copy-on-write is orders of
+magnitude faster than subprocess + ptrace injection. For 256 layers × 65536
+candidates, target ≥1000 candidates/second (JIT) vs ~2/s (Python subprocess).
 
 ---
 
@@ -166,7 +180,9 @@ for (int cand = 0; cand < 65536; cand++) {
 
 ### 2.1 Linux Signal-Based Nanomites
 
-The binary replaces instructions with `int 3` / `ud2` / `idiv $0` / null-deref. A parent process catches the resulting signals, performs the real computation, modifies child registers/memory, and restarts the child.
+The binary replaces instructions with `int 3` / `ud2` / `idiv $0` / null-deref.
+A parent process catches the resulting signals, performs the real computation,
+modifies child registers/memory, and restarts the child.
 
 **Identification:**
 
@@ -181,8 +197,10 @@ strace ./binary 2>&1 | head -20
 
 1. Locate `fork()` + `ptrace(PTRACE_TRACEME)` in the child.
 2. Find the `waitpid`/`waitid` loop in the parent.
-3. Map signal type → computation: each signal handler extracts `EAX` from the trap to determine the operation.
-4. Log all `PTRACE_POKETEXT`/`PTRACE_POKEDATA` calls — these are the hidden computations.
+3. Map signal type → computation: each signal handler extracts `EAX` from the
+   trap to determine the operation.
+4. Log all `PTRACE_POKETEXT`/`PTRACE_POKEDATA` calls — these are the hidden
+   computations.
 
 ```bash
 # Let strace record all parent pokes:
@@ -226,7 +244,8 @@ jmp  rax                ; Execute decrypted block
 ```
 
 **Known-good opcode attack:**
-The first bytes of a decrypted block are predictable (e.g., function prologue `55 48 89 E5`). XOR with the encrypted first bytes to recover the key character.
+The first bytes of a decrypted block are predictable (e.g., function prologue
+`55 48 89 E5`). XOR with the encrypted first bytes to recover the key character.
 
 ```python
 prologue = bytes([0x55, 0x48, 0x89, 0xe5])   # push rbp; mov rbp, rsp
@@ -239,7 +258,8 @@ print(chr(key_char))
 
 ### 3.2 mmap RWX Shellcode
 
-Pattern: binary `mmap`s a region with `PROT_READ|PROT_WRITE|PROT_EXEC`, copies/decodes data into it, and jumps to it.
+Pattern: binary `mmap`s a region with `PROT_READ|PROT_WRITE|PROT_EXEC`,
+copies/decodes data into it, and jumps to it.
 
 **Detection:**
 
@@ -250,7 +270,8 @@ strace -e trace=mmap ./binary 2>&1 | grep "PROT_EXEC"
 **Analysis:**
 
 1. Break on the `jmp rax` / `call rax` that enters the shellcode.
-2. Dump the RWX region at that moment: `gdb -ex 'b *0xADDR' -ex 'run' -ex 'dump memory shellcode.bin addr addr+size'`
+2. Dump the RWX region at that moment: `gdb -ex 'b *0xADDR' -ex 'run' -ex 'dump
+   memory shellcode.bin addr addr+size'`
 3. Disassemble: `ndisasm -b 64 shellcode.bin` or load in Ghidra/r2.
 
 ---
@@ -259,7 +280,8 @@ strace -e trace=mmap ./binary 2>&1 | grep "PROT_EXEC"
 
 ### 4.1 Instruction Count via Intel Pin
 
-**When to use:** Binary compares input character-by-character; each correct character causes deeper execution → more instructions executed.
+**When to use:** Binary compares input character-by-character; each correct
+character causes deeper execution → more instructions executed.
 
 ```python
 import string, subprocess
@@ -286,13 +308,15 @@ for pos in range(64):   # max protected-input length
     print(f'[+] input so far: {recovered}')
 ```
 
-**Also works for:** Movfuscated binaries (compiles everything to `mov`), binaries with loop-count-dependent execution.
+**Also works for:** Movfuscated binaries (compiles everything to `mov`),
+binaries with loop-count-dependent execution.
 
 ---
 
 ### 4.2 Genetic Algorithm for Complex Instruction-Count Landscapes
 
-When characters interact (self-modifying code), brute-force per-position counting fails. Use a genetic algorithm.
+When characters interact (self-modifying code), brute-force per-position
+counting fails. Use a genetic algorithm.
 
 ```python
 import random, string, subprocess
@@ -362,7 +386,8 @@ for pos in range(40):
 
 ### 4.4 SIGFPE Signal Count as Side Channel
 
-**Pattern:** Binary uses SIGFPE signal handlers for control flow validation — correct characters trigger more SIGFPE signals.
+**Pattern:** Binary uses SIGFPE signal handlers for control flow validation —
+correct characters trigger more SIGFPE signals.
 
 ```bash
 for c in {a..z} {A..Z} {0..9}; do
@@ -396,7 +421,8 @@ for pos in range(32):
 
 ### 4.5 LD_PRELOAD memcmp Side Channel
 
-**Pattern:** Binary calls `memcmp(user_input, expected, n)` — a naive implementation returns early on first mismatch, creating a length side channel.
+**Pattern:** Binary calls `memcmp(user_input, expected, n)` — a naive
+implementation returns early on first mismatch, creating a length side channel.
 
 ```c
 // hook_memcmp.c
@@ -428,9 +454,11 @@ LD_PRELOAD=./hook_memcmp.so ./binary 2>&1 | grep match_len
 
 ### 5.1 Qiling (Cross-Platform, OS-Layer Emulation)
 
-**Best for:** Foreign architecture, heavy anti-debug, automated input testing, IoT firmware.
+**Best for:** Foreign architecture, heavy anti-debug, automated input testing,
+IoT firmware.
 
-Qiling emulates OS syscalls and the filesystem — anti-debug checks like `ptrace(TRACEME)` return success naturally without patching.
+Qiling emulates OS syscalls and the filesystem — anti-debug checks like
+`ptrace(TRACEME)` return success naturally without patching.
 
 ```python
 from qiling import Qiling
@@ -483,11 +511,13 @@ print(recovered)
 
 ### 5.2 Unicorn + Keystone: Trace Inversion
 
-**Best for:** Pure arithmetic obfuscation — trace a sequence of instructions, invert them, emulate on the known output to recover the input.
+**Best for:** Pure arithmetic obfuscation — trace a sequence of instructions,
+invert them, emulate on the known output to recover the input.
 
 **Workflow:**
 
-1. Trace non-jump instructions (sub, add, xor, rol, ror) in the obfuscated routine.
+1. Trace non-jump instructions (sub, add, xor, rol, ror) in the obfuscated
+   routine.
 2. Invert: reverse order; swap `add ↔ sub`, `rol ↔ ror`; `xor` is self-inverse.
 3. Assemble with Keystone and emulate with Unicorn on the known target value.
 
@@ -522,7 +552,8 @@ print(f'Recovered input: {uc.reg_read(UC_X86_REG_RAX):#x}')
 
 ### 5.3 angr Symbolic Execution
 
-**Best for:** software protection routines where you want to find input satisfying a comparison without understanding the full algorithm.
+**Best for:** software protection routines where you want to find input
+satisfying a comparison without understanding the full algorithm.
 
 ```python
 import angr, claripy
@@ -571,7 +602,8 @@ state = proj.factory.blank_state(addr=0x401800)
 
 ### 5.4 Triton (Single-Path Symbolic Execution)
 
-**Best for:** Linear code with known execution path; faster than angr for single-path problems.
+**Best for:** Linear code with known execution path; faster than angr for
+single-path problems.
 
 ```python
 from triton import TritonContext, ARCH, MemoryAccess, CPUSIZE
@@ -596,18 +628,30 @@ print(f'Recovered input: {recovered}')
 
 ## Common Pitfalls
 
-1. **Missing the real logic** — if a binary has threads or signal handlers, the real computation may be in a SIGSEGV/SIGTRAP handler or a separate goroutine, invisible to linear static analysis.
-2. **Instruction-count side channel requires consistent execution** — sandbox interference, ASLR, and parallel threads can add noise; run each candidate 3× and take the median.
-3. **Qiling rootfs mismatch** — use the rootfs that matches the target's libc version; a wrong libc causes syscall wrapper mismatches that silently produce wrong results.
-4. **angr path explosion** — concolic symbolic execution diverges on loops; hook known-clean functions (sleep, rand, time) with stubs to reduce state count.
-5. **Unicorn lacks OS layer** — Unicorn only emulates the CPU; if the code calls syscalls (write, read, mmap), add manual hooks or use Qiling instead.
-6. **JIT execution of packed layers** — if the next layer rewrites code at an address your solver process already mapped, ensure `MAP_FIXED` isolation per candidate.
+1. **Missing the real logic** — if a binary has threads or signal handlers, the
+   real computation may be in a SIGSEGV/SIGTRAP handler or a separate goroutine,
+   invisible to linear static analysis.
+2. **Instruction-count side channel requires consistent execution** — sandbox
+   interference, ASLR, and parallel threads can add noise; run each candidate 3×
+   and take the median.
+3. **Qiling rootfs mismatch** — use the rootfs that matches the target's libc
+   version; a wrong libc causes syscall wrapper mismatches that silently produce
+   wrong results.
+4. **angr path explosion** — concolic symbolic execution diverges on loops; hook
+   known-clean functions (sleep, rand, time) with stubs to reduce state count.
+5. **Unicorn lacks OS layer** — Unicorn only emulates the CPU; if the code calls
+   syscalls (write, read, mmap), add manual hooks or use Qiling instead.
+6. **JIT execution of packed layers** — if the next layer rewrites code at an
+   address your solver process already mapped, ensure `MAP_FIXED` isolation per
+   candidate.
 
 ---
 
 ## Category 6: Metamorphic Decrypt / Re-Encrypt Loops
 
-A self-modifying binary decrypts a code region on demand, executes it, then re-encrypts it before returning. Each execution window is short; the code is never fully in memory simultaneously.
+A self-modifying binary decrypts a code region on demand, executes it, then
+re-encrypts it before returning. Each execution window is short; the code is
+never fully in memory simultaneously.
 
 ### 6.1 Detection
 
@@ -625,7 +669,9 @@ gdb ./binary
 (gdb) watch -l *(char*)0x<encrypted_region_base>   # fires on any byte write
 ```
 
-**Characteristic signature:** A single XOR/ADD loop operating on a fixed-size buffer at one address, followed by a `call` or `jmp` into that buffer. After the call returns, the same loop runs again (re-encrypt path).
+**Characteristic signature:** A single XOR/ADD loop operating on a fixed-size
+buffer at one address, followed by a `call` or `jmp` into that buffer. After the
+call returns, the same loop runs again (re-encrypt path).
 
 ### 6.2 Dump at peak decryption
 
@@ -679,24 +725,33 @@ Interceptor.attach(mprotect, {
 
 ### 6.3 Analysis strategy
 
-1. Collect multiple dump snapshots (the inner code may vary between rounds if truly polymorphic)
-2. Compare snapshots: if identical → simple decrypt/re-encrypt; if different → true polymorphism
+1. Collect multiple dump snapshots (the inner code may vary between rounds if
+   truly polymorphic)
+2. Compare snapshots: if identical → simple decrypt/re-encrypt; if different →
+   true polymorphism
 3. Analyze the first dump as a standalone binary; locate the return path
-4. If the inner code also makes calls → it may have its own import table or PLT; reconstruct from dump context
-5. For multi-round metamorphic: identify the transform function (often a constant-key XOR or ADD loop) and model it algebraically rather than dumping every round
+4. If the inner code also makes calls → it may have its own import table or PLT;
+   reconstruct from dump context
+5. For multi-round metamorphic: identify the transform function (often a
+   constant-key XOR or ADD loop) and model it algebraically rather than dumping
+   every round
 
 ---
 
 ## Category 7: Lattice / Linear-Algebra-Aided VM Solving
 
-Some VMs or state machines compute a linear transformation of the input: `output = M * input + c` where `M` is a matrix of constants. Direct solving is faster than symbolic execution when the structure is identified.
+Some VMs or state machines compute a linear transformation of the input: `output
+= M * input + c` where `M` is a matrix of constants. Direct solving is faster
+than symbolic execution when the structure is identified.
 
 ### 7.1 Recognition
 
 **Indicators:**
 
-- VM has a fixed set of opcodes, each of which does: `state[i] += input[j] * constant` or `state[i] ^= input[j]`
-- Final check is `state == expected_output` (byte-by-byte or as a vector comparison)
+- VM has a fixed set of opcodes, each of which does: `state[i] += input[j] *
+  constant` or `state[i] ^= input[j]`
+- Final check is `state == expected_output` (byte-by-byte or as a vector
+  comparison)
 - Multiple passes over the input with accumulated state
 
 **Confirm via angr or Unicorn trace:**
@@ -797,6 +852,9 @@ if solver.check() == sat:
 
 ### 7.4 Pitfalls
 
-- If the matrix is not square (more equations than unknowns), the system is overdetermined → use least squares or verify you captured all state dimensions
-- Mod 256 arithmetic may produce multiple solutions → add printable ASCII constraints to narrow down
-- If any opcode has a branch on input value (e.g., `if input[i] > 128`), the system is non-linear → fall back to angr/Unicorn direct solve
+- If the matrix is not square (more equations than unknowns), the system is
+  overdetermined → use least squares or verify you captured all state dimensions
+- Mod 256 arithmetic may produce multiple solutions → add printable ASCII
+  constraints to narrow down
+- If any opcode has a branch on input value (e.g., `if input[i] > 128`), the
+  system is non-linear → fall back to angr/Unicorn direct solve

@@ -118,7 +118,8 @@ GET /graphql?query={__schema{queryType{name}}}
 
 ## 3. FIELD SUGGESTION ABUSE (Introspection Off — Still Works)
 
-GraphQL engines return helpful "Did you mean X?" errors on typos. This leaks field names.
+GraphQL engines return helpful "Did you mean X?" errors on typos. This leaks
+field names.
 
 ### Manual Probe
 
@@ -149,13 +150,15 @@ clairvoyance -u https://target.com/graphql \
   -o schema_full.json
 ```
 
-**What clairvoyance recovers:** type names, field names, argument names — ~80% of introspection output even when blocked.
+**What clairvoyance recovers:** type names, field names, argument names — ~80%
+of introspection output even when blocked.
 
 ---
 
 ## 4. BATCHING DoS (High Payout, Easy to Prove)
 
-GraphQL allows sending multiple operations in one POST. No rate limit = DoS or brute-force amplifier.
+GraphQL allows sending multiple operations in one POST. No rate limit = DoS or
+brute-force amplifier.
 
 ### Array Batching (Most Common)
 
@@ -184,9 +187,11 @@ print('{\"query\": \"{ ' + aliases + ' }\"}')
 
 ### Impact Escalation
 
-- **Brute force amplifier:** 100 login mutations per HTTP request → bypasses per-IP lockout
+- **Brute force amplifier:** 100 login mutations per HTTP request → bypasses
+  per-IP lockout
 - **OTP bypass:** 1000 alias queries testing OTP codes in one request
-- **Password reset bombing:** 100 resetPassword mutations, each with a different email
+- **Password reset bombing:** 100 resetPassword mutations, each with a different
+  email
 
 ```bash
 # OTP brute force via alias batching — chain with account takeover
@@ -206,7 +211,8 @@ print(json.dumps({'query': query}))
 
 ## 5. IDOR VIA DIRECT OBJECT ACCESS
 
-GraphQL queries often accept IDs directly. Test whether the server enforces ownership.
+GraphQL queries often accept IDs directly. Test whether the server enforces
+ownership.
 
 ### Basic IDOR Probe
 
@@ -253,7 +259,8 @@ print(json.dumps({'query': '{ ' + ' '.join(aliases) + ' }'}))
 
 ## 6. INJECTION VIA ARGUMENTS
 
-GraphQL arguments pass directly to resolvers. Resolvers often pass them to SQL/NoSQL queries without sanitization.
+GraphQL arguments pass directly to resolvers. Resolvers often pass them to
+SQL/NoSQL queries without sanitization.
 
 ### SQL Injection
 

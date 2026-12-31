@@ -7,7 +7,9 @@ description: Apply unsupervised machine learning algorithms to security data for
 
 **Google how to solve the problem before giving up.**
 
-This skill helps you apply unsupervised machine learning algorithms to security data. Unlike supervised learning, these methods work with unlabeled data to discover hidden patterns, detect anomalies, and cluster similar events.
+This skill helps you apply unsupervised machine learning algorithms to security
+data. Unlike supervised learning, these methods work with unlabeled data to
+discover hidden patterns, detect anomalies, and cluster similar events.
 
 ## When to Use This Skill
 
@@ -39,7 +41,8 @@ Choose the right algorithm based on your use case:
 
 ### K-Means Clustering
 
-**Best for:** Quick clustering when you know the number of groups, spherical clusters of similar size.
+**Best for:** Quick clustering when you know the number of groups, spherical
+clusters of similar size.
 
 **How it works:**
 
@@ -56,15 +59,18 @@ Choose the right algorithm based on your use case:
 
 **Key parameters:**
 
-- `n_clusters`: Number of clusters (use Elbow Method or Silhouette Score to determine)
+- `n_clusters`: Number of clusters (use Elbow Method or Silhouette Score to
+  determine)
 - `random_state`: For reproducibility
 - `n_init`: Number of initializations (higher = more stable)
 
-**Limitations:** Assumes spherical, equally-sized clusters. Sensitive to initialization. Requires normalization.
+**Limitations:** Assumes spherical, equally-sized clusters. Sensitive to
+initialization. Requires normalization.
 
 ### DBSCAN (Density-Based Clustering)
 
-**Best for:** Finding arbitrarily shaped clusters, detecting outliers as noise, unknown cluster count.
+**Best for:** Finding arbitrarily shaped clusters, detecting outliers as noise,
+unknown cluster count.
 
 **How it works:**
 
@@ -83,11 +89,13 @@ Choose the right algorithm based on your use case:
 - `eps`: Maximum distance between points in same cluster
 - `min_samples`: Minimum points to form a dense region
 
-**Limitations:** Struggles with varying densities. Single `eps` may not work for all clusters. Can be slow on large datasets.
+**Limitations:** Struggles with varying densities. Single `eps` may not work for
+all clusters. Can be slow on large datasets.
 
 ### HDBSCAN (Hierarchical DBSCAN)
 
-**Best for:** Clusters of varying density, modern threat-hunting pipelines, outlier scoring.
+**Best for:** Clusters of varying density, modern threat-hunting pipelines,
+outlier scoring.
 
 **How it works:**
 
@@ -106,7 +114,8 @@ Choose the right algorithm based on your use case:
 - `min_cluster_size`: Minimum points per cluster (sensible defaults available)
 - `prediction_data=True`: Enable outlier scoring
 
-**Advantages over DBSCAN:** Handles varying densities, only one main hyperparameter, provides outlier probabilities.
+**Advantages over DBSCAN:** Handles varying densities, only one main
+hyperparameter, provides outlier probabilities.
 
 ### Isolation Forest
 
@@ -130,11 +139,13 @@ Choose the right algorithm based on your use case:
 - `n_estimators`: Number of trees (100-200 typical)
 - `contamination`: Expected fraction of anomalies (e.g., 0.05 for 5%)
 
-**Advantages:** O(n log n) complexity, works on high-dimensional data, no distribution assumptions.
+**Advantages:** O(n log n) complexity, works on high-dimensional data, no
+distribution assumptions.
 
 ### Gaussian Mixture Models (GMM)
 
-**Best for:** Soft clustering, probabilistic anomaly detection, ellipsoidal clusters.
+**Best for:** Soft clustering, probabilistic anomaly detection, ellipsoidal
+clusters.
 
 **How it works:**
 
@@ -153,11 +164,13 @@ Choose the right algorithm based on your use case:
 - `n_components`: Number of Gaussian components
 - `covariance_type`: 'full', 'tied', 'diag', 'spherical'
 
-**Advantages:** Soft assignments, handles different cluster shapes, provides likelihood scores.
+**Advantages:** Soft assignments, handles different cluster shapes, provides
+likelihood scores.
 
 ### PCA (Principal Component Analysis)
 
-**Best for:** Linear dimensionality reduction, noise reduction, feature decorrelation.
+**Best for:** Linear dimensionality reduction, noise reduction, feature
+decorrelation.
 
 **How it works:**
 
@@ -177,7 +190,8 @@ Choose the right algorithm based on your use case:
 - `n_components`: Number of components to keep
 - `whiten=True`: Scale components to unit variance
 
-**Limitations:** Linear only, components may be hard to interpret, prioritizes variance not "interestingness".
+**Limitations:** Linear only, components may be hard to interpret, prioritizes
+variance not "interestingness".
 
 ### t-SNE (t-Distributed Stochastic Neighbor Embedding)
 
@@ -201,7 +215,8 @@ Choose the right algorithm based on your use case:
 - `learning_rate`: Step size for optimization
 - `n_iter`: Number of iterations (1000+ for convergence)
 
-**Limitations:** Computationally heavy O(n²), distances not globally meaningful, can't project new points easily.
+**Limitations:** Computationally heavy O(n²), distances not globally meaningful,
+can't project new points easily.
 
 ## Security Considerations
 
@@ -209,15 +224,21 @@ Choose the right algorithm based on your use case:
 
 Unsupervised learners are **not immune** to active attackers:
 
-1. **Data poisoning:** Adding ~3% crafted traffic can shift anomaly detector boundaries (Chen et al., IEEE S&P 2024)
-2. **Backdooring:** Trigger patterns can force clustering into "benign" groups (BadCME, BlackHat EU 2023)
-3. **Evasion:** Attackers can craft patterns that fall into density gaps, hiding as noise (KU Leuven, 2025)
+1. **Data poisoning:** Adding ~3% crafted traffic can shift anomaly detector
+   boundaries (Chen et al., IEEE S&P 2024)
+2. **Backdooring:** Trigger patterns can force clustering into "benign" groups
+   (BadCME, BlackHat EU 2023)
+3. **Evasion:** Attackers can craft patterns that fall into density gaps, hiding
+   as noise (KU Leuven, 2025)
 
 ### Mitigations
 
-1. **Model sanitization (TRIM):** Discard 1-2% highest-loss points before retraining
-2. **Consensus ensembling:** Combine multiple detectors (Isolation Forest + GMM + ECOD), alert if any flags
-3. **Distance-based defense:** Re-cluster with different random seeds, ignore points that hop clusters
+1. **Model sanitization (TRIM):** Discard 1-2% highest-loss points before
+   retraining
+2. **Consensus ensembling:** Combine multiple detectors (Isolation Forest + GMM
+   + ECOD), alert if any flags
+3. **Distance-based defense:** Re-cluster with different random seeds, ignore
+   points that hop clusters
 
 ## Modern Tooling
 
@@ -297,22 +318,30 @@ anomalies = X_test[scores < threshold]
 
 ## Best Practices
 
-1. **Always normalize features** before distance-based algorithms (K-Means, DBSCAN, etc.)
-2. **Start with Isolation Forest** for anomaly detection - fast, robust, few parameters
+1. **Always normalize features** before distance-based algorithms (K-Means,
+   DBSCAN, etc.)
+2. **Start with Isolation Forest** for anomaly detection - fast, robust, few
+   parameters
 3. **Use HDBSCAN over DBSCAN** when possible - handles varying densities better
-4. **Try multiple algorithms** and compare results - different algorithms find different patterns
+4. **Try multiple algorithms** and compare results - different algorithms find
+   different patterns
 5. **Visualize with t-SNE** to understand cluster structure before deploying
-6. **Set contamination conservatively** (1-5%) and tune based on false positive rate
+6. **Set contamination conservatively** (1-5%) and tune based on false positive
+   rate
 7. **Use ensemble methods** to reduce adversarial vulnerability
-8. **Monitor for concept drift** - retrain periodically as attack patterns evolve
+8. **Monitor for concept drift** - retrain periodically as attack patterns
+   evolve
 
 ## Common Pitfalls
 
 - **Not normalizing:** Distance-based algorithms fail with unscaled features
 - **Wrong K for K-Means:** Use Elbow Method or Silhouette Score to determine
-- **t-SNE overinterpretation:** Distances aren't globally meaningful, focus on local structure
-- **PCA on nonlinear data:** Use t-SNE or autoencoders for nonlinear relationships
-- **Ignoring noise:** DBSCAN/HDBSCAN noise points are often the most interesting (potential attacks)
+- **t-SNE overinterpretation:** Distances aren't globally meaningful, focus on
+  local structure
+- **PCA on nonlinear data:** Use t-SNE or autoencoders for nonlinear
+  relationships
+- **Ignoring noise:** DBSCAN/HDBSCAN noise points are often the most interesting
+  (potential attacks)
 - **Single algorithm reliance:** Always try multiple approaches and compare
 
 ## Next Steps

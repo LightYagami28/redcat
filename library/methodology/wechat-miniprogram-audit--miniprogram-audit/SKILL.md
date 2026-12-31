@@ -126,7 +126,8 @@ grep -rn "isNeedLogin\|wx\.request" unpacked/components/ 2>/dev/null | head -20
 
 ## Step 1: isNeedLogin 扫描 [最高 ROI — 小程序专属]
 
-**语义**：`isNeedLogin:false` 时，请求封装模块不在 Cookie 中注入会话凭证（`pt_key`/`lsySession`/`lsyPin`），只保留 `appId`/`platform`/`channel` 等公共字段。
+**语义**：`isNeedLogin:false` 时，请求封装模块不在 Cookie
+中注入会话凭证（`pt_key`/`lsySession`/`lsyPin`），只保留 `appId`/`platform`/`channel` 等公共字段。
 
 **注意**：isNeedLogin:false 是客户端行为，不代表服务端无认证——需动态验证。
 
@@ -905,7 +906,8 @@ print(f"database: '{result}'")
 
 ## 完成后移交
 
-- SQLi 已确认 → `Skill(skill="validate")` → `Skill(skill="report")`（不等 sqli skill，本 skill 已完成核心测试）
+- SQLi 已确认 → `Skill(skill="validate")` → `Skill(skill="report")`（不等 sqli skill，本
+  skill 已完成核心测试）
 - P0/P1 未授权发现 → `Skill(skill="validate")` → `Skill(skill="report")`
 - IDOR 候选 → `Skill(skill="idor")`
 - 硬编码凭证利用链未完整 → `Skill(skill="auth-bypass")`

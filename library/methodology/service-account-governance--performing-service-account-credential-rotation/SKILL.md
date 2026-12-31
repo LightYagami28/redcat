@@ -62,11 +62,19 @@ mitre_f3:
 
 ## Overview
 
-Service accounts are non-human identities used by applications, daemons, CI/CD pipelines, and automated processes to authenticate to systems and APIs. These accounts often have elevated privileges and their credentials (passwords, API keys, certificates, tokens) are frequently long-lived and shared across teams, making them prime targets for attackers. Credential rotation is the systematic process of replacing these secrets on a scheduled basis, propagating new credentials to all dependent systems, and verifying service continuity after rotation.
+Service accounts are non-human identities used by applications, daemons, CI/CD
+pipelines, and automated processes to authenticate to systems and APIs. These
+accounts often have elevated privileges and their credentials (passwords, API
+keys, certificates, tokens) are frequently long-lived and shared across teams,
+making them prime targets for attackers. Credential rotation is the systematic
+process of replacing these secrets on a scheduled basis, propagating new
+credentials to all dependent systems, and verifying service continuity after
+rotation.
 
 ## When to Use
 
-- When conducting security assessments that involve performing service account credential rotation
+- When conducting security assessments that involve performing service account
+  credential rotation
 - When following incident response procedures for related security events
 - When performing scheduled security testing or auditing activities
 - When validating security controls through hands-on testing
@@ -74,7 +82,8 @@ Service accounts are non-human identities used by applications, daemons, CI/CD p
 ## Prerequisites
 
 - Inventory of all service accounts across AD, cloud, and applications
-- Secrets management platform (HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, or CyberArk)
+- Secrets management platform (HashiCorp Vault, AWS Secrets Manager, Azure Key
+  Vault, or CyberArk)
 - Service dependency mapping (which services use which credentials)
 - Change management process for rotation windows
 - Monitoring for service health post-rotation
@@ -291,7 +300,8 @@ def verify_service_health(service_endpoints, max_retries=3, delay=10):
 - [ ] Complete inventory of service accounts with dependency mapping
 - [ ] gMSA implemented for all eligible Windows service accounts
 - [ ] Cloud access keys rotated via secrets manager (AWS, GCP, Azure)
-- [ ] Database credentials managed via dynamic secrets (Vault) or rotation policy
+- [ ] Database credentials managed via dynamic secrets (Vault) or rotation
+  policy
 - [ ] Rotation schedule defined (30-90 days depending on risk level)
 - [ ] Post-rotation health checks automated
 - [ ] Alerting configured for rotation failures
@@ -301,7 +311,11 @@ def verify_service_health(service_endpoints, max_retries=3, delay=10):
 
 ## References
 
-- [Google Cloud Service Account Key Rotation](https://cloud.google.com/iam/docs/key-rotation)
-- [AWS Secrets Manager Rotation](https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html)
-- [Microsoft gMSA Documentation](https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview)
-- [HashiCorp Vault Database Secrets Engine](https://developer.hashicorp.com/vault/docs/secrets/databases)
+- [Google Cloud Service Account Key
+  Rotation](https://cloud.google.com/iam/docs/key-rotation)
+- [AWS Secrets Manager
+  Rotation](https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html)
+- [Microsoft gMSA
+  Documentation](https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview)
+- [HashiCorp Vault Database Secrets
+  Engine](https://developer.hashicorp.com/vault/docs/secrets/databases)

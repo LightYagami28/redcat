@@ -64,7 +64,8 @@ Which aspect matters most?
 **Request:** "Add a function to calculate discount"
 
 ❌ LLM delivers `DiscountStrategy` ABC, `PercentageDiscount`, `FixedDiscount`,
-`DiscountConfig` dataclass, and `DiscountCalculator` — 80+ lines for one operation.
+`DiscountConfig` dataclass, and `DiscountCalculator` — 80+ lines for one
+operation.
 
 ✅ One function until complexity is actually needed:
 
@@ -132,7 +133,8 @@ Only the empty-email lines changed.
 **Request:** "Add logging to the upload function"
 
 ❌ LLM adds type hints, changes single quotes to double quotes, rewrites
-the boolean return, reformats whitespace — matching personal style, not project style.
+the boolean return, reformats whitespace — matching personal style, not project
+style.
 
 ✅ Match existing style; add only the logger calls:
 
@@ -305,7 +307,9 @@ I can implement the global version — just confirm.
 
 ## Key Insight
 
-The "overcomplicated" examples are not obviously wrong — they follow design patterns
-and best practices. The problem is **timing**: they add complexity before it is needed.
+The "overcomplicated" examples are not obviously wrong — they follow design
+patterns
+and best practices. The problem is **timing**: they add complexity before it is
+needed.
 
 **Good code solves today's problem simply, not tomorrow's problem prematurely.**

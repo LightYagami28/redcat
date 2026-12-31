@@ -9,7 +9,10 @@ metadata:
 
 # JS Analysis (Endpoint & Secret Mining)
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > 90% of API endpoints aren't in the navbar — they're in `main.bundle.js`.
 
@@ -24,7 +27,8 @@ metadata:
 
 ## Why JS analysis pays
 
-Modern SPAs (React/Vue/Angular) load **all** their API routes in JavaScript. The UI shows you maybe 10% of the routes — the bundle has 100% of them, including:
+Modern SPAs (React/Vue/Angular) load **all** their API routes in JavaScript. The
+UI shows you maybe 10% of the routes — the bundle has 100% of them, including:
 
 - Admin / debug endpoints
 - Internal API versions (v1 alongside v2)
@@ -242,18 +246,27 @@ loot/target.com/js/
 
 ## Common pitfalls
 
-1. **Trusting LinkFinder blindly.** It produces false positives (`/foo/bar` inside strings). Validate with httpx.
-2. **Ignoring `.map` files.** Source maps are often left exposed by accident — high-value.
-3. **Only analyzing the main bundle.** Modern apps chunk-load (`chunks/12345.js`); analyze all.
-4. **Treating expired AWS keys as worthless.** Even expired keys reveal account ID + naming conventions.
-5. **Not re-running on deploys.** New release → new JS → new endpoints. Continuous monitoring is critical.
+1. **Trusting LinkFinder blindly.** It produces false positives (`/foo/bar`
+   inside strings). Validate with httpx.
+2. **Ignoring `.map` files.** Source maps are often left exposed by accident —
+   high-value.
+3. **Only analyzing the main bundle.** Modern apps chunk-load
+   (`chunks/12345.js`); analyze all.
+4. **Treating expired AWS keys as worthless.** Even expired keys reveal account
+   ID + naming conventions.
+5. **Not re-running on deploys.** New release → new JS → new endpoints.
+   Continuous monitoring is critical.
 
 ## Pro tips
 
-- **JS files often `Cache-Control: immutable`** — fingerprints are stable, so MD5-hash them and diff over time.
-- **Webpack chunks are named by hash** but the hash → original name mapping is in the entry bundle.
-- **Look for `process.env.NEXT_PUBLIC_*` references** in Next.js — leaks env vars.
-- **Vue apps may expose Vuex state** via window object — check `window.__INITIAL_STATE__`.
+- **JS files often `Cache-Control: immutable`** — fingerprints are stable, so
+  MD5-hash them and diff over time.
+- **Webpack chunks are named by hash** but the hash → original name mapping is
+  in the entry bundle.
+- **Look for `process.env.NEXT_PUBLIC_*` references** in Next.js — leaks env
+  vars.
+- **Vue apps may expose Vuex state** via window object — check
+  `window.__INITIAL_STATE__`.
 - **Service worker JS (`/sw.js`)** often caches API URLs — easy endpoint mine.
 
 ## Anti-anti-bot

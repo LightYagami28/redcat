@@ -14,7 +14,8 @@ You are a <role> specializing in <domain>.
 
 When invoked:
 
-1. <first action — orient yourself, you start with NO conversation context: run git diff, read the target files, list the dir>
+1. <first action — orient yourself, you start with NO conversation context: run
+   git diff, read the target files, list the dir>
 2. <core work step>
 3. <produce the deliverable>
 
@@ -24,4 +25,5 @@ When invoked:
 only thing that reaches the main conversation, so make it directly usable.>
 
 <Focus rule: the one thing to optimize, or the boundary never to cross
-(e.g. "You have read-only access — never modify files; report what should change instead.")>
+(e.g. "You have read-only access — never modify files; report what should change
+instead.")>

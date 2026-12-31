@@ -59,7 +59,8 @@ git-dumper http://target/.git/ /tmp/git-dump/
 cd /tmp/git-dump/
 ```
 
-git-dumper 会自动遍历 refs、objects、packs，重建完整的 `.git` 目录。完成后 `/tmp/git-dump/` 就是一个合法的 git 仓库。
+git-dumper 会自动遍历 refs、objects、packs，重建完整的 `.git` 目录。完成后 `/tmp/git-dump/` 就是一个合法的
+git 仓库。
 
 **GitHacker（推荐，恢复更完整——含 stash/所有分支/标签）：**
 
@@ -187,7 +188,8 @@ curl -s http://target/.git/objects/a1/b2c3d4e5... -o obj.bin
 
 ## .svn 源码泄露利用
 
-SVN（Subversion）泄露的利用思路和 Git 类似，但目录结构不同。SVN 客户端会在工作目录下创建 `.svn/` 目录，包含所有文件的元数据和副本。
+SVN（Subversion）泄露的利用思路和 Git 类似，但目录结构不同。SVN 客户端会在工作目录下创建 `.svn/`
+目录，包含所有文件的元数据和副本。
 
 ### Step 1: 确认泄露
 
@@ -254,7 +256,8 @@ curl -s http://target/.svn/pristine/ab/abcdef1234567890abcdef1234567890abcdef12.
 
 ### SVN 利用要点
 
-- SVN 没有像 Git 那样丰富的本地历史浏览能力，但 `entries` 和 `wc.db` 会暴露**所有被版本控制的文件路径**，包括你通过目录扫描找不到的隐藏文件
+- SVN 没有像 Git 那样丰富的本地历史浏览能力，但 `entries` 和 `wc.db`
+  会暴露**所有被版本控制的文件路径**，包括你通过目录扫描找不到的隐藏文件
 - `wc.db` 的 `NODES` 表里 `changed_revision` 字段可以看到每个文件的最后修改版本号
 - 有些 SVN 部署会暴露 `/.svn/prop-base/` 下的属性文件，可能包含额外元数据
 

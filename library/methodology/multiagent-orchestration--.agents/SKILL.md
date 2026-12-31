@@ -5,11 +5,16 @@ description: Autonomous AI penetration testing methodology — multi-agent orche
 
 # Strix — Autonomous AI Pentesting Skill
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Overview
 
-Pattern for running AI-driven penetration tests. Multi-agent hierarchy: root orchestrator delegates to specialist agents, each with 1-5 domain skills. Agents run in sandboxed Docker with shared filesystem, proxy, and notes.
+Pattern for running AI-driven penetration tests. Multi-agent hierarchy: root
+orchestrator delegates to specialist agents, each with 1-5 domain skills. Agents
+run in sandboxed Docker with shared filesystem, proxy, and notes.
 
 Source: [usestrix/strix](https://github.com/usestrix/strix) · Apache 2.0
 
@@ -27,8 +32,10 @@ Root Agent (orchestrator, not tester)
 └── [Whitebox only] Fixing Agent (patch generation)
 ```
 
-- **Root**: coordinates, delegates, tracks todos/notes, monitors graph, writes final report. Never tests directly.
-- **Children**: one job per agent. Spawn reactively as surfaces discovered, not upfront.
+- **Root**: coordinates, delegates, tracks todos/notes, monitors graph, writes
+  final report. Never tests directly.
+- **Children**: one job per agent. Spawn reactively as surfaces discovered, not
+  upfront.
 - **Blackbox chain**: Discovery → Validation → Reporting (3 agents/vuln)
 - **Whitebox chain**: + Fixing (4 agents/vuln)
 
@@ -37,8 +44,11 @@ Root Agent (orchestrator, not tester)
 - Single factory function handles root and child. Differ only in `is_root` flag.
 - **Root gets**: base tools + `finish_scan` lifecycle tool
 - **Child gets**: base tools + `agent_finish` lifecycle tool
-- **Base tools** (~30): think, load_skill, todos CRUD, notes CRUD, web_search, vuln reporting, proxy tools, agent graph tools (create_agent, send_message, wait_for_message, stop_agent)
-- **Sandbox tools**: shell + filesystem (emitted by SDK capabilities, bound to Docker session)
+- **Base tools** (~30): think, load_skill, todos CRUD, notes CRUD, web_search,
+  vuln reporting, proxy tools, agent graph tools (create_agent, send_message,
+  wait_for_message, stop_agent)
+- **Sandbox tools**: shell + filesystem (emitted by SDK capabilities, bound to
+  Docker session)
 
 ### Lifecycle Control
 
@@ -60,7 +70,8 @@ runtimes:    SDK Session + asyncio Task + stream + wake Event
 
 - All mutations behind async lock
 - Atomic JSON snapshot on every state change → enables resume
-- Message passing: append to target's SDK Session, increment pending, set wake Event
+- Message passing: append to target's SDK Session, increment pending, set wake
+  Event
 
 ---
 
@@ -130,29 +141,37 @@ All deduped. Max 5 skills per agent.
 ### Quick — "Bug bounty hunter going for quick wins"
 
 - Time-boxed, breadth over depth
-- Phase 1: rapid orientation (whitebox: git diffs + fast semgrep; blackbox: map auth/critical flows)
-- Phase 2: high-impact priority — auth bypass → access control → RCE → SQLi → SSRF → secrets
+- Phase 1: rapid orientation (whitebox: git diffs + fast semgrep; blackbox: map
+  auth/critical flows)
+- Phase 2: high-impact priority — auth bypass → access control → RCE → SQLi →
+  SSRF → secrets
 - Phase 3: minimal PoC validation
-- Skips: exhaustive enumeration, full bruteforcing, low-severity, theoretical issues
+- Skips: exhaustive enumeration, full bruteforcing, low-severity, theoretical
+  issues
 - Chaining: one high-impact pivot max
 
 ### Standard — "Balanced, systematic"
 
-- 5 phases: Recon → Business Logic → Systematic Testing → Exploitation → Reporting
+- 5 phases: Recon → Business Logic → Systematic Testing → Exploitation →
+  Reporting
 - Whitebox: semgrep + AST + trivy/gitleaks/trufflehog
 - Blackbox: full crawl + tech fingerprint + proxy capture
-- Tests: input validation, auth/session, access control (horizontal+vertical), business logic
+- Tests: input validation, auth/session, access control (horizontal+vertical),
+  business logic
 - Every finding → working PoC
 - Chaining: "if X works, what enables next?" — complete end-to-end paths
 
 ### Deep — "Relentless. Creative. Patient."
 
-- 6 phases: Exhaustive Recon → Business Logic Deep Dive → Comprehensive Attack Surface → Vulnerability Chaining → Persistent Testing → Comprehensive Reporting
+- 6 phases: Exhaustive Recon → Business Logic Deep Dive → Comprehensive Attack
+  Surface → Vulnerability Chaining → Persistent Testing → Comprehensive
+  Reporting
 - Business logic: storyboard, state machines, invariants
 - Attack surface: every input × every technique
 - Chaining: cross-component (user→admin, external→internal, read→write)
 - Persistent: alternative techniques, edge cases, revisit with new info
-- Agent strategy: decompose hierarchically, massive parallel swarm, one vuln type per agent
+- Agent strategy: decompose hierarchically, massive parallel swarm, one vuln
+  type per agent
 
 ---
 
@@ -199,9 +218,13 @@ All deduped. Max 5 skills per agent.
 
 - All tools: `@function_tool` decorated, explicit timeout (10s-601s)
 - All return `json.dumps(dict, ensure_ascii=False, default=str)`
-- Context accessed via `ctx.context` dict: `agent_id`, `parent_id`, `coordinator`, `sandbox_session`, `caido_client`, `interactive`, `spawn_child_agent`
-- **Errors caught and returned as model-visible string results, never raised** — keeps agent in loop
-- Custom tools wrapped to `FunctionTool` with single-string input schema for chat-completions backends
+- Context accessed via `ctx.context` dict: `agent_id`, `parent_id`,
+  `coordinator`, `sandbox_session`, `caido_client`, `interactive`,
+  `spawn_child_agent`
+- **Errors caught and returned as model-visible string results, never raised** —
+  keeps agent in loop
+- Custom tools wrapped to `FunctionTool` with single-string input schema for
+  chat-completions backends
 
 ---
 
@@ -215,16 +238,19 @@ env vars > JSON file (~/.strix/cli-config.json) > defaults
 
 ### Settings
 
-- **LLM**: model, api_key, api_base, reasoning_effort (none/minimal/low/medium/high/xhigh), timeout (300s)
+- **LLM**: model, api_key, api_base, reasoning_effort
+  (none/minimal/low/medium/high/xhigh), timeout (300s)
 - **Runtime**: Docker image, backend, max_local_copy_mb (1024)
 - **Integrations**: perplexity_api_key
 - **Telemetry**: enabled (default true)
 
 ### Model Routing
 
-- Non-OpenAI prefixes → LiteLLM (strips `litellm/`/`any-llm/` prefix, `ollama` → `ollama_chat/`)
+- Non-OpenAI prefixes → LiteLLM (strips `litellm/`/`any-llm/` prefix, `ollama` →
+  `ollama_chat/`)
 - `api_base` set → chat_completions API; else responses API
-- Retry: 5 max, exponential 2s→90s, on 429/500/502/503/504 + network + provider-suggested
+- Retry: 5 max, exponential 2s→90s, on 429/500/502/503/504 + network +
+  provider-suggested
 
 ### Scan Config
 
@@ -238,7 +264,8 @@ scan_config = {
 ```
 
 - `local_code` target type → triggers whitebox mode
-- Scope context built from targets → injected into system prompt as authorized scope
+- Scope context built from targets → injected into system prompt as authorized
+  scope
 
 ---
 

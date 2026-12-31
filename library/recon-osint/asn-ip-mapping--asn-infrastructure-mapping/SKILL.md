@@ -17,17 +17,26 @@ related_skills:
 
 # ASN Infrastructure Mapping
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Map an organization's entire IP infrastructure by pivoting from domain to ASN (Autonomous System Number), extracting CIDR ranges, and discovering every hostname and service across all owned IP blocks. Includes TLD expansion to find sibling domains on different top-level domains with separate infrastructure.
+Map an organization's entire IP infrastructure by pivoting from domain to ASN
+(Autonomous System Number), extracting CIDR ranges, and discovering every
+hostname and service across all owned IP blocks. Includes TLD expansion to find
+sibling domains on different top-level domains with separate infrastructure.
 
 ## When to Use
 
-- You have a target domain and want to discover EVERY IP owned by the organization.
-- Passive subdomain enumeration found only a few hosts — the rest may be on sibling TLDs or different IP ranges.
+- You have a target domain and want to discover EVERY IP owned by the
+  organization.
+- Passive subdomain enumeration found only a few hosts — the rest may be on
+  sibling TLDs or different IP ranges.
 - The target has a known ASN that can be expanded to full CIDR blocks.
 - Services on non-standard ports are invisible to web-only recon.
-- Acquired subsidiaries or international domains may sit on different ASNs with weaker security.
+- Acquired subsidiaries or international domains may sit on different ASNs with
+  weaker security.
 
 ## Prerequisites
 
@@ -169,15 +178,21 @@ done
 
 ## Pitfalls
 
-- **CIDR ranges can be massive (e.g., AWS).** Only scan IP ranges confirmed to belong to the target, not the entire hosting provider.
-- **RADB whois data may be stale.** Cross-reference with multiple sources (bgp.he.net, Censys, Shodan).
-- **TLD expansion is noisy.** Only .com/.org/.net/.io/.dev usually produce useful results.
-- **Reverse DNS may reveal internal hostnames.** Handle with care in external recon — these leaks are findings themselves.
-- **Sub-organization discovery can lead to out-of-scope targets.** Always verify the relationship before scanning.
+- **CIDR ranges can be massive (e.g., AWS).** Only scan IP ranges confirmed to
+  belong to the target, not the entire hosting provider.
+- **RADB whois data may be stale.** Cross-reference with multiple sources
+  (bgp.he.net, Censys, Shodan).
+- **TLD expansion is noisy.** Only .com/.org/.net/.io/.dev usually produce
+  useful results.
+- **Reverse DNS may reveal internal hostnames.** Handle with care in external
+  recon — these leaks are findings themselves.
+- **Sub-organization discovery can lead to out-of-scope targets.** Always verify
+  the relationship before scanning.
 
 ## Verification
 
-1. CIDR ranges were confirmed via at least two sources (whois + bgp.he.net or asnmap).
+1. CIDR ranges were confirmed via at least two sources (whois + bgp.he.net or
+   asnmap).
 2. Reverse DNS on discovered IPs returned target-related hostnames.
 3. TLD expansion found live domains on sibling TLDs.
 4. Web service scan identified unique applications on non-standard ports.
@@ -185,7 +200,9 @@ done
 
 ## Related Skills
 
-- **`subdomain-enumeration`** — Generate the initial subdomain list before expanding to IP infrastructure.
-- **`origin-ip-discovery`** — Once CIDR ranges are known, identify which IPs are origins behind CDN.
+- **`subdomain-enumeration`** — Generate the initial subdomain list before
+  expanding to IP infrastructure.
+- **`origin-ip-discovery`** — Once CIDR ranges are known, identify which IPs are
+  origins behind CDN.
 - **`vhost-enumeration`** — Scan discovered IPs for hidden virtual hosts.
 - **`port-mass-scan`** — Scan all discovered IPs for exposed services.

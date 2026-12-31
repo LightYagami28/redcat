@@ -32,7 +32,8 @@ Use a Pi package when the redesign needs both:
 - `themes/*.json` for color tokens.
 - An extension for layout, visibility, dynamic state, and renderers.
 
-Do not describe an advanced redesign as a "theme" in code. Name it as a package or extension, such as `pi-redesign`, with an optional bundled theme.
+Do not describe an advanced redesign as a "theme" in code. Name it as a package
+or extension, such as `pi-redesign`, with an optional bundled theme.
 
 ## Capability Map
 
@@ -112,17 +113,21 @@ Package manifest:
 }
 ```
 
-If the extension imports `@earendil-works/pi-ai` types at runtime or typecheck time, add it to peer dependencies.
+If the extension imports `@earendil-works/pi-ai` types at runtime or typecheck
+time, add it to peer dependencies.
 
 Theme JSON rules:
 
 - Define all required color tokens.
-- Use semantic tokens in code: `theme.fg("accent", text)`, not hardcoded ANSI colors.
+- Use semantic tokens in code: `theme.fg("accent", text)`, not hardcoded ANSI
+  colors.
 - Use `export` colors only for HTML export styling.
 - Include project themes only after project trust.
 - Use `resources_discover` only for dynamic theme path discovery.
 
-Use `ctx.ui.setTheme("redesign")` only in explicit user-controlled flows or documented auto-switch behavior. Avoid surprising users by forcing a theme at startup unless the package is dedicated to that behavior.
+Use `ctx.ui.setTheme("redesign")` only in explicit user-controlled flows or
+documented auto-switch behavior. Avoid surprising users by forcing a theme at
+startup unless the package is dedicated to that behavior.
 
 ## Chrome Replacement
 
@@ -169,12 +174,14 @@ Widgets:
 - Use `aboveEditor` for transient task dashboards.
 - Use `belowEditor` for statusline-style bars.
 - Clear widgets on disable or shutdown with `ctx.ui.setWidget(key, undefined)`.
-- Prefer string arrays for simple widgets and component factories for width-aware bars.
+- Prefer string arrays for simple widgets and component factories for
+  width-aware bars.
 
 Working row:
 
 - `setWorkingVisible(false)` hides the built-in loader row.
-- If hidden, show equivalent progress in footer, widget, title, or message renderer.
+- If hidden, show equivalent progress in footer, widget, title, or message
+  renderer.
 - Restore with `setWorkingVisible(true)` when disabling the redesign.
 
 ## Message And Tool Rendering
@@ -191,14 +198,17 @@ pi.registerMessageRenderer("redesign.event", (message, { expanded }, theme) => {
 Use tool renderers when a custom tool should have a dense collapsed view:
 
 - `renderCall(args, theme, context)` renders the pending call.
-- `renderResult(result, options, theme, context)` renders completed or partial output.
+- `renderResult(result, options, theme, context)` renders completed or partial
+  output.
 - Return TUI `Component`s, not strings.
 - Put LLM-facing facts in `content`.
 - Put UI/state facts in `details`.
 - Keep collapsed output one to three lines when possible.
 - Use `options.expanded` to reveal details.
 
-Registering a tool with the same name as a built-in can replace behavior. Only do this when the redesign intentionally changes the built-in workflow and preserves expected argument semantics.
+Registering a tool with the same name as a built-in can replace behavior. Only
+do this when the redesign intentionally changes the built-in workflow and
+preserves expected argument semantics.
 
 ## Editor And Overlay
 
@@ -209,7 +219,8 @@ Use `setEditorComponent()` only for a true editor redesign:
 - Border/status editor.
 - Alternate keyboard model.
 
-Extend `CustomEditor` and call `super.handleInput(data)` for keys not owned by the extension. This preserves app-level keybindings and normal editing behavior.
+Extend `CustomEditor` and call `super.handleInput(data)` for keys not owned by
+the extension. This preserves app-level keybindings and normal editing behavior.
 
 Use `ctx.ui.custom()` for focused workflows:
 
@@ -223,7 +234,8 @@ Rules:
 - Guard with `ctx.mode === "tui"`.
 - Use the injected `keybindings` argument.
 - Return `done(result)` on completion.
-- Use `{ overlay: true }` only when the component should render over existing content.
+- Use `{ overlay: true }` only when the component should render over existing
+  content.
 - Provide a non-TUI fallback for required decisions.
 
 ## State And Refresh
@@ -231,7 +243,8 @@ Rules:
 For live chrome:
 
 - Cache expensive data outside render.
-- Refresh from lifecycle events such as `session_start`, `turn_end`, `tool_result`, `model_select`, and `thinking_level_select`.
+- Refresh from lifecycle events such as `session_start`, `turn_end`,
+  `tool_result`, `model_select`, and `thinking_level_select`.
 - Use timers only when event-driven refresh is insufficient.
 - Clear timers on `session_shutdown`.
 - Keep `dispose()` idempotent.
@@ -239,15 +252,18 @@ For live chrome:
 For VCS status:
 
 - Prefer `footerData.getGitBranch()` for branch name.
-- Run `git --no-optional-locks status --porcelain` asynchronously if dirty counts are needed.
+- Run `git --no-optional-locks status --porcelain` asynchronously if dirty
+  counts are needed.
 - Invalidate after write/edit/bash/user_bash events that can change VCS state.
 - Never block render on git.
 
 For context and cost:
 
 - Use `ctx.getContextUsage()` for current context window state.
-- Walk `ctx.sessionManager.getBranch()` only when aggregate token or cost history is needed.
-- Recompute aggregates outside render for large sessions if rendering becomes slow.
+- Walk `ctx.sessionManager.getBranch()` only when aggregate token or cost
+  history is needed.
+- Recompute aggregates outside render for large sessions if rendering becomes
+  slow.
 
 ## Mode Limits
 
@@ -285,12 +301,17 @@ pi -e .
 
 Manual redesign checks:
 
-- Start in TUI mode and verify no overlapping text at narrow and wide terminal widths.
-- Toggle the redesign off and confirm default footer/header/editor/working row return.
-- Run a tool while streaming and confirm progress remains visible if the working row is hidden.
+- Start in TUI mode and verify no overlapping text at narrow and wide terminal
+  widths.
+- Toggle the redesign off and confirm default footer/header/editor/working row
+  return.
+- Run a tool while streaming and confirm progress remains visible if the working
+  row is hidden.
 - Trigger `/reload` and confirm timers/subscriptions are not duplicated.
-- Test `--mode rpc`, `--mode json`, or `-p` when the package may run outside TUI.
-- Change git branch or dirty state and confirm async UI refresh does not block input.
+- Test `--mode rpc`, `--mode json`, or `-p` when the package may run outside
+  TUI.
+- Change git branch or dirty state and confirm async UI refresh does not block
+  input.
 - Expand and collapse custom messages/tool output.
 - Switch themes and confirm semantic token usage still reads correctly.
 
@@ -300,10 +321,14 @@ Use these as implementation anchors:
 
 - Pi extension docs: <https://pi.dev/docs/latest/extensions>
 - Pi theme docs: <https://pi.dev/docs/latest/themes>
-- Pi TUI design article: <https://mariozechner.at/posts/2025-11-30-pi-coding-agent/>
-- Official extension examples: <https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions>
-- Public footer package pattern: <https://github.com/jayshah5696/pi-agent-extensions>
-- Public statusline package pattern: <https://github.com/rytswd/pi-agent-extensions>
+- Pi TUI design article:
+  <https://mariozechner.at/posts/2025-11-30-pi-coding-agent/>
+- Official extension examples:
+  <https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions>
+- Public footer package pattern:
+  <https://github.com/jayshah5696/pi-agent-extensions>
+- Public statusline package pattern:
+  <https://github.com/rytswd/pi-agent-extensions>
 
 Local source paths to verify before coding against a checked-out Pi version:
 

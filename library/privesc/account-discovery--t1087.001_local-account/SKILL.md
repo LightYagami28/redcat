@@ -46,15 +46,25 @@ severity_boost:
 
 # T1087.001 Local Account
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > **Sub-technique of:** T1087
 
 ## High-Level Description
 
-Adversaries may attempt to get a listing of local system accounts. This information can help adversaries determine which local accounts exist on a system to aid in follow-on behavior.
+Adversaries may attempt to get a listing of local system accounts. This
+information can help adversaries determine which local accounts exist on a
+system to aid in follow-on behavior.
 
-Commands such as <code>net user</code> and <code>net localgroup</code> of the Net utility and <code>id</code> and <code>groups</code> on macOS and Linux can list local users and groups. On Linux, local users can also be enumerated through the use of the <code>/etc/passwd</code> file. On macOS, the <code>dscl . list /Users</code> command can be used to enumerate local accounts. On ESXi servers, the `esxcli system account list` command can list local user accounts.
+Commands such as <code>net user</code> and <code>net localgroup</code> of the
+Net utility and <code>id</code> and <code>groups</code> on macOS and Linux can
+list local users and groups. On Linux, local users can also be enumerated
+through the use of the <code>/etc/passwd</code> file. On macOS, the <code>dscl .
+list /Users</code> command can be used to enumerate local accounts. On ESXi
+servers, the `esxcli system account list` command can list local user accounts.
 
 ## Kill Chain Phase
 
@@ -75,7 +85,9 @@ Commands such as <code>net user</code> and <code>net localgroup</code> of the Ne
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Enumerate all accounts (Local)
 
@@ -147,17 +159,28 @@ cat #{output_file}
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Local Account by examining the target platforms (ESXi, Linux, macOS).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Local Account by examining the target platforms (ESXi, Linux,
+   macOS).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1087.001 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1087.001 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1028 Operating System Configuration
 
-Prevent administrator accounts from being enumerated when an application is elevating through UAC since it can lead to the disclosure of account names. The Registry key is located at <code>HKLM\ SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI\EnumerateAdministrators</code>. It can be disabled through GPO: Computer Configuration > [Policies] > Administrative Templates > Windows Components > Credential User Interface: Enumerate administrator accounts on elevation.
+Prevent administrator accounts from being enumerated when an application is
+elevating through UAC since it can lead to the disclosure of account names. The
+Registry key is located at <code>HKLM\
+SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI\EnumerateAdministrators</code>.
+It can be disabled through GPO: Computer Configuration > [Policies] >
+Administrative Templates > Windows Components > Credential User Interface:
+Enumerate administrator accounts on elevation.
 
 ## Detection
 
@@ -179,8 +202,12 @@ Prevent administrator accounts from being enumerated when an application is elev
 
 - [id man page](https://linux.die.net/man/1/id)
 - [groups man page](https://linux.die.net/man/1/groups)
-- [Mandiant APT1](https://www.fireeye.com/content/dam/fireeye-www/services/pdfs/mandiant-apt1-report.pdf)
-- [Crowdstrike Hypervisor Jackpotting Pt 2 2021](https://www.crowdstrike.com/en-us/blog/hypervisor-jackpotting-ecrime-actors-increase-targeting-of-esxi-servers/)
-- [Elastic - Koadiac Detection with EQL](https://www.elastic.co/security-labs/embracing-offensive-tooling-building-detections-against-koadic-using-eql)
-- [Atomic Red Team - T1087.001](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1087.001)
+- [Mandiant
+  APT1](https://www.fireeye.com/content/dam/fireeye-www/services/pdfs/mandiant-apt1-report.pdf)
+- [Crowdstrike Hypervisor Jackpotting Pt 2
+  2021](https://www.crowdstrike.com/en-us/blog/hypervisor-jackpotting-ecrime-actors-increase-targeting-of-esxi-servers/)
+- [Elastic - Koadiac Detection with
+  EQL](https://www.elastic.co/security-labs/embracing-offensive-tooling-building-detections-against-koadic-using-eql)
+- [Atomic Red Team -
+  T1087.001](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1087.001)
 - [MITRE ATT&CK - T1087.001](https://attack.mitre.org/techniques/T1087/001)

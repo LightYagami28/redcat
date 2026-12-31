@@ -4,7 +4,8 @@
 
 ### Trigger
 
-New vulnerability scan results imported from Nessus, Qualys, OpenVAS, or other scanner.
+New vulnerability scan results imported from Nessus, Qualys, OpenVAS, or other
+scanner.
 
 ### Steps
 
@@ -17,13 +18,18 @@ New vulnerability scan results imported from Nessus, Qualys, OpenVAS, or other s
    - Query CISA KEV catalog JSON feed for exploitation status
    - Query FIRST EPSS API for exploitation probability scores
    - Query NVD API v2 for CVSS v3.1/v4.0 vectors and CWE mappings
-   - Cache API responses to avoid rate limiting (NVD: 5 requests/30s without key, 50/30s with key)
+   - Cache API responses to avoid rate limiting (NVD: 5 requests/30s without
+     key, 50/30s with key)
 
 3. **Evaluate SSVC Decision Points**
-   - **Exploitation**: Map KEV membership to "Active", EPSS > 0.5 to "PoC", otherwise "None"
-   - **Technical Impact**: Parse CVSS vector; if Scope:Changed or CIA all High, mark "Total"
-   - **Automatability**: Network vector + Low complexity + No user interaction = "Yes"
-   - **Mission Prevalence**: Cross-reference affected assets with CMDB criticality tags
+   - **Exploitation**: Map KEV membership to "Active", EPSS > 0.5 to "PoC",
+     otherwise "None"
+   - **Technical Impact**: Parse CVSS vector; if Scope:Changed or CIA all High,
+     mark "Total"
+   - **Automatability**: Network vector + Low complexity + No user interaction =
+     "Yes"
+   - **Mission Prevalence**: Cross-reference affected assets with CMDB
+     criticality tags
    - **Public Well-Being**: Map asset function to safety impact categories
 
 4. **Apply Decision Tree**
@@ -52,7 +58,8 @@ Daily scheduled job (cron or CI/CD pipeline).
 
 2. **Check Previously Tracked CVEs Against Updated KEV**
    - Compare current open vulnerabilities against latest KEV additions
-   - If a previously "Track" or "Track*" CVE appears in KEV, re-evaluate to "Attend" or "Act"
+   - If a previously "Track" or "Track*" CVE appears in KEV, re-evaluate to
+     "Attend" or "Act"
 
 3. **Refresh EPSS Scores**
 
@@ -83,7 +90,8 @@ New asset onboarded or asset criticality classification updated.
    - Map each asset to mission prevalence category:
      - Minimal: development, test environments
      - Support: backup systems, monitoring infrastructure
-     - Essential: production databases, authentication servers, customer-facing apps
+     - Essential: production databases, authentication servers, customer-facing
+       apps
 
 2. **Map Public Well-Being Impact**
    - Healthcare systems, SCADA/ICS, transportation: Irreversible

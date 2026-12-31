@@ -2,21 +2,32 @@
 
 ## Overview
 
-OAuth/SSO binding flaws: trusting client-supplied email w/o token validation, unverified email claims, mapping on mutable attributes, missing `email_verified` check, no `iss`/`aud` validation, tokens in traversable URL paths.
+OAuth/SSO binding flaws: trusting client-supplied email w/o token validation,
+unverified email claims, mapping on mutable attributes, missing `email_verified`
+check, no `iss`/`aud` validation, tokens in traversable URL paths.
 
-Root cause: server trusts identity claim it hasn't verified. Fix: validate server-side, check `email_verified`, bind to immutable `sub`, confirm `iss`, no tokens in URL query params.
+Root cause: server trusts identity claim it hasn't verified. Fix: validate
+server-side, check `email_verified`, bind to immutable `sub`, confirm `iss`, no
+tokens in URL query params.
 
 ---
 
 ## Indicators of Vulnerability
 
-- Login POSTs both `token` (or `accessToken`, `id_token`, `code`) **and** email/username in same body — email client-controlled
-- Server response reflects email from request rather than provider's `/userinfo` response
-- OAuth account linking shows "We found existing account with this email" and auto-links without re-verification
-- Firebase `firebaseConfig`/`apiKey` in JS source; requests to `identitytoolkit.googleapis.com`; `firebaseapp.com` in cookies
-- Multiple auth domains (`sso.*`, `auth.*`, `login.*`) sharing downstream apps — dual-IDP architecture
-- JWT `iss` differs across auth paths; app doesn't reject tokens from unexpected issuers
-- Login redirect param (`.done`, `redirect_uri`, `next`) whose validated prefix escapable with `../`
+- Login POSTs both `token` (or `accessToken`, `id_token`, `code`) **and**
+  email/username in same body — email client-controlled
+- Server response reflects email from request rather than provider's `/userinfo`
+  response
+- OAuth account linking shows "We found existing account with this email" and
+  auto-links without re-verification
+- Firebase `firebaseConfig`/`apiKey` in JS source; requests to
+  `identitytoolkit.googleapis.com`; `firebaseapp.com` in cookies
+- Multiple auth domains (`sso.*`, `auth.*`, `login.*`) sharing downstream apps —
+  dual-IDP architecture
+- JWT `iss` differs across auth paths; app doesn't reject tokens from unexpected
+  issuers
+- Login redirect param (`.done`, `redirect_uri`, `next`) whose validated prefix
+  escapable with `../`
 - Auth token appended as URL query parameter after provider redirect
 
 ---
@@ -40,21 +51,29 @@ Host: target.example.com
 sometokenparameter=&andiforgotittoo=&id=[VICTIM_EMAIL]
 ```
 
-**Root cause:** correct flow calls `https://www.googleapis.com/oauth2/v1/tokeninfo?access_token=<token>`, verifies returned `email` matches claimed login. Skipping verification makes access token useless as proof.
+**Root cause:** correct flow calls
+`https://www.googleapis.com/oauth2/v1/tokeninfo?access_token=<token>`, verifies
+returned `email` matches claimed login. Skipping verification makes access token
+useless as proof.
 
 ---
 
 ### Variant 2 — Unverified Email from Permissive OAuth Provider
 
-Some providers allow accounts with unconfirmed email. Attacker registers OAuth account at permissive provider using victim's email (no inbox access needed), uses that OAuth flow at target app → app sees victim's email, auto-links.
+Some providers allow accounts with unconfirmed email. Attacker registers OAuth
+account at permissive provider using victim's email (no inbox access needed),
+uses that OAuth flow at target app → app sees victim's email, auto-links.
 
-**Affected scenarios:** social login flows linking by email; "Connect your account" flows trusting OAuth email without re-verification; apps auto-linking on "existing account with this email."
+**Affected scenarios:** social login flows linking by email; "Connect your
+account" flows trusting OAuth email without re-verification; apps auto-linking
+on "existing account with this email."
 
 ---
 
 ### Variant 3 — Mutable Username/Email Used for Account Mapping
 
-App maps OAuth identities to internal accounts using mutable attribute (username, display name, email) instead of immutable `sub`.
+App maps OAuth identities to internal accounts using mutable attribute
+(username, display name, email) instead of immutable `sub`.
 
 **Immutable vs mutable:**
 
@@ -73,7 +92,10 @@ App maps OAuth identities to internal accounts using mutable attribute (username
 
 ### Variant 4 — Firebase Unverified ID Token
 
-Firebase issues JWT immediately on signup — before email verification. If backend validates signature but not `email_verified`, attacker registers `admin@company.com`, gets signed JWT with `email_verified: false`, gains domain-based access.
+Firebase issues JWT immediately on signup — before email verification. If
+backend validates signature but not `email_verified`, attacker registers
+`admin@company.com`, gets signed JWT with `email_verified: false`, gains
+domain-based access.
 
 **Indicators:**
 
@@ -118,7 +140,11 @@ if (!decoded.email_verified) {
 
 ### Variant 5 — Pre-Account Takeover via External IDP Registration
 
-Org exposes internal SSO for employees and external self-registration IDP. External IDP doesn't enforce email verification and doesn't blocklist corporate domains. Attacker pre-registers with victim's corporate email before victim enrolls → when victim's SSO triggers account linking, attacker's pre-registered account merges.
+Org exposes internal SSO for employees and external self-registration IDP.
+External IDP doesn't enforce email verification and doesn't blocklist corporate
+domains. Attacker pre-registers with victim's corporate email before victim
+enrolls → when victim's SSO triggers account linking, attacker's pre-registered
+account merges.
 
 **Attack flow:**
 
@@ -143,13 +169,15 @@ Content-Type: application/json
 }
 ```
 
-**Variations:** Pre-ATO via social login; email normalization pre-ATO (register `victim+anything@company.com`); Unicode normalization (`victım@company.com`).
+**Variations:** Pre-ATO via social login; email normalization pre-ATO (register
+`victim+anything@company.com`); Unicode normalization (`victım@company.com`).
 
 ---
 
 ### Variant 6 — AccountKit / Phone-OTP Session Binding Not Enforced
 
-Two chained flaws: OTP confirmation doesn't verify code was sent to presented phone number; relying party doesn't validate `client_id` (audience) of tokens.
+Two chained flaws: OTP confirmation doesn't verify code was sent to presented
+phone number; relying party doesn't validate `client_id` (audience) of tokens.
 
 **Bug 1 — OTP verification bypass:**
 
@@ -160,7 +188,8 @@ Host: www.accountkit.com
 new_phone_number=[VICTIM_PHONE]&update_request_code=[ATTACKER_CODE]&confirmation_code=[ATTACKER_OTP]&user=0&__a=1&...
 ```
 
-Response sets `aks` cookie with victim's AccountKit token — despite attacker's OTP code being used for different phone.
+Response sets `aks` cookie with victim's AccountKit token — despite attacker's
+OTP code being used for different phone.
 
 **Bug 2 — Missing client_id validation:**
 
@@ -175,7 +204,10 @@ Host: api.oauth-rp.example.com
 
 ### Variant 7 — Dual IDP Architecture: `iss` Claim Not Checked
 
-Org runs internal SSO + external self-registration IDP. Internal apps grant access based on email claim without validating `iss`. Former employee's internal account purged but app permissions persist. Attacker registers on external IDP with former employee's email.
+Org runs internal SSO + external self-registration IDP. Internal apps grant
+access based on email claim without validating `iss`. Former employee's internal
+account purged but app permissions persist. Attacker registers on external IDP
+with former employee's email.
 
 **LinkedIn dorks for former employees:**
 
@@ -200,7 +232,9 @@ Content-Type: application/json
 
 ### Variant 8 — OAuth Code/Token Theft via Redirect Path Traversal + CSP Gap
 
-Redirect parameter validated by prefix only → `../` traversal redirects tokens to page with no/weaker CSP → attacker-posted `<img>` on that page → browser loads image → Referer header contains full URL with tokens.
+Redirect parameter validated by prefix only → `../` traversal redirects tokens
+to page with no/weaker CSP → attacker-posted `<img>` on that page → browser
+loads image → Referer header contains full URL with tokens.
 
 **Step 1 — Path traversal:**
 
@@ -231,17 +265,29 @@ Host: target.example.com
 Authorization: Bearer <obtained-token>
 ```
 
-**Email verification token not bound to email (pre-ATO):** Verification links of form `https://target.example.com/register/verify/{email}/{token}` — if token validated independently of email: use own token with victim's email in URL.
+**Email verification token not bound to email (pre-ATO):** Verification links of
+form `https://target.example.com/register/verify/{email}/{token}` — if token
+validated independently of email: use own token with victim's email in URL.
 
 ---
 
 ## Key Takeaways
 
-**`sub` vs `email`:** Always bind OAuth identities to immutable `sub`. Email/username mutable → username recycling, email reassignment.
-**`email_verified` in Firebase:** JWT signature doesn't imply verified email. Explicitly check `decoded.email_verified === true`.
-**`iss` in dual-IDP architectures:** Validate `iss` claim — restrict which issuers trusted for privileged access.
-**`client_id`/audience:** Tokens scoped to specific client. Relying parties must validate `aud` matches own registered ID.
-**OTP-to-phone binding:** OTP confirmation must validate `(phone, code)` pair as atomic unit.
-**Redirect parameter validation:** Prefix-based validation insufficient — use exact-match allowlist. Tokens in URL query params exposed to Referer headers, logs, redirect chains.
-**CSP uniformity:** Gap on any page of origin exploitable if auth tokens appear in URLs referencing that origin.
-**Former employee access:** Purging IdP account insufficient if app permissions are email-based. Tie access controls to verified `sub` + `iss`, revoke at offboarding.
+**`sub` vs `email`:** Always bind OAuth identities to immutable `sub`.
+Email/username mutable → username recycling, email reassignment.
+**`email_verified` in Firebase:** JWT signature doesn't imply verified email.
+Explicitly check `decoded.email_verified === true`.
+**`iss` in dual-IDP architectures:** Validate `iss` claim — restrict which
+issuers trusted for privileged access.
+**`client_id`/audience:** Tokens scoped to specific client. Relying parties must
+validate `aud` matches own registered ID.
+**OTP-to-phone binding:** OTP confirmation must validate `(phone, code)` pair as
+atomic unit.
+**Redirect parameter validation:** Prefix-based validation insufficient — use
+exact-match allowlist. Tokens in URL query params exposed to Referer headers,
+logs, redirect chains.
+**CSP uniformity:** Gap on any page of origin exploitable if auth tokens appear
+in URLs referencing that origin.
+**Former employee access:** Purging IdP account insufficient if app permissions
+are email-based. Tie access controls to verified `sub` + `iss`, revoke at
+offboarding.

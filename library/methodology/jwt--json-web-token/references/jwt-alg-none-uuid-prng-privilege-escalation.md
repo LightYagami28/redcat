@@ -2,28 +2,44 @@
 
 ## Overview
 
-Some web applications use JWTs for API authentication where two compounding weaknesses exist simultaneously: server accepts `alg: "none"` algorithm (meaning no signature is required or verified), and user identifier claim in JWT payload (`userId`) is UUID generated using JavaScript's `Math.random()` — which is not cryptographically secure and is predictable.
+Some web applications use JWTs for API authentication where two compounding
+weaknesses exist simultaneously: server accepts `alg: "none"` algorithm (meaning
+no signature is required or verified), and user identifier claim in JWT payload
+(`userId`) is UUID generated using JavaScript's `Math.random()` — which is not
+cryptographically secure and is predictable.
 
-Combined, attacker can either directly forge unsigned JWT (if valid admin UUID is already known or obtainable) or crack PRNG state to predict admin's UUID, then construct forged JWT with `alg: "none"` and gain admin-level access. Attack results in both horizontal and vertical privilege escalation without knowing any user's password.
+Combined, attacker can either directly forge unsigned JWT (if valid admin UUID
+is already known or obtainable) or crack PRNG state to predict admin's UUID,
+then construct forged JWT with `alg: "none"` and gain admin-level access. Attack
+results in both horizontal and vertical privilege escalation without knowing any
+user's password.
 
 ## Indicators of Vulnerability
 
-- JWT header contains `"alg": "HS256"` or similar, but server also accepts `"alg": "none"` (unsigned tokens)
+- JWT header contains `"alg": "HS256"` or similar, but server also accepts
+  `"alg": "none"` (unsigned tokens)
 - `userId` (or similar identifier) claim in payload is UUID v4
-- JavaScript source files contain UUID generation using `Math.random()` than `crypto.getRandomValues()`
-- Server returns `200 OK` ( than `401 Unauthorized`) when token is submitted with empty signature segment and `"alg": "none"` in header
-- Two tokens issued at different times share sequential or predictable UUID values
+- JavaScript source files contain UUID generation using `Math.random()` than
+  `crypto.getRandomValues()`
+- Server returns `200 OK` ( than `401 Unauthorized`) when token is submitted
+  with empty signature segment and `"alg": "none"` in header
+- Two tokens issued at different times share sequential or predictable UUID
+  values
 
 ## Variant 1: Direct alg:none Acceptance (no UUID enumeration needed)
 
 ### Exploitation Methodology
 
-This variant applies when attacker can obtain or enumerate target user's UUID through other means (e.g., UUID appears in API response, public profile URL, or IDOR vulnerability). Exploit then forges unsigned JWT.
+This variant applies when attacker can obtain or enumerate target user's UUID
+through other means (e.g., UUID appears in API response, public profile URL, or
+IDOR vulnerability). Exploit then forges unsigned JWT.
 
 1. Decode existing JWT to identify algorithm and payload structure.
 2. Construct new header with `"alg": "none"` and encode it as base64url.
-3. Construct desired payload (e.g., replacing `userId` with admin UUID) and encode as base64url.
-4. Concatenate header and payload with `.` separator, then append trailing `.` with empty signature.
+3. Construct desired payload (e.g., replacing `userId` with admin UUID) and
+   encode as base64url.
+4. Concatenate header and payload with `.` separator, then append trailing `.`
+   with empty signature.
 5. Submit forged token in `Authorization: Bearer` header.
 
 ### Example Requests and Responses
@@ -84,7 +100,8 @@ Host: target.example.com
 Authorization: Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJ1c2VySWQiOiJBRE1JTl9VVUlEIn0.
 ```
 
-If server responds with `200 OK` and admin content than `401 Unauthorized`, alg:none bypass is confirmed.
+If server responds with `200 OK` and admin content than `401 Unauthorized`,
+alg:none bypass is confirmed.
 
 **Using jwt_tool for automated testing:**
 
@@ -97,10 +114,15 @@ python3 jwt_tool.py <original_token> -X a
 
 ### Exploitation Methodology
 
-This variant applies when attacker does not already know admin's UUID but application generates UUIDs client-side using `Math.random()`. V8 engine's `Math.random()` PRNG state can be recovered from observed outputs, allowing prediction of UUIDs generated at other times.
+This variant applies when attacker does not already know admin's UUID but
+application generates UUIDs client-side using `Math.random()`. V8 engine's
+`Math.random()` PRNG state can be recovered from observed outputs, allowing
+prediction of UUIDs generated at other times.
 
-1. Locate UUID generation code in JavaScript bundles — grep for `Math.random` and patterns like `xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx`.
-2. Collect several UUIDs by registering multiple accounts or observing tokens issued to your own sessions.
+1. Locate UUID generation code in JavaScript bundles — grep for `Math.random`
+   and patterns like `xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx`.
+2. Collect several UUIDs by registering multiple accounts or observing tokens
+   issued to your own sessions.
 3. Recover PRNG state from observed UUID values and predict admin's UUID.
 4. Construct forged JWT with `"alg": "none"` and predicted admin UUID.
 5. Submit forged token.
@@ -176,23 +198,39 @@ grep -r "generateUUID\|uuid\|guid" *.js
 
 ## Validation and Impact Demonstration
 
-- Attempt to access admin-only endpoint with forged token and observe whether server returns `200 OK` with privileged content.
-- Try accessing another regular user's resources using that user's UUID in forged token (horizontal escalation).
-- Confirm that legitimate signed token with `alg: HS256` still works normally, establishing baseline.
+- Attempt to access admin-only endpoint with forged token and observe whether
+  server returns `200 OK` with privileged content.
+- Try accessing another regular user's resources using that user's UUID in
+  forged token (horizontal escalation).
+- Confirm that legitimate signed token with `alg: HS256` still works normally,
+  establishing baseline.
 
 **Testing checklist:**
 
 - [ ] Decode JWT header: note current `alg` value; attempt to change to `none`
-- [ ] Check if server rejects unsigned tokens (returns `401`) or accepts them (returns `200`)
-- [ ] Inspect JavaScript bundles for UUID generation logic — is `Math.random` used?
-- [ ] Check if `userId` in JWT payload corresponds to sequential, predictable, or enumerable value
-- [ ] If UUID v4: test whether supplying known admin UUID in forged token grants elevated access
-- [ ] If HMAC secret appears weak: attempt brute-force as alternative to alg:none
+- [ ] Check if server rejects unsigned tokens (returns `401`) or accepts them
+  (returns `200`)
+- [ ] Inspect JavaScript bundles for UUID generation logic — is `Math.random`
+  used?
+- [ ] Check if `userId` in JWT payload corresponds to sequential, predictable,
+  or enumerable value
+- [ ] If UUID v4: test whether supplying known admin UUID in forged token grants
+  elevated access
+- [ ] If HMAC secret appears weak: attempt brute-force as alternative to
+  alg:none
 
 ## Key Takeaways
 
-- `alg: "none"` vulnerability is application-level misconfiguration — most modern JWT libraries reject unsigned tokens by default, but older or manually configured implementations may not.
-- `Math.random()` is pseudo-random number generator seeded deterministically in V8; its output is predictable from sufficient number of observed values.
-- two weaknesses independently allow privilege escalation; their combination makes exploitation trivially easy.
-- Mitigations: (1) whitelist only expected algorithms server-side and explicitly reject `"none"`; (2) use `crypto.randomUUID()` or `uuid` v4 with `crypto.getRandomValues()` for all identifier generation; (3) validate JWT signatures against server's secret or public key on every request.
-- Tools: `jwt_tool.py` (`-X a` for alg:none), `jwt.io`, PyJWT for crafting and testing; V8 Math.random predictor for PRNG cracking.
+- `alg: "none"` vulnerability is application-level misconfiguration — most
+  modern JWT libraries reject unsigned tokens by default, but older or manually
+  configured implementations may not.
+- `Math.random()` is pseudo-random number generator seeded deterministically in
+  V8; its output is predictable from sufficient number of observed values.
+- two weaknesses independently allow privilege escalation; their combination
+  makes exploitation trivially easy.
+- Mitigations: (1) whitelist only expected algorithms server-side and explicitly
+  reject `"none"`; (2) use `crypto.randomUUID()` or `uuid` v4 with
+  `crypto.getRandomValues()` for all identifier generation; (3) validate JWT
+  signatures against server's secret or public key on every request.
+- Tools: `jwt_tool.py` (`-X a` for alg:none), `jwt.io`, PyJWT for crafting and
+  testing; V8 Math.random predictor for PRNG cracking.

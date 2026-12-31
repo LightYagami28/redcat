@@ -10,7 +10,9 @@ description: Security news from tldrsec, no.security, Krebs, Schneier, and other
 **Before executing, check for user customizations at:**
 `~/.claude/PAI/USER/SKILLCUSTOMIZATIONS/SECUpdates/`
 
-If this directory exists, load and apply any PREFERENCES.md, configurations, or resources found there. These override default behavior. If the directory does not exist, proceed with skill defaults.
+If this directory exists, load and apply any PREFERENCES.md, configurations, or
+resources found there. These override default behavior. If the directory does
+not exist, proceed with skill defaults.
 
 ## Voice Notification (REQUIRED)
 
@@ -27,7 +29,8 @@ curl -s -X POST http://localhost:8888/notify \
 
 # SECUpdates Skill
 
-**Purpose:** Aggregate security news from multiple sources into crisp, ranked updates across three categories.
+**Purpose:** Aggregate security news from multiple sources into crisp, ranked
+updates across three categories.
 
 ## Sources
 
@@ -46,7 +49,8 @@ curl -s -X POST http://localhost:8888/notify \
 
 ## Output Format
 
-**Maximum 32 items total across all categories, ranked by importance within each.**
+**Maximum 32 items total across all categories, ranked by importance within
+each.**
 
 ```markdown
 # Security Updates

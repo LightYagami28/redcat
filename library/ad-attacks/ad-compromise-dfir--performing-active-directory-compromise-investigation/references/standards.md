@@ -2,15 +2,19 @@
 
 ## NIST SP 800-61 Rev 2 - Computer Security Incident Handling Guide
 
-- Provides incident response lifecycle: Preparation, Detection & Analysis, Containment, Eradication & Recovery, Post-Incident Activity
-- AD compromise investigations follow all four phases with emphasis on scoping the identity compromise
+- Provides incident response lifecycle: Preparation, Detection & Analysis,
+  Containment, Eradication & Recovery, Post-Incident Activity
+- AD compromise investigations follow all four phases with emphasis on scoping
+  the identity compromise
 
 ## CISA Alert: Detecting and Mitigating Active Directory Compromises
 
 - Published guidance on AD-specific threats and detection methods
 - Covers DCSync, Golden Ticket, Silver Ticket, and Kerberoasting attacks
-- Recommends tiered administration, Protected Users group, and credential hygiene
-- Reference: <https://www.cisa.gov/resources-tools/resources/detecting-and-mitigating-active-directory-compromises>
+- Recommends tiered administration, Protected Users group, and credential
+  hygiene
+- Reference:
+  <https://www.cisa.gov/resources-tools/resources/detecting-and-mitigating-active-directory-compromises>
 
 ## MITRE ATT&CK Framework - Credential Access Tactics
 
@@ -29,7 +33,8 @@
 - Microsoft Advanced Threat Analytics (ATA) / Defender for Identity
 - LAPS (Local Administrator Password Solution) deployment
 - Protected Users security group enforcement
-- Reference: <https://learn.microsoft.com/en-us/security/privileged-access-workstations/overview>
+- Reference:
+  <https://learn.microsoft.com/en-us/security/privileged-access-workstations/overview>
 
 ## CIS Benchmarks for Active Directory
 
@@ -52,7 +57,8 @@
 - Replication metadata analysis
 - Change tracking and rollback capabilities
 - Forest recovery procedures
-- Reference: <https://www.semperis.com/solutions/active-directory-breach-forensics/>
+- Reference:
+  <https://www.semperis.com/solutions/active-directory-breach-forensics/>
 
 ## Key Windows Security Event IDs for AD Monitoring
 

@@ -23,21 +23,30 @@ license: Apache-2.0
 
 # Windows Event Logs Analysis
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
 - When responding to a security incident involving compromised Windows systems.
-- When performing threat hunting across Active Directory environments for signs of lateral movement.
-- When conducting post-breach forensic analysis to reconstruct attacker activity timeline.
-- When investigating suspected credential theft (Pass-the-Hash, Kerberoasting, DCSync).
-- When analyzing persistence mechanisms (services, scheduled tasks, WMI subscriptions).
+- When performing threat hunting across Active Directory environments for signs
+  of lateral movement.
+- When conducting post-breach forensic analysis to reconstruct attacker activity
+  timeline.
+- When investigating suspected credential theft (Pass-the-Hash, Kerberoasting,
+  DCSync).
+- When analyzing persistence mechanisms (services, scheduled tasks, WMI
+  subscriptions).
 
-**When NOT to use**: For Linux/macOS log analysis, use appropriate syslog/auditd skills. For memory forensics, use `volatility-memory-forensics`.
+**When NOT to use**: For Linux/macOS log analysis, use appropriate syslog/auditd
+skills. For memory forensics, use `volatility-memory-forensics`.
 
 ## Prerequisites
 
-- Access to Windows Event Log files (.evtx) — either live system or acquired forensic images
+- Access to Windows Event Log files (.evtx) — either live system or acquired
+  forensic images
 - Chainsaw, Hayabusa, or EvtxECmd for automated parsing
 - Sigma rules repository for threat detection
 - PowerShell 5.1+ for manual investigation
@@ -283,17 +292,25 @@ flowchart TD
 
 ### Proactive Logging Configuration
 
-- **Enable PowerShell Script Block Logging**: `GPO → Computer Configuration → Administrative Templates → Windows Components → Windows PowerShell → Turn on PowerShell Script Block Logging`
-- **Enable Process Command Line Auditing**: `GPO → Computer Configuration → Administrative Templates → System → Audit Process Creation → Include command line in process creation events`
-- **Deploy Sysmon**: Install with SwiftOnSecurity or Olaf Hartong config for comprehensive endpoint telemetry
-- **Forward to SIEM**: Configure Windows Event Forwarding (WEF) or agent-based collection to centralize logs
+- **Enable PowerShell Script Block Logging**: `GPO → Computer Configuration →
+  Administrative Templates → Windows Components → Windows PowerShell → Turn on
+  PowerShell Script Block Logging`
+- **Enable Process Command Line Auditing**: `GPO → Computer Configuration →
+  Administrative Templates → System → Audit Process Creation → Include command
+  line in process creation events`
+- **Deploy Sysmon**: Install with SwiftOnSecurity or Olaf Hartong config for
+  comprehensive endpoint telemetry
+- **Forward to SIEM**: Configure Windows Event Forwarding (WEF) or agent-based
+  collection to centralize logs
 
 ### Critical Alerts to Configure
 
-- Multiple 4625 (failed logons) followed by 4624 (success) from same source = brute force
+- Multiple 4625 (failed logons) followed by 4624 (success) from same source =
+  brute force
 - 4769 with encryption type 0x17 from non-service accounts = Kerberoasting
 - 7045 with PSEXESVC or random service names = lateral movement
-- 4672 for unexpected users receiving SeDebugPrivilege = privilege escalation attempt
+- 4672 for unexpected users receiving SeDebugPrivilege = privilege escalation
+  attempt
 - 4698 (scheduled task) with encoded commands or remote URLs = persistence
 
 ## Key Concepts
@@ -356,9 +373,15 @@ Recommendations:
 
 ## References
 
-- SANS: [Windows Logon Forensics Cheat Sheet (PDF)](https://www.sans.org/posters/windows-forensic-analysis/)
-- Microsoft: [Security Audit Events Reference](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/advanced-security-audit-policy-settings)
-- Chainsaw: [Rapid Event Log Parsing](https://github.com/WithSecureLabs/chainsaw)
-- Hayabusa: [Windows Event Log Timeline Generator](https://github.com/Yamato-Security/hayabusa)
-- SwiftOnSecurity: [Sysmon Configuration](https://github.com/SwiftOnSecurity/sysmon-config)
-- JPCERT/CC: [LogonTracer — AD Log Visualizer](https://github.com/JPCERTCC/LogonTracer)
+- SANS: [Windows Logon Forensics Cheat Sheet
+  (PDF)](https://www.sans.org/posters/windows-forensic-analysis/)
+- Microsoft: [Security Audit Events
+  Reference](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/advanced-security-audit-policy-settings)
+- Chainsaw: [Rapid Event Log
+  Parsing](https://github.com/WithSecureLabs/chainsaw)
+- Hayabusa: [Windows Event Log Timeline
+  Generator](https://github.com/Yamato-Security/hayabusa)
+- SwiftOnSecurity: [Sysmon
+  Configuration](https://github.com/SwiftOnSecurity/sysmon-config)
+- JPCERT/CC: [LogonTracer — AD Log
+  Visualizer](https://github.com/JPCERTCC/LogonTracer)

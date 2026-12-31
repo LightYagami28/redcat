@@ -4,14 +4,22 @@
 
 ## Overview
 
-App returning different HTTP status codes per resource ownership (200 for own, 403 for others', 404 for non-existent) → cross-origin attacker page probes with `<img>` element. `onload` = 200 (owns resource); `onerror` = 403/404 (doesn't own). Attacker cannot read body — event type is entire signal. Chain: oracle → ownership confirmation → identifier-to-account link → identity resolution via public records → de-anonymization.
+App returning different HTTP status codes per resource ownership (200 for own,
+403 for others', 404 for non-existent) → cross-origin attacker page probes with
+`<img>` element. `onload` = 200 (owns resource); `onerror` = 403/404 (doesn't
+own). Attacker cannot read body — event type is entire signal. Chain: oracle →
+ownership confirmation → identifier-to-account link → identity resolution via
+public records → de-anonymization.
 
 ## Indicators of Vulnerability
 
-- Authenticated API/resource endpoint returns `200` for own resources, `403` for others', `404` for non-existent (vs. uniform response)
-- Session cookies not `SameSite=Strict` → browser sends on cross-origin subresource requests
+- Authenticated API/resource endpoint returns `200` for own resources, `403` for
+  others', `404` for non-existent (vs. uniform response)
+- Session cookies not `SameSite=Strict` → browser sends on cross-origin
+  subresource requests
 - Target serves image endpoints, thumbnails, or any URL loadable as `<img>` src
-- Resource identifiers (usernames, user IDs, record IDs) enumerable or externally known
+- Resource identifiers (usernames, user IDs, record IDs) enumerable or
+  externally known
 
 ## Exploitation Methodology
 
@@ -42,7 +50,8 @@ Cookie: session=<bob-token>
 Set-Cookie: session=abc123; SameSite=Lax; Secure; HttpOnly
 ```
 
-`SameSite=Lax` sends on subresource requests. `SameSite=Strict` blocks all cross-origin cookie transmission.
+`SameSite=Lax` sends on subresource requests. `SameSite=Strict` blocks all
+cross-origin cookie transmission.
 
 ### Step 3: Build Image Tag Oracle
 
@@ -57,7 +66,8 @@ function probe(resourceUrl) {
 }
 ```
 
-`onload` fires on 2xx; `onerror` fires on 4xx/5xx — even for cross-origin images where content is inaccessible.
+`onload` fires on 2xx; `onerror` fires on 4xx/5xx — even for cross-origin images
+where content is inaccessible.
 
 ### Step 4: Enumerate Identifiers
 
@@ -98,7 +108,8 @@ async function deanonymize(publicIdentifiers, apiTemplate) {
 // Phase 2: look up identifier in public registry (blockchain explorer, public profile, forum)
 ```
 
-Chain: status code oracle → ownership confirmation → identifier-to-account link → identity resolution.
+Chain: status code oracle → ownership confirmation → identifier-to-account link
+→ identity resolution.
 
 ## Example Requests and Responses
 
@@ -130,14 +141,19 @@ HTTP/1.1 403 Forbidden
 
 **What this enables:**
 
-- **De-anonymization**: link public pseudonymous identifier (wallet address, anonymous ID, username) to real logged-in account
-- **Ownership inference**: determine which resources/assets/records victim's account owns
-- **Account correlation**: probe two identifiers; if both return 200 → same account
-- **Targeted social engineering**: known identifier → craft phishing lures specific to victim's assets
+- **De-anonymization**: link public pseudonymous identifier (wallet address,
+  anonymous ID, username) to real logged-in account
+- **Ownership inference**: determine which resources/assets/records victim's
+  account owns
+- **Account correlation**: probe two identifiers; if both return 200 → same
+  account
+- **Targeted social engineering**: known identifier → craft phishing lures
+  specific to victim's assets
 
 ### Distinguishing 403 vs 404
 
-Both produce `onerror`. For 3-state oracle: use `fetch` with `mode: 'no-cors'` and observe network vs. application error type, or use timing differences.
+Both produce `onerror`. For 3-state oracle: use `fetch` with `mode: 'no-cors'`
+and observe network vs. application error type, or use timing differences.
 
 ### SameSite Cookie Behavior
 
@@ -150,9 +166,16 @@ Both produce `onerror`. For 3-state oracle: use `fetch` with `mode: 'no-cors'` a
 
 ## Key Takeaways
 
-- Ownership-differentiated status codes leak info even when response bodies inaccessible — `onload`/`onerror` encodes status class.
-- Only requires victim to visit attacker page while logged into target; no further interaction.
-- `SameSite=Lax` (browser default) doesn't fully prevent on subresource requests — `SameSite=Strict` required.
-- De-anonymization chain broadly applicable wherever pseudonymous identifiers can be probed against authenticated endpoints.
+- Ownership-differentiated status codes leak info even when response bodies
+  inaccessible — `onload`/`onerror` encodes status class.
+- Only requires victim to visit attacker page while logged into target; no
+  further interaction.
+- `SameSite=Lax` (browser default) doesn't fully prevent on subresource requests
+  — `SameSite=Strict` required.
+- De-anonymization chain broadly applicable wherever pseudonymous identifiers
+  can be probed against authenticated endpoints.
 - Scales: hundreds of `<img>` probes complete in seconds.
-- Mitigations: `SameSite=Strict` session cookies; uniform status codes regardless of ownership (always 404 for cross-user); `Cross-Origin-Resource-Policy: same-origin`; `Fetch Metadata` policy checking `Sec-Fetch-Site: cross-site`.
+- Mitigations: `SameSite=Strict` session cookies; uniform status codes
+  regardless of ownership (always 404 for cross-user);
+  `Cross-Origin-Resource-Policy: same-origin`; `Fetch Metadata` policy checking
+  `Sec-Fetch-Site: cross-site`.

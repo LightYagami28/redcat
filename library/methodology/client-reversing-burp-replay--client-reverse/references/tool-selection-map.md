@@ -43,5 +43,7 @@
 ## Rule
 
 Do not start payload testing in Burp when the request is still opaque.
-For Android external URL testing, do not reverse first when screenshots, logs, and packet visibility can answer the problem.
-Do not choose browser references by clue words before the current stage is known.
+For Android external URL testing, do not reverse first when screenshots, logs,
+and packet visibility can answer the problem.
+Do not choose browser references by clue words before the current stage is
+known.

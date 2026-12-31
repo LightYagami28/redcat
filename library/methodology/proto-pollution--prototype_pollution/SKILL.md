@@ -12,7 +12,10 @@ metadata:
 
 # Prototype Pollution — Detection & Exploitation
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > Polluting Object.prototype or Class.**proto__ can modify application behavior
 > globally. A single polluted property can trigger XSS, RCE, or auth bypass
@@ -22,7 +25,8 @@ metadata:
 
 ### Detection Payloads
 
-Send to ANY endpoint that merges JSON objects (user settings, preferences, etc.):
+Send to ANY endpoint that merges JSON objects (user settings, preferences,
+etc.):
 
 ```json
 {"__proto__": {"isAdmin": true}}

@@ -6,16 +6,24 @@ description: >-
 
 # SKILL: Tunneling & Pivoting — Expert Attack Playbook
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## 0. RELATED ROUTING
 
 Before going deep, consider loading:
 
-- [network-protocol-attacks](../network-protocol-attacks/SKILL.md) for network-level attacks from pivot positions
-- [reverse-shell-techniques](../reverse-shell-techniques/SKILL.md) for establishing initial access shells
-- [unauthorized-access-common-services](../unauthorized-access-common-services/SKILL.md) for exploiting services discovered through pivots
-- [linux-privilege-escalation](../linux-privilege-escalation/SKILL.md) or [windows-privilege-escalation](../windows-privilege-escalation/SKILL.md) after pivoting to new hosts
+- [network-protocol-attacks](../network-protocol-attacks/SKILL.md) for
+  network-level attacks from pivot positions
+- [reverse-shell-techniques](../reverse-shell-techniques/SKILL.md) for
+  establishing initial access shells
+- [unauthorized-access-common-services](../unauthorized-access-common-services/SKILL.md)
+  for exploiting services discovered through pivots
+- [linux-privilege-escalation](../linux-privilege-escalation/SKILL.md) or
+  [windows-privilege-escalation](../windows-privilege-escalation/SKILL.md) after
+  pivoting to new hosts
 
 ---
 

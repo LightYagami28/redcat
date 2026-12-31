@@ -1,6 +1,9 @@
 # ipsw class-dump CLI Reference
 
-`ipsw` (blacktop/ipsw) is a comprehensive iOS/macOS research toolkit. Its `class-dump` subcommand extracts Objective-C and Swift class information from Mach-O binaries, replacing the legacy `class-dump` tool with better Swift support and active maintenance.
+`ipsw` (blacktop/ipsw) is a comprehensive iOS/macOS research toolkit. Its
+`class-dump` subcommand extracts Objective-C and Swift class information from
+Mach-O binaries, replacing the legacy `class-dump` tool with better Swift
+support and active maintenance.
 
 ## Installation
 
@@ -18,7 +21,8 @@ brew install blacktop/tap/ipsw
 ipsw class-dump [options] <mach-o-file>
 ```
 
-Input can be a Mach-O executable, `.dylib`, `.framework` binary, or an `.app` bundle.
+Input can be a Mach-O executable, `.dylib`, `.framework` binary, or an `.app`
+bundle.
 
 ## Key Options
 
@@ -122,7 +126,8 @@ Key information:
 
 ## Working with Swift Binaries
 
-`ipsw class-dump` has improved support for Swift compared to the legacy `class-dump` tool.
+`ipsw class-dump` has improved support for Swift compared to the legacy
+`class-dump` tool.
 
 ### What ipsw class-dump shows for Swift
 
@@ -203,14 +208,16 @@ Some iOS apps use obfuscation tools (iXGuard, SwiftShield, etc.).
 - **UIKit class names** — `UIViewController`, `UITableView`, etc.
 - **Framework method names** — system APIs keep their names
 - **Protocol conformances** — often preserved for runtime use
-- **Selector names** — Objective-C selectors must be preserved for message dispatch
+- **Selector names** — Objective-C selectors must be preserved for message
+  dispatch
 - **Bundle identifiers** — in Info.plist
 - **Entitlements** — must be valid for code signing
 
 ### Strategy for obfuscated apps
 
 1. Use `strings` to find URLs, keys, and readable content
-2. Follow UIKit subclass hierarchies (ViewControllers are usually named in storyboards)
+2. Follow UIKit subclass hierarchies (ViewControllers are usually named in
+   storyboards)
 3. Look at linked frameworks for known networking libraries
 4. Search for selector names — `@selector(didReceiveData:)` etc.
 5. Use Frida for dynamic analysis at runtime

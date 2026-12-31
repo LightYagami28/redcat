@@ -6,7 +6,10 @@ verified: 2026-07-27
 
 # Producing Threat Intelligence
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 Intelligence is not a pile of indicators — it is analysis that reduces a
 decision-maker's uncertainty. An IOC with no context, no confidence, and no

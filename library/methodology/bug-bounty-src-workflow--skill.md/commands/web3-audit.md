@@ -90,7 +90,8 @@ grep -rn "function deposit\|function mint\|function withdraw\|function redeem" c
 
 ## Step 4: Off-By-One (22% of Highs)
 
-Mental test: For EVERY `if (A > B)`: "What happens when A == B?" Is that correct?
+Mental test: For EVERY `if (A > B)`: "What happens when A == B?" Is that
+correct?
 
 ```bash
 # Boundary comparisons
@@ -133,7 +134,8 @@ Check:
 
 - Does `mint()` call the same validation as `deposit()`?
 - Does `transfer()` move lock records along with shares?
-- Is there a `_decimalsOffset()` virtual shares defense against first-depositor attack?
+- Is there a `_decimalsOffset()` virtual shares defense against first-depositor
+  attack?
 
 ## Step 7: Reentrancy
 
@@ -154,7 +156,8 @@ Check: Does every function that transfers ETH or ERC20 follow CEI order?
 grep -rn "getReserves\|getAmountsOut\|slot0\b" contracts/ -A5
 ```
 
-Check: Any spot price reading from Uniswap reserves/slot0? → flash loan manipulatable.
+Check: Any spot price reading from Uniswap reserves/slot0? → flash loan
+manipulatable.
 
 ## Step 9: Signature Replay
 

@@ -22,7 +22,8 @@ Review the implementation for concrete security risks.
 reads: implementation.md
 output: review.md
 
-Review the implementation for correctness, regression risk, and missing validation.
+Review the implementation for correctness, regression risk, and missing
+validation.
 
 ## implementation-worker
 

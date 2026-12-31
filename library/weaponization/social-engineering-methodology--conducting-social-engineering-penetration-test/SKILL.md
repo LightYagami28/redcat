@@ -68,15 +68,25 @@ mitre_f3:
 
 # Conducting Social Engineering Penetration Test
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## Overview
 
-Social engineering penetration testing assesses an organization's human attack surface through controlled simulation of real-world deception techniques. According to Verizon DBIR 2024, the human element is involved in approximately 68% of all breaches, with phishing remaining the dominant initial access vector. This skill covers phishing, vishing (voice phishing), smishing (SMS phishing), and physical pretexting campaigns using tools like GoPhish, the Social Engineer Toolkit (SET), and Evilginx.
+Social engineering penetration testing assesses an organization's human attack
+surface through controlled simulation of real-world deception techniques.
+According to Verizon DBIR 2024, the human element is involved in approximately
+68% of all breaches, with phishing remaining the dominant initial access vector.
+This skill covers phishing, vishing (voice phishing), smishing (SMS phishing),
+and physical pretexting campaigns using tools like GoPhish, the Social Engineer
+Toolkit (SET), and Evilginx.
 
 ## When to Use
 
-- When conducting security assessments that involve conducting social engineering penetration test
+- When conducting security assessments that involve conducting social
+  engineering penetration test
 - When following incident response procedures for related security events
 - When performing scheduled security testing or auditing activities
 - When validating security controls through hands-on testing
@@ -368,6 +378,7 @@ Physical Assessment:
 
 - GoPhish: <https://getgophish.com/>
 - Evilginx2: <https://github.com/kgretzky/evilginx2>
-- Social Engineer Toolkit: <https://github.com/trustedsec/social-engineer-toolkit>
+- Social Engineer Toolkit:
+  <https://github.com/trustedsec/social-engineer-toolkit>
 - Verizon DBIR: <https://www.verizon.com/business/resources/reports/dbir/>
 - NIST SP 800-61: Computer Security Incident Handling Guide

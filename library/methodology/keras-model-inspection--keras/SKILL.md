@@ -9,9 +9,13 @@ metadata:
 
 # Keras
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-High-level model inspection when the artifact speaks layers, configs, and summaries.
+High-level model inspection when the artifact speaks layers, configs, and
+summaries.
 
 ## When to use Keras
 
@@ -54,17 +58,23 @@ for layer in model.layers:
 
 ## Practical Notes
 
-- Use `compile=False` when you only need inspection; it avoids unnecessary optimizer/loss restoration.
-- Keep `safe_mode=True` unless you are intentionally loading trusted custom objects that require otherwise.
-- `model.summary()` is the quickest overview; `get_config()` is better for structured downstream tooling.
+- Use `compile=False` when you only need inspection; it avoids unnecessary
+  optimizer/loss restoration.
+- Keep `safe_mode=True` unless you are intentionally loading trusted custom
+  objects that require otherwise.
+- `model.summary()` is the quickest overview; `get_config()` is better for
+  structured downstream tooling.
 
 ## Caveats
 
-- Custom layers, losses, or metrics may require explicit `custom_objects` support.
-- SavedModel, `.keras`, and old `.h5` artifacts do not behave identically across all environments.
+- Custom layers, losses, or metrics may require explicit `custom_objects`
+  support.
+- SavedModel, `.keras`, and old `.h5` artifacts do not behave identically across
+  all environments.
 - Deserialization of untrusted custom objects is a real risk; stay conservative.
 
 ## Resources
 
 No bundled `scripts/`, `references/`, or `assets/`.
-Use the official Keras saving and serialization documentation for format differences and `safe_mode` behavior.
+Use the official Keras saving and serialization documentation for format
+differences and `safe_mode` behavior.

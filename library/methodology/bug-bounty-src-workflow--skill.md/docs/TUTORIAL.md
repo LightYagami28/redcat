@@ -153,7 +153,8 @@ HTTP 302  Location: https://evil.example/
 ```
 
 The server happily redirects to any external host — perfect phishing primitive,
-chain it into an OAuth flow and you have account takeover. **Medium** standalone,
+chain it into an OAuth flow and you have account takeover. **Medium**
+standalone,
 **Critical** when chained.
 
 ### 3. SSRF — `/fetch?url=`

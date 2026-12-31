@@ -10,13 +10,17 @@ metadata:
 
 **放弃之前，先谷歌一下如何解决这个问题。**
 
-Harbor 是企业级私有容器镜像仓库——提供镜像托管、漏洞扫描、签名验证、复制策略、Robot Account 等功能。默认管理员账户 `admin/Harbor12345` 在大量部署中未被修改，一旦获取管理员权限，攻击者可枚举并拉取所有项目镜像、从镜像层中提取硬编码凭据（环境变量/配置文件/私钥）、注入后门镜像实施供应链攻击、创建 Webhook 进行事件监控与数据外传、利用复制策略将镜像窃取到攻击者控制的 Registry、创建 Robot Account 实现持久化访问。
+Harbor 是企业级私有容器镜像仓库——提供镜像托管、漏洞扫描、签名验证、复制策略、Robot Account 等功能。默认管理员账户
+`admin/Harbor12345`
+在大量部署中未被修改，一旦获取管理员权限，攻击者可枚举并拉取所有项目镜像、从镜像层中提取硬编码凭据（环境变量/配置文件/私钥）、注入后门镜像实施供应链攻击、创建
+Webhook 进行事件监控与数据外传、利用复制策略将镜像窃取到攻击者控制的 Registry、创建 Robot Account 实现持久化访问。
 
 ## 深入参考
 
 识别到具体攻击路径后，加载参考文档获取完整命令与利用 Payload：
 
-- API 调用、镜像分析、注入模板、Webhook/复制策略配置 → 读 [references/attack-techniques.md](references/attack-techniques.md)
+- API 调用、镜像分析、注入模板、Webhook/复制策略配置 → 读
+  [references/attack-techniques.md](references/attack-techniques.md)
 
 ## Phase 1: 服务发现与版本识别
 
@@ -215,7 +219,8 @@ mkdir image-layers && tar xf image.tar -C image-layers/
 | `/run/secrets/*` | Docker Secrets |
 | `ENV` 指令 | 环境变量中的凭据 |
 
-→ 读 [references/attack-techniques.md](references/attack-techniques.md) 获取自动化凭据搜索脚本
+→ 读 [references/attack-techniques.md](references/attack-techniques.md)
+获取自动化凭据搜索脚本
 
 ## Phase 6: 镜像后门注入（供应链攻击）
 
@@ -255,7 +260,8 @@ docker push TARGET/PROJECT/IMAGE:latest
 - 使用已存在的基础镜像 layer 避免新增可疑层
 - 保持原始 ENTRYPOINT/CMD 不变，通过 `LD_PRELOAD` 或 init 脚本注入
 
-→ 读 [references/attack-techniques.md](references/attack-techniques.md) 获取完整后门 Dockerfile 模板
+→ 读 [references/attack-techniques.md](references/attack-techniques.md) 获取完整后门
+Dockerfile 模板
 
 ## Phase 7: Webhook 滥用
 
@@ -339,7 +345,8 @@ curl -sk -X POST -u admin:Harbor12345 \
   }'
 ```
 
-→ 读 [references/attack-techniques.md](references/attack-techniques.md) 获取自动触发与增量窃取配置
+→ 读 [references/attack-techniques.md](references/attack-techniques.md)
+获取自动触发与增量窃取配置
 
 ## Phase 9: Robot Account 持久化
 

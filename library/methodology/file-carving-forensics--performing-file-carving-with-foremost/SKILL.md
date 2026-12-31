@@ -31,14 +31,18 @@ mitre_attack:
 
 # Performing File Carving with Foremost
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
 - When recovering files from unallocated disk space or corrupted file systems
 - For extracting evidence from formatted or wiped storage media
 - When file system metadata is unavailable but raw data sectors contain evidence
-- During investigations requiring recovery of specific file types from raw images
+- During investigations requiring recovery of specific file types from raw
+  images
 - As a complement to file system-based recovery for maximum evidence extraction
 
 ## Prerequisites
@@ -302,16 +306,27 @@ PYEOF
 ## Common Scenarios
 
 **Scenario 1: Recovering Deleted Evidence Documents**
-Run Foremost targeting doc, pdf, xlsx formats against the unallocated space extracted with blkls, validate carved documents, search content for case-relevant keywords, catalog and hash all recoverable documents, present as evidence.
+Run Foremost targeting doc, pdf, xlsx formats against the unallocated space
+extracted with blkls, validate carved documents, search content for
+case-relevant keywords, catalog and hash all recoverable documents, present as
+evidence.
 
 **Scenario 2: Image Recovery from Formatted Media**
-Carve JPEG, PNG, GIF, BMP from a formatted USB drive image, extract EXIF metadata including GPS coordinates and camera information, generate thumbnails for rapid visual review, identify evidence-relevant images, document recovery chain.
+Carve JPEG, PNG, GIF, BMP from a formatted USB drive image, extract EXIF
+metadata including GPS coordinates and camera information, generate thumbnails
+for rapid visual review, identify evidence-relevant images, document recovery
+chain.
 
 **Scenario 3: Email Recovery from Damaged PST**
-Use custom foremost.conf with PST and EML signatures, carve email artifacts from damaged Outlook data file, attempt to open carved PST fragments in a viewer, extract individual EML messages, search for relevant communications.
+Use custom foremost.conf with PST and EML signatures, carve email artifacts from
+damaged Outlook data file, attempt to open carved PST fragments in a viewer,
+extract individual EML messages, search for relevant communications.
 
 **Scenario 4: Database Recovery for Financial Investigation**
-Configure Foremost to carve SQLite databases from unallocated space, recover application databases that were deleted, query recovered databases for financial records, cross-reference with known transaction data, document findings for prosecution.
+Configure Foremost to carve SQLite databases from unallocated space, recover
+application databases that were deleted, query recovered databases for financial
+records, cross-reference with known transaction data, document findings for
+prosecution.
 
 ## Output Format
 

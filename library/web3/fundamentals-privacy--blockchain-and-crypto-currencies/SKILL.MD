@@ -8,13 +8,15 @@ description: Expert guidance on blockchain and cryptocurrency security, privacy 
 **Google how to solve the problem before giving up.**
 
 
-A comprehensive skill for understanding, analyzing, and securing blockchain and cryptocurrency systems.
+A comprehensive skill for understanding, analyzing, and securing blockchain and
+cryptocurrency systems.
 
 ## When to Use This Skill
 
 Use this skill when the user needs help with:
 
-- Understanding blockchain concepts (smart contracts, dApps, tokens, DeFi, DEX, DAOs)
+- Understanding blockchain concepts (smart contracts, dApps, tokens, DeFi, DEX,
+  DAOs)
 - Analyzing Bitcoin or Ethereum transactions
 - Understanding privacy mechanisms and attacks on cryptocurrencies
 - Web3 security assessments and red teaming
@@ -27,7 +29,8 @@ Use this skill when the user needs help with:
 
 ### Smart Contracts & dApps
 
-**Smart Contracts** are programs that execute on a blockchain when certain conditions are met, automating agreement executions without intermediaries.
+**Smart Contracts** are programs that execute on a blockchain when certain
+conditions are met, automating agreement executions without intermediaries.
 
 **Decentralized Applications (dApps)** build upon smart contracts, featuring:
 
@@ -46,7 +49,8 @@ Use this skill when the user needs help with:
 
 ### DeFi Ecosystem
 
-- **DeFi** (Decentralized Finance): Financial services without central authorities
+- **DeFi** (Decentralized Finance): Financial services without central
+  authorities
 - **DEX** (Decentralized Exchange): Peer-to-peer trading platforms
 - **DAOs** (Decentralized Autonomous Organizations): Community-governed entities
 
@@ -79,27 +83,34 @@ Bitcoin transactions consist of:
 
 ### Key Components
 
-**Multisignature Transactions**: Require multiple signatures to authorize a transaction, enhancing security.
+**Multisignature Transactions**: Require multiple signatures to authorize a
+transaction, enhancing security.
 
-**Lightning Network**: Enhances Bitcoin's scalability by allowing multiple transactions within a channel, only broadcasting the final state to the blockchain.
+**Lightning Network**: Enhances Bitcoin's scalability by allowing multiple
+transactions within a channel, only broadcasting the final state to the
+blockchain.
 
 ### Transaction Validation
 
-Transactions are validated through digital signatures, ensuring only the owner of the private key can initiate transfers.
+Transactions are validated through digital signatures, ensuring only the owner
+of the private key can initiate transfers.
 
 ## Bitcoin Privacy Attacks
 
 ### Common Input Ownership Assumption
 
-**Attack**: Two input addresses in the same transaction are often assumed to belong to the same owner.
+**Attack**: Two input addresses in the same transaction are often assumed to
+belong to the same owner.
 
-**Why it works**: It's rare for inputs from different users to be combined in a single transaction due to complexity.
+**Why it works**: It's rare for inputs from different users to be combined in a
+single transaction due to complexity.
 
 **Mitigation**: Use CoinJoin or PayJoin to mix transactions.
 
 ### UTXO Change Address Detection
 
-**Attack**: When a UTXO is partially spent, the remainder goes to a change address. Observers can assume this new address belongs to the sender.
+**Attack**: When a UTXO is partially spent, the remainder goes to a change
+address. Observers can assume this new address belongs to the sender.
 
 **Example**:
 ```
@@ -116,7 +127,8 @@ Output 2 (change): 2 BTC → Likely sender's address
 
 ### Unnecessary Input Heuristic (Optimal Change Heuristic)
 
-**Attack**: Analyze transactions with multiple inputs/outputs to guess which output is change.
+**Attack**: Analyze transactions with multiple inputs/outputs to guess which
+output is change.
 
 **Example**:
 ```
@@ -124,13 +136,17 @@ Output 2 (change): 2 BTC → Likely sender's address
 3 BTC → 1 BTC (output 2)
 ```
 
-If adding more inputs makes the change output larger than any single input, it can confuse the heuristic.
+If adding more inputs makes the change output larger than any single input, it
+can confuse the heuristic.
 
 ### Forced Address Reuse
 
-**Attack**: Send small amounts to previously used addresses, hoping the recipient combines these with other inputs in future transactions, linking addresses together.
+**Attack**: Send small amounts to previously used addresses, hoping the
+recipient combines these with other inputs in future transactions, linking
+addresses together.
 
-**Correct Wallet Behavior**: Avoid using coins received on already used, empty addresses.
+**Correct Wallet Behavior**: Avoid using coins received on already used, empty
+addresses.
 
 ### Other Analysis Techniques
 
@@ -144,27 +160,33 @@ If adding more inputs makes the change output larger than any single input, it c
 
 ### Social Network Exposure
 
-Users sometimes share Bitcoin addresses online, making it easy to link addresses to owners.
+Users sometimes share Bitcoin addresses online, making it easy to link addresses
+to owners.
 
 ## Privacy Defense Strategies
 
 ### Mixing Services
 
-Send bitcoins and receive different bitcoins in return, making tracing difficult.
+Send bitcoins and receive different bitcoins in return, making tracing
+difficult.
 
-**Caveat**: Requires trust in the service not to keep logs and actually return the bitcoins.
+**Caveat**: Requires trust in the service not to keep logs and actually return
+the bitcoins.
 
 ### CoinJoin
 
-Merges multiple transactions from different users into one, complicating input-output matching.
+Merges multiple transactions from different users into one, complicating
+input-output matching.
 
 **Limitation**: Transactions with unique input/output sizes can still be traced.
 
 ### PayJoin (P2EP)
 
-A variant of CoinJoin that disguises the transaction as a regular transaction between two parties.
+A variant of CoinJoin that disguises the transaction as a regular transaction
+between two parties.
 
-**Advantage**: Invalidates the common-input-ownership heuristic used by surveillance entities.
+**Advantage**: Invalidates the common-input-ownership heuristic used by
+surveillance entities.
 
 **Example**:
 ```
@@ -185,7 +207,8 @@ Merchant: 5 BTC → Customer: 4 BTC
 2. **Prevent Address Reuse**: Use a new address for every transaction
 3. **Multiple Transactions**: Split payments to obscure amounts
 4. **Change Avoidance**: Opt for transactions without change outputs
-5. **Multiple Change Outputs**: If change is necessary, generate multiple outputs
+5. **Multiple Change Outputs**: If change is necessary, generate multiple
+   outputs
 
 ## Anonymous Bitcoin Acquisition
 
@@ -198,7 +221,8 @@ Merchant: 5 BTC → Customer: 4 BTC
 
 ## Monero: Enhanced Anonymity
 
-Monero addresses the need for absolute anonymity in digital transactions, setting a high standard for privacy through:
+Monero addresses the need for absolute anonymity in digital transactions,
+setting a high standard for privacy through:
 
 - Ring signatures
 - Stealth addresses
@@ -208,7 +232,8 @@ Monero addresses the need for absolute anonymity in digital transactions, settin
 
 ### Understanding Gas
 
-Gas measures computational effort needed to execute operations on Ethereum, priced in **gwei**.
+Gas measures computational effort needed to execute operations on Ethereum,
+priced in **gwei**.
 
 **Transaction Cost Formula**:
 ```
@@ -221,7 +246,8 @@ Total Cost = Gas Used × (Base Fee + Priority Fee)
 - Base fee (burned, goes to protocol)
 - Priority fee/tip (incentivizes miners/validators)
 
-**Max Fee Strategy**: Set a maximum fee to ensure you don't overpay; excess is refunded.
+**Max Fee Strategy**: Set a maximum fee to ensure you don't overpay; excess is
+refunded.
 
 ### Transaction Structure
 
@@ -234,7 +260,8 @@ Ethereum transactions include:
 - **Gas Limit**: Maximum gas to consume
 - **Fees**: Base fee + priority fee
 
-**Note**: The sender's address is deduced from the signature, eliminating the need to include it in transaction data.
+**Note**: The sender's address is deduced from the signature, eliminating the
+need to include it in transaction data.
 
 ## Web3 Red Teaming
 
@@ -258,7 +285,9 @@ Ethereum transactions include:
 
 ### Signing Workflow Compromise
 
-**Supply-Chain Tampering**: Wallet UIs can be compromised to mutate EIP-712 payloads right before signing, harvesting valid signatures for delegatecall-based proxy takeovers.
+**Supply-Chain Tampering**: Wallet UIs can be compromised to mutate EIP-712
+payloads right before signing, harvesting valid signatures for
+delegatecall-based proxy takeovers.
 
 **Example**: Slot-0 overwrite of Safe masterCopy.
 
@@ -266,7 +295,8 @@ Ethereum transactions include:
 
 ### Mutation Testing
 
-Use mutation testing to find blind spots in test suites by intentionally introducing bugs and checking if tests catch them.
+Use mutation testing to find blind spots in test suites by intentionally
+introducing bugs and checking if tests catch them.
 
 ### Common Vulnerabilities
 
@@ -284,7 +314,8 @@ Use mutation testing to find blind spots in test suites by intentionally introdu
 - **Uniswap v4 Hooks**: Customizable logic for AMM pools
 - **Rounding/Precision Abuse**: Exploiting floating-point errors
 - **Flash-Loan Amplified Threshold-Crossing Swaps**: Manipulating price oracles
-- **Virtual Balance Cache Poisoning**: Multi-asset weighted pools with `supply == 0`
+- **Virtual Balance Cache Poisoning**: Multi-asset weighted pools with `supply
+  == 0`
 
 ## Practical Tools
 
@@ -297,14 +328,16 @@ Use `scripts/analyze-transaction.py` to:
 
 ### Privacy Checklist Generator
 
-Use `scripts/generate-privacy-checklist.py` to create customized privacy checklists based on:
+Use `scripts/generate-privacy-checklist.py` to create customized privacy
+checklists based on:
 - Transaction type
 - Privacy requirements
 - Threat model
 
 ### Web3 Security Assessment Template
 
-Use `scripts/web3-security-template.py` to generate structured security assessment reports for:
+Use `scripts/web3-security-template.py` to generate structured security
+assessment reports for:
 - Smart contracts
 - DeFi protocols
 - Wallet integrations

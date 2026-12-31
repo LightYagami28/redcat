@@ -7,7 +7,10 @@ description: Use this skill whenever you need to search for leaked credentials, 
 
 **Google how to solve the problem before giving up.**
 
-This skill helps you enumerate and search across platforms that allow searching for code (literal strings or regex patterns) in thousands or millions of repositories. This is essential for finding leaked information, exposed secrets, and vulnerability patterns during security assessments.
+This skill helps you enumerate and search across platforms that allow searching
+for code (literal strings or regex patterns) in thousands or millions of
+repositories. This is essential for finding leaked information, exposed secrets,
+and vulnerability patterns during security assessments.
 
 ## When to Use This Skill
 
@@ -15,7 +18,8 @@ This skill helps you enumerate and search across platforms that allow searching 
 - You need to search for specific vulnerability patterns across multiple repos
 - You're doing external reconnaissance on a company's codebase
 - You want to check if sensitive information was accidentally committed
-- You're hunting for API keys, passwords, tokens, or other secrets in public repos
+- You're hunting for API keys, passwords, tokens, or other secrets in public
+  repos
 
 ## Available Code Search Platforms
 
@@ -138,7 +142,8 @@ type:file language:python
 
 ### ⚠️ Check All Branches
 
-When you find a repo with potential leaks, **don't just check the main branch**. Secrets might be in:
+When you find a repo with potential leaks, **don't just check the main branch**.
+Secrets might be in:
 
 - Other branches
 - Old commits that were "removed" but still in history
@@ -226,9 +231,11 @@ Keep track of:
 2. **Search multiple platforms** - different platforms index different repos
 3. **Check commit history** - deleted files still contain secrets in history
 4. **Look for patterns** - companies often use similar naming conventions
-5. **Search in multiple languages** - credentials might be in comments, config files, or code
+5. **Search in multiple languages** - credentials might be in comments, config
+   files, or code
 6. **Use wildcards** - "*key*" or "*secret*" can catch variations
-7. **Check environment files** - .env, .env.example, config files often contain secrets
+7. **Check environment files** - .env, .env.example, config files often contain
+   secrets
 
 ## Related Reconnaissance
 

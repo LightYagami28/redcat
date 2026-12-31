@@ -2,30 +2,40 @@
 
 ## Overview
 
-Path traversal in JSON body params — underreported arbitrary file read class. Buried in structured payload vs query/form → automated scanners skip.
+Path traversal in JSON body params — underreported arbitrary file read class.
+Buried in structured payload vs query/form → automated scanners skip.
 
-Severity: **P2–P3** (arbitrary file read). Escalates when traversal reaches secrets, creds, private keys.
+Severity: **P2–P3** (arbitrary file read). Escalates when traversal reaches
+secrets, creds, private keys.
 
-Winning payload: mixed separators (`..\\//`) + null-byte (`\;%00`) + sufficient depth → bypasses validators handling encodings individually but failing on composites.
+Winning payload: mixed separators (`..\\//`) + null-byte (`\;%00`) + sufficient
+depth → bypasses validators handling encodings individually but failing on
+composites.
 
 ---
 
 ## Indicators of Vulnerability
 
-- `Content-Type: application/json` with keys like `page`, `path`, `file`, `template`, `include`, `resource`, `doc`, `view`, `module`, `src`
+- `Content-Type: application/json` with keys like `page`, `path`, `file`,
+  `template`, `include`, `resource`, `doc`, `view`, `module`, `src`
 - Value resembles relative path (e.g., `"file": "reports/summary"`)
-- Response returns rendered file content, or response time/size changes when value altered
+- Response returns rendered file content, or response time/size changes when
+  value altered
 - Errors reference filesystem paths
 
 ---
 
 ## Exploitation Methodology
 
-1. Proxy via Caido. Flag every request: `Content-Type: application/json` + JSON value resembles filename/path.
+1. Proxy via Caido. Flag every request: `Content-Type: application/json` + JSON
+   value resembles filename/path.
 2. Confirm param reflects in/influences response before traversal.
 3. Canonical traversal first: `"file": "../../../etc/passwd"`
-4. Escalate through encoding variants. Mixed-separator + null-byte most likely to defeat custom validation.
-5. Automate with Caido Automate: mark JSON value as payload position. Load `SecLists/Fuzzing/LFI/LFI-Jhaddix.txt`. Match: `root:`, `[extensions]`, `[fonts]`, `[Mail]`.
+4. Escalate through encoding variants. Mixed-separator + null-byte most likely
+   to defeat custom validation.
+5. Automate with Caido Automate: mark JSON value as payload position. Load
+   `SecLists/Fuzzing/LFI/LFI-Jhaddix.txt`. Match: `root:`, `[extensions]`,
+   `[fonts]`, `[Mail]`.
 
 ---
 
@@ -111,9 +121,14 @@ C:\Users\Administrator\.ssh\id_rsa
 
 ## Key Takeaways
 
-1. **JSON body params = scanner blind spot.** Manually inspect every JSON key with path-like value.
-2. **Mixed-separator + null-byte = primary bypass.** `..\\//..\\//..\\//{file}\;%00` exploits norm inconsistency + ext-stripping.
-3. **Single encoding variants fail on modern frameworks.** Double-encoded (`%252F`) and `....//` cover different validation logic.
+1. **JSON body params = scanner blind spot.** Manually inspect every JSON key
+   with path-like value.
+2. **Mixed-separator + null-byte = primary bypass.**
+   `..\\//..\\//..\\//{file}\;%00` exploits norm inconsistency + ext-stripping.
+3. **Single encoding variants fail on modern frameworks.** Double-encoded
+   (`%252F`) and `....//` cover different validation logic.
 4. **Depth matters:** start `../../..`, increase if app root deeply nested.
-5. **Null-byte termination** (`%00`, `%00.jpg`) still relevant for PHP/ext-appending frameworks.
-6. **Confirm with benign file** (`/etc/passwd`, `win.ini`) before targeting secrets.
+5. **Null-byte termination** (`%00`, `%00.jpg`) still relevant for
+   PHP/ext-appending frameworks.
+6. **Confirm with benign file** (`/etc/passwd`, `win.ini`) before targeting
+   secrets.

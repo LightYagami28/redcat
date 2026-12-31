@@ -5,9 +5,15 @@ description: "ffuf web fuzzing — directory brute-forcing, file discovery, subd
 
 # FFUF — Web Fuzzing Router
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-FFUF is fast Go-based web fuzzer for content discovery, parameter fuzzing, vhost enumeration, authenticated brute-forcing. `FUZZ` keyword replaced from wordlist; multi-wordlist modes (`clusterbomb`, `pitchfork`, `sniper`) cover combinatorial scenarios.
+FFUF is fast Go-based web fuzzer for content discovery, parameter fuzzing, vhost
+enumeration, authenticated brute-forcing. `FUZZ` keyword replaced from wordlist;
+multi-wordlist modes (`clusterbomb`, `pitchfork`, `sniper`) cover combinatorial
+scenarios.
 
 ## Reconnaissance & Detection
 
@@ -19,7 +25,10 @@ FFUF is fast Go-based web fuzzer for content discovery, parameter fuzzing, vhost
 | Authenticated app with bearer/session auth | Raw-request fuzzing for IDOR, hidden endpoints |
 | Login form with no CAPTCHA, generous rate | Credential brute-force (within program rules) |
 
-**Don't use ffuf when** target offers Swagger/OpenAPI spec (parse directly), app exposes GraphQL introspection (use that), or program forbids brute-force traffic. Use `hidden-parameters` and `brute-force-rate-limit-bypass` for adjacent scopes.
+**Don't use ffuf when** target offers Swagger/OpenAPI spec (parse directly), app
+exposes GraphQL introspection (use that), or program forbids brute-force
+traffic. Use `hidden-parameters` and `brute-force-rate-limit-bypass` for
+adjacent scopes.
 
 ## Exploitation Decision Tree
 
@@ -40,12 +49,29 @@ FFUF is fast Go-based web fuzzer for content discovery, parameter fuzzing, vhost
 
 ## Methodology
 
-1. **Pick right wordlist for scope**: SecLists Discovery/Web-Content for directories, Discovery/DNS for subdomains, Discovery/Web-Content/burp-parameter-names.txt for params. Wordlist quality dominates results — see `resources/WORDLISTS.md`.
-2. **Calibrate baseline first**: Run single known-bad request (`ffuf -w <(echo "definitely_not_real_99999") -u https://target/FUZZ -mc all`) to learn baseline status / size / words. Use to set filters (`-fs`, `-fc`, `-fw`). Auto-calibration (`-ac`) handles common case automatically — should be default.
-3. **Pick request mode**: Simple unauth GET → flag-based (`-u`, `-X`, `-d`, `-H`). Authenticated, multi-header, JSON body, or CSRF-protected → raw request file via `--request`. See `references/ffuf-authenticated-fuzzing.md`.
-4. **Tune for target's tolerance**: Production targets get `-rate` and `-p` jitter; lab targets can use `-t 100`. Program publishes rate limits → respect them. Responses degrade → throttle further before continuing.
-5. **Save and analyse**: Always `-o results.json -of json`. Use `resources/ffuf_helper.py analyze results.json` (or grep on size/status anomalies) to surface interesting endpoints — admin, api, backup, config, `.git`, `.env`, debug, console, error pages with stack traces or version banners.
-6. **Pivot on findings**: Interesting endpoint becomes next FUZZ target — recurse manually, fuzz params on it, switch to authenticated mode, etc. ffuf is discovery primitive, not final answer.
+1. **Pick right wordlist for scope**: SecLists Discovery/Web-Content for
+   directories, Discovery/DNS for subdomains,
+   Discovery/Web-Content/burp-parameter-names.txt for params. Wordlist quality
+   dominates results — see `resources/WORDLISTS.md`.
+2. **Calibrate baseline first**: Run single known-bad request (`ffuf -w <(echo
+   "definitely_not_real_99999") -u https://target/FUZZ -mc all`) to learn
+   baseline status / size / words. Use to set filters (`-fs`, `-fc`, `-fw`).
+   Auto-calibration (`-ac`) handles common case automatically — should be
+   default.
+3. **Pick request mode**: Simple unauth GET → flag-based (`-u`, `-X`, `-d`,
+   `-H`). Authenticated, multi-header, JSON body, or CSRF-protected → raw
+   request file via `--request`. See `references/ffuf-authenticated-fuzzing.md`.
+4. **Tune for target's tolerance**: Production targets get `-rate` and `-p`
+   jitter; lab targets can use `-t 100`. Program publishes rate limits → respect
+   them. Responses degrade → throttle further before continuing.
+5. **Save and analyse**: Always `-o results.json -of json`. Use
+   `resources/ffuf_helper.py analyze results.json` (or grep on size/status
+   anomalies) to surface interesting endpoints — admin, api, backup, config,
+   `.git`, `.env`, debug, console, error pages with stack traces or version
+   banners.
+6. **Pivot on findings**: Interesting endpoint becomes next FUZZ target —
+   recurse manually, fuzz params on it, switch to authenticated mode, etc. ffuf
+   is discovery primitive, not final answer.
 
 > **Adapt to context.** Methodology is preferred starting framework, not rigid checklist. Auto-calibration (`-ac`) is recommended default but not mandatory — if you specifically need raw output to spot low-volume anomaly, omit it. Methodology order: if you have baseline from prior recon, skip step 2; if target is known dev environment, skip stealth tuning. Pick flags that fit situation.
 

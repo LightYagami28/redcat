@@ -2,11 +2,17 @@
 
 ## Overview
 
-Document generation servers (e.g., Tornado-based) on Windows: three-variant unauth chain.
+Document generation servers (e.g., Tornado-based) on Windows: three-variant
+unauth chain.
 
-1. **Arbitrary file read via traversal** — `/fetch?filename=` concatenates user filename onto `java.io.tmpdir` without sanitization.
-2. **Auth bypass via raw URI vs normalized path** — auth filter uses `req.getRequestURI()` (raw), checks `/api/` prefix; `/api/../fetch` satisfies raw check (auth skipped), container normalizes to `/fetch`.
-3. **UNC path injection into LibreOffice path config for RCE + NetNTLM hash capture** — office path settable to attacker UNC; `restartServer()` triggers reload of malicious `soffice.exe`.
+1. **Arbitrary file read via traversal** — `/fetch?filename=` concatenates user
+   filename onto `java.io.tmpdir` without sanitization.
+2. **Auth bypass via raw URI vs normalized path** — auth filter uses
+   `req.getRequestURI()` (raw), checks `/api/` prefix; `/api/../fetch` satisfies
+   raw check (auth skipped), container normalizes to `/fetch`.
+3. **UNC path injection into LibreOffice path config for RCE + NetNTLM hash
+   capture** — office path settable to attacker UNC; `restartServer()` triggers
+   reload of malicious `soffice.exe`.
 
 Severity: **P1** — unauth RCE + cred capture on Windows.
 
@@ -68,7 +74,8 @@ if (isRestCall) {
 }
 ```
 
-`getRequestURI()` returns raw, un-normalized URI. Container normalizes separately for routing.
+`getRequestURI()` returns raw, un-normalized URI. Container normalizes
+separately for routing.
 
 ```http
 # Blocked:
@@ -142,8 +149,15 @@ template=../secretfolder/secret.txt
 
 ## Key Takeaways
 
-- **`getRequestURI()` must never be used for access control.** Returns raw URI. Use `getServletPath()` or `HttpServletRequest.getPathInfo()` (post-norm).
-- **File-serving endpoints need strict canonicalization.** Use `File.getCanonicalPath()` + base verification. Allowlist extensions as defence-in-depth.
-- **Windows path config fields must reject UNC.** Accepting `\\host\share\` = SSRF/RCE primitive.
-- **GWT method exposure.** Methods like `restartServer()` without authz → destructive actions remotely triggerable.
-- **UNC + restart = NTLM coercion.** Windows service directable to attacker UNC + restartable = NetNTLM coercion. SMB signing + outbound SMB firewall = mitigation.
+- **`getRequestURI()` must never be used for access control.** Returns raw URI.
+  Use `getServletPath()` or `HttpServletRequest.getPathInfo()` (post-norm).
+- **File-serving endpoints need strict canonicalization.** Use
+  `File.getCanonicalPath()` + base verification. Allowlist extensions as
+  defence-in-depth.
+- **Windows path config fields must reject UNC.** Accepting `\\host\share\` =
+  SSRF/RCE primitive.
+- **GWT method exposure.** Methods like `restartServer()` without authz →
+  destructive actions remotely triggerable.
+- **UNC + restart = NTLM coercion.** Windows service directable to attacker UNC
+  + restartable = NetNTLM coercion. SMB signing + outbound SMB firewall =
+  mitigation.

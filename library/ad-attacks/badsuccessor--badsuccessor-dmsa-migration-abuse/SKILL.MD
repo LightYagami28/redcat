@@ -11,7 +11,10 @@ description: Active Directory security assessment skill for the BadSuccessor pri
 
 ## Overview
 
-The **BadSuccessor** technique exploits a vulnerability in Windows Server 2025's Delegated Managed Service Accounts (dMSA) migration workflow. When an attacker can create dMSA objects in an OU and manipulate specific LDAP attributes, they can inherit privileges from any linked account—including Domain Admin.
+The **BadSuccessor** technique exploits a vulnerability in Windows Server 2025's
+Delegated Managed Service Accounts (dMSA) migration workflow. When an attacker
+can create dMSA objects in an OU and manipulate specific LDAP attributes, they
+can inherit privileges from any linked account—including Domain Admin.
 
 ### How It Works
 
@@ -20,7 +23,8 @@ The **BadSuccessor** technique exploits a vulnerability in Windows Server 2025's
 3. Sets `msDS-DelegatedMSAState` to `2` (completed)
 4. Authenticates as the dMSA and receives the linked account's token
 
-**No security patch exists** as of 2025. Only OU permission hardening mitigates this.
+**No security patch exists** as of 2025. Only OU permission hardening mitigates
+this.
 
 ## Prerequisites
 
@@ -55,12 +59,14 @@ Get-BadSuccessorOUPermissions.ps1 -Domain contoso.local
 The script checks each OU's `nTSecurityDescriptor` for:
 
 - `ADS_RIGHT_DS_CREATE_CHILD` (0x0001)
-- Object class: `msDS-DelegatedManagedServiceAccount` (GUID: 31ed51fa-77b1-4175-884a-5c6f3f6f34e8)
+- Object class: `msDS-DelegatedManagedServiceAccount` (GUID:
+  31ed51fa-77b1-4175-884a-5c6f3f6f34e8)
 
 ### Interpreting Results
 
 - **Vulnerable OU**: You can create dMSA objects here
-- **Target Account**: Any account you can link to (Administrator, Domain Admins members, etc.)
+- **Target Account**: Any account you can link to (Administrator, Domain Admins
+  members, etc.)
 - **Risk Level**: Higher if the OU is writable by low-privilege accounts
 
 ## Step 2: Exploitation
@@ -128,7 +134,8 @@ dir \\DC01\C$
 
 Correlate these events to identify BadSuccessor activity:
 
-1. **4741** (computer/service account creation) → **4662** (attribute modification) → **4624** (logon)
+1. **4741** (computer/service account creation) → **4662** (attribute
+   modification) → **4624** (logon)
 2. Alert on non-Tier-0 identities creating or editing dMSAs
 3. Monitor for dMSA objects linking to high-privilege accounts
 
@@ -140,8 +147,10 @@ XSIAM and similar platforms have ready-to-use queries for this technique.
 
 ### Immediate Actions
 
-1. **Audit OU Permissions**: Remove `Create Child` / `msDS-DelegatedManagedServiceAccount` from OUs that don't need it
-2. **Apply Least Privilege**: Only delegate service account management to trusted roles
+1. **Audit OU Permissions**: Remove `Create Child` /
+   `msDS-DelegatedManagedServiceAccount` from OUs that don't need it
+2. **Apply Least Privilege**: Only delegate service account management to
+   trusted roles
 3. **Enable Object Auditing**: On all OUs where dMSAs could be created
 
 ### Long-term Hardening
@@ -153,10 +162,12 @@ XSIAM and similar platforms have ready-to-use queries for this technique.
 
 ## References
 
-- [Unit42 – When Good Accounts Go Bad](https://unit42.paloaltonetworks.com/badsuccessor-attack-vector/)
+- [Unit42 – When Good Accounts Go
+  Bad](https://unit42.paloaltonetworks.com/badsuccessor-attack-vector/)
 - [SharpSuccessor PoC](https://github.com/logangoins/SharpSuccessor)
 - [BadSuccessor.ps1](https://github.com/LuemmelSec/Pentest-Tools-Collection/blob/main/tools/ActiveDirectory/BadSuccessor.ps1)
-- [NetExec BadSuccessor Module](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/badsuccessor.py)
+- [NetExec BadSuccessor
+  Module](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/badsuccessor.py)
 
 ## Related Techniques
 

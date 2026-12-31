@@ -2,24 +2,31 @@
 
 ## Overview
 
-JWT authorizing sensitive actions w/o signature validation → modify `uid` claim to target any user. Permissive CORS → cross-origin drive-by.
+JWT authorizing sensitive actions w/o signature validation → modify `uid` claim
+to target any user. Permissive CORS → cross-origin drive-by.
 
 ## Indicators of Vulnerability
 
-- Sensitive action endpoints (deactivation, deletion, password reset) accepting JWT via query param or `Authorization` header
+- Sensitive action endpoints (deactivation, deletion, password reset) accepting
+  JWT via query param or `Authorization` header
 - JWTs with user ID embedded in payload (`uid`, `sub`, `user_id`)
-- API endpoints returning `Access-Control-Allow-Origin: *` or reflecting request `Origin` without restriction
-- Server accepts modified tokens without rejecting mismatched signatures or `none` algorithm
+- API endpoints returning `Access-Control-Allow-Origin: *` or reflecting request
+  `Origin` without restriction
+- Server accepts modified tokens without rejecting mismatched signatures or
+  `none` algorithm
 
 ## Exploitation Methodology
 
-1. Authenticate as attacker account, initiate sensitive action (e.g., deactivation) through UI.
+1. Authenticate as attacker account, initiate sensitive action (e.g.,
+   deactivation) through UI.
 2. Intercept request in Caido, capture JWT `access_token`.
 3. Decode at `https://jwt.io/#debugger-io` — inspect payload for user ID claim.
-4. Modify claim to victim's user ID, re-encode (test with original signature, blank signature, and `alg: none`).
+4. Modify claim to victim's user ID, re-encode (test with original signature,
+   blank signature, and `alg: none`).
 5. Replay to sensitive endpoint with modified token.
 6. If server accepts → signature validation absent.
-7. Test CORS separately: cross-origin preflight or credentialed `fetch()` to confirm arbitrary origins permitted.
+7. Test CORS separately: cross-origin preflight or credentialed `fetch()` to
+   confirm arbitrary origins permitted.
 
 ## Example Requests and Responses
 
@@ -82,12 +89,17 @@ fetch('https://api.target.example.com/unregister?access_token=<MODIFIED_TOKEN>',
 ## Validation
 
 - Confirm victim account deactivated/deleted by attempting login after attack.
-- Confirm CORS: response includes permissive `Access-Control-Allow-Origin` for arbitrary `Origin`.
-- Demonstrate chain: cross-origin fetch with modified JWT → server acts on victim account → victim cannot log in.
+- Confirm CORS: response includes permissive `Access-Control-Allow-Origin` for
+  arbitrary `Origin`.
+- Demonstrate chain: cross-origin fetch with modified JWT → server acts on
+  victim account → victim cannot log in.
 
 ## Key Takeaways
 
 - Always validate JWT signatures server-side; never accept `alg: none`.
-- Sensitive destructive actions must authorize requesting user against resource owner — validating token format is not sufficient.
+- Sensitive destructive actions must authorize requesting user against resource
+  owner — validating token format is not sufficient.
 - CORS misconfigs on destructive endpoints enable cross-origin drive-by attacks.
-- When testing deactivation/deletion: decode JWT, swap user ID, replay with original signature, blank signature, and `alg: none` — any acceptance = missing validation.
+- When testing deactivation/deletion: decode JWT, swap user ID, replay with
+  original signature, blank signature, and `alg: none` — any acceptance =
+  missing validation.

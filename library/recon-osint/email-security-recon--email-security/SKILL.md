@@ -10,7 +10,10 @@ tags: [email, SPF, DKIM, DMARC, spoofing, SMTP, recon]
 
 # Email Security -- DMARC, SPF, DKIM
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
@@ -83,7 +86,9 @@ With `v=spf1 include:amazonses.com ~all`:
 
 ## Real-World Cases
 
-**Real-world case (CRITICAL)**: Political party -- DMARC p=none on both domains (DOMAIN_PLACEHOLDER_A, DOMAIN_PLACEHOLDER_B). SPF with include:amazonses.com (any SES account can send as the domain). Total email spoofing.
+**Real-world case (CRITICAL)**: Political party -- DMARC p=none on both domains
+(DOMAIN_PLACEHOLDER_A, DOMAIN_PLACEHOLDER_B). SPF with include:amazonses.com
+(any SES account can send as the domain). Total email spoofing.
 
 ## Pitfalls
 

@@ -56,15 +56,26 @@ nist_csf:
 ---
 # Building Phishing Reporting Button Workflow
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## Overview
 
-A phishing reporting button empowers users to flag suspicious emails directly from their email client, creating a critical feedback loop between end users and the security operations center. Microsoft's built-in Report button is now the recommended approach, replacing the deprecated Report Message and Report Phishing add-ins. When combined with automated triage using SOAR platforms, reported emails can be classified, IOCs extracted, and remediation actions taken within minutes. Organizations with effective phishing reporting programs see 70%+ report rates in phishing simulations.
+A phishing reporting button empowers users to flag suspicious emails directly
+from their email client, creating a critical feedback loop between end users and
+the security operations center. Microsoft's built-in Report button is now the
+recommended approach, replacing the deprecated Report Message and Report
+Phishing add-ins. When combined with automated triage using SOAR platforms,
+reported emails can be classified, IOCs extracted, and remediation actions taken
+within minutes. Organizations with effective phishing reporting programs see
+70%+ report rates in phishing simulations.
 
 ## When to Use
 
-- When deploying or configuring building phishing reporting button workflow capabilities in your environment
+- When deploying or configuring building phishing reporting button workflow
+  capabilities in your environment
 - When establishing security controls aligned to compliance requirements
 - When building or improving security architecture for this domain
 - When conducting security assessments that require this implementation
@@ -72,7 +83,8 @@ A phishing reporting button empowers users to flag suspicious emails directly fr
 ## Prerequisites
 
 - Microsoft 365 or Google Workspace with administrative access
-- SOAR platform or automation capability (Microsoft Sentinel, Splunk SOAR, Cortex XSOAR)
+- SOAR platform or automation capability (Microsoft Sentinel, Splunk SOAR,
+  Cortex XSOAR)
 - Dedicated reporting mailbox for phishing submissions
 - Email security gateway with message retraction capability
 - Security awareness training platform for feedback loop
@@ -90,7 +102,8 @@ A phishing reporting button empowers users to flag suspicious emails directly fr
 ### Step 2: Build Automated Triage Pipeline
 
 - Configure reporting mailbox monitored by SOAR platform
-- Auto-extract IOCs from reported emails: URLs, attachments, sender info, headers
+- Auto-extract IOCs from reported emails: URLs, attachments, sender info,
+  headers
 - Submit URLs to VirusTotal, URLScan.io for reputation check
 - Submit attachments to sandbox for dynamic analysis
 - Check sender against known threat intelligence feeds
@@ -123,7 +136,8 @@ A phishing reporting button empowers users to flag suspicious emails directly fr
 ## Tools & Resources
 
 - **Microsoft Report Button**: Built-in Outlook phishing reporting
-- **Cofense Reporter + Triage**: Enterprise phishing reporting and automated analysis
+- **Cofense Reporter + Triage**: Enterprise phishing reporting and automated
+  analysis
 - **KnowBe4 Phish Alert Button**: Integrated reporting with simulation platform
 - **Microsoft Sentinel**: SOAR automation for triage workflow
 - **Proofpoint CLEAR**: Closed-loop email analysis and response

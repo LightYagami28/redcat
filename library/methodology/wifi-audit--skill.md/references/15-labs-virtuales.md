@@ -2,11 +2,16 @@
 
 ## WiFiChallenge Lab
 
-Laboratorio virtualizado creado por r4ulcl que simula redes WiFi completas usando mac80211_hwsim. Permite practicar pentesting WiFi sin necesidad de adaptador WiFi fisico.
+Laboratorio virtualizado creado por r4ulcl que simula redes WiFi completas
+usando mac80211_hwsim. Permite practicar pentesting WiFi sin necesidad de
+adaptador WiFi fisico.
 
-- **Repo:** [github.com/r4ulcl/WiFiChallengeLab-docker](https://github.com/r4ulcl/WiFiChallengeLab-docker)
-- **Web:** [lab.wifichallenge.com](https://lab.wifichallenge.com/) (version online)
-- **Walkthrough:** [r4ulcl.com/posts/walkthrough-wifichallenge-lab-2.0/](https://r4ulcl.com/posts/walkthrough-wifichallenge-lab-2.0/)
+- **Repo:**
+  [github.com/r4ulcl/WiFiChallengeLab-docker](https://github.com/r4ulcl/WiFiChallengeLab-docker)
+- **Web:** [lab.wifichallenge.com](https://lab.wifichallenge.com/) (version
+  online)
+- **Walkthrough:**
+  [r4ulcl.com/posts/walkthrough-wifichallenge-lab-2.0/](https://r4ulcl.com/posts/walkthrough-wifichallenge-lab-2.0/)
 - **Redes simuladas:** OPN, WPA2-PSK, WPA3-SAE, WPA2/WPA3-Enterprise
 - **Requisitos minimos:** 4 CPU cores, 4 GB RAM
 
@@ -92,7 +97,8 @@ nmap -sn 192.168.122.0/24    # desde Kali
 
 ## mac80211_hwsim — Como Funciona
 
-`mac80211_hwsim` es un modulo del kernel Linux que simula radios 802.11 virtuales. Es la base de WiFiChallenge Lab y otros entornos de test.
+`mac80211_hwsim` es un modulo del kernel Linux que simula radios 802.11
+virtuales. Es la base de WiFiChallenge Lab y otros entornos de test.
 
 ### Documentacion oficial
 
@@ -116,7 +122,8 @@ sudo modprobe -r mac80211_hwsim
 ### Caracteristicas
 
 - Simula radios completas con soporte mac80211
-- Todas las herramientas standard funcionan (aircrack-ng, kismet, wireshark, etc.)
+- Todas las herramientas standard funcionan (aircrack-ng, kismet, wireshark,
+  etc.)
 - Monitor mode, inyeccion y active monitor mode funcionan
 - Puede simular cualquier canal (ignora regulaciones, porque no hay RF real)
 - Soporta multiples bandas y protocolos
@@ -134,7 +141,9 @@ sudo modprobe -r mac80211_hwsim
 | WIDS evasion | No aplica | Relevante en engagement real |
 | Driver bugs | No aplica | Comunes (RTL8812AU, etc.) |
 
-**Conclusion:** mac80211_hwsim es perfecto para aprender tecnicas y practicar comandos. No reemplaza la experiencia con hardware real para engagements profesionales, pero cubre ~80% de las habilidades necesarias.
+**Conclusion:** mac80211_hwsim es perfecto para aprender tecnicas y practicar
+comandos. No reemplaza la experiencia con hardware real para engagements
+profesionales, pero cubre ~80% de las habilidades necesarias.
 
 ---
 

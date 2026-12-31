@@ -6,7 +6,10 @@ verified: 2026-07-27
 
 # Testing Mobile IPC and Deep Links
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 Every exported component and registered URL scheme is a remote entry point that
 does not need the network. A malicious app on the same device — or a web page

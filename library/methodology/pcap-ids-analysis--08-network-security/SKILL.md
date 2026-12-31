@@ -8,11 +8,17 @@ tags: [cybersecurity, network, traffic-analysis, pcap, ids, ips, firewall, snort
 
 # Network Security & Traffic Analysis
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Purpose
 
-Enable Claude to assist with network security operations including traffic analysis from PCAP files, IDS/IPS rule authoring for Snort and Suricata, firewall rule auditing, network anomaly detection, and network architecture security reviews.
+Enable Claude to assist with network security operations including traffic
+analysis from PCAP files, IDS/IPS rule authoring for Snort and Suricata,
+firewall rule auditing, network anomaly detection, and network architecture
+security reviews.
 
 ---
 
@@ -395,10 +401,19 @@ python scripts/pcap_analyzer.py --file capture.pcap --detect-beaconing --output 
 
 **Encrypted-traffic-era analysis:**
 
-- **JA4+ fingerprinting** — adopt the JA4/JA4S/JA4H/JA4X suite (successor to JA3) to fingerprint clients, servers, and malware over TLS without decryption; pivot on these in Zeek/Suricata.
-- **QUIC / HTTP3** — parse QUIC (UDP/443); recognize that classic TCP-centric rules miss it. Inspect Initial packets and SNI where visible.
-- **Encrypted DNS** — detect DoH/DoT/DoQ usage and tunneling; baseline resolvers and flag rogue endpoints.
-- **Beaconing detection refinement** — jitter-aware interval analysis, byte-count regularity, and long-connection scoring (RITA-style) to surface C2 over HTTPS/QUIC.
-- **Zeek-first pipeline** — generate `conn`, `ssl`, `http`, `dns`, `x509`, and JA4 logs as the analysis substrate; write detections against Zeek notices.
+- **JA4+ fingerprinting** — adopt the JA4/JA4S/JA4H/JA4X suite (successor to
+  JA3) to fingerprint clients, servers, and malware over TLS without decryption;
+  pivot on these in Zeek/Suricata.
+- **QUIC / HTTP3** — parse QUIC (UDP/443); recognize that classic TCP-centric
+  rules miss it. Inspect Initial packets and SNI where visible.
+- **Encrypted DNS** — detect DoH/DoT/DoQ usage and tunneling; baseline resolvers
+  and flag rogue endpoints.
+- **Beaconing detection refinement** — jitter-aware interval analysis,
+  byte-count regularity, and long-connection scoring (RITA-style) to surface C2
+  over HTTPS/QUIC.
+- **Zeek-first pipeline** — generate `conn`, `ssl`, `http`, `dns`, `x509`, and
+  JA4 logs as the analysis substrate; write detections against Zeek notices.
 
-**Precision rule:** report flows with the 5-tuple, JA4 fingerprint, bytes/duration, and a confidence-scored verdict; provide both a Suricata rule and a Zeek detection where applicable.
+**Precision rule:** report flows with the 5-tuple, JA4 fingerprint,
+bytes/duration, and a confidence-scored verdict; provide both a Suricata rule
+and a Zeek detection where applicable.

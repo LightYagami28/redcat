@@ -7,17 +7,26 @@ description: Active Directory security assessment skill for detecting and exploi
 
 > Google how to solve the problem before giving up.
 
-A comprehensive guide for detecting and exploiting unconstrained delegation vulnerabilities in Active Directory environments.
+A comprehensive guide for detecting and exploiting unconstrained delegation
+vulnerabilities in Active Directory environments.
 
 ## What is Unconstrained Delegation?
 
-Unconstrained delegation is a feature that allows a Domain Administrator to configure any computer in the domain to receive and cache TGTs (Ticket Granting Tickets) from users who authenticate to it. When a user logs into a computer with unconstrained delegation enabled:
+Unconstrained delegation is a feature that allows a Domain Administrator to
+configure any computer in the domain to receive and cache TGTs (Ticket Granting
+Tickets) from users who authenticate to it. When a user logs into a computer
+with unconstrained delegation enabled:
 
-1. A copy of the user's TGT is sent inside the TGS provided by the Domain Controller
+1. A copy of the user's TGT is sent inside the TGS provided by the Domain
+   Controller
 2. The TGT is saved in memory in LSASS
-3. If you have Administrator privileges on that machine, you can dump the tickets and impersonate users anywhere in the domain
+3. If you have Administrator privileges on that machine, you can dump the
+   tickets and impersonate users anywhere in the domain
 
-**Critical Impact**: If a Domain Admin logs into a computer with unconstrained delegation enabled, and you have local admin privileges on that machine, you can dump the ticket and impersonate the Domain Admin anywhere (full domain compromise).
+**Critical Impact**: If a Domain Admin logs into a computer with unconstrained
+delegation enabled, and you have local admin privileges on that machine, you can
+dump the ticket and impersonate the Domain Admin anywhere (full domain
+compromise).
 
 ## Detection: Finding Unconstrained Delegation Computers
 
@@ -44,7 +53,8 @@ ADSearch.exe --search "(&(objectCategory=computer)(userAccountControl:1.2.840.11
 python3 scripts/find_unconstrained_computers.py --domain <DOMAIN> --dc-ip <DC_IP> <USER>:<PASS>
 ```
 
-**Note**: Domain Controllers always appear in unconstrained delegation results and might be useful for cross-domain attacks.
+**Note**: Domain Controllers always appear in unconstrained delegation results
+and might be useful for cross-domain attacks.
 
 ## Exploitation: Ticket Harvesting
 
@@ -79,7 +89,8 @@ Rubeus.exe ptt /ticket:<base64_ticket>
 
 ## Advanced: Force Authentication Attack
 
-If you compromise a computer with unconstrained delegation, you can trick other systems to authenticate to it, harvesting their TGTs.
+If you compromise a computer with unconstrained delegation, you can trick other
+systems to authenticate to it, harvesting their TGTs.
 
 ### Using SpoolSample (Print Server Coercion)
 
@@ -97,7 +108,9 @@ If you compromise a computer with unconstrained delegation, you can trick other 
 
 ## Advanced: Attacker-Created Computer Attack
 
-Modern domains often have `MachineAccountQuota > 0` (default 10), allowing authenticated users to create computer objects. Combined with `SeEnableDelegationPrivilege`, this enables a powerful attack chain.
+Modern domains often have `MachineAccountQuota > 0` (default 10), allowing
+authenticated users to create computer objects. Combined with
+`SeEnableDelegationPrivilege`, this enables a powerful attack chain.
 
 ### Complete Attack Flow
 
@@ -192,13 +205,17 @@ KRB5CCNAME=<captured_ccache_file> \
 
 ### Hardening Recommendations
 
-1. **Limit privileged logins**: Restrict DA/Admin logins to specific service accounts
-2. **Set sensitive flag**: Configure "Account is sensitive and cannot be delegated" for privileged accounts
-3. **Restrict delegation privilege**: Limit `SeEnableDelegationPrivilege` to minimal set
+1. **Limit privileged logins**: Restrict DA/Admin logins to specific service
+   accounts
+2. **Set sensitive flag**: Configure "Account is sensitive and cannot be
+   delegated" for privileged accounts
+3. **Restrict delegation privilege**: Limit `SeEnableDelegationPrivilege` to
+   minimal set
 4. **Disable computer creation**: Set `MachineAccountQuota=0` where feasible
 5. **Disable Print Spooler on DCs**: Removes PrinterBug attack vector
 6. **Enforce security features**: LDAP signing and channel binding
-7. **Monitor delegation changes**: Alert on UAC TRUSTED_FOR_DELEGATION modifications
+7. **Monitor delegation changes**: Alert on UAC TRUSTED_FOR_DELEGATION
+   modifications
 
 ## Quick Reference
 
@@ -232,8 +249,10 @@ KRB5CCNAME=<captured_ccache_file> \
 
 ## References
 
-- [harmj0y – S4U2Pwnage](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)
-- [ired.team – Domain compromise via unrestricted delegation](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/domain-compromise-via-unrestricted-kerberos-delegation)
+- [harmj0y –
+  S4U2Pwnage](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)
+- [ired.team – Domain compromise via unrestricted
+  delegation](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/domain-compromise-via-unrestricted-kerberos-delegation)
 - [krbrelayx](https://github.com/dirkjanm/krbrelayx)
 - [Impacket](https://github.com/fortra/impacket)
 - [BloodyAD](https://github.com/CravateRouge/bloodyAD)

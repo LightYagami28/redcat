@@ -6,7 +6,10 @@ verified: 2026-07-27
 
 # Analyzing Linux Persistence
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 Linux persistence mechanisms are spread across dozens of locations that no
 single tool checks comprehensively. The attacker needs only one you miss. The
@@ -27,7 +30,8 @@ userspace honor, in a sequence that catches the common before the exotic.
 - **Establishing persistence offensively** -- use `establishing-persistence`
 - **Actively escalating privileges** -- use `escalating-linux-privileges`
 - **The host is Windows** -- use `investigating-windows-endpoints`
-- **You have an acquired disk image, not a live host** -- use `analyzing-disk-images`
+- **You have an acquired disk image, not a live host** -- use
+  `analyzing-disk-images`
 - **Analyzing a recovered malware sample** -- use `analyzing-malware`
 
 ## Systemd Units

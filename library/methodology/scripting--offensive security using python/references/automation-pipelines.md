@@ -10,12 +10,20 @@
 
 ## Pipeline design principles
 
-A security automation pipeline is a chain of steps where each step takes structured input, performs a bounded action, and produces structured output. Design rules:
+A security automation pipeline is a chain of steps where each step takes
+structured input, performs a bounded action, and produces structured output.
+Design rules:
 
-- **Single responsibility per step:** each function or module does one thing. A step that scans, enriches, and reports cannot be tested or debugged independently.
-- **Explicit input/output contracts:** define the schema of what each step accepts and returns. Use dataclasses or TypedDict annotations. A pipeline that passes raw strings between steps will break silently.
-- **Idempotent where possible:** running a step twice on the same input should produce the same output or safely detect it has already run.
-- **Fail loudly at boundaries:** validate input at the start of each step. Do not let malformed data propagate — catch it at the step that received it.
+- **Single responsibility per step:** each function or module does one thing. A
+  step that scans, enriches, and reports cannot be tested or debugged
+  independently.
+- **Explicit input/output contracts:** define the schema of what each step
+  accepts and returns. Use dataclasses or TypedDict annotations. A pipeline that
+  passes raw strings between steps will break silently.
+- **Idempotent where possible:** running a step twice on the same input should
+  produce the same output or safely detect it has already run.
+- **Fail loudly at boundaries:** validate input at the start of each step. Do
+  not let malformed data propagate — catch it at the step that received it.
 
 ```python
 from dataclasses import dataclass
@@ -37,7 +45,8 @@ class ScanResult:
 
 ## API integration patterns
 
-Most threat intel and security APIs follow a common pattern: authenticate once, query by indicator, parse the response. Template:
+Most threat intel and security APIs follow a common pattern: authenticate once,
+query by indicator, parse the response. Template:
 
 ```python
 import os, requests, time
@@ -84,7 +93,8 @@ Common security APIs and their primary use in pipelines:
 
 ## Third-party tool integration
 
-Wrap CLI tools using `subprocess` with explicit argument lists — never shell=True with user-controlled input:
+Wrap CLI tools using `subprocess` with explicit argument lists — never
+shell=True with user-controlled input:
 
 ```python
 import subprocess, json, shutil
@@ -99,9 +109,12 @@ def run_nmap(target: str, ports: str = "1-1024", extra_args: list[str] = None) -
     return json.loads(result.stdout)
 ```
 
-Never construct the command with f-string interpolation of untrusted input — use a list and let subprocess handle quoting.
+Never construct the command with f-string interpolation of untrusted input — use
+a list and let subprocess handle quoting.
 
-For tools that produce non-JSON output (e.g., older Nmap XML, nikto), use `subprocess.PIPE` and parse with `xml.etree.ElementTree` or regex. Define the parsing in a dedicated function separate from the invocation.
+For tools that produce non-JSON output (e.g., older Nmap XML, nikto), use
+`subprocess.PIPE` and parse with `xml.etree.ElementTree` or regex. Define the
+parsing in a dedicated function separate from the invocation.
 
 Metasploit integration via `pymetasploit3`:
 
@@ -118,7 +131,8 @@ def run_msf_auxiliary(host: str, port: int, module: str) -> list[dict]:
     return []  # parse actual job output
 ```
 
-Metasploit RPC requires `msfrpcd` running. Treat all Metasploit interactions as requiring explicit authorization — modules that run exploits, not just scanners.
+Metasploit RPC requires `msfrpcd` running. Treat all Metasploit interactions as
+requiring explicit authorization — modules that run exploits, not just scanners.
 
 ## Reliability and error handling
 
@@ -140,7 +154,8 @@ class PipelineCheckpoint:
         self.path.write_text(json.dumps(self._data, indent=2))
 ```
 
-Use the checkpoint to skip completed targets on re-run. This makes long-running pipelines resumable without reprocessing expensive API calls.
+Use the checkpoint to skip completed targets on re-run. This makes long-running
+pipelines resumable without reprocessing expensive API calls.
 
 **Retry with backoff for transient errors:**
 
@@ -158,7 +173,8 @@ def with_retry(fn, max_attempts: int = 3, base_delay: float = 2.0):
             time.sleep(base_delay * (2 ** attempt))
 ```
 
-**Circuit breaker:** after 3 consecutive failures for a target, skip it and log it as degraded rather than blocking the whole pipeline.
+**Circuit breaker:** after 3 consecutive failures for a target, skip it and log
+it as degraded rather than blocking the whole pipeline.
 
 ## Monitoring and output
 
@@ -173,6 +189,9 @@ def emit(record: dict, stream=sys.stdout):
     print(json.dumps(record), file=stream, flush=True)
 ```
 
-Pipe to `jq` for filtering: `python pipeline.py | jq 'select(.open_ports | length > 0)'`
+Pipe to `jq` for filtering: `python pipeline.py | jq 'select(.open_ports |
+length > 0)'`
 
-At the end of a pipeline run, print a summary: total targets processed, findings count by severity, errors, and skipped targets. A pipeline that exits silently on partial failure is not useful in a security context.
+At the end of a pipeline run, print a summary: total targets processed, findings
+count by severity, errors, and skipped targets. A pipeline that exits silently
+on partial failure is not useful in a security context.

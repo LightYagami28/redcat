@@ -29,32 +29,47 @@ nist_csf:
 
 # Conducting Full-Scope Red Team Engagement
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Overview
 
-A full-scope red team engagement simulates real-world adversary behavior across all phases of the cyber kill chain — from initial reconnaissance through data exfiltration — to evaluate an organization's detection, prevention, and response capabilities. Unlike penetration testing, red team operations prioritize stealth, persistence, and objective-based scenarios that mimic advanced persistent threats (APTs).
+A full-scope red team engagement simulates real-world adversary behavior across
+all phases of the cyber kill chain — from initial reconnaissance through data
+exfiltration — to evaluate an organization's detection, prevention, and response
+capabilities. Unlike penetration testing, red team operations prioritize
+stealth, persistence, and objective-based scenarios that mimic advanced
+persistent threats (APTs).
 
 ## When to Use
 
-- When conducting security assessments that involve conducting full scope red team engagement
+- When conducting security assessments that involve conducting full scope red
+  team engagement
 - When following incident response procedures for related security events
 - When performing scheduled security testing or auditing activities
 - When validating security controls through hands-on testing
 
 ## Prerequisites
 
-- Written authorization (Rules of Engagement document) signed by executive leadership
-- Defined scope including in-scope/out-of-scope systems, escalation contacts, and emergency stop procedures
-- Threat intelligence on relevant adversary groups (e.g., APT29, FIN7, Lazarus Group)
-- Red team infrastructure: C2 servers, redirectors, phishing domains, payload development environment
-- Legal review confirming compliance with Computer Fraud and Abuse Act (CFAA) and local laws
+- Written authorization (Rules of Engagement document) signed by executive
+  leadership
+- Defined scope including in-scope/out-of-scope systems, escalation contacts,
+  and emergency stop procedures
+- Threat intelligence on relevant adversary groups (e.g., APT29, FIN7, Lazarus
+  Group)
+- Red team infrastructure: C2 servers, redirectors, phishing domains, payload
+  development environment
+- Legal review confirming compliance with Computer Fraud and Abuse Act (CFAA)
+  and local laws
 
 ## Engagement Phases
 
 ### Phase 1: Planning and Threat Modeling
 
-Map the engagement to specific MITRE ATT&CK tactics and techniques based on the threat profile:
+Map the engagement to specific MITRE ATT&CK tactics and techniques based on the
+threat profile:
 
 | Kill Chain Phase | MITRE ATT&CK Tactic | Example Techniques |
 | --- | --- | --- |
@@ -151,8 +166,10 @@ psexec.py domain/admin:password@fileserver.target.com
 Define and pursue specific objectives:
 
 1. **Domain Dominance**: Achieve Domain Admin access and DCSync credentials
-2. **Data Exfiltration**: Locate and exfiltrate crown jewel data (e.g., PII, financial records)
-3. **Business Impact Simulation**: Demonstrate ransomware deployment capability (without execution)
+2. **Data Exfiltration**: Locate and exfiltrate crown jewel data (e.g., PII,
+   financial records)
+3. **Business Impact Simulation**: Demonstrate ransomware deployment capability
+   (without execution)
 4. **Physical Access**: Badge cloning, tailgating, server room access
 
 ```bash
@@ -196,6 +213,9 @@ The report should include:
 
 - MITRE ATT&CK Framework: <https://attack.mitre.org/>
 - Red Team Guide: <https://redteam.guide/>
-- PTES (Penetration Testing Execution Standard): <http://www.pentest-standard.org/>
-- TIBER-EU Framework for Red Teaming: <https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/>
-- CBEST Intelligence-Led Testing: <https://www.bankofengland.co.uk/financial-stability/financial-sector-continuity>
+- PTES (Penetration Testing Execution Standard):
+  <http://www.pentest-standard.org/>
+- TIBER-EU Framework for Red Teaming:
+  <https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/>
+- CBEST Intelligence-Led Testing:
+  <https://www.bankofengland.co.uk/financial-stability/financial-sector-continuity>

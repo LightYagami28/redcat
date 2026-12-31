@@ -9,7 +9,10 @@ metadata:
 
 # Content Discovery & Parameter Mining
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > The hidden `/admin/v2/internal/` route is the bug. Find it.
 
@@ -96,7 +99,8 @@ dirsearch -u "$TARGET" \
 
 ## Wordlist strategy (CRITICAL)
 
-Default wordlists find what everyone finds. **Layer wordlists** for maximum coverage:
+Default wordlists find what everyone finds. **Layer wordlists** for maximum
+coverage:
 
 ```bash
 # Layer 1: standard
@@ -293,7 +297,8 @@ loot/target.com/fuzz/
 After fuzzing, focus on:
 
 1. **5xx responses** — server errors often leak stack traces, hostnames, paths.
-2. **403 responses** — try path canonicalization tricks (`//admin`, `/admin/./`, `/admin..;/`).
+2. **403 responses** — try path canonicalization tricks (`//admin`, `/admin/./`,
+   `/admin..;/`).
 3. **401 responses** — protected → can you bypass? See `[[auth-bypass]]`.
 4. **200 responses on unexpected paths** — may be admin/internal.
 5. **Different content-length on common endpoints** — fingerprints variants.
@@ -309,7 +314,8 @@ After fuzzing, focus on:
 ## Common pitfalls
 
 1. **Default wordlist only.** Misses tech-specific paths.
-2. **No size filter.** WAF returns same-size 200 for everything → false positives.
+2. **No size filter.** WAF returns same-size 200 for everything → false
+   positives.
 3. **Ignoring 403/401.** Often the most valuable findings.
 4. **Not throttling.** 200 threads → blocked or banned.
 5. **Skipping extensions.** `.bak`, `.old`, `.zip` are gold mines.
@@ -322,7 +328,8 @@ After fuzzing, focus on:
 | Standard | 50 | 100k | 1 hr | High |
 | Aggressive | 200 | 1M+ | 4+ hr | Maximum |
 
-For most BB programs, **stealth or standard**. Aggressive can trigger WAF / rate limits.
+For most BB programs, **stealth or standard**. Aggressive can trigger WAF / rate
+limits.
 
 ## When fuzzing is forbidden
 

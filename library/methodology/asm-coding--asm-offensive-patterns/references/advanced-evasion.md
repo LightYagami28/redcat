@@ -42,7 +42,8 @@ and  eax, 0x70
 jnz  .debugger_found
 ```
 
-**Mitigation resistance**: Analysts can zero these fields; combine with other checks.
+**Mitigation resistance**: Analysts can zero these fields; combine with other
+checks.
 
 ### 1.3 ProcessDebugPort (NtQueryInformationProcess)
 
@@ -59,7 +60,8 @@ jne  .debugger_found
 
 Other useful classes:
 
-- **ProcessDebugFlags** (0x1F): returns 0 if debug object exists (inverted logic)
+- **ProcessDebugFlags** (0x1F): returns 0 if debug object exists (inverted
+  logic)
 - **ProcessDebugObjectHandle** (0x1E): returns a valid handle if debugged
 
 ### 1.4 RDTSC Timing Checks
@@ -145,7 +147,8 @@ cpuid
 
 ### 1.7 TLS Callback Anti-Debug
 
-TLS callbacks execute **before** the main entry point — ideal for early anti-debug checks.
+TLS callbacks execute **before** the main entry point — ideal for early
+anti-debug checks.
 Registered via `IMAGE_TLS_DIRECTORY.AddressOfCallBacks` in the PE header.
 Combine any check from §1.1–1.6 inside a TLS callback for pre-main protection.
 
@@ -190,10 +193,13 @@ jnz  .debugger_found
 
 ### 2.1 Gargoyle (2016) — Timer-Based NX Sleep
 
-Original technique: mark payload pages NX during sleep, re-arm via `SetWaitableTimer` APC.
+Original technique: mark payload pages NX during sleep, re-arm via
+`SetWaitableTimer` APC.
 
-Configuration struct holds function pointers (VirtualProtectEx, WaitForSingleObjectEx,
-CreateWaitableTimer, SetWaitableTimer) + trampoline address + ROP gadget pointer.
+Configuration struct holds function pointers (VirtualProtectEx,
+WaitForSingleObjectEx,
+CreateWaitableTimer, SetWaitableTimer) + trampoline address + ROP gadget
+pointer.
 
 Flow:
 
@@ -215,12 +221,14 @@ Limitation: single-byte key is weak; pattern-based detection still possible.
 
 ### 2.3 Foliage — First Encrypted ROP-Chain Sleep
 
-First technique to combine **encryption of the running process image** with a ROP chain
+First technique to combine **encryption of the running process image** with a
+ROP chain
 for automated post-sleep re-execution. Uses APCs for the ROP chain dispatch.
 
 ### 2.4 Ekko — RSP-Based Stable ROP Chain
 
-Uses `CreateTimerQueueTimer` firing `NtContinue` with crafted `CONTEXT` structures.
+Uses `CreateTimerQueueTimer` firing `NtContinue` with crafted `CONTEXT`
+structures.
 The RSP register anchors the ROP chain for stability.
 
 ```
@@ -235,11 +243,14 @@ ROP chain (6 CONTEXT structs queued via CreateTimerQueueTimer):
 
 Key implementation details:
 
-- `DuplicateHandle` obtains thread handle for `GetThreadContext`/`SetThreadContext`
+- `DuplicateHandle` obtains thread handle for
+  `GetThreadContext`/`SetThreadContext`
 - Each queued timer crafts a `CONTEXT` with custom RSP/RIP/RCX/RDX values
 - Uses `NtContinue` as the timer callback (valid CFG target in most builds)
-- `SystemFunction032` (advapi32) performs RC4 encryption — single API for encrypt/decrypt
-- Thread stack is spoofed: return address overwritten to 0 during sleep, restored after wake
+- `SystemFunction032` (advapi32) performs RC4 encryption — single API for
+  encrypt/decrypt
+- Thread stack is spoofed: return address overwritten to 0 during sleep,
+  restored after wake
 
 ### 2.5 Cronos — RC4 Full-Process Encryption
 
@@ -266,7 +277,8 @@ Hook `kernel32!Sleep` or `ntdll!NtDelayExecution`:
 3. Post-sleep: restore original return address
 ```
 
-Stack walkers during sleep see null return address — no traversal beyond the hooked frame.
+Stack walkers during sleep see null return address — no traversal beyond the
+hooked frame.
 
 ---
 
@@ -275,7 +287,8 @@ Stack walkers during sleep see null return address — no traversal beyond the h
 ### 3.1 ROR13 (Rotate Right 13)
 
 The most common hash in shellcode (described by Skape, used in Metasploit).
-Processes ASCII characters, outputs 32-bit hash. Unicode variant exists (16-bit chars).
+Processes ASCII characters, outputs 32-bit hash. Unicode variant exists (16-bit
+chars).
 
 ```nasm
 ; x64 ROR13 hash of a null-terminated ASCII string
@@ -375,10 +388,13 @@ for each byte c:
 
 ### 3.6 Anti-Detection for API Hashing
 
-- **Rotate the rotation count**: use ROR-N where N varies per build (not always 13)
+- **Rotate the rotation count**: use ROR-N where N varies per build (not always
+  13)
 - **Add salt**: `hash = ROR(hash, N) + c + build_specific_salt`
-- **Two-stage**: hash module name + function name separately; combine with XOR or ADD
-- **Runtime hash generation**: compute expected hash values at runtime from encrypted data
+- **Two-stage**: hash module name + function name separately; combine with XOR
+  or ADD
+- **Runtime hash generation**: compute expected hash values at runtime from
+  encrypted data
   instead of embedding them as immediates (defeats YARA `uint32(offset)` rules)
 
 ---
@@ -388,7 +404,8 @@ for each byte c:
 ### 4.1 ROP — Return-Oriented Programming
 
 Chains of existing code snippets ("gadgets") ending in `RET` (0xC3).
-Each gadget pops the next from the stack, creating a Turing-complete chain without injected code.
+Each gadget pops the next from the stack, creating a Turing-complete chain
+without injected code.
 
 **Stack pivot** — redirect RSP to attacker-controlled buffer:
 
@@ -432,7 +449,8 @@ JOP advantages:
 JOP ROCKET tool automates JOP chain generation with:
 
 - Dispatcher gadget search (EDX preferred — most functional gadgets)
-- Setup gadget: `pop eax; pop edx; pop edi; xor edx, eax; xor edi, eax; call edx`
+- Setup gadget: `pop eax; pop edx; pop edi; xor edx, eax; xor edi, eax; call
+  edx`
 - Automated recipe-based chain construction
 
 ### 4.3 COP — Call-Oriented Programming
@@ -446,27 +464,34 @@ Stack grows with return addresses but execution never uses them.
 CFG validates indirect call targets against a bitmap of valid function entries.
 Bypass strategies at ASM level:
 
-1. **Valid-target abuse**: Call any function in the CFG bitmap (all exported functions are valid).
+1. **Valid-target abuse**: Call any function in the CFG bitmap (all exported
+   functions are valid).
    Use `NtContinue`, `SetThreadContext`, `longjmp` to redirect execution post-call.
 
-2. **Return address overwrite**: CFG only protects forward-edge (indirect calls), not
+2. **Return address overwrite**: CFG only protects forward-edge (indirect
+   calls), not
    backward-edge (return addresses). ROP chains are unaffected by CFG alone.
 
-3. **JOP/COP**: CFG bitmap may not cover `JMP [reg]` targets (implementation-dependent).
+3. **JOP/COP**: CFG bitmap may not cover `JMP [reg]` targets
+   (implementation-dependent).
 
-4. **CFG bitmap manipulation**: Modify the CFG bitmap in the process's virtual memory
+4. **CFG bitmap manipulation**: Modify the CFG bitmap in the process's virtual
+   memory
    to mark arbitrary addresses as valid targets.
 
 ### 4.5 CET (Control-flow Enforcement Technology) and XFG
 
-- **CET shadow stack**: Hardware-backed return address protection. Every `CALL` pushes to
+- **CET shadow stack**: Hardware-backed return address protection. Every `CALL`
+  pushes to
   both the regular stack and a shadow stack; `RET` compares both. Mismatch = fault.
   Impact: breaks ROP chains. JOP/COP unaffected (no `RET`).
 
-- **CET IBT (Indirect Branch Tracking)**: Requires `ENDBR64`/`ENDBR32` as the first
+- **CET IBT (Indirect Branch Tracking)**: Requires `ENDBR64`/`ENDBR32` as the
+  first
   instruction at indirect branch targets. Non-ENDBR targets raise #CP.
 
-- **XFG (eXtended Flow Guard)**: Type-based hash placed 8 bytes above dispatch call.
+- **XFG (eXtended Flow Guard)**: Type-based hash placed 8 bytes above dispatch
+  call.
   Validates that the callee's type signature matches the call site's expected type.
   More granular than CFG — prevents valid-target abuse across different function prototypes.
 
@@ -478,8 +503,10 @@ Bypass strategies at ASM level:
 
 Beyond `a ^ b = (a + b) - 2*(a & b)` (covered in SKILL.md §5.4):
 
-**Linear MBA**: `Σ(aᵢ · eᵢ(x₁,...,xₜ))` where `eᵢ` are bitwise expressions, `aᵢ` are constants.
-Any arithmetic operation can be rewritten as a linear MBA over boolean primitives.
+**Linear MBA**: `Σ(aᵢ · eᵢ(x₁,...,xₜ))` where `eᵢ` are bitwise expressions, `aᵢ`
+are constants.
+Any arithmetic operation can be rewritten as a linear MBA over boolean
+primitives.
 
 Examples:
 
@@ -490,7 +517,8 @@ x + y  = (x | y) + (x & y)
 x - y  = (x & ~y) - (~x & y)
 ```
 
-**Polynomial MBA**: includes multiplication of boolean terms — much harder to simplify.
+**Polynomial MBA**: includes multiplication of boolean terms — much harder to
+simplify.
 
 ```
 (x ∧ y) * (x ∨ y) + (x ∧ ¬y) * (¬x ∧ y) - 41
@@ -500,7 +528,8 @@ Polynomial MBA resists Z3, QSynth, SSPAM, and most automated deobfuscators.
 
 ### 5.2 Opaque Predicates via MBA
 
-Craft conditions that always evaluate to true (or false) but appear data-dependent:
+Craft conditions that always evaluate to true (or false) but appear
+data-dependent:
 
 ```c
 uint8_t k1 = 96 + 159*(y^x) + 160*y + 194*(y|x) + 96*~x;
@@ -509,7 +538,8 @@ if (k1 != k2) { /* dead code — never reached */ }
 // k1 == k2 for all inputs (provable via exhaustive 8-bit check)
 ```
 
-ASM application: guard real code path with opaque predicate; dead branch contains
+ASM application: guard real code path with opaque predicate; dead branch
+contains
 decoy shellcode or anti-analysis traps.
 
 ### 5.3 Opaque Constants
@@ -520,19 +550,22 @@ Hide immediate values behind MBA expressions:
 0xDEADBEEF = 3875104330*c + 2547036704*(c|c) + 4294967206*~c + ...
 ```
 
-Static analyzers cannot determine the constant without evaluating with concrete inputs.
+Static analyzers cannot determine the constant without evaluating with concrete
+inputs.
 Use for: API hashes, SSN values, XOR keys, jump targets.
 
 ### 5.4 Invertible Functions for Identity Insertion
 
-Wrap any expression `expr` in `h⁻¹(h(expr))` where h is an invertible function mod 2ⁿ:
+Wrap any expression `expr` in `h⁻¹(h(expr))` where h is an invertible function
+mod 2ⁿ:
 
 ```
 h(a)   = 39*a + 23     (mod 256)
 h⁻¹(a) = 151*a + 111   (mod 256)
 ```
 
-Result: `expr ≡ h⁻¹(h(expr)) mod 2⁸` — adds complexity without changing semantics.
+Result: `expr ≡ h⁻¹(h(expr)) mod 2⁸` — adds complexity without changing
+semantics.
 
 ### 5.5 Affine Encoding for Shellcode Bytes
 
@@ -587,8 +620,10 @@ Modify instruction operands at runtime by writing to the code's own memory:
     ; AL now = 0x42
 ```
 
-**x86 pipeline consideration**: self-modifying writes to the same cacheline as currently
-executing code cause pipeline flushes and serialization. Acceptable for one-time setup;
+**x86 pipeline consideration**: self-modifying writes to the same cacheline as
+currently
+executing code cause pipeline flushes and serialization. Acceptable for one-time
+setup;
 avoid in hot loops (10-100x penalty on modern CPUs).
 
 ### 6.2 W^X Page Management
@@ -646,7 +681,8 @@ Benefits:
 
 Find unused (zero-padded) regions in existing PE sections and inject code there.
 No new memory allocation; payload appears as part of the original module.
-Size limited by available padding (typically section alignment gaps — 4KB on x64).
+Size limited by available padding (typically section alignment gaps — 4KB on
+x64).
 
 ---
 
@@ -701,7 +737,8 @@ ja   .vm_detected
 ### 7.4 Hook Detection
 
 Scan ntdll function prologues for JMP (0xE9) or other hook signatures.
-If hooks detected: likely analysis sandbox (EDR/AV hooks ntdll in all sandboxes).
+If hooks detected: likely analysis sandbox (EDR/AV hooks ntdll in all
+sandboxes).
 
 ```nasm
 ; Read first bytes of NtAllocateVirtualMemory
@@ -791,7 +828,8 @@ Real-world implants layer multiple techniques. Recommended combinations:
 
 ## 10. Phantom DLL Hollowing (TxF Transacted Sections)
 
-Uses NTFS Transacted File operations to create a file-backed section from a modified DLL
+Uses NTFS Transacted File operations to create a file-backed section from a
+modified DLL
 without ever changing the on-disk file:
 
 ```
@@ -809,11 +847,15 @@ without ever changing the on-disk file:
 
 **Key evasion properties**:
 
-- `NtQueryVirtualMemory(MemoryMappedFilenameInformation)` returns the legitimate DLL path
-- Signature validation of the on-disk file passes (file was never changed on disk)
-- Memory region appears as a standard image-backed mapping (not unbacked/private)
+- `NtQueryVirtualMemory(MemoryMappedFilenameInformation)` returns the legitimate
+  DLL path
+- Signature validation of the on-disk file passes (file was never changed on
+  disk)
+- Memory region appears as a standard image-backed mapping (not
+  unbacked/private)
 - CFG bitmap shows a legitimate module mapping
-- No `VirtualAlloc` with `PAGE_EXECUTE_READWRITE` — section is mapped RX from the start
+- No `VirtualAlloc` with `PAGE_EXECUTE_READWRITE` — section is mapped RX from
+  the start
 
 **Detection vectors**:
 
@@ -825,7 +867,8 @@ without ever changing the on-disk file:
 
 ## 11. ETWTI Callback Evasion & Stack Trace Bypass
 
-ETW Threat Intelligence (ETWTI) generates kernel-mode telemetry when certain APIs are called.
+ETW Threat Intelligence (ETWTI) generates kernel-mode telemetry when certain
+APIs are called.
 The EDR receives a stack trace from the kernel — different from userland ETW.
 
 ### 11.1 How ETWTI Catches Injection
@@ -839,7 +882,8 @@ The EDR receives a stack trace from the kernel — different from userland ETW.
 
 ### 11.2 Callback Evasion Technique
 
-Avoid direct calls to sensitive APIs. Instead, trigger the same operation via a system callback:
+Avoid direct calls to sensitive APIs. Instead, trigger the same operation via a
+system callback:
 
 ```
 1. Register a callback (TLS, DLL notification, TP_WORK, etc.)
@@ -851,10 +895,12 @@ Avoid direct calls to sensitive APIs. Instead, trigger the same operation via a 
 
 Practical approaches:
 
-- **TP_WORK** (`TpAllocWork`/`TpPostWork`/`TpReleaseWork`): queue work item that calls LoadLibrary;
+- **TP_WORK** (`TpAllocWork`/`TpPostWork`/`TpReleaseWork`): queue work item that
+  calls LoadLibrary;
   stack trace rooted in ntdll thread pool, not in malware code
 - **PTP_TIMER**: `CreateThreadpoolTimer` with callback that loads module
-- **LdrRegisterDllNotification**: register callback for DLL loads — fire from system context
+- **LdrRegisterDllNotification**: register callback for DLL loads — fire from
+  system context
 
 ### 11.3 Module Loading Without LoadLibrary IOC
 
@@ -872,14 +918,17 @@ No LoadLibrary in the call stack at all. Manual import table walk required.
 
 ### 12.1 CET Shadow Stack Overview
 
-Intel CET maintains a hardware shadow stack: every `CALL` pushes the return address
-to both the regular stack and the shadow stack. `RET` compares both — mismatch = fault.
+Intel CET maintains a hardware shadow stack: every `CALL` pushes the return
+address
+to both the regular stack and the shadow stack. `RET` compares both — mismatch =
+fault.
 
 **Impact on offensive ASM**:
 
 - ROP chains are **dead** on CET-enabled processes (every `RET` validated)
 - Stack spoofing techniques that modify return addresses are detected
-- Exception: `NtContinue`, `NtSetContextThread`, `longjmp` are CET-aware and update shadow stack
+- Exception: `NtContinue`, `NtSetContextThread`, `longjmp` are CET-aware and
+  update shadow stack
 
 ### 12.2 What Still Works Under CET
 
@@ -894,7 +943,8 @@ to both the regular stack and the shadow stack. `RET` compares both — mismatch
 
 ### 12.3 COOP — Counterfeit Object-Oriented Programming
 
-Abuse C++ virtual method dispatch: craft fake objects whose vtable points to victim functions.
+Abuse C++ virtual method dispatch: craft fake objects whose vtable points to
+victim functions.
 
 ```
 1. Allocate heap objects with controlled vtable pointers
@@ -906,7 +956,8 @@ Abuse C++ virtual method dispatch: craft fake objects whose vtable points to vic
 4. Chain multiple fake objects to build an execution chain
 ```
 
-Shadow stack is not violated because every function is called via legitimate `CALL`.
+Shadow stack is not violated because every function is called via legitimate
+`CALL`.
 OffsecBlog (2024) demonstrated calc.exe pop via COOP with CET + CFG enabled.
 
 ---
@@ -915,8 +966,10 @@ OffsecBlog (2024) demonstrated calc.exe pop via COOP with CET + CFG enabled.
 
 ### Concept
 
-Instead of patching ntdll or remapping it, HookChain overwrites the process's own IAT so
-that all calls to `kernel32.dll`, `kernelbase.dll`, etc. route through clean ntdll addresses.
+Instead of patching ntdll or remapping it, HookChain overwrites the process's
+own IAT so
+that all calls to `kernel32.dll`, `kernelbase.dll`, etc. route through clean
+ntdll addresses.
 
 ### How It Works
 
@@ -932,7 +985,10 @@ that all calls to `kernel32.dll`, `kernelbase.dll`, etc. route through clean ntd
 ### Key Properties
 
 - **No source code changes needed** for the target application
-- All Win32 subsystem calls (kernel32, kernelbase, user32) are transparently redirected
-- EDR hooks in ntdll are never reached — calls go directly to clean trampoline → syscall
-- Combines IAT hooking + SSN resolution + indirect syscall in one unified approach
+- All Win32 subsystem calls (kernel32, kernelbase, user32) are transparently
+  redirected
+- EDR hooks in ntdll are never reached — calls go directly to clean trampoline →
+  syscall
+- Combines IAT hooking + SSN resolution + indirect syscall in one unified
+  approach
 - Works against EDRs that only hook ntdll (does NOT bypass kernel callbacks)

@@ -1,20 +1,27 @@
 # Secure Deployment & Key Hygiene
 
-The contract code can be flawless and you still lose everything if a **private key
-leaks** or you sign a malicious transaction. This is the part most smart-contract
+The contract code can be flawless and you still lose everything if a **private
+key
+leaks** or you sign a malicious transaction. This is the part most
+smart-contract
 guides skip. Treat keys as the highest-severity asset.
 
 ## Golden rules
 
-1. **A real private key or seed phrase NEVER touches a file, env var, shell history, or git.**
-2. Plaintext `PRIVATE_KEY=0x...` in `.env` is the #1 leak vector — use an **encrypted keystore** instead.
-3. **Separate wallets**: a throwaway dev wallet (testnet only) ≠ the mainnet deployer ≠ your personal MetaMask with real funds.
-4. **Hardware wallet (Ledger/Trezor) for any mainnet deploy or admin action** that controls funds.
+1. **A real private key or seed phrase NEVER touches a file, env var, shell
+   history, or git.**
+2. Plaintext `PRIVATE_KEY=0x...` in `.env` is the #1 leak vector — use an
+   **encrypted keystore** instead.
+3. **Separate wallets**: a throwaway dev wallet (testnet only) ≠ the mainnet
+   deployer ≠ your personal MetaMask with real funds.
+4. **Hardware wallet (Ledger/Trezor) for any mainnet deploy or admin action**
+   that controls funds.
 5. Simulate before broadcasting; verify after.
 
 ## Foundry encrypted keystore (`cast wallet`)
 
-Import the key once into an encrypted, password-protected keystore — then reference
+Import the key once into an encrypted, password-protected keystore — then
+reference
 it by name. The raw key never appears in commands or files again.
 
 ```bash
@@ -56,29 +63,40 @@ gitleaks detect --no-banner --log-opts="--all"   # full git history
 git ls-files | grep -E '\.env$|\.key$|keystore' && echo "REMOVE THESE FROM GIT"
 ```
 
-If a key was ever committed (even and then deleted): **consider it compromised** —
+If a key was ever committed (even and then deleted): **consider it compromised**
+—
 generate a new one, move funds, and purge history (BFG / `git filter-repo`).
 
 ## MetaMask / wallet operational security
 
-- Dedicated browser profile for Web3; review every signature — **read what you sign**.
-- Beware **blind signing** and `eth_sign`/`personal_sign` phishing; reject opaque hex.
-- Token **approval hygiene**: avoid unlimited `approve`; periodically revoke (revoke.cash); prefer `permit` with deadlines.
-- Verify the **contract address and chain id** before interacting; bookmark dApps, don't follow links.
-- Add networks/RPCs only from trusted sources — a malicious RPC can lie about state and simulate fake balances.
+- Dedicated browser profile for Web3; review every signature — **read what you
+  sign**.
+- Beware **blind signing** and `eth_sign`/`personal_sign` phishing; reject
+  opaque hex.
+- Token **approval hygiene**: avoid unlimited `approve`; periodically revoke
+  (revoke.cash); prefer `permit` with deadlines.
+- Verify the **contract address and chain id** before interacting; bookmark
+  dApps, don't follow links.
+- Add networks/RPCs only from trusted sources — a malicious RPC can lie about
+  state and simulate fake balances.
 
 ## RPC & dependency trust
 
-- Pin a reputable RPC (your own node, or a known provider); a hostile RPC can feed false data to scripts and frontends.
-- Pin dependency versions (`forge install` with a tag/commit; lock OpenZeppelin version). Re-audit on bumps.
-- Verify deployed bytecode matches source on the explorer (`forge verify-contract` / `--verify`).
+- Pin a reputable RPC (your own node, or a known provider); a hostile RPC can
+  feed false data to scripts and frontends.
+- Pin dependency versions (`forge install` with a tag/commit; lock OpenZeppelin
+  version). Re-audit on bumps.
+- Verify deployed bytecode matches source on the explorer (`forge
+  verify-contract` / `--verify`).
 
 ## Post-deploy checklist
 
 - [ ] Source verified on the block explorer.
-- [ ] Ownership/admin transferred to a **multisig** (Safe), not an EOA, for anything controlling funds.
+- [ ] Ownership/admin transferred to a **multisig** (Safe), not an EOA, for
+  anything controlling funds.
 - [ ] Timelock on privileged upgrades/parameter changes.
-- [ ] Monitoring/alerting on critical events (large withdrawals, ownership changes, pause).
+- [ ] Monitoring/alerting on critical events (large withdrawals, ownership
+  changes, pause).
 - [ ] Emergency runbook: pause + emergency-withdraw path tested on testnet.
 - [ ] Deploy key rotated/retired if it ever touched a less-trusted machine.
 

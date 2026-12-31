@@ -16,7 +16,8 @@ Leading to secure implementation and deployment of JWTs.
 
 ## 1. Introduction
 
-JSON Web Tokens, also known as JWTs [RFC7519], are URL-safe JSON-based security tokens
+JSON Web Tokens, also known as JWTs [RFC7519], are URL-safe JSON-based security
+tokens
 That contain set of claims that can be signed and/or encrypted.
 JWT specification has seen rapid adoption because it encapsulates
 Security-relevant information in one easy-to-protect location, and because
@@ -24,16 +25,19 @@ It is easy to implement using widely available tools.
 
 Since JWT specification was published, there have been several widely published
 Attacks on implementations and deployments.
-Such attacks are result of under-specified security mechanisms, as well as incomplete
+Such attacks are result of under-specified security mechanisms, as well as
+incomplete
 Implementations and incorrect usage by applications.
 
-Goal of this document is to facilitate secure implementation and deployment of JWTs.
+Goal of this document is to facilitate secure implementation and deployment of
+JWTs.
 
 ### 1.1. Target Audience
 
 Intended audiences of this document are:
 
-- Implementers of JWT libraries (and JWS and JWE libraries used by those libraries),
+- Implementers of JWT libraries (and JWS and JWE libraries used by those
+  libraries),
 - Implementers of code that uses such libraries, and
 - Developers of specifications that rely on JWTs, both inside and outside IETF.
 
@@ -59,7 +63,8 @@ For mitigations, see Sections 3.1 and 3.2.
 Some applications use keyed Message Authentication Code (MAC) algorithm, such as
 "HS256", to sign tokens but supply weak symmetric key with
 Insufficient entropy (such as human-memorable password). Such keys
-Are vulnerable to offline brute-force or dictionary attacks once attacker gets hold of such token.
+Are vulnerable to offline brute-force or dictionary attacks once attacker gets
+hold of such token.
 
 For mitigations, see Section 3.5.
 
@@ -74,7 +79,8 @@ For mitigations, see Section 3.3.
 
 Many encryption algorithms leak information about length of plaintext.
 This problem is exacerbated when plaintext is initially compressed, because
-Length of compressed plaintext depends not only on length of original plaintext but also on its content. Compression attacks are particularly
+Length of compressed plaintext depends not only on length of original plaintext
+but also on its content. Compression attacks are particularly
 Powerful when there is attacker-controlled data in same compression space as
 Secret data, which is case for some attacks on HTTPS.
 
@@ -94,15 +100,18 @@ For mitigations, see Section 3.4.
 
 Previous versions of JSON format allowed several different character
 Encodings: UTF-8, UTF-16, and UTF-32. This ambiguity may result in JWT being
-Misinterpreted by its recipient. This, in turn, could be used by malicious sender
+Misinterpreted by its recipient. This, in turn, could be used by malicious
+sender
 To bypass recipient's validation checks.
 
 For mitigations, see Section 3.7.
 
 ### 2.7. Substitution Attacks
 
-There are attacks in which one recipient will be given JWT that was intended for it
-And will attempt to use it at different recipient for which that JWT was not intended.
+There are attacks in which one recipient will be given JWT that was intended for
+it
+And will attempt to use it at different recipient for which that JWT was not
+intended.
 If such situations are not caught, this can result in
 Attacker gaining access to resources that it is not entitled to access.
 
@@ -124,7 +133,8 @@ For mitigations, see Sections 3.8, 3.9, 3.11, and 3.12.
 Various JWT claims are used by recipient to perform lookup operations,
 Such as database and LDAP searches. Others include URLs that are similarly
 Looked up by server. Any of these claims can be used by
-Attacker as vectors for injection attacks or server-side request forgery (SSRF) attacks.
+Attacker as vectors for injection attacks or server-side request forgery (SSRF)
+attacks.
 
 For mitigations, see Section 3.10.
 
@@ -144,7 +154,8 @@ And this MUST be checked when cryptographic operation is performed.
 Applications MUST only allow use of cryptographically current algorithms
 That meet security requirements of application.
 This set will vary over time as new algorithms are introduced
-And existing algorithms are deprecated due to discovered cryptographic weaknesses.
+And existing algorithms are deprecated due to discovered cryptographic
+weaknesses.
 Applications MUST therefore be designed to enable cryptographic agility.
 
 "none" algorithm should only be used when JWT is cryptographically
@@ -168,13 +179,16 @@ Applications SHOULD follow these algorithm-specific recommendations:
 All cryptographic operations used in JWT MUST be validated and entire JWT
 MUST be rejected if any of them fail to validate.
 This is true not only of JWTs with single set of Header Parameters
-But also for Nested JWTs in which both outer and inner operations MUST be validated
+But also for Nested JWTs in which both outer and inner operations MUST be
+validated
 Using keys and algorithms supplied by application.
 
 ### 3.4. Validate Cryptographic Inputs
 
-Some cryptographic operations, such as Elliptic Curve Diffie-Hellman key agreement
-("ECDH-ES"), take inputs that may contain invalid values. This includes points not on
+Some cryptographic operations, such as Elliptic Curve Diffie-Hellman key
+agreement
+("ECDH-ES"), take inputs that may contain invalid values. This includes points
+not on
 Specified elliptic curve or other invalid points.
 JWS/JWE library itself must validate these inputs before using them,
 Or it must use underlying cryptographic libraries that do so (or both!).
@@ -185,11 +199,13 @@ Routine) of [nist-sp-800-56a-r3].
 
 ### 3.5. Ensure Cryptographic Keys Have Sufficient Entropy
 
-Key Entropy and Random Values advice in Section 10.1 of [RFC7515] and Password Considerations in Section 8.8 of [RFC7518] MUST be followed.
+Key Entropy and Random Values advice in Section 10.1 of [RFC7515] and Password
+Considerations in Section 8.8 of [RFC7518] MUST be followed.
 In particular, human-memorizable passwords MUST NOT be directly used
 As key to keyed-MAC algorithm such as "HS256".
 Moreover, passwords should only be used to perform key encryption,
-Than content encryption. Note that even when used for key encryption, password-based
+Than content encryption. Note that even when used for key encryption,
+password-based
 Encryption is still subject to brute-force attacks.
 
 ### 3.6. Avoid Compression of Encryption Inputs
@@ -231,12 +247,15 @@ It MUST reject JWT.
 
 "kid" (key ID) header is used by relying application to
 Perform key lookup. Applications should ensure that this does not create
-SQL or LDAP injection vulnerabilities by validating and/or sanitizing received value.
+SQL or LDAP injection vulnerabilities by validating and/or sanitizing received
+value.
 
 Similarly, blindly following "jku" (JWK set URL) or "x5u" (X.509 URL) header,
 Which may contain arbitrary URL, could result in server-side request forgery
-(SSRF) attacks. Applications SHOULD protect against such attacks, e.g., by matching
-URL to whitelist of allowed locations and ensuring no cookies are sent in GET request.
+(SSRF) attacks. Applications SHOULD protect against such attacks, e.g., by
+matching
+URL to whitelist of allowed locations and ensuring no cookies are sent in GET
+request.
 
 ### 3.11. Use Explicit Typing
 
@@ -252,7 +271,8 @@ That media type name of format "application/example+jwt" be used,
 Where "example" is replaced by identifier for specific kind of JWT.
 
 When applying explicit typing to Nested JWT, "typ" Header Parameter
-Containing explicit type value MUST be present in inner JWT of Nested JWT (JWT whose payload is JWT Claims Set).
+Containing explicit type value MUST be present in inner JWT of Nested JWT (JWT
+whose payload is JWT Claims Set).
 
 Explicit typing is RECOMMENDED for new uses of JWTs.
 
@@ -269,7 +289,8 @@ Application developers may employ several strategies:
 
 - Use explicit typing for different kinds of JWTs.
 - Use different sets of required claims or different required claim values.
-- Use different sets of required Header Parameters or different required Header Parameter values.
+- Use different sets of required Header Parameters or different required Header
+  Parameter values.
 - Use different keys for different kinds of JWTs.
 - Use different "aud" values for different uses of JWTs from same issuer.
 - Use different issuers for different kinds of JWTs.

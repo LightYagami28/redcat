@@ -5,9 +5,15 @@ description: "Wi-Fi reconnaissance methodology — adapter selection, monitor mo
 
 # Wi-Fi Reconnaissance
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-The first phase of any wireless engagement. Build a complete picture of the airspace before you deauth, evil-twin, or capture handshakes — every later attack depends on knowing the right BSSID, channel, encryption, and client population.
+The first phase of any wireless engagement. Build a complete picture of the
+airspace before you deauth, evil-twin, or capture handshakes — every later
+attack depends on knowing the right BSSID, channel, encryption, and client
+population.
 
 ## Quick Workflow
 
@@ -55,7 +61,8 @@ sudo ip link set wlan0 up
 sudo aireplay-ng --test wlan0mon
 ```
 
-The injection test should report 30/30 ack rates against nearby APs. Lower scores indicate driver, antenna, or position issues.
+The injection test should report 30/30 ack rates against nearby APs. Lower
+scores indicate driver, antenna, or position issues.
 
 ## Regulatory Domain
 
@@ -67,7 +74,9 @@ iw reg get
 sudo iw reg set US
 ```
 
-Setting the right regdomain unlocks legitimate channels (US: 1–11 on 2.4, 36–165 on 5; JP adds 12–13 + 184+ DFS) and TX power. **Operate within the regdomain you're authorized to use.**
+Setting the right regdomain unlocks legitimate channels (US: 1–11 on 2.4, 36–165
+on 5; JP adds 12–13 + 184+ DFS) and TX power. **Operate within the regdomain
+you're authorized to use.**
 
 ## Passive Multi-Band Sweep
 
@@ -103,7 +112,8 @@ Pin to the channel — channel-hopping during a focused capture loses frames.
 
 ## Hidden SSIDs
 
-Hidden APs broadcast beacons with empty ESSID. The name leaks during client probes (active scan) or association requests:
+Hidden APs broadcast beacons with empty ESSID. The name leaks during client
+probes (active scan) or association requests:
 
 ```bash
 # Wait for legitimate client to associate, ESSID appears in airodump output
@@ -120,7 +130,9 @@ sudo kismet -c wlan0mon
 # Open https://localhost:2501 for the dashboard
 ```
 
-Kismet handles GPS integration, plots APs to a map, fingerprints by IE order, identifies probable IoT vendors from OUI prefixes, and tags known-vulnerable models.
+Kismet handles GPS integration, plots APs to a map, fingerprints by IE order,
+identifies probable IoT vendors from OUI prefixes, and tags known-vulnerable
+models.
 
 For long-running captures, drop `--no-ncurses` and run headless under `tmux`.
 
@@ -133,7 +145,8 @@ If the engagement permits:
 kismetdb_dump_devices --in capture.kismet --out devices.csv
 ```
 
-(Wigle aggregates wireless network observations geographically — useful for mapping but check ROE.)
+(Wigle aggregates wireless network observations geographically — useful for
+mapping but check ROE.)
 
 ## Vendor / OUI Identification
 
@@ -170,11 +183,14 @@ Vendor identification informs:
 
 A defender's WIDS sees:
 
-- New device entering the airspace (probe requests reveal even before association)
+- New device entering the airspace (probe requests reveal even before
+  association)
 - Channel hopping patterns of monitor-mode interfaces
-- Non-standard probe behavior (KARMA-style universal responses, see `offensive-evil-twin`)
+- Non-standard probe behavior (KARMA-style universal responses, see
+  `offensive-evil-twin`)
 
-Pure passive recon (no probes from your radio) is invisible to most WIDS deployments. Stay passive until you're committed to the active phase.
+Pure passive recon (no probes from your radio) is invisible to most WIDS
+deployments. Stay passive until you're committed to the active phase.
 
 ## Engagement Cheatsheet
 
@@ -204,4 +220,5 @@ sudo airodump-ng -c <ch> --bssid <BSSID> -w <name> wlan0mon
 - aircrack-ng documentation: aircrack-ng.org
 - Kismet documentation: kismetwireless.net
 - WIGLE: wigle.net (read the API ToS before automated submissions)
-- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>
+- Source:
+  <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

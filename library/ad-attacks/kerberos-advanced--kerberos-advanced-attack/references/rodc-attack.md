@@ -68,7 +68,8 @@ bloodyAD -d $DOMAIN -u "$USER" -p "$PASSWORD" --dc-ip $DC_IP get object "$RODC_D
 
 ### 原理
 
-RODC 使用 Key List Request 向可写 DC 请求账户密钥用于本地缓存。如果攻击者获取了 RODC 的 krbtgt 密钥，可以伪造 Key List Request 提取账户的 NT hash。
+RODC 使用 Key List Request 向可写 DC 请求账户密钥用于本地缓存。如果攻击者获取了 RODC 的 krbtgt 密钥，可以伪造 Key
+List Request 提取账户的 NT hash。
 
 ### keylistattack.py (Impacket)
 
@@ -246,7 +247,8 @@ secretsdump.py -hashes :"$ADMIN_NT" "$DOMAIN/Administrator"@"$DC_IP"
 
 ### 概念
 
-Pre-Windows 2000 兼容模式创建的计算机账户使用可预测的默认密码: 小写的计算机名去掉 `$` 后缀。如果该账户从未更新过密码 (logonCount=0)，则仍使用此默认密码。
+Pre-Windows 2000 兼容模式创建的计算机账户使用可预测的默认密码: 小写的计算机名去掉 `$` 后缀。如果该账户从未更新过密码
+(logonCount=0)，则仍使用此默认密码。
 
 ### 识别目标
 

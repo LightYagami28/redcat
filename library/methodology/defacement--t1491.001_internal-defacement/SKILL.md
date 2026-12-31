@@ -43,13 +43,24 @@ severity_boost:
 
 # T1491.001 Internal Defacement
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > **Sub-technique of:** T1491
 
 ## High-Level Description
 
-An adversary may deface systems internal to an organization in an attempt to intimidate or mislead users, thus discrediting the integrity of the systems. This may take the form of modifications to internal websites or server login messages, or directly to user systems with the replacement of the desktop wallpaper. Disturbing or offensive images may be used as a part of Internal Defacement in order to cause user discomfort, or to pressure compliance with accompanying messages. Since internally defacing systems exposes an adversary's presence, it often takes place after other intrusion goals have been accomplished.
+An adversary may deface systems internal to an organization in an attempt to
+intimidate or mislead users, thus discrediting the integrity of the systems.
+This may take the form of modifications to internal websites or server login
+messages, or directly to user systems with the replacement of the desktop
+wallpaper. Disturbing or offensive images may be used as a part of Internal
+Defacement in order to cause user discomfort, or to pressure compliance with
+accompanying messages. Since internally defacing systems exposes an adversary's
+presence, it often takes place after other intrusion goals have been
+accomplished.
 
 ## Kill Chain Phase
 
@@ -59,7 +70,8 @@ An adversary may deface systems internal to an organization in an attempt to int
 
 ## What to Check
 
-- [ ] Identify if Internal Defacement technique is applicable to target environment
+- [ ] Identify if Internal Defacement technique is applicable to target
+  environment
 - [ ] Check ESXi systems for indicators of Internal Defacement
 - [ ] Check Linux systems for indicators of Internal Defacement
 - [ ] Check macOS systems for indicators of Internal Defacement
@@ -70,7 +82,9 @@ An adversary may deface systems internal to an organization in an attempt to int
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Replace Desktop Wallpaper
 
@@ -115,16 +129,26 @@ finally{
 
 ### Atomic Test 2: Configure LegalNoticeCaption and LegalNoticeText registry keys to display ransom message
 
-Display ransom message to users at system start-up by configuring registry keys HKLM\SOFTWARE\Micosoft\Windows\CurrentVersion\Policies\System\LegalNoticeCaption and HKLM\SOFTWARE\Micosoft\Windows\CurrentVersion\Policies\System\LegalNoticeText.
+Display ransom message to users at system start-up by configuring registry keys
+HKLM\SOFTWARE\Micosoft\Windows\CurrentVersion\Policies\System\LegalNoticeCaption
+and
+HKLM\SOFTWARE\Micosoft\Windows\CurrentVersion\Policies\System\LegalNoticeText.
 
-[SynAck Ransomware](https://www.trendmicro.com/vinfo/es/security/news/cybercrime-and-digital-threats/synack-ransomware-leverages-process-doppelg-nging-for-evasion-and-infection),
+[SynAck
+Ransomware](https://www.trendmicro.com/vinfo/es/security/news/cybercrime-and-digital-threats/synack-ransomware-leverages-process-doppelg-nging-for-evasion-and-infection),
 [Grief Ransomware](https://redcanary.com/blog/grief-ransomware/),
-[Maze Ransomware](https://cyware.com/research-and-analysis/maze-ransomware-a-deadly-combination-of-data-theft-and-encryption-to-target-us-organizations-8f27),
-[Pysa Ransomware](https://www.cybereason.com/blog/research/threat-analysis-report-inside-the-destructive-pysa-ransomware),
-[Spook Ransomware](https://community.fortinet.com/t5/FortiEDR/Threat-Coverage-How-FortiEDR-protects-against-Spook-Ransomware/ta-p/204226),
-[DopplePaymer Ransomware](https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=Ransom:Win32/Dopplepaymer&threatId=-2147221958),
-[Reedemer Ransomware](https://blog.cyble.com/2022/07/20/redeemer-ransomware-back-action/),
-[Kangaroo Ransomware](https://www.bleepingcomputer.com/news/security/the-kangaroo-ransomware-not-only-encrypts-your-data-but-tries-to-lock-you-out-of-windows/)
+[Maze
+Ransomware](https://cyware.com/research-and-analysis/maze-ransomware-a-deadly-combination-of-data-theft-and-encryption-to-target-us-organizations-8f27),
+[Pysa
+Ransomware](https://www.cybereason.com/blog/research/threat-analysis-report-inside-the-destructive-pysa-ransomware),
+[Spook
+Ransomware](https://community.fortinet.com/t5/FortiEDR/Threat-Coverage-How-FortiEDR-protects-against-Spook-Ransomware/ta-p/204226),
+[DopplePaymer
+Ransomware](https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=Ransom:Win32/Dopplepaymer&threatId=-2147221958),
+[Reedemer
+Ransomware](https://blog.cyble.com/2022/07/20/redeemer-ransomware-back-action/),
+[Kangaroo
+Ransomware](https://www.bleepingcomputer.com/news/security/the-kangaroo-ransomware-not-only-encrypts-your-data-but-tries-to-lock-you-out-of-windows/)
 
 **Supported Platforms:** windows
 **Elevation Required:** Yes
@@ -185,17 +209,25 @@ $p.Id | Out-File -FilePath $pidPath -Encoding ascii -Force
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Internal Defacement by examining the target platforms (ESXi, Linux, macOS).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Internal Defacement by examining the target platforms (ESXi,
+   Linux, macOS).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1491.001 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1491.001 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1053 Data Backup
 
-Consider implementing IT disaster recovery plans that contain procedures for taking regular data backups that can be used to restore organizational data. Ensure backups are stored off system and is protected from common methods adversaries may use to gain access and destroy the backups to prevent recovery.
+Consider implementing IT disaster recovery plans that contain procedures for
+taking regular data backups that can be used to restore organizational data.
+Ensure backups are stored off system and is protected from common methods
+adversaries may use to gain access and destroy the backups to prevent recovery.
 
 ## Detection
 
@@ -216,7 +248,10 @@ Consider implementing IT disaster recovery plans that contain procedures for tak
 ## References
 
 - [Varonis](https://www.varonis.com/blog/vmware-esxi-in-the-line-of-ransomware-fire)
-- [Novetta Blockbuster Destructive Malware](https://web.archive.org/web/20160303200515/https:/operationblockbuster.com/wp-content/uploads/2016/02/Operation-Blockbuster-Destructive-Malware-Report.pdf)
-- [Novetta Blockbuster](https://web.archive.org/web/20160226161828/https://www.operationblockbuster.com/wp-content/uploads/2016/02/Operation-Blockbuster-Report.pdf)
-- [Atomic Red Team - T1491.001](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1491.001)
+- [Novetta Blockbuster Destructive
+  Malware](https://web.archive.org/web/20160303200515/https:/operationblockbuster.com/wp-content/uploads/2016/02/Operation-Blockbuster-Destructive-Malware-Report.pdf)
+- [Novetta
+  Blockbuster](https://web.archive.org/web/20160226161828/https://www.operationblockbuster.com/wp-content/uploads/2016/02/Operation-Blockbuster-Report.pdf)
+- [Atomic Red Team -
+  T1491.001](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1491.001)
 - [MITRE ATT&CK - T1491.001](https://attack.mitre.org/techniques/T1491/001)

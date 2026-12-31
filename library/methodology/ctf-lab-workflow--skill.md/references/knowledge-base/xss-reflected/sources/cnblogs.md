@@ -11,9 +11,12 @@
 ## How This Source Is Used
 
 - Treat this file as local working notes derived from the public guide source.
-- The process below is a complete local paraphrase/checklist for solving the DVWA lab module.
-- Use the source link for attribution and to inspect exact third-party wording when needed.
-- Do not assume the final answer blindly; observe the live DVWA page, source code, and responses first.
+- The process below is a complete local paraphrase/checklist for solving the
+  DVWA lab module.
+- Use the source link for attribution and to inspect exact third-party wording
+  when needed.
+- Do not assume the final answer blindly; observe the live DVWA page, source
+  code, and responses first.
 
 ## Module Mapping
 
@@ -39,7 +42,8 @@
 ### Medium
 
 1. Identify filtering of obvious `<script>` strings.
-2. Test case changes, broken-up tags, alternate tags, or event handlers according to the reflected context.
+2. Test case changes, broken-up tags, alternate tags, or event handlers
+   according to the reflected context.
 3. Confirm execution and report the bypassed blacklist condition.
 
 ### High

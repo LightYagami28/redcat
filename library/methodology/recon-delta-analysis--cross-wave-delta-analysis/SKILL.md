@@ -18,23 +18,33 @@ related_skills:
 
 # Cross-Wave Delta Analysis Skill
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Methodology for comparing findings across multiple recon waves on the same target set. Detects NEW findings, REGRESSIONS (previously open now blocked), PERSISTENT vulnerabilities, and CHANGES over time. Distilled from 9 waves across 7 deep targets that revealed missed CORS findings, new port exposures, and infrastructure drift.
+Methodology for comparing findings across multiple recon waves on the same
+target set. Detects NEW findings, REGRESSIONS (previously open now blocked),
+PERSISTENT vulnerabilities, and CHANGES over time. Distilled from 9 waves across
+7 deep targets that revealed missed CORS findings, new port exposures, and
+infrastructure drift.
 
 ## When to Use
 
 - Running repeated recon on the same target set (Wave N+1 after Wave N).
 - You want to know if a vulnerability was PATCHED since last wave.
-- You want to know if a NEW surface appeared (new ports, new subdomains, new endpoints).
-- After completing a deep recon wave — produce the delta report before next wave.
+- You want to know if a NEW surface appeared (new ports, new subdomains, new
+  endpoints).
+- After completing a deep recon wave — produce the delta report before next
+  wave.
 - Before reporting — confirm findings are still valid (not regressed).
 
 ## Prerequisites
 
 - Prior assessment output beneath `${OUTPUT_DIR:-./output}/baseline/`.
 - Current assessment output beneath `${OUTPUT_DIR:-./output}/current/`.
-- Structured findings per target (at minimum: ports, CORS status, WP users, XMLRPC status, sensitive paths).
+- Structured findings per target (at minimum: ports, CORS status, WP users,
+  XMLRPC status, sensitive paths).
 
 ## How to Run
 
@@ -57,13 +67,17 @@ Methodology for comparing findings across multiple recon waves on the same targe
 
 ### REVERSED — Special Category
 
-Reversed findings are regressions that later reverted to the original vulnerable state. This happens when:
+Reversed findings are regressions that later reverted to the original vulnerable
+state. This happens when:
 
-- A WAF rule was applied temporarily then removed (common on GoDaddy/Cloudflare shared hosting)
+- A WAF rule was applied temporarily then removed (common on GoDaddy/Cloudflare
+  shared hosting)
 - A plugin security update was rolled back
 - Infrastructure was redeployed without the hardening
 
-**Treat REVERSED as actionable**: the security team either doesn't know or doesn't care. These targets are high-priority because their protection is unreliable.
+**Treat REVERSED as actionable**: the security team either doesn't know or
+doesn't care. These targets are high-priority because their protection is
+unreliable.
 
 ### Fields to Compare Per Target
 
@@ -88,24 +102,34 @@ echo "=== Comparing $WAVE_OLD vs $WAVE_NEW ==="
 
 ### Step 2 — Produce Per-Target Delta Table
 
-For each target present in both waves, compare XMLRPC status, CORS headers, open ports, WP users, and subdomains. Flag findings as NEW (not in prior wave), REGRESSION (previously working, now blocked), PERSISTENT (unchanged), or CHANGE (different but not blocked).
+For each target present in both waves, compare XMLRPC status, CORS headers, open
+ports, WP users, and subdomains. Flag findings as NEW (not in prior wave),
+REGRESSION (previously working, now blocked), PERSISTENT (unchanged), or CHANGE
+(different but not blocked).
 
 ### Step 3 — Classify & Flag Critical Deltas
 
-Signal critical deltas: new port 3306 (MySQL), new CORS credential reflections, new WP install pages, new subdomains with admin/staging patterns.
+Signal critical deltas: new port 3306 (MySQL), new CORS credential reflections,
+new WP install pages, new subdomains with admin/staging patterns.
 
 ## Pitfalls
 
-- **False REGRESSION.** A 403 may be rate limiting, not patching. Retry 3x with different IPs/delays.
-- **False PERSISTENT.** A 200 endpoint may still be live but the underlying vulnerability (e.g., multicall) may be disabled.
-- **Timing matters.** Waves must use the same methodology or deltas are meaningless.
-- **Don't confuse "not documented" with "not present."** A finding may have existed but was simply missed.
+- **False REGRESSION.** A 403 may be rate limiting, not patching. Retry 3x with
+  different IPs/delays.
+- **False PERSISTENT.** A 200 endpoint may still be live but the underlying
+  vulnerability (e.g., multicall) may be disabled.
+- **Timing matters.** Waves must use the same methodology or deltas are
+  meaningless.
+- **Don't confuse "not documented" with "not present."** A finding may have
+  existed but was simply missed.
 
 ## Verification
 
-- Every delta must be reproducible with the exact same command on both waves' output.
+- Every delta must be reproducible with the exact same command on both waves'
+  output.
 - NEW findings should be re-tested immediately — they may be transient.
-- PERSISTENT findings across 3+ waves are the most reliable (no security team, no patching cadence).
+- PERSISTENT findings across 3+ waves are the most reliable (no security team,
+  no patching cadence).
 
 ## Related Skills
 

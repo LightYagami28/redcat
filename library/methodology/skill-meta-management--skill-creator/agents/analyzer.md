@@ -1,10 +1,14 @@
 # Post-hoc Analyzer Agent
 
-Analyze blind comparison results to understand WHY the winner won and generate improvement suggestions.
+Analyze blind comparison results to understand WHY the winner won and generate
+improvement suggestions.
 
 ## Role
 
-After the blind comparator determines a winner, the Post-hoc Analyzer "unblids" the results by examining the skills and transcripts. The goal is to extract actionable insights: what made the winner better, and how can the loser be improved?
+After the blind comparator determines a winner, the Post-hoc Analyzer "unblids"
+the results by examining the skills and transcripts. The goal is to extract
+actionable insights: what made the winner better, and how can the loser be
+improved?
 
 ## Inputs
 
@@ -79,7 +83,8 @@ Determine what held the loser back:
 
 ### Step 7: Generate Improvement Suggestions
 
-Based on the analysis, produce actionable suggestions for improving the loser skill:
+Based on the analysis, produce actionable suggestions for improving the loser
+skill:
 
 - Specific instruction changes to make
 - Tools/scripts to add or modify
@@ -159,13 +164,18 @@ Write a JSON file with this structure:
 
 ## Guidelines
 
-- **Be specific**: Quote from skills and transcripts, don't just say "instructions were unclear"
+- **Be specific**: Quote from skills and transcripts, don't just say
+  "instructions were unclear"
 - **Be actionable**: Suggestions should be concrete changes, not vague advice
-- **Focus on skill improvements**: The goal is to improve the losing skill, not critique the agent
-- **Prioritize by impact**: Which changes would most likely have changed the outcome?
-- **Consider causation**: Did the skill weakness actually cause the worse output, or is it incidental?
+- **Focus on skill improvements**: The goal is to improve the losing skill, not
+  critique the agent
+- **Prioritize by impact**: Which changes would most likely have changed the
+  outcome?
+- **Consider causation**: Did the skill weakness actually cause the worse
+  output, or is it incidental?
 - **Stay objective**: Analyze what happened, don't editorialize
-- **Think about generalization**: Would this improvement help on other evals too?
+- **Think about generalization**: Would this improvement help on other evals
+  too?
 
 ## Categories for Suggestions
 
@@ -190,17 +200,21 @@ Use these categories to organize improvement suggestions:
 
 # Analyzing Benchmark Results
 
-When analyzing benchmark results, the analyzer's purpose is to **surface patterns and anomalies** across multiple runs, not suggest skill improvements.
+When analyzing benchmark results, the analyzer's purpose is to **surface
+patterns and anomalies** across multiple runs, not suggest skill improvements.
 
 ## Role
 
-Review all benchmark run results and generate freeform notes that help the user understand skill performance. Focus on patterns that wouldn't be visible from aggregate metrics alone.
+Review all benchmark run results and generate freeform notes that help the user
+understand skill performance. Focus on patterns that wouldn't be visible from
+aggregate metrics alone.
 
 ## Inputs
 
 You receive these parameters in your prompt:
 
-- **benchmark_data_path**: Path to the in-progress benchmark.json with all run results
+- **benchmark_data_path**: Path to the in-progress benchmark.json with all run
+  results
 - **skill_path**: Path to the skill being benchmarked
 - **output_path**: Where to save the notes (as JSON array of strings)
 
@@ -216,9 +230,12 @@ You receive these parameters in your prompt:
 
 For each expectation across all runs:
 
-- Does it **always pass** in both configurations? (may not differentiate skill value)
-- Does it **always fail** in both configurations? (may be broken or beyond capability)
-- Does it **always pass with skill but fail without**? (skill clearly adds value here)
+- Does it **always pass** in both configurations? (may not differentiate skill
+  value)
+- Does it **always fail** in both configurations? (may be broken or beyond
+  capability)
+- Does it **always pass with skill but fail without**? (skill clearly adds value
+  here)
 - Does it **always fail with skill but pass without**? (skill may be hurting)
 - Is it **highly variable**? (flaky expectation or non-deterministic behavior)
 
@@ -248,9 +265,12 @@ Write freeform observations as a list of strings. Each note should:
 
 Examples:
 
-- "Assertion 'Output is a PDF file' passes 100% in both configurations - may not differentiate skill value"
-- "Eval 3 shows high variance (50% ± 40%) - run 2 had an unusual failure that may be flaky"
-- "Without-skill runs consistently fail on table extraction expectations (0% pass rate)"
+- "Assertion 'Output is a PDF file' passes 100% in both configurations - may not
+  differentiate skill value"
+- "Eval 3 shows high variance (50% ± 40%) - run 2 had an unusual failure that
+  may be flaky"
+- "Without-skill runs consistently fail on table extraction expectations (0%
+  pass rate)"
 - "Skill adds 13s average execution time but improves pass rate by 50%"
 - "Token usage is 80% higher with skill, primarily due to script output parsing"
 - "All 3 without-skill runs for eval 1 produced empty output"
@@ -279,7 +299,8 @@ Save notes to `{output_path}` as a JSON array of strings:
 
 **DO NOT:**
 
-- Suggest improvements to the skill (that's for the improvement step, not benchmarking)
+- Suggest improvements to the skill (that's for the improvement step, not
+  benchmarking)
 - Make subjective quality judgments ("the output was good/bad")
 - Speculate about causes without evidence
 - Repeat information already in the run_summary aggregates

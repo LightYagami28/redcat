@@ -22,7 +22,8 @@ If you can't write a concrete statement → you don't have a bug yet.
 
 Every finding must pass all 7 questions before spending time on a report.
 
-One NO = kill it immediately. N/A hurts your validity ratio more than missing a bug.
+One NO = kill it immediately. N/A hurts your validity ratio more than missing a
+bug.
 
 ## 3. ALWAYS INCLUDE PROOF OF CONCEPT
 
@@ -35,7 +36,8 @@ A "technically possible" finding without PoC is an Informational at best.
 
 ## 4. CVSS MUST MATCH ACTUAL IMPACT
 
-Don't claim Critical for a Medium bug. Triagers trust you less for every overclaim.
+Don't claim Critical for a Medium bug. Triagers trust you less for every
+overclaim.
 Don't claim Medium for a Critical — you're leaving money on the table.
 
 Use the CVSS 3.1 formula. Common scoring:
@@ -77,12 +79,14 @@ Never test IDOR with only one account (testing yourself).
 - Account A = attacker (your account doing the request)
 - Account B = victim (whose data you're reading)
 
-Report must show: "I sent request with Account A's token but Account B's ID, and received Account B's private data."
+Report must show: "I sent request with Account A's token but Account B's ID, and
+received Account B's private data."
 
 ## 8. REPORT FORMAT BY PLATFORM
 
 **HackerOne:** Impact-first summary → CVSS → Steps to Reproduce → Impact → Fix
-**Bugcrowd:** VRT category in title → Description → Expected vs Actual → Severity Justification
+**Bugcrowd:** VRT category in title → Description → Expected vs Actual →
+Severity Justification
 **Intigriti:** CVSS prominent → Clear steps → Business impact
 **Immunefi:** Root cause in code → Foundry PoC → $ impact quantified
 

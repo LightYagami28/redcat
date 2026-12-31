@@ -18,11 +18,15 @@ hooks:
 
 # TLS Certificate Analysis Skill
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Purpose
 
-Analyze TLS certificates to extract issuer information, Subject Alternative Names, protocol versions, and fingerprint data for technology identification.
+Analyze TLS certificates to extract issuer information, Subject Alternative
+Names, protocol versions, and fingerprint data for technology identification.
 
 ## Operations
 
@@ -142,7 +146,8 @@ openssl s_client -connect {domain}:443 -tls1_3
 Generate JARM fingerprint for server identification.
 
 **JARM Concept:**
-JARM is a TLS server fingerprinting tool that sends specific TLS ClientHello packets and fingerprints the server's responses.
+JARM is a TLS server fingerprinting tool that sends specific TLS ClientHello
+packets and fingerprints the server's responses.
 
 **Known JARM Fingerprints:**
 
@@ -156,7 +161,8 @@ JARM is a TLS server fingerprinting tool that sends specific TLS ClientHello pac
 }
 ```
 
-**Note:** JARM fingerprinting requires specialized tools. This operation may be marked as optional.
+**Note:** JARM fingerprinting requires specialized tools. This operation may be
+marked as optional.
 
 ## Output
 

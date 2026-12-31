@@ -35,22 +35,31 @@ mitre_attack:
 ---
 # Reverse Engineering iOS App with Frida
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## When to Use
 
 Use this skill when:
 
-- Analyzing iOS app internals during authorized security assessments without source code
-- Extracting encryption keys, API secrets, or proprietary protocol details from running iOS apps
-- Understanding obfuscated Swift/Objective-C logic through runtime method tracing
-- Bypassing complex security mechanisms (jailbreak detection, anti-tampering, anti-debugging)
+- Analyzing iOS app internals during authorized security assessments without
+  source code
+- Extracting encryption keys, API secrets, or proprietary protocol details from
+  running iOS apps
+- Understanding obfuscated Swift/Objective-C logic through runtime method
+  tracing
+- Bypassing complex security mechanisms (jailbreak detection, anti-tampering,
+  anti-debugging)
 
-**Do not use** this skill for unauthorized reverse engineering that violates terms of service or intellectual property law.
+**Do not use** this skill for unauthorized reverse engineering that violates
+terms of service or intellectual property law.
 
 ## Prerequisites
 
-- Jailbroken iOS device with Frida server installed via Cydia/Sileo, or non-jailbroken device with Frida Gadget-injected IPA
+- Jailbroken iOS device with Frida server installed via Cydia/Sileo, or
+  non-jailbroken device with Frida Gadget-injected IPA
 - Python 3.10+ with `frida-tools` (`pip install frida-tools`)
 - USB connection to iOS device
 - class-dump or dsdump for Objective-C header extraction
@@ -248,15 +257,25 @@ if (ObjC.available) {
 
 ## Tools & Systems
 
-- **Frida**: Dynamic instrumentation framework for iOS runtime hooking and method interception
-- **frida-trace**: Automated tracing utility that generates handler stubs for matched methods
-- **frida-ios-dump**: Tool for decrypting FairPlay-protected iOS apps via memory dumping
+- **Frida**: Dynamic instrumentation framework for iOS runtime hooking and
+  method interception
+- **frida-trace**: Automated tracing utility that generates handler stubs for
+  matched methods
+- **frida-ios-dump**: Tool for decrypting FairPlay-protected iOS apps via memory
+  dumping
 - **class-dump / dsdump**: Objective-C header extraction from Mach-O binaries
-- **Ghidra**: NSA's reverse engineering framework for static ARM64 binary analysis of iOS apps
+- **Ghidra**: NSA's reverse engineering framework for static ARM64 binary
+  analysis of iOS apps
 
 ## Common Pitfalls
 
-- **FairPlay encryption**: Apps downloaded from the App Store are encrypted. You must decrypt before static analysis. Use frida-ios-dump on a jailbroken device.
-- **Swift-only classes**: Pure Swift classes without `@objc` annotation are not visible through `ObjC.classes`. Use `Module.enumerateExports()` instead.
-- **Stripped binaries**: Release builds strip debug symbols. Combine frida-trace with class-dump output for effective analysis.
-- **Anti-Frida measures**: Sophisticated apps check for Frida artifacts (frida-server process, Frida agent strings in memory, injected libraries in dyld). Use stealthy Frida builds or Frida Gadget injection.
+- **FairPlay encryption**: Apps downloaded from the App Store are encrypted. You
+  must decrypt before static analysis. Use frida-ios-dump on a jailbroken
+  device.
+- **Swift-only classes**: Pure Swift classes without `@objc` annotation are not
+  visible through `ObjC.classes`. Use `Module.enumerateExports()` instead.
+- **Stripped binaries**: Release builds strip debug symbols. Combine frida-trace
+  with class-dump output for effective analysis.
+- **Anti-Frida measures**: Sophisticated apps check for Frida artifacts
+  (frida-server process, Frida agent strings in memory, injected libraries in
+  dyld). Use stealthy Frida builds or Frida Gadget injection.

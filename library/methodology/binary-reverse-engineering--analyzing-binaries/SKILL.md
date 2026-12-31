@@ -6,7 +6,10 @@ verified: 2026-07-27
 
 # Analyzing Binaries
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 Reverse engineering is hypothesis testing against a program you cannot read.
 The cost of the job is dominated by how much code you look at, so the whole
@@ -242,13 +245,19 @@ current ATT&CK release before citing them in a report.*
 
 **Defense Evasion** (TA0005)
 
-- [T1027](https://attack.mitre.org/techniques/T1027/) Obfuscated Files or Information — see also `analyzing-malware`, `analyzing-shellcode`
-- [T1027.002](https://attack.mitre.org/techniques/T1027/002/) Software Packing — see also `analyzing-malware`
-- [T1140](https://attack.mitre.org/techniques/T1140/) Deobfuscate/Decode Files or Information — see also `analyzing-malware`, `analyzing-shellcode`
-- [T1497](https://attack.mitre.org/techniques/T1497/) Virtualization/Sandbox Evasion — see also `analyzing-malware`
-- [T1622](https://attack.mitre.org/techniques/T1622/) Debugger Evasion — see also `analyzing-malware`
+- [T1027](https://attack.mitre.org/techniques/T1027/) Obfuscated Files or
+  Information — see also `analyzing-malware`, `analyzing-shellcode`
+- [T1027.002](https://attack.mitre.org/techniques/T1027/002/) Software Packing —
+  see also `analyzing-malware`
+- [T1140](https://attack.mitre.org/techniques/T1140/) Deobfuscate/Decode Files
+  or Information — see also `analyzing-malware`, `analyzing-shellcode`
+- [T1497](https://attack.mitre.org/techniques/T1497/) Virtualization/Sandbox
+  Evasion — see also `analyzing-malware`
+- [T1622](https://attack.mitre.org/techniques/T1622/) Debugger Evasion — see
+  also `analyzing-malware`
 
-Detection content for any of these: `engineering-detections`. Proactive search: `hunting-threats`. Post-compromise: `responding-to-incidents`.
+Detection content for any of these: `engineering-detections`. Proactive search:
+`hunting-threats`. Post-compromise: `responding-to-incidents`.
 
 <!-- attack:end -->
 

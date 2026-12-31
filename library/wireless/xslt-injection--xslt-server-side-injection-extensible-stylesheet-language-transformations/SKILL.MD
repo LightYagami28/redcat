@@ -8,15 +8,20 @@ description: XSLT Server-Side Injection (SSI) pentesting skill. Use this wheneve
 **Google how to solve the problem before giving up.**
 
 
-A comprehensive guide for testing XSLT injection vulnerabilities in web applications. This skill covers fingerprinting, file operations, SSRF, and code execution techniques.
+A comprehensive guide for testing XSLT injection vulnerabilities in web
+applications. This skill covers fingerprinting, file operations, SSRF, and code
+execution techniques.
 
 ## ⚠️ Authorization Required
 
-Only use these techniques on systems you have explicit authorization to test. Unauthorized access is illegal.
+Only use these techniques on systems you have explicit authorization to test.
+Unauthorized access is illegal.
 
 ## Understanding XSLT Injection
 
-XSLT (Extensible Stylesheet Language Transformations) is used to transform XML documents. When XSLT stylesheets are processed server-side and user input can influence the stylesheet content, injection vulnerabilities may exist.
+XSLT (Extensible Stylesheet Language Transformations) is used to transform XML
+documents. When XSLT stylesheets are processed server-side and user input can
+influence the stylesheet content, injection vulnerabilities may exist.
 
 ### Common XSLT Processors
 
@@ -65,7 +70,8 @@ Identify the XSLT processor and version to determine available attack vectors.
 ### Version-Specific Features
 
 - **XSLT 1.0**: Basic transformation, limited functions
-- **XSLT 2.0**: Added `unparsed-text()`, `unparsed-text-line()`, `unparsed-text-available()`
+- **XSLT 2.0**: Added `unparsed-text()`, `unparsed-text-line()`,
+  `unparsed-text-available()`
 - **XSLT 3.0**: Additional file I/O capabilities
 
 ## File Reading Techniques
@@ -376,8 +382,10 @@ If PHP functions are available, test command execution:
 
 ### Payload Collections
 
-- [PayloadsAllTheThings - XSLT Injection](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/XSLT%20Injection)
-- [Fortify Vulnerability Catalog](https://vulncat.fortify.com/en/detail?id=desc.dataflow.java.xslt_injection)
+- [PayloadsAllTheThings - XSLT
+  Injection](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/XSLT%20Injection)
+- [Fortify Vulnerability
+  Catalog](https://vulncat.fortify.com/en/detail?id=desc.dataflow.java.xslt_injection)
 
 ### Documentation
 
@@ -387,9 +395,12 @@ If PHP functions are available, test command execution:
 
 ### Research Papers
 
-- [Abusing XSLT for Practical Attacks - IO Active](http://repository.root-me.org/Exploitation%20-%20Web/EN%20-%20Abusing%20XSLT%20for%20practical%20attacks%20-%20Arnaboldi%20-%20IO%20Active.pdf)
-- [Abusing XSLT for Practical Attacks - Blackhat 2015](http://repository.root-me.org/Exploitation%20-%20Web/EN%20-%20Abusing%20XSLT%20for%20practical%20attacks%20-%20Arnaboldi%20-%20Blackhat%202015.pdf)
-- [XSLT SSRF Research](https://feelsec.info/wp-content/uploads/2018/11/XSLT_SSRF.pdf)
+- [Abusing XSLT for Practical Attacks - IO
+  Active](http://repository.root-me.org/Exploitation%20-%20Web/EN%20-%20Abusing%20XSLT%20for%20practical%20attacks%20-%20Arnaboldi%20-%20IO%20Active.pdf)
+- [Abusing XSLT for Practical Attacks - Blackhat
+  2015](http://repository.root-me.org/Exploitation%20-%20Web/EN%20-%20Abusing%20XSLT%20for%20practical%20attacks%20-%20Arnaboldi%20-%20Blackhat%202015.pdf)
+- [XSLT SSRF
+  Research](https://feelsec.info/wp-content/uploads/2018/11/XSLT_SSRF.pdf)
 
 ## Quick Reference
 

@@ -20,7 +20,9 @@ System MasterKeys: C:\Windows\System32\Microsoft\Protect\S-1-5-18\User\
 ```
 
 **Domain Backup Key:**  
-Each domain has a domain DPAPI backup key stored in the `CN=BCKUPKEY_*` objects in AD. Any domain admin can extract it. With it: decrypt ALL user MasterKeys in the domain offline.
+Each domain has a domain DPAPI backup key stored in the `CN=BCKUPKEY_*` objects
+in AD. Any domain admin can extract it. With it: decrypt ALL user MasterKeys in
+the domain offline.
 
 ```
 # Extract domain backup key (DA required)
@@ -35,7 +37,8 @@ dpapi::backupkeys /export /system:DC_IP
 
 ## DPAPI: Chrome / Edge Passwords
 
-Chrome encrypts credentials using DPAPI (Windows) and since v80+, App-Bound Encryption.
+Chrome encrypts credentials using DPAPI (Windows) and since v80+, App-Bound
+Encryption.
 
 ### Pre-v128 (standard DPAPI)
 
@@ -183,7 +186,8 @@ MATCH (u:User)-[:MemberOf]->(g:Group {name:"PROTECTED USERS@CORP.LOCAL"}) RETURN
 
 - NTLM hashes + Kerberos keys stored in VSM (Virtual Secure Mode)
 - `sekurlsa::logonpasswords` returns empty NTLM/Kerberos fields
-- Kerberos TGTs still accessible via `sekurlsa::tickets` (they're in LSA, not VSM)
+- Kerberos TGTs still accessible via `sekurlsa::tickets` (they're in LSA, not
+  VSM)
 - DPAPI keys NOT protected by Credential Guard — dpapi:: still works
 - NTLM derivation still possible via `dpapi::cred` if DPAPI blob exists
 
@@ -203,7 +207,8 @@ MATCH (u:User)-[:MemberOf]->(g:Group {name:"PROTECTED USERS@CORP.LOCAL"}) RETURN
 
 ## Protected LSA (PPL) Bypass
 
-Windows 10+ can run LSASS as Protected Process Light (PPL), blocking even admin access.
+Windows 10+ can run LSASS as Protected Process Light (PPL), blocking even admin
+access.
 
 ```
 # Check if LSASS runs as PPL

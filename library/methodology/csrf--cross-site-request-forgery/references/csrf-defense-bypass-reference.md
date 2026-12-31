@@ -27,13 +27,15 @@ Place token fields early in HTML — before user-controlled content.
 2. **Remove token entirely** — server short-circuits on absent parameter
 3. **Arbitrary/blank token** — some verify only presence, not match
 4. **Another user's valid token** — account-scoped instead of session-scoped
-5. **Cookie-token swap** — double-submit without server-side session check; plant cookie via subdomain XSS, CRLF, or same-site subdomain control
+5. **Cookie-token swap** — double-submit without server-side session check;
+   plant cookie via subdomain XSS, CRLF, or same-site subdomain control
 
 ---
 
 ## SameSite Cookie Attribute
 
-Operates at **registrable domain level** — not origin. `app.example.com` and `api.example.com` are same-site.
+Operates at **registrable domain level** — not origin. `app.example.com` and
+`api.example.com` are same-site.
 
 | Value | Behavior | CSRF Protection |
 | --- | --- | --- |
@@ -45,21 +47,27 @@ Chrome 80+ applies `Lax` to cookies without explicit attribute.
 
 ### Lax Gap: GET-Based CSRF
 
-`SameSite=Lax` allows cookies on **top-level GET navigations**. Any GET that changes state = CSRF-vulnerable even with Lax.
+`SameSite=Lax` allows cookies on **top-level GET navigations**. Any GET that
+changes state = CSRF-vulnerable even with Lax.
 
 ### Same-Site vs. Cross-Site
 
-SameSite boundary = registrable domain (public suffix + one label). `app.victim.com` and `evil.victim.com` = **same-site**. Subdomain XSS on `static.victim.com` → can send requests carrying `SameSite=Strict` cookies from `app.victim.com`.
+SameSite boundary = registrable domain (public suffix + one label).
+`app.victim.com` and `evil.victim.com` = **same-site**. Subdomain XSS on
+`static.victim.com` → can send requests carrying `SameSite=Strict` cookies from
+`app.victim.com`.
 
 ---
 
 ## Custom Request Header Defense
 
-Requiring `X-Requested-With: XMLHttpRequest` or `X-CSRF-Token` leverages CORS enforcement.
+Requiring `X-Requested-With: XMLHttpRequest` or `X-CSRF-Token` leverages CORS
+enforcement.
 
 **Limitations:**
 
-- HTML `<form>` submissions can't carry custom headers — form-based endpoints unprotected
+- HTML `<form>` submissions can't carry custom headers — form-based endpoints
+  unprotected
 - Permissive CORS → preflight succeeds, protection nullified
 
 ---
@@ -86,7 +94,10 @@ If server rejects *wrong* but accepts *absent* Referer → stripping bypasses.
 
 ## Why CSRF Tokens Don't Prevent Clickjacking
 
-Clickjacking frames **legitimate application page**. Request originates from legitimate origin. Browser sends session cookie normally. CSRF token present and valid — issued by real page inside iframe. Needs separate defense: `X-Frame-Options: DENY` or `frame-ancestors 'none'`.
+Clickjacking frames **legitimate application page**. Request originates from
+legitimate origin. Browser sends session cookie normally. CSRF token present and
+valid — issued by real page inside iframe. Needs separate defense:
+`X-Frame-Options: DENY` or `frame-ancestors 'none'`.
 
 ---
 

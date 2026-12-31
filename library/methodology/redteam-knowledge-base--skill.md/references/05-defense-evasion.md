@@ -90,7 +90,8 @@ AMSI (反恶意软件扫描接口) 被 PowerShell、VBScript、JavaScript、VBA 
 
 - **ThreatCheck 限制**: 只能扫描"顶层"，无法模拟 PowerShell 引擎内部的执行层
 - **硬件断点绕过** (HWBP AMSI Bypass): 利用硬件断点绕过 AMSI 扫描
-- **amsi_disable**: Cobalt Strike Malleable C2 的 `set amsi_disable "true"` 使用内存补丁在生成进程中禁用 AMSI（仅适用于 execute-assembly、powerpick、psinject）
+- **amsi_disable**: Cobalt Strike Malleable C2 的 `set amsi_disable "true"`
+  使用内存补丁在生成进程中禁用 AMSI（仅适用于 execute-assembly、powerpick、psinject）
 
 ### 行为检测对抗
 
@@ -392,7 +393,8 @@ stage {
 ### Thread Stack Spoofing (线程栈欺骗)
 
 - 隐藏调用栈中对 shellcode 的引用
-- 通过 Artifact Kit 启用: `./build.sh pipe VirtualAlloc 271360 5 true true /tmp/dist`
+- 通过 Artifact Kit 启用: `./build.sh pipe VirtualAlloc 271360 5 true true
+  /tmp/dist`
 - 实现: Hook Sleep 函数，使用 trampoline + Fiber API
 - 替换栈上的返回地址，防止栈回溯
 
@@ -523,9 +525,11 @@ WDAC 信任规则类型:
 
 ### LOLBAS
 
-- Microsoft 积极维护[推荐阻止列表](https://docs.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules)
+- Microsoft
+  积极维护[推荐阻止列表](https://docs.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules)
 - 枚举 WDAC 策略后查找未被阻止的 LOLBAS
-- 参考: [Ultimate WDAC Bypass List](https://github.com/bohops/UltimateWDACBypassList)
+- 参考: [Ultimate WDAC Bypass
+  List](https://github.com/bohops/UltimateWDACBypassList)
 
 ### 通配符路径
 

@@ -26,8 +26,10 @@ license: Apache-2.0
 
 ## When to Use
 
-- When testing applications hosted on AWS that utilize Amazon Cognito for user authentication (User Pools) and authorization (Identity Pools).
-- To demonstrate how improper attribute mapping or overly permissive unauthenticated roles in Cognito can lead to full AWS account compromise.
+- When testing applications hosted on AWS that utilize Amazon Cognito for user
+  authentication (User Pools) and authorization (Identity Pools).
+- To demonstrate how improper attribute mapping or overly permissive
+  unauthenticated roles in Cognito can lead to full AWS account compromise.
 
 ## Prerequisites
 
@@ -84,7 +86,8 @@ flowchart TD
 
 ## 🔵 Blue Team Detection & Defense
 
-- **Disable Unauthenticated Access**: **Attribute Write Permissions**: **Least Privilege IAM**: Key Concepts
+- **Disable Unauthenticated Access**: **Attribute Write Permissions**: **Least
+  Privilege IAM**: Key Concepts
 | Concept | Description |
 |---------|-------------|
 
@@ -131,5 +134,7 @@ Recommendations:
 
 ## References
 
-- Notion Security: [Cognito Security Misconfigurations](https://notion.so/security)
-- AWS Docs: [Amazon Cognito Authentication Flow](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html)
+- Notion Security: [Cognito Security
+  Misconfigurations](https://notion.so/security)
+- AWS Docs: [Amazon Cognito Authentication
+  Flow](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html)

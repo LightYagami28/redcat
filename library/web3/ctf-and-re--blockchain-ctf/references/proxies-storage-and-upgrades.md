@@ -1,6 +1,7 @@
 # Proxies, Storage, and Upgrade Pitfalls
 
-Load when the target uses a proxy, `delegatecall`, upgrade logic, or storage behavior that does not match the source you are reading.
+Load when the target uses a proxy, `delegatecall`, upgrade logic, or storage
+behavior that does not match the source you are reading.
 
 ## Recognition checklist
 
@@ -17,7 +18,8 @@ Look for these first:
 
 Common slots to inspect:
 
-- implementation: `0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc`
+- implementation:
+  `0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc`
 - admin: `0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103`
 
 Read them before assuming which contract actually owns state.
@@ -30,7 +32,8 @@ Implications:
 
 - the proxy keeps state
 - constructors on the implementation do not initialize proxy state
-- reading the implementation directly can hide the real bug if the proxy holds the values that matter
+- reading the implementation directly can hide the real bug if the proxy holds
+  the values that matter
 - storage layout mismatches become logic bugs, not just cosmetic drift
 
 ## High-value bug classes
@@ -84,11 +87,13 @@ Check:
 
 ### Dangerous `delegatecall` or `selfdestruct`
 
-Treat as priority issues when they are user-controlled or reachable through upgrade logic.
+Treat as priority issues when they are user-controlled or reachable through
+upgrade logic.
 
 ## Minimal inspection workflow
 
-1. Identify whether the address under test is proxy, implementation, or factory product.
+1. Identify whether the address under test is proxy, implementation, or factory
+   product.
 2. Read implementation and admin slots.
 3. Compare source, ABI, and deployed bytecode.
 4. Inspect initialization and upgrade paths.
@@ -97,7 +102,9 @@ Treat as priority issues when they are user-controlled or reachable through upgr
 
 ## Pitfalls
 
-- calling the implementation directly and assuming that proves anything about proxy state
+- calling the implementation directly and assuming that proves anything about
+  proxy state
 - treating EIP-1967 as an auth model; it only standardizes slot locations
-- forgetting that initializer mistakes can brick or seize the proxy without touching business logic
+- forgetting that initializer mistakes can brick or seize the proxy without
+  touching business logic
 - using `vm.store` or raw slot writes before you understand the actual layout

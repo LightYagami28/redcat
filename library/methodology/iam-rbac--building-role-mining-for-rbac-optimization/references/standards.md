@@ -40,7 +40,8 @@
 ### Key Algorithms
 
 - **RoleMiner (Vaidya et al., 2007)**: Iterative role mining minimizing WSC
-- **CompleteMiner / FastMiner (Vaidya et al., 2006)**: Complete vs. approximate algorithms
+- **CompleteMiner / FastMiner (Vaidya et al., 2006)**: Complete vs. approximate
+  algorithms
 - **ORCA (Schlegelmilch & Steffens, 2005)**: Clustering-based approach
 - **Graph Optimization (Lu et al., 2008)**: Graph-based role mining
 

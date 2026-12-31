@@ -16,7 +16,8 @@ Pct-encoded = "%" HEXDIG HEXDIG. Uppercase 'A'-'F' equivalent to lowercase.
  Sub-delims = "!" / "$" / "&" / "'" / "(" / ")"
  / "*" / "+" / "," / ";" / "="
 
-URIs differing in replacement of reserved char with its pct-encoded form are **not equivalent**.
+URIs differing in replacement of reserved char with its pct-encoded form are
+**not equivalent**.
 
 ### 2.3. Unreserved Characters
 
@@ -26,7 +27,8 @@ URIs differing in pct-encoding of unreserved chars **are equivalent**.
 
 ### 2.4. When to Encode or Decode
 
-Implementations must not encode/decode same string more than once — risks misinterpreting `%` as encoding boundary.
+Implementations must not encode/decode same string more than once — risks
+misinterpreting `%` as encoding boundary.
 
 ## 3. Syntax Components
 
@@ -54,7 +56,8 @@ Preceded by `//`, terminated by `/`, `?`, `#`, or end.
 
  Userinfo = *( unreserved / pct-encoded / sub-delims / ":" )
 
-`user:password` deprecated. Renderers should distinguish userinfo (Section 7.6 — phishing risk).
+`user:password` deprecated. Renderers should distinguish userinfo (Section 7.6 —
+phishing risk).
 
 #### 3.2.2. Host
 
@@ -62,7 +65,8 @@ Preceded by `//`, terminated by `/`, `?`, `#`, or end.
  IP-literal = "[" ( IPv6address / IPvFuture ) "]"
  IPvFuture = "v" 1*HEXDIG "." 1*( unreserved / sub-delims / ":" )
 
-IPv4address: dotted-decimal only per grammar (other forms platform-dependent — see 7.4).
+IPv4address: dotted-decimal only per grammar (other forms platform-dependent —
+see 7.4).
 
  IPv4address = dec-octet "." dec-octet "." dec-octet "." dec-octet
  Dec-octet = DIGIT; 0-9 / %x31-39 DIGIT; 10-99 / "1" 2DIGIT; 100-199 / "2" %x30-34 DIGIT; 200-249 / "25" %x30-35; 250-255
@@ -83,7 +87,8 @@ Omit `:port` if empty or default.
  Segment-nz-nc = 1_( unreserved / pct-encoded / sub-delims / "@" )
  Pchar = unreserved / pct-encoded / sub-delims / ":" / "@"
 
-`.` and `..` (**dot-segments**) interpreted within path hierarchy, removed during resolution (Section 5.2).
+`.` and `..` (**dot-segments**) interpreted within path hierarchy, removed
+during resolution (Section 5.2).
 
 ### 3.4. Query
 
@@ -101,7 +106,8 @@ Fragment dereferenced solely by user agent.
  Relative-ref = relative-part [ "?" query ] [ "#" fragment ]
  Relative-part = "//" authority path-abempty / path-absolute / path-noscheme / path-empty
 
-`//` prefix = network-path reference. `/` prefix = absolute-path reference. No slash = relative-path reference.
+`//` prefix = network-path reference. `/` prefix = absolute-path reference. No
+slash = relative-path reference.
 
  Absolute-URI = scheme ":" hier-part [ "?" query ]
 
@@ -133,7 +139,8 @@ Fragment dereferenced solely by user agent.
 
 ### 5.2.3. Merge Paths
 
-If base has authority + empty path: return `/` + reference path; else return reference path appended to all-but-last segment of base path.
+If base has authority + empty path: return `/` + reference path; else return
+reference path appended to all-but-last segment of base path.
 
 ### 5.2.4. Remove Dot Segments
 
@@ -144,7 +151,8 @@ Removes `.`/`..` complete path segments:
 
 - A. Input begins `../` or `./` → remove prefix
 - B. Input begins `/./` or `/.` (complete segment) → replace prefix with `/`
-- C. Input begins `/../` or `/..` (complete segment) → replace with `/` + remove last output segment
+- C. Input begins `/../` or `/..` (complete segment) → replace with `/` + remove
+  last output segment
 - D. Input is only `.` or `..` → remove
 - E. Move first segment from input to output
 1. Return output.
@@ -190,17 +198,23 @@ Identical strings = equivalent.
 
 ### 7.2. Malicious Construction
 
-Apps should prevent dereference of well-known ports (0-1023) unless protocol matches. Pct-encoded octets matching delimiters for resolution protocol (e.g., CR/LF for TELNET) must not be decoded before transmission.
+Apps should prevent dereference of well-known ports (0-1023) unless protocol
+matches. Pct-encoded octets matching delimiters for resolution protocol (e.g.,
+CR/LF for TELNET) must not be decoded before transmission.
 
 ### 7.3. Back-End Transcoding
 
-**Split URI into components/subcomponents before decoding** (else decoded octets mistaken for delimiters). Security checks after decoding.
+**Split URI into components/subcomponents before decoding** (else decoded octets
+mistaken for delimiters). Security checks after decoding.
 
-`%00` (NUL) should be rejected unless raw data expected. Filesystem path interpretation: special meaning for `/`, `\`, `:`, `[`, `]`, and names like `.`, `..`, `...`, `aux`, `lpt`.
+`%00` (NUL) should be rejected unless raw data expected. Filesystem path
+interpretation: special meaning for `/`, `\`, `:`, `[`, `]`, and names like `.`,
+`..`, `...`, `aux`, `lpt`.
 
 ### 7.4. Rare IP Address Formats
 
-URI grammar only allows dotted-decimal IPv4, but `gethostbyname()`/`inet_aton()` accept more:
+URI grammar only allows dotted-decimal IPv4, but `gethostbyname()`/`inet_aton()`
+accept more:
 
 - **Dotted three numbers**: last = 16-bit (Class B)
 - **Dotted two numbers**: last = 24-bit (Class A)

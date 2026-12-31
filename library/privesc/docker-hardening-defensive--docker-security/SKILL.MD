@@ -54,11 +54,13 @@ Docker uses Linux namespaces for isolation:
 - **IPC namespace**: Inter-process communication isolation
 - **UTS namespace**: Hostname isolation
 
-**Security implication**: Namespaces provide isolation but are not foolproof. Combined with other mechanisms, they form a defense-in-depth strategy.
+**Security implication**: Namespaces provide isolation but are not foolproof.
+Combined with other mechanisms, they form a defense-in-depth strategy.
 
 ### Capabilities
 
-Capabilities provide fine-grained privilege control. When a container starts, Docker drops sensitive capabilities by default.
+Capabilities provide fine-grained privilege control. When a container starts,
+Docker drops sensitive capabilities by default.
 
 **Remaining capabilities by default**:
 ```text

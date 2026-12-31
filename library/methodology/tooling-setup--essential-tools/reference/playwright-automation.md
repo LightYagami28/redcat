@@ -1,10 +1,14 @@
 # Playwright Automation for Security Testing
 
-Primary browser-automation tool for client-side / browser-rendered testing. Use Playwright when testing requires JS execution, DOM interaction, SPA flows, or screenshot/video evidence. Use curl / Burp / `requests` for pure server-side testing (SQLi, file upload, path traversal, host header).
+Primary browser-automation tool for client-side / browser-rendered testing. Use
+Playwright when testing requires JS execution, DOM interaction, SPA flows, or
+screenshot/video evidence. Use curl / Burp / `requests` for pure server-side
+testing (SQLi, file upload, path traversal, host header).
 
 ## Use it for
 
-- XSS (reflected/stored/DOM), CSRF token tests, Clickjacking, prototype pollution, CORS
+- XSS (reflected/stored/DOM), CSRF token tests, Clickjacking, prototype
+  pollution, CORS
 - SPA flows (React/Vue/Angular), AJAX-heavy apps, WebSocket features
 - Multi-step flows (auth, sessions, business logic)
 - Evidence: screenshots, videos, network logs, console logs
@@ -28,11 +32,18 @@ Primary browser-automation tool for client-side / browser-rendered testing. Use 
 }
 ```
 
-Tools available: `playwright_navigate`, `playwright_screenshot`, `playwright_click`, `playwright_fill` / `playwright_type`, `playwright_evaluate`, `playwright_snapshot`, `playwright_wait`, `playwright_console_messages`, `playwright_network_requests`, `playwright_navigate_back`.
+Tools available: `playwright_navigate`, `playwright_screenshot`,
+`playwright_click`, `playwright_fill` / `playwright_type`,
+`playwright_evaluate`, `playwright_snapshot`, `playwright_wait`,
+`playwright_console_messages`, `playwright_network_requests`,
+`playwright_navigate_back`.
 
 ## Experimentation workflow
 
-For each hypothesis: navigate → snapshot → fill payload → screenshot → trigger → wait → snapshot/screenshot → `playwright_evaluate` for verification → check console + network. Iterate payload/injection point until confirmed; then write a minimal reproducer.
+For each hypothesis: navigate → snapshot → fill payload → screenshot → trigger →
+wait → snapshot/screenshot → `playwright_evaluate` for verification → check
+console + network. Iterate payload/injection point until confirmed; then write a
+minimal reproducer.
 
 ## Reflected XSS pattern
 
@@ -88,7 +99,11 @@ playwright_screenshot(path="evidence/stored-xss-execution.png")
 
 ## CSRF — token validation absence
 
-After login, inspect form: `playwright_evaluate("() => document.querySelector('input[name=\"csrf_token\"]')")` — null = suspicious. Save attacker page with auto-submitting form to target's state-changing endpoint, then `playwright_navigate(file://...)` and confirm side-effect via `playwright_network_requests()` + screenshots.
+After login, inspect form: `playwright_evaluate("() =>
+document.querySelector('input[name=\"csrf_token\"]')")` — null = suspicious.
+Save attacker page with auto-submitting form to target's state-changing
+endpoint, then `playwright_navigate(file://...)` and confirm side-effect via
+`playwright_network_requests()` + screenshots.
 
 Auto-submitting attacker form:
 
@@ -114,7 +129,8 @@ playwright_evaluate(script="() => document.querySelector('iframe').contentWindow
 playwright_screenshot(path="evidence/clickjacking.png")
 ```
 
-Frame load + missing `X-Frame-Options` / `frame-ancestors` confirms vulnerability.
+Frame load + missing `X-Frame-Options` / `frame-ancestors` confirms
+vulnerability.
 
 ## Auth — credential stuffing demo (test accounts only)
 
@@ -172,7 +188,8 @@ playwright_wait(timeout=3000)
 playwright_screenshot(path="evidence/race.png")
 ```
 
-For real race-condition tests prefer Burp Turbo Intruder; Playwright is good for quick triage.
+For real race-condition tests prefer Burp Turbo Intruder; Playwright is good for
+quick triage.
 
 ## Evidence collection
 

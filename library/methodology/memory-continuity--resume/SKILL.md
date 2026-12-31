@@ -7,12 +7,25 @@ Resume hunt on: $ARGUMENTS
 
 ## What This Does
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-1. Read brain for target: `uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py brief $ARGUMENTS`
-2. Read brain exhausted: `uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py exhausted $ARGUMENTS`
-3. **Read chain-pending advisory**: `cat .claude/agent-memory-local/chain-pending.md 2>/dev/null` — feeder findings from prior session waiting for chain dispatch. SURFACE THESE FIRST — they have proven dollar value if chained, vs untested surface which is speculative.
-4. **Generate / refresh chain plan**: `uv run python3 $CLAUDE_PROJECT_DIR/tools/chain_plan.py $ARGUMENTS` — writes `evidence/<target>/CHAIN_PLAN.md` with 3-5 candidate next-links per pending feeder finding plus the agent to dispatch for each. Read this BEFORE picking the next vuln class — proven feeders trump speculative untested surface.
+1. Read brain for target: `uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py
+   brief $ARGUMENTS`
+2. Read brain exhausted: `uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py
+   exhausted $ARGUMENTS`
+3. **Read chain-pending advisory**: `cat
+   .claude/agent-memory-local/chain-pending.md 2>/dev/null` — feeder findings
+   from prior session waiting for chain dispatch. SURFACE THESE FIRST — they
+   have proven dollar value if chained, vs untested surface which is
+   speculative.
+4. **Generate / refresh chain plan**: `uv run python3
+   $CLAUDE_PROJECT_DIR/tools/chain_plan.py $ARGUMENTS` — writes
+   `evidence/<target>/CHAIN_PLAN.md` with 3-5 candidate next-links per pending
+   feeder finding plus the agent to dispatch for each. Read this BEFORE picking
+   the next vuln class — proven feeders trump speculative untested surface.
 5. Read recon data from recon/ directory
 6. Show what's been tested vs what remains
 7. Suggest next techniques based on brain patterns
@@ -57,4 +70,6 @@ Priority order:
 5. high-confidence class hypotheses from prior wins
 6. stale recon refresh
 
-Show what not to redo. If an area is exhausted, include the exact blocker and matrix coverage. A resumed hunt should start with a single best command, not a menu of every possible command.
+Show what not to redo. If an area is exhausted, include the exact blocker and
+matrix coverage. A resumed hunt should start with a single best command, not a
+menu of every possible command.

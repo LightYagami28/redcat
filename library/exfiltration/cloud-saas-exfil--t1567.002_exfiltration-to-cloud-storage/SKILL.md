@@ -52,9 +52,15 @@ severity_boost:
 
 ## High-Level Description
 
-Adversaries may exfiltrate data to a cloud storage service rather than over their primary command and control channel. Cloud storage services allow for the storage, edit, and retrieval of data from a remote cloud storage server over the Internet.
+Adversaries may exfiltrate data to a cloud storage service rather than over
+their primary command and control channel. Cloud storage services allow for the
+storage, edit, and retrieval of data from a remote cloud storage server over the
+Internet.
 
-Examples of cloud storage services include Dropbox and Google Docs. Exfiltration to these cloud storage services can provide a significant amount of cover to the adversary if hosts within the network are already communicating with the service.
+Examples of cloud storage services include Dropbox and Google Docs. Exfiltration
+to these cloud storage services can provide a significant amount of cover to the
+adversary if hosts within the network are already communicating with the
+service.
 
 ## Kill Chain Phase
 
@@ -64,7 +70,8 @@ Examples of cloud storage services include Dropbox and Google Docs. Exfiltration
 
 ## What to Check
 
-- [ ] Identify if Exfiltration to Cloud Storage technique is applicable to target environment
+- [ ] Identify if Exfiltration to Cloud Storage technique is applicable to
+  target environment
 - [ ] Check ESXi systems for indicators of Exfiltration to Cloud Storage
 - [ ] Check Linux systems for indicators of Exfiltration to Cloud Storage
 - [ ] Check macOS systems for indicators of Exfiltration to Cloud Storage
@@ -75,12 +82,16 @@ Examples of cloud storage services include Dropbox and Google Docs. Exfiltration
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Exfiltrate data with rclone to cloud Storage - Mega (Windows)
 
-This test uses rclone to exfiltrate data to a remote cloud storage instance. (Mega)
-See <https://thedfirreport.com/2022/06/16/sans-ransomware-summit-2022-can-you-detect-this/>
+This test uses rclone to exfiltrate data to a remote cloud storage instance.
+(Mega)
+See
+<https://thedfirreport.com/2022/06/16/sans-ransomware-summit-2022-can-you-detect-this/>
 
 **Supported Platforms:** windows
 
@@ -99,8 +110,10 @@ set-Content #{rclone_config_path}\rclone\rclone.conf "[#{remote_share}] `n type 
 
 ### Atomic Test 2: Exfiltrate data with rclone to cloud Storage - AWS S3
 
-This test uses rclone to exfiltrate data to a remote cloud storage instance. (AWS S3)
-See <https://thedfirreport.com/2022/06/16/sans-ransomware-summit-2022-can-you-detect-this/>
+This test uses rclone to exfiltrate data to a remote cloud storage instance.
+(AWS S3)
+See
+<https://thedfirreport.com/2022/06/16/sans-ransomware-summit-2022-can-you-detect-this/>
 
 **Supported Platforms:** linux, macos
 
@@ -145,17 +158,23 @@ Write-Host "Done!"
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Exfiltration to Cloud Storage by examining the target platforms (ESXi, Linux, macOS).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Exfiltration to Cloud Storage by examining the target
+   platforms (ESXi, Linux, macOS).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1567.002 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1567.002 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1021 Restrict Web-Based Content
 
-Web proxies can be used to enforce an external network communication policy that prevents use of unauthorized external services.
+Web proxies can be used to enforce an external network communication policy that
+prevents use of unauthorized external services.
 
 ## Detection
 
@@ -175,5 +194,6 @@ Web proxies can be used to enforce an external network communication policy that
 
 ## References
 
-- [Atomic Red Team - T1567.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1567.002)
+- [Atomic Red Team -
+  T1567.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1567.002)
 - [MITRE ATT&CK - T1567.002](https://attack.mitre.org/techniques/T1567/002)

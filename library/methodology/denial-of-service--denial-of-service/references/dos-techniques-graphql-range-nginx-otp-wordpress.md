@@ -1,22 +1,30 @@
 # DoS Techniques: GraphQL Circular Introspection, HTTP Range Amplification, nginx MP4 Module Crash, OTP Rate Limiting Bypass, WordPress Repair Endpoint
 
-Five DoS technique classes: GraphQL introspection amplification, HTTP Range response amplification (CVE-2024-26141), nginx mp4 module buffer over-read crash (CVE-2024-7347), OTP/SMS flooding via missing rate limiting, and unauthenticated WordPress database repair endpoint abuse.
+Five DoS technique classes: GraphQL introspection amplification, HTTP Range
+response amplification (CVE-2024-26141), nginx mp4 module buffer over-read crash
+(CVE-2024-7347), OTP/SMS flooding via missing rate limiting, and unauthenticated
+WordPress database repair endpoint abuse.
 
 ---
 
 ## Overview
 
-Each technique causes server to consume disproportionate resources — CPU, memory, I/O, bandwidth, or financial cost — relative to attacker's request cost.
+Each technique causes server to consume disproportionate resources — CPU,
+memory, I/O, bandwidth, or financial cost — relative to attacker's request cost.
 
 ---
 
 ## Indicators of Vulnerability
 
 - GraphQL endpoint returns introspection data with no depth or complexity limits
-- Application serves static files and accepts `Range` headers using Rack >= 1.3.0 (Ruby/Rails)
-- nginx compiled with `ngx_http_mp4_module` and `mp4` directive in `location` block serving user-supplied files
-- OTP/SMS endpoint has no `Retry-After` or `X-RateLimit-*` headers and accepts repeated requests
-- WordPress `WP_ALLOW_REPAIR` is `true` and `/wp-admin/maint/repair.php` returns 200 without authentication
+- Application serves static files and accepts `Range` headers using Rack >=
+  1.3.0 (Ruby/Rails)
+- nginx compiled with `ngx_http_mp4_module` and `mp4` directive in `location`
+  block serving user-supplied files
+- OTP/SMS endpoint has no `Retry-After` or `X-RateLimit-*` headers and accepts
+  repeated requests
+- WordPress `WP_ALLOW_REPAIR` is `true` and `/wp-admin/maint/repair.php` returns
+  200 without authentication
 
 ---
 
@@ -24,12 +32,17 @@ Each technique causes server to consume disproportionate resources — CPU, memo
 
 ### Exploitation Methodology
 
-GraphQL introspection allows `__schema` and `__type` queries. Without depth limit, attacker nests in circular pattern: `__schema` → `types` → `fields` → `type` → `fields` → ... — exponentially expanding type graph traversal.
+GraphQL introspection allows `__schema` and `__type` queries. Without depth
+limit, attacker nests in circular pattern: `__schema` → `types` → `fields` →
+`type` → `fields` → ... — exponentially expanding type graph traversal.
 
-Each nesting level multiplies response size. 5-level deep query can generate several MB of JSON with several seconds of processing time. No auth required; bypasses CDN DDoS mitigations — single valid HTTP POST.
+Each nesting level multiplies response size. 5-level deep query can generate
+several MB of JSON with several seconds of processing time. No auth required;
+bypasses CDN DDoS mitigations — single valid HTTP POST.
 
 1. Confirm introspection enabled: `{ __schema { types { name } } }`
-2. Confirm no depth limit by adding one nesting level; measure response size growth
+2. Confirm no depth limit by adding one nesting level; measure response size
+   growth
 3. Escalate nesting until response time/size impractical to serve
 
 ### Example Requests and Responses
@@ -52,7 +65,9 @@ Content-Type: application/json
 {"query":"{ __schema { types { fields { type { name } } } } }"}
 ```
 
-**Remediation:** Apollo: `graphql-depth-limit` middleware; graphql-ruby: `max_depth`; disable introspection in production; set query complexity budgets and per-request timeouts.
+**Remediation:** Apollo: `graphql-depth-limit` middleware; graphql-ruby:
+`max_depth`; disable introspection in production; set query complexity budgets
+and per-request timeouts.
 
 ---
 
@@ -60,9 +75,12 @@ Content-Type: application/json
 
 ### Exploitation Methodology
 
-Rack's `byte_ranges` parser in versions >= 1.3.0 doesn't limit number or size of ranges. Crafted multipart-range request causes Rack to construct response many times larger than underlying file.
+Rack's `byte_ranges` parser in versions >= 1.3.0 doesn't limit number or size of
+ranges. Crafted multipart-range request causes Rack to construct response many
+times larger than underlying file.
 
-Affects all applications using `Rack::File` middleware or `Rack::Utils.byte_ranges`, including all Rails apps on affected Rack versions.
+Affects all applications using `Rack::File` middleware or
+`Rack::Utils.byte_ranges`, including all Rails apps on affected Rack versions.
 
 1. Identify endpoints serving static files
 2. Send `Range` header with many overlapping or maximally-sized ranges
@@ -98,7 +116,10 @@ curl -s -o /dev/null -w "%{size_download}" -H "Range: bytes=0-,0-,0-,0-,0-,0-,0-
 
 ### Exploitation Methodology
 
-nginx's `ngx_http_mp4_module` parses MP4 container metadata before streaming for `start=` time-offset requests. Malformed MP4 with manipulated atom size/offset causes buffer over-read, corrupting memory and crashing worker. Repeated requests exhaust worker pool.
+nginx's `ngx_http_mp4_module` parses MP4 container metadata before streaming for
+`start=` time-offset requests. Malformed MP4 with manipulated atom size/offset
+causes buffer over-read, corrupting memory and crashing worker. Repeated
+requests exhaust worker pool.
 
 Preconditions:
 
@@ -140,7 +161,9 @@ curl -s "https://target.example.com/video/malformed.mp4?start=0" > /dev/null
 
 ### Exploitation Methodology
 
-OTP dispatch endpoints without server-side rate limiting allow unlimited OTP messages. Purposes: SMS bombing victim, cost amplification against service provider, account lockout via failed OTP + N-failure lockout.
+OTP dispatch endpoints without server-side rate limiting allow unlimited OTP
+messages. Purposes: SMS bombing victim, cost amplification against service
+provider, account lockout via failed OTP + N-failure lockout.
 
 1. Capture OTP request in Caido by initiating auth
 2. Send to Caido Automate
@@ -185,7 +208,10 @@ done
 
 ### Exploitation Methodology
 
-When `WP_ALLOW_REPAIR` is `true` in `wp-config.php`, `/wp-admin/maint/repair.php` becomes publicly accessible. `?repair=1` triggers "Repair Database"; `?repair=2` triggers "Repair and Optimize Database" (more resource-intensive, table locks).
+When `WP_ALLOW_REPAIR` is `true` in `wp-config.php`,
+`/wp-admin/maint/repair.php` becomes publicly accessible. `?repair=1` triggers
+"Repair Database"; `?repair=2` triggers "Repair and Optimize Database" (more
+resource-intensive, table locks).
 
 ### Example Requests and Responses
 
@@ -215,11 +241,22 @@ define('WP_ALLOW_REPAIR', true);
 
 ## Validation and Impact Demonstration
 
-**GraphQL:** CONFIRM: `{ __schema { types { name } } }` returns type data. EXPLOIT: add nesting levels, measure superlinear response growth. POC: timing at 4/5/6 nesting levels showing multiplicative output.
-**HTTP Range:** CONFIRM: `Range: bytes=0-,0-` → 206 with two copies of resource. EXPLOIT: increase ranges, observe linear Content-Length scaling. POC: 100 KB file returning 10 MB for 100-range request = 100x amplification.
-**nginx MP4:** CONFIRM: `nginx -V | grep mp4` + check config for `mp4;` directive. EXPLOIT: malformed MP4 + `?start=0`. POC: nginx error log showing `worker process exited on signal 11` + 502 responses.
-**OTP:** CONFIRM: 5 rapid requests all return 200 with no 429 and no `Retry-After`. EXPLOIT: Caido Automate null payloads × 100. POC: 100 successful dispatches in seconds.
-**WordPress:** CONFIRM: `curl -w "%{http_code}" .../repair.php` returns 200. EXPLOIT: `/repair.php?repair=2` returns repair output without login. POC: unauthenticated 200 with repair HTML; site unavailability or elevated DB CPU during loop.
+**GraphQL:** CONFIRM: `{ __schema { types { name } } }` returns type data.
+EXPLOIT: add nesting levels, measure superlinear response growth. POC: timing at
+4/5/6 nesting levels showing multiplicative output.
+**HTTP Range:** CONFIRM: `Range: bytes=0-,0-` → 206 with two copies of resource.
+EXPLOIT: increase ranges, observe linear Content-Length scaling. POC: 100 KB
+file returning 10 MB for 100-range request = 100x amplification.
+**nginx MP4:** CONFIRM: `nginx -V | grep mp4` + check config for `mp4;`
+directive. EXPLOIT: malformed MP4 + `?start=0`. POC: nginx error log showing
+`worker process exited on signal 11` + 502 responses.
+**OTP:** CONFIRM: 5 rapid requests all return 200 with no 429 and no
+`Retry-After`. EXPLOIT: Caido Automate null payloads × 100. POC: 100 successful
+dispatches in seconds.
+**WordPress:** CONFIRM: `curl -w "%{http_code}" .../repair.php` returns 200.
+EXPLOIT: `/repair.php?repair=2` returns repair output without login. POC:
+unauthenticated 200 with repair HTML; site unavailability or elevated DB CPU
+during loop.
 
 ---
 
@@ -233,9 +270,15 @@ define('WP_ALLOW_REPAIR', true);
 | OTP/SMS flooding via missing rate limit | Partial (phone/email only) | No | Cost / account availability |
 | Unauthenticated admin endpoint (CWE-306 + CWE-400) | No | No | Database / I/O |
 
-- No-auth, single-request DoS is highest-impact class. GraphQL, Range, and nginx mp4 all fit — trivial to automate, resistant to token-based mitigations.
-- GraphQL depth limits are not default. Introspection typically left on in production. Circular type graph is inherent to GraphQL's type system.
-- Amplification factors matter more than request volume — Range and GraphQL slip under volumetric detection thresholds.
-- Configuration flags left in production create unauthenticated attack surfaces. `WP_ALLOW_REPAIR` is CWE-306 condition when left enabled.
-- OTP flooding has dual impact: harassment + financial cost to operator + account lockout potential.
-- CVE-2024-26141 (Rack) and CVE-2024-7347 (nginx) affect entire ecosystems — version fingerprinting middleware is high-yield DoS enumeration step.
+- No-auth, single-request DoS is highest-impact class. GraphQL, Range, and nginx
+  mp4 all fit — trivial to automate, resistant to token-based mitigations.
+- GraphQL depth limits are not default. Introspection typically left on in
+  production. Circular type graph is inherent to GraphQL's type system.
+- Amplification factors matter more than request volume — Range and GraphQL slip
+  under volumetric detection thresholds.
+- Configuration flags left in production create unauthenticated attack surfaces.
+  `WP_ALLOW_REPAIR` is CWE-306 condition when left enabled.
+- OTP flooding has dual impact: harassment + financial cost to operator +
+  account lockout potential.
+- CVE-2024-26141 (Rack) and CVE-2024-7347 (nginx) affect entire ecosystems —
+  version fingerprinting middleware is high-yield DoS enumeration step.

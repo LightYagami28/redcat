@@ -62,22 +62,34 @@ mitre_f3:
 ---
 # Performing Brand Monitoring for Impersonation
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Overview
 
-Brand impersonation attacks exploit consumer trust through lookalike domains, fake social media profiles, counterfeit mobile apps, and phishing sites that mimic legitimate brands. In 2025, brand impersonation remained one of the most costly cyber threats, with AI-generated phishing emails achieving a 54% click-through rate. This skill covers building a comprehensive brand monitoring program that detects domain squatting, social media impersonation, fake mobile apps, unauthorized logo usage, and dark web brand mentions using automated scanning and alerting.
+Brand impersonation attacks exploit consumer trust through lookalike domains,
+fake social media profiles, counterfeit mobile apps, and phishing sites that
+mimic legitimate brands. In 2025, brand impersonation remained one of the most
+costly cyber threats, with AI-generated phishing emails achieving a 54%
+click-through rate. This skill covers building a comprehensive brand monitoring
+program that detects domain squatting, social media impersonation, fake mobile
+apps, unauthorized logo usage, and dark web brand mentions using automated
+scanning and alerting.
 
 ## When to Use
 
-- When conducting security assessments that involve performing brand monitoring for impersonation
+- When conducting security assessments that involve performing brand monitoring
+  for impersonation
 - When following incident response procedures for related security events
 - When performing scheduled security testing or auditing activities
 - When validating security controls through hands-on testing
 
 ## Prerequisites
 
-- Python 3.9+ with `dnstwist`, `requests`, `beautifulsoup4`, `Levenshtein`, `tweepy` libraries
+- Python 3.9+ with `dnstwist`, `requests`, `beautifulsoup4`, `Levenshtein`,
+  `tweepy` libraries
 - API keys: VirusTotal, Google Safe Browsing, Twitter/X API, Shodan
 - List of brand assets: domains, trademarks, logos, executive names
 - Certificate Transparency monitoring (Certstream or crt.sh)
@@ -87,15 +99,26 @@ Brand impersonation attacks exploit consumer trust through lookalike domains, fa
 
 ### Attack Surface
 
-Brand impersonation spans multiple channels: domain squatting (typosquatting, homoglyphs, TLD variations), phishing sites (cloned websites with stolen branding), social media (fake profiles impersonating executives or company), mobile apps (counterfeit apps in app stores), email spoofing (display name and domain impersonation), and dark web (brand mentions in forums, marketplaces).
+Brand impersonation spans multiple channels: domain squatting (typosquatting,
+homoglyphs, TLD variations), phishing sites (cloned websites with stolen
+branding), social media (fake profiles impersonating executives or company),
+mobile apps (counterfeit apps in app stores), email spoofing (display name and
+domain impersonation), and dark web (brand mentions in forums, marketplaces).
 
 ### Detection Approaches
 
-Effective brand monitoring combines proactive scanning (domain permutation with dnstwist, CT log monitoring), web crawling (screenshot comparison, logo detection), social media monitoring (profile name matching, post content analysis), app store monitoring (name and icon similarity detection), and dark web monitoring (forum scraping, marketplace tracking).
+Effective brand monitoring combines proactive scanning (domain permutation with
+dnstwist, CT log monitoring), web crawling (screenshot comparison, logo
+detection), social media monitoring (profile name matching, post content
+analysis), app store monitoring (name and icon similarity detection), and dark
+web monitoring (forum scraping, marketplace tracking).
 
 ### Risk Prioritization
 
-Not all impersonation is malicious. Risk factors include: active web content (especially login pages), SSL certificate present, MX records configured (email receiving capability), visual similarity to legitimate site, recent registration date, and hosting in regions associated with cybercrime.
+Not all impersonation is malicious. Risk factors include: active web content
+(especially login pages), SSL certificate present, MX records configured (email
+receiving capability), visual similarity to legitimate site, recent registration
+date, and hosting in regions associated with cybercrime.
 
 ## Workflow
 
@@ -283,9 +306,14 @@ Regards,
 
 ## References
 
-- [Netcraft: Brand Protection Platforms](https://www.netcraft.com/blog/6-best-brand-protection-platforms-for-defending-your-company-s-online-reputation/)
-- [Cyble: Brand Impersonation 2025](https://cyble.com/knowledge-hub/brand-impersonation-2025-threats-2026/)
-- [Recorded Future: Brand Intelligence](https://www.recordedfuture.com/products/brand-intelligence)
-- [NetDiligence: Domain Security and Phishing](https://netdiligence.com/blog/2025/12/understanding-domain-security-brand-impersonation/)
-- [Flare: Digital Brand Protection](https://flare.io/glossary/digital-brand-protection/)
+- [Netcraft: Brand Protection
+  Platforms](https://www.netcraft.com/blog/6-best-brand-protection-platforms-for-defending-your-company-s-online-reputation/)
+- [Cyble: Brand Impersonation
+  2025](https://cyble.com/knowledge-hub/brand-impersonation-2025-threats-2026/)
+- [Recorded Future: Brand
+  Intelligence](https://www.recordedfuture.com/products/brand-intelligence)
+- [NetDiligence: Domain Security and
+  Phishing](https://netdiligence.com/blog/2025/12/understanding-domain-security-brand-impersonation/)
+- [Flare: Digital Brand
+  Protection](https://flare.io/glossary/digital-brand-protection/)
 - [dnstwist GitHub](https://github.com/elceef/dnstwist)

@@ -66,16 +66,21 @@ Your call?
 
 The operator may respond in any of these shapes:
 
-- `approve F1` or `approve F1 F2 F3` or `approve F1-F5` — mark listed findings as approved in `feedback.jsonl`
+- `approve F1` or `approve F1 F2 F3` or `approve F1-F5` — mark listed findings
+  as approved in `feedback.jsonl`
 - `approve all` — approve every remaining untriaged finding
-- `request changes F3 severity=High because asset is non-prod` — mark as request_changes with proposed severity + reason
-- `request changes F4 because <reason>` — request_changes without severity change
+- `request changes F3 severity=High because asset is non-prod` — mark as
+  request_changes with proposed severity + reason
+- `request changes F4 because <reason>` — request_changes without severity
+  change
 - `other F5 — <free text>` — mark as "other" with the free-text reason
 - `skip F7` — do not record a decision; keep in queue
 - `next` — show the next untriaged finding
-- `done` — close the review; any remaining findings become `other` with reason="not triaged"
+- `done` — close the review; any remaining findings become `other` with
+  reason="not triaged"
 
-Write each decision immediately to `<engagement-dir>/feedback.jsonl` as a JSON line:
+Write each decision immediately to `<engagement-dir>/feedback.jsonl` as a JSON
+line:
 
 ```json
 {"finding_id":"F001","decision":"approve","reason":"","proposed_severity_change":null,"auditor":"<ask once per session>","timestamp":"<ISO-8601-UTC>"}
@@ -99,7 +104,14 @@ Next: /report to render PDF + Excel.
 
 ## Hard rules
 
-- Never fabricate evidence. If a finding's `evidence.quoted_rule_text` is empty or missing, surface it anyway but flag `⚠️ evidence incomplete — citation-verifier may have quarantined this; do NOT ship without manual verification`.
-- Operator's free-text reason is verbatim recorded. Do not paraphrase or summarize their reasoning into `feedback.jsonl`.
-- If the operator says "request changes F3 severity=<new>", validate that `<new>` is one of {Critical, High, Medium, Low, Info}. If not, ask.
-- Findings in `held/` and `quarantine/` do NOT appear in `/review`. They require a separate manual escalation path, documented in the report's Limitations section.
+- Never fabricate evidence. If a finding's `evidence.quoted_rule_text` is empty
+  or missing, surface it anyway but flag `⚠️ evidence incomplete —
+  citation-verifier may have quarantined this; do NOT ship without manual
+  verification`.
+- Operator's free-text reason is verbatim recorded. Do not paraphrase or
+  summarize their reasoning into `feedback.jsonl`.
+- If the operator says "request changes F3 severity=<new>", validate that
+  `<new>` is one of {Critical, High, Medium, Low, Info}. If not, ask.
+- Findings in `held/` and `quarantine/` do NOT appear in `/review`. They require
+  a separate manual escalation path, documented in the report's Limitations
+  section.

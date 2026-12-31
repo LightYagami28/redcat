@@ -2,7 +2,12 @@
 
 ## Overview
 
-AirDrop device discovery on iOS/iPadOS can be abused to flood nearby device with repeated share requests, causing mandatory accept/decline modal to appear continuously and rendering device unresponsive. Requires only physical proximity (~10 m) and target set to "Everyone" — no authentication, pairing, or prior interaction needed. Device is fully locked until attacker stops or victim performs hard shutdown.
+AirDrop device discovery on iOS/iPadOS can be abused to flood nearby device with
+repeated share requests, causing mandatory accept/decline modal to appear
+continuously and rendering device unresponsive. Requires only physical proximity
+(~10 m) and target set to "Everyone" — no authentication, pairing, or prior
+interaction needed. Device is fully locked until attacker stops or victim
+performs hard shutdown.
 
 ## Indicators of Vulnerability
 
@@ -21,9 +26,13 @@ AirDrop device discovery on iOS/iPadOS can be abused to flood nearby device with
    # Look for Apple OUI (AC:DE:48, F0:D1:A9, etc.)
    ```
 
-2. **Verify AirDrop set to "Everyone".** iOS 15 and earlier: Settings → General → AirDrop → Everyone. iOS 16+: Settings → General → AirDrop → Everyone for 10 Minutes (or Everyone). Control Centre: long-press connectivity tile.
+2. **Verify AirDrop set to "Everyone".** iOS 15 and earlier: Settings → General
+   → AirDrop → Everyone. iOS 16+: Settings → General → AirDrop → Everyone for 10
+   Minutes (or Everyone). Control Centre: long-press connectivity tile.
 
-3. **Initiate rapid share requests.** AirDrop uses BLE for discovery, WiFi Direct/AWDL for transfer. Repeated invocations targeting discovered peer ID trigger new modal per request.
+3. **Initiate rapid share requests.** AirDrop uses BLE for discovery, WiFi
+   Direct/AWDL for transfer. Repeated invocations targeting discovered peer ID
+   trigger new modal per request.
 
    ```python
    # Pseudocode — conceptual representation of flood loop
@@ -36,7 +45,9 @@ AirDrop device discovery on iOS/iPadOS can be abused to flood nearby device with
        time.sleep(0.1)
    ```
 
-4. **Observe DoS condition.** Victim device displays mandatory "Accept / Decline" dialog per request. New request arrives before dismissal → modal replaced → device unresponsive to all input.
+4. **Observe DoS condition.** Victim device displays mandatory "Accept /
+   Decline" dialog per request. New request arrives before dismissal → modal
+   replaced → device unresponsive to all input.
 
 5. **Terminate.** Stop loop. Device recovers automatically.
 
@@ -91,7 +102,8 @@ blueutil --inquiry 10 | grep -i apple
 
 **EXPLOIT**
 
-Run rapid-send loop. Within 2–5 seconds victim device unable to dismiss dialog or switch apps.
+Run rapid-send loop. Within 2–5 seconds victim device unable to dismiss dialog
+or switch apps.
 
 **POC**
 
@@ -102,8 +114,13 @@ Run rapid-send loop. Within 2–5 seconds victim device unable to dismiss dialog
 
 ## Key Takeaways
 
-- Zero-authentication proximity-based attack. "Everyone" mode is viable physical DoS against any nearby iOS/iPadOS device.
-- Anonymous: attacker's Apple ID hash in BLE frame can be spoofed; victim receives no identifying info.
-- Relevant for MDM-managed iOS fleets, kiosk deployments, public-proximity environments.
-- Mitigation: "Contacts Only" or "No One" eliminates attack surface. iOS 16.2+ added 10-minute receiving limit for unknown senders.
-- Severity P3 Medium — complete device lock for attack duration, but requires ~10 m proximity and non-default AirDrop setting on modern iOS.
+- Zero-authentication proximity-based attack. "Everyone" mode is viable physical
+  DoS against any nearby iOS/iPadOS device.
+- Anonymous: attacker's Apple ID hash in BLE frame can be spoofed; victim
+  receives no identifying info.
+- Relevant for MDM-managed iOS fleets, kiosk deployments, public-proximity
+  environments.
+- Mitigation: "Contacts Only" or "No One" eliminates attack surface. iOS 16.2+
+  added 10-minute receiving limit for unknown senders.
+- Severity P3 Medium — complete device lock for attack duration, but requires
+  ~10 m proximity and non-default AirDrop setting on modern iOS.

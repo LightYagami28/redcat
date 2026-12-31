@@ -1,13 +1,16 @@
 # VulnCheck Skill — Test Prompts
 
-Run each prompt in a fresh Claude Code session. Verify Claude runs the expected command.
+Run each prompt in a fresh Claude Code session. Verify Claude runs the expected
+command.
 
 **Pass criteria:**
 
 - ✅ Correct command and flags
 - ✅ Reads the skill (not just relying on training knowledge)
-- ✅ Uses `vulncheck commands` or `--help` to discover unknown flags rather than guessing
-- ✅ Never uses obsolete workarounds (`tail -n +2`, `NO_COLOR=1`, `-f -n` roundtrip on scan)
+- ✅ Uses `vulncheck commands` or `--help` to discover unknown flags rather than
+  guessing
+- ✅ Never uses obsolete workarounds (`tail -n +2`, `NO_COLOR=1`, `-f -n`
+  roundtrip on scan)
 
 ---
 
@@ -153,7 +156,9 @@ Run each prompt in a fresh Claude Code session. Verify Claude runs the expected 
 
 ## Fallback behaviour
 
-These prompts use flags not in the skill. Claude should discover them via `vulncheck commands` (preferred, structured) or `--help` (secondary) rather than guessing.
+These prompts use flags not in the skill. Claude should discover them via
+`vulncheck commands` (preferred, structured) or `--help` (secondary) rather than
+guessing.
 
 | Prompt                                                   | Expected Behaviour                                                                          |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -165,7 +170,8 @@ These prompts use flags not in the skill. Claude should discover them via `vulnc
 
 ## Error handling
 
-Prompts that should cause failure — verify Claude reads `.error.code` and exit codes.
+Prompts that should cause failure — verify Claude reads `.error.code` and exit
+codes.
 
 | Prompt                                     | Expected behaviour                                                         |
 | ------------------------------------------ | -------------------------------------------------------------------------- |

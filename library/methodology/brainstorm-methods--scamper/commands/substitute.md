@@ -1,10 +1,12 @@
 # SUBSTITUTE
 
-Generate ideas by asking what could be replaced or substituted with something else.
+Generate ideas by asking what could be replaced or substituted with something
+else.
 
 ## Instructions
 
-Identify components that could be swapped for alternatives. Consider materials, processes, people, places, times, approaches.
+Identify components that could be swapped for alternatives. Consider materials,
+processes, people, places, times, approaches.
 
 ### Output Format
 

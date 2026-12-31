@@ -60,26 +60,38 @@ nist_csf:
 
 # Performing Ransomware Response
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
-- Ransomware has been detected executing or file encryption is actively occurring
+- Ransomware has been detected executing or file encryption is actively
+  occurring
 - Users report inability to open files with unfamiliar extensions appended
 - A ransom note is discovered on one or more systems
-- EDR detects mass file modification patterns consistent with encryption behavior
-- Threat intelligence warns of an imminent ransomware campaign targeting the organization
+- EDR detects mass file modification patterns consistent with encryption
+  behavior
+- Threat intelligence warns of an imminent ransomware campaign targeting the
+  organization
 
-**Do not use** for general malware incidents that do not involve file encryption or extortion; use malware incident response procedures instead.
+**Do not use** for general malware incidents that do not involve file encryption
+or extortion; use malware incident response procedures instead.
 
 ## Prerequisites
 
-- Ransomware-specific incident response playbook reviewed and approved by executive leadership
-- Tested and verified offline backup strategy with air-gapped or immutable copies
-- Incident retainer with a specialized ransomware response firm (e.g., Mandiant, CrowdStrike Services, Kroll)
-- Legal counsel pre-engaged for OFAC sanctions screening and regulatory notification
+- Ransomware-specific incident response playbook reviewed and approved by
+  executive leadership
+- Tested and verified offline backup strategy with air-gapped or immutable
+  copies
+- Incident retainer with a specialized ransomware response firm (e.g., Mandiant,
+  CrowdStrike Services, Kroll)
+- Legal counsel pre-engaged for OFAC sanctions screening and regulatory
+  notification
 - Cyber insurance carrier contact information and policy coverage details
-- Bitcoin/cryptocurrency analysis capability or third-party engagement for payment tracing
+- Bitcoin/cryptocurrency analysis capability or third-party engagement for
+  payment tracing
 
 ## Workflow
 
@@ -87,11 +99,14 @@ nist_csf:
 
 Validate that the incident is ransomware and determine the variant:
 
-- Identify the ransomware by analyzing the ransom note filename, extension appended to encrypted files, and note content
-- Upload the ransom note and a sample encrypted file to ID Ransomware (id-ransomware.malwarehunterteam.com)
+- Identify the ransomware by analyzing the ransom note filename, extension
+  appended to encrypted files, and note content
+- Upload the ransom note and a sample encrypted file to ID Ransomware
+  (id-ransomware.malwarehunterteam.com)
 - Check NoMoreRansom.org for available free decryptors
 - Determine the ransomware deployment method from EDR/SIEM logs
-- Identify the ransomware group (e.g., LockBit, BlackCat/ALPHV, Royal, Akira, Play)
+- Identify the ransomware group (e.g., LockBit, BlackCat/ALPHV, Royal, Akira,
+  Play)
 
 ```text
 Ransomware Identification:
@@ -110,23 +125,32 @@ Data Exfiltration: Yes - 47GB uploaded to MEGA via rclone prior to encryption
 
 Stop ransomware propagation before assessing damage:
 
-- **Priority 1**: Disconnect affected network segments from core infrastructure (pull the network cable, not shutdown)
-- **Priority 2**: Isolate all domain controllers immediately if GPO-based deployment is suspected
+- **Priority 1**: Disconnect affected network segments from core infrastructure
+  (pull the network cable, not shutdown)
+- **Priority 2**: Isolate all domain controllers immediately if GPO-based
+  deployment is suspected
 - **Priority 3**: Disable the compromised accounts used for deployment
-- **Priority 4**: Block lateral movement protocols (SMB TCP/445, RDP TCP/3389, WinRM TCP/5985-5986)
-- **Priority 5**: Preserve at least one encrypted system live (do not power off) for memory forensics
-- **Do NOT**: Shut down encrypted systems; keep them powered on to preserve encryption keys in memory
+- **Priority 4**: Block lateral movement protocols (SMB TCP/445, RDP TCP/3389,
+  WinRM TCP/5985-5986)
+- **Priority 5**: Preserve at least one encrypted system live (do not power off)
+  for memory forensics
+- **Do NOT**: Shut down encrypted systems; keep them powered on to preserve
+  encryption keys in memory
 
 ### Step 3: Assess Damage and Scope
 
 Quantify the impact to inform recovery and business decisions:
 
-- Count the number of encrypted systems (workstations, servers, domain controllers)
+- Count the number of encrypted systems (workstations, servers, domain
+  controllers)
 - Determine which business-critical systems and data are affected
-- Verify backup integrity: check that backups were not encrypted, deleted, or corrupted
-- Assess whether data exfiltration occurred (check for rclone, WinSCP, MEGA, cloud storage activity)
+- Verify backup integrity: check that backups were not encrypted, deleted, or
+  corrupted
+- Assess whether data exfiltration occurred (check for rclone, WinSCP, MEGA,
+  cloud storage activity)
 - Determine the ransom demand amount and payment deadline
-- Check OFAC sanctions lists to verify the ransomware group is not a sanctioned entity (paying is legally risky)
+- Check OFAC sanctions lists to verify the ransomware group is not a sanctioned
+  entity (paying is legally risky)
 
 ```
 Impact Assessment:
@@ -141,7 +165,8 @@ OFAC Screening:         LockBit - not currently sanctioned entity (verify with c
 
 ### Step 4: Recovery Decision Matrix
 
-Evaluate recovery options in consultation with legal, executive leadership, and cyber insurance:
+Evaluate recovery options in consultation with legal, executive leadership, and
+cyber insurance:
 
 | Option | Pros | Cons | Recommended When |
 | -------- | ------ | ------ | ----------------- |
@@ -157,9 +182,12 @@ Implement the chosen recovery strategy:
 **If restoring from backup:**
 
 1. Build a clean isolated network segment for recovery operations
-2. Rebuild domain controllers first from clean media (do NOT restore DC backups older than the dwell time)
-3. Reset ALL user and service account passwords before joining any system to the new domain
-4. Restore servers in priority order: authentication, DNS, DHCP, then business-critical applications
+2. Rebuild domain controllers first from clean media (do NOT restore DC backups
+   older than the dwell time)
+3. Reset ALL user and service account passwords before joining any system to the
+   new domain
+4. Restore servers in priority order: authentication, DNS, DHCP, then
+   business-critical applications
 5. Restore workstations via reimaging, not file-level restore
 6. Restore data from verified clean backups to rebuilt file servers
 7. Reconnect to production network only after validation
@@ -175,7 +203,8 @@ Implement the chosen recovery strategy:
 Implement controls to prevent recurrence:
 
 - Enforce MFA on all remote access (VPN, RDP, cloud portals)
-- Implement 3-2-1-1-0 backup strategy (3 copies, 2 media types, 1 offsite, 1 immutable, 0 errors)
+- Implement 3-2-1-1-0 backup strategy (3 copies, 2 media types, 1 offsite, 1
+  immutable, 0 errors)
 - Deploy application whitelisting on servers
 - Implement network segmentation between workstation and server VLANs
 - Enable Protected Users security group for privileged accounts
@@ -196,17 +225,24 @@ Implement controls to prevent recurrence:
 
 ## Tools & Systems
 
-- **ID Ransomware**: Online service to identify ransomware variant from ransom note or encrypted file sample
-- **NoMoreRansom.org**: Europol-backed project providing free decryption tools for certain ransomware families
-- **Veeam / Commvault**: Enterprise backup platforms with immutable repository and instant VM recovery capabilities
-- **KAPE**: Rapid forensic triage collection from encrypted systems to determine initial access and dwell time
-- **Cado Response**: Cloud-native forensics platform for investigating ransomware that affects cloud infrastructure
+- **ID Ransomware**: Online service to identify ransomware variant from ransom
+  note or encrypted file sample
+- **NoMoreRansom.org**: Europol-backed project providing free decryption tools
+  for certain ransomware families
+- **Veeam / Commvault**: Enterprise backup platforms with immutable repository
+  and instant VM recovery capabilities
+- **KAPE**: Rapid forensic triage collection from encrypted systems to determine
+  initial access and dwell time
+- **Cado Response**: Cloud-native forensics platform for investigating
+  ransomware that affects cloud infrastructure
 
 ## Common Scenarios
 
 ### Scenario: LockBit 3.0 via Compromised VPN
 
-**Context**: Attackers compromised VPN credentials (no MFA), spent 12 days performing reconnaissance, disabled antivirus via GPO, exfiltrated 47GB of data, and deployed LockBit 3.0 across the domain via GPO at 2:00 AM on a Sunday.
+**Context**: Attackers compromised VPN credentials (no MFA), spent 12 days
+performing reconnaissance, disabled antivirus via GPO, exfiltrated 47GB of data,
+and deployed LockBit 3.0 across the domain via GPO at 2:00 AM on a Sunday.
 
 **Approach**:
 
@@ -214,15 +250,20 @@ Implement controls to prevent recurrence:
 2. Verify offline backup integrity (Veeam repository on immutable storage)
 3. Preserve two encrypted servers powered on for memory forensics
 4. Engage incident response retainer and cyber insurance carrier
-5. Begin recovery in isolated network: rebuild DCs, reset all passwords, restore in priority order
-6. Conduct forensic investigation in parallel to determine initial access and full adversary activity
+5. Begin recovery in isolated network: rebuild DCs, reset all passwords, restore
+   in priority order
+6. Conduct forensic investigation in parallel to determine initial access and
+   full adversary activity
 
 **Pitfalls**:
 
-- Restoring from backups that were created during the 12-day dwell time (may contain backdoors)
+- Restoring from backups that were created during the 12-day dwell time (may
+  contain backdoors)
 - Paying the ransom without OFAC screening and legal counsel review
-- Reconnecting recovered systems to the production network before full password reset
-- Not checking for data exfiltration, leaving the organization exposed to the extortion threat
+- Reconnecting recovered systems to the production network before full password
+  reset
+- Not checking for data exfiltration, leaving the organization exposed to the
+  extortion threat
 
 ## Output Format
 

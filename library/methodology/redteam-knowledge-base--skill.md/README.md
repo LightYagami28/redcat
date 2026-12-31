@@ -1,6 +1,7 @@
 # 红队知识库 Skill
 
-融合 **CRTO I/II**（Zero Point Security）、**MalDev Academy 2024** 与 **个人实战笔记** 的结构化红队技术体系。
+融合 **CRTO I/II**（Zero Point Security）、**MalDev Academy 2024** 与 **个人实战笔记**
+的结构化红队技术体系。
 
 ## 快速开始
 

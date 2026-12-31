@@ -21,14 +21,18 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 
 # AI Pair Hunting with Claude
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## When to Use
 
 - When setting up Claude Code CLI to autonomously test a bug bounty target.
 - When running overnight / multi-hour autonomous hacking sessions.
 - When managing scope and context across multiple bug bounty programs.
-- When Claude is getting stuck in compaction loops or losing context mid-session.
+- When Claude is getting stuck in compaction loops or losing context
+  mid-session.
 - When you need Claude to stay strictly within program scope.
 
 ## Prerequisites
@@ -54,7 +58,8 @@ Claude excels at:
 Claude struggles with:
 
 - **Creative intuition**: "This feels wrong" — that is YOUR job
-- **Out-of-scope judgment**: Without explicit policy, Claude will test everything
+- **Out-of-scope judgment**: Without explicit policy, Claude will test
+  everything
 - **Long context retention**: After ~100k tokens, context degrades
 
 ## Workflow
@@ -130,7 +135,8 @@ https://hackerone.com/example-corp
 - IDOR in /api/v1/users/{id} — reported 2025-01, resolved (v2 untested)
 ```
 
-**Why this works:** When you run `claude` from inside `programs/example-corp/`, Claude
+**Why this works:** When you run `claude` from inside `programs/example-corp/`,
+Claude
 automatically reads `.claudemd` and constrains itself to the defined scope.
 
 ### Phase 2: Autonomous Overnight Hacking
@@ -178,8 +184,10 @@ When you finish, write a summary to overnight-report-[date].md with:
 > Keep it to 2-3 sub-agents max."**
 > — Episode 166 [41:11]
 
-**What is compaction?** When Claude's context window fills up, it "compacts" by summarizing older
-conversation turns. If too many sub-agents are running, the compaction process itself fills the
+**What is compaction?** When Claude's context window fills up, it "compacts" by
+summarizing older
+conversation turns. If too many sub-agents are running, the compaction process
+itself fills the
 context, creating a death spiral.
 
 **Rules:**
@@ -207,10 +215,14 @@ context, creating a death spiral.
 
 **Mitigation strategies:**
 
-1. **Break long sessions into phases**: Run 1-hour focused sessions instead of 4-hour marathons
-2. **Offload parallelism to scripts**: TypeScript scripts handle concurrency, Claude orchestrates
-3. **Use the funnel**: Write findings to disk immediately (see `bug-bounty-workflow-funnel` skill) so data survives compaction
-4. **Start fresh sessions**: If compaction is occurring, start a new Claude session with a summary of progress
+1. **Break long sessions into phases**: Run 1-hour focused sessions instead of
+   4-hour marathons
+2. **Offload parallelism to scripts**: TypeScript scripts handle concurrency,
+   Claude orchestrates
+3. **Use the funnel**: Write findings to disk immediately (see
+   `bug-bounty-workflow-funnel` skill) so data survives compaction
+4. **Start fresh sessions**: If compaction is occurring, start a new Claude
+   session with a summary of progress
 
 ### Phase 4: Effective Prompting Patterns
 
@@ -256,8 +268,10 @@ Phase 3: For any confirmed vulnerability from Phase 2, create a full finding
 > 1Password or personal email."**
 > — Episode 166
 
-When running autonomous sessions, the `--dangerously-skip-permissions` flag prevents
-Claude from asking for confirmation on every file write and network request. However,
+When running autonomous sessions, the `--dangerously-skip-permissions` flag
+prevents
+Claude from asking for confirmation on every file write and network request.
+However,
 you MUST harden the environment:
 
 | ✅ Allow | ❌ Block |
@@ -353,6 +367,10 @@ Scope Violations: ❌ None
 
 ## References
 
-- Source Video: [Building Claude Skills as a Bug Bounty Hunter — Critical Thinking Ep. 166](http://www.youtube.com/watch?v=qTX9u-EsjmM) [40:01, 41:11, 51:20]
-- Claude Code CLI Docs: [https://docs.anthropic.com/en/docs/claude-code](https://docs.anthropic.com/en/docs/claude-code)
-- HackerOne Program Policies: [https://docs.hackerone.com/](https://docs.hackerone.com/)
+- Source Video: [Building Claude Skills as a Bug Bounty Hunter — Critical
+  Thinking Ep. 166](http://www.youtube.com/watch?v=qTX9u-EsjmM) [40:01, 41:11,
+  51:20]
+- Claude Code CLI Docs:
+  [https://docs.anthropic.com/en/docs/claude-code](https://docs.anthropic.com/en/docs/claude-code)
+- HackerOne Program Policies:
+  [https://docs.hackerone.com/](https://docs.hackerone.com/)

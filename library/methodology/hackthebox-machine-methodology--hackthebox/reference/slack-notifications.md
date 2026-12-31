@@ -1,6 +1,8 @@
 # Slack Notifications Reference
 
-Slack messages notify the team when a challenge starts or when it's solved. Both messages are sent to the configured Slack channel via `python3 .claude/tools/slack-send.py`.
+Slack messages notify the team when a challenge starts or when it's solved. Both
+messages are sent to the configured Slack channel via `python3
+.claude/tools/slack-send.py`.
 
 ## Challenge Started Notification
 
@@ -45,10 +47,13 @@ Difficulty/OS/Duration | Flag Status | Stats | How It Was Hacked | Key Technique
 
 **Required Sections** (ALL must be present):
 
-1. **Header**: `:trophy: PWNED — {challenge_name}` (use the challenge name from platform metadata; do not hardcode)
+1. **Header**: `:trophy: PWNED — {challenge_name}` (use the challenge name from
+   platform metadata; do not hardcode)
 2. **Metadata**: `*Difficulty:* {level} | *OS:* {os} | *Time:* {duration}`
-3. **Flag Status**: `:white_check_mark:` (user flag) `:white_check_mark:` (root flag) or `:x:` (failed)
-4. **Stats** (from `stats.json`): experiments count, findings count, agents spawned
+3. **Flag Status**: `:white_check_mark:` (user flag) `:white_check_mark:` (root
+   flag) or `:x:` (failed)
+4. **Stats** (from `stats.json`): experiments count, findings count, agents
+   spawned
 5. **How It Was Hacked** (narrative, 3-6 sentences, not bullet-pointed):
    - Connected story, explain the attack chain flow
    - Emphasize key turning points and techniques
@@ -99,12 +104,15 @@ python3 tools/slack-send.py \
 ### Error Handling
 
 - If Slack send fails: **log error but continue** (do not block completion)
-- Check `SLACK_BOT_TOKEN` and `HTB_SLACK_CHANNEL_ID` from `.env` via `env-reader.py`
+- Check `SLACK_BOT_TOKEN` and `HTB_SLACK_CHANNEL_ID` from `.env` via
+  `env-reader.py`
 - If either is `NOT_SET`, skip Slack notifications silently
 
 ### Completion Report Source
 
-The **coordinator** sends this notification as Phase 3 of its mission (see `skills/coordination/reference/spawning-recipes.md`), after running `/skill-update`.
+The **coordinator** sends this notification as Phase 3 of its mission (see
+`skills/coordination/reference/spawning-recipes.md`), after running
+`/skill-update`.
 
 - Build notifications from `{OUTPUT_DIR}/reports/completion-report.md`
 - Extract stats from `{OUTPUT_DIR}/stats.json`

@@ -6,25 +6,46 @@ compatibility: Requires the `vulncheck` CLI binary, version 1.0.0 or later, inst
 
 # VulnCheck CLI <!-- skill-version: 1.0.0 -->
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > **Binary is `vulncheck`** — not `vulncheck-cli`, not `vci`. Run commands directly, no `||` fallbacks or `echo` error strings. VulnCheck is a standalone CLI — it does not require a project directory.
 
-Only authenticate if a command fails with exit `3` or `.error.code == "auth_required"` — run `vulncheck auth login` or set `VC_TOKEN`.
+Only authenticate if a command fails with exit `3` or `.error.code ==
+"auth_required"` — run `vulncheck auth login` or set `VC_TOKEN`.
 
 ## The agentic contract
 
 The CLI ships a stable wire contract designed for agents. Rely on it:
 
-- **`--json` is a global flag.** Every command accepts it. Stdout carries only the JSON payload; info, progress, spinners, and warnings all route to stderr. `vulncheck <cmd> --json | jq` always works.
-- **Exit codes are meaningful.** `0` success · `1` internal · `2` validation · `3` auth · `4` not_found · `5` rate_limited · `6` network · `130` cancelled (SIGINT). Dispatch on the code, not the message text.
-- **Errors are structured.** In `--json` mode, failures emit `{"schema_version":1,"error":{"code":"...","message":"...","http_status":...}}` on stdout. Match on `.error.code` (one of `auth_required`, `auth_invalid`, `validation`, `not_found`, `rate_limited`, `network`, `bad_request`, `cancelled`, `internal`).
-- **`--no-interactive` (or non-TTY / `CI=1`) refuses to block on prompts.** Interactive commands (`auth login`) fail fast with exit `2`; some degrade gracefully (see command-specific notes below).
-- **`vulncheck commands` dumps the whole command tree as JSON** — probe capabilities without parsing `--help`.
-- **`schema_version: 1`** appears on every CLI-shaped payload. Bump-guard your consumer against future breaks.
-- **Execute directly.** When intent is clear, run the command — never present a list of variants to choose from. Do only what was asked; return the raw output and stop. Never add filtering, sorting, or summarisation that wasn't requested.
-- **Always use `--json`** unless the user explicitly requests plain text or tabular output.
-- **On pipeline failure,** drop the pipe and read raw output directly — the CLI always emits valid JSON on stdout; don't iterate on the pipeline.
+- **`--json` is a global flag.** Every command accepts it. Stdout carries only
+  the JSON payload; info, progress, spinners, and warnings all route to stderr.
+  `vulncheck <cmd> --json | jq` always works.
+- **Exit codes are meaningful.** `0` success · `1` internal · `2` validation ·
+  `3` auth · `4` not_found · `5` rate_limited · `6` network · `130` cancelled
+  (SIGINT). Dispatch on the code, not the message text.
+- **Errors are structured.** In `--json` mode, failures emit
+  `{"schema_version":1,"error":{"code":"...","message":"...","http_status":...}}`
+  on stdout. Match on `.error.code` (one of `auth_required`, `auth_invalid`,
+  `validation`, `not_found`, `rate_limited`, `network`, `bad_request`,
+  `cancelled`, `internal`).
+- **`--no-interactive` (or non-TTY / `CI=1`) refuses to block on prompts.**
+  Interactive commands (`auth login`) fail fast with exit `2`; some degrade
+  gracefully (see command-specific notes below).
+- **`vulncheck commands` dumps the whole command tree as JSON** — probe
+  capabilities without parsing `--help`.
+- **`schema_version: 1`** appears on every CLI-shaped payload. Bump-guard your
+  consumer against future breaks.
+- **Execute directly.** When intent is clear, run the command — never present a
+  list of variants to choose from. Do only what was asked; return the raw output
+  and stop. Never add filtering, sorting, or summarisation that wasn't
+  requested.
+- **Always use `--json`** unless the user explicitly requests plain text or
+  tabular output.
+- **On pipeline failure,** drop the pipe and read raw output directly — the CLI
+  always emits valid JSON on stdout; don't iterate on the pipeline.
 
 Diagnostics / capability probing (not required before every task):
 
@@ -45,9 +66,11 @@ vulncheck auth logout
 
 ## Indices
 
-VulnCheck has 500+ named indices — vendor advisories, CVE feeds, exploit data, KEV lists, and more.
+VulnCheck has 500+ named indices — vendor advisories, CVE feeds, exploit data,
+KEV lists, and more.
 
-**List all available indices** (only when discovering names — if you already know the index, query it directly):
+**List all available indices** (only when discovering names — if you already
+know the index, query it directly):
 
 ```bash
 vulncheck indices list --json                      # [{name, description, href}, ...]
@@ -69,7 +92,10 @@ vulncheck index list <index-name> --json --all               # auto-paginate eve
 vulncheck index browse <index-name>                          # interactive document browser; non-TTY behavior untested
 ```
 
-`--all` walks `next_cursor` end-to-end — use for full-index dumps. For 30+ additional filter flags (CIDR, ASN, threat actor, ransomware, MITRE ID, etc.) run `vulncheck index list --help` or dump the surface via `vulncheck commands | jq '.root.subcommands[] | select(.name=="index")'`.
+`--all` walks `next_cursor` end-to-end — use for full-index dumps. For 30+
+additional filter flags (CIDR, ASN, threat actor, ransomware, MITRE ID, etc.)
+run `vulncheck index list --help` or dump the surface via `vulncheck commands |
+jq '.root.subcommands[] | select(.name=="index")'`.
 
 **Common indices:**
 

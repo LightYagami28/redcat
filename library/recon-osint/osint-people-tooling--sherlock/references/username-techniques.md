@@ -41,15 +41,18 @@ print('\n'.join(variants))
 
 ## Pivot Chain After Finding Accounts
 
-1. **GitHub profile found** → check repos for email leaks, API keys, commit metadata
+1. **GitHub profile found** → check repos for email leaks, API keys, commit
+   metadata
 
    ```bash
    curl https://api.github.com/users/<username>/events/public | jq '.[].payload.commits[].author'
    ```
 
-2. **Twitter/X found** → extract followers, mentions, location data, linked sites
+2. **Twitter/X found** → extract followers, mentions, location data, linked
+   sites
 
-3. **LinkedIn found** → employer, colleagues, job history → new targets for spear phish
+3. **LinkedIn found** → employer, colleagues, job history → new targets for
+   spear phish
 
 4. **Reddit found** → post history reveals interests, location, personal details
 
@@ -58,7 +61,8 @@ print('\n'.join(variants))
    curl "https://www.reddit.com/user/<username>/comments.json?limit=100" | jq '.data.children[].data | {body:.body, sub:.subreddit}'
    ```
 
-5. **Steam/gaming found** → real name often in profile, friend lists reveal associates
+5. **Steam/gaming found** → real name often in profile, friend lists reveal
+   associates
 
 6. **Gravatar found** → email hash → real email recovery
 

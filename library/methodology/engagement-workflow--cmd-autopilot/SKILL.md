@@ -7,15 +7,20 @@ Autonomous hunt on: $ARGUMENTS
 Parse flags from arguments:
 
 - `--interactive` (default): Pause after each validated finding for user review
-- `--autonomous`: Fully autonomous — no pauses, never auto-submits, produces ready-to-submit reports
+- `--autonomous`: Fully autonomous — no pauses, never auto-submits, produces
+  ready-to-submit reports
 - `--20m-off`: Disable 20-minute rotation timer on hunters
 - `--resume`: Continue from previous session (read brain state for progress)
 
-ALL agents dispatched by this command MUST use  in the subagent dispatch tool call.
+ALL agents dispatched by this command MUST use in the subagent dispatch tool
+call.
 
 ## SETUP
 
-1. Read `rules/hunting.md` AND `rules/mistakes.md` — both active throughout. `mistakes.md` lists lessons from real engagements ("Top 10 Most Common Mistakes" first); inject the Top 10 block into every subagent preamble because agents repeat these without the reminder.
+1. Read `rules/hunting.md` AND `rules/mistakes.md` — both active throughout.
+   `mistakes.md` lists lessons from real engagements ("Top 10 Most Common
+   Mistakes" first); inject the Top 10 block into every subagent preamble
+   because agents repeat these without the reminder.
 2. Read `scope.yaml` — verify all targets are in scope
 3. Read `policy.md` — extract ALL actionable constraints into a policy preamble:
    - Required HTTP headers (X-Bug-Bounty, User-Agent, custom tracking headers)
@@ -26,7 +31,8 @@ ALL agents dispatched by this command MUST use  in the subagent dispatch tool ca
    - N-day waiting periods, shared responsibility exclusions
    - Credential usage restrictions
    - ANY other program-specific requirements
-4. Format the **policy preamble** — this block is injected into EVERY agent dispatch:
+4. Format the **policy preamble** — this block is injected into EVERY agent
+   dispatch:
 
    ```
    POLICY CONSTRAINTS (VIOLATION = DISQUALIFICATION/BAN):
@@ -37,9 +43,12 @@ ALL agents dispatched by this command MUST use  in the subagent dispatch tool ca
    ALL testing MUST stay within scope boundaries.
    ```
 
-5. `uv run python3 ../../tools/brain.py brief <target>` — load existing knowledge
-6. If `--resume`: read brain for tested/exhausted/remaining targets, skip to HUNT LOOP
-7. Capture run metadata for the pre-completion gate and stash it in `.autopilot-run.env`:
+5. `uv run python3 ../../tools/brain.py brief <target>` — load existing
+   knowledge
+6. If `--resume`: read brain for tested/exhausted/remaining targets, skip to
+   HUNT LOOP
+7. Capture run metadata for the pre-completion gate and stash it in
+   `.autopilot-run.env`:
 
    ```bash
    {
@@ -118,32 +127,40 @@ class above. Dispatching them does NOT advance the canonical checklist:
 - `js-analyzer` (static analysis only — proves nothing about runtime behavior)
 - `config-auditor` (header/CORS/cookie audit — feeder, not exhaustion)
 - `waf-profiler` (WAF mapping — auxiliary to hunters, never replaces them)
-- `sast-*` family (source-code analysis — only when source is locally available, never as DAST proxy)
+- `sast-*` family (source-code analysis — only when source is locally available,
+  never as DAST proxy)
 - `cloud-recon` (asset enumeration — feeds recon, not exhaustion)
-- `vuln-scanner` (DO NOT INVOKE — uses nuclei which is banned in this workspace; substitute httpx/ffuf/dirsearch via surface probe)
+- `vuln-scanner` (DO NOT INVOKE — uses nuclei which is banned in this workspace;
+  substitute httpx/ffuf/dirsearch via surface probe)
 
 If the orchestrator dispatches any of these and concludes "exhausted", the
 PRE-COMPLETION GATE rejects the run.
 
 ### Minimum runtime floors (autonomous mode)
 
-- **Per P1 target**: ≥ 90 minutes wall clock OR until canonical checklist passes — whichever is later
-- **Per autonomous run**: ≥ 18 distinct subagent dispatches across recon + hunters + validation
-- **Per dispatched hunter class**: ≥ 25 attempt entries recorded in brain (Depth Engine floor)
+- **Per P1 target**: ≥ 90 minutes wall clock OR until canonical checklist passes
+  — whichever is later
+- **Per autonomous run**: ≥ 18 distinct subagent dispatches across recon +
+  hunters + validation
+- **Per dispatched hunter class**: ≥ 25 attempt entries recorded in brain (Depth
+  Engine floor)
 - **Surface probe phase**: must complete (all of A-I) before any hunter dispatch
-- **Per finding pipeline**: validator → browser-verifier (if client-side) → devil's advocate must all run
+- **Per finding pipeline**: validator → browser-verifier (if client-side) →
+  devil's advocate must all run
 
 Stopping early is allowed ONLY when:
 
 - Scope explicitly forbids further testing (policy.md), OR
-- Circuit breaker tripped (5 consecutive 403/429 → 60s backoff → rotate host, run continues elsewhere), OR
+- Circuit breaker tripped (5 consecutive 403/429 → 60s backoff → rotate host,
+  run continues elsewhere), OR
 - Context budget exhausted (> 60% used → checkpoint and request `--resume`), OR
 - The PRE-COMPLETION GATE passes.
 
 ## RECON (skip if `recon/` data < 7 days old)
 
 1. Dispatch `recon` agent (model: inherit) with policy preamble
-2. Brain update: `uv run python3 ../../tools/brain.py record <target> recon "<new endpoints, subdomains, tech stack>" "<recon summary>"`
+2. Brain update: `uv run python3 ../../tools/brain.py record <target> recon
+   "<new endpoints, subdomains, tech stack>" "<recon summary>"`
 3. Increment subagent counter
 4. **Active recon depth (gated — every artifact below blocks completion unless a
     `recon-skip:<id> policy:<clause>` brain entry cites the policy clause that
@@ -156,7 +173,8 @@ Stopping early is allowed ONLY when:
       historical URL inventory.
     - **GitHub code search** into `recon/github-code.json`. Query each in-scope
       domain for leaked endpoints, secrets, configs.
-    - **Mobile decompile** if `scope.yaml` lists any mobile asset / package: pull
+    - **Mobile decompile** if `scope.yaml` lists any mobile asset / package:
+      pull
       APK/IPA, decompile, extract endpoints into
       `recon/mobile/<package>.endpoints.txt`. Mobile reveals endpoints the web
       surface never exposes.
@@ -173,19 +191,23 @@ Stopping early is allowed ONLY when:
       [ -n "$WAF" ] && echo "$host: $WAF"
     done
     ```
- 2. Record WAF map in brain: `uv run python3 ../../tools/brain.py record <target> waf-map "<host→waf mappings>" "<counts by waf vendor>"`
+ 2. Record WAF map in brain: `uv run python3 ../../tools/brain.py record
+    <target> waf-map "<host→waf mappings>" "<counts by waf vendor>"`
  3. If ANY hosts are CF-protected:
-    - Start camofox: `../../tools/camofox_ctl.sh status || ../../tools/camofox_ctl.sh start`
+    - Start camofox: `../../tools/camofox_ctl.sh status ||
+      ../../tools/camofox_ctl.sh start`
     - Verify stealth: check `/health` shows `browserRunning: true`
     - Record in brain: `camofox: running`
-    - CF-protected hosts are P1 in ranking (less competition, stealth browser gives us edge)
+    - CF-protected hosts are P1 in ranking (less competition, stealth browser
+      gives us edge)
 
 ## RANK
 
  1. Dispatch `recon-ranker` agent (model: inherit) with:
     - Recon data + brain knowledge
     - WAF map (so ranker can factor CF-protection into P1/P2/Kill decisions)
-    - Instruction: "CF-protected hosts WITH camofox available = P1 (competitive advantage). CF-protected hosts WITHOUT stealth browser = P2."
+    - Instruction: "CF-protected hosts WITH camofox available = P1 (competitive
+      advantage). CF-protected hosts WITHOUT stealth browser = P2."
  2. Parse P1/P2/Kill list from agent output
  3. Brain update with ranking results
  4. Increment subagent counter
@@ -542,7 +564,8 @@ mode this contract was written to prevent.** For each marker:
 
 ## HUNT LOOP (for each P1 target)
 
- 1. `uv run python3 ../../tools/brain.py brief <target>` — what's tested on this target?
+ 1. `uv run python3 ../../tools/brain.py brief <target>` — what's tested on this
+    target?
  2. Tech stack detection:
 
     ```bash
@@ -645,7 +668,8 @@ and after every hunter return, the following anti-shallow rules are in force:
     a `coverage-<class>` brain entry pointing at it. The hard gate prefers
     the JSON over the markdown line for substance checks.
 
-13. **Iterate the Canonical Hunter Class Set** (see EXHAUSTION CONTRACT — 26 classes). For
+13. **Iterate the Canonical Hunter Class Set** (see EXHAUSTION CONTRACT — 26
+    classes). For
     each class, you MUST either dispatch its specialized hunter OR record a
     `not-applicable: <class>` brain entry citing concrete surface-probe evidence
     (e.g., "no XML parsing surface — surface probe A returned no SOAP/SVG/SAML
@@ -712,7 +736,8 @@ and after every hunter return, the following anti-shallow rules are in force:
        - WAF context (type + bypass instructions if applicable)
        - Brain context (tested vectors, tech stack, known endpoints)
        - Scope boundaries
-       - If `--20m-off` NOT set: "Time-box: 20 minutes. If no progress after 20 min, stop and report what you tested."
+       - If `--20m-off` NOT set: "Time-box: 20 minutes. If no progress after 20
+         min, stop and report what you tested."
        - **Chain-anchor preamble** (MANDATORY for feeder vuln-classes):
          If the dispatched class is in the feeder list — `open-redirect`,
          `cors`, `info-disclosure`, `csrf`, `subdomain-takeover`, `xxe`,
@@ -752,7 +777,9 @@ and after every hunter return, the following anti-shallow rules are in force:
        - If hunter signals a DIFFERENT vuln class → adaptive re-search:
          Call `search_techniques` + `search_payloads` for the new class →
          dispatch appropriate specialized hunter with new intelligence
-       - Brain update for findings/exhausted entries: `uv run python3 ../../tools/brain.py record <target> <status> "<technique>" "<details>"`
+       - Brain update for findings/exhausted entries: `uv run python3
+         ../../tools/brain.py record <target> <status> "<technique>"
+         "<details>"`
        - Coverage update — use the structured writer, NOT bare brain.py:
 
          ```bash
@@ -762,7 +789,9 @@ and after every hunter return, the following anti-shallow rules are in force:
          ```
 
          Refusal from coverage_record.py = stay in the loop, deepen the matrix.
-       - If hunter reports WAF bypass results: `uv run python3 ../../tools/brain.py record <target> waf-bypass "<level: result pairs>" "<bypass details>"`
+       - If hunter reports WAF bypass results: `uv run python3
+         ../../tools/brain.py record <target> waf-bypass "<level: result pairs>"
+         "<bypass details>"`
        - If a "potential" finding surfaces, dispatch a second-opinion
          specialist (dast-devils-advocate, or a sibling hunter) BEFORE
          advancing to the FINDING PIPELINE.
@@ -851,15 +880,20 @@ and after every hunter return, the following anti-shallow rules are in force:
     Dispatch `validator` agent (model: inherit) with finding details.
 
     - If **KILL** → brain update with reason, skip to next hunter. Done.
-    - If **CHAIN REQUIRED** → dispatch `chain-builder` first, re-validate if chain found, else brain update as exhausted. Done.
-    - If **DOWNGRADE** → note adjusted severity, continue pipeline at lower severity.
+    - If **CHAIN REQUIRED** → dispatch `chain-builder` first, re-validate if
+      chain found, else brain update as exhausted. Done.
+    - If **DOWNGRADE** → note adjusted severity, continue pipeline at lower
+      severity.
     - If **PASS** → continue to Gate 2.
 
  2. **Gate 2: Browser Verification (MANDATORY for client-side findings)**
 
     Classify the finding's vuln class:
-    - **Client-side** (requires browser verification): XSS-reflected, XSS-stored, XSS-DOM, prototype pollution, postMessage, DOM clobbering, CSS injection with JS impact, open redirect with token in URL
-    - **Server-side** (skip to Gate 3): IDOR, SSRF, SQLi, auth bypass, race condition, file upload RCE, command injection
+    - **Client-side** (requires browser verification): XSS-reflected,
+      XSS-stored, XSS-DOM, prototype pollution, postMessage, DOM clobbering, CSS
+      injection with JS impact, open redirect with token in URL
+    - **Server-side** (skip to Gate 3): IDOR, SSRF, SQLi, auth bypass, race
+      condition, file upload RCE, command injection
 
     If client-side:
     a. Ensure camofox is running: `../../tools/camofox_ctl.sh status || ../../tools/camofox_ctl.sh start`
@@ -867,12 +901,16 @@ and after every hunter return, the following anti-shallow rules are in force:
        - The finding (including PoC URL/curl command)
        - Policy preamble
        - Target's WAF type (so verifier knows to use camofox)
-       - Instruction: "Verify this payload executes in a real browser. Use DOM markers, not alert(). Diagnose failures."
+       - Instruction: "Verify this payload executes in a real browser. Use DOM
+         markers, not alert(). Diagnose failures."
     c. Parse verdict:
        - **BROWSER_CONFIRMED** → continue to Gate 3
-       - **BROWSER_REJECTED** → brain update: `uv run python3 ../../tools/brain.py record <target> browser-rejected "<finding>" "<reason: CSP/framework/context>"`
+       - **BROWSER_REJECTED** → brain update: `uv run python3
+         ../../tools/brain.py record <target> browser-rejected "<finding>"
+         "<reason: CSP/framework/context>"`
          Log the rejection reason. DO NOT proceed to report. Move on.
-       - **BROWSER_PARTIAL** → apply the verifier's severity adjustment, continue to Gate 3
+       - **BROWSER_PARTIAL** → apply the verifier's severity adjustment,
+         continue to Gate 3
 
     **A client-side finding that skips browser verification MUST NOT reach /report.
     This is non-negotiable. Curl reflection alone is not XSS.**
@@ -883,14 +921,18 @@ and after every hunter return, the following anti-shallow rules are in force:
     - The finding (with browser verification results if applicable)
     - Policy preamble
     - Target's hacktivity context (known reports)
-    - Instruction: "Attempt to disprove this finding. Check: is data actually public? Does impact match the claim? Is severity justified by evidence?"
+    - Instruction: "Attempt to disprove this finding. Check: is data actually
+      public? Does impact match the claim? Is severity justified by evidence?"
 
     Parse verdict:
     - **SURVIVES** → continue to reporting at the assessed severity
-    - **DOWNGRADE** → update severity to devil's advocate's assessment, continue to reporting
-    - **KILLED** → brain update: `uv run python3 ../../tools/brain.py record <target> da-killed "<finding>" "<reason>"`
+    - **DOWNGRADE** → update severity to devil's advocate's assessment, continue
+      to reporting
+    - **KILLED** → brain update: `uv run python3 ../../tools/brain.py record
+      <target> da-killed "<finding>" "<reason>"`
       Log: "Devil's advocate killed: [reason]". Move on.
-    - **BLOCK** → missing verification. Should not happen if Gates 1-2 ran correctly.
+    - **BLOCK** → missing verification. Should not happen if Gates 1-2 ran
+      correctly.
       If it does: dispatch the missing verifier, then re-run Gate 3.
 
  4. **Reporting Pipeline (finding survived all gates)**
@@ -911,9 +953,14 @@ and after every hunter return, the following anti-shallow rules are in force:
     c. Run `/dupcheck` logic: search hacktivity via bounty-platforms MCP
        - If likely duplicate → brain update, skip reporting, move on
     d. Dispatch `poc-builder` agent (model: inherit) with:
-       - Include in prompt: "You MUST run `uv run python3 ../../tools/capture.py screenshot` and `uv run python3 ../../tools/capture.py record` as part of every PoC. Evidence is not optional."
-       - For CF-protected targets: "Use camofox for screenshots. Challenge pages are not evidence."
-       - If browser-verifier already captured screenshots, reference those: "Browser verification screenshots exist at [paths]. Build on these, don't duplicate."
+       - Include in prompt: "You MUST run `uv run python3 ../../tools/capture.py
+         screenshot` and `uv run python3 ../../tools/capture.py record` as part
+         of every PoC. Evidence is not optional."
+       - For CF-protected targets: "Use camofox for screenshots. Challenge pages
+         are not evidence."
+       - If browser-verifier already captured screenshots, reference those:
+         "Browser verification screenshots exist at [paths]. Build on these,
+         don't duplicate."
     e. Dispatch `report-writer` agent (model: inherit) with:
        - FINAL severity (post-devil's-advocate adjustment)
        - All evidence paths (verified with `ls`)
@@ -921,7 +968,8 @@ and after every hunter return, the following anti-shallow rules are in force:
        - Devil's advocate assessment (include severity justification)
     f. Dispatch `quality-check` agent (model: inherit) — must score >= 7
        - Quality check must verify:
-         - Severity matches devil's advocate assessment (not the original hunter claim)
+         - Severity matches devil's advocate assessment (not the original hunter
+           claim)
          - Client-side findings include browser verification evidence
          - PoC is reproducible (not just described)
          - CVSS vector matches the ACTUAL impact (not theoretical)
@@ -973,17 +1021,26 @@ uv run python3 ../../tools/autopilot_gate.py \
 
 The gate fails closed when any of these are true:
 
-- Any discovered live host in `recon/live-hosts.txt` is not explicitly ranked P1/P2/Kill.
+- Any discovered live host in `recon/live-hosts.txt` is not explicitly ranked
+  P1/P2/Kill.
 - Any P1 target lacks a brain target file.
-- Any P1 target is missing surface probe artifacts for A, B, C, D, E, F, G, or I. Probe H is also required when Cloudflare evidence exists.
-- Any canonical hunter class lacks either `coverage-<class>` or a valid `not-applicable: <class>` entry.
-- A dispatched class records fewer than 25 explicit attempts, missing differential evidence, missing `variants_tried` / `dimensions_covered` / `exact_blocker`, or nonzero remaining combinations.
-- A surface-driven class records `signal:` without `candidate-dispatched:<hunter>`.
-- A `not-applicable` entry is generic, does not cite surface evidence, or contradicts the method matrix.
-- Exhaustion is claimed through an auxiliary agent (`js-analyzer`, `config-auditor`, `waf-profiler`, `sast-*`, `cloud-recon`, `vuln-scanner`).
+- Any P1 target is missing surface probe artifacts for A, B, C, D, E, F, G, or
+  I. Probe H is also required when Cloudflare evidence exists.
+- Any canonical hunter class lacks either `coverage-<class>` or a valid
+  `not-applicable: <class>` entry.
+- A dispatched class records fewer than 25 explicit attempts, missing
+  differential evidence, missing `variants_tried` / `dimensions_covered` /
+  `exact_blocker`, or nonzero remaining combinations.
+- A surface-driven class records `signal:` without
+  `candidate-dispatched:<hunter>`.
+- A `not-applicable` entry is generic, does not cite surface evidence, or
+  contradicts the method matrix.
+- Exhaustion is claimed through an auxiliary agent (`js-analyzer`,
+  `config-auditor`, `waf-profiler`, `sast-*`, `cloud-recon`, `vuln-scanner`).
 - Autonomous wall-clock or subagent floors are not met.
 - `chain-pending.md` is non-empty.
-- Confirmed findings lack validator, browser-verifier when client-side, or devil's-advocate markers.
+- Confirmed findings lack validator, browser-verifier when client-side, or
+  devil's-advocate markers.
 
 If any gate fails, the orchestrator MUST:
 
@@ -1046,8 +1103,10 @@ uv run python3 ../../tools/brain.py record <target> coverage-final \
 ## COMPLETION
 
  1. Stop camofox if running: `../../tools/camofox_ctl.sh stop`
- 2. Final brain sync: `uv run python3 ../../tools/brain.py log` + `uv run python3 ../../tools/global_brain.py sync-from-local`
- 3. Final surface re-rank: dispatch `recon-ranker` agent to show remaining surface
+ 2. Final brain sync: `uv run python3 ../../tools/brain.py log` + `uv run
+    python3 ../../tools/global_brain.py sync-from-local`
+ 3. Final surface re-rank: dispatch `recon-ranker` agent to show remaining
+    surface
  4. Print summary:
 
     ```
@@ -1081,25 +1140,44 @@ uv run python3 ../../tools/brain.py record <target> coverage-final \
 
 ## Safety Rails (NON-NEGOTIABLE)
 
-- Scope check EVERY URL with `uv run python3 ../../tools/scope_check.py <url>` before any request
+- Scope check EVERY URL with `uv run python3 ../../tools/scope_check.py <url>`
+  before any request
 - NEVER submit a report without explicit human approval
 - NEVER auto-submit in `--autonomous` mode — only produce reports
-- Circuit breaker: 5 consecutive 403/429 on same host → back off 60s, rotate to a different endpoint. Do NOT skip the host outright on WAF 403 — that is a bypass problem, not a vuln verdict. See `rules/waf-bypass-protocol.md`.
+- Circuit breaker: 5 consecutive 403/429 on same host → back off 60s, rotate to
+  a different endpoint. Do NOT skip the host outright on WAF 403 — that is a
+  bypass problem, not a vuln verdict. See `rules/waf-bypass-protocol.md`.
 - Rate limit: 1 req/sec for testing, 10 req/sec for recon
 - All agents dispatched with  — never inherit Opus
 - Client-side findings MUST pass browser verification — no exceptions
 - ALL findings MUST pass devil's advocate — no exceptions
 - Camofox cleanup: always stop on session end unless `--resume` expected
-- **EXHAUSTION CONTRACT and PRE-COMPLETION GATE are NON-NEGOTIABLE.** `--autonomous` mode is INSATIABLE: do not stop, do not ask the user, do not skip surface probes, do not substitute auxiliary agents for hunters, do not print COMPLETION until the gate passes.
-- Banned tools (this workspace): `nuclei`, `ugrep`. Never include them in any agent prompt; the surface probe uses `httpx`/`ffuf`/`dirsearch`/`curl` instead.
+- **EXHAUSTION CONTRACT and PRE-COMPLETION GATE are NON-NEGOTIABLE.**
+  `--autonomous` mode is INSATIABLE: do not stop, do not ask the user, do not
+  skip surface probes, do not substitute auxiliary agents for hunters, do not
+  print COMPLETION until the gate passes.
+- Banned tools (this workspace): `nuclei`, `ugrep`. Never include them in any
+  agent prompt; the surface probe uses `httpx`/`ffuf`/`dirsearch`/`curl`
+  instead.
 
 ## Top-Tier Control Loop
 
-Autopilot is not "run every agent until something happens." It is a controlled experiment loop.
+Autopilot is not "run every agent until something happens." It is a controlled
+experiment loop.
 
-1. Every dispatch needs four fields: objective, budget, abort condition, and required artifact. Reject agent output that does not answer all four.
-2. Keep a live queue with `P1`, `P2`, `blocked`, `chain-pending`, and `killed`. Re-rank after every confirmed capability, major block, or new recon artifact.
-3. Do not count activity as progress. Progress is one of: new reachable surface, disproved hypothesis, confirmed capability, validated chain, report-ready evidence.
-4. Promote a finding only when the proof artifact matches the claimed impact. Reflection is not XSS, a 403 bypass is not authorization failure, a leaked URL is not sensitive data.
-5. Spend budget asymmetrically. Double down on endpoints that expose state transitions, tenant boundaries, billing, admin delegation, file ingestion, OAuth callbacks, or AI/tool execution.
-6. Stop cleanly: checkpoint the queue, coverage matrix, pending chains, cost, and exact next command. A resumed session should not need to rediscover context.
+1. Every dispatch needs four fields: objective, budget, abort condition, and
+   required artifact. Reject agent output that does not answer all four.
+2. Keep a live queue with `P1`, `P2`, `blocked`, `chain-pending`, and `killed`.
+   Re-rank after every confirmed capability, major block, or new recon artifact.
+3. Do not count activity as progress. Progress is one of: new reachable surface,
+   disproved hypothesis, confirmed capability, validated chain, report-ready
+   evidence.
+4. Promote a finding only when the proof artifact matches the claimed impact.
+   Reflection is not XSS, a 403 bypass is not authorization failure, a leaked
+   URL is not sensitive data.
+5. Spend budget asymmetrically. Double down on endpoints that expose state
+   transitions, tenant boundaries, billing, admin delegation, file ingestion,
+   OAuth callbacks, or AI/tool execution.
+6. Stop cleanly: checkpoint the queue, coverage matrix, pending chains, cost,
+   and exact next command. A resumed session should not need to rediscover
+   context.

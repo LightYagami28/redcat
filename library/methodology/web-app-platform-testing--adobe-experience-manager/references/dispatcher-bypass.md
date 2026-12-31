@@ -1,6 +1,13 @@
 # AEM Dispatcher Bypass
 
-The dispatcher (Apache httpd) is commonly used as a security layer to block requests before they reach AEM. Most dispatcher configs inspect only the request **path** and treat the URL as a flat string — missing the Sling selector and suffix structure. This is a configuration weakness; Adobe's own guidance is that the dispatcher should **not** be relied on for security (use ACLs first, then dispatcher/WAF as defence-in-depth). Read [aem-architecture-overview.md](aem-architecture-overview.md) for the URL grammar.
+The dispatcher (Apache httpd) is commonly used as a security layer to block
+requests before they reach AEM. Most dispatcher configs inspect only the request
+**path** and treat the URL as a flat string — missing the Sling selector and
+suffix structure. This is a configuration weakness; Adobe's own guidance is that
+the dispatcher should **not** be relied on for security (use ACLs first, then
+dispatcher/WAF as defence-in-depth). Read
+[aem-architecture-overview.md](aem-architecture-overview.md) for the URL
+grammar.
 
 ## CVE-2024-26029 — `form` selector → suffix-as-path forwarding
 
@@ -24,7 +31,11 @@ The dispatcher (Apache httpd) is commonly used as a security layer to block requ
 
 ### Mechanism
 
-When the `form` selector is present, AEM internally **forwards the suffix as the request path** — treating the suffix as the real URL path. A dispatcher rule that blocked the original path never inspects the suffix, so the blocked target is reached. The selectors also move into the forwarded path, so selector-based bugs blocked at the dispatcher can be re-triggered through the same forward.
+When the `form` selector is present, AEM internally **forwards the suffix as the
+request path** — treating the suffix as the real URL path. A dispatcher rule
+that blocked the original path never inspects the suffix, so the blocked target
+is reached. The selectors also move into the forwarded path, so selector-based
+bugs blocked at the dispatcher can be re-triggered through the same forward.
 
 `form` is highly flexible:
 
@@ -42,7 +53,9 @@ When the `form` selector is present, AEM internally **forwards the suffix as the
 /bin/querybuilder.json
 ```
 
-The `.css` extension is arbitrary filler to satisfy the URL — it consumes the extension slot; the suffix carries the real target. The leading `/content/dam/` is any path the request is allowed to reach.
+The `.css` extension is arbitrary filler to satisfy the URL — it consumes the
+extension slot; the suffix carries the real target. The leading `/content/dam/`
+is any path the request is allowed to reach.
 
 ### Example 2 — list nodes under /content/dam
 
@@ -56,7 +69,8 @@ The `.css` extension is arbitrary filler to satisfy the URL — it consumes the 
 
 ### Example 3 — re-trigger a dispatcher-blocked selector (chain with listParagraphs)
 
-When the dispatcher blocks the `listParagraphs` selector specifically, wrap it in `form` and place the full `listParagraphs` URL in the suffix:
+When the dispatcher blocks the `listParagraphs` selector specifically, wrap it
+in `form` and place the full `listParagraphs` URL in the suffix:
 
 ```
 # Request sent (bypasses dispatcher block on listParagraphs):
@@ -66,15 +80,19 @@ When the dispatcher blocks the `listParagraphs` selector specifically, wrap it i
 /content/site/us/en/page.listParagraphs.html?itemResourceType=/libs/granite/ui/components/shell/help/about/about.jsp&limit=1
 ```
 
-Query parameters survive the forward — chain any [listParagraphs](sling-selector-attacks.md) or [content-enumeration](content-enumeration.md) primitive through it.
+Query parameters survive the forward — chain any
+[listParagraphs](sling-selector-attacks.md) or
+[content-enumeration](content-enumeration.md) primitive through it.
 
 ### Fix
 
-The `form` selector still exists, but the suffix is now validated to point at an expected resource type.
+The `form` selector still exists, but the suffix is now validated to point at an
+expected resource type.
 
 ## Bypass Mutation Catalogue
 
-When a path/selector/extension is blocked, vary these before concluding the rule holds:
+When a path/selector/extension is blocked, vary these before concluding the rule
+holds:
 
 | Mutation | Rationale |
 | --- | --- |
@@ -87,6 +105,13 @@ When a path/selector/extension is blocked, vary these before concluding the rule
 
 ## Validation & Severity
 
-- **Confirm bypass**: show the direct request blocked (dispatcher 403/404) and the wrapped request succeeding with the internal response body. Capture both `ccurl` requests.
-- **Severity**: depends on what the bypass reaches. Bypass to querybuilder JCR dump or an internal XSS sink can be **P2–P1**; a bypass that only lists asset nodes is lower. The bypass amplifies whatever primitive it unlocks — rate the chained outcome.
-- **Mitigation note for reports**: ACL-level fix first; dispatcher/WAF selector blocks are stopgaps, not complete mitigations. The real fix is upgrading past the patched version.
+- **Confirm bypass**: show the direct request blocked (dispatcher 403/404) and
+  the wrapped request succeeding with the internal response body. Capture both
+  `ccurl` requests.
+- **Severity**: depends on what the bypass reaches. Bypass to querybuilder JCR
+  dump or an internal XSS sink can be **P2–P1**; a bypass that only lists asset
+  nodes is lower. The bypass amplifies whatever primitive it unlocks — rate the
+  chained outcome.
+- **Mitigation note for reports**: ACL-level fix first; dispatcher/WAF selector
+  blocks are stopgaps, not complete mitigations. The real fix is upgrading past
+  the patched version.

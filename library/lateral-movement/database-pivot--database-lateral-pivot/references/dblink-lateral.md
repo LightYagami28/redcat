@@ -2,7 +2,8 @@
 
 ## 1. PostgreSQL dblink 横向
 
-dblink 是 PostgreSQL 内置扩展，允许从一个 PostgreSQL 实例连接到另一个，执行查询并返回结果。这是数据库横向移动最干净的方式——纯 SQL 操作，不需要操作系统权限。
+dblink 是 PostgreSQL 内置扩展，允许从一个 PostgreSQL 实例连接到另一个，执行查询并返回结果。这是数据库横向移动最干净的方式——纯
+SQL 操作，不需要操作系统权限。
 
 ### 1.1 启用 dblink
 

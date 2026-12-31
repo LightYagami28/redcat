@@ -7,7 +7,9 @@ description: macOS security analysis for launch constraints, trust caches, and b
 
 **Google how to solve the problem before giving up.**
 
-This skill helps analyze macOS security mechanisms including launch constraints, trust caches, and binary execution restrictions introduced in macOS Ventura and enhanced in Sonoma.
+This skill helps analyze macOS security mechanisms including launch constraints,
+trust caches, and binary execution restrictions introduced in macOS Ventura and
+enhanced in Sonoma.
 
 ## What This Skill Does
 
@@ -101,7 +103,8 @@ The trust cache output format:
 - **Constraint Category 0**: Unconstrained (potential security risk)
 - **Constraint Category 1+**: Various levels of restriction
 
-Use the script `scripts/find_unconstrained.py` to identify binaries with LC category 0.
+Use the script `scripts/find_unconstrained.py` to identify binaries with LC
+category 0.
 
 ## Understanding Launch Constraint Categories
 
@@ -154,7 +157,8 @@ Meaning:
 
 ### XPC Service Protection (Sonoma+)
 
-In macOS Sonoma, XPC services are responsible for themselves rather than the connecting client. This means:
+In macOS Sonoma, XPC services are responsible for themselves rather than the
+connecting client. This means:
 
 - **Cannot launch** XPC service via attacker code (if properly constrained)
 - **Can connect** to already-running XPC services
@@ -195,11 +199,16 @@ Look for `Launch Constraints` section in output.
 
 ### Reference Links
 
-- [Launch Constraints Deep Dive](https://theevilbit.github.io/posts/launch_constraints_deep_dive/)
-- [iOS 16 LC Categories (Reversed)](https://gist.github.com/LinusHenze/4cd5d7ef057a144cda7234e2c247c056)
-- [macOS 14 LC Categories (Sonoma)](https://gist.github.com/theevilbit/a6fef1e0397425a334d064f7b6e1be53)
-- [Apple Developer Documentation](https://developer.apple.com/documentation/security/defining_launch_environment_and_library_constraints)
-- [WWDC 2023 Session 10266](https://developer.apple.com/videos/play/wwdc2023/10266/)
+- [Launch Constraints Deep
+  Dive](https://theevilbit.github.io/posts/launch_constraints_deep_dive/)
+- [iOS 16 LC Categories
+  (Reversed)](https://gist.github.com/LinusHenze/4cd5d7ef057a144cda7234e2c247c056)
+- [macOS 14 LC Categories
+  (Sonoma)](https://gist.github.com/theevilbit/a6fef1e0397425a334d064f7b6e1be53)
+- [Apple Developer
+  Documentation](https://developer.apple.com/documentation/security/defining_launch_environment_and_library_constraints)
+- [WWDC 2023 Session
+  10266](https://developer.apple.com/videos/play/wwdc2023/10266/)
 
 ## Common Tasks
 
@@ -210,7 +219,8 @@ Look for `Launch Constraints` section in output.
 python3 scripts/find_unconstrained.py /tmp/OSLaunchPolicyData.data
 ```
 
-This identifies binaries with LC category 0 that aren't protected by launch constraints.
+This identifies binaries with LC category 0 that aren't protected by launch
+constraints.
 
 ### Task 2: Check Specific Binary's Constraints
 

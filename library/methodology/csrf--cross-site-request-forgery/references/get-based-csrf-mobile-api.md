@@ -1,6 +1,7 @@
 # GET-Based CSRF on Mobile API Endpoints
 
-Four variants: zero-click GET CSRF via img, parameterless endpoint CSRF, GET-based dismiss/delete patterns, signed-endpoint cross-user replay.
+Four variants: zero-click GET CSRF via img, parameterless endpoint CSRF,
+GET-based dismiss/delete patterns, signed-endpoint cross-user replay.
 
 ---
 
@@ -19,7 +20,9 @@ Silent. SameSite often unset on mobile API cookies → session cookie auto-sent.
 
 ## Variant 2 & 3: Parameterless Endpoints
 
-Mobile APIs use request signing for parameter-bearing endpoints but skip signing for parameterless state-changing ones (`set_public`, `set_private`, `remove_profile_pic`).
+Mobile APIs use request signing for parameter-bearing endpoints but skip signing
+for parameterless state-changing ones (`set_public`, `set_private`,
+`remove_profile_pic`).
 
 **GET-based (pre-fix):**
 
@@ -36,13 +39,15 @@ Mobile APIs use request signing for parameter-bearing endpoints but skip signing
 <script>document.getElementById("csrf").submit();</script>
 ```
 
-**Pattern:** After vendor patches GET-based CSRF, always re-test with POST. Fix often adds only method restriction, not CSRF token.
+**Pattern:** After vendor patches GET-based CSRF, always re-test with POST. Fix
+often adds only method restriction, not CSRF token.
 
 ---
 
 ## Variant 4: Signed-Endpoint Cross-User Replay
 
-App-embedded signing secret not bound to session or user. Capture legitimate signed request, replay with different session cookie → succeeds.
+App-embedded signing secret not bound to session or user. Capture legitimate
+signed request, replay with different session cookie → succeeds.
 
 **Fix indicator:** Signature must include `_uid` or equivalent session binding.
 

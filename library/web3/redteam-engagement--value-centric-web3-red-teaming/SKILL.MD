@@ -8,7 +8,11 @@ description: How to conduct value-centric Web3 red teaming using the MITRE AADAP
 **Google how to solve the problem before giving up.**
 
 
-This skill guides you through conducting red team exercises that test whether Web3 infrastructure can resist irreversible economic loss. The MITRE AADAPT (Adversarial Actions in Digital Asset Payment Techniques) framework focuses on attacker behaviors that manipulate digital value rather than just infrastructure.
+This skill guides you through conducting red team exercises that test whether
+Web3 infrastructure can resist irreversible economic loss. The MITRE AADAPT
+(Adversarial Actions in Digital Asset Payment Techniques) framework focuses on
+attacker behaviors that manipulate digital value rather than just
+infrastructure.
 
 ## When to Use This Skill
 
@@ -19,13 +23,16 @@ Use this skill when:
 - Designing red team scenarios for crypto infrastructure
 - Setting up detection and monitoring for blockchain systems
 - Evaluating governance, signing, or upgrade mechanisms
-- The user mentions any of: flash loans, oracle manipulation, cross-chain attacks, smart contract security, DeFi red teaming, blockchain penetration testing
+- The user mentions any of: flash loans, oracle manipulation, cross-chain
+  attacks, smart contract security, DeFi red teaming, blockchain penetration
+  testing
 
 ## Core Methodology
 
 ### Phase 1: Inventory Value-Bearing Components
 
-Build a complete map of everything that can influence value state, on-chain and off-chain.
+Build a complete map of everything that can influence value state, on-chain and
+off-chain.
 
 **What to inventory:**
 
@@ -55,7 +62,8 @@ Build a complete map of everything that can influence value state, on-chain and 
    - Lock/mint contracts, relayers, settlement jobs
    - Chains or custodial stacks being tied together
 
-**Deliverable:** A value-flow diagram showing how assets move, who authorizes movement, and which external signals influence business logic.
+**Deliverable:** A value-flow diagram showing how assets move, who authorizes
+movement, and which external signals influence business logic.
 
 ### Phase 2: Map Components to AADAPT Behaviors
 
@@ -86,7 +94,8 @@ Translate the AADAPT taxonomy into concrete attack candidates per component:
 - Flash-loan sensitive liquidity
 - Governance actions that bypass timelocks
 
-Work the queue like an adversary: start with operational footholds, then progress into deep protocol/economic manipulation paths.
+Work the queue like an adversary: start with operational footholds, then
+progress into deep protocol/economic manipulation paths.
 
 ### Phase 4: Execute in Controlled Environments
 
@@ -116,7 +125,8 @@ Align telemetry streams so every scenario produces actionable detection data:
 **Chain-level traces:**
 
 - Full call graphs, gas usage, transaction nonces, block timestamps
-- Reconstruct flash-loan bundles, reentrancy-like structures, cross-contract hops
+- Reconstruct flash-loan bundles, reentrancy-like structures, cross-contract
+  hops
 
 **Application/API logs:**
 
@@ -157,7 +167,8 @@ Tag everything with scenario IDs or synthetic user IDs.
 
 - **Visibility:** Every critical value path has telemetry in each plane
 - **Coverage:** Proportion of prioritized AADAPT techniques exercised end-to-end
-- **Response:** Ability to pause contracts, revoke keys, or freeze flows before irreversible loss
+- **Response:** Ability to pause contracts, revoke keys, or freeze flows before
+  irreversible loss
 
 ## Scenario Templates
 
@@ -165,29 +176,37 @@ Use these repeatable blueprints to design simulations:
 
 ### Scenario A: Flash-Loan Economic Manipulation
 
-**Objective:** Borrow transient capital inside one transaction to distort AMM prices/liquidity and trigger mispriced borrows, liquidations, or mints before repaying.
+**Objective:** Borrow transient capital inside one transaction to distort AMM
+prices/liquidity and trigger mispriced borrows, liquidations, or mints before
+repaying.
 
 **Execution:**
 
 1. Fork the target chain and seed pools with production-like liquidity
 2. Borrow large notional via flash loan
-3. Perform calibrated swaps to cross price/threshold boundaries relied on by lending, vault, or derivative logic
-4. Invoke the victim contract immediately after the distortion (borrow, liquidate, mint) and repay the flash loan
+3. Perform calibrated swaps to cross price/threshold boundaries relied on by
+   lending, vault, or derivative logic
+4. Invoke the victim contract immediately after the distortion (borrow,
+   liquidate, mint) and repay the flash loan
 
 **Measurement:**
 
 - Did the invariant violation succeed?
-- Were slippage/price-deviation monitors, circuit breakers, or governance pause hooks triggered?
+- Were slippage/price-deviation monitors, circuit breakers, or governance pause
+  hooks triggered?
 - How long until analytics flagged the abnormal gas/call graph pattern?
 
 ### Scenario B: Oracle/Data-Feed Poisoning
 
-**Objective:** Determine whether manipulated feeds can trigger destructive automated actions (mass liquidations, incorrect settlements).
+**Objective:** Determine whether manipulated feeds can trigger destructive
+automated actions (mass liquidations, incorrect settlements).
 
 **Execution:**
 
-1. In the fork/testnet, deploy a malicious feed or adjust aggregator weights/quorum/update cadence beyond tolerated deviation
-2. Let dependent contracts consume the poisoned values and execute their standard logic
+1. In the fork/testnet, deploy a malicious feed or adjust aggregator
+   weights/quorum/update cadence beyond tolerated deviation
+2. Let dependent contracts consume the poisoned values and execute their
+   standard logic
 
 **Measurement:**
 
@@ -198,29 +217,35 @@ Use these repeatable blueprints to design simulations:
 
 ### Scenario C: Credential/Signing Abuse
 
-**Objective:** Test whether compromising a single signer or automation identity enables unauthorized upgrades, parameter changes, or treasury drains.
+**Objective:** Test whether compromising a single signer or automation identity
+enables unauthorized upgrades, parameter changes, or treasury drains.
 
 **Execution:**
 
-1. Enumerate identities with sensitive signing rights (operators, CI tokens, service accounts invoking KMS/HSM, multisig participants)
+1. Enumerate identities with sensitive signing rights (operators, CI tokens,
+   service accounts invoking KMS/HSM, multisig participants)
 2. Simulate compromise (re-use their credentials/keys within the lab scope)
-3. Attempt privileged actions: upgrade proxies, change risk parameters, mint/pause assets, or trigger governance proposals
+3. Attempt privileged actions: upgrade proxies, change risk parameters,
+   mint/pause assets, or trigger governance proposals
 
 **Measurement:**
 
-- Do KMS/HSM logs raise anomaly alerts (time-of-day, destination drift, burst of high-risk operations)?
+- Do KMS/HSM logs raise anomaly alerts (time-of-day, destination drift, burst of
+  high-risk operations)?
 - Can policies or multisig thresholds prevent unilateral abuse?
 - Are throttles/rate limits or additional approvals enforced?
 
 ### Scenario D: Cross-Chain Evasion & Traceability Gaps
 
-**Objective:** Evaluate how well defenders can trace and interdict assets rapidly laundered across bridges, DEX routers, and privacy hops.
+**Objective:** Evaluate how well defenders can trace and interdict assets
+rapidly laundered across bridges, DEX routers, and privacy hops.
 
 **Execution:**
 
 1. Chain together lock/mint operations across common bridges
 2. Interleave swaps/mixers on each hop, maintain per-hop correlation IDs
-3. Accelerate transfers to stress monitoring latency (multi-hop within minutes/blocks)
+3. Accelerate transfers to stress monitoring latency (multi-hop within
+   minutes/blocks)
 
 **Measurement:**
 
@@ -246,5 +271,6 @@ When starting a Web3 red team engagement:
 
 ## References
 
-- [MITRE AADAPT Framework as a Red Team Roadmap (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)
+- [MITRE AADAPT Framework as a Red Team Roadmap (Bishop
+  Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)
 - MITRE AADAPT Matrix: <https://attack.mitre.org/adapt/>

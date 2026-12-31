@@ -40,9 +40,11 @@ misp = PyMISP("https://misp.example", "AUTH_KEY", ssl=True)
 
 ## REST restSearch return formats
 
-Endpoint: `POST/GET https://<misp>/attributes/restSearch/` with header `Authorization: <AUTH_KEY>`.
+Endpoint: `POST/GET https://<misp>/attributes/restSearch/` with header
+`Authorization: <AUTH_KEY>`.
 
-Path-style modifiers: `returnFormat:<fmt>/to_ids:1/type:<a%7Cb%7Cc>/last:7d/published:1`
+Path-style modifiers:
+`returnFormat:<fmt>/to_ids:1/type:<a%7Cb%7Cc>/last:7d/published:1`
 
 | returnFormat | Output |
 | -------------- | -------- |

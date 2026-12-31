@@ -7,7 +7,9 @@ description: Audit and analyze macOS authorization database and authd daemon for
 
 **Google how to solve the problem before giving up.**
 
-This skill helps you audit and analyze macOS authorization systems, including the authorization database (`/var/db/auth.db`) and the `authd` daemon that enforces privilege checks.
+This skill helps you audit and analyze macOS authorization systems, including
+the authorization database (`/var/db/auth.db`) and the `authd` daemon that
+enforces privilege checks.
 
 ## What This Skill Does
 
@@ -19,7 +21,9 @@ This skill helps you audit and analyze macOS authorization systems, including th
 
 ## Authorization Database Overview
 
-The authorization database at `/var/db/auth.db` stores permissions for sensitive operations performed in user space, typically by XPC services that need to verify if a calling client is authorized.
+The authorization database at `/var/db/auth.db` stores permissions for sensitive
+operations performed in user space, typically by XPC services that need to
+verify if a calling client is authorized.
 
 ### Database Structure
 
@@ -163,10 +167,12 @@ Create a structured report:
 
 ### Privilege Escalation Vectors
 
-1. **Weak Authorization Rules**: Rules with `class: allow` grant access without authentication
+1. **Weak Authorization Rules**: Rules with `class: allow` grant access without
+   authentication
 2. **Excessive Timeouts**: Long timeout values extend privilege windows
 3. **High Tries Values**: Large `tries` values enable brute-force attempts
-4. **Group-Based Access**: Rules using `group: admin` depend on group membership integrity
+4. **Group-Based Access**: Rules using `group: admin` depend on group membership
+   integrity
 
 ### Defense Recommendations
 
@@ -179,9 +185,11 @@ Create a structured report:
 ## Reference Files
 
 - `/var/db/auth.db` - Authorization database
-- `/System/Library/Security/authorization.plist` - Initial authorization configuration
+- `/System/Library/Security/authorization.plist` - Initial authorization
+  configuration
 - `/var/log/authd.log` - Authd daemon logs
-- `/System/Library/CoreServices/SecurityAgentPlugins/` - Built-in authentication mechanisms
+- `/System/Library/CoreServices/SecurityAgentPlugins/` - Built-in authentication
+  mechanisms
 - `/Library/Security/SecurityAgentPlugins/` - Custom authentication plugins
 
 ## Example Analysis
@@ -201,7 +209,8 @@ Create a structured report:
 </dict>
 ```
 
-**Analysis**: This rule requires admin authentication to modify TCC (privacy) settings. The `authenticate-admin-nonshared` subrule means:
+**Analysis**: This rule requires admin authentication to modify TCC (privacy)
+settings. The `authenticate-admin-nonshared` subrule means:
 
 - User must be in `admin` group
 - Authentication is not shared across sessions
@@ -217,7 +226,8 @@ Create a structured report:
 
 ## Tools and Scripts
 
-Use the bundled `query-auth-db.sh` script for common authorization database queries:
+Use the bundled `query-auth-db.sh` script for common authorization database
+queries:
 
 ```bash
 # Run the query script

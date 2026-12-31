@@ -1,7 +1,8 @@
 # Teamserver API Reference
 
 Complete method signatures for the Teamserver interface (axc2 v1.2.0).
-The `Teamserver` object is obtained by type-asserting the `ts any` parameter in `InitPlugin`.
+The `Teamserver` object is obtained by type-asserting the `ts any` parameter in
+`InitPlugin`.
 
 ---
 

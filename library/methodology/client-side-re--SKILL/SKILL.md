@@ -7,11 +7,15 @@ when-to-use: "Use when: obfuscated/minified JS bundles, eval packers, WASM modul
 
 # Web Client-Side RE
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## 1. JavaScript Deobfuscation
 
-Obfuscated/minified JS (webpack bundles, eval-based packers, string-array ciphers, control-flow flattening).
+Obfuscated/minified JS (webpack bundles, eval-based packers, string-array
+ciphers, control-flow flattening).
 
 ### Workflow
 
@@ -62,15 +66,20 @@ traverse(ast, {
 fs.writeFileSync("clean.js", generate(ast).code);
 ```
 
-Real string-array decoders need an interpreter (run decoder with captured args in a sandbox) — skeleton shows the AST shape to look for.
+Real string-array decoders need an interpreter (run decoder with captured args
+in a sandbox) — skeleton shows the AST shape to look for.
 
 ### Control-flow flattening
 
-Big `switch(dispatcher)` returning next block id. Strategy: recover real edges by running each case once (dynamic trace with Node/CDP), or use static dataflow on the dispatcher arithmetic. Prefer dynamic: instrument `switch` cases and record block ids → rebuild linear CFG.
+Big `switch(dispatcher)` returning next block id. Strategy: recover real edges
+by running each case once (dynamic trace with Node/CDP), or use static dataflow
+on the dispatcher arithmetic. Prefer dynamic: instrument `switch` cases and
+record block ids → rebuild linear CFG.
 
 ## 2. WASM Reverse Engineering
 
-WASM (`.wasm`) from web games / obfuscated logic. Binary format → readable text via WABT.
+WASM (`.wasm`) from web games / obfuscated logic. Binary format → readable text
+via WABT.
 
 ### Workflow
 
@@ -80,17 +89,22 @@ wasm-decompile target.wasm -o target.dcmp  # pseudo-C (WABT)
 # or load in Ghidra with WASM plugin, or radare2
 ```
 
-- `wat`: 4-line tables (`(func $f (param i32) (result i32) local.get 0 i32.const 1 i32.add)`), `memory`, `export`, `import`
-- Watch: string constants via `data` segments; function boundaries are explicit (no prologue scanning)
-- Imported functions (`env.*`) reveal host API used — the attack surface (fetch, atob, crypto)
+- `wat`: 4-line tables (`(func $f (param i32) (result i32) local.get 0 i32.const
+  1 i32.add)`), `memory`, `export`, `import`
+- Watch: string constants via `data` segments; function boundaries are explicit
+  (no prologue scanning)
+- Imported functions (`env.*`) reveal host API used — the attack surface (fetch,
+  atob, crypto)
 
 ### Toolchain
 
-`wat2wasm`/`wasm2wat`/`wasm-decompile` (WABT) · `wasm-objdump` · Ghidra WASM extension · `wabt` Node bindings for scripting · `wasm-decompile` for pseudo-C
+`wat2wasm`/`wasm2wat`/`wasm-decompile` (WABT) · `wasm-objdump` · Ghidra WASM
+extension · `wabt` Node bindings for scripting · `wasm-decompile` for pseudo-C
 
 ## 3. Browser Automation / DevTools Protocol
 
-Automate browser to exercise client logic, extract secrets, or hook runtime state.
+Automate browser to exercise client logic, extract secrets, or hook runtime
+state.
 
 ```python
 # Chrome DevTools Protocol via websocket (or use playwright/puppeteer wrappers)
@@ -104,13 +118,18 @@ async def eval_js(cdp_url, expr):
         return res.get("result", {}).get("result", {}).get("value")
 ```
 
-Useful: `Runtime.evaluate` (read globals), `Debugger.setBreakpointByUrl` (pause on obfuscated code), `Network.getResponseBody` (capture payloads), `Page.addScriptToEvaluateOnNewDocument` (pre-inject hooks). Playwright/Puppeteer make this ergonomic — use them when available.
+Useful: `Runtime.evaluate` (read globals), `Debugger.setBreakpointByUrl` (pause
+on obfuscated code), `Network.getResponseBody` (capture payloads),
+`Page.addScriptToEvaluateOnNewDocument` (pre-inject hooks). Playwright/Puppeteer
+make this ergonomic — use them when available.
 
 ### Anti-pattern (client-side)
 
-- `eval`-packer: paste into `node -e` unmodified → crashes on DOM refs; stub `document`/`window` first
+- `eval`-packer: paste into `node -e` unmodified → crashes on DOM refs; stub
+  `document`/`window` first
 - Assume beautified = readable → still need string-array decode
-- Skip WASM because "it's compiled" → wasm2wat is cheap and structure is explicit
+- Skip WASM because "it's compiled" → wasm2wat is cheap and structure is
+  explicit
 - Fuzz the whole bundle instead of tracing entry → wasted time
 
 ---

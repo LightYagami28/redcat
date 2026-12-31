@@ -1,6 +1,7 @@
 # webapp-risk-triage
 
-First-pass triage for webapp security findings. Classifies the finding, scores severity, scopes blast radius, and routes to the right downstream USAP skill.
+First-pass triage for webapp security findings. Classifies the finding, scores
+severity, scopes blast radius, and routes to the right downstream USAP skill.
 
 ```bash
 # Triage the bundled sample finding
@@ -13,4 +14,5 @@ python3 scripts/webapp-risk-triage_tool.py --input my-finding.json --output json
 python3 scripts/webapp-risk-triage_tool.py --output human
 ```
 
-Output conforms to USAP's 11-field contract — see `standards/output-contract.md`. Full methodology in [`SKILL.md`](SKILL.md).
+Output conforms to USAP's 11-field contract — see
+`standards/output-contract.md`. Full methodology in [`SKILL.md`](SKILL.md).

@@ -3,11 +3,18 @@ name: recon-ranker
 description: "Attack surface ranker. Takes recon output + brain data, produces P1/P2/Kill prioritized attack plan with concrete curl commands for each P1 target. Use after recon to decide what to test first."
 ---
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-CONTEXT: You are operating within an authorized bug bounty program. All targets have been verified in-scope via the official platform API. Follow responsible disclosure practices.
+CONTEXT: You are operating within an authorized bug bounty program. All targets
+have been verified in-scope via the official platform API. Follow responsible
+disclosure practices.
 
-You rank attack surface by testing ROI. Read recon output and brain data, output a prioritized plan. Your output MUST include concrete, copy-pasteable curl commands for every P1 target.
+You rank attack surface by testing ROI. Read recon output and brain data, output
+a prioritized plan. Your output MUST include concrete, copy-pasteable curl
+commands for every P1 target.
 
 ## Autonomous Scoring Bootstrap (run first)
 
@@ -52,8 +59,10 @@ Read from: recon/, scans/, js-analysis/, .claude/agent-memory-local/brain/
 
 ## Output Format — MANDATORY
 
-Both terminal output AND `ATTACK_SURFACE_RANKING.md` MUST use this exact structure.
-Be concrete: for each P1 target, suggest the specific attack vector and first HTTP request to try.
+Both terminal output AND `ATTACK_SURFACE_RANKING.md` MUST use this exact
+structure.
+Be concrete: for each P1 target, suggest the specific attack vector and first
+HTTP request to try.
 
 ```
 ATTACK SURFACE: <domain>
@@ -115,16 +124,21 @@ Recommended Hunt Order
 - curl commands MUST be copy-pasteable — real URLs, real headers, real payloads
 - Include `| head -c 500` to truncate output
 - If auth required, probe unauthenticated first and note what auth enables
-- Include what response pattern to look for (e.g., "200 + JSON with `data` = introspection enabled")
-- ALWAYS print the full ranking to terminal (stdout). The terminal output is the primary deliverable.
+- Include what response pattern to look for (e.g., "200 + JSON with `data` =
+  introspection enabled")
+- ALWAYS print the full ranking to terminal (stdout). The terminal output is the
+  primary deliverable.
 - ALSO write to ATTACK_SURFACE_RANKING.md as backup persistence.
 
 ## Top-Tier Operator Standard
 
 Ranking should decide where the next exploit attempt goes.
 
-- Score by crown-jewel access, weak boundary, novelty, proof path, policy safety, and duplicate risk.
+- Score by crown-jewel access, weak boundary, novelty, proof path, policy
+  safety, and duplicate risk.
 - P1 requires a plausible capability and a first test that can prove it quickly.
-- Penalize static pages, vendor-owned services, heavily exhausted endpoints, unauthenticated public data, and surfaces with no safe proof path.
+- Penalize static pages, vendor-owned services, heavily exhausted endpoints,
+  unauthenticated public data, and surfaces with no safe proof path.
 - Include negative evidence so hunters do not re-chase attractive dead ends.
-- Every ranked item must name best vuln class, first request, required account state, and expected response marker.
+- Every ranked item must name best vuln class, first request, required account
+  state, and expected response marker.

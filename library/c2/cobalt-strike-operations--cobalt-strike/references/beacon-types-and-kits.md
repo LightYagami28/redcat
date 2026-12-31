@@ -1,12 +1,14 @@
 # Cobalt Strike Beacon 类型与 Arsenal Kit 选择
 
-本文档补充 DNS/SMB/SSH Beacon 与 Arsenal Kit 的操作边界。核心目标是先判断通信路径与检测压力，再选择 Beacon 类型和 Kit，而不是按工具菜单逐项尝试。
+本文档补充 DNS/SMB/SSH Beacon 与 Arsenal Kit 的操作边界。核心目标是先判断通信路径与检测压力，再选择 Beacon 类型和
+Kit，而不是按工具菜单逐项尝试。
 
 ---
 
 ## DNS Beacon
 
-DNS Beacon 适合 HTTP/HTTPS 出网受限、但 DNS 可解析的环境。它的交互速度慢，适合作为低频保活或受限网络中的备用通道，不适合高频文件传输和大量交互命令。
+DNS Beacon 适合 HTTP/HTTPS 出网受限、但 DNS
+可解析的环境。它的交互速度慢，适合作为低频保活或受限网络中的备用通道，不适合高频文件传输和大量交互命令。
 
 ### DNS 架构要求
 
@@ -113,17 +115,20 @@ Arsenal Kit 解决的是“生成物、内存特征、后渗透模块”如何�
 
 ### Elevate Kit 边界
 
-`uac-token-duplication` 只适用于特定旧系统路径，Windows 10 Redstone 5（2018 年 10 月）后已修复。选择提权模块前，先确认目标版本、当前用户是否属于本地管理员组，以及是否只是 UAC 中完整性级别受限。
+`uac-token-duplication` 只适用于特定旧系统路径，Windows 10 Redstone 5（2018 年 10
+月）后已修复。选择提权模块前，先确认目标版本、当前用户是否属于本地管理员组，以及是否只是 UAC 中完整性级别受限。
 
 ```text
 runasadmin
 ```
 
-常见 Elevate Kit 选项包括 `ms14-058`、`ms15-051`、`ms16-016`、`svc-exe`、`uac-schtasks`、`uac-token-duplication`。不要把这些选项当作通用提权能力；它们依赖系统版本、补丁状态和当前权限。
+常见 Elevate Kit 选项包括
+`ms14-058`、`ms15-051`、`ms16-016`、`svc-exe`、`uac-schtasks`、`uac-token-duplication`。不要把这些选项当作通用提权能力；它们依赖系统版本、补丁状态和当前权限。
 
 ### Artifact Kit 使用判断
 
-Artifact Kit 的价值在于修改生成模板，而不是保证“免杀”。常见调整包括替换 pipe name、替换分配内存 API、调整 import、重新 build 后加载对应 `.cna`。
+Artifact Kit 的价值在于修改生成模板，而不是保证“免杀”。常见调整包括替换 pipe name、替换分配内存 API、调整 import、重新
+build 后加载对应 `.cna`。
 
 ```text
 Help → Arsenal → Artifact Kit
@@ -138,4 +143,5 @@ Cobalt Strike → Script Manager → Load artifact.cna
 - Mutator Kit：用 LLVM obfuscation 生成变形对象，降低固定签名命中。
 - Thread Stack Spoofer：隐藏或伪装线程调用栈特征。
 
-这些能力应与 Malleable C2 Profile、`spawnto`、PPID、进程选择一起设计；只改 Kit 不改变异常通信和异常进程链，仍然容易被关联检测。
+这些能力应与 Malleable C2 Profile、`spawnto`、PPID、进程选择一起设计；只改 Kit
+不改变异常通信和异常进程链，仍然容易被关联检测。

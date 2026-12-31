@@ -6,18 +6,35 @@ tags: [worker]
 
 # WebView and Deeplink Security
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Android WebView components and deeplink/intent URI handlers are high-value attack surfaces. Exported activities loading attacker-controlled URLs into WebViews with `addJavascriptInterface` bridges can enable one-click account takeover or silent app installation. Insecure deeplink routing, unvalidated URL schemes, DownloadListener cookie attachment patterns extend attack surface to credential theft, arbitrary file download, local file disclosure.
+Android WebView components and deeplink/intent URI handlers are high-value
+attack surfaces. Exported activities loading attacker-controlled URLs into
+WebViews with `addJavascriptInterface` bridges can enable one-click account
+takeover or silent app installation. Insecure deeplink routing, unvalidated URL
+schemes, DownloadListener cookie attachment patterns extend attack surface to
+credential theft, arbitrary file download, local file disclosure.
 
 ## Reconnaissance & Detection
 
-- Decompile APK with `jadx` or `apktool`; check `AndroidManifest.xml` for exported activities (`exported="true"` or implicit intent filters) accepting URL or deeplink parameters
-- Search source for `addJavascriptInterface`, `@JavascriptInterface`, `loadUrl(`, `WebSettings.setJavaScriptEnabled(true)`, `setAllowFileAccess`, `setAllowUniversalAccessFromFileURLs`
-- Check for `DownloadListener` implementations — may attach cookies/auth headers to download requests triggered by attacker-controlled URLs
-- Enumerate deeplink schemes: `adb shell dumpsys package <pkg> | grep -A5 "scheme"` or `aapt dump xmltree base.apk AndroidManifest.xml | grep -A5 "intent-filter"`
-- For React Native apps, extract `react_native_routes.json` from APK to discover all registered deeplink routes and URL parameters
-- Look for exported App Link handlers (`autoVerify=true`) forwarding to internal non-exported activities — bypass intent filter restrictions
+- Decompile APK with `jadx` or `apktool`; check `AndroidManifest.xml` for
+  exported activities (`exported="true"` or implicit intent filters) accepting
+  URL or deeplink parameters
+- Search source for `addJavascriptInterface`, `@JavascriptInterface`,
+  `loadUrl(`, `WebSettings.setJavaScriptEnabled(true)`, `setAllowFileAccess`,
+  `setAllowUniversalAccessFromFileURLs`
+- Check for `DownloadListener` implementations — may attach cookies/auth headers
+  to download requests triggered by attacker-controlled URLs
+- Enumerate deeplink schemes: `adb shell dumpsys package <pkg> | grep -A5
+  "scheme"` or `aapt dump xmltree base.apk AndroidManifest.xml | grep -A5
+  "intent-filter"`
+- For React Native apps, extract `react_native_routes.json` from APK to discover
+  all registered deeplink routes and URL parameters
+- Look for exported App Link handlers (`autoVerify=true`) forwarding to internal
+  non-exported activities — bypass intent filter restrictions
 
 ## Exploitation Decision Tree
 
@@ -37,13 +54,28 @@ Android WebView components and deeplink/intent URI handlers are high-value attac
 
 ## Methodology
 
-1. **Enumerate exported components** — decompile APK, scan `AndroidManifest.xml` for exported activities/services/receivers; list all custom URI schemes and App Link domains
-2. **Map URL entry points** — identify every code path where intent extra, deeplink parameter, or URL passed to `loadUrl()`, `DownloadManager`, `WebView`, or file write operation
-3. **Check WebView security settings** — look for `addJavascriptInterface`, `setSupportMultipleWindows`, `setAllowFileAccess`, `setAllowUniversalAccessFromFileURLs`; test `javascript:` and `file://` URI loading
-4. **Test deeplink routing** — trigger exported activities with ADB (`adb shell am start -d "scheme://..."`); probe intent forwarding extras; enumerate React Native routes from APK for URL-accepting parameters
-5. **Exploit highest-impact surface first** — JS bridge methods enable RCE/ATO (P1–P2); path traversal to splitcompat is P1; file download chains are P2; XSS without bridge access is P3
-6. **Demonstrate real impact** — call bridge methods to perform authenticated actions, exfiltrate tokens, install packages; or show actual data retrieved; don't stop at confirming reflection
-7. **Document one-click PoC** — construct web page delivering deeplink/intent URI and producing measurable result (token received on attacker server, app installed, file downloaded)
+1. **Enumerate exported components** — decompile APK, scan `AndroidManifest.xml`
+   for exported activities/services/receivers; list all custom URI schemes and
+   App Link domains
+2. **Map URL entry points** — identify every code path where intent extra,
+   deeplink parameter, or URL passed to `loadUrl()`, `DownloadManager`,
+   `WebView`, or file write operation
+3. **Check WebView security settings** — look for `addJavascriptInterface`,
+   `setSupportMultipleWindows`, `setAllowFileAccess`,
+   `setAllowUniversalAccessFromFileURLs`; test `javascript:` and `file://` URI
+   loading
+4. **Test deeplink routing** — trigger exported activities with ADB (`adb shell
+   am start -d "scheme://..."`); probe intent forwarding extras; enumerate React
+   Native routes from APK for URL-accepting parameters
+5. **Exploit highest-impact surface first** — JS bridge methods enable RCE/ATO
+   (P1–P2); path traversal to splitcompat is P1; file download chains are P2;
+   XSS without bridge access is P3
+6. **Demonstrate real impact** — call bridge methods to perform authenticated
+   actions, exfiltrate tokens, install packages; or show actual data retrieved;
+   don't stop at confirming reflection
+7. **Document one-click PoC** — construct web page delivering deeplink/intent
+   URI and producing measurable result (token received on attacker server, app
+   installed, file downloaded)
 
 > **Adapt to context.** Methodology is preferred starting framework, not rigid checklist. If you have target-specific knowledge — architecture, framework, observed behaviour, prior findings — use that context to re-prioritise, skip irrelevant steps, or modify techniques. If documented techniques and references yield no results, step back and reason about target: what is its specific tech stack, what unusual behaviours have you observed, what untested attack variations could apply to this vuln class? Generate and test those hypotheses before concluding.
 
@@ -80,4 +112,5 @@ Android WebView components and deeplink/intent URI handlers are high-value attac
 
 ## Cross-References
 
-- [`poc-testing`](../poc-testing/SKILL.md) — host attacker WebView origin / deeplink redirect chain target.
+- [`poc-testing`](../poc-testing/SKILL.md) — host attacker WebView origin /
+  deeplink redirect chain target.

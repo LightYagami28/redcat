@@ -2,14 +2,19 @@
 
 ## What Is DOM Clobbering
 
-Named HTML elements leak into `window` scope — `id`/`name` attributes on `<a>`, `<form>`, `<img>`, `<iframe>` create global vars. No JS required. Exploitable when app reads `window.x` / `document.x` after rendering attacker-controlled HTML. Effective when `<script>` blocked by sanitizer/CSP but arbitrary HTML attributes allowed.
+Named HTML elements leak into `window` scope — `id`/`name` attributes on `<a>`,
+`<form>`, `<img>`, `<iframe>` create global vars. No JS required. Exploitable
+when app reads `window.x` / `document.x` after rendering attacker-controlled
+HTML. Effective when `<script>` blocked by sanitizer/CSP but arbitrary HTML
+attributes allowed.
 
 ## Attack Surface
 
 - HTML injection surface where JS injection blocked (CSP, sanitizer)
 - Scripts referencing globals via `window.x`, `document.x`, or bare `x`
 - Rich-text editors, hyperlink/URL fields rendering HTML permitting `id`/`name`
-- Apps using DOMPurify or sanitizers allowlisting `id`/`name` on certain elements
+- Apps using DOMPurify or sanitizers allowlisting `id`/`name` on certain
+  elements
 
 ## Clobbering Techniques by Depth
 
@@ -89,7 +94,8 @@ Named HTML elements leak into `window` scope — `id`/`name` attributes on `<a>`
 
 ## DOMPurify `cid:` Protocol Bypass
 
-`cid:` protocol allowed in `href` (email compatibility). Unlike other protocols, `cid:` doesn't encode double quotes → attribute injection:
+`cid:` protocol allowed in `href` (email compatibility). Unlike other protocols,
+`cid:` doesn't encode double quotes → attribute injection:
 
 ```html
 <!-- Unencoded " breaks out of attribute context into event handler -->
@@ -106,8 +112,10 @@ Named HTML elements leak into `window` scope — `id`/`name` attributes on `<a>`
 
 ## Remediation
 
-- Strip `id`/`name` from all elements during sanitization (or strict allowlist of safe IDs)
+- Strip `id`/`name` from all elements during sanitization (or strict allowlist
+  of safe IDs)
 - `Object.freeze()` on critical global objects
-- Avoid global variable shortcuts; use `document.getElementById()` with validation
+- Avoid global variable shortcuts; use `document.getElementById()` with
+  validation
 - `base-uri` CSP directive to block `<base>` injection
 - DOMPurify version ≥ 3.1.6 for form-based clobbering fix

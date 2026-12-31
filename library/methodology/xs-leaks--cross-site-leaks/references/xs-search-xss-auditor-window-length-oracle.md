@@ -4,18 +4,28 @@
 
 ## Overview
 
-Search endpoints reflecting query terms into `<script>` blocks trigger XSS Auditor (deprecated Chrome defense), suppressing page render → measurable via `window.length`. Match → blocked page (`window.length === 0`); no match → normal render (`window.length > 0` when app injects iframes on result pages).
+Search endpoints reflecting query terms into `<script>` blocks trigger XSS
+Auditor (deprecated Chrome defense), suppressing page render → measurable via
+`window.length`. Match → blocked page (`window.length === 0`); no match → normal
+render (`window.length > 0` when app injects iframes on result pages).
 
-Second class: `uid`/`user_id` scoping parameters falling back to authenticated session on invalid input → enumerate any victim's data without knowing their user ID.
+Second class: `uid`/`user_id` scoping parameters falling back to authenticated
+session on invalid input → enumerate any victim's data without knowing their
+user ID.
 
-XSS Auditor removed Chrome 78 (2019); pattern generalizes to frame count, redirect, `onload`/`onerror` oracles in modern XS-Leaks.
+XSS Auditor removed Chrome 78 (2019); pattern generalizes to frame count,
+redirect, `onload`/`onerror` oracles in modern XS-Leaks.
 
 ## Indicators
 
-- Search results reflect query or result value into `<script>` block (JSON property, variable assignment)
-- Reflected value also in GET parameter → detectable as reflected XSS by auditors
-- Page conditionally injects `<iframe>` based on result presence → `window.length` oracle
-- `uid`/`user`/`account` param silently falls back to authenticated session on unrecognized value
+- Search results reflect query or result value into `<script>` block (JSON
+  property, variable assignment)
+- Reflected value also in GET parameter → detectable as reflected XSS by
+  auditors
+- Page conditionally injects `<iframe>` based on result presence →
+  `window.length` oracle
+- `uid`/`user`/`account` param silently falls back to authenticated session on
+  unrecognized value
 
 ## Exploitation
 
@@ -87,10 +97,14 @@ GET /search?uid=INVALID_GARBAGE_VALUE&q=test HTTP/1.1
 1. Log in with known private content
 2. From separate session, probe that content's title
 3. `window.length === 0` for known title; `window.length > 0` for absent
-4. Unauthenticated session → `window.length > 0` → oracle requires active victim session
+4. Unauthenticated session → `window.length > 0` → oracle requires active victim
+   session
 
 ## Key Takeaways
 
-- Pages conditionally loading iframes based on results create `window.length` oracle (cross-origin-readable)
+- Pages conditionally loading iframes based on results create `window.length`
+  oracle (cross-origin-readable)
 - Invalid `uid` falling back to session = independent access control bypass
-- XSS Auditor deprecated; oracle generalizes: frame count, redirect diff, error/success status, `onload`/`onerror` — all cross-origin-readable state changes caused by content match
+- XSS Auditor deprecated; oracle generalizes: frame count, redirect diff,
+  error/success status, `onload`/`onerror` — all cross-origin-readable state
+  changes caused by content match

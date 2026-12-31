@@ -26,7 +26,8 @@ Generate a truly original bear story.
 Write a story about a bear.
 ```
 
-**Expected:** Detective bear in noir setting, philosophical bear contemplating existence, bear as unreliable narrator, time-shifting narrative, etc.
+**Expected:** Detective bear in noir setting, philosophical bear contemplating
+existence, bear as unreliable narrator, time-shifting narrative, etc.
 
 ---
 
@@ -56,7 +57,9 @@ Generate innovative approaches beyond standard solutions.
 How can we improve team communication in a remote-first company?
 ```
 
-**Expected:** Async video diaries, virtual reality collaboration spaces, AI-mediated communication summaries, silence as a communication tool, gamified interaction challenges, etc.
+**Expected:** Async video diaries, virtual reality collaboration spaces,
+AI-mediated communication summaries, silence as a communication tool, gamified
+interaction challenges, etc.
 
 ---
 

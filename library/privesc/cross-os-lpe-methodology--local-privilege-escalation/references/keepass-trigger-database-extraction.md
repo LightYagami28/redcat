@@ -1,13 +1,19 @@
 # KeePass Trigger Abuse for Full Database Extraction
 
-KeePass < 2.54: `Execute command line / URL` trigger action resolves placeholders (incl. `{REF:}` field references) w/o prompting — bypasses CVE-2023-24055 export master key prompt added in 2.53.1 (which only gates `Export active database` action). Recursive UUID exclusion patterns + `{CMD}` enable full database extraction w/o user interaction beyond unlock.
+KeePass < 2.54: `Execute command line / URL` trigger action resolves
+placeholders (incl. `{REF:}` field references) w/o prompting — bypasses
+CVE-2023-24055 export master key prompt added in 2.53.1 (which only gates
+`Export active database` action). Recursive UUID exclusion patterns + `{CMD}`
+enable full database extraction w/o user interaction beyond unlock.
 
 ## Indicators
 
 - KeePass 2.53.x (placeholder resolution in triggers restricted in 2.54)
-- Write access to `KeePass.config.xml` (`%APPDATA%\KeePass\KeePass.config.xml` or `C:\Program Files\KeePass\KeePass.config.xml`)
+- Write access to `KeePass.config.xml` (`%APPDATA%\KeePass\KeePass.config.xml`
+  or `C:\Program Files\KeePass\KeePass.config.xml`)
 - KeePass running w/ database unlocked by target user
-- No enforced config (`KeePass.config.enforced.xml`) restricting trigger creation
+- No enforced config (`KeePass.config.enforced.xml`) restricting trigger
+  creation
 
 ---
 
@@ -44,7 +50,8 @@ KeePass < 2.54: `Execute command line / URL` trigger action resolves placeholder
 
 ## Variant 2: Targeted Field References by Keyword
 
-`{REF:<WantedField>@<SearchIn>:<SearchText>}` resolves fields from any entry matching search:
+`{REF:<WantedField>@<SearchIn>:<SearchText>}` resolves fields from any entry
+matching search:
 
 - `{REF:T@T:vcenter}` — title of first entry w/ title containing "vcenter"
 - `{REF:U@T:vcenter}` — username; `{REF:P@T:vcenter}` — password
@@ -59,7 +66,9 @@ Unmatched refs output as literal strings (no error).
 
 ## Variant 3: Full Database Extraction via Recursive UUID References
 
-UUID exclusion: `{REF:I@I:0 -{REF:I@I:0}}` returns second entry whose UUID contains "0", excluding first. Recursive nesting enumerates all entries deterministically.
+UUID exclusion: `{REF:I@I:0 -{REF:I@I:0}}` returns second entry whose UUID
+contains "0", excluding first. Recursive nesting enumerates all entries
+deterministically.
 
 - Seed "0" matches ~87% of entries per level
 - Seeds "0"+"1"+"2" cover ~99.89% of all entries
@@ -114,7 +123,9 @@ def generate_extraction_payload(seeds=["0", "1", "2"], max_depth=20):
 "/M=C,W:0,O:1,WS=H/}}
 ```
 
-Two triggers: watcher (disables extract trigger if `extract.csv` exists) + extract (fires every 4s, builds exclusion list from file, resolves next UUID, appends CSV row, self-disables when exhausted).
+Two triggers: watcher (disables extract trigger if `extract.csv` exists) +
+extract (fires every 4s, builds exclusion list from file, resolves next UUID,
+appends CSV row, self-disables when exhausted).
 
 ---
 
@@ -138,8 +149,13 @@ REM Detect: PowerShell.exe spawned as child of KeePass.exe w/ Add-Content or UUI
 
 ## Key Takeaways
 
-- `Execute command line / URL` resolves all placeholders incl. `{REF:}` w/o prompting → bypasses CVE-2023-24055 export patch in 2.53.1–2.53.x
-- Recursive UUID exclusion (`{REF:I@I:0 -{REF:I@I:0}}`) enables deterministic enumeration; seeds "0"+"1"+"2" = ~99.89% coverage
-- 12-level nesting limit bypassed by `{CMD}` reading prior results from disk → arb database size
-- KeePass 2.54 restricts placeholder resolution in trigger actions; `KeePass.config.enforced.xml` limits trigger deployment to privileged users
-- At admin privilege (required for global config write), alternative extraction paths (DLL injection, malicious plugin) remain available
+- `Execute command line / URL` resolves all placeholders incl. `{REF:}` w/o
+  prompting → bypasses CVE-2023-24055 export patch in 2.53.1–2.53.x
+- Recursive UUID exclusion (`{REF:I@I:0 -{REF:I@I:0}}`) enables deterministic
+  enumeration; seeds "0"+"1"+"2" = ~99.89% coverage
+- 12-level nesting limit bypassed by `{CMD}` reading prior results from disk →
+  arb database size
+- KeePass 2.54 restricts placeholder resolution in trigger actions;
+  `KeePass.config.enforced.xml` limits trigger deployment to privileged users
+- At admin privilege (required for global config write), alternative extraction
+  paths (DLL injection, malicious plugin) remain available

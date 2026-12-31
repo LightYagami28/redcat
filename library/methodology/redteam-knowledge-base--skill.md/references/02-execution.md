@@ -148,7 +148,8 @@ memcpy(pShellcodeAddress, pShellcode, sShellcodeSize);
 ((void(*)())pShellcodeAddress)();
 ```
 
-**OPSEC注意**: `VirtualAlloc` + `PAGE_EXECUTE_READWRITE (RWX)` 组合高度被监控。应将分配和权限分两步进行:
+**OPSEC注意**: `VirtualAlloc` + `PAGE_EXECUTE_READWRITE (RWX)`
+组合高度被监控。应将分配和权限分两步进行:
 
 1. `VirtualAlloc` → `PAGE_READWRITE`
 2. 写入shellcode
@@ -267,7 +268,8 @@ do {
 
 ### 6.1 什么是APC (Module 39)
 
-**异步过程调用 (Asynchronous Procedure Calls)** 是Windows内核机制，允许在特定线程上下文中异步执行代码。恶意软件可利用APC将payload排队执行。
+**异步过程调用 (Asynchronous Procedure Calls)**
+是Windows内核机制，允许在特定线程上下文中异步执行代码。恶意软件可利用APC将payload排队执行。
 
 **关键条件**: 目标线程必须处于**可警告状态 (Alertable State)**
 
@@ -357,7 +359,8 @@ EnumWindows((WNDENUMPROC)pPayloadAddress, NULL);
 
 ### 8.1 本地映射注入 (Module 42)
 
-**核心思想**: 使用 `CreateFileMapping` + `MapViewOfFile` 替代 `VirtualAlloc`，避免私有内存(RWX)的检测。
+**核心思想**: 使用 `CreateFileMapping` + `MapViewOfFile` 替代
+`VirtualAlloc`，避免私有内存(RWX)的检测。
 
 **关键API**:
 
@@ -384,7 +387,8 @@ LPVOID MapViewOfFile(
 
 **步骤**:
 
-1. `CreateFileMapping(INVALID_HANDLE_VALUE, ..., PAGE_EXECUTE_READWRITE, ..., sSize, NULL)`
+1. `CreateFileMapping(INVALID_HANDLE_VALUE, ..., PAGE_EXECUTE_READWRITE, ...,
+   sSize, NULL)`
 2. `MapViewOfFile(hMapFile, FILE_MAP_WRITE, 0, 0, sSize)` — 获取可写映射
 3. `memcpy` 写入payload
 4. `MapViewOfFile(hMapFile, FILE_MAP_EXECUTE, 0, 0, sSize)` — 获取可执行映射
@@ -513,7 +517,8 @@ CreateProcessA(NULL, lpCommandLine, ..., EXTENDED_STARTUPINFO_PRESENT, ...);
 
 修改进程的命令行参数，使其在任务管理器、Process Explorer等工具中显示为良性参数。
 
-**原理**: 进程的PEB (Process Environment Block) 中包含 `RTL_USER_PROCESS_PARAMETERS` 结构，存储命令行等信息。通过修改此结构内容实现参数伪造。
+**原理**: 进程的PEB (Process Environment Block) 中包含 `RTL_USER_PROCESS_PARAMETERS`
+结构，存储命令行等信息。通过修改此结构内容实现参数伪造。
 
 ### 12.2 参数伪造 (2) (Module 49)
 

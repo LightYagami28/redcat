@@ -47,9 +47,11 @@ BITS 64
 
 ## 2. Linux vDSO Indirect Syscall
 
-The vDSO (virtual DSO) is a kernel-mapped read-only page present in every Linux process.
+The vDSO (virtual DSO) is a kernel-mapped read-only page present in every Linux
+process.
 It exposes a `SYSCALL;RET` gadget (and other clock/gettimeofday thunks).
-Dispatching via this gadget makes RIP appear to be in a legitimate kernel-exported page.
+Dispatching via this gadget makes RIP appear to be in a legitimate
+kernel-exported page.
 
 ### Finding the gadget
 
@@ -82,7 +84,8 @@ TEXT ·vdsoSyscall6(SB),NOSPLIT,$0-56
 
 ## 3. Linux eBPF Evasion Context
 
-eBPF-based EDR (e.g., Falco, Tetragon) hooks syscalls via tracepoints at the kernel boundary.
+eBPF-based EDR (e.g., Falco, Tetragon) hooks syscalls via tracepoints at the
+kernel boundary.
 Bypasses are limited since hooks run in kernel space, not userland:
 
 | Technique | Evades eBPF? | Notes |
@@ -94,8 +97,10 @@ Bypasses are limited since hooks run in kernel space, not userland:
 | userfaultfd | No | Kernel hooks see it |
 | Syscall from kernel module | Yes (userland EDR) | Requires kernel access |
 
-**Practical takeaway**: On Linux, eBPF hooks are much harder to bypass than Windows userland hooks.
-Focus on OPSEC (clean log entries, timing, process names) rather than ABI tricks.
+**Practical takeaway**: On Linux, eBPF hooks are much harder to bypass than
+Windows userland hooks.
+Focus on OPSEC (clean log entries, timing, process names) rather than ABI
+tricks.
 
 ---
 
@@ -184,5 +189,6 @@ sh_path:
     .asciz "/bin/sh"
 ```
 
-ARM64 Linux syscall numbers differ from x86-64; use `<asm/unistd.h>` or the syscall table at:
+ARM64 Linux syscall numbers differ from x86-64; use `<asm/unistd.h>` or the
+syscall table at:
 `/usr/include/asm-generic/unistd.h`.

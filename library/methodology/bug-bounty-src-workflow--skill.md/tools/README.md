@@ -1,6 +1,7 @@
 # Tools
 
-Python and shell scanner pipeline (~35 tools). Every tool checks whether its external dependency is installed — missing tools are skipped, never errors.
+Python and shell scanner pipeline (~35 tools). Every tool checks whether its
+external dependency is installed — missing tools are skipped, never errors.
 
 ## Core Pipeline
 
@@ -48,7 +49,8 @@ Python and shell scanner pipeline (~35 tools). Every tool checks whether its ext
 
 ## Credential Attack (requires `--with-credential-attack`)
 
-`wordlist_engine.sh` · `osint_employees.sh` · `breach_checker.py` · `spray_orchestrator.sh`
+`wordlist_engine.sh` · `osint_employees.sh` · `breach_checker.py` ·
+`spray_orchestrator.sh`
 
 ## Output Format
 

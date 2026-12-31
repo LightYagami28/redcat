@@ -1,10 +1,12 @@
 # Prepare to Be Wrong
 
-Counter overconfidence by planning for both success and failure. Set tripwires and fallbacks before you need them.
+Counter overconfidence by planning for both success and failure. Set tripwires
+and fallbacks before you need them.
 
 ## Instructions
 
-Assume you might be wrong. Plan for how you'll detect problems and what you'll do. This isn't pessimism—it's preparedness.
+Assume you might be wrong. Plan for how you'll detect problems and what you'll
+do. This isn't pessimism—it's preparedness.
 
 ### Output Format
 

@@ -4,7 +4,8 @@
 
 ## 1. TOP 30 SUID BINARIES — EXPLOITATION COMMANDS
 
-All commands below assume the binary has the SUID bit set (`-rwsr-xr-x` with root ownership).
+All commands below assume the binary has the SUID bit set (`-rwsr-xr-x` with
+root ownership).
 
 ### 1.1 Shell / Interpreters
 

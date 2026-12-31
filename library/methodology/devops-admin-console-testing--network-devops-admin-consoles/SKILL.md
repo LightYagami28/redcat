@@ -15,7 +15,10 @@ review_status: peer_reviewed
 
 # DevOps and Admin Consoles
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Philosophy
 
@@ -69,7 +72,8 @@ curl -k -I https://<target>/.svn/entries
 svn info svn://<target>/ 2>&1 | head
 ```
 
-If `.git` is exposed, prove with `HEAD` and redacted config only. Full repository
+If `.git` is exposed, prove with `HEAD` and redacted config only. Full
+repository
 reconstruction can expose secrets; gate it and store output securely.
 
 ## Phase 4 — Artifactory / repository managers
@@ -105,7 +109,8 @@ curl -k -s https://<target>:8089/services/server/info?output_mode=json | jq .
 curl -k -u '<user>:<pass>' https://<target>:8089/services/authentication/current-context?output_mode=json | jq .
 ```
 
-Do not run broad searches, install apps, or upload scripted inputs without a hard
+Do not run broad searches, install apps, or upload scripted inputs without a
+hard
 gate. Splunk often contains credentials, endpoint logs, and sensitive telemetry.
 
 ## Phase 7 — Tiller/Helm and Hadoop
@@ -153,7 +158,8 @@ Use this skill to prove console exposure and permission boundaries. Then route:
 ## Phase 10 — Source notes for future maintainers
 
 Primary corpus areas used for this skill are the normalized HackTricks
-`network-services-pentesting/pentesting-web/` console docs, CI/CD security notes,
+`network-services-pentesting/pentesting-web/` console docs, CI/CD security
+notes,
 and the network methodology catalog. Keep this skill at the service-exposure
 layer; do not turn it into a full Jenkins/GitHub/Kubernetes/cloud exploitation
 playbook.
@@ -187,5 +193,6 @@ charts, apps, or artifacts behind.
 
 Monitor anonymous access to CI/CD APIs, `.git`/`.svn` paths, Grafana/Kibana API
 calls, Splunk management endpoints, Tiller ports, repository listing, unexpected
-job configuration reads, admin-console logins from scanner IPs, and failed/default
+job configuration reads, admin-console logins from scanner IPs, and
+failed/default
 credential attempts.

@@ -11,13 +11,15 @@ metadata:
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-Workflows and patterns for building extenders (agents, listeners, services) for the AdaptixC2 framework and maintaining the Template-Generators scaffold system.
+Workflows and patterns for building extenders (agents, listeners, services) for
+the AdaptixC2 framework and maintaining the Template-Generators scaffold system.
 
 ---
 
 ## Architecture Overview
 
-AdaptixC2 has three extension points — all are Go plugins (`.so`, `-buildmode=plugin`):
+AdaptixC2 has three extension points — all are Go plugins (`.so`,
+`-buildmode=plugin`):
 
 | Type | Purpose | InitPlugin signature |
 | ------ | --------- | --------------------- |
@@ -25,7 +27,9 @@ AdaptixC2 has three extension points — all are Go plugins (`.so`, `-buildmode=
 | **Listener** | Network transport + agent traffic handler | `InitPlugin(ts any, moduleDir string, listenerDir string) adaptix.PluginListener` |
 | **Service** | Auxiliary pipeline (wrapper, hook, tool) | `InitPlugin(ts any, moduleDir string, serviceConfig string) adaptix.PluginService` |
 
-The Teamserver loads plugins via `plugin.Open()`, calls `InitPlugin`, registers commands from `ax_config.axs`, and stores instances in safe maps. The axc2 v1.2.0 module defines all interfaces.
+The Teamserver loads plugins via `plugin.Open()`, calls `InitPlugin`, registers
+commands from `ax_config.axs`, and stores instances in safe maps. The axc2
+v1.2.0 module defines all interfaces.
 
 ---
 
@@ -70,10 +74,12 @@ type ExtenderAgent interface {
 ### Workflow: new agent from scratch
 
 1. Decide language (Go/C++/Rust) and wire protocol
-2. Generate scaffold: `.\agent\generator.ps1 -Name <name> -Watermark <hex8> -Protocol <proto> -Language <lang> -Toolchain <tc>`
+2. Generate scaffold: `.\agent\generator.ps1 -Name <name> -Watermark <hex8>
+   -Protocol <proto> -Language <lang> -Toolchain <tc>`
 3. Implement `CreateCommand` switch cases — one per command in `ax_config.axs`
 4. Implement `ProcessData` response handler — one per response code
-5. Implement `GenerateProfiles` — serialize listener profiles into agent config blobs
+5. Implement `GenerateProfiles` — serialize listener profiles into agent config
+   blobs
 6. Implement `BuildPayload` — invoke build toolchain, return compiled binary
 7. Implement implant source in `src_<name>/`
 8. Validate: `go mod tidy && go vet ./...`
@@ -92,7 +98,8 @@ listeners:
 multi_listeners: false
 ```
 
-See [references/plugin-patterns.md](references/plugin-patterns.md) for CreateCommand/ProcessData code patterns.
+See [references/plugin-patterns.md](references/plugin-patterns.md) for
+CreateCommand/ProcessData code patterns.
 
 ---
 
@@ -129,10 +136,12 @@ type ExtenderListener interface {
 
 ### Workflow: new listener
 
-1. Generate scaffold: `.\listener\generator.ps1 -Name <name> -Protocol <proto> -ListenerType external`
+1. Generate scaffold: `.\listener\generator.ps1 -Name <name> -Protocol <proto>
+   -ListenerType external`
 2. Implement `Create()` — parse JSON config, validate, build transport
 3. Implement `Start()` — bind network, serve HTTP/TCP/DNS/etc.
-4. Implement agent registration + callback flow (see [references/plugin-patterns.md](references/plugin-patterns.md))
+4. Implement agent registration + callback flow (see
+   [references/plugin-patterns.md](references/plugin-patterns.md))
 5. Implement `Stop()` — graceful shutdown
 6. Implement `GetProfile()` — serialize crypto keys + config for agent embedding
 7. Validate: `go mod tidy && go vet ./...`
@@ -140,7 +149,8 @@ type ExtenderListener interface {
 ### Listener types
 
 - **external**: Binds a network port. Agent connects directly.
-- **internal**: No network port. Used for pivot/linked agents. `InternalHandler()` processes relayed data.
+- **internal**: No network port. Used for pivot/linked agents.
+  `InternalHandler()` processes relayed data.
 
 ### config.yaml
 
@@ -177,10 +187,12 @@ type PluginService interface {
 
 ### Workflow: new service
 
-1. Generate scaffold: `.\service\generator.ps1 -Name <name>` (add `-Wrapper` for post-build pipeline)
+1. Generate scaffold: `.\service\generator.ps1 -Name <name>` (add `-Wrapper` for
+   post-build pipeline)
 2. Implement `Call()` — dispatch by `function` name, parse `args` JSON
 3. Use Teamserver hooks for event-driven behavior: `TsEventHookRegister()`
-4. For wrapper services: hook `agent.generate` to intercept and transform payloads
+4. For wrapper services: hook `agent.generate` to intercept and transform
+   payloads
 
 ### config.yaml
 
@@ -193,13 +205,15 @@ service_config: |
   custom_key: value
 ```
 
-See [references/plugin-patterns.md](references/plugin-patterns.md) for service dispatch pattern and wrapper pipeline.
+See [references/plugin-patterns.md](references/plugin-patterns.md) for service
+dispatch pattern and wrapper pipeline.
 
 ---
 
 ## 4 — AxScript (ax_config.axs)
 
-AxScript is JavaScript (Goja engine) with bridge APIs for UI, commands, menus, and events. Files are loaded from `ax_file` in config.yaml.
+AxScript is JavaScript (Goja engine) with bridge APIs for UI, commands, menus,
+and events. Files are loaded from `ax_file` in config.yaml.
 
 ### Lifecycle summary
 
@@ -214,17 +228,23 @@ AxScript is JavaScript (Goja engine) with bridge APIs for UI, commands, menus, a
 - GroupBox and ScrollArea: use `.setPanel(panel)`, never `.setLayout()` directly
 - `getEnabled()` not `isEnabled()` to read enabled state
 - File selector in container serializes as **base64**
-- `ax.service_command()` is fire-and-forget; results arrive via `data_handler(data)`
-- Service name in `ax.service_command(...)` must match `config.yaml → service_name` exactly
+- `ax.service_command()` is fire-and-forget; results arrive via
+  `data_handler(data)`
+- Service name in `ax.service_command(...)` must match `config.yaml →
+  service_name` exactly
 
-See [references/axscript-patterns.md](references/axscript-patterns.md) for lifecycle examples, UI layout patterns, signal connections, command definitions, and gotchas table.
-See [references/axscript-api.md](references/axscript-api.md) for complete function reference.
+See [references/axscript-patterns.md](references/axscript-patterns.md) for
+lifecycle examples, UI layout patterns, signal connections, command definitions,
+and gotchas table.
+See [references/axscript-api.md](references/axscript-api.md) for complete
+function reference.
 
 ---
 
 ## 5 — Teamserver Interface & Data Types
 
-The `Teamserver` interface (type-asserted from `ts any` in `InitPlugin`) provides all server-side operations.
+The `Teamserver` interface (type-asserted from `ts any` in `InitPlugin`)
+provides all server-side operations.
 
 ### Most-used methods
 
@@ -254,18 +274,23 @@ Ts.TsEventHookRegister(event string, phase int, priority int, handler func(...))
 
 ### Key type gotchas
 
-- `AgentData.Sleep` is `uint` (seconds) — convert with `time.ParseDuration()` then cast
+- `AgentData.Sleep` is `uint` (seconds) — convert with `time.ParseDuration()`
+  then cast
 - `AgentData.Pid` is `string` — convert with `fmt.Sprintf("%d", pid)`
-- `AgentData.Os` uses `adaptix.OS_WINDOWS=1`, `OS_LINUX=2`, `OS_MAC=3` — never `OS_MACOS`
-- `BuildProfile.AgentConfig` is JSON string from `container.toJson()` in GenerateUI
+- `AgentData.Os` uses `adaptix.OS_WINDOWS=1`, `OS_LINUX=2`, `OS_MAC=3` — never
+  `OS_MACOS`
+- `BuildProfile.AgentConfig` is JSON string from `container.toJson()` in
+  GenerateUI
 
-See [references/teamserver-api.md](references/teamserver-api.md) for full method signatures and data types.
+See [references/teamserver-api.md](references/teamserver-api.md) for full method
+signatures and data types.
 
 ---
 
 ## 6 — Template Generators
 
-The scaffold system at `AdaptixC2-Template-Generators/` generates plugin + implant boilerplate.
+The scaffold system at `AdaptixC2-Template-Generators/` generates plugin +
+implant boilerplate.
 
 ### Generation commands (PowerShell)
 
@@ -284,7 +309,9 @@ The scaffold system at `AdaptixC2-Template-Generators/` generates plugin + impla
 .\service\generator.ps1 -Name <name> -Wrapper
 ```
 
-See [references/generator-details.md](references/generator-details.md) for placeholder system, protocol overlays, toolchain YAML format, and evasion gate details.
+See [references/generator-details.md](references/generator-details.md) for
+placeholder system, protocol overlays, toolchain YAML format, and evasion gate
+details.
 
 ---
 
@@ -305,18 +332,33 @@ Select-String -Path output\<dir>\*.go -Pattern '__[A-Z_]+__'
 
 ### Rust shellcode / wrapper validation
 
-Use this when a Rust agent is wrapped into shellcode by a service such as Ashura:
+Use this when a Rust agent is wrapped into shellcode by a service such as
+Ashura:
 
-- Keep transport, crypto, profile decode, and task protocol shared across EXE/DLL/shellcode builds. If shellcode needs a platform primitive, hide it behind the same public return type (for example a Winsock connect helper that returns `TcpStream`) instead of forking the whole HTTP path.
-- Treat reflective-loader entry policy as part of the payload contract. Some Rust shellcode builds intentionally call exported `DllMain` first with `reserved != 0`, then call a reflective start export; switching to PE `AddressOfEntryPoint` / CRT startup can regress even when it looks more loader-correct.
-- Add short runtime breadcrumbs around the suspected boundary before changing architecture: profile decode, session encode, DNS/resolve, connect, write, status, headers, decrypt.
-- After loader changes, regenerate generated shellcode artifacts (`make srdi` or the repo's equivalent). Source edits to the loader are not enough.
-- Validate both `cargo check` and a real `cargo build --target x86_64-pc-windows-gnu --lib`; `cargo check` can miss final import/link problems such as new `windows-sys` feature bindings.
-- Validate shellcode and non-shellcode feature sets separately, then build the Go plugin with `-buildmode=plugin`.
+- Keep transport, crypto, profile decode, and task protocol shared across
+  EXE/DLL/shellcode builds. If shellcode needs a platform primitive, hide it
+  behind the same public return type (for example a Winsock connect helper that
+  returns `TcpStream`) instead of forking the whole HTTP path.
+- Treat reflective-loader entry policy as part of the payload contract. Some
+  Rust shellcode builds intentionally call exported `DllMain` first with
+  `reserved != 0`, then call a reflective start export; switching to PE
+  `AddressOfEntryPoint` / CRT startup can regress even when it looks more
+  loader-correct.
+- Add short runtime breadcrumbs around the suspected boundary before changing
+  architecture: profile decode, session encode, DNS/resolve, connect, write,
+  status, headers, decrypt.
+- After loader changes, regenerate generated shellcode artifacts (`make srdi` or
+  the repo's equivalent). Source edits to the loader are not enough.
+- Validate both `cargo check` and a real `cargo build --target
+  x86_64-pc-windows-gnu --lib`; `cargo check` can miss final import/link
+  problems such as new `windows-sys` feature bindings.
+- Validate shellcode and non-shellcode feature sets separately, then build the
+  Go plugin with `-buildmode=plugin`.
 
 ### Parity checks
 
-- Every `create_command()` in `ax_config.axs` → matching `CreateCommand` case in `pl_main.go`
+- Every `create_command()` in `ax_config.axs` → matching `CreateCommand` case in
+  `pl_main.go`
 - Every `CreateCommand` case → matching `ProcessData` handler
 - BOF types must survive protocol overlay into `pl_utils.go`
 - Protocol `pl_main.go.tmpl` overrides must pass `go vet`
@@ -340,15 +382,26 @@ Use this when a Rust agent is wrapped into shellcode by a service such as Ashura
 
 ## 9 — Learned Pitfalls
 
-- **C++ clang compat**: Casting member-fn-ptr to `void*` is a GCC extension. Use `__builtin_return_address(0)`.
-- **C++ Makefiles with .c files**: Clang rejects `-std=c++17` for C files. Compile C_SOURCES separately with `-std=c11`.
-- **Rust linker-plugin-lto**: Requires `lld`. Route `-mllvm` flags as `-Wl,-mllvm,<arg>`.
-- **Rust evasion Cargo.toml**: `# __EVASION_FEATURES__` must be inside `[features]` to avoid duplicate sections.
-- **PE hardening**: Never inflate VirtualSize when diluting entropy — only extend RawSize.
-- **Section names**: Don't use `.rsrc` as import padding — conflicts with resource injection.
-- **COFF string encryption**: GCC statement expressions with static guards don't work in PIC blobs.
-- **Shellcode regression debugging**: Keep a known-good runtime path alive before introducing a shellcode-only fork. Prefer one small boundary adapter plus markers over replacing shared protocol code.
-- **Reflective Rust entrypoints**: Do not assume `AddressOfEntryPoint` is safer than exported `DllMain`; test the specific loader/payload contract and preserve the path that reaches `WraithReflectiveStart`.
+- **C++ clang compat**: Casting member-fn-ptr to `void*` is a GCC extension. Use
+  `__builtin_return_address(0)`.
+- **C++ Makefiles with .c files**: Clang rejects `-std=c++17` for C files.
+  Compile C_SOURCES separately with `-std=c11`.
+- **Rust linker-plugin-lto**: Requires `lld`. Route `-mllvm` flags as
+  `-Wl,-mllvm,<arg>`.
+- **Rust evasion Cargo.toml**: `# __EVASION_FEATURES__` must be inside
+  `[features]` to avoid duplicate sections.
+- **PE hardening**: Never inflate VirtualSize when diluting entropy — only
+  extend RawSize.
+- **Section names**: Don't use `.rsrc` as import padding — conflicts with
+  resource injection.
+- **COFF string encryption**: GCC statement expressions with static guards don't
+  work in PIC blobs.
+- **Shellcode regression debugging**: Keep a known-good runtime path alive
+  before introducing a shellcode-only fork. Prefer one small boundary adapter
+  plus markers over replacing shared protocol code.
+- **Reflective Rust entrypoints**: Do not assume `AddressOfEntryPoint` is safer
+  than exported `DllMain`; test the specific loader/payload contract and
+  preserve the path that reaches `WraithReflectiveStart`.
 
 ---
 

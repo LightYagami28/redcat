@@ -1,15 +1,19 @@
 # RSA Technique Reference
 
-Decision tree and operational workflow for RSA weak-key attacks and exploitation.
+Decision tree and operational workflow for RSA weak-key attacks and
+exploitation.
 
 ## Overview: RSA Attack Categories
 
 RSA breaks into two families:
 
-1. **Factorization-based**: recover `p` and `q` from `n`, then compute `d` and decrypt.
-2. **Non-factorization**: exploit weak exponents, oracle leaks, or implementation flaws without directly factoring `n`.
+1. **Factorization-based**: recover `p` and `q` from `n`, then compute `d` and
+   decrypt.
+2. **Non-factorization**: exploit weak exponents, oracle leaks, or
+   implementation flaws without directly factoring `n`.
 
-**Decision logic**: start with non-factorization checks (faster, less compute). If they fail, escalate to factorization.
+**Decision logic**: start with non-factorization checks (faster, less compute).
+If they fail, escalate to factorization.
 
 ---
 
@@ -26,7 +30,8 @@ These require only public material and do not factor `n`.
 - **Critical**: `m^e < n` (plaintext is short relative to modulus).
 
 **Why it works:**
-If `m^e < n`, then `c = m^e` (no modular reduction). Recover `m` by taking the `e`-th root of `c`.
+If `m^e < n`, then `c = m^e` (no modular reduction). Recover `m` by taking the
+`e`-th root of `c`.
 
 **Operational:**
 
@@ -58,7 +63,8 @@ else:
 - Ciphertext < 683 bits (for 2048-bit n and e=3).
 - Plaintext is not padded (OAEP, PKCS#1 v1.5).
 
-**Tool**: `offensive-tools/cryptography/sagemath/` with Sage's `nth_root()` or custom Newton's method.
+**Tool**: `offensive-tools/cryptography/sagemath/` with Sage's `nth_root()` or
+custom Newton's method.
 
 ---
 
@@ -71,7 +77,8 @@ else:
 - You do **not** need to directly know or factor `n`.
 
 **Why it works:**
-If `d` is small, it appears in the continued fraction expansion of `e/n`. Use CF to recover `p` and `q`.
+If `d` is small, it appears in the continued fraction expansion of `e/n`. Use CF
+to recover `p` and `q`.
 
 **Operational:**
 
@@ -105,9 +112,11 @@ if p and q:
 **When to suspect:**
 
 - Problem says "private exponent is small" or "non-standard key generation."
-- Manual testing: compute `e * d mod φ(n)` and see if small `d` (< 10^30 for 2048-bit) appears in continued fraction.
+- Manual testing: compute `e * d mod φ(n)` and see if small `d` (< 10^30 for
+  2048-bit) appears in continued fraction.
 
-**Tool**: `offensive-tools/cryptography/rsactftool/` (has Wiener built-in) or `offensive-tools/cryptography/sagemath/`.
+**Tool**: `offensive-tools/cryptography/rsactftool/` (has Wiener built-in) or
+`offensive-tools/cryptography/sagemath/`.
 
 ---
 
@@ -120,7 +129,8 @@ if p and q:
 - `gcd(e1, e2) = 1` (exponents must be coprime).
 
 **Why it works:**
-If `gcd(e1, e2) = 1`, use Extended Euclidean to find `a, b` such that `a*e1 + b*e2 = 1`.
+If `gcd(e1, e2) = 1`, use Extended Euclidean to find `a, b` such that `a*e1 +
+b*e2 = 1`.
 Then `m = (c1^a * c2^b) mod n`.
 
 **Operational:**
@@ -176,7 +186,8 @@ else:
 - All use the **same small public exponent** `e`.
 
 **Why it works:**
-If you encrypt the same message with the same `e` and `e` different moduli, then:
+If you encrypt the same message with the same `e` and `e` different moduli,
+then:
 
 - `c_i ≡ m^e (mod n_i)` for all `i`.
 - Use CRT to find `C ≡ m^e (mod n1*n2*...*n_e)`.
@@ -225,24 +236,34 @@ print(plaintext)
 
 **Two distinct attacks — do not confuse them:**
 
-- **Bleichenbacher (1998)**: PKCS#1 v1.5 encryption padding oracle (leaks whether plaintext starts with `0x00 0x02`). ~10^6 queries for 1024-bit key. Still relevant (ROBOT 2017/2018 revivals).
-- **Manger (2001)**: RSAES-OAEP (PKCS#1 v2.x) oracle (leaks whether the leftmost byte of the OAEP-decoded plaintext is `0x00`). ~1100 queries for 1024-bit key — much faster than Bleichenbacher.
+- **Bleichenbacher (1998)**: PKCS#1 v1.5 encryption padding oracle (leaks
+  whether plaintext starts with `0x00 0x02`). ~10^6 queries for 1024-bit key.
+  Still relevant (ROBOT 2017/2018 revivals).
+- **Manger (2001)**: RSAES-OAEP (PKCS#1 v2.x) oracle (leaks whether the leftmost
+  byte of the OAEP-decoded plaintext is `0x00`). ~1100 queries for 1024-bit key
+  — much faster than Bleichenbacher.
 
 **Preconditions (both):**
 
 - You can submit ciphertexts to an oracle (server, decryption service).
-- Oracle leaks a padding/decoding validity bit via error message, status code, or timing.
+- Oracle leaks a padding/decoding validity bit via error message, status code,
+  or timing.
 
 **Bleichenbacher on PKCS#1 v1.5:**
-A valid plaintext is `0x00 0x02 [random non-zero bytes] 0x00 [message]`. Choose blinding factor `s`, submit `(c * s^e) mod n`, and use the oracle response to narrow `[2B, 3B)` where `B = 2^(8*(k-2))`.
+A valid plaintext is `0x00 0x02 [random non-zero bytes] 0x00 [message]`. Choose
+blinding factor `s`, submit `(c * s^e) mod n`, and use the oracle response to
+narrow `[2B, 3B)` where `B = 2^(8*(k-2))`.
 
 **Manger on OAEP:**
-The oracle only tells you whether `f^d mod n < B = 2^(8*(k-1))` (i.e., MSB is 0). Halve the search interval each step with a chosen multiplier.
+The oracle only tells you whether `f^d mod n < B = 2^(8*(k-1))` (i.e., MSB is
+0). Halve the search interval each step with a chosen multiplier.
 
 **Operational (high-level, Bleichenbacher):**
 
-1. **Phase 1**: Find `s_1` such that `(c * s_1^e) mod n` yields a PKCS#1-conforming plaintext.
-2. **Phase 2**: Narrow the set of possible messages using additional oracle queries.
+1. **Phase 1**: Find `s_1` such that `(c * s_1^e) mod n` yields a
+   PKCS#1-conforming plaintext.
+2. **Phase 2**: Narrow the set of possible messages using additional oracle
+   queries.
 3. **Phase 3**: Recover plaintext when the interval reduces to a single value.
 
 ```python
@@ -268,7 +289,8 @@ while not padding_oracle((pow(s, e, n) * c) % n, n, e):
 - Error messages like "bad padding" vs. "decryption OK."
 - OAEP in use → target Manger, not Bleichenbacher.
 
-**Tool**: `offensive-tools/cryptography/sagemath/` (for modular arithmetic) + custom oracle harness (pwntools).
+**Tool**: `offensive-tools/cryptography/sagemath/` (for modular arithmetic) +
+custom oracle harness (pwntools).
 
 ---
 
@@ -284,7 +306,8 @@ Factor `n` into `p * q`, then recover `d`.
 - Example: `p - 1 = 2 * 3 * 5 * 7 * 11 * 13 * ...` (all factors < bound).
 
 **Why it works:**
-If `p - 1` is `B`-smooth (all factors < B), then `a^(B!) ≡ 0 (mod p)` for any `a` not divisible by `p`.
+If `p - 1` is `B`-smooth (all factors < B), then `a^(B!) ≡ 0 (mod p)` for any
+`a` not divisible by `p`.
 Compute `gcd(a^(B!) - 1, n)` to recover `p`.
 
 **Operational:**
@@ -331,7 +354,8 @@ if p:
 - Example: `p ≈ 2^1024` and `q ≈ 2^1024` (very close values).
 
 **Why it works:**
-If `p ≈ q`, then `n = p*q ≈ (p+q)^2 / 4`. Solve for `p` and `q` via `(p+q)/2` iteration.
+If `p ≈ q`, then `n = p*q ≈ (p+q)^2 / 4`. Solve for `p` and `q` via `(p+q)/2`
+iteration.
 
 **Operational:**
 
@@ -369,7 +393,8 @@ if p and q:
 - Problem mentions "consecutive primes" or "primes of similar size."
 - Manual inspection: check if `sqrt(n)` is very close to an integer.
 
-**Tool**: `offensive-tools/cryptography/rsactftool/` or `offensive-tools/cryptography/sagemath/`.
+**Tool**: `offensive-tools/cryptography/rsactftool/` or
+`offensive-tools/cryptography/sagemath/`.
 
 ---
 
@@ -381,7 +406,8 @@ if p and q:
 - Pollard p-1 and trial division have failed.
 
 **Why it works:**
-ECM uses elliptic curve point multiplication over modular arithmetic. By varying curves and parameters, you find factors faster than generic methods.
+ECM uses elliptic curve point multiplication over modular arithmetic. By varying
+curves and parameters, you find factors faster than generic methods.
 
 **Operational:**
 
@@ -400,7 +426,8 @@ ECM uses elliptic curve point multiplication over modular arithmetic. By varying
 **When to suspect:**
 
 - Pollard p-1 failed but you suspect a small factor exists.
-- Key generation, metadata, or factor-size signals suggest a hidden small factor.
+- Key generation, metadata, or factor-size signals suggest a hidden small
+  factor.
 
 **Tool**: `offensive-tools/cracking/*` (has ECM integrations).
 
@@ -414,7 +441,8 @@ ECM uses elliptic curve point multiplication over modular arithmetic. By varying
 - You have significant compute (hours to weeks).
 
 **Why it works:**
-QS and GNFS find factor by constructing a linear dependency mod `n`. Highly optimized, but beyond manual implementation.
+QS and GNFS find factor by constructing a linear dependency mod `n`. Highly
+optimized, but beyond manual implementation.
 
 **Operational:**
 
@@ -431,7 +459,8 @@ QS and GNFS find factor by constructing a linear dependency mod `n`. Highly opti
 - The modulus appears genuinely hard (no weak exponent, no special structure).
 - You have days/weeks of compute available.
 
-**Tool**: `offensive-tools/cryptography/rsactftool/` (delegates to CADO-NFS or msieve internally).
+**Tool**: `offensive-tools/cryptography/rsactftool/` (delegates to CADO-NFS or
+msieve internally).
 
 ---
 
@@ -442,11 +471,13 @@ QS and GNFS find factor by constructing a linear dependency mod `n`. Highly opti
 **Preconditions:**
 
 - `e = 3` (or another small public exponent).
-- Two ciphertexts `c1`, `c2` encrypt related messages: `m2 = a*m1 + b` for known constants `a`, `b`.
+- Two ciphertexts `c1`, `c2` encrypt related messages: `m2 = a*m1 + b` for known
+  constants `a`, `b`.
 - Same key `(n, e)`.
 
 **Why it works:**
-If `c1 = m1^e mod n` and `c2 = (a*m1 + b)^e mod n`, then `gcd(m - m1, (a*x + b)^e - c2)` computed over the polynomial ring `Z_n[x]` reveals `m1`.
+If `c1 = m1^e mod n` and `c2 = (a*m1 + b)^e mod n`, then `gcd(m - m1, (a*x +
+b)^e - c2)` computed over the polynomial ring `Z_n[x]` reveals `m1`.
 
 **Operational:**
 
@@ -475,7 +506,8 @@ m1 = franklin_reiter(n, e=3, c1=c1, c2=c2, a=1, b=1)
 
 **When to suspect:**
 
-- Server encrypts `m` and `m + r` (e.g., with random padding added to the same plaintext).
+- Server encrypts `m` and `m + r` (e.g., with random padding added to the same
+  plaintext).
 - Two signatures or ciphertexts relate by a known linear function.
 
 ---
@@ -489,7 +521,8 @@ m1 = franklin_reiter(n, e=3, c1=c1, c2=c2, a=1, b=1)
 - `n` is factored (or small), allowing you to compute `phi(n)`.
 
 **Why it works:**
-Reduce `e' = e / g`. Compute `d' = e'^-1 mod phi(n)`. Decrypt `m^g = c^(d') mod n`, then take the `g`-th root iteratively or via `nthroot_mod`.
+Reduce `e' = e / g`. Compute `d' = e'^-1 mod phi(n)`. Decrypt `m^g = c^(d') mod
+n`, then take the `g`-th root iteratively or via `nthroot_mod`.
 
 **Operational:**
 
@@ -526,11 +559,14 @@ for m in candidates:
 
 **Preconditions:**
 
-- You have any value `k` that is a multiple of `phi(n)` (e.g., `e*d - 1`, a leaked key, or a protocol error).
+- You have any value `k` that is a multiple of `phi(n)` (e.g., `e*d - 1`, a
+  leaked key, or a protocol error).
 - `n = p * q` (biprime).
 
 **Why it works:**
-`phi(n) = (p-1)(q-1)` divides `k`. Write `k = 2^s * d` (odd `d`). For random `a`, `a^(k/2)` is a non-trivial square root of 1 mod `n` with probability ≥ 1/2, revealing `p` via `gcd(a^(k/2) - 1, n)`.
+`phi(n) = (p-1)(q-1)` divides `k`. Write `k = 2^s * d` (odd `d`). For random
+`a`, `a^(k/2)` is a non-trivial square root of 1 mod `n` with probability ≥ 1/2,
+revealing `p` via `gcd(a^(k/2) - 1, n)`.
 
 **Operational:**
 
@@ -571,7 +607,8 @@ p, q = factor_from_phi_multiple(n, k)
 
 **When to suspect:**
 
-- Server reveals `d` in a protocol error, or you know a key pair `(e, d)` for the same `n`.
+- Server reveals `d` in a protocol error, or you know a key pair `(e, d)` for
+  the same `n`.
 - Leaked partial key material (including from key export bugs).
 
 ---
@@ -584,7 +621,8 @@ p, q = factor_from_phi_multiple(n, k)
 - Some pairs share a prime (due to weak RNG at key generation time).
 
 **Why it works:**
-If `gcd(ni, nj) > 1` for any pair, both factor instantly. Naive pairwise GCD is O(k²); product-tree-based batch GCD runs in O(k log²k).
+If `gcd(ni, nj) > 1` for any pair, both factor instantly. Naive pairwise GCD is
+O(k²); product-tree-based batch GCD runs in O(k log²k).
 
 **Operational:**
 
@@ -628,11 +666,13 @@ for idx, (p, q) in weak.items():
 
 **Preconditions:**
 
-- You have the CRT parameters: `dp = d mod (p-1)`, `dq = d mod (q-1)`, or their partial values.
+- You have the CRT parameters: `dp = d mod (p-1)`, `dq = d mod (q-1)`, or their
+  partial values.
 - `n` is known but not yet factored.
 
 **Why it works:**
-If `dp` is known: `e * dp ≡ 1 (mod p-1)`, so `e * dp - 1 = k*(p-1)`. Try values of `k` (usually `k < e`) to recover `p`.
+If `dp` is known: `e * dp ≡ 1 (mod p-1)`, so `e * dp - 1 = k*(p-1)`. Try values
+of `k` (usually `k < e`) to recover `p`.
 
 **Operational:**
 
@@ -674,8 +714,10 @@ m = pow(c, d, n)
 - RSA is used in textbook (unpadded) form.
 
 **Why it works:**
-Unpadded RSA is multiplicatively homomorphic: `sign(a) * sign(b) ≡ sign(a*b) mod n`.
-If `m = a * b`, request signatures for `a` and `b` separately, then multiply them.
+Unpadded RSA is multiplicatively homomorphic: `sign(a) * sign(b) ≡ sign(a*b) mod
+n`.
+If `m = a * b`, request signatures for `a` and `b` separately, then multiply
+them.
 
 **Operational:**
 
@@ -698,7 +740,8 @@ def forge_signature(target_m, n, sign_oracle):
 
 **When to suspect:**
 
-- Signing oracle with a blacklist (refuses to sign the exact target but accepts factors).
+- Signing oracle with a blacklist (refuses to sign the exact target but accepts
+  factors).
 - Unpadded or "textbook" RSA signatures in the protocol.
 
 ---
@@ -707,11 +750,13 @@ def forge_signature(target_m, n, sign_oracle):
 
 **Preconditions:**
 
-- RSA primes satisfy a known linear relation: `q = a*p + b` for small known constants.
+- RSA primes satisfy a known linear relation: `q = a*p + b` for small known
+  constants.
 - Or more generally: a polynomial relationship between `p` and `q`.
 
 **Why it works:**
-Substitute `q = a*p + b` into `n = p*q`. This gives a quadratic in `p`. Use Coppersmith's `small_roots()` on the polynomial `p*(a*p + b) - n`.
+Substitute `q = a*p + b` into `n = p*q`. This gives a quadratic in `p`. Use
+Coppersmith's `small_roots()` on the polynomial `p*(a*p + b) - n`.
 
 **Operational:**
 
@@ -814,7 +859,8 @@ DECRYPT:
 Once you've recovered plaintext:
 
 1. **Check encoding**: is it UTF-8, ASCII, or binary?
-2. **Check format**: does it look like a secret, key, file header, or valid protocol message?
+2. **Check format**: does it look like a secret, key, file header, or valid
+   protocol message?
 3. **Re-encrypt**: compute `m^e mod n` and verify it equals original `c`.
 4. **If multiple candidates**: test all against the oracle or service.
 
@@ -823,6 +869,8 @@ Once you've recovered plaintext:
 ## Common Pitfalls
 
 - Assuming `e` is always 65537. Weak keys use smaller `e`.
-- Forgetting to validate padding before decrypting. Custom padding may differ from PKCS#1.
-- Running factorization when non-factorization works faster (e.g., small `e` first).
+- Forgetting to validate padding before decrypting. Custom padding may differ
+  from PKCS#1.
+- Running factorization when non-factorization works faster (e.g., small `e`
+  first).
 - Using weak RNG for `a` in Pollard p-1. Use `a=2` consistently.

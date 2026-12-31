@@ -33,20 +33,29 @@ scripts:
 
 # Windows Mitigations & Bypass
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Defeating both **exploit mitigations** (ASLR/DEP/CFG/XFG/CET/ACG) and **platform security controls**
-(WDAC, ASR, AMSI/ETW, PPL/LSA Protection, VBS/HVCI). Every technique is paired with detection +
-OPSEC so it doubles as defensive hardening guidance. Assumes an authorized engagement.
+Defeating both **exploit mitigations** (ASLR/DEP/CFG/XFG/CET/ACG) and **platform
+security controls**
+(WDAC, ASR, AMSI/ETW, PPL/LSA Protection, VBS/HVCI). Every technique is paired
+with detection +
+OPSEC so it doubles as defensive hardening guidance. Assumes an authorized
+engagement.
 
 ## When to Activate
 
 - Fingerprinting a target's mitigation landscape before weaponizing an exploit
-- Designing a memory-corruption exploit that must defeat ASLR + DEP + CFG/CET in one chain
-- Bypassing application control (WDAC / App Control for Business) to run unsigned code
+- Designing a memory-corruption exploit that must defeat ASLR + DEP + CFG/CET in
+  one chain
+- Bypassing application control (WDAC / App Control for Business) to run
+  unsigned code
 - Disabling or blinding telemetry (ASR, AMSI, ETW) ahead of post-exploitation
 - Dumping a PPL/LSA-protected process (LSASS) or killing a PPL-protected EDR
-- Deciding between userland-only vs BYOVD/kernel approaches based on VBS/HVCI state
+- Deciding between userland-only vs BYOVD/kernel approaches based on VBS/HVCI
+  state
 
 ## Technique Map
 
@@ -101,9 +110,21 @@ python scripts/check_driver_blocklist.py mydriver.sys           # is driver bloc
 
 ## Deep Dives
 
-- **references/memory-safety-mitigations.md** — ASLR/HEASLR, DEP/NX, CFG/XFG, Intel CET shadow stack + IBT, SEHOP: how each works on Win11 24H2 and concrete bypass chains (info leak → dispatch gadget → VirtualProtect).
-- **references/acg-cig-dynamic-code.md** — Arbitrary Code Guard, Code Integrity Guard, Dynamic Code policy: signed-code-only reuse, JIT/browser exemptions, cross-process pivots, SEC_IMAGE section abuse.
-- **references/wdac-app-control-bypass.md** — WDAC / App Control for Business: recommended-block-rule LOLBins, signed Electron (Loki C2) + signed Node `.node`/V8 exploitation, DLL sideloading, allow-list reality check.
-- **references/asr-amsi-etw-blinding.md** — ASR rule bypasses (global exclusion abuse, process hollowing into trusted images), AMSI bypass variants, ETW blinding (full patch vs selective provider disable).
-- **references/ppl-lsa-protection.md** — PPL levels & LSA Protection (RunAsPPL), userland PPLmedic exploit chain, PPLBlade/nanodump dumping, Credential Guard reality, BYOVD PPL kill.
-- **references/byovd-vbs-hvci.md** — BYOVD kernel R/W primitive build, Microsoft driver blocklist + LOLDrivers + HVCI/Secure Boot evasion (Silver Fox amsdk.sys case), VBS/Credential Guard limits, kernel shadow stack.
+- **references/memory-safety-mitigations.md** — ASLR/HEASLR, DEP/NX, CFG/XFG,
+  Intel CET shadow stack + IBT, SEHOP: how each works on Win11 24H2 and concrete
+  bypass chains (info leak → dispatch gadget → VirtualProtect).
+- **references/acg-cig-dynamic-code.md** — Arbitrary Code Guard, Code Integrity
+  Guard, Dynamic Code policy: signed-code-only reuse, JIT/browser exemptions,
+  cross-process pivots, SEC_IMAGE section abuse.
+- **references/wdac-app-control-bypass.md** — WDAC / App Control for Business:
+  recommended-block-rule LOLBins, signed Electron (Loki C2) + signed Node
+  `.node`/V8 exploitation, DLL sideloading, allow-list reality check.
+- **references/asr-amsi-etw-blinding.md** — ASR rule bypasses (global exclusion
+  abuse, process hollowing into trusted images), AMSI bypass variants, ETW
+  blinding (full patch vs selective provider disable).
+- **references/ppl-lsa-protection.md** — PPL levels & LSA Protection (RunAsPPL),
+  userland PPLmedic exploit chain, PPLBlade/nanodump dumping, Credential Guard
+  reality, BYOVD PPL kill.
+- **references/byovd-vbs-hvci.md** — BYOVD kernel R/W primitive build, Microsoft
+  driver blocklist + LOLDrivers + HVCI/Secure Boot evasion (Silver Fox amsdk.sys
+  case), VBS/Credential Guard limits, kernel shadow stack.

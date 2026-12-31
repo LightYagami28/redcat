@@ -7,11 +7,13 @@ Use this reference when the core weakness is in how `n = p*q` was generated.
 ### Signal
 
 - `p` and `q` are close (`|p-q|` small).
-- Indicator: prime structure appears designed (near-squares / consecutive-like primes).
+- Indicator: prime structure appears designed (near-squares / consecutive-like
+  primes).
 
 ### Why it works
 
-Fermat searches for $n = a^2 - b^2 = (a-b)(a+b)$ efficiently when factors are near each other.
+Fermat searches for $n = a^2 - b^2 = (a-b)(a+b)$ efficiently when factors are
+near each other.
 
 ### Typical run
 
@@ -27,7 +29,8 @@ RsaCtfTool --publickey key.pub --attack fermat --private
 
 ### Why it works
 
-Pseudo-random cycle detection can reveal non-trivial divisors faster than naive trial division.
+Pseudo-random cycle detection can reveal non-trivial divisors faster than naive
+trial division.
 
 ### Typical run
 

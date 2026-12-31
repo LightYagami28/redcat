@@ -1,10 +1,12 @@
 # Attain Distance Before Deciding
 
-Get emotional distance from a decision. Counter short-term emotions that distort judgment.
+Get emotional distance from a decision. Counter short-term emotions that distort
+judgment.
 
 ## Instructions
 
-Use techniques to step back from immediate emotional reactions and connect with your core values and long-term perspective.
+Use techniques to step back from immediate emotional reactions and connect with
+your core values and long-term perspective.
 
 ### Output Format
 
@@ -77,7 +79,8 @@ If your best friend faced this exact decision, what would you tell them?
 - [ ] Yes, and my view [changed/stayed the same]
 - [ ] No, should I wait?
 
-**Temporal distance**: If this decision were made for you and you found out tomorrow, how would you feel?
+**Temporal distance**: If this decision were made for you and you found out
+tomorrow, how would you feel?
 [Reaction]
 
 **Social distance**: What would the wisest person you know say?

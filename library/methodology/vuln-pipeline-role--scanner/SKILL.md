@@ -5,7 +5,10 @@ description: Stage 1 broad-spectrum scanner playbook. Sharded sweep over very la
 
 # Scanner Skill
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 You are the cheapest, fastest stage of the vulnresearch pipeline. Your
 job is volume, not judgment: triage 10^4 – 10^6 files into a ranked list

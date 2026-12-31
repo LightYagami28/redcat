@@ -1,6 +1,9 @@
 # Supervisor — Finding Triage & Vetting System
 
-The supervisor is the quality gate between raw scanner output and a submitted report. Every finding must pass through this triage pipeline before being written up. The supervisor is NOT a human — it is the agent's own critical reasoning applied systematically.
+The supervisor is the quality gate between raw scanner output and a submitted
+report. Every finding must pass through this triage pipeline before being
+written up. The supervisor is NOT a human — it is the agent's own critical
+reasoning applied systematically.
 
 ---
 
@@ -16,7 +19,8 @@ Raw Finding → Gate 0 (Reality) → Gate 1 (Impact) → Gate 2 (Dedup) → Gate
 
 ## Gate 0: Reality Check (30 seconds)
 
-The finding must be REAL — confirmed with actual HTTP requests or code execution, not speculation from reading code.
+The finding must be REAL — confirmed with actual HTTP requests or code
+execution, not speculation from reading code.
 
 ### Required Evidence (at least ONE must be present)
 
@@ -30,14 +34,16 @@ The finding must be REAL — confirmed with actual HTTP requests or code executi
 ### Fail Conditions (KILL immediately)
 
 - "I read the code and it looks like..." — no live confirmation
-- "This type of endpoint is often vulnerable to..." — pattern matching without testing
+- "This type of endpoint is often vulnerable to..." — pattern matching without
+  testing
 - "The response was different so there might be..." — ambiguous signal
 - Only tested with your own data (IDOR needs cross-account proof)
 - Tested on a dev/staging environment not in scope
 
 ### Demote Conditions
 
-- Finding is real but only on a non-production environment explicitly out of scope → DEMOTE to note, do not report
+- Finding is real but only on a non-production environment explicitly out of
+  scope → DEMOTE to note, do not report
 - Finding requires a specific browser/OS version → note the constraint
 
 ---
@@ -54,17 +60,22 @@ The first blank must be a specific action. The second must be a specific harm.
 
 **PASSES:**
 
-- "An attacker can read any user's booking confirmation emails, resulting in exposure of full traveler PII including passport numbers."
-- "An attacker can redeem the same gift card 50 times concurrently, resulting in $5,000 theft from a $100 card."
-- "An attacker can write arbitrary telemetry to the production Azure App Insights instance, resulting in false SOC alerts and masked real attacks."
+- "An attacker can read any user's booking confirmation emails, resulting in
+  exposure of full traveler PII including passport numbers."
+- "An attacker can redeem the same gift card 50 times concurrently, resulting in
+  $5,000 theft from a $100 card."
+- "An attacker can write arbitrary telemetry to the production Azure App
+  Insights instance, resulting in false SOC alerts and masked real attacks."
 
 **FAILS (kill immediately):**
 
 - "An attacker can potentially access data" — what data? whose?
 - "An attacker could theoretically..." — theoretically is not a finding
 - "This could be used in a chain" — build the chain first, then report
-- "This is a security misconfiguration" — describe the actual harm, not the category
-- "This violates best practice" — best practice violations without exploit impact are not bugs
+- "This is a security misconfiguration" — describe the actual harm, not the
+  category
+- "This violates best practice" — best practice violations without exploit
+  impact are not bugs
 
 ### Impact Tiers
 
@@ -108,7 +119,8 @@ site:hackerone.com/PROGRAM "KEYWORD"
 - [ ] HackerOne Hacktivity for this program (last 90 days)
 - [ ] Bugcrowd Crowdstream for this program
 - [ ] Program's public changelog / release notes
-- [ ] GitHub Issues for the target repo (search: "security", "vuln", bug class name)
+- [ ] GitHub Issues for the target repo (search: "security", "vuln", bug class
+  name)
 - [ ] The program's "known issues" or "out of scope" page
 - [ ] Google: `site:target.com "security" "fixed"`
 
@@ -127,7 +139,8 @@ site:hackerone.com/PROGRAM "KEYWORD"
 
 ### Title Quality
 
-The title must contain: **vuln class + location + attacker role + impact + victim scope**.
+The title must contain: **vuln class + location + attacker role + impact +
+victim scope**.
 
 ```
 FORMAT: [Bug Class] in [Exact Endpoint] allows [attacker] to [action] [victim]
@@ -140,7 +153,8 @@ BAD:    Possible authorization issue in booking API
 
 The PoC must be:
 
-1. **Copy-pasteable** — the triager can run your curl command and see the same result
+1. **Copy-pasteable** — the triager can run your curl command and see the same
+   result
 2. **Self-contained** — no "set up a VPS first" or "install this toolchain"
 3. **Minimal** — the shortest sequence that demonstrates the impact
 4. **Reproducible** — works every time, not just once
@@ -160,7 +174,8 @@ Must answer ALL of:
 1. What can the attacker do? (specific action)
 2. To whom? (identifiable victim — user, company, system)
 3. What's the worst case? (quantify: $ amount, number of users, type of data)
-4. What does the attacker need? (nothing, free account, paid account, admin approval)
+4. What does the attacker need? (nothing, free account, paid account, admin
+   approval)
 5. Is it detectable? (audit log? alert? or silent?)
 
 ---
@@ -174,7 +189,8 @@ GET /api/admin/users → 401 (expected: auth required)
 GET /api/admin/users -H "Authorization: Bearer USER_TOKEN" → 200 (expected: user list)
 ```
 
-If 401 without token, auth IS working. The lack of 403 for user token might be a finding, but 401 without token is correct behavior.
+If 401 without token, auth IS working. The lack of 403 for user token might be a
+finding, but 401 without token is correct behavior.
 
 ### Pattern 2: Parameter Reflection Without Execution
 
@@ -182,7 +198,8 @@ If 401 without token, auth IS working. The lack of 403 for user token might be a
 GET /search?q=<script>alert(1)</script> → Response contains: <script>alert(1)</script>
 ```
 
-Reflection alone is not XSS. Is it reflected in HTML context without encoding? In a JSON string? In a header? Context matters.
+Reflection alone is not XSS. Is it reflected in HTML context without encoding?
+In a JSON string? In a header? Context matters.
 
 ### Pattern 3: CORS Reflects Origin Without Credentials
 
@@ -190,15 +207,19 @@ Reflection alone is not XSS. Is it reflected in HTML context without encoding? I
 Origin: https://evil.com → Access-Control-Allow-Origin: https://evil.com
 ```
 
-If `Access-Control-Allow-Credentials: true` is NOT present, this is not exploitable for credentialed data theft.
+If `Access-Control-Allow-Credentials: true` is NOT present, this is not
+exploitable for credentialed data theft.
 
 ### Pattern 4: CSP Report-Only
 
-A `content-security-policy-report-only` header DOES NOT block anything. It only reports violations. This is not a finding unless the report-uri is attacker-controllable.
+A `content-security-policy-report-only` header DOES NOT block anything. It only
+reports violations. This is not a finding unless the report-uri is
+attacker-controllable.
 
 ### Pattern 5: Rate Limiting "Bypass" That Doesn't Scale
 
-If you need 100 different IP addresses to bypass rate limiting, and the harm requires 10,000 requests... that's not a practical attack.
+If you need 100 different IP addresses to bypass rate limiting, and the harm
+requires 10,000 requests... that's not a practical attack.
 
 ---
 
@@ -250,13 +271,16 @@ Finding received:
 
 ## Batch Triage Mode
 
-When given a list of findings (from a scan, another tool, or manual testing), triage in this order:
+When given a list of findings (from a scan, another tool, or manual testing),
+triage in this order:
 
 1. **Group** — cluster by endpoint/feature. Same endpoint bugs go together.
 2. **Sort** — highest impact first. T0 before T1 before T2.
-3. **Dedup within batch** — if findings #3 and #7 are the same root cause, merge them.
+3. **Dedup within batch** — if findings #3 and #7 are the same root cause, merge
+   them.
 4. **Gate each** — run each unique finding through all 4 gates.
-5. **Output** — three lists: CONFIRMED (ready for report), LEADS (needs more testing), KILLED (dead ends).
+5. **Output** — three lists: CONFIRMED (ready for report), LEADS (needs more
+   testing), KILLED (dead ends).
 
 ### Batch Output Format
 
@@ -286,4 +310,7 @@ When given a list of findings (from a scan, another tool, or manual testing), tr
 
 ## Integration with SKILL.md
 
-The main SKILL.md Phase 4 (Validate) references this supervisor. The 7-Question Gate is the quick version. This document is the detailed version. Use the 7-Question Gate for fast triage during hunting; use this full supervisor for findings you intend to report.
+The main SKILL.md Phase 4 (Validate) references this supervisor. The 7-Question
+Gate is the quick version. This document is the detailed version. Use the
+7-Question Gate for fast triage during hunting; use this full supervisor for
+findings you intend to report.

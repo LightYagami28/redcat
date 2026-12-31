@@ -4,7 +4,9 @@ Single canonical OUTPUT_DIR rule + directory tree.
 
 ## Rule
 
-Never write any file to the repo root or current working directory. Every file an agent produces — tool output, downloads, scripts, evidence — goes inside an engagement's `OUTPUT_DIR`.
+Never write any file to the repo root or current working directory. Every file
+an agent produces — tool output, downloads, scripts, evidence — goes inside an
+engagement's `OUTPUT_DIR`.
 
 Create the full tree at the start of any engagement, before any tool invocation:
 
@@ -14,11 +16,16 @@ mkdir -p $OUTPUT_DIR/{input,recon,findings,logs,artifacts,tools,reports}
 
 ### `input/` — captured engagement inputs (req 11)
 
-At flow start, **every attached or referenced input file** (scope file, a `prior_report` PDF/JSON, a Postman
-export, an APK, …) is ingested into `$OUTPUT_DIR/input/` — **idempotently** (skip when an identical file by
-`sha256` is already present, or the path already lives under the engagement tree). The ingest step records an
-`input_manifest: [{original, stored, bytes, sha256, already_present}]` in `engagement-meta.json`, and every
-downstream step reads the **stored copy** — so the engagement is self-contained and re-runnable.
+At flow start, **every attached or referenced input file** (scope file, a
+`prior_report` PDF/JSON, a Postman
+export, an APK, …) is ingested into `$OUTPUT_DIR/input/` — **idempotently**
+(skip when an identical file by
+`sha256` is already present, or the path already lives under the engagement
+tree). The ingest step records an
+`input_manifest: [{original, stored, bytes, sha256, already_present}]` in
+`engagement-meta.json`, and every
+downstream step reads the **stored copy** — so the engagement is self-contained
+and re-runnable.
 
 ## Tree
 
@@ -57,10 +64,13 @@ OUTPUT_DIR/
 
 ## Activity & source-IP logging
 
-`logs/activity/tool-invocations.jsonl` and `logs/activity/source-ips.jsonl` are first-class,
-deterministic audit artifacts — machine-written, append-only, and part of every deliverable.
+`logs/activity/tool-invocations.jsonl` and `logs/activity/source-ips.jsonl` are
+first-class,
+deterministic audit artifacts — machine-written, append-only, and part of every
+deliverable.
 
-- `logs/activity/tool-invocations.jsonl` — one line per Bash command, written by the harness-run
+- `logs/activity/tool-invocations.jsonl` — one line per Bash command, written by
+  the harness-run
   PostToolUse hook (`tools/activity-logger.py`). The **full command string of every Bash call is
   harness-guaranteed** — the hook fires on the tool boundary, so no invocation can slip past it.
   Tool-bin extraction (the `bins` field) is **best-effort** parsing of that string. Command strings
@@ -72,13 +82,16 @@ deterministic audit artifacts — machine-written, append-only, and part of ever
   **reconciliation-flagged** when an unregistered egress is observed. Auto-`detected` rows are
   `verified:false` and never clear a coverage gap on their own.
 
-State this honestly: command strings are complete, bin parsing and non-primary IP coverage are
+State this honestly: command strings are complete, bin parsing and non-primary
+IP coverage are
 best-effort/convention-enforced — never claim a uniform "100%".
 
 ## Deliverable ZIP (req 14)
 
-After all outputs complete, `pentest-engagement`'s Package phase emits a single, verified deliverable archive
-`<report_id>_deliverable.zip` at the OUTPUT_DIR root, built **directory-based** (never empty globs) from the
+After all outputs complete, `pentest-engagement`'s Package phase emits a single,
+verified deliverable archive
+`<report_id>_deliverable.zip` at the OUTPUT_DIR root, built **directory-based**
+(never empty globs) from the
 clean tree and gated on `unzip -l` (exists ∧ non-empty ∧ entry count):
 
 ```
@@ -89,8 +102,10 @@ clean tree and gated on `unzip -l` (exists ∧ non-empty ∧ entry count):
 └── artifacts/   # validated finding JSONs, attack-paths-ranked, org-surface
 ```
 
-`report_data.json` inside `reports/` is the single source of truth; every finding it lists carries a
-`proof_dir` pointing back into the tree, so the evidence packages remain traceable.
+`report_data.json` inside `reports/` is the single source of truth; every
+finding it lists carries a
+`proof_dir` pointing back into the tree, so the evidence packages remain
+traceable.
 
 ## Naming
 
@@ -100,13 +115,18 @@ clean tree and gated on `unzip -l` (exists ∧ non-empty ∧ entry count):
 
 ## Why this discipline matters
 
-- The engagement-validator (P5) reads the directory tree to judge thoroughness. A missing `recon/` or empty `tools/` directory means the engagement skipped phases.
-- The PostToolUse hook (W6) increments `stats.json` counters by detecting writes to `findings/finding-NNN/` etc. The path shape is part of the contract.
+- The engagement-validator (P5) reads the directory tree to judge thoroughness.
+  A missing `recon/` or empty `tools/` directory means the engagement skipped
+  phases.
+- The PostToolUse hook (W6) increments `stats.json` counters by detecting writes
+  to `findings/finding-NNN/` etc. The path shape is part of the contract.
 - Skill linter and CI use this tree to validate runs.
 
 ## Anti-patterns
 
 - Writing `nmap_output.txt` in the repo root.
 - Reusing one `output/` directory across engagements (clobbers prior runs).
-- Putting validator artifacts in `findings/{id}/` directly instead of `findings/{id}/evidence/validation/`.
-- Putting `attack-chain.md` inside a subdirectory — it lives at the OUTPUT_DIR root.
+- Putting validator artifacts in `findings/{id}/` directly instead of
+  `findings/{id}/evidence/validation/`.
+- Putting `attack-chain.md` inside a subdirectory — it lives at the OUTPUT_DIR
+  root.

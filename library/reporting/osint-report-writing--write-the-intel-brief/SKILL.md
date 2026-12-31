@@ -6,7 +6,10 @@ disable-model-invocation: true
 
 # Write the intel brief
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 The report is the only part of the investigation anyone else sees, so it is the
 only part that can be wrong in public. The failure that destroys credibility
@@ -86,7 +89,8 @@ numeric percentage in the same sentence as a word, since readers anchor on the
 number; never use "possible" as an estimate, because everything not excluded is
 possible; and print the ladder in the report so the reader maps words to ranges
 the same way you did. Full table with ranges, the near-synonyms to avoid, and
-worked rewrites: [reference/estimative-language.md](reference/estimative-language.md).
+worked rewrites:
+[reference/estimative-language.md](reference/estimative-language.md).
 
 **Probability and confidence are different axes.** Probability is how likely the
 judgement is to be true. Confidence is how good the evidence underneath it is —

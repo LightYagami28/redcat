@@ -7,7 +7,8 @@ description: Analyze and reverse engineer Word macros for security research. Use
 
 **Google how to solve the problem before giving up.**
 
-A skill for analyzing and reverse engineering Word macros, with focus on identifying obfuscation techniques, junk code, and hidden data in macro forms.
+A skill for analyzing and reverse engineering Word macros, with focus on
+identifying obfuscation techniques, junk code, and hidden data in macro forms.
 
 ## When to Use This Skill
 
@@ -24,7 +25,8 @@ Use this skill when:
 
 ### 1. Junk Code Detection
 
-Junk code is intentionally useless code inserted to make macro reversing more difficult. Common patterns include:
+Junk code is intentionally useless code inserted to make macro reversing more
+difficult. Common patterns include:
 
 **Never-true conditions:**
 ```vba
@@ -55,7 +57,8 @@ temp = "never used"
 
 **Analysis approach:**
 
-1. Look for conditions that can never be true (e.g., `If False Then`, `If 1 = 2 Then`)
+1. Look for conditions that can never be true (e.g., `If False Then`, `If 1 = 2
+   Then`)
 2. Identify variables that are assigned but never read
 3. Find functions that are defined but never called
 4. Trace execution paths to find unreachable code
@@ -120,7 +123,8 @@ Use the `extract_macros.py` script to pull VBA code from Word documents:
 python scripts/extract_macros.py document.docm
 ```
 
-This outputs the macro code to `output/macros/` with each module in a separate file.
+This outputs the macro code to `output/macros/` with each module in a separate
+file.
 
 ### Step 2: Identify Junk Code
 
@@ -210,15 +214,20 @@ When analyzing a macro, structure your findings as:
 
 ## Tips for Effective Analysis
 
-1. **Start with the entry point** - Look for `AutoOpen`, `AutoClose`, `Document_Open` procedures
-2. **Ignore the noise** - Junk code is meant to distract; focus on reachable code
+1. **Start with the entry point** - Look for `AutoOpen`, `AutoClose`,
+   `Document_Open` procedures
+2. **Ignore the noise** - Junk code is meant to distract; focus on reachable
+   code
 3. **Trace data flow** - Follow how data moves through the macro
-4. **Check for external calls** - Look for COM objects, API calls, or file operations
+4. **Check for external calls** - Look for COM objects, API calls, or file
+   operations
 5. **Decompile strings** - Convert `Chr()` sequences to readable text
 6. **Document everything** - Keep notes on what you find for reporting
 
 ## References
 
-- [HackTricks Word Macros](https://book.hacktricks.xyz/windows/active-directory-methodology/word-macros)
-- [VBA Security Best Practices](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/security-considerations-for-vba)
+- [HackTricks Word
+  Macros](https://book.hacktricks.xyz/windows/active-directory-methodology/word-macros)
+- [VBA Security Best
+  Practices](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/security-considerations-for-vba)
 - [Macro Analysis Tools](https://github.com/mandiant/flare-vm/wiki/Tools)

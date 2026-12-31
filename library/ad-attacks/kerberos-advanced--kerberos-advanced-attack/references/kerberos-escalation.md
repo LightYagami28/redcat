@@ -176,7 +176,8 @@ getST.py -force-forwardable \
 
 ### 技术细节
 
-S4U2self 返回的票据用服务账户的密钥加密。攻击者已持有该密钥，因此可以解密票据、修改 forwardable 标志位、重新加密后用于 S4U2proxy。KDC 不会验证该标志是否被篡改（补丁前）。
+S4U2self 返回的票据用服务账户的密钥加密。攻击者已持有该密钥，因此可以解密票据、修改 forwardable 标志位、重新加密后用于
+S4U2proxy。KDC 不会验证该标志是否被篡改（补丁前）。
 
 ---
 

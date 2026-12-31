@@ -6,15 +6,26 @@ tags: [methodology, intelligence, research]
 
 # Deep Research — Parallel Security Intelligence for Unfamiliar Technology
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > "A single blog post doesn't cover the RFC edge cases, vendor-specific behaviors, published exploit chains, or prior H1 disclosures that inform where the real attack surface is. Hunting against unfamiliar technology without deep context leads to surface-level testing."
 
-Spawns 3-5 parallel researcher agents, each targeting different intelligence source type. Return independently. Synthesis pass produces structured technical briefing transforming unknown tech stack into actionable attack surface map.
+Spawns 3-5 parallel researcher agents, each targeting different intelligence
+source type. Return independently. Synthesis pass produces structured technical
+briefing transforming unknown tech stack into actionable attack surface map.
 
-**Problem:** When director or intelligence-analyst encounters unfamiliar tech (e.g., FusionAuth, React Markdown, Salesforce Lightning, GraphQL Yoga, Strapi CMS), specialists dispatched with shallow context. Test OWASP Top 10 checklist items instead of tech-specific vulns that pay bounties. This skill closes knowledge gap before specialists dispatched.
+**Problem:** When director or intelligence-analyst encounters unfamiliar tech
+(e.g., FusionAuth, React Markdown, Salesforce Lightning, GraphQL Yoga, Strapi
+CMS), specialists dispatched with shallow context. Test OWASP Top 10 checklist
+items instead of tech-specific vulns that pay bounties. This skill closes
+knowledge gap before specialists dispatched.
 
-**Solution:** Parallel research across 5 source types, synthesized by Deep Research Scientist into technical briefing. Briefing becomes part of Application Model, included in every specialist brief for that technology.
+**Solution:** Parallel research across 5 source types, synthesized by Deep
+Research Scientist into technical briefing. Briefing becomes part of Application
+Model, included in every specialist brief for that technology.
 
 ---
 
@@ -22,13 +33,20 @@ Spawns 3-5 parallel researcher agents, each targeting different intelligence sou
 
 Deploy deep-research when ANY of these conditions met:
 
-1. **Unfamiliar technology detected**: tech-fingerprint or passive detection identifies framework/platform hunt hasn't encountered (FusionAuth, Keycloak, Strapi, Directus, GraphQL Yoga, Hasura, Supabase, etc.)
-2. **Complex platform identified**: Salesforce, ServiceNow, SAP, Oracle, Workday — platforms with deep architecture requiring specialized knowledge
-3. **Non-standard auth system**: Custom OAuth implementations, SAML federations, proprietary session management
-4. **Niche protocol or format**: WebSocket sub-protocols, gRPC-Web, Server-Sent Events, GraphQL subscriptions, MQTT over WebSocket
-5. **Specialist returns NEEDS_MORE_INFO**: Specialist couldn't exploit finding because they lacked architectural understanding of target tech
+1. **Unfamiliar technology detected**: tech-fingerprint or passive detection
+   identifies framework/platform hunt hasn't encountered (FusionAuth, Keycloak,
+   Strapi, Directus, GraphQL Yoga, Hasura, Supabase, etc.)
+2. **Complex platform identified**: Salesforce, ServiceNow, SAP, Oracle, Workday
+   — platforms with deep architecture requiring specialized knowledge
+3. **Non-standard auth system**: Custom OAuth implementations, SAML federations,
+   proprietary session management
+4. **Niche protocol or format**: WebSocket sub-protocols, gRPC-Web, Server-Sent
+   Events, GraphQL subscriptions, MQTT over WebSocket
+5. **Specialist returns NEEDS_MORE_INFO**: Specialist couldn't exploit finding
+   because they lacked architectural understanding of target tech
 
-**Do NOT deploy for well-understood technology** (standard WordPress, basic React SPA, vanilla Express.js API) unless specialist explicitly requests.
+**Do NOT deploy for well-understood technology** (standard WordPress, basic
+React SPA, vanilla Express.js API) unless specialist explicitly requests.
 
 ---
 
@@ -50,7 +68,8 @@ Deploy deep-research when ANY of these conditions met:
 
 ## THE FIVE RESEARCH LANES
 
-Each researcher agent targets different intelligence source type. Run in parallel, return independently.
+Each researcher agent targets different intelligence source type. Run in
+parallel, return independently.
 
 | # | Lane | Agent Focus | What It Finds |
 | --- | ------ | ----------- | -------------- |
@@ -86,21 +105,28 @@ Each researcher returns structured report:
 
 ## SYNTHESIS: THE DEEP RESEARCH SCIENTIST
 
-After all researchers return (or after 3-minute timeout), Deep Research Scientist synthesizes results into single technical briefing. Scientist does NOT average or blend — produces structured attack surface map.
+After all researchers return (or after 3-minute timeout), Deep Research
+Scientist synthesizes results into single technical briefing. Scientist does NOT
+average or blend — produces structured attack surface map.
 
 **Synthesis rules:**
 
 - Findings confirmed by 2+ lanes are HIGH confidence
-- Findings from single lane with credible source (CVE, RFC, official docs) are MEDIUM confidence
-- Findings from single lane with only blog/writeup sources are LOW confidence — flag for verification
-- Contradictions between lanes explicitly noted (e.g., vendor docs say "fixed in v3.2" but exploit-db has PoC for v3.2.1)
-- Output is **attack surface map**, not literature review — every finding must translate to "test this specific thing"
+- Findings from single lane with credible source (CVE, RFC, official docs) are
+  MEDIUM confidence
+- Findings from single lane with only blog/writeup sources are LOW confidence —
+  flag for verification
+- Contradictions between lanes explicitly noted (e.g., vendor docs say "fixed in
+  v3.2" but exploit-db has PoC for v3.2.1)
+- Output is **attack surface map**, not literature review — every finding must
+  translate to "test this specific thing"
 
 ---
 
 ## OUTPUT: TECHNICAL BRIEFING FORMAT
 
-Final output is structured document feeding directly into Application Model and specialist briefs.
+Final output is structured document feeding directly into Application Model and
+specialist briefs.
 
 ```markdown
 # Technical Briefing: [Technology Name] v[Version]
@@ -174,7 +200,8 @@ Final output is structured document feeding directly into Application Model and 
 
 ### As a Standalone Skill (dispatched by director)
 
-Director dispatches deep-research when tech-fingerprint identifies unfamiliar tech:
+Director dispatches deep-research when tech-fingerprint identifies unfamiliar
+tech:
 
 ```
 Phase 1b → tech-fingerprint detects "FusionAuth v1.47"
@@ -185,11 +212,13 @@ Phase 1c → director dispatches deep-research for "FusionAuth v1.47"
          → Director includes briefing in ALL specialist briefs for that host
 ```
 
-**Output location:** `${user_config.workspace}/research/tech-briefing-{technology}.md`
+**Output location:**
+`${user_config.workspace}/research/tech-briefing-{technology}.md`
 
 ### As an Intelligence-Analyst Sub-Pass
 
-Intelligence-analyst can invoke deep-research during Pass 4 when identifying unfamiliar tech in traffic it's analyzing:
+Intelligence-analyst can invoke deep-research during Pass 4 when identifying
+unfamiliar tech in traffic it's analyzing:
 
 ```
 Pass 1-3 → Analyst observes unfamiliar technology indicators in headers/responses
@@ -204,11 +233,16 @@ Pass 5   → DISPATCH hypotheses tagged with source: RESEARCH
 
 Technical briefing enriches specialist briefs via two paths:
 
-1. **Application Model**: "Architecture Overview" and "Technology-Specific Attack Surface" sections added to Application Model at `${user_config.workspace}/dossiers/<cluster-slug>/application-model.md`
+1. **Application Model**: "Architecture Overview" and "Technology-Specific
+   Attack Surface" sections added to Application Model at
+   `${user_config.workspace}/dossiers/<cluster-slug>/application-model.md`
 
-2. **Technology context field**: Director extracts "Known Vulnerability History" and "Default-Insecure Configurations" sections into specialist brief's **Technology context** field
+2. **Technology context field**: Director extracts "Known Vulnerability History"
+   and "Default-Insecure Configurations" sections into specialist brief's
+   **Technology context** field
 
-3. **Known Non-Findings**: "Common Misconfigurations" section helps distinguish intentional behavior from vulnerable behavior
+3. **Known Non-Findings**: "Common Misconfigurations" section helps distinguish
+   intentional behavior from vulnerable behavior
 
 ---
 

@@ -5,9 +5,14 @@ Severity: P2 — Arbitrary file read via supply-side attack
 
 ## Overview
 
-Go-ipfs FUSE mounting accesses IPFS nodes via local FS at `/ipfs/<hash>`. No sanitization/jailing of symlink targets → IPFS node may symlink anywhere on host FS.
+Go-ipfs FUSE mounting accesses IPFS nodes via local FS at `/ipfs/<hash>`. No
+sanitization/jailing of symlink targets → IPFS node may symlink anywhere on host
+FS.
 
-Supply-side: attacker creates IPFS node with symlink from own machine, publishes to IPFS, references hash through target app. App resolves through FUSE mount → OS follows symlink with app's perms → returns target file. Malicious symlink arrives as trusted IPFS content, not via manipulated request param.
+Supply-side: attacker creates IPFS node with symlink from own machine, publishes
+to IPFS, references hash through target app. App resolves through FUSE mount →
+OS follows symlink with app's perms → returns target file. Malicious symlink
+arrives as trusted IPFS content, not via manipulated request param.
 
 ---
 
@@ -95,9 +100,16 @@ MIIEvQIBADANBgkqhkiG9w0BAQEFAASC...
 
 ## Key Takeaways
 
-- **Supply-side attack surface:** payload injected from attacker's machine, not target's upload/request interface. Standard input validation defenses don't apply.
-- **Scope = process privilege:** every file readable by app's OS user is exfiltrable. Root apps fully exposed.
-- **FUSE vs API distinction:** API-based IPFS gateways don't resolve symlinks at OS level — not affected. Only FUSE-mounted vulnerable.
-- **`bazil.org/fuse` no symlink jailing:** unlike osxfuse (`jail_symlinks`), doesn't restrict symlinks to mount namespace.
-- **Won't Fix:** go-ipfs team aware since 2018. Apps should avoid serving FUSE-mounted IPFS for user hashes.
-- **Remediation:** disable FUSE mounting for user-served IPFS; use API-based gateway.
+- **Supply-side attack surface:** payload injected from attacker's machine, not
+  target's upload/request interface. Standard input validation defenses don't
+  apply.
+- **Scope = process privilege:** every file readable by app's OS user is
+  exfiltrable. Root apps fully exposed.
+- **FUSE vs API distinction:** API-based IPFS gateways don't resolve symlinks at
+  OS level — not affected. Only FUSE-mounted vulnerable.
+- **`bazil.org/fuse` no symlink jailing:** unlike osxfuse (`jail_symlinks`),
+  doesn't restrict symlinks to mount namespace.
+- **Won't Fix:** go-ipfs team aware since 2018. Apps should avoid serving
+  FUSE-mounted IPFS for user hashes.
+- **Remediation:** disable FUSE mounting for user-served IPFS; use API-based
+  gateway.

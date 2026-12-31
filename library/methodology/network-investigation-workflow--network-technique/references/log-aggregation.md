@@ -1,10 +1,13 @@
 # Log aggregation and correlation
 
-Use this when evidence spans scanner output, Zeek logs, firewall/proxy logs, DNS logs, endpoint events, and packet captures.
+Use this when evidence spans scanner output, Zeek logs, firewall/proxy logs, DNS
+logs, endpoint events, and packet captures.
 
 ## Objective
 
-Build one consistent evidence model across heterogeneous network sources. The goal is not to import everything into a SIEM; it is to preserve enough context to prove or disprove the network hypothesis.
+Build one consistent evidence model across heterogeneous network sources. The
+goal is not to import everything into a SIEM; it is to preserve enough context
+to prove or disprove the network hypothesis.
 
 ## 1) Normalize first
 
@@ -13,7 +16,8 @@ Before correlation, normalize:
 - Timezone and clock offset per source.
 - Host identity: IP, hostname, MAC, DHCP lease, user, process where available.
 - Direction: inbound, outbound, lateral, pivoted, NAT-translated.
-- Source confidence: sensor position, packet loss, log completeness, retention gap.
+- Source confidence: sensor position, packet loss, log completeness, retention
+  gap.
 
 Never merge logs from unmatched windows and call it one story.
 
@@ -41,13 +45,15 @@ Start broad, then narrow:
 4. Scanner finding → service banner → packet proof.
 5. Alert → raw log row → packet or endpoint confirmation.
 
-For Zeek, preserve `uid` across `conn.log`, `dns.log`, `ssl.log`, `http.log`, and `files.log` before exporting summaries.
+For Zeek, preserve `uid` across `conn.log`, `dns.log`, `ssl.log`, `http.log`,
+and `files.log` before exporting summaries.
 
 ## 4) Practical aggregation workflow
 
 1. Build source inventory with time coverage and trust notes.
 2. Generate per-source summaries first; do not dump raw logs into final report.
-3. Join only on strong pivots: UID, 5-tuple+time, hostname+lease, process/socket.
+3. Join only on strong pivots: UID, 5-tuple+time, hostname+lease,
+   process/socket.
 4. Mark inferred joins when NAT, DHCP, VPN, or proxy changes identity.
 5. Keep raw evidence pointers so any finding can be replayed.
 

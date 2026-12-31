@@ -4,7 +4,9 @@ Search for sensitive strings in source code that detection rules might target.
 
 ## Key Principle
 
-**This phase is MANDATORY** - Even if YARA rules contain only hex patterns, the source code may contain sensitive strings that OTHER detection rules could target.
+**This phase is MANDATORY** - Even if YARA rules contain only hex patterns, the
+source code may contain sensitive strings that OTHER detection rules could
+target.
 
 ## String Categories
 

@@ -13,7 +13,8 @@ Running **DomainTailored** in **Ideation**...
 
 ---
 
-**When to use:** Creativity within specific domains (artistic, business, technical)
+**When to use:** Creativity within specific domains (artistic, business,
+technical)
 
 ---
 
@@ -73,5 +74,6 @@ Generate innovative business solutions that challenge conventional thinking.
 2. **Select appropriate template** for the domain
 3. **Apply domain-specific thinking prompts**
 4. **Generate options** that challenge domain conventions
-5. **Evaluate against domain criteria** (e.g., scalability for business, emotional impact for art)
+5. **Evaluate against domain criteria** (e.g., scalability for business,
+   emotional impact for art)
 6. **Output refined solution** appropriate for the domain

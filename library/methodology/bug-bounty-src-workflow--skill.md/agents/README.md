@@ -14,4 +14,5 @@ Nine specialized AI agents, each built for exactly one job in the hunt pipeline.
 | `token-auditor` | Meme coin / token rug pull and security scan |
 | `credential-hunter` | Wordlist gen → OSINT → breach-check → hard-stop before spray |
 
-Agents are activated automatically by the `/autopilot` command or called directly during a hunt.
+Agents are activated automatically by the `/autopilot` command or called
+directly during a hunt.

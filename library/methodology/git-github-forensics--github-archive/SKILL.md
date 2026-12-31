@@ -15,9 +15,13 @@ tags:
 
 # GitHub Archive
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-**Purpose**: Query immutable GitHub event history via BigQuery to obtain tamper-proof forensic evidence for security investigations.
+**Purpose**: Query immutable GitHub event history via BigQuery to obtain
+tamper-proof forensic evidence for security investigations.
 
 ## When to Use This Skill
 
@@ -30,15 +34,19 @@ tags:
 - Cross-repository behavioral analysis
 - Workflow execution verification (legitimate vs API abuse)
 - Pattern-based anomaly detection
-- **Recovering deleted content**: PRs, issues, branches, tags, entire repositories
+- **Recovering deleted content**: PRs, issues, branches, tags, entire
+  repositories
 
-GitHub Archive analysis should be your **FIRST step** in any GitHub-related security investigation. Start with the immutable record, then enrich with additional sources.
+GitHub Archive analysis should be your **FIRST step** in any GitHub-related
+security investigation. Start with the immutable record, then enrich with
+additional sources.
 
 ## Core Principles
 
 **ALWAYS PREFER GitHub Archive as forensic evidence over**:
 
-- Local git command outputs (`git log`, `git show`) - commits can be backdated/forged
+- Local git command outputs (`git log`, `git show`) - commits can be
+  backdated/forged
 - Unverified claims from articles or reports - require independent confirmation
 - GitHub web interface screenshots - can be manipulated
 - Single-source evidence - always cross-verify
@@ -50,8 +58,10 @@ GitHub Archive analysis should be your **FIRST step** in any GitHub-related secu
 - Event verification (what actually happened)
 - Pattern analysis (behavioral fingerprinting)
 - Cross-repository activity tracking
-- **Deleted content recovery** (issues, PRs, tags, commit references remain in archive)
-- **Repository deletion forensics** (commit SHAs persist even after repo deletion and history rewrites)
+- **Deleted content recovery** (issues, PRs, tags, commit references remain in
+  archive)
+- **Repository deletion forensics** (commit SHAs persist even after repo
+  deletion and history rewrites)
 
 ### What Persists After Deletion
 
@@ -60,26 +70,30 @@ GitHub Archive analysis should be your **FIRST step** in any GitHub-related secu
 - Issue creation events (`IssuesEvent`) remain in archive
 - Issue comments (`IssueCommentEvent`) remain accessible
 - PR open/close/merge events (`PullRequestEvent`) persist
-- **Forensic Value**: Recover deleted evidence of social engineering, reconnaissance, or coordination
+- **Forensic Value**: Recover deleted evidence of social engineering,
+  reconnaissance, or coordination
 
 **Deleted Tags & Branches**:
 
 - `CreateEvent` records for tag/branch creation persist
 - `DeleteEvent` records document when deletion occurred
-- **Forensic Value**: Reconstruct attack staging infrastructure (e.g., malicious payload delivery tags)
+- **Forensic Value**: Reconstruct attack staging infrastructure (e.g., malicious
+  payload delivery tags)
 
 **Deleted Repositories**:
 
 - All `PushEvent` records to the repository remain queryable
 - Commit SHAs are permanently recorded in archive
 - Fork relationships (`ForkEvent`) survive deletion
-- **Forensic Value**: Access commit metadata even after threat actor deletes evidence
+- **Forensic Value**: Access commit metadata even after threat actor deletes
+  evidence
 
 **Deleted User Accounts**:
 
 - All activity events remain attributed to deleted username
 - Timeline reconstruction remains possible
-- **Limitation**: Direct code access lost, but commit SHAs can be searched elsewhere
+- **Limitation**: Direct code access lost, but commit SHAs can be searched
+  elsewhere
 
 ## Quick Start
 
@@ -171,13 +185,19 @@ client = bigquery.Client(
 
 ### Understanding GitHub Archive Costs
 
-BigQuery charges **$6.25 per TiB** of data scanned (after the 1 TiB free tier). GitHub Archive tables are **large** - a single month table can be 50-100 GB, and yearly wildcards can scan multiple TiBs. **Unoptimized queries can cost $10-100+**, while optimized versions of the same query cost $0.10-1.00.
+BigQuery charges **$6.25 per TiB** of data scanned (after the 1 TiB free tier).
+GitHub Archive tables are **large** - a single month table can be 50-100 GB, and
+yearly wildcards can scan multiple TiBs. **Unoptimized queries can cost
+$10-100+**, while optimized versions of the same query cost $0.10-1.00.
 
-**Key Cost Principle**: BigQuery uses columnar storage - you pay for ALL data in the columns you SELECT, not just matching rows. A query with `SELECT *` on one day of data scans ~3 GB even with LIMIT 10.
+**Key Cost Principle**: BigQuery uses columnar storage - you pay for ALL data in
+the columns you SELECT, not just matching rows. A query with `SELECT *` on one
+day of data scans ~3 GB even with LIMIT 10.
 
 ### ALWAYS Estimate Costs Before Querying
 
-**CRITICAL RULE**: Run a dry run to estimate costs before executing any query against GitHub Archive production tables.
+**CRITICAL RULE**: Run a dry run to estimate costs before executing any query
+against GitHub Archive production tables.
 
 ```python
 from google.cloud import bigquery
@@ -221,10 +241,13 @@ bq query --dry_run --use_legacy_sql=false 'YOUR_QUERY_HERE' 2>&1 | grep "bytes"
 **ASK USER BEFORE RUNNING** if any of these conditions apply:
 
 1. **Estimated cost > $1.00** - Always confirm with user for queries over $1
-2. **Wildcard spans > 3 months** - Queries like `githubarchive.day.2025*` scan entire year (~400 GB)
-3. **No partition filter** - Queries without date/time filters scan entire table range
+2. **Wildcard spans > 3 months** - Queries like `githubarchive.day.2025*` scan
+   entire year (~400 GB)
+3. **No partition filter** - Queries without date/time filters scan entire table
+   range
 4. **SELECT * used** - Selecting all columns dramatically increases cost
-5. **Cross-repository searches** - Queries without `repo.name` filter scan all GitHub activity
+5. **Cross-repository searches** - Queries without `repo.name` filter scan all
+   GitHub activity
 
 **Example user confirmation**:
 
@@ -261,7 +284,8 @@ FROM `githubarchive.day.20250615`
 WHERE actor.login = 'target-user'
 ```
 
-**Never use `SELECT *` in production queries.** Always specify exact columns needed.
+**Never use `SELECT *` in production queries.** Always specify exact columns
+needed.
 
 #### 2. Use Specific Date Ranges (10-100x cost reduction)
 
@@ -279,7 +303,9 @@ SELECT ... FROM `githubarchive.day.20250615`
 WHERE actor.login = 'target-user'
 ```
 
-**Strategy**: Start with narrow date ranges (1-7 days), then expand if needed. Use monthly tables (`githubarchive.month.202506`) for multi-month queries instead of daily wildcards.
+**Strategy**: Start with narrow date ranges (1-7 days), then expand if needed.
+Use monthly tables (`githubarchive.month.202506`) for multi-month queries
+instead of daily wildcards.
 
 #### 3. Filter by Repository Name (5-50x cost reduction)
 
@@ -295,7 +321,8 @@ WHERE
     AND actor.login = 'target-user'
 ```
 
-**Rule**: Always include `repo.name` filter when investigating a specific repository.
+**Rule**: Always include `repo.name` filter when investigating a specific
+repository.
 
 #### 4. Avoid SELECT * with Wildcards (Critical)
 
@@ -316,7 +343,8 @@ WHERE type = 'PushEvent'
 
 #### 5. Use LIMIT Correctly (Does NOT reduce cost on GHArchive)
 
-**IMPORTANT**: LIMIT does **not** reduce BigQuery costs on non-clustered tables like GitHub Archive. BigQuery must scan all matching data before applying LIMIT.
+**IMPORTANT**: LIMIT does **not** reduce BigQuery costs on non-clustered tables
+like GitHub Archive. BigQuery must scan all matching data before applying LIMIT.
 
 ```sql
 -- ❌ MISCONCEPTION: Still scans full dataset
@@ -426,8 +454,10 @@ ORDER BY query_date DESC
 
 **Table Patterns**:
 
-- **Daily tables**: `githubarchive.day.YYYYMMDD` (e.g., `githubarchive.day.20250713`)
-- **Monthly tables**: `githubarchive.month.YYYYMM` (e.g., `githubarchive.month.202507`)
+- **Daily tables**: `githubarchive.day.YYYYMMDD` (e.g.,
+  `githubarchive.day.20250713`)
+- **Monthly tables**: `githubarchive.month.YYYYMM` (e.g.,
+  `githubarchive.month.202507`)
 - **Yearly tables**: `githubarchive.year.YYYY` (e.g., `githubarchive.year.2025`)
 
 **Wildcard Patterns**:
@@ -454,7 +484,8 @@ org.id            -- Organization ID
 payload           -- JSON string with event-specific data
 ```
 
-**Payload Field**: JSON-encoded string containing event-specific details. Must be parsed with `JSON_EXTRACT_SCALAR()` in SQL or `json.loads()` in Python.
+**Payload Field**: JSON-encoded string containing event-specific details. Must
+be parsed with `JSON_EXTRACT_SCALAR()` in SQL or `json.loads()` in Python.
 
 ### Event Types Reference
 
@@ -550,7 +581,9 @@ JSON_EXTRACT_SCALAR(payload, '$.issue.body')
 
 ### Deleted Issue & PR Text Recovery
 
-**Scenario**: Issue or PR was deleted from GitHub (by author, maintainer, or moderation) but you need to recover the original title and body text for investigation, compliance, or historical reference.
+**Scenario**: Issue or PR was deleted from GitHub (by author, maintainer, or
+moderation) but you need to recover the original title and body text for
+investigation, compliance, or historical reference.
 
 **Step 1: Recover Deleted Issue Content**
 
@@ -591,17 +624,24 @@ ORDER BY created_at
 
 **Evidence Recovery**:
 
-- **Issue/PR Title**: Full title text preserved in `$.issue.title` or `$.pull_request.title`
-- **Issue/PR Body**: Complete body text preserved in `$.issue.body` or `$.pull_request.body`
+- **Issue/PR Title**: Full title text preserved in `$.issue.title` or
+  `$.pull_request.title`
+- **Issue/PR Body**: Complete body text preserved in `$.issue.body` or
+  `$.pull_request.body`
 - **Comments**: `IssueCommentEvent` preserves comment text in `$.comment.body`
 - **Actor Attribution**: `actor.login` identifies who created the content
 - **Timestamps**: Exact creation time in `created_at`
 
-**Real Example**: Amazon Q investigation recovered deleted issue content from `lkmanka58`. The issue titled "aws amazon donkey aaaaaaiii aaaaaaaiii" contained a rant calling Amazon Q "deceptive" and "scripted fakery". The full issue body was preserved in GitHub Archive despite deletion from github.com, providing context for the timeline reconstruction.
+**Real Example**: Amazon Q investigation recovered deleted issue content from
+`lkmanka58`. The issue titled "aws amazon donkey aaaaaaiii aaaaaaaiii" contained
+a rant calling Amazon Q "deceptive" and "scripted fakery". The full issue body
+was preserved in GitHub Archive despite deletion from github.com, providing
+context for the timeline reconstruction.
 
 ### Deleted PRs
 
-**Scenario**: Media claims attacker submitted a PR in "late June" containing malicious code, but PR is now deleted and cannot be found on github.com.
+**Scenario**: Media claims attacker submitted a PR in "late June" containing
+malicious code, but PR is now deleted and cannot be found on github.com.
 
 **Step 1: Query Archive**
 
@@ -644,11 +684,14 @@ else:
 - **Claim FALSE**: No events found → claim disproven
 - **Investigation Outcome**: Definitively verify or refute timeline claims
 
-**Real Example**: Amazon Q investigation verified no PR from attacker's account in late June 2025, disproving media's claim of malicious code committed via deleted PR.
+**Real Example**: Amazon Q investigation verified no PR from attacker's account
+in late June 2025, disproving media's claim of malicious code committed via
+deleted PR.
 
 ### Deleted Repository Forensics
 
-**Scenario**: Threat actor creates staging repository, pushes malicious code, then deletes repo to cover tracks.
+**Scenario**: Threat actor creates staging repository, pushes malicious code,
+then deletes repo to cover tracks.
 
 **Step 1: Find Repository Activity**
 
@@ -699,13 +742,17 @@ for c in commits:
 - `CreateEvent` reveals repository creation timestamp
 - `PushEvent` records contain commit SHAs and metadata
 - Commit SHAs can be used to recover code content via other archives or forks
-- **Investigation Outcome**: Complete reconstruction of attacker's staging infrastructure
+- **Investigation Outcome**: Complete reconstruction of attacker's staging
+  infrastructure
 
-**Real Example**: `lkmanka58/code_whisperer` repository deleted after attack, but GitHub Archive revealed June 13 creation with 3 commits containing AWS IAM role assumption attempts.
+**Real Example**: `lkmanka58/code_whisperer` repository deleted after attack,
+but GitHub Archive revealed June 13 creation with 3 commits containing AWS IAM
+role assumption attempts.
 
 ### Deleted Tag Analysis
 
-**Scenario**: Malicious tag used for payload delivery, then deleted to hide evidence.
+**Scenario**: Malicious tag used for payload delivery, then deleted to hide
+evidence.
 
 **Step 1: Search for Tag Events**
 
@@ -732,13 +779,17 @@ ORDER BY created_at
 2025-07-14 08:15:33 UTC | DeleteEvent | aws-toolkit-automation | tag 'stability' deleted
 ```
 
-**Analysis**: 48-hour window between tag creation and deletion reveals staging period for attack infrastructure.
+**Analysis**: 48-hour window between tag creation and deletion reveals staging
+period for attack infrastructure.
 
-**Real Example**: Amazon Q attack used 'stability' tag for malicious payload delivery. Tag was deleted, but `CreateEvent` in GitHub Archive preserved creation timestamp and actor, proving 48-hour staging window.
+**Real Example**: Amazon Q attack used 'stability' tag for malicious payload
+delivery. Tag was deleted, but `CreateEvent` in GitHub Archive preserved
+creation timestamp and actor, proving 48-hour staging window.
 
 ### Deleted Branch Reconstruction
 
-**Scenario**: Attacker creates development branch with malicious code, pushes commits, then deletes branch after merging or to cover tracks.
+**Scenario**: Attacker creates development branch with malicious code, pushes
+commits, then deletes branch after merging or to cover tracks.
 
 **Step 1: Find Branch Lifecycle**
 
@@ -779,7 +830,8 @@ ORDER BY created_at
 
 **Evidence Recovery**:
 
-- **Commit SHAs**: All commit identifiers permanently recorded in `PushEvent` payload
+- **Commit SHAs**: All commit identifiers permanently recorded in `PushEvent`
+  payload
 - **Commit Messages**: Full commit messages preserved in commits array
 - **Author Metadata**: Name and email from commit author field
 - **Pusher Identity**: Actor who executed the push operation
@@ -795,7 +847,9 @@ ORDER BY created_at
 
 ### Automation vs Direct API Attribution
 
-**Scenario**: Suspicious commits appear under automation account name. Determine if they came from legitimate GitHub Actions workflow execution or direct API abuse with compromised token.
+**Scenario**: Suspicious commits appear under automation account name. Determine
+if they came from legitimate GitHub Actions workflow execution or direct API
+abuse with compromised token.
 
 **Step 1: Search for Workflow Events During Suspicious Window**
 
@@ -869,9 +923,17 @@ else:
 [NO WORKFLOW EVENTS IN ±10 MINUTE WINDOW]
 ```
 
-**Investigation Outcome**: Absence of `WorkflowRunEvent` = Direct API attack with stolen token
+**Investigation Outcome**: Absence of `WorkflowRunEvent` = Direct API attack
+with stolen token
 
-**Real Example**: Amazon Q investigation needed to determine if malicious commit `678851bbe9776228f55e0460e66a6167ac2a1685` (pushed July 13, 2025 20:30:24 UTC by `aws-toolkit-automation`) came from compromised workflow or direct API abuse. GitHub Archive query showed ZERO `WorkflowRunEvent` or `WorkflowJobEvent` records during the 20:25-20:35 UTC window. Baseline analysis revealed the same automation account had 18 workflows that day, all clustered in 20:48-21:02 UTC. The temporal gap and complete workflow absence during the malicious commit proved direct API attack, not workflow compromise.
+**Real Example**: Amazon Q investigation needed to determine if malicious commit
+`678851bbe9776228f55e0460e66a6167ac2a1685` (pushed July 13, 2025 20:30:24 UTC by
+`aws-toolkit-automation`) came from compromised workflow or direct API abuse.
+GitHub Archive query showed ZERO `WorkflowRunEvent` or `WorkflowJobEvent`
+records during the 20:25-20:35 UTC window. Baseline analysis revealed the same
+automation account had 18 workflows that day, all clustered in 20:48-21:02 UTC.
+The temporal gap and complete workflow absence during the malicious commit
+proved direct API attack, not workflow compromise.
 
 ## Troubleshooting
 
@@ -884,7 +946,8 @@ else:
 **Query exceeds free tier (>1TB)**:
 
 - Use daily tables instead of wildcard: `githubarchive.day.20250615`
-- Add date filters: `WHERE created_at >= '2025-06-01' AND created_at < '2025-07-01'`
+- Add date filters: `WHERE created_at >= '2025-06-01' AND created_at <
+  '2025-07-01'`
 - Limit columns: Select only needed fields, not `SELECT *`
 - Use monthly tables for broader searches: `githubarchive.month.202506`
 
@@ -897,7 +960,8 @@ else:
 
 **Payload extraction returns NULL**:
 
-- Verify JSON path exists with `JSON_EXTRACT()` before using `JSON_EXTRACT_SCALAR()`
+- Verify JSON path exists with `JSON_EXTRACT()` before using
+  `JSON_EXTRACT_SCALAR()`
 - Check event type has that payload field (not all events have all fields)
 - Inspect raw payload: `SELECT payload FROM ... LIMIT 1`
 
@@ -910,9 +974,12 @@ else:
 
 ### Force Push Recovery (Zero-Commit PushEvents)
 
-**Scenario**: Developer accidentally commits secrets, then force pushes to "delete" the commit. The commit remains accessible on GitHub, but finding it requires knowing the SHA.
+**Scenario**: Developer accidentally commits secrets, then force pushes to
+"delete" the commit. The commit remains accessible on GitHub, but finding it
+requires knowing the SHA.
 
-**Background**: When a developer runs `git reset --hard HEAD~1 && git push --force`, Git removes the reference to that commit from the branch. However:
+**Background**: When a developer runs `git reset --hard HEAD~1 && git push
+--force`, Git removes the reference to that commit from the branch. However:
 
 - GitHub stores these "dangling" commits indefinitely
 - GitHub Archive records the `before` SHA in PushEvent payloads
@@ -994,24 +1061,37 @@ print(f"Found {len(deleted_commits)} force-pushed commits to investigate")
 
 **Forensic Applications**:
 
-- **Secret Scanning**: Scan recovered commits for leaked credentials, API keys, tokens
-- **Incident Timeline**: Identify when secrets were committed and when they were "hidden"
-- **Attribution**: Determine who committed secrets and who attempted to cover them up
+- **Secret Scanning**: Scan recovered commits for leaked credentials, API keys,
+  tokens
+- **Incident Timeline**: Identify when secrets were committed and when they were
+  "hidden"
+- **Attribution**: Determine who committed secrets and who attempted to cover
+  them up
 - **Compliance**: Prove data exposure window for breach notifications
 
-**Real Example**: Security researcher Sharon Brizinov scanned all zero-commit PushEvents since 2020 across GitHub, recovering "deleted" commits and scanning them for secrets. This technique uncovered credentials worth $25k in bug bounties, including an admin-level GitHub PAT with access to all Istio repositories (36k stars, used by Google, IBM, Red Hat). The token could have enabled a massive supply-chain attack.
+**Real Example**: Security researcher Sharon Brizinov scanned all zero-commit
+PushEvents since 2020 across GitHub, recovering "deleted" commits and scanning
+them for secrets. This technique uncovered credentials worth $25k in bug
+bounties, including an admin-level GitHub PAT with access to all Istio
+repositories (36k stars, used by Google, IBM, Red Hat). The token could have
+enabled a massive supply-chain attack.
 
 **Important Notes**:
 
-- Force pushing does NOT delete commits from GitHub - they remain accessible via SHA
+- Force pushing does NOT delete commits from GitHub - they remain accessible via
+  SHA
 - GitHub Archive preserves the `before` SHA indefinitely
 - Zero-commit PushEvents are the forensic fingerprint of history rewrites
-- This technique provides 100% coverage of "deleted" commits (vs brute-forcing 4-char SHA prefixes)
+- This technique provides 100% coverage of "deleted" commits (vs brute-forcing
+  4-char SHA prefixes)
 
 ## Learn More
 
 - **GH Archive Documentation**: <https://www.gharchive.org/>
-- **GitHub Event Types Schema**: <https://docs.github.com/en/rest/using-the-rest-api/github-event-types>
+- **GitHub Event Types Schema**:
+  <https://docs.github.com/en/rest/using-the-rest-api/github-event-types>
 - **BigQuery Documentation**: <https://cloud.google.com/bigquery/docs>
-- **BigQuery SQL Reference**: <https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax>
-- **Force Push Scanner Tool**: <https://github.com/trufflesecurity/force-push-scanner>
+- **BigQuery SQL Reference**:
+  <https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax>
+- **Force Push Scanner Tool**:
+  <https://github.com/trufflesecurity/force-push-scanner>

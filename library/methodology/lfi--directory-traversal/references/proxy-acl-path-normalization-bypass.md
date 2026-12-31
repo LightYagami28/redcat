@@ -2,13 +2,21 @@
 
 ## Overview
 
-ACL restricting URL paths via prefix matching, blocklists, allowlists bypassable when security check + backend routing interpret URI differently. Embed traversal sequences (`..;/`, `../../`, `/a/../`) → ACL evaluates path not matching protected pattern, backend resolves to protected resource. Affects reverse proxies fronting Java servlets (Nginx→Tomcat), Java frameworks with URL-prefix ACLs (Jira Service Desk), managed-transfer platforms with exact-string URI blacklists (JSF apps).
+ACL restricting URL paths via prefix matching, blocklists, allowlists bypassable
+when security check + backend routing interpret URI differently. Embed traversal
+sequences (`..;/`, `../../`, `/a/../`) → ACL evaluates path not matching
+protected pattern, backend resolves to protected resource. Affects reverse
+proxies fronting Java servlets (Nginx→Tomcat), Java frameworks with URL-prefix
+ACLs (Jira Service Desk), managed-transfer platforms with exact-string URI
+blacklists (JSF apps).
 
 ## Indicators of Vulnerability
 
-- 403 Forbidden (not 404) to sensitive path → endpoint exists, proxy/ACL blocking
+- 403 Forbidden (not 404) to sensitive path → endpoint exists, proxy/ACL
+  blocking
 - Java servlets (Tomcat, Jetty) behind reverse proxy (Nginx, Apache, HAProxy)
-- URL-prefix ACL ("requests starting with `/servicedesk/customer/` allowed for session X")
+- URL-prefix ACL ("requests starting with `/servicedesk/customer/` allowed for
+  session X")
 - JSF apps with `SecurityFilter` exact-string URI comparisons
 - Paths redirecting to login without traversal but succeed with traversal added
 - `X-Powered-By: Servlet` or JSF headers leaking through proxy
@@ -17,7 +25,10 @@ ACL restricting URL paths via prefix matching, blocklists, allowlists bypassable
 
 ## Variant 1: Nginx→Tomcat `..;/` Normalization Bypass
 
-Nginx evaluates `location`/`deny` directives against raw URI. Tomcat normalizes `..;` (semicolon path param) as `..` before resolving servlet path → directory traversal. Nginx blocks `/manager/`/`/host-manager/` by prefix match; raw `/manager/..;/html` doesn't match block, Tomcat resolves to `/html`.
+Nginx evaluates `location`/`deny` directives against raw URI. Tomcat normalizes
+`..;` (semicolon path param) as `..` before resolving servlet path → directory
+traversal. Nginx blocks `/manager/`/`/host-manager/` by prefix match; raw
+`/manager/..;/html` doesn't match block, Tomcat resolves to `/html`.
 
 | Component | Interprets `/manager/..;/html` as |
 |-----------|-----------------------------------|
@@ -108,7 +119,8 @@ Content-Type: text/html;charset=UTF-8
 
 ### Impact
 
-Tomcat Manager access enables: WAR deployment (RCE), info disclosure (version, JVM), session mgmt, example app exploitation.
+Tomcat Manager access enables: WAR deployment (RCE), info disclosure (version,
+JVM), session mgmt, example app exploitation.
 
 **Severity: P1** — WAR deployment = unauth RCE; info disclosure = P2.
 
@@ -134,7 +146,10 @@ location ~* \.\. {
 
 ## Variant 2: Tomcat Semicolon Path Parameter URL-Prefix Bypass (Jira Service Desk)
 
-Jira Service Desk URL-prefix auth: requests starting `/servicedesk/` assumed customer portal scope. Jira on Tomcat → `..;` normalized as traversal. Low-priv customer account embeds `../../` → escape `/servicedesk/customer/` prefix → reach admin Jira at `/secure/`.
+Jira Service Desk URL-prefix auth: requests starting `/servicedesk/` assumed
+customer portal scope. Jira on Tomcat → `..;` normalized as traversal. Low-priv
+customer account embeds `../../` → escape `/servicedesk/customer/` prefix →
+reach admin Jira at `/secure/`.
 
 **Affected:** All <3.9.16; 3.10–3.16.7; 4.0–4.1.2; 4.2–4.2.4; 4.3–4.3.3; 4.4.0.
 **Fixed:** 3.16.8, 4.1.3, 4.2.5, 4.3.4, 4.4.1.
@@ -148,7 +163,8 @@ GET /servicedesk/ HTTP/1.1
 Host: target.example.com
 ```
 
-Redirect to login = running. "Sign up" link = self-registration → no creds needed.
+Redirect to login = running. "Sign up" link = self-registration → no creds
+needed.
 
 **Step 2 — Register and authenticate**
 
@@ -227,16 +243,24 @@ HTTP/1.1 200 OK
 
 ## Variant 3: URI Exact-String Blacklist Bypass via `/a/../` Normalization (JSF / GoAnywhere-Style)
 
-Apps using exact-string or `contains()` against static URI blacklist bypassable by inserting valid-but-irrelevant segment before traversal: `/a/../`. Filter evaluates `/a/../wizard/InitialAccountSetup.xhtml` → no blacklist match; container resolves to `/wizard/InitialAccountSetup.xhtml`.
+Apps using exact-string or `contains()` against static URI blacklist bypassable
+by inserting valid-but-irrelevant segment before traversal: `/a/../`. Filter
+evaluates `/a/../wizard/InitialAccountSetup.xhtml` → no blacklist match;
+container resolves to `/wizard/InitialAccountSetup.xhtml`.
 
-GoAnywhere MFT's `SecurityFilter.doFilter()` used `URLAuthorizationCache#getAction` against `security-config.xml` via exact string.
+GoAnywhere MFT's `SecurityFilter.doFilter()` used
+`URLAuthorizationCache#getAction` against `security-config.xml` via exact
+string.
 
 ```
 SecurityFilter checks:  /a/../wizard/InitialAccountSetup.xhtml → no match → allowed
 Servlet container resolves: /a/../wizard/InitialAccountSetup.xhtml → /wizard/InitialAccountSetup.xhtml → served
 ```
 
-**JSF complication:** GET creates viewstate; POST references it. Pages crash HTTP 500 without session because `getUserPreferences()` returns null during init. **Workaround:** `Faces-Request: partial/ajax` → JSF partial rendering only, skips init.
+**JSF complication:** GET creates viewstate; POST references it. Pages crash
+HTTP 500 without session because `getUserPreferences()` returns null during
+init. **Workaround:** `Faces-Request: partial/ajax` → JSF partial rendering
+only, skips init.
 
 ### Exploitation
 
@@ -316,15 +340,23 @@ Status change (403→200, 302→200) + meaningful content = exploitation confirm
 
 - Tomcat Manager: capture status page (read-only, no WAR deployment)
 - Jira: retrieve Browse Projects (project names; no issue content)
-- JSF/GoAnywhere: retrieve setup viewstate (don't create admin without authorization)
+- JSF/GoAnywhere: retrieve setup viewstate (don't create admin without
+  authorization)
 
 ---
 
 ## Key Takeaways
 
-1. **Access control belongs at resource layer, not URL.** Prefix matching, blocklists, allowlists fail when stack normalizes differently.
-2. **Tomcat semicolon path-parameter = persistent bypass.** `;` text stripped before resolving → `..;` ≡ `..` to backend, different to upstream.
-3. **Exact-string URI matching always bypassable.** Any check comparing raw URI to fixed string bypassable by traversal resolving to same path post-normalization.
-4. **`Faces-Request: partial/ajax` = general JSF technique** for accessing pages without null pointer from missing session state.
-5. **Browsers hide vulnerability during manual testing.** Use Caido or `curl --path-as-is`.
-6. **403 ≠ 404.** 403 on sensitive mgmt path = resource exists, worth probing with traversal.
+1. **Access control belongs at resource layer, not URL.** Prefix matching,
+   blocklists, allowlists fail when stack normalizes differently.
+2. **Tomcat semicolon path-parameter = persistent bypass.** `;` text stripped
+   before resolving → `..;` ≡ `..` to backend, different to upstream.
+3. **Exact-string URI matching always bypassable.** Any check comparing raw URI
+   to fixed string bypassable by traversal resolving to same path
+   post-normalization.
+4. **`Faces-Request: partial/ajax` = general JSF technique** for accessing pages
+   without null pointer from missing session state.
+5. **Browsers hide vulnerability during manual testing.** Use Caido or `curl
+   --path-as-is`.
+6. **403 ≠ 404.** 403 on sensitive mgmt path = resource exists, worth probing
+   with traversal.

@@ -5,31 +5,45 @@ description: "Create custom jxscout analyzers (regex, derived, script), retrigge
 
 # jxscout Custom Analyzers
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-jxscout supports custom analyzers added to project's config. Run alongside built-in analyzers, generate new match kinds appearing in VS Code extension and queryable via `get-matches`.
+jxscout supports custom analyzers added to project's config. Run alongside
+built-in analyzers, generate new match kinds appearing in VS Code extension and
+queryable via `get-matches`.
 
-Three types: **regex**, **derived**, **script**. All configured in project's `settings.jsonc` under `analyzer > custom_analyzers`.
+Three types: **regex**, **derived**, **script**. All configured in project's
+`settings.jsonc` under `analyzer > custom_analyzers`.
 
 ## Prerequisites
 
-`JXSCOUT_PROJECT_NAME` env var must be set. Project settings at `<working_directory>/settings.jsonc`. All commands use `jxscout-pro-v2 -c` (client mode).
+`JXSCOUT_PROJECT_NAME` env var must be set. Project settings at
+`<working_directory>/settings.jsonc`. All commands use `jxscout-pro-v2 -c`
+(client mode).
 
 ## Choosing the right analyzer type
 
-For JS/TS code pattern matching (function calls, assignments, data flow, control structures), **prefer AST-based analysis via script analyzers** (e.g. semgrep) over regex. Regex works for simple literal patterns -- hardcoded URLs, API keys, specific strings -- but fragile for code constructs (misses variations in whitespace, formatting, nesting, comments).
+For JS/TS code pattern matching (function calls, assignments, data flow, control
+structures), **prefer AST-based analysis via script analyzers** (e.g. semgrep)
+over regex. Regex works for simple literal patterns -- hardcoded URLs, API keys,
+specific strings -- but fragile for code constructs (misses variations in
+whitespace, formatting, nesting, comments).
 
 Rule of thumb:
 
 - **Regex**: simple string patterns not depending on code structure
 - **Derived**: narrowing down existing match kind by value
-- **Script (semgrep)**: anything involving code semantics -- function calls, assignments, data flow, missing checks
+- **Script (semgrep)**: anything involving code semantics -- function calls,
+  assignments, data flow, missing checks
 
 ## Analyzer types
 
 ### Regex analyzer
 
-Pattern-matches source code with one or more regexes. Good for simple literal patterns (URLs, API keys, specific strings) but fragile for code constructs.
+Pattern-matches source code with one or more regexes. Good for simple literal
+patterns (URLs, API keys, specific strings) but fragile for code constructs.
 
 ```json
 {
@@ -53,7 +67,8 @@ Pattern-matches source code with one or more regexes. Good for simple literal pa
 
 ### Derived analyzer
 
-Filters existing match kind to create new, more specific one. Useful for flagging specific values within broader match kind.
+Filters existing match kind to create new, more specific one. Useful for
+flagging specific values within broader match kind.
 
 ```json
 {
@@ -75,11 +90,13 @@ Filters existing match kind to create new, more specific one. Useful for flaggin
 - `original_match_kind`: source match kind to derive from
 - `new_match_kind`: new match kind to create
 - `regex_list`: any regex matches original value → derived match created
-- `preprocess_script`: optional script receiving match value on stdin, outputs transformed value (or nothing to skip)
+- `preprocess_script`: optional script receiving match value on stdin, outputs
+  transformed value (or nothing to skip)
 
 ### Script analyzer
 
-Runs arbitrary script receiving file paths on stdin, outputs matches as JSON. Most flexible -- use for complex analysis like AST-based pattern matching.
+Runs arbitrary script receiving file paths on stdin, outputs matches as JSON.
+Most flexible -- use for complex analysis like AST-based pattern matching.
 
 ```json
 {
@@ -109,11 +126,14 @@ Script receives file paths on stdin (one per line) and must output JSON array:
 ]
 ```
 
-`$JXSCOUT_PROJECT_DIR` and `$JXSCOUT_PROJECT_NAME` available as env vars in all scripts.
+`$JXSCOUT_PROJECT_DIR` and `$JXSCOUT_PROJECT_NAME` available as env vars in all
+scripts.
 
 ## Using semgrep for JS analysis
 
-When semgrep available + you need to find JS/TS code patterns, prefer it over regex. Semgrep uses AST-based matching, far more accurate for code patterns (function calls, assignments, data flow) than regex.
+When semgrep available + you need to find JS/TS code patterns, prefer it over
+regex. Semgrep uses AST-based matching, far more accurate for code patterns
+(function calls, assignments, data flow) than regex.
 
 ### 1. Create a semgrep rule
 
@@ -133,7 +153,8 @@ rules:
 
 ### 2. Create the wrapper script
 
-Create `scripts/semgrep_to_jxscout.sh` in project dir. Converts semgrep JSON output to jxscout match format:
+Create `scripts/semgrep_to_jxscout.sh` in project dir. Converts semgrep JSON
+output to jxscout match format:
 
 ```bash
 #!/usr/bin/env bash
@@ -213,7 +234,8 @@ Make executable: `chmod +x scripts/semgrep_to_jxscout.sh`
 
 ## Testing analyzers
 
-**Always test every new or modified analyzer before retriggering project-wide.** Use `analyze` command on single file:
+**Always test every new or modified analyzer before retriggering project-wide.**
+Use `analyze` command on single file:
 
 ```bash
 jxscout-pro-v2 -c analyze --file-type <js|html|reversed_source> <file_path>
@@ -221,7 +243,10 @@ jxscout-pro-v2 -c analyze --file-type <js|html|reversed_source> <file_path>
 
 Outputs matches that would be generated but does **not** store them in DB.
 
-If no project file contains the pattern you're targeting, create small temp test file with known patterns that should match, run `analyze` against it, verify output, delete temp file. Ensures analyzer works before committing to potentially long retrigger across full project.
+If no project file contains the pattern you're targeting, create small temp test
+file with known patterns that should match, run `analyze` against it, verify
+output, delete temp file. Ensures analyzer works before committing to
+potentially long retrigger across full project.
 
 ## Retriggering analysis
 
@@ -233,12 +258,18 @@ jxscout-pro-v2 -c retrigger-events --subscriber analyzer [options]
 
 Options:
 
-- `--glob <pattern>` -- only retrigger for files matching glob (e.g. `*.js`, `/path/to/*.html`)
+- `--glob <pattern>` -- only retrigger for files matching glob (e.g. `*.js`,
+  `/path/to/*.html`)
 - `--event-name <name>` -- filter by event name (repeatable)
-- `--status <status>` -- filter by status: `done`, `failed`, `killed` (repeatable)
+- `--status <status>` -- filter by status: `done`, `failed`, `killed`
+  (repeatable)
 - `--json` -- output result as JSON
 
-**Always retrigger after adding/modifying an analyzer** -- without this, new matches won't exist in DB. Skip retriggering only if user explicitly says not to. On large projects mention it may take a while, but proceed unless told otherwise. Use `--glob` to scope retrigger to specific files/dirs for faster targeted run.
+**Always retrigger after adding/modifying an analyzer** -- without this, new
+matches won't exist in DB. Skip retriggering only if user explicitly says not
+to. On large projects mention it may take a while, but proceed unless told
+otherwise. Use `--glob` to scope retrigger to specific files/dirs for faster
+targeted run.
 
 To see available subscribers + events:
 
@@ -248,9 +279,13 @@ jxscout-pro-v2 -c list-subscribers --json
 
 ## Updating the VS Code matches view
 
-**Always add new match kinds to VS Code matches view.** Without this, analyzer's results won't be visible in sidebar and analyzer is effectively useless.
+**Always add new match kinds to VS Code matches view.** Without this, analyzer's
+results won't be visible in sidebar and analyzer is effectively useless.
 
-Add entry for match kind under `vscode_extension > matches_view > structure` in `settings.jsonc`. Since `extend_default_structure` defaults to `true`, custom entries auto-merged with built-in defaults — only add new entry, not copy entire structure.
+Add entry for match kind under `vscode_extension > matches_view > structure` in
+`settings.jsonc`. Since `extend_default_structure` defaults to `true`, custom
+entries auto-merged with built-in defaults — only add new entry, not copy entire
+structure.
 
 Example entry to add to `structure` array:
 
@@ -270,31 +305,51 @@ Example entry to add to `structure` array:
 }
 ```
 
-- `type`: `"navigation"` for tree nodes, `"match"` for leaves showing actual matches
+- `type`: `"navigation"` for tree nodes, `"match"` for leaves showing actual
+  matches
 - `match_kind`: must match kind string from analyzer config
-- `icon`: `jxscout:<name>` for built-in icons, `vscode:<name>` for VS Code icons, or `file:/path/to/icon.svg` for custom SVGs
-- `dont_collapse_individual_matches`: controls if matches with same value collapsed into one tree node or shown individually (see below)
+- `icon`: `jxscout:<name>` for built-in icons, `vscode:<name>` for VS Code
+  icons, or `file:/path/to/icon.svg` for custom SVGs
+- `dont_collapse_individual_matches`: controls if matches with same value
+  collapsed into one tree node or shown individually (see below)
 
 ### Collapsing vs. showing individual matches
 
-By default, matches with same value collapsed into single tree node (e.g. `/api/users` appearing in 5 files = one `/api/users` node). Useful for value-oriented match kinds where value itself matters -- paths, URLs, hostnames, query params, secrets.
+By default, matches with same value collapsed into single tree node (e.g.
+`/api/users` appearing in 5 files = one `/api/users` node). Useful for
+value-oriented match kinds where value itself matters -- paths, URLs, hostnames,
+query params, secrets.
 
-For source/sink analyzers, collapsing is **wrong**. Two matches like `document.innerHTML = e` can have same textual value but represent completely different code locations with different variables, contexts, security implications. Set `"dont_collapse_individual_matches": true` so every match gets own node.
+For source/sink analyzers, collapsing is **wrong**. Two matches like
+`document.innerHTML = e` can have same textual value but represent completely
+different code locations with different variables, contexts, security
+implications. Set `"dont_collapse_individual_matches": true` so every match gets
+own node.
 
 Rule of thumb:
 
-- **Collapse** (default, or `false`): match value alone tells you everything -- paths, URLs, hostnames, secrets, query params
-- **Don't collapse** (`true`): match value is code snippet where surrounding context matters -- sinks (`innerHTML`, `eval`), event handlers (`onmessage`), assignments, function calls
+- **Collapse** (default, or `false`): match value alone tells you everything --
+  paths, URLs, hostnames, secrets, query params
+- **Don't collapse** (`true`): match value is code snippet where surrounding
+  context matters -- sinks (`innerHTML`, `eval`), event handlers (`onmessage`),
+  assignments, function calls
 
-To fully replace default structure (e.g., remove built-in match kinds), set `extend_default_structure: false` under `vscode_extension > matches_view` and provide complete structure yourself.
+To fully replace default structure (e.g., remove built-in match kinds), set
+`extend_default_structure: false` under `vscode_extension > matches_view` and
+provide complete structure yourself.
 
-jxscout auto-reloads when `settings.jsonc` changes, so view updates immediately after saving.
+jxscout auto-reloads when `settings.jsonc` changes, so view updates immediately
+after saving.
 
 ## Workflow for adding a custom analyzer
 
-1. Decide analyzer type: regex for simple literal patterns, derived for filtering existing match kinds, script for code-semantic analysis (prefer semgrep for JS/TS when available)
+1. Decide analyzer type: regex for simple literal patterns, derived for
+   filtering existing match kinds, script for code-semantic analysis (prefer
+   semgrep for JS/TS when available)
 2. Add config to `settings.jsonc` under `analyzer > custom_analyzers`
-3. Test with `analyze` on file that should match (create temp test file if needed, then delete)
+3. Test with `analyze` on file that should match (create temp test file if
+   needed, then delete)
 4. **Always** add new match kind to VS Code matches view in `settings.jsonc`
-5. **Always** retrigger analysis with `retrigger-events --subscriber analyzer` (skip only if user explicitly says not to)
+5. **Always** retrigger analysis with `retrigger-events --subscriber analyzer`
+   (skip only if user explicitly says not to)
 6. Query results with `get-matches --match-kind <your_kind> --json`

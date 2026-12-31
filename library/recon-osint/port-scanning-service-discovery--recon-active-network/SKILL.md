@@ -16,16 +16,22 @@ review_status: peer_reviewed
 
 # Active Network Reconnaissance
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## Philosophy
 
 The goal is *surgical precision, not noise*. A real operator knows:
 
-- Default Nmap (top 1000 ports) will miss services — always full-scan in pentests
+- Default Nmap (top 1000 ports) will miss services — always full-scan in
+  pentests
 - UDP is invisible to most scanners — never skip it on key targets
-- Version banners lie — always cross-validate with behavior (NSE scripts, manual probes)
-- Scanning through a pivot breaks most scan types — switch to TCP connect + proxychains
+- Version banners lie — always cross-validate with behavior (NSE scripts, manual
+  probes)
+- Scanning through a pivot breaks most scan types — switch to TCP connect +
+  proxychains
 - Every scan leaves logs — match your aggression to your OPSEC requirements
 
 ---
@@ -38,13 +44,16 @@ Discipline check before any active packet leaves your interface:
 - Is the testing window valid (date + time-of-day clauses)?
 - Is your source IP / VPN / interface the one the client expects?
 
-This is operator hygiene, not enforcement (Policy Gateway comes later in the agent build).
+This is operator hygiene, not enforcement (Policy Gateway comes later in the
+agent build).
 
 ---
 
 ## Phase 0 — Passive Sniffing & Layer-2 Awareness (Internal Only)
 
-On internal segments, listen before you talk. 10–15 minutes of passive capture often reveals more than an aggressive sweep — and zero packets attributable to you.
+On internal segments, listen before you talk. 10–15 minutes of passive capture
+often reveals more than an aggressive sweep — and zero packets attributable to
+you.
 
 ### Passive packet capture
 
@@ -65,7 +74,8 @@ sudo bettercap -iface eth0
 
 ### LLMNR / NBT-NS / mDNS analyze mode (NO poisoning)
 
-Confirm the protocols are even chatty before deciding to poison later. Analyze mode never replies to anything.
+Confirm the protocols are even chatty before deciding to poison later. Analyze
+mode never replies to anything.
 
 ```bash
 sudo responder -I eth0 -A     # -A = analyze only, never respond
@@ -80,7 +90,8 @@ ip neigh show        # same idea, modern syntax
 
 ### Reveal internal IPs from external surface
 
-Before you touch the internal network from outside, mine the external surface for leaked internals:
+Before you touch the internal network from outside, mine the external surface
+for leaked internals:
 
 ```bash
 # HTTP response headers can leak X-Forwarded-For / Via / Server private IPs
@@ -368,32 +379,54 @@ nmap --spoof-mac Apple <TARGET>
 
 ## Pitfalls
 
-1. **Default top-1000 scan misses critical services.** Always do `-p-` on targeted hosts. SSH on 2222, RDP on 3388, Jenkins on 8080 — all missed by default.
+1. **Default top-1000 scan misses critical services.** Always do `-p-` on
+   targeted hosts. SSH on 2222, RDP on 3388, Jenkins on 8080 — all missed by
+   default.
 
-2. **UDP `open|filtered` is NOT a dead end.** Probe manually: `snmpwalk -v1 -c public <TARGET>`, `dig @<TARGET> version.bind CHAOS TXT`, `tftp <TARGET>`.
+2. **UDP `open|filtered` is NOT a dead end.** Probe manually: `snmpwalk -v1 -c
+   public <TARGET>`, `dig @<TARGET> version.bind CHAOS TXT`, `tftp <TARGET>`.
 
-3. **`-sV` can crash fragile services.** SCADA, custom daemons, legacy hardware. Scope this with the client. Run `-sV` on specific ports only when needed.
+3. **`-sV` can crash fragile services.** SCADA, custom daemons, legacy hardware.
+   Scope this with the client. Run `-sV` on specific ports only when needed.
 
-4. **Banners lie.** Admins patch software but don't update banners. Cross-validate version with behavior via NSE scripts or manual CVE PoC testing.
+4. **Banners lie.** Admins patch software but don't update banners.
+   Cross-validate version with behavior via NSE scripts or manual CVE PoC
+   testing.
 
-5. **Pivot scanning: `-sS` doesn't work through SOCKS.** Must use `-sT -Pn`. ProxyChains cannot forward raw/crafted packets.
+5. **Pivot scanning: `-sS` doesn't work through SOCKS.** Must use `-sT -Pn`.
+   ProxyChains cannot forward raw/crafted packets.
 
-6. **masscan accuracy is lower than nmap.** masscan for speed/host discovery, nmap for accuracy and service ID. Always follow up masscan results with targeted nmap.
+6. **masscan accuracy is lower than nmap.** masscan for speed/host discovery,
+   nmap for accuracy and service ID. Always follow up masscan results with
+   targeted nmap.
 
-7. **High thread counts kill Metasploit sessions.** Set THREADS to 5-10 (not default 24) when using MSF auxiliary scanners through an active session.
+7. **High thread counts kill Metasploit sessions.** Set THREADS to 5-10 (not
+   default 24) when using MSF auxiliary scanners through an active session.
 
-8. **Dual-stack networks hide half the surface in IPv6.** If the target has any AAAA records or your interface has an IPv6 address, repeat host discovery with `nmap -6 ...` and link-local `ff02::1` ping. SCTP (`-sY`) is similar — invisible to default scans, common in telco/SS7.
+8. **Dual-stack networks hide half the surface in IPv6.** If the target has any
+   AAAA records or your interface has an IPv6 address, repeat host discovery
+   with `nmap -6 ...` and link-local `ff02::1` ping. SCTP (`-sY`) is similar —
+   invisible to default scans, common in telco/SS7.
 
-9. **Scanning from a compromised pivot host with no nmap?** `/dev/tcp/HOST/PORT` works in bash; PowerShell `Net.Sockets.TcpClient` works on Windows boxes. Don't drop nmap binaries to disk on a target — leaves obvious artifacts.
+9. **Scanning from a compromised pivot host with no nmap?** `/dev/tcp/HOST/PORT`
+   works in bash; PowerShell `Net.Sockets.TcpClient` works on Windows boxes.
+   Don't drop nmap binaries to disk on a target — leaves obvious artifacts.
 
 ---
 
 ## OPSEC Notes
 
-- **Artifacts left:** SYN scans appear as half-open connections in firewall logs. `-sT` creates full TCP handshake entries. `-sV` sends recognizable banner-grabbing probe strings.
-- **Noise level:** masscan at default rates is extremely loud and trivially detected. Lower `--rate` to <100 for stealth operations. Nmap T4/T5 will trigger most IDS signatures.
-- **Defender visibility:** Blue team sees port sweep patterns, half-open connections, NSE probe strings in service logs. Source IP is logged unless decoys/spoofing are used.
-- **Low-noise alternative:** Start with passive recon (Shodan, Censys, crt.sh, DNS records) before any active scanning to minimize footprint.
+- **Artifacts left:** SYN scans appear as half-open connections in firewall
+  logs. `-sT` creates full TCP handshake entries. `-sV` sends recognizable
+  banner-grabbing probe strings.
+- **Noise level:** masscan at default rates is extremely loud and trivially
+  detected. Lower `--rate` to <100 for stealth operations. Nmap T4/T5 will
+  trigger most IDS signatures.
+- **Defender visibility:** Blue team sees port sweep patterns, half-open
+  connections, NSE probe strings in service logs. Source IP is logged unless
+  decoys/spoofing are used.
+- **Low-noise alternative:** Start with passive recon (Shodan, Censys, crt.sh,
+  DNS records) before any active scanning to minimize footprint.
 
 ---
 
@@ -401,7 +434,9 @@ nmap --spoof-mac Apple <TARGET>
 
 What a defender with proper tooling sees:
 
-- Firewall logs: bursts of SYN packets to sequential/varied ports from single source
-- IDS (Snort/Suricata): signatures `ET SCAN Nmap Scripting Engine`, `ET SCAN Masscan`
+- Firewall logs: bursts of SYN packets to sequential/varied ports from single
+  source
+- IDS (Snort/Suricata): signatures `ET SCAN Nmap Scripting Engine`, `ET SCAN
+  Masscan`
 - SIEM: >20 unique port connections from one IP within 60s = sweep signature
 - NetFlow: high fan-out from single source IP = discovery pattern

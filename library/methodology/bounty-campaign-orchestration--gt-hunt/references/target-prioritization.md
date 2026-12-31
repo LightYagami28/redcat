@@ -1,6 +1,9 @@
 # Target Prioritization
 
-Scoring model for ranking EV-clusters within a bug bounty campaign. Four dimensions → composite score that feeds the director's cluster ranking (`state/intel-ranking.json`); the top-ranked cluster is locked and driven end-to-end (Phase 0–7).
+Scoring model for ranking EV-clusters within a bug bounty campaign. Four
+dimensions → composite score that feeds the director's cluster ranking
+(`state/intel-ranking.json`); the top-ranked cluster is locked and driven
+end-to-end (Phase 0–7).
 
 ---
 
@@ -87,11 +90,14 @@ Composite = (Technology × 0.25) + (Functionality × 0.30) + (Exposure × 0.20) 
 
 ## Worked Examples
 
-**Express.js API with admin panel:** Tech 7 + Functionality 10 + Exposure 7 + Bounty 9 = (1.75 + 3.00 + 1.40 + 2.25) = **8.40 — Critical**
+**Express.js API with admin panel:** Tech 7 + Functionality 10 + Exposure 7 +
+Bounty 9 = (1.75 + 3.00 + 1.40 + 2.25) = **8.40 — Critical**
 
-**Marketing WordPress site:** Tech 4 + Functionality 3 + Exposure 10 + Bounty 2 = (1.00 + 0.90 + 2.00 + 0.50) = **4.40 — Medium**
+**Marketing WordPress site:** Tech 4 + Functionality 3 + Exposure 10 + Bounty 2
+= (1.00 + 0.90 + 2.00 + 0.50) = **4.40 — Medium**
 
-**React SPA with GraphQL:** Tech 7 + Functionality 9 + Exposure 7 + Bounty 8 = (1.75 + 2.70 + 1.40 + 2.00) = **7.85 — Critical**
+**React SPA with GraphQL:** Tech 7 + Functionality 9 + Exposure 7 + Bounty 8 =
+(1.75 + 2.70 + 1.40 + 2.00) = **7.85 — Critical**
 
 ---
 

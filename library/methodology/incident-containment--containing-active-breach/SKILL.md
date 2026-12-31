@@ -34,7 +34,10 @@ nist_csf:
 
 # Containing Active Breaches
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
@@ -42,28 +45,37 @@ nist_csf:
 - Malware is spreading laterally across endpoints or servers
 - A compromised account is being used for unauthorized access to systems
 - Ransomware encryption has been detected and is actively propagating
-- An attacker has established command-and-control communications from internal hosts
+- An attacker has established command-and-control communications from internal
+  hosts
 
-**Do not use** for post-incident cleanup when the adversary is no longer active; use eradication procedures instead.
+**Do not use** for post-incident cleanup when the adversary is no longer active;
+use eradication procedures instead.
 
 ## Prerequisites
 
 - Confirmed incident classification with P1 or P2 severity from triage
-- EDR console access with host isolation capabilities (CrowdStrike Falcon, Microsoft Defender for Endpoint, SentinelOne)
+- EDR console access with host isolation capabilities (CrowdStrike Falcon,
+  Microsoft Defender for Endpoint, SentinelOne)
 - Network firewall and switch management access for segmentation
-- Active Directory or identity provider administrative access for credential actions
+- Active Directory or identity provider administrative access for credential
+  actions
 - Pre-approved containment authority documented in the incident response plan
-- Evidence preservation plan to avoid destroying forensic artifacts during containment
+- Evidence preservation plan to avoid destroying forensic artifacts during
+  containment
 
 ## Workflow
 
 ### Step 1: Assess Containment Scope
 
-Before taking containment actions, map the full scope of compromise to avoid partial containment that alerts the adversary:
+Before taking containment actions, map the full scope of compromise to avoid
+partial containment that alerts the adversary:
 
-- Identify all confirmed compromised hosts via EDR telemetry and SIEM correlation
-- Map lateral movement paths using authentication logs (Windows Event ID 4624 Type 3 and Type 10)
-- Identify all compromised credentials (check for pass-the-hash, Kerberoasting, DCSync activity)
+- Identify all confirmed compromised hosts via EDR telemetry and SIEM
+  correlation
+- Map lateral movement paths using authentication logs (Windows Event ID 4624
+  Type 3 and Type 10)
+- Identify all compromised credentials (check for pass-the-hash, Kerberoasting,
+  DCSync activity)
 - Determine C2 channels (beacon intervals, domains, IPs, protocols)
 - Assess whether the adversary has domain admin or equivalent privileges
 
@@ -80,47 +92,63 @@ Data at Risk:          Finance share (\\SRV-FILE01\finance$) accessed
 
 ### Step 2: Execute Short-Term Containment
 
-Implement immediate actions to stop adversary operations without destroying evidence:
+Implement immediate actions to stop adversary operations without destroying
+evidence:
 
 **Network Containment:**
 
-- Isolate confirmed compromised endpoints via EDR network containment (maintains agent communication)
+- Isolate confirmed compromised endpoints via EDR network containment (maintains
+  agent communication)
 - Block C2 IP addresses and domains at perimeter firewall and internal DNS
-- Implement microsegmentation rules to prevent communication between compromised hosts
-- Sinkhole C2 domains at internal DNS to capture connection attempts from undiscovered implants
+- Implement microsegmentation rules to prevent communication between compromised
+  hosts
+- Sinkhole C2 domains at internal DNS to capture connection attempts from
+  undiscovered implants
 
 **Identity Containment:**
 
-- Disable compromised user accounts in Active Directory (do not delete; preserve audit trail)
+- Disable compromised user accounts in Active Directory (do not delete; preserve
+  audit trail)
 - Reset passwords for all compromised accounts
-- Revoke active sessions and tokens (Azure AD: `Revoke-AzureADUserAllRefreshToken`)
+- Revoke active sessions and tokens (Azure AD:
+  `Revoke-AzureADUserAllRefreshToken`)
 - Disable the compromised service account and rotate its credentials
-- If Domain Admin is compromised: double-reset the KRBTGT password (reset twice, 12 hours apart)
+- If Domain Admin is compromised: double-reset the KRBTGT password (reset twice,
+  12 hours apart)
 
 **Endpoint Containment:**
 
 - Use EDR to terminate malicious processes on contained hosts
 - Block known malicious hashes in EDR prevention policy
 - Quarantine identified malware samples
-- Disable remote services (WinRM, RDP, SMB) on critical servers not yet compromised
+- Disable remote services (WinRM, RDP, SMB) on critical servers not yet
+  compromised
 
 ### Step 3: Execute Long-Term Containment
 
 Implement sustainable containment while the investigation continues:
 
-- Create network ACLs isolating the compromised VLAN/subnet while allowing business-critical traffic
-- Deploy temporary jump hosts for administrators to access contained systems for investigation
-- Implement enhanced monitoring (full packet capture) on network segments adjacent to compromised hosts
-- Enable advanced audit policies on all domain controllers (4768, 4769, 4771 for Kerberos attacks)
-- Deploy canary tokens and honeypot accounts to detect adversary attempts to expand from containment
+- Create network ACLs isolating the compromised VLAN/subnet while allowing
+  business-critical traffic
+- Deploy temporary jump hosts for administrators to access contained systems for
+  investigation
+- Implement enhanced monitoring (full packet capture) on network segments
+  adjacent to compromised hosts
+- Enable advanced audit policies on all domain controllers (4768, 4769, 4771 for
+  Kerberos attacks)
+- Deploy canary tokens and honeypot accounts to detect adversary attempts to
+  expand from containment
 
 ### Step 4: Validate Containment Effectiveness
 
 Confirm that containment measures have stopped adversary operations:
 
-- Monitor for new C2 callbacks from any internal host to known adversary infrastructure
-- Check for new lateral movement attempts (failed authentication from disabled accounts)
-- Verify that contained hosts cannot reach the internet except through the EDR agent
+- Monitor for new C2 callbacks from any internal host to known adversary
+  infrastructure
+- Check for new lateral movement attempts (failed authentication from disabled
+  accounts)
+- Verify that contained hosts cannot reach the internet except through the EDR
+  agent
 - Confirm that compromised credentials produce authentication failures
 - Review SIEM for any new alerts matching the adversary's known TTPs
 
@@ -138,9 +166,12 @@ Containment Validation Checklist:
 
 Containment must not destroy forensic evidence:
 
-- Capture memory dumps from compromised hosts before any remediation (use WinPmem or Magnet RAM Capture)
-- Collect volatile data: running processes, network connections, logged-on users, scheduled tasks
-- Export relevant event logs before they rotate (Security, System, PowerShell, Sysmon)
+- Capture memory dumps from compromised hosts before any remediation (use
+  WinPmem or Magnet RAM Capture)
+- Collect volatile data: running processes, network connections, logged-on
+  users, scheduled tasks
+- Export relevant event logs before they rotate (Security, System, PowerShell,
+  Sysmon)
 - Capture network traffic between compromised hosts and C2 infrastructure
 - Document all containment actions with timestamps for the incident timeline
 
@@ -149,10 +180,13 @@ Containment must not destroy forensic evidence:
 Provide structured status updates to incident commander and stakeholders:
 
 - Current containment effectiveness (percentage of adversary activity stopped)
-- Remaining risks (undiscovered implants, persistence mechanisms not yet identified)
-- Business impact of containment actions (which systems are offline, user impact)
+- Remaining risks (undiscovered implants, persistence mechanisms not yet
+  identified)
+- Business impact of containment actions (which systems are offline, user
+  impact)
 - Estimated timeline for eradication phase
-- Escalation needs (law enforcement notification, external IR retainer activation)
+- Escalation needs (law enforcement notification, external IR retainer
+  activation)
 
 ## Key Concepts
 
@@ -168,32 +202,42 @@ Provide structured status updates to incident commander and stakeholders:
 
 ## Tools & Systems
 
-- **CrowdStrike Falcon**: Endpoint containment with one-click network isolation preserving agent connectivity
-- **Microsoft Defender for Endpoint**: Live response console for remote containment actions and evidence collection
-- **Palo Alto Networks NGFW**: Application-aware firewall rules for C2 traffic blocking and microsegmentation
-- **Velociraptor**: Open-source endpoint monitoring and response tool for artifact collection during containment
-- **BloodHound**: Active Directory attack path mapping to identify potential lateral movement routes the adversary may exploit
+- **CrowdStrike Falcon**: Endpoint containment with one-click network isolation
+  preserving agent connectivity
+- **Microsoft Defender for Endpoint**: Live response console for remote
+  containment actions and evidence collection
+- **Palo Alto Networks NGFW**: Application-aware firewall rules for C2 traffic
+  blocking and microsegmentation
+- **Velociraptor**: Open-source endpoint monitoring and response tool for
+  artifact collection during containment
+- **BloodHound**: Active Directory attack path mapping to identify potential
+  lateral movement routes the adversary may exploit
 
 ## Common Scenarios
 
 ### Scenario: Ransomware Lateral Propagation via SMB
 
-**Context**: EDR alerts on three file servers showing rapid file encryption. The ransomware is spreading via SMB using a compromised domain service account.
+**Context**: EDR alerts on three file servers showing rapid file encryption. The
+ransomware is spreading via SMB using a compromised domain service account.
 
 **Approach**:
 
 1. Immediately isolate all three file servers via EDR network containment
 2. Disable the compromised service account in Active Directory
 3. Block SMB (TCP 445) between all server VLANs at the network switch layer
-4. Deploy an emergency GPO disabling the SMB server service on non-critical endpoints
+4. Deploy an emergency GPO disabling the SMB server service on non-critical
+   endpoints
 5. Capture memory from one encrypted server before it reboots
-6. Search for the ransomware binary hash across all endpoints using EDR threat hunting
+6. Search for the ransomware binary hash across all endpoints using EDR threat
+   hunting
 
 **Pitfalls**:
 
 - Shutting down servers immediately, destroying volatile memory evidence
-- Only disabling the known compromised account without checking for other persistence mechanisms
-- Restoring from backup before confirming the adversary's access has been fully revoked
+- Only disabling the known compromised account without checking for other
+  persistence mechanisms
+- Restoring from backup before confirming the adversary's access has been fully
+  revoked
 
 ## Output Format
 

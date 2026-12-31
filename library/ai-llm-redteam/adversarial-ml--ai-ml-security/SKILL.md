@@ -10,9 +10,12 @@ description: >-
 
 ## 0. RELATED ROUTING
 
-- [llm-prompt-injection](../llm-prompt-injection/SKILL.md) for LLM-specific prompt injection, jailbreaking, and tool abuse techniques
-- [deserialization-insecure](../deserialization-insecure/SKILL.md) for deeper coverage of Python pickle and general deserialization attack patterns
-- [dependency-confusion](../dependency-confusion/SKILL.md) when the ML pipeline has supply chain risks via pip/npm package confusion
+- [llm-prompt-injection](../llm-prompt-injection/SKILL.md) for LLM-specific
+  prompt injection, jailbreaking, and tool abuse techniques
+- [deserialization-insecure](../deserialization-insecure/SKILL.md) for deeper
+  coverage of Python pickle and general deserialization attack patterns
+- [dependency-confusion](../dependency-confusion/SKILL.md) when the ML pipeline
+  has supply chain risks via pip/npm package confusion
 
 ---
 
@@ -20,7 +23,8 @@ description: >-
 
 ### 1.1 Malicious Model Files — Pickle RCE
 
-Python's `pickle` module executes arbitrary code during deserialization. PyTorch `.pt`/`.pth` files use pickle by default.
+Python's `pickle` module executes arbitrary code during deserialization. PyTorch
+`.pt`/`.pth` files use pickle by default.
 
 ```python
 import pickle
@@ -183,7 +187,8 @@ Federated learning:
 └── Server: aggregates gradients → updates global model
 ```
 
-**Defenses**: Robust aggregation (Krum, trimmed mean, median), anomaly detection on gradient updates, differential privacy.
+**Defenses**: Robust aggregation (Krum, trimmed mean, median), anomaly detection
+on gradient updates, differential privacy.
 
 ---
 
@@ -224,7 +229,8 @@ for x in diverse_inputs:
     optimizer.step()
 ```
 
-Soft labels (probability distributions) leak far more information than hard labels.
+Soft labels (probability distributions) leak far more information than hard
+labels.
 
 ---
 
@@ -282,7 +288,8 @@ from shared gradients with high fidelity.
 
 ## 6. LLM-SPECIFIC SECURITY (Cross-ref)
 
-For detailed prompt injection techniques, see [llm-prompt-injection](../llm-prompt-injection/SKILL.md).
+For detailed prompt injection techniques, see
+[llm-prompt-injection](../llm-prompt-injection/SKILL.md).
 
 ### 6.1 Training Data Extraction
 
@@ -301,7 +308,8 @@ Extraction strategies:
 
 ### 6.2 System Prompt Extraction
 
-Covered in [llm-prompt-injection JAILBREAK_PATTERNS.md](../llm-prompt-injection/JAILBREAK_PATTERNS.md) Section 5.
+Covered in [llm-prompt-injection
+JAILBREAK_PATTERNS.md](../llm-prompt-injection/JAILBREAK_PATTERNS.md) Section 5.
 
 ### 6.3 Alignment Bypass
 
@@ -312,7 +320,9 @@ Covered in [llm-prompt-injection JAILBREAK_PATTERNS.md](../llm-prompt-injection/
 | Activation patching | Identify and modify "refusal" neurons/directions |
 | Quantization degradation | Aggressive quantization damages safety layers more than capability |
 
-**Key finding**: Safety alignment is often a thin layer on top of base capabilities. A few hundred fine-tuning examples can remove safety training while preserving general capability.
+**Key finding**: Safety alignment is often a thin layer on top of base
+capabilities. A few hundred fine-tuning examples can remove safety training
+while preserving general capability.
 
 ---
 
@@ -356,7 +366,8 @@ If agents communicate without sanitization → Agent B passes injection to Agent
 | **Medium** | Data access | File reads, database queries, search |
 | **Low** | Computation | Math, formatting, text processing |
 
-**Principle**: Tools with side effects should require explicit user confirmation. Read-only tools can be auto-approved with logging.
+**Principle**: Tools with side effects should require explicit user
+confirmation. Read-only tools can be auto-approved with logging.
 
 ---
 

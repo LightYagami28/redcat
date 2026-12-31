@@ -118,7 +118,8 @@ agent-browser wait --load networkidle
 
 ### 概述
 
-[OpenReverse](https://github.com/zhexulong/openreverse) 是面向 AI Agent 的桌面交互与证据采集框架，支持：
+[OpenReverse](https://github.com/zhexulong/openreverse) 是面向 AI Agent
+的桌面交互与证据采集框架，支持：
 
 - **UIA 模式**：Windows UI Automation，结构化桌面控件操作
 - **CUA 模式**：视觉驱动交互（Computer Use Agent），适合复杂 GUI
@@ -239,7 +240,8 @@ npm run doctor:network
 - 需要还原签名算法 → `js-reverse`
 - 桌面应用是逆向工具 → `ida-reverse/`
 
-**同级关联模块**: `js-reverse`（浏览器操作后可能需要分析 JS）、`ida-reverse`（OpenReverse 可以自动化操作 IDA GUI）
+**同级关联模块**: `js-reverse`（浏览器操作后可能需要分析 JS）、`ida-reverse`（OpenReverse 可以自动化操作 IDA
+GUI）
 
 ## 任务完成自检（声称完成前 MUST 通过）
 

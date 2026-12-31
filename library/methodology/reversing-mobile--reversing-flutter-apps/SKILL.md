@@ -29,8 +29,10 @@ people burn hours on this before recognizing what they are looking at.
 ## When NOT to Use
 
 - **Ordinary Java/Kotlin Android apps** — use `testing-mobile-applications`
-- **React Native** (`index.android.bundle`, Hermes) — use `reversing-react-native-apps`
-- **Unity** (`global-metadata.dat`, `libil2cpp.so`) — use `reversing-unity-il2cpp`
+- **React Native** (`index.android.bundle`, Hermes) — use
+  `reversing-react-native-apps`
+- **Unity** (`global-metadata.dat`, `libil2cpp.so`) — use
+  `reversing-unity-il2cpp`
 - **The backend the app talks to** — use `testing-apis` once you can see traffic
 - **Generic native `.so` reversing** — use `analyzing-binaries`
 
@@ -165,7 +167,8 @@ Once you have symbols and traffic:
 
 ## References
 
-- `testing-mobile-applications` — the wider mobile assessment and native channels
+- `testing-mobile-applications` — the wider mobile assessment and native
+  channels
 - `testing-apis` — testing the backend once traffic is visible
 - `analyzing-binaries` — deeper native work on the engine itself
 - blutter, reFlutter, Frida/objection, jadx, apktool, apksigner

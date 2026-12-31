@@ -1,8 +1,14 @@
 # Firebase & Google API Key Testing
 
-Systematic tests to run against Firebase services and Google APIs when an Android APK exposes API keys and Firebase configuration. **Only run this playbook on apps you are authorized to test** (your own apps, engagements with a signed scope, or bug-bounty programs that explicitly allow it).
+Systematic tests to run against Firebase services and Google APIs when an
+Android APK exposes API keys and Firebase configuration. **Only run this
+playbook on apps you are authorized to test** (your own apps, engagements with a
+signed scope, or bug-bounty programs that explicitly allow it).
 
-This reference is invoked from Phase 9 of `SKILL.md`, and only after `scripts/find-firebase-config.sh` confirms that Google API keys or Firebase configuration exist in the decompiled output. If no keys are found, skip this phase entirely.
+This reference is invoked from Phase 9 of `SKILL.md`, and only after
+`scripts/find-firebase-config.sh` confirms that Google API keys or Firebase
+configuration exist in the decompiled output. If no keys are found, skip this
+phase entirely.
 
 ---
 
@@ -21,7 +27,8 @@ Before running any test, extract these values from the decompiled APK:
 | `OAUTH_CLIENT_ID` | `res/values/strings.xml` → `default_web_client_id` |
 | Additional keys | `assets/appsettings.json`, `assets/google-services.json`, other config files |
 
-Test with **every key** found — different keys often belong to different GCP projects with different APIs enabled.
+Test with **every key** found — different keys often belong to different GCP
+projects with different APIs enabled.
 
 Set shell variables before running requests:
 
@@ -34,7 +41,9 @@ GCM_SENDER_ID="<extracted_gcm_sender_id>"
 PACKAGE="<app_package_name>"
 ```
 
-The automation script `scripts/test-firebase-google.sh` runs the full matrix below and produces a machine-readable report. Use this reference when you need to understand why a given probe exists, or when you need to re-run one manually.
+The automation script `scripts/test-firebase-google.sh` runs the full matrix
+below and produces a machine-readable report. Use this reference when you need
+to understand why a given probe exists, or when you need to re-run one manually.
 
 ---
 
@@ -48,7 +57,8 @@ curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=$
   -d '{"returnSecureToken":true}' | python3 -m json.tool
 ```
 
-- **Open:** returns `idToken`, `refreshToken`, `localId` — save `idToken` as `$JWT` and reuse across the authenticated tests below.
+- **Open:** returns `idToken`, `refreshToken`, `localId` — save `idToken` as
+  `$JWT` and reuse across the authenticated tests below.
 - **Blocked:** `ADMIN_ONLY_OPERATION` or `OPERATION_NOT_ALLOWED`.
 
 ### 1.2 Email/Password Signup
@@ -75,7 +85,8 @@ curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:createAuthUr
   -d '{"identifier":"test@test.com","continueUri":"https://example.com"}' | python3 -m json.tool
 ```
 
-**Look for:** `registered: true/false` (enumeration), `allProviders` (enabled auth methods).
+**Look for:** `registered: true/false` (enumeration), `allProviders` (enabled
+auth methods).
 
 ### 1.5 Google Sign-In Provider
 
@@ -85,7 +96,8 @@ curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signInWithId
   -d '{"postBody":"id_token=test&providerId=google.com","requestUri":"https://example.com","returnSecureToken":true}' | python3 -m json.tool
 ```
 
-**Look for:** `OPERATION_NOT_ALLOWED` (disabled) vs `INVALID_IDP_RESPONSE` (enabled but bad token).
+**Look for:** `OPERATION_NOT_ALLOWED` (disabled) vs `INVALID_IDP_RESPONSE`
+(enabled but bad token).
 
 ### 1.6 Apple Sign-In Provider
 
@@ -225,7 +237,8 @@ curl -s -X POST "https://firebaseremoteconfig.googleapis.com/v1/projects/${GCM_S
   }"
 ```
 
-**Look for:** `"state": "UPDATE"` with `entries` containing config values (exposed) vs `"state": "NO_TEMPLATE"` (empty).
+**Look for:** `"state": "UPDATE"` with `entries` containing config values
+(exposed) vs `"state": "NO_TEMPLATE"` (empty).
 
 ---
 
@@ -251,7 +264,8 @@ curl -s -X POST "https://firebasedynamiclinks.googleapis.com/v1/shortLinks?key=$
   }'
 ```
 
-**Look for:** URL whitelist validation error (secure) vs short link creation (phishing vector).
+**Look for:** URL whitelist validation error (secure) vs short link creation
+(phishing vector).
 
 ---
 
@@ -269,7 +283,8 @@ curl -s -X POST "https://fcm.googleapis.com/fcm/send" \
 
 ## 8. Gemini API (TruffleSecurity attack vector)
 
-Reference: <https://trufflesecurity.com/blog/google-api-keys-werent-secrets-but-then-gemini-changed-the-rules>
+Reference:
+<https://trufflesecurity.com/blog/google-api-keys-werent-secrets-but-then-gemini-changed-the-rules>
 
 ### 8.1 List Files (may contain private uploaded data)
 
@@ -297,7 +312,8 @@ curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-
   -d '{"contents":[{"parts":[{"text":"Say hello"}]}]}'
 ```
 
-**Critical if 200 OK:** the key grants access to Gemini — also inspect `/files` and `/cachedContents` for private data exposure.
+**Critical if 200 OK:** the key grants access to Gemini — also inspect `/files`
+and `/cachedContents` for private data exposure.
 **Safe:** `SERVICE_DISABLED` (403).
 
 ---
@@ -363,9 +379,15 @@ curl -s "https://cloudfunctions.googleapis.com/v1/projects/${PROJECT_ID}/locatio
 
 ## Reporting Notes
 
-- Test with **every** key found in the APK — different keys may belong to different GCP projects with different APIs enabled.
-- Error messages often leak GCP project numbers — record them for reconnaissance.
-- If anonymous signup works, reuse the returned JWT for all authenticated endpoints.
-- If email/password signup works, create a throwaway account and retest Firestore, Realtime DB, and Storage under that identity.
-- Always clean up any write/create operations (Realtime DB PUT, dynamic links, FCM test sends).
-- Document each finding with: API key fingerprint (first 6 chars), endpoint, HTTP status, and excerpt of response.
+- Test with **every** key found in the APK — different keys may belong to
+  different GCP projects with different APIs enabled.
+- Error messages often leak GCP project numbers — record them for
+  reconnaissance.
+- If anonymous signup works, reuse the returned JWT for all authenticated
+  endpoints.
+- If email/password signup works, create a throwaway account and retest
+  Firestore, Realtime DB, and Storage under that identity.
+- Always clean up any write/create operations (Realtime DB PUT, dynamic links,
+  FCM test sends).
+- Document each finding with: API key fingerprint (first 6 chars), endpoint,
+  HTTP status, and excerpt of response.

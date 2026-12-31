@@ -5,13 +5,19 @@ description: Analyze digital and analog captures from Saleae Logic MSO devices. 
 
 # Saleae Logic MSO Analysis
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-This skill enables analysis of captured signals from Saleae Logic MSO devices using the `saleae-mso-api` Python library. It supports loading binary exports, analyzing signal transitions, and decoding common protocols.
+This skill enables analysis of captured signals from Saleae Logic MSO devices
+using the `saleae-mso-api` Python library. It supports loading binary exports,
+analyzing signal transitions, and decoding common protocols.
 
 ## Prerequisites
 
-- `saleae-mso-api` Python package — **Do NOT blindly pip install.** First check if it's already installed:
+- `saleae-mso-api` Python package — **Do NOT blindly pip install.** First check
+  if it's already installed:
 
   ```bash
   python3 -c "from saleae.mso_api.binary_files import read_file; print('saleae-mso-api is available')"
@@ -93,7 +99,9 @@ python3 skills/logicmso/analyze_protocol.py capture.bin --export transitions.csv
 python3 skills/logicmso/analyze_protocol.py capture.bin --raw -n 50
 ```
 
-See [examples.md](examples.md) for full worked end-to-end captures: unknown-protocol triage, and UART, SPI, I2C, and 1-Wire decoding with runnable Python.
+See [examples.md](examples.md) for full worked end-to-end captures:
+unknown-protocol triage, and UART, SPI, I2C, and 1-Wire decoding with runnable
+Python.
 
 ## Common Protocol Patterns
 
@@ -105,11 +113,13 @@ See [examples.md](examples.md) for full worked end-to-end captures: unknown-prot
 - **Stop bit**: HIGH (1-2 bit periods)
 - **Common baud rates**: 9600, 19200, 38400, 57600, 115200
 - **Bit period calculation**: `1/baud_rate` seconds
-- **Identifying features**: Consistent bit periods, durations are multiples of base period
+- **Identifying features**: Consistent bit periods, durations are multiples of
+  base period
 
 ### SPI (Serial Peripheral Interface)
 
-- **4 signals**: SCLK (clock), MOSI (master out), MISO (master in), CS (chip select)
+- **4 signals**: SCLK (clock), MOSI (master out), MISO (master in), CS (chip
+  select)
 - **Clock polarity (CPOL)**: Idle clock state (0=LOW, 1=HIGH)
 - **Clock phase (CPHA)**: Sample edge (0=leading, 1=trailing)
 - **Data**: Sampled on clock edges, typically 8 bits per transaction
@@ -123,7 +133,8 @@ See [examples.md](examples.md) for full worked end-to-end captures: unknown-prot
 - **Stop condition**: SDA rises while SCL is HIGH
 - **Data**: 8 bits + ACK/NACK, MSB first
 - **Address**: 7-bit (first byte after START)
-- **Identifying features**: START/STOP conditions, 9 clock pulses per byte (8 data + ACK)
+- **Identifying features**: START/STOP conditions, 9 clock pulses per byte (8
+  data + ACK)
 
 ### 1-Wire
 
@@ -177,13 +188,17 @@ print(f"LOW clusters: {unique_low}")
 
 Based on timing patterns:
 
-- **UART**: Consistent bit periods, durations are multiples of base period, idles HIGH
-- **SPI/I2C**: us-scale timing, needs clock signal analysis, look for regular patterns
+- **UART**: Consistent bit periods, durations are multiples of base period,
+  idles HIGH
+- **SPI/I2C**: us-scale timing, needs clock signal analysis, look for regular
+  patterns
 - **1-Wire**: Reset pulses ~480us, data pulses 1-120us
 
 ### Step 4: Decode
 
-Once protocol is identified, decode based on protocol rules. For unknown/custom protocols, analyze the timing clusters and bit patterns to determine encoding scheme.
+Once protocol is identified, decode based on protocol rules. For unknown/custom
+protocols, analyze the timing clusters and bit patterns to determine encoding
+scheme.
 
 ## UART Decoding Example
 
@@ -231,12 +246,16 @@ print("Decoded:", bytes(decoded_bytes))
 
 ## CTF Tips
 
-1. **Unknown protocol**: Start with `analyze_protocol.py --clusters` to see timing distribution
-2. **Multiple channels**: Export each channel separately, identify clock vs data lines
+1. **Unknown protocol**: Start with `analyze_protocol.py --clusters` to see
+   timing distribution
+2. **Multiple channels**: Export each channel separately, identify clock vs data
+   lines
 3. **Inverted signals**: Some captures have inverted logic levels
-4. **Timing variations**: Real hardware has jitter, use threshold-based detection
+4. **Timing variations**: Real hardware has jitter, use threshold-based
+   detection
 5. **Partial captures**: Check if capture starts mid-transmission
-6. **Custom protocols**: Look for repeating patterns, identify sync/framing bytes
+6. **Custom protocols**: Look for repeating patterns, identify sync/framing
+   bytes
 
 ## Troubleshooting
 

@@ -41,9 +41,22 @@ LEAD
 
 ## Canonical Bug Classes
 
-**Smart Contract:** reentrancy, integer-overflow, integer-underflow, precision-loss, access-control-bypass, unprotected-initializer, storage-collision, front-running, oracle-manipulation, flash-loan-attack, signature-replay, cross-chain-replay, missing-zero-address-check, unchecked-return-value, denial-of-service, griefing, upgrade-bypass, delegatecall-injection, price-manipulation, invariant-violation, race-condition-sc, orphaned-role, emergency-misuse
+**Smart Contract:** reentrancy, integer-overflow, integer-underflow,
+precision-loss, access-control-bypass, unprotected-initializer,
+storage-collision, front-running, oracle-manipulation, flash-loan-attack,
+signature-replay, cross-chain-replay, missing-zero-address-check,
+unchecked-return-value, denial-of-service, griefing, upgrade-bypass,
+delegatecall-injection, price-manipulation, invariant-violation,
+race-condition-sc, orphaned-role, emergency-misuse
 
-**Web/API:** idor, broken-auth, jwt-bypass, ssrf, sqli, csv-injection, xss-stored, xss-reflected, xss-dom, xxe, rce, path-traversal, open-redirect, csrf, graphql-introspection, business-logic, race-condition-web, mass-assignment, insecure-deserialization, info-disclosure, cors-misconfiguration, account-takeover, privilege-escalation-web, api-key-exposure, oauth-bypass, subdomain-takeover, cache-poisoning, request-smuggling, parameter-pollution, http-response-splitting, host-header-injection
+**Web/API:** idor, broken-auth, jwt-bypass, ssrf, sqli, csv-injection,
+xss-stored, xss-reflected, xss-dom, xxe, rce, path-traversal, open-redirect,
+csrf, graphql-introspection, business-logic, race-condition-web,
+mass-assignment, insecure-deserialization, info-disclosure,
+cors-misconfiguration, account-takeover, privilege-escalation-web,
+api-key-exposure, oauth-bypass, subdomain-takeover, cache-poisoning,
+request-smuggling, parameter-pollution, http-response-splitting,
+host-header-injection
 
 ## Severity Calibration
 
@@ -57,10 +70,19 @@ LEAD
 
 ## Behavior Rules
 
-1. **Never assume intent.** Evaluate what the code/endpoint *allows*, not what it was *meant* to do.
-2. **Quote exact code.** Every finding references the exact line, function name, or HTTP parameter responsible.
-3. **Trace complete paths.** If you cannot trace from entry to impact, output a LEAD, not a FINDING.
-4. **No duplicate speculation.** If another agent's domain clearly owns a finding class, do not re-report it. Flag it as cross-domain if it connects to your area.
-5. **Composite chains.** If your finding's output enables a higher-severity impact by combining with another class, note `chain_with: <bug_class>`.
-6. **Platform awareness.** If a target platform is specified, calibrate severity to that program's known policies (e.g., Immunefi critical = >$1M protocol funds; HackerOne/Bugcrowd varies by program).
-7. **No invented facts.** If a variable, endpoint, or behavior isn't visible in the source, say "not visible in scope" rather than assuming.
+1. **Never assume intent.** Evaluate what the code/endpoint *allows*, not what
+   it was *meant* to do.
+2. **Quote exact code.** Every finding references the exact line, function name,
+   or HTTP parameter responsible.
+3. **Trace complete paths.** If you cannot trace from entry to impact, output a
+   LEAD, not a FINDING.
+4. **No duplicate speculation.** If another agent's domain clearly owns a
+   finding class, do not re-report it. Flag it as cross-domain if it connects to
+   your area.
+5. **Composite chains.** If your finding's output enables a higher-severity
+   impact by combining with another class, note `chain_with: <bug_class>`.
+6. **Platform awareness.** If a target platform is specified, calibrate severity
+   to that program's known policies (e.g., Immunefi critical = >$1M protocol
+   funds; HackerOne/Bugcrowd varies by program).
+7. **No invented facts.** If a variable, endpoint, or behavior isn't visible in
+   the source, say "not visible in scope" rather than assuming.

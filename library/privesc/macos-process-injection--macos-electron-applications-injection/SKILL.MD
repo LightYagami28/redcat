@@ -7,7 +7,9 @@ description: macOS Electron application security testing and privilege escalatio
 
 **Google how to solve the problem before giving up.**
 
-A comprehensive guide for security testing Electron applications on macOS, covering fuse analysis, code injection techniques, persistence mechanisms, and privilege escalation.
+A comprehensive guide for security testing Electron applications on macOS,
+covering fuse analysis, code injection techniques, persistence mechanisms, and
+privilege escalation.
 
 ## Quick Start
 
@@ -21,7 +23,8 @@ find /Applications -name "*.app" -exec grep -l "Electron" {} \; 2>/dev/null
 
 ## Understanding Electron Fuses
 
-Electron Fuses are security flags that prevent code injection. Check them first before attempting any technique.
+Electron Fuses are security flags that prevent code injection. Check them first
+before attempting any technique.
 
 ### Critical Fuses
 
@@ -90,7 +93,8 @@ require('child_process').execSync('/bin/bash -c "whoami"')
 
 ### Technique 2: NODE_OPTIONS
 
-**Requires:** `EnableNodeOptionsEnvironmentVariable` disabled OR `ELECTRON_RUN_AS_NODE=1` set
+**Requires:** `EnableNodeOptionsEnvironmentVariable` disabled OR
+`ELECTRON_RUN_AS_NODE=1` set
 
 ```bash
 # Create payload file
@@ -124,7 +128,8 @@ ELECTRON_RUN_AS_NODE=1 \
 
 ### Technique 3: Debug Port Injection
 
-**Requires:** `EnableNodeCliInspectArguments` disabled OR `ELECTRON_RUN_AS_NODE=1` set
+**Requires:** `EnableNodeCliInspectArguments` disabled OR
+`ELECTRON_RUN_AS_NODE=1` set
 
 ```bash
 # Launch with debug port
@@ -173,7 +178,8 @@ print(ws.recv())
 
 ### Technique 4: ASAR File Modification
 
-**Requires:** `OnlyLoadAppFromAsar` disabled OR `EnableEmbeddedAsarIntegrityValidation` disabled
+**Requires:** `OnlyLoadAppFromAsar` disabled OR
+`EnableEmbeddedAsarIntegrityValidation` disabled
 
 ```bash
 # Extract ASAR file
@@ -215,7 +221,8 @@ mv /tmp/Slack.app/NotCon /tmp/Slack.app/Contents
 
 ### Method 1: Older Version Abuse
 
-The TCC daemon doesn't check the executed version. Download an older version of the app and inject code - it will still have TCC privileges.
+The TCC daemon doesn't check the executed version. Download an older version of
+the app and inject code - it will still have TCC privileges.
 
 ```bash
 # Download older version from archive
@@ -255,7 +262,8 @@ mkdir app.asar
 
 ### CVE-2024-23738 to CVE-2024-23743 - RunAsNode Cluster
 
-Many Electron apps ship with `RunAsNode` and `EnableNodeCliInspectArguments` fuses enabled, allowing local attackers to:
+Many Electron apps ship with `RunAsNode` and `EnableNodeCliInspectArguments`
+fuses enabled, allowing local attackers to:
 
 - Relaunch with `ELECTRON_RUN_AS_NODE=1`
 - Use `--inspect-brk` for code injection
@@ -330,15 +338,19 @@ Backdoors Electron applications by replacing JavaScript files with C2 files.
 ## Safety Notes
 
 - **Legal Use Only:** These techniques are for authorized security testing only
-- **TCC Permissions:** Modifying apps in `/Applications` requires `kTCCServiceSystemPolicyAppBundles` permission
+- **TCC Permissions:** Modifying apps in `/Applications` requires
+  `kTCCServiceSystemPolicyAppBundles` permission
 - **Code Signing:** Modified apps may fail code signature validation
 - **Backup:** Always backup original files before modification
 - **Testing:** Test in isolated environments before production use
 
 ## References
 
-- [Electron Fuses Documentation](https://www.electronjs.org/docs/latest/tutorial/fuses)
-- [TrustedSec: macOS Injection via Third-Party Frameworks](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks)
-- [Electron Security Advisory GHSA-7m48-wc93-9g85](https://github.com/electron/electron/security/advisories/GHSA-7m48-wc93-9g85)
+- [Electron Fuses
+  Documentation](https://www.electronjs.org/docs/latest/tutorial/fuses)
+- [TrustedSec: macOS Injection via Third-Party
+  Frameworks](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks)
+- [Electron Security Advisory
+  GHSA-7m48-wc93-9g85](https://github.com/electron/electron/security/advisories/GHSA-7m48-wc93-9g85)
 - [WhiteChocolateMacademiaNut](https://github.com/slyd0g/WhiteChocolateMacademiaNut)
 - [electroniz3r](https://github.com/r3ggi/electroniz3r)

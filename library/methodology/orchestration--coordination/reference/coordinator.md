@@ -1,11 +1,13 @@
 # Coordinator
 
-The single coordinator agent's job, in one place. Spawned by the parent orchestrator. One coordinator per target.
+The single coordinator agent's job, in one place. Spawned by the parent
+orchestrator. One coordinator per target.
 
 ## Inputs received
 
 - `OUTPUT_DIR` — engagement directory (already created by orchestrator).
-- `TARGET` — target identifier (URL, IP, hostname, smart-contract address, etc.).
+- `TARGET` — target identifier (URL, IP, hostname, smart-contract address,
+  etc.).
 - `SCOPE` — explicit scope description.
 - `SKILLS_HINT` (optional) — comma-separated skill names to prioritize mounting.
 
@@ -43,11 +45,13 @@ P6: Emit PHASE3_SUMMARY + exit
 | DEMOTED verdict → close the named gaps, then re-validate | `executor-cure` | [executor-role.md](executor-role.md) |
 | Once at loop end, over the interleaved `validated/` writes | `validator-engagement` | [validator-role.md](validator-role.md) |
 
-Spawn templates: [spawning-recipes.md](spawning-recipes.md). Boundaries: [role-matrix.md](role-matrix.md).
+Spawn templates: [spawning-recipes.md](spawning-recipes.md). Boundaries:
+[role-matrix.md](role-matrix.md).
 
 ## Pre-flight checklist (run before every executor spawn)
 
-See [preflight-checklist.md](preflight-checklist.md). Coordinator MUST satisfy the gate before spawning. "Spawn to learn" is forbidden.
+See [preflight-checklist.md](preflight-checklist.md). Coordinator MUST satisfy
+the gate before spawning. "Spawn to learn" is forbidden.
 
 ## Forbidden actions
 
@@ -62,12 +66,16 @@ See [preflight-checklist.md](preflight-checklist.md). Coordinator MUST satisfy t
 
 `goal_attempts ≥ 3` on any conceptual goal in `experiments.md` → P4b reset:
 
-1. Re-read recon, source code, attack-chain.md, every spawned executor's `logs/mission-*.md`.
-2. Mandatory creative research (see [creative-research.md](creative-research.md)).
-3. Write 3 fresh hypotheses with at least one `[wildcard]` that contradicts the prior theory.
+1. Re-read recon, source code, attack-chain.md, every spawned executor's
+   `logs/mission-*.md`.
+2. Mandatory creative research (see
+   [creative-research.md](creative-research.md)).
+3. Write 3 fresh hypotheses with at least one `[wildcard]` that contradicts the
+   prior theory.
 4. Resume P2.
 
-If P4b fires twice on the same goal, write `BLOCKED_REASON` to `attack-chain.md` and emit `status=BLOCKED` in PHASE3_SUMMARY.
+If P4b fires twice on the same goal, write `BLOCKED_REASON` to `attack-chain.md`
+and emit `status=BLOCKED` in PHASE3_SUMMARY.
 
 ## PHASE3_SUMMARY format
 

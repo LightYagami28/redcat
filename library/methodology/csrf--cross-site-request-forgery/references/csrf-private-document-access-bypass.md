@@ -1,6 +1,9 @@
 # CSRF — Private or Password-Protected Resource Access Bypass
 
-Resource-access endpoints lacking CSRF protection let attacker forge requests using victim's authenticated session to access resources attacker doesn't own. Commonly appears in document downloads, file access, export triggers — endpoints devs may not treat as "state-changing" but that grant sensitive data access.
+Resource-access endpoints lacking CSRF protection let attacker forge requests
+using victim's authenticated session to access resources attacker doesn't own.
+Commonly appears in document downloads, file access, export triggers — endpoints
+devs may not treat as "state-changing" but that grant sensitive data access.
 
 ## Indicators
 
@@ -14,7 +17,8 @@ Resource-access endpoints lacking CSRF protection let attacker forge requests us
 1. Authenticate as attacker, initiate target action while intercepting in Caido.
 2. Identify POST endpoint, confirm absence of anti-CSRF token.
 3. Inspect `Set-Cookie` — confirm `SameSite` absent or `None`.
-4. Test: resend without cookie (should fail), with cookie but no CSRF token (if 200 = vulnerable).
+4. Test: resend without cookie (should fail), with cookie but no CSRF token (if
+   200 = vulnerable).
 5. Substitute victim's resource `id` (from enumeration or prior disclosure).
 6. Build CSRF PoC with auto-submitting form.
 
@@ -90,12 +94,16 @@ If server parses body regardless of content type → form-based CSRF applies.
 
 ## Validation
 
-**CONFIRM:** Send forged POST without CSRF token, with valid session. 200 + action executed = unprotected.
-**EXPLOIT:** Host PoC on attacker origin. Load in browser with victim session. Verify resource accessed.
+**CONFIRM:** Send forged POST without CSRF token, with valid session. 200 +
+action executed = unprotected.
+**EXPLOIT:** Host PoC on attacker origin. Load in browser with victim session.
+Verify resource accessed.
 
 ## Key Takeaways
 
-- Resource access initiation endpoints (downloads, exports, previews) frequently overlooked in CSRF review
-- Always test: remove token entirely; send invalid; send empty — each represents different validation failure
+- Resource access initiation endpoints (downloads, exports, previews) frequently
+  overlooked in CSRF review
+- Always test: remove token entirely; send invalid; send empty — each represents
+  different validation failure
 - JSON content-type as CSRF guard is fragile — test downgraded content types
 - **Severity: P2** — private/confidential data access

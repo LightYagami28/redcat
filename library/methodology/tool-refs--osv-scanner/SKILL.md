@@ -5,7 +5,10 @@ description: "[static-analysis] Scan lockfiles/SBOM/dependencies against the OSV
 
 # osv-scanner — dependency vulnerability scanning
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 Google's `osv-scanner` (pure-Go). Reads lockfiles/SBOMs in the repo and matches
 dependency versions against the OSV.dev vulnerability database. Read-only, no
@@ -22,7 +25,8 @@ view: vulnerable libraries the app ships.
 - `scan source -r <path>` recursively scan a project's lockfiles (newer CLI).
   Older/simple form: `osv-scanner -r <path>` or `--lockfile <file>`.
 - `--sbom <file>` scan a CycloneDX/SPDX SBOM.
-- `--format json --output out.json` structured output (also `sarif`, `markdown`).
+- `--format json --output out.json` structured output (also `sarif`,
+  `markdown`).
 - `--call-analysis` (where supported) to reduce noise to reachable vulns.
 
 ## Safe invocation
@@ -43,6 +47,7 @@ osv-scanner scan source -r /path/to/repo --format json --output osv.json
 
 - Manifest/source only — no target rate or egress concern (OSV lookups may use a
   local DB or query osv.dev; honor any provider limits).
-- A vulnerable dep present ≠ exploitable in this app; note reachability where the
+- A vulnerable dep present ≠ exploitable in this app; note reachability where
+  the
   tool can, and prefer it over raw version-match when available.
 - Scan only the in-scope checked-out repo.

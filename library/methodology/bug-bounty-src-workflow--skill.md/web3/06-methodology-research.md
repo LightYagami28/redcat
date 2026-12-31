@@ -5,7 +5,8 @@ description: External research synthesis from Trail of Bits, SlowMist, ConsenSys
 
 # METHODOLOGY & RESEARCH SYNTHESIS
 
-Sources: Trail of Bits, SlowMist, ConsenSys, Immunefi Web3 Security Library, Cyfrin Audit Course, Lido Audits Library, Nethermind PublicAuditReports.
+Sources: Trail of Bits, SlowMist, ConsenSys, Immunefi Web3 Security Library,
+Cyfrin Audit Course, Lido Audits Library, Nethermind PublicAuditReports.
 
 ---
 
@@ -111,7 +112,8 @@ medusa fuzz --config medusa.json
 }
 ```
 
-Medusa vs Echidna: Medusa is faster on large contracts due to coverage-guided exploration. Use Echidna for first pass, Medusa for extended campaigns.
+Medusa vs Echidna: Medusa is faster on large contracts due to coverage-guided
+exploration. Use Echidna for first pass, Medusa for extended campaigns.
 
 ---
 
@@ -488,7 +490,8 @@ Oracle / Price:
 
 ## CONSENSYS ATTACK PATTERNS
 
-Source: github.com/ConsenSys/smart-contract-best-practices — the canonical reference for Solidity security.
+Source: github.com/ConsenSys/smart-contract-best-practices — the canonical
+reference for Solidity security.
 
 ---
 
@@ -512,7 +515,9 @@ function exampleFunction(uint256 amount) external {
 }
 ```
 
-When CEI is not enough: cross-function reentrancy. Function A modifies state partially, calls external, Function B reads the partial state. CEI in A doesn't protect B. Need `nonReentrant` on both.
+When CEI is not enough: cross-function reentrancy. Function A modifies state
+partially, calls external, Function B reads the partial state. CEI in A doesn't
+protect B. Need `nonReentrant` on both.
 
 ---
 
@@ -536,7 +541,8 @@ function withdrawBalance() public {
 }
 ```
 
-**Grep:** `.call{value:` without `nonReentrant` and without preceding state update
+**Grep:** `.call{value:` without `nonReentrant` and without preceding state
+update
 
 ---
 
@@ -599,7 +605,8 @@ function claimReward() external {
 }
 ```
 
-**Grep:** `for.*participants\|for.*users\|for.*holders` with `.transfer` or `.call` inside
+**Grep:** `for.*participants\|for.*users\|for.*holders` with `.transfer` or
+`.call` inside
 
 ---
 
@@ -617,7 +624,8 @@ function execute(address target, bytes calldata data) external {
 // → target.owner() now returns attacker's address
 ```
 
-**Grep:** `delegatecall` where the address comes from user input (parameter, mapping, external call)
+**Grep:** `delegatecall` where the address comes from user input (parameter,
+mapping, external call)
 
 ---
 
@@ -705,12 +713,15 @@ grep -rn "delegatecall(" contracts/ -B5
 
 ## IMMUNEFI VULNERABILITY LIBRARY
 
-Source: github.com/immunefi-team/Web3-Security-Library — Immunefi's official vulnerability taxonomy.
+Source: github.com/immunefi-team/Web3-Security-Library — Immunefi's official
+vulnerability taxonomy.
 
 ### The 15 Vulnerability Classes
 
 **Class 1: Access Control**
-Missing or improperly implemented authorization. Sub-types: missing modifier, incorrect modifier (silent bypass), privilege escalation, unprotected initialization.
+Missing or improperly implemented authorization. Sub-types: missing modifier,
+incorrect modifier (silent bypass), privilege escalation, unprotected
+initialization.
 
 ```bash
 grep -rn "function.*public\|function.*external" contracts/ | grep -v "view\|pure"
@@ -718,7 +729,8 @@ grep -rn "function.*public\|function.*external" contracts/ | grep -v "view\|pure
 ```
 
 **Class 2: Arithmetic**
-Integer overflow/underflow, precision loss, rounding errors, type truncation, ERC4626 first depositor.
+Integer overflow/underflow, precision loss, rounding errors, type truncation,
+ERC4626 first depositor.
 
 ```bash
 grep -rn "unchecked {" contracts/ -A20
@@ -726,7 +738,8 @@ grep -rn "uint8(\|uint16(\|uint32(\|uint64(" contracts/  # truncations
 ```
 
 **Class 3: Oracle Manipulation**
-Spot price from AMM (getReserves, slot0), stale Chainlink (missing staleness check), single oracle, TWAP too short.
+Spot price from AMM (getReserves, slot0), stale Chainlink (missing staleness
+check), single oracle, TWAP too short.
 
 ```bash
 grep -rn "getReserves\|slot0\|latestAnswer\|latestRoundData" contracts/
@@ -734,7 +747,8 @@ grep -rn "getReserves\|slot0\|latestAnswer\|latestRoundData" contracts/
 ```
 
 **Class 4: Logic Errors**
-Wrong operator (> vs >=), missing state update on one path, tautology, missing guard on sibling function.
+Wrong operator (> vs >=), missing state update on one path, tautology, missing
+guard on sibling function.
 
 ```bash
 grep -rn "[<>][^=]" contracts/ | grep "period\|epoch\|amount\|timestamp"
@@ -742,15 +756,18 @@ grep -rn "[<>][^=]" contracts/ | grep "period\|epoch\|amount\|timestamp"
 ```
 
 **Class 5: Reentrancy**
-Classic, cross-function, read-only ($70M Curve), cross-contract, ERC721/ERC777 hooks.
+Classic, cross-function, read-only ($70M Curve), cross-contract, ERC721/ERC777
+hooks.
 
 ```bash
 grep -rn "\.call{value:\|safeTransfer\|onERC721Received" contracts/
 ```
 
 **Class 6: Flash Loans**
-Zero-cost capital: oracle manipulation, flash loan governance voting, ERC4626 share price inflation.
-Key question: "If an attacker had unlimited capital for 1 transaction, what's the worst they could do?"
+Zero-cost capital: oracle manipulation, flash loan governance voting, ERC4626
+share price inflation.
+Key question: "If an attacker had unlimited capital for 1 transaction, what's
+the worst they could do?"
 
 ```bash
 grep -rn "getReserves\|slot0" contracts/                  # flash-manipulable oracles
@@ -758,14 +775,17 @@ grep -rn "totalSupply\|balanceOf" contracts/ | grep "vote\|quorum"  # flash loan
 ```
 
 **Class 7: Denial of Service**
-Gas limit DoS, reverting push payment, block stuffing, forced revert in catch block, griefing via protocol state.
+Gas limit DoS, reverting push payment, block stuffing, forced revert in catch
+block, griefing via protocol state.
 
 ```bash
 grep -rn "for.*\.length" contracts/ -A5 | grep "transfer\|send\|call"
 ```
 
 **Class 8: Cryptography**
-ECDSA malleability, missing chainId (cross-chain replay), missing nonce (same-chain replay), weak RNG, ZK proof always passes, missing circuit range check.
+ECDSA malleability, missing chainId (cross-chain replay), missing nonce
+(same-chain replay), weak RNG, ZK proof always passes, missing circuit range
+check.
 
 ```bash
 grep -rn "ecrecover(" contracts/                            # raw = malleable
@@ -774,7 +794,8 @@ grep -rn "block\.timestamp.*random\|blockhash.*random" contracts/
 ```
 
 **Class 9: Front-Running**
-ERC20 approve race, EIP-2612 permit frontrun DoS, sandwich attacks (missing slippage), harvest frontrun.
+ERC20 approve race, EIP-2612 permit frontrun DoS, sandwich attacks (missing
+slippage), harvest frontrun.
 
 ```bash
 grep -rn "minAmountOut\|minOut\|deadline" contracts/        # should be on all swaps
@@ -782,17 +803,20 @@ grep -rn "permit(" contracts/ | grep -v "try\|catch"        # permit without try
 ```
 
 **Class 10: Token Standards**
-Fee-on-transfer (amount received ≠ sent), rebasing (balances change without transfers), ERC777 reentrancy, non-reverting ERC20 (USDT).
+Fee-on-transfer (amount received ≠ sent), rebasing (balances change without
+transfers), ERC777 reentrancy, non-reverting ERC20 (USDT).
 
 ```bash
 grep -rn "transferFrom\|transfer(" contracts/               # safeTransfer used?
 grep -rn "balanceOf(address(this))" contracts/
 ```
 
-Key resource: github.com/d-xo/weird-erc20 — catalog of non-standard ERC20 behaviors
+Key resource: github.com/d-xo/weird-erc20 — catalog of non-standard ERC20
+behaviors
 
 **Class 11: Upgrade Patterns**
-Uninitialized implementation, storage slot collision, missing `_disableInitializers()`, UUPS `_authorizeUpgrade()` unprotected.
+Uninitialized implementation, storage slot collision, missing
+`_disableInitializers()`, UUPS `_authorizeUpgrade()` unprotected.
 
 ```bash
 grep -rn "function initialize\|_disableInitializers\|initializer\|reinitializer" contracts/
@@ -801,7 +825,9 @@ grep -rn "_authorizeUpgrade" contracts/
 ```
 
 **Class 12: Bridge Vulnerabilities**
-Signature/message replay (missing nullifier), validator set manipulation, spoofed system accounts (Wormhole $320M), zero value as valid root (Nomad $200M).
+Signature/message replay (missing nullifier), validator set manipulation,
+spoofed system accounts (Wormhole $320M), zero value as valid root (Nomad
+$200M).
 
 ```bash
 grep -rn "verify\|processMessage\|executeTransaction" contracts/
@@ -817,14 +843,17 @@ grep -rn "balanceOf\|getCurrentVotes" contracts/ | grep "vote\|proposal"
 ```
 
 **Class 14: Randomness**
-`block.timestamp % n`, `blockhash`, `keccak256(block.timestamp, msg.sender)` — all predictable/manipulable. Use Chainlink VRF or commit-reveal.
+`block.timestamp % n`, `blockhash`, `keccak256(block.timestamp, msg.sender)` —
+all predictable/manipulable. Use Chainlink VRF or commit-reveal.
 
 ```bash
 grep -rn "block\.timestamp.*%\|blockhash.*random\|keccak256.*block\." contracts/
 ```
 
 **Class 15: MEV**
-Sandwich attacks, JIT liquidity, back-running. Not a "bug" per se — design protocols to be MEV-resistant (slippage protection, private mempools, Dutch auction liquidations).
+Sandwich attacks, JIT liquidity, back-running. Not a "bug" per se — design
+protocols to be MEV-resistant (slippage protection, private mempools, Dutch
+auction liquidations).
 
 ---
 
@@ -909,7 +938,8 @@ ZK: zkHack (zkhack.dev)
 
 ## CYFRIN AUDIT COURSE
 
-Source: github.com/Cyfrin/security-and-auditing-full-course-s23 — Patrick Collins + Tincho. 8 sections, 8 real codebases.
+Source: github.com/Cyfrin/security-and-auditing-full-course-s23 — Patrick
+Collins + Tincho. 8 sections, 8 real codebases.
 
 ### The 3-Phase Audit Process
 
@@ -1128,7 +1158,8 @@ SC Exploits Minimized:              https://github.com/Cyfrin/sc-exploits-minimi
 
 ### Lido Audits Library (34-lido-audits-library.md)
 
-**Source:** github.com/lidofinance/audits — 100+ reports, 2020–2026. Protocol TVL: $20B+.
+**Source:** github.com/lidofinance/audits — 100+ reports, 2020–2026. Protocol
+TVL: $20B+.
 
 **Core strategy:** Every "Acknowledged" finding is a live bug in production.
 
@@ -1152,12 +1183,18 @@ git clone https://github.com/lidofinance/community-staking-module.git
 
 **Recurring bug patterns across Lido audits:**
 
-1. **Oracle report manipulation** — off-chain oracle data accepted without validation on `submitReportData()` input params
-2. **Withdrawal queue accounting desync** — `requestWithdrawal()` and `finalize()` desynced, allows claiming more than deposited
-3. **Staking Router module trust** — modules self-report validator counts, malicious module can misreport
-4. **Access control on privileged functions** — admin functions callable during unexpected protocol states
-5. **L2 Bridge without finality check** — bridge accepts messages without verifying L1 reorg-safe finality
-6. **Dual Governance tiebreaker abuse** — tiebreaker activation bypasses veto state
+1. **Oracle report manipulation** — off-chain oracle data accepted without
+   validation on `submitReportData()` input params
+2. **Withdrawal queue accounting desync** — `requestWithdrawal()` and
+   `finalize()` desynced, allows claiming more than deposited
+3. **Staking Router module trust** — modules self-report validator counts,
+   malicious module can misreport
+4. **Access control on privileged functions** — admin functions callable during
+   unexpected protocol states
+5. **L2 Bridge without finality check** — bridge accepts messages without
+   verifying L1 reorg-safe finality
+6. **Dual Governance tiebreaker abuse** — tiebreaker activation bypasses veto
+   state
 
 **Lido grep arsenal:**
 
@@ -1180,40 +1217,47 @@ grep -rn "function.*external\|function.*public" contracts/ | grep -v "view\|pure
 
 ### Nethermind Audit Patterns (35-nethermind-audit-patterns.md)
 
-**Source:** github.com/NethermindEth/PublicAuditReports — 166 audits, 428 total issues.
-Protocols: Vana, Royco, Panoptic V2, Worldcoin (×11), Mellow (×7), ZkLend (×5), Lido ZK Oracle, and 50+ more.
+**Source:** github.com/NethermindEth/PublicAuditReports — 166 audits, 428 total
+issues.
+Protocols: Vana, Royco, Panoptic V2, Worldcoin (×11), Mellow (×7), ZkLend (×5),
+Lido ZK Oracle, and 50+ more.
 
 **5 Critical Bug Classes (study these first):**
 
-1. **Empty array bypass of state reset (Vana)** — state flag set after a loop that can be skipped by passing `[]`
+1. **Empty array bypass of state reset (Vana)** — state flag set after a loop
+   that can be skipped by passing `[]`
 
    ```bash
    grep -rn "= true;" src/ -B10 | grep -B10 "for.*calldata"
    # Flag: flag = true after loop that could be empty
    ```
 
-2. **Duplicate ID in batch operations (Vana)** — same ID passed twice → double credit
+2. **Duplicate ID in batch operations (Vana)** — same ID passed twice → double
+   credit
 
    ```bash
    grep -rn "function.*migrate\|function.*batch" src/ --include="*.sol" -A20
    # Missing: require(!seen[id]) inside loop
    ```
 
-3. **Uninitialized cache variable (Royco)** — `cachedTotalAssets` starts at 0, first depositor gets all shares
+3. **Uninitialized cache variable (Royco)** — `cachedTotalAssets` starts at 0,
+   first depositor gets all shares
 
    ```bash
    grep -rn "cached\|_cache\|Cache" src/ --include="*.sol"
    # Missing: = realValue in constructor OR if (cache == 0) init guard
    ```
 
-4. **Unauthorized offer updates (Mangrove)** — `updateOffer()` has no `require(owner[id] == msg.sender)`
+4. **Unauthorized offer updates (Mangrove)** — `updateOffer()` has no
+   `require(owner[id] == msg.sender)`
 
    ```bash
    grep -rn "function update\|function modify" src/ --include="*.sol"
    # If function takes ID but no owner check → critical
    ```
 
-5. **Decimal precision mismatch (Panoptic V2)** — 6-decimal token in 18-decimal math rounds collateral to 0
+5. **Decimal precision mismatch (Panoptic V2)** — 6-decimal token in 18-decimal
+   math rounds collateral to 0
 
    ```bash
    grep -rn "/ 1e18\|/ WAD\|/ 10\*\*18" src/ --include="*.sol"
@@ -1223,13 +1267,19 @@ Protocols: Vana, Royco, Panoptic V2, Worldcoin (×11), Mellow (×7), ZkLend (×5
 
 **Top recurring patterns (Medium/High, 9–18 instances each):**
 
-- Cache sync desync — cache updated on deposit/withdraw but not on interest accrual
+- Cache sync desync — cache updated on deposit/withdraw but not on interest
+  accrual
 - Rounding direction favoring attacker — `mulDiv` with wrong `Rounding` enum
-- ZK circuit input not range-checked — verifier passes but public input is unconstrained
-- Epoch/period consistency gaps — reads `currentEpoch` but writes to `lastDistributedEpoch`
-- Cross-token decimal hell in multi-asset vaults — sums 6-decimal and 18-decimal balances directly
-- `try/catch { revert }` pattern — catch block that reverts permanently bricks user withdrawals
-- Withdrawal queue invariant violation — `claimed <= claimable <= queued` not maintained
+- ZK circuit input not range-checked — verifier passes but public input is
+  unconstrained
+- Epoch/period consistency gaps — reads `currentEpoch` but writes to
+  `lastDistributedEpoch`
+- Cross-token decimal hell in multi-asset vaults — sums 6-decimal and 18-decimal
+  balances directly
+- `try/catch { revert }` pattern — catch block that reverts permanently bricks
+  user withdrawals
+- Withdrawal queue invariant violation — `claimed <= claimable <= queued` not
+  maintained
 
 **Nethermind 5-minute critical scan:**
 

@@ -37,17 +37,35 @@ severity_boost:
 
 # T1598.002 Spearphishing Attachment
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > **Sub-technique of:** T1598
 
 ## High-Level Description
 
-Adversaries may send spearphishing messages with a malicious attachment to elicit sensitive information that can be used during targeting. Spearphishing for information is an attempt to trick targets into divulging information, frequently credentials or other actionable information. Spearphishing for information frequently involves social engineering techniques, such as posing as a source with a reason to collect information (ex: Establish Accounts or Compromise Accounts) and/or sending multiple, seemingly urgent messages.
+Adversaries may send spearphishing messages with a malicious attachment to
+elicit sensitive information that can be used during targeting. Spearphishing
+for information is an attempt to trick targets into divulging information,
+frequently credentials or other actionable information. Spearphishing for
+information frequently involves social engineering techniques, such as posing as
+a source with a reason to collect information (ex: Establish Accounts or
+Compromise Accounts) and/or sending multiple, seemingly urgent messages.
 
-All forms of spearphishing are electronically delivered social engineering targeted at a specific individual, company, or industry. In this scenario, adversaries attach a file to the spearphishing email. In some cases, they may rely upon the recipient populating information, then returning the file. The text of the spearphishing email usually tries to give a plausible reason why the file should be filled-in, such as a request for information from a business associate. In other cases, adversaries may leverage techniques such as HTML Smuggling to harvest user credentials via fake login portals.
+All forms of spearphishing are electronically delivered social engineering
+targeted at a specific individual, company, or industry. In this scenario,
+adversaries attach a file to the spearphishing email. In some cases, they may
+rely upon the recipient populating information, then returning the file. The
+text of the spearphishing email usually tries to give a plausible reason why the
+file should be filled-in, such as a request for information from a business
+associate. In other cases, adversaries may leverage techniques such as HTML
+Smuggling to harvest user credentials via fake login portals.
 
-Adversaries may also use information from previous reconnaissance efforts (ex: Search Open Websites/Domains or Search Victim-Owned Websites) to craft persuasive and believable lures.
+Adversaries may also use information from previous reconnaissance efforts (ex:
+Search Open Websites/Domains or Search Victim-Owned Websites) to craft
+persuasive and believable lures.
 
 ## Kill Chain Phase
 
@@ -57,7 +75,8 @@ Adversaries may also use information from previous reconnaissance efforts (ex: S
 
 ## What to Check
 
-- [ ] Identify if Spearphishing Attachment technique is applicable to target environment
+- [ ] Identify if Spearphishing Attachment technique is applicable to target
+  environment
 - [ ] Check PRE systems for indicators of Spearphishing Attachment
 - [ ] Verify mitigations are bypassed or absent (2 known mitigations)
 - [ ] Assess detection coverage (1 detection strategies)
@@ -66,11 +85,16 @@ Adversaries may also use information from previous reconnaissance efforts (ex: S
 
 ### Manual Testing
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Spearphishing Attachment by examining the target platforms (PRE).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Spearphishing Attachment by examining the target platforms
+   (PRE).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1598.002 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1598.002 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 > **Note**: No Atomic Red Team tests available for this technique. See [Atomic Red Team GitHub](https://github.com/redcanaryco/atomic-red-team) for updates.
 
@@ -78,11 +102,16 @@ Adversaries may also use information from previous reconnaissance efforts (ex: S
 
 ### M1017 User Training
 
-Users can be trained to identify social engineering techniques and spearphishing attempts.
+Users can be trained to identify social engineering techniques and spearphishing
+attempts.
 
 ### M1054 Software Configuration
 
-Use anti-spoofing and email authentication mechanisms to filter messages based on validity checks of the sender domain (using SPF) and integrity of messages (using DKIM). Enabling these mechanisms within an organization (through policies such as DMARC) may enable recipients (intra-org and cross domain) to perform similar message filtering and validation.
+Use anti-spoofing and email authentication mechanisms to filter messages based
+on validity checks of the sender domain (using SPF) and integrity of messages
+(using DKIM). Enabling these mechanisms within an organization (through policies
+such as DMARC) may enable recipients (intra-org and cross domain) to perform
+similar message filtering and validation.
 
 ## Detection
 
@@ -102,10 +131,15 @@ Use anti-spoofing and email authentication mechanisms to filter messages based o
 
 ## References
 
-- [ACSC Email Spoofing](https://web.archive.org/web/20210708014107/https://www.cyber.gov.au/sites/default/files/2019-03/spoof_email_sender_policy_framework.pdf)
-- [Sophos Attachment](https://nakedsecurity.sophos.com/2020/10/02/serious-security-phishing-without-links-when-phishers-bring-along-their-own-web-pages/)
-- [Huntress HTML Smuggling 2024](https://www.huntress.com/blog/smugglers-gambit-uncovering-html-smuggling-adversary-in-the-middle-tradecraft)
-- [Microsoft Anti Spoofing](https://docs.microsoft.com/en-us/microsoft-365/security/office-365-security/anti-spoofing-protection?view=o365-worldwide)
+- [ACSC Email
+  Spoofing](https://web.archive.org/web/20210708014107/https://www.cyber.gov.au/sites/default/files/2019-03/spoof_email_sender_policy_framework.pdf)
+- [Sophos
+  Attachment](https://nakedsecurity.sophos.com/2020/10/02/serious-security-phishing-without-links-when-phishers-bring-along-their-own-web-pages/)
+- [Huntress HTML Smuggling
+  2024](https://www.huntress.com/blog/smugglers-gambit-uncovering-html-smuggling-adversary-in-the-middle-tradecraft)
+- [Microsoft Anti
+  Spoofing](https://docs.microsoft.com/en-us/microsoft-365/security/office-365-security/anti-spoofing-protection?view=o365-worldwide)
 - [GitHub Phishery](https://github.com/ryhanson/phishery)
-- [Atomic Red Team - T1598.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1598.002)
+- [Atomic Red Team -
+  T1598.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1598.002)
 - [MITRE ATT&CK - T1598.002](https://attack.mitre.org/techniques/T1598/002)

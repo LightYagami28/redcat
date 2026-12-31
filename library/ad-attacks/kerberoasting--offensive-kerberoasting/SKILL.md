@@ -7,14 +7,16 @@ description: "Kerberoasting methodology for Active Directory: enumerate SPN-bear
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-Request TGS for accounts with SPNs set, crack offline. Prefer user accounts (machine accounts usually long random passwords).
+Request TGS for accounts with SPNs set, crack offline. Prefer user accounts
+(machine accounts usually long random passwords).
 
 ## Quick Workflow
 
 1. Enumerate users with SPNs (LDAP / Rubeus / GetUserSPNs)
 2. Request TGS (`/nowrap` for clean hashes)
 3. Crack RC4 (`13100`) then AES (`19700`) if needed
-4. If you have `WriteSPN`/`GenericWrite` on a user: set fake SPN → roast → clear SPN
+4. If you have `WriteSPN`/`GenericWrite` on a user: set fake SPN → roast → clear
+   SPN
 5. Reuse cracked password for lateral / ADCS / relay
 
 ---

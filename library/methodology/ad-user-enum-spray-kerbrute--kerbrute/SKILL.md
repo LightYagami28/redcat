@@ -10,9 +10,13 @@ metadata:
 
 # Kerbrute
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Fast Kerberos user enumeration and password spraying — leverages Kerberos pre-auth errors for stealthy enumeration.
+Fast Kerberos user enumeration and password spraying — leverages Kerberos
+pre-auth errors for stealthy enumeration.
 
 ## Quick Start
 
@@ -73,7 +77,9 @@ kerbrute bruteforce -d corp.local --dc 10.10.10.1 user_pass_pairs.txt
 
 ## Detection
 
-Kerbrute generates **KDC_ERR_C_PRINCIPAL_UNKNOWN** errors for invalid users (event 4768 not generated). Valid user hits produce **KDC_ERR_PREAUTH_FAILED** (logged as 4771). Much stealthier than LDAP enumeration.
+Kerbrute generates **KDC_ERR_C_PRINCIPAL_UNKNOWN** errors for invalid users
+(event 4768 not generated). Valid user hits produce **KDC_ERR_PREAUTH_FAILED**
+(logged as 4771). Much stealthier than LDAP enumeration.
 
 ## Resources
 

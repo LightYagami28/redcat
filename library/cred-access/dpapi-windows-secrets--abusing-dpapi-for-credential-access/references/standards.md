@@ -16,9 +16,12 @@
 
 ## Supporting Frameworks and Standards
 
-- **MS-BKRP** — BackupKey Remote Protocol; the RPC interface used to retrieve the domain DPAPI backup key.
-- **MS-DPSP / DPAPI** — Microsoft's Data Protection API specification governing master keys and blob protection.
-- **D3FEND** — Credential Eviction / Password Rotation as mitigations after DPAPI compromise.
+- **MS-BKRP** — BackupKey Remote Protocol; the RPC interface used to retrieve
+  the domain DPAPI backup key.
+- **MS-DPSP / DPAPI** — Microsoft's Data Protection API specification governing
+  master keys and blob protection.
+- **D3FEND** — Credential Eviction / Password Rotation as mitigations after
+  DPAPI compromise.
 
 ## Official Resources
 
@@ -26,5 +29,7 @@
 - Mimikatz: <https://github.com/gentilkiwi/mimikatz>
 - Impacket: <https://github.com/fortra/impacket>
 - DonPAPI: <https://github.com/login-securite/DonPAPI>
-- HackTricks DPAPI: <https://book.hacktricks.wiki/en/windows-hardening/windows-local-privilege-escalation/dpapi-extracting-passwords.html>
-- SpecterOps "Operational Guidance for Offensive User DPAPI Abuse": <https://posts.specterops.io/operational-guidance-for-offensive-user-dpapi-abuse-1fb7fac8b107>
+- HackTricks DPAPI:
+  <https://book.hacktricks.wiki/en/windows-hardening/windows-local-privilege-escalation/dpapi-extracting-passwords.html>
+- SpecterOps "Operational Guidance for Offensive User DPAPI Abuse":
+  <https://posts.specterops.io/operational-guidance-for-offensive-user-dpapi-abuse-1fb7fac8b107>

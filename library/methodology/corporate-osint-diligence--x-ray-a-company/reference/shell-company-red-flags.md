@@ -71,7 +71,8 @@ Score the cluster. Single indicators are noise.
 
 ## Reading the score
 
-- **One or two low/medium indicators** — normal small business. Note and move on.
+- **One or two low/medium indicators** — normal small business. Note and move
+  on.
 - **Three or more medium indicators clustering across different categories** —
   the pattern is doing work. Ask specific questions and require documents.
 - **Any single high indicator, or two mediums plus opacity in ownership** —
@@ -82,12 +83,14 @@ Score the cluster. Single indicators are noise.
 
 Do not confuse **opacity** with **wrongdoing**. Plenty of entirely legitimate
 businesses are structured through jurisdictions that publish nothing, for
-liability, privacy, or tax reasons that are entirely lawful. Your finding is that
+liability, privacy, or tax reasons that are entirely lawful. Your finding is
+that
 you could not verify, and the correct output is a stated residual risk, not an
 accusation.
 
 Do not confuse **substance** with **legitimacy** either. A sophisticated fraud
 will have employees, an office, a website with named staff, and filed accounts.
 The shell checklist catches lazy structures. It does not catch good ones — for
-those, the signal is in Step 6's litigation and procurement history and in Step 7's
+those, the signal is in Step 6's litigation and procurement history and in Step
+7's
 adverse media, not here.

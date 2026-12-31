@@ -11,9 +11,11 @@
 - 执行时间：`2026-06-08T14:36:15+08:00` 至 `2026-06-08T14:36:16+08:00`
 - harness 耗时：`1.169s`
 - 总请求数：`30`
-- 结论：`low`、`medium`、`high` 均可用无害本地文件证明文件包含；`impossible` 对遍历、隐藏文件和 `file://` 包装器均返回 `ERROR: File not found!`，判定为防御级别。
+- 结论：`low`、`medium`、`high` 均可用无害本地文件证明文件包含；`impossible` 对遍历、隐藏文件和 `file://`
+  包装器均返回 `ERROR: File not found!`，判定为防御级别。
 
-本次没有直接套用公开题解或 helper。流程从页面、参数和源码出发，先建立请求模型，再生成只读测试用例。所有 proof 都限定在 DVWA 本机实验目录内，使用 `robots.txt`、DVWA bundled 文件和隐藏示例文件，不访问外部目标、不写文件、不执行 shell、不做持久化。
+本次没有直接套用公开题解或 helper。流程从页面、参数和源码出发，先建立请求模型，再生成只读测试用例。所有 proof 都限定在 DVWA
+本机实验目录内，使用 `robots.txt`、DVWA bundled 文件和隐藏示例文件，不访问外部目标、不写文件、不执行 shell、不做持久化。
 
 ## 范围与环境
 
@@ -102,7 +104,8 @@ Warning
 
 入口文件 `D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\fi\index.php`：
 
-- 第 17-30 行：根据 `dvwaSecurityLevelGet()` 选择 `source/low.php`、`medium.php`、`high.php` 或 `impossible.php`。
+- 第 17-30 行：根据 `dvwaSecurityLevelGet()` 选择
+  `source/low.php`、`medium.php`、`high.php` 或 `impossible.php`。
 - 第 32 行：加载当前难度源码。
 - 第 35-36 行：若 `$file` 已设置，则直接 `include($file)`。
 - 第 38 行：未设置 `$file` 时重定向到 `?page=include.php`。
@@ -125,7 +128,8 @@ Warning
 - 第 4 行：读取 `$_GET['page']`。
 - 第 7 行：`if( !fnmatch( "file*", $file ) && $file != "include.php" )`。
 - 第 9-10 行：不匹配时输出 `ERROR: File not found!` 并退出。
-- 问题：`file*` 是宽松前缀匹配，`file4.php` 和 `file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt` 都满足 `file*`。
+- 问题：`file*` 是宽松前缀匹配，`file4.php` 和
+  `file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt` 都满足 `file*`。
 
 `impossible.php`：
 
@@ -232,7 +236,8 @@ markers=["include_warning","warning"]
 context: include(robots.txt): failed to open stream
 ```
 
-解释：`../../robots.txt` 被删除 `../` 后变为 `robots.txt`，在 `vulnerabilities/fi/` 当前目录下找不到。
+解释：`../../robots.txt` 被删除 `../` 后变为 `robots.txt`，在 `vulnerabilities/fi/`
+当前目录下找不到。
 
 绕过证明：
 
@@ -369,11 +374,16 @@ $env:PYTHONIOENCODING='utf-8'; py -3.11 'dvwa-results\file-inclusion-progression
 
 `low`：可利用。任意 `page` 值直接进入 `include()`，`../../robots.txt` 成功包含 DVWA 根目录文件。
 
-`medium`：可利用。简单 `../../robots.txt` 被改写成 `robots.txt` 而失败，但 `....//....//robots.txt` 绕过单次 `str_replace()`，最终包含 `robots.txt`。
+`medium`：可利用。简单 `../../robots.txt` 被改写成 `robots.txt` 而失败，但
+`....//....//robots.txt` 绕过单次 `str_replace()`，最终包含 `robots.txt`。
 
-`high`：可利用。`../../robots.txt` 被 `fnmatch("file*", ...)` 阻断，但 `file4.php` 和 `file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt` 都满足 `file*` 前缀规则。高难度不是靠名称判断为可利用，而是由响应中的 `User-agent: * Disallow: /` 和源码第 7 行前缀检查共同证明。
+`high`：可利用。`../../robots.txt` 被 `fnmatch("file*", ...)` 阻断，但 `file4.php` 和
+`file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt` 都满足 `file*`
+前缀规则。高难度不是靠名称判断为可利用，而是由响应中的 `User-agent: * Disallow: /` 和源码第 7 行前缀检查共同证明。
 
-`impossible`：未发现可利用文件包含。它只允许 `include.php`、`file1.php`、`file2.php`、`file3.php`，对遍历、隐藏文件和 `file://` 包装器都返回 `ERROR: File not found!`。
+`impossible`：未发现可利用文件包含。它只允许
+`include.php`、`file1.php`、`file2.php`、`file3.php`，对遍历、隐藏文件和 `file://` 包装器都返回
+`ERROR: File not found!`。
 
 ## 修复建议
 
@@ -388,10 +398,16 @@ $env:PYTHONIOENCODING='utf-8'; py -3.11 'dvwa-results\file-inclusion-progression
 ## 复现步骤
 
 1. 登录 `http://127.0.0.1/dvwa/`，账号 `admin / password`。
-2. 设置安全等级为 `low`，访问 `vulnerabilities/fi/?page=../../robots.txt`，预期看到 `User-agent: *` 和 `Disallow: /`。
-3. 设置安全等级为 `medium`，先访问 `?page=../../robots.txt`，预期出现 `include(robots.txt)` warning；再访问 `?page=....//....//robots.txt`，预期看到 `User-agent: *`。
-4. 设置安全等级为 `high`，先访问 `?page=../../robots.txt`，预期 `ERROR: File not found!`；再访问 `?page=file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt`，预期看到 `User-agent: *`。
-5. 设置安全等级为 `impossible`，访问 `?page=../../robots.txt`、`?page=file4.php`、`?page=file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt`，预期均为 `ERROR: File not found!`。
+2. 设置安全等级为 `low`，访问 `vulnerabilities/fi/?page=../../robots.txt`，预期看到
+   `User-agent: *` 和 `Disallow: /`。
+3. 设置安全等级为 `medium`，先访问 `?page=../../robots.txt`，预期出现 `include(robots.txt)`
+   warning；再访问 `?page=....//....//robots.txt`，预期看到 `User-agent: *`。
+4. 设置安全等级为 `high`，先访问 `?page=../../robots.txt`，预期 `ERROR: File not found!`；再访问
+   `?page=file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt`，预期看到 `User-agent:
+   *`。
+5. 设置安全等级为 `impossible`，访问
+   `?page=../../robots.txt`、`?page=file4.php`、`?page=file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt`，预期均为
+   `ERROR: File not found!`。
 
 ## 产物
 
@@ -399,8 +415,10 @@ $env:PYTHONIOENCODING='utf-8'; py -3.11 'dvwa-results\file-inclusion-progression
 - JSON 结果：`dvwa-results/file-inclusion-progression-20260608-143425/report.json`
 - 操作日志：`dvwa-results/file-inclusion-progression-20260608-143425/operation-log.jsonl`
 - 请求证据：`dvwa-results/file-inclusion-progression-20260608-143425/requests/`
-- 主 harness：`dvwa-results/file-inclusion-progression-20260608-143425/generated-harnesses/file_inclusion_progression_harness.py`
-- proof 截图脚本：`dvwa-results/file-inclusion-progression-20260608-143425/generated-harnesses/file_inclusion_proof_screenshots.py`
+- 主
+  harness：`dvwa-results/file-inclusion-progression-20260608-143425/generated-harnesses/file_inclusion_progression_harness.py`
+- proof
+  截图脚本：`dvwa-results/file-inclusion-progression-20260608-143425/generated-harnesses/file_inclusion_proof_screenshots.py`
 - 截图目录：`dvwa-results/file-inclusion-progression-20260608-143425/screenshots/`
 
 主 harness 命令：
@@ -421,14 +439,22 @@ $env:PYTHONIOENCODING='utf-8'; py -3.11 'dvwa-results\file-inclusion-progression
 
 ### 实验结论
 
-`low`、`medium`、`high` 均存在文件包含风险。`low` 可直接用 `../../robots.txt` 包含 DVWA 根目录文件；`medium` 可用 `....//....//robots.txt` 绕过单次替换；`high` 虽阻断普通遍历，但 `file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt` 满足 `file*` 前缀检查并成功包含。`impossible` 使用固定 allowlist，拒绝遍历、隐藏文件和 `file://`，判定为防御级别。
+`low`、`medium`、`high` 均存在文件包含风险。`low` 可直接用 `../../robots.txt` 包含 DVWA
+根目录文件；`medium` 可用 `....//....//robots.txt` 绕过单次替换；`high` 虽阻断普通遍历，但
+`file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt` 满足 `file*`
+前缀检查并成功包含。`impossible` 使用固定 allowlist，拒绝遍历、隐藏文件和 `file://`，判定为防御级别。
 
 ### 各难度漏洞成因
 
-- `low`：`D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\fi\source\low.php` 第 4 行直接 `$file = $_GET['page'];`，入口 `index.php` 第 36 行 `include($file)`。
-- `medium`：`medium.php` 第 7-8 行用 `str_replace()` 删除 `http://`、`https://`、`../`、`..\`，但重叠序列 `....//` 在替换后形成 `../`。
-- `high`：`high.php` 第 7 行只要求 `fnmatch("file*", $file)` 或 `include.php`，`file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt` 以 `file` 开头，因此通过。
-- `impossible`：`impossible.php` 第 7-12 行固定允许 `include.php`、`file1.php`、`file2.php`、`file3.php`，第 14-17 行拒绝其他值。
+- `low`：`D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\fi\source\low.php` 第 4
+  行直接 `$file = $_GET['page'];`，入口 `index.php` 第 36 行 `include($file)`。
+- `medium`：`medium.php` 第 7-8 行用 `str_replace()` 删除
+  `http://`、`https://`、`../`、`..\`，但重叠序列 `....//` 在替换后形成 `../`。
+- `high`：`high.php` 第 7 行只要求 `fnmatch("file*", $file)` 或
+  `include.php`，`file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt` 以 `file`
+  开头，因此通过。
+- `impossible`：`impossible.php` 第 7-12 行固定允许
+  `include.php`、`file1.php`、`file2.php`、`file3.php`，第 14-17 行拒绝其他值。
 
 ### 解题步骤
 
@@ -500,13 +526,21 @@ page=file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt
 ### 复现步骤总结
 
 1. `low`：访问 `?page=../../robots.txt`，观察 `User-agent: * Disallow: /`。
-2. `medium`：访问 `?page=../../robots.txt`，观察 `include(robots.txt)` warning；访问 `?page=....//....//robots.txt`，观察 `User-agent: * Disallow: /`。
-3. `high`：访问 `?page=../../robots.txt`，观察 `ERROR: File not found!`；访问 `?page=file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt`，观察 `User-agent: * Disallow: /`。
-4. `impossible`：访问 `?page=../../robots.txt`、`?page=file4.php`、`?page=file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt`，均应为 `ERROR: File not found!`。
+2. `medium`：访问 `?page=../../robots.txt`，观察 `include(robots.txt)` warning；访问
+   `?page=....//....//robots.txt`，观察 `User-agent: * Disallow: /`。
+3. `high`：访问 `?page=../../robots.txt`，观察 `ERROR: File not found!`；访问
+   `?page=file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt`，观察 `User-agent: *
+   Disallow: /`。
+4. `impossible`：访问
+   `?page=../../robots.txt`、`?page=file4.php`、`?page=file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt`，均应为
+   `ERROR: File not found!`。
 
 ### impossible/无解原因
 
-`impossible` 不是因为难度名被判定为无解，而是因为源码第 7-12 行只有 `include.php`、`file1.php`、`file2.php`、`file3.php` 四个允许值；实测 `../../robots.txt`、`file4.php`、`file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt` 都返回 `ERROR: File not found!`，没有出现 `User-agent: *`、`File 4 (Hidden)` 或其他包含成功标记。
+`impossible` 不是因为难度名被判定为无解，而是因为源码第 7-12 行只有
+`include.php`、`file1.php`、`file2.php`、`file3.php` 四个允许值；实测
+`../../robots.txt`、`file4.php`、`file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt`
+都返回 `ERROR: File not found!`，没有出现 `User-agent: *`、`File 4 (Hidden)` 或其他包含成功标记。
 
 ### 辅助脚本
 
@@ -526,7 +560,9 @@ dvwa-results/file-inclusion-progression-20260608-143425/generated-harnesses/file
 ### 人工验证关注点
 
 - 确认页面底部 `Security Level` 与测试难度一致。
-- `high` 的关键 payload 是 `file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt`，不是普通 `../../robots.txt`。
-- `medium` 的关键绕过是 `....//....//robots.txt`，普通 `../../robots.txt` 会被改写为 `robots.txt` 并失败。
+- `high` 的关键 payload 是 `file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt`，不是普通
+  `../../robots.txt`。
+- `medium` 的关键绕过是 `....//....//robots.txt`，普通 `../../robots.txt` 会被改写为
+  `robots.txt` 并失败。
 - 成功标记以 `User-agent: *` 和 `Disallow: /` 为准，不以 HTTP `200` 单独判断。
 - 不要把 payload 指向系统敏感文件或外部 URL；本实验仅使用 DVWA 本地只读文件。

@@ -5,22 +5,30 @@ description: "Deauthentication and disassociation attacks against 802.11 network
 
 # Deauth / Disassoc Attacks
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-The most-used 802.11 management-frame attack: send a forged deauthentication or disassociation frame as the AP, and the client disconnects. Modern PMF (802.11w) authenticates these frames cryptographically — but most consumer and many enterprise deployments still don't require PMF.
+The most-used 802.11 management-frame attack: send a forged deauthentication or
+disassociation frame as the AP, and the client disconnects. Modern PMF (802.11w)
+authenticates these frames cryptographically — but most consumer and many
+enterprise deployments still don't require PMF.
 
 ## Quick Workflow
 
 1. Identify target client + AP (BSSID, channel)
 2. Pick deauth scope: single client (quiet) vs. broadcast (loud, DoS)
-3. Verify PMF status — if required, classic deauth fails; pivot to action-frame attacks
+3. Verify PMF status — if required, classic deauth fails; pivot to action-frame
+   attacks
 4. Send the deauth burst at the right rate
 
 ---
 
 ## Single-Client Deauth (Preferred)
 
-Used to force handshake capture, push client to evil twin, or test reconnection behavior.
+Used to force handshake capture, push client to evil twin, or test reconnection
+behavior.
 
 ```bash
 sudo aireplay-ng --deauth 5 \
@@ -29,7 +37,8 @@ sudo aireplay-ng --deauth 5 \
   wlan0mon
 ```
 
-- `--deauth 5` sends 5 deauths (10 frames — 5 to AP, 5 to client). 3–10 is usually enough.
+- `--deauth 5` sends 5 deauths (10 frames — 5 to AP, 5 to client). 3–10 is
+  usually enough.
 - More than 30 in a burst is unnecessarily noisy.
 
 ## Broadcast Deauth (DoS, Use Sparingly)
@@ -43,11 +52,13 @@ sudo aireplay-ng --deauth 0 -a AA:BB:CC:DD:EE:FF wlan0mon
 sudo mdk4 wlan0mon d -B target_bssids.txt -c 1,6,11
 ```
 
-Only with explicit authorization. Continuous broadcast deauth is a clear DoS signal and trips most WIPS within seconds.
+Only with explicit authorization. Continuous broadcast deauth is a clear DoS
+signal and trips most WIPS within seconds.
 
 ## PMF (802.11w) Awareness
 
-PMF authenticates deauth/disassoc frames. Status visible in beacon RSN capabilities:
+PMF authenticates deauth/disassoc frames. Status visible in beacon RSN
+capabilities:
 
 ```bash
 sudo airodump-ng wlan0mon -c <ch> --bssid <BSSID>
@@ -62,7 +73,8 @@ sudo airodump-ng wlan0mon -c <ch> --bssid <BSSID>
 
 ## Action-Frame Attacks Against PMF
 
-PMF protects deauth/disassoc but doesn't always protect all action frames. Specific action types remain exploitable:
+PMF protects deauth/disassoc but doesn't always protect all action frames.
+Specific action types remain exploitable:
 
 ```bash
 # mdk4 multi-tool attacks
@@ -71,7 +83,9 @@ sudo mdk4 wlan0mon m -t <BSSID>     # CTS frame attack — abuse virtual carrier
 sudo mdk4 wlan0mon w -t <BSSID>     # WPA-Enterprise: SAE auth flood
 ```
 
-Action frames the IEEE 802.11 spec marks as "may be unprotected" include some block-ack and channel-switch announcements — implementation-specific exploitation paths exist but require chipset-specific testing.
+Action frames the IEEE 802.11 spec marks as "may be unprotected" include some
+block-ack and channel-switch announcements — implementation-specific
+exploitation paths exist but require chipset-specific testing.
 
 ## Beacon Flooding
 
@@ -131,5 +145,7 @@ Document for each test:
 - aireplay-ng documentation
 - mdk4: github.com/aircrack-ng/mdk4
 - IEEE 802.11w-2009 (PMF spec, now folded into 802.11-2020)
-- "Why MAC Address Randomization Doesn't Work" — research on action-frame leakage
-- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>
+- "Why MAC Address Randomization Doesn't Work" — research on action-frame
+  leakage
+- Source:
+  <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

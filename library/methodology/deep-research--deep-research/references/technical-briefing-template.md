@@ -1,6 +1,8 @@
 # Technical Briefing Template
 
-Use when synthesizing 5 research lane outputs into final technical briefing. Every section mandatory — if unavailable, state "Not found — research gap" rather than omitting.
+Use when synthesizing 5 research lane outputs into final technical briefing.
+Every section mandatory — if unavailable, state "Not found — research gap"
+rather than omitting.
 
 ---
 

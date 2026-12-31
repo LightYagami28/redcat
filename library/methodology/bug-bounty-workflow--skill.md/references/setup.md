@@ -1,10 +1,13 @@
 # Deepseek & Local Tool Setup
 
-This reference file is included in BountyForge bundles so the skill can use Deepseek CLI setup and local tooling guidance, not just display it in the README.
+This reference file is included in BountyForge bundles so the skill can use
+Deepseek CLI setup and local tooling guidance, not just display it in the
+README.
 
 ## Deepseek Claude CLI setup (Mac/Linux)
 
-Set these environment variables in your project shell or project file before starting Claude Code:
+Set these environment variables in your project shell or project file before
+starting Claude Code:
 
 ```bash
 export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
@@ -23,11 +26,14 @@ Then export the Deepseek project binding temporarily inside your repo:
 deepseek export --project . --key "$ANTHROPIC_AUTH_TOKEN" --mode pro
 ```
 
-If you want this to be project-local, add the same export block to a shell startup file inside the repo, such as `.env`, `project.env`, or your custom Claude project file.
+If you want this to be project-local, add the same export block to a shell
+startup file inside the repo, such as `.env`, `project.env`, or your custom
+Claude project file.
 
 ## Deepseek setup (Windows PowerShell)
 
-For Windows PowerShell, apply the variables to the current session and export the project:
+For Windows PowerShell, apply the variables to the current session and export
+the project:
 
 ```powershell
 $env:ANTHROPIC_BASE_URL = "https://api.deepseek.com/anthropic"
@@ -46,7 +52,8 @@ For persistence, add the same variables to your PowerShell profile.
 
 ## Local CLI tooling support
 
-When Claude Code execution is enabled, BountyForge can orchestrate and call available local tools directly.
+When Claude Code execution is enabled, BountyForge can orchestrate and call
+available local tools directly.
 
 Recommended tools:
 
@@ -61,11 +68,13 @@ Recommended tools:
 - `zap`
 - `burpsuite`
 
-Enable local execution and make sure the tools are on `PATH` so the skill can run discovery, fuzzing, payload generation, and verification steps.
+Enable local execution and make sure the tools are on `PATH` so the skill can
+run discovery, fuzzing, payload generation, and verification steps.
 
 ## Coverage and payload strategy
 
-BountyForge is designed to search for a broad range of web and API vulnerabilities with unlimited payload variation, including:
+BountyForge is designed to search for a broad range of web and API
+vulnerabilities with unlimited payload variation, including:
 
 - open redirect
 - CSV injection
@@ -83,4 +92,5 @@ BountyForge is designed to search for a broad range of web and API vulnerabiliti
 - session fixation
 - business logic abuse
 
-The skill uses this reference setup to reason about environment configuration and local tooling availability while building reports.
+The skill uses this reference setup to reason about environment configuration
+and local tooling availability while building reports.

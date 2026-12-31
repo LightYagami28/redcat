@@ -12,9 +12,14 @@ tags: [password, spray, methodology, redteam]
 
 > **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.**
 
-Password spraying is the highest-ROI credential attack: one (or few) passwords tried against many users. It's quiet, avoids lockouts, and succeeds where traditional brute force fails. This skill consolidates every spray vector, enumeration technique, pattern, and protocol across the entire skill catalog.
+Password spraying is the highest-ROI credential attack: one (or few) passwords
+tried against many users. It's quiet, avoids lockouts, and succeeds where
+traditional brute force fails. This skill consolidates every spray vector,
+enumeration technique, pattern, and protocol across the entire skill catalog.
 
-**This is a methodology skill.** Protocol-specific details live in their respective skills — cross-reference them for deep dives. This skill covers the **universal spray pipeline** that applies everywhere.
+**This is a methodology skill.** Protocol-specific details live in their
+respective skills — cross-reference them for deep dives. This skill covers the
+**universal spray pipeline** that applies everywhere.
 
 ## When to Use
 
@@ -23,7 +28,8 @@ Password spraying is the highest-ROI credential attack: one (or few) passwords t
 - After `hunt-ntlm-info` reveals AD domain/UPN format — feed into spray
 - After `hunt-ldap` enumerates sAMAccountNames — feed into spray
 - After `js-secrets-extraction` finds email patterns — feed into spray
-- OneDrive 302/404 enum (from `m365-entra-attack`) confirms licensed users — spray them
+- OneDrive 302/404 enum (from `m365-entra-attack`) confirms licensed users —
+  spray them
 - Any leaked credential dump from client — validate against all services
 - Active-attacker detection via Smart Lockout differential
 
@@ -41,7 +47,8 @@ Phase 5: INTERPRET RESULTS   → error code differential → finding or discard
 
 ## Phase 1 — User Enumeration
 
-The spray is only as good as the user list. Gather usernames BEFORE touching any auth endpoint.
+The spray is only as good as the user list. Gather usernames BEFORE touching any
+auth endpoint.
 
 ### Universal Enumeration Sources
 
@@ -113,8 +120,10 @@ done
 ### Smart Lockout Math (Microsoft Entra ID — from `m365-entra-attack`)
 
 - **Default**: 10 failed sign-ins in 10 minutes → 1-minute lockout
-- **Counter shared across ALL auth flows** (ROPC + SAML + IMAP + EWS + SMTP + device-code)
-- **Mathematical guarantee**: with ≤1 attempt per user, you CANNOT cause Smart Lockout (1 < 10)
+- **Counter shared across ALL auth flows** (ROPC + SAML + IMAP + EWS + SMTP +
+  device-code)
+- **Mathematical guarantee**: with ≤1 attempt per user, you CANNOT cause Smart
+  Lockout (1 < 10)
 - **Any AADSTS50053 observed = PRE-EXISTING external attacker** → SOC finding
 
 ```python
@@ -124,7 +133,8 @@ HARD_CAP = 1  # per user per engagement LIFETIME — never higher
 ### Okta Lockout
 
 - **Default**: 10 failed sign-ins (configurable, some orgs: 3)
-- Discipline: ≤2 attempts per user lifetime (safer than Entra's 1 because Okta lockout can be 3)
+- Discipline: ≤2 attempts per user lifetime (safer than Entra's 1 because Okta
+  lockout can be 3)
 
 ### Exchange/OWA Rate Limit Test
 
@@ -157,11 +167,15 @@ done
 
 ### The Complexity Backfire (CRITICAL INSIGHT)
 
-Password complexity policies (uppercase + lowercase + digit + special) produce MORE predictable passwords, not less. The human pattern is always the same: **Uppercase first letter + lowercase word + digit at end + ! at end**.
+Password complexity policies (uppercase + lowercase + digit + special) produce
+MORE predictable passwords, not less. The human pattern is always the same:
+**Uppercase first letter + lowercase word + digit at end + ! at end**.
 
-Observations from PACK analysis (Kacherginsky, 2013) across RockYou, LinkedIn, MySpace, Stratfor, Singles.org, FaithWriters, phpBB:
+Observations from PACK analysis (Kacherginsky, 2013) across RockYou, LinkedIn,
+MySpace, Stratfor, Singles.org, FaithWriters, phpBB:
 
-1. **`:` (no transformation)** — 2-25% of all passwords are straight dictionary words
+1. **`:` (no transformation)** — 2-25% of all passwords are straight dictionary
+   words
 2. **`$1` (append "1")** — 0.5-5.5% of all passwords
 3. **`$1 $2 $3`** — 0.1-0.6%
 4. **`$1 $2`** — 0.08-0.5%
@@ -285,7 +299,8 @@ netexec smb 10.10.10.5 -u administrator -p 'P@ssw0rd!'
 
 ## Phase 5 — Error Code Differentials
 
-The difference between "wrong password" and "correct password but blocked" is everything. The latter is a confirmed finding even without a token.
+The difference between "wrong password" and "correct password but blocked" is
+everything. The latter is a confirmed finding even without a token.
 
 ### AADSTS Codes (M365/Entra — from `m365-entra-attack`)
 
@@ -301,7 +316,10 @@ The difference between "wrong password" and "correct password but blocked" is ev
 | **AADSTS530003** | Device-state required | ✅ YES | **VALID** |
 
 **CRITICAL TRAP — ROPC substring false-positive:**
-When CA requires MFA, the error body includes `"claims":{"access_token":{"capolids":...}}`. A loose substring check `if "access_token" in raw_body` will false-positive every MFA-blocked attempt. **Always parse JSON, then check `if "access_token" in parsed_dict`.**
+When CA requires MFA, the error body includes
+`"claims":{"access_token":{"capolids":...}}`. A loose substring check `if
+"access_token" in raw_body` will false-positive every MFA-blocked attempt.
+**Always parse JSON, then check `if "access_token" in parsed_dict`.**
 
 ### Okta Codes (from `okta-attack`)
 
@@ -330,34 +348,49 @@ When CA requires MFA, the error body includes `"claims":{"access_token":{"capoli
 ### Must Do
 
 - **State file with atomic writes**: per-user attempt counter (JSON)
-- **Engagement journal**: JSONL log of every attempt (timestamp, email, password first 4 chars, status, AADSTS code)
+- **Engagement journal**: JSONL log of every attempt (timestamp, email, password
+  first 4 chars, status, AADSTS code)
 - **IP rotation log**: per-day: date, src-ip, ISP-AS, operator-handle, round
-- **Test ALL tenants**: sister domains often have separate Entra tenants with different password policies
-- **Kill switch**: stop run if LOCKED count exceeds threshold (suggests pre-existing attacker or miscount)
-- **Leaked creds FIRST**: each is 1 cap-attempt against the strongest guess for that user
+- **Test ALL tenants**: sister domains often have separate Entra tenants with
+  different password policies
+- **Kill switch**: stop run if LOCKED count exceeds threshold (suggests
+  pre-existing attacker or miscount)
+- **Leaked creds FIRST**: each is 1 cap-attempt against the strongest guess for
+  that user
 
 ### Anti-Patterns (Don't Do These)
 
-- **DON'T** use leaked cred across multiple resources — burns cap with no marginal benefit when CA blocks
+- **DON'T** use leaked cred across multiple resources — burns cap with no
+  marginal benefit when CA blocks
 - **DON'T** retry after AADSTS50053 — account is locked
-- **DON'T** spray >30 req/sec sustained to login.microsoftonline.com — IP flagged for credential-stuffing
-- **DON'T** use Entra-style spray pace on Okta — anti-automation is tuner-different
-- **DON'T** retract a CA-block finding — AADSTS53003/50076/50079 = password is correct
-- **DON'T** skip user enumeration — spraying without known-valid usernames is blind noise
-- **DON'T** use RockYou2024 — 98% garbage (hashes, truncated strings, unicode junk)
-- **DON'T** spray a user more than HARD_CAP times across the entire engagement lifetime
-- **DON'T** confuse `*.oktapreview.com` with production — preview is non-prod, different severity
+- **DON'T** spray >30 req/sec sustained to login.microsoftonline.com — IP
+  flagged for credential-stuffing
+- **DON'T** use Entra-style spray pace on Okta — anti-automation is
+  tuner-different
+- **DON'T** retract a CA-block finding — AADSTS53003/50076/50079 = password is
+  correct
+- **DON'T** skip user enumeration — spraying without known-valid usernames is
+  blind noise
+- **DON'T** use RockYou2024 — 98% garbage (hashes, truncated strings, unicode
+  junk)
+- **DON'T** spray a user more than HARD_CAP times across the entire engagement
+  lifetime
+- **DON'T** confuse `*.oktapreview.com` with production — preview is non-prod,
+  different severity
 
 ### Active-Attacker Detection (Highest-Impact Byproduct)
 
-The Smart Lockout math guarantee (1 < 10) doubles as an active-attacker detector:
+The Smart Lockout math guarantee (1 < 10) doubles as an active-attacker
+detector:
 
 1. Cap: 1 attempt per user
 2. Observe AADSTS50053 (LOCKED) on multiple users
 3. **You did not cause these locks** (1 < 10 = mathematically impossible)
 4. **An external attacker is actively spraying the tenant RIGHT NOW**
-5. Cluster locked users alphabetically → clustering = attacker using sorted username list
-6. Diff lockout count between spray-start and spray-end → new locks = attacker active during your session
+5. Cluster locked users alphabetically → clustering = attacker using sorted
+   username list
+6. Diff lockout count between spray-start and spray-end → new locks = attacker
+   active during your session
 7. Document locked email list as SOC-actionable finding
 
 ---
@@ -408,24 +441,37 @@ All tests verify password spray readiness.
 
 ## Pitfalls
 
-- **Spraying without lockout policy knowledge** — Entra ID Smart Lockout, Okta lockout, and on-prem AD lockout all work differently. Know the threshold before spraying.
-- **One-password spray** — spraying only "Password123" is nearly useless. Use a targeted list of 2-4 high-probability passwords per org.
-- **Spray without user enumeration first** — validating usernames before spraying reduces noise and lockout risk. Always enum first.
-- **Timing-based account validation** — password spray timing differentials can confirm valid accounts. Measure carefully with n>=10 samples.
-- **OAuth/Modern Auth spray** — modern auth endpoints (OAuth2 token endpoint) have different lockout behavior than legacy endpoints. Test both paths.
+- **Spraying without lockout policy knowledge** — Entra ID Smart Lockout, Okta
+  lockout, and on-prem AD lockout all work differently. Know the threshold
+  before spraying.
+- **One-password spray** — spraying only "Password123" is nearly useless. Use a
+  targeted list of 2-4 high-probability passwords per org.
+- **Spray without user enumeration first** — validating usernames before
+  spraying reduces noise and lockout risk. Always enum first.
+- **Timing-based account validation** — password spray timing differentials can
+  confirm valid accounts. Measure carefully with n>=10 samples.
+- **OAuth/Modern Auth spray** — modern auth endpoints (OAuth2 token endpoint)
+  have different lockout behavior than legacy endpoints. Test both paths.
 
 ---
 
 ## Related Skills
 
-- **`m365-entra-attack`** — M365-specific ROPC validation, AADSTS code reference, OneDrive user enumeration, Smart Lockout math, tenant discovery
-- **`okta-attack`** — Okta-specific spray endpoint, error codes, factor enumeration, lockout discipline
-- **`exchange-owa-attack`** — OWA rate-limit testing, Basic Auth spray, NTLM Type-2 domain extraction, government naming patterns
-- **`hunt-brute-force`** — Four rate-limit states, shadow-throttle detection, IP rotation bypass, OTP brute methodology
-- **`hunt-auth-bypass`** — Legacy Protocol Matrix (WordPress XMLRPC, Citrix, F5, Atlassian spray endpoints)
-- **`hunt-sharepoint`** — SharePoint SOAP Authentication.asmx anonymous credential brute-force (no rate limit)
+- **`m365-entra-attack`** — M365-specific ROPC validation, AADSTS code
+  reference, OneDrive user enumeration, Smart Lockout math, tenant discovery
+- **`okta-attack`** — Okta-specific spray endpoint, error codes, factor
+  enumeration, lockout discipline
+- **`exchange-owa-attack`** — OWA rate-limit testing, Basic Auth spray, NTLM
+  Type-2 domain extraction, government naming patterns
+- **`hunt-brute-force`** — Four rate-limit states, shadow-throttle detection, IP
+  rotation bypass, OTP brute methodology
+- **`hunt-auth-bypass`** — Legacy Protocol Matrix (WordPress XMLRPC, Citrix, F5,
+  Atlassian spray endpoints)
+- **`hunt-sharepoint`** — SharePoint SOAP Authentication.asmx anonymous
+  credential brute-force (no rate limit)
 - **`hunt-ldap`** — sAMAccountName enumeration → spray target list
 - **`hunt-ntlm-info`** — NTLM Type-2 → UPN format → credential format for spray
 - **`hunt-mfa-bypass`** — Spray → MFA challenge → bypass chain
-- **`mid-engagement-ir-detection`** — Active-attacker detection via Smart Lockout lockout differential
+- **`mid-engagement-ir-detection`** — Active-attacker detection via Smart
+  Lockout lockout differential
 - **`hunt-wordpress`** — REST API user enumeration → spray target list

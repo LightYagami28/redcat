@@ -22,9 +22,12 @@ Score against:
 
 - reproducibility: exact steps, accounts, URLs, headers, and stable artifacts
 - impact proof: real capability demonstrated without prohibited access
-- severity fit: CVSS/vector matches the proven final state, not the hoped-for chain
+- severity fit: CVSS/vector matches the proven final state, not the hoped-for
+  chain
 - novelty: dupcheck considered and prior art handled
-- evidence hygiene: screenshots, recordings, PoC paths, and request/response pairs exist on disk
+- evidence hygiene: screenshots, recordings, PoC paths, and request/response
+  pairs exist on disk
 - triage empathy: title, summary, and remediation let the program act fast
 
-If any artifact is missing, say exactly what command or capture step fixes it. Do not let a fluent report compensate for weak proof.
+If any artifact is missing, say exactly what command or capture step fixes it.
+Do not let a fluent report compensate for weak proof.

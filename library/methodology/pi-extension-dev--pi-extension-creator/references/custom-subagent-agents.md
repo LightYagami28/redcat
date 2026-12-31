@@ -1,6 +1,7 @@
 # Custom Subagent Agents
 
-Use this when creating, reviewing, or packaging markdown agents for Pi subagent extensions.
+Use this when creating, reviewing, or packaging markdown agents for Pi subagent
+extensions.
 
 ## Contents
 
@@ -20,13 +21,22 @@ Use this when creating, reviewing, or packaging markdown agents for Pi subagent 
 
 ## Decision Rules
 
-- Pi core does not ship built-in subagents. Treat agents as resources consumed by an installed subagent extension.
-- Default to `nicobailon/pi-subagents` when `npm:pi-subagents` is installed. It supports named agents, builtins, chains, background runs, fork context, package agents, overrides, acceptance gates, and optional intercom.
-- Use `pi-fork` for same-persona branch-aware investigation that should inherit the active session. It does not read markdown agent files.
-- Keep the main Pi session as supervisor unless the user explicitly wants a child that can spawn children.
-- Use a custom agent when a reusable role, tool boundary, model choice, context mode, or output contract is stable across tasks.
-- Use `agentOverrides` for small builtin tweaks. Create a markdown agent with the same runtime name when the role changes substantially.
-- Let supervisor agents choose per-task models. Children may use a different provider/model than the parent when the subagent extension accepts a `model` override.
+- Pi core does not ship built-in subagents. Treat agents as resources consumed
+  by an installed subagent extension.
+- Default to `nicobailon/pi-subagents` when `npm:pi-subagents` is installed. It
+  supports named agents, builtins, chains, background runs, fork context,
+  package agents, overrides, acceptance gates, and optional intercom.
+- Use `pi-fork` for same-persona branch-aware investigation that should inherit
+  the active session. It does not read markdown agent files.
+- Keep the main Pi session as supervisor unless the user explicitly wants a
+  child that can spawn children.
+- Use a custom agent when a reusable role, tool boundary, model choice, context
+  mode, or output contract is stable across tasks.
+- Use `agentOverrides` for small builtin tweaks. Create a markdown agent with
+  the same runtime name when the role changes substantially.
+- Let supervisor agents choose per-task models. Children may use a different
+  provider/model than the parent when the subagent extension accepts a `model`
+  override.
 
 ## Locations and Precedence
 
@@ -46,13 +56,15 @@ Collision rules:
 - Project beats user.
 - User/project agents beat package and builtin agents.
 - A same-named user or project agent overrides a builtin.
-- Package names can namespace runtime names. Use this for reusable bundles that should not collide with common names.
+- Package names can namespace runtime names. Use this for reusable bundles that
+  should not collide with common names.
 
 Official Pi example behavior is narrower:
 
 - User agents: `~/.pi/agent/agents/*.md`.
 - Project agents: nearest `.pi/agents/*.md`.
-- Default `agentScope` is `user`; project agents load only with `agentScope: "project"` or `"both"`.
+- Default `agentScope` is `user`; project agents load only with `agentScope:
+  "project"` or `"both"`.
 
 ## Agent File Contract
 
@@ -129,15 +141,21 @@ Output:
 
 Design rules:
 
-- Write the body for a cold child. Restate every non-obvious constraint in the delegated task, body, skill, or default reads.
-- Put "review-only", "read-only", or "single writer thread" boundaries in both `tools` and prose.
-- Do not let every agent see `subagent`. Only fanout/coordinator agents should include it.
-- Prefer lowercase Pi tool names: `read`, `grep`, `find`, `ls`, `bash`, `edit`, `write`, `subagent`, `intercom`, `contact_supervisor`.
-- Use `systemPromptMode: replace` for specialists. Use `append` only for a child that should act like the parent plus extra instructions.
+- Write the body for a cold child. Restate every non-obvious constraint in the
+  delegated task, body, skill, or default reads.
+- Put "review-only", "read-only", or "single writer thread" boundaries in both
+  `tools` and prose.
+- Do not let every agent see `subagent`. Only fanout/coordinator agents should
+  include it.
+- Prefer lowercase Pi tool names: `read`, `grep`, `find`, `ls`, `bash`, `edit`,
+  `write`, `subagent`, `intercom`, `contact_supervisor`.
+- Use `systemPromptMode: replace` for specialists. Use `append` only for a child
+  that should act like the parent plus extra instructions.
 
 ## Supervisor Pattern
 
-Put supervisor behavior in the parent session's instruction files, not in a default child.
+Put supervisor behavior in the parent session's instruction files, not in a
+default child.
 
 Good global supervisor file:
 
@@ -219,42 +237,59 @@ Use fork context for:
 `nicobailon/pi-subagents` behavior:
 
 - `context: "fork"` creates a real branched session from the parent leaf.
-- If any requested agent has `defaultContext: fork` and the call omits `context`, the invocation uses forked context.
-- `context: "fork"` fails fast when the parent session cannot be persisted or branched; it should not silently downgrade.
+- If any requested agent has `defaultContext: fork` and the call omits
+  `context`, the invocation uses forked context.
+- `context: "fork"` fails fast when the parent session cannot be persisted or
+  branched; it should not silently downgrade.
 
 `pi-fork` behavior:
 
 - The child receives the active session branch and a final task message.
 - It does not apply a custom agent markdown persona.
-- Use it for dense `Result`, `Output`, `Evidence`, `Learnings` reports from the same persona/context.
+- Use it for dense `Result`, `Output`, `Evidence`, `Learnings` reports from the
+  same persona/context.
 
 ## Model Routing
 
-Pi model availability is runtime state. Do not hardcode a global catalog in agent docs.
+Pi model availability is runtime state. Do not hardcode a global catalog in
+agent docs.
 
 Ways to inspect models:
 
 - Shell: `pi --list-models`
-- Filtered shell: `pi --list-models <search>`, for example `pi --list-models sonnet` or `pi --list-models openrouter`
-- Extension/RPC code: use `ctx.modelRegistry.getAvailable()` or the RPC `get_available_models` command when building a structured extension
+- Filtered shell: `pi --list-models <search>`, for example `pi --list-models
+  sonnet` or `pi --list-models openrouter`
+- Extension/RPC code: use `ctx.modelRegistry.getAvailable()` or the RPC
+  `get_available_models` command when building a structured extension
 
 Supervisor rules:
 
-- Pick `provider/model` and thinking effort per delegated task when capability, cost, context, vision, provider trust, reasoning depth, or latency matters.
-- Omit `model` or use `inherit` only when the parent model is already the right fit.
-- Use full `provider/model` strings when available. Bare model IDs are safe only when unique in the registry.
-- In execution calls, express per-task effort as a model suffix, such as `anthropic/claude-sonnet-4-5:high`.
-- In agent markdown or `agentOverrides`, use `thinking` to append a default suffix at runtime unless the model string already has one.
-- Re-check the registry after login/logout, settings changes, package changes, or model failures.
+- Pick `provider/model` and thinking effort per delegated task when capability,
+  cost, context, vision, provider trust, reasoning depth, or latency matters.
+- Omit `model` or use `inherit` only when the parent model is already the right
+  fit.
+- Use full `provider/model` strings when available. Bare model IDs are safe only
+  when unique in the registry.
+- In execution calls, express per-task effort as a model suffix, such as
+  `anthropic/claude-sonnet-4-5:high`.
+- In agent markdown or `agentOverrides`, use `thinking` to append a default
+  suffix at runtime unless the model string already has one.
+- Re-check the registry after login/logout, settings changes, package changes,
+  or model failures.
 
 Selection heuristics:
 
-- `:off`, `:minimal`, `:low`: grep-heavy scouting, formatting, simple summaries, obvious test triage.
-- `:medium`: normal implementation, investigation, and synthesis that need judgment.
-- `:high`, `:xhigh`: exploit chains, hard debugging, architecture, adversarial review, multi-step implementation.
-- Large context: broad repository review, long logs, many artifacts, cross-file synthesis.
+- `:off`, `:minimal`, `:low`: grep-heavy scouting, formatting, simple summaries,
+  obvious test triage.
+- `:medium`: normal implementation, investigation, and synthesis that need
+  judgment.
+- `:high`, `:xhigh`: exploit chains, hard debugging, architecture, adversarial
+  review, multi-step implementation.
+- Large context: broad repository review, long logs, many artifacts, cross-file
+  synthesis.
 - Vision: screenshots, diagrams, UI review, image evidence.
-- Trusted/private provider: sensitive source, credentials-adjacent data, client artifacts, exploit material.
+- Trusted/private provider: sensitive source, credentials-adjacent data, client
+  artifacts, exploit material.
 
 Per-call examples:
 
@@ -291,7 +326,9 @@ defaultContext: fresh
 ---
 ```
 
-Do not let ordinary operator prompts select new models at will. Operators should report when the assigned model is inadequate because of context size, vision need, reasoning quality, provider/tool constraint, or sensitive-data policy.
+Do not let ordinary operator prompts select new models at will. Operators should
+report when the assigned model is inadequate because of context size, vision
+need, reasoning quality, provider/tool constraint, or sensitive-data policy.
 
 ## Decomposition and Coaching
 
@@ -299,25 +336,32 @@ Supervisor agents should decompose large work before launching children.
 
 Good child task size:
 
-- One domain, component, exploit path, test suite, artifact family, or review dimension.
+- One domain, component, exploit path, test suite, artifact family, or review
+  dimension.
 - One clear deliverable and success signal.
 - Enough work to justify a separate context window.
 - Small enough for the parent to verify without replaying the whole run.
-- Output bounded by `maxOutput`, `outputMode: "file-only"`, or explicit output files when large.
+- Output bounded by `maxOutput`, `outputMode: "file-only"`, or explicit output
+  files when large.
 
 Avoid:
 
 - One giant "do everything" worker.
 - Many tiny children that only restate setup or duplicate reads.
-- Parallel writers in the same checkout without `worktree: true` or disjoint file ownership.
+- Parallel writers in the same checkout without `worktree: true` or disjoint
+  file ownership.
 - Children coordinating with each other. The parent is the message bus.
 
 Routing:
 
-- Parallel `tasks`: independent scouts, independent review lenses, subsystem-specific searches, competing approaches, or non-overlapping implementation legs.
-- Sequential `chain`: scout -> plan -> implement -> verify -> review, or enumerate -> test hypothesis -> report.
+- Parallel `tasks`: independent scouts, independent review lenses,
+  subsystem-specific searches, competing approaches, or non-overlapping
+  implementation legs.
+- Sequential `chain`: scout -> plan -> implement -> verify -> review, or
+  enumerate -> test hypothesis -> report.
 - Dynamic fanout: only from bounded structured output; set a maximum item count.
-- Direct parent work: quick orientation, final synthesis, and high-impact verification.
+- Direct parent work: quick orientation, final synthesis, and high-impact
+  verification.
 
 Use model/effort by phase:
 
@@ -328,13 +372,20 @@ Use model/effort by phase:
 
 Control capabilities in `npm:pi-subagents`:
 
-- `status` is the normal peek path for live/background runs. It surfaces run ids, progress, nested status, session/artifact paths, and output/log references when available.
-- `resume` nudges or steers an active/revivable run; use it to narrow scope, add evidence requirements, or redirect a stuck child.
-- `interrupt` stops unsafe, out-of-scope, wrong-target, or repeatedly failing runs.
-- `append-step` adds exactly one tail step to a running async chain; it is not a general rewrite of completed/failed work.
+- `status` is the normal peek path for live/background runs. It surfaces run
+  ids, progress, nested status, session/artifact paths, and output/log
+  references when available.
+- `resume` nudges or steers an active/revivable run; use it to narrow scope, add
+  evidence requirements, or redirect a stuck child.
+- `interrupt` stops unsafe, out-of-scope, wrong-target, or repeatedly failing
+  runs.
+- `append-step` adds exactly one tail step to a running async chain; it is not a
+  general rewrite of completed/failed work.
 - Attention notices can tell the parent when to inspect, nudge, or interrupt.
 
-Foreground runs support live progress. In TUI, expanded live detail is a human UI affordance; agent-visible steering should rely on `status`, result details, saved outputs, and control actions.
+Foreground runs support live progress. In TUI, expanded live detail is a human
+UI affordance; agent-visible steering should rely on `status`, result details,
+saved outputs, and control actions.
 
 ## Chains and Fanout
 
@@ -395,7 +446,8 @@ reads: review.md
 Apply only the review fixes that are clearly required.
 ```
 
-Use JSON chains when you need parallel groups, worktrees, structured output, or acceptance gates.
+Use JSON chains when you need parallel groups, worktrees, structured output, or
+acceptance gates.
 
 ## Packaging Agents
 
@@ -421,7 +473,8 @@ Minimal package:
 }
 ```
 
-Use both `pi.subagents` and `pi-subagents` when targeting mixed installed versions. Keep paths relative and inside the package.
+Use both `pi.subagents` and `pi-subagents` when targeting mixed installed
+versions. Keep paths relative and inside the package.
 
 Recommended layout:
 
@@ -435,7 +488,8 @@ my-pi-agent-pack/
     +-- implement-and-review.chain.md
 ```
 
-Do not package workstation-specific absolute paths, usernames, provider API keys, or local model names unless the package is private and documented.
+Do not package workstation-specific absolute paths, usernames, provider API
+keys, or local model names unless the package is private and documented.
 
 ## Extension Differences
 
@@ -443,15 +497,20 @@ Do not package workstation-specific absolute paths, usernames, provider API keys
 
 - Tool name: `subagent`.
 - Single call uses `{ agent, task }`.
-- Management actions include `list`, `get`, `create`, `update`, `delete`, `status`, `interrupt`, `resume`, `append-step`, `doctor`.
-- Supports project/user/package/builtin agents, recursive discovery, chains, background runs, fork context, worktrees, intercom bridge, acceptance gates, and builtin `agentOverrides`.
-- Package manifests can expose agents through `pi.subagents.agents` or `pi-subagents.agents`.
+- Management actions include `list`, `get`, `create`, `update`, `delete`,
+  `status`, `interrupt`, `resume`, `append-step`, `doctor`.
+- Supports project/user/package/builtin agents, recursive discovery, chains,
+  background runs, fork context, worktrees, intercom bridge, acceptance gates,
+  and builtin `agentOverrides`.
+- Package manifests can expose agents through `pi.subagents.agents` or
+  `pi-subagents.agents`.
 
 Official Pi example extension:
 
 - Tool name: `subagent`.
 - Single call uses `{ agent, task }`.
-- Supports user/project markdown agents with `name`, `description`, `tools`, `model`, and body prompt.
+- Supports user/project markdown agents with `name`, `description`, `tools`,
+  `model`, and body prompt.
 - Loads project agents only when `agentScope` enables them.
 - Good base for building a small custom extension, not a complete product.
 
@@ -459,23 +518,30 @@ Official Pi example extension:
 
 - Tool name: `Agent`.
 - Spawn call uses `{ subagent_type, prompt, description }`.
-- Custom agent filename is the agent type; frontmatter `name` is not required in examples.
-- Fields include `display_name`, `tools`, `extensions`, `exclude_extensions`, `skills`, `memory`, `disallowed_tools`, `isolation`, `model`, `thinking`, `max_turns`, `prompt_mode`, `inherit_context`, `run_in_background`, `isolated`, `enabled`.
+- Custom agent filename is the agent type; frontmatter `name` is not required in
+  examples.
+- Fields include `display_name`, `tools`, `extensions`, `exclude_extensions`,
+  `skills`, `memory`, `disallowed_tools`, `isolation`, `model`, `thinking`,
+  `max_turns`, `prompt_mode`, `inherit_context`, `run_in_background`,
+  `isolated`, `enabled`.
 
 `@gotgenes/pi-subagents`:
 
 - Tool name: `subagent`.
 - Spawn call uses `{ subagent_type, prompt, description }`.
 - Focused in-process core with typed service API.
-- Removed some upstream fields; worktree isolation and permission policy live in companion packages.
-- Use `permission:` with `@gotgenes/pi-permission-system` instead of old `disallowed_tools`.
+- Removed some upstream fields; worktree isolation and permission policy live in
+  companion packages.
+- Use `permission:` with `@gotgenes/pi-permission-system` instead of old
+  `disallowed_tools`.
 
 `pi-fork`:
 
 - Tool name: `fork`.
 - Call uses `{ task, effort? }`.
 - No markdown agents, no persona registry.
-- Configure effort profiles, child extension loading, offline mode, environment, and cost footer under `pi-fork` settings.
+- Configure effort profiles, child extension loading, offline mode, environment,
+  and cost footer under `pi-fork` settings.
 
 ## Security Checks
 
@@ -485,12 +551,14 @@ Before creating or enabling project-local agents:
 - Keep writer tools out of reviewers and researchers.
 - Do not expose `subagent` to ordinary children.
 - Prefer `context: fresh` for adversarial review to reduce inherited bias.
-- Prefer `context: fork` for implementation only after the parent has a clear approved plan.
+- Prefer `context: fork` for implementation only after the parent has a clear
+  approved plan.
 - Use `worktree: true` for parallel writer agents in the same repo.
 - Add `maxSubagentDepth` to any fanout agent.
 - Do not enable project agents globally for untrusted repos.
 - Keep package agent names namespaced when publishing.
-- Install `pi-intercom` only when live child-to-parent decisions are needed; otherwise avoid extra coordination surface.
+- Install `pi-intercom` only when live child-to-parent decisions are needed;
+  otherwise avoid extra coordination surface.
 
 ## Validation
 
@@ -521,8 +589,10 @@ For packaged agents:
 ## Sources
 
 - Official Pi extensions documentation: `https://pi.dev/docs/latest/extensions`
-- Official Pi subagent example source: `packages/coding-agent/examples/extensions/subagent/`
+- Official Pi subagent example source:
+  `packages/coding-agent/examples/extensions/subagent/`
 - `nicobailon/pi-subagents`: `https://github.com/nicobailon/pi-subagents`
 - `tintinweb/pi-subagents`: `https://github.com/tintinweb/pi-subagents`
-- `gotgenes/pi-packages` / `@gotgenes/pi-subagents`: `https://github.com/gotgenes/pi-packages`
+- `gotgenes/pi-packages` / `@gotgenes/pi-subagents`:
+  `https://github.com/gotgenes/pi-packages`
 - `elpapi42/pi-fork`: `https://github.com/elpapi42/pi-fork`

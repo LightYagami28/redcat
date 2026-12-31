@@ -5,9 +5,13 @@ description: Fetches and extracts payloads from PayloadsAllTheThings on demand. 
 
 # PATT Fetcher
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Fetches payloads from PayloadsAllTheThings on demand. Use `model="haiku"` when spawning for lightweight operation.
+Fetches payloads from PayloadsAllTheThings on demand. Use `model="haiku"` when
+spawning for lightweight operation.
 
 ## URL Map
 
@@ -55,6 +59,7 @@ Fetches payloads from PayloadsAllTheThings on demand. Use `model="haiku"` when s
 
 ## Error Handling
 
-- **404**: PATT may have restructured — check <https://github.com/swisskyrepo/PayloadsAllTheThings>
+- **404**: PATT may have restructured — check
+  <https://github.com/swisskyrepo/PayloadsAllTheThings>
 - **Rate limit**: Use offline files in `payloads/` instead
 - **Unknown category**: Ask caller for direct raw URL

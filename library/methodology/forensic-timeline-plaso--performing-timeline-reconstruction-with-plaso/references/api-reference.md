@@ -2,7 +2,9 @@
 
 ## Overview
 
-Wraps Plaso (log2timeline/psort) via subprocess for forensic super-timeline generation, filtering, export, and automated CSV analysis for activity spikes and source distribution.
+Wraps Plaso (log2timeline/psort) via subprocess for forensic super-timeline
+generation, filtering, export, and automated CSV analysis for activity spikes
+and source distribution.
 
 ## Dependencies
 
@@ -24,7 +26,8 @@ Wraps Plaso (log2timeline/psort) via subprocess for forensic super-timeline gene
 
 Executes log2timeline.py to parse a disk image into a Plaso storage file.
 
-- **Parameters**: `image_path` (str), `storage_file` (str), `parsers` (str, optional), `filter_file` (str, optional)
+- **Parameters**: `image_path` (str), `storage_file` (str), `parsers` (str,
+  optional), `filter_file` (str, optional)
 - **Timeout**: 7200 seconds (2 hours)
 - **Returns**: `dict` with command, returncode, stdout, stderr
 
@@ -39,13 +42,16 @@ Exports timeline from Plaso storage to CSV, JSONL, or dynamic format.
 
 Generates a Plaso filter file targeting key forensic artifacts.
 
-- **Default paths**: winevt, Prefetch, NTUSER.DAT, Chrome, Firefox, MFT, USN Journal, registry
+- **Default paths**: winevt, Prefetch, NTUSER.DAT, Chrome, Firefox, MFT, USN
+  Journal, registry
 
 ### `analyze_timeline_csv(csv_path, max_rows)`
 
-Statistical analysis of exported timeline: source distribution and hourly activity spikes (>3x average).
+Statistical analysis of exported timeline: source distribution and hourly
+activity spikes (>3x average).
 
-- **Returns**: `dict` with `total_events`, `source_counts`, `spike_hours`, `avg_events_per_hour`
+- **Returns**: `dict` with `total_events`, `source_counts`, `spike_hours`,
+  `avg_events_per_hour`
 
 ### `generate_incident_window(storage_file, output_dir, start_date, end_date)`
 
@@ -53,7 +59,8 @@ Exports events within a specific date range for focused analysis.
 
 ### `full_pipeline(image_path, output_dir, parsers, start_date, end_date)`
 
-End-to-end pipeline: log2timeline -> psort export -> CSV analysis -> incident window -> JSONL export.
+End-to-end pipeline: log2timeline -> psort export -> CSV analysis -> incident
+window -> JSONL export.
 
 ## Default Parsers
 

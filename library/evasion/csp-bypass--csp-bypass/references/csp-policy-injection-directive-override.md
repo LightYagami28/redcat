@@ -2,7 +2,10 @@
 
 ## Overview
 
-User-controlled input reflected into `Content-Security-Policy` header — commonly inside `report-uri`/`report-to` — attacker injects semicolon to append arbitrary CSP directives. Edge drops entire policy on invalid syntax; Chrome honours `script-src-elem` overriding existing `script-src`.
+User-controlled input reflected into `Content-Security-Policy` header — commonly
+inside `report-uri`/`report-to` — attacker injects semicolon to append arbitrary
+CSP directives. Edge drops entire policy on invalid syntax; Chrome honours
+`script-src-elem` overriding existing `script-src`.
 
 ## Indicators of Vulnerability
 
@@ -23,7 +26,8 @@ curl -sI "https://target.example.com/page?param=CANARY" | grep -i content-securi
 token=SOMETOKEN;_
 ```
 
-`_` = unrecognized directive → Edge treats policy malformed → drops entirely → unrestricted exec.
+`_` = unrecognized directive → Edge treats policy malformed → drops entirely →
+unrestricted exec.
 
 ### Example
 
@@ -46,7 +50,8 @@ Effect: No effective CSP.
 token=SOMETOKEN;script-src-elem *
 ```
 
-`script-src-elem` in Chrome 75+ takes precedence over `script-src` for `<script>` elements. Wildcard `*` permits any HTTP/HTTPS.
+`script-src-elem` in Chrome 75+ takes precedence over `script-src` for
+`<script>` elements. Wildcard `*` permits any HTTP/HTTPS.
 
 ```http
 GET /page?token=SOMETOKEN;script-src-elem%20* HTTP/1.1
@@ -92,7 +97,9 @@ curl -sI "https://target.example.com/page?token=SOMETOKEN;script-src-elem%20*" |
 
 ## Key Takeaways
 
-- User-controlled values in any part of CSP header = policy injection vector; `report-uri`/`report-to` most common.
-- CSP directives semicolon-delimited → single `;` = sufficient to append attacker directives.
+- User-controlled values in any part of CSP header = policy injection vector;
+  `report-uri`/`report-to` most common.
+- CSP directives semicolon-delimited → single `;` = sufficient to append
+  attacker directives.
 - Injection alone doesn't exec JS — must combine w/ separate XSS on same page.
 - Severity: P3 (reflected XSS enablement) / P2 (stored XSS enablement).

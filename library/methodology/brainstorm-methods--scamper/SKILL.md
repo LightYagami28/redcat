@@ -6,13 +6,19 @@ user-invocable: true
 
 # SCAMPER Creative Exploration
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Apply all seven SCAMPER prompts to systematically explore creative possibilities for a product, service, process, or problem.
+Apply all seven SCAMPER prompts to systematically explore creative possibilities
+for a product, service, process, or problem.
 
 ## Instructions
 
-Work through each of the seven prompts, generating multiple ideas for each. Quantity matters—don't self-edit too early. Wild ideas often lead to practical innovations.
+Work through each of the seven prompts, generating multiple ideas for each.
+Quantity matters—don't self-edit too early. Wild ideas often lead to practical
+innovations.
 
 ### Output Format
 

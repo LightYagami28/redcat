@@ -8,7 +8,11 @@ tags: [worker]
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-Web Application Firewalls (WAFs) intercept and inspect HTTP traffic against signature rulesets. WAF block confirms WAF detected your specific payload format — does NOT confirm underlying app secure. Successful WAF bypass enables exploitation of vulns WAF was protecting, often turning "blocked" finding into confirmed P1-P3 vuln.
+Web Application Firewalls (WAFs) intercept and inspect HTTP traffic against
+signature rulesets. WAF block confirms WAF detected your specific payload format
+— does NOT confirm underlying app secure. Successful WAF bypass enables
+exploitation of vulns WAF was protecting, often turning "blocked" finding into
+confirmed P1-P3 vuln.
 
 ## Reconnaissance & Detection
 
@@ -30,9 +34,13 @@ Web Application Firewalls (WAFs) intercept and inspect HTTP traffic against sign
 
 ### Identifying WAF Behavior
 
-- **Threshold detection**: Send 5 normal requests, then 1 with basic payload (`' OR 1=1--`). Compare response codes, body size, headers, timing
-- **Rule granularity**: Test individual payload components (`'`, `OR`, `SELECT`) to identify which keyword triggers block
-- **Inspection scope**: Test if WAF inspects query params, body, headers, cookies, path components independently — some WAFs only inspect certain locations
+- **Threshold detection**: Send 5 normal requests, then 1 with basic payload (`'
+  OR 1=1--`). Compare response codes, body size, headers, timing
+- **Rule granularity**: Test individual payload components (`'`, `OR`, `SELECT`)
+  to identify which keyword triggers block
+- **Inspection scope**: Test if WAF inspects query params, body, headers,
+  cookies, path components independently — some WAFs only inspect certain
+  locations
 
 ## Exploitation Decision Tree
 
@@ -67,18 +75,42 @@ Web Application Firewalls (WAFs) intercept and inspect HTTP traffic against sign
 
 ## Methodology
 
-1. **Detect WAF presence**: Compare responses for normal vs. payload-carrying requests. Identify vendor from response headers, cookies, error pages using Reconnaissance table above. Record WAF vendor and detection signal.
-2. **Map inspection scope**: Test which request components inspected (path, query, body, headers, cookies). Send known-bad payload in each location independently. Record which locations trigger blocks.
-3. **For path-based bugs (CSPT, traversal, LFI, SSRF) — try `%2f%2e%09%2e%5c` first**: Highest-yield single payload against WAFs. Tab byte between dots prevents WAF from recognising traversal sequence; normalising parsers collapse to `../`. Try before tier ladder. See [Priority Payload section](references/waf-evasion-overview.md).
-4. **Apply Tier 1 (Body Padding)**: For POST/PUT/PATCH, generate padding with `generate-padding.py` and prepend as first body parameter. Start at 256KB, escalate to 512KB → 1MB → 2MB. Bypasses most cloud WAFs and should ALWAYS be attempted first. See detailed instructions in [waf-evasion-overview.md § Tier 1](references/waf-evasion-overview.md).
-5. **Escalate through tiers as fits**: Default progression Tier 2 (encoding) → Tier 3 (case/comments) → Tier 4 (Content-Type) → Tier 5 (method override) → Tier 6 (chunked TE) → Tier 7 (HPP) → Tier 8 (headers) → Tier 9 (protocol). Each tier catches different WAF configurations. Order is sensible default — if you have evidence WAF is, e.g., header-based or Content-Type sensitive, jump straight to that tier. Tiers are coverage guide, not enforced sequence.
-6. **Apply vendor-specific bypass**: If WAF vendor identified in step 1, apply targeted bypass chain from [vendor-specific-bypasses.md](references/vendor-specific-bypasses.md) in parallel with generic tier progression.
-7. **Combine techniques**: If individual tiers produce partial bypass (response changes but still blocked), combine techniques. Common winning combinations:
+1. **Detect WAF presence**: Compare responses for normal vs. payload-carrying
+   requests. Identify vendor from response headers, cookies, error pages using
+   Reconnaissance table above. Record WAF vendor and detection signal.
+2. **Map inspection scope**: Test which request components inspected (path,
+   query, body, headers, cookies). Send known-bad payload in each location
+   independently. Record which locations trigger blocks.
+3. **For path-based bugs (CSPT, traversal, LFI, SSRF) — try `%2f%2e%09%2e%5c`
+   first**: Highest-yield single payload against WAFs. Tab byte between dots
+   prevents WAF from recognising traversal sequence; normalising parsers
+   collapse to `../`. Try before tier ladder. See [Priority Payload
+   section](references/waf-evasion-overview.md).
+4. **Apply Tier 1 (Body Padding)**: For POST/PUT/PATCH, generate padding with
+   `generate-padding.py` and prepend as first body parameter. Start at 256KB,
+   escalate to 512KB → 1MB → 2MB. Bypasses most cloud WAFs and should ALWAYS be
+   attempted first. See detailed instructions in [waf-evasion-overview.md § Tier
+   1](references/waf-evasion-overview.md).
+5. **Escalate through tiers as fits**: Default progression Tier 2 (encoding) →
+   Tier 3 (case/comments) → Tier 4 (Content-Type) → Tier 5 (method override) →
+   Tier 6 (chunked TE) → Tier 7 (HPP) → Tier 8 (headers) → Tier 9 (protocol).
+   Each tier catches different WAF configurations. Order is sensible default —
+   if you have evidence WAF is, e.g., header-based or Content-Type sensitive,
+   jump straight to that tier. Tiers are coverage guide, not enforced sequence.
+6. **Apply vendor-specific bypass**: If WAF vendor identified in step 1, apply
+   targeted bypass chain from
+   [vendor-specific-bypasses.md](references/vendor-specific-bypasses.md) in
+   parallel with generic tier progression.
+7. **Combine techniques**: If individual tiers produce partial bypass (response
+   changes but still blocked), combine techniques. Common winning combinations:
    - Body padding + double URL encoding
    - Chunked TE + case randomization
    - Content-Type swap + comment insertion
    - HPP + Unicode normalization
-8. **Document and report**: If bypass succeeds, document working technique and proceed with exploitation. If ALL tiers exhausted, issue `BLOCKED_BY_WAF` verdict (see Reporting section below) — do NOT issue "DENIED" or "not exploitable."
+8. **Document and report**: If bypass succeeds, document working technique and
+   proceed with exploitation. If ALL tiers exhausted, issue `BLOCKED_BY_WAF`
+   verdict (see Reporting section below) — do NOT issue "DENIED" or "not
+   exploitable."
 
 > **Adapt to context.** Methodology is preferred starting framework, not rigid checklist. If you have target-specific knowledge — vendor identified, observed inspection scope, prior bypass that worked here, narrow ruleset — reorder, skip, or modify tiers accordingly. Hard rule is verdict (BLOCKED ≠ SECURE), not path you took to test it.
 

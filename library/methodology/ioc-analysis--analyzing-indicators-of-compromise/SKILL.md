@@ -60,24 +60,33 @@ mitre_f3:
 ---
 # Analyzing Indicators of Compromise
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
 Use this skill when:
 
-- A phishing email or alert generates IOCs (URLs, IP addresses, file hashes) requiring rapid triage
-- Automated feeds deliver bulk IOCs that need confidence scoring before ingestion into blocking controls
-- An incident investigation requires contextual enrichment of observed network artifacts
+- A phishing email or alert generates IOCs (URLs, IP addresses, file hashes)
+  requiring rapid triage
+- Automated feeds deliver bulk IOCs that need confidence scoring before
+  ingestion into blocking controls
+- An incident investigation requires contextual enrichment of observed network
+  artifacts
 
-**Do not use** this skill in isolation for high-stakes blocking decisions — always combine automated enrichment with analyst judgment, especially for shared infrastructure (CDNs, cloud providers).
+**Do not use** this skill in isolation for high-stakes blocking decisions —
+always combine automated enrichment with analyst judgment, especially for shared
+infrastructure (CDNs, cloud providers).
 
 ## Prerequisites
 
 - VirusTotal API key (free or Enterprise) for multi-AV and sandbox lookup
 - AbuseIPDB API key for IP reputation checks
 - MISP instance or TIP for cross-referencing against known campaigns
-- Python with `requests` and `vt-py` libraries, or SOAR platform with pre-built connectors
+- Python with `requests` and `vt-py` libraries, or SOAR platform with pre-built
+  connectors
 
 ## Workflow
 
@@ -85,13 +94,18 @@ Use this skill when:
 
 Before enriching, classify each IOC:
 
-- **IPv4/IPv6 address**: Check if RFC 1918 private (skip external enrichment), validate format
-- **Domain/FQDN**: Defang for safe handling (`evil[.]com`), extract registered domain via tldextract
+- **IPv4/IPv6 address**: Check if RFC 1918 private (skip external enrichment),
+  validate format
+- **Domain/FQDN**: Defang for safe handling (`evil[.]com`), extract registered
+  domain via tldextract
 - **URL**: Extract domain + path separately; check for redirectors
-- **File hash**: Identify hash type (MD5/SHA-1/SHA-256); prefer SHA-256 for uniqueness
-- **Email address**: Split into domain (check MX/DMARC) and local part for pattern analysis
+- **File hash**: Identify hash type (MD5/SHA-1/SHA-256); prefer SHA-256 for
+  uniqueness
+- **Email address**: Split into domain (check MX/DMARC) and local part for
+  pattern analysis
 
-Defang IOCs in documentation (replace `.` with `[.]` and `://` with `[://]`) to prevent accidental clicks.
+Defang IOCs in documentation (replace `.` with `[.]` and `://` with `[://]`) to
+prevent accidental clicks.
 
 ### Step 2: Multi-Source Enrichment
 
@@ -153,16 +167,22 @@ for event in results:
     print(event["Event"]["info"], event["Event"]["threat_level_id"])
 ```
 
-Check Shodan for IP context (hosting provider, open ports, banners) to identify if the IP belongs to bulletproof hosting or a legitimate cloud provider (false positive risk).
+Check Shodan for IP context (hosting provider, open ports, banners) to identify
+if the IP belongs to bulletproof hosting or a legitimate cloud provider (false
+positive risk).
 
 ### Step 4: Assign Confidence Score and Disposition
 
 Apply a tiered decision framework:
 
-- **Block (High Confidence ≥ 70%)**: ≥15 AV detections on VT, AbuseIPDB score ≥70, matches known malware family or campaign
-- **Monitor/Alert (Medium 40–69%)**: 5–14 AV detections, moderate AbuseIPDB score, no campaign attribution
-- **Whitelist/Investigate (Low <40%)**: ≤4 AV detections, no abuse reports, legitimate service (Google, Cloudflare CDN IPs)
-- **False Positive**: Legitimate business service incorrectly flagged; document and exclude from future alerts
+- **Block (High Confidence ≥ 70%)**: ≥15 AV detections on VT, AbuseIPDB score
+  ≥70, matches known malware family or campaign
+- **Monitor/Alert (Medium 40–69%)**: 5–14 AV detections, moderate AbuseIPDB
+  score, no campaign attribution
+- **Whitelist/Investigate (Low <40%)**: ≤4 AV detections, no abuse reports,
+  legitimate service (Google, Cloudflare CDN IPs)
+- **False Positive**: Legitimate business service incorrectly flagged; document
+  and exclude from future alerts
 
 ### Step 5: Document and Distribute
 
@@ -188,16 +208,30 @@ Export to STIX indicator object with confidence field set appropriately.
 
 ## Tools & Systems
 
-- **VirusTotal**: Multi-engine malware scanner and threat intelligence platform with 70+ AV engines, sandbox reports, and community comments
-- **AbuseIPDB**: Community-maintained IP reputation database with 90-day abuse report history
-- **MalwareBazaar (abuse.ch)**: Free malware hash repository with YARA rule associations and malware family tagging
-- **URLScan.io**: Free URL analysis service that captures screenshots, DOM, and network requests for phishing URL triage
-- **Shodan**: Internet-wide scan data providing hosting provider, open ports, and banner information for IP enrichment
+- **VirusTotal**: Multi-engine malware scanner and threat intelligence platform
+  with 70+ AV engines, sandbox reports, and community comments
+- **AbuseIPDB**: Community-maintained IP reputation database with 90-day abuse
+  report history
+- **MalwareBazaar (abuse.ch)**: Free malware hash repository with YARA rule
+  associations and malware family tagging
+- **URLScan.io**: Free URL analysis service that captures screenshots, DOM, and
+  network requests for phishing URL triage
+- **Shodan**: Internet-wide scan data providing hosting provider, open ports,
+  and banner information for IP enrichment
 
 ## Common Pitfalls
 
-- **Blocking shared infrastructure**: CDN IPs (Cloudflare 104.21.x.x, AWS CloudFront) may legitimately host malicious content but blocking the IP disrupts thousands of legitimate sites.
-- **VT score obsession**: Low VT detection count does not mean benign — zero-day malware and custom APT tools often score 0 initially. Check sandbox behavior, MISP, and passive DNS.
-- **Missing defanging**: Pasting live IOCs in emails or Confluence docs can trigger automated URL scanners or phishing tools.
-- **No expiration policy**: IOCs without TTLs accumulate in blocklists indefinitely, generating false positives as infrastructure is repurposed by legitimate users.
-- **Over-relying on single source**: VirusTotal aggregates AV opinions — all may be wrong or lag behind emerging malware. Use 3+ independent sources for high-stakes decisions.
+- **Blocking shared infrastructure**: CDN IPs (Cloudflare 104.21.x.x, AWS
+  CloudFront) may legitimately host malicious content but blocking the IP
+  disrupts thousands of legitimate sites.
+- **VT score obsession**: Low VT detection count does not mean benign — zero-day
+  malware and custom APT tools often score 0 initially. Check sandbox behavior,
+  MISP, and passive DNS.
+- **Missing defanging**: Pasting live IOCs in emails or Confluence docs can
+  trigger automated URL scanners or phishing tools.
+- **No expiration policy**: IOCs without TTLs accumulate in blocklists
+  indefinitely, generating false positives as infrastructure is repurposed by
+  legitimate users.
+- **Over-relying on single source**: VirusTotal aggregates AV opinions — all may
+  be wrong or lag behind emerging malware. Use 3+ independent sources for
+  high-stakes decisions.

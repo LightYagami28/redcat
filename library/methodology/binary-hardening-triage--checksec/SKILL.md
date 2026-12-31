@@ -9,7 +9,10 @@ metadata:
 
 # checksec
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 Quick hardening triage for ELF binaries and Linux kernels.
 
@@ -86,7 +89,8 @@ Useful for local privesc context or hardening audits.
 checksec fortifyProc 1
 ```
 
-Use when you want deeper fortify coverage rather than just the summary row in normal binary output.
+Use when you want deeper fortify coverage rather than just the summary row in
+normal binary output.
 
 ## Cross-Compiled / Offline Filesystem Use
 
@@ -95,13 +99,16 @@ Upstream notes two important limits:
 - kernel checks must run on the live system you actually want to assess
 - file checks work offline except fortify may need the target libc context
 
-For offline target filesystems, consider pairing checksec with native `readelf` if the environment is stripped down.
+For offline target filesystems, consider pairing checksec with native `readelf`
+if the environment is stripped down.
 
 ## Practical Notes
 
-- Current upstream has moved toward a Go implementation and is faster than the old bash-heavy workflow.
+- Current upstream has moved toward a Go implementation and is faster than the
+  old bash-heavy workflow.
 - Checksec is a triage tool, not a full exploitability oracle.
-- Always pair the result with real reversing: `readelf`, `objdump`, debugger output, and vulnerability context.
+- Always pair the result with real reversing: `readelf`, `objdump`, debugger
+  output, and vulnerability context.
 
 ## Caveats
 

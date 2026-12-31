@@ -16,18 +16,25 @@ description: generate, refine, validate, and render diagrams from natural langua
 
 ## Purpose
 
-Create clear, editable diagrams from messy or structured inputs. Prefer text-based diagram source first so the result can be reviewed, versioned, and refined. Render to files only when the user asks for an image/PDF or when a downloadable artifact would materially help.
+Create clear, editable diagrams from messy or structured inputs. Prefer
+text-based diagram source first so the result can be reviewed, versioned, and
+refined. Render to files only when the user asks for an image/PDF or when a
+downloadable artifact would materially help.
 
 ## Default workflow
 
 1. Identify the user's intent, audience, and source material.
 2. Choose the diagram family and language using the decision table below.
-3. Normalize entities, relationships, labels, states, branches, and time/order information before writing diagram code.
+3. Normalize entities, relationships, labels, states, branches, and time/order
+   information before writing diagram code.
 4. Generate concise, readable diagram source.
-5. Validate the syntax mentally and, when creating files, run `scripts/render_diagram.py`.
-6. Return the diagram source plus a short note about assumptions. When files are generated, include links to the output files.
+5. Validate the syntax mentally and, when creating files, run
+   `scripts/render_diagram.py`.
+6. Return the diagram source plus a short note about assumptions. When files are
+   generated, include links to the output files.
 
-Do not over-ask for clarification. If the request is underspecified, make reasonable assumptions and label them briefly.
+Do not over-ask for clarification. If the request is underspecified, make
+reasonable assumptions and label them briefly.
 
 ## Diagram language decision table
 
@@ -51,15 +58,21 @@ Use Mermaid unless another language is clearly better.
 
 ## Output policy
 
-- Always provide editable source unless the user explicitly asks only for an image.
-- Default to a single best diagram. Offer alternatives only when genuinely useful.
-- Prefer stable, simple syntax over fancy features that may not render in older Mermaid/PlantUML versions.
+- Always provide editable source unless the user explicitly asks only for an
+  image.
+- Default to a single best diagram. Offer alternatives only when genuinely
+  useful.
+- Prefer stable, simple syntax over fancy features that may not render in older
+  Mermaid/PlantUML versions.
 - Use short labels. Split long text into notes outside the diagram when needed.
 - Avoid ambiguous node IDs. Use ASCII IDs and human-readable labels.
 - Preserve user terminology, but standardize capitalization within a diagram.
-- For technical diagrams, include boundaries such as client, service, database, queue, external API, and operator/user when they are implied.
-- For business-process diagrams, distinguish happy path, decision points, failures, retries, and manual steps when present.
-- For diagrams created from uncertain text, include an `Assumptions` section after the code.
+- For technical diagrams, include boundaries such as client, service, database,
+  queue, external API, and operator/user when they are implied.
+- For business-process diagrams, distinguish happy path, decision points,
+  failures, retries, and manual steps when present.
+- For diagrams created from uncertain text, include an `Assumptions` section
+  after the code.
 
 ## Mermaid generation rules
 
@@ -67,40 +80,53 @@ Consult `references/diagram-patterns.md` for compact templates.
 
 General Mermaid rules:
 
-- Start with the correct diagram directive, for example `flowchart TD`, `sequenceDiagram`, `erDiagram`, `gantt`, `mindmap`, or `journey`.
-- For flowcharts, use `flowchart TD` unless the user asks for left-to-right; use `flowchart LR` for architecture and pipelines.
-- Use subgraphs for swimlanes or architecture layers. Name subgraphs with readable labels.
-- Keep node IDs stable and ASCII-only, for example `ingest_service[Ingest Service]`.
+- Start with the correct diagram directive, for example `flowchart TD`,
+  `sequenceDiagram`, `erDiagram`, `gantt`, `mindmap`, or `journey`.
+- For flowcharts, use `flowchart TD` unless the user asks for left-to-right; use
+  `flowchart LR` for architecture and pipelines.
+- Use subgraphs for swimlanes or architecture layers. Name subgraphs with
+  readable labels.
+- Keep node IDs stable and ASCII-only, for example `ingest_service[Ingest
+  Service]`.
 - Quote labels that contain punctuation likely to confuse the parser.
 - Use decision diamonds for branching: `decision{Condition?}`.
-- Use consistent edge labels: `-- yes -->`, `-- no -->`, `-. async .->`, or `== critical ==>` only when meaningful.
-- In sequence diagrams, declare participants before messages. Use `actor` for humans and `participant` for systems.
-- Use `alt/else/end`, `opt/end`, `loop/end`, and `par/and/end` blocks for conditional, optional, repeated, and parallel flows.
+- Use consistent edge labels: `-- yes -->`, `-- no -->`, `-. async .->`, or `==
+  critical ==>` only when meaningful.
+- In sequence diagrams, declare participants before messages. Use `actor` for
+  humans and `participant` for systems.
+- Use `alt/else/end`, `opt/end`, `loop/end`, and `par/and/end` blocks for
+  conditional, optional, repeated, and parallel flows.
 
 ## Graphviz DOT generation rules
 
 Use Graphviz for large, dense, or layout-sensitive relationship diagrams.
 
-- Prefer `digraph G` for directed relationships and `graph G` for undirected networks.
-- Set layout-friendly graph attributes at the top: `rankdir=LR`, `nodesep`, `ranksep`, and `splines=true` when helpful.
+- Prefer `digraph G` for directed relationships and `graph G` for undirected
+  networks.
+- Set layout-friendly graph attributes at the top: `rankdir=LR`, `nodesep`,
+  `ranksep`, and `splines=true` when helpful.
 - Use `subgraph cluster_name` for boundaries and subsystems.
 - Use plain labels and restrained styling.
 - Use edge labels only when they add meaning.
-- For many nodes, group by domain with clusters and avoid crossing-heavy all-to-all edges.
+- For many nodes, group by domain with clusters and avoid crossing-heavy
+  all-to-all edges.
 
 ## PlantUML generation rules
 
 Use PlantUML when the user asks for UML or needs formal UML notation.
 
 - Wrap diagrams with `@startuml` and `@enduml`.
-- Use `actor`, `participant`, `database`, `queue`, `collections`, or `component` stereotypes when useful.
+- Use `actor`, `participant`, `database`, `queue`, `collections`, or `component`
+  stereotypes when useful.
 - Use `package`, `rectangle`, or `node` for architecture boundaries.
-- For class diagrams, include only important fields/methods unless the user asks for exhaustive detail.
+- For class diagrams, include only important fields/methods unless the user asks
+  for exhaustive detail.
 - For activity diagrams, use clear start/end markers and explicit branch labels.
 
 ## SVG generation rules
 
-Use SVG only when text diagram languages cannot express the requested visual reliably.
+Use SVG only when text diagram languages cannot express the requested visual
+reliably.
 
 - Keep SVG simple, accessible, and editable.
 - Include `<title>` and meaningful text labels.
@@ -119,7 +145,10 @@ python "<SKILL_ROOT>/diagram-generator/scripts/render_diagram.py" input.puml --f
 
 > `<SKILL_ROOT>` 是本包 `skills/` 目录的实际路径，AI 应自动检测。
 
-The renderer is intentionally dependency-tolerant. It tries common local tools and reports actionable installation hints if a renderer is unavailable. Do not claim an image was rendered unless the script completed successfully and the output file exists.
+The renderer is intentionally dependency-tolerant. It tries common local tools
+and reports actionable installation hints if a renderer is unavailable. Do not
+claim an image was rendered unless the script completed successfully and the
+output file exists.
 
 ## Validation checklist
 

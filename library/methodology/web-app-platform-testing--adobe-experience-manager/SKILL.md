@@ -6,11 +6,29 @@ tags: [worker]
 
 # Adobe Experience Manager (AEM) Security Testing
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-AEM is Adobe's enterprise CMS. Two flavours share one architecture but ship separate code: **AMS** (Adobe Managed Services / on-prem / new LTS) and **Cloud Service (CS)**. A deployment is an **author** instance (content editing), one or more **publish** instances (serving end users), and the **dispatcher** (Apache httpd reverse proxy doing caching, load balancing, and a regex-based security layer). Everything lives in a **JCR** (Java Content Repository, Apache Jackrabbit) visualised as nodes/folders, not a SQL database. **Apache Sling** maps each HTTP request to the code that renders it via `sling:resourceType` / `sling:resourceSuperType` node properties plus URL **selectors** and a **suffix**.
+AEM is Adobe's enterprise CMS. Two flavours share one architecture but ship
+separate code: **AMS** (Adobe Managed Services / on-prem / new LTS) and **Cloud
+Service (CS)**. A deployment is an **author** instance (content editing), one or
+more **publish** instances (serving end users), and the **dispatcher** (Apache
+httpd reverse proxy doing caching, load balancing, and a regex-based security
+layer). Everything lives in a **JCR** (Java Content Repository, Apache
+Jackrabbit) visualised as nodes/folders, not a SQL database. **Apache Sling**
+maps each HTTP request to the code that renders it via `sling:resourceType` /
+`sling:resourceSuperType` node properties plus URL **selectors** and a
+**suffix**.
 
-The attack surface that makes AEM distinct: Sling extends the URL with selectors and a suffix that route requests to internal servlets and resources. Dispatcher/WAF rules written against the **path** miss these. A single selector can disable output sanitization, invoke arbitrary internal `/libs` code unauthenticated, or smuggle a blocked path through the suffix. Treat selector/suffix routing as the core primitive — generic web methodology under-tests it.
+The attack surface that makes AEM distinct: Sling extends the URL with selectors
+and a suffix that route requests to internal servlets and resources.
+Dispatcher/WAF rules written against the **path** miss these. A single selector
+can disable output sanitization, invoke arbitrary internal `/libs` code
+unauthenticated, or smuggle a blocked path through the suffix. Treat
+selector/suffix routing as the core primitive — generic web methodology
+under-tests it.
 
 ## Sling URL Grammar
 
@@ -20,29 +38,56 @@ Standard URL plus two Sling fields:
 scheme://host:port/path/filename.selector1.selector2.extension/suffix;matrix=param?query#fragment
 ```
 
-- **selectors** — one or more dot-segments between filename and extension (`page.listParagraphs.html`). Route to alternate code, pass params. Attacker-controlled.
-- **suffix** — everything after the extension starting with `/` (`/editor.html/content/site/en/page.html`). Usually a path. Attacker-controlled.
-- **extension** — chosen by caller; the resolved node often has none. Extension confusion is a primitive.
-- **matrix params** (`;k=v`) — accepted by AEM, frequently ignored by dispatcher rules → bypass aid.
+- **selectors** — one or more dot-segments between filename and extension
+  (`page.listParagraphs.html`). Route to alternate code, pass params.
+  Attacker-controlled.
+- **suffix** — everything after the extension starting with `/`
+  (`/editor.html/content/site/en/page.html`). Usually a path.
+  Attacker-controlled.
+- **extension** — chosen by caller; the resolved node often has none. Extension
+  confusion is a primitive.
+- **matrix params** (`;k=v`) — accepted by AEM, frequently ignored by dispatcher
+  rules → bypass aid.
 
-Resolution precedence (best match across path + `jcr:primaryType` + `sling:resourceType` + selectors + extension):
+Resolution precedence (best match across path + `jcr:primaryType` +
+`sling:resourceType` + selectors + extension):
 
 1. Java servlet bound to an exact path (`/bin/search`)
-2. Java servlet bound by `sling:resourceType` / selector / `primaryType` (or combination) — **where the selector CVEs live**
+2. Java servlet bound by `sling:resourceType` / selector / `primaryType` (or
+   combination) — **where the selector CVEs live**
 3. `sling:resourceType` → JSP/HTL in `/apps` (customer code)
 4. `sling:resourceType` → JSP/HTL in `/libs` (Adobe core code)
-5. **DefaultGETServlet** catch-all — `.infinity.json`, `.N.json` dump node properties. Blocking it is left to dispatcher/WAF.
+5. **DefaultGETServlet** catch-all — `.infinity.json`, `.N.json` dump node
+   properties. Blocking it is left to dispatcher/WAF.
 
-Sling script resolution runs **internally** and does NOT require ACL read on `/apps` or `/libs` — that is why selector gadgets reach code the anonymous user cannot read directly.
+Sling script resolution runs **internally** and does NOT require ACL read on
+`/apps` or `/libs` — that is why selector gadgets reach code the anonymous user
+cannot read directly.
 
 ## Reconnaissance & Detection
 
-- **Fingerprint AEM**: `/libs/granite/core/content/login.html` login page; `/etc.clientlibs/` or `/etc/clientlibs/` proxied JS/CSS; `/crx/de/index.jsp` (CRXDE Lite), `/crx/packmgr/` (Package Manager), `/system/console` (Felix console); headers/cookies hinting Day Communique / Sling. Asset URLs of form `/content/dam/...`.
-- **Version**: invoke the about component through `listParagraphs` (see below) — returns `Adobe Experience Manager 6.5.x`. Run as a nuclei fingerprint at scale.
-- **Auth state**: unauthenticated requests run as the **anonymous** user, a member of the **everyone** group. Default perms are narrow but **customer-configurable** — over-broad anonymous access (e.g. read on `/etc/packages`) is a recurring root cause.
-- **Selector probing**: append candidate selectors to a real page (`page.<selector>.html`) and diff responses. Built-in selectors of interest: `rawcontent`, `listParagraphs`, `savedsearch`, `form`, plus DefaultGETServlet `infinity` / numeric depth.
-- **Suffix probing**: `page.html/<path>` — observe whether suffix reaches internal handlers.
-- **Surface paths to test for direct exposure**: `/bin/querybuilder.json`, `/bin/querybuilder.feed`, `/content.infinity.json`, `/content/dam.json`, `/etc/packages`, `/.json` listings. See [references/wordlists/aem-sensitive-paths.txt](references/wordlists/aem-sensitive-paths.txt).
+- **Fingerprint AEM**: `/libs/granite/core/content/login.html` login page;
+  `/etc.clientlibs/` or `/etc/clientlibs/` proxied JS/CSS; `/crx/de/index.jsp`
+  (CRXDE Lite), `/crx/packmgr/` (Package Manager), `/system/console` (Felix
+  console); headers/cookies hinting Day Communique / Sling. Asset URLs of form
+  `/content/dam/...`.
+- **Version**: invoke the about component through `listParagraphs` (see below) —
+  returns `Adobe Experience Manager 6.5.x`. Run as a nuclei fingerprint at
+  scale.
+- **Auth state**: unauthenticated requests run as the **anonymous** user, a
+  member of the **everyone** group. Default perms are narrow but
+  **customer-configurable** — over-broad anonymous access (e.g. read on
+  `/etc/packages`) is a recurring root cause.
+- **Selector probing**: append candidate selectors to a real page
+  (`page.<selector>.html`) and diff responses. Built-in selectors of interest:
+  `rawcontent`, `listParagraphs`, `savedsearch`, `form`, plus DefaultGETServlet
+  `infinity` / numeric depth.
+- **Suffix probing**: `page.html/<path>` — observe whether suffix reaches
+  internal handlers.
+- **Surface paths to test for direct exposure**: `/bin/querybuilder.json`,
+  `/bin/querybuilder.feed`, `/content.infinity.json`, `/content/dam.json`,
+  `/etc/packages`, `/.json` listings. See
+  [references/wordlists/aem-sensitive-paths.txt](references/wordlists/aem-sensitive-paths.txt).
 
 ## Exploitation Decision Tree
 
@@ -66,18 +111,49 @@ Sling script resolution runs **internally** and does NOT require ACL read on `/a
 
 ## Methodology
 
-1. **Fingerprint + flavour** — confirm AEM (login page, CRX, clientlibs proxy, asset paths). Determine AMS vs CS (CS patches fast — selector CVEs likely closed; AMS instances lag and are the spray targets). Pull version via the `listParagraphs` about-component gadget. See [fingerprinting-recon.md](references/fingerprinting-recon.md).
-2. **Map Sling routing** — pick a real published page. Diff baseline vs selector-appended responses (`rawcontent`, `savedsearch`, `listParagraphs`, `form`, `infinity`). Probe suffix forwarding. Identify which selectors the dispatcher/WAF block.
-3. **rawcontent XSS** — test `<payload>.rawcontent.html` on the 404 path; if a custom 404 blocks it, chain `.savedsearch.rawcontent.html` against the 400 page. For stored XSS, use an authoring primitive. See [sling-selector-attacks.md](references/sling-selector-attacks.md).
-4. **listParagraphs internal-resource invocation** — if reachable, enumerate high-value `itemResourceType` targets: `/bin/querybuilder.json` (JCR search SSRF), about.jsp (version), `queries-by-result/html.jsp` (reflected XSS via `path`). Thousands of internal resources are callable — treat as a gadget catalogue, not two URLs. See [references/wordlists/aem-internal-resourcetypes.txt](references/wordlists/aem-internal-resourcetypes.txt).
-5. **Dispatcher bypass** — where a path/selector is blocked, wrap it with the `form` selector and place the real target in the suffix. Vary extensions to dodge per-extension WAF rules. Re-test every blocked primitive through this bypass. See [dispatcher-bypass.md](references/dispatcher-bypass.md).
-6. **Content enumeration** — through querybuilder or `.infinity.json`, walk `/content` and `/content/dam` (selector `1` → drill into juicy folders). Hunt `/etc/packages` for source/credentials. Mind the ~10k-node dump cap. Do not exfiltrate real PII — prove with node counts/paths. See [content-enumeration.md](references/content-enumeration.md).
-7. **Post-auth gadgets** (when authoring access exists) — build a node whose `sling:resourceType` points at a vulnerable core component (label/data attributes are gadgets) or a JSP shell. Compile a component-gadget list for author→admin XSS and write-path RCE. See [aem-xss-gadgets.md](references/aem-xss-gadgets.md) + [write-path-rce.md](references/write-path-rce.md).
-8. **Document** — flavour + version, selector/suffix chain, exact `ccurl` request, response proof, impact, affected-version → CVE mapping. Core-product bugs reproduce across many AEM tenants; record whether the target instance is patched.
+1. **Fingerprint + flavour** — confirm AEM (login page, CRX, clientlibs proxy,
+   asset paths). Determine AMS vs CS (CS patches fast — selector CVEs likely
+   closed; AMS instances lag and are the spray targets). Pull version via the
+   `listParagraphs` about-component gadget. See
+   [fingerprinting-recon.md](references/fingerprinting-recon.md).
+2. **Map Sling routing** — pick a real published page. Diff baseline vs
+   selector-appended responses (`rawcontent`, `savedsearch`, `listParagraphs`,
+   `form`, `infinity`). Probe suffix forwarding. Identify which selectors the
+   dispatcher/WAF block.
+3. **rawcontent XSS** — test `<payload>.rawcontent.html` on the 404 path; if a
+   custom 404 blocks it, chain `.savedsearch.rawcontent.html` against the 400
+   page. For stored XSS, use an authoring primitive. See
+   [sling-selector-attacks.md](references/sling-selector-attacks.md).
+4. **listParagraphs internal-resource invocation** — if reachable, enumerate
+   high-value `itemResourceType` targets: `/bin/querybuilder.json` (JCR search
+   SSRF), about.jsp (version), `queries-by-result/html.jsp` (reflected XSS via
+   `path`). Thousands of internal resources are callable — treat as a gadget
+   catalogue, not two URLs. See
+   [references/wordlists/aem-internal-resourcetypes.txt](references/wordlists/aem-internal-resourcetypes.txt).
+5. **Dispatcher bypass** — where a path/selector is blocked, wrap it with the
+   `form` selector and place the real target in the suffix. Vary extensions to
+   dodge per-extension WAF rules. Re-test every blocked primitive through this
+   bypass. See [dispatcher-bypass.md](references/dispatcher-bypass.md).
+6. **Content enumeration** — through querybuilder or `.infinity.json`, walk
+   `/content` and `/content/dam` (selector `1` → drill into juicy folders). Hunt
+   `/etc/packages` for source/credentials. Mind the ~10k-node dump cap. Do not
+   exfiltrate real PII — prove with node counts/paths. See
+   [content-enumeration.md](references/content-enumeration.md).
+7. **Post-auth gadgets** (when authoring access exists) — build a node whose
+   `sling:resourceType` points at a vulnerable core component (label/data
+   attributes are gadgets) or a JSP shell. Compile a component-gadget list for
+   author→admin XSS and write-path RCE. See
+   [aem-xss-gadgets.md](references/aem-xss-gadgets.md) +
+   [write-path-rce.md](references/write-path-rce.md).
+8. **Document** — flavour + version, selector/suffix chain, exact `ccurl`
+   request, response proof, impact, affected-version → CVE mapping. Core-product
+   bugs reproduce across many AEM tenants; record whether the target instance is
+   patched.
 
 > **Adapt to context.** Methodology is a starting framework, not a rigid checklist. Use target-specific knowledge — flavour, version, dispatcher posture, observed behaviour, prior findings — to re-prioritise, skip, or modify techniques. If documented techniques yield nothing, reason from first principles about Sling resolution: which selectors/suffix combinations remain untested, which internal resources the dispatcher fails to guard. Generate and test those hypotheses before concluding.
 
-Deliver AEM payloads through `ccurl`: selector/suffix chains go in the URL, request bodies via `--body-file`.
+Deliver AEM payloads through `ccurl`: selector/suffix chains go in the URL,
+request bodies via `--body-file`.
 
 ## Technique Reference Index
 
@@ -108,8 +184,10 @@ Deliver AEM payloads through `ccurl`: selector/suffix chains go in the URL, requ
 **Fuzzing payloads** (`references/wordlists/`):
 
 - `aem-selectors.txt` — selector wordlist for routing discovery
-- `aem-internal-resourcetypes.txt` — `/libs` resource paths for the `itemResourceType` gadget
-- `aem-sensitive-paths.txt` — querybuilder, CRX, Felix, infinity.json, package paths
+- `aem-internal-resourcetypes.txt` — `/libs` resource paths for the
+  `itemResourceType` gadget
+- `aem-sensitive-paths.txt` — querybuilder, CRX, Felix, infinity.json, package
+  paths
 
 ## CVE Quick Reference
 

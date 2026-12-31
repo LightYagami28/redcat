@@ -11,11 +11,13 @@ routing:
 
 **放弃之前，先谷歌一下如何解决这个问题。**
 
-当请求由客户端（安卓App、浏览器JS、桌面客户端）构造，且存在签名、加密、token状态、设备绑定或反自动化逻辑导致 Burp 无法直接重放时，使用本 Skill。
+当请求由客户端（安卓App、浏览器JS、桌面客户端）构造，且存在签名、加密、token状态、设备绑定或反自动化逻辑导致 Burp 无法直接重放时，使用本
+Skill。
 
 ## 核心原则
 
-**Packet-First**：先捕获并分析真实的 HTTP/HTTPS 请求或 WebSocket 流量，确认可用性，再按需逆向阻塞点。逆向是阻塞解决步骤，不是默认入口。
+**Packet-First**：先捕获并分析真实的 HTTP/HTTPS 请求或 WebSocket
+流量，确认可用性，再按需逆向阻塞点。逆向是阻塞解决步骤，不是默认入口。
 
 ## 场景路由
 
@@ -31,7 +33,8 @@ routing:
 6. 重复"界面动作 → 抓包 → Web 安全分析"循环
 7. 只有抓不到包/包被加密/无法重放时 → 升级到 jadx → frida_mcp → ida_pro_mcp
 
-**MCP 工具链**：scrcpy_vision → burp/charles → adb_mcp → jadx → frida_mcp → ida_pro_mcp
+**MCP 工具链**：scrcpy_vision → burp/charles → adb_mcp → jadx → frida_mcp →
+ida_pro_mcp
 
 ### 浏览器 JS 签名、反爬、WebSocket 握手
 

@@ -24,7 +24,8 @@ Common approaches include:
 - generating a combined profile and filtering paths
 - using `-coverpkg` to include relevant packages
 
-Avoid recommending build-tag tricks generically unless the repo already uses them.
+Avoid recommending build-tag tricks generically unless the repo already uses
+them.
 
 ## CI integration
 
@@ -34,4 +35,5 @@ Run at least:
 - `go test -race ./...` (where feasible)
 - coverage profile generation
 
-Prefer incremental coverage gates on critical packages instead of a single global threshold that encourages low-signal tests.
+Prefer incremental coverage gates on critical packages instead of a single
+global threshold that encourages low-signal tests.

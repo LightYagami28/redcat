@@ -35,7 +35,8 @@ High-signal flags:
 - `-o <file>` output file
 
 Agent-safe baseline for automation:
-`nuclei -l targets.txt -as -s critical,high -rl 50 -c 20 -bs 20 -timeout 10 -retries 1 -silent -j -o nuclei.jsonl`
+`nuclei -l targets.txt -as -s critical,high -rl 50 -c 20 -bs 20 -timeout 10
+-retries 1 -silent -j -o nuclei.jsonl`
 
 Common patterns:
 
@@ -52,22 +53,27 @@ Common patterns:
 
 Critical correctness rules:
 
-- Provide a template selection method (`-as`, `-t`, or `-tags`); avoid unscoped broad runs.
+- Provide a template selection method (`-as`, `-t`, or `-tags`); avoid unscoped
+  broad runs.
 - Keep `-rl`, `-c`, and `-bs` explicit for predictable resource use.
-- Use `-ni` when outbound interactsh/OAST traffic is not expected or not allowed.
+- Use `-ni` when outbound interactsh/OAST traffic is not expected or not
+  allowed.
 - Use structured output (`-j -o <file>`) for automation.
 
 Usage rules:
 
 - Start with severity/tags/templates filters to keep runs explainable.
-- Keep retries conservative (`-retries 1`) unless transport instability is proven.
+- Keep retries conservative (`-retries 1`) unless transport instability is
+  proven.
 - Do not use `-h`/`--help` for routine operation unless absolutely necessary.
 
 Failure recovery:
 
 - If performance degrades, lower `-c/-bs` before lowering `-rl`.
-- If findings are unexpectedly empty, verify template selection (`-as` vs explicit `-t/-tags`).
-- If scan duration grows, reduce target set and enforce stricter template/severity filters.
+- If findings are unexpectedly empty, verify template selection (`-as` vs
+  explicit `-t/-tags`).
+- If scan duration grows, reduce target set and enforce stricter
+  template/severity filters.
 
 If uncertain, query web_search with:
 `site:docs.projectdiscovery.io nuclei <flag> running`

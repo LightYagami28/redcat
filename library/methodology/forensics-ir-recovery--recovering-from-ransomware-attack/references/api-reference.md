@@ -51,5 +51,6 @@
 ## References
 
 - CISA Ransomware Guide: <https://www.cisa.gov/stopransomware/ransomware-guide>
-- NIST SP 1800-26: <https://www.nccoe.nist.gov/data-integrity-recovering-ransomware>
+- NIST SP 1800-26:
+  <https://www.nccoe.nist.gov/data-integrity-recovering-ransomware>
 - NoMoreRansom: <https://www.nomoreransom.org/>

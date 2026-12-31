@@ -2,7 +2,8 @@
 
 Complete workflow: Target Selection → Code Review → PoC → Immunefi Report.
 
-For authorized bug bounty hunting on Immunefi, Code4rena, Sherlock, Cantina, and CodeHawks.
+For authorized bug bounty hunting on Immunefi, Code4rena, Sherlock, Cantina, and
+CodeHawks.
 
 ---
 
@@ -184,7 +185,8 @@ echidna test/EchidnaTest.sol --contract EchidnaTest
 
 - Every `external`/`public` function: who can call this? Is there a modifier?
 - `initialize()` on proxy implementations: is it protected?
-- `selfdestruct`, `delegatecall`, `upgrade`, `mint`, `withdraw`, `setOwner` without auth
+- `selfdestruct`, `delegatecall`, `upgrade`, `mint`, `withdraw`, `setOwner`
+  without auth
 
 ```bash
 slither . --detect missing-protection,unprotected-upgrade
@@ -226,7 +228,8 @@ slither . --detect missing-protection,unprotected-upgrade
 ### SC06: Unchecked External Calls
 
 - `.call{value:}` without `require(success, ...)`
-- `ERC20.transfer()` on tokens that don't revert (old USDT) — need `safeTransfer`
+- `ERC20.transfer()` on tokens that don't revert (old USDT) — need
+  `safeTransfer`
 
 ### SC07: Arithmetic Errors
 
@@ -239,7 +242,8 @@ slither . --detect missing-protection,unprotected-upgrade
 
 1. **Classic**: external call before state update
 2. **Cross-function**: A calls B which calls A's sibling function
-3. **Read-only**: view function returns stale value during external call (Curve $70M)
+3. **Read-only**: view function returns stale value during external call (Curve
+   $70M)
 
 ```bash
 slither . --detect reentrancy-eth,reentrancy-no-eth
@@ -296,7 +300,8 @@ grep -rn "return true" src/ | grep -i "verify\|proof"
 ```
 
 - [ ] Does the verifier actually revert on invalid proof?
-- [ ] Is there a code path where `verifyProof()` returns true without calling verifier?
+- [ ] Is there a code path where `verifyProof()` returns true without calling
+  verifier?
 
 ### 5. Incorrect Access Control Modifier (if vs require)
 
@@ -381,7 +386,8 @@ grep -rn "as u64\|as u128\|as u32" src/ --include="*.rs"  # silent truncation
 
 - [ ] Every `external`/`public` function — who can call? Is there a modifier?
 - [ ] `initialize()` protected by `initializer` modifier?
-- [ ] Any `selfdestruct`, `upgrade`, `mint`, `withdraw`, `setOwner` without auth?
+- [ ] Any `selfdestruct`, `upgrade`, `mint`, `withdraw`, `setOwner` without
+  auth?
 - [ ] Modifier uses `require` not `if` (silent bypass bug)?
 
 ### Math & Logic
@@ -496,8 +502,10 @@ forge test --match-test testExploit -vvvv --fork-url $MAINNET_RPC_URL
 3. **Type cosplay** — pass account of wrong type if discriminator not checked
 4. **PDA seed canonicalization** — user-provided bump allows non-canonical PDAs
 5. **Arbitrary CPI** — unverified program ID in cross-program invocations
-6. **Integer overflow** — Rust RELEASE builds wrap silently! Use `.checked_add()`
-7. **Sysvar spoofing** — fake Clock/Instructions accounts (Wormhole $320M root cause)
+6. **Integer overflow** — Rust RELEASE builds wrap silently! Use
+   `.checked_add()`
+7. **Sysvar spoofing** — fake Clock/Instructions accounts (Wormhole $320M root
+   cause)
 
 **Tools:** sec3 X-Ray (static analysis), Trident (fuzzer)
 
@@ -509,8 +517,10 @@ forge test --match-test testExploit -vvvv --fork-url $MAINNET_RPC_URL
 
 ### Move (Aptos / Sui) — Key Vuln Classes
 
-1. **Wrong ability assignment** — `copy` on tokens = infinite mint, `drop` on loans = skip repayment
-2. **Missing capability check** — `public` functions without capability resource gate
+1. **Wrong ability assignment** — `copy` on tokens = infinite mint, `drop` on
+   loans = skip repayment
+2. **Missing capability check** — `public` functions without capability resource
+   gate
 3. **Bitshift overflow** — `<<`/`>>` don't revert, fill with zeros silently
 
 ### Cross-Chain Bridges ($2.8B+ stolen)
@@ -525,7 +535,8 @@ forge test --match-test testExploit -vvvv --fork-url $MAINNET_RPC_URL
 
 ## IMMUNEFI RULES
 
-1. **NEVER test on mainnet or public testnet** — local fork ONLY. Violation = permanent ban.
+1. **NEVER test on mainnet or public testnet** — local fork ONLY. Violation =
+   permanent ban.
 2. **NO AI-generated spray reports** — instant permanent ban
 3. **5 reports per 48 hours** max rate limit
 4. **PoC MUST be runnable Foundry/Hardhat code** — not steps, not pseudocode
@@ -662,11 +673,16 @@ forge test -vvv --contracts src/test/2025-01/SomeHack_exp.sol
 
 ## KEY GITHUB REPOS
 
-- **DeFiHackLabs**: github.com/SunWeb3Sec/DeFiHackLabs — 572+ real hacks in Foundry
-- **DeFiVulnLabs**: github.com/SunWeb3Sec/DeFiVulnLabs — 48 vuln types with working tests
-- **forge-poc-templates**: github.com/immunefi-team/forge-poc-templates — Immunefi official PoC starter
-- **building-secure-contracts**: github.com/crytic/building-secure-contracts — Trail of Bits
-- **not-so-smart-contracts**: github.com/crytic/not-so-smart-contracts — real vuln patterns
+- **DeFiHackLabs**: github.com/SunWeb3Sec/DeFiHackLabs — 572+ real hacks in
+  Foundry
+- **DeFiVulnLabs**: github.com/SunWeb3Sec/DeFiVulnLabs — 48 vuln types with
+  working tests
+- **forge-poc-templates**: github.com/immunefi-team/forge-poc-templates —
+  Immunefi official PoC starter
+- **building-secure-contracts**: github.com/crytic/building-secure-contracts —
+  Trail of Bits
+- **not-so-smart-contracts**: github.com/crytic/not-so-smart-contracts — real
+  vuln patterns
 - **solcurity**: github.com/transmissions11/solcurity — audit checklist
 - **Awesome-web3-Security**: github.com/Anugrahsr/Awesome-web3-Security
 

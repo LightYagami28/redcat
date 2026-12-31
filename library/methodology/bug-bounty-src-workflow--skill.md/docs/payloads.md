@@ -1,6 +1,7 @@
 # Security Payload Arsenal
 
-Complete reference library. Organized by vulnerability class. For authorized testing only.
+Complete reference library. Organized by vulnerability class. For authorized
+testing only.
 
 > **Authorization required.** Only use against systems you own or have explicit written permission to test.
 
@@ -399,7 +400,8 @@ eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.PAYLOAD.
 hashcat -a 0 -m 16500 token.jwt /usr/share/wordlists/rockyou.txt
 ```
 
-Common secrets: `secret`, `password`, `123456`, `jwt_secret`, `your-256-bit-secret`
+Common secrets: `secret`, `password`, `123456`, `jwt_secret`,
+`your-256-bit-secret`
 
 ### kid Injection
 
@@ -1083,9 +1085,13 @@ grep "POST" /var/log/apache2/access.log | grep "\.php" | grep -v "wp-login\|wp-a
 
 ## External References
 
-- [SecLists](https://github.com/danielmiessler/SecLists) — Comprehensive wordlists
-- [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings) — 65 payload categories
-- [HowToHunt](https://github.com/KathanP19/HowToHunt) — 44 vuln categories, step-by-step
+- [SecLists](https://github.com/danielmiessler/SecLists) — Comprehensive
+  wordlists
+- [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings) —
+  65 payload categories
+- [HowToHunt](https://github.com/KathanP19/HowToHunt) — 44 vuln categories,
+  step-by-step
 - [HackTricks](https://book.hacktricks.xyz/) — Attack technique bible
-- [DefaultCreds](https://github.com/ihebski/DefaultCreds-cheat-sheet) — Default credentials
+- [DefaultCreds](https://github.com/ihebski/DefaultCreds-cheat-sheet) — Default
+  credentials
 - [xsinator.com](https://xsinator.com) — XS-Leak automated testing

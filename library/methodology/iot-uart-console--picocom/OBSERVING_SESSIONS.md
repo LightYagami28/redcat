@@ -1,10 +1,13 @@
 # Observing Serial Console Sessions
 
-This guide explains how to monitor and observe what's happening on the serial console in real-time while the helper script or skill is interacting with the device.
+This guide explains how to monitor and observe what's happening on the serial
+console in real-time while the helper script or skill is interacting with the
+device.
 
 ## Method 1: Built-in Logging (Easiest - RECOMMENDED)
 
-The `serial_helper.py` script now includes built-in session logging that captures all I/O in real-time.
+The `serial_helper.py` script now includes built-in session logging that
+captures all I/O in real-time.
 
 ### Usage
 
@@ -75,7 +78,9 @@ Session ended: 2025-10-19T23:20:29.130706
 
 ## Method 2: Using socat for Port Mirroring (Advanced)
 
-For true real-time observation or when you need multiple simultaneous connections, use `socat` to create a virtual serial port that mirrors the real one.
+For true real-time observation or when you need multiple simultaneous
+connections, use `socat` to create a virtual serial port that mirrors the real
+one.
 
 ### Setup
 
@@ -383,9 +388,11 @@ sleep 1
 
 ## Summary
 
-**For most use cases:** Use the built-in `--logfile` option and `tail -f` in another terminal. It's simple, reliable, and works well.
+**For most use cases:** Use the built-in `--logfile` option and `tail -f` in
+another terminal. It's simple, reliable, and works well.
 
-**For advanced needs:** Use socat to create a virtual serial port mirror for true real-time observation and multi-process access.
+**For advanced needs:** Use socat to create a virtual serial port mirror for
+true real-time observation and multi-process access.
 
 **Key Command:**
 

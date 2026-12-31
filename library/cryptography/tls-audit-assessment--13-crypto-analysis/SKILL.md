@@ -12,7 +12,11 @@ tags: [cybersecurity, cryptography, ssl, tls, encryption, hashing, cipher, pki, 
 
 ## Purpose
 
-Enable Claude to assist with cryptographic security assessments including SSL/TLS configuration auditing, cipher suite analysis and recommendation, hash algorithm identification, encryption implementation code review, key management evaluation, and detection of cryptographic vulnerabilities. Claude directly analyzes provided configurations and code.
+Enable Claude to assist with cryptographic security assessments including
+SSL/TLS configuration auditing, cipher suite analysis and recommendation, hash
+algorithm identification, encryption implementation code review, key management
+evaluation, and detection of cryptographic vulnerabilities. Claude directly
+analyzes provided configurations and code.
 
 ---
 
@@ -323,9 +327,11 @@ Randomness:
 
 NIST finalized PQC standards in 2024:
 
-- **ML-KEM** (CRYSTALS-Kyber) — Key encapsulation mechanism (replaces RSA/ECDH for key exchange)
+- **ML-KEM** (CRYSTALS-Kyber) — Key encapsulation mechanism (replaces RSA/ECDH
+  for key exchange)
 - **ML-DSA** (CRYSTALS-Dilithium) — Digital signature (replaces RSA/ECDSA)
-- **SLH-DSA** (SPHINCS+) — Stateless hash-based signature (conservative fallback)
+- **SLH-DSA** (SPHINCS+) — Stateless hash-based signature (conservative
+  fallback)
 
 For systems expected to protect data beyond 2030, begin PQC migration planning.
 
@@ -367,12 +373,18 @@ python scripts/tls_auditor.py --host mail.example.com --port 993 --grade
 ## References
 
 - [Mozilla SSL Configuration Generator](https://ssl-config.mozilla.org/)
-- [NIST SP 800-52 Rev. 2 — TLS Guidelines](https://csrc.nist.gov/publications/detail/sp/800-52/rev-2/final)
-- [SSL Labs Grading Criteria](https://github.com/ssllabs/research/wiki/SSL-Server-Rating-Guide)
-- [NIST Post-Quantum Cryptography Standards](https://csrc.nist.gov/projects/post-quantum-cryptography)
-- [OWASP Cryptographic Failures](https://owasp.org/Top10/A02_2021-Cryptographic_Failures/)
-- [OWASP Cryptographic Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html)
-- [NIST Password Storage Guidelines](https://pages.nist.gov/800-63-3/sp800-63b.html)
+- [NIST SP 800-52 Rev. 2 — TLS
+  Guidelines](https://csrc.nist.gov/publications/detail/sp/800-52/rev-2/final)
+- [SSL Labs Grading
+  Criteria](https://github.com/ssllabs/research/wiki/SSL-Server-Rating-Guide)
+- [NIST Post-Quantum Cryptography
+  Standards](https://csrc.nist.gov/projects/post-quantum-cryptography)
+- [OWASP Cryptographic
+  Failures](https://owasp.org/Top10/A02_2021-Cryptographic_Failures/)
+- [OWASP Cryptographic Storage Cheat
+  Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html)
+- [NIST Password Storage
+  Guidelines](https://pages.nist.gov/800-63-3/sp800-63b.html)
 
 ---
 
@@ -380,10 +392,22 @@ python scripts/tls_auditor.py --host mail.example.com --port 993 --grade
 
 **Post-quantum migration is now operational:**
 
-- **Finalized PQC standards** — FIPS 203 (**ML-KEM**, key encapsulation), FIPS 204 (**ML-DSA**, signatures), and FIPS 205 (**SLH-DSA**, hash-based signatures) are published. Recommend these for new designs; FIPS 206 (FN-DSA/Falcon) is forthcoming.
-- **Hybrid key exchange** — for TLS, recommend hybrid groups (e.g., X25519+ML-KEM-768 / `X25519MLKEM768`) so confidentiality survives both classical and quantum attacks during transition.
-- **Harvest-now-decrypt-later** — prioritize PQC for long-lived secrets and data with multi-year confidentiality requirements; this is a present risk, not a future one.
-- **Crypto-agility** — flag hardcoded algorithms/key sizes; recommend abstraction so primitives can be swapped. Inventory cryptography (a CBOM) as the first migration step.
-- **Hard deprecations** — TLS 1.3 preferred / TLS 1.0-1.1 disallowed; SHA-1 and RSA/DH < 2048 flagged as failing; RSA-2048 acceptable now but on the PQC migration clock.
+- **Finalized PQC standards** — FIPS 203 (**ML-KEM**, key encapsulation), FIPS
+  204 (**ML-DSA**, signatures), and FIPS 205 (**SLH-DSA**, hash-based
+  signatures) are published. Recommend these for new designs; FIPS 206
+  (FN-DSA/Falcon) is forthcoming.
+- **Hybrid key exchange** — for TLS, recommend hybrid groups (e.g.,
+  X25519+ML-KEM-768 / `X25519MLKEM768`) so confidentiality survives both
+  classical and quantum attacks during transition.
+- **Harvest-now-decrypt-later** — prioritize PQC for long-lived secrets and data
+  with multi-year confidentiality requirements; this is a present risk, not a
+  future one.
+- **Crypto-agility** — flag hardcoded algorithms/key sizes; recommend
+  abstraction so primitives can be swapped. Inventory cryptography (a CBOM) as
+  the first migration step.
+- **Hard deprecations** — TLS 1.3 preferred / TLS 1.0-1.1 disallowed; SHA-1 and
+  RSA/DH < 2048 flagged as failing; RSA-2048 acceptable now but on the PQC
+  migration clock.
 
-**Precision rule:** every finding states the primitive, key size/curve, protocol version, and the concrete upgrade (classical-now and PQC-target).
+**Precision rule:** every finding states the primitive, key size/curve, protocol
+version, and the concrete upgrade (classical-now and PQC-target).

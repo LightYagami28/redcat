@@ -31,15 +31,25 @@ mitre_attack:
 ---
 # Performing Indicator Lifecycle Management
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Overview
 
-Indicator lifecycle management tracks IOCs from initial discovery through validation, enrichment, deployment, monitoring, and eventual retirement. This skill covers implementing systematic processes for IOC quality assessment, aging policies, confidence scoring decay, false positive tracking, hit-rate monitoring, and automated expiration to maintain a high-quality, actionable indicator database that minimizes analyst fatigue and maximizes detection efficacy.
+Indicator lifecycle management tracks IOCs from initial discovery through
+validation, enrichment, deployment, monitoring, and eventual retirement. This
+skill covers implementing systematic processes for IOC quality assessment, aging
+policies, confidence scoring decay, false positive tracking, hit-rate
+monitoring, and automated expiration to maintain a high-quality, actionable
+indicator database that minimizes analyst fatigue and maximizes detection
+efficacy.
 
 ## When to Use
 
-- When conducting security assessments that involve performing indicator lifecycle management
+- When conducting security assessments that involve performing indicator
+  lifecycle management
 - When following incident response procedures for related security events
 - When performing scheduled security testing or auditing activities
 - When validating security controls through hands-on testing
@@ -55,9 +65,11 @@ Indicator lifecycle management tracks IOCs from initial discovery through valida
 
 ### Indicator Lifecycle Phases
 
-1. **Discovery**: IOC first identified from threat intelligence, malware analysis, or incident response
+1. **Discovery**: IOC first identified from threat intelligence, malware
+   analysis, or incident response
 2. **Validation**: IOC verified against enrichment sources (VirusTotal, Shodan)
-3. **Enrichment**: Additional context added (WHOIS, passive DNS, threat actor attribution)
+3. **Enrichment**: Additional context added (WHOIS, passive DNS, threat actor
+   attribution)
 4. **Deployment**: IOC pushed to detection systems (SIEM, IDS, firewall)
 5. **Monitoring**: Track hit rates, false positive rates, detection efficacy
 6. **Review**: Periodic assessment of IOC relevance and accuracy
@@ -65,7 +77,10 @@ Indicator lifecycle management tracks IOCs from initial discovery through valida
 
 ### Confidence Decay
 
-Indicator confidence decreases over time as adversaries rotate infrastructure. A time-based decay function reduces confidence scores automatically, ensuring old indicators do not generate excessive alerts. Typical half-life: IP addresses (30 days), domains (90 days), file hashes (365 days).
+Indicator confidence decreases over time as adversaries rotate infrastructure. A
+time-based decay function reduces confidence scores automatically, ensuring old
+indicators do not generate excessive alerts. Typical half-life: IP addresses (30
+days), domains (90 days), file hashes (365 days).
 
 ### Quality Metrics
 
@@ -148,5 +163,6 @@ class IOCLifecycle:
 ## References
 
 - [MISP Indicator Lifecycle](https://www.misp-project.org/)
-- [STIX Indicator Valid From/Until](https://docs.oasis-open.org/cti/stix/v2.1/stix-v2.1.html)
+- [STIX Indicator Valid
+  From/Until](https://docs.oasis-open.org/cti/stix/v2.1/stix-v2.1.html)
 - [IOC Quality Framework](https://www.first.org/)

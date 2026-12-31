@@ -2,7 +2,12 @@
 
 ## Overview
 
-GitHub Actions workflow files that pin action dependencies using 7-character commit shorthashes are vulnerable. Shorthash space is only 16^7 (~268 million values), brute-forceable in ~2 minutes with `lucky-commit`. Attacker crafts colliding commit, pushes to fork — because GitHub shares commits across fork namespaces, shorthash becomes ambiguous and tarball resolution fails with 404, breaking every pipeline referencing that shorthash.
+GitHub Actions workflow files that pin action dependencies using 7-character
+commit shorthashes are vulnerable. Shorthash space is only 16^7 (~268 million
+values), brute-forceable in ~2 minutes with `lucky-commit`. Attacker crafts
+colliding commit, pushes to fork — because GitHub shares commits across fork
+namespaces, shorthash becomes ambiguous and tarball resolution fails with 404,
+breaking every pipeline referencing that shorthash.
 
 ## Indicators of Vulnerability
 
@@ -13,7 +18,8 @@ GitHub Actions workflow files that pin action dependencies using 7-character com
   uses: example-org/example-action/cli@76ff57a
   ```
 
-- Platform resolves forks into parent repository's commit namespace (GitHub does this by design)
+- Platform resolves forks into parent repository's commit namespace (GitHub does
+  this by design)
 - Tarball endpoint accepts abbreviated refs:
 
   ```
@@ -24,7 +30,8 @@ GitHub Actions workflow files that pin action dependencies using 7-character com
 
 ## Exploitation Methodology
 
-1. **Identify target shorthash** from `uses:` directives in public workflow files. 7-character hex prefix (e.g., `76ff57a`) is collision target.
+1. **Identify target shorthash** from `uses:` directives in public workflow
+   files. 7-character hex prefix (e.g., `76ff57a`) is collision target.
 
 2. **Clone referenced repository:**
 
@@ -60,7 +67,8 @@ GitHub Actions workflow files that pin action dependencies using 7-character com
 
    Successful collision returns `404 Not Found` instead of `302 Found`.
 
-7. **All pipelines referencing shorthash now fail** — CI/CD cannot resolve dependency.
+7. **All pipelines referencing shorthash now fail** — CI/CD cannot resolve
+   dependency.
 
 ## Example Requests and Responses
 
@@ -126,7 +134,8 @@ curl -sI "https://api.github.com/repos/example-org/example-action/tarball/76ff57
 # Expected: HTTP/2 302
 ```
 
-**EXPLOIT** (use private fork + test action you control to minimize collateral damage)
+**EXPLOIT** (use private fork + test action you control to minimize collateral
+damage)
 
 ```bash
 git clone https://github.com/your-account/test-action.git
@@ -143,12 +152,18 @@ curl -sI "https://api.github.com/repos/example-org/example-action/tarball/76ff57
 # Expected: HTTP/2 404 — shorthash ambiguous, pipeline DoS confirmed
 ```
 
-Trigger workflow referencing affected shorthash; capture build log with resolution failure.
+Trigger workflow referencing affected shorthash; capture build log with
+resolution failure.
 
 ## Key Takeaways
 
-- 7-character hex space (~268M values) is brute-forceable in minutes with `lucky-commit`.
-- Fork namespace sharing (commits in fork visible under parent repo) is the enabling condition.
+- 7-character hex space (~268M values) is brute-forceable in minutes with
+  `lucky-commit`.
+- Fork namespace sharing (commits in fork visible under parent repo) is the
+  enabling condition.
 - No write access to target repo required — only fork creation.
-- Shorthash collisions also arise naturally as repos grow (birthday paradox: ~19,000 commits → 50% chance of accidental collision).
-- Remediation: pin to full 40-character SHA-1. Check GitHub Actions workflows, Dockerfile `FROM`, `npm-shrinkwrap.json`, and `composer.lock` for shorthash pinning.
+- Shorthash collisions also arise naturally as repos grow (birthday paradox:
+  ~19,000 commits → 50% chance of accidental collision).
+- Remediation: pin to full 40-character SHA-1. Check GitHub Actions workflows,
+  Dockerfile `FROM`, `npm-shrinkwrap.json`, and `composer.lock` for shorthash
+  pinning.

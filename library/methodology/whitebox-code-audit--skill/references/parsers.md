@@ -20,7 +20,9 @@
 
 ## Why Parsers Are High-Value Targets
 
-Parsers operate at the boundary between untrusted input and trusted internal state. Every parser converts raw bytes into structured data — a fundamentally dangerous operation.
+Parsers operate at the boundary between untrusted input and trusted internal
+state. Every parser converts raw bytes into structured data — a fundamentally
+dangerous operation.
 
 **Parser bugs provide:**
 
@@ -58,7 +60,8 @@ The most common source of parser vulnerabilities:
 - Can integer overflow occur in length calculations?
 - What happens with zero-length fields?
 - What happens with maximum-value length fields?
-- Are nested length fields (length of a field containing length fields) handled correctly?
+- Are nested length fields (length of a field containing length fields) handled
+  correctly?
 - Is total message size validated before parsing begins?
 
 ### 4. Nesting and Recursion
@@ -121,13 +124,16 @@ The most common source of parser vulnerabilities:
 
 ## Differential Parsing
 
-When multiple parsers process the same data (common in proxy chains, WAFs, microservices):
+When multiple parsers process the same data (common in proxy chains, WAFs,
+microservices):
 
-- **Parser A accepts, Parser B rejects** → bypass Parser B's validation via Parser A
+- **Parser A accepts, Parser B rejects** → bypass Parser B's validation via
+  Parser A
 - **Both accept but interpret differently** → smuggling, confusion attacks
 - **Normalization differences** → path traversal, encoding bypass
 
-**Key audit:** Identify all points where the same data is parsed by different implementations and check for interpretation differences.
+**Key audit:** Identify all points where the same data is parsed by different
+implementations and check for interpretation differences.
 
 ---
 

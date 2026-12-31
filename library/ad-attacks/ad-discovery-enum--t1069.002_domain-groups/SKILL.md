@@ -48,9 +48,15 @@ severity_boost:
 
 ## High-Level Description
 
-Adversaries may attempt to find domain-level groups and permission settings. The knowledge of domain-level permission groups can help adversaries determine which groups exist and which users belong to a particular group. Adversaries may use this information to determine which users have elevated permissions, such as domain administrators.
+Adversaries may attempt to find domain-level groups and permission settings. The
+knowledge of domain-level permission groups can help adversaries determine which
+groups exist and which users belong to a particular group. Adversaries may use
+this information to determine which users have elevated permissions, such as
+domain administrators.
 
-Commands such as <code>net group /domain</code> of the Net utility, <code>dscacheutil -q group</code> on macOS, and <code>ldapsearch</code> on Linux can list domain-level groups.
+Commands such as <code>net group /domain</code> of the Net utility,
+<code>dscacheutil -q group</code> on macOS, and <code>ldapsearch</code> on Linux
+can list domain-level groups.
 
 ## Kill Chain Phase
 
@@ -70,11 +76,14 @@ Commands such as <code>net group /domain</code> of the Net utility, <code>dscach
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Basic Permission Groups Discovery Windows (Domain)
 
-Basic Permission Groups Discovery for Windows. This test will display some errors if run on a computer not connected to a domain. Upon execution, domain
+Basic Permission Groups Discovery for Windows. This test will display some
+errors if run on a computer not connected to a domain. Upon execution, domain
 information will be displayed.
 
 **Supported Platforms:** windows
@@ -88,7 +97,8 @@ net group "domain admins" /domain
 
 ### Atomic Test 2: Permission Groups Discovery PowerShell (Domain)
 
-Permission Groups Discovery utilizing PowerShell. This test will display some errors if run on a computer not connected to a domain. Upon execution, domain
+Permission Groups Discovery utilizing PowerShell. This test will display some
+errors if run on a computer not connected to a domain. Upon execution, domain
 information will be displayed.
 
 **Supported Platforms:** windows
@@ -99,8 +109,10 @@ get-ADPrincipalGroupMembership #{user} | select name
 
 ### Atomic Test 3: Elevated group enumeration using net group (Domain)
 
-Runs "net group" command including command aliases and loose typing to simulate enumeration/discovery of high value domain groups. This
-test will display some errors if run on a computer not connected to a domain. Upon execution, domain information will be displayed.
+Runs "net group" command including command aliases and loose typing to simulate
+enumeration/discovery of high value domain groups. This
+test will display some errors if run on a computer not connected to a domain.
+Upon execution, domain information will be displayed.
 
 **Supported Platforms:** windows
 
@@ -113,7 +125,8 @@ net group "Domain Admins" /domain
 
 ### Atomic Test 4: Find machines where user has local admin access (PowerView)
 
-Find machines where user has local admin access (PowerView). Upon execution, progress and info about each host in the domain being scanned will be displayed.
+Find machines where user has local admin access (PowerView). Upon execution,
+progress and info about each host in the domain being scanned will be displayed.
 
 **Supported Platforms:** windows
 
@@ -124,7 +137,8 @@ IEX (IWR 'https://raw.githubusercontent.com/PowerShellMafia/PowerSploit/f94a5d29
 
 ### Atomic Test 5: Find local admins on all machines in domain (PowerView)
 
-Enumerates members of the local Administrators groups across all machines in the domain. Upon execution, information about each machine will be displayed.
+Enumerates members of the local Administrators groups across all machines in the
+domain. Upon execution, information about each machine will be displayed.
 
 **Supported Platforms:** windows
 
@@ -137,11 +151,16 @@ IEX (IWR 'https://raw.githubusercontent.com/PowerShellMafia/PowerSploit/f94a5d29
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Domain Groups by examining the target platforms (Linux, macOS, Windows).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Domain Groups by examining the target platforms (Linux, macOS,
+   Windows).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1069.002 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1069.002 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -165,5 +184,6 @@ No specific mitigations documented for this technique.
 
 ## References
 
-- [Atomic Red Team - T1069.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1069.002)
+- [Atomic Red Team -
+  T1069.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1069.002)
 - [MITRE ATT&CK - T1069.002](https://attack.mitre.org/techniques/T1069/002)

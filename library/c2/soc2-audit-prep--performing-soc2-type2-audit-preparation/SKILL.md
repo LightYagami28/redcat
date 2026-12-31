@@ -42,9 +42,12 @@ mitre_attack:
 
 - When preparing for a SOC 2 Type II audit engagement with a CPA firm
 - When conducting a gap assessment against AICPA Trust Services Criteria
-- When automating evidence collection across cloud infrastructure and identity providers
-- When validating that controls have operated effectively over the audit period (3-12 months)
-- When building continuous compliance monitoring to maintain SOC 2 posture between audits
+- When automating evidence collection across cloud infrastructure and identity
+  providers
+- When validating that controls have operated effectively over the audit period
+  (3-12 months)
+- When building continuous compliance monitoring to maintain SOC 2 posture
+  between audits
 - When remediating control gaps identified during readiness assessment
 
 ## Prerequisites
@@ -61,7 +64,9 @@ mitre_attack:
 
 ### 1. Understand the Trust Services Criteria
 
-SOC 2 is built on five Trust Services Categories defined by AICPA. Security (Common Criteria CC1-CC9) is mandatory; the others are selected based on business relevance:
+SOC 2 is built on five Trust Services Categories defined by AICPA. Security
+(Common Criteria CC1-CC9) is mandatory; the others are selected based on
+business relevance:
 
 | Category | Criteria | Focus |
 | ---------- | ---------- | ------- |
@@ -73,27 +78,37 @@ SOC 2 is built on five Trust Services Categories defined by AICPA. Security (Com
 
 ### 2. Common Criteria Breakdown (CC1-CC9)
 
-**CC1 - Control Environment:** Board oversight, management structure, integrity and ethical values, HR policies, accountability.
+**CC1 - Control Environment:** Board oversight, management structure, integrity
+and ethical values, HR policies, accountability.
 
-**CC2 - Communication and Information:** Internal/external communication of security policies, system boundaries, roles, and responsibilities.
+**CC2 - Communication and Information:** Internal/external communication of
+security policies, system boundaries, roles, and responsibilities.
 
-**CC3 - Risk Assessment:** Risk identification, fraud risk analysis, change impact assessment, risk tolerance definition.
+**CC3 - Risk Assessment:** Risk identification, fraud risk analysis, change
+impact assessment, risk tolerance definition.
 
-**CC4 - Monitoring Activities:** Ongoing control evaluations, deficiency identification, remediation tracking, internal audit.
+**CC4 - Monitoring Activities:** Ongoing control evaluations, deficiency
+identification, remediation tracking, internal audit.
 
-**CC5 - Control Activities:** Policy-to-procedure mapping, technology controls, deployment of controls across the entity.
+**CC5 - Control Activities:** Policy-to-procedure mapping, technology controls,
+deployment of controls across the entity.
 
-**CC6 - Logical and Physical Access Controls:** Authentication, authorization, access provisioning/deprovisioning, physical security, encryption.
+**CC6 - Logical and Physical Access Controls:** Authentication, authorization,
+access provisioning/deprovisioning, physical security, encryption.
 
-**CC7 - System Operations:** Anomaly detection, incident response, vulnerability management, change detection, event monitoring.
+**CC7 - System Operations:** Anomaly detection, incident response, vulnerability
+management, change detection, event monitoring.
 
-**CC8 - Change Management:** Change authorization, testing, approval workflows, emergency changes, rollback procedures.
+**CC8 - Change Management:** Change authorization, testing, approval workflows,
+emergency changes, rollback procedures.
 
-**CC9 - Risk Mitigation:** Vendor risk management, business continuity, insurance, residual risk acceptance.
+**CC9 - Risk Mitigation:** Vendor risk management, business continuity,
+insurance, residual risk acceptance.
 
 ### 3. Conduct Gap Assessment
 
-Before the audit period begins, perform a readiness assessment 8-12 weeks in advance:
+Before the audit period begins, perform a readiness assessment 8-12 weeks in
+advance:
 
 ```python
 # Define control matrix against CC criteria
@@ -119,7 +134,8 @@ gap_assessment = {
 
 ### 4. Automate Evidence Collection
 
-Collect evidence continuously throughout the audit period from integrated systems:
+Collect evidence continuously throughout the audit period from integrated
+systems:
 
 ```python
 import boto3
@@ -154,7 +170,8 @@ for trail in trails:
 
 ### 5. Validate Control Effectiveness
 
-For Type II audits, demonstrate controls operated effectively over the entire audit period:
+For Type II audits, demonstrate controls operated effectively over the entire
+audit period:
 
 ```python
 import requests

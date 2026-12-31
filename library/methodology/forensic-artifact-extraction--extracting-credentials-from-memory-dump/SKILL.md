@@ -63,11 +63,15 @@ nist_csf:
 
 # Extracting Credentials from Memory Dump
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
-- During incident response to determine what credentials an attacker had access to
+- During incident response to determine what credentials an attacker had access
+  to
 - When assessing the scope of credential compromise after a breach
 - For identifying accounts that need immediate password resets
 - When investigating lateral movement and pass-the-hash/pass-the-ticket attacks
@@ -335,16 +339,27 @@ PYEOF
 ## Common Scenarios
 
 **Scenario 1: Post-Breach Credential Assessment**
-Extract all cached credentials from LSASS memory to determine which accounts were exposed, prioritize password resets based on privilege level, check for golden ticket material (krbtgt hash), assess if cloud credentials were accessible.
+Extract all cached credentials from LSASS memory to determine which accounts
+were exposed, prioritize password resets based on privilege level, check for
+golden ticket material (krbtgt hash), assess if cloud credentials were
+accessible.
 
 **Scenario 2: Lateral Movement Investigation**
-Extract NTLM hashes and Kerberos tickets to understand how the attacker moved between systems, identify pass-the-hash/pass-the-ticket artifacts, correlate extracted credentials with network logon events in event logs.
+Extract NTLM hashes and Kerberos tickets to understand how the attacker moved
+between systems, identify pass-the-hash/pass-the-ticket artifacts, correlate
+extracted credentials with network logon events in event logs.
 
 **Scenario 3: Ransomware Operator Credential Theft**
-Analyze pre-encryption memory dump for Mimikatz execution evidence, extract all available credential types, determine if domain admin credentials were obtained, assess if krbtgt was compromised (golden ticket), plan credential rotation strategy.
+Analyze pre-encryption memory dump for Mimikatz execution evidence, extract all
+available credential types, determine if domain admin credentials were obtained,
+assess if krbtgt was compromised (golden ticket), plan credential rotation
+strategy.
 
 **Scenario 4: Cloud Credential Theft from Endpoint**
-Search endpoint memory for AWS access keys, Azure tokens, and GCP service account keys stored by CLI tools and browsers, identify exposed cloud permissions, immediately rotate discovered credentials, audit cloud audit logs for unauthorized access.
+Search endpoint memory for AWS access keys, Azure tokens, and GCP service
+account keys stored by CLI tools and browsers, identify exposed cloud
+permissions, immediately rotate discovered credentials, audit cloud audit logs
+for unauthorized access.
 
 ## Output Format
 

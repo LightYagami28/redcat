@@ -12,15 +12,20 @@
 
 ## Shared responsibility and test scope
 
-Cloud offensive testing requires authorization from the account owner, not just the application team. Misconfigurations in IAM, storage, or networking often affect shared infrastructure. Confirm:
+Cloud offensive testing requires authorization from the account owner, not just
+the application team. Misconfigurations in IAM, storage, or networking often
+affect shared infrastructure. Confirm:
 
 - Which account(s), regions, and resource types are in scope.
 - Whether the test window covers production or a dedicated test environment.
-- Whether credential-based enumeration (API calls) and active exploitation are both authorized.
+- Whether credential-based enumeration (API calls) and active exploitation are
+  both authorized.
 
 ## AWS enumeration and misconfiguration
 
-Use `boto3`. Always initialize with explicitly scoped credentials — do not rely on ambient instance credentials unless the test specifically targets metadata-based credential theft.
+Use `boto3`. Always initialize with explicitly scoped credentials — do not rely
+on ambient instance credentials unless the test specifically targets
+metadata-based credential theft.
 
 ```python
 import boto3
@@ -59,17 +64,26 @@ Common misconfiguration checks:
 | RDS instance publicly accessible | `rds.describe_db_instances` → `PubliclyAccessible` |
 | CloudTrail disabled in a region | `cloudtrail.get_trail_status` |
 
-Always catch `ClientError` from boto3 — a 403 means no access, not that the resource is safe. Log the error and mark the check as inconclusive.
+Always catch `ClientError` from boto3 — a 403 means no access, not that the
+resource is safe. Log the error and mark the check as inconclusive.
 
 ## Azure and GCP patterns
 
-**Azure:** Use `azure-identity` + `azure-mgmt-*` SDK packages. Authenticate with `DefaultAzureCredential` in authorized environments or `ClientSecretCredential` for explicit service principal testing.
+**Azure:** Use `azure-identity` + `azure-mgmt-*` SDK packages. Authenticate with
+`DefaultAzureCredential` in authorized environments or `ClientSecretCredential`
+for explicit service principal testing.
 
-Key misconfiguration targets: storage account public blob access, NSG rules allowing 0.0.0.0/0, Key Vault access policies granting broad list/get, managed identity over-permission.
+Key misconfiguration targets: storage account public blob access, NSG rules
+allowing 0.0.0.0/0, Key Vault access policies granting broad list/get, managed
+identity over-permission.
 
-**GCP:** Use `google-cloud-*` SDK packages. Authenticate via `google.oauth2.service_account.Credentials` with an authorized service account key.
+**GCP:** Use `google-cloud-*` SDK packages. Authenticate via
+`google.oauth2.service_account.Credentials` with an authorized service account
+key.
 
-Key targets: public GCS bucket IAM bindings (`allUsers`, `allAuthenticatedUsers`), compute instance service account scopes (full API access), project-level IAM bindings.
+Key targets: public GCS bucket IAM bindings (`allUsers`,
+`allAuthenticatedUsers`), compute instance service account scopes (full API
+access), project-level IAM bindings.
 
 ## IAM abuse
 
@@ -91,13 +105,19 @@ def enumerate_iam_permissions(session: boto3.Session) -> dict:
         return {"identity": identity["Arn"], "error": str(e)}
 ```
 
-Privilege escalation via IAM: look for policies that allow `iam:PassRole`, `iam:CreatePolicyVersion`, `iam:AttachUserPolicy`, `sts:AssumeRole` without conditions, or `lambda:CreateFunction` + `iam:PassRole` together. These combinations can allow a lower-privilege identity to escalate to admin.
+Privilege escalation via IAM: look for policies that allow `iam:PassRole`,
+`iam:CreatePolicyVersion`, `iam:AttachUserPolicy`, `sts:AssumeRole` without
+conditions, or `lambda:CreateFunction` + `iam:PassRole` together. These
+combinations can allow a lower-privilege identity to escalate to admin.
 
-Do not attempt privilege escalation against production IAM without explicit written authorization. Even read-only enumeration of IAM policies can be sensitive.
+Do not attempt privilege escalation against production IAM without explicit
+written authorization. Even read-only enumeration of IAM policies can be
+sensitive.
 
 ## Serverless and IaC exposure
 
-**Lambda environment variables** often contain credentials or connection strings. If you have `lambda:GetFunction`, check:
+**Lambda environment variables** often contain credentials or connection
+strings. If you have `lambda:GetFunction`, check:
 
 ```python
 def check_lambda_env(session: boto3.Session) -> list[dict]:
@@ -113,7 +133,9 @@ def check_lambda_env(session: boto3.Session) -> list[dict]:
     return findings
 ```
 
-**IaC files** (Terraform `.tf`, CloudFormation templates, CDK outputs) may contain hardcoded values or overly permissive policies. Scan locally with `grep` or programmatically before deployment:
+**IaC files** (Terraform `.tf`, CloudFormation templates, CDK outputs) may
+contain hardcoded values or overly permissive policies. Scan locally with `grep`
+or programmatically before deployment:
 
 ```python
 import re, pathlib
@@ -136,7 +158,9 @@ def scan_iac_files(root: str) -> list[dict]:
 
 ## Cloud metadata endpoints
 
-On EC2, GCE, or Azure IMDS: if you have code execution on a cloud instance (via SSRF or shell), the metadata endpoint may yield the instance's IAM role credentials.
+On EC2, GCE, or Azure IMDS: if you have code execution on a cloud instance (via
+SSRF or shell), the metadata endpoint may yield the instance's IAM role
+credentials.
 
 ```python
 import requests
@@ -155,12 +179,16 @@ def fetch_aws_metadata_credentials() -> dict | None:
     return None
 ```
 
-Never exfiltrate live credentials from a production instance. Demonstrate reachability and return the role name as evidence; do not extract and use the actual key material.
+Never exfiltrate live credentials from a production instance. Demonstrate
+reachability and return the role name as evidence; do not extract and use the
+actual key material.
 
 ## Safe operation
 
 - Set `--region` explicitly — do not scan all regions unless authorized.
 - Use read-only IAM policies for enumeration phases when possible.
 - Log every API call made during the assessment with timestamp and parameters.
-- Roll back any changes made during testing (e.g., test S3 objects uploaded, test Lambda functions created).
-- Rate-limit API calls: AWS enforces per-API throttling limits; hitting them can affect production operations.
+- Roll back any changes made during testing (e.g., test S3 objects uploaded,
+  test Lambda functions created).
+- Rate-limit API calls: AWS enforces per-API throttling limits; hitting them can
+  affect production operations.

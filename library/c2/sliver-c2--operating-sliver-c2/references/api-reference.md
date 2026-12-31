@@ -1,6 +1,7 @@
 # Sliver C2 Command Reference
 
-Source: BishopFox Sliver Wiki (<https://github.com/BishopFox/sliver/wiki>) and console `help`.
+Source: BishopFox Sliver Wiki (<https://github.com/BishopFox/sliver/wiki>) and
+console `help`.
 
 ## Server / multiplayer
 

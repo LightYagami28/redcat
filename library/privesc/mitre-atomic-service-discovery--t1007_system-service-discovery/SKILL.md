@@ -34,13 +34,23 @@ severity_boost: {}
 
 # T1007 System Service Discovery
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## High-Level Description
 
-Adversaries may try to gather information about registered local system services. Adversaries may obtain information about services using tools as well as OS utility commands such as <code>sc query</code>, <code>tasklist /svc</code>, <code>systemctl --type=service</code>, and <code>net start</code>. Adversaries may also gather information about schedule tasks via commands such as `schtasks` on Windows or `crontab -l` on Linux and macOS.
+Adversaries may try to gather information about registered local system
+services. Adversaries may obtain information about services using tools as well
+as OS utility commands such as <code>sc query</code>, <code>tasklist
+/svc</code>, <code>systemctl --type=service</code>, and <code>net start</code>.
+Adversaries may also gather information about schedule tasks via commands such
+as `schtasks` on Windows or `crontab -l` on Linux and macOS.
 
-Adversaries may use the information from System Service Discovery during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.
+Adversaries may use the information from System Service Discovery during
+automated discovery to shape follow-on behaviors, including whether or not the
+adversary fully infects the target and/or attempts specific actions.
 
 ## Kill Chain Phase
 
@@ -50,7 +60,8 @@ Adversaries may use the information from System Service Discovery during automat
 
 ## What to Check
 
-- [ ] Identify if System Service Discovery technique is applicable to target environment
+- [ ] Identify if System Service Discovery technique is applicable to target
+  environment
 - [ ] Check Linux systems for indicators of System Service Discovery
 - [ ] Check macOS systems for indicators of System Service Discovery
 - [ ] Check Windows systems for indicators of System Service Discovery
@@ -60,13 +71,16 @@ Adversaries may use the information from System Service Discovery during automat
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: System Service Discovery
 
 Identify system services.
 
-Upon successful execution, cmd.exe will execute service commands with expected result to stdout.
+Upon successful execution, cmd.exe will execute service commands with expected
+result to stdout.
 
 **Supported Platforms:** windows
 **Elevation Required:** Yes
@@ -79,9 +93,12 @@ sc query state= all
 
 ### Atomic Test 2: System Service Discovery - net.exe
 
-Enumerates started system services using net.exe and writes them to a file. This technique has been used by multiple threat actors.
+Enumerates started system services using net.exe and writes them to a file. This
+technique has been used by multiple threat actors.
 
-Upon successful execution, net.exe will run from cmd.exe that queries services. Expected output is to a txt file in in the temp directory called service-list.txt.
+Upon successful execution, net.exe will run from cmd.exe that queries services.
+Expected output is to a txt file in in the temp directory called
+service-list.txt.
 
 **Supported Platforms:** windows
 
@@ -101,7 +118,8 @@ if [ "$(uname)" = 'FreeBSD' ]; then service -e; else systemctl --type=service; f
 
 ### Atomic Test 4: Get-Service Execution
 
-Executes the Get-Service cmdlet to gather objects representing all services on the local system.
+Executes the Get-Service cmdlet to gather objects representing all services on
+the local system.
 
 **Supported Platforms:** windows
 
@@ -124,11 +142,16 @@ launchctl list
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to System Service Discovery by examining the target platforms (Linux, macOS, Windows).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to System Service Discovery by examining the target platforms
+   (Linux, macOS, Windows).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1007 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1007 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -152,9 +175,14 @@ No specific mitigations documented for this technique.
 
 ## References
 
-- [Aquasec Kinsing 2020](https://www.aquasec.com/blog/threat-alert-kinsing-malware-container-vulnerability/)
-- [Elastic Security Labs GOSAR 2024](https://www.elastic.co/security-labs/under-the-sadbridge-with-gosar)
-- [SentinelLabs macOS Malware 2021](https://www.sentinelone.com/labs/20-common-tools-techniques-used-by-macos-threat-actors-malware/)
-- [Splunk Linux Gormir 2024](https://www.splunk.com/en_us/blog/security/breaking-down-linux-gomir-understanding-this-backdoors-ttps.html)
-- [Atomic Red Team - T1007](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1007)
+- [Aquasec Kinsing
+  2020](https://www.aquasec.com/blog/threat-alert-kinsing-malware-container-vulnerability/)
+- [Elastic Security Labs GOSAR
+  2024](https://www.elastic.co/security-labs/under-the-sadbridge-with-gosar)
+- [SentinelLabs macOS Malware
+  2021](https://www.sentinelone.com/labs/20-common-tools-techniques-used-by-macos-threat-actors-malware/)
+- [Splunk Linux Gormir
+  2024](https://www.splunk.com/en_us/blog/security/breaking-down-linux-gomir-understanding-this-backdoors-ttps.html)
+- [Atomic Red Team -
+  T1007](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1007)
 - [MITRE ATT&CK - T1007](https://attack.mitre.org/techniques/T1007)

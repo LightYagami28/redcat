@@ -7,7 +7,9 @@ description: Techniques for escaping restricted kiosk, locked-down, or single-ap
 
 > Google how to solve the problem before giving up.
 
-This skill provides techniques for breaking out of restricted environments like kiosks, locked-down workstations, Citrix/RDS/VDI sessions, and single-application modes.
+This skill provides techniques for breaking out of restricted environments like
+kiosks, locked-down workstations, Citrix/RDS/VDI sessions, and
+single-application modes.
 
 ## Physical Layer Checks
 
@@ -24,7 +26,8 @@ Start here if you have physical access to the device:
 
 ### Common Dialog Exploitation
 
-Many applications offer dialogs that provide full Explorer functionality. Look for:
+Many applications offer dialogs that provide full Explorer functionality. Look
+for:
 
 - Close/Close as
 - Open/Open with
@@ -73,7 +76,8 @@ Use "Open with" to launch shells:
 | `%COMSPEC%` | Command interpreter path |
 
 **Other protocols to try:**
-- `about:`, `data:`, `ftp:`, `file:`, `mailto:`, `news:`, `res:`, `telnet:`, `view-source:`
+- `about:`, `data:`, `ftp:`, `file:`, `mailto:`, `news:`, `res:`, `telnet:`,
+  `view-source:`
 
 **Symbolic links** - Create links to restricted areas
 
@@ -197,7 +201,8 @@ C:\windows\
 ### Downloadable Tools
 
 - **Console:** https://sourceforge.net/projects/console/
-- **Explorer++:** https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/
+- **Explorer++:**
+  https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/
 - **Registry editor:** https://sourceforge.net/projects/uberregedit/
 
 ---
@@ -313,11 +318,16 @@ Click on images to reveal toolbar with:
 
 ## References
 
-- [Breaking out of Citrix and restricted desktops](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
-- [iPad gestures guide](https://www.macworld.com/article/2975857/6-only-for-ipad-gestures-you-need-to-know.html)
+- [Breaking out of Citrix and restricted
+  desktops](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
+- [iPad gestures
+  guide](https://www.macworld.com/article/2975857/6-only-for-ipad-gestures-you-need-to-know.html)
 - [iPad shortcuts](https://www.tomsguide.com/us/ipad-shortcuts,news-18205.html)
-- [Best iPad keyboard shortcuts](https://thesweetsetup.com/best-ipad-keyboard-shortcuts/)
-- [iPad keyboard shortcuts](http://www.iphonehacks.com/2018/03/ipad-keyboard-shortcuts.html)
-- [Show file extensions in Windows](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)
+- [Best iPad keyboard
+  shortcuts](https://thesweetsetup.com/best-ipad-keyboard-shortcuts/)
+- [iPad keyboard
+  shortcuts](http://www.iphonehacks.com/2018/03/ipad-keyboard-shortcuts.html)
+- [Show file extensions in
+  Windows](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)
 - [LOLBAS Project](https://lolbas-project.github.io/)
 - [GTFOBins](https://gtfobins.github.io/)

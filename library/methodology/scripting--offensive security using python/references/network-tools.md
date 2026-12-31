@@ -20,11 +20,14 @@
 | SSH automation | `paramiko` |
 | HTTP(S) requests | `requests` or `httpx` |
 
-Use `scapy` when you need to control packet fields directly. Use `python-nmap` when you want Nmap's detection logic without reimplementing it. Use `asyncio` for high-volume port scanning where threading overhead matters.
+Use `scapy` when you need to control packet fields directly. Use `python-nmap`
+when you want Nmap's detection logic without reimplementing it. Use `asyncio`
+for high-volume port scanning where threading overhead matters.
 
 ## ARP and host discovery
 
-ARP scanning identifies live hosts on the local subnet by sending ARP requests and collecting replies.
+ARP scanning identifies live hosts on the local subnet by sending ARP requests
+and collecting replies.
 
 ```python
 from scapy.all import ARP, Ether, srp
@@ -38,7 +41,8 @@ def arp_scan(target_range: str, timeout: float = 2.0) -> list[dict]:
 Key points:
 
 - `srp` sends at layer 2; requires root/admin privileges.
-- `timeout` should be tuned to the network — too low misses slow responders, too high wastes time.
+- `timeout` should be tuned to the network — too low misses slow responders, too
+  high wastes time.
 - Returns only hosts that replied; silence is not proof of absence.
 - Use `pdst="192.168.1.0/24"` for a subnet range.
 
@@ -81,7 +85,9 @@ def syn_scan(host: str, ports: list[int], timeout: float = 1.0) -> list[int]:
     return open_ports
 ```
 
-Rate-limit port scans against production: add `time.sleep(0.05)` between probes or use a semaphore to cap concurrency. Unthrottled scans are noisy and may trigger IDS alerts.
+Rate-limit port scans against production: add `time.sleep(0.05)` between probes
+or use a semaphore to cap concurrency. Unthrottled scans are noisy and may
+trigger IDS alerts.
 
 ## Service fingerprinting
 
@@ -99,7 +105,9 @@ def grab_banner(host: str, port: int, timeout: float = 3.0) -> str | None:
         return None
 ```
 
-For HTTP services, use `requests` and inspect `Server`, `X-Powered-By`, and `Via` headers. For TLS, use `ssl.get_server_certificate` plus `cryptography` to parse the certificate CN and SANs.
+For HTTP services, use `requests` and inspect `Server`, `X-Powered-By`, and
+`Via` headers. For TLS, use `ssl.get_server_certificate` plus `cryptography` to
+parse the certificate CN and SANs.
 
 For comprehensive service detection, delegate to Nmap via `python-nmap`:
 
@@ -126,7 +134,9 @@ resp = sr1(IP(dst="10.0.0.1") / ICMP(), timeout=2, verbose=False)
 pkt = IP(dst="10.0.0.1") / TCP(dport=80, flags="S") / Raw(load=b"GET / HTTP/1.0\r\n\r\n")
 ```
 
-Use `send` for fire-and-forget. Use `sr1` for send-and-receive-one. Use `srp` for layer-2 send-and-receive. Use `sniff` with a `filter` argument for packet capture.
+Use `send` for fire-and-forget. Use `sr1` for send-and-receive-one. Use `srp`
+for layer-2 send-and-receive. Use `sniff` with a `filter` argument for packet
+capture.
 
 Never send crafted packets to hosts outside the authorized target range.
 
@@ -144,7 +154,8 @@ Always produce structured output. Minimum fields per discovered host/port:
 }
 ```
 
-Write results to a file as newline-delimited JSON so incomplete runs are still useful:
+Write results to a file as newline-delimited JSON so incomplete runs are still
+useful:
 
 ```python
 import json, sys
@@ -152,4 +163,5 @@ def write_result(result: dict, out=sys.stdout):
     print(json.dumps(result), file=out, flush=True)
 ```
 
-Add a `--dry-run` flag to any scan script that prints targets and parameters without sending packets. Use it to validate scope before a live run.
+Add a `--dry-run` flag to any scan script that prints targets and parameters
+without sending packets. Use it to validate scope before a live run.

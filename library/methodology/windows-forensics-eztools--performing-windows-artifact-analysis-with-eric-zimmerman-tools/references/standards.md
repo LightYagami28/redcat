@@ -10,7 +10,8 @@
 
 ### ISO/IEC 27037 - Digital Evidence Collection
 
-- International standard for identification, collection, acquisition, and preservation
+- International standard for identification, collection, acquisition, and
+  preservation
 - KAPE collection follows ISO 27037 acquisition methodology
 - Timeline Explorer output supports ISO-compliant reporting
 

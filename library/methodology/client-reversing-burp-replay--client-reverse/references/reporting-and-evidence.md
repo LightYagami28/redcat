@@ -1,6 +1,7 @@
 # Reporting And Evidence
 
-Use this file to normalize final evidence and replay handoff after browser, Android, desktop-client, Web, or AI/MCP work.
+Use this file to normalize final evidence and replay handoff after browser,
+Android, desktop-client, Web, or AI/MCP work.
 
 ## Minimum Output
 

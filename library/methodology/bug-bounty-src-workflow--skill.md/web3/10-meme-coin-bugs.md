@@ -5,8 +5,10 @@ description: Complete reference for meme coin and token vulnerability classes �
 
 # BUG CLASSES — Meme Coin & Token Vulnerabilities
 
-8 bug classes extracted from 400+ rug pulls, 200+ honeypot reports, and real Immunefi/Code4rena findings.
-These are **different from DeFi protocol bugs** — meme coin vulns target token mechanics, not protocol logic.
+8 bug classes extracted from 400+ rug pulls, 200+ honeypot reports, and real
+Immunefi/Code4rena findings.
+These are **different from DeFi protocol bugs** — meme coin vulns target token
+mechanics, not protocol logic.
 
 ---
 
@@ -17,9 +19,13 @@ These are **different from DeFi protocol bugs** — meme coin vulns target token
 
 ### What It Is
 
-The token contract contains a mint function callable by the owner (or any privileged address) without a hard cap. After launch and initial buys drive the price up, the deployer mints millions of tokens and sells them into the liquidity pool, crashing the price to zero.
+The token contract contains a mint function callable by the owner (or any
+privileged address) without a hard cap. After launch and initial buys drive the
+price up, the deployer mints millions of tokens and sells them into the
+liquidity pool, crashing the price to zero.
 
-More sophisticated variants hide the mint behind delegatecall, proxy upgrades, or obscure function selectors that don't appear in the verified source.
+More sophisticated variants hide the mint behind delegatecall, proxy upgrades,
+or obscure function selectors that don't appear in the verified source.
 
 ### Root Cause Patterns
 
@@ -119,7 +125,8 @@ grep -rn "upgradeTo\|_setImplementation\|_upgradeTo" src/ --include="*.sol"
 
 ### What It Is
 
-The contract appears normal — users can buy on Uniswap/Raydium. But a hidden mechanism prevents selling:
+The contract appears normal — users can buy on Uniswap/Raydium. But a hidden
+mechanism prevents selling:
 
 - Blacklist mapping that blocks all non-owner transfers
 - `maxTxAmount` setter that owner sets to 0 after buys come in
@@ -235,7 +242,10 @@ grep -rn "function approve.*override" src/ --include="*.sol"
 
 ### What It Is
 
-The contract has configurable buy/sell fees. At launch, fees are 0-5% to attract buyers. Once sufficient liquidity and holders exist, the owner sets the sell fee to 50-99%, effectively trapping all holders. The fee goes to the owner's wallet or a "marketing" address they control.
+The contract has configurable buy/sell fees. At launch, fees are 0-5% to attract
+buyers. Once sufficient liquidity and holders exist, the owner sets the sell fee
+to 50-99%, effectively trapping all holders. The fee goes to the owner's wallet
+or a "marketing" address they control.
 
 ### Root Cause Patterns
 
@@ -345,7 +355,9 @@ grep -rn "launchBlock\|block.number.*fee\|block.number.*tax" src/ --include="*.s
 
 ### What It Is
 
-After token launch, liquidity is added to a DEX (Uniswap/PancakeSwap). The LP tokens represent ownership of that liquidity. Legitimate projects lock LP tokens in a timelock contract. Rug vectors:
+After token launch, liquidity is added to a DEX (Uniswap/PancakeSwap). The LP
+tokens represent ownership of that liquidity. Legitimate projects lock LP tokens
+in a timelock contract. Rug vectors:
 
 - Fake lock contract that the deployer controls
 - Timelock with an owner-callable `emergencyWithdraw()`
@@ -450,12 +462,15 @@ grep -rn "_transfer.*pair\|transfer.*uniswapPair\|transfer.*pancakePair" src/ --
 
 ### What It Is
 
-Bonding curves price tokens mathematically — early buyers pay less, price rises with supply. Platforms like pump.fun, friend.tech, and similar use bonding curves for token launches. Attack vectors:
+Bonding curves price tokens mathematically — early buyers pay less, price rises
+with supply. Platforms like pump.fun, friend.tech, and similar use bonding
+curves for token launches. Attack vectors:
 
 - Manipulating curve parameters to frontrun graduation
 - Sniping the migration from bonding curve to DEX
 - Virtual reserve manipulation to distort pricing
-- Graduation threshold gaming (buying right before migration for guaranteed arbitrage)
+- Graduation threshold gaming (buying right before migration for guaranteed
+  arbitrage)
 
 ### Root Cause Patterns
 
@@ -634,7 +649,9 @@ grep -rn "update_metadata\|UpdateMetadata" src/ --include="*.rs"
 
 ### What It Is
 
-The deployer calls `renounceOwnership()` and ownership shows as `address(0)`. Scanners report "ownership renounced = safe." But the deployer retains control through:
+The deployer calls `renounceOwnership()` and ownership shows as `address(0)`.
+Scanners report "ownership renounced = safe." But the deployer retains control
+through:
 
 - Overridden `renounceOwnership()` that doesn't actually renounce
 - Pre-approved allowances that persist after renounce
@@ -731,7 +748,9 @@ grep -rn "onlyOwner\|onlyAdmin\|onlyOperator\|onlyManager" src/ --include="*.sol
 
 ### What It Is
 
-Some token contracts are intentionally designed to make their holders maximally vulnerable to sandwich attacks and MEV. Unlike external sandwich bots (which are a market issue), these bugs are in the token contract itself:
+Some token contracts are intentionally designed to make their holders maximally
+vulnerable to sandwich attacks and MEV. Unlike external sandwich bots (which are
+a market issue), these bugs are in the token contract itself:
 
 - No minimum output / slippage protection in swap functions
 - Forced routing through specific pools the deployer controls
@@ -831,4 +850,5 @@ grep -rn "setSwapThreshold\|setSwapAmount\|updateSwapTokens" src/ --include="*.s
 
 ---
 
--> NEXT: [11-solana-token-audit.md](11-solana-token-audit.md) — Deep dive into Solana-specific token vulnerabilities
+-> NEXT: [11-solana-token-audit.md](11-solana-token-audit.md) — Deep dive into
+Solana-specific token vulnerabilities

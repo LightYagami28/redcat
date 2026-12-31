@@ -17,7 +17,8 @@ Verify browser tools are current and working.
 
 ## When to Use
 
-- After `chrome-devtools-mcp` (npm package providing the `chrome-devtools` binary) releases a new version
+- After `chrome-devtools-mcp` (npm package providing the `chrome-devtools`
+  binary) releases a new version
 - If browser tools fail unexpectedly
 - Periodic capability check
 

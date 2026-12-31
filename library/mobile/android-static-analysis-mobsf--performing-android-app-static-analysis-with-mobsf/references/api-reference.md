@@ -20,7 +20,8 @@ docker run -it -p 8000:8000 opensecurity/mobile-security-framework-mobsf
 
 ## Authentication
 
-MobSF uses API key authentication. The default key is shown on the MobSF dashboard:
+MobSF uses API key authentication. The default key is shown on the MobSF
+dashboard:
 
 ```python
 import requests

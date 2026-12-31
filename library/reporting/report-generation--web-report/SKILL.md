@@ -13,12 +13,17 @@ tags: [report, pentest-report, web-pentest, bug-bounty, cvss, executive-report, 
 
 # Web Report — Technical & Executive Report Generation
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## Architecture
 
-This skill is Claude-driven. It reads output directories from prior skills, organizes all confirmed
-findings, writes the full report in the correct format, reviews it twice, and publishes to Notion.
+This skill is Claude-driven. It reads output directories from prior skills,
+organizes all confirmed
+findings, writes the full report in the correct format, reviews it twice, and
+publishes to Notion.
 
 ```
 Input directories (any combination):
@@ -131,7 +136,8 @@ ls -lt "$RECON_OUT/screenshots/" 2>/dev/null   # gowitness screenshots
 For each screenshot/evidence file, write a 1-2 sentence explanation:
 
 - **What** is visible in the screenshot
-- **Why** it demonstrates the vulnerability (what makes it a confirmed finding vs. a hypothesis)
+- **Why** it demonstrates the vulnerability (what makes it a confirmed finding
+  vs. a hypothesis)
 
 ### Submitting screenshots to Notion
 
@@ -183,7 +189,8 @@ APPENDIX — Tools and References
 
 ## Finding Template — Required Format
 
-**Apply this template for every confirmed finding. Write each field as a full paragraph.**
+**Apply this template for every confirmed finding. Write each field as a full
+paragraph.**
 
 ```
 ### [CRITICALITY] — [Vulnerability Name]
@@ -286,7 +293,8 @@ Use these as baseline — adjust based on actual exploitability and scope:
 
 **Review #1 — Technical accuracy:**
 
-- Every finding has: name, criticality, CVSS score + vector, affected endpoint, description, impact, recommendation, evidence
+- Every finding has: name, criticality, CVSS score + vector, affected endpoint,
+  description, impact, recommendation, evidence
 - CVSS scores are consistent with the actual exploitability demonstrated
 - Evidence correctly described — screenshots match their finding
 - Reproduction steps are accurate and testable
@@ -301,7 +309,8 @@ Use these as baseline — adjust based on actual exploitability and scope:
 - Table of findings is complete and sorted by CVSS (highest first)
 - All evidence files are correctly referenced (file paths or Notion links)
 
-**After both reviews:** explicitly confirm: *"Report reviewed twice. No pending items identified."*
+**After both reviews:** explicitly confirm: *"Report reviewed twice. No pending
+items identified."*
 
 ---
 
@@ -374,8 +383,15 @@ to management.]
 
 ## Operational Notes
 
-- **Completeness before publishing**: never publish the report without both reviews completed
-- **Evidence required**: every Critical/High finding must have at least 1 screenshot or documented PoC
-- **CVSS adjusted to context**: the base score is a reference — adjust PR, AC and S based on the actual case
-- **Combined language**: in `combined` mode, each finding opens with 1 business-language sentence before technical details
-- **Confidentiality**: the report is a confidential document delivered to the client — credentials, hashes and sensitive data obtained during the test are included as proof of exploitation; the client is responsible for secure handling of the document
+- **Completeness before publishing**: never publish the report without both
+  reviews completed
+- **Evidence required**: every Critical/High finding must have at least 1
+  screenshot or documented PoC
+- **CVSS adjusted to context**: the base score is a reference — adjust PR, AC
+  and S based on the actual case
+- **Combined language**: in `combined` mode, each finding opens with 1
+  business-language sentence before technical details
+- **Confidentiality**: the report is a confidential document delivered to the
+  client — credentials, hashes and sensitive data obtained during the test are
+  included as proof of exploitation; the client is responsible for secure
+  handling of the document

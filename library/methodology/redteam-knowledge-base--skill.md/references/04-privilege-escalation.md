@@ -84,7 +84,8 @@ beacon> run sc start VulnService1
 beacon> connect localhost 4444
 ```
 
-**OPSEC**: 需要SVC格式的payload (与Service Control Manager交互)。建议使用绑定localhost的TCP Beacon。
+**OPSEC**: 需要SVC格式的payload (与Service Control Manager交互)。建议使用绑定localhost的TCP
+Beacon。
 
 #### 2.2.2 弱服务权限 (Weak Service Permissions)
 

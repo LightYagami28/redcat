@@ -11,9 +11,12 @@
 ## How This Source Is Used
 
 - Treat this file as local working notes derived from the public guide source.
-- The process below is a complete local paraphrase/checklist for solving the DVWA lab module.
-- Use the source link for attribution and to inspect exact third-party wording when needed.
-- Do not assume the final answer blindly; observe the live DVWA page, source code, and responses first.
+- The process below is a complete local paraphrase/checklist for solving the
+  DVWA lab module.
+- Use the source link for attribution and to inspect exact third-party wording
+  when needed.
+- Do not assume the final answer blindly; observe the live DVWA page, source
+  code, and responses first.
 
 ## Module Mapping
 
@@ -42,12 +45,14 @@
 1. Identify field length limits and filters.
 2. Use Burp/ZAP to modify client-side length-limited fields when needed.
 3. Test alternate tags/event handlers if `<script>` is filtered.
-4. Report which field is vulnerable and whether client-side constraints were bypassed.
+4. Report which field is vulnerable and whether client-side constraints were
+   bypassed.
 
 ### High
 
 1. Inspect stricter filters and output context.
-2. Use a context-specific payload, often through an event handler or tag variant if allowed by the lab.
+2. Use a context-specific payload, often through an event handler or tag variant
+   if allowed by the lab.
 3. Prove persistence across reloads and sessions.
 4. Report filter limitations and cleanup status.
 

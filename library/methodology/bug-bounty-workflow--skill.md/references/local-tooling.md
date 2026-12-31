@@ -1,10 +1,13 @@
 # Local Tooling & Vulnerability Coverage
 
-This standalone reference file documents the local CLI tooling and web/API vulnerability classes that BountyForge agents may use when Claude Code execution is enabled.
+This standalone reference file documents the local CLI tooling and web/API
+vulnerability classes that BountyForge agents may use when Claude Code execution
+is enabled.
 
 ## Local CLI Tool Support
 
-When Claude Code can execute locally, BountyForge can orchestrate available tools directly. Ensure the following are installed and on `PATH`:
+When Claude Code can execute locally, BountyForge can orchestrate available
+tools directly. Ensure the following are installed and on `PATH`:
 
 - `nmap`
 - `ffuf`
@@ -17,7 +20,8 @@ When Claude Code can execute locally, BountyForge can orchestrate available tool
 - `zap`
 - `burpsuite`
 
-Use these tools for discovery, fuzzing, payload generation, proof-of-concept validation, and evidence collection.
+Use these tools for discovery, fuzzing, payload generation, proof-of-concept
+validation, and evidence collection.
 
 ## Deepseek Claude CLI Setup
 
@@ -53,7 +57,8 @@ deepseek export --project . --key $env:ANTHROPIC_AUTH_TOKEN --mode pro
 
 ## Broader Web/API Vulnerability Coverage
 
-BountyForge is designed to hunt across a wide range of attack classes with no fixed payload limit.
+BountyForge is designed to hunt across a wide range of attack classes with no
+fixed payload limit.
 
 - open redirect
 - CSV injection
@@ -76,4 +81,5 @@ BountyForge is designed to hunt across a wide range of attack classes with no fi
 - OAuth redirect abuse
 - privilege escalation
 
-Agents should reason about these classes and use local tooling when available to verify and expand findings.
+Agents should reason about these classes and use local tooling when available to
+verify and expand findings.

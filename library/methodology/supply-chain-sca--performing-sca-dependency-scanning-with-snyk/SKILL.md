@@ -36,20 +36,27 @@ mitre_attack:
 
 ## When to Use
 
-- When applications use open-source packages that may contain known vulnerabilities
-- When compliance requires tracking and remediating vulnerable dependencies (PCI DSS, SOC 2)
+- When applications use open-source packages that may contain known
+  vulnerabilities
+- When compliance requires tracking and remediating vulnerable dependencies (PCI
+  DSS, SOC 2)
 - When needing automated fix PRs for vulnerable dependencies in CI/CD
-- When license compliance requires visibility into open-source license obligations
-- When continuous monitoring is needed for newly disclosed vulnerabilities in deployed dependencies
+- When license compliance requires visibility into open-source license
+  obligations
+- When continuous monitoring is needed for newly disclosed vulnerabilities in
+  deployed dependencies
 
-**Do not use** for scanning proprietary application code for logic vulnerabilities (use SAST), for runtime vulnerability detection (use DAST), or for container OS package scanning alone (use Trivy for a free alternative).
+**Do not use** for scanning proprietary application code for logic
+vulnerabilities (use SAST), for runtime vulnerability detection (use DAST), or
+for container OS package scanning alone (use Trivy for a free alternative).
 
 ## Prerequisites
 
 - Snyk account (free tier covers up to 200 tests per month for open source)
 - Snyk CLI installed or Snyk GitHub/GitLab integration configured
 - SNYK_TOKEN environment variable set with API authentication token
-- Project with supported package manifests: package.json, requirements.txt, pom.xml, go.mod, Gemfile, etc.
+- Project with supported package manifests: package.json, requirements.txt,
+  pom.xml, go.mod, Gemfile, etc.
 
 ## Workflow
 
@@ -206,29 +213,43 @@ snyk test --json | jq '.licensesPolicy'
 
 ## Tools & Systems
 
-- **Snyk Open Source**: SCA tool for scanning dependencies across 10+ language ecosystems
-- **Snyk CLI**: Command-line interface for local and CI/CD scanning of dependencies
-- **Snyk Advisor**: Package health scoring tool evaluating maintenance, popularity, and security signals
-- **OWASP Dependency-Check**: Free alternative SCA tool using NVD data for vulnerability matching
-- **npm audit / pip-audit**: Language-specific built-in audit tools for basic vulnerability checking
+- **Snyk Open Source**: SCA tool for scanning dependencies across 10+ language
+  ecosystems
+- **Snyk CLI**: Command-line interface for local and CI/CD scanning of
+  dependencies
+- **Snyk Advisor**: Package health scoring tool evaluating maintenance,
+  popularity, and security signals
+- **OWASP Dependency-Check**: Free alternative SCA tool using NVD data for
+  vulnerability matching
+- **npm audit / pip-audit**: Language-specific built-in audit tools for basic
+  vulnerability checking
 
 ## Common Scenarios
 
 ### Scenario: Triaging a Critical Transitive Dependency Vulnerability
 
-**Context**: Snyk reports a critical RCE vulnerability in a transitive dependency (log4j in a Java application). The direct dependency has not released a patch.
+**Context**: Snyk reports a critical RCE vulnerability in a transitive
+dependency (log4j in a Java application). The direct dependency has not released
+a patch.
 
 **Approach**:
 
-1. Use `snyk test --json` and examine the dependency path to identify which direct dependency pulls in the vulnerable transitive
-2. Check exploit maturity: if "Mature" or "Proof of Concept", prioritize immediately
-3. If no direct fix exists, use Snyk's patch mechanism or override the transitive version in the build config
-4. For Maven: add `<dependencyManagement>` section to force the safe version of the transitive dependency
+1. Use `snyk test --json` and examine the dependency path to identify which
+   direct dependency pulls in the vulnerable transitive
+2. Check exploit maturity: if "Mature" or "Proof of Concept", prioritize
+   immediately
+3. If no direct fix exists, use Snyk's patch mechanism or override the
+   transitive version in the build config
+4. For Maven: add `<dependencyManagement>` section to force the safe version of
+   the transitive dependency
 5. For npm: add an `overrides` section in package.json to pin the safe version
 6. Add a Snyk ignore with expiration date if no patch is available yet
 7. Monitor the direct dependency for a release that updates the transitive
 
-**Pitfalls**: Ignoring transitive vulnerabilities because "we don't use that function directly" is risky. Attackers can chain vulnerabilities across dependency boundaries. Version overrides can break API compatibility between the direct and transitive dependency.
+**Pitfalls**: Ignoring transitive vulnerabilities because "we don't use that
+function directly" is risky. Attackers can chain vulnerabilities across
+dependency boundaries. Version overrides can break API compatibility between the
+direct and transitive dependency.
 
 ## Output Format
 

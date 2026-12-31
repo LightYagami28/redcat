@@ -1,20 +1,29 @@
 # Cloudflare Cross-Tenant WAF Bypass via Shared Infrastructure Trust
 
-Severity: P2 High — WAF bypass enabling SQLi, XSS, command injection, brute force payloads
+Severity: P2 High — WAF bypass enabling SQLi, XSS, command injection, brute
+force payloads
 CVE: N/A (architectural trust model; rated High 7.5 by Cloudflare)
-Status: No architectural fix; Cloudflare updated docs to encourage per-hostname Authenticated Origin Pulls
+Status: No architectural fix; Cloudflare updated docs to encourage per-hostname
+Authenticated Origin Pulls
 
 ---
 
 ## Overview
 
-Cloudflare's origin protection relies on shared infrastructure. Two mechanisms affected: **Authenticated Origin Pulls** and **IP Allowlisting**. Attacker creates own Cloudflare account, points domain at victim's origin IP, disables all security features, routes malicious requests through Cloudflare. Origin trusts all Cloudflare connections (not per-tenant) → attacker's traffic bypasses victim's WAF, DDoS protection, bot management, rate limiting.
+Cloudflare's origin protection relies on shared infrastructure. Two mechanisms
+affected: **Authenticated Origin Pulls** and **IP Allowlisting**. Attacker
+creates own Cloudflare account, points domain at victim's origin IP, disables
+all security features, routes malicious requests through Cloudflare. Origin
+trusts all Cloudflare connections (not per-tenant) → attacker's traffic bypasses
+victim's WAF, DDoS protection, bot management, rate limiting.
 
 Trust is per-platform, not per-tenant:
 
 - All tenants share same published IP ranges
-- Zone-level Authenticated Origin Pulls share same Cloudflare SSL client certificate
-- Origin cannot distinguish legitimate-tenant traffic from attacker-tenant traffic
+- Zone-level Authenticated Origin Pulls share same Cloudflare SSL client
+  certificate
+- Origin cannot distinguish legitimate-tenant traffic from attacker-tenant
+  traffic
 
 ---
 
@@ -50,7 +59,11 @@ dig +short direct.target.example.com
 
 ### How It Works
 
-Victim configures Authenticated Origin Pulls — origin requires Cloudflare SSL client cert. Flaw: same cert issued to all tenants using zone-level Authenticated Origin Pulls. Attacker enables same feature on their tenant — Cloudflare presents identical shared cert. Origin validates it, accepts connection, never evaluating victim's WAF rules.
+Victim configures Authenticated Origin Pulls — origin requires Cloudflare SSL
+client cert. Flaw: same cert issued to all tenants using zone-level
+Authenticated Origin Pulls. Attacker enables same feature on their tenant —
+Cloudflare presents identical shared cert. Origin validates it, accepts
+connection, never evaluating victim's WAF rules.
 
 ### Exploitation
 
@@ -59,7 +72,8 @@ Victim configures Authenticated Origin Pulls — origin requires Cloudflare SSL 
 3. Add domain (`attacker.example.com`), set DNS to victim's origin IP
 4. SSL/TLS mode: **Full**
 5. Enable **Authenticated Origin Pulls** on attacker's zone
-6. Disable all WAF/protection on attacker's zone (managed ruleset, OWASP, bot management, DDoS)
+6. Disable all WAF/protection on attacker's zone (managed ruleset, OWASP, bot
+   management, DDoS)
 7. Route attack payloads through `attacker.example.com`
 
 ### Example
@@ -85,7 +99,10 @@ HTTP/2 200 OK
 
 ### How It Works
 
-Victim restricts origin to Cloudflare IP ranges. Flaw: all tenants egress from same ranges — firewall can't distinguish tenants. Attacker's proxied traffic originates from Cloudflare egress IP, passes firewall allowlist regardless of which tenant routes it.
+Victim restricts origin to Cloudflare IP ranges. Flaw: all tenants egress from
+same ranges — firewall can't distinguish tenants. Attacker's proxied traffic
+originates from Cloudflare egress IP, passes firewall allowlist regardless of
+which tenant routes it.
 
 ### Exploitation
 
@@ -130,9 +147,15 @@ With bypass: SQLi, XSS, brute force, fuzzing all reach origin unchecked.
 
 ## Key Takeaways
 
-- Root cause: Cloudflare authentication mechanisms shared across all tenants — origin can't distinguish tenants
-- Primary prerequisite: attacker must know origin IP (without it, no direct exploitation)
-- Variant 1 mitigation: per-hostname **custom** Authenticated Origin Pull certificates (not default; requires API config)
-- Variant 2 mitigation: **Cloudflare Aegis** — dedicated egress IPs scoped to single tenant (enterprise)
-- Defense-in-depth: implement WAF/security at origin too; validate `Host` header to reject unexpected domains
-- Same architectural pattern may affect other CDN/WAF providers with shared certificates or IP ranges
+- Root cause: Cloudflare authentication mechanisms shared across all tenants —
+  origin can't distinguish tenants
+- Primary prerequisite: attacker must know origin IP (without it, no direct
+  exploitation)
+- Variant 1 mitigation: per-hostname **custom** Authenticated Origin Pull
+  certificates (not default; requires API config)
+- Variant 2 mitigation: **Cloudflare Aegis** — dedicated egress IPs scoped to
+  single tenant (enterprise)
+- Defense-in-depth: implement WAF/security at origin too; validate `Host` header
+  to reject unexpected domains
+- Same architectural pattern may affect other CDN/WAF providers with shared
+  certificates or IP ranges

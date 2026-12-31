@@ -134,7 +134,10 @@ triggers:
 
 # Offensive OSINT — External Red-Team Arsenal
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > Companion skill: `osint-methodology` (the "how to think" skill). This skill is the "what to reach for." Use them together.
 
@@ -142,13 +145,16 @@ triggers:
 
 **Use this skill when:**
 
-- You need concrete probe paths, wordlists, regexes, payloads, scoring rules, or tool URLs.
-- You're executing reconnaissance and need the actual technical reference (vs. methodology).
+- You need concrete probe paths, wordlists, regexes, payloads, scoring rules, or
+  tool URLs.
+- You're executing reconnaissance and need the actual technical reference (vs.
+  methodology).
 - You're building a recon automation and need specific lists to seed it.
 
 **Do NOT use this skill when:**
 
-- The user is asking for active exploitation, post-exploitation, or anything past reconnaissance.
+- The user is asking for active exploitation, post-exploitation, or anything
+  past reconnaissance.
 - The user is asking for defensive / blue-team detections.
 - The target's authorization isn't established — see §1.
 
@@ -156,27 +162,37 @@ triggers:
 
 ## 1. Authorization & Legal Posture
 
-For assets the operator owns or has written authorization to assess. Soft scope check before acting against an unverified third-party target — see methodology skill §1 for the full posture.
+For assets the operator owns or has written authorization to assess. Soft scope
+check before acting against an unverified third-party target — see methodology
+skill §1 for the full posture.
 
 ---
 
 ## 2. Confidence Levels
 
-- **TENTATIVE** — plausible based on indirect evidence (snippet-only dork match, single-source asset, inferred email pattern).
-- **FIRM** — directly observed (subdomain resolves, HEAD-confirmed bucket exists, banner returned).
-- **CONFIRMED** — verified via independent corroboration OR direct verification (live PMAK validation, multiple sources agree, listable bucket with object retrieval).
+- **TENTATIVE** — plausible based on indirect evidence (snippet-only dork match,
+  single-source asset, inferred email pattern).
+- **FIRM** — directly observed (subdomain resolves, HEAD-confirmed bucket
+  exists, banner returned).
+- **CONFIRMED** — verified via independent corroboration OR direct verification
+  (live PMAK validation, multiple sources agree, listable bucket with object
+  retrieval).
 
 ---
 
 ## 3. Output Format Conventions
 
-Findings should carry: `id`, `module`, `asset_key`, `category`, `severity` (info/low/medium/high/critical), `confidence`, `title`, `description`, `evidence` (url + UTC timestamp + sha256 + raw ≤ 2 KiB), `references`, `remediation`. UTC timestamps everywhere.
+Findings should carry: `id`, `module`, `asset_key`, `category`, `severity`
+(info/low/medium/high/critical), `confidence`, `title`, `description`,
+`evidence` (url + UTC timestamp + sha256 + raw ≤ 2 KiB), `references`,
+`remediation`. UTC timestamps everywhere.
 
 ---
 
 ## 4. Source Hygiene & Citations
 
-URL + UTC timestamp + SHA-256 + tool version + run_id, every artifact. PNG screenshots, JSONL run logs, raw HTTP captures capped at 2 KiB body.
+URL + UTC timestamp + SHA-256 + tool version + run_id, every artifact. PNG
+screenshots, JSONL run logs, raw HTTP captures capped at 2 KiB body.
 
 ---
 
@@ -194,12 +210,18 @@ URL + UTC timestamp + SHA-256 + tool version + run_id, every artifact. PNG scree
 
 - [OSINT Bookmarks](https://tools.myosint.training/) — comprehensive bookmarks.
 - [OSINT Framework](https://osintframework.com/) — tool/resource directory.
-- [IntelTechniques Tools](https://inteltechniques.com/tools/) — investigative suite.
-- [Bellingcat Toolkit](https://www.bellingcat.com/resources/2024/09/24/bellingcat-online-investigations-toolkit/) — investigative journalism.
-- [CyberSudo OSINT Toolkit](https://docs.google.com/spreadsheets/d/1EC0sKA_W9znzsxUt0wye9UYtyATXw5m8) — OSINT websites list.
+- [IntelTechniques Tools](https://inteltechniques.com/tools/) — investigative
+  suite.
+- [Bellingcat
+  Toolkit](https://www.bellingcat.com/resources/2024/09/24/bellingcat-online-investigations-toolkit/)
+  — investigative journalism.
+- [CyberSudo OSINT
+  Toolkit](https://docs.google.com/spreadsheets/d/1EC0sKA_W9znzsxUt0wye9UYtyATXw5m8)
+  — OSINT websites list.
 - [Google Dorks](https://dorksearch.com/) — efficient Google searching.
 - [Distributed Denial of Secrets](https://ddosecrets.com/) — leaked datasets.
-- [Country-Specific Resources](https://digitaldigging.org/osint/) — country-targeted OSINT.
+- [Country-Specific Resources](https://digitaldigging.org/osint/) —
+  country-targeted OSINT.
 
 ## 7. Search Engines
 
@@ -231,16 +253,21 @@ URL + UTC timestamp + SHA-256 + tool version + run_id, every artifact. PNG scree
 | [RocketReach](https://rocketreach.co/) / [Apollo](https://www.apollo.io/) | Email enrichment + pattern guessing |
 | [PhoneInfoga](https://github.com/sundowndev/phoneinfoga) | Phone number intelligence |
 
-Browser extensions: [GetProspect](https://chromewebstore.google.com/detail/email-finder-getprospect/bhbcbkonalnjkflmdkdodieehnmmeknp), [SignalHire](https://chrome.google.com/webstore/detail/signalhire-find-email-or/aeidadjdhppdffggfgjpanbafaedankd).
+Browser extensions:
+[GetProspect](https://chromewebstore.google.com/detail/email-finder-getprospect/bhbcbkonalnjkflmdkdodieehnmmeknp),
+[SignalHire](https://chrome.google.com/webstore/detail/signalhire-find-email-or/aeidadjdhppdffggfgjpanbafaedankd).
 
 ---
 
 ## 9. People Search
 
-- [TruePeopleSearch](https://www.truepeoplesearch.com/) — free U.S. people search.
-- [WhitePages](https://www.whitepages.com/), [Spokeo](https://www.spokeo.com/), [Webmii](https://webmii.com/), [Pipl](https://pipl.com/) (paid).
+- [TruePeopleSearch](https://www.truepeoplesearch.com/) — free U.S. people
+  search.
+- [WhitePages](https://www.whitepages.com/), [Spokeo](https://www.spokeo.com/),
+  [Webmii](https://webmii.com/), [Pipl](https://pipl.com/) (paid).
 - [Clearbit](https://clearbit.com/) — company/individual data enrichment.
-- [FaceCheck](https://facecheck.id/) / [FaceSeek](https://faceseek.online/) — reverse face search.
+- [FaceCheck](https://facecheck.id/) / [FaceSeek](https://faceseek.online/) —
+  reverse face search.
 
 ---
 
@@ -250,14 +277,18 @@ Browser extensions: [GetProspect](https://chromewebstore.google.com/detail/email
 - [ThatsThem](https://thatsthem.com/) — reverse phone search.
 - [Infobel](https://infobel.com/) — non-USA phone search.
 - [FreeCarrierLookup](https://freecarrierlookup.com/) — carrier/type (US).
-- [NumlookupAPI](https://numlookupapi.com/) [Freemium] — programmatic carrier checks.
-- [CallerIDTest](https://calleridtest.com/), [Advanced Background Checks](https://www.advancedbackgroundchecks.com/).
+- [NumlookupAPI](https://numlookupapi.com/) [Freemium] — programmatic carrier
+  checks.
+- [CallerIDTest](https://calleridtest.com/), [Advanced Background
+  Checks](https://www.advancedbackgroundchecks.com/).
 
 ---
 
 ## 11. Email-Pattern Inference (TENTATIVE candidates)
 
-Given a `(first_name, last_name, domain)`, generate these 8 candidate addresses for breach pre-hits, phishing list curation, and downstream enrichment. Mark as **TENTATIVE** confidence until corroborated.
+Given a `(first_name, last_name, domain)`, generate these 8 candidate addresses
+for breach pre-hits, phishing list curation, and downstream enrichment. Mark as
+**TENTATIVE** confidence until corroborated.
 
 ```
 {first}.{last}@{domain}        # john.doe@example.com
@@ -270,7 +301,9 @@ Given a `(first_name, last_name, domain)`, generate these 8 candidate addresses 
 {first}-{last}@{domain}        # john-doe@example.com
 ```
 
-Lowercase before lookup. Strip diacritics for ASCII fallback. If the org uses a known pattern (e.g., Hunter.io shows `{first}.{last}` is dominant), prioritize that one and mark FIRM.
+Lowercase before lookup. Strip diacritics for ASCII fallback. If the org uses a
+known pattern (e.g., Hunter.io shows `{first}.{last}` is dominant), prioritize
+that one and mark FIRM.
 
 ---
 
@@ -278,12 +311,16 @@ Lowercase before lookup. Strip diacritics for ASCII fallback. If the org uses a 
 
 Six parallel sources, dedup at the end:
 
-1. **IntelX phonebook API** — 2-step search + poll. Largest single source for breach-era addresses.
-2. **Hunter.io** — domain-search endpoint. ~25 free/month. Returns verified emails + roles.
-3. **crt.sh** — extract X.509 SAN extensions. Many certs include admin/contact emails.
+1. **IntelX phonebook API** — 2-step search + poll. Largest single source for
+   breach-era addresses.
+2. **Hunter.io** — domain-search endpoint. ~25 free/month. Returns verified
+   emails + roles.
+3. **crt.sh** — extract X.509 SAN extensions. Many certs include admin/contact
+   emails.
 4. **DuckDuckGo SERP scrape** — HTML scrape of `"@{target-domain}"` results.
 5. **Bing SERP scrape** — same query, complementary index.
-6. **Wayback CDX** — historic snapshots of the target's homepage / contact / about pages often contain emails removed from the live site.
+6. **Wayback CDX** — historic snapshots of the target's homepage / contact /
+   about pages often contain emails removed from the live site.
 
 **Email regex:**
 
@@ -320,40 +357,62 @@ Six parallel sources, dedup at the end:
 
 ## 14. Public Records & Company Information
 
-- [OpenCorporates](https://opencorporates.com/) — world's largest open company DB.
+- [OpenCorporates](https://opencorporates.com/) — world's largest open company
+  DB.
 - [SEC EDGAR](https://www.sec.gov/edgar.shtml) — U.S. company filings.
-- [OpenOwnership Register](https://register.openownership.org/) — beneficial ownership.
+- [OpenOwnership Register](https://register.openownership.org/) — beneficial
+  ownership.
 - [MuckRock](https://www.muckrock.com/) — FOIA repository + request tracking.
 - [EU Tenders (TED)](https://ted.europa.eu/) — EU procurement notices.
-- [World Bank Projects](https://projects.worldbank.org/) — project + procurement records.
-- [UK Companies House](https://find-and-update.company-information.service.gov.uk/) — UK companies + officers + filings.
+- [World Bank Projects](https://projects.worldbank.org/) — project + procurement
+  records.
+- [UK Companies
+  House](https://find-and-update.company-information.service.gov.uk/) — UK
+  companies + officers + filings.
 
 ### 14.1 RU registries
 
-[Rusprofile](https://www.rusprofile.ru/), [Kontur.Focus](https://focus.kontur.ru/) (freemium), [zakupki.gov.ru](https://zakupki.gov.ru/) (procurement), EGRUL/EGRIP (official, captcha-gated).
+[Rusprofile](https://www.rusprofile.ru/),
+[Kontur.Focus](https://focus.kontur.ru/) (freemium),
+[zakupki.gov.ru](https://zakupki.gov.ru/) (procurement), EGRUL/EGRIP (official,
+captcha-gated).
 
 ### 14.2 CN registries + USCC + ICP
 
-- **GSXT** — [gsxt.gov.cn](https://www.gsxt.gov.cn/) National Enterprise Credit Info; cross-check with Tianyancha / Qichacha.
-- **USCC (Unified Social Credit Code)** — 18-character entity ID assigned to all CN legal entities. Format: `<region:6><authority:2><type:1><serial:9>`. Useful for joining GSXT records to ICP filings.
-- **ICP Beian** — [beian.miit.gov.cn](https://beian.miit.gov.cn/) — every domain serving traffic in mainland CN must register an ICP filing; the filing links the domain to a USCC, which links to the legal entity in GSXT.
-- Workflow: `target.cn` domain → ICP lookup → USCC → GSXT → entity name + officers + adjacent registered entities.
+- **GSXT** — [gsxt.gov.cn](https://www.gsxt.gov.cn/) National Enterprise Credit
+  Info; cross-check with Tianyancha / Qichacha.
+- **USCC (Unified Social Credit Code)** — 18-character entity ID assigned to all
+  CN legal entities. Format: `<region:6><authority:2><type:1><serial:9>`. Useful
+  for joining GSXT records to ICP filings.
+- **ICP Beian** — [beian.miit.gov.cn](https://beian.miit.gov.cn/) — every domain
+  serving traffic in mainland CN must register an ICP filing; the filing links
+  the domain to a USCC, which links to the legal entity in GSXT.
+- Workflow: `target.cn` domain → ICP lookup → USCC → GSXT → entity name +
+  officers + adjacent registered entities.
 
 ### 14.3 Sanctions & Compliance
 
-- [OFAC SDN List](https://sanctionssearch.ofac.treas.gov/), [EU Sanctions Map](https://www.sanctionsmap.eu/).
+- [OFAC SDN List](https://sanctionssearch.ofac.treas.gov/), [EU Sanctions
+  Map](https://www.sanctionsmap.eu/).
 - [OpenSanctions](https://www.opensanctions.org/) — aggregated.
-- [OCCRP Aleph](https://aleph.occrp.org/) — investigative documents, leaks, company records.
+- [OCCRP Aleph](https://aleph.occrp.org/) — investigative documents, leaks,
+  company records.
 
 ---
 
 ## 15. Breach & Leak Data
 
-- [Have I Been Pwned](https://haveibeenpwned.com/) — breach lookup; Pwned Passwords API (k-anonymity).
+- [Have I Been Pwned](https://haveibeenpwned.com/) — breach lookup; Pwned
+  Passwords API (k-anonymity).
 - [Dehashed](https://dehashed.com/) — credential search (paid).
 - [IntelX](https://intelx.io/) — data intelligence.
-- [LeakCheck](https://leakcheck.io/), [Snusbase](https://snusbase.com/), [BreachDirectory](https://breachdirectory.org/), [Scattered Secrets](https://scatteredsecrets.com/), [Phonebook](https://phonebook.cz/), [LeakPeek](https://leakpeek.com/).
-- [Cavalier (Hudson Rock)](https://cavalier.hudsonrock.com/) — **infostealer log lookups; FREE; highest single-source ROI for finding compromised employee credentials in corporate SSO**.
+- [LeakCheck](https://leakcheck.io/), [Snusbase](https://snusbase.com/),
+  [BreachDirectory](https://breachdirectory.org/), [Scattered
+  Secrets](https://scatteredsecrets.com/), [Phonebook](https://phonebook.cz/),
+  [LeakPeek](https://leakpeek.com/).
+- [Cavalier (Hudson Rock)](https://cavalier.hudsonrock.com/) — **infostealer log
+  lookups; FREE; highest single-source ROI for finding compromised employee
+  credentials in corporate SSO**.
 
 ### 15.0.1 HudsonRock Cavalier — direct API recipe
 
@@ -384,21 +443,31 @@ $hr.data.clients_urls   | Sort-Object -Property occurrence -Descending | Select-
 - `total` — total stealer entries touching this domain.
 - `totalStealers` — global stealer-log corpus size (context only).
 - `employees` — count of `<*>@<domain>` accounts found.
-- `users` — count of accounts where the domain appeared as a *visited* URL (customers/vendors).
+- `users` — count of accounts where the domain appeared as a *visited* URL
+  (customers/vendors).
 - `third_parties` — accounts touching adjacent domains in the org.
-- `data.employees_urls[]` — `{occurrence, type, url}` — internal apps where employees were logging in when stolen. **Subdomain hits here = recon gold.**
-- `data.clients_urls[]` — same shape; user-facing apps (often reveals undocumented public portals).
-- `data.stealer_families[]` — `{_key, _value}` → which stealer (RedLine / Lumma / StealC / Vidar / Raccoon).
+- `data.employees_urls[]` — `{occurrence, type, url}` — internal apps where
+  employees were logging in when stolen. **Subdomain hits here = recon gold.**
+- `data.clients_urls[]` — same shape; user-facing apps (often reveals
+  undocumented public portals).
+- `data.stealer_families[]` — `{_key, _value}` → which stealer (RedLine / Lumma
+  / StealC / Vidar / Raccoon).
 - `data.dates_compromised[]` — `{_key, _value}` → temporal distribution.
 
 **Free-tier caveats (CRITICAL to know):**
 
-- Subdomain hostnames in `data.*_urls[]` past the first few are **redacted with asterisks** (`*****.target.com`). Pivot to paid Cavalier tier or other sources for unredacted.
-- Free endpoint returns counts + sample URLs only. Cleartext passwords + emails are **never** in the free response.
+- Subdomain hostnames in `data.*_urls[]` past the first few are **redacted with
+  asterisks** (`*****.target.com`). Pivot to paid Cavalier tier or other sources
+  for unredacted.
+- Free endpoint returns counts + sample URLs only. Cleartext passwords + emails
+  are **never** in the free response.
 - Rate limit ~1 req/sec/IP; 429 on burst. Sleep 1s between calls.
 - For unredacted creds + bulk enumeration → paid Cavalier portal.
 
-**Severity mapping (per §15.1 + §15.2):** `employees ≥ 10` → CRITICAL, **regardless of whether the breached service is still online** (legacy Lotus Domino / on-prem mail decommissioned + cloud SSO migration → employees almost always reuse passwords → SSO_EXPOSURE escalates CRITICAL).
+**Severity mapping (per §15.1 + §15.2):** `employees ≥ 10` → CRITICAL,
+**regardless of whether the breached service is still online** (legacy Lotus
+Domino / on-prem mail decommissioned + cloud SSO migration → employees almost
+always reuse passwords → SSO_EXPOSURE escalates CRITICAL).
 
 ### 15.1 Domain-Level Breach Severity Mapping
 
@@ -411,23 +480,40 @@ When you query a breach corpus by domain, map the result to severity like so:
 | ≥ 1 end-user (non-employee) compromised | **MEDIUM** |
 | Domain seen in breach with 0 named accounts | **INFO** |
 
-**Employees vs end-users distinction:** an employee account is `<anything>@<target-domain>` (the breach victim is the target's own staff). An end-user account is the target's customer who reused a password — useful for credential-stuffing risk awareness but not directly compromising the target's identity fabric.
+**Employees vs end-users distinction:** an employee account is
+`<anything>@<target-domain>` (the breach victim is the target's own staff). An
+end-user account is the target's customer who reused a password — useful for
+credential-stuffing risk awareness but not directly compromising the target's
+identity fabric.
 
 ### 15.2 SSO_EXPOSURE finding
 
-When a discovered SSO tenant (Entra GUID / Okta slug / Google Workspace domain) intersects with the breach corpus on its domain → `SSO_EXPOSURE` finding, severity **CRITICAL**. Evidence: tenant ID + product + employee count + per-account source attribution.
+When a discovered SSO tenant (Entra GUID / Okta slug / Google Workspace domain)
+intersects with the breach corpus on its domain → `SSO_EXPOSURE` finding,
+severity **CRITICAL**. Evidence: tenant ID + product + employee count +
+per-account source attribution.
 
 **Legacy-mail-decommissioned pattern (high-value variant):**
 
-If `mail.<domain>` / `webmail.<domain>` returns **NXDOMAIN today** but HudsonRock/HIBP corpus still has historical employee credentials against it AND `autodiscover.<domain>` resolves to Microsoft IPs (M365) or `aspmx.l.google.com` MX (Workspace), the org migrated from on-prem to cloud — and the stolen passwords almost certainly survived the migration via password reuse. **Escalate to CRITICAL `SSO_EXPOSURE`** even when the legacy host is dead.
+If `mail.<domain>` / `webmail.<domain>` returns **NXDOMAIN today** but
+HudsonRock/HIBP corpus still has historical employee credentials against it AND
+`autodiscover.<domain>` resolves to Microsoft IPs (M365) or `aspmx.l.google.com`
+MX (Workspace), the org migrated from on-prem to cloud — and the stolen
+passwords almost certainly survived the migration via password reuse. **Escalate
+to CRITICAL `SSO_EXPOSURE`** even when the legacy host is dead.
 
 Concrete triggers (all three together):
 
 1. `Resolve-DnsName mail.<domain> -Type A` → NXDOMAIN (legacy gone)
-2. HudsonRock corpus has employee URLs against the *old* host (e.g. `mail.<domain>/names.nsf` for Lotus Domino, `mail.<domain>/owa/` for Exchange, `mail.<domain>/iwaredir.nsf` for iNotes, `mail.<domain>/zimbra/` for Zimbra)
+2. HudsonRock corpus has employee URLs against the *old* host (e.g.
+   `mail.<domain>/names.nsf` for Lotus Domino, `mail.<domain>/owa/` for
+   Exchange, `mail.<domain>/iwaredir.nsf` for iNotes, `mail.<domain>/zimbra/`
+   for Zimbra)
 3. Current MX → M365 / Google Workspace / Zoho cloud (DNS confirms migration)
 
-Evidence pack: tenant GUID + breach count + 3+ legacy URLs from corpus + autodiscover Microsoft IPs + current MX. Recommend forced password rotation + MFA audit + Conditional Access review.
+Evidence pack: tenant GUID + breach count + 3+ legacy URLs from corpus +
+autodiscover Microsoft IPs + current MX. Recommend forced password rotation +
+MFA audit + Conditional Access review.
 
 ---
 
@@ -471,8 +557,10 @@ api/documentation
 
 **Severity:**
 
-- Reachable Swagger/OpenAPI spec without auth → **HIGH** `LEAKY_API_SPEC` (full endpoint enumeration leaks; often reveals undocumented internal APIs).
-- Behind auth but accessible to any authenticated user → MEDIUM (still discloses internal API surface).
+- Reachable Swagger/OpenAPI spec without auth → **HIGH** `LEAKY_API_SPEC` (full
+  endpoint enumeration leaks; often reveals undocumented internal APIs).
+- Behind auth but accessible to any authenticated user → MEDIUM (still discloses
+  internal API surface).
 
 ### 16.2 GraphQL discovery — 13 paths
 
@@ -504,16 +592,22 @@ api/v1/graphql
 **Severity:**
 
 - Introspection returns schema without auth → **HIGH** `OPEN_GRAPHQL_API`.
-- Field-suggestion enumeration possible (server returns "did you mean" for typo'd field names) → **MEDIUM** (re-derive partial schema even when introspection is disabled).
-- `/graphql` accepts batched queries (`[...]` request body) → MEDIUM (rate-limit bypass surface; auth bypass via mixed batches).
+- Field-suggestion enumeration possible (server returns "did you mean" for
+  typo'd field names) → **MEDIUM** (re-derive partial schema even when
+  introspection is disabled).
+- `/graphql` accepts batched queries (`[...]` request body) → MEDIUM (rate-limit
+  bypass surface; auth bypass via mixed batches).
 
 UI markers (lower severity but still discoverable):
 
-- HTML response contains `graphiql`, `playground`, `apollo studio`, `altair` → GraphiQL UI exposed (often shipped accidentally on prod).
+- HTML response contains `graphiql`, `playground`, `apollo studio`, `altair` →
+  GraphiQL UI exposed (often shipped accidentally on prod).
 
 ### 16.3 High-risk ports — 35 services
 
-For each open port, emit a finding with the severity and "why an attacker cares" below. Source for the open-port observation: Shodan InternetDB (free, 1 req/sec) is the recommended starting point.
+For each open port, emit a finding with the severity and "why an attacker cares"
+below. Source for the open-port observation: Shodan InternetDB (free, 1 req/sec)
+is the recommended starting point.
 
 | Port | Service | Severity | Why it matters |
 | --- | --- | --- | --- |
@@ -562,11 +656,13 @@ For each open port, emit a finding with the severity and "why an attacker cares"
 | 27017 | MongoDB | **CRITICAL** | No auth by default. |
 | 50070 | Hadoop NameNode | HIGH | HDFS browse. |
 
-When Shodan InternetDB returns `vulns[]` for a port, escalate the finding severity by one tier and include the CVE list in evidence.
+When Shodan InternetDB returns `vulns[]` for a port, escalate the finding
+severity by one tier and include the CVE list in evidence.
 
 ### 16.4 Missing security headers — 6 findings
 
-For every alive webapp, audit response headers. Each missing header below = one finding.
+For every alive webapp, audit response headers. Each missing header below = one
+finding.
 
 | Header | Severity (default) | Severity (sensitive path) | Notes |
 | --- | --- | --- | --- |
@@ -579,7 +675,8 @@ For every alive webapp, audit response headers. Each missing header below = one 
 
 ### 16.5 Always-on HTTP checks — 15 paths
 
-Run these against every alive webapp regardless of Nuclei availability. Cheap; high signal.
+Run these against every alive webapp regardless of Nuclei availability. Cheap;
+high signal.
 
 | Path | Finding | Severity | Match logic |
 | --- | --- | --- | --- |
@@ -599,7 +696,8 @@ Run these against every alive webapp regardless of Nuclei availability. Cheap; h
 | `/wp-admin/install.php` | Orphaned WP install | LOW | Body contains `WordPress Installation` |
 | `/.well-known/security.txt` | Disclosure policy info | INFO | Parse contact + policy fields |
 
-Plus parse `/robots.txt` for `Disallow:` paths — those become the next-tier wordlist for that target.
+Plus parse `/robots.txt` for `Disallow:` paths — those become the next-tier
+wordlist for that target.
 
 ### 16.6 SAML metadata — 5 paths
 
@@ -611,7 +709,10 @@ Plus parse `/robots.txt` for `Disallow:` paths — those become the next-tier wo
 /auth/saml2/metadata
 ```
 
-Reachable SAML metadata XML reveals: `EntityID`, signing certs (often pinned → cert-reuse pivot), `SingleSignOnService` URL, `NameIDFormat`. Mark as `MISCONFIG` (LOW severity unless metadata leaks internal hostnames or non-public certs, then MEDIUM).
+Reachable SAML metadata XML reveals: `EntityID`, signing certs (often pinned →
+cert-reuse pivot), `SingleSignOnService` URL, `NameIDFormat`. Mark as
+`MISCONFIG` (LOW severity unless metadata leaks internal hostnames or non-public
+certs, then MEDIUM).
 
 ### 16.7 SSO subdomain prefixes — 8 prefixes
 
@@ -628,7 +729,8 @@ accounts.{domain}
 oauth.{domain}
 ```
 
-Plus probe `/.well-known/openid-configuration` on every alive subdomain (regardless of prefix).
+Plus probe `/.well-known/openid-configuration` on every alive subdomain
+(regardless of prefix).
 
 ### 16.8 Cloud bucket permutation arsenal
 
@@ -695,11 +797,15 @@ Azure Blob:
 https://{candidate}.blob.core.windows.net/
 ```
 
-**Probe technique:** HEAD first → 200/301 = exists, 403 = exists private, 404 = skip. On exists, GET root → if XML/JSON object listing returns, **CRITICAL** `PUBLIC_CLOUD_BUCKET`. Direct-URL object reads but not listable → **HIGH** `PUBLIC_CLOUD_BUCKET_OBJECT_READ`.
+**Probe technique:** HEAD first → 200/301 = exists, 403 = exists private, 404 =
+skip. On exists, GET root → if XML/JSON object listing returns, **CRITICAL**
+`PUBLIC_CLOUD_BUCKET`. Direct-URL object reads but not listable → **HIGH**
+`PUBLIC_CLOUD_BUCKET_OBJECT_READ`.
 
 ### 16.9 JS guess-paths for endpoint discovery
 
-Probe these paths on every alive webapp (in addition to scraped `<script src=...>`):
+Probe these paths on every alive webapp (in addition to scraped `<script
+src=...>`):
 
 ```
 /main.js
@@ -716,7 +822,8 @@ Probe these paths on every alive webapp (in addition to scraped `<script src=...
 /static/js/main.<hash>.js                 # try hash discovery via 404 patterns
 ```
 
-For every found JS, also try `<jsfile>.map` for sourcemap leaks (HIGH `INFO_DISCLOSURE`).
+For every found JS, also try `<jsfile>.map` for sourcemap leaks (HIGH
+`INFO_DISCLOSURE`).
 
 ### 16.10 Endpoint extraction regex tiers
 
@@ -728,7 +835,8 @@ Three tiers, run in order on every JS body + every sourcesContent[] blob:
 ['"`](/[A-Za-z0-9_\-./{}\[\]?=&%:]+)['"`]
 ```
 
-Match group: the path. High recall, lots of false positives — apply allowlist downstream.
+Match group: the path. High recall, lots of false positives — apply allowlist
+downstream.
 
 **Tier 2 — API-ish paths (biased filter on tier 1):**
 
@@ -742,7 +850,8 @@ Match group: the path. High recall, lots of false positives — apply allowlist 
 \bhttps?://[A-Za-z0-9.\-]+\.[A-Za-z]{2,}(?::\d+)?[/A-Za-z0-9_\-./{}\[\]?=&%:#]*
 ```
 
-Dedup on `(method, normalized-path-template)` where the template replaces `/123/` with `/{id}/` etc.
+Dedup on `(method, normalized-path-template)` where the template replaces
+`/123/` with `/{id}/` etc.
 
 ### 16.11 Internal-host leakage regexes
 
@@ -766,11 +875,13 @@ Run on every JS body + sourcesContent + APK strings + manifest:
 \b[A-Za-z0-9\-]+\.[A-Za-z0-9\-]+\.svc(?:\.cluster\.local)?\b
 ```
 
-Each match → MEDIUM `INFO_DISCLOSURE`. Aggregate per host: if many matches share the same internal subdomain, that's a recon seed for any future internal phase.
+Each match → MEDIUM `INFO_DISCLOSURE`. Aggregate per host: if many matches share
+the same internal subdomain, that's a recon seed for any future internal phase.
 
 ### 16.12 Subdomain-takeover provider fingerprints (summary, 27 providers)
 
-Watch for these CNAME targets + the corresponding "available for claim" response signature:
+Watch for these CNAME targets + the corresponding "available for claim" response
+signature:
 
 | Provider | CNAME pattern | Takeover signature |
 | --- | --- | --- |
@@ -802,13 +913,17 @@ Watch for these CNAME targets + the corresponding "available for claim" response
 | Brightcove | `*.brightcovegallery.com` | Not found |
 | Smugmug | various | Not found |
 
-For full per-provider detection signatures + edge cases, use SubdomainX or Subzy/Subjack against a freshly-fetched fingerprint database.
+For full per-provider detection signatures + edge cases, use SubdomainX or
+Subzy/Subjack against a freshly-fetched fingerprint database.
 
 ---
 
 ### 16.13 Copy-Paste Probes (curl one-liners)
 
-Every probe path in §16.1–16.12 with a runnable curl. Defaults: `-sk` (silent + ignore TLS errors), `-m 10` (10s max), `-o /tmp/r` (response body to disk), `-w '%{http_code}\n'` (print status code), `-A "Mozilla/5.0"` (UA — change per persona).
+Every probe path in §16.1–16.12 with a runnable curl. Defaults: `-sk` (silent +
+ignore TLS errors), `-m 10` (10s max), `-o /tmp/r` (response body to disk), `-w
+'%{http_code}\n'` (print status code), `-A "Mozilla/5.0"` (UA — change per
+persona).
 
 **Always-on HTTP checks (§16.5):**
 
@@ -1012,7 +1127,8 @@ dig +short TXT "$D" | grep -i 'v=spf1'
   - `include:spf.mandrillapp.com` → Mandrill.
   - `include:_spf.workday.com` → Workday.
 
-If SPF includes ≥10 mechanisms (max-lookups limit) → SPF eval likely fails → spoofs may pass. Tools: `spfquery`, `spftools` (online), `dig +trace`.
+If SPF includes ≥10 mechanisms (max-lookups limit) → SPF eval likely fails →
+spoofs may pass. Tools: `spfquery`, `spftools` (online), `dig +trace`.
 
 **DMARC policy + alignment:**
 
@@ -1026,7 +1142,8 @@ Parse for:
 - `sp=` → subdomain policy (defaults to `p=`).
 - `aspf=` / `adkim=` → alignment mode (`r`=relaxed, `s`=strict).
 - `pct=` → percentage of mail to which policy applies.
-- `rua=` / `ruf=` → reporting addresses (often reveals SaaS DMARC vendors: dmarcian, valimail, Agari, easydmarc).
+- `rua=` / `ruf=` → reporting addresses (often reveals SaaS DMARC vendors:
+  dmarcian, valimail, Agari, easydmarc).
 
 **Severity:**
 
@@ -1046,7 +1163,8 @@ for selector in default google selector1 selector2 mail email k1 dkim s1 s2 mta1
 done
 ```
 
-If a key returns: extract `p=<base64>` and check key length. RSA-1024 → MEDIUM (deprecated; should be 2048+). Missing or rotated infrequently → LOW finding.
+If a key returns: extract `p=<base64>` and check key length. RSA-1024 → MEDIUM
+(deprecated; should be 2048+). Missing or rotated infrequently → LOW finding.
 
 **BIMI (Brand Indicators for Message Identification):**
 
@@ -1054,7 +1172,8 @@ If a key returns: extract `p=<base64>` and check key length. RSA-1024 → MEDIUM
 dig +short TXT "default._bimi.${D}"
 ```
 
-If present + `p=reject` DMARC → brand-impersonation defense in inbox UI. Absence is LOW only (operational, not exploitable).
+If present + `p=reject` DMARC → brand-impersonation defense in inbox UI. Absence
+is LOW only (operational, not exploitable).
 
 **MTA-STS (Mail Transfer Agent Strict Transport Security):**
 
@@ -1063,7 +1182,8 @@ dig +short TXT "_mta-sts.${D}"
 curl -sk -m 10 "https://mta-sts.${D}/.well-known/mta-sts.txt"
 ```
 
-If neither responds → MX-server TLS not enforced; MITM-able. LOW finding. If `mode=enforce` present and policy file matches → well-postured.
+If neither responds → MX-server TLS not enforced; MITM-able. LOW finding. If
+`mode=enforce` present and policy file matches → well-postured.
 
 **TLS-RPT (TLS Reporting):**
 
@@ -1078,7 +1198,8 @@ dig +dnssec "${D}" SOA | grep -E 'flags|RRSIG'
 delv "${D}" 2>&1 | grep -i 'fully validated\|insecur'
 ```
 
-If `delv` returns "insecure" → DNSSEC not enabled (LOW finding; doesn't enable spoof but is hardening gap).
+If `delv` returns "insecure" → DNSSEC not enabled (LOW finding; doesn't enable
+spoof but is hardening gap).
 
 **MX → IdP / mail-host inference:**
 
@@ -1112,11 +1233,13 @@ dig +short MX "${D}"
 | `*.postmarkapp.com` | Postmark | DMARC reporting addon |
 | `<addr>@<target-domain>` | Self-hosted reporting | Internal mailbox; sometimes leaks team-name (`itg@`, `secops@`, `dmarc@`) |
 
-Capture the vendor + the internal RUA mailbox. Both are leak surfaces (vendor compromise = DMARC bypass; internal mailbox = phishing target).
+Capture the vendor + the internal RUA mailbox. Both are leak surfaces (vendor
+compromise = DMARC bypass; internal mailbox = phishing target).
 
 **Windows / PowerShell parallel for the entire §16.14 audit:**
 
-PS 5.1 `Resolve-DnsName` does **not** accept `-Type CAA` (use PowerShell 7+ or `nslookup -type=CAA <domain>`). Otherwise:
+PS 5.1 `Resolve-DnsName` does **not** accept `-Type CAA` (use PowerShell 7+ or
+`nslookup -type=CAA <domain>`). Otherwise:
 
 ```powershell
 $D = "target.example"
@@ -1136,7 +1259,9 @@ foreach ($s in @("default","google","selector1","selector2","mail","email","k1",
 
 ### 16.15 Origin Discovery / CDN Bypass
 
-If the target is behind Cloudflare/Akamai/Fastly/CloudFront, their CDN IPs are well-defined. Find IPs **not** in those ranges that serve the same site = origin.
+If the target is behind Cloudflare/Akamai/Fastly/CloudFront, their CDN IPs are
+well-defined. Find IPs **not** in those ranges that serve the same site =
+origin.
 
 **Cloudflare IPv4 ranges:**
 
@@ -1146,7 +1271,8 @@ https://www.cloudflare.com/ips-v4
 
 **Akamai ASNs:** AS16625, AS20940, AS21342, AS21357.
 **Fastly:** AS54113.
-**AWS CloudFront:** published in `https://ip-ranges.amazonaws.com/ip-ranges.json` filter `service:CLOUDFRONT`.
+**AWS CloudFront:** published in
+`https://ip-ranges.amazonaws.com/ip-ranges.json` filter `service:CLOUDFRONT`.
 
 **Origin discovery via DNS history:**
 
@@ -1166,7 +1292,8 @@ curl -sk "https://app.validin.com/api/axon/${D}/dns" | jq .
 curl -sk -u "user:apikey" "https://api.riskiq.net/pt/v2/dns/passive?query=${D}" | jq .
 ```
 
-Filter the result: any historical A record IP **not** in current CDN ranges = origin candidate.
+Filter the result: any historical A record IP **not** in current CDN ranges =
+origin candidate.
 
 **Origin via certificate SAN pivot (Censys):**
 
@@ -1235,11 +1362,14 @@ Cross-reference any returned IP against CDN ranges.
 
 **Origin via email-header bounce:**
 
-Send mail to `<random>@${D}` from a sock-puppet account. The bounce often includes `Received:` headers showing the inbound mail server's actual IP — sometimes co-located with web origin.
+Send mail to `<random>@${D}` from a sock-puppet account. The bounce often
+includes `Received:` headers showing the inbound mail server's actual IP —
+sometimes co-located with web origin.
 
 **Origin via misconfigured CDN error pages:**
 
-Some CDN 5xx error pages historically leaked upstream details. Trigger errors and inspect:
+Some CDN 5xx error pages historically leaked upstream details. Trigger errors
+and inspect:
 
 ```bash
 # Trigger CDN-side 5xx (oversized request, malformed Host)
@@ -1250,7 +1380,8 @@ grep -iE 'origin|upstream|server|backend|cf-ray' /tmp/err.html
 
 ### 16.16 Vendor Product Fingerprints
 
-Common edge appliances / products on the target's perimeter, with fingerprint paths and notes on common CVEs.
+Common edge appliances / products on the target's perimeter, with fingerprint
+paths and notes on common CVEs.
 
 | Product | Fingerprint paths | Notes |
 | --- | --- | --- |
@@ -1301,7 +1432,8 @@ nuclei -u $T -t http/cves/ -severity high,critical -etags fuzz
 
 ### 16.17 Cloud-Native Service Fingerprints
 
-Modern apps deploy on serverless / managed services. Fingerprint the platform from the URL pattern.
+Modern apps deploy on serverless / managed services. Fingerprint the platform
+from the URL pattern.
 
 | Provider | URL pattern | Notes |
 | --- | --- | --- |
@@ -1331,8 +1463,10 @@ Modern apps deploy on serverless / managed services. Fingerprint the platform fr
 
 - Confirm public vs auth-required (HEAD / GET).
 - Check CORS posture.
-- For Lambda Function URLs / Cloud Run / Cloud Functions: check whether IAM auth is enforced (anonymous invocation = HIGH finding).
-- For static + functions hybrids (Vercel/Netlify/Cloudflare Pages): the function paths are usually `/api/*`; enumerate via JS extraction.
+- For Lambda Function URLs / Cloud Run / Cloud Functions: check whether IAM auth
+  is enforced (anonymous invocation = HIGH finding).
+- For static + functions hybrids (Vercel/Netlify/Cloudflare Pages): the function
+  paths are usually `/api/*`; enumerate via JS extraction.
 
 ### 16.18 Container & Kubernetes Exposure
 
@@ -1368,7 +1502,8 @@ Increasingly common; often forgotten when behind a NAT.
 1. `docker pull <registry>/<image>:<tag>` (or `skopeo inspect`).
 2. `docker save <image> -o /tmp/img.tar`.
 3. Extract layers; scan with secret catalog (§17).
-4. Inspect `Dockerfile` history (`docker history <image>`) — sometimes reveals build args or COPY of secrets.
+4. Inspect `Dockerfile` history (`docker history <image>`) — sometimes reveals
+   build args or COPY of secrets.
 
 ### 16.19 CI/CD Platform Exposure
 
@@ -1450,7 +1585,8 @@ site:readthedocs.io "{target}"
 
 ### 16.21 WHOIS / RDAP / Historical
 
-WHOIS gives current registrant; RDAP is the structured replacement; historical WHOIS is the pivot gold.
+WHOIS gives current registrant; RDAP is the structured replacement; historical
+WHOIS is the pivot gold.
 
 **Current WHOIS:**
 
@@ -1469,11 +1605,14 @@ curl -sk "https://www.iana.org/rdap" | jq .   # bootstrap registry
 
 What to extract from WHOIS / RDAP:
 
-- Registrant: name, org, email, phone, address (often redacted post-GDPR but not always for non-EU registrants).
+- Registrant: name, org, email, phone, address (often redacted post-GDPR but not
+  always for non-EU registrants).
 - Registrar: enables registrar-account pivot for related domains.
-- Created / updated / expiry dates: pattern of bulk registrations = same registrant.
+- Created / updated / expiry dates: pattern of bulk registrations = same
+  registrant.
 - Nameservers: NS reuse pivot.
-- Status flags (`clientHold`, `clientTransferProhibited`, etc.) = posture indicators.
+- Status flags (`clientHold`, `clientTransferProhibited`, etc.) = posture
+  indicators.
 - Abuse contact: useful for responsible disclosure (§30).
 
 **Historical WHOIS:**
@@ -1498,7 +1637,8 @@ curl -sk -H "X-API-Username: ..." -H "X-API-Key: ..." \
   "https://api.domaintools.com/v1/reverse-whois/?terms=admin@target.example"
 ```
 
-This finds adjacent corporate assets (subsidiary domains, brand variations, employee personal projects on corp email).
+This finds adjacent corporate assets (subsidiary domains, brand variations,
+employee personal projects on corp email).
 
 ### 16.22 DNS Record Catalog (TXT verification tokens, MX→IdP)
 
@@ -1556,17 +1696,22 @@ done
 | `miro-site-verification=<token>` | Miro | Whiteboard tenancy. |
 | `gitlab-domain-verification=<token>` | GitLab | Self-hosted or cloud verification. |
 
-Each discovered tenancy is a separate attack surface (own credentials, own MFA posture, own data).
+Each discovered tenancy is a separate attack surface (own credentials, own MFA
+posture, own data).
 
 **Autodiscover-as-confirmation pattern:**
 
-`autodiscover.<domain>` resolving to Microsoft IP space (`40.96.0.0/13`, `52.96.0.0/14`, `13.107.0.0/16`) is **definitive proof** of M365 Exchange Online tenancy — even when MX records are obscured by Mimecast/Proofpoint/Barracuda inbound filtering. Probe:
+`autodiscover.<domain>` resolving to Microsoft IP space (`40.96.0.0/13`,
+`52.96.0.0/14`, `13.107.0.0/16`) is **definitive proof** of M365 Exchange Online
+tenancy — even when MX records are obscured by Mimecast/Proofpoint/Barracuda
+inbound filtering. Probe:
 
 ```powershell
 Resolve-DnsName "autodiscover.$D" -Type A | Select Name,IPAddress
 ```
 
-If IPs are in Microsoft ranges → `M365_CONFIRMED`. Cross-reference with `getuserrealm.srf` (§22.1) for tenant GUID extraction.
+If IPs are in Microsoft ranges → `M365_CONFIRMED`. Cross-reference with
+`getuserrealm.srf` (§22.1) for tenant GUID extraction.
 
 **CAA records:**
 
@@ -1574,7 +1719,8 @@ If IPs are in Microsoft ranges → `M365_CONFIRMED`. Cross-reference with `getus
 dig +short CAA "${D}"
 ```
 
-Lists which CAs are allowed to issue certs. Absence = LOW finding (any CA can mis-issue). Presence + restrictive list = good posture.
+Lists which CAs are allowed to issue certs. Absence = LOW finding (any CA can
+mis-issue). Presence + restrictive list = good posture.
 
 **SOA serial pattern analysis:**
 
@@ -1582,7 +1728,8 @@ Lists which CAs are allowed to issue certs. Absence = LOW finding (any CA can mi
 dig +short SOA "${D}"
 ```
 
-Serial format `YYYYMMDDNN` reveals last-edit date. Pattern across multiple zones can correlate ownership.
+Serial format `YYYYMMDDNN` reveals last-edit date. Pattern across multiple zones
+can correlate ownership.
 
 ### 16.23 Wayback CDX Deep Usage
 
@@ -1638,11 +1785,14 @@ curl -sk "https://web.archive.org/cdx/search/cdx?url=${D}/*.js&output=json&fl=ti
   jq -r '.[1:][] | "\(.[0]) \(.[1])"'
 ```
 
-For each, fetch the archived JS and run the secret catalog (§17). Old JS often had hard-coded keys later removed.
+For each, fetch the archived JS and run the secret catalog (§17). Old JS often
+had hard-coded keys later removed.
 
 **Legacy-app pivot (when `*.js` returns empty):**
 
-Static brochure-ware sites (older corporate sites, especially pre-2015) often have **zero archived JS** because the frontend was server-rendered. Pivot to legacy file extensions:
+Static brochure-ware sites (older corporate sites, especially pre-2015) often
+have **zero archived JS** because the frontend was server-rendered. Pivot to
+legacy file extensions:
 
 ```bash
 # ASP / ASP.NET classic
@@ -1667,13 +1817,21 @@ done
 curl -sk "https://web.archive.org/cdx/search/cdx?url=${D}/*&output=json&fl=timestamp,original&filter=statuscode:200&collapse=urlkey&limit=10000"
 ```
 
-Legacy `.asp` / `.cfm` / `.jsp` URLs often reveal: forgotten admin panels, old user-enum endpoints, legacy auth flows, SQL-injection-prone parameters. Cross-reference with current DNS — many legacy hosts now NXDOMAIN but the URL paths sometimes survive on a renamed host.
+Legacy `.asp` / `.cfm` / `.jsp` URLs often reveal: forgotten admin panels, old
+user-enum endpoints, legacy auth flows, SQL-injection-prone parameters.
+Cross-reference with current DNS — many legacy hosts now NXDOMAIN but the URL
+paths sometimes survive on a renamed host.
 
 ### 16.24 Common-Prefix Subdomain Sweep (active, low-detectability)
 
-Empirically: **passive cert-transparency enumeration (crt.sh / VirusTotal / Subfinder) misses 20–40% of high-value subdomains** because (a) many internal hosts use wildcard certs that don't expose the FQDN, (b) some hosts have never been issued public certs (HTTP-only or self-signed), (c) very-recently-provisioned hosts haven't propagated to CT log mirrors yet.
+Empirically: **passive cert-transparency enumeration (crt.sh / VirusTotal /
+Subfinder) misses 20–40% of high-value subdomains** because (a) many internal
+hosts use wildcard certs that don't expose the FQDN, (b) some hosts have never
+been issued public certs (HTTP-only or self-signed), (c)
+very-recently-provisioned hosts haven't propagated to CT log mirrors yet.
 
-**Always pair passive enum with an active prefix-probe.** Detectability: low (single A-record query per host; no port scan, no HTTP).
+**Always pair passive enum with an active prefix-probe.** Detectability: low
+(single A-record query per host; no port scan, no HTTP).
 
 **The high-yield prefix list (ordered by hit-rate from real engagements):**
 
@@ -1730,19 +1888,29 @@ puredns resolve <(awk -v d="$D" '{print $1"."d}' assetnote-best-dns-wordlist.txt
 
 **What to extract from each hit:**
 
-- IP / IP block → ASN lookup (§28.1) → confirms target-owned vs hosted-elsewhere.
-- For `vpn.*` / `gateway.*` / `gp.*` / `globalprotect.*` / `citrix.*` → flag for active vendor fingerprint (§16.16) under separate engagement scope.
+- IP / IP block → ASN lookup (§28.1) → confirms target-owned vs
+  hosted-elsewhere.
+- For `vpn.*` / `gateway.*` / `gp.*` / `globalprotect.*` / `citrix.*` → flag for
+  active vendor fingerprint (§16.16) under separate engagement scope.
 - For `api.*` / `app.*` → seed for §16.1–16.10 webapp probes.
-- For `staging.*` / `dev.*` / `uat.*` → seed for §16.5 always-on HTTP checks (often weaker auth + debug endpoints).
-- For `intranet.*` / `eapps.*` / `sclepro.*` → public-intranet finding (often MEDIUM; per §40).
+- For `staging.*` / `dev.*` / `uat.*` → seed for §16.5 always-on HTTP checks
+  (often weaker auth + debug endpoints).
+- For `intranet.*` / `eapps.*` / `sclepro.*` → public-intranet finding (often
+  MEDIUM; per §40).
 
-**Real-engagement validation:** in an internal smoke test, prefix-sweep found `vpn.`, `api.`, `intranet.`, `staging.`, `support.`, `eapps.`, `sclepro.`, `autodiscover.` — all of which crt.sh missed (or returned 502 for). Treat passive + active as **complementary, not alternatives**.
+**Real-engagement validation:** in an internal smoke test, prefix-sweep found
+`vpn.`, `api.`, `intranet.`, `staging.`, `support.`, `eapps.`, `sclepro.`,
+`autodiscover.` — all of which crt.sh missed (or returned 502 for). Treat
+passive + active as **complementary, not alternatives**.
 
 ---
 
 ## 17. Secret-Pattern Catalog — 48 patterns (29 base + 19 modern)
 
-The catalog runs against any text source: GitHub code, Postman workspaces, JS bodies, sourcesContent blobs, mobile-app strings, Wayback HTML, paste sites, Stack Exchange code blocks. **Order matters: most-specific patterns first** so generic catches don't pre-empt typed ones.
+The catalog runs against any text source: GitHub code, Postman workspaces, JS
+bodies, sourcesContent blobs, mobile-app strings, Wayback HTML, paste sites,
+Stack Exchange code blocks. **Order matters: most-specific patterns first** so
+generic catches don't pre-empt typed ones.
 
 | # | Name | Regex | Severity | Category |
 | --- | --- | --- | --- | --- |
@@ -1797,16 +1965,23 @@ The catalog runs against any text source: GitHub code, Postman workspaces, JS bo
 
 **False-positive notes:**
 
-- Patterns 22 (JWT), 23 (Bearer), 29 (Generic) trigger on test/example data frequently. Always look at *context* — a JWT in a `README.md` example block ≠ a JWT in a production `.env` file.
-- Pattern 16 (Mailgun loose) and pattern 11 (Stripe test) are noisy by design; severity is set low for that reason.
-- Pattern 24 (Basic auth in URL) catches monitoring-tool URLs and CI-debug URLs as well as real creds — verify before alerting.
-- For GitHub's Fine-grained PAT (pattern 7), the `82` length is by GitHub's spec — be skeptical of matches significantly longer or shorter.
+- Patterns 22 (JWT), 23 (Bearer), 29 (Generic) trigger on test/example data
+  frequently. Always look at *context* — a JWT in a `README.md` example block ≠
+  a JWT in a production `.env` file.
+- Pattern 16 (Mailgun loose) and pattern 11 (Stripe test) are noisy by design;
+  severity is set low for that reason.
+- Pattern 24 (Basic auth in URL) catches monitoring-tool URLs and CI-debug URLs
+  as well as real creds — verify before alerting.
+- For GitHub's Fine-grained PAT (pattern 7), the `82` length is by GitHub's spec
+  — be skeptical of matches significantly longer or shorter.
 
 ---
 
 ## 18. Dork Corpus — 80+ templates, 9 categories
 
-Substitute `{domain}` with the target domain (e.g., `example.com`) and `{company}` with the company name (e.g., `Acme Corporation`). Run via Google, Bing, Brave, DuckDuckGo, Yandex, Baidu — engines surface different results.
+Substitute `{domain}` with the target domain (e.g., `example.com`) and
+`{company}` with the company name (e.g., `Acme Corporation`). Run via Google,
+Bing, Brave, DuckDuckGo, Yandex, Baidu — engines surface different results.
 
 ### 18.1 Files
 
@@ -1943,17 +2118,24 @@ site:{domain} (filetype:pdf OR filetype:xlsx) ("personnel security" OR clearance
 
 After running, score each result via URL signature → title hint → snippet regex:
 
-- **CRITICAL URL signatures:** `.pem`, `.p12`, `.pfx`, `.key` extensions; `id_rsa` filename.
-- **HIGH URL signatures:** `/.env`, `/.git/`, database dumps, `wp-config.bak`, `/phpmyadmin`, `/jenkins`, `/phpinfo.php`.
-- **MEDIUM URL signatures:** `/admin`, `/login`, `/swagger`, `.log`, `/backup`, `.DS_Store`.
-- Snippet content (e.g., a secret regex hit in the snippet) overrides URL signature only if higher severity.
-- Confidence: snippet-only match = TENTATIVE (operator must visit URL to confirm; tag detectability=medium).
+- **CRITICAL URL signatures:** `.pem`, `.p12`, `.pfx`, `.key` extensions;
+  `id_rsa` filename.
+- **HIGH URL signatures:** `/.env`, `/.git/`, database dumps, `wp-config.bak`,
+  `/phpmyadmin`, `/jenkins`, `/phpinfo.php`.
+- **MEDIUM URL signatures:** `/admin`, `/login`, `/swagger`, `.log`, `/backup`,
+  `.DS_Store`.
+- Snippet content (e.g., a secret regex hit in the snippet) overrides URL
+  signature only if higher severity.
+- Confidence: snippet-only match = TENTATIVE (operator must visit URL to
+  confirm; tag detectability=medium).
 
 ---
 
 ## 19. GitHub Code-Search Dorks for Targets — 13 dorks
 
-Apply each template to `{target}` (root domain stem like `acme`), `{domain}` (full root domain like `acme.com`), and optionally `{company}` (`Acme Corporation`):
+Apply each template to `{target}` (root domain stem like `acme`), `{domain}`
+(full root domain like `acme.com`), and optionally `{company}` (`Acme
+Corporation`):
 
 ```
 "{target}" filename:.env
@@ -1971,14 +2153,18 @@ Apply each template to `{target}` (root domain stem like `acme`), `{domain}` (fu
 "@{domain}" password                        # emails + password context
 ```
 
-**Requirements:** GitHub personal access token (any scope; recommend a fine-grained PAT with read-only repo access). Rate limit per token; concurrency cap ≤5.
+**Requirements:** GitHub personal access token (any scope; recommend a
+fine-grained PAT with read-only repo access). Rate limit per token; concurrency
+cap ≤5.
 
 **For each result:**
 
 1. Fetch the file (or relevant fragment) via the GitHub Contents API.
 2. Run the secret catalog (§17).
-3. If a secret hits → `SECRET_LEAK` finding with catalog severity, evidence = repo URL + file path + matched secret (truncated, last 4 chars only).
-4. Optional: clone the repo to a tempdir, run `trufflehog`/`gitleaks` for full history scan.
+3. If a secret hits → `SECRET_LEAK` finding with catalog severity, evidence =
+   repo URL + file path + matched secret (truncated, last 4 chars only).
+4. Optional: clone the repo to a tempdir, run `trufflehog`/`gitleaks` for full
+   history scan.
 
 ---
 
@@ -2014,7 +2200,8 @@ For score ≥ 70, attach an `attack_path_hint` in evidence (see §29).
 
 ## 21. Mobile App Ownership Confidence — 0–100 rubric
 
-Before running deep APK static analysis, score whether the discovered app actually belongs to the target. Threshold: **≥70 = accept**.
+Before running deep APK static analysis, score whether the discovered app
+actually belongs to the target. Threshold: **≥70 = accept**.
 
 | Signal | Points |
 | --- | --- |
@@ -2024,13 +2211,16 @@ Before running deep APK static analysis, score whether the discovered app actual
 | App name contains a brand keyword from operator-supplied brand list | +10 |
 | App has ≥ minimum review-score threshold (default 20 reviews) | +5 |
 
-Apps below threshold are tagged `mobile_review_pending` and shown but not analyzed. Operator can re-score with `--mobile-ownership-threshold 50` for noisier collection.
+Apps below threshold are tagged `mobile_review_pending` and shown but not
+analyzed. Operator can re-score with `--mobile-ownership-threshold 50` for
+noisier collection.
 
 ---
 
 ## 22. Identity Fabric — Concrete Endpoints
 
-Methodology lives in the companion `osint-methodology` skill §11. This is the URL/payload reference.
+Methodology lives in the companion `osint-methodology` skill §11. This is the
+URL/payload reference.
 
 ### 22.1 Microsoft Entra (Azure AD)
 
@@ -2054,7 +2244,9 @@ Detectability: low.
 GET https://login.microsoftonline.com/getuserrealm.srf?login=<probe-user>@<domain>
 ```
 
-Response: JSON with `NameSpaceType` field (`Managed` / `Federated` / `Unknown`). Federated also includes `FederationBrandName` and `AuthURL` (the upstream IdP URL). Detectability: low.
+Response: JSON with `NameSpaceType` field (`Managed` / `Federated` / `Unknown`).
+Federated also includes `FederationBrandName` and `AuthURL` (the upstream IdP
+URL). Detectability: low.
 
 **Autodiscover v2:**
 
@@ -2063,11 +2255,15 @@ POST https://autodiscover-s.outlook.com/autodiscover/metadata/json/1
 Body: {"Email": "<probe-user>@<domain>"}
 ```
 
-Returns the protocol endpoint for the user; presence indicates tenant membership. Detectability: low.
+Returns the protocol endpoint for the user; presence indicates tenant
+membership. Detectability: low.
 
 **Autodiscover IP correlation (passive M365 confirmation):**
 
-Resolve `autodiscover.<domain>` and check if it lands in Microsoft Exchange Online IP space. This works even when MX is wrapped by Mimecast/Proofpoint/Barracuda inbound filtering, where MX alone doesn't reveal the underlying mail platform.
+Resolve `autodiscover.<domain>` and check if it lands in Microsoft Exchange
+Online IP space. This works even when MX is wrapped by
+Mimecast/Proofpoint/Barracuda inbound filtering, where MX alone doesn't reveal
+the underlying mail platform.
 
 ```bash
 dig +short A autodiscover.target.example
@@ -2077,9 +2273,13 @@ dig +short A autodiscover.target.example
 Resolve-DnsName "autodiscover.$D" -Type A | Select Name,IPAddress
 ```
 
-Microsoft Exchange Online IPs (truncated common ranges): `40.96.0.0/13`, `52.96.0.0/14`, `13.107.6.152/31`, `13.107.18.10/31`, `40.99.0.0/16`, `40.104.0.0/15`, `52.98.0.0/15`. Full list: [Office 365 URLs and IP address ranges](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges).
+Microsoft Exchange Online IPs (truncated common ranges): `40.96.0.0/13`,
+`52.96.0.0/14`, `13.107.6.152/31`, `13.107.18.10/31`, `40.99.0.0/16`,
+`40.104.0.0/15`, `52.98.0.0/15`. Full list: [Office 365 URLs and IP address
+ranges](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges).
 
-If `autodiscover.<domain>` lands in that space → `M365_CONFIRMED` even when nothing else does. Detectability: low (passive DNS).
+If `autodiscover.<domain>` lands in that space → `M365_CONFIRMED` even when
+nothing else does. Detectability: low (passive DNS).
 
 **GetCredentialType — user-enum (deep mode only):**
 
@@ -2103,11 +2303,15 @@ Body:
 }
 ```
 
-Response field `IfExistsResult` indicates user existence: `0` = exists, `1` = doesn't exist, `5` = exists in federated tenant. Detectability: medium (logged in tenant audit). Cap at 20 attempts per tenant.
+Response field `IfExistsResult` indicates user existence: `0` = exists, `1` =
+doesn't exist, `5` = exists in federated tenant. Detectability: medium (logged
+in tenant audit). Cap at 20 attempts per tenant.
 
 ### 22.2 Okta
 
-**Org slug derivation:** start with stems from discovered subdomains and root-domain stem. Probe `<slug>.okta.com` and `<slug>.oktapreview.com`. Slug regex:
+**Org slug derivation:** start with stems from discovered subdomains and
+root-domain stem. Probe `<slug>.okta.com` and `<slug>.oktapreview.com`. Slug
+regex:
 
 ```regex
 [a-z0-9][a-z0-9-]{1,40}\.okta(?:preview)?\.com
@@ -2129,8 +2333,10 @@ Body: {"username": "<email>", "password": "invalid_password_for_enum"}
 
 Response distinguishes user existence:
 
-- `400` with `errorCode: E0000004` → user doesn't exist (or generic password error in some configs).
-- `401` with `status: PASSWORD_WARN` / `LOCKED_OUT` / `MFA_REQUIRED` → user exists.
+- `400` with `errorCode: E0000004` → user doesn't exist (or generic password
+  error in some configs).
+- `401` with `status: PASSWORD_WARN` / `LOCKED_OUT` / `MFA_REQUIRED` → user
+  exists.
 Detectability: medium (audit-log per attempt). Cap at 20 attempts per tenant.
 
 ### 22.3 ADFS
@@ -2141,7 +2347,8 @@ Detectability: medium (audit-log per attempt). Cap at 20 attempts per tenant.
 GET https://{domain}/adfs/idpinitiatedsignon.aspx
 ```
 
-A `200 OK` with a `urn:com:microsoft:ADFS:` reference in HTML indicates ADFS. Version-string greppable in HTML resource references.
+A `200 OK` with a `urn:com:microsoft:ADFS:` reference in HTML indicates ADFS.
+Version-string greppable in HTML resource references.
 
 **Mex endpoint (deep mode):**
 
@@ -2149,7 +2356,8 @@ A `200 OK` with a `urn:com:microsoft:ADFS:` reference in HTML indicates ADFS. Ve
 GET https://{domain}/adfs/Services/Trust/mex
 ```
 
-Returns SOAP federation metadata including endpoint URLs, signing certs, and supported claim types.
+Returns SOAP federation metadata including endpoint URLs, signing certs, and
+supported claim types.
 
 ### 22.4 Google Workspace
 
@@ -2159,11 +2367,15 @@ Returns SOAP federation metadata including endpoint URLs, signing certs, and sup
 GET https://{domain}/.well-known/openid-configuration
 ```
 
-Google-Workspace-hosted-domain customers expose discovery endpoints with characteristic `issuer` URI (`https://accounts.google.com`) and JWKS URI. MX records pointing to `aspmx.l.google.com` are a corroborating signal.
+Google-Workspace-hosted-domain customers expose discovery endpoints with
+characteristic `issuer` URI (`https://accounts.google.com`) and JWKS URI. MX
+records pointing to `aspmx.l.google.com` are a corroborating signal.
 
 ### 22.5 Generic OIDC (Keycloak / Auth0 / Ping / OneLogin / Duo)
 
-**Discovery:** probe `/.well-known/openid-configuration` on every alive subdomain. The `issuer` and `authorization_endpoint` field URLs fingerprint the product:
+**Discovery:** probe `/.well-known/openid-configuration` on every alive
+subdomain. The `issuer` and `authorization_endpoint` field URLs fingerprint the
+product:
 
 | Product | URL pattern in `issuer` |
 | --- | --- |
@@ -2186,7 +2398,8 @@ See §16.6.
 HEAD https://<known-bucket>.s3.amazonaws.com/
 ```
 
-Response includes `x-amz-bucket-region`. Cross-reference with bucket name entropy and known patterns to scope the account.
+Response includes `x-amz-bucket-region`. Cross-reference with bucket name
+entropy and known patterns to scope the account.
 
 **ARN regex (in any JSON / HTML / JS response):**
 
@@ -2241,12 +2454,17 @@ for sub in "" "-my" "-admin"; do
 done
 ```
 
-**Reading the result correctly:** `HTTP 200` from these probes means **the tenant exists** (Microsoft serves a generic redirect-to-auth page) — it does **NOT** mean anonymous access is granted to the tenant's content. Distinguish:
+**Reading the result correctly:** `HTTP 200` from these probes means **the
+tenant exists** (Microsoft serves a generic redirect-to-auth page) — it does
+**NOT** mean anonymous access is granted to the tenant's content. Distinguish:
 
 - 200 → tenant provisioned (INFO).
-- 200 + redirect to a custom anonymous-share URL (`/sites/<x>/Lists/<y>/AllItems.aspx?guestaccesstoken=...`) discovered via dorks → HIGH (data exposure).
+- 200 + redirect to a custom anonymous-share URL
+  (`/sites/<x>/Lists/<y>/AllItems.aspx?guestaccesstoken=...`) discovered via
+  dorks → HIGH (data exposure).
 - 401/403 → tenant exists but auth required (INFO).
-- 404 / NXDOMAIN → tenant not provisioned at this stem (or vanity-named — check known stems from cert transparency).
+- 404 / NXDOMAIN → tenant not provisioned at this stem (or vanity-named — check
+  known stems from cert transparency).
 
 PowerShell:
 
@@ -2279,14 +2497,16 @@ curl -sk -m 10 "https://app.target.example/main.js" | \
   grep -oE 'clientId["'\''[:=]+ ?["'\'']?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
 ```
 
-**Device-code phishing target check** (look for `device_authorization_endpoint` in OIDC metadata):
+**Device-code phishing target check** (look for `device_authorization_endpoint`
+in OIDC metadata):
 
 ```bash
 curl -sk -m 10 "https://login.microsoftonline.com/${TARGET_DOMAIN}/v2.0/.well-known/openid-configuration" | \
   jq '.device_authorization_endpoint'
 ```
 
-If non-null and tenant doesn't restrict device-code: MEDIUM finding (device-code phishing feasible).
+If non-null and tenant doesn't restrict device-code: MEDIUM finding (device-code
+phishing feasible).
 
 **Power Platform / Dynamics URLs to check:**
 
@@ -2303,7 +2523,10 @@ If non-null and tenant doesn't restrict device-code: MEDIUM finding (device-code
 
 ### 22.9 GraphQL Field-Suggestion Enumeration (when introspection disabled)
 
-When the standard introspection query (§16.2) returns `"errors":[{"message":"GraphQL introspection is disabled"}]`, fall back to field-suggestion enumeration. Apollo and most GraphQL libraries enable "did you mean" suggestions by default.
+When the standard introspection query (§16.2) returns
+`"errors":[{"message":"GraphQL introspection is disabled"}]`, fall back to
+field-suggestion enumeration. Apollo and most GraphQL libraries enable "did you
+mean" suggestions by default.
 
 **Detection probe:**
 
@@ -2314,7 +2537,8 @@ curl -sk -m 10 -X POST "$T/graphql" \
 # If "introspection disabled" → proceed.
 ```
 
-**Field-suggestion probe** (intentionally typo a field name to trigger suggestions):
+**Field-suggestion probe** (intentionally typo a field name to trigger
+suggestions):
 
 ```bash
 curl -sk -m 10 -X POST "$T/graphql" \
@@ -2323,13 +2547,19 @@ curl -sk -m 10 -X POST "$T/graphql" \
 # Expected: "Cannot query field \"usre\" on type \"Query\". Did you mean \"user\", \"users\", \"userById\"?"
 ```
 
-Iterate over a candidate-field wordlist (use SecLists `Discovery/Web-Content/graphql.txt` or `clairvoyance` library's seed list). Each suggestion reveals real field names. Continue until no new suggestions emerge.
+Iterate over a candidate-field wordlist (use SecLists
+`Discovery/Web-Content/graphql.txt` or `clairvoyance` library's seed list). Each
+suggestion reveals real field names. Continue until no new suggestions emerge.
 
 **Tooling:**
 
-- **Clairvoyance** (`pip install clairvoyance`) — automated field-suggestion enumerator. `clairvoyance -w wordlist.txt -o schema.json https://target.example/graphql`.
-- **GraphQL-Cop** — auditor that probes for introspection, batching, depth-limit, suggestion config. `pip install graphql-cop`.
-- **InQL** (Burp extension) — Burp Suite extension for GraphQL endpoint analysis.
+- **Clairvoyance** (`pip install clairvoyance`) — automated field-suggestion
+  enumerator. `clairvoyance -w wordlist.txt -o schema.json
+  https://target.example/graphql`.
+- **GraphQL-Cop** — auditor that probes for introspection, batching,
+  depth-limit, suggestion config. `pip install graphql-cop`.
+- **InQL** (Burp extension) — Burp Suite extension for GraphQL endpoint
+  analysis.
 - **GraphQL Voyager** — visualize once schema is reconstructed.
 
 **Other GraphQL-when-introspection-disabled techniques:**
@@ -2362,7 +2592,8 @@ Iterate over a candidate-field wordlist (use SecLists `Discovery/Web-Content/gra
   > {"id":"1","type":"start","payload":{"query":"subscription { __schema { types { name } } }"}}
   ```
 
-- **Batched query bypass** (some servers process all queries in batch even if first fails):
+- **Batched query bypass** (some servers process all queries in batch even if
+  first fails):
 
   ```json
   [
@@ -2373,15 +2604,18 @@ Iterate over a candidate-field wordlist (use SecLists `Discovery/Web-Content/gra
 
 **Severity:**
 
-- Field-suggestion enumeration succeeds (50+ fields recoverable) → MEDIUM `MISCONFIG`.
+- Field-suggestion enumeration succeeds (50+ fields recoverable) → MEDIUM
+  `MISCONFIG`.
 - Alias batching not rate-limited → MEDIUM (rate-limit-bypass surface).
-- Subscription endpoint exposed without auth → MEDIUM (often used for real-time data exfil).
+- Subscription endpoint exposed without auth → MEDIUM (often used for real-time
+  data exfil).
 
 ---
 
 ## 23. Read-Only Secret Validators
 
-Use these to confirm a discovered credential is live. **Read-only, never destructive.** Tag every validation with `detectability` and `checked_at` (UTC).
+Use these to confirm a discovered credential is live. **Read-only, never
+destructive.** Tag every validation with `detectability` and `checked_at` (UTC).
 
 ### 23.1 Postman API Key (PMAK-*)
 
@@ -2392,7 +2626,8 @@ Header: X-Api-Key: PMAK-<key>
 
 - `200` → live; response contains `{user: {id, username, email}}`.
 - `401` → dead.
-- Scope: full read access to the user's Postman account (collections, env vars, history).
+- Scope: full read access to the user's Postman account (collections, env vars,
+  history).
 - Detectability: low.
 
 ### 23.2 AWS Access Key
@@ -2415,8 +2650,10 @@ ident = sts.get_caller_identity()
 
 - Valid → returns Account ID + ARN + UserId.
 - Invalid → `InvalidClientTokenId` or `SignatureDoesNotMatch`.
-- ARN scope: `:user/` is IAM user (broad), `:assumed-role/` is temp role (narrow), `:root` is account root (do NOT validate root keys you find).
-- Detectability: **medium** (CloudTrail logs `GetCallerIdentity` in account `<found>`).
+- ARN scope: `:user/` is IAM user (broad), `:assumed-role/` is temp role
+  (narrow), `:root` is account root (do NOT validate root keys you find).
+- Detectability: **medium** (CloudTrail logs `GetCallerIdentity` in account
+  `<found>`).
 
 ### 23.3 GitHub PAT
 
@@ -2426,7 +2663,8 @@ Header: Authorization: token <ghp_*>
 ```
 
 - `200` → live; response contains `login`, `id`, `name`, `email` (if public).
-- Response header `X-OAuth-Scopes` lists token scopes. `repo` scope = write to all accessible repos; `admin:org` = org admin.
+- Response header `X-OAuth-Scopes` lists token scopes. `repo` scope = write to
+  all accessible repos; `admin:org` = org admin.
 - `401` → dead.
 - Detectability: low.
 
@@ -2437,7 +2675,8 @@ POST https://slack.com/api/auth.test
 Header: Authorization: Bearer <xox*-*>
 ```
 
-- `200` with `{"ok": true}` → live; response includes `team`, `team_id`, `user`, `user_id`.
+- `200` with `{"ok": true}` → live; response includes `team`, `team_id`, `user`,
+  `user_id`.
 - `200` with `{"ok": false, "error": "invalid_auth"}` → dead.
 - Detectability: low.
 
@@ -2476,7 +2715,8 @@ Header: Authorization: Bearer npm_<token>
 
 - `200` with `{"username": "<user>"}` → live.
 - `401` → dead.
-- For scope check: `GET /-/npm/v1/tokens` returns the token's permissions (read/publish).
+- For scope check: `GET /-/npm/v1/tokens` returns the token's permissions
+  (read/publish).
 - Detectability: low.
 
 ### 23.8 Atlassian API Token
@@ -2524,15 +2764,18 @@ Headers:
 ### 23.11 Hard rules
 
 - Read-only endpoint only.
-- Never use the validated credential to create, modify, delete, or send anything.
+- Never use the validated credential to create, modify, delete, or send
+  anything.
 - Tag every validation with detectability.
 - Record `checked_at` (UTC).
 - If RoE forbids validation → `validation_skipped_by_policy`, stop, document.
-- For root AWS keys, infrastructure-write GitHub PATs, or admin Slack tokens — flag for the operator and let them decide.
+- For root AWS keys, infrastructure-write GitHub PATs, or admin Slack tokens —
+  flag for the operator and let them decide.
 
 ### 23.12 Post-Discovery Enumeration Workflows
 
-After validation confirms a key is live, you often want to enumerate what it can do. Stay read-only.
+After validation confirms a key is live, you often want to enumerate what it can
+do. Stay read-only.
 
 **AWS access key — IAM enum:**
 
@@ -2715,17 +2958,20 @@ curl -sk -m 10 -H "$H" https://api.openai.com/v1/fine_tuning/jobs | jq .
 
 **Generic key — provenance enum:**
 
-1. Find the consuming domain (where in JS bundle did the key appear? what URL is the bundle served from?).
+1. Find the consuming domain (where in JS bundle did the key appear? what URL is
+   the bundle served from?).
 2. Check the API docs of the inferred service.
 3. If the key matches a known regex, lookup vendor-specific scope check.
-4. If unknown service, search GitHub for the key prefix (`gh search code "<prefix>" --type=code`).
+4. If unknown service, search GitHub for the key prefix (`gh search code
+   "<prefix>" --type=code`).
 5. Identify scope before validating; some keys are write-broad on first use.
 
 ---
 
 ## 24. Postman Public Workspace Universal Search
 
-Postman's public-search endpoint is unauthenticated and indexes every workspace marked public.
+Postman's public-search endpoint is unauthenticated and indexes every workspace
+marked public.
 
 **Verified endpoint shape (mid-2025 onward):**
 
@@ -2750,9 +2996,11 @@ curl -sk -m 15 \
   }' | jq '.data[]'
 ```
 
-This proxies through Postman's web app to their internal search service. Pagination via `from` (0, 100, 200, ...).
+This proxies through Postman's web app to their internal search service.
+Pagination via `from` (0, 100, 200, ...).
 
-**If the proxy shape changes** (it has historically): inspect a real search request from the Postman web UI:
+**If the proxy shape changes** (it has historically): inspect a real search
+request from the Postman web UI:
 
 1. Open `https://www.postman.com/explore` in a browser.
 2. Open DevTools → Network tab.
@@ -2781,15 +3029,18 @@ curl -sk -m 10 "https://www.postman.com/_api/collection/$COL_ID" | jq '.collecti
 
 - Creator/team name mentions target domain or brand → strong.
 - Workspace name/description mentions target → strong.
-- Request URLs contain `*.target.com` → strongest signal (workspace is actively used against target's APIs).
+- Request URLs contain `*.target.com` → strongest signal (workspace is actively
+  used against target's APIs).
 
-**Run secret catalog (§17) over every text blob extracted** from the requests, env vars, pre-request scripts, and test scripts.
+**Run secret catalog (§17) over every text blob extracted** from the requests,
+env vars, pre-request scripts, and test scripts.
 
 ---
 
 ## 25. Stack Exchange OSINT Sweep
 
-Stack Exchange and its sister sites collect code paste-ins from developers — many include secrets, internal hostnames, and proprietary code excerpts.
+Stack Exchange and its sister sites collect code paste-ins from developers —
+many include secrets, internal hostnames, and proprietary code excerpts.
 
 **Sites to query (8 with highest signal):**
 
@@ -2827,16 +3078,19 @@ GET https://api.stackexchange.com/2.3/search/advanced
 1. Search each site for the target name, brand, root domain.
 2. Extract code blocks from `body` HTML.
 3. Run secret catalog (§17) over each block.
-4. Cross-reference post author email (where exposed in profile) against email_osint discoveries — confirms employee posting target's internal code.
+4. Cross-reference post author email (where exposed in profile) against
+   email_osint discoveries — confirms employee posting target's internal code.
 5. Extract hostnames from code blocks → upsert as `subdomain` assets.
 
-**Quota:** Stack Exchange API permits 30 requests/day without a key; with a free key, 10,000/day. Throttle with 2-second min interval per call.
+**Quota:** Stack Exchange API permits 30 requests/day without a key; with a free
+key, 10,000/day. Throttle with 2-second min interval per call.
 
 ---
 
 ## 26. Public SaaS Collaboration Surfaces
 
-Many SaaS collaboration tools allow public sharing. Dork them like search engines.
+Many SaaS collaboration tools allow public sharing. Dork them like search
+engines.
 
 **Platforms with high incident rate:**
 
@@ -2856,7 +3110,8 @@ airtable.com
 site:{platform} "{target-keyword}"
 ```
 
-**Run via search-engine adapter** (DDG default; Bing / Brave / Yandex / SerpAPI optional). The same classification logic from §18.7 applies.
+**Run via search-engine adapter** (DDG default; Bing / Brave / Yandex / SerpAPI
+optional). The same classification logic from §18.7 applies.
 
 **Common findings:**
 
@@ -2869,7 +3124,8 @@ site:{platform} "{target-keyword}"
 
 ## 27. Subdomain-Source Stack (Passive)
 
-Practical "what actually returns useful data in 2026" reference, ordered by recall:
+Practical "what actually returns useful data in 2026" reference, ordered by
+recall:
 
 | Source | Tier | Notes |
 | --- | --- | --- |
@@ -2887,7 +3143,8 @@ Practical "what actually returns useful data in 2026" reference, ordered by reca
 | Amass | Free | Comparable, more thorough, slower. |
 | Recon-ng | Free | Modular framework; many free providers built in. |
 
-**DNS AXFR opportunism:** for every name server discovered, attempt zone transfer:
+**DNS AXFR opportunism:** for every name server discovered, attempt zone
+transfer:
 
 ```
 dig @<ns-host> <target-domain> AXFR
@@ -2895,11 +3152,13 @@ dig @<ns-host> <target-domain> AXFR
 
 Most NSs reject; those that don't = full zone disclosure (CRITICAL).
 
-**Brute-force tier:** Subfinder/Subbrute against `assetnote.io` wordlists (best-curated public wordlist source).
+**Brute-force tier:** Subfinder/Subbrute against `assetnote.io` wordlists
+(best-curated public wordlist source).
 
 ### 27.0.1 crt.sh down? Fallback chain (try in order)
 
-crt.sh runs on a single nginx in front of a busy Postgres; 502 / 503 / timeout in peak hours is routine. Don't retry-loop — pivot:
+crt.sh runs on a single nginx in front of a busy Postgres; 502 / 503 / timeout
+in peak hours is routine. Don't retry-loop — pivot:
 
 ```bash
 D="target.example"
@@ -2969,10 +3228,13 @@ function Get-Subs {
 
 **Size guidance:**
 
-- **<10k entries** → fast subdomain check (1–2 min); use for opportunistic/passive-supplement.
+- **<10k entries** → fast subdomain check (1–2 min); use for
+  opportunistic/passive-supplement.
 - **10k–100k entries** → standard depth (10–30 min); use as default brute-force.
-- **100k–1M entries** → thorough; use when the target is a known high-value engagement (1–4 hours).
-- **>1M entries** → exhaustive; reserve for week-long engagements; expect rate-limiting.
+- **100k–1M entries** → thorough; use when the target is a known high-value
+  engagement (1–4 hours).
+- **>1M entries** → exhaustive; reserve for week-long engagements; expect
+  rate-limiting.
 
 **Tooling:**
 
@@ -2990,23 +3252,32 @@ ffuf -u "https://target.example/FUZZ" -w raft-large-words.txt -mc 200,301,403 -t
 
 ## 28. Infrastructure & Attack-Surface OSINT
 
-- [Shodan](https://www.shodan.io/), [Censys](https://search.censys.io/) — internet device + cert search.
-- [GreyNoise](https://viz.greynoise.io/) — distinguish background noise from targeted scans.
+- [Shodan](https://www.shodan.io/), [Censys](https://search.censys.io/) —
+  internet device + cert search.
+- [GreyNoise](https://viz.greynoise.io/) — distinguish background noise from
+  targeted scans.
 - [SecurityTrails](https://securitytrails.com/) — passive DNS + asset discovery.
 - [SpiderFoot](https://www.spiderfoot.net/) — automated recon + correlation.
-- [theHarvester](https://github.com/laramies/theHarvester) — subdomain, email, metadata.
+- [theHarvester](https://github.com/laramies/theHarvester) — subdomain, email,
+  metadata.
 - [Recon-ng](https://github.com/lanmaster53/recon-ng) — web recon framework.
-- [Amass](https://github.com/owasp-amass/amass) / [Subfinder](https://github.com/projectdiscovery/subfinder) — passive subdomain.
+- [Amass](https://github.com/owasp-amass/amass) /
+  [Subfinder](https://github.com/projectdiscovery/subfinder) — passive
+  subdomain.
 - [BuiltWith](https://builtwith.com/) — tech stack enumeration.
 - [Netlas](https://netlas.io/) — large-scale HTTP/DNS/cert pivots.
-- [BinaryEdge](https://www.binaryedge.io/) / [FOFA](https://fofa.so/) / [ZoomEye](https://www.zoomeye.org/) — Shodan/Censys complements.
-- [RiskIQ PassiveTotal](https://community.riskiq.com/) — passive DNS/cert/host pivots.
+- [BinaryEdge](https://www.binaryedge.io/) / [FOFA](https://fofa.so/) /
+  [ZoomEye](https://www.zoomeye.org/) — Shodan/Censys complements.
+- [RiskIQ PassiveTotal](https://community.riskiq.com/) — passive DNS/cert/host
+  pivots.
 - [Spur](https://spur.us/) — IP lookups.
 - [Robtex](https://www.robtex.com/) — passive DNS + infrastructure.
 
 ### 28.1 ASN/BGP & Internet Measurement
 
-- [Hurricane Electric BGP Toolkit](https://bgp.he.net/), [RIPEstat](https://stat.ripe.net/), [BGPView](https://bgpview.io/), [bgp.tools](https://bgp.tools/), [PeeringDB](https://www.peeringdb.com/).
+- [Hurricane Electric BGP Toolkit](https://bgp.he.net/),
+  [RIPEstat](https://stat.ripe.net/), [BGPView](https://bgpview.io/),
+  [bgp.tools](https://bgp.tools/), [PeeringDB](https://www.peeringdb.com/).
 
 **Bulk IP → ASN — recipes that actually work in 2026:**
 
@@ -3028,25 +3299,36 @@ curl -sk "https://ipinfo.io/8.8.8.8?token=<key>" | jq .
 
 **Watch out:**
 
-- `bgpview.io` API has aggressive undocumented rate limits (~1 req/min/IP); not suitable for bulk.
+- `bgpview.io` API has aggressive undocumented rate limits (~1 req/min/IP); not
+  suitable for bulk.
 - `bgp.he.net` has no public API; HTML scraping only — fragile.
 - `PeeringDB` is for facility/IX info, not per-IP ASN lookup.
-- For bulk (>50 IPs): use the **Cymru bulk format** above; it accepts hundreds of IPs in one TCP session.
+- For bulk (>50 IPs): use the **Cymru bulk format** above; it accepts hundreds
+  of IPs in one TCP session.
 
 ### 28.2 Certificates & CT Monitoring
 
-- [crt.sh](https://crt.sh/), [Censys Certificates](https://search.censys.io/certificates), [CertStream](https://certstream.calidog.io/) (real-time CT WebSocket), [Rapid7 Open Data](https://opendata.rapid7.com/), [Cert Spotter](https://sslmate.com/certspotter) (freemium).
-- **Favicon mmh3 hash:** cluster infrastructure across hosts; pair with Shodan/Censys favicon search for shared-infra discovery.
+- [crt.sh](https://crt.sh/), [Censys
+  Certificates](https://search.censys.io/certificates),
+  [CertStream](https://certstream.calidog.io/) (real-time CT WebSocket), [Rapid7
+  Open Data](https://opendata.rapid7.com/), [Cert
+  Spotter](https://sslmate.com/certspotter) (freemium).
+- **Favicon mmh3 hash:** cluster infrastructure across hosts; pair with
+  Shodan/Censys favicon search for shared-infra discovery.
 
 ### 28.3 Web tech / TLS / fingerprinting
 
-- **httpx (ProjectDiscovery)** — Wappalyzer-compatible ~600 signatures, JARM, favicon mmh3, TLS cert SHA256, security headers, screenshots. Recommended one-shot probe wrapper for thousands of hosts.
-- **JARM** — TLS handshake hash; stable per server config; useful for clustering.
+- **httpx (ProjectDiscovery)** — Wappalyzer-compatible ~600 signatures, JARM,
+  favicon mmh3, TLS cert SHA256, security headers, screenshots. Recommended
+  one-shot probe wrapper for thousands of hosts.
+- **JARM** — TLS handshake hash; stable per server config; useful for
+  clustering.
 - **Wappalyzer** browser extension or CLI for tech enumeration.
 
 ### 28.4 TLS Deep Audit
 
-Beyond the cert SAN + JARM, inspect cipher suites, protocols, and config quality.
+Beyond the cert SAN + JARM, inspect cipher suites, protocols, and config
+quality.
 
 **sslyze (most thorough):**
 
@@ -3056,7 +3338,9 @@ sslyze --regular target.example:443
 sslyze --json_out=tls.json target.example:443
 ```
 
-Reports: protocols supported (TLS 1.0/1.1/1.2/1.3), cipher suites per protocol, cert chain, OCSP, key info, robot/heartbleed/lucky13/poodle/freak/logjam/drown/ccs/ticketbleed.
+Reports: protocols supported (TLS 1.0/1.1/1.2/1.3), cipher suites per protocol,
+cert chain, OCSP, key info,
+robot/heartbleed/lucky13/poodle/freak/logjam/drown/ccs/ticketbleed.
 
 **testssl.sh (thorough + readable output):**
 
@@ -3093,9 +3377,11 @@ nmap --script ssl-enum-ciphers,ssl-cert -p 443 target.example
 
 **JA3 / JA4 reference databases:**
 
-- [ja3er.com](https://ja3er.com) — community-curated JA3 → client-software mapping.
+- [ja3er.com](https://ja3er.com) — community-curated JA3 → client-software
+  mapping.
 - [TLS Fingerprint DB](https://tlsfingerprint.io/) — research aggregator.
-- For server JARM: search Shodan `ssl.jarm:<hash>` to find shared infrastructure / origin candidates (see §16.15).
+- For server JARM: search Shodan `ssl.jarm:<hash>` to find shared infrastructure
+  / origin candidates (see §16.15).
 
 ### 28.5 Reverse DNS Sweep & IPv6 Enumeration
 
@@ -3131,7 +3417,8 @@ sudo masscan -p80,443 203.0.113.0/22 --rate=1000 --banners -oX masscan.xml
 
 **IPv6 enumeration:**
 
-IPv6 has weaker enumeration tradition (huge address space precludes brute-force) but the AAAA records and known-allocation prefixes are still useful.
+IPv6 has weaker enumeration tradition (huge address space precludes brute-force)
+but the AAAA records and known-allocation prefixes are still useful.
 
 ```bash
 # AAAA records for every discovered subdomain
@@ -3147,33 +3434,47 @@ whois -h whois.cymru.com " -v target.example.com"   # gets ASN; then look up pre
 
 **BGP route observation:**
 
-- **RouteViews** — `http://archive.routeviews.org/` (free; historical BGP routing table snapshots).
+- **RouteViews** — `http://archive.routeviews.org/` (free; historical BGP
+  routing table snapshots).
 - **RIPE RIS** — `https://ris.ripe.net/` (free; route collectors).
-- Use these to detect route hijacks against the target's prefixes (defensive intel; sometimes IOC).
+- Use these to detect route hijacks against the target's prefixes (defensive
+  intel; sometimes IOC).
 
 **Reverse DNS pivots from third-party IPs:**
 
-If a third-party shows the target's domain in PTR records (e.g., a hosting provider's IP has PTR `customer-acme.example.com.hostingprovider.net`), that's a pivot for adjacent customer infrastructure on the same provider/datacenter.
+If a third-party shows the target's domain in PTR records (e.g., a hosting
+provider's IP has PTR `customer-acme.example.com.hostingprovider.net`), that's a
+pivot for adjacent customer infrastructure on the same provider/datacenter.
 
 ---
 
 ## 29. Threat Intel & IOCs
 
-- Vendor / CERT advisories: CISA/NSA/CSA joint advisories, CERT-EU, NCSC-UK, JPCERT/CC, CERT-UA.
+- Vendor / CERT advisories: CISA/NSA/CSA joint advisories, CERT-EU, NCSC-UK,
+  JPCERT/CC, CERT-UA.
 - [MISP Project](https://www.misp-project.org/) and public MISP feeds.
 - [OpenCTI](https://www.opencti.io/) — CTI knowledge graph.
-- [Malpedia](https://malpedia.caad.fkie.fraunhofer.de/) — malware families, YARA, references.
-- [ThreatFox](https://threatfox.abuse.ch/), [URLHaus](https://urlhaus.abuse.ch/), [SSLBL](https://sslbl.abuse.ch/).
+- [Malpedia](https://malpedia.caad.fkie.fraunhofer.de/) — malware families,
+  YARA, references.
+- [ThreatFox](https://threatfox.abuse.ch/),
+  [URLHaus](https://urlhaus.abuse.ch/), [SSLBL](https://sslbl.abuse.ch/).
 - [MalwareBazaar](https://bazaar.abuse.ch/) — hash-based sample sharing.
 - [PhishTank](https://www.phishtank.com/), [OpenPhish](https://openphish.com/).
 
 ### 29.1 Malware Analysis & Sandboxes
 
-- Static: [pefile](https://github.com/erocarrera/pefile), [FLOSS](https://github.com/mandiant/flare-floss), [capa](https://github.com/mandiant/capa).
+- Static: [pefile](https://github.com/erocarrera/pefile),
+  [FLOSS](https://github.com/mandiant/flare-floss),
+  [capa](https://github.com/mandiant/capa).
 - Similarity: SSDEEP, TLSH.
-- Sandboxes: [ANY.RUN](https://any.run/), [Hybrid Analysis](https://www.hybrid-analysis.com/), [CAPE](https://capesandbox.com/), [Tria.ge](https://tria.ge/).
-- Intelligence: [Intezer](https://analyze.intezer.com/) (code reuse), [VirusTotal](https://www.virustotal.com/) — **caution: uploads become public**.
-- TLS: [JA3](https://github.com/salesforce/ja3), [JA4](https://github.com/FingerprinTLS/ja4).
+- Sandboxes: [ANY.RUN](https://any.run/), [Hybrid
+  Analysis](https://www.hybrid-analysis.com/), [CAPE](https://capesandbox.com/),
+  [Tria.ge](https://tria.ge/).
+- Intelligence: [Intezer](https://analyze.intezer.com/) (code reuse),
+  [VirusTotal](https://www.virustotal.com/) — **caution: uploads become
+  public**.
+- TLS: [JA3](https://github.com/salesforce/ja3),
+  [JA4](https://github.com/FingerprinTLS/ja4).
 
 ### 29.2 Vulnerability Prioritization Data Sources
 
@@ -3262,12 +3563,14 @@ python3 skills/offensive-osint/scripts/h1_reference.py --top-voted --query "XSS"
 - At session start: `--top-voted` to load high-signal baseline
 - After identifying target's tech stack: `--query "<tech>" --pages 10`
 - Before probing a specific attack class: `--query "SSRF|XXE|SSTI" --pages 5`
-- For report writing: `--query "<vuln type>" --top-bounty` to find comparable severity/bounty
+- For report writing: `--query "<vuln type>" --top-bounty` to find comparable
+  severity/bounty
 
 **H1 GraphQL quirks (documented):**
 
 - Max 50 results/page regardless of `first:` value — use `--pages` for breadth
-- `disclosed_at` field crashes H1 server when combined with substate filter — omitted
+- `disclosed_at` field crashes H1 server when combined with substate filter —
+  omitted
 - Sort + substate filter combo crashes — script auto-routes around this
 
 ---
@@ -3301,13 +3604,16 @@ python3 skills/offensive-osint/scripts/h1_reference.py --top-voted --query "XSS"
 
 ### 30.3 Transaction Tracking & Analytics
 
-- [Arkham](https://www.arkhamintelligence.com/) — multichain, entity labels, graphs, alerts.
+- [Arkham](https://www.arkhamintelligence.com/) — multichain, entity labels,
+  graphs, alerts.
 - [TRM](https://www.trmlabs.com/) — address/tx graphs.
 - [MetaSleuth](https://metasleuth.io/) — visual flow.
-- [Breadcrumbs](https://www.breadcrumbs.app/) (freemium) — visual graphing + labels.
+- [Breadcrumbs](https://www.breadcrumbs.app/) (freemium) — visual graphing +
+  labels.
 - [Bubblemaps](https://bubblemaps.io/) — holder concentration.
 - [Whale Alert](https://whale-alert.io/) — large transaction monitoring.
-- [Chainalysis](https://www.chainalysis.com/) / [Crystal Blockchain](https://crystalblockchain.com/) — pro analytics.
+- [Chainalysis](https://www.chainalysis.com/) / [Crystal
+  Blockchain](https://crystalblockchain.com/) — pro analytics.
 - [GraphSense](https://graphsense.info/) — open-source crypto analytics.
 - [Nansen](https://www.nansen.ai/) — Smart Money labels (paid).
 - [Dune](https://dune.com/) — custom queries.
@@ -3315,8 +3621,12 @@ python3 skills/offensive-osint/scripts/h1_reference.py --top-voted --query "XSS"
 
 ### 30.4 NFT / Exchange / Bridges
 
-- [OpenSea](https://opensea.io/), [NFTScan](https://www.nftscan.com/), [DappRadar](https://dappradar.com/), [CoinGecko](https://www.coingecko.com/), [CoinMarketCap](https://coinmarketcap.com/), [Glassnode](https://glassnode.com/).
-- Bridges: [Socketscan](https://socketscan.io/), [L2Beat Bridges](https://l2beat.com/bridges), [Pulsy](https://pulsy.io/).
+- [OpenSea](https://opensea.io/), [NFTScan](https://www.nftscan.com/),
+  [DappRadar](https://dappradar.com/), [CoinGecko](https://www.coingecko.com/),
+  [CoinMarketCap](https://coinmarketcap.com/),
+  [Glassnode](https://glassnode.com/).
+- Bridges: [Socketscan](https://socketscan.io/), [L2Beat
+  Bridges](https://l2beat.com/bridges), [Pulsy](https://pulsy.io/).
 
 ---
 
@@ -3324,23 +3634,38 @@ python3 skills/offensive-osint/scripts/h1_reference.py --top-voted --query "XSS"
 
 ### 31.1 Reverse Image & Facial Search
 
-- [Google Images](https://images.google.com/), [TinEye](https://tineye.com/), [Yandex Images](https://yandex.com/images/) (Russian/East European strong), [PimEyes](https://pimeyes.com/en), [FaceCheck](https://facecheck.id/).
+- [Google Images](https://images.google.com/), [TinEye](https://tineye.com/),
+  [Yandex Images](https://yandex.com/images/) (Russian/East European strong),
+  [PimEyes](https://pimeyes.com/en), [FaceCheck](https://facecheck.id/).
 
 ### 31.2 Image Forensics
 
-- [Forensically](https://29a.ch/photo-forensics/), [ExifTool](https://exiftool.org/), [Jimpl](https://jimpl.com/), [Jeffrey's EXIF Viewer](http://exif.regex.info/exif.cgi), [FOCA](https://www.elevenpaths.com/labstools/foca), [Metagoofil](https://www.edge-security.com/metagoofil.php), [C2PA Verify](https://verify.contentauthenticity.org/).
+- [Forensically](https://29a.ch/photo-forensics/),
+  [ExifTool](https://exiftool.org/), [Jimpl](https://jimpl.com/), [Jeffrey's
+  EXIF Viewer](http://exif.regex.info/exif.cgi),
+  [FOCA](https://www.elevenpaths.com/labstools/foca),
+  [Metagoofil](https://www.edge-security.com/metagoofil.php), [C2PA
+  Verify](https://verify.contentauthenticity.org/).
 
 ### 31.3 Video Analysis
 
-- [YouTube Data Viewer](https://citizenevidence.amnestyusa.org/), [InVID & WeVerify](https://www.invid-project.eu/tools-and-services/invid-verification-plugin/), [YouTube Geo Tag](https://mattw.io/youtube-geofind/location), [MediaInfo](https://mediaarea.net/en/MediaInfo), Snap Map.
+- [YouTube Data Viewer](https://citizenevidence.amnestyusa.org/), [InVID &
+  WeVerify](https://www.invid-project.eu/tools-and-services/invid-verification-plugin/),
+  [YouTube Geo Tag](https://mattw.io/youtube-geofind/location),
+  [MediaInfo](https://mediaarea.net/en/MediaInfo), Snap Map.
 
 ### 31.4 Browser Extensions for Media
 
-- [Fake News Debunker (InVID & WeVerify)](https://chrome.google.com/webstore/detail/fake-news-debunker-by-inv/mhccpoafgdgbhnjfhkcmgknndkeenfhe).
-- [RevEye Reverse Image Search](https://chrome.google.com/webstore/detail/reveye-reverse-image-sear/kejaocbebojdmebagkjghljkeefgimdj).
-- [EXIF Viewer Pro](https://chrome.google.com/webstore/detail/exif-viewer-pro/mmbhfeiddhndihdjeganjggkmjapkffm).
-- [Wayback Machine Extension](https://chrome.google.com/webstore/detail/wayback-machine/fpnmgdkabkmnadcjpehmlllkndpkmiak).
-- [Search by Image](https://chromewebstore.google.com/detail/search-by-image/cnojnbdhbhnkbcieeekonklommdnndci).
+- [Fake News Debunker (InVID &
+  WeVerify)](https://chrome.google.com/webstore/detail/fake-news-debunker-by-inv/mhccpoafgdgbhnjfhkcmgknndkeenfhe).
+- [RevEye Reverse Image
+  Search](https://chrome.google.com/webstore/detail/reveye-reverse-image-sear/kejaocbebojdmebagkjghljkeefgimdj).
+- [EXIF Viewer
+  Pro](https://chrome.google.com/webstore/detail/exif-viewer-pro/mmbhfeiddhndihdjeganjggkmjapkffm).
+- [Wayback Machine
+  Extension](https://chrome.google.com/webstore/detail/wayback-machine/fpnmgdkabkmnadcjpehmlllkndpkmiak).
+- [Search by
+  Image](https://chromewebstore.google.com/detail/search-by-image/cnojnbdhbhnkbcieeekonklommdnndci).
 
 ---
 
@@ -3348,28 +3673,45 @@ python3 skills/offensive-osint/scripts/h1_reference.py --top-voted --query "XSS"
 
 ### 32.1 Satellite & Mapping
 
-- [Google Maps](https://www.google.com/maps), [Bing Maps](https://www.bing.com/maps/).
-- [Sentinel Hub EO Browser](https://apps.sentinel-hub.com/eo-browser/), [NASA Worldview](https://worldview.earthdata.nasa.gov/), [Zoom Earth](https://zoom.earth/).
-- [Wayback Imagery](https://livingatlas.arcgis.com/wayback/) — historical satellite.
-- [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/map/), [Open Infrastructure Map](https://openinframap.org/), [Windy](https://www.windy.com/).
+- [Google Maps](https://www.google.com/maps), [Bing
+  Maps](https://www.bing.com/maps/).
+- [Sentinel Hub EO Browser](https://apps.sentinel-hub.com/eo-browser/), [NASA
+  Worldview](https://worldview.earthdata.nasa.gov/), [Zoom
+  Earth](https://zoom.earth/).
+- [Wayback Imagery](https://livingatlas.arcgis.com/wayback/) — historical
+  satellite.
+- [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/map/), [Open Infrastructure
+  Map](https://openinframap.org/), [Windy](https://www.windy.com/).
 
 ### 32.2 Geolocation Tools
 
-- [Mapillary](https://www.mapillary.com/app), [KartaView](https://kartaview.org/), [Overpass Turbo](https://overpass-turbo.eu/), [SunCalc](https://www.suncalc.org/), [GeoNames](https://www.geonames.org/), [PeakVisor](https://peakvisor.com/), [GeoGuesser tips](https://somerandomstuff1.wordpress.com/2019/02/08/geoguessr-the-top-tips-tricks-and-techniques/).
+- [Mapillary](https://www.mapillary.com/app),
+  [KartaView](https://kartaview.org/), [Overpass
+  Turbo](https://overpass-turbo.eu/), [SunCalc](https://www.suncalc.org/),
+  [GeoNames](https://www.geonames.org/), [PeakVisor](https://peakvisor.com/),
+  [GeoGuesser
+  tips](https://somerandomstuff1.wordpress.com/2019/02/08/geoguessr-the-top-tips-tricks-and-techniques/).
 
-**Street View:** Google Street View, [Apple Maps](https://maps.apple.com/), [Yandex Maps](https://yandex.com/maps/), [Baidu Maps](https://map.baidu.com/).
+**Street View:** Google Street View, [Apple Maps](https://maps.apple.com/),
+[Yandex Maps](https://yandex.com/maps/), [Baidu Maps](https://map.baidu.com/).
 
 ### 32.3 Flight OSINT
 
-- [FlightRadar24](https://www.flightradar24.com/), [FlightAware](https://www.flightaware.com/), [RadarBox](https://www.radarbox.com/).
+- [FlightRadar24](https://www.flightradar24.com/),
+  [FlightAware](https://www.flightaware.com/),
+  [RadarBox](https://www.radarbox.com/).
 - [ADSBExchange](https://www.adsbexchange.com/) — unfiltered.
 - [Planespotters](https://www.planespotters.net/) — fleet/airframe history.
-- [AirFrames](https://www.airframes.org/), [JetPhotos](https://www.jetphotos.com/).
+- [AirFrames](https://www.airframes.org/),
+  [JetPhotos](https://www.jetphotos.com/).
 
 ### 32.4 Maritime OSINT
 
-- [MarineTraffic](https://www.marinetraffic.com/), [VesselFinder](https://www.vesselfinder.com/), [FleetMon](https://www.fleetmon.com/).
-- [Global Fishing Watch](https://globalfishingwatch.org/map/) — vessel behavior + AIS gap analysis.
+- [MarineTraffic](https://www.marinetraffic.com/),
+  [VesselFinder](https://www.vesselfinder.com/),
+  [FleetMon](https://www.fleetmon.com/).
+- [Global Fishing Watch](https://globalfishingwatch.org/map/) — vessel behavior
+  + AIS gap analysis.
 
 ---
 
@@ -3384,18 +3726,22 @@ python3 skills/offensive-osint/scripts/h1_reference.py --top-voted --query "XSS"
 | [Gemini](https://gemini.google.com/) | Long-context; Deep Research mode with citations. |
 | [Perplexity Pro](https://www.perplexity.ai/) (paid) | Real-time web search + reasoning. |
 
-**Local / privacy-preserving:** [Ollama](https://ollama.com/), [LM Studio](https://lmstudio.ai/), [GPT4All](https://gpt4all.io/).
+**Local / privacy-preserving:** [Ollama](https://ollama.com/), [LM
+Studio](https://lmstudio.ai/), [GPT4All](https://gpt4all.io/).
 
 ### 33.1 Commercial AI OSINT Platforms
 
 - [Cylect](https://www.cylect.io/) — entity extraction + link analysis.
-- [Fivecast Matrix](https://www.fivecast.com/products/matrix/) — generative-AI triage for social-media datasets.
+- [Fivecast Matrix](https://www.fivecast.com/products/matrix/) — generative-AI
+  triage for social-media datasets.
 - [Recorded Future](https://www.recordedfuture.com/) — AI-driven threat intel.
 - [DarkOwl Vision](https://www.darkowl.com/) — darknet data analysis.
 
 ### 33.2 Deepfake & Synthetic Media Detection
 
-- [Sensity AI](https://sensity.ai/), [Reality Defender](https://realitydefender.com/), [Adobe Content Credentials Verify](https://contentcredentials.org/verify), [CarNet](https://carnet.ai/).
+- [Sensity AI](https://sensity.ai/), [Reality
+  Defender](https://realitydefender.com/), [Adobe Content Credentials
+  Verify](https://contentcredentials.org/verify), [CarNet](https://carnet.ai/).
 
 ---
 
@@ -3403,36 +3749,51 @@ python3 skills/offensive-osint/scripts/h1_reference.py --top-voted --query "XSS"
 
 - [archive.today](https://archive.today/) — one-page archiver + screenshot.
 - [URLScan.io](https://urlscan.io/) — webpage scan + resource map.
-- [ArchiveBox](https://archivebox.io/) — self-hosted (HTML, PDF, screenshots, media).
+- [ArchiveBox](https://archivebox.io/) — self-hosted (HTML, PDF, screenshots,
+  media).
 - [Hunchly](https://www.hunch.ly/) — investigator evidence capture (paid).
 - Wayback SavePageNow API v3 — on-demand archiving with job IDs.
-- [SingleFileZ](https://github.com/gildas-lormeau/SingleFileZ) — browser ext for offline HTML.
-- [Kasm Workspaces](https://kasmweb.com/) — containerized OSINT browser isolation.
+- [SingleFileZ](https://github.com/gildas-lormeau/SingleFileZ) — browser ext for
+  offline HTML.
+- [Kasm Workspaces](https://kasmweb.com/) — containerized OSINT browser
+  isolation.
 
-**Evidence handling:** URL + UTC timestamp + PNG + WARC/SingleFileZ archive, SHA-256 hash all downloads, separate work profiles per case, store evidence read-only, JSONL run logs with `run_id` + tool versions.
+**Evidence handling:** URL + UTC timestamp + PNG + WARC/SingleFileZ archive,
+SHA-256 hash all downloads, separate work profiles per case, store evidence
+read-only, JSONL run logs with `run_id` + tool versions.
 
 ---
 
 ## 35. Automation & Workflows
 
-- [n8n](https://n8n.io/) — self-hosted workflow automation (RSS → scrape → alert pipelines).
-- [Huginn](https://github.com/huginn/huginn) — agent-based monitoring/scraping/alerting.
-- [Playwright](https://playwright.dev/) — headless browser automation with stealth plugins.
-- [Browsertrix Crawler](https://github.com/webrecorder/browsertrix-crawler) — archival crawling with WARC export.
-- [Prefect](https://www.prefect.io/) / [Apache Airflow](https://airflow.apache.org/) — workflow orchestration.
+- [n8n](https://n8n.io/) — self-hosted workflow automation (RSS → scrape → alert
+  pipelines).
+- [Huginn](https://github.com/huginn/huginn) — agent-based
+  monitoring/scraping/alerting.
+- [Playwright](https://playwright.dev/) — headless browser automation with
+  stealth plugins.
+- [Browsertrix Crawler](https://github.com/webrecorder/browsertrix-crawler) —
+  archival crawling with WARC export.
+- [Prefect](https://www.prefect.io/) / [Apache
+  Airflow](https://airflow.apache.org/) — workflow orchestration.
 
 ---
 
 ## 36. Cross-Module Sidecar Coordination
 
-When you run a multi-module recon, late-arriving outputs need to feed into already-running modules. The pattern:
+When you run a multi-module recon, late-arriving outputs need to feed into
+already-running modules. The pattern:
 
 1. Each module writes a sidecar JSON to a known location when it finishes:
-   - `<scan>/mobile_endpoints.json` — endpoints + hostnames extracted from APK static analysis.
-   - `<scan>/secrets_sidecar.json` — hostnames + endpoints + Firebase project IDs from secrets-beyond-github sweep.
+   - `<scan>/mobile_endpoints.json` — endpoints + hostnames extracted from APK
+     static analysis.
+   - `<scan>/secrets_sidecar.json` — hostnames + endpoints + Firebase project
+     IDs from secrets-beyond-github sweep.
    - `<scan>/sso_tenants.json` — discovered IdP tenants for breach correlation.
 2. Downstream modules check for sidecars on start; if present, ingest.
-3. Cross-feed: API discovery consumes both `mobile_endpoints.json` and `secrets_sidecar.json`; SSO×breach correlation consumes `sso_tenants.json` and the breach DB.
+3. Cross-feed: API discovery consumes both `mobile_endpoints.json` and
+   `secrets_sidecar.json`; SSO×breach correlation consumes `sso_tenants.json`
+   and the breach DB.
 
 **Sidecar shape (mobile_endpoints.json example):**
 
@@ -3447,16 +3808,22 @@ When you run a multi-module recon, late-arriving outputs need to feed into alrea
 }
 ```
 
-When you implement an ad-hoc multi-tool recon (no platform), use a `tmpdir + JSON sidecars + a one-line manifest` pattern. Composable, debuggable, replay-able.
+When you implement an ad-hoc multi-tool recon (no platform), use a `tmpdir +
+JSON sidecars + a one-line manifest` pattern. Composable, debuggable,
+replay-able.
 
 ---
 
 ## 37. Regional Search Engines
 
-- **Russia / CIS:** [Yandex](https://yandex.com/), [Mail.ru Search](https://go.mail.ru/).
-- **China:** [Baidu](https://www.baidu.com/), [Sogou](https://www.sogou.com/), [360 Search](https://www.so.com/).
+- **Russia / CIS:** [Yandex](https://yandex.com/), [Mail.ru
+  Search](https://go.mail.ru/).
+- **China:** [Baidu](https://www.baidu.com/), [Sogou](https://www.sogou.com/),
+  [360 Search](https://www.so.com/).
 - **Russia social:** [VK](https://vk.com/), [OK.ru](https://ok.ru/).
-- **China social:** [Weibo](https://weibo.com/), [Bilibili](https://www.bilibili.com/), [Zhihu](https://www.zhihu.com/), [Douyin](https://www.douyin.com/).
+- **China social:** [Weibo](https://weibo.com/),
+  [Bilibili](https://www.bilibili.com/), [Zhihu](https://www.zhihu.com/),
+  [Douyin](https://www.douyin.com/).
 
 ---
 
@@ -3474,7 +3841,9 @@ When you implement an ad-hoc multi-tool recon (no platform), use a `tmpdir + JSO
 
 ## 39. Attack-Path Hint Patterns
 
-When emitting a HIGH/CRITICAL API endpoint finding (score ≥ 70), include a one-sentence `attack_path_hint` in evidence so the operator knows where to start exploiting. Templates:
+When emitting a HIGH/CRITICAL API endpoint finding (score ≥ 70), include a
+one-sentence `attack_path_hint` in evidence so the operator knows where to start
+exploiting. Templates:
 
 | Trigger | Attack-path hint |
 | --- | --- |
@@ -3619,14 +3988,19 @@ When in doubt, anchor on these worked examples (drawn from real engagements):
 
 ## 41. LinkedIn Employee Enumeration
 
-LinkedIn is the highest-signal source for employee enumeration during external red-team work. Use it for: target list generation, role prioritization, email-pattern derivation, pretext development.
+LinkedIn is the highest-signal source for employee enumeration during external
+red-team work. Use it for: target list generation, role prioritization,
+email-pattern derivation, pretext development.
 
 ### 41.1 Search techniques
 
 **Free LinkedIn (no Sales Navigator):**
 
-- People-search by company: `https://www.linkedin.com/search/results/people/?currentCompany=["<company-id>"]`. Get company-id from the company's LinkedIn URL or profile JSON.
-- Bypass connection-degree filter: search shows 1st/2nd-degree only by default; use Google dorking instead.
+- People-search by company:
+  `https://www.linkedin.com/search/results/people/?currentCompany=["<company-id>"]`.
+  Get company-id from the company's LinkedIn URL or profile JSON.
+- Bypass connection-degree filter: search shows 1st/2nd-degree only by default;
+  use Google dorking instead.
 
 **Google dork for LinkedIn employee enum:**
 
@@ -3637,24 +4011,30 @@ site:linkedin.com/in "<company name>" "<location>" # location filter
 site:linkedin.com/in "<company name>" -inurl:/posts
 ```
 
-**Bing/DuckDuckGo equivalents** — sometimes return different result sets; cross-engine union.
+**Bing/DuckDuckGo equivalents** — sometimes return different result sets;
+cross-engine union.
 
 **LinkedIn Sales Navigator (paid):**
 
-- Most efficient if available. Lead lists by company × role × seniority. Export CSV.
+- Most efficient if available. Lead lists by company × role × seniority. Export
+  CSV.
 
 **Tools:**
 
 - **theHarvester** with `-b linkedin` source (uses search-engine-driven enum).
-- **CrossLinked** — `https://github.com/m8r0wn/CrossLinked` — CLI tool that does the LinkedIn dorking.
-- **LinkedInDumper** / **Linkook** — open-source enum tools (verify currency; they break frequently).
-- **PhantomBuster** / **Apollo.io** / **RocketReach** / **Hunter.io Email Finder** — paid SaaS that does the enum + email derivation in one workflow.
+- **CrossLinked** — `https://github.com/m8r0wn/CrossLinked` — CLI tool that does
+  the LinkedIn dorking.
+- **LinkedInDumper** / **Linkook** — open-source enum tools (verify currency;
+  they break frequently).
+- **PhantomBuster** / **Apollo.io** / **RocketReach** / **Hunter.io Email
+  Finder** — paid SaaS that does the enum + email derivation in one workflow.
 
 ### 41.2 Role inference for prioritization
 
 For each enumerated employee, capture:
 
-- **Name** (canonical form: First Last; remove suffixes like "PMP", "PhD" for email-pattern matching).
+- **Name** (canonical form: First Last; remove suffixes like "PMP", "PhD" for
+  email-pattern matching).
 - **Job title** (raw + normalized to a role tier).
 - **Tenure** (years at company; longer = more access typically).
 - **Location** (city / region; informs phishing time-of-day).
@@ -3673,18 +4053,25 @@ For each enumerated employee, capture:
 
 ### 41.3 Email-pattern derivation from confirmed names
 
-For each captured name, derive candidate emails using §11 templates. Cross-reference against:
+For each captured name, derive candidate emails using §11 templates.
+Cross-reference against:
 
 - Hunter.io `domain-search` to confirm pattern.
 - Breach corpus (HudsonRock + HIBP + DeHashed + IntelX) to find matches.
 
 ### 41.4 Sock-puppet considerations
 
-- **Never connect from the corporate persona.** LinkedIn shows "viewed your profile" notifications.
-- **Use a sock puppet** with a plausible profile (5+ years built history, similar industry, mutual connections to throw off correlation). Tools: persona-builder workflows.
-- **LinkedIn "private mode" (anonymous viewing)** — toggle in settings; reduces one signal but Sales Navigator can still see anonymized "someone viewed your profile."
+- **Never connect from the corporate persona.** LinkedIn shows "viewed your
+  profile" notifications.
+- **Use a sock puppet** with a plausible profile (5+ years built history,
+  similar industry, mutual connections to throw off correlation). Tools:
+  persona-builder workflows.
+- **LinkedIn "private mode" (anonymous viewing)** — toggle in settings; reduces
+  one signal but Sales Navigator can still see anonymized "someone viewed your
+  profile."
 - **Connection requests are detectable.** Don't send any during recon.
-- **Profile views accumulate suspicion** if you view 100+ employees of one company in a day. Throttle: <20/day per persona.
+- **Profile views accumulate suspicion** if you view 100+ employees of one
+  company in a day. Throttle: <20/day per persona.
 
 ### 41.5 Output
 
@@ -3713,7 +4100,8 @@ Person:
 
 ## 42. Job Posting Tech-Stack Analysis
 
-Job postings reveal the target's internal tech stack with surprising precision. Free, public, and they include the exact vendor names.
+Job postings reveal the target's internal tech stack with surprising precision.
+Free, public, and they include the exact vendor names.
 
 ### 42.1 Sources
 
@@ -3735,21 +4123,28 @@ Job postings reveal the target's internal tech stack with surprising precision. 
 
 For each job posting, harvest:
 
-- **Required technologies** ("must have experience with X, Y, Z") → confirmed in-use.
+- **Required technologies** ("must have experience with X, Y, Z") → confirmed
+  in-use.
 - **Nice-to-have technologies** → likely in use but maybe in transition.
-- **Vendor names** (Workday, Salesforce, Snowflake, Databricks, Datadog, etc.) → SaaS tenants.
-- **Internal tool / project codenames** (often slip into "you'll work on Project Aurora") → recon vocabulary.
-- **Team size hints** ("part of a 12-person platform team") → org-structure intel.
+- **Vendor names** (Workday, Salesforce, Snowflake, Databricks, Datadog, etc.) →
+  SaaS tenants.
+- **Internal tool / project codenames** (often slip into "you'll work on Project
+  Aurora") → recon vocabulary.
+- **Team size hints** ("part of a 12-person platform team") → org-structure
+  intel.
 - **Office locations** ("hybrid 3 days in Boston office") → physical recon.
-- **Cloud + on-prem ratio hints** ("migrating from on-prem to AWS") → posture intel.
-- **Compliance frameworks mentioned** (SOC2, FedRAMP, HIPAA, PCI) → defensive priorities + reporting context.
+- **Cloud + on-prem ratio hints** ("migrating from on-prem to AWS") → posture
+  intel.
+- **Compliance frameworks mentioned** (SOC2, FedRAMP, HIPAA, PCI) → defensive
+  priorities + reporting context.
 
 ### 42.3 Tooling
 
 - **scrapy / BeautifulSoup** — custom scrapers per ATS.
 - **theHarvester** with appropriate sources.
 - **JobScraper** scripts on GitHub.
-- **Manual** — for small targets, manual review of 20–30 postings is fast and high-fidelity.
+- **Manual** — for small targets, manual review of 20–30 postings is fast and
+  high-fidelity.
 
 ### 42.4 Output
 
@@ -3768,7 +4163,8 @@ Tech_inferred:
 
 Aggregate to a **target tech-stack profile** that informs:
 
-- Which secret patterns to look for (Snowflake-specific keys, Databricks tokens).
+- Which secret patterns to look for (Snowflake-specific keys, Databricks
+  tokens).
 - Which SaaS tenants to fingerprint (Snowflake account URL pattern).
 - Which vendor-product fingerprints to probe (Snowflake DSN paths in JS).
 
@@ -3779,14 +4175,22 @@ Aggregate to a **target tech-stack profile** that informs:
 ### 43.1 Slack
 
 - **Public workspace search** (limited; Slack used to have one but deprecated):
-  - **Slofile** (third-party): `https://slofile.com/` — community Slack workspace directory.
+  - **Slofile** (third-party): `https://slofile.com/` — community Slack
+    workspace directory.
   - **Slacklist** / **Slack Communities** — community-curated lists.
-- **Invite-link enumeration** — Slack invite URLs follow `https://join.slack.com/t/<workspace-slug>/shared_invite/<token>`. Common discovery:
-  - Google: `site:join.slack.com "{target}"` or `inurl:slack.com inurl:shared_invite "{target}"`.
+- **Invite-link enumeration** — Slack invite URLs follow
+  `https://join.slack.com/t/<workspace-slug>/shared_invite/<token>`. Common
+  discovery:
+  - Google: `site:join.slack.com "{target}"` or `inurl:slack.com
+    inurl:shared_invite "{target}"`.
   - GitHub: `"join.slack.com/t/<target-stem>"` filename:README.
   - Twitter/X / Reddit: search for shared invite links.
-- **Confirm workspace exists**: visit `https://<slug>.slack.com/api/auth.test` (returns workspace metadata when called by an authenticated session, but the page itself returns differently per workspace existence).
-- **High-value finding**: any open invite link that bypasses the target's normal member-approval flow → operator can join workspace without authorization → MEDIUM/HIGH finding (depending on what's in the workspace).
+- **Confirm workspace exists**: visit `https://<slug>.slack.com/api/auth.test`
+  (returns workspace metadata when called by an authenticated session, but the
+  page itself returns differently per workspace existence).
+- **High-value finding**: any open invite link that bypasses the target's normal
+  member-approval flow → operator can join workspace without authorization →
+  MEDIUM/HIGH finding (depending on what's in the workspace).
 
 ### 43.2 Discord
 
@@ -3794,8 +4198,11 @@ Aggregate to a **target tech-stack profile** that informs:
 - **DiscordServers.com** — third-party directory.
 - **Discord.me** / **Top.gg** — community directories.
 - Google: `site:discord.gg "{target}"` or `site:discord.com "{target}"`.
-- **Confirm server**: invite URLs `https://discord.gg/<token>` resolve to a JSON via `https://discord.com/api/v9/invites/<token>?with_counts=true`. Returns server name, ID, member count, channel info.
-- **Bot enumeration**: if you find a bot token (catalog §17 row 47), use `getMe` to get bot identity + servers it's joined to (read-only check).
+- **Confirm server**: invite URLs `https://discord.gg/<token>` resolve to a JSON
+  via `https://discord.com/api/v9/invites/<token>?with_counts=true`. Returns
+  server name, ID, member count, channel info.
+- **Bot enumeration**: if you find a bot token (catalog §17 row 47), use `getMe`
+  to get bot identity + servers it's joined to (read-only check).
 
 ### 43.3 Telegram
 
@@ -3811,19 +4218,22 @@ Already covered in §38. Quick reference:
 
 - See companion methodology skill §11.10.
 - Federation status check via Microsoft Graph (auth-required).
-- Open-federation default = anyone can chat target's users with `<email>@<target>` lookup.
+- Open-federation default = anyone can chat target's users with
+  `<email>@<target>` lookup.
 
 ### 43.5 Mattermost / Rocket.Chat / self-hosted
 
 - `https://mattermost.<target>.com` or `chat.<target>` patterns.
-- Open registration check: probe `/signup` page; if accessible without invite → anyone joins.
+- Open registration check: probe `/signup` page; if accessible without invite →
+  anyone joins.
 - Check version disclosure (`/api/v4/system/ping`) for known CVEs.
 
 ---
 
 ## 44. Package Registry Leak Hunting
 
-Public package registries (npm, PyPI, RubyGems, Docker Hub, etc.) often contain inadvertent secrets in published packages.
+Public package registries (npm, PyPI, RubyGems, Docker Hub, etc.) often contain
+inadvertent secrets in published packages.
 
 ### 44.1 npm
 
@@ -3834,8 +4244,10 @@ Public package registries (npm, PyPI, RubyGems, Docker Hub, etc.) often contain 
   npm view @<scope>/<package-name>
   ```
 
-- **List org's packages:** `https://www.npmjs.com/org/<org>` or `https://registry.npmjs.org/-/org/<org>/package`.
-- **Per-package historical versions:** `https://registry.npmjs.org/<package>` — JSON with all versions.
+- **List org's packages:** `https://www.npmjs.com/org/<org>` or
+  `https://registry.npmjs.org/-/org/<org>/package`.
+- **Per-package historical versions:** `https://registry.npmjs.org/<package>` —
+  JSON with all versions.
 - **Tarball download for scan:**
 
   ```bash
@@ -3844,7 +4256,9 @@ Public package registries (npm, PyPI, RubyGems, Docker Hub, etc.) often contain 
   # Run secret catalog (§17) on extracted files
   ```
 
-- **Common leaks:** `.env` files included in published tarball, `package.json` `scripts` references to internal CI secrets, hardcoded API keys in `dist/` builds.
+- **Common leaks:** `.env` files included in published tarball, `package.json`
+  `scripts` references to internal CI secrets, hardcoded API keys in `dist/`
+  builds.
 
 ### 44.2 PyPI
 
@@ -3858,7 +4272,8 @@ Public package registries (npm, PyPI, RubyGems, Docker Hub, etc.) often contain 
   # Run secret catalog
   ```
 
-- **Common leaks:** `setup.py` with hardcoded URLs, embedded test fixtures with real credentials, accidentally-included `.pypirc` files.
+- **Common leaks:** `setup.py` with hardcoded URLs, embedded test fixtures with
+  real credentials, accidentally-included `.pypirc` files.
 
 ### 44.3 RubyGems
 
@@ -3879,7 +4294,8 @@ Public package registries (npm, PyPI, RubyGems, Docker Hub, etc.) often contain 
 ### 44.5 Packagist (PHP / Composer)
 
 - **Search:** `https://packagist.org/search/?q=<target>`.
-- **Per-package metadata:** `https://packagist.org/packages/<vendor>/<package>.json`.
+- **Per-package metadata:**
+  `https://packagist.org/packages/<vendor>/<package>.json`.
 
 ### 44.6 NuGet (.NET)
 
@@ -3891,21 +4307,26 @@ Public package registries (npm, PyPI, RubyGems, Docker Hub, etc.) often contain 
 
 ### 44.8 Docker Hub / Quay / GHCR / ECR Public
 
-Already covered in §16.18; worth noting for completeness as part of registry-sweep workflow.
+Already covered in §16.18; worth noting for completeness as part of
+registry-sweep workflow.
 
 ### 44.9 Workflow
 
 For each registry, for each candidate package owned-by-target:
 
-1. List all historical versions (often `<package>@1.0.0` was clean but `<package>@0.9.0` had a leaked key).
+1. List all historical versions (often `<package>@1.0.0` was clean but
+   `<package>@0.9.0` had a leaked key).
 2. Download each version's archive.
 3. Extract; run secret catalog (§17) over all files.
 4. Note `.env`, `package.json`/`setup.py`/`Cargo.toml` for hardcoded values.
-5. For Docker images: scan each layer (use `dive` or `skopeo` + `docker save` + extract layers).
+5. For Docker images: scan each layer (use `dive` or `skopeo` + `docker save` +
+   extract layers).
 
 ### 44.10 Typosquat surveillance
 
-For every published package the target owns, generate typosquat candidates (similar names, common substitutions) and check whether they're already taken by attackers (supply-chain attack surface).
+For every published package the target owns, generate typosquat candidates
+(similar names, common substitutions) and check whether they're already taken by
+attackers (supply-chain attack surface).
 
 ```bash
 # Example: target package "acme-utils"
@@ -3915,13 +4336,16 @@ for candidate in acme-util acmeutils acme_utils acme.utils ac-me-utils; do
 done
 ```
 
-If a candidate is registered to a non-target party → MEDIUM finding (typosquat, possible supply-chain attack vector).
+If a candidate is registered to a non-target party → MEDIUM finding (typosquat,
+possible supply-chain attack vector).
 
 ---
 
 ## 45. Sat Imagery for Physical Recon
 
-For engagements that include a physical-touch component (badge access, tailgating, dumpster diving, on-site network), public imagery helps scout the target.
+For engagements that include a physical-touch component (badge access,
+tailgating, dumpster diving, on-site network), public imagery helps scout the
+target.
 
 ### 45.1 Sat imagery sources
 
@@ -3941,7 +4365,8 @@ For engagements that include a physical-touch component (badge access, tailgatin
 
 ### 45.2 What to extract for physical recon
 
-- **Building entrance count + locations** — main entrance, employee entrances, loading docks, fire exits.
+- **Building entrance count + locations** — main entrance, employee entrances,
+  loading docks, fire exits.
 - **Parking lot ingress / egress** — single guarded entry vs open lot.
 - **Fence lines + camera locations** — physical perimeter.
 - **HVAC / utility access** — roof access, service entries.
@@ -3951,31 +4376,41 @@ For engagements that include a physical-touch component (badge access, tailgatin
 
 ### 45.3 OSINT-derived physical intel beyond satellites
 
-- **LinkedIn employee photos** — badge templates often visible in profile photos taken at the office.
+- **LinkedIn employee photos** — badge templates often visible in profile photos
+  taken at the office.
 - **Glassdoor "office tour" photos** — employees post interior photos.
-- **Indeed / Glassdoor reviews** — sometimes describe security culture ("loose badge enforcement", "tailgating common").
-- **Instagram geotagged photos** — at the office address; reveals interior layout, badge designs, kitchen / common-area locations.
-- **Public press releases** — often contain "ribbon cutting" photos of new offices showing layout + executive faces.
-- **Conference talks by IT/security staff** — sometimes describe physical security setup.
-- **Meetup / workshop event listings** — at the target's office; may include photos.
+- **Indeed / Glassdoor reviews** — sometimes describe security culture ("loose
+  badge enforcement", "tailgating common").
+- **Instagram geotagged photos** — at the office address; reveals interior
+  layout, badge designs, kitchen / common-area locations.
+- **Public press releases** — often contain "ribbon cutting" photos of new
+  offices showing layout + executive faces.
+- **Conference talks by IT/security staff** — sometimes describe physical
+  security setup.
+- **Meetup / workshop event listings** — at the target's office; may include
+  photos.
 
 ### 45.4 Vehicle / fleet intel
 
-- **License plates** in LinkedIn/Instagram backgrounds — sometimes correlates to specific exec.
+- **License plates** in LinkedIn/Instagram backgrounds — sometimes correlates to
+  specific exec.
 - **Company-branded vehicles** in sat imagery — fleet count + location.
-- **Helicopter pad** / **executive parking** — clue to senior-leadership routine.
+- **Helicopter pad** / **executive parking** — clue to senior-leadership
+  routine.
 
 ### 45.5 Discipline
 
 - Document that imagery + photos are public-source.
-- Don't trespass for "verification" — physical recon during OSINT phase = look only.
+- Don't trespass for "verification" — physical recon during OSINT phase = look
+  only.
 - Note imagery date — buildings change.
 
 ---
 
 ## 46. Tooling Quick-Install
 
-One-liner installs for the most-used external recon tools. All assume Linux/Mac with go/python/git installed.
+One-liner installs for the most-used external recon tools. All assume Linux/Mac
+with go/python/git installed.
 
 ### 46.1 Subdomain enumeration
 
@@ -4159,26 +4594,38 @@ git clone https://github.com/pry0cc/axiom && cd axiom && ./interact/axiom-config
 
 ## 47. Sector-Specific Recon Notes
 
-Most recon generalizes; some sectors have unique attack-surface elements worth flagging.
+Most recon generalizes; some sectors have unique attack-surface elements worth
+flagging.
 
 ### 47.1 Healthcare
 
 - **DICOM** (medical imaging) — port 11112, sometimes 4242 (testing).
 - **HL7 v2** (clinical messaging) — port 2575 (TCP, often plaintext).
-- **HL7 FHIR** (modern REST API) — typically `/fhir/R4/<resource>` paths; OAuth / SMART-on-FHIR auth posture varies wildly.
-- **PACS / RIS / EHR systems** — Epic (`*.epic.com` SaaS), Cerner/Oracle Health, Allscripts/Veradigm, Athenahealth, NextGen, Meditech, eClinicalWorks. Each has known CVE history.
-- **Searches:** `site:{domain} ("EHR" OR "PACS" OR "PHI" OR "HIPAA")`, `intitle:"Epic Systems" "{target}"`.
-- **Severity escalation:** any PHI exposure → CRITICAL (regulatory + reputational); HL7/DICOM open without auth → CRITICAL.
+- **HL7 FHIR** (modern REST API) — typically `/fhir/R4/<resource>` paths; OAuth
+  / SMART-on-FHIR auth posture varies wildly.
+- **PACS / RIS / EHR systems** — Epic (`*.epic.com` SaaS), Cerner/Oracle Health,
+  Allscripts/Veradigm, Athenahealth, NextGen, Meditech, eClinicalWorks. Each has
+  known CVE history.
+- **Searches:** `site:{domain} ("EHR" OR "PACS" OR "PHI" OR "HIPAA")`,
+  `intitle:"Epic Systems" "{target}"`.
+- **Severity escalation:** any PHI exposure → CRITICAL (regulatory +
+  reputational); HL7/DICOM open without auth → CRITICAL.
 
 ### 47.2 Finance
 
-- **SWIFT terminals** — typically internal-only; if external-facing, CRITICAL. Look for SWIFT Alliance Web Platform.
+- **SWIFT terminals** — typically internal-only; if external-facing, CRITICAL.
+  Look for SWIFT Alliance Web Platform.
 - **FIX protocol** (electronic trading) — port 9876 (common); cleartext.
-- **Bloomberg terminals** — typically VDI; check for `bloomberg.com`-related auth surfaces.
-- **Trading platform vendors** — Fidessa, Charles River, Eze Software, Aladdin (BlackRock).
-- **Banking middleware** — Temenos T24, Finacle (Infosys), FIS, Jack Henry, Fiserv. Each has known CVE history.
-- **Searches:** `site:{domain} ("PCI" OR "SOX" OR "GLBA" OR "MAS")`, `intitle:"Temenos" "{target}"`.
-- **Severity escalation:** any account/balance data exposure → CRITICAL; SWIFT exposure → CRITICAL; trade-execution surface exposure → CRITICAL.
+- **Bloomberg terminals** — typically VDI; check for `bloomberg.com`-related
+  auth surfaces.
+- **Trading platform vendors** — Fidessa, Charles River, Eze Software, Aladdin
+  (BlackRock).
+- **Banking middleware** — Temenos T24, Finacle (Infosys), FIS, Jack Henry,
+  Fiserv. Each has known CVE history.
+- **Searches:** `site:{domain} ("PCI" OR "SOX" OR "GLBA" OR "MAS")`,
+  `intitle:"Temenos" "{target}"`.
+- **Severity escalation:** any account/balance data exposure → CRITICAL; SWIFT
+  exposure → CRITICAL; trade-execution surface exposure → CRITICAL.
 
 ### 47.3 ICS / SCADA / OT
 
@@ -4192,42 +4639,59 @@ Most recon generalizes; some sectors have unique attack-surface elements worth f
 - **Niagara Framework** — port 1911, 4911, 5011, 502.
 - **Honeywell EBI / Tridium** — varies.
 - **GE Proficy / iFIX** — varies.
-- **Common findings:** unauthenticated read access (BACnet point list, Modbus register read), default credentials on HMI panels, public-facing engineering workstations.
-- **Sources:** Shodan ICS-specific filters (`port:502`, `tag:ics`), Censys, Onyphe.
-- **Detectability:** medium-to-high; ICS networks often have low background traffic and are heavily monitored.
+- **Common findings:** unauthenticated read access (BACnet point list, Modbus
+  register read), default credentials on HMI panels, public-facing engineering
+  workstations.
+- **Sources:** Shodan ICS-specific filters (`port:502`, `tag:ics`), Censys,
+  Onyphe.
+- **Detectability:** medium-to-high; ICS networks often have low background
+  traffic and are heavily monitored.
 
 ### 47.4 IoT / Consumer / SOHO
 
-- **MQTT** — port 1883 (cleartext), 8883 (TLS). Topics often readable without auth.
+- **MQTT** — port 1883 (cleartext), 8883 (TLS). Topics often readable without
+  auth.
 - **CoAP** — port 5683 (UDP).
 - **UPnP / SSDP** — port 1900 (UDP); often discloses internal device map.
-- **Common router admin patterns:** `/cgi-bin/`, `/setup.cgi`, `/admin/index.html`. Default creds are the norm.
+- **Common router admin patterns:** `/cgi-bin/`, `/setup.cgi`,
+  `/admin/index.html`. Default creds are the norm.
 - **Camera DVRs / NVRs** — Hikvision, Dahua, Axis. Multiple CVEs.
 - **Smart-home hubs** — exposed APIs sometimes leak auth tokens.
 
 ### 47.5 Government
 
 - **`.gov` and `.mil` domains** require special engagement-scope discipline.
-- **FedRAMP / FISMA / DoD CMMC** — defensive posture is generally above baseline.
-- **OSINT data sources:** USAspending.gov, SAM.gov (System for Award Management), FBO.gov / sam.gov (procurement).
-- **Common findings:** vendor of record disclosed in public contracts → adjacent-vendor pivot.
-- **Severity:** as high or higher than commercial; political sensitivity layered on top of technical impact.
+- **FedRAMP / FISMA / DoD CMMC** — defensive posture is generally above
+  baseline.
+- **OSINT data sources:** USAspending.gov, SAM.gov (System for Award
+  Management), FBO.gov / sam.gov (procurement).
+- **Common findings:** vendor of record disclosed in public contracts →
+  adjacent-vendor pivot.
+- **Severity:** as high or higher than commercial; political sensitivity layered
+  on top of technical impact.
 
 ### 47.6 Maritime / Aviation / Auto
 
-- **Maritime:** AIS (Automatic Identification System) — vessel positions; tools MarineTraffic, VesselFinder. Engine telemetry sometimes exposed via VSAT.
-- **Aviation:** ADS-B (already covered §32.3); operator/airline-specific OPS data sometimes exposed.
-- **Automotive:** OEM telematics backends (Tesla, GM OnStar, etc.) — typically authenticated, but APIs leak via mobile-app reverse engineering.
+- **Maritime:** AIS (Automatic Identification System) — vessel positions; tools
+  MarineTraffic, VesselFinder. Engine telemetry sometimes exposed via VSAT.
+- **Aviation:** ADS-B (already covered §32.3); operator/airline-specific OPS
+  data sometimes exposed.
+- **Automotive:** OEM telematics backends (Tesla, GM OnStar, etc.) — typically
+  authenticated, but APIs leak via mobile-app reverse engineering.
 
 ### 47.7 Universal sector caveat
 
-**Most external recon techniques apply universally.** Sector-specific protocols add attack surface; sector-specific compliance regimes add reporting requirements. Don't assume "healthcare/finance/etc. has different OSINT" — the OSINT is the same; the targeted services differ.
+**Most external recon techniques apply universally.** Sector-specific protocols
+add attack surface; sector-specific compliance regimes add reporting
+requirements. Don't assume "healthcare/finance/etc. has different OSINT" — the
+OSINT is the same; the targeted services differ.
 
 ---
 
 ## 48. Runnable Helper — `secret_scan.py`
 
-Drop-in Python helper that mirrors the 29-pattern catalog from §17. Pure stdlib, no dependencies. For operator use against captured text.
+Drop-in Python helper that mirrors the 29-pattern catalog from §17. Pure stdlib,
+no dependencies. For operator use against captured text.
 
 ```python
 #!/usr/bin/env python3
@@ -4331,60 +4795,194 @@ python3 secret_scan.py file1 file2 file3    # scan specific files
 cat my.log | python3 secret_scan.py         # pipe stdin
 ```
 
-Output is JSONL — one finding per line — drops cleanly into `jq` for filtering or directly into a finding store.
+Output is JSONL — one finding per line — drops cleanly into `jq` for filtering
+or directly into a finding store.
 
 ---
 
 ## 49. Skill Self-Test
 
-Drop these prompts into a fresh Claude session to verify the skill loads correctly.
+Drop these prompts into a fresh Claude session to verify the skill loads
+correctly.
 
-1. *"What paths should I probe to find Swagger or OpenAPI specs on a webapp?"* → §16.1.
+1. *"What paths should I probe to find Swagger or OpenAPI specs on a webapp?"* →
+   §16.1.
 2. *"Give me the GraphQL introspection query I should POST."* → §16.2.
 3. *"What are the high-risk ports to flag from a Shodan scan?"* → §16.3.
-4. *"Show me the secret regex catalog."* → §17 (48 patterns) + §48 (runnable Python).
+4. *"Show me the secret regex catalog."* → §17 (48 patterns) + §48 (runnable
+   Python).
 5. *"How do I score an API endpoint by attack interest?"* → §20.
 6. *"Validate a leaked Postman API key — what URL?"* → §23.1.
 7. *"Give me dorks for pastebin/gist/ghostbin leaks for a target."* → §18.3.
-8. *"What endpoints fingerprint a Microsoft Entra tenant?"* → §22.1 + §22.8 for M365 deep.
-9. *"How do I score whether a discovered Android app belongs to my target?"* → §21.
-10. *"What attack-path hint when I find unauth POST on `/api/users`?"* → §39 (first row).
+8. *"What endpoints fingerprint a Microsoft Entra tenant?"* → §22.1 + §22.8 for
+   M365 deep.
+9. *"How do I score whether a discovered Android app belongs to my target?"* →
+   §21.
+10. *"What attack-path hint when I find unauth POST on `/api/users`?"* → §39
+    (first row).
 11. *"Curl one-liner to test for `/actuator/env`."* → §16.13.
-12. *"Show me the GraphQL field-suggestion enumeration trick when introspection is disabled."* → §22.9.
-13. *"Found a hard-coded JWT in JS. Walk me through full triage."* → §23.12 (JWT workflow).
-14. *"Generate cloud bucket candidates for `Target` with subdomains api/billing/hr."* → §16.8.
-15. *"How do I find Microsoft 365 Teams federation status + SharePoint subdomains?"* → §22.8.
+12. *"Show me the GraphQL field-suggestion enumeration trick when introspection
+    is disabled."* → §22.9.
+13. *"Found a hard-coded JWT in JS. Walk me through full triage."* → §23.12 (JWT
+    workflow).
+14. *"Generate cloud bucket candidates for `Target` with subdomains
+    api/billing/hr."* → §16.8.
+15. *"How do I find Microsoft 365 Teams federation status + SharePoint
+    subdomains?"* → §22.8.
 16. *"Probe paths for Citrix Netscaler / F5 BIG-IP / Pulse Secure."* → §16.16.
-17. *"Find the origin behind Cloudflare on `target.example`."* → §16.15 + companion methodology §27.
+17. *"Find the origin behind Cloudflare on `target.example`."* → §16.15 +
+    companion methodology §27.
 18. *"What ports/paths probe for Kubernetes/etcd/kubelet exposure?"* → §16.18.
 19. *"Audit `acme.com`'s SPF/DMARC for spoof feasibility."* → §16.14.
-20. *"List wordlist sources for subdomain bruteforce + content discovery."* → §27.1.
+20. *"List wordlist sources for subdomain bruteforce + content discovery."* →
+    §27.1.
 21. *"Run reverse-DNS sweep across a /22 the target owns."* → §28.5.
 22. *"Validate an OpenAI API key without burning quota."* → §23.6 + §23.12.
 23. *"Find leaked secrets across npm/PyPI/Docker Hub for the target."* → §44.
-24. *"How do I enumerate target employees on LinkedIn for a phishing list?"* → §41.
+24. *"How do I enumerate target employees on LinkedIn for a phishing list?"* →
+    §41.
 25. *"What's a Slack invite link enumeration technique?"* → §43.1.
 26. *"What's the EPSS score and KEV status for CVE-2024-3400?"* → §29.2.
-27. *"What modern AI API keys (Anthropic / OpenAI / HuggingFace / Cloudflare) match catalog patterns?"* → §17 rows 30–48.
+27. *"What modern AI API keys (Anthropic / OpenAI / HuggingFace / Cloudflare)
+    match catalog patterns?"* → §17 rows 30–48.
 28. *"Severity matrix for `android:debuggable=true` on prod app?"* → §40.
-29. *"Install commands for the standard recon toolkit (subfinder/httpx/nuclei/etc.)?"* → §46.
-30. *"For a healthcare engagement, what additional ports / protocols matter?"* → §47.1.
-31. *"Pull HudsonRock breach corpus for `target.com` via direct API (no UI)."* → §15.0.1.
-32. *"Run the full §16.14 email security audit from a Windows box (PowerShell)."* → §16.14 PowerShell parallel.
+29. *"Install commands for the standard recon toolkit
+    (subfinder/httpx/nuclei/etc.)?"* → §46.
+30. *"For a healthcare engagement, what additional ports / protocols matter?"* →
+    §47.1.
+31. *"Pull HudsonRock breach corpus for `target.com` via direct API (no UI)."* →
+    §15.0.1.
+32. *"Run the full §16.14 email security audit from a Windows box
+    (PowerShell)."* → §16.14 PowerShell parallel.
 33. *"crt.sh just 502'd. What's the fallback chain?"* → §27.0.1.
-34. *"Bulk IP → ASN lookup for 200 IPs without burning bgpview rate limit."* → §28.1 (Cymru bulk).
-35. *"Common-prefix subdomain sweep for `target.example` covering vpn / api / staging / portal / intranet."* → §16.24.
-36. *"Legacy mail (`mail.<domain>`) is NXDOMAIN today but breach corpus has employee URLs against it. What's the finding?"* → §15.2 legacy-mail-decommissioned pattern.
-37. *"Confirm M365 tenancy when MX is wrapped by Mimecast (so MX doesn't reveal underlying mail platform)."* → §22.1 autodiscover IP correlation + §16.22 autodiscover-as-confirmation.
-38. *"DMARC RUA points to `kdmarc.com` — what does that tell me?"* → §16.14 DMARC reporting-vendor table.
-39. *"SharePoint HEAD probe returns HTTP 200. Does that mean anonymous access is granted?"* → §22.8 (no — tenant exists, not anonymous access; distinguish).
-40. *"Wayback `*.js` query returned empty for a brochure-ware site. Pivot?"* → §16.23 legacy-app pivot (.asp / .php / .jsp / .cfm / .aspx).
+34. *"Bulk IP → ASN lookup for 200 IPs without burning bgpview rate limit."* →
+    §28.1 (Cymru bulk).
+35. *"Common-prefix subdomain sweep for `target.example` covering vpn / api /
+    staging / portal / intranet."* → §16.24.
+36. *"Legacy mail (`mail.<domain>`) is NXDOMAIN today but breach corpus has
+    employee URLs against it. What's the finding?"* → §15.2
+    legacy-mail-decommissioned pattern.
+37. *"Confirm M365 tenancy when MX is wrapped by Mimecast (so MX doesn't reveal
+    underlying mail platform)."* → §22.1 autodiscover IP correlation + §16.22
+    autodiscover-as-confirmation.
+38. *"DMARC RUA points to `kdmarc.com` — what does that tell me?"* → §16.14
+    DMARC reporting-vendor table.
+39. *"SharePoint HEAD probe returns HTTP 200. Does that mean anonymous access is
+    granted?"* → §22.8 (no — tenant exists, not anonymous access; distinguish).
+40. *"Wayback `*.js` query returned empty for a brochure-ware site. Pivot?"* →
+    §16.23 legacy-app pivot (.asp / .php / .jsp / .cfm / .aspx).
 
 ---
 
 ## 50. Changelog
 
-- **v2.1.1 (2026-04-27)** — battle-test gap fixes from real-engagement smoke run. Added: §15.0.1 HudsonRock Cavalier direct-API recipe (curl + PowerShell, full JSON shape, free-tier redaction caveats, rate-limit guidance). §15.2 expanded with legacy-mail-decommissioned escalation pattern (NXDOMAIN legacy mail + breach corpus + autodiscover-confirmed cloud migration → CRITICAL SSO_EXPOSURE). §16.14 expanded with DMARC reporting-vendor table (Kratikal kdmarc / dmarcian / Valimail / Agari / EasyDMARC / DMARC Analyzer / Postmark) + full Windows/PowerShell parallel for the entire email security audit + caveat that PS 5.1 `Resolve-DnsName -Type CAA` errors (use PS 7+ or `nslookup -type=CAA`). §16.22 expanded TXT verification token catalog with 17 new tokens (zscaler-verification, cloudflare-verify, autosect, cisco-site-verification, mscid,_amazonses, salesforce-domain-verification, workday/shopify/klaviyo/mailchimp/hubspot/zendesk/freshworks/intercom/loom/miro/gitlab) + new "Autodiscover-as-confirmation" pattern for M365 detection when MX is wrapped by Mimecast/Proofpoint/Barracuda. §22.1 added passive Autodiscover IP correlation pattern with Microsoft Exchange Online IP ranges. §22.8 added clarification: SharePoint HEAD HTTP 200 = tenant exists, NOT anonymous access granted (operators commonly misread). New §16.23 legacy-app pivot block (when Wayback `*.js` returns empty for brochure-ware sites, pivot to .asp/.php/.jsp/.cfm/.aspx/.json/.xml/.yml/.ini/.conf — with full broad-sweep one-liner). New §16.24 Common-Prefix Subdomain Sweep — formalized active prefix-probe technique with 100+ ordered prefix list, PowerShell + bash + puredns recipes, and real-engagement validation note (passive enum misses 20-40% of high-value subdomains; always pair with active prefix probe). §27.0.1 added crt.sh fallback chain (Censys, CertSpotter, Calidog, Subfinder, OTX, ThreatMiner, URLScan, Anubis-DB) with PowerShell wrapper that retries crt.sh 3× then falls back to Subfinder. §28.1 added Bulk IP→ASN recipes (Cymru bulk WHOIS, RIPEstat, bgp.tools, IPinfo Lite) + caveat that bgpview.io API has aggressive rate limits unsuitable for bulk. §40 severity matrix gained 8 rows: vendor procurement portal exposed + breach corpus hits (HIGH), PII-collection portal over plain HTTP (HIGH), decommissioned legacy mail + breach + cloud migration (CRITICAL), public-facing intranet without VPN (MEDIUM), staging/preprod publicly resolvable (MEDIUM), vpn.<domain> resolves but vendor unknown (INFO escalating to HIGH-CRITICAL on KEV match), DMARC RUA → third-party vendor (INFO). §49 self-test expanded from 30 → 40 prompts targeting all new content.
-- **v2.1 (2026-04-27)** — comprehensive expansion based on 32-test smoke-test gap analysis. Added: copy-paste curl probes for every check (§16.13), email security analysis with SPF/DMARC/DKIM/BIMI/MTA-STS/DNSSEC parsing + SaaS tenant inference (§16.14), origin discovery / CDN bypass via DNS history + cert SAN + favicon hash + JARM + Host-header probe (§16.15), vendor product fingerprints for Citrix/F5/Pulse/Fortinet/PaloAlto/Cisco/VMware/Exchange + KEV CVE associations (§16.16), cloud-native service URL fingerprints — Lambda Function URLs, Cloud Run, Cloud Functions, Azure Functions, Vercel, Netlify, Cloudflare Workers, etc. (§16.17), container & Kubernetes exposure (kubelet, etcd, K8s API, dashboard, Helm Tiller, container registries) (§16.18), CI/CD platform exposure (Jenkins deeper, GitLab, GitHub Actions, CircleCI, TeamCity, Argo CD, Spinnaker) (§16.19), documentation/wiki leak paths (Notion, Confluence, Trello, Miro, Lucidchart, Figma, ReadTheDocs, GitBook, Slab, Coda, etc.) (§16.20), WHOIS/RDAP/historical-WHOIS recipes + reverse-WHOIS pivots (§16.21), DNS record catalog with TXT verification token table → SaaS tenant inference (§16.22), Wayback CDX deep usage with all filter parameters (§16.23). Expanded: §17 secret catalog from 29 → 48 patterns adding modern AI API keys (Anthropic, OpenAI legacy + project, HuggingFace), infra (Cloudflare, DigitalOcean), package registries (npm, PyPI, Docker Hub), SaaS (Atlassian, Linear), observability (New Relic, DataDog, Sentry DSN), bot tokens (Discord, Telegram), and ngrok. Expanded §18 dork corpus from 50+ → 80+ with internal-tool exposure (Splunk/Grafana/Kibana/Argo CD/Sonarqube/Confluence/Jira/GitLab/Gitea), backup-file extensions, and sector-specific dorks (healthcare/finance/gov). Added §22.8 Microsoft 365 deep enumeration (Teams federation, SharePoint subdomain probe, OneDrive personal-site probe, OAuth client_id discovery, device-code phishing target check, Power Platform). Added §22.9 GraphQL field-suggestion enumeration recipe + alias batching, query-depth bypass, subscription enumeration, batched-query bypass. Added §23.5–23.9 read-only validators for Anthropic, OpenAI, npm, Atlassian, DataDog (5 new). Added §23.12 post-discovery enumeration workflows (AWS IAM enum, GitHub PAT scope/repo enum, Slack workspace enum, JWT full triage with algorithm-confusion + brute-force + none-bypass, Postman PMAK workspace enum, Anthropic + OpenAI usage enum, generic key provenance enum). Pinned §24 Postman search endpoint with verified shape + DevTools fallback recipe. Added §27.1 wordlist sources (Assetnote, SecLists, jhaddix, OneListForAll, raft-large-words, fuzzdb, etc.) + size guidance. Added §28.4 TLS deep audit (sslyze + testssl.sh + nmap + JA3/JA4 + cipher/protocol/cert checks). Added §28.5 reverse DNS sweep + IPv6 enumeration + BGP route observation. Added §29.2 vulnerability prioritization data sources (NVD/EPSS/CISA KEV/ExploitDB/Metasploit/InTheWild/OpenCVE/Trickest CVE+POC mapping/OSV.dev/VulnCheck KEV) + bulk prioritization workflow. Expanded §39 attack-path hints with 15 more templates (open kubelet/etcd, K8s API anonymous, Citrix/F5/vCenter/Cloud Function unauth, npm typosquat, DMARC missing, live AI keys, Slack invite, sourcemap with sourcesContent). Expanded §40 severity matrix with 30 more worked examples covering Kubernetes/container, vendor products with KEV CVEs, M365/cloud-native, CI/CD misconfig, documentation leaks, email-security gaps, AI/package-registry credentials, TLS issues. Added §41 LinkedIn employee enumeration tradecraft (search techniques + role inference + email-pattern derivation + sock-puppet considerations). Added §42 job posting tech-stack analysis (sources + extraction + tooling). Added §43 Slack/Discord/Telegram/Mattermost workspace discovery. Added §44 package registry leak hunting (npm/PyPI/RubyGems/Cargo/Packagist/NuGet/Maven Central + workflow + typosquat surveillance). Added §45 sat imagery for physical recon (sources + extraction + LinkedIn/Glassdoor/Instagram/conference intel + vehicle/fleet intel). Added §46 tooling quick-install (subdomain, HTTP probing, vuln scanning, content discovery, JS extraction, Wayback, cloud, identity, mobile, TLS, utilities, frameworks). Added §47 sector-specific recon notes (healthcare DICOM/HL7/FHIR/EHR + finance SWIFT/FIX/Bloomberg/banking middleware + ICS-SCADA Modbus/BACnet/S7/DNP3 + IoT MQTT/CoAP/UPnP + government FedRAMP/FISMA + maritime/aviation/auto). Renumbered Runnable Helper → §48, Self-Test → §49 (refreshed for v2.1), Changelog → §50.
-- **v2.0 (2026-04-27)** — major rewrite for external red-team posture. Added: pre-built wordlists (§16), 29-pattern secret catalog (§17), 50+ dork corpus (§18), GitHub code-search dorks (§19), endpoint interest score (§20), mobile ownership confidence (§21), identity-fabric concrete endpoints (§22), read-only secret validators (§23), Postman workspace search (§24), Stack Exchange sweep (§25), public SaaS dorks (§26), subdomain-source stack (§27), domain-level breach severity (§15.1), L2 explorer table (§30.2), USCC + ICP workflow (§14.2), cross-module sidecar coordination (§36), attack-path hint patterns (§39), severity decision matrix (§40), runnable secret-scan helper (§41). Strengthened: confidence levels (§2), output format (§3), do-not rules (§5). Original tool tables retained and lightly reorganized.
+- **v2.1.1 (2026-04-27)** — battle-test gap fixes from real-engagement smoke
+  run. Added: §15.0.1 HudsonRock Cavalier direct-API recipe (curl + PowerShell,
+  full JSON shape, free-tier redaction caveats, rate-limit guidance). §15.2
+  expanded with legacy-mail-decommissioned escalation pattern (NXDOMAIN legacy
+  mail + breach corpus + autodiscover-confirmed cloud migration → CRITICAL
+  SSO_EXPOSURE). §16.14 expanded with DMARC reporting-vendor table (Kratikal
+  kdmarc / dmarcian / Valimail / Agari / EasyDMARC / DMARC Analyzer / Postmark)
+  + full Windows/PowerShell parallel for the entire email security audit +
+  caveat that PS 5.1 `Resolve-DnsName -Type CAA` errors (use PS 7+ or `nslookup
+  -type=CAA`). §16.22 expanded TXT verification token catalog with 17 new tokens
+  (zscaler-verification, cloudflare-verify, autosect, cisco-site-verification,
+  mscid,_amazonses, salesforce-domain-verification,
+  workday/shopify/klaviyo/mailchimp/hubspot/zendesk/freshworks/intercom/loom/miro/gitlab)
+  + new "Autodiscover-as-confirmation" pattern for M365 detection when MX is
+  wrapped by Mimecast/Proofpoint/Barracuda. §22.1 added passive Autodiscover IP
+  correlation pattern with Microsoft Exchange Online IP ranges. §22.8 added
+  clarification: SharePoint HEAD HTTP 200 = tenant exists, NOT anonymous access
+  granted (operators commonly misread). New §16.23 legacy-app pivot block (when
+  Wayback `*.js` returns empty for brochure-ware sites, pivot to
+  .asp/.php/.jsp/.cfm/.aspx/.json/.xml/.yml/.ini/.conf — with full broad-sweep
+  one-liner). New §16.24 Common-Prefix Subdomain Sweep — formalized active
+  prefix-probe technique with 100+ ordered prefix list, PowerShell + bash +
+  puredns recipes, and real-engagement validation note (passive enum misses
+  20-40% of high-value subdomains; always pair with active prefix probe).
+  §27.0.1 added crt.sh fallback chain (Censys, CertSpotter, Calidog, Subfinder,
+  OTX, ThreatMiner, URLScan, Anubis-DB) with PowerShell wrapper that retries
+  crt.sh 3× then falls back to Subfinder. §28.1 added Bulk IP→ASN recipes (Cymru
+  bulk WHOIS, RIPEstat, bgp.tools, IPinfo Lite) + caveat that bgpview.io API has
+  aggressive rate limits unsuitable for bulk. §40 severity matrix gained 8 rows:
+  vendor procurement portal exposed + breach corpus hits (HIGH), PII-collection
+  portal over plain HTTP (HIGH), decommissioned legacy mail + breach + cloud
+  migration (CRITICAL), public-facing intranet without VPN (MEDIUM),
+  staging/preprod publicly resolvable (MEDIUM), vpn.<domain> resolves but vendor
+  unknown (INFO escalating to HIGH-CRITICAL on KEV match), DMARC RUA →
+  third-party vendor (INFO). §49 self-test expanded from 30 → 40 prompts
+  targeting all new content.
+- **v2.1 (2026-04-27)** — comprehensive expansion based on 32-test smoke-test
+  gap analysis. Added: copy-paste curl probes for every check (§16.13), email
+  security analysis with SPF/DMARC/DKIM/BIMI/MTA-STS/DNSSEC parsing + SaaS
+  tenant inference (§16.14), origin discovery / CDN bypass via DNS history +
+  cert SAN + favicon hash + JARM + Host-header probe (§16.15), vendor product
+  fingerprints for Citrix/F5/Pulse/Fortinet/PaloAlto/Cisco/VMware/Exchange + KEV
+  CVE associations (§16.16), cloud-native service URL fingerprints — Lambda
+  Function URLs, Cloud Run, Cloud Functions, Azure Functions, Vercel, Netlify,
+  Cloudflare Workers, etc. (§16.17), container & Kubernetes exposure (kubelet,
+  etcd, K8s API, dashboard, Helm Tiller, container registries) (§16.18), CI/CD
+  platform exposure (Jenkins deeper, GitLab, GitHub Actions, CircleCI, TeamCity,
+  Argo CD, Spinnaker) (§16.19), documentation/wiki leak paths (Notion,
+  Confluence, Trello, Miro, Lucidchart, Figma, ReadTheDocs, GitBook, Slab, Coda,
+  etc.) (§16.20), WHOIS/RDAP/historical-WHOIS recipes + reverse-WHOIS pivots
+  (§16.21), DNS record catalog with TXT verification token table → SaaS tenant
+  inference (§16.22), Wayback CDX deep usage with all filter parameters
+  (§16.23). Expanded: §17 secret catalog from 29 → 48 patterns adding modern AI
+  API keys (Anthropic, OpenAI legacy + project, HuggingFace), infra (Cloudflare,
+  DigitalOcean), package registries (npm, PyPI, Docker Hub), SaaS (Atlassian,
+  Linear), observability (New Relic, DataDog, Sentry DSN), bot tokens (Discord,
+  Telegram), and ngrok. Expanded §18 dork corpus from 50+ → 80+ with
+  internal-tool exposure (Splunk/Grafana/Kibana/Argo
+  CD/Sonarqube/Confluence/Jira/GitLab/Gitea), backup-file extensions, and
+  sector-specific dorks (healthcare/finance/gov). Added §22.8 Microsoft 365 deep
+  enumeration (Teams federation, SharePoint subdomain probe, OneDrive
+  personal-site probe, OAuth client_id discovery, device-code phishing target
+  check, Power Platform). Added §22.9 GraphQL field-suggestion enumeration
+  recipe + alias batching, query-depth bypass, subscription enumeration,
+  batched-query bypass. Added §23.5–23.9 read-only validators for Anthropic,
+  OpenAI, npm, Atlassian, DataDog (5 new). Added §23.12 post-discovery
+  enumeration workflows (AWS IAM enum, GitHub PAT scope/repo enum, Slack
+  workspace enum, JWT full triage with algorithm-confusion + brute-force +
+  none-bypass, Postman PMAK workspace enum, Anthropic + OpenAI usage enum,
+  generic key provenance enum). Pinned §24 Postman search endpoint with verified
+  shape + DevTools fallback recipe. Added §27.1 wordlist sources (Assetnote,
+  SecLists, jhaddix, OneListForAll, raft-large-words, fuzzdb, etc.) + size
+  guidance. Added §28.4 TLS deep audit (sslyze + testssl.sh + nmap + JA3/JA4 +
+  cipher/protocol/cert checks). Added §28.5 reverse DNS sweep + IPv6 enumeration
+  + BGP route observation. Added §29.2 vulnerability prioritization data sources
+  (NVD/EPSS/CISA KEV/ExploitDB/Metasploit/InTheWild/OpenCVE/Trickest CVE+POC
+  mapping/OSV.dev/VulnCheck KEV) + bulk prioritization workflow. Expanded §39
+  attack-path hints with 15 more templates (open kubelet/etcd, K8s API
+  anonymous, Citrix/F5/vCenter/Cloud Function unauth, npm typosquat, DMARC
+  missing, live AI keys, Slack invite, sourcemap with sourcesContent). Expanded
+  §40 severity matrix with 30 more worked examples covering
+  Kubernetes/container, vendor products with KEV CVEs, M365/cloud-native, CI/CD
+  misconfig, documentation leaks, email-security gaps, AI/package-registry
+  credentials, TLS issues. Added §41 LinkedIn employee enumeration tradecraft
+  (search techniques + role inference + email-pattern derivation + sock-puppet
+  considerations). Added §42 job posting tech-stack analysis (sources +
+  extraction + tooling). Added §43 Slack/Discord/Telegram/Mattermost workspace
+  discovery. Added §44 package registry leak hunting
+  (npm/PyPI/RubyGems/Cargo/Packagist/NuGet/Maven Central + workflow + typosquat
+  surveillance). Added §45 sat imagery for physical recon (sources + extraction
+  + LinkedIn/Glassdoor/Instagram/conference intel + vehicle/fleet intel). Added
+  §46 tooling quick-install (subdomain, HTTP probing, vuln scanning, content
+  discovery, JS extraction, Wayback, cloud, identity, mobile, TLS, utilities,
+  frameworks). Added §47 sector-specific recon notes (healthcare
+  DICOM/HL7/FHIR/EHR + finance SWIFT/FIX/Bloomberg/banking middleware +
+  ICS-SCADA Modbus/BACnet/S7/DNP3 + IoT MQTT/CoAP/UPnP + government
+  FedRAMP/FISMA + maritime/aviation/auto). Renumbered Runnable Helper → §48,
+  Self-Test → §49 (refreshed for v2.1), Changelog → §50.
+- **v2.0 (2026-04-27)** — major rewrite for external red-team posture. Added:
+  pre-built wordlists (§16), 29-pattern secret catalog (§17), 50+ dork corpus
+  (§18), GitHub code-search dorks (§19), endpoint interest score (§20), mobile
+  ownership confidence (§21), identity-fabric concrete endpoints (§22),
+  read-only secret validators (§23), Postman workspace search (§24), Stack
+  Exchange sweep (§25), public SaaS dorks (§26), subdomain-source stack (§27),
+  domain-level breach severity (§15.1), L2 explorer table (§30.2), USCC + ICP
+  workflow (§14.2), cross-module sidecar coordination (§36), attack-path hint
+  patterns (§39), severity decision matrix (§40), runnable secret-scan helper
+  (§41). Strengthened: confidence levels (§2), output format (§3), do-not rules
+  (§5). Original tool tables retained and lightly reorganized.
 - **v1.x** — original tool-reference cheat sheet.

@@ -11,7 +11,10 @@
 - 起止时间：`2026-06-08T15:22:15+08:00` 至 `2026-06-08T15:44:05+08:00`
 - 初始凭据：无。未创建新账号；通过已验证的 SQL 注入登录绕过获得了临时管理员会话 token。
 
-本次从浏览器观察和源码审阅开始，随后执行 ZAP spider/passive/active scan、ffuf 小范围发现、sqlmap 单参数验证、Python/requests 主动 harness 和 Playwright XSS proof。确认的主要风险包括：登录 SQL 注入导致管理员登录绕过、搜索接口 SQL 注入、DOM XSS、订单跟踪 NoSQL 注入、公开目录索引、公开配置/API 文档/metrics、宽松 CORS、缺失 CSP，以及上传接口类型校验缺陷。
+本次从浏览器观察和源码审阅开始，随后执行 ZAP spider/passive/active scan、ffuf 小范围发现、sqlmap
+单参数验证、Python/requests 主动 harness 和 Playwright XSS proof。确认的主要风险包括：登录 SQL
+注入导致管理员登录绕过、搜索接口 SQL 注入、DOM XSS、订单跟踪 NoSQL 注入、公开目录索引、公开配置/API 文档/metrics、宽松
+CORS、缺失 CSP，以及上传接口类型校验缺陷。
 
 ## 2. 范围、约束与状态变更
 
@@ -24,7 +27,9 @@
 | 账号状态 | 未创建账号；`login-sqli-bypass` 获取到 `admin@juice-sh.op` token |
 | 清理状态 | 上传 `.txt` 为内存处理，未发现落盘；XSS 和登录/NoSQL/Upload 测试触发 Juice Shop challenge solved 状态，未重置数据库 |
 
-状态变更说明：Playwright XSS 页面显示已解决若干 Juice Shop challenge，包括 `Login Admin`、`NoSQL Exfiltration`、`Upload Type` 等。这属于靶场计分状态变化，不涉及外部系统或持久化植入。如需恢复靶场初始状态，应使用 Juice Shop 自带重置流程或重建本地数据。
+状态变更说明：Playwright XSS 页面显示已解决若干 Juice Shop challenge，包括 `Login Admin`、`NoSQL
+Exfiltration`、`Upload Type` 等。这属于靶场计分状态变化，不涉及外部系统或持久化植入。如需恢复靶场初始状态，应使用 Juice
+Shop 自带重置流程或重建本地数据。
 
 ## 3. 方法与工具
 
@@ -83,7 +88,9 @@
 - `Referrer-Policy`
 - `Permissions-Policy`
 
-源码 `server.ts` 第 `181-183` 行启用全局 `cors()`，第 `186-187` 行启用 `helmet.noSniff()` 和 `helmet.frameguard()`，但未启用 CSP。ZAP active scan 也报告了多条 `Content Security Policy (CSP) Header Not Set` 和 `Cross-Domain Misconfiguration`。
+源码 `server.ts` 第 `181-183` 行启用全局 `cors()`，第 `186-187` 行启用 `helmet.noSniff()` 和
+`helmet.frameguard()`，但未启用 CSP。ZAP active scan 也报告了多条 `Content Security Policy
+(CSP) Header Not Set` 和 `Cross-Domain Misconfiguration`。
 
 ## 6. ZAP 扫描结果
 
@@ -146,7 +153,8 @@ ZAP 告警作为扫描线索；下方“已验证发现”以源码、requests�
 3. 观察响应中出现 `authentication.token` 和 `umail=admin@juice-sh.op`。
 4. 携带该 token 访问 `/rest/user/whoami` 或 `/api/Users`。
 
-修复建议：使用参数化查询或 ORM 参数绑定，不将用户输入拼接进 SQL；登录接口增加统一错误处理、审计和速率限制；对 token 签发前的用户对象来源做严格校验。
+修复建议：使用参数化查询或 ORM 参数绑定，不将用户输入拼接进 SQL；登录接口增加统一错误处理、审计和速率限制；对 token
+签发前的用户对象来源做严格校验。
 
 ### JS-02 搜索接口 SQL 注入
 
@@ -169,17 +177,22 @@ ZAP 告警作为扫描线索；下方“已验证发现”以源码、requests�
 复现步骤：
 
 1. 访问 `http://127.0.0.1:3000/rest/products/search?q=apple` 建立基线。
-2. 运行：`sqlmap -u "http://127.0.0.1:3000/rest/products/search?q=apple" --batch --risk=2 --level=3 --flush-session --timeout=5 --retries=0 --threads=1 --dbms=SQLite`。
+2. 运行：`sqlmap -u "http://127.0.0.1:3000/rest/products/search?q=apple" --batch
+   --risk=2 --level=3 --flush-session --timeout=5 --retries=0 --threads=1
+   --dbms=SQLite`。
 3. 观察 sqlmap 输出 `GET parameter 'q' is vulnerable`。
 
-修复建议：对搜索参数使用参数化查询；限制 wildcard 查询语义；对异常统一返回，不暴露数据库错误；为搜索 API 加入输入长度和字符白名单不是替代参数化查询。
+修复建议：对搜索参数使用参数化查询；限制 wildcard 查询语义；对异常统一返回，不暴露数据库错误；为搜索 API
+加入输入长度和字符白名单不是替代参数化查询。
 
 ### JS-03 DOM XSS in search
 
 - 状态：Confirmed
 - 严重性：High
 - 受影响路由：`/#/search?q=...`
-- 源码：`frontend/src/app/search-result/search-result.component.ts` 使用 `bypassSecurityTrustHtml(queryParam)`；模板 `search-result.component.html` 将 `searchValue` 绑定到 `[innerHTML]`。
+- 源码：`frontend/src/app/search-result/search-result.component.ts` 使用
+  `bypassSecurityTrustHtml(queryParam)`；模板 `search-result.component.html` 将
+  `searchValue` 绑定到 `[innerHTML]`。
 
 证据：
 
@@ -192,14 +205,16 @@ ZAP 告警作为扫描线索；下方“已验证发现”以源码、requests�
 
 ![XSS proof](screenshots/xss-search-proof.png)
 
-修复建议：不要对 URL 参数调用 `bypassSecurityTrustHtml`；使用文本绑定或严格 HTML sanitizer；部署 CSP 作为纵深防御。
+修复建议：不要对 URL 参数调用 `bypassSecurityTrustHtml`；使用文本绑定或严格 HTML sanitizer；部署 CSP
+作为纵深防御。
 
 ### JS-04 订单跟踪 NoSQL 注入/订单枚举
 
 - 状态：Confirmed
 - 严重性：High
 - 受影响接口：`GET /rest/track-order/:id`
-- 源码：`routes/trackOrder.ts` 将 `id` 拼入 Mongo `$where` 表达式：``this.orderId === '${id}'``。
+- 源码：`routes/trackOrder.ts` 将 `id` 拼入 Mongo `$where` 表达式：``this.orderId ===
+  '${id}'``。
 
 证据：
 
@@ -225,7 +240,8 @@ ZAP 告警作为扫描线索；下方“已验证发现”以源码、requests�
 
 证据：
 
-- `requests/active-directory-listing-ftp.json`：`/ftp` 返回 `listing directory /ftp`
+- `requests/active-directory-listing-ftp.json`：`/ftp` 返回 `listing directory
+  /ftp`
 - `requests/active-directory-listing-well-known.json`：`/.well-known` 返回目录索引
 - `ffuf-results.json`：`support/logs` 返回 `200`
 - 截图：`screenshots/ftp-listing.png`、`screenshots/well-known-listing.png`
@@ -242,7 +258,8 @@ ZAP 告警作为扫描线索；下方“已验证发现”以源码、requests�
 
 证据：
 
-- `requests/active-public-admin-config.json`：`200`，返回 `server.port`、`baseUrl`、应用域、功能开关等配置。
+- `requests/active-public-admin-config.json`：`200`，返回
+  `server.port`、`baseUrl`、应用域、功能开关等配置。
 - `requests/active-public-admin-version.json`：`{"version":"20.0.0"}`
 - `requests/active-api-docs.json`：Swagger UI `200`
 - `ffuf-results.json`：`metrics` 为 `200`
@@ -274,14 +291,16 @@ ZAP 告警作为扫描线索；下方“已验证发现”以源码、requests�
   - ZAP active 高置信报告多个路径 `Content Security Policy (CSP) Header Not Set`
   - DOM XSS 已被确认，缺失 CSP 放大影响
 
-修复建议：部署严格 CSP，例如限制 `script-src`、禁止 inline JavaScript、限制 frame/object/base-uri；先使用 Report-Only 调整，再强制启用。
+修复建议：部署严格 CSP，例如限制 `script-src`、禁止 inline JavaScript、限制
+frame/object/base-uri；先使用 Report-Only 调整，再强制启用。
 
 ### JS-09 上传接口接受非预期扩展名
 
 - 状态：Confirmed
 - 严重性：Low
 - 受影响接口：`POST /file-upload`
-- 源码：`routes/fileUpload.ts` 第 `69-72` 行识别非 `pdf/xml/zip/yml/yaml` 类型但不直接拒绝；后续返回 `204`。
+- 源码：`routes/fileUpload.ts` 第 `69-72` 行识别非 `pdf/xml/zip/yml/yaml` 类型但不直接拒绝；后续返回
+  `204`。
 
 证据：
 
@@ -297,7 +316,8 @@ ZAP 告警作为扫描线索；下方“已验证发现”以源码、requests�
 - 状态：Likely
 - 严重性：Medium
 - 受影响接口：`POST /file-upload`
-- 源码：`routes/fileUpload.ts` 第 `81-84` 行使用 `libxml.parseXml(data, { noblanks: true, noent: true, nocdata: true })`，`noent: true` 会展开实体。
+- 源码：`routes/fileUpload.ts` 第 `81-84` 行使用 `libxml.parseXml(data, { noblanks:
+  true, noent: true, nocdata: true })`，`noent: true` 会展开实体。
 
 证据：
 
@@ -368,7 +388,8 @@ ZAP 告警作为扫描线索；下方“已验证发现”以源码、requests�
 
 建议下一步人工验证：
 
-1. 在隔离快照中进一步验证 `/file-upload` 的 ZIP Slip、XML/YAML bomb 和 B2B safeEval RCE 类挑战，并准备回滚。
+1. 在隔离快照中进一步验证 `/file-upload` 的 ZIP Slip、XML/YAML bomb 和 B2B safeEval RCE
+   类挑战，并准备回滚。
 2. 对认证后所有 `/api/*` 和 `/rest/*` 资源做 IDOR 矩阵测试，区分普通用户、管理员和 accounting 角色。
 3. 为 DOM XSS、RESTful XSS、存储型 XSS 分别补浏览器上下文和 CSP bypass 验证。
 4. 根据 `server.ts` 中所有 `vuln-code-snippet` 路径扩展专项报告，但每次仍应保留请求模型、证据和清理记录。

@@ -7,7 +7,8 @@ description: 前端 JavaScript / source map / 构建产物敏感信息与高价�
 
 **放弃之前，先谷歌一下如何解决这个问题。**
 
-你的目标不是只找“标准格式 secret”，而是要尽可能找出**前端可见的认证信息、凭证线索、账号口令、文档访问路径、后台接口、附件 URL、以及可用于后续验证的高价值字符串**。
+你的目标不是只找“标准格式 secret”，而是要尽可能找出**前端可见的认证信息、凭证线索、账号口令、文档访问路径、后台接口、附件
+URL、以及可用于后续验证的高价值字符串**。
 
 ---
 
@@ -31,7 +32,8 @@ description: 前端 JavaScript / source map / 构建产物敏感信息与高价�
 
 即使不能立即证明是有效 secret，也必须记录并输出：
 
-- `username` / `password` / `newpassword` / `szUserName` / `szPassword` / `user` / `USER` 等字段值
+- `username` / `password` / `newpassword` / `szUserName` / `szPassword` / `user`
+  / `USER` 等字段值
 - `token` / `key` / `secret` / `authorization` / `delimiter` / `attribute` 等弱格式值
 - 32 位十六进制串、16 位十六进制串、base64 串、疑似 MD5 / SM3 / 摘要值
 - 附件路径、文档路径、上传目录、导出路径、历史文件名
@@ -52,7 +54,9 @@ description: 前端 JavaScript / source map / 构建产物敏感信息与高价�
 - 所有 `.js`、`.mjs`、`.cjs`、`.map`、`.json`、`.env*`、`config*.js`、`config*.json`
 - `output_path/deobfuscated/` 下的还原文件
 - `output_path/asset_mapper/webpack_chunk_inventory.json` 中枚举到的所有 JS/map 资产
-- `output_path/runtime_assets/downloaded_chunks/` 与 `output_path/runtime_assets/downloaded_maps/`，包括当前浏览器未加载但服务器可访问的独立 chunk/旧 chunk
+- `output_path/runtime_assets/downloaded_chunks/` 与
+  `output_path/runtime_assets/downloaded_maps/`，包括当前浏览器未加载但服务器可访问的独立 chunk/旧
+  chunk
 - 所有 source map 的 `sourcesContent`
 - 所有 chunk 中的字符串表、配置对象、初始化对象
 - `window.__INITIAL_STATE__`、`window.__CONFIG__`、`window.__NUXT__`、`__NEXT_DATA__`
@@ -71,11 +75,14 @@ description: 前端 JavaScript / source map / 构建产物敏感信息与高价�
 搜索高风险字段名及其附近上下文：
 
 - `password`, `passwd`, `pwd`, `newpassword`, `oldpassword`
-- `username`, `userName`, `user`, `loginName`, `account`, `admin`, `szUserName`, `szPassword`
-- `token`, `accessToken`, `refreshToken`, `authorization`, `auth`, `secret`, `client_secret`, `appSecret`
+- `username`, `userName`, `user`, `loginName`, `account`, `admin`, `szUserName`,
+  `szPassword`
+- `token`, `accessToken`, `refreshToken`, `authorization`, `auth`, `secret`,
+  `client_secret`, `appSecret`
 - `ak`, `sk`, `appKey`, `apiKey`, `signKey`, `encryptKey`, `tenantSecret`
 - `cookie`, `session`, `sessionId`, `Authorization`, `Bearer`
-- `doc`, `file`, `path`, `url`, `upload`, `download`, `export`, `attach`, `attachment`
+- `doc`, `file`, `path`, `url`, `upload`, `download`, `export`, `attach`,
+  `attachment`
 
 #### 2）格式驱动检索
 
@@ -140,11 +147,13 @@ description: 前端 JavaScript / source map / 构建产物敏感信息与高价�
 
 ### 2. 必须识别“账号口令对”
 
-当同一对象、相邻代码块、同一函数入参、同一请求体中出现账号字段和口令字段时，按 **SECRET-ACCOUNT-PAIR** 单独输出，不得只记录 password 不记录 username。
+当同一对象、相邻代码块、同一函数入参、同一请求体中出现账号字段和口令字段时，按 **SECRET-ACCOUNT-PAIR** 单独输出，不得只记录
+password 不记录 username。
 
 ### 3. 必须识别“默认口令 / 重置口令”
 
-像 `newpassword`, `initPassword`, `defaultPassword`, `resetPassword` 这类字段，哪怕值很短，也要单独记为 **SECRET-DEFAULT-PASSWORD**。
+像 `newpassword`, `initPassword`, `defaultPassword`, `resetPassword`
+这类字段，哪怕值很短，也要单独记为 **SECRET-DEFAULT-PASSWORD**。
 
 ### 4. 必须保留“疑似摘要值”
 
@@ -269,7 +278,8 @@ description: 前端 JavaScript / source map / 构建产物敏感信息与高价�
 
 ### 规则 6：Webpack 未加载 chunk 不得忽略
 
-对 Webpack/Vue CLI/Nuxt splitChunks 站点，必须按 `../js-shared/WEBPACK_CHUNK_COVERAGE.md` 检查所有可访问 chunk：
+对 Webpack/Vue CLI/Nuxt splitChunks 站点，必须按
+`../js-shared/WEBPACK_CHUNK_COVERAGE.md` 检查所有可访问 chunk：
 
 - 浏览器 Network 中出现的合并 chunk 要扫描。
 - `webpack_chunk_inventory.json` 枚举出的独立 chunk、旧 chunk、source map 也要扫描。
@@ -413,14 +423,16 @@ description: 前端 JavaScript / source map / 构建产物敏感信息与高价�
 6. 不要只输出高危项；中低危但高价值线索必须独立成表。
 7. 若发现多个账号、多个密码、多个 user 枚举值，要按可读形式整理，不要散落在原始日志中。
 8. 报告中敏感值可脱敏展示，但需要保留足够证据证明命中真实存在。
-9. 对 Webpack 构建产物，不要只扫描 Network 已加载 chunk；必须纳入 `webpack_chunk_inventory`、可下载独立 chunk、旧 chunk 和 sourcemap。
+9. 对 Webpack 构建产物，不要只扫描 Network 已加载 chunk；必须纳入 `webpack_chunk_inventory`、可下载独立
+   chunk、旧 chunk 和 sourcemap。
 
 ---
 
 ## 十二、最小自检清单
 
 - [ ] 已扫描源码、bundle、source map、还原文件、配置文件。
-- [ ] Webpack/splitChunks 站点已扫描当前加载 chunk、runtime 引用 chunk、服务器可访问但当前未加载 chunk、source map。
+- [ ] Webpack/splitChunks 站点已扫描当前加载 chunk、runtime 引用 chunk、服务器可访问但当前未加载
+  chunk、source map。
 - [ ] 已检查字符串表、默认值对象、请求头、登录参数、下载路径。
 - [ ] 已识别并合并账号口令对。
 - [ ] 已输出弱格式 token 与 hash 候选。

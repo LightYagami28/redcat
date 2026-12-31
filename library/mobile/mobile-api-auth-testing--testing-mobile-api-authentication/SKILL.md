@@ -35,18 +35,24 @@ mitre_attack:
 ---
 # Testing Mobile API Authentication
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## When to Use
 
 Use this skill when:
 
 - Assessing mobile app backend API authentication during penetration tests
-- Testing JWT token implementation for common vulnerabilities (none algorithm, weak signing)
-- Evaluating OAuth 2.0 / OIDC flows in mobile applications for redirect, PKCE, and scope issues
+- Testing JWT token implementation for common vulnerabilities (none algorithm,
+  weak signing)
+- Evaluating OAuth 2.0 / OIDC flows in mobile applications for redirect, PKCE,
+  and scope issues
 - Testing for broken object-level authorization (BOLA/IDOR) in API endpoints
 
-**Do not use** this skill against production APIs without explicit authorization and rate-limiting awareness.
+**Do not use** this skill against production APIs without explicit authorization
+and rate-limiting awareness.
 
 ## Prerequisites
 
@@ -194,15 +200,24 @@ curl -X GET https://api.target.com/api/v1/users/me \
 
 ## Tools & Systems
 
-- **Burp Suite**: HTTP proxy for intercepting and modifying authentication requests
-- **jwt_tool**: Python tool for testing JWT vulnerabilities (none algorithm, key confusion, claim manipulation)
+- **Burp Suite**: HTTP proxy for intercepting and modifying authentication
+  requests
+- **jwt_tool**: Python tool for testing JWT vulnerabilities (none algorithm, key
+  confusion, claim manipulation)
 - **Postman**: API testing client for crafting authentication requests
-- **hashcat**: Password/JWT secret cracking tool for testing HMAC signing key strength
+- **hashcat**: Password/JWT secret cracking tool for testing HMAC signing key
+  strength
 - **Autorize**: Burp Suite extension for automated authorization testing
 
 ## Common Pitfalls
 
-- **Rate limiting masks issues**: API may rate-limit test requests. Use delays between requests and test from the tester's authorized perspective first.
-- **Token in URL**: Some mobile APIs pass tokens in URL query parameters, exposing them in server logs and browser history. Flag as finding even if authorization works correctly.
-- **Refresh token rotation**: Some APIs rotate refresh tokens on each use. If your test invalidates the refresh token, you may lock out your test account.
-- **Mobile-specific OAuth**: Mobile apps use custom URI schemes for OAuth redirects, which can be intercepted by malicious apps registered for the same scheme.
+- **Rate limiting masks issues**: API may rate-limit test requests. Use delays
+  between requests and test from the tester's authorized perspective first.
+- **Token in URL**: Some mobile APIs pass tokens in URL query parameters,
+  exposing them in server logs and browser history. Flag as finding even if
+  authorization works correctly.
+- **Refresh token rotation**: Some APIs rotate refresh tokens on each use. If
+  your test invalidates the refresh token, you may lock out your test account.
+- **Mobile-specific OAuth**: Mobile apps use custom URI schemes for OAuth
+  redirects, which can be intercepted by malicious apps registered for the same
+  scheme.

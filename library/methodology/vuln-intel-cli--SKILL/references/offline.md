@@ -10,13 +10,15 @@ vulncheck offline sync --purge --json --no-interactive
 vulncheck offline status --json                           # array of cached indices
 ```
 
-`offline sync` picks up `--json`/`--no-interactive` cleanly now. The taskin progress UI is bypassed under `--json` — output is a stable summary envelope:
+`offline sync` picks up `--json`/`--no-interactive` cleanly now. The taskin
+progress UI is bypassed under `--json` — output is a stable summary envelope:
 
 ```json
 {"schema_version": 1, "action": "sync", "selected": ["vulncheck-nvd2","vulncheck-kev"], "elapsed_seconds": 47.3}
 ```
 
-Under `--no-interactive` without `--add` / `--remove` / `--purge`, sync refuses (exit 2, code `validation`) rather than launching the multi-select picker.
+Under `--no-interactive` without `--add` / `--remove` / `--purge`, sync refuses
+(exit 2, code `validation`) rather than launching the multi-select picker.
 
 ## Offline Lookups
 
@@ -28,7 +30,8 @@ vulncheck offline ipintel 10d --cidr 1.2.3.4 --json    # 10-day window
 vulncheck offline ipintel 30d --cidr 1.2.3.4 --json    # 30-day window
 ```
 
-If the required index isn't cached the command exits with a validation error naming the exact `vulncheck offline sync --add <name>` command to run first.
+If the required index isn't cached the command exits with a validation error
+naming the exact `vulncheck offline sync --add <name>` command to run first.
 
 ## Offline Scanning
 
@@ -38,4 +41,6 @@ vulncheck scan /path/to/project --offline --offline-meta --json   # + populate C
 vulncheck scan /path/to/project --offline --warn-on-index --json  # warn instead of fail on missing indices
 ```
 
-`--offline-meta` requires the `vulncheck-nvd2` index to be cached. Run `vulncheck offline sync --add vulncheck-nvd2` first, or accept the CVE list without CVSS scores.
+`--offline-meta` requires the `vulncheck-nvd2` index to be cached. Run
+`vulncheck offline sync --add vulncheck-nvd2` first, or accept the CVE list
+without CVSS scores.

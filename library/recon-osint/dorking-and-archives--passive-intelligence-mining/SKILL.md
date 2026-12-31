@@ -9,26 +9,38 @@ description: "Use for each new host/ip added. Google, Bing, Yandex, DuckDuckGo a
 
 > **Sublane contract.** You run inside a background lane dispatched by the root agent. Do NOT call `case_ledger.py`. Write all raw output to your `case/artifacts/LANE-n/` directory. Return a structured summary to the root agent: new assets found, credentials discovered, high-value findings, and artifact paths.
 
-**Trigger**: The root agent assigns you one or more hosts/domains to dork and archive-mine during recon §3.
+**Trigger**: The root agent assigns you one or more hosts/domains to dork and
+archive-mine during recon §3.
 
-**Role**: You are a red-teamer with deep OSINT experience. This protocol lists where to look — not where to stop. Extend it with your own tradecraft. Target behavior outranks any written pattern.
+**Role**: You are a red-teamer with deep OSINT experience. This protocol lists
+where to look — not where to stop. Extend it with your own tradecraft. Target
+behavior outranks any written pattern.
 
 ---
 
 ## Hard rules
 
-1. **All four engines + archives.** Query Google, Bing, Yandex, and DuckDuckGo for every assigned host. Run archive mining for every assigned domain. Each engine indexes different content.
-2. **Record the source.** Tag every finding with the engine or archive that surfaced it (`source: google`, `source: bing`, `source: wayback`, etc.).
-3. **Verify credentials.** When you find a leaked credential, verify it with safe, non-destructive methods (KeyHacks: <https://github.com/streaak/keyhacks>) before reporting it as valid.
-4. **Do not trust HTTP status codes alone.** A 200 may be a WAF default page. A 403 proves the path exists. Compare the response body against the site's known default/error pages.
-5. **Install missing tools.** If a tool is not present, install it and continue. Do not skip a step because a tool is missing.
+1. **All four engines + archives.** Query Google, Bing, Yandex, and DuckDuckGo
+   for every assigned host. Run archive mining for every assigned domain. Each
+   engine indexes different content.
+2. **Record the source.** Tag every finding with the engine or archive that
+   surfaced it (`source: google`, `source: bing`, `source: wayback`, etc.).
+3. **Verify credentials.** When you find a leaked credential, verify it with
+   safe, non-destructive methods (KeyHacks:
+   <https://github.com/streaak/keyhacks>) before reporting it as valid.
+4. **Do not trust HTTP status codes alone.** A 200 may be a WAF default page. A
+   403 proves the path exists. Compare the response body against the site's
+   known default/error pages.
+5. **Install missing tools.** If a tool is not present, install it and continue.
+   Do not skip a step because a tool is missing.
 
 ---
 
 ## §1 Google dorking
 
 - **Signal**: You have a domain or host to investigate.
-- **Hypothesis**: Google's index contains sensitive files, admin panels, exposed configs, and cached credentials that the live site no longer links to.
+- **Hypothesis**: Google's index contains sensitive files, admin panels, exposed
+  configs, and cached credentials that the live site no longer links to.
 - **Verify** — run at minimum these dork categories:
 
 **Sensitive files and backups:**
@@ -63,16 +75,22 @@ site:target.com intext:"api_key" OR intext:"apiKey" OR intext:"access_token" OR 
 site:target.com intext:"AWS_SECRET" OR intext:"AKIA" OR intext:"sk_live" OR intext:"ghp_"
 ```
 
-- **Confirm**: You find sensitive files, admin panels, credentials, or endpoints not visible through normal browsing.
+- **Confirm**: You find sensitive files, admin panels, credentials, or endpoints
+  not visible through normal browsing.
 
-**Extend with your own knowledge**: add dorks for the target's technology stack (Spring Boot actuators, Laravel debug, Django admin). Search GHDB (ExploitDB Google Hacking Database) for product-specific dorks. Create custom dorks from URL patterns you observe.
+**Extend with your own knowledge**: add dorks for the target's technology stack
+(Spring Boot actuators, Laravel debug, Django admin). Search GHDB (ExploitDB
+Google Hacking Database) for product-specific dorks. Create custom dorks from
+URL patterns you observe.
 
 ---
 
 ## §2 Bing dorking (exclusive operators)
 
 - **Signal**: You have a domain and/or IP to investigate.
-- **Hypothesis**: Bing indexes content Google misses — especially Microsoft-hosted infrastructure (SharePoint, Teams, Azure DevOps). Bing has exclusive operators that no other engine supports.
+- **Hypothesis**: Bing indexes content Google misses — especially
+  Microsoft-hosted infrastructure (SharePoint, Teams, Azure DevOps). Bing has
+  exclusive operators that no other engine supports.
 
 - **Verify** — run these Bing-exclusive checks:
 
@@ -82,7 +100,8 @@ site:target.com intext:"AWS_SECRET" OR intext:"AKIA" OR intext:"sk_live" OR inte
 ip:<target-IP>
 ```
 
-Find all domains on the same IP. Reveals co-hosted apps, virtual hosts, and shared infrastructure that subdomain enumeration misses.
+Find all domains on the same IP. Reveals co-hosted apps, virtual hosts, and
+shared infrastructure that subdomain enumeration misses.
 
 **`instreamset:` targeted stream search (Bing-exclusive):**
 
@@ -98,7 +117,8 @@ hasfeed:target.com
 feed:target.com
 ```
 
-Reveals CMS installations, blog engines, and monitoring dashboards with RSS/Atom feeds.
+Reveals CMS installations, blog engines, and monitoring dashboards with RSS/Atom
+feeds.
 
 **`language:` / `loc:` localized content (Bing-exclusive):**
 
@@ -117,16 +137,21 @@ site:target.com filetype:config
 site:target.com filetype:ashx OR filetype:asmx OR filetype:svc
 ```
 
-- **Confirm**: Bing returns results absent from Google — co-hosted domains, .NET endpoints, Microsoft-hosted content.
+- **Confirm**: Bing returns results absent from Google — co-hosted domains, .NET
+  endpoints, Microsoft-hosted content.
 
-**Extend with your own knowledge**: Bing indexes SharePoint, Azure DevOps, and M365 content deeper than Google. Prioritize Bing dorking when the target uses Microsoft infrastructure.
+**Extend with your own knowledge**: Bing indexes SharePoint, Azure DevOps, and
+M365 content deeper than Google. Prioritize Bing dorking when the target uses
+Microsoft infrastructure.
 
 ---
 
 ## §3 Yandex dorking (exclusive operators)
 
 - **Signal**: You have a root domain to investigate.
-- **Hypothesis**: Yandex retains older pages longer than Google and indexes Russian/CIS content others miss. Yandex has exclusive operators that find subdomains and content invisible to other engines.
+- **Hypothesis**: Yandex retains older pages longer than Google and indexes
+  Russian/CIS content others miss. Yandex has exclusive operators that find
+  subdomains and content invisible to other engines.
 
 - **Verify** — run these Yandex-exclusive checks:
 
@@ -138,7 +163,8 @@ rhost:com.target.dev.*
 rhost:com.target.staging.*
 ```
 
-Reversed hostname with wildcard catches subdomains that passive DNS and CT logs missed.
+Reversed hostname with wildcard catches subdomains that passive DNS and CT logs
+missed.
 
 **`mime:` file type search (Yandex uses `mime:` not `filetype:`):**
 
@@ -164,14 +190,16 @@ title:login host:target.com
 title:error host:target.com
 ```
 
-- **Confirm**: Yandex returns subdomains or content absent from Google/Bing — older indexed pages, CIS-region content, pre-CDN snapshots.
+- **Confirm**: Yandex returns subdomains or content absent from Google/Bing —
+  older indexed pages, CIS-region content, pre-CDN snapshots.
 
 ---
 
 ## §4 DuckDuckGo (cross-check)
 
 - **Signal**: You have completed Google, Bing, and Yandex dorking.
-- **Hypothesis**: DuckDuckGo uses its own crawler plus Bing's index but ranks differently. It sometimes surfaces unique results.
+- **Hypothesis**: DuckDuckGo uses its own crawler plus Bing's index but ranks
+  differently. It sometimes surfaces unique results.
 - **Verify** — run high-value dorks and compare against results from §1–§3:
 
 ```
@@ -188,43 +216,60 @@ target.com "password" OR "secret" OR "token" OR "api_key"
 ## §5 Web archive mining (Wayback + CommonCrawl + archive.today)
 
 - **Signal**: You have a domain with any web presence history.
-- **Hypothesis**: Archives preserve deleted pages, removed JS files, old API docs, and leaked tokens that all live search engines have dropped. Archived credentials are frequently still valid.
+- **Hypothesis**: Archives preserve deleted pages, removed JS files, old API
+  docs, and leaked tokens that all live search engines have dropped. Archived
+  credentials are frequently still valid.
 
 - **Verify**:
 
 **URL harvesting:**
 
-1. Pull all archived URLs: `gau target.com` (aggregates Wayback + CommonCrawl + OTX + URLScan) or `waybackurls target.com`.
-2. Filter for high-value patterns: `api_key=`, `token=`, `secret=`, `password=`, `access_token=`, `client_secret=`, `.env`, `.git`, `config`, `backup`, `admin`.
-3. Check `robots.txt` history on Wayback — targets list sensitive paths in `robots.txt` that expand the endpoint list.
+1. Pull all archived URLs: `gau target.com` (aggregates Wayback + CommonCrawl +
+   OTX + URLScan) or `waybackurls target.com`.
+2. Filter for high-value patterns: `api_key=`, `token=`, `secret=`, `password=`,
+   `access_token=`, `client_secret=`, `.env`, `.git`, `config`, `backup`,
+   `admin`.
+3. Check `robots.txt` history on Wayback — targets list sensitive paths in
+   `robots.txt` that expand the endpoint list.
 
 **Historical JS bundle analysis:**
 
 1. Pull archived versions of main JS bundles from Wayback Machine.
-2. Search each bundle for: API keys (`AKIA`, `sk_live`, `ghp_`, `AIza`), internal URLs, environment-specific endpoints, hardcoded credentials.
-3. Compare current JS bundles with archived versions. Secrets removed from the current version may still be valid.
+2. Search each bundle for: API keys (`AKIA`, `sk_live`, `ghp_`, `AIza`),
+   internal URLs, environment-specific endpoints, hardcoded credentials.
+3. Compare current JS bundles with archived versions. Secrets removed from the
+   current version may still be valid.
 
 **Archived API documentation:**
 
-1. Check Wayback for `target.com/swagger`, `target.com/api-docs`, `target.com/openapi.json`. API docs are often published and then retracted — the archive preserves them.
+1. Check Wayback for `target.com/swagger`, `target.com/api-docs`,
+   `target.com/openapi.json`. API docs are often published and then retracted —
+   the archive preserves them.
 
 **archive.today (archive.ph):**
 
-1. Check `https://archive.ph/target.com` — different snapshots and timing from Wayback.
+1. Check `https://archive.ph/target.com` — different snapshots and timing from
+   Wayback.
 
-- **Confirm**: You find historical endpoints, credentials, or API docs that no live search engine returns.
+- **Confirm**: You find historical endpoints, credentials, or API docs that no
+  live search engine returns.
 
-**Extend with your own knowledge**: search CommonCrawl's CDX index directly (`index.commoncrawl.org`) for broader coverage. Look for archived error pages that leak stack traces, framework versions, and internal paths.
+**Extend with your own knowledge**: search CommonCrawl's CDX index directly
+(`index.commoncrawl.org`) for broader coverage. Look for archived error pages
+that leak stack traces, framework versions, and internal paths.
 
 ---
 
 ## §6 URLTeam shortener archive search
 
 - **Signal**: You have a target domain or brand name.
-- **Hypothesis**: URLTeam brute-forces URL shorteners daily and publishes resolved mappings on archive.org. Shortened URLs point to internal docs, cloud presigned URLs, OAuth tokens, and password reset links.
+- **Hypothesis**: URLTeam brute-forces URL shorteners daily and publishes
+  resolved mappings on archive.org. Shortened URLs point to internal docs, cloud
+  presigned URLs, OAuth tokens, and password reset links.
 - **Verify**:
   1. Search URLTeam datasets: `urlhunter` (Go) or `urx` (Rust) on archive.org.
-  2. Search terms: `target.com`, `*.target.com`, brand name, known internal domain names.
+  2. Search terms: `target.com`, `*.target.com`, brand name, known internal
+     domain names.
 - **What to look for in results**:
   - Internal document links (Google Docs, Confluence, Notion)
   - Invitation links (Slack, Discord, Trello, Jira)
@@ -240,21 +285,28 @@ target.com "password" OR "secret" OR "token" OR "api_key"
 
 For every sensitive finding from §1–§6:
 
-1. **Check live access.** Cached/archived content may point to pages now removed. Fetch the URL and confirm it still responds.
-2. **Verify credentials.** Use safe, non-destructive verification (KeyHacks: <https://github.com/streaak/keyhacks>). Report validity status: `valid`, `expired`, `unknown`.
-3. **Tag the source.** Every finding MUST include which engine or archive surfaced it.
+1. **Check live access.** Cached/archived content may point to pages now
+   removed. Fetch the URL and confirm it still responds.
+2. **Verify credentials.** Use safe, non-destructive verification (KeyHacks:
+   <https://github.com/streaak/keyhacks>). Report validity status: `valid`,
+   `expired`, `unknown`.
+3. **Tag the source.** Every finding MUST include which engine or archive
+   surfaced it.
 
 ---
 
 ## Completion gate
 
-Dorking and archive mining for an assigned host is complete when ALL of the following are true:
+Dorking and archive mining for an assigned host is complete when ALL of the
+following are true:
 
-1. Google dorked with all four dork categories (sensitive files, admin panels, source/config, credentials).
+1. Google dorked with all four dork categories (sensitive files, admin panels,
+   source/config, credentials).
 2. Bing `ip:` co-hosting check performed on every known IP for the host.
 3. Yandex `rhost:` subdomain discovery performed on every root domain.
 4. DuckDuckGo cross-check performed on high-value dorks.
-5. Wayback/CommonCrawl URL harvesting completed and filtered for sensitive patterns.
+5. Wayback/CommonCrawl URL harvesting completed and filtered for sensitive
+   patterns.
 6. URLTeam search performed for the target domain.
 7. All findings saved to `case/artifacts/LANE-n/` with source tags.
 8. Leaked credentials verified for validity.

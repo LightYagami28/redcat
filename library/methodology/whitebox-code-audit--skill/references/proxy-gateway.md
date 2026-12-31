@@ -158,6 +158,7 @@ Response ← Filter1 ← Filter2 ← ... ← FilterN ← Backend
 1. What parser differentials exist between proxy and backend?
 2. Can request smuggling desync the connection?
 3. Are internal routing headers spoofable from external requests?
-4. Does the proxy correctly enforce access controls that can't be bypassed via normalization?
+4. Does the proxy correctly enforce access controls that can't be bypassed via
+   normalization?
 5. Can the cache be poisoned to serve malicious content to other users?
 6. What happens when the proxy encounters malformed requests?

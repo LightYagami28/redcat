@@ -10,9 +10,13 @@ metadata:
 
 # LangChain Python (v1.2-focused)
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Practical workflow for building reliable LangChain systems with **correct 1.x APIs** and strong multi-agent design.
+Practical workflow for building reliable LangChain systems with **correct 1.x
+APIs** and strong multi-agent design.
 
 ## When to activate
 
@@ -26,12 +30,15 @@ Practical workflow for building reliable LangChain systems with **correct 1.x AP
 
 ## Version baseline (important)
 
-Assume **LangChain 1.2.x** semantics unless user explicitly requests another version.
+Assume **LangChain 1.2.x** semantics unless user explicitly requests another
+version.
 
 - Prefer `from langchain.agents import create_agent`
-- Prefer middleware-based dynamics (`dynamic_prompt`, `wrap_model_call`, `wrap_tool_call`)
+- Prefer middleware-based dynamics (`dynamic_prompt`, `wrap_model_call`,
+  `wrap_tool_call`)
 - Use `Command(update=...)` for state updates in tools/handoffs
-- Treat old `langgraph.prebuilt.create_react_agent` snippets as migration candidates
+- Treat old `langgraph.prebuilt.create_react_agent` snippets as migration
+  candidates
 
 If uncertain, load `references/version-scope.md` first.
 
@@ -39,14 +46,16 @@ If uncertain, load `references/version-scope.md` first.
 
 ## Recommended workflow
 
-1. **Scope**: identify version, providers, and required capabilities (single agent vs multi-agent).
+1. **Scope**: identify version, providers, and required capabilities (single
+   agent vs multi-agent).
 2. **Choose architecture**:
    - Single agent for simple tasks and small toolsets
    - Subagents for domain separation and centralized coordination
    - Handoffs for sequential/user-facing state transitions
    - LangGraph custom workflow for deterministic control gates
 3. **Define tools** with strong names, typed signatures, and clear docstrings.
-4. **Engineer context** via middleware (prompt/tool/model/response format selection).
+4. **Engineer context** via middleware (prompt/tool/model/response format
+   selection).
 5. **Add memory/persistence** with checkpointer/store only where needed.
 6. **Harden** with error middleware, interrupts (HITL), and traceability.
 7. **Verify version correctness** (no legacy imports/patterns).
@@ -55,8 +64,10 @@ If uncertain, load `references/version-scope.md` first.
 
 ## Multi-agent design rules
 
-- **Subagents**: supervisor calls specialists as tools; great for domain boundaries.
-- **Handoffs**: tool-driven state transitions; best for staged conversational workflows.
+- **Subagents**: supervisor calls specialists as tools; great for domain
+  boundaries.
+- **Handoffs**: tool-driven state transitions; best for staged conversational
+  workflows.
 - **Router**: classification + dispatch for fast parallel domain fan-out.
 - **Skills**: on-demand context loading while one main agent remains in control.
 
@@ -64,13 +75,15 @@ When implementing handoffs:
 
 - Keep message history valid (tool-call and ToolMessage pairing).
 - Use `Command.PARENT` only when explicit parent-graph routing is required.
-- Pass minimal context between agents; summarize rather than dumping internal traces.
+- Pass minimal context between agents; summarize rather than dumping internal
+  traces.
 
 ---
 
 ## Tavily integration guidance
 
-Use Tavily as a focused retrieval/search tool, not as a blanket dependency for every agent.
+Use Tavily as a focused retrieval/search tool, not as a blanket dependency for
+every agent.
 
 - Add Tavily mainly to research subagents.
 - Keep `max_results` and depth bounded to control token/latency costs.
@@ -103,9 +116,14 @@ Load `references/tavily-integration.md` for concrete patterns.
 
 Load on demand:
 
-- `references/version-scope.md` — 1.2 scope, migration-critical rules, changelog highlights
+- `references/version-scope.md` — 1.2 scope, migration-critical rules, changelog
+  highlights
 - `references/multi-agent-patterns.md` — pattern selection and tradeoffs
-- `references/handoffs-and-command.md` — state-machine handoffs, `Command`, message validity
-- `references/subagents-supervisor.md` — supervisor/subagent layering and information flow
-- `references/tavily-integration.md` — LangChain + Tavily setup and practical constraints
-- `references/api-cheatsheet.md` — fast API checklist for `create_agent`, `ToolRuntime`, `Command`
+- `references/handoffs-and-command.md` — state-machine handoffs, `Command`,
+  message validity
+- `references/subagents-supervisor.md` — supervisor/subagent layering and
+  information flow
+- `references/tavily-integration.md` — LangChain + Tavily setup and practical
+  constraints
+- `references/api-cheatsheet.md` — fast API checklist for `create_agent`,
+  `ToolRuntime`, `Command`

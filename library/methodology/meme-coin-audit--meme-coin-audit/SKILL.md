@@ -5,24 +5,31 @@ description: Meme coin and token security audit — rug pull detection (honeypot
 
 # MEME COIN & TOKEN SECURITY AUDIT
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Fast-kill rug pull detection and deep token security analysis for EVM and Solana meme coins.
+Fast-kill rug pull detection and deep token security analysis for EVM and Solana
+meme coins.
 
 ---
 
 ## PRE-DIVE KILL SIGNALS
 
-Check these BEFORE reading a single line of code. If any are true, skip the audit — the token is likely a rug or not worth the time.
+Check these BEFORE reading a single line of code. If any are true, skip the
+audit — the token is likely a rug or not worth the time.
 
 ### Hard Kills (Skip Immediately)
 
-- **Contract not verified** on Etherscan/Solscan → Cannot audit source = cannot trust
+- **Contract not verified** on Etherscan/Solscan → Cannot audit source = cannot
+  trust
 - **Deployer wallet** has history of rug pulls (check Etherscan deployer page)
 - **Token age < 1 hour** AND no known team → Too early, wait for more data
 - **Mint authority retained** (Solana) AND no cap → Infinite mint = certain rug
 - **Freeze authority retained** (Solana) on meme coin → Honeypot confirmed
-- **Transfer hook present** (Token-2022) with mutable hook program → Honeypot vector
+- **Transfer hook present** (Token-2022) with mutable hook program → Honeypot
+  vector
 - **Permanent delegate** extension (Token-2022) → Can steal all holder tokens
 
 ### Soft Kills (Proceed with Extreme Caution)
@@ -61,7 +68,8 @@ grep -rn "function mint\|_mint(\|_balances\[.*\] +=" src/ --include="*.sol" | gr
 grep -rn "MintTo\|mint_to\|mint_authority" src/ --include="*.rs" | grep -v "test\|target"
 ```
 
-**Kill if:** MAX_SUPPLY enforced in every mint path, or mint function removed entirely.
+**Kill if:** MAX_SUPPLY enforced in every mint path, or mint function removed
+entirely.
 
 ### 2. HONEYPOT / TRANSFER RESTRICTION
 >
@@ -104,7 +112,8 @@ grep -rn "function set.*Fee" -A5 src/ --include="*.sol" | grep -v "require\|MAX\
 grep -rn "migrateLP\|emergencyWithdraw\|\.sync()\|setPair\|setRouter" src/ --include="*.sol"
 ```
 
-**Kill if:** LP tokens burned to dead address, no migration function, no pair setter.
+**Kill if:** LP tokens burned to dead address, no migration function, no pair
+setter.
 
 ### 5. BONDING CURVE MANIPULATION
 >
@@ -141,7 +150,8 @@ grep -rn "set_authority.*None" src/ --include="*.rs"  # Good sign: revocation
 grep -rn "renounceOwnership.*override\|_shadowAdmin\|_backupOwner\|selfdestruct" src/ --include="*.sol"
 ```
 
-**Kill if:** renounceOwnership NOT overridden, no second admin role, no selfdestruct.
+**Kill if:** renounceOwnership NOT overridden, no second admin role, no
+selfdestruct.
 
 ### 8. SANDWICH AMPLIFICATION BY DESIGN
 >
@@ -314,6 +324,9 @@ When you don't have source code, check on-chain:
 
 For deep dives into specific areas:
 
-- `web3/10-meme-coin-bugs.md` — All 8 bug classes with full code examples and variants
-- `web3/11-solana-token-audit.md` — Solana-specific: SPL authorities, Token-2022, pump.fun, Raydium, Jupiter
-- `web3/12-dex-lp-attacks.md` — DEX & LP manipulation patterns (sandwich, pool sniping, CL position attacks)
+- `web3/10-meme-coin-bugs.md` — All 8 bug classes with full code examples and
+  variants
+- `web3/11-solana-token-audit.md` — Solana-specific: SPL authorities,
+  Token-2022, pump.fun, Raydium, Jupiter
+- `web3/12-dex-lp-attacks.md` — DEX & LP manipulation patterns (sandwich, pool
+  sniping, CL position attacks)

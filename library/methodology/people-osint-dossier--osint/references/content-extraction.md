@@ -6,7 +6,8 @@ When you find a content platform (YouTube, podcast, blog, conference talks) -
 ## Principle
 
 Content platforms are the richest source for psychoprofile and real personality.
-LinkedIn is a resume. Instagram is a highlight reel. YouTube/podcasts are unfiltered.
+LinkedIn is a resume. Instagram is a highlight reel. YouTube/podcasts are
+unfiltered.
 
 A person talking for 20 minutes on camera reveals more than 100 LinkedIn posts.
 

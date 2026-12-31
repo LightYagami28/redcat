@@ -1,6 +1,8 @@
 # CLI Reversing Tools Guide
 
-Guide for using CLI-based reverse engineering tools (radare2/rizin, Ghidra headless) to perform deep binary analysis on iOS Mach-O binaries. The output from these tools is fed to the LLM for automated analysis.
+Guide for using CLI-based reverse engineering tools (radare2/rizin, Ghidra
+headless) to perform deep binary analysis on iOS Mach-O binaries. The output
+from these tools is fed to the LLM for automated analysis.
 
 ## Tool Overview
 
@@ -14,7 +16,8 @@ Guide for using CLI-based reverse engineering tools (radare2/rizin, Ghidra headl
 
 ## radare2 / rizin
 
-radare2 (r2) and rizin (rz) are open-source reverse engineering frameworks. rizin is a fork with improved UX. Commands are nearly identical.
+radare2 (r2) and rizin (rz) are open-source reverse engineering frameworks.
+rizin is a fork with improved UX. Commands are nearly identical.
 
 ### Installation
 
@@ -250,10 +253,13 @@ When analyzing disassembly/decompilation output, the LLM should:
 1. **Identify security-sensitive functions** — auth, crypto, network, keychain
 2. **Trace data flow** — how secrets move from storage to network calls
 3. **Find hardcoded values** — constants used in crypto, auth, API calls
-4. **Detect anti-tampering** — jailbreak detection, debugger detection, integrity checks
+4. **Detect anti-tampering** — jailbreak detection, debugger detection,
+   integrity checks
 5. **Map the attack surface** — exported functions, URL handlers, IPC endpoints
-6. **Identify obfuscation** — encrypted strings, dynamic class loading, reflection
-7. **Flag dangerous patterns** — disabled cert pinning, weak crypto, hardcoded credentials
+6. **Identify obfuscation** — encrypted strings, dynamic class loading,
+   reflection
+7. **Flag dangerous patterns** — disabled cert pinning, weak crypto, hardcoded
+   credentials
 
 ### Analysis report format
 

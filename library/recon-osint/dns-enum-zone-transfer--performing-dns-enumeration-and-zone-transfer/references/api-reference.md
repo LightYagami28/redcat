@@ -58,6 +58,7 @@
 ## References
 
 - [dnspython Documentation](https://dnspython.readthedocs.io/)
-- [OWASP DNS Enumeration](https://owasp.org/www-community/attacks/DNS_Enumeration)
+- [OWASP DNS
+  Enumeration](https://owasp.org/www-community/attacks/DNS_Enumeration)
 - [SecLists](https://github.com/danielmiessler/SecLists)
 - [Amass OWASP](https://github.com/owasp-amass/amass)

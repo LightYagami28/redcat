@@ -23,7 +23,8 @@ PowerShell / .NET / VBScript / JScript
     AMSI_RESULT (Clean / Malware / Not Detected)
 ```
 
-**Key insight**: Patching `AmsiScanBuffer` to always return "clean" bypasses all AMSI-enabled scanning.
+**Key insight**: Patching `AmsiScanBuffer` to always return "clean" bypasses all
+AMSI-enabled scanning.
 
 ---
 
@@ -31,7 +32,8 @@ PowerShell / .NET / VBScript / JScript
 
 ### Concept
 
-Overwrite the first bytes of `AmsiScanBuffer` so it returns `AMSI_RESULT_CLEAN` (0) immediately.
+Overwrite the first bytes of `AmsiScanBuffer` so it returns `AMSI_RESULT_CLEAN`
+(0) immediately.
 
 ### PowerShell Implementation (Obfuscated)
 
@@ -207,7 +209,8 @@ Private Declare PtrSafe Function CreateThread Lib "kernel32" (...)
 
 ### AMSI COM Server Hijack
 
-AMSI uses a COM object (CLSID `{fdb00e52-a214-4aa1-8fba-4357bb0072ec}`). Redirecting it disables AMSI.
+AMSI uses a COM object (CLSID `{fdb00e52-a214-4aa1-8fba-4357bb0072ec}`).
+Redirecting it disables AMSI.
 
 ```cmd
 # Create registry redirect (per-user, no admin needed)
@@ -236,7 +239,8 @@ SetThreadContext(hThread, ref ctx);
 AddVectoredExceptionHandler(1, ExceptionHandler);
 ```
 
-**Advantage**: No code patching, passes memory integrity checks used by some EDRs.
+**Advantage**: No code patching, passes memory integrity checks used by some
+EDRs.
 
 ---
 

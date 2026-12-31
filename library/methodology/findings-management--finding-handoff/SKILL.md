@@ -6,19 +6,31 @@ tags: [worker]
 
 # Finding Handoff
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Generate concise, actionable finding file pentester can use to quickly validate vuln. NOT a platform report — internal handoff for rapid human review and reproduction. Output is structured markdown file plus organized Caido Replay collection (for web vulns).
+Generate concise, actionable finding file pentester can use to quickly validate
+vuln. NOT a platform report — internal handoff for rapid human review and
+reproduction. Output is structured markdown file plus organized Caido Replay
+collection (for web vulns).
 
 ## Reconnaissance & Detection
 
 Before generating handoff, confirm finding meets entry criteria.
 
-- **Bug-triage agent returned TRUE_POSITIVE** — dedicated `bug-triage` agent independently verified finding. Specialists no longer self-triage; verification gate handled by separate agent with no confirmation bias
-- **HTTP evidence captured** — for web vulns, relevant requests/responses exist in Caido HTTP History
-- **Exploitation evidence exists** — extracted data, unauthorized actions performed, or code execution output available
+- **Bug-triage agent returned TRUE_POSITIVE** — dedicated `bug-triage` agent
+  independently verified finding. Specialists no longer self-triage;
+  verification gate handled by separate agent with no confirmation bias
+- **HTTP evidence captured** — for web vulns, relevant requests/responses exist
+  in Caido HTTP History
+- **Exploitation evidence exists** — extracted data, unauthorized actions
+  performed, or code execution output available
 - **Scope confirmed** — target asset in scope for engagement
-- **Not duplicate** — fingerprint absent from `${user_config.workspace}/state/finding-discord/notified.jsonl` (cross-hunt registry). Lower-severity prior row → UPGRADE path, not duplicate
+- **Not duplicate** — fingerprint absent from
+  `${user_config.workspace}/state/finding-discord/notified.jsonl` (cross-hunt
+  registry). Lower-severity prior row → UPGRADE path, not duplicate
 
 ### Pre-Handoff Deduplication Check
 
@@ -34,10 +46,14 @@ DISP=$(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lib/finding_registry.py \
 Disposition values:
 
 - `alert` — no prior row; proceed to Step 1
-- `skip` — already alerted at equal/higher severity; STOP, do not generate handoff
-- `upgrade:<prior-severity>` — prior row at lower severity; proceed, Step 7 emits UPGRADE alert
+- `skip` — already alerted at equal/higher severity; STOP, do not generate
+  handoff
+- `upgrade:<prior-severity>` — prior row at lower severity; proceed, Step 7
+  emits UPGRADE alert
 
-Consolidation rule: same fingerprint = same bug. Distinct root causes on same endpoint+class collapse — merge evidence into the existing finding file instead of creating new.
+Consolidation rule: same fingerprint = same bug. Distinct root causes on same
+endpoint+class collapse — merge evidence into the existing finding file instead
+of creating new.
 
 ## Exploitation Decision Tree
 
@@ -58,9 +74,18 @@ Consolidation rule: same fingerprint = same bug. Distinct root causes on same en
 
 > **Env contract**: Skill assumes `OPENHUNT_ENV=prod` (default — `${OPENHUNT_ENV:-prod}` literal in gate code). Dev/test invocations MUST `export OPENHUNT_ENV=local` to bypass G3 bounty hard-abort. `HUNT_ID` MUST be exported by setupHunt or dispatcher — it is written to `notified.jsonl` for per-hunt audit. Empty `HUNT_ID` is non-fatal but degrades analytics.
 
-1. **Run false-positive-check gate.** Invoke `false-positive-check` skill on finding. Restate vuln claim precisely: bug, root cause, trigger, impact. Follow standard or deep verification path. Verdict FALSE POSITIVE → stop, report reason. Only TRUE POSITIVE proceed. Cross-ref: `${CLAUDE_PLUGIN_ROOT}/skills/false-positive-check/SKILL.md`.
+1. **Run false-positive-check gate.** Invoke `false-positive-check` skill on
+   finding. Restate vuln claim precisely: bug, root cause, trigger, impact.
+   Follow standard or deep verification path. Verdict FALSE POSITIVE → stop,
+   report reason. Only TRUE POSITIVE proceed. Cross-ref:
+   `${CLAUDE_PLUGIN_ROOT}/skills/false-positive-check/SKILL.md`.
 
-2. **Classify severity + vuln_class + compute fingerprint.** Assign priority via `vulnerability-rating` skill Severity Decision Algorithm (P1–P5). No inflation. Below P4 → not worth handoff. Assign canonical Bugcrowd VRT slug from `scripts/lib/vrt-slugs.json` (overview: `${CLAUDE_PLUGIN_ROOT}/skills/vulnerability-rating/references/vrt-slugs.md`). Compute fingerprint:
+2. **Classify severity + vuln_class + compute fingerprint.** Assign priority via
+   `vulnerability-rating` skill Severity Decision Algorithm (P1–P5). No
+   inflation. Below P4 → not worth handoff. Assign canonical Bugcrowd VRT slug
+   from `scripts/lib/vrt-slugs.json` (overview:
+   `${CLAUDE_PLUGIN_ROOT}/skills/vulnerability-rating/references/vrt-slugs.md`).
+   Compute fingerprint:
 
    ```bash
    FINGERPRINT=$(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lib/finding_fingerprint.py \
@@ -69,7 +94,11 @@ Consolidation rule: same fingerprint = same bug. Distinct root causes on same en
 
    Validate failure → ABORT. Read `${user_config.workspace}/config/program-policy.json` `excludedVulnerabilityTypes` for Step 3 G4. Cross-ref: `${CLAUDE_PLUGIN_ROOT}/skills/vulnerability-rating/SKILL.md`.
 
-3. **Pre-Alert Validation Gate (MANDATORY — runs before file write).** Fail-closed. Single python invocation reads `program-policy.json` + `program-bounty.json` + `scope.json` and emits JSON disposition. Bounty/cap derived inline via `scope_match` (fnmatch + CIDR) — caller does NOT pre-resolve these.
+3. **Pre-Alert Validation Gate (MANDATORY — runs before file write).**
+   Fail-closed. Single python invocation reads `program-policy.json` +
+   `program-bounty.json` + `scope.json` and emits JSON disposition. Bounty/cap
+   derived inline via `scope_match` (fnmatch + CIDR) — caller does NOT
+   pre-resolve these.
 
    ```bash
    GATE_JSON=$(python3 -c "$(cat <<'PY'
@@ -163,7 +192,8 @@ Consolidation rule: same fingerprint = same bug. Distinct root causes on same en
 
    `EXCLUDED_JSON` = `program-policy.json.excludedVulnerabilityTypes` (JSON-serialized). `ASSET_MAX_SEVERITY` = scope.json asset's `maxSeverity` (`""` if uncapped). `OPENHUNT_ENV=local` bypasses G3 only.
 
-3.5. **Atomic fingerprint claim (ALERT/UPGRADE only).** Prevents hook ↔ skill race:
+3.5. **Atomic fingerprint claim (ALERT/UPGRADE only).** Prevents hook ↔ skill
+race:
 
    ```bash
    if [ "$VERDICT" = "ALERT" ] || [ "$VERDICT" = "UPGRADE" ]; then
@@ -178,9 +208,15 @@ Consolidation rule: same fingerprint = same bug. Distinct root causes on same en
 
    `claim` returns `claimed` on first writer, `skip` on subsequent. TTL=120s; stale pending rows reclaimable.
 
-1. **Ensure output dir exists.** Create findings output dir if missing. Primary path: `${user_config.workspace}/findings/pending-validation/`. If `${user_config.workspace}/` doesn't exist (local testing, validation environments), use `./findings/pending-validation/` in cwd. Run `mkdir -p <chosen-path>`.
+1. **Ensure output dir exists.** Create findings output dir if missing. Primary
+   path: `${user_config.workspace}/findings/pending-validation/`. If
+   `${user_config.workspace}/` doesn't exist (local testing, validation
+   environments), use `./findings/pending-validation/` in cwd. Run `mkdir -p
+   <chosen-path>`.
 
-2. **Generate or update the finding file (dedup by fingerprint — NEVER duplicate).** One vuln = one file across the whole engagement. Before writing, locate any existing file for this `$FINGERPRINT`:
+2. **Generate or update the finding file (dedup by fingerprint — NEVER
+   duplicate).** One vuln = one file across the whole engagement. Before
+   writing, locate any existing file for this `$FINGERPRINT`:
 
    ```bash
    EXISTING=$(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lib/finding_registry.py lookup "$FINGERPRINT" \
@@ -192,8 +228,19 @@ Consolidation rule: same fingerprint = same bug. Distinct root causes on same en
    fi
    ```
 
-   - **EXISTING found** → UPDATE that file in place: Read it, merge the NEW evidence (added reproduction steps, Caido request/response IDs, impact detail) into the existing sections — do NOT append a second copy of unchanged content, do NOT create a second file. Keep its directory (never pull a file out of `confirmed/`). If the new `EFFECTIVE_SEVERITY` is HIGHER than the file's current severity: update the `**Severity**` field AND `mv` the `P<sev>-` filename prefix to match, then `finding_registry.py register-upgrade`.
-   - **No EXISTING** → write a new file `${user_config.workspace}/findings/pending-validation/P<severity>-FINDING-<YYYYMMDD>-<slug>.md` (e.g., `P1-FINDING-20260329-idor-user-profile.md`) using the template below. `EFFECTIVE_SEVERITY` (post-cap) sets the filename prefix + Severity field.
+   - **EXISTING found** → UPDATE that file in place: Read it, merge the NEW
+     evidence (added reproduction steps, Caido request/response IDs, impact
+     detail) into the existing sections — do NOT append a second copy of
+     unchanged content, do NOT create a second file. Keep its directory (never
+     pull a file out of `confirmed/`). If the new `EFFECTIVE_SEVERITY` is HIGHER
+     than the file's current severity: update the `**Severity**` field AND `mv`
+     the `P<sev>-` filename prefix to match, then `finding_registry.py
+     register-upgrade`.
+   - **No EXISTING** → write a new file
+     `${user_config.workspace}/findings/pending-validation/P<severity>-FINDING-<YYYYMMDD>-<slug>.md`
+     (e.g., `P1-FINDING-20260329-idor-user-profile.md`) using the template
+     below. `EFFECTIVE_SEVERITY` (post-cap) sets the filename prefix + Severity
+     field.
 
    **Real evidence only — ZERO placeholders.** Replace EVERY `[...]` token in the template with the real captured value: exact URLs, params, headers, payloads, real Caido request/response IDs, real response excerpts. NEVER ship a finding containing template brackets, `TODO`/`FIXME`, invented hosts/IDs, or fabricated output. The `evidence-integrity-guard` PreToolUse hook rejects any finding write still holding placeholders. Evidence = the minimum real bytes that prove exploitation.
 
@@ -245,12 +292,16 @@ Consolidation rule: same fingerprint = same bug. Distinct root causes on same en
    - [ ] [Edge cases to confirm]
    ```
 
-3. **Create Caido Replay Collection (web vulns only).** Follow `caido-replay` skill methodology to create evidence-quality Replay Collection. Cross-ref: `${CLAUDE_PLUGIN_ROOT}/skills/caido-replay/SKILL.md`.
+3. **Create Caido Replay Collection (web vulns only).** Follow `caido-replay`
+   skill methodology to create evidence-quality Replay Collection. Cross-ref:
+   `${CLAUDE_PLUGIN_ROOT}/skills/caido-replay/SKILL.md`.
 
    Collection MUST:
-   - Be named per convention: `[PV] [<severity>] <Bug Class> — <host> <endpoint>` (e.g., `[PV] [P2] IDOR — api.target.com /api/users/:id`)
+   - Be named per convention: `[PV] [<severity>] <Bug Class> — <host>
+     <endpoint>` (e.g., `[PV] [P2] IDOR — api.target.com /api/users/:id`)
    - Have sessions numbered `01`, `02`, etc. with descriptive names
-   - Have every session containing completed request+response pair (no empty sessions)
+   - Have every session containing completed request+response pair (no empty
+     sessions)
    - Tell exploitation story when walked top-to-bottom by tester
 
    Use workflow from caido-replay skill: `replay` to atomically create sessions with durable entries, `move-session` to place in collection, `rename-session` with zero-padded step numbers. Do NOT use `create-session` + `execute-session` (ghost entry bug — entries not persisted). See caido-replay skill for complete methodology, collection patterns, worked examples.
@@ -259,16 +310,28 @@ Consolidation rule: same fingerprint = same bug. Distinct root causes on same en
 
    Before generating submission report for any mass assignment finding:
 
-   - [ ] Confirmed field is NOT sent by app UI (checked HTTP History for browser-initiated requests)
-   - [ ] Confirmed field is NOT referenced in any JS bundle form/payload construction
-   - [ ] Confirmed field is NOT accessible via any UI page calling same endpoint (checked multiple pages, not one tested)
-   - [ ] Cited HTTPQL query used and result (no browser-initiated requests found containing field)
+   - [ ] Confirmed field is NOT sent by app UI (checked HTTP History for
+     browser-initiated requests)
+   - [ ] Confirmed field is NOT referenced in any JS bundle form/payload
+     construction
+   - [ ] Confirmed field is NOT accessible via any UI page calling same endpoint
+     (checked multiple pages, not one tested)
+   - [ ] Cited HTTPQL query used and result (no browser-initiated requests found
+     containing field)
 
    If any checkbox can't be checked, finding must go back to specialist for UI verification before report generated.
 
-4. **Verify handoff.** Read finding file back, confirm all sections present. Caido collection created → list collections to confirm exists with named sessions. Confirm reproduction steps would work from scratch in clean session.
+4. **Verify handoff.** Read finding file back, confirm all sections present.
+   Caido collection created → list collections to confirm exists with named
+   sessions. Confirm reproduction steps would work from scratch in clean
+   session.
 
-5. **Send Discord notification.** Conditional on Step 3 verdict ∈ {`ALERT`, `UPGRADE`} AND Step 3.5 claim succeeded. SKIP verdict: still append a SKIP row to registry but no POST. Build payload with `python3 json.dumps` then defang every URL field via `scripts/lib/defang.py` BEFORE POST. Defang rules: `http`→`hxxp`, `https`→`hxxps`, dots in URL → `[.]`. Defang idempotent. NEVER defang the webhook endpoint URL itself.
+5. **Send Discord notification.** Conditional on Step 3 verdict ∈ {`ALERT`,
+   `UPGRADE`} AND Step 3.5 claim succeeded. SKIP verdict: still append a SKIP
+   row to registry but no POST. Build payload with `python3 json.dumps` then
+   defang every URL field via `scripts/lib/defang.py` BEFORE POST. Defang rules:
+   `http`→`hxxp`, `https`→`hxxps`, dots in URL → `[.]`. Defang idempotent. NEVER
+   defang the webhook endpoint URL itself.
 
    For `VERDICT=SKIP`, register audit row (no POST):
 
@@ -381,7 +444,8 @@ Consolidation rule: same fingerprint = same bug. Distinct root causes on same en
    - **Severity:** P[1-4] (effective, post-cap)
    - **Fingerprint:** [16-hex]
    - **Alert Disposition:** ALERT | UPGRADE | SKIP | ABORT
-   - **Finding file:** `${user_config.workspace}/findings/pending-validation/P<severity>-FINDING-<YYYYMMDD>-<slug>.md`
+   - **Finding file:**
+     `${user_config.workspace}/findings/pending-validation/P<severity>-FINDING-<YYYYMMDD>-<slug>.md`
    - **Caido Collection:** [name] (or N/A)
    - **Discord Message ID:** [from notified.jsonl] (or `n/a — skipped/aborted`)
 

@@ -1,6 +1,8 @@
 # Browser Recipes — Parameterized Workflow Templates
 
-Recipes are Markdown templates with parameter placeholders that encode reusable browser task patterns. They're the composable building blocks for browser automation.
+Recipes are Markdown templates with parameter placeholders that encode reusable
+browser task patterns. They're the composable building blocks for browser
+automation.
 
 ## Format
 
@@ -26,11 +28,14 @@ defaults:
 
 ## Parameters
 
-- **`{PROMPT}`** — injected from the user's input. Always included as the final section.
+- **`{PROMPT}`** — injected from the user's input. Always included as the final
+  section.
 - **`{URL}`** — target URL, commonly provided by the user.
-- **`{param}`** — any custom parameter defined in `defaults`. User can override at invocation.
+- **`{param}`** — any custom parameter defined in `defaults`. User can override
+  at invocation.
 
-Parameters are resolved by simple string replacement. Unresolved parameters (no default and no user input) are left as-is for the executing agent to interpret.
+Parameters are resolved by simple string replacement. Unresolved parameters (no
+default and no user input) are left as-is for the executing agent to interpret.
 
 ## Frontmatter Fields
 

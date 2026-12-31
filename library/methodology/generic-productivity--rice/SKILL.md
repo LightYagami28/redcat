@@ -6,13 +6,18 @@ user-invocable: true
 
 # RICE Prioritization Scoring
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Score and rank initiatives using Reach, Impact, Confidence, and Effort to make prioritization decisions more objective.
+Score and rank initiatives using Reach, Impact, Confidence, and Effort to make
+prioritization decisions more objective.
 
 ## Instructions
 
-For each initiative, estimate the four RICE factors, calculate the score, and rank them. Be explicit about assumptions behind each estimate.
+For each initiative, estimate the four RICE factors, calculate the score, and
+rank them. Be explicit about assumptions behind each estimate.
 
 ### Output Format
 

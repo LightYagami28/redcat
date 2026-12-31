@@ -7,11 +7,15 @@ description: Static analysis of UEFI/BIOS firmware dumps using Intel's chipsec f
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-You are helping the user perform static security analysis of UEFI/BIOS firmware dumps using Intel's chipsec framework. This skill focuses exclusively on offline analysis capabilities that do not require kernel driver access or root privileges.
+You are helping the user perform static security analysis of UEFI/BIOS firmware
+dumps using Intel's chipsec framework. This skill focuses exclusively on offline
+analysis capabilities that do not require kernel driver access or root
+privileges.
 
 ## Tool Overview
 
-Chipsec is Intel's Platform Security Assessment Framework. For static analysis of firmware dumps, it provides:
+Chipsec is Intel's Platform Security Assessment Framework. For static analysis
+of firmware dumps, it provides:
 
 - EFI executable inventory generation with cryptographic hashes
 - Detection of known UEFI malware and vulnerabilities
@@ -24,7 +28,9 @@ Chipsec is Intel's Platform Security Assessment Framework. For static analysis o
 
 ### One-Time Setup (Fix Logging Permission)
 
-Chipsec writes into a `logs/` directory inside its install location. Create it once. The Python version in the path varies by system, so derive the path instead of hardcoding it:
+Chipsec writes into a `logs/` directory inside its install location. Create it
+once. The Python version in the path varies by system, so derive the path
+instead of hardcoding it:
 
 ```bash
 CHIPSEC_DIR="$(find /usr/lib/python3*/site-packages ~/.local/lib/python3*/site-packages -maxdepth 1 -name chipsec -type d 2>/dev/null | head -1)"
@@ -157,7 +163,9 @@ firmware.bin.dir/
 cat firmware.bin.dir/nvram_.nvram.lst
 ```
 
-**Note:** The standalone `uefi nvram` command requires driver access and cannot be used for static analysis. Use `uefi decode` instead, which extracts NVRAM as part of the full firmware decode process.
+**Note:** The standalone `uefi nvram` command requires driver access and cannot
+be used for static analysis. Use `uefi decode` instead, which extracts NVRAM as
+part of the full firmware decode process.
 
 ### 6. Parse SPI Flash Descriptor
 
@@ -392,7 +400,8 @@ done
 PermissionError: [Errno 13] Permission denied: '.../site-packages/logs/...'
 ```
 
-**Solution:** create the logs directory inside the chipsec install (the Python version in the path varies, so derive it):
+**Solution:** create the logs directory inside the chipsec install (the Python
+version in the path varies, so derive it):
 
 ```bash
 CHIPSEC_DIR="$(find /usr/lib/python3*/site-packages ~/.local/lib/python3*/site-packages -maxdepth 1 -name chipsec -type d 2>/dev/null | head -1)"
@@ -536,7 +545,8 @@ mkdir -p analysis/{threats,inventories,decoded,nvram}
 
 ## Security and Ethics
 
-**IMPORTANT**: Only analyze firmware you own or have explicit authorization to analyze.
+**IMPORTANT**: Only analyze firmware you own or have explicit authorization to
+analyze.
 
 - Respect intellectual property and licensing
 - Follow responsible disclosure for vulnerabilities found

@@ -24,7 +24,8 @@ vendored crates.
 
 ## When NOT to Use
 
-- **Go binaries** — use `analyzing-go-binaries`; symbol recovery differs entirely
+- **Go binaries** — use `analyzing-go-binaries`; symbol recovery differs
+  entirely
 - **.NET or Unity** — use the matching skill
 - **Suspected malware, before containment** — use `analyzing-malware` first
 - **Source is available** — use `auditing-code-for-vulnerabilities`, which has

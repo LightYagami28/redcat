@@ -36,22 +36,30 @@ mitre_attack:
 
 ## When to Use
 
-- Testing whether web applications properly enforce HTTPS through HSTS headers and redirect chains
-- Validating that HSTS preloading is correctly configured and registered in browser preload lists
-- Demonstrating the risk of cleartext HTTP to stakeholders during authorized security assessments
-- Assessing whether internal applications and thick clients validate TLS certificates and reject downgrades
+- Testing whether web applications properly enforce HTTPS through HSTS headers
+  and redirect chains
+- Validating that HSTS preloading is correctly configured and registered in
+  browser preload lists
+- Demonstrating the risk of cleartext HTTP to stakeholders during authorized
+  security assessments
+- Assessing whether internal applications and thick clients validate TLS
+  certificates and reject downgrades
 - Training SOC teams to detect SSL stripping indicators in network traffic
 
-**Do not use** against networks or applications without explicit written authorization, to intercept real user credentials, or against production systems during business hours without change management approval.
+**Do not use** against networks or applications without explicit written
+authorization, to intercept real user credentials, or against production systems
+during business hours without change management approval.
 
 ## Prerequisites
 
-- Written authorization specifying in-scope applications and approved attack techniques
+- Written authorization specifying in-scope applications and approved attack
+  techniques
 - Bettercap 2.x or sslstrip2 installed on the attacker machine
 - ARP spoofing or other MITM positioning established (see ARP spoofing skill)
 - IP forwarding enabled on the attacker machine
 - Wireshark for verifying attack success and capturing evidence
-- Test accounts (not real user credentials) for demonstrating credential interception
+- Test accounts (not real user credentials) for demonstrating credential
+  interception
 
 > **Legal Notice:** This skill is for authorized security testing and educational purposes only. Unauthorized use against systems you do not own or have written permission to test is illegal and may violate computer fraud laws.
 
@@ -208,34 +216,54 @@ ping -c 1 192.168.1.1
 
 ## Tools & Systems
 
-- **Bettercap 2.x**: Network attack framework with integrated SSL stripping, HTTP/HTTPS proxying, and credential sniffing
-- **sslstrip2**: Dedicated SSL stripping tool that transparently downgrades HTTPS to HTTP with URL rewriting
-- **mitmproxy**: TLS-intercepting proxy that can modify response headers to remove HSTS and other security headers
-- **curl**: Command-line tool for testing HSTS headers, redirect chains, and certificate validation
-- **hstspreload.org**: Public HSTS preload list checker for verifying domain inclusion in browser preload databases
+- **Bettercap 2.x**: Network attack framework with integrated SSL stripping,
+  HTTP/HTTPS proxying, and credential sniffing
+- **sslstrip2**: Dedicated SSL stripping tool that transparently downgrades
+  HTTPS to HTTP with URL rewriting
+- **mitmproxy**: TLS-intercepting proxy that can modify response headers to
+  remove HSTS and other security headers
+- **curl**: Command-line tool for testing HSTS headers, redirect chains, and
+  certificate validation
+- **hstspreload.org**: Public HSTS preload list checker for verifying domain
+  inclusion in browser preload databases
 
 ## Common Scenarios
 
 ### Scenario: Testing HSTS Implementation on a Banking Web Application
 
-**Context**: A bank deployed HSTS on their online banking portal (banking.example.com) six months ago and wants to verify it effectively prevents SSL stripping. The assessment is authorized to test from a workstation on the same VLAN as the test environment using dedicated test accounts.
+**Context**: A bank deployed HSTS on their online banking portal
+(banking.example.com) six months ago and wants to verify it effectively prevents
+SSL stripping. The assessment is authorized to test from a workstation on the
+same VLAN as the test environment using dedicated test accounts.
 
 **Approach**:
 
-1. Verify HSTS header presence and values: `curl -sI https://banking.example.com | grep -i strict` reveals `max-age=31536000; includeSubDomains; preload`
-2. Check HSTS preload status: confirmed the domain is on Chrome and Firefox preload lists
-3. Set up Bettercap with ARP spoofing and SSL stripping against a test workstation
-4. Attempt to access banking.example.com from the test workstation -- Chrome refuses connection with NET::ERR_CERT_AUTHORITY_INVALID (HSTS prevents downgrade)
-5. Test with a fresh browser profile (no HSTS cache) -- still blocked because domain is preloaded
-6. Test the bank's mobile app -- app successfully connects over HTTP (does not enforce HSTS), exposing credentials in cleartext
-7. Test subdomain api.banking.example.com -- not on preload list, SSL stripping succeeds on first visit before HSTS header is cached
+1. Verify HSTS header presence and values: `curl -sI https://banking.example.com
+   | grep -i strict` reveals `max-age=31536000; includeSubDomains; preload`
+2. Check HSTS preload status: confirmed the domain is on Chrome and Firefox
+   preload lists
+3. Set up Bettercap with ARP spoofing and SSL stripping against a test
+   workstation
+4. Attempt to access banking.example.com from the test workstation -- Chrome
+   refuses connection with NET::ERR_CERT_AUTHORITY_INVALID (HSTS prevents
+   downgrade)
+5. Test with a fresh browser profile (no HSTS cache) -- still blocked because
+   domain is preloaded
+6. Test the bank's mobile app -- app successfully connects over HTTP (does not
+   enforce HSTS), exposing credentials in cleartext
+7. Test subdomain api.banking.example.com -- not on preload list, SSL stripping
+   succeeds on first visit before HSTS header is cached
 
 **Pitfalls**:
 
-- Testing with a browser that already has HSTS cached for the target domain and concluding HSTS works, when a first-time visitor might be vulnerable
-- Not testing subdomains separately -- `includeSubDomains` only works after the parent domain's HSTS header is received
-- Forgetting to test mobile applications which may not respect HSTS headers at all
-- Not checking for mixed content that could leak session tokens even with HSTS enabled
+- Testing with a browser that already has HSTS cached for the target domain and
+  concluding HSTS works, when a first-time visitor might be vulnerable
+- Not testing subdomains separately -- `includeSubDomains` only works after the
+  parent domain's HSTS header is received
+- Forgetting to test mobile applications which may not respect HSTS headers at
+  all
+- Not checking for mixed content that could leak session tokens even with HSTS
+  enabled
 
 ## Output Format
 

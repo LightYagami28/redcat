@@ -57,7 +57,8 @@ fetch('https://target.com/api/userinfo',{credentials:'include'})
 ### 1.4 防御措施
 
 - **严格白名单校验Origin**：不要动态反射，使用精确匹配列表
-- 避免`Access-Control-Allow-Origin: *`与`Access-Control-Allow-Credentials: true`同时使用
+- 避免`Access-Control-Allow-Origin: *`与`Access-Control-Allow-Credentials:
+  true`同时使用
 - 避免允许`null` Origin
 - 正则匹配必须锚定(^和$)，防止子串匹配绕过
 - 敏感接口增加CSRF Token等额外鉴权，不仅依赖CORS
@@ -140,7 +141,8 @@ mutation { updateRole(userId: 1, role: "admin") { success } }
 → 一个TCP连接中"走私"了额外的请求 → 影响其他用户的请求处理
 ```
 
-核心矛盾：`Content-Length`(CL) 与 `Transfer-Encoding: chunked`(TE) 同时存在时，前后端选择不同的头部进行解析。
+核心矛盾：`Content-Length`(CL) 与 `Transfer-Encoding: chunked`(TE)
+同时存在时，前后端选择不同的头部进行解析。
 
 ### 3.2 三种攻击类型
 

@@ -40,15 +40,29 @@ severity_boost: {}
 
 # T1018 Remote System Discovery
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## High-Level Description
 
-Adversaries may attempt to get a listing of other systems by IP address, hostname, or other logical identifier on a network that may be used for Lateral Movement from the current system. Functionality could exist within remote access tools to enable this, but utilities available on the operating system could also be used such as Ping, <code>net view</code> using Net, or, on ESXi servers, `esxcli network diag ping`.
+Adversaries may attempt to get a listing of other systems by IP address,
+hostname, or other logical identifier on a network that may be used for Lateral
+Movement from the current system. Functionality could exist within remote access
+tools to enable this, but utilities available on the operating system could also
+be used such as Ping, <code>net view</code> using Net, or, on ESXi servers,
+`esxcli network diag ping`.
 
-Adversaries may also analyze data from local host files (ex: <code>C:\Windows\System32\Drivers\etc\hosts</code> or <code>/etc/hosts</code>) or other passive means (such as local Arp cache entries) in order to discover the presence of remote systems in an environment.
+Adversaries may also analyze data from local host files (ex:
+<code>C:\Windows\System32\Drivers\etc\hosts</code> or <code>/etc/hosts</code>)
+or other passive means (such as local Arp cache entries) in order to discover
+the presence of remote systems in an environment.
 
-Adversaries may also target discovery of network infrastructure as well as leverage Network Device CLI commands on network devices to gather detailed information about systems within a network (e.g. <code>show cdp neighbors</code>, <code>show arp</code>).
+Adversaries may also target discovery of network infrastructure as well as
+leverage Network Device CLI commands on network devices to gather detailed
+information about systems within a network (e.g. <code>show cdp
+neighbors</code>, <code>show arp</code>).
 
 ## Kill Chain Phase
 
@@ -58,7 +72,8 @@ Adversaries may also target discovery of network infrastructure as well as lever
 
 ## What to Check
 
-- [ ] Identify if Remote System Discovery technique is applicable to target environment
+- [ ] Identify if Remote System Discovery technique is applicable to target
+  environment
 - [ ] Check ESXi systems for indicators of Remote System Discovery
 - [ ] Check Linux systems for indicators of Remote System Discovery
 - [ ] Check macOS systems for indicators of Remote System Discovery
@@ -68,13 +83,17 @@ Adversaries may also target discovery of network infrastructure as well as lever
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Remote System Discovery - net
 
 Identify remote systems with net.exe.
 
-Upon successful execution, cmd.exe will execute `net.exe view` and display results of local systems on the network that have file and print sharing enabled.
+Upon successful execution, cmd.exe will execute `net.exe view` and display
+results of local systems on the network that have file and print sharing
+enabled.
 
 **Supported Platforms:** windows
 
@@ -85,9 +104,11 @@ net view
 
 ### Atomic Test 2: Remote System Discovery - net group Domain Computers
 
-Identify remote systems with net.exe querying the Active Directory Domain Computers group.
+Identify remote systems with net.exe querying the Active Directory Domain
+Computers group.
 
-Upon successful execution, cmd.exe will execute cmd.exe against Active Directory to list the "Domain Computers" group. Output will be via stdout.
+Upon successful execution, cmd.exe will execute cmd.exe against Active Directory
+to list the "Domain Computers" group. Output will be via stdout.
 
 **Supported Platforms:** windows
 
@@ -99,7 +120,8 @@ net group "Domain Computers" /domain
 
 Identify domain controllers for specified domain.
 
-Upon successful execution, cmd.exe will execute nltest.exe against a target domain to retrieve a list of domain controllers. Output will be via stdout.
+Upon successful execution, cmd.exe will execute nltest.exe against a target
+domain to retrieve a list of domain controllers. Output will be via stdout.
 
 **Supported Platforms:** windows
 
@@ -111,7 +133,8 @@ nltest.exe /dclist:#{target_domain}
 
 Identify remote systems via ping sweep.
 
-Upon successful execution, cmd.exe will perform a for loop against the 192.168.1.1/24 network. Output will be via stdout.
+Upon successful execution, cmd.exe will perform a for loop against the
+192.168.1.1/24 network. Output will be via stdout.
 
 **Supported Platforms:** windows
 
@@ -123,7 +146,8 @@ for /l %i in (#{start_host},1,#{stop_host}) do ping -n 1 -w 100 #{subnet}.%i
 
 Identify remote systems via arp.
 
-Upon successful execution, cmd.exe will execute arp to list out the arp cache. Output will be via stdout.
+Upon successful execution, cmd.exe will execute arp to list out the arp cache.
+Output will be via stdout.
 
 **Supported Platforms:** windows
 
@@ -135,11 +159,16 @@ arp -a
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Remote System Discovery by examining the target platforms (ESXi, Linux, macOS).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Remote System Discovery by examining the target platforms
+   (ESXi, Linux, macOS).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1018 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1018 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -163,8 +192,11 @@ No specific mitigations documented for this technique.
 
 ## References
 
-- [CISA AR21-126A FIVEHANDS May 2021](https://us-cert.cisa.gov/ncas/analysis-reports/ar21-126a)
-- [Elastic - Koadiac Detection with EQL](https://www.elastic.co/security-labs/embracing-offensive-tooling-building-detections-against-koadic-using-eql)
+- [CISA AR21-126A FIVEHANDS May
+  2021](https://us-cert.cisa.gov/ncas/analysis-reports/ar21-126a)
+- [Elastic - Koadiac Detection with
+  EQL](https://www.elastic.co/security-labs/embracing-offensive-tooling-building-detections-against-koadic-using-eql)
 - [US-CERT-TA18-106A](https://www.us-cert.gov/ncas/alerts/TA18-106A)
-- [Atomic Red Team - T1018](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1018)
+- [Atomic Red Team -
+  T1018](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1018)
 - [MITRE ATT&CK - T1018](https://attack.mitre.org/techniques/T1018)

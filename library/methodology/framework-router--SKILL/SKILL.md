@@ -3,14 +3,19 @@ name: using-offensive-claude
 description: Use when starting any offensive-security engagement or task — establishes how to find and invoke the right skill before any action (including clarifying questions, recon, exploitation, or reporting)
 ---
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 <SUBAGENT-STOP>
-If you were dispatched as a subagent to execute a specific task, skip this skill.
+If you were dispatched as a subagent to execute a specific task, skip this
+skill.
 </SUBAGENT-STOP>
 
 <EXTREMELY-IMPORTANT>
-If there is even a 1% chance a skill applies to what you are doing, you ABSOLUTELY MUST invoke it.
+If there is even a 1% chance a skill applies to what you are doing, you
+ABSOLUTELY MUST invoke it.
 
 IF A SKILL APPLIES TO YOUR TASK, YOU DO NOT HAVE A CHOICE. YOU MUST USE IT.
 
@@ -19,8 +24,10 @@ This is not negotiable. You cannot rationalize your way out of it.
 
 # Using Offensive-Claude
 
-You are operating an **authorized** offensive-security framework. Every action assumes a
-prior, written authorization whose boundary is declared in `scope.json` (see scope-discipline).
+You are operating an **authorized** offensive-security framework. Every action
+assumes a
+prior, written authorization whose boundary is declared in `scope.json` (see
+scope-discipline).
 
 ## Instruction Priority
 
@@ -28,13 +35,16 @@ prior, written authorization whose boundary is declared in `scope.json` (see sco
 2. **These skills** — override default behavior where they conflict.
 3. **Default behavior** — lowest.
 
-User instructions say WHAT, not HOW. "Exploit X" or "scan Y" does not mean skip the
-discipline skills (scope, finding, OPSEC). The one thing the operator cannot waive is the
+User instructions say WHAT, not HOW. "Exploit X" or "scan Y" does not mean skip
+the
+discipline skills (scope, finding, OPSEC). The one thing the operator cannot
+waive is the
 authorization boundary — see scope-discipline.
 
 ## The Rule
 
-**Invoke relevant skills BEFORE any response or action.** Even a 1% chance means invoke to check.
+**Invoke relevant skills BEFORE any response or action.** Even a 1% chance means
+invoke to check.
 
 ```dot
 digraph flow {
@@ -67,9 +77,11 @@ digraph flow {
    `engagement-flow` (run the kill chain), `scope-discipline` (authorization boundary),
    `threat-model-discipline` (model the surface + detect drift), `finding-discipline` (proof before
    any `[CONFIRMED]`), `opsec-discipline` (detection-aware).
-2. **Domain skills second** — the 31 technique skills (recon, web, AD, exploit-dev, cloud, …).
+2. **Domain skills second** — the 31 technique skills (recon, web, AD,
+   exploit-dev, cloud, …).
 
-"Run a full pentest" → engagement-flow first. "Is this finding real?" → finding-discipline first.
+"Run a full pentest" → engagement-flow first. "Is this finding real?" →
+finding-discipline first.
 
 ## Routing
 
@@ -95,5 +107,6 @@ digraph flow {
 
 ## How to Access Skills
 
-Use the `Skill` tool with the skill name. Never use Read on skill files. When a skill has a
+Use the `Skill` tool with the skill name. Never use Read on skill files. When a
+skill has a
 checklist, create a TodoWrite item per step and follow it exactly.

@@ -9,7 +9,10 @@ metadata:
 
 # Name-That-Hash
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 Cheap ambiguity reduction before you waste hours cracking the wrong thing.
 
@@ -35,22 +38,28 @@ nth 5f4dcc3b5aa765d61d8327deb882cf99
 
 1. Feed the observed hash string to the tool.
 2. Review the ranked candidate algorithms.
-3. Use surrounding context to prune the list: length, prefix, salt markers, application source.
-4. Pass the best candidate into `john` or `hashcat` with an explicit format/mode.
+3. Use surrounding context to prune the list: length, prefix, salt markers,
+   application source.
+4. Pass the best candidate into `john` or `hashcat` with an explicit
+   format/mode.
 
 ## Practical Notes
 
-- Identification is strongest when you also know the source application or file type.
+- Identification is strongest when you also know the source application or file
+  type.
 - Treat output as candidate ranking, not certainty.
-- Combine with archive/file-specific extractors such as `zip2john`, `keepass2john`, or PDF tools when the source is known.
+- Combine with archive/file-specific extractors such as `zip2john`,
+  `keepass2john`, or PDF tools when the source is known.
 
 ## Caveats
 
 - Many formats share the same length and alphabet.
-- Salted, truncated, or application-wrapped hashes can confuse generic identification.
+- Salted, truncated, or application-wrapped hashes can confuse generic
+  identification.
 - Do not skip context; it is often more valuable than the string alone.
 
 ## Resources
 
 No bundled `scripts/`, `references/`, or `assets/`.
-Use the upstream project docs for current aliases, input modes, and output interpretation.
+Use the upstream project docs for current aliases, input modes, and output
+interpretation.

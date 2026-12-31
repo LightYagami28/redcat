@@ -7,7 +7,10 @@ description: Set up and use Burp Suite's MCP Server extension to enable LLM-assi
 
 Google how to solve the problem before giving up.
 
-This skill helps you set up and use Burp Suite's MCP Server extension to enable LLM-assisted passive vulnerability discovery and report drafting. The MCP Server exposes intercepted HTTP(S) traffic to MCP-capable LLM clients for evidence-driven review.
+This skill helps you set up and use Burp Suite's MCP Server extension to enable
+LLM-assisted passive vulnerability discovery and report drafting. The MCP Server
+exposes intercepted HTTP(S) traffic to MCP-capable LLM clients for
+evidence-driven review.
 
 ## Quick Start
 
@@ -103,7 +106,8 @@ Edit your config file:
 
 ### Step 4: Fix Handshake Issues (If Needed)
 
-If you get 403 errors or strict Origin/header validation failures, use Caddy as a reverse proxy:
+If you get 403 errors or strict Origin/header validation failures, use Caddy as
+a reverse proxy:
 
 ```bash
 # Install Caddy
@@ -119,11 +123,13 @@ mkdir -p ~/burp-mcp
 caddy run --config ~/burp-mcp/Caddyfile &
 ```
 
-Then point your MCP client to `http://127.0.0.1:19876` instead of `127.0.0.1:9876`.
+Then point your MCP client to `http://127.0.0.1:19876` instead of
+`127.0.0.1:9876`.
 
 ## Passive Vulnerability Hunting
 
-The burp-mcp-agents repo includes prompt templates for evidence-driven analysis. Use these as starting points:
+The burp-mcp-agents repo includes prompt templates for evidence-driven analysis.
+Use these as starting points:
 
 ### Available Prompt Templates
 
@@ -172,7 +178,8 @@ Search for SSRF candidates in:
 For more advanced AI-assisted triage, consider the **Burp AI Agent** extension:
 
 ### Features
-- **Context-menu triage**: Right-click any request → Extensions → Burp AI Agent → Analyze
+- **Context-menu triage**: Right-click any request → Extensions → Burp AI Agent
+  → Analyze
 - **62 vulnerability classes** with passive/active analysis
 - **53+ MCP tools** for external orchestration
 - **Multiple backends**: Ollama, LM Studio, OpenAI-compatible, cloud CLIs
@@ -190,13 +197,17 @@ JAVA_HOME=/path/to/jdk-21 ./gradlew clean shadowJar
 
 ### Custom Agent Profiles
 
-Drop custom `*.md` prompt templates into `~/.burp-ai-agent/AGENTS/` to add custom analysis behaviors.
+Drop custom `*.md` prompt templates into `~/.burp-ai-agent/AGENTS/` to add
+custom analysis behaviors.
 
 ## Safety Best Practices
 
-1. **Prefer local models** when traffic contains sensitive data (PII, session cookies, credentials)
-2. **Share minimum evidence** needed for findings - redact unnecessary sensitive data
-3. **Keep Burp as source of truth** - use LLMs for analysis and reporting, not automated scanning
+1. **Prefer local models** when traffic contains sensitive data (PII, session
+   cookies, credentials)
+2. **Share minimum evidence** needed for findings - redact unnecessary sensitive
+   data
+3. **Keep Burp as source of truth** - use LLMs for analysis and reporting, not
+   automated scanning
 4. **Enable privacy mode** (STRICT/BALANCED) when using cloud backends
 5. **Monitor audit logs** for tamper-evident traceability of AI/MCP actions
 6. **Restrict MCP access** to trusted agents only
@@ -242,8 +253,12 @@ Use the bundled scripts to automate common tasks:
 
 ## References
 
-- [Burp MCP + Codex CLI integration](https://pentestbook.six2dez.com/others/burp)
-- [Burp MCP Agents (workflows, launchers, prompt pack)](https://github.com/six2dez/burp-mcp-agents)
-- [Burp MCP Server BApp](https://portswigger.net/bappstore/9952290f04ed4f628e624d0aa9dccebc)
+- [Burp MCP + Codex CLI
+  integration](https://pentestbook.six2dez.com/others/burp)
+- [Burp MCP Agents (workflows, launchers, prompt
+  pack)](https://github.com/six2dez/burp-mcp-agents)
+- [Burp MCP Server
+  BApp](https://portswigger.net/bappstore/9952290f04ed4f628e624d0aa9dccebc)
 - [Burp AI Agent](https://github.com/six2dez/burp-ai-agent)
-- [PortSwigger MCP strict Origin issue](https://github.com/PortSwigger/mcp-server/issues/34)
+- [PortSwigger MCP strict Origin
+  issue](https://github.com/PortSwigger/mcp-server/issues/34)

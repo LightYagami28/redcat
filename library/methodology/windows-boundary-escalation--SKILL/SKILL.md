@@ -34,17 +34,23 @@ scripts:
 
 # Windows Security Boundaries
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Activate
 
 - Planning a privilege-escalation path that crosses a Windows security boundary
   (integrity level, AppContainer/LPAC, PPL, or the kernel/user line)
-- Sandbox-escape research: browser renderer (Chromium/Edge Mojo), Office WebView, packaged
+- Sandbox-escape research: browser renderer (Chromium/Edge Mojo), Office
+  WebView, packaged
   apps, AppContainer/LPAC brokers
-- Reaching Ring 0 via win32k/dxgkrnl bugs or BYOVD for a kernel read/write primitive
+- Reaching Ring 0 via win32k/dxgkrnl bugs or BYOVD for a kernel read/write
+  primitive
 - Defeating PPL to dump LSASS or tamper with EDR self-defense
-- Going from a `SeImpersonate` service account to SYSTEM via RPC/ALPC/named-pipe abuse
+- Going from a `SeImpersonate` service account to SYSTEM via RPC/ALPC/named-pipe
+  abuse
 - UAC bypass (Medium → High) via auto-elevating COM or registry hijack
 
 ## Boundary stack (high → low): VTL1 (Secure Kernel/Cred Guard) > Ring 0 (ntoskrnl/win32k/drivers) > Ring 3: System > High > Medium > Low > AppContainer/LPAC. PPL is an orthogonal wall guarding LSASS/EDR even from SYSTEM
@@ -113,18 +119,23 @@ ppl_byovdll.exe trigger  GhostKsp
   (CVE-2025-24983, CVE-2025-62573, CVE-2025-55224, CVE-2025-62221, CVE-2026-26132), driver
   IOCTL surface, kernel R/W → EPROCESS token steal / Protection clear / PreviousMode, modern
   no-PTE-self-map constraint, KDP/HVCI considerations.
-- **references/byovd-kernel-rw.md** — Bring-Your-Own-Vulnerable-Driver: load signed driver,
+- **references/byovd-kernel-rw.md** — Bring-Your-Own-Vulnerable-Driver: load
+  signed driver,
   MSR-LSTAR vs physical-memory primitives (CVE-2025-8061), EDRKillShifter / Qilin driver
   rotation, 2025-2026 driver+CVE catalog, blocklist/HVCI bypass, driver-load detection.
-- **references/integrity-uac-com.md** — integrity model, appinfo/autoElevate internals,
+- **references/integrity-uac-com.md** — integrity model, appinfo/autoElevate
+  internals,
   fodhelper (UACME 33) + ICMLuaUtil/CMSTPLUA (UACME 41), 2025 IEditionUpgradeManager bypass,
   finding new AutoElevate COM classes, T1548.002 ITW campaigns.
-- **references/sandbox-appcontainer-escape.md** — AppContainer/LPAC model + capabilities,
+- **references/sandbox-appcontainer-escape.md** — AppContainer/LPAC model +
+  capabilities,
   broker abuse (WinRT XmlDocument), Chromium/Edge Mojo escapes (CVE-2025-2783 ForumTroll,
   CVE-2025-4609 ipcz), symbolic-link/RtlIsSandboxToken mitigation, 3-bug renderer chain.
-- **references/ppl-protected-process.md** — PS_PROTECTION/signer levels, BYOVDLL "Ghost in
+- **references/ppl-protected-process.md** — PS_PROTECTION/signer levels, BYOVDLL
+  "Ghost in
   the PPL" (CVE-2023-28229/36906, BCryptRegisterProvider), NtSystemDebugControl live-dump
   (Win11 23H2), WER dump, kernel Protection-clear, PPLBlade, Credential Guard hard stop.
-- **references/rpc-alpc-boundary.md** — named-pipe client impersonation primitive, ALPC
+- **references/rpc-alpc-boundary.md** — named-pipe client impersonation
+  primitive, ALPC
   SQoS/RequiredServerSid, PhantomRPC server-spoof/endpoint-squat (2026, unpatched), Potato
   family (PrintSpoofer/GodPotato/SigmaPotato), WER ALPC LPE, NtObjectManager enumeration.

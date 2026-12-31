@@ -1,6 +1,9 @@
 # Cookie Jar Overflow — Evicting Session and CSRF Cookies via Browser Storage Limits
 
-Browser per-domain cookie limits exploited to evict victim's existing cookies. Attacker sets many cookies from controlled subdomain or via reflected cookie param → forces browser to discard session cookies, CSRF tokens → session destruction, CSRF bypass, forced re-auth, or persistent DoS.
+Browser per-domain cookie limits exploited to evict victim's existing cookies.
+Attacker sets many cookies from controlled subdomain or via reflected cookie
+param → forces browser to discard session cookies, CSRF tokens → session
+destruction, CSRF bypass, forced re-auth, or persistent DoS.
 
 ## Browser Cookie Limits
 
@@ -42,7 +45,8 @@ for (let i = 0; i < 200; i++) {
 
 1. Evict session cookie via overflow
 2. App redirects to login
-3. Pre-set known session cookie after eviction → victim authenticates into attacker's session
+3. Pre-set known session cookie after eviction → victim authenticates into
+   attacker's session
 
 ## Via Reflected Cookie Parameters
 
@@ -64,8 +68,10 @@ setTimeout(() => { window.location = 'https://target.example.com/'; }, 5000);
 
 1. Count existing cookies — Browser DevTools (Application > Cookies)
 2. Set cookies incrementally, observe when existing cookies disappear
-3. Verify session impact — evict session cookie, confirm app treats as unauthenticated
-4. Test CSRF bypass — evict CSRF cookie, attempt cross-site state-changing request
+3. Verify session impact — evict session cookie, confirm app treats as
+   unauthenticated
+4. Test CSRF bypass — evict CSRF cookie, attempt cross-site state-changing
+   request
 
 ```javascript
 let evicted = false;
@@ -90,7 +96,10 @@ for (let i = 0; i < 200 && !evicted; i++) {
 ## Key Takeaways
 
 - Hard per-domain browser limits → exceeding evicts security-critical cookies
-- Doesn't require XSS if reflected cookie param exists — any endpoint mirroring input into `Set-Cookie` sufficient
+- Doesn't require XSS if reflected cookie param exists — any endpoint mirroring
+  input into `Set-Cookie` sufficient
 - Deliverable cross-site via iframes, image tags, or redirect chains
-- Double-submit CSRF: if CSRF cookie evicted + server skips validation when absent → fully bypassed
-- Defense: `__Host-` prefixed cookies, server-side session storage, always reject requests missing expected CSRF cookies
+- Double-submit CSRF: if CSRF cookie evicted + server skips validation when
+  absent → fully bypassed
+- Defense: `__Host-` prefixed cookies, server-side session storage, always
+  reject requests missing expected CSRF cookies

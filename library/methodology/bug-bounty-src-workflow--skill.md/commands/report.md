@@ -10,7 +10,8 @@ Generate a submission-ready bug bounty report.
 
 Run `/validate` first. All 4 gates must pass before running this command.
 
-Never write a report before validating. N/A submissions hurt your validity ratio.
+Never write a report before validating. N/A submissions hurt your validity
+ratio.
 
 ## Usage
 
@@ -30,7 +31,8 @@ Provide when prompted:
 
 ## What This Generates
 
-1. Title following the formula: `[Bug Class] in [Endpoint] allows [actor] to [impact]`
+1. Title following the formula: `[Bug Class] in [Endpoint] allows [actor] to
+   [impact]`
 2. Summary paragraph (impact-first, no "could potentially")
 3. Vulnerability details with CVSS 3.1 score and vector string
 4. Steps to Reproduce with copy-paste HTTP requests
@@ -64,7 +66,8 @@ to a validated finding.
 
 ### HackerOne Format
 
-- Markdown sections: Summary, Vulnerability Details, Steps to Reproduce, Impact, Recommended Fix
+- Markdown sections: Summary, Vulnerability Details, Steps to Reproduce, Impact,
+  Recommended Fix
 - Include CVSS 3.1 score + vector string
 - Include two test account setup instructions
 - Keep under 600 words

@@ -17,15 +17,23 @@ related_skills:
 
 # Visual Recon
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Automatically screenshot every live host to triage hundreds of subdomains visually instead of manually opening each one. Combined with technology fingerprinting, this reveals technology stacks, default CMS install pages, admin panels, and misconfigured services at a glance. Process 500+ hosts in minutes and identify high-value targets by visual inspection.
+Automatically screenshot every live host to triage hundreds of subdomains
+visually instead of manually opening each one. Combined with technology
+fingerprinting, this reveals technology stacks, default CMS install pages, admin
+panels, and misconfigured services at a glance. Process 500+ hosts in minutes
+and identify high-value targets by visual inspection.
 
 ## When to Use
 
 - You have 100+ live subdomains and need to prioritize targets quickly.
 - Manual browsing is too slow for bulk reconnaissance.
-- Need to identify default install pages (WordPress setup, phpMyAdmin login, Jenkins dashboard).
+- Need to identify default install pages (WordPress setup, phpMyAdmin login,
+  Jenkins dashboard).
 - Want to compare visual fingerprints across subdomains (shared infrastructure).
 - Target serves different content based on User-Agent or geolocation.
 
@@ -160,21 +168,29 @@ gowitness report list --db gowitness.db \
 
 ## Pitfalls
 
-- **Large screenshot batches can overwhelm disk.** 500 screenshots at 1440x900 ≈ 300MB.
+- **Large screenshot batches can overwhelm disk.** 500 screenshots at 1440x900 ≈
+  300MB.
 - **JS-heavy SPAs may render as blank.** Use headless mode with longer timeout.
-- **Redirect chains produce screenshots of the redirect target.** This is correct — you want the final destination.
-- **CAPTCHA pages waste screenshots.** Filter CAPTCHA hosts before screenshotting.
-- **Timeout on slow servers.** `--timeout 15` is usually sufficient; increase for slow connections.
+- **Redirect chains produce screenshots of the redirect target.** This is
+  correct — you want the final destination.
+- **CAPTCHA pages waste screenshots.** Filter CAPTCHA hosts before
+  screenshotting.
+- **Timeout on slow servers.** `--timeout 15` is usually sufficient; increase
+  for slow connections.
 
 ## Verification
 
 1. Screenshots exist for all hosts in `alive_subs.txt`.
-2. Visual inspection confirms each screenshot shows meaningful content (not blank, not error).
-3. Technology detection matches the visual fingerprint (WordPress favicon = WordPress CMS).
-4. Priority targets (login panels, admin dashboards, dev environments) are identified and moved to next phase.
+2. Visual inspection confirms each screenshot shows meaningful content (not
+   blank, not error).
+3. Technology detection matches the visual fingerprint (WordPress favicon =
+   WordPress CMS).
+4. Priority targets (login panels, admin dashboards, dev environments) are
+   identified and moved to next phase.
 
 ## Related Skills
 
 - **`subdomain-enumeration`** — Generate the list of alive subdomains.
 - **`web-enumeration`** — Deep dive into individual hosts found via screenshots.
-- **`cms-detection`** — Automated CMS and framework detection on discovered hosts.
+- **`cms-detection`** — Automated CMS and framework detection on discovered
+  hosts.

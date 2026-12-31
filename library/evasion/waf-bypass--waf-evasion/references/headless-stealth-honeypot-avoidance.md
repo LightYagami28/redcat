@@ -2,9 +2,12 @@
 
 ## Overview
 
-Bot-detection fingerprints runtime, not network. Stealthed TLS handshake gets past WAF; then in-page JS interrogates browser environment and reports to bot-management backend. Single mismatch → CAPTCHA / soft-block / honeypot.
+Bot-detection fingerprints runtime, not network. Stealthed TLS handshake gets
+past WAF; then in-page JS interrogates browser environment and reports to
+bot-management backend. Single mismatch → CAPTCHA / soft-block / honeypot.
 
-Covers: detection signals, stealth plugins, behavior simulation, honeypot avoidance.
+Covers: detection signals, stealth plugins, behavior simulation, honeypot
+avoidance.
 
 ## Common Headless Detection Signals
 
@@ -22,7 +25,8 @@ Covers: detection signals, stealth plugins, behavior simulation, honeypot avoida
 | Mouse/touch event history | None before interaction | Present |
 | `performance.now()` timing | Too clean | Realistic jitter |
 
-Bot-manager cookies indicating block state: `_abck` (`~0~` = bot-flagged, `~xxx~` = cleared), `_dd_b`, `_pxff_*`.
+Bot-manager cookies indicating block state: `_abck` (`~0~` = bot-flagged,
+`~xxx~` = cleared), `_dd_b`, `_pxff_*`.
 
 ## Variant 1: Stealth Plugins
 
@@ -47,7 +51,8 @@ puppeteer.use(StealthPlugin())
 })()
 ```
 
-Patches: `navigator.webdriver` → `undefined`, strips HeadlessChrome, populates `window.chrome` + plugins, normalizes permissions/WebGL/audio.
+Patches: `navigator.webdriver` → `undefined`, strips HeadlessChrome, populates
+`window.chrome` + plugins, normalizes permissions/WebGL/audio.
 
 ### Playwright
 
@@ -80,11 +85,13 @@ driver = uc.Chrome(options=opts, version_main=131)
 driver.get('https://target.example.com/protected')
 ```
 
-Patches `cdc_*` properties Selenium injects, masks `webdriver`, randomizes chromedriver port.
+Patches `cdc_*` properties Selenium injects, masks `webdriver`, randomizes
+chromedriver port.
 
 ## Variant 2: Behavior Simulation
 
-Stealth plugins handle static fingerprints. Behavior (mouse path, typing cadence, scroll) requires simulation.
+Stealth plugins handle static fingerprints. Behavior (mouse path, typing
+cadence, scroll) requires simulation.
 
 ```javascript
 // Human-paced typing
@@ -125,11 +132,13 @@ async function humanScroll(page, distance) {
 await page.waitForTimeout(2000 + Math.random() * 3000)
 ```
 
-DataDome/PerimeterX score: time-to-first-interaction, mouse-move before clicks, typing cadence variance, scroll depth before form interaction.
+DataDome/PerimeterX score: time-to-first-interaction, mouse-move before clicks,
+typing cadence variance, scroll depth before form interaction.
 
 ## Variant 3: Honeypot Avoidance
 
-Invisible links/fields (`display:none`, `visibility:hidden`, `opacity:0`, off-screen, `aria-hidden=true`) flag bots that interact with them.
+Invisible links/fields (`display:none`, `visibility:hidden`, `opacity:0`,
+off-screen, `aria-hidden=true`) flag bots that interact with them.
 
 ```javascript
 // Only interact with visible links
@@ -155,7 +164,9 @@ async function visibleInputs(page) {
 }
 ```
 
-Also avoid form fields named: `email_confirm_2`, `phone_alt`, `hp`, `_test`, `bot_check`, and elements with classes `honeypot`, `trap`, `hidden-trap`, or `left:-9999px` / `top:-9999px` CSS.
+Also avoid form fields named: `email_confirm_2`, `phone_alt`, `hp`, `_test`,
+`bot_check`, and elements with classes `honeypot`, `trap`, `hidden-trap`, or
+`left:-9999px` / `top:-9999px` CSS.
 
 ## Caido Workflow
 
@@ -163,14 +174,17 @@ Also avoid form fields named: `email_confirm_2`, `phone_alt`, `hp`, `_test`, `bo
 2. Apply stealth plugin → retry.
 3. Add behavior simulation → retry.
 4. Fix honeypot interactions → retry.
-5. Once past gate: capture session cookies via Caido HTTP history → replay attack payloads through Caido directly.
+5. Once past gate: capture session cookies via Caido HTTP history → replay
+   attack payloads through Caido directly.
 
 Headless browser = getting past gate. Caido = exploiting what's behind it.
 
 ## Key Takeaways
 
 - Stealth plugins handle static fingerprint surface.
-- Behavioral fingerprints need active simulation — bot managers measure timing variance, not just presence.
-- Honeypot links/fields are CSS-detectable; filter for `display`, `visibility`, `opacity`, `offsetParent`, `aria-hidden`.
+- Behavioral fingerprints need active simulation — bot managers measure timing
+  variance, not just presence.
+- Honeypot links/fields are CSS-detectable; filter for `display`, `visibility`,
+  `opacity`, `offsetParent`, `aria-hidden`.
 - Combine with TLS fingerprint evasion — both layers must pass.
 - Use headless to clear gate; switch to Caido for exploit-payload work.

@@ -23,10 +23,12 @@
 
 - Service A trusts Service B implicitly → compromised B controls A
 - Internal APIs accessible without authentication
-- Network position assumed as authentication ("if it can reach me, it's trusted")
+- Network position assumed as authentication ("if it can reach me, it's
+  trusted")
 - Sidecar/proxy trust assumptions
 
-**Audit:** Map every service-to-service call. For each: what authentication exists? What happens if the calling service is compromised?
+**Audit:** Map every service-to-service call. For each: what authentication
+exists? What happens if the calling service is compromised?
 
 ### 2. Authentication Propagation Failures
 
@@ -50,9 +52,12 @@
 
 ### 5. Confused Deputy
 
-- Service performs privileged action on behalf of requester without verifying requester's authorization
-- Webhook/callback abuse (service acts on external trigger with internal privileges)
-- Queue/message poisoning (attacker injects message that triggers privileged operation)
+- Service performs privileged action on behalf of requester without verifying
+  requester's authorization
+- Webhook/callback abuse (service acts on external trigger with internal
+  privileges)
+- Queue/message poisoning (attacker injects message that triggers privileged
+  operation)
 
 ### 6. Tenant Isolation Failures
 
@@ -85,7 +90,8 @@ Check: Is the protocol susceptible to injection/smuggling?
 
 - Can attacker inject messages into queues/topics?
 - Is message origin verified?
-- Can message content trigger dangerous operations (deserialization, command execution)?
+- Can message content trigger dangerous operations (deserialization, command
+  execution)?
 - Message replay attacks?
 
 ### Configuration Stores

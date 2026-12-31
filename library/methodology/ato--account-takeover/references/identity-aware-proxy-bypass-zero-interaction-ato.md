@@ -2,24 +2,36 @@
 
 ## Overview
 
-IAP-protected apps with no independent backend auth checks → direct HTTP bypasses proxy entirely. Auth API accepting arbitrary identifiers w/o verification → session tokens for any account → zero-interaction ATO.
+IAP-protected apps with no independent backend auth checks → direct HTTP
+bypasses proxy entirely. Auth API accepting arbitrary identifiers w/o
+verification → session tokens for any account → zero-interaction ATO.
 
 ## Indicators of Vulnerability
 
 - Internal/staging/smoke/beta environments protected by Google IAP or similar
-- API endpoints responding with data when called directly (bypassing IAP login redirect)
-- Auth endpoints (`/api/auth/token`, `/auth/login`) accepting email in request body without prior verification
-- JWT token exchange endpoints issuing platform-wide tokens from short-lived codes
-- IAP block page "Contact Developer" link disclosing employee/admin email addresses
-- Staging/beta subdomains sharing production API backend with weaker access controls
+- API endpoints responding with data when called directly (bypassing IAP login
+  redirect)
+- Auth endpoints (`/api/auth/token`, `/auth/login`) accepting email in request
+  body without prior verification
+- JWT token exchange endpoints issuing platform-wide tokens from short-lived
+  codes
+- IAP block page "Contact Developer" link disclosing employee/admin email
+  addresses
+- Staging/beta subdomains sharing production API backend with weaker access
+  controls
 
 ## Exploitation Methodology
 
-1. **Identify proxy-protected environments** — look for IdP login redirects. Note all subdomains: `smoke.`, `beta.`, `test.`, `demo.`, `staging.`.
-2. **Test backend auth bypass** — replay API requests without proxy session cookie. Data returned → no independent auth check.
-3. **Locate email disclosure** — IAP block page "Contact Developer" links expose email.
-4. **Request JWT for arbitrary user** — POST to auth endpoint with target email. No IAP session required.
-5. **Exchange for master token** — use JWT in token exchange endpoint → long-lived/platform-wide token.
+1. **Identify proxy-protected environments** — look for IdP login redirects.
+   Note all subdomains: `smoke.`, `beta.`, `test.`, `demo.`, `staging.`.
+2. **Test backend auth bypass** — replay API requests without proxy session
+   cookie. Data returned → no independent auth check.
+3. **Locate email disclosure** — IAP block page "Contact Developer" links expose
+   email.
+4. **Request JWT for arbitrary user** — POST to auth endpoint with target email.
+   No IAP session required.
+5. **Exchange for master token** — use JWT in token exchange endpoint →
+   long-lived/platform-wide token.
 6. **Access victim account** — use master token in `Authorization` header.
 
 ## Example Requests and Responses
@@ -79,16 +91,24 @@ curl -H "Authorization: Bearer <staging_token>" https://api.target.example.com/v
 
 ## Validation
 
-**CONFIRM:** Call API endpoint without IAP session cookie → data returned (not login redirect). Call token endpoint with test account email → JWT returned.
+**CONFIRM:** Call API endpoint without IAP session cookie → data returned (not
+login redirect). Call token endpoint with test account email → JWT returned.
 
-**EXPLOIT:** Exchange JWT for master token, retrieve test account profile from `/v2/user/` — full account access with no owner interaction.
+**EXPLOIT:** Exchange JWT for master token, retrieve test account profile from
+`/v2/user/` — full account access with no owner interaction.
 
-**POC:** Three HTTP exchanges: (1) unauthenticated token request with victim email, (2) token exchange response, (3) authenticated profile retrieval.
+**POC:** Three HTTP exchanges: (1) unauthenticated token request with victim
+email, (2) token exchange response, (3) authenticated profile retrieval.
 
 ## Key Takeaways
 
-- IAP provides perimeter-level control only — cannot substitute for backend authorization checks.
-- Every API endpoint must independently verify caller identity regardless of proxy assertions.
-- Staging/smoke/beta environments frequently share production API backends with relaxed controls.
-- Auth endpoints issuing tokens for arbitrary identifiers without prior verification = no auth at all.
-- "Contact Developer" links on proxy block pages are common source of employee email leakage → full ATO.
+- IAP provides perimeter-level control only — cannot substitute for backend
+  authorization checks.
+- Every API endpoint must independently verify caller identity regardless of
+  proxy assertions.
+- Staging/smoke/beta environments frequently share production API backends with
+  relaxed controls.
+- Auth endpoints issuing tokens for arbitrary identifiers without prior
+  verification = no auth at all.
+- "Contact Developer" links on proxy block pages are common source of employee
+  email leakage → full ATO.

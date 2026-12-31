@@ -68,19 +68,24 @@ Host CSRF at:
 https://attacker.example.com/target.example.com/csrf.html
 ```
 
-`Referer` = `https://attacker.example.com/target.example.com/csrf.html` — naive substring check passes.
+`Referer` = `https://attacker.example.com/target.example.com/csrf.html` — naive
+substring check passes.
 
 ---
 
 ## Validation
 
-**CONFIRM:** Remove or invalidate token in Caido Replay. Action executes → CSRF confirmed.
-**EXPLOIT:** Host PoC on attacker origin. Load with victim session. Verify action executes.
+**CONFIRM:** Remove or invalidate token in Caido Replay. Action executes → CSRF
+confirmed.
+**EXPLOIT:** Host PoC on attacker origin. Load with victim session. Verify
+action executes.
 
 ## Key Takeaways
 
 - GET-based = most severe — zero interaction; P2 high-end if destructive
 - Substring Referer = as dangerous as no check
 - `X-Requested-With` alone is not valid CSRF mitigation
-- SameSite=Lax mitigates POST but not GET-based state changes via top-level navigation
-- Impact: non-sensitive state change → P3; account settings → P2; password/email/fund transfer/deletion → P2 critical
+- SameSite=Lax mitigates POST but not GET-based state changes via top-level
+  navigation
+- Impact: non-sensitive state change → P3; account settings → P2;
+  password/email/fund transfer/deletion → P2 critical

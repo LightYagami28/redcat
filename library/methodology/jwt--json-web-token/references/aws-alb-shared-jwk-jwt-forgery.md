@@ -2,16 +2,29 @@
 
 ## Overview
 
-AWS Application Load Balancer (ALB) authentication uses shared regional JWK server (`https://public-keys.auth.elb.<region>.amazonaws.com/<kid>`) to distribute public keys for JWT verification. Because any ALB in region uses same key server, attacker who creates their own ALB in same region can mint legitimately AWS-signed JWTs with arbitrary identity claims. If target application is directly reachable (bypassing its ALB) and does not validate `signer` field in JWT header, forged token grants full authentication bypass. Attacker can additionally forge `issuer` field via session/configuration desync. Over 15,000 applications were identified as potentially affected.
+AWS Application Load Balancer (ALB) authentication uses shared regional JWK
+server (`https://public-keys.auth.elb.<region>.amazonaws.com/<kid>`) to
+distribute public keys for JWT verification. Because any ALB in region uses same
+key server, attacker who creates their own ALB in same region can mint
+legitimately AWS-signed JWTs with arbitrary identity claims. If target
+application is directly reachable (bypassing its ALB) and does not validate
+`signer` field in JWT header, forged token grants full authentication bypass.
+Attacker can additionally forge `issuer` field via session/configuration desync.
+Over 15,000 applications were identified as potentially affected.
 
 ## Indicators of Vulnerability
 
-- Response headers contain `Server: awselb` or `x-amzn-*` values indicating ALB fronting
-- application is reachable at direct IP or hostname that does not return ALB authentication redirects
-- JWT header contains `signer` field that references ALB ARN, but application does not validate it
+- Response headers contain `Server: awselb` or `x-amzn-*` values indicating ALB
+  fronting
+- application is reachable at direct IP or hostname that does not return ALB
+  authentication redirects
+- JWT header contains `signer` field that references ALB ARN, but application
+  does not validate it
 - Login flow redirects through `/oauth2/idpresponse` — ALB OIDC callback path
-- `x-amzn-oidc-data` header is accepted directly by application without ALB interception
-- issuer (`iss`) is widely shared IdP (e.g., `https://accounts.google.com`) used by many organizations
+- `x-amzn-oidc-data` header is accepted directly by application without ALB
+  interception
+- issuer (`iss`) is widely shared IdP (e.g., `https://accounts.google.com`) used
+  by many organizations
 
 ## Exploitation Methodology
 
@@ -27,7 +40,8 @@ curl -sI https://target.example.com/ | grep -i "oauth2/idpresponse"
 
 ### Step 2: Discover whether application is directly accessible
 
-ALB strips `x-amzn-oidc-data` from incoming requests — attack only works if application instance is reachable without going through ALB.
+ALB strips `x-amzn-oidc-data` from incoming requests — attack only works if
+application instance is reachable without going through ALB.
 
 ```bash
 # Enumerate the application's direct IP by checking TLS certificate SANs,
@@ -45,11 +59,15 @@ curl -H "x-amzn-oidc-data: <TEST_JWT>" https://<direct-ip>/ \
 
 ### Step 3: Create attacker-controlled ALB in same region
 
-Provision ALB in same AWS region as target. Configure it with your own OIDC IdP (any valid OIDC provider). This ALB will sign JWTs using AWS-managed key that is published to shared regional JWK server.
+Provision ALB in same AWS region as target. Configure it with your own OIDC IdP
+(any valid OIDC provider). This ALB will sign JWTs using AWS-managed key that is
+published to shared regional JWK server.
 
 ### Step 4: Mint forged JWT with arbitrary identity claims
 
-Authenticate through your own ALB with identity claims you want to assert (e.g., target user's email). Resulting `x-amzn-oidc-data` JWT is signed by AWS but contains attacker-controlled claims.
+Authenticate through your own ALB with identity claims you want to assert (e.g.,
+target user's email). Resulting `x-amzn-oidc-data` JWT is signed by AWS but
+contains attacker-controlled claims.
 
 ```
 JWT header structure produced by ALB:
@@ -68,7 +86,8 @@ JWT header structure produced by ALB:
 If application validates issuer claim:
 
 1. Authenticate through your ALB → receive `AWSELBAuthSessionCookie`
-2. Update your ALB configuration: change OIDC IdP issuer URL to match target's IdP (e.g., `https://accounts.google.com`)
+2. Update your ALB configuration: change OIDC IdP issuer URL to match target's
+   IdP (e.g., `https://accounts.google.com`)
 3. Wait for JWT TTL to expire (ALB tokens have 1-minute TTL)
 4. ALB refreshes JWT using issuer from **current configuration** (not session)
 5. Resulting JWT carries target's issuer, still signed by your ALB's key
@@ -143,12 +162,14 @@ x-amzn-oidc-identity: victim@target.example.com
 
 1. Create ALB in same region as target
 2. Mint JWT via your ALB with test email address
-3. Verify JWT validates against `https://public-keys.auth.elb.<region>.amazonaws.com/<your-kid>`
+3. Verify JWT validates against
+   `https://public-keys.auth.elb.<region>.amazonaws.com/<your-kid>`
 4. Send JWT directly to application; observe whether authentication succeeds
 
 **EXPLOIT:**
 
-1. Set identity claims to privileged account (admin email, admin group membership)
+1. Set identity claims to privileged account (admin email, admin group
+   membership)
 2. Deliver forged JWT directly to application
 3. Observe full authentication bypass without knowing any credentials
 
@@ -170,8 +191,19 @@ curl -v \
 
 ## Key Takeaways
 
-- root cause is shared trust model: all ALBs in region publish keys to same endpoint, so any ALB's key is trusted by any application in that region that uses JWK server for verification. `signer` field exists precisely to distinguish between ALBs, but over 95% of examined implementations did not validate it.
-- Two conditions must both be met for exploitation: (1) application is directly reachable without going through its ALB, and (2) application does not validate `signer` JWT field.
-- ALB does not include `aud` (audience) claim in its tokens, removing standard defense that would otherwise differentiate intended recipients.
-- Common OIDC issuers (Google, Okta, Cognito) are shared across thousands of organizations, making issuer-only validation insufficient — `signer` (ALB ARN) is only claim that uniquely identifies intended load balancer.
-- Severity: **P1** (full authentication bypass) when both conditions are met. Remediation: validate `signer` field against expected ALB ARN, and restrict direct application access to only traffic originating from ALB security group.
+- root cause is shared trust model: all ALBs in region publish keys to same
+  endpoint, so any ALB's key is trusted by any application in that region that
+  uses JWK server for verification. `signer` field exists precisely to
+  distinguish between ALBs, but over 95% of examined implementations did not
+  validate it.
+- Two conditions must both be met for exploitation: (1) application is directly
+  reachable without going through its ALB, and (2) application does not validate
+  `signer` JWT field.
+- ALB does not include `aud` (audience) claim in its tokens, removing standard
+  defense that would otherwise differentiate intended recipients.
+- Common OIDC issuers (Google, Okta, Cognito) are shared across thousands of
+  organizations, making issuer-only validation insufficient — `signer` (ALB ARN)
+  is only claim that uniquely identifies intended load balancer.
+- Severity: **P1** (full authentication bypass) when both conditions are met.
+  Remediation: validate `signer` field against expected ALB ARN, and restrict
+  direct application access to only traffic originating from ALB security group.

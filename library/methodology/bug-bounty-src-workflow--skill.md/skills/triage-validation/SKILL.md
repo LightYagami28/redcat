@@ -39,9 +39,12 @@ Go to the program page. Find "Vulnerability Types" or "Out of Scope."
 
 Common tiers:
 
-- **Critical**: Any-user ATO without interaction, RCE, SQLi with data exfil, admin auth bypass
-- **High**: Mass PII exfil, privilege escalation, internal SSRF with data, stored XSS all users
-- **Medium**: IDOR on specific user non-critical data, XSS on sensitive page requiring click
+- **Critical**: Any-user ATO without interaction, RCE, SQLi with data exfil,
+  admin auth bypass
+- **High**: Mass PII exfil, privilege escalation, internal SSRF with data,
+  stored XSS all users
+- **Medium**: IDOR on specific user non-critical data, XSS on sensitive page
+  requiring click
 - **Low**: Non-sensitive info disclosure, clickjacking with PoC
 
 **If your bug maps to a listed exclusion → KILL IT.**
@@ -54,7 +57,8 @@ Confirm:
 
 - Vulnerable domain is on the in-scope list (not `*.internal.target.com`)
 - It's a production asset (not staging/dev unless explicitly in scope)
-- It's not a third-party service the company just uses (not Stripe, Salesforce, Google Auth)
+- It's not a third-party service the company just uses (not Stripe, Salesforce,
+  Google Auth)
 
 **If out-of-scope → KILL IT.**
 
@@ -65,7 +69,8 @@ Confirm:
 - "Admin can do X" = centralization risk = **KILL IT** (on 99% of programs)
 - "Non-admin can do X that only admin should do" = valid
 - "Requires physical access / MFA device" = usually invalid
-- "Requires compromised victim account to work" = questionable, low severity at best
+- "Requires compromised victim account to work" = questionable, low severity at
+  best
 
 ---
 
@@ -73,7 +78,8 @@ Confirm:
 
 Search:
 
-1. Program's HackerOne/Bugcrowd disclosed reports: Ctrl+F endpoint name + bug class
+1. Program's HackerOne/Bugcrowd disclosed reports: Ctrl+F endpoint name + bug
+   class
 2. GitHub issues on target repo: `is:issue label:security ENDPOINT_NAME`
 3. Changelog/CHANGELOG.md — does it mention this behavior?
 4. API docs / design docs — is it documented as intended?
@@ -84,7 +90,8 @@ Search:
 
 ### Q6: Can you prove impact beyond "technically possible"?
 
-- XSS → show actual cookie theft or session hijack, not just `alert(1)` or `alert(document.domain)`
+- XSS → show actual cookie theft or session hijack, not just `alert(1)` or
+  `alert(document.domain)`
 - SSRF → hit an internal endpoint that returns data, not just DNS ping
 - SQLi → show actual data exfil from a real table, not just error message
 - IDOR → show actual other-user's data in response, not just a 200 status code
@@ -95,7 +102,8 @@ Search:
 
 ### Q7: Is this a known-invalid bug class?
 
-Check the NEVER SUBMIT list below. If it's on this list without a chain → **KILL IT.**
+Check the NEVER SUBMIT list below. If it's on this list without a chain → **KILL
+IT.**
 
 ---
 
@@ -214,7 +222,8 @@ Pre-account takeover (usually — very specific conditions required)
 
 ## COMMON N/A CLASSES — KILL SIGNALS
 
-These pass basic gut-check but consistently come back N/A. Each row has a **specific signal** that tells you to kill it *before* writing the report.
+These pass basic gut-check but consistently come back N/A. Each row has a
+**specific signal** that tells you to kill it *before* writing the report.
 
 | Finding | Why it N/As | Kill signal — if you see this, stop |
 | --- | --- | --- |
@@ -231,7 +240,8 @@ These pass basic gut-check but consistently come back N/A. Each row has a **spec
 | XSS via `alert(document.domain)` | Not proof of session theft | PoC shows domain popup only; no `document.cookie` exfil, no event listener |
 | SAML metadata exposed | Disclosure only — aids attack but is not standalone impact | No private key or signing cert extracted; metadata is publicly documented by IdP |
 
-**Decision rule:** if your finding matches a kill signal → classify as `[INFORMATIONAL]`, do **not** run `/validate`, move on.
+**Decision rule:** if your finding matches a kill signal → classify as
+`[INFORMATIONAL]`, do **not** run `/validate`, move on.
 
 ---
 
@@ -297,8 +307,10 @@ Build the chain first, prove it works end to end, THEN report.
 The goal is to QUICKLY disqualify bad leads so you hunt real bugs:
 
 1. **5-minute rule**: If you can't fill in Q1's template in 5 minutes → move on
-2. **Precondition count**: More than 2 preconditions simultaneously required → kill it
-3. **Impact test**: "What does attacker walk away with?" — if nothing tangible → kill it
+2. **Precondition count**: More than 2 preconditions simultaneously required →
+   kill it
+3. **Impact test**: "What does attacker walk away with?" — if nothing tangible →
+   kill it
 4. **Admin bypass**: "Admin can do X" is NEVER a bug → kill it immediately
 5. **Design doc test**: If it's documented behavior → kill it immediately
 6. **Rabbit hole signal**: 30+ min on Q6 with no reproducible PoC → kill it

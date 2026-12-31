@@ -7,9 +7,14 @@ description: Windows C code snippets for privilege escalation, UAC bypass, token
 
 **Google how to solve the problem before giving up.**
 
-Ready-to-compile C snippets for Windows Local Privilege Escalation and post-exploitation. Each payload is self-contained, requires only the Windows API/C runtime, and compiles with MinGW.
+Ready-to-compile C snippets for Windows Local Privilege Escalation and
+post-exploitation. Each payload is self-contained, requires only the Windows
+API/C runtime, and compiles with MinGW.
 
-**Prerequisites**: These payloads assume you already have code execution and the minimum privileges needed (e.g., `SeDebugPrivilege`, `SeImpersonatePrivilege`, or medium-integrity for UAC bypass). Intended for red-team, CTF, or authorized security research contexts.
+**Prerequisites**: These payloads assume you already have code execution and the
+minimum privileges needed (e.g., `SeDebugPrivilege`, `SeImpersonatePrivilege`,
+or medium-integrity for UAC bypass). Intended for red-team, CTF, or authorized
+security research contexts.
 
 ---
 
@@ -46,13 +51,16 @@ int main(void) {
 }
 ```
 
-**Usage**: Replace `hacker` and `Hacker123!` with your desired username and password.
+**Usage**: Replace `hacker` and `Hacker123!` with your desired username and
+password.
 
 ---
 
 ## UAC Bypass – `fodhelper.exe` Registry Hijack
 
-When `fodhelper.exe` runs, it queries a registry key without filtering the `DelegateExecute` verb. Plant your command there to bypass UAC without dropping files to disk.
+When `fodhelper.exe` runs, it queries a registry key without filtering the
+`DelegateExecute` verb. Plant your command there to bypass UAC without dropping
+files to disk.
 
 **Registry path:** `HKCU\Software\Classes\ms-settings\Shell\Open\command`
 
@@ -96,7 +104,9 @@ int main(void) {
 
 ## UAC Bypass – Activation Context Cache Poisoning (CVE-2024-6769)
 
-Drive remapping + activation context cache poisoning against `ctfmon.exe`. Remap `C:` to attacker-controlled storage, drop trojanized DLL, launch `ctfmon.exe` to gain high integrity.
+Drive remapping + activation context cache poisoning against `ctfmon.exe`. Remap
+`C:` to attacker-controlled storage, drop trojanized DLL, launch `ctfmon.exe` to
+gain high integrity.
 
 **Compile:**
 ```bash
@@ -154,13 +164,15 @@ int wmain(void) {
 }
 ```
 
-**Cleanup**: After gaining SYSTEM, run `sxstrace Trace -logfile %TEMP%\sxstrace.etl` then `sxstrace Parse` to check for manifest traces.
+**Cleanup**: After gaining SYSTEM, run `sxstrace Trace -logfile
+%TEMP%\sxstrace.etl` then `sxstrace Parse` to check for manifest traces.
 
 ---
 
 ## Spawn SYSTEM Shell via Token Duplication
 
-Steal the token from `winlogon.exe`, duplicate it, and spawn an elevated process. Requires both `SeDebugPrivilege` and `SeImpersonatePrivilege`.
+Steal the token from `winlogon.exe`, duplicate it, and spawn an elevated
+process. Requires both `SeDebugPrivilege` and `SeImpersonatePrivilege`.
 
 **Compile:**
 ```bash
@@ -219,7 +231,8 @@ int wmain(void) {
 
 ## In-Memory AMSI & ETW Patch
 
-Patch AMSI and ETW interfaces in the current process to prevent script-based payloads from being scanned by AV/EDR.
+Patch AMSI and ETW interfaces in the current process to prevent script-based
+payloads from being scanned by AV/EDR.
 
 **Compile:**
 ```bash
@@ -252,13 +265,15 @@ int main(void) {
 }
 ```
 
-**Note**: This is process-local. Spawn new PowerShell/Python processes after running this payload.
+**Note**: This is process-local. Spawn new PowerShell/Python processes after
+running this payload.
 
 ---
 
 ## Create Child as Protected Process Light (PPL)
 
-Request PPL protection level for a child process at creation time. Only succeeds if the target image is signed for the requested signer class.
+Request PPL protection level for a child process at creation time. Only succeeds
+if the target image is signed for the requested signer class.
 
 **Compile:**
 ```bash
@@ -308,7 +323,8 @@ int wmain(void) {
 
 ## `appid.sys` Smart-Hash Abuse (CVE-2024-21338)
 
-`appid.sys` exposes a device object (`\\.\AppID`) whose smart-hash IOCTL accepts user-supplied function pointers when caller runs as `LOCAL SERVICE`.
+`appid.sys` exposes a device object (`\\.\AppID`) whose smart-hash IOCTL accepts
+user-supplied function pointers when caller runs as `LOCAL SERVICE`.
 
 **Compile:**
 ```bash
@@ -355,9 +371,11 @@ int wmain(void) {
 
 **Operational notes:**
 
-1. Steal `LOCAL SERVICE` token from `Schedule` or `WdiServiceHost` using `SeImpersonatePrivilege`
+1. Steal `LOCAL SERVICE` token from `Schedule` or `WdiServiceHost` using
+   `SeImpersonatePrivilege`
 2. Impersonate before touching the device so ACL checks pass
-3. Map an RWX section with `VirtualAlloc`, copy your token duplication stub there
+3. Map an RWX section with `VirtualAlloc`, copy your token duplication stub
+   there
 4. Set `KernelThunk = section` and call `DeviceIoControl`
 5. Close the device handle immediately after gaining SYSTEM
 
@@ -366,7 +384,8 @@ int wmain(void) {
 ## References
 
 - Ron Bowes – "Fodhelper UAC Bypass Deep Dive" (2024)
-- SplinterCode – "AMSI Bypass 2023: The Smallest Patch Is Still Enough" (BlackHat Asia 2023)
+- SplinterCode – "AMSI Bypass 2023: The Smallest Patch Is Still Enough"
+  (BlackHat Asia 2023)
 - CreateProcessAsPPL: <https://github.com/2x7EQ13/CreateProcessAsPPL>
 - Microsoft Docs – STARTUPINFOEX / InitializeProcThreadAttributeList
 - DarkReading – "Novel Exploit Chain Enables Windows UAC Bypass" (2024)

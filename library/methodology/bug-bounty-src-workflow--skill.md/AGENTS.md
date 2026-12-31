@@ -1,6 +1,8 @@
 # Bug Bounty Agent Toolkit — Plugin Guide
 
-This repo is an agent-portable bug bounty plugin for professional hunting across HackerOne, Bugcrowd, Intigriti, and Immunefi. It supports Claude Code, OpenCode, Pi Agent, Codex-style Agent Skills, and shared `.agents/skills` harnesses.
+This repo is an agent-portable bug bounty plugin for professional hunting across
+HackerOne, Bugcrowd, Intigriti, and Immunefi. It supports Claude Code, OpenCode,
+Pi Agent, Codex-style Agent Skills, and shared `.agents/skills` harnesses.
 
 ## What's Here
 
@@ -68,39 +70,50 @@ This repo is an agent-portable bug bounty plugin for professional hunting across
 ### Tools (Python/shell — in `tools/`)
 
 - `tools/hunt.py` — master orchestrator
-- `tools/recon_engine.sh` — subdomain + URL discovery (now with optional `nuclei` phase)
+- `tools/recon_engine.sh` — subdomain + URL discovery (now with optional
+  `nuclei` phase)
 - `tools/vuln_scanner.sh` — XSS/SQLi/SSTI/MFA/SAML probe pipeline
 - `tools/validate.py` — 4-gate finding validator
 - `tools/learn.py` — CVE + disclosure intel
 - `tools/intel_engine.py` — on-demand intel with memory context
 - `tools/scope_checker.py` — deterministic scope safety checker
-- `tools/scope_aggregator.sh` — multi-platform scope pull (bbscope + bounty-targets-data)
-- `tools/secrets_hunter.sh` — trufflehog/noseyparker/gitleaks wrapper for FS/git/JS/GH-org
+- `tools/scope_aggregator.sh` — multi-platform scope pull (bbscope +
+  bounty-targets-data)
+- `tools/secrets_hunter.sh` — trufflehog/noseyparker/gitleaks wrapper for
+  FS/git/JS/GH-org
 - `tools/takeover_scanner.sh` — dnsReaper/subjack subdomain-takeover scanner
 - `tools/cloud_recon.sh` — S3Scanner + cloud_enum + CloudFail wrapper
 - `tools/param_discovery.sh` — Arjun/x8 hidden-parameter discovery
 - `tools/bypass_403.sh` — byp4xx + built-in 403/401 bypass matrix
 - `tools/cve_scan.sh` — focused nuclei CVE-tag sweep + optional log4j-scan
-- `tools/external_arsenal.sh` — installed-tool registry (~50 tools); other scripts source this for `_have <tool>`
-- `tools/cicd_scanner.sh` — GitHub Actions workflow scanner (sisakulint wrapper, remote scan)
+- `tools/external_arsenal.sh` — installed-tool registry (~50 tools); other
+  scripts source this for `_have <tool>`
+- `tools/cicd_scanner.sh` — GitHub Actions workflow scanner (sisakulint wrapper,
+  remote scan)
 - `tools/token_scanner.py` — automated token red flag scanner (EVM + Solana)
 
 ### External tool references
 
-- `wordlists/REFERENCES.md` — pointers to SecLists / OneListForAll / fuzz4bounty / PayloadsAllTheThings
-- `skills/security-arsenal/REFERENCES.md` — methodology, writeup archives, dorks, key-verification, AI-security skill repos
-- `skills/security-arsenal/METHODOLOGY_CHEATSHEET.md` — per-vuln quick-check tables distilled from HowToHunt + HolyTips + AllAboutBugBounty + KingOfBugBountyTips
+- `wordlists/REFERENCES.md` — pointers to SecLists / OneListForAll / fuzz4bounty
+  / PayloadsAllTheThings
+- `skills/security-arsenal/REFERENCES.md` — methodology, writeup archives,
+  dorks, key-verification, AI-security skill repos
+- `skills/security-arsenal/METHODOLOGY_CHEATSHEET.md` — per-vuln quick-check
+  tables distilled from HowToHunt + HolyTips + AllAboutBugBounty +
+  KingOfBugBountyTips
 
 ### MCP Integrations (in `mcp/`)
 
 - `mcp/burp-mcp-client/` — Burp Suite proxy integration
-- `mcp/hackerone-mcp/` — HackerOne public API (Hacktivity, program stats, policy)
+- `mcp/hackerone-mcp/` — HackerOne public API (Hacktivity, program stats,
+  policy)
 
 ### Hunt Memory (in `memory/`)
 
 - `memory/pattern_db.py` — cross-target pattern learning
 - `memory/audit_log.py` — request audit log, rate limiter, circuit breaker
-- `memory/rotation.py` — size-based JSONL rotation (10MB cap, keep 3 backups), auto-fired on append
+- `memory/rotation.py` — size-based JSONL rotation (10MB cap, keep 3 backups),
+  auto-fired on append
 - `memory/schemas.py` — schema validation for all data
 
 ## Start Here

@@ -68,10 +68,14 @@ Most real targets span multiple categories. Apply these rules:
 
 1. **Primary classification** determines the lead methodology
 2. **Secondary classifications** add supplementary heuristics
-3. **Always load** `generic-sinks.md` and `exploit-patterns.md` regardless of classification
-4. **Supply chain** applies whenever plugins, extensions, dependencies, or package resolution exists
-5. **Serialization** applies whenever the target deserializes untrusted data in any format
-6. **Sandbox boundaries** applies whenever the target enforces any form of isolation
+3. **Always load** `generic-sinks.md` and `exploit-patterns.md` regardless of
+   classification
+4. **Supply chain** applies whenever plugins, extensions, dependencies, or
+   package resolution exists
+5. **Serialization** applies whenever the target deserializes untrusted data in
+   any format
+6. **Sandbox boundaries** applies whenever the target enforces any form of
+   isolation
 
 ---
 
@@ -147,4 +151,6 @@ Key Signals:     [specific files/patterns that drove the classification]
 | Treating PowerShell as generic scripting | Miss invocation abuse, COM exploitation, remoting trust |
 | Ignoring multi-classification | Miss cross-boundary attack chains |
 
-**Rule:** If classification feels uncertain, examine the top-level README, build configuration, and directory structure before committing. Wrong classification = wrong methodology = wrong results.
+**Rule:** If classification feels uncertain, examine the top-level README, build
+configuration, and directory structure before committing. Wrong classification =
+wrong methodology = wrong results.

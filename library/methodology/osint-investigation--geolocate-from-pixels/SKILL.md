@@ -5,7 +5,10 @@ description: Geolocate and chronolocate a photo or video from visual evidence al
 
 # Geolocate from pixels
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 Every photograph taken outdoors contains enough information to place it. The
 constraint is never the image; it is your patience and your reference knowledge.
@@ -18,7 +21,8 @@ country is usually not the one your eye went to.
 
 ## Rank your clues before you search
 
-Work down this list. Each row eliminates far more of the world than the one below
+Work down this list. Each row eliminates far more of the world than the one
+below
 it, so a single row-one clue is worth twenty row-six clues.
 
 | Tier | Clue | What it buys you |
@@ -48,7 +52,8 @@ Every variation and what it implies:
    — because negatives eliminate regions just as well. Zoom in on every sign,
    every vehicle, every pole. Run the preprocessing recipes in
    `find-the-original-image` to read underexposed or small detail.
-2. **Fix the country.** Combine your tier-1 and tier-2 clues until they agree. If
+2. **Fix the country.** Combine your tier-1 and tier-2 clues until they agree.
+   If
    two contradict — Cyrillic signage with right-hand-drive cars — that
    contradiction is a finding: an imported-vehicle market, a border region, or a
    composited image.
@@ -58,7 +63,8 @@ Every variation and what it implies:
    you attempt letters — Georgian, Armenian, Amharic, Khmer, Thai, Lao and
    Sinhala are all frequently misidentified as each other's neighbours by people
    guessing.
-4. **Narrow to a locality.** Named businesses go into a mapping search restricted
+4. **Narrow to a locality.** Named businesses go into a mapping search
+   restricted
    to the country. Chains are useful in reverse: a chain that only operates in
    three provinces eliminates the rest of the country.
 5. **Query the map for the geometry, not the place.** When you have no names but
@@ -113,14 +119,16 @@ foreach.t -> .w (
   building that looks right and then start explaining away the differences. Set
   your falsification criteria *before* you look: "if the pole on the left is on
   the wrong side of the road, this candidate is dead." Then honour them.
-- **Imagery is dated, and you are comparing across time.** A missing building may
+- **Imagery is dated, and you are comparing across time.** A missing building
+  may
   have been demolished; a present one may be newer than the photo. Check the
   capture date of the imagery, and check the historical timeline before you reject
   a candidate.
 - **Ornamental and introduced vegetation lies constantly.** Eucalyptus grows on
   five continents. Palms are planted far outside their native range. Vegetation is
   a tier-five clue for a reason — it corroborates, it does not decide.
-- **Global brands and franchised signage tell you almost nothing** except where a
+- **Global brands and franchised signage tell you almost nothing** except where
+  a
   company operates. A ubiquitous fast-food logo is not a clue; the local-language
   sub-brand and phone number on the same sign are.
 - **Compression invents detail.** Text you "read" at the JPEG artifact level is
@@ -159,7 +167,8 @@ foreach.t -> .w (
 - **Region only** — country or province established from tier-one and tier-two
   clues with no site match. This is a perfectly respectable result and is often
   all a case needs. Say "somewhere in this province", not a point.
-- **Unconfirmed** — a candidate that looks right but rests on transient features,
+- **Unconfirmed** — a candidate that looks right but rests on transient
+  features,
   a single matching element, or your own sense of resemblance.
 - **Excluded** — you can affirmatively rule the claimed location out. Often
   easier and more valuable than finding the true one; a disproof needs only one
@@ -173,8 +182,10 @@ sub-metre certainty you do not have.
 An image is circulated as an attack on a fuel depot "in country A". No metadata.
 
 Inventory: white centre line, right-hand traffic, concrete utility poles with a
-single horizontal crossarm and stubby brown insulators, a warning sign in a Latin
-script with a diacritic that does not exist in country A's language, one shop sign
+single horizontal crossarm and stubby brown insulators, a warning sign in a
+Latin
+script with a diacritic that does not exist in country A's language, one shop
+sign
 partly legible, low scrubby vegetation, bare deciduous trees, snow patches in
 shadowed ground only, a mountain ridge on the left horizon.
 
@@ -182,7 +193,8 @@ The diacritic already contradicts the claim — that is the finding that matters
 Script and orthography narrow to two neighbouring countries. The pole and
 insulator style matches one of them.
 
-The shop sign OCRs to a fragment. Searching the fragment as a business name gives
+The shop sign OCRs to a fragment. Searching the fragment as a business name
+gives
 a chain with outlets in one province. Overpass query for fuel depots within that
 province returns eleven candidates.
 
@@ -190,7 +202,8 @@ First candidate looks right in satellite view — same tank count. Killed by the
 falsification test: the access road approaches from the wrong side and the ridge
 would be behind the camera. Dead end, and a good one, because it was cheap.
 
-Fourth candidate matches on tank arrangement, the perimeter fence corner, and the
+Fourth candidate matches on tank arrangement, the perimeter fence corner, and
+the
 ridgeline profile generated from elevation data for that viewpoint. Street-level
 crowdsourced imagery from a nearby road shows the same pole line.
 
@@ -220,12 +233,14 @@ Result: location **confirmed**, 100 m radius, in country B not country A. Date
 ## Legal and ethical notes
 
 Reading public imagery and public map data is passive and lawful. Two limits are
-real. First, geolocating a private individual's home, school or routine from their
+real. First, geolocating a private individual's home, school or routine from
+their
 own posted photographs is the core mechanic of stalking, and the fact that the
 technique is impressive does not make the output legitimate; do it for
 missing-persons work, authorized investigation, threat assessment, or to show
 someone their own exposure, and not otherwise. Publish a rounded location or a
 region rather than a doorstep coordinate. Second, in conflict work, publishing a
-precise location can endanger the people in the frame or make them a target. Both
+precise location can endanger the people in the frame or make them a target.
+Both
 of these are judgement calls you must make explicitly and record. See
 [../../ETHICS.md](../../ETHICS.md).

@@ -1,18 +1,22 @@
 # JWT / JOSE Token Forgery
 
 Forge or bypass JSON Web Tokens and the broader JOSE family (JWS/JWE) by abusing
-algorithm handling and key-resolution logic. High-impact: a single forged token is
+algorithm handling and key-resolution logic. High-impact: a single forged token
+is
 authentication/authorization bypass or privilege escalation.
 ATT&CK: T1606.001 (Forge Web Credentials: Web Cookies/Tokens). CWE-347 (Improper
-Verification of Cryptographic Signature), CWE-345 (Insufficient Verification of Data
+Verification of Cryptographic Signature), CWE-345 (Insufficient Verification of
+Data
 Authenticity), CWE-290 (Authentication Bypass by Spoofing).
 
 ---
 
 ## 1. Theory / mechanism
 
-A JWT is `base64url(header).base64url(payload).base64url(signature)`. The header's `alg`
-field tells the verifier *how* to check the signature — and that is the flaw surface:
+A JWT is `base64url(header).base64url(payload).base64url(signature)`. The
+header's `alg`
+field tells the verifier *how* to check the signature — and that is the flaw
+surface:
 
 | Attack | Mechanism |
 | -------- | ----------- |
@@ -23,37 +27,47 @@ field tells the verifier *how* to check the signature — and that is the flaw s
 | **kid injection** | `kid` is used in a file path or SQL lookup → path traversal (`../../dev/null` → empty/predictable key) or SQLi to return a known key. |
 | **Weak HMAC secret** | `HS256` with a guessable secret → offline crack → forge at will. |
 
-JWE (encrypted) adds the **partitioning-oracle / invisible-salamander** surface when built
+JWE (encrypted) adds the **partitioning-oracle / invisible-salamander** surface
+when built
 on non-committing AEAD (see symmetric-aead.md).
 
 ---
 
 ## 2. Modern 2024-2026 variants (verified)
 
-- **CVE-2024-54150** — a fresh JWT **algorithm-confusion** vulnerability disclosed via code
+- **CVE-2024-54150** — a fresh JWT **algorithm-confusion** vulnerability
+  disclosed via code
   review; reinforces that confusion bugs keep shipping in current libraries.
-- **CVE-2025-61152 / CVE-2022-23540** — implementations that skip signature verification
+- **CVE-2025-61152 / CVE-2022-23540** — implementations that skip signature
+  verification
   when `alg:"none"` (or when the verify-options are unspecified) — the alg=none class is
   still alive in 2025.
-- **CVE-2025-7079, CVE-2025-6950** — **hardcoded** JWT signing keys (`bluebell-plus` string
+- **CVE-2025-7079, CVE-2025-6950** — **hardcoded** JWT signing keys
+  (`bluebell-plus` string
   hardcoded in `jwt.go`; Moxa network devices) → universal token forgery.
-- **CVE-2022-29217 (PyJWT) / python-jose #346** — verifying without an explicit `algorithms`
+- **CVE-2022-29217 (PyJWT) / python-jose #346** — verifying without an explicit
+  `algorithms`
   allowlist permits HS verification against an asymmetric/OpenSSH key → confusion.
-- **CVE-2022-21449 "Psychic Signatures"** — OpenJDK 15–18 accept ECDSA `(r,s)=(0,0)`; any
+- **CVE-2022-21449 "Psychic Signatures"** — OpenJDK 15–18 accept ECDSA
+  `(r,s)=(0,0)`; any
   `ES256/384/512` JWT forgeable with signature `MAYCAQACAQA` (see ecc-nonce-attacks.md).
-- Recurring root cause (2026 reviews): *checking the library version is not enough* — the
+- Recurring root cause (2026 reviews): *checking the library version is not
+  enough* — the
   `algorithms=[...]` allowlist must be explicit on **every** `verify()` call.
 
 Sources: pentesterlab.com/blog/another-jwt-algorithm-confusion-cve-2024-54150;
 portswigger.net/web-security/jwt/algorithm-confusion; OWASP WSTG JWT testing;
-CVE-2025-61152 / CVE-2025-7079 / CVE-2025-6950 advisories; CVE-2022-29217 (PyJWT).
+CVE-2025-61152 / CVE-2025-7079 / CVE-2025-6950 advisories; CVE-2022-29217
+(PyJWT).
 
 ---
 
 ## 3. Complete working code
 
-`scripts/jwt_forge.py` implements every variant above (none, RS256→HS256 confusion,
-jwk/jku/kid injection, weak-secret crack, psychic-sig) and a public-key recovery helper for
+`scripts/jwt_forge.py` implements every variant above (none, RS256→HS256
+confusion,
+jwk/jku/kid injection, weak-secret crack, psychic-sig) and a public-key recovery
+helper for
 the confusion attack. Core routines:
 
 ```python
@@ -127,22 +141,27 @@ detection:
 level: critical
 ```
 
-- IOCs: `alg:none`, an `HS*` token where `RS*/ES*` is expected, any `jku`/`x5u`/`jwk`
+- IOCs: `alg:none`, an `HS*` token where `RS*/ES*` is expected, any
+  `jku`/`x5u`/`jwk`
   header, egress fetch to an unknown JWKS URL, all-zero/`MAYCAQACAQA` ECDSA signature, and
   `kid` containing `../` or SQL metacharacters.
-- EDR/network: app server makes an **outbound HTTP request to an attacker domain** during
+- EDR/network: app server makes an **outbound HTTP request to an attacker
+  domain** during
   token verification (jku/x5u) — strong, low-FP signal.
 
 ---
 
 ## 5. OPSEC
 
-- Each forged token is a single, legitimate-looking request — minimal noise; the loud part
+- Each forged token is a single, legitimate-looking request — minimal noise; the
+  loud part
   is reconnaissance (probing which `alg`s the server accepts).
-- `jku`/`x5u` forgery requires an attacker-controlled host the target can reach — that
+- `jku`/`x5u` forgery requires an attacker-controlled host the target can reach
+  — that
   domain is an IOC; use a throwaway domain and tear it down post-engagement.
 - Weak-secret cracking is fully offline.
-- In the finding, recommend: explicit `algorithms=[...]` allowlist, separate signing/verify
+- In the finding, recommend: explicit `algorithms=[...]` allowlist, separate
+  signing/verify
   keys, reject `none`/zero signatures, and `kid`/`jku` allowlisting.
 
 ---
@@ -152,5 +171,7 @@ level: critical
 - PortSwigger Web Security Academy — JWT algorithm confusion
 - PentesterLab — "Another JWT Algorithm Confusion Vulnerability: CVE-2024-54150"
 - OWASP WSTG — Testing JSON Web Tokens
-- CVE-2024-54150, CVE-2025-61152, CVE-2025-7079, CVE-2025-6950, CVE-2022-29217 advisories
-- jwt_tool — <https://github.com/ticarpi/jwt_tool> (reference implementation of these attacks)
+- CVE-2024-54150, CVE-2025-61152, CVE-2025-7079, CVE-2025-6950, CVE-2022-29217
+  advisories
+- jwt_tool — <https://github.com/ticarpi/jwt_tool> (reference implementation of
+  these attacks)

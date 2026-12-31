@@ -7,11 +7,15 @@ description: macOS XPC Authorization Analysis and Exploitation. Use this skill w
 
 **Google how to solve the problem before giving up.**
 
-A skill for analyzing and exploiting macOS XPC (Inter-Process Communication) authorization vulnerabilities for privilege escalation.
+A skill for analyzing and exploiting macOS XPC (Inter-Process Communication)
+authorization vulnerabilities for privilege escalation.
 
 ## Overview
 
-XPC services are commonly used by macOS applications to perform privileged operations. HelperTools run as root and expose methods that applications can call. Authorization controls determine who can call these methods. Misconfigurations can lead to local privilege escalation.
+XPC services are commonly used by macOS applications to perform privileged
+operations. HelperTools run as root and expose methods that applications can
+call. Authorization controls determine who can call these methods.
+Misconfigurations can lead to local privilege escalation.
 
 ## Workflow
 
@@ -45,7 +49,8 @@ sudo sqlite3 /var/db/auth.db "SELECT name FROM rules WHERE name LIKE '%helper%';
 security authorizationdb read com.example.HelperTool.right
 ```
 
-Use the `enumerate_auth_rights.sh` script to find permissive rights automatically.
+Use the `enumerate_auth_rights.sh` script to find permissive rights
+automatically.
 
 ### 3. Identify Permissive Authorization Rules
 
@@ -100,7 +105,8 @@ strings /Library/PrivilegedHelperTools/com.example.HelperTool | grep -i "shouldA
 
 **Vulnerable patterns:**
 
-- `shouldAcceptNewConnection` always returns `YES` without code signature verification
+- `shouldAcceptNewConnection` always returns `YES` without code signature
+  verification
 - `AuthorizationCopyRights(NULL, ...)` - accepts any 32-byte blob
 - Missing `setCodeSigningRequirement:` on the listener
 

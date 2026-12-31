@@ -9,10 +9,15 @@ description: Security-posture and third-party SaaS identification — security h
 
 Two related lenses on a target:
 
-1. **Security posture** — HTTP security headers, Content Security Policy, HSTS, email auth (SPF/DKIM/DMARC/MTA-STS), `security.txt`, certificate practices.
-2. **Third-party / SaaS detection** — payment processors, analytics, customer support, identity providers, CRM/marketing, error monitoring, A/B testing, social/communication SDKs, media CDNs.
+1. **Security posture** — HTTP security headers, Content Security Policy, HSTS,
+   email auth (SPF/DKIM/DMARC/MTA-STS), `security.txt`, certificate practices.
+2. **Third-party / SaaS detection** — payment processors, analytics, customer
+   support, identity providers, CRM/marketing, error monitoring, A/B testing,
+   social/communication SDKs, media CDNs.
 
-The two are coupled: CSP `script-src` and DNS `TXT` verifications reveal third-party services, while third-party domains contribute to the overall security surface.
+The two are coupled: CSP `script-src` and DNS `TXT` verifications reveal
+third-party services, while third-party domains contribute to the overall
+security surface.
 
 ## Signals (input)
 
@@ -24,10 +29,12 @@ The two are coupled: CSP `script-src` and DNS `TXT` verifications reveal third-p
 
 ## Inferences (output)
 
-- Security score (header coverage, CSP strength, email-auth strength, security.txt presence)
+- Security score (header coverage, CSP strength, email-auth strength,
+  security.txt presence)
 - CSP analysis (unsafe-inline/eval issues, allowed third-party domains)
 - Email-auth grade (DMARC policy strength)
-- Third-party SaaS catalogue by category, with integration mode (client SDK vs CSP-only vs DNS-only)
+- Third-party SaaS catalogue by category, with integration mode (client SDK vs
+  CSP-only vs DNS-only)
 
 ## Techniques
 
@@ -37,5 +44,6 @@ See [reference/patterns.md](reference/patterns.md).
 
 - Pre-engagement security baseline
 - Mapping supply-chain / SaaS exposure
-- Identifying integrations that grant pivot opportunities (Auth0, Stripe webhook surface, Sentry DSN leakage, etc.)
+- Identifying integrations that grant pivot opportunities (Auth0, Stripe webhook
+  surface, Sentry DSN leakage, etc.)
 - Phase 3 of tech-stack OSINT

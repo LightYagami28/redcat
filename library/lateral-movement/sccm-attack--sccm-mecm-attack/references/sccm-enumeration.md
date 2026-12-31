@@ -14,7 +14,8 @@ nslookup -type=SRV _mssms_sul._tcp.$DOMAIN
 dig SRV _mssms_sul._tcp.$DOMAIN
 ```
 
-**原理**: SCCM 客户端使用 `_mssms_mp._tcp` SRV 记录定位 Management Point。如果管理员启用了 DNS 发布 (默认行为)，攻击者可通过 DNS 枚举直接定位 SCCM 基础设施。
+**原理**: SCCM 客户端使用 `_mssms_mp._tcp` SRV 记录定位 Management Point。如果管理员启用了 DNS 发布
+(默认行为)，攻击者可通过 DNS 枚举直接定位 SCCM 基础设施。
 
 ---
 

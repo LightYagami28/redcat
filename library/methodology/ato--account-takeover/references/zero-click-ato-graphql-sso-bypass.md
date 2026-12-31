@@ -2,23 +2,37 @@
 
 ## Overview
 
-Multi-stage zero-click chain via four compounding weaknesses: (1) GraphQL field suggestions leaking internal query/mutation names, (2) IDOR on user enumeration exposing admin emails/IDs, (3) SSO login parameter (`loggedSSO=true`) bypassing password validation despite schema marking password required, (4) privileged `loginAdmin` mutation returning high-privilege session token. No victim interaction needed.
+Multi-stage zero-click chain via four compounding weaknesses: (1) GraphQL field
+suggestions leaking internal query/mutation names, (2) IDOR on user enumeration
+exposing admin emails/IDs, (3) SSO login parameter (`loggedSSO=true`) bypassing
+password validation despite schema marking password required, (4) privileged
+`loginAdmin` mutation returning high-privilege session token. No victim
+interaction needed.
 
 ## Indicators of Vulnerability
 
 - GraphQL returns "Did you mean X?" suggestions for misspelled fields
 - User/admin queries accept sequential numeric IDs without authz
-- Login mutations accept SSO boolean param (`loggedSSO`, `ssoBypass`, `bypassAuth`)
-- Schema marks `password` as `String!` (required) but resolver accepts empty when SSO flag set
+- Login mutations accept SSO boolean param (`loggedSSO`, `ssoBypass`,
+  `bypassAuth`)
+- Schema marks `password` as `String!` (required) but resolver accepts empty
+  when SSO flag set
 - Distinct mutation for privileged/admin login (`loginAdmin`, `adminSignIn`)
 - Introspection (`__schema`) enabled, exposes admin-specific mutations
 
 ## Exploitation Methodology
 
-1. **Discover internal query names via field suggestions.** Send misspelled queries → engine returns suggestions revealing internal names invisible to docs/introspection-disabled APIs.
-2. **Enumerate admin users via IDOR.** Use discovered query, iterate sequential IDs to retrieve user records (emails, roles). No authz check.
-3. **Identify SSO bypass parameter.** Inspect schema (introspection/suggestions) for login mutations. Look for optional booleans referencing SSO/bypass on `loginAdmin`.
-4. **Invoke admin login with empty password + `loggedSSO: true`.** Resolver skips password validation when SSO flag present. `String!` enforces presence not non-empty content — empty string satisfies type.
+1. **Discover internal query names via field suggestions.** Send misspelled
+   queries → engine returns suggestions revealing internal names invisible to
+   docs/introspection-disabled APIs.
+2. **Enumerate admin users via IDOR.** Use discovered query, iterate sequential
+   IDs to retrieve user records (emails, roles). No authz check.
+3. **Identify SSO bypass parameter.** Inspect schema (introspection/suggestions)
+   for login mutations. Look for optional booleans referencing SSO/bypass on
+   `loginAdmin`.
+4. **Invoke admin login with empty password + `loggedSSO: true`.** Resolver
+   skips password validation when SSO flag present. `String!` enforces presence
+   not non-empty content — empty string satisfies type.
 5. **Use returned token for admin session.**
 
 ## Example Requests and Responses
@@ -121,15 +135,24 @@ curl -s -X POST https://api.target.example.com/graphql \
 
 ## Validation and Impact Demonstration
 
-- Confirm IDOR: retrieve users IDs 1–10, verify admin roles returned without privilege checks
-- Confirm SSO bypass: invoke admin login with empty password + `loggedSSO: true` → valid admin token confirms
-- Confirm impact: use token for privileged mutation (update role, read admin data)
+- Confirm IDOR: retrieve users IDs 1–10, verify admin roles returned without
+  privilege checks
+- Confirm SSO bypass: invoke admin login with empty password + `loggedSSO: true`
+  → valid admin token confirms
+- Confirm impact: use token for privileged mutation (update role, read admin
+  data)
 - No victim interaction — fully automated zero-click
 
 ## Key Takeaways
 
-- Field suggestions enabled by default in major implementations (Apollo Server, graphql-js, Strawberry); leak schema even when introspection disabled
-- `String!` enforces field presence, not non-empty content — resolvers must validate non-empty for sensitive fields
-- Dev-introduced SSO bypass params frequently left in production; enumerate optional booleans on login mutations
-- IDOR on admin queries is separate, independent vulnerability amplifying impact via valid target emails
-- Mitigations: disable field suggestions in production; non-empty password validation in resolver; authz middleware on all queries including admin; audit/remove debug SSO params before deployment
+- Field suggestions enabled by default in major implementations (Apollo Server,
+  graphql-js, Strawberry); leak schema even when introspection disabled
+- `String!` enforces field presence, not non-empty content — resolvers must
+  validate non-empty for sensitive fields
+- Dev-introduced SSO bypass params frequently left in production; enumerate
+  optional booleans on login mutations
+- IDOR on admin queries is separate, independent vulnerability amplifying impact
+  via valid target emails
+- Mitigations: disable field suggestions in production; non-empty password
+  validation in resolver; authz middleware on all queries including admin;
+  audit/remove debug SSO params before deployment

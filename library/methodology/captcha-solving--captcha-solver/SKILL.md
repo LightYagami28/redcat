@@ -9,9 +9,13 @@ tags: [worker]
 
 # Captcha Solver — Bypass Registration/Login Gates via capsolver.com
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-One job: **extract sitekey, request token from capsolver, inject token, let calling skill resume.**
+One job: **extract sitekey, request token from capsolver, inject token, let
+calling skill resume.**
 
 No vuln testing. No finding logging. Solve, hand back token, exit.
 
@@ -21,11 +25,21 @@ No vuln testing. No finding logging. Solve, hand back token, exit.
 
 Before invoking solver, confirm:
 
-1. **CAPSOLVER_API_KEY** present — env var wins, fallback `~/.claude/config/secrets.json` → `capsolver.apiKey`. `openhunt captcha balance` returns non-zero credit.
-2. **Captcha type** — detected via DOM probe (see Step 1). Wrong type = wasted spend + bad token.
-3. **Sitekey + page URL** — both required by every capsolver task. Sitekey extracted from `data-sitekey` / `data-cf-sitekey` / `?render=<key>` query / `grecaptcha.render({sitekey})` call.
-4. **Browser UA pinned to canonical** — chrome-devtools session launched with `Chrome/124.0.0.0` UA matching `ccurl/profiles/base.curl:11`. If a calling agent overrode the UA earlier in the session, reset before solving. See Hard rule above.
-5. **ROE check** — operator owns this. Skill does NOT gate on `program-policy.json`. If program forbids automated bypass, operator stops before invoking.
+1. **CAPSOLVER_API_KEY** present — env var wins, fallback
+   `~/.claude/config/secrets.json` → `capsolver.apiKey`. `openhunt captcha
+   balance` returns non-zero credit.
+2. **Captcha type** — detected via DOM probe (see Step 1). Wrong type = wasted
+   spend + bad token.
+3. **Sitekey + page URL** — both required by every capsolver task. Sitekey
+   extracted from `data-sitekey` / `data-cf-sitekey` / `?render=<key>` query /
+   `grecaptcha.render({sitekey})` call.
+4. **Browser UA pinned to canonical** — chrome-devtools session launched with
+   `Chrome/124.0.0.0` UA matching `ccurl/profiles/base.curl:11`. If a calling
+   agent overrode the UA earlier in the session, reset before solving. See Hard
+   rule above.
+5. **ROE check** — operator owns this. Skill does NOT gate on
+   `program-policy.json`. If program forbids automated bypass, operator stops
+   before invoking.
 
 ---
 
@@ -49,9 +63,13 @@ const sitekey =
 return { widgets, sitekey, url: location.href };
 ```
 
-For interstitial Cloudflare Challenge (5xx HTML page with `cf-mitigated` header), captcha is the **page itself** — no sitekey extraction; pass page URL only. See `references/cloudflare-challenge.md`.
+For interstitial Cloudflare Challenge (5xx HTML page with `cf-mitigated`
+header), captcha is the **page itself** — no sitekey extraction; pass page URL
+only. See `references/cloudflare-challenge.md`.
 
-For AWS WAF token mode, sitekey + IUAM URL extracted from `<script src="https://*.token.awswaf.com/.../challenge.js">`. See `references/aws-waf.md`.
+For AWS WAF token mode, sitekey + IUAM URL extracted from `<script
+src="https://*.token.awswaf.com/.../challenge.js">`. See
+`references/aws-waf.md`.
 
 ---
 
@@ -70,7 +88,9 @@ TOKEN=$(echo "$TOKEN_JSON" | python3 -c 'import sys,json; print(json.load(sys.st
 SOLVER_UA=$(echo "$TOKEN_JSON" | python3 -c 'import sys,json; print(json.load(sys.stdin)["user_agent"])')
 ```
 
-Wrapper defaults `--user-agent` to canonical Chrome 124 UA (matches `ccurl/profiles/base.curl:11`). Override only when target requires a different UA — and pass that same override to the submit leg.
+Wrapper defaults `--user-agent` to canonical Chrome 124 UA (matches
+`ccurl/profiles/base.curl:11`). Override only when target requires a different
+UA — and pass that same override to the submit leg.
 
 Supported `<type>`:
 
@@ -82,15 +102,18 @@ Supported `<type>`:
 | `cloudflare-challenge` | 5xx interstitial w/ `cf-mitigated` header — returns `cf_clearance` cookie |
 | `aws-waf` | `token.awswaf.com/.../challenge.js` — returns `aws-waf-token` cookie |
 
-Exit codes: `0` token returned, `1` transient (retry), `2` config error (missing key, bad args), `3` unsolvable (capsolver rejected sitekey, zero balance).
+Exit codes: `0` token returned, `1` transient (retry), `2` config error (missing
+key, bad args), `3` unsolvable (capsolver rejected sitekey, zero balance).
 
-On non-zero, parse `reason` from stdout and surface via Step 4 MANUAL INTERVENTION webhook.
+On non-zero, parse `reason` from stdout and surface via Step 4 MANUAL
+INTERVENTION webhook.
 
 ---
 
 ## Step 3: Inject Token
 
-Injection target depends on captcha type. Failure here looks like a solver-side bug but is target-side rejection of an un-injected or wrong-field token.
+Injection target depends on captcha type. Failure here looks like a solver-side
+bug but is target-side rejection of an un-injected or wrong-field token.
 
 ### reCAPTCHA v2 / v3 (form field)
 
@@ -110,7 +133,11 @@ try {
 } catch (e) {}
 ```
 
-API path (ccurl): include `"g-recaptcha-response": "<TOKEN>"` in JSON body or `g-recaptcha-response=<TOKEN>` in form-encoded body. Match what the failed submit captured shows. ccurl `api`/`web` mode auto-pins the canonical UA — do NOT add `-H "User-Agent: ..."` (would duplicate). Plain `curl` callers MUST pass `-A "$SOLVER_UA"`.
+API path (ccurl): include `"g-recaptcha-response": "<TOKEN>"` in JSON body or
+`g-recaptcha-response=<TOKEN>` in form-encoded body. Match what the failed
+submit captured shows. ccurl `api`/`web` mode auto-pins the canonical UA — do
+NOT add `-H "User-Agent: ..."` (would duplicate). Plain `curl` callers MUST pass
+`-A "$SOLVER_UA"`.
 
 ### Cloudflare Turnstile (form field)
 
@@ -122,7 +149,8 @@ API path: `"cf-turnstile-response": "<TOKEN>"` in body.
 
 ### Cloudflare Challenge (cookie)
 
-Solver returns `cf_clearance` cookie + matching `User-Agent`. Set BOTH before any further request to the host:
+Solver returns `cf_clearance` cookie + matching `User-Agent`. Set BOTH before
+any further request to the host:
 
 ```bash
 ccurl api GET "https://target.example.com/" \
@@ -130,7 +158,8 @@ ccurl api GET "https://target.example.com/" \
   --user-agent "<UA returned by solver>"
 ```
 
-`User-Agent` mismatch invalidates the cookie. Reuse the solver-returned UA for every subsequent request in the session.
+`User-Agent` mismatch invalidates the cookie. Reuse the solver-returned UA for
+every subsequent request in the session.
 
 ### AWS WAF (cookie)
 
@@ -144,19 +173,28 @@ ccurl api POST "https://target.example.com/api/signup" \
 
 ## Step 4: Failure → MANUAL INTERVENTION Webhook
 
-Solver returns exit code != 0, OR target rejects token after 3 inject+submit retries → caller fires `account-provisioner` Step 7c MANUAL INTERVENTION template (orange, `@everyone`). Sample `BLOCKER` payloads:
+Solver returns exit code != 0, OR target rejects token after 3 inject+submit
+retries → caller fires `account-provisioner` Step 7c MANUAL INTERVENTION
+template (orange, `@everyone`). Sample `BLOCKER` payloads:
 
-- `` "Captcha solver returned no token after 3 attempts for `<page-url>`: <reason from JSON>" ``
-- `` "Solver returned token but target rejected after 3 retries on `<submit-url>` — likely fingerprint mismatch" ``
-- `` "capsolver balance exhausted — `openhunt captcha balance` returned `<amount>`" ``
+- `` "Captcha solver returned no token after 3 attempts for `<page-url>`:
+  <reason from JSON>" ``
+- `` "Solver returned token but target rejected after 3 retries on
+  `<submit-url>` — likely fingerprint mismatch" ``
+- `` "capsolver balance exhausted — `openhunt captcha balance` returned
+  `<amount>`" ``
 
-Webhook payload built via `python3 json.dumps` per `.claude/rules/shell-scripting.md`. URLs defanged via `scripts/lib/defang.py` per `.claude/rules/discord-webhooks.md`.
+Webhook payload built via `python3 json.dumps` per
+`.claude/rules/shell-scripting.md`. URLs defanged via `scripts/lib/defang.py`
+per `.claude/rules/discord-webhooks.md`.
 
 ---
 
 ## Cost Accounting
 
-Every solve writes one row to `${user_config.workspace}/state/captcha-decisions.jsonl` (dev: `$OPENHUNT_STATE_DIR/captcha-decisions.jsonl`):
+Every solve writes one row to
+`${user_config.workspace}/state/captcha-decisions.jsonl` (dev:
+`$OPENHUNT_STATE_DIR/captcha-decisions.jsonl`):
 
 ```json
 {"ts":"2026-05-18T12:34:56.789Z","task_type":"ReCaptchaV2TaskProxyLess","status":"ok","task_id":"abc","cost_usd":0.0008,"target_host":"signup.example.com","program":"<slug>","hunt_id":"<env>","duration_s":14,"error_code":null}
@@ -181,23 +219,41 @@ Operator audits after each hunt. No in-skill rate limit in Phase 1.
 
 ## Anti-Patterns
 
-- **Never solve with one UA and submit with another.** Single hardest source of false-negative target rejection. See Hard rule at top.
-- **Never invoke `requests.get(`/`httpx.*`/`aiohttp.*` against capsolver from a Bash one-liner** — guard regex trips. Always go through `openhunt captcha solve` wrapper.
+- **Never solve with one UA and submit with another.** Single hardest source of
+  false-negative target rejection. See Hard rule at top.
+- **Never invoke `requests.get(`/`httpx.*`/`aiohttp.*` against capsolver from a
+  Bash one-liner** — guard regex trips. Always go through `openhunt captcha
+  solve` wrapper.
 - **Never log `CAPSOLVER_API_KEY`.** Wrapper redacts; do not echo from caller.
-- **Never reuse a solved token across pages or sessions** — capsolver tokens are single-use bound to sitekey + URL.
-- **Never paper over a wrong-type detection by retrying.** Wrong task type = wasted spend + 100% target rejection.
-- **Never skip the `User-Agent` swap for Cloudflare Challenge** — cookie + UA must travel together.
+- **Never reuse a solved token across pages or sessions** — capsolver tokens are
+  single-use bound to sitekey + URL.
+- **Never paper over a wrong-type detection by retrying.** Wrong task type =
+  wasted spend + 100% target rejection.
+- **Never skip the `User-Agent` swap for Cloudflare Challenge** — cookie + UA
+  must travel together.
 
 ---
 
 ## Cross-References
 
-- http-request-compliance (`${CLAUDE_PLUGIN_ROOT}/skills/http-request-compliance/SKILL.md`) — owns canonical UA + research headers; the UA pinned here MUST come from `ccurl/profiles/base.curl:11`
-- account-provisioner (`${CLAUDE_PLUGIN_ROOT}/skills/account-provisioner/SKILL.md`) — primary caller; replaces old "flag-for-human" CAPTCHA path
-- captcha-solver-overview (`references/captcha-solver-overview.md`) — task-type matrix, polling, error codes
-- recaptcha-v2-v3 (`references/recaptcha-v2-v3.md`) — sitekey edge cases, invisible variant, v3 action/score
-- cloudflare-turnstile (`references/cloudflare-turnstile.md`) — Turnstile detection + injection
-- cloudflare-challenge (`references/cloudflare-challenge.md`) — interstitial, cf_clearance cookie + UA pinning
+- http-request-compliance
+  (`${CLAUDE_PLUGIN_ROOT}/skills/http-request-compliance/SKILL.md`) — owns
+  canonical UA + research headers; the UA pinned here MUST come from
+  `ccurl/profiles/base.curl:11`
+- account-provisioner
+  (`${CLAUDE_PLUGIN_ROOT}/skills/account-provisioner/SKILL.md`) — primary
+  caller; replaces old "flag-for-human" CAPTCHA path
+- captcha-solver-overview (`references/captcha-solver-overview.md`) — task-type
+  matrix, polling, error codes
+- recaptcha-v2-v3 (`references/recaptcha-v2-v3.md`) — sitekey edge cases,
+  invisible variant, v3 action/score
+- cloudflare-turnstile (`references/cloudflare-turnstile.md`) — Turnstile
+  detection + injection
+- cloudflare-challenge (`references/cloudflare-challenge.md`) — interstitial,
+  cf_clearance cookie + UA pinning
 - aws-waf (`references/aws-waf.md`) — token mode, `aws-waf-token` cookie
-- capsolver-task-schema (`assets/capsolver-task-schema.json`) — JSON Schema for createTask payloads
-- TEMPLATE-recaptcha-v2-registration (`examples/TEMPLATE-recaptcha-v2-registration.md`) — end-to-end walkthrough wired into account-provisioner Step 2
+- capsolver-task-schema (`assets/capsolver-task-schema.json`) — JSON Schema for
+  createTask payloads
+- TEMPLATE-recaptcha-v2-registration
+  (`examples/TEMPLATE-recaptcha-v2-registration.md`) — end-to-end walkthrough
+  wired into account-provisioner Step 2

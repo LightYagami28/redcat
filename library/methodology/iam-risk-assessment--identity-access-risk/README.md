@@ -1,8 +1,13 @@
 # identity-access-risk
 
-**Level:** L4 (Technical) | **Category:** Identity | **Intent:** `read_only` + `mutating/credential_operation` + `mutating/policy_change`
+**Level:** L4 (Technical) | **Category:** Identity | **Intent:** `read_only` +
+`mutating/credential_operation` + `mutating/policy_change`
 
-Analyzes IAM anomalies, privilege escalation attempts, unusual access patterns, and overprivileged identities. Applies 5 CloudTrail detection patterns (enumeration burst, backdoor creation, defense evasion, role assumption chains, data exfil precursors) and maps to MITRE ATT&CK. Recommends specific IAM actions — access revocations and policy corrections require human approval.
+Analyzes IAM anomalies, privilege escalation attempts, unusual access patterns,
+and overprivileged identities. Applies 5 CloudTrail detection patterns
+(enumeration burst, backdoor creation, defense evasion, role assumption chains,
+data exfil precursors) and maps to MITRE ATT&CK. Recommends specific IAM actions
+— access revocations and policy corrections require human approval.
 
 ---
 
@@ -15,7 +20,8 @@ Analyzes IAM anomalies, privilege escalation attempts, unusual access patterns, 
 - Burst of enumeration API calls: ListUsers, DescribeInstances, ListAllMyBuckets
 - Defense evasion events: StopLogging, DeleteTrail, DeleteDetector
 - Dormant identity (inactive 90+ days) suddenly making API calls
-- Impossible travel: same identity authenticated from two regions within 60 minutes
+- Impossible travel: same identity authenticated from two regions within 60
+  minutes
 
 ---
 
@@ -41,15 +47,19 @@ severity IN [medium, low] OR blast_radius == minimal:
   -> read_only  (flag_for_access_review or investigate_automation)
 ```
 
-Defense evasion events (StopLogging, DeleteTrail, DeleteDetector) immediately set confidence = 0.99 and severity = Critical regardless of other indicators.
+Defense evasion events (StopLogging, DeleteTrail, DeleteDetector) immediately
+set confidence = 0.99 and severity = Critical regardless of other indicators.
 
 ---
 
 ## Works with
 
-**Upstream:** `secrets-exposure` (if an exposed AWS key was used, this agent confirms it), `telemetry-signal-quality`, `threat-intelligence` (known C2 IP upgrades blast radius to full_account)
+**Upstream:** `secrets-exposure` (if an exposed AWS key was used, this agent
+confirms it), `telemetry-signal-quality`, `threat-intelligence` (known C2 IP
+upgrades blast radius to full_account)
 
-**Downstream:** `containment-advisor`, `incident-classification`, `compliance-mapping` (SOC 2 CC6), `internal-audit-assurance`
+**Downstream:** `containment-advisor`, `incident-classification`,
+`compliance-mapping` (SOC 2 CC6), `internal-audit-assurance`
 
 ---
 
@@ -85,7 +95,8 @@ aws iam get-policy-version --policy-arn arn:aws:iam::...:policy/... --version-id
   | jq '.PolicyVersion.Document' | python identity-access-risk/scripts/analyze_iam_policy.py -
 ```
 
-Detects 12 privilege escalation combinations including CreatePolicyVersion, AttachGroupPolicy, PassRole + Lambda, iam:*, and multi-hop AssumeRole chains.
+Detects 12 privilege escalation combinations including CreatePolicyVersion,
+AttachGroupPolicy, PassRole + Lambda, iam:*, and multi-hop AssumeRole chains.
 
 ---
 

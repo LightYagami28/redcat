@@ -13,4 +13,5 @@ description: Build chains where IDOR enables privilege escalation and high-impac
 
 ## Validation
 
-Demonstrate before/after authorization state and downstream privileged action evidence.
+Demonstrate before/after authorization state and downstream privileged action
+evidence.

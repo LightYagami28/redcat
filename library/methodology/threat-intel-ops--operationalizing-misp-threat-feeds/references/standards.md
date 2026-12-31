@@ -17,9 +17,14 @@
 
 ## Supporting Standards and References
 
-- **Traffic Light Protocol (TLP 2.0).** Governs how ingested/shared intelligence may be redistributed; enforced via MISP taxonomies.
-- **STIX 2.1 / TAXII 2.1.** Interoperable representation/transport of CTI that MISP can import/export.
-- **NIST SP 800-150 — Guide to Cyber Threat Information Sharing.** Frames the feed-ingestion and sharing lifecycle this skill operationalizes.
-- **SigmaHQ specification.** Detection rule format generated from MISP attributes.
-- MISP automation & REST return formats: <https://www.circl.lu/doc/misp/automation/>
+- **Traffic Light Protocol (TLP 2.0).** Governs how ingested/shared intelligence
+  may be redistributed; enforced via MISP taxonomies.
+- **STIX 2.1 / TAXII 2.1.** Interoperable representation/transport of CTI that
+  MISP can import/export.
+- **NIST SP 800-150 — Guide to Cyber Threat Information Sharing.** Frames the
+  feed-ingestion and sharing lifecycle this skill operationalizes.
+- **SigmaHQ specification.** Detection rule format generated from MISP
+  attributes.
+- MISP automation & REST return formats:
+  <https://www.circl.lu/doc/misp/automation/>
 - PyMISP documentation: <https://pymisp.readthedocs.io/>

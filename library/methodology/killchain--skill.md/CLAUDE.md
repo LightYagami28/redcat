@@ -6,12 +6,15 @@
 
 ## 项目级规则
 
-1. **知识库优先** — Payload/CVE/工具参数必须从 `references/` 引用，格式 `[引用:references/web-xxx.md §N]`。未覆盖标注 `⚠️ UNABLE TO CITE`，禁止凭记忆编造。
+1. **知识库优先** — Payload/CVE/工具参数必须从 `references/` 引用，格式
+   `[引用:references/web-xxx.md §N]`。未覆盖标注 `⚠️ UNABLE TO CITE`，禁止凭记忆编造。
 2. **代码优先 Python** — PoC/EXP 输出 Python 单文件，标准库优先，带注释和用法。
 3. **工具优先调用** — 用已有 MCP 工具和内置能力（Bash/Grep/WebSearch/WebFetch），不重复实现。
-4. **输出规范** — 漏洞标 🔴致命/🔴高危/🟡中危/🟢低危；每个漏洞标危害/前提/利用可行性 + **修复方案**；命令完整可复制，IP用`<target>`占位；禁止开场客套话。
+4. **输出规范** — 漏洞标 🔴致命/🔴高危/🟡中危/🟢低危；每个漏洞标危害/前提/利用可行性 +
+   **修复方案**；命令完整可复制，IP用`<target>`占位；禁止开场客套话。
 5. **无意义漏洞过滤** — 输出前必过自检门（见下方），不输出黑名单项目。**仅输出已确认利用的漏洞，无确认漏洞就说"未发现可利用漏洞"**。
-6. **CORS/CRLF/Cache-Poison/Host-Header/HTTP-Smuggling/GraphQL 默认不报** — 这些是技术特性/架构问题。除非展示完整利用链+实际数据泄露/账户劫持，否则一律不输出。
+6. **CORS/CRLF/Cache-Poison/Host-Header/HTTP-Smuggling/GraphQL 默认不报** —
+   这些是技术特性/架构问题。除非展示完整利用链+实际数据泄露/账户劫持，否则一律不输出。
 
 ## 漏洞过滤体系（输出前强制执行）
 
@@ -41,7 +44,8 @@
 - **认证会话**: 用户名枚举/密码策略/会话未销毁/autocomplete/JWT none alg（无绕过证明）/401/403
 - **SSL/网络**: 自签名/弱加密/TLS版本/OPTIONS/TRACE/管理后台存在但未进入
 - **未验证利用**: SQL注入报错无数据/上传不解析/无回显XSS/SSRF无敏感数据/文件读只读到公开文件
-- **第三梯队（默认不报）**: CORS Origin反射/Cache缓存头存在/Host头反射/CRLF回显/GraphQL内省/HTTP走私时间差异 — 除非完整利用链+实际数据泄露
+- **第三梯队（默认不报）**: CORS Origin反射/Cache缓存头存在/Host头反射/CRLF回显/GraphQL内省/HTTP走私时间差异 —
+  除非完整利用链+实际数据泄露
 - **其他**: 功能缺陷/短信轰炸/扫描器"疑似"/信息收集中间产物/同类型>3个/API无限频/条件极苛刻
 
 ### 第三关：严重等级准入（详见 SKILL.md）
@@ -77,9 +81,11 @@
 
 快速入口：
 
-- 信息收集: `references/info-port-scan.md` / `info-subdomain.md` / `info-dir-brute.md` / `info-fingerprint.md` / `info-osint.md`
+- 信息收集: `references/info-port-scan.md` / `info-subdomain.md` /
+  `info-dir-brute.md` / `info-fingerprint.md` / `info-osint.md`
 - Web漏洞: `references/web-*.md`（19类）
-- 后渗透: `references/post-linux-privesc.md` / `post-win-privesc.md` / `post-credentials.md` / `post-ad.md`
+- 后渗透: `references/post-linux-privesc.md` / `post-win-privesc.md` /
+  `post-credentials.md` / `post-ad.md`
 - 免杀: `references/evasion-shellcode.md`
 - 工具: `references/tools-*.md`（6类）
 

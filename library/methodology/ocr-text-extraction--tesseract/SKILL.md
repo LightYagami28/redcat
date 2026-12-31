@@ -9,9 +9,13 @@ metadata:
 
 # Tesseract
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-OCR for when the flag is technically visible but insists on pretending it is art.
+OCR for when the flag is technically visible but insists on pretending it is
+art.
 
 ## When to use Tesseract
 
@@ -36,17 +40,22 @@ tesseract image.png stdout -l eng --psm 6
 
 ## Practical Notes
 
-- Clean input matters: crop, deskew, increase contrast, and remove noise before blaming OCR.
-- `--psm` changes behavior a lot; single-line, sparse-text, and full-page inputs want different modes.
-- Pair with `exiftool` for metadata and with image preprocessing outside the OCR step when results are poor.
+- Clean input matters: crop, deskew, increase contrast, and remove noise before
+  blaming OCR.
+- `--psm` changes behavior a lot; single-line, sparse-text, and full-page inputs
+  want different modes.
+- Pair with `exiftool` for metadata and with image preprocessing outside the OCR
+  step when results are poor.
 
 ## Caveats
 
-- Garbage in, garbage out; screenshots of tiny text and stylized fonts need preprocessing.
+- Garbage in, garbage out; screenshots of tiny text and stylized fonts need
+  preprocessing.
 - Wrong language packs or segmentation modes can destroy otherwise easy reads.
 - OCR output still needs human verification before you treat it as evidence.
 
 ## Resources
 
 No bundled `scripts/`, `references/`, or `assets/`.
-Use the official Tesseract docs for language packs, OCR engine modes, and advanced config files.
+Use the official Tesseract docs for language packs, OCR engine modes, and
+advanced config files.

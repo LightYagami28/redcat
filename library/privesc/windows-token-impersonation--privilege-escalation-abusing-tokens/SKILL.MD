@@ -7,7 +7,8 @@ description: Windows privilege escalation using token abuse techniques. Use this
 
 **Google how to solve the problem before giving up.**
 
-A comprehensive guide to escalating privileges on Windows systems by abusing token privileges.
+A comprehensive guide to escalating privileges on Windows systems by abusing
+token privileges.
 
 ## Quick Start
 
@@ -22,7 +23,8 @@ A comprehensive guide to escalating privileges on Windows systems by abusing tok
 whoami /priv
 ```
 
-Note: Both **Enabled** and **Disabled** tokens can be abused. Disabled tokens can be enabled.
+Note: Both **Enabled** and **Disabled** tokens can be abused. Disabled tokens
+can be enabled.
 
 ### Enable All Token Privileges
 
@@ -32,18 +34,22 @@ Note: Both **Enabled** and **Disabled** tokens can be abused. Disabled tokens ca
 whoami /priv
 ```
 
-Or use the embedded script from [Lee Holmes' post](https://www.leeholmes.com/adjusting-token-privileges-in-powershell/).
+Or use the embedded script from [Lee Holmes'
+post](https://www.leeholmes.com/adjusting-token-privileges-in-powershell/).
 
 ## Token Privilege Exploitation
 
 ### SeImpersonatePrivilege
 
-Allows impersonation of any token if a handle can be obtained. Exploit by inducing a Windows service (DCOM) to perform NTLM authentication against an exploit.
+Allows impersonation of any token if a handle can be obtained. Exploit by
+inducing a Windows service (DCOM) to perform NTLM authentication against an
+exploit.
 
 **Tools:**
 
 - [JuicyPotato](https://github.com/ohpe/juicy-potato)
-- [RogueWinRM](https://github.com/antonioCoco/RogueWinRM) (requires WinRM disabled)
+- [RogueWinRM](https://github.com/antonioCoco/RogueWinRM) (requires WinRM
+  disabled)
 - [SweetPotato](https://github.com/CCob/SweetPotato)
 - [PrintSpoofer](https://github.com/itm4n/PrintSpoofer)
 
@@ -51,19 +57,22 @@ Allows impersonation of any token if a handle can be obtained. Exploit by induci
 
 ### SeAssignPrimaryPrivilege
 
-Similar to SeImpersonatePrivilege. Allows assigning a primary token to a new/suspended process.
+Similar to SeImpersonatePrivilege. Allows assigning a primary token to a
+new/suspended process.
 
 **Method:**
 
 1. Acquire privileged impersonation token
 2. Derive primary token using `DuplicateTokenEx`
-3. Create new process with `CreateProcessAsUser` or set token on suspended process
+3. Create new process with `CreateProcessAsUser` or set token on suspended
+   process
 
 **Impact:** SYSTEM privileges
 
 ### SeTcbPrivilege
 
-Allows using `KERB_S4U_LOGON` to get impersonation tokens for any user without credentials.
+Allows using `KERB_S4U_LOGON` to get impersonation tokens for any user without
+credentials.
 
 **Capabilities:**
 
@@ -76,7 +85,8 @@ Allows using `KERB_S4U_LOGON` to get impersonation tokens for any user without c
 
 ### SeBackupPrivilege
 
-Grants read access to any file, useful for reading password hashes from registry.
+Grants read access to any file, useful for reading password hashes from
+registry.
 
 **Exploitation:**
 ```powershell
@@ -191,8 +201,10 @@ mimikatz # sekurlsa::logonpasswords
 
 **Tools:**
 
-- [SeDebugPrivilege-Exploit (C++)](https://github.com/bruno-1337/SeDebugPrivilege-Exploit)
-- [SeDebugPrivilegePoC (C#)](https://github.com/daem0nc0re/PrivFu/tree/main/PrivilegedOperations/SeDebugPrivilegePoC)
+- [SeDebugPrivilege-Exploit
+  (C++)](https://github.com/bruno-1337/SeDebugPrivilege-Exploit)
+- [SeDebugPrivilegePoC
+  (C#)](https://github.com/daem0nc0re/PrivFu/tree/main/PrivilegedOperations/SeDebugPrivilegePoC)
 - [psgetsys.ps1](https://raw.githubusercontent.com/decoder-it/psgetsystem/master/psgetsys.ps1)
 
 ```powershell
@@ -205,7 +217,8 @@ import-module psgetsys.ps1
 
 ### SeManageVolumePrivilege
 
-Allows opening raw volume device handles for direct disk I/O, bypassing NTFS ACLs.
+Allows opening raw volume device handles for direct disk I/O, bypassing NTFS
+ACLs.
 
 **Exploitation:**
 
@@ -232,9 +245,12 @@ Allows opening raw volume device handles for direct disk I/O, bypassing NTFS ACL
 ## References
 
 - [Priv2Admin Token Table](https://github.com/gtworek/Priv2Admin)
-- [Token Privilege Escalation Paper](https://github.com/hatRiot/token-priv/blob/master/abusing_token_eop_1.0.txt)
-- [Microsoft: SeManageVolumePrivilege](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
-- [0xdf: HTB Certificate (SeManageVolumePrivilege)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
+- [Token Privilege Escalation
+  Paper](https://github.com/hatRiot/token-priv/blob/master/abusing_token_eop_1.0.txt)
+- [Microsoft:
+  SeManageVolumePrivilege](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
+- [0xdf: HTB Certificate
+  (SeManageVolumePrivilege)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
 
 ## Workflow
 

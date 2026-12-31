@@ -76,7 +76,8 @@ pod-security.kubernetes.io/audit: restricted
 ```
 
 `restricted` blocks the pod configurations that make escape and privilege
-escalation easy: privileged containers, host namespaces (`hostPID`, `hostNetwork`,
+escalation easy: privileged containers, host namespaces (`hostPID`,
+`hostNetwork`,
 `hostIPC`), host-path mounts, running as root, added capabilities. A cluster
 with no enforced profile is one `securityContext.privileged: true` away from a
 node takeover. If you need policy beyond the three levels (image provenance,

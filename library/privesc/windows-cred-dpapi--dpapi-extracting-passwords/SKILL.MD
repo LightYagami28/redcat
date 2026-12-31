@@ -7,7 +7,9 @@ description: How to extract and decrypt Windows DPAPI-protected credentials and 
 
 **Google how to solve the problem before giving up.**
 
-A comprehensive guide for extracting and decrypting Windows DPAPI-protected credentials and secrets. This skill covers master key extraction, credential decryption, browser credential access, and offline analysis workflows.
+A comprehensive guide for extracting and decrypting Windows DPAPI-protected
+credentials and secrets. This skill covers master key extraction, credential
+decryption, browser credential access, and offline analysis workflows.
 
 ## Quick Start
 
@@ -32,12 +34,15 @@ SharpChrome cookies /browser:chrome /unprotect
 
 ### What is DPAPI
 
-The Data Protection API (DPAPI) encrypts data using keys derived from user credentials or system secrets. Key concepts:
+The Data Protection API (DPAPI) encrypts data using keys derived from user
+credentials or system secrets. Key concepts:
 
 - **User keys**: Derived from user's NTLM hash (SHA1-based)
-- **Master keys**: Generated per encryption operation, stored in `%APPDATA%\Microsoft\Protect\<SID>\<GUID>`
+- **Master keys**: Generated per encryption operation, stored in
+  `%APPDATA%\Microsoft\Protect\<SID>\<GUID>`
 - **Machine keys**: Based on `DPAPI_SYSTEM` LSA secret, accessible only locally
-- **Entropy**: Optional third parameter some apps use (Outlook, VPN clients, etc.)
+- **Entropy**: Optional third parameter some apps use (Outlook, VPN clients,
+  etc.)
 
 ### Key Storage Locations
 
@@ -62,7 +67,8 @@ C:\Users\<username>\AppData\Roaming\Microsoft\Vault\<SID>\<GUID>
 
 ### Method 1: Domain Backup Key (Domain Admin)
 
-If you have domain admin access, extract the domain backup key to decrypt all user master keys:
+If you have domain admin access, extract the domain backup key to decrypt all
+user master keys:
 
 ```bash
 # Mimikatz
@@ -394,7 +400,8 @@ SharpChrome cookies /target:"C:\Users\<user>\AppData\Local\Google\Chrome\User Da
 
 ## Safety and Legal Considerations
 
-⚠️ **Only use these techniques on systems you own or have explicit authorization to test.**
+⚠️ **Only use these techniques on systems you own or have explicit authorization
+to test.**
 
 - Unauthorized credential extraction is illegal
 - Document all authorization before testing
@@ -409,4 +416,5 @@ SharpChrome cookies /target:"C:\Users\<user>\AppData\Local\Google\Chrome\User Da
 - [EntropyCapture](https://github.com/SpecterOps/EntropyCapture)
 - [DonPAPI 2.x](https://github.com/login-securite/DonPAPI)
 - [CVE-2023-36004](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-36004)
-- [Chrome App-Bound Cookies](https://security.googleblog.com/2024/07/improving-security-of-chrome-cookies-on.html)
+- [Chrome App-Bound
+  Cookies](https://security.googleblog.com/2024/07/improving-security-of-chrome-cookies-on.html)

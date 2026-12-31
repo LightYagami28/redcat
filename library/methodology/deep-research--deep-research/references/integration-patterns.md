@@ -4,7 +4,8 @@ How deep-research technical briefing feeds into OpenHunt intelligence flow.
 
 ## Pattern 1: Director-Triggered Research (Primary)
 
-Most common deployment. Director identifies unfamiliar technology via tech-fingerprint and dispatches deep-research before sending specialists.
+Most common deployment. Director identifies unfamiliar technology via
+tech-fingerprint and dispatches deep-research before sending specialists.
 
 ```
 Phase 1b: tech-fingerprint returns "FusionAuth v1.47 detected on auth.target.com"
@@ -36,16 +37,22 @@ Phase 4:  Specialist dispatched with technology-enriched brief
 When including briefing context in specialist briefs:
 
 1. **Technology context field**: Include architecture overview and key endpoints
-2. **Application Model section**: Include briefing's architecture and trust boundary analysis
-3. **Known Non-Findings section**: Include default-insecure configurations that are INTENDED behavior
-4. **Hypothesis section**: Include technology-specific attack vectors from briefing
+2. **Application Model section**: Include briefing's architecture and trust
+   boundary analysis
+3. **Known Non-Findings section**: Include default-insecure configurations that
+   are INTENDED behavior
+4. **Hypothesis section**: Include technology-specific attack vectors from
+   briefing
 5. **Constraints section**: Note any technology-specific testing restrictions
 
-**Token budget**: Extract only relevant sections — do NOT paste entire briefing into specialist briefs. Full briefing may be 2000-3000 tokens. Specialist only needs 300-500 tokens of technology context.
+**Token budget**: Extract only relevant sections — do NOT paste entire briefing
+into specialist briefs. Full briefing may be 2000-3000 tokens. Specialist only
+needs 300-500 tokens of technology context.
 
 ## Pattern 2: Intelligence-Analyst Sub-Pass
 
-Intelligence-analyst encounters unfamiliar technology during Pass 1-3 traffic analysis and needs context to produce meaningful hypotheses in Pass 4.
+Intelligence-analyst encounters unfamiliar technology during Pass 1-3 traffic
+analysis and needs context to produce meaningful hypotheses in Pass 4.
 
 ```
 Pass 1:   Surface Map reveals "Server: FusionAuth" and unfamiliar API patterns
@@ -76,7 +83,8 @@ Pass 5:   DISPATCH hypotheses include technology-specific vectors
 
 ### Token Budget Impact
 
-Deep-research runs as background dispatch and does NOT consume intelligence-analyst's token budget. Analyst should:
+Deep-research runs as background dispatch and does NOT consume
+intelligence-analyst's token budget. Analyst should:
 
 1. Dispatch research in background: `run_in_background: true`
 2. Continue with Pass 4a-h using available context
@@ -85,7 +93,8 @@ Deep-research runs as background dispatch and does NOT consume intelligence-anal
 
 ## Pattern 3: Specialist-Requested Research
 
-Specialist returns `NEEDS_MORE_INFO` because they lack architectural understanding of target technology.
+Specialist returns `NEEDS_MORE_INFO` because they lack architectural
+understanding of target technology.
 
 ```
 Phase 5:  Specialist returns: "NEEDS_MORE_INFO — I don't understand FusionAuth's
@@ -106,12 +115,15 @@ All briefings written to `${user_config.workspace}/research/`:
 | `tech-briefing-{slug}.md` | Full technical briefing for technology |
 | `quick-lookup-{slug}-{timestamp}.md` | Quick lookup answer (optional, only if complex) |
 
-**Slug format**: lowercase, hyphens for spaces, strip version: `fusionauth`, `graphql-yoga`, `salesforce-aura`, `react-markdown`
+**Slug format**: lowercase, hyphens for spaces, strip version: `fusionauth`,
+`graphql-yoga`, `salesforce-aura`, `react-markdown`
 
-**Persistence**: Briefings persist across director sessions. Check for existing briefings before dispatching new research:
+**Persistence**: Briefings persist across director sessions. Check for existing
+briefings before dispatching new research:
 
 ```bash
 ls ${user_config.workspace}/research/tech-briefing-*.md
 ```
 
-If briefing exists and is recent (check file timestamp), skip research. Stale = >7 days for fast-moving projects, >30 days for stable software.
+If briefing exists and is recent (check file timestamp), skip research. Stale =
+>7 days for fast-moving projects, >30 days for stable software.

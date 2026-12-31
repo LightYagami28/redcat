@@ -6,26 +6,35 @@ description: >-
 
 # SKILL: Linux Privilege Escalation — Expert Attack Playbook
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## 0. RELATED ROUTING
 
 Before going deep, consider loading:
 
-- [container-escape-techniques](../container-escape-techniques/SKILL.md) when the target is a container and you need to escape to host
-- [linux-security-bypass](../linux-security-bypass/SKILL.md) when facing restricted shells, AppArmor, SELinux, or seccomp
-- [linux-lateral-movement](../linux-lateral-movement/SKILL.md) after obtaining root for pivoting to adjacent hosts
-- [kubernetes-pentesting](../kubernetes-pentesting/SKILL.md) when the host is a Kubernetes node
+- [container-escape-techniques](../container-escape-techniques/SKILL.md) when
+  the target is a container and you need to escape to host
+- [linux-security-bypass](../linux-security-bypass/SKILL.md) when facing
+  restricted shells, AppArmor, SELinux, or seccomp
+- [linux-lateral-movement](../linux-lateral-movement/SKILL.md) after obtaining
+  root for pivoting to adjacent hosts
+- [kubernetes-pentesting](../kubernetes-pentesting/SKILL.md) when the host is a
+  Kubernetes node
 
 ### Advanced Reference
 
-Also load [SUID_CAPABILITIES_TRICKS.md](./SUID_CAPABILITIES_TRICKS.md) when you need:
+Also load [SUID_CAPABILITIES_TRICKS.md](./SUID_CAPABILITIES_TRICKS.md) when you
+need:
 
 - Top 30 SUID binaries with exact exploitation commands (GTFOBins)
 - Capability-specific exploitation for each dangerous cap
 - Custom SUID binary exploitation methodology
 
-Also load [KERNEL_EXPLOITS_CHECKLIST.md](./KERNEL_EXPLOITS_CHECKLIST.md) when you need:
+Also load [KERNEL_EXPLOITS_CHECKLIST.md](./KERNEL_EXPLOITS_CHECKLIST.md) when
+you need:
 
 - Kernel version → exploit mapping table (DirtyPipe, DirtyCow, OverlayFS, etc.)
 - Exploit compilation tips and cross-compilation notes

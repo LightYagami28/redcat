@@ -10,13 +10,18 @@ metadata:
 
 > 放弃之前，先谷歌一下如何解决这个问题。
 
-Cobalt Strike（CS）是商业化红队 C2 框架，采用 C/S 架构实现多人协作渗透。核心优势：**团队协作**（多客户端/多 TeamServer）+ **Beacon 隐蔽通信**（HTTP/HTTPS/DNS/SMB）+ **完整后渗透链**（提权→凭据→横向→持久化）+ **Aggressor 脚本扩展**。
+Cobalt Strike（CS）是商业化红队 C2 框架，采用 C/S 架构实现多人协作渗透。核心优势：**团队协作**（多客户端/多
+TeamServer）+ **Beacon 隐蔽通信**（HTTP/HTTPS/DNS/SMB）+ **完整后渗透链**（提权→凭据→横向→持久化）+
+**Aggressor 脚本扩展**。
 
 ## 深入参考
 
-- Beacon 命令详解与后渗透技术 → [references/beacon-operations.md](references/beacon-operations.md)
-- DNS/SMB/SSH Beacon 与 Arsenal Kit 选择 → [references/beacon-types-and-kits.md](references/beacon-types-and-kits.md)
-- Aggressor 脚本开发指南 → [references/aggressor-scripting.md](references/aggressor-scripting.md)
+- Beacon 命令详解与后渗透技术 →
+  [references/beacon-operations.md](references/beacon-operations.md)
+- DNS/SMB/SSH Beacon 与 Arsenal Kit 选择 →
+  [references/beacon-types-and-kits.md](references/beacon-types-and-kits.md)
+- Aggressor 脚本开发指南 →
+  [references/aggressor-scripting.md](references/aggressor-scripting.md)
 
 ---
 
@@ -353,7 +358,8 @@ ppid <合法进程PID>
 └── 注意：Kit 只能降低特定检测面，不能替代流量、进程链和权限 OPSEC
 ```
 
-详细选择边界见 [references/beacon-types-and-kits.md](references/beacon-types-and-kits.md)。
+详细选择边界见
+[references/beacon-types-and-kits.md](references/beacon-types-and-kits.md)。
 
 ---
 

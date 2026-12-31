@@ -5,14 +5,22 @@ description: Parse and triage host/network enumeration output (nmap, masscan, NS
 
 # Network Enumeration Parsing & Triage
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Turn raw scan output into a ranked attack surface. This is analysis, not exploitation — but everything you scan MUST already be inside the signed ROE and explicit scope of the loaded engagement. Verify the target IP/CIDR/hostname appears in the scope file BEFORE running or recommending anything against it.
+Turn raw scan output into a ranked attack surface. This is analysis, not
+exploitation — but everything you scan MUST already be inside the signed ROE and
+explicit scope of the loaded engagement. Verify the target IP/CIDR/hostname
+appears in the scope file BEFORE running or recommending anything against it.
 
 ## 0. Scope gate (do this first)
 
-- Confirm the host is in `scope/in_scope.txt` (or engagement equivalent). Out-of-scope host → stop, flag it.
-- Note ROE constraints: allowed scan intensity, no-touch hosts, testing window, rate limits.
+- Confirm the host is in `scope/in_scope.txt` (or engagement equivalent).
+  Out-of-scope host → stop, flag it.
+- Note ROE constraints: allowed scan intensity, no-touch hosts, testing window,
+  rate limits.
 
 ## 1. Discovery & port scanning
 
@@ -42,7 +50,8 @@ grep -oP '\d+/open' nmap_full.gnmap | sort -u
 xsltproc nmap_full.xml -o nmap_full.html
 ```
 
-Build a service inventory table: `host | port | proto | service | version | banner notes`.
+Build a service inventory table: `host | port | proto | service | version |
+banner notes`.
 
 ## 3. Per-service enumeration & what to look for
 
@@ -56,7 +65,8 @@ nxc smb 10.10.10.10 --gen-relay-list relay.txt    # SMB signing off = relay targ
 enum4linux-ng -A 10.10.10.10
 ```
 
-Flag: null/guest access, readable shares, SMBv1, signing not required (relay candidate).
+Flag: null/guest access, readable shares, SMBv1, signing not required (relay
+candidate).
 
 **LDAP (389/636)** — T1087.002
 
@@ -82,7 +92,8 @@ snmpwalk -v2c -c public 10.10.10.10
 onesixtyone -c community.txt 10.10.10.10
 ```
 
-Flag: default community strings (`public`/`private`) → routes, ARP, processes, users.
+Flag: default community strings (`public`/`private`) → routes, ARP, processes,
+users.
 
 **HTTP/HTTPS (80/443/8080/...)** — T1595.002
 
@@ -91,7 +102,8 @@ whatweb http://10.10.10.10 ; nikto -h http://10.10.10.10
 gobuster dir -u http://10.10.10.10 -w /usr/share/wordlists/dirb/common.txt
 ```
 
-Flag: admin panels, default creds, known-CVE app versions, exposed `.git`, dir listing.
+Flag: admin panels, default creds, known-CVE app versions, exposed `.git`, dir
+listing.
 
 **DNS (53)** — T1590.002
 
@@ -112,14 +124,19 @@ nmap -p88 --script krb5-enum-users --script-args krb5-enum-users.realm='acme.loc
 
 Rank each finding by (a) likelihood of access and (b) effort:
 
-1. **P1 – immediate access paths**: null/anonymous access, default creds, known-exploit service versions, zone transfer, relay-able SMB.
-2. **P2 – credential/info sources**: SNMP community strings, LDAP enumeration, exposed source/backups.
-3. **P3 – needs a foothold or creds first**: WinRM, RDP, DB ports, internal-only services.
-4. **P4 – note for report**: hardening gaps (SMBv1, no signing, weak TLS) even if not exploited.
+1. **P1 – immediate access paths**: null/anonymous access, default creds,
+   known-exploit service versions, zone transfer, relay-able SMB.
+2. **P2 – credential/info sources**: SNMP community strings, LDAP enumeration,
+   exposed source/backups.
+3. **P3 – needs a foothold or creds first**: WinRM, RDP, DB ports, internal-only
+   services.
+4. **P4 – note for report**: hardening gaps (SMBv1, no signing, weak TLS) even
+   if not exploited.
 
 ## 5. Output: the triage note
 
-Produce a short note per host and log EVERYTHING (even benign misconfigs — this is a full posture assessment):
+Produce a short note per host and log EVERYTHING (even benign misconfigs — this
+is a full posture assessment):
 
 ```
 Host 10.10.10.10 (dc01.acme.local) — in scope ✔
@@ -130,4 +147,5 @@ Next: run active-directory-analysis; attempt AS-REP roast on enumerated users.
 Report-only: SMBv1 enabled, RDP NLA disabled.
 ```
 
-Feed P1/P2 items into the relevant follow-on skill (AD analysis, vuln analysis, privesc). Save all raw `-oA`/`-oL` output as evidence for reporting.
+Feed P1/P2 items into the relevant follow-on skill (AD analysis, vuln analysis,
+privesc). Save all raw `-oA`/`-oL` output as evidence for reporting.

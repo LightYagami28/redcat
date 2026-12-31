@@ -6,7 +6,10 @@ tags: [worker]
 
 # Caido Mode Skill
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > **Provenance & version compatibility.** This is a **modified version of the
 > publicly available `caido-mode` skill**, adapted for OpenHunt and pinned to
@@ -16,10 +19,12 @@ tags: [worker]
 
 ## Overview
 
-Full-coverage CLI for Caido API, built on official `@caido/sdk-client` package. Covers:
+Full-coverage CLI for Caido API, built on official `@caido/sdk-client` package.
+Covers:
 
 - **HTTP History** - Search, retrieve, replay, edit requests with HTTPQL
-- **Replay & Sessions** - Sessions, collections, entries, replay-tab lookup, fuzzing
+- **Replay & Sessions** - Sessions, collections, entries, replay-tab lookup,
+  fuzzing
 - **Scopes** - Create and manage testing scopes (allowlist/denylist patterns)
 - **Filter Presets** - Save and reuse HTTPQL filter presets
 - **Environments** - Store test variables (victim IDs, tokens, etc.)
@@ -36,17 +41,20 @@ All traffic goes through Caido, appears in UI for further analysis.
 
 ### Why This Model?
 
-**Cookies and auth tokens can be huge** - session cookies, JWTs, CSRF tokens easily 1-2KB. Rather than manually copy-pasting:
+**Cookies and auth tokens can be huge** - session cookies, JWTs, CSRF tokens
+easily 1-2KB. Rather than manually copy-pasting:
 
 1. **Find organic request** in Caido HTTP history that already has valid auth
-2. **Use `edit` to modify what you need** (path, method, body) keeping all auth headers intact
+2. **Use `edit` to modify what you need** (path, method, body) keeping all auth
+   headers intact
 3. **Send it** - response comes back with full context preserved
 
 ## Authentication Setup
 
 ### Setup (One-Time)
 
-1. Open [Dashboard → Developer → Personal Access Tokens](https://docs.caido.io/dashboard/guides/create_pat.html)
+1. Open [Dashboard → Developer → Personal Access
+   Tokens](https://docs.caido.io/dashboard/guides/create_pat.html)
 2. Create new token
 3. Run:
 
@@ -60,7 +68,11 @@ npx -y tsx ${CLAUDE_PLUGIN_ROOT}/skills/caido-mode/caido-client.ts setup <pat> h
 export CAIDO_PAT=caido_xxxxx
 ```
 
-`setup` command validates PAT via SDK (which exchanges it for access token), then saves both PAT and cached access token to `~/.claude/config/secrets.json`. Subsequent runs load cached token directly, skipping PAT exchange. Valid cached token works even when PAT absent; expired cached token errors with re-setup instructions.
+`setup` command validates PAT via SDK (which exchanges it for access token),
+then saves both PAT and cached access token to `~/.claude/config/secrets.json`.
+Subsequent runs load cached token directly, skipping PAT exchange. Valid cached
+token works even when PAT absent; expired cached token errors with re-setup
+instructions.
 
 ### Check Status
 
@@ -68,17 +80,23 @@ export CAIDO_PAT=caido_xxxxx
 npx -y tsx ${CLAUDE_PLUGIN_ROOT}/skills/caido-mode/caido-client.ts auth-status
 ```
 
-`auth-status` reports `authMode` (`pat` / `cached-token`), `hasPat`, `cachedTokenExpiresAt`, `cachedTokenValid`.
+`auth-status` reports `authMode` (`pat` / `cached-token`), `hasPat`,
+`cachedTokenExpiresAt`, `cachedTokenValid`.
 
 ### How Auth Works
 
-SDK uses device code flow internally — PAT auto-approves it and receives access token + refresh token. Custom `SecretsTokenCache` (implementing SDK `TokenCache` interface) persists tokens to secrets.json so they survive across CLI invocations.
+SDK uses device code flow internally — PAT auto-approves it and receives access
+token + refresh token. Custom `SecretsTokenCache` (implementing SDK `TokenCache`
+interface) persists tokens to secrets.json so they survive across CLI
+invocations.
 
-Auth resolution: `CAIDO_PAT` env var → `secrets.json` PAT → valid cached access token → error with setup instructions
+Auth resolution: `CAIDO_PAT` env var → `secrets.json` PAT → valid cached access
+token → error with setup instructions
 
 ## CLI Tool
 
-Located at `${CLAUDE_PLUGIN_ROOT}/skills/caido-mode/caido-client.ts`. All commands output JSON.
+Located at `${CLAUDE_PLUGIN_ROOT}/skills/caido-mode/caido-client.ts`. All
+commands output JSON.
 
 ---
 
@@ -154,7 +172,9 @@ npx -y tsx caido-client.ts edit <id> --path /api/user/1001 --session <session-id
 
 ### replay / send-raw - Send requests
 
-`--raw` accepts: a string with `\r\n` escapes (auto-normalized to real CRLF bytes), `@file` to read from disk, or `-` to read from stdin. No `$'...'` quoting needed — escapes are normalized.
+`--raw` accepts: a string with `\r\n` escapes (auto-normalized to real CRLF
+bytes), `@file` to read from disk, or `-` to read from stdin. No `$'...'`
+quoting needed — escapes are normalized.
 
 ```bash
 # Replay as-is
@@ -174,7 +194,9 @@ cat request.txt | npx -y tsx caido-client.ts send-raw --host example.com --raw -
 npx -y tsx caido-client.ts replay <id> --connect-host 10.0.0.5 --connect-port 8443 --sni example.com
 ```
 
-Connection overrides on `replay`/`send-raw`/`edit`: `--sni`, `--connect-host`, `--connect-port`, `--connect-tls`, `--connect-no-tls`. Add session to a collection with `--collection <id>`; name a `send-raw` tab with `--name`.
+Connection overrides on `replay`/`send-raw`/`edit`: `--sni`, `--connect-host`,
+`--connect-port`, `--connect-tls`, `--connect-no-tls`. Add session to a
+collection with `--collection <id>`; name a `send-raw` tab with `--name`.
 
 ### export-curl - Final PoC / Reporting / Handoff Only
 
@@ -182,7 +204,8 @@ Connection overrides on `replay`/`send-raw`/`edit`: `--sni`, `--connect-host`, `
 npx -y tsx caido-client.ts export-curl <request-id>
 ```
 
-Use only when you need a standalone reproduction command for final PoC, reporting, handoff, or operator debugging.
+Use only when you need a standalone reproduction command for final PoC,
+reporting, handoff, or operator debugging.
 
 ---
 
@@ -199,7 +222,10 @@ npx -y tsx caido-client.ts edit-session <id-or-name> --body '{"test":true}' --co
 
 `session-entries` = alias for `replay-entries`. Sessions resolve by ID or name.
 
-⚠ **Evidence**: `edit-session` (and `edit --session`) send into an existing session → may produce ghost entries (not persisted; Caido UI shows "This resource does not exist"). Iterative testing only. For durable evidence use atomic `replay` — see Replay Sessions below.
+⚠ **Evidence**: `edit-session` (and `edit --session`) send into an existing
+session → may produce ghost entries (not persisted; Caido UI shows "This
+resource does not exist"). Iterative testing only. For durable evidence use
+atomic `replay` — see Replay Sessions below.
 
 ---
 
@@ -226,7 +252,12 @@ npx -y tsx caido-client.ts replay-sessions --limit 50
 npx -y tsx caido-client.ts delete-sessions <session-id-1>,<session-id-2>
 ```
 
-**Evidence collection (durable):** only atomic `replay` writes entries persisted to Caido's DB. Workflow: `replay <id> --collection <coll-id>` (or `replay <id>` → `move-session <sid> <coll-id>`) → `rename-session <sid> "01 - ..."`. Do NOT use `edit-session`/`edit`/`create-session`-then-resend for evidence — ghost entries (UI: "This resource does not exist"). Always verify the entry renders in the Caido UI. See `caido-replay` skill + CLAUDE.md Applied Learning.
+**Evidence collection (durable):** only atomic `replay` writes entries persisted
+to Caido's DB. Workflow: `replay <id> --collection <coll-id>` (or `replay <id>`
+→ `move-session <sid> <coll-id>`) → `rename-session <sid> "01 - ..."`. Do NOT
+use `edit-session`/`edit`/`create-session`-then-resend for evidence — ghost
+entries (UI: "This resource does not exist"). Always verify the entry renders in
+the Caido UI. See `caido-replay` skill + CLAUDE.md Applied Learning.
 
 ### Collections
 
@@ -304,7 +335,8 @@ npx -y tsx caido-client.ts delete-filter <filter-id>
 
 ## Environment Variables
 
-Store testing variables persisting across sessions. Great for IDOR testing with multiple user IDs.
+Store testing variables persisting across sessions. Great for IDOR testing with
+multiple user IDs.
 
 ```bash
 # List environments
@@ -331,7 +363,8 @@ npx -y tsx caido-client.ts delete-env <env-id>
 
 ## Findings
 
-Create, list, update security findings. Shows up in Caido Findings tab. (Caido SDK term: "findings"; OpenHunt passive-layer prose term: "detections".)
+Create, list, update security findings. Shows up in Caido Findings tab. (Caido
+SDK term: "findings"; OpenHunt passive-layer prose term: "detections".)
 
 ```bash
 # List all findings
@@ -428,7 +461,8 @@ npx -y tsx caido-client.ts health
 
 ## Output Control
 
-Works with `get`, `get-response`, `replay`, `send-raw`, `edit`, `get-session`, `replay-entries`, `edit-session`:
+Works with `get`, `get-response`, `replay`, `send-raw`, `edit`, `get-session`,
+`replay-entries`, `edit-session`:
 
 | Flag | Description |
 | ------ | ------------- |
@@ -445,7 +479,9 @@ Works with `get`, `get-response`, `replay`, `send-raw`, `edit`, `get-session`, `
 See `references/caido-overview.md` for full HTTPQL field/operator reference.
 
 **CRITICAL**: String values MUST be quoted. Integer values NOT quoted.
-**CRITICAL**: No `NOT` keyword exists. Use negated operators: `ne`, `ncont`, `nlike`, `nregex`. Wrong: `NOT req.path.cont:"/admin"`. Right: `req.path.ncont:"/admin"`.
+**CRITICAL**: No `NOT` keyword exists. Use negated operators: `ne`, `ncont`,
+`nlike`, `nregex`. Wrong: `NOT req.path.cont:"/admin"`. Right:
+`req.path.ncont:"/admin"`.
 
 ```httpql
 req.method.eq:"POST" AND resp.code.eq:200
@@ -458,7 +494,8 @@ req.path.ncont:"/static" AND req.method.ne:"OPTIONS"
 source:"replay" OR source:"automate"
 ```
 
-**String operators:** `eq`, `ne`, `cont`, `ncont`, `like`, `nlike`, `regex`, `nregex`
+**String operators:** `eq`, `ne`, `cont`, `ncont`, `like`, `nlike`, `regex`,
+`nregex`
 **Integer operators:** `eq`, `ne`, `gt`, `gte`, `lt`, `lte`
 **Boolean operators:** `eq`, `ne`
 **Logical:** `AND`, `OR`, parentheses for grouping
@@ -536,16 +573,24 @@ npx -y tsx caido-client.ts rename-session <session-id> "01 - baseline 200"
 ## Instructions for Claude
 
 1. **PREFER `edit` OVER `replay --raw`** - preserves cookies/auth automatically
-2. **Workflow**: Search → find request with valid auth → use that ID for all tests via `edit`
-3. **Don't dump raw requests into context** - use `--compact` or `--headers-only` when exploring
-4. **Always check auth first**: `health` to verify connection, then `recent --limit 1`
+2. **Workflow**: Search → find request with valid auth → use that ID for all
+   tests via `edit`
+3. **Don't dump raw requests into context** - use `--compact` or
+   `--headers-only` when exploring
+4. **Always check auth first**: `health` to verify connection, then `recent
+   --limit 1`
 5. **ALWAYS NAME REPLAY TABS**: `rename-session <id> "idor-user-profile"`
-6. **Create findings** for anything interesting - they show up in Caido Findings tab
-7. **Use `export-curl`** only for final PoC, reporting, handoff, or operator debugging
-8. **Evidence = atomic `replay` only** - `edit`/`edit-session` reusing a session produce ghost entries; collect durable evidence with `replay [--collection]` → `rename-session`
+6. **Create findings** for anything interesting - they show up in Caido Findings
+   tab
+7. **Use `export-curl`** only for final PoC, reporting, handoff, or operator
+   debugging
+8. **Evidence = atomic `replay` only** - `edit`/`edit-session` reusing a session
+   produce ghost entries; collect durable evidence with `replay [--collection]`
+   → `rename-session`
 9. **Create filter presets** for recurring searches to save typing
 10. **Use environments** to store test data (victim IDs, tokens, etc.)
-11. **NEVER use `NOT` in HTTPQL** - it doesn't exist; use `ne`, `ncont`, `nlike`, `nregex`
+11. **NEVER use `NOT` in HTTPQL** - it doesn't exist; use `ne`, `ncont`,
+    `nlike`, `nregex`
 12. **Output is JSON** - parse response fields as needed
 
 ## Performance & Context Optimization
@@ -558,6 +603,8 @@ npx -y tsx caido-client.ts rename-session <session-id> "01 - baseline 200"
 
 ## Error Handling
 
-- **Auth errors**: Run `npx -y tsx caido-client.ts auth-status` to check, re-setup with `npx -y tsx caido-client.ts setup <pat>`
-- **Connection refused**: Caido not running → `npx -y tsx caido-client.ts health`
+- **Auth errors**: Run `npx -y tsx caido-client.ts auth-status` to check,
+  re-setup with `npx -y tsx caido-client.ts setup <pat>`
+- **Connection refused**: Caido not running → `npx -y tsx caido-client.ts
+  health`
 - **InstanceNotReadyError**: Caido is starting up, wait and retry

@@ -33,15 +33,25 @@ mitre_attack:
 
 # Triaging Vulnerabilities with SSVC Framework
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Overview
 
-The Stakeholder-Specific Vulnerability Categorization (SSVC) framework, developed by Carnegie Mellon University's Software Engineering Institute (SEI) in collaboration with CISA, provides a structured decision-tree methodology for vulnerability prioritization. Unlike CVSS alone, SSVC accounts for exploitation status, technical impact, automatability, mission prevalence, and public well-being impact to produce one of four actionable outcomes: **Track**, **Track***, **Attend**, or **Act**.
+The Stakeholder-Specific Vulnerability Categorization (SSVC) framework,
+developed by Carnegie Mellon University's Software Engineering Institute (SEI)
+in collaboration with CISA, provides a structured decision-tree methodology for
+vulnerability prioritization. Unlike CVSS alone, SSVC accounts for exploitation
+status, technical impact, automatability, mission prevalence, and public
+well-being impact to produce one of four actionable outcomes: **Track**,
+**Track***, **Attend**, or **Act**.
 
 ## When to Use
 
-- When managing security operations that require triaging vulnerabilities with ssvc framework
+- When managing security operations that require triaging vulnerabilities with
+  ssvc framework
 - When improving security program maturity and operational processes
 - When establishing standardized procedures for security team workflows
 - When integrating threat intelligence or vulnerability data into operations
@@ -97,7 +107,8 @@ Potential consequences for physical safety and public welfare:
 
 - **Minimal** - Negligible impact on safety or public services
 - **Material** - Noticeable degradation of public services
-- **Irreversible** - Loss of life, major property damage, or critical infrastructure failure
+- **Irreversible** - Loss of life, major property damage, or critical
+  infrastructure failure
 
 ## SSVC Decision Outcomes
 
@@ -227,8 +238,11 @@ print('All SSVC decision tests passed')
 
 ## References
 
-- [CISA SSVC Framework](https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc)
+- [CISA SSVC
+  Framework](https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc)
 - [CERT/CC SSVC Documentation](https://certcc.github.io/SSVC/)
-- [CISA SSVC Guide PDF](https://www.cisa.gov/sites/default/files/publications/cisa-ssvc-guide%20508c.pdf)
+- [CISA SSVC Guide
+  PDF](https://www.cisa.gov/sites/default/files/publications/cisa-ssvc-guide%20508c.pdf)
 - [FIRST EPSS API](https://www.first.org/epss/)
-- [CISA Known Exploited Vulnerabilities](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+- [CISA Known Exploited
+  Vulnerabilities](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)

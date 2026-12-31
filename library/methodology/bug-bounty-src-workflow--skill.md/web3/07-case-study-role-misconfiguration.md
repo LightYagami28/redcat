@@ -21,9 +21,12 @@ description: Case study: role misconfiguration bug class applied to a yield aggr
 | Program Age | ~5 days when hunted (fresh = low competition) |
 | Prior Audits | Firm A (16 findings, all Risk Accepted) + Firm B (18 findings, all Risk Accepted) |
 
-**Scorecard:** Max bounty (+2) + custom math (+1) + recent code (+1) + known prior audits (+1) + public source (+1) + program new (+2) = **8/10 → HUNT**
+**Scorecard:** Max bounty (+2) + custom math (+1) + recent code (+1) + known
+prior audits (+1) + public source (+1) + program new (+2) = **8/10 → HUNT**
 
-**Why this scores high:** Fresh program on a live bounty platform + prior audits that accepted all risk = team is aware of issues but hasn't patched them. Hunt for what auditors missed or flagged but accepted.
+**Why this scores high:** Fresh program on a live bounty platform + prior audits
+that accepted all risk = team is aware of issues but hasn't patched them. Hunt
+for what auditors missed or flagged but accepted.
 
 ---
 
@@ -69,18 +72,23 @@ User withdraws:
 
 ### Firm A Findings (16 total, all Risk Accepted)
 
-All standard: missing events, gas optimizations, reentrancy guards present (CEI followed), centralization risks (owner can pause), single oracle (DEX swap is operational, not security-critical).
+All standard: missing events, gas optimizations, reentrancy guards present (CEI
+followed), centralization risks (owner can pause), single oracle (DEX swap is
+operational, not security-critical).
 
 ### Firm B Findings (18 total, all Risk Accepted)
 
 Including:
 
 - HAL-01: withdrawFee can be changed by owner (centralization)
-- HAL-05: deposit() resets depositTimestamp even on partial top-ups → **extends lock period for existing deposits**
-- HAL-08: Missing check for DISTRIBUTOR_ROLE being set *(flagged but did NOT verify it was never granted)*
+- HAL-05: deposit() resets depositTimestamp even on partial top-ups → **extends
+  lock period for existing deposits**
+- HAL-08: Missing check for DISTRIBUTOR_ROLE being set *(flagged but did NOT
+  verify it was never granted)*
 - Various gas and event issues
 
-**Pattern:** Firm B flagged "missing check" but didn't verify the role was actually ungranted. This is the gap to exploit.
+**Pattern:** Firm B flagged "missing check" but didn't verify the role was
+actually ungranted. This is the gap to exploit.
 
 ---
 
@@ -95,7 +103,9 @@ Including:
 harvestAmount = aToken.balanceOf(address(this)) - totalDeposited - 1; // strands 1 wei
 ```
 
-The hardcoded `-1` strands 1 wei of stablecoin per harvest permanently. Over thousands of harvests, this accumulates. Severity: LOW/INFORMATIONAL (no user loss, just protocol dust accumulation).
+The hardcoded `-1` strands 1 wei of stablecoin per harvest permanently. Over
+thousands of harvests, this accumulates. Severity: LOW/INFORMATIONAL (no user
+loss, just protocol dust accumulation).
 
 **Finding 2: Dust Harvest DoS** ← VALID MEDIUM
 
@@ -124,9 +134,14 @@ function claimFor(address user) external {
 }
 ```
 
-**Problem:** `DISTRIBUTOR_ROLE` is defined but NEVER granted in the constructor or any initialization function. No address holds this role. `claimFor()` can never succeed — all reward tokens are permanently locked.
+**Problem:** `DISTRIBUTOR_ROLE` is defined but NEVER granted in the constructor
+or any initialization function. No address holds this role. `claimFor()` can
+never succeed — all reward tokens are permanently locked.
 
-**How Firm B missed it:** They flagged "missing check for whether role is set" — but their fix recommendation was "add a require that checks the role exists." They didn't verify that `getRoleMemberCount(DISTRIBUTOR_ROLE) == 0` on the live deployment.
+**How Firm B missed it:** They flagged "missing check for whether role is set" —
+but their fix recommendation was "add a require that checks the role exists."
+They didn't verify that `getRoleMemberCount(DISTRIBUTOR_ROLE) == 0` on the live
+deployment.
 
 **Severity Assessment:**
 
@@ -149,15 +164,21 @@ cast call <REWARDS_DISTRIBUTOR_ADDR> \
 
 ### 3. Incomplete Path — Known (Risk Accepted)
 
-Firm B HAL-05: `deposit()` resets `depositTimestamp[user]` even on partial top-ups, extending the lock period for all existing deposits. Risk Accepted by team.
+Firm B HAL-05: `deposit()` resets `depositTimestamp[user]` even on partial
+top-ups, extending the lock period for all existing deposits. Risk Accepted by
+team.
 
 ### 4. Off-by-One — CLEAN
 
-All boundary operators (`>=`, `<`) in Vault.sol and RewardsDistributor.sol are correct.
+All boundary operators (`>=`, `<`) in Vault.sol and RewardsDistributor.sol are
+correct.
 
 ### 5. Oracle Price — CLEAN
 
-Protocol does NOT use price oracles for security decisions (no lending, no liquidation, no collateral). The DEX swap is operational (converting yield), not security-critical. MEV/sandwich risk exists but is a griefing/efficiency issue, not a theft vulnerability.
+Protocol does NOT use price oracles for security decisions (no lending, no
+liquidation, no collateral). The DEX swap is operational (converting yield), not
+security-critical. MEV/sandwich risk exists but is a griefing/efficiency issue,
+not a theft vulnerability.
 
 ### 6. ERC4626 Vaults — NOT APPLICABLE
 
@@ -174,11 +195,13 @@ Follows CEI (Checks-Effects-Interactions) correctly:
 
 - `deposits[user] += amount` BEFORE `lendingProtocol.supply()`
 - `deposits[user] -= amount` BEFORE `lendingProtocol.withdraw()`
-- Missing `nonReentrant` guard, but CEI makes it safe. Not submittable without PoC.
+- Missing `nonReentrant` guard, but CEI makes it safe. Not submittable without
+  PoC.
 
 ### 8. Flash Loan — CLEAN (Economically)
 
-Flash loan attack would attempt: deposit → dilute harvest → withdraw to steal yield.
+Flash loan attack would attempt: deposit → dilute harvest → withdraw to steal
+yield.
 The `withdrawFee` makes this unprofitable:
 
 - Attacker deposits $1M → harvest dilutes → attacker gains $0 extra yield
@@ -309,22 +332,32 @@ All rewards permanently locked.
 
 ## REPORT TEMPLATE
 
-**Title:** Missing DISTRIBUTOR_ROLE grant permanently locks all rewards for all users
+**Title:** Missing DISTRIBUTOR_ROLE grant permanently locks all rewards for all
+users
 
 **Bug Description:**
-`RewardsDistributor.sol` defines `DISTRIBUTOR_ROLE` and requires it to call `claimFor()`. However, `grantRole(DISTRIBUTOR_ROLE, ...)` is never called in the constructor, any initialization function, or any privileged setter. No address holds this role. `claimFor()` always reverts.
+`RewardsDistributor.sol` defines `DISTRIBUTOR_ROLE` and requires it to call
+`claimFor()`. However, `grantRole(DISTRIBUTOR_ROLE, ...)` is never called in the
+constructor, any initialization function, or any privileged setter. No address
+holds this role. `claimFor()` always reverts.
 
-The Vault contract calls `RewardsDistributor.distribute()` after each harvest, successfully depositing reward tokens into the distributor. However, these tokens can never be claimed — permanently locked.
+The Vault contract calls `RewardsDistributor.distribute()` after each harvest,
+successfully depositing reward tokens into the distributor. However, these
+tokens can never be claimed — permanently locked.
 
-**Root Cause:** Constructor is missing `grantRole(DISTRIBUTOR_ROLE, vaultContract)`.
+**Root Cause:** Constructor is missing `grantRole(DISTRIBUTOR_ROLE,
+vaultContract)`.
 
-**Impact:** All yield earned by all depositors is permanently locked in RewardsDistributor.sol. Users cannot receive any return from their deposits.
+**Impact:** All yield earned by all depositors is permanently locked in
+RewardsDistributor.sol. Users cannot receive any return from their deposits.
 
 *Impact category:* **Permanent freezing of funds**
 
 **Proof of Concept:** [Run PoC above against deployed contract]
 
-**Remediation:** Add `grantRole(DISTRIBUTOR_ROLE, address(vault))` in RewardsDistributor constructor, OR add a `setDistributor(address)` function callable only by admin.
+**Remediation:** Add `grantRole(DISTRIBUTOR_ROLE, address(vault))` in
+RewardsDistributor constructor, OR add a `setDistributor(address)` function
+callable only by admin.
 
 ---
 
@@ -347,9 +380,13 @@ The Vault contract calls `RewardsDistributor.distribute()` after each harvest, s
 
 This pattern (role defined, never granted) appears frequently in:
 
-1. **Any contract using OpenZeppelin AccessControl** — check every `bytes32 public constant *_ROLE` — verify each one has a corresponding `grantRole()` call in constructor
-2. **Distributor/reward contracts** — these are often deployed separately and the grant is "supposed to happen" during deployment setup
-3. **Contracts with multiple initialization steps** — if setup requires calling multiple functions in sequence, the grant is often missed
+1. **Any contract using OpenZeppelin AccessControl** — check every `bytes32
+   public constant *_ROLE` — verify each one has a corresponding `grantRole()`
+   call in constructor
+2. **Distributor/reward contracts** — these are often deployed separately and
+   the grant is "supposed to happen" during deployment setup
+3. **Contracts with multiple initialization steps** — if setup requires calling
+   multiple functions in sequence, the grant is often missed
 
 **Grep to find candidates:**
 
@@ -363,7 +400,9 @@ grep -r "grantRole" ./src/
 # If roles > grantRole calls → investigate each missing grant
 ```
 
-**Protocols to check for this pattern:** Any protocol where `RewardsDistributor`, `FeeDistributor`, `YieldDistributor`, or `Distributor` is a separate contract from the main vault.
+**Protocols to check for this pattern:** Any protocol where
+`RewardsDistributor`, `FeeDistributor`, `YieldDistributor`, or `Distributor` is
+a separate contract from the main vault.
 
 ---
 

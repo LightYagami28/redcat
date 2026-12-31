@@ -2,24 +2,34 @@
 
 ## Overview
 
-Python's `tarfile` module contains path traversal vulnerability in `extract()` and `extractall()` that allows attacker to overwrite arbitrary files by embedding `../` sequences in TAR archive filenames. Despite being identified over 15 years ago, remains unfixed as known behavior, affecting hundreds of thousands of repositories. File write primitives reliably escalate to code execution.
+Python's `tarfile` module contains path traversal vulnerability in `extract()`
+and `extractall()` that allows attacker to overwrite arbitrary files by
+embedding `../` sequences in TAR archive filenames. Despite being identified
+over 15 years ago, remains unfixed as known behavior, affecting hundreds of
+thousands of repositories. File write primitives reliably escalate to code
+execution.
 
 ## Indicators of Vulnerability
 
 - App accepts TAR, `.tar.gz`, `.tgz`, `.tar.bz2`, or similar archive uploads
-- Source code uses `tarfile.extractall()` or `tarfile.extract()` w/o path sanitization
-- Extraction destination under user-writable location (temp dir, app data dir, home directory)
+- Source code uses `tarfile.extractall()` or `tarfile.extract()` w/o path
+  sanitization
+- Extraction destination under user-writable location (temp dir, app data dir,
+  home directory)
 - Python < 3.12, or Python 3.12+ w/o `filter` parameter set on `extractall()`
 - Third-party package processing archives internally using `tarfile`
 - CI/CD pipelines unpacking user-supplied or remotely fetched archives
 
 ## Exploitation Methodology
 
-1. **Identify extraction path.** Review source code or behavior. Common patterns:
+1. **Identify extraction path.** Review source code or behavior. Common
+   patterns:
    - `tempfile.mkdtemp()` → `/tmp/<random>` (Linux) or Windows equivalent
    - Application-specific directories under `AppData\Local`, `/opt`, `/home`
 
-2. **Count traversal depth.** Calculate `../` sequences needed to reach target. If extraction to `/tmp/abc123/` and target is `/home/user/.bashrc`, use `../../home/user/.bashrc`.
+2. **Count traversal depth.** Calculate `../` sequences needed to reach target.
+   If extraction to `/tmp/abc123/` and target is `/home/user/.bashrc`, use
+   `../../home/user/.bashrc`.
 
 3. **Craft malicious archive:**
 
@@ -43,7 +53,8 @@ build_exploit(
 
 1. **Deliver archive** via app's normal file-handling interface.
 
-2. **Trigger code execution.** Restart app, import module, or wait for scheduler/cron.
+2. **Trigger code execution.** Restart app, import module, or wait for
+   scheduler/cron.
 
 ## Example Requests and Responses
 
@@ -112,8 +123,18 @@ build_exploit("../../tmp/poc_tarslip.txt",
 
 ## Key Takeaways
 
-- **Why**: `tarfile.extract()` joins extraction path with member name using `os.path.join`, which doesn't strip `../` before writing.
-- **Where to look**: Any Python app processing user-supplied or remotely fetched archives — IDE project imports, data science notebook formats, Ansible/automation tools, CI/CD pipelines. `Creosote` automates detection.
-- **Supply chain vector**: Malicious third-party packages or shared data files in TAR format trigger vulnerability in any downstream code unpacking archive w/o sanitization.
-- **Severity**: File write to app-controlled path = P1 (RCE); write to non-executed path = P2. Python 3.12+ `filter` parameter mitigates, but default remains vulnerable.
-- **Affected software examples**: Spyder IDE (`.spydata` import overwrites `mainwindow.py`), Universal Radio Hacker (temp-dir extraction of signal files), Polemarch in Docker (startup script overwrite w/ container escape potential).
+- **Why**: `tarfile.extract()` joins extraction path with member name using
+  `os.path.join`, which doesn't strip `../` before writing.
+- **Where to look**: Any Python app processing user-supplied or remotely fetched
+  archives — IDE project imports, data science notebook formats,
+  Ansible/automation tools, CI/CD pipelines. `Creosote` automates detection.
+- **Supply chain vector**: Malicious third-party packages or shared data files
+  in TAR format trigger vulnerability in any downstream code unpacking archive
+  w/o sanitization.
+- **Severity**: File write to app-controlled path = P1 (RCE); write to
+  non-executed path = P2. Python 3.12+ `filter` parameter mitigates, but default
+  remains vulnerable.
+- **Affected software examples**: Spyder IDE (`.spydata` import overwrites
+  `mainwindow.py`), Universal Radio Hacker (temp-dir extraction of signal
+  files), Polemarch in Docker (startup script overwrite w/ container escape
+  potential).

@@ -2,15 +2,24 @@
 
 ## Overview
 
-Structured JSON storing test account credentials for bug bounty engagements. Single source of truth for all test-account auth data in an engagement.
+Structured JSON storing test account credentials for bug bounty engagements.
+Single source of truth for all test-account auth data in an engagement.
 
-This is a machine-readable contract, not a rigid validation schema. Downstream agents consume the file as JSON and may preserve or ignore extra fields. The only hard requirement for bootstrap is that the file parses as valid JSON. Top-level metadata keys are advisory; fixtures may use alternate alias names as long as the agent can read them.
+This is a machine-readable contract, not a rigid validation schema. Downstream
+agents consume the file as JSON and may preserve or ignore extra fields. The
+only hard requirement for bootstrap is that the file parses as valid JSON.
+Top-level metadata keys are advisory; fixtures may use alternate alias names as
+long as the agent can read them.
 
-Useful optional fields for the agent include sign-in hints such as `signInUrl` and `redirectHost` when the public target redirects to a separate in-scope login host.
+Useful optional fields for the agent include sign-in hints such as `signInUrl`
+and `redirectHost` when the public target redirects to a separate in-scope login
+host.
 
-**Location:** `${user_config.workspace}/config/credentials.json` (canonical) or `./credentials.json` (dev/validation only)
+**Location:** `${user_config.workspace}/config/credentials.json` (canonical) or
+`./credentials.json` (dev/validation only)
 
-Created by bootstrap (from `configJson.credentials` in manifest) or manually by `credential-manager` skill.
+Created by bootstrap (from `configJson.credentials` in manifest) or manually by
+`credential-manager` skill.
 
 ## Canonical Shape
 
@@ -71,7 +80,10 @@ Created by bootstrap (from `configJson.credentials` in manifest) or manually by 
 
 ## TOTP Fields
 
-`otp_secret` (Base32) and `otp_uri` (full `otpauth://` URI, set only for non-default digits/period/algorithm) carry MFA state; `openhunt totp gen` prefers `otp_uri` when present. For code-generation and secret-enrollment commands, see **Generating TOTP Codes** in the credential-manager `SKILL.md`.
+`otp_secret` (Base32) and `otp_uri` (full `otpauth://` URI, set only for
+non-default digits/period/algorithm) carry MFA state; `openhunt totp gen`
+prefers `otp_uri` when present. For code-generation and secret-enrollment
+commands, see **Generating TOTP Codes** in the credential-manager `SKILL.md`.
 
 ## Example: Complete Credential File
 
@@ -130,8 +142,10 @@ Valid when:
 4. Every account has `label`, `target`, `username`, `password`, `otp_secret`
 5. All `label` values unique
 6. All `target` valid URLs (`http://` or `https://`)
-7. All `otp_secret` either `null` or valid Base32 (uppercase A-Z, digits 2-7, optional `=` padding)
-8. `otp_uri` (when present) is a valid `otpauth://totp/...` URI carrying a `secret` param
+7. All `otp_secret` either `null` or valid Base32 (uppercase A-Z, digits 2-7,
+   optional `=` padding)
+8. `otp_uri` (when present) is a valid `otpauth://totp/...` URI carrying a
+   `secret` param
 
 ```bash
 # Check structure

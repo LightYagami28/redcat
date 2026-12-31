@@ -24,15 +24,19 @@
 | `1131f6ad-9c07-11d1-f79f-00c04fc2dcd2` | DS-Replication-Get-Changes-All |
 | `89e95b76-444d-4c62-991a-0facbeda640c` | DS-Replication-Get-Changes-In-Filtered-Set |
 
-When a non-DC account triggers 4662 with these GUIDs, it indicates DCSync attack (Mimikatz lsadump::dcsync).
+When a non-DC account triggers 4662 with these GUIDs, it indicates DCSync attack
+(Mimikatz lsadump::dcsync).
 
 ## Kerberoasting Detection
 
-Event 4769 with `TicketEncryptionType = 0x17` (RC4-HMAC) for service accounts. Normal behavior uses AES (0x11 or 0x12). RC4 requests by user accounts against service SPNs indicate offline cracking attempts.
+Event 4769 with `TicketEncryptionType = 0x17` (RC4-HMAC) for service accounts.
+Normal behavior uses AES (0x11 or 0x12). RC4 requests by user accounts against
+service SPNs indicate offline cracking attempts.
 
 ## Golden Ticket Detection
 
-Event 4768 TGT requests from IPs that are not domain controllers. Golden tickets forged offline will show TGT requests from workstations rather than DCs.
+Event 4768 TGT requests from IPs that are not domain controllers. Golden tickets
+forged offline will show TGT requests from workstations rather than DCs.
 
 ## Lateral Movement Detection
 

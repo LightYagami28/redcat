@@ -2,7 +2,9 @@
 
 ## Overview
 
-Ingests threat intelligence from TAXII 2.1 servers, Abuse.ch URLhaus, and Feodo Tracker. Normalizes all indicators to STIX 2.1 format, deduplicates, and exports as a STIX bundle.
+Ingests threat intelligence from TAXII 2.1 servers, Abuse.ch URLhaus, and Feodo
+Tracker. Normalizes all indicators to STIX 2.1 format, deduplicates, and exports
+as a STIX bundle.
 
 ## Dependencies
 
@@ -28,11 +30,13 @@ python agent.py --taxii-url https://taxii.example.com/taxii2/ \
 
 ### `ingest_taxii_feed(taxii_url, collection_url, username, password, hours_back)`
 
-Connects to a TAXII 2.1 collection and retrieves indicators added within the specified time window.
+Connects to a TAXII 2.1 collection and retrieves indicators added within the
+specified time window.
 
 ### `ingest_urlhaus_feed()`
 
-Fetches recent malicious URLs from the URLhaus API (`https://urlhaus-api.abuse.ch/v1/urls/recent/`).
+Fetches recent malicious URLs from the URLhaus API
+(`https://urlhaus-api.abuse.ch/v1/urls/recent/`).
 
 ### `ingest_feodotracker()`
 
@@ -40,7 +44,8 @@ Downloads the Feodo Tracker recommended C2 IP blocklist in JSON format.
 
 ### `normalize_to_stix(indicators)`
 
-Converts raw indicators to STIX 2.1 `Indicator` objects with proper patterns for ipv4, domain, url, and sha256 types.
+Converts raw indicators to STIX 2.1 `Indicator` objects with proper patterns for
+ipv4, domain, url, and sha256 types.
 
 ### `deduplicate(indicators)`
 

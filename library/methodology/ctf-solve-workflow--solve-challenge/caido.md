@@ -42,7 +42,8 @@ Then re-run the command. Once ready, the footer shows
 | `caido_proxy` | Get the proxy URL + CA cert so crawling/scanning tools route through Caido. |
 | `caido_scope` | Add/list scopes (allow/deny host globs) so only the target is captured. |
 
-User command: `/caido [status|start|stop|proxy|httpql|send ...|search ...|get <id>|history]`.
+User command: `/caido [status|start|stop|proxy|httpql|send ...|search ...|get
+<id>|history]`.
 
 ## Recommended web-challenge workflow
 
@@ -106,7 +107,8 @@ Namespaces & fields:
   `req.id req.ext req.host req.port req.method req.path req.query req.raw req.created_at req.tls req.len`
   `resp.code resp.raw resp.roundtrip resp.len`
 
-String ops (value quoted): `eq:"x"` `ne:"x"` `cont:"x"` `ncont:"x"` `like:"%x%"` `nlike:"%x%"` `regex:/pat/` `nregex:/pat/`
+String ops (value quoted): `eq:"x"` `ne:"x"` `cont:"x"` `ncont:"x"` `like:"%x%"`
+`nlike:"%x%"` `regex:/pat/` `nregex:/pat/`
 Int ops (value bare): `eq:200` `ne:200` `gt:200` `gte:200` `lt:200` `lte:200`
 Bool: `req.tls.eq:true` / `req.tls.eq:false`
 

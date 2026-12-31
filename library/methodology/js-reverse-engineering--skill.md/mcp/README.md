@@ -40,5 +40,6 @@ python server.py        # stdio mode，由 MCP host 拉起
 ## 设计取舍
 
 - **零数据库**：22 签名 + 12 hook 模板都内联进 `server.py`，clone 即用，不需要 init。
-- **不重复造轮子**：Chrome 断点、Camoufox 反指纹、JSVMP 插桩这些由 `js-reverse-mcp` 和 `camoufox-reverse-mcp` 负责，本 server 只补"方法论 + 静态指纹 + 模板生成"这层。
+- **不重复造轮子**：Chrome 断点、Camoufox 反指纹、JSVMP 插桩这些由 `js-reverse-mcp` 和
+  `camoufox-reverse-mcp` 负责，本 server 只补"方法论 + 静态指纹 + 模板生成"这层。
 - **依赖只有 mcp SDK**：用官方 FastMCP，纯 Python 3.10+。

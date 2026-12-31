@@ -7,16 +7,19 @@ description: Use JuicyPotato for Windows local privilege escalation from service
 
 **Google how to solve the problem before giving up.**
 
-A skill for performing local privilege escalation on Windows systems using JuicyPotato and related techniques.
+A skill for performing local privilege escalation on Windows systems using
+JuicyPotato and related techniques.
 
 ## When to Use This Skill
 
 Use this skill when:
-- You have a Windows service account with `SeImpersonatePrivilege` or `SeAssignPrimaryTokenPrivilege`
+- You have a Windows service account with `SeImpersonatePrivilege` or
+  `SeAssignPrimaryTokenPrivilege`
 - You need to escalate from a service account to `NT AUTHORITY\SYSTEM`
 - You're working on Windows 10 1803 or earlier / Windows Server 2016 or earlier
 - You need to find working CLSIDs for DCOM abuse
-- You're exploring modern alternatives like JuicyPotatoNG, RoguePotato, or PrintSpoofer
+- You're exploring modern alternatives like JuicyPotatoNG, RoguePotato, or
+  PrintSpoofer
 
 ## Prerequisites
 
@@ -78,7 +81,8 @@ JuicyPotato.exe -t * -p "C:\Windows\System32\cmd.exe" -a "/c whoami" -l 1337
 
 ### Method 1: Use the CLSID List
 
-Visit [https://ohpe.it/juicy-potato/CLSID/](https://ohpe.it/juicy-potato/CLSID/) for OS-specific CLSID lists.
+Visit [https://ohpe.it/juicy-potato/CLSID/](https://ohpe.it/juicy-potato/CLSID/)
+for OS-specific CLSID lists.
 
 ### Method 2: Enumerate Locally
 
@@ -213,7 +217,8 @@ When JuicyPotato doesn't work (Windows 10 1809+), try:
 
 ### Mitigation
 
-- Remove `SeImpersonatePrivilege` and `SeAssignPrimaryTokenPrivilege` from service accounts
+- Remove `SeImpersonatePrivilege` and `SeAssignPrimaryTokenPrivilege` from
+  service accounts
 - Use least privilege for service accounts
 - Consider disabling DCOM if not needed (may impact system functionality)
 - Keep Windows updated (though newer techniques emerge)
@@ -222,5 +227,7 @@ When JuicyPotato doesn't work (Windows 10 1809+), try:
 
 - [JuicyPotato GitHub](https://github.com/ohpe/juicy-potato)
 - [JuicyPotato CLSID List](https://ohpe.it/juicy-potato/CLSID/)
-- [JuicyPotatoNG Blog Post](https://decoder.cloud/2022/09/21/giving-juicypotato-a-second-chance-juicypotatong/)
-- [Rotten Potato Original](https://foxglovesecurity.com/2016/09/26/rotten-potato-privilege-escalation-from-service-accounts-to-system/)
+- [JuicyPotatoNG Blog
+  Post](https://decoder.cloud/2022/09/21/giving-juicypotato-a-second-chance-juicypotatong/)
+- [Rotten Potato
+  Original](https://foxglovesecurity.com/2016/09/26/rotten-potato-privilege-escalation-from-service-accounts-to-system/)

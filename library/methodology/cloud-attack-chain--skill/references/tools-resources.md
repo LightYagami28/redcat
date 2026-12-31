@@ -115,25 +115,36 @@
 
 ### Primary Knowledge Bases
 
-- **HackTricks Cloud** — cloud.hacktricks.xyz — Comprehensive cloud/SaaS hacking encyclopedia (Carlos Polop)
-- **Hacking the Cloud** — hackingthe.cloud — Offensive/defensive cloud security encyclopedia (Nick Frichette)
-- **Azure Threat Research Matrix** — microsoft.github.io/Azure-Threat-Research-Matrix — Microsoft's official attack taxonomy
-- **Cloud-Architekt/AzureAD-Attack-Defense** — Thomas Naunheim's Entra ID attack/defense playbook
-- **PayloadsAllTheThings** — swisskyrepo.github.io — Cloud pentesting cheatsheets
+- **HackTricks Cloud** — cloud.hacktricks.xyz — Comprehensive cloud/SaaS hacking
+  encyclopedia (Carlos Polop)
+- **Hacking the Cloud** — hackingthe.cloud — Offensive/defensive cloud security
+  encyclopedia (Nick Frichette)
+- **Azure Threat Research Matrix** —
+  microsoft.github.io/Azure-Threat-Research-Matrix — Microsoft's official attack
+  taxonomy
+- **Cloud-Architekt/AzureAD-Attack-Defense** — Thomas Naunheim's Entra ID
+  attack/defense playbook
+- **PayloadsAllTheThings** — swisskyrepo.github.io — Cloud pentesting
+  cheatsheets
 - **lutzenfried/OffensiveCloud** — Offensive TTP collection for AWS/Azure/GCP
-- **Stratus Red Team Docs** — stratus-red-team.cloud — Attack technique catalog with detection guidance
+- **Stratus Red Team Docs** — stratus-red-team.cloud — Attack technique catalog
+  with detection guidance
 
 ### Essential Awesome Lists
 
-- **Kyuu-Ji/Awesome-Azure-Pentest** — 1.2k stars, definitive Azure pentest resource
+- **Kyuu-Ji/Awesome-Azure-Pentest** — 1.2k stars, definitive Azure pentest
+  resource
 - **kmcquade/awesome-azure-security** — Curated Azure security tools and guides
 - **jassics/awesome-aws-security** — AWS security links, exploits, CTFs
-- **toniblyx/my-arsenal-of-aws-security-tools** — Massive offensive/defensive/DFIR collection
+- **toniblyx/my-arsenal-of-aws-security-tools** — Massive
+  offensive/defensive/DFIR collection
 - **4ndersonLin/awesome-cloud-security** — Multi-cloud security resources
 - **RyanJarv/awesome-cloud-sec** — Cloud security projects (AWS offensive focus)
 - **donnemartin/awesome-aws** — Most popular general AWS awesome list
-- **Littlehack3r/awesome-gcp-pentesting** — GCP offensive security tools and resources
-- **senaykt/cloud-security-resources** — Multi-cloud security resource collection
+- **Littlehack3r/awesome-gcp-pentesting** — GCP offensive security tools and
+  resources
+- **senaykt/cloud-security-resources** — Multi-cloud security resource
+  collection
 
 ### Research Blogs to Follow
 

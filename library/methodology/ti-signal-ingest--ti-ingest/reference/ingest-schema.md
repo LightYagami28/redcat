@@ -18,9 +18,11 @@
 
 ### Required
 
-- `signal_id` — opaque string, unique per submission (analyst-chosen or assigned by the source system).
+- `signal_id` — opaque string, unique per submission (analyst-chosen or assigned
+  by the source system).
 - `cve` — array of CVE IDs (regex `CVE-\d{4}-\d{4,}`). At least one.
-- `assets` — array of objects, each with `id`. At least one. `url` or `ip` strongly recommended.
+- `assets` — array of objects, each with `id`. At least one. `url` or `ip`
+  strongly recommended.
 - `claim` — 1-line human description.
 
 ### Optional
@@ -30,7 +32,8 @@
 
 ## Output — queued scope row
 
-See SKILL.md "Output" section for the canonical shape. One file per `(asset, cve)` pair.
+See SKILL.md "Output" section for the canonical shape. One file per `(asset,
+cve)` pair.
 
 ## De-dup logic
 
@@ -48,4 +51,6 @@ if existing:
 
 ## Asset tier
 
-The `tier` field on the queued row is populated from `business-tier-map.csv` (see `projects/rfp-3.3/schemas/business-tier-map.csv`). If the asset is not in the map, `tier = "unknown"` and the row carries `unknown_asset: true`.
+The `tier` field on the queued row is populated from `business-tier-map.csv`
+(see `projects/rfp-3.3/schemas/business-tier-map.csv`). If the asset is not in
+the map, `tier = "unknown"` and the row carries `unknown_asset: true`.

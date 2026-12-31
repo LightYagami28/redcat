@@ -2,16 +2,22 @@
 
 ## Overview
 
-SSO session fixation via session identifier not bound to initiating browser, or CSRF-unprotected SSO initiation. Three patterns: (1) CSRF-forced approval redirect, (2) one-click ATO w/ predictable session IDs, (3) zero-click: stored SVG XSS + CORS misconfiguration + weak CSP.
+SSO session fixation via session identifier not bound to initiating browser, or
+CSRF-unprotected SSO initiation. Three patterns: (1) CSRF-forced approval
+redirect, (2) one-click ATO w/ predictable session IDs, (3) zero-click: stored
+SVG XSS + CORS misconfiguration + weak CSP.
 
 ## Indicators
 
-- SSO approval endpoint (`/idp/approval`, `/sso/callback`) accepts `req` or `session_id` param via GET without CSRF protection
-- SSO initiation endpoint reachable via GET, doesn't enforce `SameSite=Strict` cookies
+- SSO approval endpoint (`/idp/approval`, `/sso/callback`) accepts `req` or
+  `session_id` param via GET without CSRF protection
+- SSO initiation endpoint reachable via GET, doesn't enforce `SameSite=Strict`
+  cookies
 - `req`/`session_id` visible in HTML source of login page or redirect URL
 - Session ID not rotated after successful SSO auth (session fixation)
 - API subdomain reflects `Origin` with `Access-Control-Allow-Credentials: true`
-- Static content subdomain serves user-uploaded files with permissive CSP (`*.target.example.com 'unsafe-inline'`)
+- Static content subdomain serves user-uploaded files with permissive CSP
+  (`*.target.example.com 'unsafe-inline'`)
 - Invitation/registration codes are short numeric strings with no rate limiting
 
 ---
@@ -30,7 +36,8 @@ SSO session fixation via session identifier not bound to initiating browser, or 
 
 ### Vulnerability
 
-`/idp/approval?req=<ID>` not CSRF-protected. Req ID embedded in SSO button on login page or visible in redirect.
+`/idp/approval?req=<ID>` not CSRF-protected. Req ID embedded in SSO button on
+login page or visible in redirect.
 
 ### Attack Flow
 
@@ -49,13 +56,16 @@ SSO session fixation via session identifier not bound to initiating browser, or 
 - Bind `req` to initiating user's browser session (cookie/nonce)
 - Add CSRF token to approval endpoint
 - Validate session completing approval is same session that initiated it
-- Implement PKCE-style flow: code challenge stored server-side, verified on completion
+- Implement PKCE-style flow: code challenge stored server-side, verified on
+  completion
 
 ---
 
 ## Variant 2: Forced Session Fixation + CSRF on SSO Initiation (One-Click ATO)
 
-SSO initiation lacks anti-CSRF token verification. `session_id` at flow start is predictable/reusable. After victim authenticates, session upgraded in-place (not rotated) → attacker's pre-captured session ID becomes authenticated.
+SSO initiation lacks anti-CSRF token verification. `session_id` at flow start is
+predictable/reusable. After victim authenticates, session upgraded in-place (not
+rotated) → attacker's pre-captured session ID becomes authenticated.
 
 ```html
 <img src="https://target.example.com/sso/init?session_id=ATTACKER_SESSION&redirect=/dashboard" width=0>
@@ -99,11 +109,13 @@ Access-Control-Allow-Credentials: true
 
 1. Victim visits page rendering attacker's SVG
 2. SVG executes JS in `cdn.target.example.com` context
-3. Credentialed CORS request to `api.target.example.com` — allowed (wildcard trusted)
+3. Credentialed CORS request to `api.target.example.com` — allowed (wildcard
+   trusted)
 4. Victim's session token/account data read from API response
 5. Exfiltrated to attacker — full session takeover without user interaction
 
-Each misconfiguration low severity in isolation. Combined: critical zero-click ATO.
+Each misconfiguration low severity in isolation. Combined: critical zero-click
+ATO.
 
 ---
 
@@ -130,17 +142,24 @@ ffuf -u https://target.example.com/api/v1/invite/validate \
 
 ## Validation
 
-1. Confirm attacker session (or exfiltrated token) grants access to victim's account data
+1. Confirm attacker session (or exfiltrated token) grants access to victim's
+   account data
 2. Check victim received no notification, email, or MFA challenge during attack
-3. Verify fixated/attacker-controlled session ID is what app uses post-authentication
+3. Verify fixated/attacker-controlled session ID is what app uses
+   post-authentication
 
 ---
 
 ## Key Takeaways
 
-- SSO approval/callback endpoint must be CSRF-protected and bound to initiating browser session.
-- Session IDs must rotate on authentication — never upgrade pre-known session ID in-place.
-- SSO state params (`req`, `session_id`, `state`) must be unpredictable and tied to session that created them.
-- Stored XSS on any subdomain within wildcard CORS or CSP policy = XSS on main application.
-- When testing CORS, check all `*.domain.com` subdomains against API — any one serving attacker content and trusted becomes full CORS bypass.
+- SSO approval/callback endpoint must be CSRF-protected and bound to initiating
+  browser session.
+- Session IDs must rotate on authentication — never upgrade pre-known session ID
+  in-place.
+- SSO state params (`req`, `session_id`, `state`) must be unpredictable and tied
+  to session that created them.
+- Stored XSS on any subdomain within wildcard CORS or CSP policy = XSS on main
+  application.
+- When testing CORS, check all `*.domain.com` subdomains against API — any one
+  serving attacker content and trusted becomes full CORS bypass.
 - Short numeric invitation codes with no rate limiting = always brute-forceable.

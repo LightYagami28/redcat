@@ -2,7 +2,9 @@
 
 ## Overview
 
-Four auth bypass techniques: hidden endpoints via JS bundle analysis, client-side-only auth guards, hardcoded API keys in bundles, admin/agent panels accessible by URL pattern alone. Each → ATO; often chainable.
+Four auth bypass techniques: hidden endpoints via JS bundle analysis,
+client-side-only auth guards, hardcoded API keys in bundles, admin/agent panels
+accessible by URL pattern alone. Each → ATO; often chainable.
 
 ---
 
@@ -10,7 +12,12 @@ Four auth bypass techniques: hidden endpoints via JS bundle analysis, client-sid
 
 ### Primary: jxscout static-analysis matches
 
-During a hunt, jxscout ingests every JS/HTML file seen through the proxy and runs static analyzers, so hidden endpoints are usually **already extracted** — query its match DB instead of re-downloading bundles. Client mode is `jxscout-pro-v2 -c <command>`; it needs `JXSCOUT_PROJECT_NAME` set (present in the project `.env`). Full interface + all match kinds: `jxscout-static-analysis` skill (`${CLAUDE_PLUGIN_ROOT}/skills/jxscout-static-analysis/SKILL.md`).
+During a hunt, jxscout ingests every JS/HTML file seen through the proxy and
+runs static analyzers, so hidden endpoints are usually **already extracted** —
+query its match DB instead of re-downloading bundles. Client mode is
+`jxscout-pro-v2 -c <command>`; it needs `JXSCOUT_PROJECT_NAME` set (present in
+the project `.env`). Full interface + all match kinds: `jxscout-static-analysis`
+skill (`${CLAUDE_PLUGIN_ROOT}/skills/jxscout-static-analysis/SKILL.md`).
 
 ```bash
 # 1. See which match kinds this project extracted (config-dependent; may include fetch/xhr/graphql or custom kinds)
@@ -38,7 +45,12 @@ jxscout-pro-v2 -c mark-matches-seen --match-ids 12,13,14
 jxscout-pro-v2 -c mark-matches-seen --match-kind path --value-include "/static/"
 ```
 
-Each `--json` match carries `match_value`, `file_path`, `position` (line/column), `file_type`, and `seen`. Pivot from `match_value` (the endpoint) to `file_path` + `position` to read the surrounding call and recover the HTTP method + body fields. Then cross-reference the declared endpoints against Caido HTTP History to isolate the ones the UI never actually calls — see `skills/gap-analysis/references/js-endpoint-extraction.md`.
+Each `--json` match carries `match_value`, `file_path`, `position`
+(line/column), `file_type`, and `seen`. Pivot from `match_value` (the endpoint)
+to `file_path` + `position` to read the surrounding call and recover the HTTP
+method + body fields. Then cross-reference the declared endpoints against Caido
+HTTP History to isolate the ones the UI never actually calls — see
+`skills/gap-analysis/references/js-endpoint-extraction.md`.
 
 ### Methodology (supplementary / when jxscout is unavailable)
 
@@ -64,7 +76,8 @@ getJS --url https://target.example.com
 
 **Look for:**
 
-- Routes not in main navigation (`/reports/thirdparty`, `/internal/admin`, `/agent/`)
+- Routes not in main navigation (`/reports/thirdparty`, `/internal/admin`,
+  `/agent/`)
 - Inter-domain auth flows
 - Auth responses trusting `userid`/`orgid` identifiers vs opaque tokens
 - Endpoints creating alternative access types (third-party users, guest users)
@@ -78,17 +91,21 @@ HTTP/1.1 200 OK
 {"orgid": "ORG-123", "userid": "USER-456", ...}
 ```
 
-Test: log in to hidden portal → note auth response fields → replay with another user's identifiers (obtained via IDOR or enumeration) → if app grants access, session binding absent.
+Test: log in to hidden portal → note auth response fields → replay with another
+user's identifiers (obtained via IDOR or enumeration) → if app grants access,
+session binding absent.
 
 ### 2FA Bypass Chained with Hidden Endpoint
 
-If 2FA verification endpoint accepts requests without session cookie from prior step:
+If 2FA verification endpoint accepts requests without session cookie from prior
+step:
 
 1. Discover hidden login portal via JS analysis.
 2. Log in with valid credentials; capture `orgid` + `userid`.
 3. Enumerate victim's `orgid`/`userid` (sequential IDs, IDOR).
 4. Replay login with victim's identifiers.
-5. If 2FA required: trigger 2FA for victim, submit OTP without prior session → 2FA bypassed.
+5. If 2FA required: trigger 2FA for victim, submit OTP without prior session →
+   2FA bypassed.
 
 ---
 
@@ -99,7 +116,8 @@ If 2FA verification endpoint accepts requests without session cookie from prior 
 - API key embedded in compiled JavaScript
 - Authorization enforced only by Angular `canActivate` guards (client-side)
 - User search API allows wildcard values returning all users
-- Backend trusts `role` value from sessionStorage without server-side verification
+- Backend trusts `role` value from sessionStorage without server-side
+  verification
 
 ### Step 1: Extract Hardcoded API Key
 
@@ -112,9 +130,11 @@ grep -oE 'Authorization.*Bearer\s+[A-Za-z0-9+/=]{20,}' main.js
 grep -oE 'apiKey["\s:]+[a-zA-Z0-9+/]{20,}' main.js
 ```
 
-Or in DevTools: Sources panel → search (`Ctrl+F`) for `x-api-key`, `apiKey`, `Authorization: Bearer`, `api_key`.
+Or in DevTools: Sources panel → search (`Ctrl+F`) for `x-api-key`, `apiKey`,
+`Authorization: Bearer`, `api_key`.
 
-Or query jxscout's `secret` matches — it flags hardcoded keys/tokens across every ingested bundle, so the key is often already surfaced:
+Or query jxscout's `secret` matches — it flags hardcoded keys/tokens across
+every ingested bundle, so the key is often already surfaced:
 
 ```bash
 jxscout-pro-v2 -c get-matches --match-kind secret --json
@@ -186,13 +206,15 @@ Probe common registration paths on discovered subdomains:
 /register /signup /sign-up /get-started /new-user /create-account /join /invite /enroll
 ```
 
-Target types: Gitea, Gogs, GitLab CE, Jira, Confluence, CI/CD panels — may have disabled UI but functional registration route.
+Target types: Gitea, Gogs, GitLab CE, Jira, Confluence, CI/CD panels — may have
+disabled UI but functional registration route.
 
 ---
 
 ## Technique 4: Unauthenticated Agent/Admin Panel via URL Pattern
 
-URL itself acts as both identifier and authenticator — no session check after account creation. Redirect URL after signup reveals panel path structure.
+URL itself acts as both identifier and authenticator — no session check after
+account creation. Redirect URL after signup reveals panel path structure.
 
 ```
 target.example.com/agent/<brokerage_name>/<username>
@@ -204,7 +226,8 @@ target.example.com/partner/<partner_slug>
 
 1. Create any account type (agent, broker, partner).
 2. Inspect redirect URL — look for predictable path components.
-3. Open redirect URL in fresh incognito (no cookies) — if access granted, auth is absent.
+3. Open redirect URL in fresh incognito (no cookies) — if access granted, auth
+   is absent.
 
 ```bash
 ffuf -u https://target.example.com/agent/FUZZ/admin \
@@ -212,7 +235,8 @@ ffuf -u https://target.example.com/agent/FUZZ/admin \
      -mc 200
 ```
 
-**CWE-306:** Missing Authentication for Critical Function. Distinct from IDOR — no authorization check at all.
+**CWE-306:** Missing Authentication for Critical Function. Distinct from IDOR —
+no authorization check at all.
 
 ---
 
@@ -251,6 +275,9 @@ grep -iE 'canActivate|authGuard|isAuthenticated|apiKey|hardcoded|x-api-key' js_b
 
 ## Notes
 
-- Hidden endpoints via JS mining frequently skip hardening applied to public endpoints — rate limiting, CSRF, auth strength all worth retesting.
-- `canActivate` bypass and sessionStorage manipulation work only when backend doesn't independently verify role/session.
-- Nested subdomains running separate stacks may be on different vulnerability timelines — confirm scope before reporting.
+- Hidden endpoints via JS mining frequently skip hardening applied to public
+  endpoints — rate limiting, CSRF, auth strength all worth retesting.
+- `canActivate` bypass and sessionStorage manipulation work only when backend
+  doesn't independently verify role/session.
+- Nested subdomains running separate stacks may be on different vulnerability
+  timelines — confirm scope before reporting.

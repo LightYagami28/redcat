@@ -32,17 +32,26 @@ scripts:
 
 # Windows Privilege Escalation
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Activate
 
-- Gained an initial shell / foothold on Windows and need to reach Administrator or NT AUTHORITY\SYSTEM
-- Shell runs as a service account (IIS APPPOOL, MSSQL, Local/Network Service) holding `SeImpersonatePrivilege`
-- Standard-user → admin via UAC bypass (medium → high integrity) on a local-admin-group member
+- Gained an initial shell / foothold on Windows and need to reach Administrator
+  or NT AUTHORITY\SYSTEM
+- Shell runs as a service account (IIS APPPOOL, MSSQL, Local/Network Service)
+  holding `SeImpersonatePrivilege`
+- Standard-user → admin via UAC bypass (medium → high integrity) on a
+  local-admin-group member
 - Service / DLL / scheduled-task misconfiguration hunting on the host
-- Kernel EoP via an unpatched local CVE or Bring-Your-Own-Vulnerable-Driver (admin → kernel/PPL)
-- Privileged token-right abuse (`SeBackup`/`SeRestore`/`SeTakeOwnership`/`SeLoadDriver`/`SeDebug`)
-- Local credential harvesting (LSASS, SAM/SYSTEM, DPAPI) to fuel lateral movement
+- Kernel EoP via an unpatched local CVE or Bring-Your-Own-Vulnerable-Driver
+  (admin → kernel/PPL)
+- Privileged token-right abuse
+  (`SeBackup`/`SeRestore`/`SeTakeOwnership`/`SeLoadDriver`/`SeDebug`)
+- Local credential harvesting (LSASS, SAM/SYSTEM, DPAPI) to fuel lateral
+  movement
 
 ## Technique Map
 
@@ -116,9 +125,31 @@ reg save HKLM\SAM sam.bak & reg save HKLM\SYSTEM sys.bak  # impacket-secretsdump
 
 ## Deep Dives
 
-- **references/enumeration-triage.md** — Decision tree from `whoami /priv` + groups + integrity; winPEAS/Seatbelt/PrivescCheck/SharpUp usage and AV trade-offs; token-privilege classification table; FullPowers stripped-token recovery; autologon / stored-cred / GPP / scheduled-task XML enumeration.
-- **references/token-impersonation-potatoes.md** — Token model (primary vs impersonation, levels), the full 2024-2026 Potato family (GodPotato, SigmaPotato, PrintNotifyPotato, DCOMPotato, EfsPotato, RoguePotato, PrintSpoofer, JuicyPotatoNG), per-OS selection, named-pipe + `DuplicateTokenEx`/`CreateProcessWithTokenW` primitives, detection.
-- **references/service-dll-hijacking.md** — Unquoted service path (CWE-428), weak ACL / `SERVICE_CHANGE_CONFIG` / writable binary, DLL search order + KnownDLLs, phantom DLL hijack with real 2025 cases (CVE-2025-1729 Lenovo TPQM, CVE-2024-28827 Checkmk), DLL-proxy stub, scheduled-task abuse.
-- **references/uac-bypass.md** — Auto-elevated binary model; fodhelper/computerdefaults/eventvwr/sdclt registry hijacks; ICMLuaUtil & IEditionUpgradeManager COM elevation (2024-2025 status); SilentCleanup env-var hijack; AlwaysInstallElevated MSI; reg-symlink evasion; `LUA://HdAutoAp` detection.
-- **references/kernel-byovd.md** — 2025 kernel EoP CVEs (CLFS CVE-2025-29824 & CVE-2025-32701 in-the-wild, Win32k CVE-2025-24983, kernel race CVE-2025-62215); BYOVD theory + DSE/blocklist gap; LOLDrivers, EDRSandblast, GodFault/PPLFault driverless; MSR/LSTAR ring-0; privileged token-right abuse (SeBackup/SeRestore/SeTakeOwnership/SeLoadDriver/SeDebug).
-- **references/credential-harvesting.md** — LSASS dumping (comsvcs LOLBin, PssCaptureSnapshot, handle-dup, nanodump, direct-syscall), PPL/RunAsPPL bypass, SAM/SYSTEM + VSS shadow copy, offline secretsdump/pypykatz, DPAPI masterkeys + domain backup key, browser/credential-vault secrets, detection per method.
+- **references/enumeration-triage.md** — Decision tree from `whoami /priv` +
+  groups + integrity; winPEAS/Seatbelt/PrivescCheck/SharpUp usage and AV
+  trade-offs; token-privilege classification table; FullPowers stripped-token
+  recovery; autologon / stored-cred / GPP / scheduled-task XML enumeration.
+- **references/token-impersonation-potatoes.md** — Token model (primary vs
+  impersonation, levels), the full 2024-2026 Potato family (GodPotato,
+  SigmaPotato, PrintNotifyPotato, DCOMPotato, EfsPotato, RoguePotato,
+  PrintSpoofer, JuicyPotatoNG), per-OS selection, named-pipe +
+  `DuplicateTokenEx`/`CreateProcessWithTokenW` primitives, detection.
+- **references/service-dll-hijacking.md** — Unquoted service path (CWE-428),
+  weak ACL / `SERVICE_CHANGE_CONFIG` / writable binary, DLL search order +
+  KnownDLLs, phantom DLL hijack with real 2025 cases (CVE-2025-1729 Lenovo TPQM,
+  CVE-2024-28827 Checkmk), DLL-proxy stub, scheduled-task abuse.
+- **references/uac-bypass.md** — Auto-elevated binary model;
+  fodhelper/computerdefaults/eventvwr/sdclt registry hijacks; ICMLuaUtil &
+  IEditionUpgradeManager COM elevation (2024-2025 status); SilentCleanup env-var
+  hijack; AlwaysInstallElevated MSI; reg-symlink evasion; `LUA://HdAutoAp`
+  detection.
+- **references/kernel-byovd.md** — 2025 kernel EoP CVEs (CLFS CVE-2025-29824 &
+  CVE-2025-32701 in-the-wild, Win32k CVE-2025-24983, kernel race
+  CVE-2025-62215); BYOVD theory + DSE/blocklist gap; LOLDrivers, EDRSandblast,
+  GodFault/PPLFault driverless; MSR/LSTAR ring-0; privileged token-right abuse
+  (SeBackup/SeRestore/SeTakeOwnership/SeLoadDriver/SeDebug).
+- **references/credential-harvesting.md** — LSASS dumping (comsvcs LOLBin,
+  PssCaptureSnapshot, handle-dup, nanodump, direct-syscall), PPL/RunAsPPL
+  bypass, SAM/SYSTEM + VSS shadow copy, offline secretsdump/pypykatz, DPAPI
+  masterkeys + domain backup key, browser/credential-vault secrets, detection
+  per method.

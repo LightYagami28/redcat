@@ -7,7 +7,8 @@ description: Steganography analysis workflow for CTF challenges and security inv
 
 > Google how to solve the problem before giving up.
 
-A systematic approach to finding hidden data in files. Most steganography problems are solved faster by methodical triage than by trying random tools.
+A systematic approach to finding hidden data in files. Most steganography
+problems are solved faster by methodical triage than by trying random tools.
 
 ## Core Investigation Flow
 
@@ -16,7 +17,8 @@ A systematic approach to finding hidden data in files. Most steganography proble
 Answer two questions efficiently:
 
 1. What is the real container/format?
-2. Is the payload in metadata, appended bytes, embedded files, or content-level stego?
+2. Is the payload in metadata, appended bytes, embedded files, or content-level
+   stego?
 
 #### Identify the container
 
@@ -25,7 +27,9 @@ file target
 ls -lah target
 ```
 
-**Key principle**: If `file` and the extension disagree, trust `file`. Treat common formats as containers when appropriate (e.g., OOXML documents are ZIP files).
+**Key principle**: If `file` and the extension disagree, trust `file`. Treat
+common formats as containers when appropriate (e.g., OOXML documents are ZIP
+files).
 
 #### Look for metadata and obvious strings
 
@@ -49,7 +53,8 @@ binwalk target
 binwalk -e target
 ```
 
-If extraction fails but signatures are reported, manually carve offsets with `dd` and re-run `file` on the carved region.
+If extraction fails but signatures are reported, manually carve offsets with
+`dd` and re-run `file` on the carved region.
 
 ### Step 2: Format-Specific Analysis
 
@@ -58,7 +63,8 @@ If extraction fails but signatures are reported, manually carve offsets with `dd
 - Inspect anomalies: `magick identify -verbose file`
 - If PNG/BMP, enumerate bit-planes/LSB: `zsteg -a file.png`
 - Validate PNG structure: `pngcheck -v file.png`
-- Use visual filters (Stegsolve / StegoVeritas) when content may be revealed by channel/plane transforms
+- Use visual filters (Stegsolve / StegoVeritas) when content may be revealed by
+  channel/plane transforms
 
 #### If audio
 
@@ -70,7 +76,8 @@ If extraction fails but signatures are reported, manually carve offsets with `dd
 
 #### Appended payloads
 
-Many formats ignore trailing bytes. A ZIP/PDF/script can be appended to an image/audio container.
+Many formats ignore trailing bytes. A ZIP/PDF/script can be appended to an
+image/audio container.
 
 Fast checks:
 
@@ -88,7 +95,8 @@ file carved.bin
 
 #### Magic bytes
 
-When `file` is confused, look for magic bytes with `xxd` and compare to known signatures:
+When `file` is confused, look for magic bytes with `xxd` and compare to known
+signatures:
 
 ```bash
 xxd -g 1 -l 32 file
@@ -107,7 +115,8 @@ unzip -l file
 
 ### Bread-and-butter tools
 
-These catch the high-frequency container-level cases: metadata payloads, appended bytes, and embedded files disguised by extension.
+These catch the high-frequency container-level cases: metadata payloads,
+appended bytes, and embedded files disguised by extension.
 
 | Tool | Purpose | Command |
 | ------|---------|---------|

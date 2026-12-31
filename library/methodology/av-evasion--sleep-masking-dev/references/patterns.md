@@ -4,8 +4,10 @@ This note captures current design pressure points for sleep masking workflows.
 
 ## Detection pressure trends
 
-- Correlated timer/APC/context telemetry is increasingly used to identify repetitive sleep cycles.
-- Defenders combine call-stack anomalies with memory-permission transitions and network cadence.
+- Correlated timer/APC/context telemetry is increasingly used to identify
+  repetitive sleep cycles.
+- Defenders combine call-stack anomalies with memory-permission transitions and
+  network cadence.
 - Heuristic engines favor behavior clusters over single API hits.
 
 ## Practical design responses
@@ -13,13 +15,16 @@ This note captures current design pressure points for sleep masking workflows.
 - Prefer behavior variability over rigid fixed-interval phase schedules.
 - Reduce unnecessary API surface in each cycle.
 - Keep transition count minimal: each extra state hop is extra telemetry.
-- Measure and tune for your target runtime baseline; avoid one-size-fits-all cadence.
+- Measure and tune for your target runtime baseline; avoid one-size-fits-all
+  cadence.
 
 ## Control-flow hardening implications
 
-- CET shadow stack and related validation can break return/context-manipulation assumptions.
+- CET shadow stack and related validation can break return/context-manipulation
+  assumptions.
 - CFG-compatible target discipline matters more as policy coverage expands.
-- Designs that depend on brittle return-address tricks degrade faster across OS updates.
+- Designs that depend on brittle return-address tricks degrade faster across OS
+  updates.
 
 ## What to prioritize now
 

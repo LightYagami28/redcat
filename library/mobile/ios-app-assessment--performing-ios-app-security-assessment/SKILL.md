@@ -38,32 +38,48 @@ mitre_attack:
 ---
 # Performing iOS App Security Assessment
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## Disclaimer
 
-This skill is intended for authorized security testing, penetration testing engagements, CTF competitions, and educational purposes only. Unauthorized access to applications or devices is illegal. Always obtain written authorization before performing any security assessment. Misuse of these techniques may violate computer fraud and abuse laws in your jurisdiction.
+This skill is intended for authorized security testing, penetration testing
+engagements, CTF competitions, and educational purposes only. Unauthorized
+access to applications or devices is illegal. Always obtain written
+authorization before performing any security assessment. Misuse of these
+techniques may violate computer fraud and abuse laws in your jurisdiction.
 
 ## When to Use
 
 Use this skill when:
 
-- Conducting authorized penetration tests of iOS applications against OWASP MASVS/MASTG criteria
-- Performing dynamic analysis of iOS apps using Frida instrumentation and Objection runtime exploration
-- Bypassing SSL/TLS certificate pinning to intercept and analyze app network traffic through a proxy
-- Extracting and auditing iOS Keychain contents for insecure credential storage practices
-- Performing static analysis of IPA packages to identify hardcoded secrets, entitlements, and binary protections
+- Conducting authorized penetration tests of iOS applications against OWASP
+  MASVS/MASTG criteria
+- Performing dynamic analysis of iOS apps using Frida instrumentation and
+  Objection runtime exploration
+- Bypassing SSL/TLS certificate pinning to intercept and analyze app network
+  traffic through a proxy
+- Extracting and auditing iOS Keychain contents for insecure credential storage
+  practices
+- Performing static analysis of IPA packages to identify hardcoded secrets,
+  entitlements, and binary protections
 - Assessing jailbreak detection and anti-tampering controls in iOS applications
 
-**Do not use** against applications without explicit written authorization. Do not use on production devices containing real user data unless the engagement scope permits it.
+**Do not use** against applications without explicit written authorization. Do
+not use on production devices containing real user data unless the engagement
+scope permits it.
 
 ## Prerequisites
 
 - Python 3.10+ with pip
 - Frida toolkit: `pip install frida-tools frida`
 - Objection: `pip install objection`
-- Target iOS device (jailbroken with frida-server, or non-jailbroken with patched IPA)
-- macOS with Xcode command-line tools (recommended for code signing and ideviceinstaller)
+- Target iOS device (jailbroken with frida-server, or non-jailbroken with
+  patched IPA)
+- macOS with Xcode command-line tools (recommended for code signing and
+  ideviceinstaller)
 - Burp Suite or mitmproxy for traffic interception after SSL pinning bypass
 - For jailbroken devices: SSH access and frida-server running on the device
 - For non-jailbroken devices: Apple Developer certificate for IPA re-signing
@@ -130,8 +146,10 @@ frida -U -f com.target.app -l ssl_pinning_bypass.js --no-pause
 # Install Burp CA certificate on device via http://<burp_ip>:8080/cert
 ```
 
-The Frida SSL pinning bypass script hooks into NSURLSession, NSURLConnection, and
-AFNetworking/Alamofire trust evaluation delegates to override certificate validation
+The Frida SSL pinning bypass script hooks into NSURLSession, NSURLConnection,
+and
+AFNetworking/Alamofire trust evaluation delegates to override certificate
+validation
 at the TLS handshake level.
 
 ### Step 4: Keychain Extraction and Credential Analysis
@@ -242,22 +260,42 @@ ios hooking search classes Certificate
 
 ## Tools & Systems
 
-- **Frida**: Dynamic instrumentation framework for injecting JavaScript into native app processes at runtime
-- **Objection**: High-level Frida-powered mobile security toolkit with pre-built exploration commands
-- **frida-tools**: CLI utilities including frida-ps (process listing), frida-trace (method tracing), frida-discover (API discovery)
-- **Burp Suite**: HTTP/HTTPS interception proxy used to analyze app traffic after SSL pinning bypass
-- **ideviceinstaller**: Cross-platform CLI tool for installing and managing iOS apps over USB
-- **otool / rabin2**: Binary analysis tools for inspecting Mach-O headers, linked libraries, and encryption info
-- **Cycript / Frida REPL**: Interactive consoles for exploring Objective-C runtime and modifying objects in memory
+- **Frida**: Dynamic instrumentation framework for injecting JavaScript into
+  native app processes at runtime
+- **Objection**: High-level Frida-powered mobile security toolkit with pre-built
+  exploration commands
+- **frida-tools**: CLI utilities including frida-ps (process listing),
+  frida-trace (method tracing), frida-discover (API discovery)
+- **Burp Suite**: HTTP/HTTPS interception proxy used to analyze app traffic
+  after SSL pinning bypass
+- **ideviceinstaller**: Cross-platform CLI tool for installing and managing iOS
+  apps over USB
+- **otool / rabin2**: Binary analysis tools for inspecting Mach-O headers,
+  linked libraries, and encryption info
+- **Cycript / Frida REPL**: Interactive consoles for exploring Objective-C
+  runtime and modifying objects in memory
 
 ## Common Pitfalls
 
-- **Frida detection crashes the app**: Some apps implement Frida detection by scanning for frida-server process names, Frida's RPC ports, or gadget signatures. Use `--startup-command` to hook detection checks before they execute, or rename frida-server binary.
-- **Keychain scope limitation**: Objection can only access keychain items within the app's keychain access group. System-wide keychain items require jailbreak-level tools like keychain-dumper.
-- **Swift name mangling**: Swift method names are mangled in the Objective-C runtime. Use `ios hooking list classes` and grep for demangled names, or use frida-trace with wildcard patterns.
-- **App Transport Security enforcement**: ATS may block your proxy connections even after SSL pinning bypass. Verify the Info.plist ATS configuration allows your proxy's certificate chain.
-- **Code signing invalidation**: Patching an IPA with Frida Gadget invalidates the original code signature. You need a valid Apple Developer certificate to re-sign the patched IPA.
-- **Non-persistent modifications**: All Frida/Objection hooks are runtime-only and reset when the app restarts. Document findings and capture evidence immediately.
+- **Frida detection crashes the app**: Some apps implement Frida detection by
+  scanning for frida-server process names, Frida's RPC ports, or gadget
+  signatures. Use `--startup-command` to hook detection checks before they
+  execute, or rename frida-server binary.
+- **Keychain scope limitation**: Objection can only access keychain items within
+  the app's keychain access group. System-wide keychain items require
+  jailbreak-level tools like keychain-dumper.
+- **Swift name mangling**: Swift method names are mangled in the Objective-C
+  runtime. Use `ios hooking list classes` and grep for demangled names, or use
+  frida-trace with wildcard patterns.
+- **App Transport Security enforcement**: ATS may block your proxy connections
+  even after SSL pinning bypass. Verify the Info.plist ATS configuration allows
+  your proxy's certificate chain.
+- **Code signing invalidation**: Patching an IPA with Frida Gadget invalidates
+  the original code signature. You need a valid Apple Developer certificate to
+  re-sign the patched IPA.
+- **Non-persistent modifications**: All Frida/Objection hooks are runtime-only
+  and reset when the app restarts. Document findings and capture evidence
+  immediately.
 
 ## Output Format
 

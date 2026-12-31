@@ -5,9 +5,14 @@ description: Professional network reconnaissance and port scanning using nmap. S
 
 # Nmap Scan - Professional Network Reconnaissance
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-You are helping the user perform professional network reconnaissance and port scanning using nmap. This skill provides guidance for various scan types, output formats, and result analysis.
+You are helping the user perform professional network reconnaissance and port
+scanning using nmap. This skill provides guidance for various scan types, output
+formats, and result analysis.
 
 ## Output Directory
 
@@ -23,11 +28,13 @@ nmap-output/
 └── nmap-services.gnmap
 ```
 
-**IMPORTANT**: Always save nmap output to an organized directory structure. By default, use `./nmap-output/` or specify a custom directory.
+**IMPORTANT**: Always save nmap output to an organized directory structure. By
+default, use `./nmap-output/` or specify a custom directory.
 
 ## Default Scanning Strategy
 
-**IMPORTANT**: Unless the user explicitly requests a different scan type, ALWAYS use this two-phase approach:
+**IMPORTANT**: Unless the user explicitly requests a different scan type, ALWAYS
+use this two-phase approach:
 
 ### Phase 1: Fast Port Discovery (Root SYN Scan)
 
@@ -58,7 +65,8 @@ After Phase 1 completes, parse the open ports and run:
 nmap -p <OPEN_PORT_LIST> -sV -sC <target> -oA <output-dir>/nmap-services
 ```
 
-- `-p <OPEN_PORT_LIST>`: Only scan the ports found to be open (e.g., `-p 23,80,443,554,8000`)
+- `-p <OPEN_PORT_LIST>`: Only scan the ports found to be open (e.g., `-p
+  23,80,443,554,8000`)
 - `-sV`: Service version detection
 - `-sC`: Run default NSE scripts for additional enumeration
 - **Duration**: Usually 1-3 minutes since only scanning known open ports
@@ -79,7 +87,8 @@ After Phase 1, extract open ports using:
 grep "Ports:" <output-dir>/nmap-portscan.gnmap | sed 's/.*Ports: //' | tr ',' '\n' | grep '/open/' | cut -d'/' -f1 | tr -d ' ' | tr '\n' ',' | sed 's/,$//'
 ```
 
-Or parse from .nmap file (matches the STATE column exactly, so `open|filtered` ports are excluded):
+Or parse from .nmap file (matches the STATE column exactly, so `open|filtered`
+ports are excluded):
 
 ```bash
 awk '$2=="open"{split($1,p,"/"); ports=ports sep p[1]; sep=","} END{print ports}' <output-dir>/nmap-portscan.nmap
@@ -137,7 +146,8 @@ When the nmap-scan skill is invoked:
 
 ### Quick Scan (Top 1000 Ports)
 
-Use for initial reconnaissance, when time is limited, or only when the user explicitly requests a quick/fast scan instead of the default two-phase strategy:
+Use for initial reconnaissance, when time is limited, or only when the user
+explicitly requests a quick/fast scan instead of the default two-phase strategy:
 
 ```bash
 nmap -sV -sC <target> -oA <output-prefix>
@@ -228,7 +238,8 @@ sudo nmap -O <target> -oA <output-prefix>
 
 ### Default Workflow (Two-Phase Strategy)
 
-Run Phase 1 (port discovery) and Phase 2 (service detection) per the Default Scanning Strategy and Implementation Workflow sections above. Then analyze:
+Run Phase 1 (port discovery) and Phase 2 (service detection) per the Default
+Scanning Strategy and Implementation Workflow sections above. Then analyze:
 
 **Phase 3: Analysis**
 
@@ -296,7 +307,8 @@ Use `-T<0-5>` to control scan speed:
 ### Timeout Considerations
 
 - Phase 1 Port Discovery (sudo nmap -p-): 180-300 seconds timeout (3-5 minutes)
-- Phase 2 Service Detection (nmap -p <ports> -sV -sC): 120-180 seconds timeout (2-3 minutes)
+- Phase 2 Service Detection (nmap -p <ports> -sV -sC): 120-180 seconds timeout
+  (2-3 minutes)
 - UDP scan: 600+ seconds timeout (very slow)
 
 ## Network Ranges
@@ -448,7 +460,8 @@ nmap -sV -sC <target>
 
 ### 2. Always Use Two-Phase Strategy
 
-Use the default two-phase strategy (see the Default Scanning Strategy section) unless the user explicitly requests a different scan type.
+Use the default two-phase strategy (see the Default Scanning Strategy section)
+unless the user explicitly requests a different scan type.
 
 ### 3. Use Appropriate Timing
 
@@ -489,7 +502,8 @@ Always document:
 
 ### Output Directory Usage
 
-Always save to an organized output directory (default `./nmap-output/`). See the Implementation Workflow section for the full command sequence.
+Always save to an organized output directory (default `./nmap-output/`). See the
+Implementation Workflow section for the full command sequence.
 
 ## Troubleshooting
 
@@ -588,9 +602,11 @@ Before starting scans, clarify:
 
 1. **Target**: What is the IP address or network range?
 2. **Scope**: Single host or network range?
-3. **Scan Type**: Use default two-phase strategy or user has specific requirements?
+3. **Scan Type**: Use default two-phase strategy or user has specific
+   requirements?
 4. **Authorization**: Do you have permission to scan this target?
-5. **Special interests**: Any specific services or ports to focus on after initial scan?
+5. **Special interests**: Any specific services or ports to focus on after
+   initial scan?
 
 Note: Output is saved to `./nmap-output/` by default.
 

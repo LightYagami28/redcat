@@ -7,7 +7,8 @@ description: Use this skill whenever analyzing macOS binaries, debugging applica
 
 **Google how to solve the problem before giving up.**
 
-A comprehensive skill for inspecting, debugging, and fuzzing macOS applications and binaries.
+A comprehensive skill for inspecting, debugging, and fuzzing macOS applications
+and binaries.
 
 ## Quick Start
 
@@ -373,7 +374,8 @@ log show --predicate 'process == "AppName"' --last 1h
 log stream --predicate 'process == "AppName"'
 ```
 
-To reveal `<private>` data, install disclosure certificate (see: <https://superuser.com/questions/1532031/how-to-show-private-data-in-macos-unified-log>)
+To reveal `<private>` data, install disclosure certificate (see:
+<https://superuser.com/questions/1532031/how-to-show-private-data-in-macos-unified-log>)
 
 ## Anti-Debugging Detection
 
@@ -579,7 +581,8 @@ lsof -i :<port>
 4. **Check entitlements** - Review what permissions the binary requests
 5. **Monitor side effects** - Watch file, network, and process activity
 6. **Preserve evidence** - Save crash reports, logs, and core dumps
-7. **Test in isolated environment** - Use VMs or sandboxed environments for suspicious binaries
+7. **Test in isolated environment** - Use VMs or sandboxed environments for
+   suspicious binaries
 
 ## Common Workflows
 
@@ -648,8 +651,12 @@ watch -n 1 'ls -lt crashes/ | head -10'
 ## References
 
 - [The Art of Mac Malware](https://taomm.org/)
-- [OS X Incident Response](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
+- [OS X Incident
+  Response](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
 - [DTrace Documentation](https://illumos.org/books/dtrace/chp-intro.html)
-- [Swift Metadata Analysis](https://knight.sc/reverse%20engineering/2019/07/17/swift-metadata.html)
-- [Defeating Anti-Debug Techniques](https://alexomara.com/blog/defeating-anti-debug-techniques-macos-ptrace-variants/)
-- [Debugging PT_DENY_ATTACH](https://knight.sc/debugging/2019/06/03/debugging-apple-binaries-that-use-pt-deny-attach.html)
+- [Swift Metadata
+  Analysis](https://knight.sc/reverse%20engineering/2019/07/17/swift-metadata.html)
+- [Defeating Anti-Debug
+  Techniques](https://alexomara.com/blog/defeating-anti-debug-techniques-macos-ptrace-variants/)
+- [Debugging
+  PT_DENY_ATTACH](https://knight.sc/debugging/2019/06/03/debugging-apple-binaries-that-use-pt-deny-attach.html)

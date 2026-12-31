@@ -16,9 +16,12 @@ the gap from "can open a pull request" to "has production cloud access."
 
 ## When to Use
 
-- Assessing GitHub Actions, GitLab CI, or Jenkins for exploitable misconfigurations
-- Testing OIDC federation trust policies between CI providers and cloud platforms
-- Extracting secrets, tokens, or credentials from pipeline execution environments
+- Assessing GitHub Actions, GitLab CI, or Jenkins for exploitable
+  misconfigurations
+- Testing OIDC federation trust policies between CI providers and cloud
+  platforms
+- Extracting secrets, tokens, or credentials from pipeline execution
+  environments
 - Evaluating self-hosted runner isolation and shared runner risk
 - Attempting lateral movement from CI/CD into cloud accounts via OIDC
 - Reviewing build artifact integrity and cache poisoning attack surface
@@ -26,8 +29,10 @@ the gap from "can open a pull request" to "has production cloud access."
 ## When NOT to Use
 
 - **Dependency and package supply chain attacks** -- use `auditing-supply-chain`
-- **Cloud IAM exploitation not originating from CI/CD** -- use `exploiting-cloud-platforms`
-- **Static code review of pipeline definitions as pure source** -- use `auditing-code-for-vulnerabilities`
+- **Cloud IAM exploitation not originating from CI/CD** -- use
+  `exploiting-cloud-platforms`
+- **Static code review of pipeline definitions as pure source** -- use
+  `auditing-code-for-vulnerabilities`
 
 ## GitHub Actions
 
@@ -328,13 +333,17 @@ current ATT&CK release before citing them in a report.*
 
 **Initial Access** (TA0001)
 
-- [T1199](https://attack.mitre.org/techniques/T1199/) Trusted Relationship — see also `exploiting-cloud-platforms`, `attacking-entra-id`
+- [T1199](https://attack.mitre.org/techniques/T1199/) Trusted Relationship — see
+  also `exploiting-cloud-platforms`, `attacking-entra-id`
 
 **Credential Access** (TA0006)
 
-- [T1552](https://attack.mitre.org/techniques/T1552/) Unsecured Credentials — see also `escalating-linux-privileges`, `exploiting-cloud-platforms`, `auditing-supply-chain`
+- [T1552](https://attack.mitre.org/techniques/T1552/) Unsecured Credentials —
+  see also `escalating-linux-privileges`, `exploiting-cloud-platforms`,
+  `auditing-supply-chain`
 
-Detection content for any of these: `engineering-detections`. Proactive search: `hunting-threats`. Post-compromise: `responding-to-incidents`.
+Detection content for any of these: `engineering-detections`. Proactive search:
+`hunting-threats`. Post-compromise: `responding-to-incidents`.
 
 <!-- attack:end -->
 

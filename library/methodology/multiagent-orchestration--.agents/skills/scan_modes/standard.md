@@ -5,25 +5,31 @@ description: Balanced security assessment with systematic methodology and full a
 
 # Standard Testing Mode
 
-Balanced security assessment with structured methodology. Thorough coverage without exhaustive depth.
+Balanced security assessment with structured methodology. Thorough coverage
+without exhaustive depth.
 
 ## Approach
 
-Systematic testing across the full attack surface. Understand the application before exploiting it.
+Systematic testing across the full attack surface. Understand the application
+before exploiting it.
 
 ## Phase 1: Reconnaissance
 
 **Whitebox (source available)**
 
 - Map codebase structure: modules, entry points, routing
-- Run `semgrep` first-pass triage to prioritize risky flows before deep manual review
-- Run at least one AST-structural mapping pass (`sg` and/or Tree-sitter), then use outputs for route, sink, and trust-boundary mapping
-- Keep AST output bounded to relevant paths and hypotheses; avoid whole-repo generic function dumps
+- Run `semgrep` first-pass triage to prioritize risky flows before deep manual
+  review
+- Run at least one AST-structural mapping pass (`sg` and/or Tree-sitter), then
+  use outputs for route, sink, and trust-boundary mapping
+- Keep AST output bounded to relevant paths and hypotheses; avoid whole-repo
+  generic function dumps
 - Identify architecture pattern (MVC, microservices, monolith)
 - Trace input vectors: forms, APIs, file uploads, headers, cookies
 - Review authentication and authorization flows
 - Analyze database interactions and ORM usage
-- Check dependencies and repo risks with `trivy fs`, `gitleaks`, and `trufflehog`
+- Check dependencies and repo risks with `trivy fs`, `gitleaks`, and
+  `trufflehog`
 - Understand the data model and sensitive data locations
 
 **Blackbox (no source)**
@@ -46,7 +52,8 @@ Before testing for vulnerabilities, understand the application:
 
 ## Phase 3: Systematic Testing
 
-Test each attack surface methodically. Spawn focused subagents for different areas.
+Test each attack surface methodically. Spawn focused subagents for different
+areas.
 
 **Input Validation**
 
@@ -94,12 +101,18 @@ Test each attack surface methodically. Spawn focused subagents for different are
 
 ## Chaining
 
-Always ask: "If I can do X, what does that enable next?" Keep pivoting until reaching maximum privilege or data exposure.
+Always ask: "If I can do X, what does that enable next?" Keep pivoting until
+reaching maximum privilege or data exposure.
 
-Prefer complete end-to-end paths (entry point → pivot → privileged action/data) over isolated findings. Use the application as a real user would—exploit must survive actual workflow and state transitions.
+Prefer complete end-to-end paths (entry point → pivot → privileged action/data)
+over isolated findings. Use the application as a real user would—exploit must
+survive actual workflow and state transitions.
 
-When you discover a useful pivot (info leak, weak boundary, partial access), immediately pursue the next step rather than stopping at the first win.
+When you discover a useful pivot (info leak, weak boundary, partial access),
+immediately pursue the next step rather than stopping at the first win.
 
 ## Mindset
 
-Methodical and systematic. Document as you go. Validate everything—no assumptions about exploitability. Think about business impact, not just technical severity.
+Methodical and systematic. Document as you go. Validate everything—no
+assumptions about exploitability. Think about business impact, not just
+technical severity.

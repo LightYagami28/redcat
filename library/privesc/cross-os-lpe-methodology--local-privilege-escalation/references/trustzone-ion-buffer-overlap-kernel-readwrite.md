@@ -1,13 +1,28 @@
 # TrustZone QSEE ION Buffer Overlap: Arbitrary Kernel Read/Write via TEE Whitelist Corruption
 
-QSEE kernel module allows user-mode programs to share ION buffers w/ TrustZone trustlets by specifying offsets at which physical addresses are written into input buffer. No validation prevents two ION buffer addresses from being written to overlapping offsets. Overlapping `qsecom` heap buffer address w/ `system` heap scatter-gather entry corrupts whitelist → grants trustlet access to entire kernel physical memory. Widevine trustlet's symmetric encrypt/decrypt = memory copy primitive → arbitrary kernel read/write. Requires `/dev/qseecom` (not from `untrusted_app` SELinux context w/o separate escape).
+QSEE kernel module allows user-mode programs to share ION buffers w/ TrustZone
+trustlets by specifying offsets at which physical addresses are written into
+input buffer. No validation prevents two ION buffer addresses from being written
+to overlapping offsets. Overlapping `qsecom` heap buffer address w/ `system`
+heap scatter-gather entry corrupts whitelist → grants trustlet access to entire
+kernel physical memory. Widevine trustlet's symmetric encrypt/decrypt = memory
+copy primitive → arbitrary kernel read/write. Requires `/dev/qseecom` (not from
+`untrusted_app` SELinux context w/o separate escape).
 
 ## Indicators
 
-1. No overlap validation in `QSEECOM_IOCTL_SEND_MODFD_CMD_64_REQ` — ioctl accepts up to 4 ION buffer FDs w/ offsets; no check for overlapping write offsets within input buffer
-2. Whitelist size derived from user-controlled overlap — `qsecom` heap addr written over `len` field of `system` heap scatter-gather entry → arbitrarily large whitelisted region
-3. Physical addresses not randomized — Android TrustZone operates on predictable physical addrs; `kallsyms` scannable from userspace via read primitive w/o hardcoded offsets
-4. Widevine uses same symmetric key for encrypt+decrypt — `decrypt(encrypt(data)) == data` → reliable memory copy primitive once whitelist covers kernel physical memory
+1. No overlap validation in `QSEECOM_IOCTL_SEND_MODFD_CMD_64_REQ` — ioctl
+   accepts up to 4 ION buffer FDs w/ offsets; no check for overlapping write
+   offsets within input buffer
+2. Whitelist size derived from user-controlled overlap — `qsecom` heap addr
+   written over `len` field of `system` heap scatter-gather entry → arbitrarily
+   large whitelisted region
+3. Physical addresses not randomized — Android TrustZone operates on predictable
+   physical addrs; `kallsyms` scannable from userspace via read primitive w/o
+   hardcoded offsets
+4. Widevine uses same symmetric key for encrypt+decrypt —
+   `decrypt(encrypt(data)) == data` → reliable memory copy primitive once
+   whitelist covers kernel physical memory
 
 ---
 
@@ -92,18 +107,29 @@ Note: pad payload to 16B boundary before encrypting
 
 ## Validation
 
-**CONFIRM:** After overlapping ioctl, use Widevine read sequence on known kernel phys addr (start of `.text`). Verify bytes match kernel binary (ELF/ARM64 header magic).
+**CONFIRM:** After overlapping ioctl, use Widevine read sequence on known kernel
+phys addr (start of `.text`). Verify bytes match kernel binary (ELF/ARM64 header
+magic).
 
-**EXPLOIT:** Scan kallsyms → locate `selinux_enforcing` → write zero via Widevine decrypt. Verify w/ `getenforce`.
+**EXPLOIT:** Scan kallsyms → locate `selinux_enforcing` → write zero via
+Widevine decrypt. Verify w/ `getenforce`.
 
-**POC:** Spawn root shell via write primitive → overwrite `uid` in calling process's `cred` struct (resolved via kallsyms scan of `current_task` + cred offset).
+**POC:** Spawn root shell via write primitive → overwrite `uid` in calling
+process's `cred` struct (resolved via kallsyms scan of `current_task` + cred
+offset).
 
 ---
 
 ## Key Takeaways
 
-- ION buffer sharing must validate offsets don't overlap — w/o check, attacker constructs whitelist covering arbitrary physical memory
-- Symmetric-key TEE ops = memory copy primitives — `decrypt(encrypt(data)) == data`; any trustlet w/ encrypt+decrypt over same key = kernel r/w gadget after whitelist bypass
-- Physical memory not randomized on Android — kallsyms scanning reliable + offset-free
-- ION buffer spray for 32-bit system heap pages only non-deterministic step — all others deterministic once `/dev/qseecom` accessible
-- AES-block alignment (16B) required — reads: grab extra bytes + discard; writes: pad to 16B boundary before encrypt
+- ION buffer sharing must validate offsets don't overlap — w/o check, attacker
+  constructs whitelist covering arbitrary physical memory
+- Symmetric-key TEE ops = memory copy primitives — `decrypt(encrypt(data)) ==
+  data`; any trustlet w/ encrypt+decrypt over same key = kernel r/w gadget after
+  whitelist bypass
+- Physical memory not randomized on Android — kallsyms scanning reliable +
+  offset-free
+- ION buffer spray for 32-bit system heap pages only non-deterministic step —
+  all others deterministic once `/dev/qseecom` accessible
+- AES-block alignment (16B) required — reads: grab extra bytes + discard;
+  writes: pad to 16B boundary before encrypt

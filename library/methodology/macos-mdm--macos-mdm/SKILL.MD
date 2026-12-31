@@ -7,7 +7,8 @@ description: Research and analyze macOS Mobile Device Management (MDM) and Devic
 
 **Google how to solve the problem before giving up.**
 
-A skill for researching and analyzing macOS Mobile Device Management (MDM) and Device Enrollment Program (DEP) systems.
+A skill for researching and analyzing macOS Mobile Device Management (MDM) and
+Device Enrollment Program (DEP) systems.
 
 ## What this skill does
 
@@ -61,7 +62,8 @@ Use this skill when:
 
 1. **Device Record Creation** - Reseller/Apple creates device record
 2. **Device Record Assignment** - Customer assigns device to MDM server
-3. **Device Record Sync** - MDM vendor syncs records, pushes DEP profiles to Apple
+3. **Device Record Sync** - MDM vendor syncs records, pushes DEP profiles to
+   Apple
 4. **DEP Check-in** - Device retrieves activation record (DEP profile)
 5. **Profile Retrieval** - Device requests profile from MDM vendor URL
 6. **Profile Installation** - Profile payloads installed (MDM, SCEP, CA certs)
@@ -74,7 +76,8 @@ Triggered by:
 - `sudo profiles show -type enrollment` command
 
 Process:
-1. Retrieve certificate from `https://iprofiles.apple.com/resource/certificate.cer`
+1. Retrieve certificate from
+   `https://iprofiles.apple.com/resource/certificate.cer`
 2. Initialize state using device data (Serial Number via IOKit)
 3. Retrieve session key from `https://iprofiles.apple.com/session`
 4. Establish session (NACKeyEstablishment)
@@ -194,13 +197,17 @@ Consider testing:
 
 ## References
 
-- [Apple MDM Protocol Reference](https://developer.apple.com/enterprise/documentation/MDM-Protocol-Reference.pdf)
+- [Apple MDM Protocol
+  Reference](https://developer.apple.com/enterprise/documentation/MDM-Protocol-Reference.pdf)
 - [Apple DEP Guide](https://www.apple.com/business/site/docs/DEP_Guide.pdf)
-- [iOS Security Guide](https://developer.apple.com/documentation/security/ios_security_guide)
-- [Configuration Profile Reference](https://developer.apple.com/enterprise/documentation/Configuration-Profile-Reference.pdf)
+- [iOS Security
+  Guide](https://developer.apple.com/documentation/security/ios_security_guide)
+- [Configuration Profile
+  Reference](https://developer.apple.com/enterprise/documentation/Configuration-Profile-Reference.pdf)
 
 ## Related Research
 
 - [macOS Serial Number Analysis](macos-serial-number.md)
-- [Enrolling Devices in Other Organizations](enrolling-devices-in-other-organisations.md)
+- [Enrolling Devices in Other
+  Organizations](enrolling-devices-in-other-organisations.md)
 - [macOS Red Teaming](macos-red-teaming.md)

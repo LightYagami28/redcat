@@ -4,7 +4,8 @@ description: Meme coin and token security scan — checks for rug pull vectors (
 
 # /token-scan
 
-Fast rug pull detection for meme coins and token contracts. Covers EVM (Solidity) and Solana (Rust/Anchor).
+Fast rug pull detection for meme coins and token contracts. Covers EVM
+(Solidity) and Solana (Rust/Anchor).
 
 ## Usage
 
@@ -42,7 +43,8 @@ python3 tools/token_scanner.py <program_dir> --chain solana --recursive
 python3 tools/token_scanner.py <path> --json
 ```
 
-The scanner checks all 8 bug classes via regex and returns a risk score + verdict.
+The scanner checks all 8 bug classes via regex and returns a risk score +
+verdict.
 
 ## Step 2: Hidden Mint Check
 
@@ -53,7 +55,8 @@ grep -rn "delegatecall" src/ --include="*.sol"
 grep -rn "MintTo\|mint_to\|mint_authority" src/ --include="*.rs"
 ```
 
-Look for: mint without MAX_SUPPLY cap, direct balance manipulation, delegatecall to unknown targets.
+Look for: mint without MAX_SUPPLY cap, direct balance manipulation, delegatecall
+to unknown targets.
 
 ## Step 3: Honeypot Check
 
@@ -63,7 +66,8 @@ grep -rn "blacklist\|isBlacklisted\|_bots\|maxTxAmount\|approve.*override" src/ 
 grep -rn "freeze_authority\|transfer_hook\|permanent_delegate" src/ --include="*.rs"
 ```
 
-Look for: blacklist mappings, max tx setters without minimum bound, approve overrides that don't call super.
+Look for: blacklist mappings, max tx setters without minimum bound, approve
+overrides that don't call super.
 
 ## Step 4: Fee Manipulation Check
 
@@ -131,10 +135,14 @@ The scanner produces:
 ## What to Do Next
 
 - If CRITICAL findings → **DO NOT INTERACT**. Report if on Immunefi/Code4rena.
-- If HIGH findings → Manual deep review. May be intentional design. Check deployer history.
+- If HIGH findings → Manual deep review. May be intentional design. Check
+  deployer history.
 - If MEDIUM findings → Flag for awareness. Likely not rug but worth monitoring.
-- If CLEAN → Token passes automated checks. Still verify on-chain state manually.
+- If CLEAN → Token passes automated checks. Still verify on-chain state
+  manually.
 
 ## 5-Minute Rule
 
-If you've been scanning for 5 minutes and found no red flags across all 8 classes + automated scan → the token is likely clean. Move on. Don't hunt for phantom bugs.
+If you've been scanning for 5 minutes and found no red flags across all 8
+classes + automated scan → the token is likely clean. Move on. Don't hunt for
+phantom bugs.

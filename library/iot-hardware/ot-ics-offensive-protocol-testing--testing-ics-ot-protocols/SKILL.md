@@ -8,12 +8,17 @@ verified: 2026-07-27
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-ICS/OT protocols were designed for reliability in isolated networks, not security on connected ones. Most have no authentication, no encryption, and no integrity checking. The danger is not that they are hard to exploit — it is that exploitation can have physical consequences, which is why safety constraints govern everything you do here.
+ICS/OT protocols were designed for reliability in isolated networks, not
+security on connected ones. Most have no authentication, no encryption, and no
+integrity checking. The danger is not that they are hard to exploit — it is that
+exploitation can have physical consequences, which is why safety constraints
+govern everything you do here.
 
 ## When to Use
 
 - Assessing SCADA networks or ICS environments during an authorized engagement
-- Testing Modbus, DNP3, OPC UA, BACnet, EtherNet/IP, S7comm, or MQTT devices in scope
+- Testing Modbus, DNP3, OPC UA, BACnet, EtherNet/IP, S7comm, or MQTT devices in
+  scope
 - Performing an ICS-specific penetration test with OT safety requirements
 - Reviewing OT network segmentation and Purdue model compliance
 - Evaluating remote access pathways into control system networks
@@ -22,29 +27,43 @@ ICS/OT protocols were designed for reliability in isolated networks, not securit
 ## When NOT to Use
 
 - **Standard IT network scanning** — use `enumerating-network-services`
-- **HMI web interfaces tested as regular web apps** — use `testing-web-applications`
+- **HMI web interfaces tested as regular web apps** — use
+  `testing-web-applications`
 - **Writing ICS-specific detection rules** — use `engineering-detections`
 
 ## Safety-First Principles
 
-OT pentesting is not IT pentesting with different ports. The rules of engagement are fundamentally different because the targets control physical processes.
+OT pentesting is not IT pentesting with different ports. The rules of engagement
+are fundamentally different because the targets control physical processes.
 
 **Why active scanning is dangerous in OT:**
 
-- PLCs and RTUs run minimal embedded firmware. A malformed packet or unexpected connection can crash the device, halt a process, or cause it to fail to a dangerous state.
-- Restarting a PLC may require physical access, and the process it controls may not tolerate interruption.
-- Some devices interpret any TCP connection as a command session — connecting is acting.
+- PLCs and RTUs run minimal embedded firmware. A malformed packet or unexpected
+  connection can crash the device, halt a process, or cause it to fail to a
+  dangerous state.
+- Restarting a PLC may require physical access, and the process it controls may
+  not tolerate interruption.
+- Some devices interpret any TCP connection as a command session — connecting is
+  acting.
 - Nmap's default service probes have crashed PLCs in production environments.
 
 **Mandatory constraints:**
 
-1. Always have an OT engineer or plant operator present or on immediate call during active testing.
-2. Obtain written authorization that explicitly covers ICS/OT assets — general network pentest scope does not imply OT scope.
-3. Test in maintenance windows whenever possible. Never test safety-instrumented systems (SIS) without explicit, separate authorization.
-4. Start with passive observation. Move to active enumeration only after the passive phase confirms device types and the OT engineer approves.
-5. Distinguish read-only operations (reading registers, querying device info) from write operations (setting coils, writing registers, issuing commands). Write operations require per-device approval.
-6. Have a rollback plan for every write operation. Know the expected state before you change anything.
-7. Document every interaction with every device, including timestamps and the exact commands sent.
+1. Always have an OT engineer or plant operator present or on immediate call
+   during active testing.
+2. Obtain written authorization that explicitly covers ICS/OT assets — general
+   network pentest scope does not imply OT scope.
+3. Test in maintenance windows whenever possible. Never test safety-instrumented
+   systems (SIS) without explicit, separate authorization.
+4. Start with passive observation. Move to active enumeration only after the
+   passive phase confirms device types and the OT engineer approves.
+5. Distinguish read-only operations (reading registers, querying device info)
+   from write operations (setting coils, writing registers, issuing commands).
+   Write operations require per-device approval.
+6. Have a rollback plan for every write operation. Know the expected state
+   before you change anything.
+7. Document every interaction with every device, including timestamps and the
+   exact commands sent.
 
 ## Protocol Overview
 
@@ -60,7 +79,8 @@ OT pentesting is not IT pentesting with different ports. The rules of engagement
 
 ## Passive Reconnaissance
 
-Start here. Passive observation carries no risk of disrupting devices and provides the asset inventory you need before touching anything.
+Start here. Passive observation carries no risk of disrupting devices and
+provides the asset inventory you need before touching anything.
 
 **Wireshark with ICS dissectors:**
 
@@ -93,20 +113,28 @@ mqtt
 
 **What to extract from passive captures:**
 
-- Device IP addresses and MAC addresses (OUI lookup identifies vendor — Siemens, Rockwell, Schneider, ABB)
+- Device IP addresses and MAC addresses (OUI lookup identifies vendor — Siemens,
+  Rockwell, Schneider, ABB)
 - Protocol distribution — which protocols are in use, on which segments
-- Polling patterns — master/slave relationships, polling intervals, which registers are read
+- Polling patterns — master/slave relationships, polling intervals, which
+  registers are read
 - Firmware versions visible in protocol banners or response fields
-- Unexpected traffic — IT protocols on OT segments, devices communicating outside expected patterns
-- Unencrypted credentials in MQTT CONNECT packets, OPC UA sessions, or HTTP-based HMIs
+- Unexpected traffic — IT protocols on OT segments, devices communicating
+  outside expected patterns
+- Unencrypted credentials in MQTT CONNECT packets, OPC UA sessions, or
+  HTTP-based HMIs
 
 **Asset inventory from passive observation:**
 
-Build a table: IP, MAC, vendor (from OUI), protocol(s) observed, role (master/slave/HMI/historian), firmware version if visible. This becomes the basis for active enumeration scope.
+Build a table: IP, MAC, vendor (from OUI), protocol(s) observed, role
+(master/slave/HMI/historian), firmware version if visible. This becomes the
+basis for active enumeration scope.
 
 ## Active Enumeration (When Authorized)
 
-Only proceed after: (1) passive recon is complete, (2) OT engineer has reviewed the asset list and approved active testing, (3) scope explicitly includes active ICS enumeration.
+Only proceed after: (1) passive recon is complete, (2) OT engineer has reviewed
+the asset list and approved active testing, (3) scope explicitly includes active
+ICS enumeration.
 
 **Safe nmap usage for ICS:**
 
@@ -149,7 +177,9 @@ nmap --script redpoint/ -p 502,44818,47808,102,20000 TARGET
 
 ### Modbus TCP (Port 502)
 
-Modbus has no authentication. Any host that can reach port 502 can read sensors, write to coils, and control the PLC. This is by design — it was created in 1979 for serial links in isolated environments.
+Modbus has no authentication. Any host that can reach port 502 can read sensors,
+write to coils, and control the PLC. This is by design — it was created in 1979
+for serial links in isolated environments.
 
 **Reading coils and registers (read-only, lower risk):**
 
@@ -187,11 +217,14 @@ FC 16 - Write Multiple Registers        ← WRITE — requires explicit approval
 FC 43 - Read Device Identification
 ```
 
-**The finding to report:** If you can reach port 502 from outside the process control network, the control system has no access control. This is almost always Critical — document the network path and what registers you could read.
+**The finding to report:** If you can reach port 502 from outside the process
+control network, the control system has no access control. This is almost always
+Critical — document the network path and what registers you could read.
 
 ### OPC UA (Port 4840)
 
-OPC UA is the one ICS protocol that was designed with security in mind. Whether it is actually secure depends on how it is configured.
+OPC UA is the one ICS protocol that was designed with security in mind. Whether
+it is actually secure depends on how it is configured.
 
 **Discovery and endpoint enumeration:**
 
@@ -214,9 +247,12 @@ for ep in endpoints:
 
 **Authentication modes to check:**
 
-- **Anonymous** — no credentials required. If this endpoint exists and is reachable, report it.
-- **Username/Password** — test for defaults (admin/admin, user/password, opcua/opcua).
-- **Certificate** — strongest mode. Verify certificates are validated, not just accepted.
+- **Anonymous** — no credentials required. If this endpoint exists and is
+  reachable, report it.
+- **Username/Password** — test for defaults (admin/admin, user/password,
+  opcua/opcua).
+- **Certificate** — strongest mode. Verify certificates are validated, not just
+  accepted.
 
 **Common OPC UA findings:**
 
@@ -265,25 +301,37 @@ nmap -Pn -sT -p 102 --script s7-info TARGET
 These appear in the majority of ICS assessments:
 
 **1. Flat networks (IT-OT convergence)**
-The single most impactful finding. No segmentation between corporate IT and control systems means any compromised workstation can reach PLCs directly. Test by attempting to reach ICS ports from IT network segments.
+The single most impactful finding. No segmentation between corporate IT and
+control systems means any compromised workstation can reach PLCs directly. Test
+by attempting to reach ICS ports from IT network segments.
 
 **2. Default credentials on HMIs and engineering workstations**
-HMI web interfaces, VNC servers on operator stations, and engineering software often use factory defaults. Check vendor documentation for default credentials before testing.
+HMI web interfaces, VNC servers on operator stations, and engineering software
+often use factory defaults. Check vendor documentation for default credentials
+before testing.
 
 **3. Unauthenticated protocols exposed to non-process networks**
-Modbus, S7comm, and BACnet have no authentication. If these ports are reachable from outside the process control network, any compromised host can control physical processes.
+Modbus, S7comm, and BACnet have no authentication. If these ports are reachable
+from outside the process control network, any compromised host can control
+physical processes.
 
 **4. Unencrypted protocols carrying sensitive data**
-Credentials, process values, and configuration data transmitted in cleartext. Demonstrate with a packet capture showing readable data.
+Credentials, process values, and configuration data transmitted in cleartext.
+Demonstrate with a packet capture showing readable data.
 
 **5. Remote access gateways with weak controls**
-VPN concentrators, jump hosts, or cellular modems providing remote access to OT networks. Check for multi-factor authentication, session logging, and access restrictions.
+VPN concentrators, jump hosts, or cellular modems providing remote access to OT
+networks. Check for multi-factor authentication, session logging, and access
+restrictions.
 
 **6. Outdated firmware with known vulnerabilities**
-ICS devices often run firmware years behind current releases because patching requires downtime. Document versions and map to known CVEs, but do not attempt exploitation without explicit approval.
+ICS devices often run firmware years behind current releases because patching
+requires downtime. Document versions and map to known CVEs, but do not attempt
+exploitation without explicit approval.
 
 **7. Historian and data diode misconfigurations**
-Historians bridging IT and OT should be in a DMZ. Data diodes should enforce unidirectional flow. Verify with traffic analysis.
+Historians bridging IT and OT should be in a DMZ. Data diodes should enforce
+unidirectional flow. Verify with traffic analysis.
 
 ## Network Segmentation Review
 
@@ -301,28 +349,35 @@ Level 0  Process (sensors, actuators, field devices)
 
 **What to verify:**
 
-- Is there a DMZ between Level 3 and Level 4? Traffic should not flow directly between IT and OT.
+- Is there a DMZ between Level 3 and Level 4? Traffic should not flow directly
+  between IT and OT.
 - Are data diodes or unidirectional gateways in place where required?
 - Can Level 5/4 hosts reach Level 1/0 devices? (They should not.)
 - Are jump hosts or bastion hosts required for remote access to OT?
-- Is east-west traffic within OT segmented (Level 2 from Level 1, separate process zones)?
+- Is east-west traffic within OT segmented (Level 2 from Level 1, separate
+  process zones)?
 - Are firewall rules default-deny with explicit allows, or default-allow?
 
 ## Defensive Review Checklist
 
 When reviewing ICS security posture rather than attacking:
 
-- [ ] Asset inventory exists and is current (know every device on the OT network)
+- [ ] Asset inventory exists and is current (know every device on the OT
+  network)
 - [ ] Network segmentation follows Purdue model or equivalent zoning
 - [ ] IT-OT DMZ is implemented with firewalls and monitoring
 - [ ] Remote access requires MFA and lands in a jump host, not directly on OT
 - [ ] ICS protocol traffic is monitored (Claroty, Dragos, Nozomi, or equivalent)
-- [ ] Patch management process exists for OT assets (even if patching is infrequent)
-- [ ] Default credentials have been changed on all HMIs, switches, and engineering software
+- [ ] Patch management process exists for OT assets (even if patching is
+  infrequent)
+- [ ] Default credentials have been changed on all HMIs, switches, and
+  engineering software
 - [ ] USB and portable media policies are enforced in OT environments
 - [ ] Backup and recovery procedures exist for PLC programs and configurations
-- [ ] Incident response plan includes OT-specific scenarios (not just IT playbooks)
-- [ ] Safety-instrumented systems (SIS) are on isolated networks, not reachable from process control
+- [ ] Incident response plan includes OT-specific scenarios (not just IT
+  playbooks)
+- [ ] Safety-instrumented systems (SIS) are on isolated networks, not reachable
+  from process control
 
 ## Rationalizations to Reject
 
@@ -354,5 +409,6 @@ When reviewing ICS security posture rather than attacking:
 - `enumerating-network-services` — standard IT network service enumeration
 - `engineering-detections` — writing detection rules for ICS-specific threats
 - `reporting-security-findings` — structuring ICS findings for maximum impact
-- IEC 62443 (industrial automation security); NIST SP 800-82 (guide to ICS security)
+- IEC 62443 (industrial automation security); NIST SP 800-82 (guide to ICS
+  security)
 - MITRE ATT&CK for ICS: <https://attack.mitre.org/techniques/ics/>

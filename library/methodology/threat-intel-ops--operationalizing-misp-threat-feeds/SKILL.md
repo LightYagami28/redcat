@@ -22,29 +22,56 @@ mitre_attack:
 ---
 # Operationalizing MISP Threat Feeds
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > **Note:** This skill covers a defensive threat-intelligence platform. Handle ingested intelligence according to its Traffic Light Protocol (TLP) marking and your sharing agreements. Treat ingested IOCs as potentially sensitive.
 
 ## Overview
 
-MISP (Malware Information Sharing Platform) is the de-facto open-source threat-intelligence platform for storing, correlating, and sharing structured indicators (IOCs), events, galaxies (threat-actor/technique knowledge), and objects. Running a MISP instance is only the first step; the value comes from *operationalizing* it — curating high-quality feeds, suppressing false positives with warninglists, and pushing the resulting IOCs into detection tooling so intelligence actually drives blocking and alerting.
+MISP (Malware Information Sharing Platform) is the de-facto open-source
+threat-intelligence platform for storing, correlating, and sharing structured
+indicators (IOCs), events, galaxies (threat-actor/technique knowledge), and
+objects. Running a MISP instance is only the first step; the value comes from
+*operationalizing* it — curating high-quality feeds, suppressing false positives
+with warninglists, and pushing the resulting IOCs into detection tooling so
+intelligence actually drives blocking and alerting.
 
-A feed in MISP is a remote source (another MISP, a CSV/freetext list, or a structured collection) that you **enable** and optionally **cache**. Caching pulls the feed's IOCs into the instance's Redis-backed cache so values can be correlated and looked up in real time (e.g., a SIEM asking "have you seen this domain?") without importing every event. Curation matters: enabling every public feed produces noise and false positives, so you select reputable feeds (CIRCL OSINT, abuse.ch, Feodo Tracker, etc.), apply **warninglists** (known-good ranges like RFC1918, Alexa/Tranco top sites, public DNS resolvers) to flag non-actionable indicators, and use taxonomies/tags (TLP, confidence) to scope what gets exported.
+A feed in MISP is a remote source (another MISP, a CSV/freetext list, or a
+structured collection) that you **enable** and optionally **cache**. Caching
+pulls the feed's IOCs into the instance's Redis-backed cache so values can be
+correlated and looked up in real time (e.g., a SIEM asking "have you seen this
+domain?") without importing every event. Curation matters: enabling every public
+feed produces noise and false positives, so you select reputable feeds (CIRCL
+OSINT, abuse.ch, Feodo Tracker, etc.), apply **warninglists** (known-good ranges
+like RFC1918, Alexa/Tranco top sites, public DNS resolvers) to flag
+non-actionable indicators, and use taxonomies/tags (TLP, confidence) to scope
+what gets exported.
 
-The detection-engineering payoff comes from MISP's export formats and PyMISP. MISP can render matching attributes directly as **Suricata** and **Snort** rules via the REST API, and PyMISP lets you script extraction of fresh IOCs to generate **Sigma** rules and **Wazuh** CDB lists / rules on a schedule. This skill walks the full lifecycle: feed enablement and caching, warninglist-based FP reduction, PyMISP-driven search, and automated generation of Suricata, Sigma, and Wazuh detections.
+The detection-engineering payoff comes from MISP's export formats and PyMISP.
+MISP can render matching attributes directly as **Suricata** and **Snort** rules
+via the REST API, and PyMISP lets you script extraction of fresh IOCs to
+generate **Sigma** rules and **Wazuh** CDB lists / rules on a schedule. This
+skill walks the full lifecycle: feed enablement and caching, warninglist-based
+FP reduction, PyMISP-driven search, and automated generation of Suricata, Sigma,
+and Wazuh detections.
 
 ## When to Use
 
-- Standing up or maturing a MISP instance into a feed that drives detection, not just a repository.
+- Standing up or maturing a MISP instance into a feed that drives detection, not
+  just a repository.
 - Curating and caching public/commercial threat feeds with quality controls.
 - Reducing IOC false positives with warninglists before they reach the SIEM/IDS.
 - Automating generation of Suricata/Sigma/Wazuh detections from MISP attributes.
-- Integrating MISP with a SOC so DNS/IP/hash lookups can be enriched against current intel.
+- Integrating MISP with a SOC so DNS/IP/hash lookups can be enriched against
+  current intel.
 
 ## Prerequisites
 
-- A running MISP instance (the maintained container images are the fastest path):
+- A running MISP instance (the maintained container images are the fastest
+  path):
 
   ```bash
   git clone https://github.com/MISP/misp-docker.git
@@ -60,7 +87,8 @@ The detection-engineering payoff comes from MISP's export formats and PyMISP. MI
   pip install pymisp
   ```
 
-- Target detection tooling reachable: Suricata, a Sigma toolchain (`pip install sigma-cli`), and/or Wazuh manager.
+- Target detection tooling reachable: Suricata, a Sigma toolchain (`pip install
+  sigma-cli`), and/or Wazuh manager.
 
 ## Objectives
 
@@ -213,7 +241,8 @@ sigma convert -t elasticsearch misp_domains.yml > misp_domains.eql
 
 ### 10. Schedule the pipeline and run the bundled helper
 
-`agent.py` searches MISP and writes Suricata/Sigma/Wazuh artifacts in one pass; schedule it via cron.
+`agent.py` searches MISP and writes Suricata/Sigma/Wazuh artifacts in one pass;
+schedule it via cron.
 
 ```bash
 python scripts/agent.py --url https://localhost --key YOUR_AUTH_KEY \
@@ -237,7 +266,8 @@ python scripts/agent.py --url https://localhost --key YOUR_AUTH_KEY \
 
 - [ ] MISP instance reachable and an Auth Key created.
 - [ ] At least one reputable feed enabled and cached.
-- [ ] Relevant warninglists enabled and `enforce_warninglist` applied to searches.
+- [ ] Relevant warninglists enabled and `enforce_warninglist` applied to
+  searches.
 - [ ] PyMISP search returns scoped, to_ids, non-warninglisted IOCs.
 - [ ] Suricata/Snort rules exported via REST and validated with `suricata -T`.
 - [ ] Wazuh CDB list generated and loaded by the manager.

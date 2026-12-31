@@ -1,15 +1,24 @@
 # container-image-scan
 
-**Level:** L3 (SOC Analyst, read-only) | **Category:** DevSecOps | **Intent:** `detect`
+**Level:** L3 (SOC Analyst, read-only) | **Category:** DevSecOps | **Intent:**
+`detect`
 
-Classifies container-image vulnerability scan findings from Trivy, Grype, or Snyk into a `block-deploy` / `fix-by-sla-window` / `track` / `accept` decision. Separates a CVE in a base-image OS package from a CVE in an application dependency from an unexpected image layer with no matching build step — each has a different owner, remediation path, and urgency. An unexpected/implanted layer is always treated as a possible supply-chain compromise (MITRE T1525) regardless of whether it carries a CVE.
+Classifies container-image vulnerability scan findings from Trivy, Grype, or
+Snyk into a `block-deploy` / `fix-by-sla-window` / `track` / `accept` decision.
+Separates a CVE in a base-image OS package from a CVE in an application
+dependency from an unexpected image layer with no matching build step — each has
+a different owner, remediation path, and urgency. An unexpected/implanted layer
+is always treated as a possible supply-chain compromise (MITRE T1525) regardless
+of whether it carries a CVE.
 
 ---
 
 ## When to trigger
 
-- A Trivy, Grype, or Snyk scan completes against a newly built or newly pulled container image
-- A CI/CD pipeline image-scan gate needs a block/fix/track/accept decision before deploy
+- A Trivy, Grype, or Snyk scan completes against a newly built or newly pulled
+  container image
+- A CI/CD pipeline image-scan gate needs a block/fix/track/accept decision
+  before deploy
 - A scheduled registry-wide rescan surfaces new CVEs in already-deployed images
 - A build's layer history or SBOM doesn't match its recorded Dockerfile/CI steps
 
@@ -39,19 +48,25 @@ finding.severity == medium                       -> track (30d)
 finding.severity == low                          -> accept (90d or next base-image refresh)
 ```
 
-`intent_type` is always `detect`; `human_approval_required` is always `false` — this skill classifies and recommends, it does not hold pipeline gate authority and does not quarantine images itself.
+`intent_type` is always `detect`; `human_approval_required` is always `false` —
+this skill classifies and recommends, it does not hold pipeline gate authority
+and does not quarantine images itself.
 
 ---
 
 ## Works with
 
-**Upstream:** `iac-security` (Dockerfile / Kubernetes manifest that produced the image), `devsecops-pipeline` (CI/CD build trigger)
+**Upstream:** `iac-security` (Dockerfile / Kubernetes manifest that produced the
+image), `devsecops-pipeline` (CI/CD build trigger)
 
 **Downstream:**
 
-- `cloud-workload-protection` — image is already running as a workload; hand off for runtime behavior
-- `incident-commander` — an unexpected/implanted layer is confirmed; requires a human isolation/quarantine decision
-- `findings-tracker` — `fix-by-sla-window` and `track` findings enter lifecycle management
+- `cloud-workload-protection` — image is already running as a workload; hand off
+  for runtime behavior
+- `incident-commander` — an unexpected/implanted layer is confirmed; requires a
+  human isolation/quarantine decision
+- `findings-tracker` — `fix-by-sla-window` and `track` findings enter lifecycle
+  management
 
 ---
 

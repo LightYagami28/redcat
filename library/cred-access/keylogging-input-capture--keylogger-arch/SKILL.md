@@ -56,8 +56,10 @@ while (GetMessage(&msg, NULL, 0, 0)) {
 
 1. `SetWindowsHookEx` → `NtUserSetWindowsHookEx` in win32k.sys
 2. Kernel creates HOOK structure, inserts at head of global hook chain
-3. **Low-level hooks (WH_KEYBOARD_LL)**: NO DLL injection — events delivered via internal message to installing process
-4. **Regular hooks (WH_KEYBOARD)**: DLL injected into every target process via APC
+3. **Low-level hooks (WH_KEYBOARD_LL)**: NO DLL injection — events delivered via
+   internal message to installing process
+4. **Regular hooks (WH_KEYBOARD)**: DLL injected into every target process via
+   APC
 
 ### IOCs
 
@@ -100,7 +102,8 @@ case WM_INPUT: {
 
 ### IOCs
 
-- **ETW event from kernel** (win32kfull.sys): `EtwTraceAuditApiRegisterRawInputDevices`
+- **ETW event from kernel** (win32kfull.sys):
+  `EtwTraceAuditApiRegisterRawInputDevices`
   - Contains PID, TID, UsagePage, Usage, Flags
   - Channel is ON by default, CANNOT be disabled without kernel patch
   - **This is the strongest IOC** — do not discount it

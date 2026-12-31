@@ -7,7 +7,10 @@
 
 ## What It Does
 
-Bounty Forge spins up **8 specialized security agents in parallel**, each attacking a different surface of your target. Findings are deduplicated, gate-evaluated, CVSS-scored, and formatted into a submission-ready report — in minutes.
+Bounty Forge spins up **8 specialized security agents in parallel**, each
+attacking a different surface of your target. Findings are deduplicated,
+gate-evaluated, CVSS-scored, and formatted into a submission-ready report — in
+minutes.
 
 | Agent | Covers |
 | --- | --- |
@@ -20,13 +23,22 @@ Bounty Forge spins up **8 specialized security agents in parallel**, each attack
 | Economic Security | Flash loans, oracle manipulation, inflation attacks, DeFi tokenomics |
 | Recon | Subdomain takeover, secret leaks, cloud misconfig, chain explorer recon |
 
-**Supported targets:** web/API, smart contracts, infrastructure, supply chain, internal tooling, binary analysis
+**Supported targets:** web/API, smart contracts, infrastructure, supply chain,
+internal tooling, binary analysis
 
-**Local tooling:** When Claude Code execution is enabled, BountyForge can orchestrate local CLI tools like `nmap`, `ffuf`, `amass`, `sqlmap`, `gobuster`, `curl`, `httpx`, `wfuzz`, `zap`, `burpsuite`, and other installed scanners/fuzzers.
+**Local tooling:** When Claude Code execution is enabled, BountyForge can
+orchestrate local CLI tools like `nmap`, `ffuf`, `amass`, `sqlmap`, `gobuster`,
+`curl`, `httpx`, `wfuzz`, `zap`, `burpsuite`, and other installed
+scanners/fuzzers.
 
-**Payload coverage:** Designed to explore unlimited payload variants for SQL injection, CSV injection, open redirect, XSS, SSRF, command injection, template injection, path traversal, deserialization, prototype pollution, auth bypass, business logic abuse, IDOR, CSRF, response splitting, and more.
+**Payload coverage:** Designed to explore unlimited payload variants for SQL
+injection, CSV injection, open redirect, XSS, SSRF, command injection, template
+injection, path traversal, deserialization, prototype pollution, auth bypass,
+business logic abuse, IDOR, CSRF, response splitting, and more.
 
-**Reference setup files:** `references/setup.md` and `references/local-tooling.md` contain the actual Deepseek CLI, local tooling, and vulnerability environment instructions the skill uses.
+**Reference setup files:** `references/setup.md` and
+`references/local-tooling.md` contain the actual Deepseek CLI, local tooling,
+and vulnerability environment instructions the skill uses.
 
 **Report formats:** HackerOne · Bugcrowd · Intigriti · Immunefi · Generic
 
@@ -46,19 +58,25 @@ Start a fresh Claude Code session — skills load at startup.
 
 1. Go to **Customize → Skills**
 2. Make sure **Code execution** is enabled in **Settings → Capabilities**
-3. Upload the `.skill` file from [Releases](https://github.com/Gabson0x/bountyforge/releases)
+3. Upload the `.skill` file from
+   [Releases](https://github.com/Gabson0x/bountyforge/releases)
 
 ---
 
 ## Enabling Claude Code Execution (local execution)
 
-To allow BountyForge to run local tools and subagents, enable Claude Code (local execution) in your Claude environment and grant the skill permission to execute shell commands.
+To allow BountyForge to run local tools and subagents, enable Claude Code (local
+execution) in your Claude environment and grant the skill permission to execute
+shell commands.
 
 macOS / Linux (Claude Code client):
 
-1. Start Claude Code with code-execution enabled (follow your Claude Code client docs).
-2. Ensure the shell that launches Claude Code has the tools you want on `PATH` (e.g., `nmap`, `ffuf`, `sqlmap`).
-3. If using project-specific env vars, source your project file before starting Claude Code:
+1. Start Claude Code with code-execution enabled (follow your Claude Code client
+   docs).
+2. Ensure the shell that launches Claude Code has the tools you want on `PATH`
+   (e.g., `nmap`, `ffuf`, `sqlmap`).
+3. If using project-specific env vars, source your project file before starting
+   Claude Code:
 
 ```bash
 source .env            # or project.env
@@ -69,17 +87,23 @@ Windows (Claude.app / PowerShell):
 
 1. Open PowerShell as the user that runs Claude.
 2. Set any project env vars or tokens (example shown in `references/setup.md`).
-3. Launch Claude with code execution enabled from the same session so it inherits the environment.
+3. Launch Claude with code execution enabled from the same session so it
+   inherits the environment.
 
 Notes:
 
-- If you are using the web/app variant, go to **Settings → Capabilities** and toggle **Code execution** on. Some deployments require you to enable a "subagent" or "local tooling" checkbox; consult your Claude distribution docs.
-- Always start Claude from the shell that has your project environment loaded so `deepseek export`, `nmap`, and other tools are available to the skill.
-- For privacy and safety, grant execution permission only for trusted skills and projects.
+- If you are using the web/app variant, go to **Settings → Capabilities** and
+  toggle **Code execution** on. Some deployments require you to enable a
+  "subagent" or "local tooling" checkbox; consult your Claude distribution docs.
+- Always start Claude from the shell that has your project environment loaded so
+  `deepseek export`, `nmap`, and other tools are available to the skill.
+- For privacy and safety, grant execution permission only for trusted skills and
+  projects.
 
 ## Deepseek Pro Setup (Claude CLI)
 
-BountyForge includes `references/setup.md` so the skill can use the same Deepseek CLI environment and local tooling configuration during audit runs.
+BountyForge includes `references/setup.md` so the skill can use the same
+Deepseek CLI environment and local tooling configuration during audit runs.
 
 ### Mac / Linux
 
@@ -131,11 +155,17 @@ For persistence, add the same variables to your PowerShell profile.
 
 ### How to use Bounty Forge
 
-1. **Choose a precise scope.** For bug bounty work, point the skill at the exact contract file, API endpoint list, or web target you are testing.
-2. **Enable code execution.** When Claude Code can run locally, Bounty Forge can orchestrate local tools like `nmap`, `ffuf`, `amass`, `sqlmap`, `gobuster`, `curl`, `httpx`, and `zap`.
-3. **Run an audit command.** Use the examples below and include `--file-output` or `--cvss` when you want a formatted deliverable.
-4. **Review findings.** The skill will classify and gate each finding, but always validate exploitability before submitting.
-5. **Generate a report.** Use the built-in report mode to turn confirmed findings into platform-ready output.
+1. **Choose a precise scope.** For bug bounty work, point the skill at the exact
+   contract file, API endpoint list, or web target you are testing.
+2. **Enable code execution.** When Claude Code can run locally, Bounty Forge can
+   orchestrate local tools like `nmap`, `ffuf`, `amass`, `sqlmap`, `gobuster`,
+   `curl`, `httpx`, and `zap`.
+3. **Run an audit command.** Use the examples below and include `--file-output`
+   or `--cvss` when you want a formatted deliverable.
+4. **Review findings.** The skill will classify and gate each finding, but
+   always validate exploitability before submitting.
+5. **Generate a report.** Use the built-in report mode to turn confirmed
+   findings into platform-ready output.
 
 ### Audit a contract or repo
 
@@ -220,10 +250,16 @@ Fail any gate → rejected or demoted to a lead for manual review.
 
 ## Tips
 
-- **Target hot contracts.** Point BountyForge at the 2–5 files you're actively reviewing rather than an entire repo. Smaller scope = denser context per agent = higher-signal findings.
-- **Run more than once.** LLM output is non-deterministic — each run can surface different vulnerabilities. Two or three passes often catch what a single pass misses.
-- **Chain findings.** BountyForge automatically detects composite chains (e.g., auth bypass → privilege escalation) and reports them as a combined severity.
-- **Use `--file-output`** when submitting. It saves a clean markdown report you can paste directly into the platform.
+- **Target hot contracts.** Point BountyForge at the 2–5 files you're actively
+  reviewing rather than an entire repo. Smaller scope = denser context per agent
+  = higher-signal findings.
+- **Run more than once.** LLM output is non-deterministic — each run can surface
+  different vulnerabilities. Two or three passes often catch what a single pass
+  misses.
+- **Chain findings.** BountyForge automatically detects composite chains (e.g.,
+  auth bypass → privilege escalation) and reports them as a combined severity.
+- **Use `--file-output`** when submitting. It saves a clean markdown report you
+  can paste directly into the platform.
 
 ---
 
@@ -234,7 +270,8 @@ cd ~/.claude/skills/bountyforge
 git pull
 ```
 
-BountyForge checks for updates automatically on each run and will warn you if a newer version is available.
+BountyForge checks for updates automatically on each run and will warn you if a
+newer version is available.
 
 ---
 
@@ -270,8 +307,11 @@ bountyforge/
 
 ## Disclaimer
 
-BountyForge is intended for authorized security research and bug bounty programs only. Only use it against targets you have explicit permission to test. The author is not responsible for misuse.
+BountyForge is intended for authorized security research and bug bounty programs
+only. Only use it against targets you have explicit permission to test. The
+author is not responsible for misuse.
 
 ---
 
-Built by [@Gabson0x](https://github.com/Gabson0x) · [Synq Studio](https://github.com/synqstudio)
+Built by [@Gabson0x](https://github.com/Gabson0x) · [Synq
+Studio](https://github.com/synqstudio)

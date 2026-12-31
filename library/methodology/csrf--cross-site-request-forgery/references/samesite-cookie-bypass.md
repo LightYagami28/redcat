@@ -6,7 +6,8 @@
 | Lax | Top-level GET navigations only |
 | Strict | Same-site requests only |
 
-Chrome 80+ treats cookies without explicit SameSite attribute as `Lax` by default. Insufficient on its own due to bypass techniques documented here.
+Chrome 80+ treats cookies without explicit SameSite attribute as `Lax` by
+default. Insufficient on its own due to bypass techniques documented here.
 
 **Severity:** P2 (CSRF)
 
@@ -14,19 +15,24 @@ Chrome 80+ treats cookies without explicit SameSite attribute as `Lax` by defaul
 
 ## Indicators
 
-- Session cookies lack explicit `SameSite` attribute (rely on browser default Lax)
+- Session cookies lack explicit `SameSite` attribute (rely on browser default
+  Lax)
 - No anti-CSRF tokens on state-changing endpoints
 - GET endpoints perform state changes (link/unlink, enable/disable, delete)
 - Application supports OAuth/SSO auto-login flows
 - GET-based logout endpoint
-- Framework has HTTP method override enabled (Symfony, Rails, Laravel, Express.js, etc.)
+- Framework has HTTP method override enabled (Symfony, Rails, Laravel,
+  Express.js, etc.)
 - Server accepts `application/x-www-form-urlencoded` where JSON is expected
 
 ---
 
 ## Variant 1: Chrome Lax+POST 2-Minute Exception (Logout + OAuth Chain)
 
-Chrome implements "Lax+POST" exception: cookies set within last 2 minutes treated as `SameSite=None` for top-level POST navigations. Only applies to cookies **without** explicit `SameSite` attribute (not `SameSite=Lax` set explicitly).
+Chrome implements "Lax+POST" exception: cookies set within last 2 minutes
+treated as `SameSite=None` for top-level POST navigations. Only applies to
+cookies **without** explicit `SameSite` attribute (not `SameSite=Lax` set
+explicitly).
 
 **Method 1: Logout CSRF + OAuth re-login (most reliable)**
 
@@ -93,7 +99,9 @@ setTimeout(function() {
 
 ## Variant 2: SameSite Lax Bypass via HTTP Method Override (_method=POST)
 
-`SameSite=Lax` allows cookies on cross-site GET navigations but blocks POST. Many frameworks support HTTP method override: GET request with `?_method=POST` in query string is routed to POST handler server-side.
+`SameSite=Lax` allows cookies on cross-site GET navigations but blocks POST.
+Many frameworks support HTTP method override: GET request with `?_method=POST`
+in query string is routed to POST handler server-side.
 
 ### Framework Compatibility
 
@@ -124,7 +132,8 @@ setTimeout(function() {
 
 ### Limitations
 
-- Only works when target framework has method override enabled (often on by default)
+- Only works when target framework has method override enabled (often on by
+  default)
 - `X-HTTP-Method-Override` header cannot be set cross-site — not useful for CSRF
 - SameSite=Strict blocks all cross-site requests
 
@@ -132,12 +141,17 @@ setTimeout(function() {
 
 ## Variant 3: Same-Site Sibling Subdomain Attack (Grafana CVE-2022-21703)
 
-`SameSite=Lax` (and `SameSite=Strict`) only restricts **cross-site** requests. "Same-site" = same registrable domain (eTLD+1). If attacker controls or finds XSS on any subdomain of same registrable domain, requests from that subdomain are treated as same-site.
+`SameSite=Lax` (and `SameSite=Strict`) only restricts **cross-site** requests.
+"Same-site" = same registrable domain (eTLD+1). If attacker controls or finds
+XSS on any subdomain of same registrable domain, requests from that subdomain
+are treated as same-site.
 
-Grafana relied on `SameSite=Lax` cookies and Content-Type validation as CSRF defense. Both bypassed:
+Grafana relied on `SameSite=Lax` cookies and Content-Type validation as CSRF
+defense. Both bypassed:
 
 1. Sibling subdomain XSS made requests same-site
-2. Go's JSON decoder ignores trailing `=`, so JSON body sent as `application/x-www-form-urlencoded` was accepted as valid JSON
+2. Go's JSON decoder ignores trailing `=`, so JSON body sent as
+   `application/x-www-form-urlencoded` was accepted as valid JSON
 
 **CVE:** CVE-2022-21703 — Fixed in Grafana 7.5.15, 8.3.5, 8.4.2 (February 2022)
 
@@ -172,15 +186,20 @@ curl -s https://target.example.com/api/health | jq '.version'
 
 ## Variant 4: Brave Browser Split View SameSite=Strict Bypass (CVE-2025-48980)
 
-In Brave Browser's split view, when user right-clicks link and selects "Open Link in Split View," `Sec-Fetch-Site: cross-site` header is absent. Without this header, browser treats request as same-site and includes `SameSite=Strict` cookies.
+In Brave Browser's split view, when user right-clicks link and selects "Open
+Link in Split View," `Sec-Fetch-Site: cross-site` header is absent. Without this
+header, browser treats request as same-site and includes `SameSite=Strict`
+cookies.
 
 **CVE:** CVE-2025-48980
 
-Defeats `SameSite=Strict` — strongest SameSite protection. Applications relying solely on `SameSite=Strict` without anti-CSRF tokens are vulnerable.
+Defeats `SameSite=Strict` — strongest SameSite protection. Applications relying
+solely on `SameSite=Strict` without anti-CSRF tokens are vulnerable.
 
 ### Detection Signal
 
-Check `Sec-Fetch-Site` header on requests initiated via split view. Its absence on what should be cross-site request indicates browser-level SameSite bypass.
+Check `Sec-Fetch-Site` header on requests initiated via split view. Its absence
+on what should be cross-site request indicates browser-level SameSite bypass.
 
 ### Limitations
 
@@ -191,7 +210,9 @@ Check `Sec-Fetch-Site` header on requests initiated via split view. Its absence 
 
 ## Variant 5: GET-Based State Changes with SameSite=Lax Cookies
 
-`SameSite=Lax` explicitly allows cookies on cross-site top-level GET navigations. Any endpoint performing state change on GET request — with no CSRF token — is directly exploitable. No bypass needed.
+`SameSite=Lax` explicitly allows cookies on cross-site top-level GET
+navigations. Any endpoint performing state change on GET request — with no CSRF
+token — is directly exploitable. No bypass needed.
 
 **Simple link / navigation:**
 
@@ -209,7 +230,8 @@ Check `Sec-Fetch-Site` header on requests initiated via split view. Its absence 
 
 ### Common Target Endpoint Patterns
 
-- Account linking/unlinking: `/users/link-google/{id}`, `/users/GoogleDisable/{id}`
+- Account linking/unlinking: `/users/link-google/{id}`,
+  `/users/GoogleDisable/{id}`
 - Enable/disable actions: `/account/disable-mfa`, `/settings/2fa/disable`
 - Delete/remove actions: `/api/connections/{id}/delete`
 - Integration connect/disconnect endpoints
@@ -232,10 +254,17 @@ curl -sI https://target.example.com/login | grep -i 'set-cookie'
 
 ## Key Takeaways
 
-1. **SameSite=Lax is not complete CSRF defense.** Bypassed by: Lax+POST 2-minute exception, HTTP method override, GET-based state changes, same-site sibling subdomain attacks, browser-specific bugs.
-2. **SameSite=Strict is stronger but not absolute.** Browser-specific features (CVE-2025-48980) can bypass it; same-site attacks unaffected.
-3. **Chrome Lax+POST exception is by design.** Applications must set `SameSite=Lax` explicitly to avoid 2-minute window.
-4. **"Same-site" ≠ "same-origin."** XSS on `attacker.example.com` enables CSRF against `api.example.com` regardless of SameSite value.
-5. **HTTP method override breaks GET/POST SameSite distinction.** Any framework with method override enabled is vulnerable when application relies solely on SameSite=Lax.
+1. **SameSite=Lax is not complete CSRF defense.** Bypassed by: Lax+POST 2-minute
+   exception, HTTP method override, GET-based state changes, same-site sibling
+   subdomain attacks, browser-specific bugs.
+2. **SameSite=Strict is stronger but not absolute.** Browser-specific features
+   (CVE-2025-48980) can bypass it; same-site attacks unaffected.
+3. **Chrome Lax+POST exception is by design.** Applications must set
+   `SameSite=Lax` explicitly to avoid 2-minute window.
+4. **"Same-site" ≠ "same-origin."** XSS on `attacker.example.com` enables CSRF
+   against `api.example.com` regardless of SameSite value.
+5. **HTTP method override breaks GET/POST SameSite distinction.** Any framework
+   with method override enabled is vulnerable when application relies solely on
+   SameSite=Lax.
 6. **GET endpoints that change state always CSRF-vulnerable under Lax.**
 7. **Correct defense requires BOTH SameSite cookies AND anti-CSRF tokens.**

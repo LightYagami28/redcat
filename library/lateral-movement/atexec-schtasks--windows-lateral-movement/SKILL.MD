@@ -7,13 +7,17 @@ description: How to perform lateral movement between Windows hosts using AtExec 
 
 > Google how to solve the problem before giving up.
 
-This skill covers techniques for executing commands on remote Windows hosts when you have valid credentials. These methods are essential for moving laterally through a Windows environment after initial compromise.
+This skill covers techniques for executing commands on remote Windows hosts when
+you have valid credentials. These methods are essential for moving laterally
+through a Windows environment after initial compromise.
 
 ## When to Use These Techniques
 
 Use these lateral movement methods when:
-- You have valid credentials (username/password or NTLM hash) for a target Windows host
-- You need to execute commands on a remote system without establishing a full shell
+- You have valid credentials (username/password or NTLM hash) for a target
+  Windows host
+- You need to execute commands on a remote system without establishing a full
+  shell
 - You're pivoting through a Windows domain environment
 - You want to maintain persistence on remote systems
 - You need to deploy payloads or tools to other hosts
@@ -27,7 +31,8 @@ Use these lateral movement methods when:
 
 ## Technique 1: Native Windows AT Command
 
-The `at` command schedules tasks on remote Windows hosts. Note: This feature is deprecated in newer Windows versions but may still work on legacy systems.
+The `at` command schedules tasks on remote Windows hosts. Note: This feature is
+deprecated in newer Windows versions but may still work on legacy systems.
 
 ### Basic Syntax
 
@@ -41,11 +46,13 @@ at \\target_host 11:00:00PM command_to_execute
 at \\victim 11:00:00PM shutdown -r
 ```
 
-**Important:** The `at` service must be running on the target, and this method is unreliable on modern Windows systems.
+**Important:** The `at` service must be running on the target, and this method
+is unreliable on modern Windows systems.
 
 ## Technique 2: Schtasks (Recommended)
 
-`schtasks` is the modern replacement for `at` and is more reliable across Windows versions.
+`schtasks` is the modern replacement for `at` and is more reliable across
+Windows versions.
 
 ### Two-Step Process
 
@@ -94,7 +101,8 @@ schtasks /run /tn "TaskName" /S target.host.local
 
 ## Technique 3: Impacket atexec.py
 
-Use Impacket's `atexec.py` for remote command execution when you have credentials. This is often more reliable than native commands.
+Use Impacket's `atexec.py` for remote command execution when you have
+credentials. This is often more reliable than native commands.
 
 ### Basic Syntax
 
@@ -228,7 +236,8 @@ schtasks /delete /tn "Task" /S TARGET /f
 
 ## Notes
 
-- These techniques require **authenticated access** - they are not for unauthenticated exploitation
+- These techniques require **authenticated access** - they are not for
+  unauthenticated exploitation
 - Always verify you have **authorization** before using these techniques
 - Scheduled task creation is **highly visible** in Windows Event Logs
 - Consider the **operational security** implications of each method

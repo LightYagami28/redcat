@@ -1,21 +1,31 @@
 # SKILL: Week 7: Defeating Windows Security Boundaries
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Metadata
 
 - **Skill Name**: windows-boundaries
 - **Folder**: offensive-windows-boundaries
-- **Source**: <https://github.com/SnailSploit/offensive-checklist/blob/main/7-windows-boundaries.md>
+- **Source**:
+  <https://github.com/SnailSploit/offensive-checklist/blob/main/7-windows-boundaries.md>
 
 ## Description
 
-Windows security boundary taxonomy and attack surface enumeration: kernel/user boundary, sandbox boundaries (LPAC, AppContainer), COM/RPC boundaries, hypervisor boundary, trust level transitions. Use when planning privilege escalation paths, sandbox escapes, or understanding Windows security architecture.
+Windows security boundary taxonomy and attack surface enumeration: kernel/user
+boundary, sandbox boundaries (LPAC, AppContainer), COM/RPC boundaries,
+hypervisor boundary, trust level transitions. Use when planning privilege
+escalation paths, sandbox escapes, or understanding Windows security
+architecture.
 
 ## Trigger Phrases
 
 Use this skill when the conversation involves any of:
-`Windows boundaries, security boundary, kernel user boundary, sandbox escape, AppContainer, LPAC, COM boundary, RPC boundary, hypervisor, Hyper-V, privilege escalation, trust level`
+`Windows boundaries, security boundary, kernel user boundary, sandbox escape,
+AppContainer, LPAC, COM boundary, RPC boundary, hypervisor, Hyper-V, privilege
+escalation, trust level`
 
 ## Instructions for Claude
 
@@ -38,8 +48,11 @@ When this skill is active:
 _created by AnotherOne from @Pwn3rzs Telegram channel_.
 
 Week 6 taught you how mitigations work defensively.
-You'll learn to bypass the OS security _policies and features_ that prevent your code from running, your processes from accessing protected resources, and your actions from being logged.
-This is distinct from Week 8, which teaches you how to bypass _exploit mitigations_ (DEP, ASLR, CFG) once your code is already running.
+You'll learn to bypass the OS security _policies and features_ that prevent your
+code from running, your processes from accessing protected resources, and your
+actions from being logged.
+This is distinct from Week 8, which teaches you how to bypass _exploit
+mitigations_ (DEP, ASLR, CFG) once your code is already running.
 
 > **Week 7 vs Week 8 - The Key Distinction**:
 >
@@ -73,20 +86,29 @@ By the end of this week, you should have completed:
 - [ ] **Sandbox Escape**: Bypassed AppContainer or integrity level restrictions
 - [ ] **WDAC/ASR Bypass**: Demonstrated at least one WDAC and one ASR bypass
 - [ ] **ETW Blinding**: Implemented ETW provider patching to suppress telemetry
-- [ ] **Driver IOCTL Lab**: Loaded a test driver, sent an IOCTL, set a kernel breakpoint (Week 11 prep)
+- [ ] **Driver IOCTL Lab**: Loaded a test driver, sent an IOCTL, set a kernel
+  breakpoint (Week 11 prep)
 
 ## Day 1: Offensive Reconnaissance & Mitigation Fingerprinting
 
-- **Goal**: Master target enumeration - fingerprint system and process mitigations to identify attack vectors.
+- **Goal**: Master target enumeration - fingerprint system and process
+  mitigations to identify attack vectors.
 - **Activities**:
   - _Reading_:
-    - [Windows Exploit Protection](https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/exploit-protection-reference) - Official mitigation documentation
-    - [Process Mitigation Policies](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocessmitigationpolicy)
-    - [Override Process Mitigations via Policy](https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/override-mitigation-options-for-app-related-security-policies)
+    - [Windows Exploit
+      Protection](https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/exploit-protection-reference)
+      - Official mitigation documentation
+    - [Process Mitigation
+      Policies](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocessmitigationpolicy)
+    - [Override Process Mitigations via
+      Policy](https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/override-mitigation-options-for-app-related-security-policies)
   - _Online Resources_:
-    - [DEFCON 27 - Exploiting Windows Exploit Mitigation for ROP Exploits](https://www.youtube.com/watch?v=gIJOtP1AC3A)
-    - [Sandbox Mitigations](https://troopers.de/media/filer_public/f6/07/f6076037-85e0-42b7-9a51-507986edafce/the_joy_of_sandbox_mitigations_export.pdf)
-    - [Offensive Windows Internals](https://github.com/matthieu-hackwitharts/Win32_Offensive_Cheatsheet)
+    - [DEFCON 27 - Exploiting Windows Exploit Mitigation for ROP
+      Exploits](https://www.youtube.com/watch?v=gIJOtP1AC3A)
+    - [Sandbox
+      Mitigations](https://troopers.de/media/filer_public/f6/07/f6076037-85e0-42b7-9a51-507986edafce/the_joy_of_sandbox_mitigations_export.pdf)
+    - [Offensive Windows
+      Internals](https://github.com/matthieu-hackwitharts/Win32_Offensive_Cheatsheet)
   - _Tool Setup_:
     - Process Hacker / System Informer
     - WinDbg Preview with mitigation inspection scripts
@@ -141,7 +163,9 @@ By the end of this week, you should have completed:
 
 ### Mitigation Scanner
 
-This scanner enumerates security boundaries on a Windows target. **Why this matters**: Before exploiting a target, you need to know which mitigations are active.
+This scanner enumerates security boundaries on a Windows target. **Why this
+matters**: Before exploiting a target, you need to know which mitigations are
+active.
 
 ```c
 // unified_recon.c
@@ -838,7 +862,11 @@ int main(int argc, char* argv[]) {
 
 ### Linux Mitigation Fingerprinting
 
-Linux systems have their own set of security boundaries that differ significantly from Windows. This scanner checks kernel hardening features. **Why this matters**: io_uring is a game-changer for Linux exploitation - it allows file and network operations without triggering seccomp filters, making it a powerful sandbox escape vector.
+Linux systems have their own set of security boundaries that differ
+significantly from Windows. This scanner checks kernel hardening features. **Why
+this matters**: io_uring is a game-changer for Linux exploitation - it allows
+file and network operations without triggering seccomp filters, making it a
+powerful sandbox escape vector.
 
 ```bash
 #!/bin/bash
@@ -1204,14 +1232,20 @@ if __name__ == "__main__":
 
 ### Mark of the Web (MOTW)
 
-Mark of the Web (MOTW) is a critical security boundary that determines whether downloaded files are trusted. It's implemented via NTFS Alternate Data Streams (ADS) and affects SmartScreen, Smart App Control, ASR rules, and WDAC policies.
+Mark of the Web (MOTW) is a critical security boundary that determines whether
+downloaded files are trusted. It's implemented via NTFS Alternate Data Streams
+(ADS) and affects SmartScreen, Smart App Control, ASR rules, and WDAC policies.
 
 **Why MOTW Matters for Red Teams:**
 
-- **Initial access blocker**: Phishing attachments, downloaded payloads, and USB drops get MOTW tags
-- **Execution prevention**: MOTW files trigger SmartScreen warnings, ASR blocks, and SAC enforcement
-- **Defense evasion requirement**: Must bypass or remove MOTW to execute untrusted code
-- **Forensics indicator**: MOTW presence/absence reveals attack vector and sophistication
+- **Initial access blocker**: Phishing attachments, downloaded payloads, and USB
+  drops get MOTW tags
+- **Execution prevention**: MOTW files trigger SmartScreen warnings, ASR blocks,
+  and SAC enforcement
+- **Defense evasion requirement**: Must bypass or remove MOTW to execute
+  untrusted code
+- **Forensics indicator**: MOTW presence/absence reveals attack vector and
+  sophistication
 
 **MOTW Architecture:**
 
@@ -1760,21 +1794,32 @@ Based on your recon, document:
 
 ## Day 2: AMSI Bypass and Script-Based Attack Techniques
 
-- **Goal**: Master AMSI internals and implement multiple bypass techniques for script-based attacks.
+- **Goal**: Master AMSI internals and implement multiple bypass techniques for
+  script-based attacks.
 - **Activities**:
   - _Reading_:
-    - [AMSI Documentation](https://learn.microsoft.com/en-us/windows/win32/amsi/antimalware-scan-interface-portal)
-    - [AMSI How It Works](https://learn.microsoft.com/en-us/windows/win32/amsi/how-amsi-helps)
-    - [RastaMouse - AMSI Bypass Analysis](https://rastamouse.me/memory-patching-amsi-bypass/)
+    - [AMSI
+      Documentation](https://learn.microsoft.com/en-us/windows/win32/amsi/antimalware-scan-interface-portal)
+    - [AMSI How It
+      Works](https://learn.microsoft.com/en-us/windows/win32/amsi/how-amsi-helps)
+    - [RastaMouse - AMSI Bypass
+      Analysis](https://rastamouse.me/memory-patching-amsi-bypass/)
   - _Online Resources_:
-    - [Introduction to Sandbox Evasion and AMSI Bypasses](https://www.youtube.com/watch?v=F_BvtXzH4a4)
-    - [Blind EDR with Windows Symbolic Link](https://www.zerosalarium.com/2025/01/byovd%20next%20level%20blind%20EDR%20windows%20symbolic%20link.html)
-    - [S3cur3Th1sSh1t - AMSI Bypass Compilation](https://s3cur3th1ssh1t.github.io/Bypass_AMSI_by_manual_modification/)
-    - [AMSITrigger Tool](https://github.com/RythmStick/AMSITrigger) - Find AMSI trigger strings
+    - [Introduction to Sandbox Evasion and AMSI
+      Bypasses](https://www.youtube.com/watch?v=F_BvtXzH4a4)
+    - [Blind EDR with Windows Symbolic
+      Link](https://www.zerosalarium.com/2025/01/byovd%20next%20level%20blind%20EDR%20windows%20symbolic%20link.html)
+    - [S3cur3Th1sSh1t - AMSI Bypass
+      Compilation](https://s3cur3th1ssh1t.github.io/Bypass_AMSI_by_manual_modification/)
+    - [AMSITrigger Tool](https://github.com/RythmStick/AMSITrigger) - Find AMSI
+      trigger strings
 
 ### Context: Why AMSI Matters for Red Teams
 
-AMSI scans PowerShell, JavaScript, VBScript, and .NET assembly loads in real-time. Before AMSI, attackers could execute obfuscated malicious scripts that bypassed static file scanning. AMSI closed this gap - now we need to bypass it.
+AMSI scans PowerShell, JavaScript, VBScript, and .NET assembly loads in
+real-time. Before AMSI, attackers could execute obfuscated malicious scripts
+that bypassed static file scanning. AMSI closed this gap - now we need to bypass
+it.
 
 ### Deliverables
 
@@ -2649,7 +2694,8 @@ int main(int argc, char* argv[]) {
 
 ### 2. Native Code with Indirect Syscalls
 
-the c file gets flagged, but binary works(as a task try to evade detection from static code analysis)
+the c file gets flagged, but binary works(as a task try to evade detection from
+static code analysis)
 
 ```c
 // amsi_native_bypass.c
@@ -3642,7 +3688,9 @@ Dear student go find/write some other methods as well
 
 ### Linux Security Bypass: seccomp and eBPF LSM Evasion
 
-While AMSI is Windows-specific, Linux has its own runtime security mechanisms. Understanding how to bypass seccomp and eBPF LSM is critical for Linux exploitation.
+While AMSI is Windows-specific, Linux has its own runtime security mechanisms.
+Understanding how to bypass seccomp and eBPF LSM is critical for Linux
+exploitation.
 
 #### seccomp Bypass via io_uring
 
@@ -4517,24 +4565,35 @@ int main(int argc, char* argv[]) {
 **Windows AMSI Bypass:**
 
 - **AMSI scans at runtime** - File-based AV bypass isn't enough
-- **Native code with NT API is most reliable** - Uses `NtProtectVirtualMemory` to patch `AmsiScanBuffer`
-- **Execute-assembly bypasses AMSI entirely** - Compiled .NET assemblies aren't scanned by AMSI
-- **Process injection works with custom shellcode** - Accept shellcode as argument to evade static analysis
-- **PowerShell bypasses are dead** - All public reflection-based bypasses are patched
-- **Defender behavioral detection is separate** - AMSI bypass doesn't guarantee execution
+- **Native code with NT API is most reliable** - Uses `NtProtectVirtualMemory`
+  to patch `AmsiScanBuffer`
+- **Execute-assembly bypasses AMSI entirely** - Compiled .NET assemblies aren't
+  scanned by AMSI
+- **Process injection works with custom shellcode** - Accept shellcode as
+  argument to evade static analysis
+- **PowerShell bypasses are dead** - All public reflection-based bypasses are
+  patched
+- **Defender behavioral detection is separate** - AMSI bypass doesn't guarantee
+  execution
 
 **Linux Security Bypass:**
 
-- **io_uring bypasses seccomp** - Operations execute in kernel worker threads, not as syscalls
-- **Even modern kernels are vulnerable** - If `io_uring_disabled=0`, bypass works on 6.6+
-- **eBPF LSM has alternative paths** - `execveat`, `openat2`, `process_vm_readv`, `memfd_create`
-- **TOCTOU races work** - 33.6% success rate against path validation (requires root)
+- **io_uring bypasses seccomp** - Operations execute in kernel worker threads,
+  not as syscalls
+- **Even modern kernels are vulnerable** - If `io_uring_disabled=0`, bypass
+  works on 6.6+
+- **eBPF LSM has alternative paths** - `execveat`, `openat2`,
+  `process_vm_readv`, `memfd_create`
+- **TOCTOU races work** - 33.6% success rate against path validation (requires
+  root)
 - **Mitigation requires configuration** - `sysctl -w kernel.io_uring_disabled=2`
 
 **Cross-Platform Insights:**
 
-- **Security boundaries are complex** - Multiple layers (AMSI, Defender, seccomp, eBPF LSM)
-- **Bypassing one layer isn't enough** - Need to evade multiple detection mechanisms
+- **Security boundaries are complex** - Multiple layers (AMSI, Defender,
+  seccomp, eBPF LSM)
+- **Bypassing one layer isn't enough** - Need to evade multiple detection
+  mechanisms
 - **Configuration matters** - Default settings often leave systems vulnerable
 - **Alternative syscall paths exist** - Security policies often miss newer APIs
 
@@ -4546,7 +4605,8 @@ int main(int argc, char* argv[]) {
    - Use ETW to track memory protection changes in security-sensitive processes
 
 2. Which bypass technique is most likely to evade EDR?
-   - Execute-assembly (compiled .NET) - no AMSI scanning, only signature detection
+   - Execute-assembly (compiled .NET) - no AMSI scanning, only signature
+     detection
    - Native code with NT API - bypasses Win32 API hooks that EDR monitors
    - Process injection with runtime-provided shellcode - no static signatures
 
@@ -4590,16 +4650,23 @@ int main(int argc, char* argv[]) {
 
 ## Day 3: PPL Bypass and Protected Process Exploitation
 
-- **Goal**: Understand Protected Process Light architecture and implement bypass techniques for credential theft.
+- **Goal**: Understand Protected Process Light architecture and implement bypass
+  techniques for credential theft.
 - **Activities**:
   - _Reading_:
-    - [Protected Processes Light](https://learn.microsoft.com/en-us/windows/win32/services/protecting-anti-malware-services-)
-    - [itm4n - Ghost in the PPL](https://itm4n.github.io/lsass-runasppl/) - Deep technical dive into PPL
-    - [Bypassing Windows Administrator Protection](https://projectzero.google/2026/26/windows-administrator-protection.html)
+    - [Protected Processes
+      Light](https://learn.microsoft.com/en-us/windows/win32/services/protecting-anti-malware-services-)
+    - [itm4n - Ghost in the PPL](https://itm4n.github.io/lsass-runasppl/) - Deep
+      technical dive into PPL
+    - [Bypassing Windows Administrator
+      Protection](https://projectzero.google/2026/26/windows-administrator-protection.html)
   - _Online Resources_:
-    - [PPLdump Is Dead. Long Live PPLdump](https://www.youtube.com/watch?v=5xteW8Tm410)
-    - [PPLdump Tool](https://github.com/itm4n/PPLdump) - Archived PPL bypass tool
-    - [PPLKiller](https://github.com/RedCursorSecurityConsulting/PPLKiller) - Older Kernel-based bypass
+    - [PPLdump Is Dead. Long Live
+      PPLdump](https://www.youtube.com/watch?v=5xteW8Tm410)
+    - [PPLdump Tool](https://github.com/itm4n/PPLdump) - Archived PPL bypass
+      tool
+    - [PPLKiller](https://github.com/RedCursorSecurityConsulting/PPLKiller) -
+      Older Kernel-based bypass
   - _Tool Setup_:
     - Mimikatz (for credential extraction)
     - WinDbg (kernel debugging)
@@ -4618,7 +4685,8 @@ Windows uses PPL to protect:
 - **Windows Defender** (MsMpEng.exe)
 - **csrss.exe** (critical system process)
 
-Even as Administrator, you cannot inject into or dump memory from PPL processes. Red teamers need to bypass this.
+Even as Administrator, you cannot inject into or dump memory from PPL processes.
+Red teamers need to bypass this.
 
 ### Lab Setup: Two Approaches to PPL Bypass
 
@@ -4952,7 +5020,8 @@ cl src\ppl_checker.c /Fe:bin\ppl_check.exe advapi32.lib
 
 #### Enabling LSASS PPL Protection
 
-The exploit demonstrates PPL bypass, but LSASS must be running as PPL first. If you see `Current PPL protection: 0x00`, enable it:
+The exploit demonstrates PPL bypass, but LSASS must be running as PPL first. If
+you see `Current PPL protection: 0x00`, enable it:
 
 **Enable RunAsPPL via Registry:**
 
@@ -5514,7 +5583,8 @@ dt nt!_EPROCESS <address>     # Dump System EPROCESS
 # Protection - should be 0x5FA or 0x87A for Win11 24H2
 ```
 
-if the code below crashed your vm, check with the instructions up there to find the correct offsets
+if the code below crashed your vm, check with the instructions up there to find
+the correct offsets
 
 ```c
 // ppl_bypass_rtcore.c - Strip PPL via EPROCESS patching using RTCore64.sys
@@ -6831,34 +6901,50 @@ int main(int argc, char* argv[]) {
 
 - actually read lsassdump and see if it works properly
 - change dump method in method 2 to do a proper dump instead of a raw one
-- instead of just killing defender(which windows restarts immediately) find out how to kill it completely
+- instead of just killing defender(which windows restarts immediately) find out
+  how to kill it completely
 - use different drivers and try killing defender or dumping lsass
 
 ### Key Takeaways
 
-- **PPL protects critical processes** from even admin-level tampering (SeDebugPrivilege is insufficient)
-- **Signer levels create hierarchy** - higher signers can access lower (WinTcb > Windows > Lsa > Antimalware)
-- **BYOVD (Bring Your Own Vulnerable Driver) is the primary bypass** - exploit signed drivers with kernel R/W primitives
-- **Kernel memory access can clear EPROCESS.Protection** - strips PPL non-destructively
-- **Multiple bypass tools exist**: PPLdump, PPLFault, mimidrv, or custom exploits using RTCore64/similar drivers
+- **PPL protects critical processes** from even admin-level tampering
+  (SeDebugPrivilege is insufficient)
+- **Signer levels create hierarchy** - higher signers can access lower (WinTcb >
+  Windows > Lsa > Antimalware)
+- **BYOVD (Bring Your Own Vulnerable Driver) is the primary bypass** - exploit
+  signed drivers with kernel R/W primitives
+- **Kernel memory access can clear EPROCESS.Protection** - strips PPL
+  non-destructively
+- **Multiple bypass tools exist**: PPLdump, PPLFault, mimidrv, or custom
+  exploits using RTCore64/similar drivers
 - **Both attack methods have tradeoffs**:
-  - **Process termination** (BdApiUtil) - Simple but destructive, causes system crash if targeting LSASS
-  - **EPROCESS patching** (RTCore64) - Complex but non-destructive, allows credential theft
-- **Windows build matters** - EPROCESS offsets change between versions (use windbg or check [Vergilius Project](https://www.vergiliusproject.com/))
-- **Driver blocklists exist** - Windows Defender and HVCI can block known vulnerable drivers, but new ones emerge constantly
+  - **Process termination** (BdApiUtil) - Simple but destructive, causes system
+    crash if targeting LSASS
+  - **EPROCESS patching** (RTCore64) - Complex but non-destructive, allows
+    credential theft
+- **Windows build matters** - EPROCESS offsets change between versions (use
+  windbg or check [Vergilius Project](https://www.vergiliusproject.com/))
+- **Driver blocklists exist** - Windows Defender and HVCI can block known
+  vulnerable drivers, but new ones emerge constantly
 
 ### Discussion Questions
 
 1. **Why doesn't Microsoft completely prevent PPL bypass?**
-   - Kernel drivers have legitimate needs for process access (debugging, monitoring, security software)
-   - Blocking all kernel memory access would break compatibility with hardware vendors and security tools
-   - The real solution is HVCI/VBS which prevents unsigned/vulnerable drivers from loading
-   - It's a cat-and-mouse game: Microsoft blocks known vulnerable drivers, attackers find new ones
+   - Kernel drivers have legitimate needs for process access (debugging,
+     monitoring, security software)
+   - Blocking all kernel memory access would break compatibility with hardware
+     vendors and security tools
+   - The real solution is HVCI/VBS which prevents unsigned/vulnerable drivers
+     from loading
+   - It's a cat-and-mouse game: Microsoft blocks known vulnerable drivers,
+     attackers find new ones
 
 2. **How would you detect PPL bypass attempts?**
-   - Monitor for vulnerable driver loading (RTCore64.sys, BdApiUtil64.sys, etc.) via Sysmon Event ID 6
+   - Monitor for vulnerable driver loading (RTCore64.sys, BdApiUtil64.sys, etc.)
+     via Sysmon Event ID 6
    - Detect LSASS handle opens with PROCESS_VM_READ from unexpected processes
-   - Watch for EPROCESS.Protection field modifications via kernel callbacks (PsSetCreateProcessNotifyRoutineEx)
+   - Watch for EPROCESS.Protection field modifications via kernel callbacks
+     (PsSetCreateProcessNotifyRoutineEx)
    - Alert on minidump creation of LSASS (Event ID 1000 in Application log)
    - Use EDR with kernel-mode components to monitor driver IOCTLs
    - Enable HVCI/Memory Integrity to prevent vulnerable driver loading entirely
@@ -6877,17 +6963,21 @@ int main(int argc, char* argv[]) {
 
 4. **How does PPL interact with Credential Guard?**
    - **PPL protects the LSASS process** from memory access
-   - **Credential Guard isolates credentials** in a VTL1 (Virtual Trust Level 1) secure environment
+   - **Credential Guard isolates credentials** in a VTL1 (Virtual Trust Level 1)
+     secure environment
    - Even if you bypass PPL and dump LSASS, Credential Guard means:
-     - NTLM hashes are not in LSASS memory (stored in isolated LSAIso.exe in VTL1)
+     - NTLM hashes are not in LSASS memory (stored in isolated LSAIso.exe in
+       VTL1)
      - Kerberos tickets are protected
      - You get limited credential material
-   - **Full bypass requires**: PPL bypass + Credential Guard bypass (VTL1 escape or hypervisor exploit)
+   - **Full bypass requires**: PPL bypass + Credential Guard bypass (VTL1 escape
+     or hypervisor exploit)
    - **Defense in depth**: PPL is one layer, Credential Guard is another
 
 5. **Could a future Windows version make PPL bypass impossible?**
    - **Unlikely to be "impossible"** but can be made much harder:
-     - **HVCI (Hypervisor-Protected Code Integrity)** prevents unsigned/vulnerable drivers - this is the real solution
+     - **HVCI (Hypervisor-Protected Code Integrity)** prevents
+       unsigned/vulnerable drivers - this is the real solution
      - **Driver blocklists** updated regularly via Windows Defender
      - **Kernel patch protection** (PatchGuard) detects EPROCESS modifications
      - **Secure Kernel** (VBS) isolates critical operations from normal kernel
@@ -6895,18 +6985,25 @@ int main(int argc, char* argv[]) {
      - Zero-day driver vulnerabilities will always exist
      - Firmware/hypervisor exploits can bypass all protections
      - Physical access attacks (DMA, cold boot) remain viable
-   - **Best defense**: HVCI + Credential Guard + TPM + Secure Boot + regular patching
+   - **Best defense**: HVCI + Credential Guard + TPM + Secure Boot + regular
+     patching
 
 ## Day 4: Sandbox, Integrity Level, and AppContainer
 
-- **Goal**: Understand Windows sandboxing mechanisms - integrity levels, AppContainers, process attributes, and token-based restrictions.
+- **Goal**: Understand Windows sandboxing mechanisms - integrity levels,
+  AppContainers, process attributes, and token-based restrictions.
 - **Activities**:
   - _Reading_:
-    - [Microsoft - Mandatory Integrity Control](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)
-    - [Microsoft - AppContainer Isolation](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation)
-    - [James Forshaw - Windows Security Internals](https://nostarch.com/windows-security-internals)
+    - [Microsoft - Mandatory Integrity
+      Control](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)
+    - [Microsoft - AppContainer
+      Isolation](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation)
+    - [James Forshaw - Windows Security
+      Internals](https://nostarch.com/windows-security-internals)
   - _Online Resources_:
-    - [Chromium Sandbox Architecture](https://chromium.googlesource.com/chromium/src/+show/HEAD/docs/design/sandbox.md) - Real-world sandbox implementation
+    - [Chromium Sandbox
+      Architecture](https://chromium.googlesource.com/chromium/src/+show/HEAD/docs/design/sandbox.md)
+      - Real-world sandbox implementation
   - _Tool Setup_:
     - Process Explorer / Process Hacker (token inspection)
     - NtObjectManager PowerShell module (James Forshaw)
@@ -6918,14 +7015,19 @@ int main(int argc, char* argv[]) {
     - Manipulate tokens to escalate privileges
     - Exploit process attribute inheritance for sandbox escape
 
-Windows uses multiple layers of process isolation beyond the traditional user/admin boundary. This day teaches you to **understand and defeat** these isolation mechanisms.
+Windows uses multiple layers of process isolation beyond the traditional
+user/admin boundary. This day teaches you to **understand and defeat** these
+isolation mechanisms.
 
 ### Context: Why Sandbox Bypass Matters
 
-- **Browser exploitation**: Chrome/Edge renderer runs in AppContainer - need to escape it
+- **Browser exploitation**: Chrome/Edge renderer runs in AppContainer - need to
+  escape it
 - **Windows Store apps**: UWP apps run sandboxed - malware must break out
-- **Integrity levels**: Low-IL processes can't write to Medium-IL objects - affects post-exploitation
-- **Red team operations**: Understanding token manipulation is critical for lateral movement
+- **Integrity levels**: Low-IL processes can't write to Medium-IL objects -
+  affects post-exploitation
+- **Red team operations**: Understanding token manipulation is critical for
+  lateral movement
 
 ### Deliverables
 
@@ -8520,14 +8622,18 @@ if __name__ == "__main__":
 **Lab 4.2: AppContainer Sandbox Testing**
 
 1. Compile and run `appcontainer_analysis.c` to create an AppContainer process
-2. From the spawned AppContainer cmd.exe, attempt file access: `type %USERPROFILE%\Desktop\test.txt`
-3. Try network access: `ping 8.8.8.8` (should fail without internetClient capability)
+2. From the spawned AppContainer cmd.exe, attempt file access: `type
+   %USERPROFILE%\Desktop\test.txt`
+3. Try network access: `ping 8.8.8.8` (should fail without internetClient
+   capability)
 4. Use Process Explorer to verify AppContainer SID in the process token
 
 **Lab 4.3: Token Theft from SYSTEM Processes**
 
-1. Run `token_sandbox_analyzer.py` to enumerate SYSTEM processes and assess privileges
-2. Compile and run `token_stealth.exe` as Administrator to perform automated token theft
+1. Run `token_sandbox_analyzer.py` to enumerate SYSTEM processes and assess
+   privileges
+2. Compile and run `token_stealth.exe` as Administrator to perform automated
+   token theft
 3. Verify SYSTEM access in the spawned cmd.exe: `whoami` and `whoami /priv`
 4. Observe OPSEC features: EDR detection, target scoring, stealth delays
 
@@ -8547,40 +8653,65 @@ if __name__ == "__main__":
 
 ### Key Takeaways
 
-- **Integrity levels are the first sandbox layer** - but No-Write-Up only by default (read access preserved)
-- **AppContainers are significantly stronger** than IL alone - default deny for network, files, IPC
-- **Token theft from SYSTEM processes** is the primary privilege escalation path on modern Windows
-- **Traditional Potato attacks don't work on Windows 11 24H2** - EFSRPC service removed, enhanced COM security
-- **SeDebugPrivilege enables direct token theft** - target selection matters (avoid protected processes)
-- **PPID spoofing bypasses monitoring** - process tree analysis becomes unreliable
-- **Process attributes control child security** - mitigation policy, AC assignment, parent spoofing
-- **Broker process bugs** are the main AppContainer escape vector (critical for Week 12)
-- **OPSEC considerations** - EDR detection, target scoring, timing delays affect success rates
+- **Integrity levels are the first sandbox layer** - but No-Write-Up only by
+  default (read access preserved)
+- **AppContainers are significantly stronger** than IL alone - default deny for
+  network, files, IPC
+- **Token theft from SYSTEM processes** is the primary privilege escalation path
+  on modern Windows
+- **Traditional Potato attacks don't work on Windows 11 24H2** - EFSRPC service
+  removed, enhanced COM security
+- **SeDebugPrivilege enables direct token theft** - target selection matters
+  (avoid protected processes)
+- **PPID spoofing bypasses monitoring** - process tree analysis becomes
+  unreliable
+- **Process attributes control child security** - mitigation policy, AC
+  assignment, parent spoofing
+- **Broker process bugs** are the main AppContainer escape vector (critical for
+  Week 12)
+- **OPSEC considerations** - EDR detection, target scoring, timing delays affect
+  success rates
 
 ### Discussion Questions
 
-1. Why does Windows default to No-Write-Up rather than No-Read-Up for integrity levels?
+1. Why does Windows default to No-Write-Up rather than No-Read-Up for integrity
+   levels?
 2. How does AppContainer isolation compare to Linux namespaces and seccomp-bpf?
-3. Why did Microsoft remove EFSRPC from Windows 11 24H2, and what does this tell us about the Potato attack family's impact?
-4. How would you detect token theft from SYSTEM processes in a SOC environment? What telemetry would you monitor?
-5. What makes broker processes such an attractive attack target for AppContainer escapes?
-6. Why is target selection important for token theft? What makes winlogon.exe a better target than lsass.exe from an OPSEC perspective?
-7. How does PPID spoofing defeat parent-child process relationship monitoring? What alternative detection methods exist?
-8. On Windows 11 24H2, if SeImpersonatePrivilege is available but Potato attacks fail, what's the most reliable privilege escalation path?
+3. Why did Microsoft remove EFSRPC from Windows 11 24H2, and what does this tell
+   us about the Potato attack family's impact?
+4. How would you detect token theft from SYSTEM processes in a SOC environment?
+   What telemetry would you monitor?
+5. What makes broker processes such an attractive attack target for AppContainer
+   escapes?
+6. Why is target selection important for token theft? What makes winlogon.exe a
+   better target than lsass.exe from an OPSEC perspective?
+7. How does PPID spoofing defeat parent-child process relationship monitoring?
+   What alternative detection methods exist?
+8. On Windows 11 24H2, if SeImpersonatePrivilege is available but Potato attacks
+   fail, what's the most reliable privilege escalation path?
 
 ## Day 5: WDAC and Attack Surface Reduction (ASR) Bypass
 
-- **Goal**: Understand and bypass Windows Defender Application Control (WDAC) and Attack Surface Reduction (ASR) rules - the OS-level policies that decide whether your code is _allowed to execute at all_.
+- **Goal**: Understand and bypass Windows Defender Application Control (WDAC)
+  and Attack Surface Reduction (ASR) rules - the OS-level policies that decide
+  whether your code is _allowed to execute at all_.
 - **Activities**:
   - _Reading_:
-    - [App Control for Business design guide](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/windows-defender-application-control/design/wdac-design-guide)
-    - [Microsoft - ASR Rules Reference](https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference)
-    - [LOLBAS Project](https://lolbas-project.github.io/) - Living Off the Land Binaries and Scripts
+    - [App Control for Business design
+      guide](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/windows-defender-application-control/design/wdac-design-guide)
+    - [Microsoft - ASR Rules
+      Reference](https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference)
+    - [LOLBAS Project](https://lolbas-project.github.io/) - Living Off the Land
+      Binaries and Scripts
   - _Online Resources_:
-    - [SpecterOps - Subverting Trust in Windows](https://www.youtube.com/watch?v=wxmxxgL6Nz8) - CI policy bypass
-    - [WDAC Bypass Catalog](https://github.com/bohops/UltimateWDACBypassList) - Community-maintained bypass list
-    - [Red Teaming in the EDR Age](https://www.youtube.com/watch?v=l8nkXCOYQC4) - Practical signing
-    - [Windows Internals - Code Integrity](https://www.microsoftpressstore.com/store/windows-internals-part-2-9780135462331)
+    - [SpecterOps - Subverting Trust in
+      Windows](https://www.youtube.com/watch?v=wxmxxgL6Nz8) - CI policy bypass
+    - [WDAC Bypass Catalog](https://github.com/bohops/UltimateWDACBypassList) -
+      Community-maintained bypass list
+    - [Red Teaming in the EDR Age](https://www.youtube.com/watch?v=l8nkXCOYQC4)
+      - Practical signing
+    - [Windows Internals - Code
+      Integrity](https://www.microsoftpressstore.com/store/windows-internals-part-2-9780135462331)
   - _Tool Setup_:
     - WDAC Policy Wizard (Microsoft Store)
     - CITool.exe (Windows 11 built-in)
@@ -8592,7 +8723,9 @@ if __name__ == "__main__":
     - Enable ASR rules and test bypass methods
     - Build a payload that executes despite WDAC enforcement
 
-WDAC and ASR represent the OS-level _execution policy_ layer. They answer the question: **"Is this binary/script allowed to run?"** - before any exploit mitigation (DEP, ASLR, CFG) even comes into play.
+WDAC and ASR represent the OS-level _execution policy_ layer. They answer the
+question: **"Is this binary/script allowed to run?"** - before any exploit
+mitigation (DEP, ASLR, CFG) even comes into play.
 
 ### Context: WDAC vs AppLocker vs ASR
 
@@ -10221,7 +10354,8 @@ BYPASS ORDER:
 1. ~~Use MSBuild.exe~~ (BLOCKED by AMSI)
 2. Use InstallUtil.exe to execute a payload DLL (WORKING)
    - Compile: `csc.exe /target:library clm_bypass_installutil.cs`
-   - Execute: `InstallUtil.exe /logfile= /LogToConsole=false /U clm_bypass_installutil.dll`
+   - Execute: `InstallUtil.exe /logfile= /LogToConsole=false /U
+     clm_bypass_installutil.dll`
 3. Use RegSvcs.exe to execute via COM registration (WORKING)
 4. Test mshta.exe with HTA payload (if not removed in 25H2)
 5. Run wdac_bypass_tester.exe to test all techniques automatically
@@ -10266,23 +10400,35 @@ BYPASS ORDER:
 
 ### Key Takeaways
 
-- **WDAC is the strongest execution control** - kernel-enforced, admin cannot disable
-- **LOLBAS landscape changed** - MSBuild now blocked by AMSI, use InstallUtil/RegSvcs instead
-- **FileFix is the newest MotW bypass** - HTML saved as "Webpage, Complete" doesn't get MotW tag
-- **Electron apps are a major WDAC gap** - V8 snapshots not code-signed, can be backdoored if directory is writable
-- **ASR rules are behavior-based** - bypass by using different behavior (COM instead of CreateProcess)
-- **ASR doesn't monitor Electron internals** - V8 snapshot tampering, ASAR backdooring completely undetected
-- **SAC toggle coming** - Currently in Windows Insider testing, will enable re-enabling after disable
-- **DLL sideloading partially patched** - System DLLs protected, but OneDrive/Teams/Edge still vulnerable
-- **CLM is enforced by WDAC Script Enforcement** - Bypass WDAC = bypass CLM automatically
-- **Invoke-CimMethod works in CLM** - Approved cmdlets can still create processes via WMI
-- **This is entirely different from exploit mitigations** - WDAC/ASR block _execution_, not _exploit success_
+- **WDAC is the strongest execution control** - kernel-enforced, admin cannot
+  disable
+- **LOLBAS landscape changed** - MSBuild now blocked by AMSI, use
+  InstallUtil/RegSvcs instead
+- **FileFix is the newest MotW bypass** - HTML saved as "Webpage, Complete"
+  doesn't get MotW tag
+- **Electron apps are a major WDAC gap** - V8 snapshots not code-signed, can be
+  backdoored if directory is writable
+- **ASR rules are behavior-based** - bypass by using different behavior (COM
+  instead of CreateProcess)
+- **ASR doesn't monitor Electron internals** - V8 snapshot tampering, ASAR
+  backdooring completely undetected
+- **SAC toggle coming** - Currently in Windows Insider testing, will enable
+  re-enabling after disable
+- **DLL sideloading partially patched** - System DLLs protected, but
+  OneDrive/Teams/Edge still vulnerable
+- **CLM is enforced by WDAC Script Enforcement** - Bypass WDAC = bypass CLM
+  automatically
+- **Invoke-CimMethod works in CLM** - Approved cmdlets can still create
+  processes via WMI
+- **This is entirely different from exploit mitigations** - WDAC/ASR block
+  _execution_, not _exploit success_
 
 ### Discussion Questions
 
 1. **Can WDAC ever be truly unbypassable?** What would that require?
    - Consider: Microsoft-signed binaries must be trusted for OS to function
-   - LOLBAS binaries like InstallUtil are legitimate tools with dual-use capability
+   - LOLBAS binaries like InstallUtil are legitimate tools with dual-use
+     capability
    - Electron apps load unsigned V8 snapshots by design
    - Would blocking all script execution break legitimate workflows?
 
@@ -10340,20 +10486,31 @@ BYPASS ORDER:
 
 ## Day 6: ETW Manipulation and Telemetry Blinding
 
-- **Goal**: Understand Event Tracing for Windows (ETW) architecture and learn to blind, tamper with, and abuse the telemetry pipeline that feeds EDR, Defender, and SIEM.
+- **Goal**: Understand Event Tracing for Windows (ETW) architecture and learn to
+  blind, tamper with, and abuse the telemetry pipeline that feeds EDR, Defender,
+  and SIEM.
 - **Activities**:
   - _Reading_:
-    - [Microsoft - ETW Architecture](https://learn.microsoft.com/en-us/windows/win32/etw/about-event-tracing)
-    - [Matt Graeber - Subverting Sysmon](https://specterops.io/blog/) - ETW-based evasion research
-    - [Adam Chester - Hiding Your .NET ETW](https://blog.xpnsec.com/hiding-your-dotnet-etw/) - .NET ETW patching
-    - [Palantir - Tampering with Windows Event Tracing](https://blog.palantir.com/tampering-with-windows-event-tracing-background-offense-and-defense-4be7ac62ac63) - Comprehensive ETW tampering guide
-    - [Binarly - ETW Internals](https://www.binarly.io/blog/design-issues-of-modern-edrs-bypassing-etw-based-solutions) - Deep ETW kernel internals
+    - [Microsoft - ETW
+      Architecture](https://learn.microsoft.com/en-us/windows/win32/etw/about-event-tracing)
+    - [Matt Graeber - Subverting Sysmon](https://specterops.io/blog/) -
+      ETW-based evasion research
+    - [Adam Chester - Hiding Your .NET
+      ETW](https://blog.xpnsec.com/hiding-your-dotnet-etw/) - .NET ETW patching
+    - [Palantir - Tampering with Windows Event
+      Tracing](https://blog.palantir.com/tampering-with-windows-event-tracing-background-offense-and-defense-4be7ac62ac63)
+      - Comprehensive ETW tampering guide
+    - [Binarly - ETW
+      Internals](https://www.binarly.io/blog/design-issues-of-modern-edrs-bypassing-etw-based-solutions)
+      - Deep ETW kernel internals
   - _Online Resources_:
     - [Introduction to ETW](https://www.youtube.com/watch?v=-i_xAF7JqyA)
     - [Silent Intruders](https://www.youtube.com/watch?v=0FDZGIcAMPQ)
     - [Live Off the .NET Gadgets](https://www.youtube.com/watch?v=U_mVcJ8oOtE)
 
-ETW is the **nervous system** of Windows telemetry. Every security product - Defender, CrowdStrike, SentinelOne, Sysmon - depends on ETW events. If you can blind ETW, you blind the entire defensive stack.
+ETW is the **nervous system** of Windows telemetry. Every security product -
+Defender, CrowdStrike, SentinelOne, Sysmon - depends on ETW events. If you can
+blind ETW, you blind the entire defensive stack.
 
 ### Context: ETW in the Security Stack
 
@@ -12938,7 +13095,8 @@ sc.exe start RTCore64
 
 1. Run `.\bin\etw_architecture.exe` - enumerate all active ETW sessions
 2. Identify Defender sessions (MpWppTracing, MpWppCoreTracing)
-3. Query the TI ETW provider: `logman query providers "{F4E1897C-BB5D-5668-F1D8-040F4D8DD344}"`
+3. Query the TI ETW provider: `logman query providers
+   "{F4E1897C-BB5D-5668-F1D8-040F4D8DD344}"`
 4. Map provider->session->consumer relationships for security telemetry
 5. Document which sessions are protected vs unprotected
 
@@ -12962,8 +13120,10 @@ sc.exe start RTCore64
    - VirtualAlloc RWX (triggers TI event)
    - VirtualProtect RW->RX (triggers TI event)
    - Shared section mapping (evades TI event)
-3. Understand why TI events aren't captured in usermode trace (PPL-protected delivery)
-4. Verify the architectural difference: shared sections bypass TI-triggering kernel functions
+3. Understand why TI events aren't captured in usermode trace (PPL-protected
+   delivery)
+4. Verify the architectural difference: shared sections bypass TI-triggering
+   kernel functions
 
 **Lab 6.4: Event Log Tampering and Phant0m**
 
@@ -12994,41 +13154,63 @@ sc.exe start RTCore64
 
 3. Walk the ETW registration structures to `_ETW_GUID_ENTRY`
 4. Examine the `EnableInfo` array - identify active consumers
-5. (Optional) Disable TI events by zeroing `IsEnabled` and observe Defender behavior
+5. (Optional) Disable TI events by zeroing `IsEnabled` and observe Defender
+   behavior
 
 ### Key Takeaways
 
-- **ETW is the telemetry backbone** - blind it and the entire defensive stack loses visibility
-- **Usermode ETW patching is easy** - 4-byte patch to `EtwEventWrite` suppresses all usermode events
-- **Threat Intelligence ETW is the hard target** - kernel-level provider, requires kernel access to disable
-- **Phant0m thread suspension works** - freezes EventLog without generating service stop events
-- **Session tampering is increasingly protected** - EventLog sessions hardened, but custom sessions may be vulnerable
-- **TI ETW evasion via shared sections** - NtMapViewOfSection bypasses VirtualProtect/VirtualAlloc that trigger TI events
-- **All tools provide concrete proof** - test.etl files, thread suspension counts, and session queries verify techniques work
-- **This completes the OS security boundary picture**: Recon -> AMSI -> PPL -> Sandbox -> WDAC/ASR -> ETW
+- **ETW is the telemetry backbone** - blind it and the entire defensive stack
+  loses visibility
+- **Usermode ETW patching is easy** - 4-byte patch to `EtwEventWrite` suppresses
+  all usermode events
+- **Threat Intelligence ETW is the hard target** - kernel-level provider,
+  requires kernel access to disable
+- **Phant0m thread suspension works** - freezes EventLog without generating
+  service stop events
+- **Session tampering is increasingly protected** - EventLog sessions hardened,
+  but custom sessions may be vulnerable
+- **TI ETW evasion via shared sections** - NtMapViewOfSection bypasses
+  VirtualProtect/VirtualAlloc that trigger TI events
+- **All tools provide concrete proof** - test.etl files, thread suspension
+  counts, and session queries verify techniques work
+- **This completes the OS security boundary picture**: Recon -> AMSI -> PPL ->
+  Sandbox -> WDAC/ASR -> ETW
 
 ### Discussion Questions
 
-1. Why is patching `EtwEventWrite` insufficient against a well-configured EDR? (Hint: Kernel TI ETW)
-2. What's the detection asymmetry between ETW patching (4 bytes) and detecting the patch?
+1. Why is patching `EtwEventWrite` insufficient against a well-configured EDR?
+   (Hint: Kernel TI ETW)
+2. What's the detection asymmetry between ETW patching (4 bytes) and detecting
+   the patch?
 3. How would you design a tamper-resistant ETW consumer in 2026?
-4. Why does the Threat Intelligence ETW provider require PPL? What would happen without it?
-5. How does Phant0m compare to stopping the EventLog service from a detection perspective?
-6. What's the relationship between Day 3 (PPL bypass) and Day 6 (ETW) in a real operation?
-7. Why can't we capture TI events in a usermode trace session? (Hint: PPL-protected delivery)
+4. Why does the Threat Intelligence ETW provider require PPL? What would happen
+   without it?
+5. How does Phant0m compare to stopping the EventLog service from a detection
+   perspective?
+6. What's the relationship between Day 3 (PPL bypass) and Day 6 (ETW) in a real
+   operation?
+7. Why can't we capture TI events in a usermode trace session? (Hint:
+   PPL-protected delivery)
 8. How does shared section mapping evade TI ETW when VirtualProtect doesn't?
 
 ## Day 7: Full Chain Capstone - Breaking All Windows Security Boundaries
 
-- **Goal**: Integrate techniques from Days 1–6 into a complete operational chain that bypasses every Windows security boundary covered this week. Demonstrate that these boundaries are **layered** - each must be defeated in sequence.
+- **Goal**: Integrate techniques from Days 1–6 into a complete operational chain
+  that bypasses every Windows security boundary covered this week. Demonstrate
+  that these boundaries are **layered** - each must be defeated in sequence.
 - **Activities**:
   - _Reading_:
-    - [Microsoft - Windows Security Stack Overview](https://learn.microsoft.com/en-us/windows/security/) - Complete picture of layered defense
+    - [Microsoft - Windows Security Stack
+      Overview](https://learn.microsoft.com/en-us/windows/security/) - Complete
+      picture of layered defense
     - [SpecterOps - DVCP](https://specterops.io/blog/category/research/)
-    - [MITRE ATT&CK Defense Evasion](https://attack.mitre.org/tactics/TA0005/) - Technique mapping
+    - [MITRE ATT&CK Defense Evasion](https://attack.mitre.org/tactics/TA0005/) -
+      Technique mapping
     - [ZDI Blog](https://www.zerodayinitiative.com/blog)
   - _Online Resources_:
-    - [DEF CON 33 - Red Team Ops](https://www.youtube.com/results?search_query=defcon+33+red+team) - Modern red team chains
+    - [DEF CON 33 - Red Team
+      Ops](https://www.youtube.com/results?search_query=defcon+33+red+team) -
+      Modern red team chains
   - _Exercise_:
     - Build and execute a complete multi-stage chain
     - Document each stage's purpose and fallback options
@@ -13133,7 +13315,8 @@ sc.exe start RTCore64
 
 #### Part A: Chain Design Document
 
-Write a detailed operational plan that chains Days 1–6 techniques against a target Windows 11 workstation with:
+Write a detailed operational plan that chains Days 1–6 techniques against a
+target Windows 11 workstation with:
 
 - Windows Defender ATP enabled
 - Sysmon with full logging
@@ -13227,7 +13410,8 @@ Steps (using ACTUAL TESTED TOOLS from Week 7):
    whoami  # Should show NT AUTHORITY\SYSTEM
    ```
 
-5. **Stage 5 - WDAC/ASR**: Execute code past WDAC using LOLBAS (Day 5 techniques)
+5. **Stage 5 - WDAC/ASR**: Execute code past WDAC using LOLBAS (Day 5
+   techniques)
 
    ```bash
    # Check WDAC status
@@ -13322,43 +13506,69 @@ For each stage of your chain, write:
 
 ### Capstone Project
 
-Build a full attack chain that defeats all six Windows security boundaries in sequence. Your deliverable should include:
+Build a full attack chain that defeats all six Windows security boundaries in
+sequence. Your deliverable should include:
 
-1. A working exploit chain that progresses through all stages (recon -> AMSI bypass -> credential theft -> privilege escalation -> WDAC bypass -> ETW blinding)
-2. A defensive report identifying detection opportunities at each stage with specific Sysmon/SIGMA rules
-3. Documentation explaining which single defensive control would break your entire chain and why
+1. A working exploit chain that progresses through all stages (recon -> AMSI
+   bypass -> credential theft -> privilege escalation -> WDAC bypass -> ETW
+   blinding)
+2. A defensive report identifying detection opportunities at each stage with
+   specific Sysmon/SIGMA rules
+3. Documentation explaining which single defensive control would break your
+   entire chain and why
 
-Test your chain in an isolated Windows 11 lab VM. Document what worked, what failed, and how you adapted when defenses blocked your initial approach.
+Test your chain in an isolated Windows 11 lab VM. Document what worked, what
+failed, and how you adapted when defenses blocked your initial approach.
 
 ### Key Takeaways
 
 - **Security boundaries are layered** - each must be defeated individually
 - **Order matters** - you can't blind ETW before you have elevated execution
-- **No single bypass is sufficient** - a full operation requires chaining all stages
+- **No single bypass is sufficient** - a full operation requires chaining all
+  stages
 - **Defensive depth works** - but each layer has known bypass techniques
-- **Week 7 is the OS policy layer** - Week 8 addresses the binary protection layer
-- **Chain thinking** is the core red team skill - isolated techniques are meaningless without integration
-- **We built REAL TOOLS** - etw_blinder_full.exe, driver_ioctl_lab.exe, etc. are TESTED and WORKING
-- **Reality Check** - Some techniques still work (usermode patching, Phant0m), others are harder (session tampering, kernel access)
-- **BYOVD is critical** - driver_ioctl_lab.exe shows RTCore64/BdApiUtil64 detection and IOCTL structure
-- **Verification is key** - Every stage has concrete proof (test.etl files, suspended threads, event log gaps)
+- **Week 7 is the OS policy layer** - Week 8 addresses the binary protection
+  layer
+- **Chain thinking** is the core red team skill - isolated techniques are
+  meaningless without integration
+- **We built REAL TOOLS** - etw_blinder_full.exe, driver_ioctl_lab.exe, etc. are
+  TESTED and WORKING
+- **Reality Check** - Some techniques still work (usermode patching, Phant0m),
+  others are harder (session tampering, kernel access)
+- **BYOVD is critical** - driver_ioctl_lab.exe shows RTCore64/BdApiUtil64
+  detection and IOCTL structure
+- **Verification is key** - Every stage has concrete proof (test.etl files,
+  suspended threads, event log gaps)
 
 ### Discussion Questions
 
-1. Which stage of the chain is the hardest to execute? Which is hardest to detect?
-2. If you could only fix ONE defensive boundary to break the most chains, which would it be?
-3. How does the chain change on a domain-joined enterprise workstation vs. a standalone system?
-4. What would a "zero-trust" version of this chain look like - assuming every stage is monitored?
-5. How does cloud-based detection (Defender ATP cloud) change the ETW blinding calculus?
-6. Map this chain to a real APT group's TTPs - which group operates most similarly?
-7. **NEW**: Why does etw_blinder_full.exe suspend wevtsvc.dll threads instead of killing the EventLog service?
-8. **NEW**: The driver_ioctl_lab.exe tool detected RTCore64 and BdApiUtil64 - which stage of the chain would use these drivers and why?
-9. **NEW**: We tested that usermode ETW patching still works in 2026 - what's the defensive gap that allows this?
-10. **NEW**: If you run etw_blinder_full.exe and see "Protected sessions blocked", what does this tell you about the target's security posture?
+1. Which stage of the chain is the hardest to execute? Which is hardest to
+   detect?
+2. If you could only fix ONE defensive boundary to break the most chains, which
+   would it be?
+3. How does the chain change on a domain-joined enterprise workstation vs. a
+   standalone system?
+4. What would a "zero-trust" version of this chain look like - assuming every
+   stage is monitored?
+5. How does cloud-based detection (Defender ATP cloud) change the ETW blinding
+   calculus?
+6. Map this chain to a real APT group's TTPs - which group operates most
+   similarly?
+7. **NEW**: Why does etw_blinder_full.exe suspend wevtsvc.dll threads instead of
+   killing the EventLog service?
+8. **NEW**: The driver_ioctl_lab.exe tool detected RTCore64 and BdApiUtil64 -
+   which stage of the chain would use these drivers and why?
+9. **NEW**: We tested that usermode ETW patching still works in 2026 - what's
+   the defensive gap that allows this?
+10. **NEW**: If you run etw_blinder_full.exe and see "Protected sessions
+    blocked", what does this tell you about the target's security posture?
 
 ## Appendix A: Redirection Guard
 
-Windows introduced **Redirection Guard**, a kernel-level mitigation that blocks the entire class of NTFS reparse-point / symlink / junction privilege escalation attacks. This is one of the most impactful mitigations for vulnerability researchers because it obsoletes a historically rich exploit primitive.
+Windows introduced **Redirection Guard**, a kernel-level mitigation that blocks
+the entire class of NTFS reparse-point / symlink / junction privilege escalation
+attacks. This is one of the most impactful mitigations for vulnerability
+researchers because it obsoletes a historically rich exploit primitive.
 
 ### Detecting Redirection Guard Status
 
@@ -13576,7 +13786,8 @@ int main() {
 
 #### Test Results
 
-Based on testing on Windows 11 24H2, the following services have Redirection Guard **ENFORCED**:
+Based on testing on Windows 11 24H2, the following services have Redirection
+Guard **ENFORCED**:
 
 **Protected System Services (14 total):**
 
@@ -13698,7 +13909,11 @@ cmd /c mklink /J C:\Windows\Tasks\evil C:\Windows\System32\config
    - Backup software
    - System utilities
 
-**Conclusion**: Redirection Guard is currently in a gradual rollout phase. While some critical services (Print Spooler, Appinfo) are protected, the majority remain vulnerable during the audit phase. Notably, Task Scheduler - one of the most commonly exploited services for LPE - is only in audit mode. This provides a significant window for testing and exploitation before full enforcement.
+**Conclusion**: Redirection Guard is currently in a gradual rollout phase. While
+some critical services (Print Spooler, Appinfo) are protected, the majority
+remain vulnerable during the audit phase. Notably, Task Scheduler - one of the
+most commonly exploited services for LPE - is only in audit mode. This provides
+a significant window for testing and exploitation before full enforcement.
 
 ### Testing Redirection Guard
 
@@ -14424,7 +14639,9 @@ cl src\hardlink_task_lpe.c /Fe:bin\hardlink_task_lpe.exe /O2 advapi32.lib
 
 ## Appendix B: Win32 App Isolation
 
-A new lightweight sandbox for traditional Win32 desktop applications. Unlike AppContainer (which requires UWP packaging), Win32 App Isolation allows any `.exe` to run in a restricted sandbox with capability-based access control.
+A new lightweight sandbox for traditional Win32 desktop applications. Unlike
+AppContainer (which requires UWP packaging), Win32 App Isolation allows any
+`.exe` to run in a restricted sandbox with capability-based access control.
 
 ### Detecting Win32 App Isolation
 

@@ -1,6 +1,7 @@
 # 其他服务提权
 
-本文档覆盖数据服务、安全服务和基础设施服务的提权路径，包括 S3、DynamoDB、RDS、KMS、SecretsManager、SNS、SQS、SSM、ECR、EBS、Lightsail 等。
+本文档覆盖数据服务、安全服务和基础设施服务的提权路径，包括
+S3、DynamoDB、RDS、KMS、SecretsManager、SNS、SQS、SSM、ECR、EBS、Lightsail 等。
 
 ## SSM（Systems Manager）
 
@@ -81,7 +82,8 @@ aws s3 cp ./template.json s3://cf-templates-<region>-<account>/template.json
 
 ### s3:PutBucketNotification — 部署劫持
 
-配合 `s3:PutObject` 和 `s3:GetObject` 权限，利用桶通知劫持 CloudFormation 部署。在模板上传到部署之间的短暂窗口内替换内容。
+配合 `s3:PutObject` 和 `s3:GetObject` 权限，利用桶通知劫持 CloudFormation
+部署。在模板上传到部署之间的短暂窗口内替换内容。
 
 Pacu 模块 `cfn__resource_injection` 可自动化此攻击。
 
@@ -108,7 +110,8 @@ aws s3api put-bucket-acl --bucket <bucket> --access-control-policy file://acl.js
 
 **所需权限**：`dynamodb:PutResourcePolicy`
 
-自 2024 年 3 月起 DynamoDB 支持资源策略。攻击者可授予自己或外部账户对表的完全访问权限。管理员授予 `dynamodb:Put*` 时可能意外包含此权限。
+自 2024 年 3 月起 DynamoDB 支持资源策略。攻击者可授予自己或外部账户对表的完全访问权限。管理员授予 `dynamodb:Put*`
+时可能意外包含此权限。
 
 ```bash
 aws dynamodb put-resource-policy --resource-arn <table_arn> \
@@ -231,7 +234,8 @@ aws sns add-permission --topic-arn <topic_arn> --label attacker \
 
 ### SNS 触发 Lambda（无 SourceArn 限制）
 
-当 Lambda 资源策略允许 `sns.amazonaws.com` 调用但未限制 `SourceArn` 时，攻击者可创建自己的 SNS 主题订阅目标 Lambda 并触发执行。
+当 Lambda 资源策略允许 `sns.amazonaws.com` 调用但未限制 `SourceArn` 时，攻击者可创建自己的 SNS 主题订阅目标
+Lambda 并触发执行。
 
 ```bash
 TOPIC=$(aws sns create-topic --name attacker-topic --query TopicArn --output text)

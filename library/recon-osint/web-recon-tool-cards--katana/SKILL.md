@@ -10,9 +10,13 @@ metadata:
 
 # Katana
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-ProjectDiscovery web crawler — endpoints, JS paths, XHR calls, and API routes from modern web apps.
+ProjectDiscovery web crawler — endpoints, JS paths, XHR calls, and API routes
+from modern web apps.
 
 ## Quick start
 
@@ -57,7 +61,9 @@ katana -u https://target.com -d 3 -jc -kf robotstxt -c 10 -p 10 -rl 50 -timeout 
 
 ## JS endpoint extraction
 
-Katana's JS crawling (`-jc`) uses JSLuice and regex patterns to extract endpoints from JavaScript files. This is the primary value over generic crawlers.
+Katana's JS crawling (`-jc`) uses JSLuice and regex patterns to extract
+endpoints from JavaScript files. This is the primary value over generic
+crawlers.
 
 ```bash
 # JS crawl + XHR/fetch call tracing
@@ -78,7 +84,8 @@ katana -u https://target.com -jc | grep -E "(/api/|/v[0-9]+/|/graphql|/rest/)"
 
 ## Headless mode (SPA/React/Angular)
 
-Standard crawler misses dynamically rendered content. Use headless for apps that require JavaScript execution.
+Standard crawler misses dynamically rendered content. Use headless for apps that
+require JavaScript execution.
 
 ```bash
 # Headless Chrome/Chromium required
@@ -148,10 +155,13 @@ katana -u https://target.com -jc | grep "?" | cut -d"?" -f2 | tr "&" "\n" | cut 
 
 ## OPSEC notes
 
-- Standard mode: one request per link — low noise but misses JS-rendered content.
-- Headless mode: launches a real browser — higher resource use, slightly more detectable.
+- Standard mode: one request per link — low noise but misses JS-rendered
+  content.
+- Headless mode: launches a real browser — higher resource use, slightly more
+  detectable.
 - Use `-rl` rate limiting on sensitive or production scopes.
-- Respect `robots.txt` boundaries unless explicitly authorized to ignore them: `-cr` to crawl despite robots.
+- Respect `robots.txt` boundaries unless explicitly authorized to ignore them:
+  `-cr` to crawl despite robots.
 
 ## When to use vs. other crawlers
 

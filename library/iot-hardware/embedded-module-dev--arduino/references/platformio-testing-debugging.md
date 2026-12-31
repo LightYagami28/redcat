@@ -1,6 +1,7 @@
 # Arduino + PlatformIO, Testing, and Debugging
 
-Load this when the task mentions `PlatformIO`, tests, upload failures, serial monitor issues, or debugging.
+Load this when the task mentions `PlatformIO`, tests, upload failures, serial
+monitor issues, or debugging.
 
 ## When PlatformIO is the right answer
 
@@ -19,7 +20,8 @@ Prefer `PlatformIO` when the user needs:
 - `lib/` — reusable project libraries
 - `include/` — headers
 - `test/` — unit and on-device tests
-- `platformio.ini` — board, framework, monitor, upload, debug, and dependency config
+- `platformio.ini` — board, framework, monitor, upload, debug, and dependency
+  config
 
 ### Minimal `platformio.ini` examples
 
@@ -71,20 +73,26 @@ For a real PlatformIO deliverable, the agent should usually specify this order:
 
 ## Unit testing guidance
 
-PlatformIO supports unit testing on the host machine, on embedded targets, or both.
+PlatformIO supports unit testing on the host machine, on embedded targets, or
+both.
 
 Prefer this split:
 
-- pure logic, parsers, state transitions, math, and scheduling helpers -> host-testable
-- bus wrappers, sensor drivers, and board integration -> on-device smoke or integration tests
+- pure logic, parsers, state transitions, math, and scheduling helpers ->
+  host-testable
+- bus wrappers, sensor drivers, and board integration -> on-device smoke or
+  integration tests
 
-For Arduino-on-device tests, `Unity` is a strong default. Structure tests so that hardware-free logic can be exercised without requiring a board.
+For Arduino-on-device tests, `Unity` is a strong default. Structure tests so
+that hardware-free logic can be exercised without requiring a board.
 
 ## Debugging guidance
 
 - If the board has an onboard debug probe, say so and use it.
-- Otherwise, call out the need for an external probe instead of pretending breakpoints are free.
-- If source-level debugging is impractical, fall back to staged bring-up and serial tracing.
+- Otherwise, call out the need for an external probe instead of pretending
+  breakpoints are free.
+- If source-level debugging is impractical, fall back to staged bring-up and
+  serial tracing.
 
 ### Verified `Uno R4 WiFi` notes
 
@@ -93,7 +101,8 @@ For Arduino-on-device tests, `Unity` is a strong default. Structure tests so tha
 - Framework: `arduino`
 - Default upload protocol: `sam-ba`
 - Supported upload/debug options include `cmsis-dap`, `jlink`, and `sam-ba`
-- `Uno R4 WiFi` is listed as ready for debugging with an onboard debug probe in PlatformIO
+- `Uno R4 WiFi` is listed as ready for debugging with an onboard debug probe in
+  PlatformIO
 
 ## Upload and serial troubleshooting checklist
 
@@ -113,10 +122,13 @@ Check these first, in order:
 - serial monitor opened at the wrong baud rate
 - `while (!Serial) {}` blocking unattended startup on native-USB boards
 - USB port changing after HID activation or reset
-- using UART pins for peripherals while also expecting clean serial upload or monitor behavior
+- using UART pins for peripherals while also expecting clean serial upload or
+  monitor behavior
 - forgetting that `.ino` auto-prototypes do not exist in `main.cpp`
 - choosing a `PlatformIO` board ID by guesswork instead of verification
 
 ## Windows-specific reminder
 
-On Windows, serial ports appear as `COM` devices. If upload or monitor fails, tell the user to verify the active port in Device Manager and confirm that connecting the board adds a new port.
+On Windows, serial ports appear as `COM` devices. If upload or monitor fails,
+tell the user to verify the active port in Device Manager and confirm that
+connecting the board adds a new port.

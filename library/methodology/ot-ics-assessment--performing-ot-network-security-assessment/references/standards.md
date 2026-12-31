@@ -4,19 +4,23 @@
 
 ### IEC 62443-1-1: Terminology, Concepts, and Models
 
-- Defines foundational concepts including zones, conduits, security levels, and the IACS reference architecture
+- Defines foundational concepts including zones, conduits, security levels, and
+  the IACS reference architecture
 - Establishes the vocabulary used across all parts of the standard
 
 ### IEC 62443-2-1: Security Management System Requirements
 
 - Requirements for an IACS security management system (SMS)
-- Covers risk assessment, security policies, organization, staff competence, and awareness
+- Covers risk assessment, security policies, organization, staff competence, and
+  awareness
 
 ### IEC 62443-3-2: Security Risk Assessment for System Design
 
 - Defines the process for partitioning an IACS into zones and conduits
-- Establishes Security Level targets (SL-T) for each zone based on risk assessment
-- Zone characteristics: assets, access points, communication channels, data flows
+- Establishes Security Level targets (SL-T) for each zone based on risk
+  assessment
+- Zone characteristics: assets, access points, communication channels, data
+  flows
 - Conduit characteristics: connected zones, protocols, security countermeasures
 
 ### IEC 62443-3-3: System Security Requirements and Security Levels
@@ -44,7 +48,8 @@
 ### Guide to Operational Technology (OT) Security
 
 - Published September 2023, replacing the ICS-focused Rev. 2
-- Expanded scope covers: ICS/SCADA, building automation, transportation, physical access control, physical environment monitoring
+- Expanded scope covers: ICS/SCADA, building automation, transportation,
+  physical access control, physical environment monitoring
 - Provides OT overlay for NIST SP 800-53r5 security controls
 - Tailored security control baselines for low/moderate/high-impact OT systems
 
@@ -57,15 +62,18 @@
 
 ### OT-Specific Control Tailoring
 
-- AC-4 (Information Flow Enforcement): Implement data diodes for unidirectional flows from Level 3 to Level 3.5
-- SC-7 (Boundary Protection): Industrial firewalls with protocol-aware deep packet inspection
+- AC-4 (Information Flow Enforcement): Implement data diodes for unidirectional
+  flows from Level 3 to Level 3.5
+- SC-7 (Boundary Protection): Industrial firewalls with protocol-aware deep
+  packet inspection
 - AU-6 (Audit Record Review): Correlate OT network events with process alarms
 
 ## NERC CIP Standards (Power Sector)
 
 ### CIP-002-5.1a: BES Cyber System Categorization
 
-- Identify and categorize Bulk Electric System (BES) cyber systems as high, medium, or low impact
+- Identify and categorize Bulk Electric System (BES) cyber systems as high,
+  medium, or low impact
 
 ### CIP-005-7: Electronic Security Perimeters
 

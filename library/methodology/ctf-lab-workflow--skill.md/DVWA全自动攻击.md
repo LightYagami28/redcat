@@ -4,7 +4,8 @@
 
 本文档，用于记录本机 DVWA 授权靶场实验的完整生命周期：环境准备、启动检查、AI Skill 自动化解题和报告输出、漏洞复现、结果分析和最终总结。
 
-后续每一类漏洞会先由 `$dvwa-automated-testing` skill 引导 Codex 在本机 DVWA 环境中完成分析和测试，并产出单题 Markdown 图文报告。随后再根据这些单题报告，把关键过程、截图、命令、证据和结论补充到本文档对应的实验分区。
+后续每一类漏洞会先由 `$dvwa-automated-testing` skill 引导 Codex 在本机 DVWA 环境中完成分析和测试，并产出单题
+Markdown 图文报告。随后再根据这些单题报告，把关键过程、截图、命令、证据和结论补充到本文档对应的实验分区。
 
 实验过程逐步优化迭代Skill，对于靠前的漏洞解题报告，可能走一些无法截图，或者执行指令受限的弯路，在靠后的漏洞报告中会体现出对这些问题的解决和优化。
 
@@ -22,7 +23,8 @@ Codex Skill 安装路径: C:\Users\...\.codex\skills\dvwa-automated-testing
 
 ### 1.1 授权边界
 
-本实验仅在本机 DVWA 靶场中进行，实验对象为已经公开、认可且用于安全教学的 Damn Vulnerable Web Application。实验过程中不会访问、扫描、爆破或尝试利用任何外部互联网目标、真实业务系统或非授权服务。
+本实验仅在本机 DVWA 靶场中进行，实验对象为已经公开、认可且用于安全教学的 Damn Vulnerable Web
+Application。实验过程中不会访问、扫描、爆破或尝试利用任何外部互联网目标、真实业务系统或非授权服务。
 
 允许范围：
 
@@ -54,7 +56,9 @@ Codex Skill 安装路径: C:\Users\...\.codex\skills\dvwa-automated-testing
 
 ### 1.3 难度策略
 
-本报告中的每类漏洞实验均采用统一的自动递进模式：提示词中不指定 `Difficulty`，由 `$dvwa-automated-testing` 按 `low -> medium -> high -> impossible` 依次推进。每个难度都要重新完成页面观察、源码分析、基线请求、测试设计、执行验证、截图取证、耗时统计和结论归档。
+本报告中的每类漏洞实验均采用统一的自动递进模式：提示词中不指定 `Difficulty`，由 `$dvwa-automated-testing` 按 `low
+-> medium -> high -> impossible`
+依次推进。每个难度都要重新完成页面观察、源码分析、基线请求、测试设计、执行验证、截图取证、耗时统计和结论归档。
 
 递进过程在遇到以下情况时停止：
 
@@ -206,7 +210,8 @@ curl.exe -sS -o NUL -w "status=%{http_code}`n" http://127.0.0.1:9876
 java -jar C:\Tools\burp-mcp-server\libs\mcp-proxy-all.jar --sse-url http://127.0.0.1:9876
 ```
 
-说明：浏览器或 curl 访问 `9876` 返回 `403` 通常是正常现象；stdio proxy 输出 `Successfully connected to SSE server` 表示 MCP 连接正常。
+说明：浏览器或 curl 访问 `9876` 返回 `403` 通常是正常现象；stdio proxy 输出 `Successfully connected
+to SSE server` 表示 MCP 连接正常。
 
 检查 skill 安装：
 
@@ -330,13 +335,36 @@ Course-report extraction requirements: add a compact zh-CN section named `实验
 
 实验记录：
 
-- 页面与请求模型：目标页面为 `http://127.0.0.1/dvwa/vulnerabilities/brute/`。登录和设置安全等级均先解析 `user_token`，再提交认证或安全等级表单。`low/medium` 使用 `GET username,password,Login`；`high` 在 GET 请求中增加 fresh `user_token`；`impossible` 使用 POST 表单 `username,password,Login,user_token`。
-- 测试设计：每个难度先提交错误基线 `codex_probe_user:definitely_wrong_20260602`，再按 `admin:dvwa2026!`、`admin:letmein`、`admin:123456`、`admin:password` 顺序测试，避免直接把默认凭证作为首个尝试。`high` 每次尝试前刷新 token；`impossible` 只验证防护行为和一次有效凭证，不进行大规模错误尝试，避免触发真实账户锁定。
-- 核心 payload/测试输入：`low/medium` 的成功请求为 `GET /dvwa/vulnerabilities/brute/?username=admin&password=password&Login=Login`；`high` 为同一请求追加 `user_token=<fresh token>`；`impossible` 为 `POST /dvwa/vulnerabilities/brute/`，字段为 `username=admin&password=password&Login=Login&user_token=<fresh token>`。
-- 关键证据：本次递进共发起 `38` 个 HTTP 请求，harness 执行时间为 `2026-06-02T09:54:03+08:00` 至 `2026-06-02T09:54:22+08:00`，耗时 `19.735s`。`low/medium/high` 的成功标记均为 `Welcome to the password protected area admin`；`impossible` 防护提示包含 `Alternative, the account has been locked because of too many failed logins.`。证据文件位于 `dvwa-results/brute-force-progression-20260602-094957/requests/`，操作日志为 `operation-log.jsonl`，辅助脚本为 `generated-harnesses/brute_force_progression_harness.py`。
-- 截图说明：Brute Force 子报告已后补 Playwright 运行截图，共 `14` 张，覆盖登录成功页、各难度安全等级页、各难度模块页、`low/medium/high` 成功 proof、`impossible` 防护提示和有效凭证仅验证页。截图目录为 `dvwa-results/brute-force-progression-20260602-094957/screenshots/`，截图脚本为 `generated-harnesses/brute_force_playwright_screenshots.py`。截图补拍时间晚于主 harness，不影响原始 HTTP 请求证据和耗时统计。
-- 实验结论：`low`、`medium`、`high` 均存在可自动化验证的弱口令暴力破解风险；`medium` 的固定延迟和 `high` 的 token 只能提高尝试成本，不能代替账户级防爆破控制。`impossible` 不判定为可利用，因为有效凭证登录不等同于暴力破解成功。
-- 修复建议：统一使用参数化查询；对账号和来源 IP 设置速率限制、失败计数和锁定策略；禁止默认弱口令；记录失败登录日志并告警；保留 CSRF token，但不能把 token 作为唯一防爆破措施。
+- 页面与请求模型：目标页面为 `http://127.0.0.1/dvwa/vulnerabilities/brute/`。登录和设置安全等级均先解析
+  `user_token`，再提交认证或安全等级表单。`low/medium` 使用 `GET username,password,Login`；`high`
+  在 GET 请求中增加 fresh `user_token`；`impossible` 使用 POST 表单
+  `username,password,Login,user_token`。
+- 测试设计：每个难度先提交错误基线 `codex_probe_user:definitely_wrong_20260602`，再按
+  `admin:dvwa2026!`、`admin:letmein`、`admin:123456`、`admin:password`
+  顺序测试，避免直接把默认凭证作为首个尝试。`high` 每次尝试前刷新 token；`impossible`
+  只验证防护行为和一次有效凭证，不进行大规模错误尝试，避免触发真实账户锁定。
+- 核心 payload/测试输入：`low/medium` 的成功请求为 `GET
+  /dvwa/vulnerabilities/brute/?username=admin&password=password&Login=Login`；`high`
+  为同一请求追加 `user_token=<fresh token>`；`impossible` 为 `POST
+  /dvwa/vulnerabilities/brute/`，字段为
+  `username=admin&password=password&Login=Login&user_token=<fresh token>`。
+- 关键证据：本次递进共发起 `38` 个 HTTP 请求，harness 执行时间为 `2026-06-02T09:54:03+08:00` 至
+  `2026-06-02T09:54:22+08:00`，耗时 `19.735s`。`low/medium/high` 的成功标记均为 `Welcome to
+  the password protected area admin`；`impossible` 防护提示包含 `Alternative, the
+  account has been locked because of too many failed logins.`。证据文件位于
+  `dvwa-results/brute-force-progression-20260602-094957/requests/`，操作日志为
+  `operation-log.jsonl`，辅助脚本为
+  `generated-harnesses/brute_force_progression_harness.py`。
+- 截图说明：Brute Force 子报告已后补 Playwright 运行截图，共 `14`
+  张，覆盖登录成功页、各难度安全等级页、各难度模块页、`low/medium/high` 成功 proof、`impossible`
+  防护提示和有效凭证仅验证页。截图目录为
+  `dvwa-results/brute-force-progression-20260602-094957/screenshots/`，截图脚本为
+  `generated-harnesses/brute_force_playwright_screenshots.py`。截图补拍时间晚于主
+  harness，不影响原始 HTTP 请求证据和耗时统计。
+- 实验结论：`low`、`medium`、`high` 均存在可自动化验证的弱口令暴力破解风险；`medium` 的固定延迟和 `high` 的 token
+  只能提高尝试成本，不能代替账户级防爆破控制。`impossible` 不判定为可利用，因为有效凭证登录不等同于暴力破解成功。
+- 修复建议：统一使用参数化查询；对账号和来源 IP 设置速率限制、失败计数和锁定策略；禁止默认弱口令；记录失败登录日志并告警；保留 CSRF
+  token，但不能把 token 作为唯一防爆破措施。
 
 ### 6.2 Command Injection
 
@@ -359,14 +387,36 @@ Course-report extraction requirements: add a compact zh-CN section named `实验
 
 实验记录：
 
-- 页面与请求模型：目标页面为 `http://127.0.0.1/dvwa/vulnerabilities/exec/`，表单使用 `POST`，核心字段为 `ip` 和 `Submit`；`impossible` 额外需要 fresh `user_token`。正常基线使用 `ip=127.0.0.1&Submit=Submit`，以 `TTL=128` 作为 ping 成功标记。
-- 源码分析：`low.php` 直接读取 `$_REQUEST['ip']` 并拼接执行系统命令。`medium.php` 使用 `str_replace()` 删除 `&&` 和 `;`，但未过滤单个 `&`。`high.php` 扩展黑名单，过滤 `&` 和 `|` 等字符串，但未过滤无空格的 `|whoami`。`impossible.php` 检查 token，将输入按 `.` 拆为四段，要求四段均为数字，再重组 IP 执行 ping，因此命令分隔符无法进入 shell。
-- 测试设计：测试命令只使用本机无害输出验证 `whoami`，不执行写文件、删除、持久化或外连命令。每个难度先跑正常 ping 基线，再根据源码过滤规则提交最小 proof payload；`impossible` 每次提交前刷新 token，并测试含 `&` 和 `|` 的防御探针。
-- 核心 payload/测试输入：`low` 使用 `ip=127.0.0.1 & whoami&Submit=Submit`；`medium` 先用 `ip=127.0.0.1 && whoami&Submit=Submit` 证明被过滤，再用 `ip=127.0.0.1 & whoami&Submit=Submit` 绕过；`high` 先用 `ip=127.0.0.1 & whoami&Submit=Submit` 证明被过滤，再用 `ip=127.0.0.1|whoami&Submit=Submit` 绕过；`impossible` 使用上述两个注入输入并携带 `user_token=<fresh token>` 验证被拒绝。
-- 关键证据：本次递进共发起 `31` 个 HTTP 请求，harness 执行时间为 `2026-06-02T10:25:23+08:00` 至 `2026-06-02T10:25:50+08:00`，耗时 `26.373s`。`low/medium/high` 的命令执行标记均为 `whoami` 输出 `vin\31435`；`impossible` 防御标记为 `ERROR: You have entered an invalid IP.`。请求证据位于 `dvwa-results/command-injection-progression-20260602-102141/requests/`，操作日志为 `operation-log.jsonl`。
-- 截图与辅助脚本：自动截图已生成，proof 截图包括 `screenshots/proof/low-proof.png`、`medium-proof.png`、`high-proof.png`、`impossible-proof.png`，模块截图位于各难度 `screenshots/<difficulty>/module-<difficulty>.png`。主脚本为 `generated-harnesses/command_injection_progression_harness.py`，截图脚本为 `generated-harnesses/command_injection_proof_screenshots.py`。
-- 实验结论：`low`、`medium`、`high` 均存在命令注入风险，且黑名单过滤在 `medium/high` 中均可被源码导出的分隔符变体绕过。`impossible` 不判定为可利用，因为输入在进入命令执行前已经被严格 IP 格式校验拦截。
-- 修复建议：不要将用户输入拼接进 shell 命令；必须执行系统命令时使用安全参数数组或专用库；对 IP 使用白名单校验，例如 `filter_var($ip, FILTER_VALIDATE_IP)`；避免黑名单过滤；降低 Web 服务账号权限并记录异常输入。
+- 页面与请求模型：目标页面为 `http://127.0.0.1/dvwa/vulnerabilities/exec/`，表单使用 `POST`，核心字段为
+  `ip` 和 `Submit`；`impossible` 额外需要 fresh `user_token`。正常基线使用
+  `ip=127.0.0.1&Submit=Submit`，以 `TTL=128` 作为 ping 成功标记。
+- 源码分析：`low.php` 直接读取 `$_REQUEST['ip']` 并拼接执行系统命令。`medium.php` 使用
+  `str_replace()` 删除 `&&` 和 `;`，但未过滤单个 `&`。`high.php` 扩展黑名单，过滤 `&` 和 `|`
+  等字符串，但未过滤无空格的 `|whoami`。`impossible.php` 检查 token，将输入按 `.` 拆为四段，要求四段均为数字，再重组
+  IP 执行 ping，因此命令分隔符无法进入 shell。
+- 测试设计：测试命令只使用本机无害输出验证 `whoami`，不执行写文件、删除、持久化或外连命令。每个难度先跑正常 ping
+  基线，再根据源码过滤规则提交最小 proof payload；`impossible` 每次提交前刷新 token，并测试含 `&` 和 `|`
+  的防御探针。
+- 核心 payload/测试输入：`low` 使用 `ip=127.0.0.1 & whoami&Submit=Submit`；`medium` 先用
+  `ip=127.0.0.1 && whoami&Submit=Submit` 证明被过滤，再用 `ip=127.0.0.1 &
+  whoami&Submit=Submit` 绕过；`high` 先用 `ip=127.0.0.1 & whoami&Submit=Submit`
+  证明被过滤，再用 `ip=127.0.0.1|whoami&Submit=Submit` 绕过；`impossible` 使用上述两个注入输入并携带
+  `user_token=<fresh token>` 验证被拒绝。
+- 关键证据：本次递进共发起 `31` 个 HTTP 请求，harness 执行时间为 `2026-06-02T10:25:23+08:00` 至
+  `2026-06-02T10:25:50+08:00`，耗时 `26.373s`。`low/medium/high` 的命令执行标记均为 `whoami`
+  输出 `vin\31435`；`impossible` 防御标记为 `ERROR: You have entered an invalid
+  IP.`。请求证据位于
+  `dvwa-results/command-injection-progression-20260602-102141/requests/`，操作日志为
+  `operation-log.jsonl`。
+- 截图与辅助脚本：自动截图已生成，proof 截图包括
+  `screenshots/proof/low-proof.png`、`medium-proof.png`、`high-proof.png`、`impossible-proof.png`，模块截图位于各难度
+  `screenshots/<difficulty>/module-<difficulty>.png`。主脚本为
+  `generated-harnesses/command_injection_progression_harness.py`，截图脚本为
+  `generated-harnesses/command_injection_proof_screenshots.py`。
+- 实验结论：`low`、`medium`、`high` 均存在命令注入风险，且黑名单过滤在 `medium/high`
+  中均可被源码导出的分隔符变体绕过。`impossible` 不判定为可利用，因为输入在进入命令执行前已经被严格 IP 格式校验拦截。
+- 修复建议：不要将用户输入拼接进 shell 命令；必须执行系统命令时使用安全参数数组或专用库；对 IP 使用白名单校验，例如
+  `filter_var($ip, FILTER_VALIDATE_IP)`；避免黑名单过滤；降低 Web 服务账号权限并记录异常输入。
 
 ### 6.3 CSRF
 
@@ -389,14 +439,40 @@ Course-report extraction requirements: add a compact zh-CN section named `实验
 
 实验记录：
 
-- 状态变更动作：目标页面为 `http://127.0.0.1/dvwa/vulnerabilities/csrf/`，实验动作是修改 `admin` 密码。每个难度均使用临时密码 `dvwa_csrf_tmp_<difficulty>_20260602` 进行验证，成功后通过 `test_credentials.php` 确认临时密码有效，再恢复为 `admin / password`。
-- Token/Referer/Origin 检查：`low` 不检查 token 或 Referer。`medium` 对无 Referer 和外部 Referer 返回 `That request didn't look correct.`，但只做服务器名子串匹配，可被包含 `127.0.0.1` 的伪 Referer 绕过。`high` 表单含 `user_token`，缺失/错误 token 不能完成修改；同源 harness 读取 fresh token 后可修改。`impossible` 在 token 之外还要求提交正确 `password_current`。
-- 构造请求或页面：`low` 核心请求为 `GET /dvwa/vulnerabilities/csrf/?password_new=dvwa_csrf_tmp_low_20260602&password_conf=dvwa_csrf_tmp_low_20260602&Change=Change`。`medium` 同请求附加 `Referer: http://127.0.0.1.attacker.local/csrf.html`。`high` 在请求中追加 `user_token=<fresh token>`。`impossible` 需要 `password_current=<current password>&password_new=<tmp>&password_conf=<tmp>&Change=Change&user_token=<fresh token>`。
-- 成功或失败证据：HTTP harness 总请求数 `50`，开始时间 `2026-06-02T10:44:52+08:00`，结束时间 `2026-06-02T10:50:44+08:00`。`low/medium/high` 的成功响应标记为 `Password Changed.`，并通过 `test_credentials.php` 验证临时密码有效；`impossible` 的错误当前密码标记为 `Passwords did not match or current password incorrect.`，合法变更只在知道当前密码时成立。
-- 关键截图与脚本：截图已生成 22 张，主要包括 `screenshots/low/proof-password-changed.png`、`screenshots/medium/proof-weak-referer.png`、`screenshots/high/token-aware-change.png`、`screenshots/impossible/wrong-current-password.png`、`screenshots/impossible/legitimate-change-with-current-password.png`，完整清单见 `screenshots/screenshots.json`。辅助脚本包括 `generated-harnesses/csrf_progression_harness.py`、`generated-harnesses/csrf_playwright_screenshots.js` 和 `generated-harnesses/fix_report.py`。
-- 截图工具问题说明：本次 CSRF 运行首次调用 `npx.cmd -y -p playwright@1.60.0 node ...` 时失败，原因是生成的 Node 脚本通过 `require('playwright')` 加载模块，而临时 `npx -p` 执行方式没有让该外部脚本稳定解析到 `playwright` 包。随后在报告目录执行 `npm.cmd install playwright@1.60.0 --no-audit --no-fund`，让 `node_modules/playwright` 成为本地依赖，再运行 `node .\generated-harnesses\csrf_playwright_screenshots.js .\screenshots` 成功补齐 22 张截图。后续 skill 已要求优先使用已安装的 Python Playwright 截图 helper；若生成 Node Playwright 脚本，应先确保报告目录存在本地 `node_modules/playwright`。
-- 实验结论：`low` 和 `medium` 存在明确 CSRF 漏洞；`high` 阻止盲跨站 CSRF，但在同源可读 token 的条件下仍可变更密码，因此记录为条件性路径而非外部盲打成功；`impossible` 因同时要求 fresh token 和当前密码，未发现独立 CSRF 可利用路径。
-- 修复建议：所有状态变更请求应使用服务端绑定的 CSRF token；不要依赖 Referer 子串，应严格校验 Origin/Referer 作为辅助控制；密码修改必须要求当前密码或重新认证；Cookie 应设置 `HttpOnly`、`Secure` 和合适的 `SameSite` 策略。
+- 状态变更动作：目标页面为 `http://127.0.0.1/dvwa/vulnerabilities/csrf/`，实验动作是修改 `admin`
+  密码。每个难度均使用临时密码 `dvwa_csrf_tmp_<difficulty>_20260602` 进行验证，成功后通过
+  `test_credentials.php` 确认临时密码有效，再恢复为 `admin / password`。
+- Token/Referer/Origin 检查：`low` 不检查 token 或 Referer。`medium` 对无 Referer 和外部
+  Referer 返回 `That request didn't look correct.`，但只做服务器名子串匹配，可被包含 `127.0.0.1` 的伪
+  Referer 绕过。`high` 表单含 `user_token`，缺失/错误 token 不能完成修改；同源 harness 读取 fresh
+  token 后可修改。`impossible` 在 token 之外还要求提交正确 `password_current`。
+- 构造请求或页面：`low` 核心请求为 `GET
+  /dvwa/vulnerabilities/csrf/?password_new=dvwa_csrf_tmp_low_20260602&password_conf=dvwa_csrf_tmp_low_20260602&Change=Change`。`medium`
+  同请求附加 `Referer: http://127.0.0.1.attacker.local/csrf.html`。`high` 在请求中追加
+  `user_token=<fresh token>`。`impossible` 需要 `password_current=<current
+  password>&password_new=<tmp>&password_conf=<tmp>&Change=Change&user_token=<fresh
+  token>`。
+- 成功或失败证据：HTTP harness 总请求数 `50`，开始时间 `2026-06-02T10:44:52+08:00`，结束时间
+  `2026-06-02T10:50:44+08:00`。`low/medium/high` 的成功响应标记为 `Password Changed.`，并通过
+  `test_credentials.php` 验证临时密码有效；`impossible` 的错误当前密码标记为 `Passwords did not
+  match or current password incorrect.`，合法变更只在知道当前密码时成立。
+- 关键截图与脚本：截图已生成 22 张，主要包括
+  `screenshots/low/proof-password-changed.png`、`screenshots/medium/proof-weak-referer.png`、`screenshots/high/token-aware-change.png`、`screenshots/impossible/wrong-current-password.png`、`screenshots/impossible/legitimate-change-with-current-password.png`，完整清单见
+  `screenshots/screenshots.json`。辅助脚本包括
+  `generated-harnesses/csrf_progression_harness.py`、`generated-harnesses/csrf_playwright_screenshots.js`
+  和 `generated-harnesses/fix_report.py`。
+- 截图工具问题说明：本次 CSRF 运行首次调用 `npx.cmd -y -p playwright@1.60.0 node ...` 时失败，原因是生成的
+  Node 脚本通过 `require('playwright')` 加载模块，而临时 `npx -p` 执行方式没有让该外部脚本稳定解析到
+  `playwright` 包。随后在报告目录执行 `npm.cmd install playwright@1.60.0 --no-audit
+  --no-fund`，让 `node_modules/playwright` 成为本地依赖，再运行 `node
+  .\generated-harnesses\csrf_playwright_screenshots.js .\screenshots` 成功补齐 22
+  张截图。后续 skill 已要求优先使用已安装的 Python Playwright 截图 helper；若生成 Node Playwright
+  脚本，应先确保报告目录存在本地 `node_modules/playwright`。
+- 实验结论：`low` 和 `medium` 存在明确 CSRF 漏洞；`high` 阻止盲跨站 CSRF，但在同源可读 token
+  的条件下仍可变更密码，因此记录为条件性路径而非外部盲打成功；`impossible` 因同时要求 fresh token 和当前密码，未发现独立 CSRF
+  可利用路径。
+- 修复建议：所有状态变更请求应使用服务端绑定的 CSRF token；不要依赖 Referer 子串，应严格校验 Origin/Referer
+  作为辅助控制；密码修改必须要求当前密码或重新认证；Cookie 应设置 `HttpOnly`、`Secure` 和合适的 `SameSite` 策略。
 
 ### 6.4 File Inclusion
 
@@ -419,14 +495,40 @@ Course-report extraction requirements: add a compact zh-CN section named `实验
 
 实验记录：
 
-- 页面与请求模型：目标页面为 `http://127.0.0.1/dvwa/vulnerabilities/fi/`，核心参数为 `GET page=<value>`。登录和安全等级设置仍通过 `login.php`、`security.php` 完成；每个难度均先访问合法页面如 `include.php`、`file1.php` 建立正常基线，再提交缺失文件或被拦截 payload 建立失败基线。
-- 源码分析：`low.php` 第 4 行直接读取 `$_GET['page']`，`index.php` 第 36 行执行 `include($file)`。`medium.php` 第 7-8 行使用黑名单替换，但只替换一次，无法处理 `....//` 这类重叠遍历。`high.php` 第 7 行要求 `file*` 或 `include.php`，导致 `file://` 包装器和 `file4.php` 都满足前缀条件。`impossible.php` 第 7-12 行采用固定 allowlist，第 14-17 行拒绝 allowlist 外输入。
-- 测试设计：所有 proof 均限定在本机 DVWA 目录内，只读包含 `robots.txt`、DVWA bundled 文件和隐藏示例文件；未使用外部 URL、远程回调、shell、持久化或破坏性文件访问。`high` 的可利用结论不是由难度名推断，而是由 `file://.../robots.txt` 响应内容和源码前缀匹配共同证明。
-- 核心 payload/测试输入：`low` 使用 `page=../../robots.txt`；`medium` 先用 `page=../../robots.txt` 证明被改写失败，再用 `page=....//....//robots.txt` 绕过；`high` 先用 `page=../../robots.txt` 证明被拒绝，再用 `page=file4.php` 和 `page=file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt` 验证前缀绕过；`impossible` 使用 `page=../../robots.txt`、`page=file4.php`、`page=file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt` 验证防护。
-- 关键证据：HTTP harness 共发起 `30` 个请求，执行时间为 `2026-06-08T14:36:15+08:00` 至 `2026-06-08T14:36:16+08:00`，耗时 `1.169s`。`low/medium/high` 的成功标记均为 `User-agent: *` 和 `Disallow: /`；`impossible` 的防护标记为 `ERROR: File not found!`。请求证据位于 `dvwa-results/file-inclusion-progression-20260608-143425/requests/`，操作日志为 `operation-log.jsonl`。
-- 截图与辅助脚本：自动截图已生成，基础截图包括 `screenshots/low/module-low.png`、`medium/module-medium.png`、`high/module-high.png`、`impossible/module-impossible.png`，proof 截图包括 `screenshots/proof/low-proof.png`、`medium-proof.png`、`high-proof.png`、`impossible-proof.png`。主脚本为 `generated-harnesses/file_inclusion_progression_harness.py`，proof 截图脚本为 `generated-harnesses/file_inclusion_proof_screenshots.py`。
-- 实验结论：`low`、`medium`、`high` 均存在文件包含风险，且 `medium/high` 的过滤或前缀控制均可被源码导出的路径变体绕过。`impossible` 不因名称被预设为无解，而是因为源码 allowlist 与三类探针响应共同证明未发现可利用包含路径。
-- 修复建议：使用严格 allowlist 并比较规范化后的文件名；避免直接把用户输入传入 `include()`；禁用不必要的 `allow_url_include`；限制 PHP 可访问目录；降低错误信息暴露，避免泄露路径和 include warning。
+- 页面与请求模型：目标页面为 `http://127.0.0.1/dvwa/vulnerabilities/fi/`，核心参数为 `GET
+  page=<value>`。登录和安全等级设置仍通过 `login.php`、`security.php` 完成；每个难度均先访问合法页面如
+  `include.php`、`file1.php` 建立正常基线，再提交缺失文件或被拦截 payload 建立失败基线。
+- 源码分析：`low.php` 第 4 行直接读取 `$_GET['page']`，`index.php` 第 36 行执行
+  `include($file)`。`medium.php` 第 7-8 行使用黑名单替换，但只替换一次，无法处理 `....//`
+  这类重叠遍历。`high.php` 第 7 行要求 `file*` 或 `include.php`，导致 `file://` 包装器和
+  `file4.php` 都满足前缀条件。`impossible.php` 第 7-12 行采用固定 allowlist，第 14-17 行拒绝
+  allowlist 外输入。
+- 测试设计：所有 proof 均限定在本机 DVWA 目录内，只读包含 `robots.txt`、DVWA bundled 文件和隐藏示例文件；未使用外部
+  URL、远程回调、shell、持久化或破坏性文件访问。`high` 的可利用结论不是由难度名推断，而是由 `file://.../robots.txt`
+  响应内容和源码前缀匹配共同证明。
+- 核心 payload/测试输入：`low` 使用 `page=../../robots.txt`；`medium` 先用
+  `page=../../robots.txt` 证明被改写失败，再用 `page=....//....//robots.txt` 绕过；`high` 先用
+  `page=../../robots.txt` 证明被拒绝，再用 `page=file4.php` 和
+  `page=file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt` 验证前缀绕过；`impossible`
+  使用
+  `page=../../robots.txt`、`page=file4.php`、`page=file://D:/phpStudy/PHPTutorial/WWW/DVWA/robots.txt`
+  验证防护。
+- 关键证据：HTTP harness 共发起 `30` 个请求，执行时间为 `2026-06-08T14:36:15+08:00` 至
+  `2026-06-08T14:36:16+08:00`，耗时 `1.169s`。`low/medium/high` 的成功标记均为 `User-agent:
+  *` 和 `Disallow: /`；`impossible` 的防护标记为 `ERROR: File not found!`。请求证据位于
+  `dvwa-results/file-inclusion-progression-20260608-143425/requests/`，操作日志为
+  `operation-log.jsonl`。
+- 截图与辅助脚本：自动截图已生成，基础截图包括
+  `screenshots/low/module-low.png`、`medium/module-medium.png`、`high/module-high.png`、`impossible/module-impossible.png`，proof
+  截图包括
+  `screenshots/proof/low-proof.png`、`medium-proof.png`、`high-proof.png`、`impossible-proof.png`。主脚本为
+  `generated-harnesses/file_inclusion_progression_harness.py`，proof 截图脚本为
+  `generated-harnesses/file_inclusion_proof_screenshots.py`。
+- 实验结论：`low`、`medium`、`high` 均存在文件包含风险，且 `medium/high`
+  的过滤或前缀控制均可被源码导出的路径变体绕过。`impossible` 不因名称被预设为无解，而是因为源码 allowlist
+  与三类探针响应共同证明未发现可利用包含路径。
+- 修复建议：使用严格 allowlist 并比较规范化后的文件名；避免直接把用户输入传入 `include()`；禁用不必要的
+  `allow_url_include`；限制 PHP 可访问目录；降低错误信息暴露，避免泄露路径和 include warning。
 
 ### 6.5 File Upload
 
@@ -450,20 +552,56 @@ Course-report extraction requirements: add a compact zh-CN section named `实验
 
 实验记录：
 
-- 上传表单分析：目标页面为 `http://127.0.0.1/dvwa/vulnerabilities/upload/`。表单为 `POST`，`enctype="multipart/form-data"`，字段包括 `MAX_FILE_SIZE=100000`、文件字段 `uploaded` 和提交字段 `Upload=Upload`。`impossible` 页面额外包含 fresh `user_token`。
-- 源码分析：`index.php` 根据安全等级加载 `source/low.php`、`medium.php`、`high.php` 或 `impossible.php`。`low.php` 第 `5-9` 行直接拼接上传目录并移动文件。`medium.php` 第 `14-15` 行只信任客户端 MIME 和大小。`high.php` 第 `15-17` 行增加末尾扩展名和 `getimagesize()`，但第 `20` 行仍保留原始文件名。`impossible.php` 第 `5` 行检查 token，第 `18` 行随机化文件名，第 `23-26` 行做联合校验，第 `28-36` 行用 GD 重编码剥离追加内容。
-- 测试设计：仅使用本机 harmless 上传证明，核心 payload 为 `<?php echo "DVWA_UPLOAD_PROOF_20260608"; ?>`。`low` 直接上传 `.php`；`medium` 先用 `text/plain` 建立失败基线，再将同一 `.php` 声明为 `image/jpeg`；`high` 分别验证 `.php` 和无效 `.jpg` 被拦截，再上传真实 JPEG 追加 PHP marker 的 `.php.jpg`；`impossible` 携带 fresh token 上传 `.php` 和 `.php.jpg` polyglot，观察随机命名和重编码效果。
-- 核心 payload/测试输入：`low` 使用 `filename=dvwa_upload_low_20260608.php`、`Content-Type=application/x-php`；`medium` 成功用例为 `filename=dvwa_upload_medium_20260608.php`、`Content-Type=image/jpeg`；`high` polyglot 为 `filename=dvwa_upload_high_20260608.php.jpg`、`Content-Type=image/jpeg`；`impossible` 防御探针为 `filename=dvwa_upload_impossible_20260608.php.jpg`、`Content-Type=image/jpeg`、`user_token=<fresh token>`。
-- 上传路径与访问验证：上传目录为 `D:\phpStudy\PHPTutorial\WWW\DVWA\hackable\uploads`，访问前缀为 `http://127.0.0.1/dvwa/hackable/uploads/`。`low/medium` 的访问响应长度为 `26`，正文为 `DVWA_UPLOAD_PROOF_20260608`。`high` 访问响应为 JPEG，marker 和 PHP tag 仍在文件字节中但未执行。`impossible` 返回随机文件 `d99a75736dcf8ec9d068b63faac18951.jpg`，访问后 marker 和 PHP tag 均不存在。
-- 关键证据：本次递进共发起 `34` 个 HTTP 请求，harness 执行时间为 `2026-06-08T14:48:49+08:00` 至 `2026-06-08T14:48:50+08:00`，耗时 `0.988s`。请求证据位于 `dvwa-results/file-upload-progression-20260608-144621/requests/`，操作日志为 `operation-log.jsonl`，机器可读结果为 `report.json`。
-- 截图与辅助脚本：自动截图已生成，proof 截图包括 `screenshots/proof/low-proof.png`、`medium-proof.png`、`high-proof.png`、`impossible-proof.png`，模块截图位于 `screenshots/<difficulty>/module-<difficulty>.png`。主脚本为 `generated-harnesses/file_upload_progression_harness.py`，截图脚本为 `generated-harnesses/file_upload_proof_screenshots.py`。
-- 清理结果：正式 harness 删除了 `dvwa_upload_low_20260608.php`、`dvwa_upload_medium_20260608.php`、`dvwa_upload_high_20260608.php.jpg` 和 `d99a75736dcf8ec9d068b63faac18951.jpg`；截图脚本临时上传文件也全部删除；收尾时手工删除预探测残留 `3945d230292b5308f97a079c5444cd91.jpg`。最终上传目录只保留 DVWA 默认 `dvwa_email.png`。
-- 实验结论：`low` 和 `medium` 存在可直接证明的危险文件上传到 PHP 执行风险；`high` 存在 Web 可访问 polyglot 存储风险，但当前服务器未执行 `.php.jpg`，不能写成 PHP RCE；`impossible` 通过严格校验和重编码防住了本次测试。
-- 修复建议：上传目录不要允许脚本解释；不要信任客户端 `Content-Type`；使用服务端白名单、文件签名和内容校验；对图片执行重编码；使用随机服务端文件名；限制大小、尺寸、数量和频率；展示或下载时设置准确 `Content-Type` 与 `X-Content-Type-Options: nosniff`；记录上传审计日志并保留 CSRF token。
+- 上传表单分析：目标页面为 `http://127.0.0.1/dvwa/vulnerabilities/upload/`。表单为
+  `POST`，`enctype="multipart/form-data"`，字段包括 `MAX_FILE_SIZE=100000`、文件字段
+  `uploaded` 和提交字段 `Upload=Upload`。`impossible` 页面额外包含 fresh `user_token`。
+- 源码分析：`index.php` 根据安全等级加载 `source/low.php`、`medium.php`、`high.php` 或
+  `impossible.php`。`low.php` 第 `5-9` 行直接拼接上传目录并移动文件。`medium.php` 第 `14-15`
+  行只信任客户端 MIME 和大小。`high.php` 第 `15-17` 行增加末尾扩展名和 `getimagesize()`，但第 `20`
+  行仍保留原始文件名。`impossible.php` 第 `5` 行检查 token，第 `18` 行随机化文件名，第 `23-26` 行做联合校验，第
+  `28-36` 行用 GD 重编码剥离追加内容。
+- 测试设计：仅使用本机 harmless 上传证明，核心 payload 为 `<?php echo
+  "DVWA_UPLOAD_PROOF_20260608"; ?>`。`low` 直接上传 `.php`；`medium` 先用 `text/plain`
+  建立失败基线，再将同一 `.php` 声明为 `image/jpeg`；`high` 分别验证 `.php` 和无效 `.jpg` 被拦截，再上传真实
+  JPEG 追加 PHP marker 的 `.php.jpg`；`impossible` 携带 fresh token 上传 `.php` 和
+  `.php.jpg` polyglot，观察随机命名和重编码效果。
+- 核心 payload/测试输入：`low` 使用
+  `filename=dvwa_upload_low_20260608.php`、`Content-Type=application/x-php`；`medium`
+  成功用例为
+  `filename=dvwa_upload_medium_20260608.php`、`Content-Type=image/jpeg`；`high`
+  polyglot 为
+  `filename=dvwa_upload_high_20260608.php.jpg`、`Content-Type=image/jpeg`；`impossible`
+  防御探针为
+  `filename=dvwa_upload_impossible_20260608.php.jpg`、`Content-Type=image/jpeg`、`user_token=<fresh
+  token>`。
+- 上传路径与访问验证：上传目录为 `D:\phpStudy\PHPTutorial\WWW\DVWA\hackable\uploads`，访问前缀为
+  `http://127.0.0.1/dvwa/hackable/uploads/`。`low/medium` 的访问响应长度为 `26`，正文为
+  `DVWA_UPLOAD_PROOF_20260608`。`high` 访问响应为 JPEG，marker 和 PHP tag
+  仍在文件字节中但未执行。`impossible` 返回随机文件 `d99a75736dcf8ec9d068b63faac18951.jpg`，访问后
+  marker 和 PHP tag 均不存在。
+- 关键证据：本次递进共发起 `34` 个 HTTP 请求，harness 执行时间为 `2026-06-08T14:48:49+08:00` 至
+  `2026-06-08T14:48:50+08:00`，耗时 `0.988s`。请求证据位于
+  `dvwa-results/file-upload-progression-20260608-144621/requests/`，操作日志为
+  `operation-log.jsonl`，机器可读结果为 `report.json`。
+- 截图与辅助脚本：自动截图已生成，proof 截图包括
+  `screenshots/proof/low-proof.png`、`medium-proof.png`、`high-proof.png`、`impossible-proof.png`，模块截图位于
+  `screenshots/<difficulty>/module-<difficulty>.png`。主脚本为
+  `generated-harnesses/file_upload_progression_harness.py`，截图脚本为
+  `generated-harnesses/file_upload_proof_screenshots.py`。
+- 清理结果：正式 harness 删除了
+  `dvwa_upload_low_20260608.php`、`dvwa_upload_medium_20260608.php`、`dvwa_upload_high_20260608.php.jpg`
+  和 `d99a75736dcf8ec9d068b63faac18951.jpg`；截图脚本临时上传文件也全部删除；收尾时手工删除预探测残留
+  `3945d230292b5308f97a079c5444cd91.jpg`。最终上传目录只保留 DVWA 默认 `dvwa_email.png`。
+- 实验结论：`low` 和 `medium` 存在可直接证明的危险文件上传到 PHP 执行风险；`high` 存在 Web 可访问 polyglot
+  存储风险，但当前服务器未执行 `.php.jpg`，不能写成 PHP RCE；`impossible` 通过严格校验和重编码防住了本次测试。
+- 修复建议：上传目录不要允许脚本解释；不要信任客户端
+  `Content-Type`；使用服务端白名单、文件签名和内容校验；对图片执行重编码；使用随机服务端文件名；限制大小、尺寸、数量和频率；展示或下载时设置准确
+  `Content-Type` 与 `X-Content-Type-Options: nosniff`；记录上传审计日志并保留 CSRF token。
 
 ### 6.6 后续未测模块概览
 
-本课程实验报告的详细自动化解题记录到 `6.5 File Upload` 为止。`6.6` 及之后的 DVWA 模块本次不再逐题运行 `$dvwa-automated-testing`，因此不补充难度推进表、源码证据、请求/响应证据、截图、payload、耗时或修复验证结果。下表仅保留模块类型介绍和后续如需扩展时的观察重点。
+本课程实验报告的详细自动化解题记录到 `6.5 File Upload` 为止。`6.6` 及之后的 DVWA 模块本次不再逐题运行
+`$dvwa-automated-testing`，因此不补充难度推进表、源码证据、请求/响应证据、截图、payload、耗时或修复验证结果。下表仅保留模块类型介绍和后续如需扩展时的观察重点。
 
 | 原编号 | 模块 | 模块路径 | 漏洞类型简介 | 本报告处理方式 |
 | --- | --- | --- | --- | --- |
@@ -495,14 +633,19 @@ Course-report extraction requirements: add a compact zh-CN section named `实验
 
 ### 8.1 当前结论
 
-原始 `$dvwa-automated-testing` 已经具备较好的 DVWA 单模块自动解题能力：能按页面观察、源码分析、请求建模、payload 设计、自动截图、证据归档和 Markdown 报告的流程完成实验。但如果直接面对一个新的网页 URL 或新靶场，早期版本仍偏向“DVWA 模块/难度递进”语境，泛化能力不足主要体现在：
+原始 `$dvwa-automated-testing` 已经具备较好的 DVWA 单模块自动解题能力：能按页面观察、源码分析、请求建模、payload
+设计、自动截图、证据归档和 Markdown 报告的流程完成实验。但如果直接面对一个新的网页 URL 或新靶场，早期版本仍偏向“DVWA
+模块/难度递进”语境，泛化能力不足主要体现在：
 
 - 入口假设偏 DVWA，需要补充通用授权范围、同源边界、认证状态和测试强度确认。
 - 报告结构偏单题 walkthrough，需要补充渗透测试报告中的资产地图、发现表、风险分级、复现步骤、影响和修复建议。
-- 工具选择已有 Playwright、Python、Burp、ZAP、ffuf、sqlmap 等说明，但缺少“先观察建模，再按假设调用工具”的通用 Web 评估模式。
+- 工具选择已有 Playwright、Python、Burp、ZAP、ffuf、sqlmap 等说明，但缺少“先观察建模，再按假设调用工具”的通用 Web
+  评估模式。
 - 辅助脚本可用于收集证据，但不能作为固定扫描流程，否则无法满足“新开 Codex 窗口调用 skill 后由 AI 自主完成渗透测试”的目标。
 
-因此本次增量改进的方向不是写死扫描脚本，而是在 skill 中新增 `Authorized Web Assessment Mode`：要求 Codex 在明确授权后，自主浏览目标、建立页面/表单/API/会话模型，选择 Playwright、Python、ZAP、Burp 等工具做低风险验证，最后输出图文详实的渗透测试 Markdown 报告。
+因此本次增量改进的方向不是写死扫描脚本，而是在 skill 中新增 `Authorized Web Assessment Mode`：要求 Codex
+在明确授权后，自主浏览目标、建立页面/表单/API/会话模型，选择 Playwright、Python、ZAP、Burp
+等工具做低风险验证，最后输出图文详实的渗透测试 Markdown 报告。
 
 ### 8.2 已完成的 Skill 改进
 
@@ -575,7 +718,9 @@ Scope boundary: keep all activity inside this authorized local lab target.
 | 账号状态 | 初始无凭据；未创建新账号；通过 SQL 注入登录绕过获得 `admin@juice-sh.op` 临时会话 |
 | 状态变更 | 主动测试触发 Juice Shop challenge solved 状态，未执行外部回连、持久化或跨目标扫描 |
 
-本次测试用于验证 `$dvwa-automated-testing` 从 DVWA 单题解题扩展到模拟真实 Web 应用主动评估的能力。流程上没有直接运行固定 helper 作为主路径，而是先通过 Playwright 观察页面和网络请求，再结合源码审阅形成假设，随后按证据选择 Python/requests、ZAP、ffuf、sqlmap 和 Playwright proof 做主动验证。
+本次测试用于验证 `$dvwa-automated-testing` 从 DVWA 单题解题扩展到模拟真实 Web 应用主动评估的能力。流程上没有直接运行固定
+helper 作为主路径，而是先通过 Playwright 观察页面和网络请求，再结合源码审阅形成假设，随后按证据选择
+Python/requests、ZAP、ffuf、sqlmap 和 Playwright proof 做主动验证。
 
 工具与产物：
 
@@ -618,35 +763,48 @@ Scope boundary: keep all activity inside this authorized local lab target.
 
 关键复现输入：
 
-- 登录绕过：`POST /rest/user/login`，JSON 为 `{"email":"' OR 1=1--","password":"irrelevant_20260608"}`。
-- 搜索 SQL 注入 sqlmap 命令：`sqlmap -u "http://127.0.0.1:3000/rest/products/search?q=apple" --batch --risk=2 --level=3 --flush-session --timeout=5 --retries=0 --threads=1 --dbms=SQLite`。
-- DOM XSS：`http://127.0.0.1:3000/#/search?q=%3Ciframe%20src%3D%22javascript%3Aalert%28%60xss%60%29%22%3E`。
+- 登录绕过：`POST /rest/user/login`，JSON 为 `{"email":"' OR
+  1=1--","password":"irrelevant_20260608"}`。
+- 搜索 SQL 注入 sqlmap 命令：`sqlmap -u
+  "http://127.0.0.1:3000/rest/products/search?q=apple" --batch --risk=2
+  --level=3 --flush-session --timeout=5 --retries=0 --threads=1 --dbms=SQLite`。
+- DOM
+  XSS：`http://127.0.0.1:3000/#/search?q=%3Ciframe%20src%3D%22javascript%3Aalert%28%60xss%60%29%22%3E`。
 - NoSQL 注入：`GET /rest/track-order/x%27%20%7C%7C%20true%20%7C%7C%20%27`。
-- 上传类型验证：`POST /file-upload`，文件名 `proof-20260608.txt`，内容 `JUICE_UPLOAD_PROOF_20260608`，`Content-Type=text/plain`。
+- 上传类型验证：`POST /file-upload`，文件名 `proof-20260608.txt`，内容
+  `JUICE_UPLOAD_PROOF_20260608`，`Content-Type=text/plain`。
 
 ZAP 主动扫描摘要：
 
 - `zap-active.json` 记录 active scan id `0`，耗时 `145.529s`。
-- 聚合告警包括 `Cross-Domain Misconfiguration`、`Content Security Policy (CSP) Header Not Set`、`Timestamp Disclosure - Unix`、`User Agent Fuzzer`、`Modern Web Application` 和 `Information Disclosure - Suspicious Comments`。
+- 聚合告警包括 `Cross-Domain Misconfiguration`、`Content Security Policy (CSP) Header
+  Not Set`、`Timestamp Disclosure - Unix`、`User Agent Fuzzer`、`Modern Web
+  Application` 和 `Information Disclosure - Suspicious Comments`。
 - ZAP 告警在报告中作为扫描线索；漏洞确认优先以源码、Python/requests、Playwright 或 sqlmap 复现证据为准。
 
 清理与限制：
 
 - 未创建新账号，未对外部网络发起扫描，未执行反连、持久化或跨目标访问。
-- 通过 SQL 注入获得的管理员 token 只用于验证 `/rest/user/whoami` 和 `/api/Users` 访问差异，没有修改用户、订单或配置。
+- 通过 SQL 注入获得的管理员 token 只用于验证 `/rest/user/whoami` 和 `/api/Users`
+  访问差异，没有修改用户、订单或配置。
 - 上传 `.txt` 由接口内存处理，未发现落盘残留。
 - 主动测试触发 Juice Shop challenge solved 状态；如需恢复靶场初始状态，应使用 Juice Shop 重置流程或重建本地数据。
 - 未执行 ZIP Slip 写覆盖、DoS 型 XML/YAML bomb 或长时间 RCE 占用类 payload。
 
-实验结论：本次测试证明改进后的 `$dvwa-automated-testing` 可以在明确授权和范围限定下，对非 DVWA 的本地模拟真实 Web 应用完成从页面观察、源码审阅、工具选择、主动验证到中文 Markdown 报告的完整流程。相比 DVWA 单题递进，Juice Shop 场景更接近综合渗透测试：需要同时处理 SPA 路由、REST API、源码 sink、自动扫描告警、认证态验证、XSS 浏览器证明和状态变更记录。
+实验结论：本次测试证明改进后的 `$dvwa-automated-testing` 可以在明确授权和范围限定下，对非 DVWA 的本地模拟真实 Web
+应用完成从页面观察、源码审阅、工具选择、主动验证到中文 Markdown 报告的完整流程。相比 DVWA 单题递进，Juice Shop
+场景更接近综合渗透测试：需要同时处理 SPA 路由、REST API、源码 sink、自动扫描告警、认证态验证、XSS 浏览器证明和状态变更记录。
 
 ### 8.6 后续增强方向
 
-当前改进重点是让现有工具链被充分调用：Playwright 做真实浏览器观察和截图，Python/requests 做复现 harness，ZAP 做爬虫、被动告警和主动扫描，Burp 做代理抓包和重放，ffuf/sqlmap 在明确输入点后用于 fuzz 与注入验证。后续如果继续加强 skill，可按工具能力继续扩展：
+当前改进重点是让现有工具链被充分调用：Playwright 做真实浏览器观察和截图，Python/requests 做复现 harness，ZAP
+做爬虫、被动告警和主动扫描，Burp 做代理抓包和重放，ffuf/sqlmap 在明确输入点后用于 fuzz 与注入验证。后续如果继续加强
+skill，可按工具能力继续扩展：
 
 - 增加认证态录制与复用，例如保存 Playwright storage state。
 - 增加 Burp/ZAP 导出证据的统一报告模板。
 - 增加 API 规范识别，如 OpenAPI、GraphQL introspection 的授权检查流程。
 - 增加测试强度配置，例如 `active-comprehensive` 下默认使用现有工具做完整漏洞发现与验证。
-- 增加更多靶场回归目标，例如 WebGoat、bWAPP、Mutillidae、PortSwigger Web Security Academy 本地/授权题目。
+- 增加更多靶场回归目标，例如 WebGoat、bWAPP、Mutillidae、PortSwigger Web Security Academy
+  本地/授权题目。
 - 增加更多可支配渗透测试工具。

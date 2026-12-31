@@ -7,7 +7,8 @@ description: "ASREProasting for Active Directory users with DONT_REQUIRE_PREAUTH
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-Users without Kerberos pre-authentication return encryptable AS-REP material — crack offline without knowing the password first.
+Users without Kerberos pre-authentication return encryptable AS-REP material —
+crack offline without knowing the password first.
 
 ## Quick Workflow
 

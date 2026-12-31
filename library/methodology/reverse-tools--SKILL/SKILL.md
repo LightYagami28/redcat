@@ -12,16 +12,21 @@ metadata:
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-Unicorn is a CPU emulator. It is the right tool when you can define memory, registers, and stop conditions yourself.
+Unicorn is a CPU emulator. It is the right tool when you can define memory,
+registers, and stop conditions yourself.
 
 ## Use Unicorn when
 
-- the target is shellcode, a decoder, checksum loop, custom VM handler, crypto primitive, or small boot stub
+- the target is shellcode, a decoder, checksum loop, custom VM handler, crypto
+  primitive, or small boot stub
 - OS behavior would be noise
-- you know or can infer load address, entry address, mapped memory, stack, registers, and inputs
+- you know or can infer load address, entry address, mapped memory, stack,
+  registers, and inputs
 - memory/register hooks are the evidence you need
 
-Do not use Unicorn as a shortcut for real userland execution. If the target needs syscalls, files, dynamic linking, registry, interrupts, or hardware peripherals, use Qiling, QEMU, or Renode instead.
+Do not use Unicorn as a shortcut for real userland execution. If the target
+needs syscalls, files, dynamic linking, registry, interrupts, or hardware
+peripherals, use Qiling, QEMU, or Renode instead.
 
 ## Setup checklist
 
@@ -43,7 +48,8 @@ Do not use Unicorn as a shortcut for real userland execution. If the target need
 | unmapped memory | identify missing mapping, import thunk, stack growth, bad pointer |
 | interrupt/syscall | stop or fake external behavior |
 
-Keep hooks narrow. Broad instruction hooks over large regions can make emulation painfully slow.
+Keep hooks narrow. Broad instruction hooks over large regions can make emulation
+painfully slow.
 
 ## Good targets
 
@@ -59,7 +65,8 @@ Keep hooks narrow. Broad instruction hooks over large regions can make emulation
 - dynamically linked application with many libc calls
 - Windows or macOS binary that needs real APIs
 - Linux service that opens files, forks, listens on sockets, or uses `/proc`
-- MCU firmware stuck in timer/UART/GPIO MMIO loops unless those reads/writes are stubbed deliberately
+- MCU firmware stuck in timer/UART/GPIO MMIO loops unless those reads/writes are
+  stubbed deliberately
 - kernel boot, drivers, or interrupt-heavy RTOS behavior
 
 ## Evidence
@@ -70,4 +77,5 @@ Keep hooks narrow. Broad instruction hooks over large regions can make emulation
 - branch or address coverage proving the target path
 - exact stubs used for external calls
 
-State clearly that the proof is CPU-level unless OS or board behavior was validated elsewhere.
+State clearly that the proof is CPU-level unless OS or board behavior was
+validated elsewhere.

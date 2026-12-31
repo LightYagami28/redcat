@@ -24,7 +24,8 @@ metadata:
 
 - 域用户凭证 (部分技术支持匿名或机器账号)
 - 工具: SharpSCCM, sccmhunter, SCCMSecrets, pxethiefy, cmloot, ntlmrelayx
-- 网络可达: MP (TCP 80/443), DP (TCP 80/443), Site DB (TCP 1433), SMS Provider (TCP 443)
+- 网络可达: MP (TCP 80/443), DP (TCP 80/443), Site DB (TCP 1433), SMS Provider (TCP
+  443)
 
 ## SCCM 架构速查表
 
@@ -347,7 +348,8 @@ sccmhunter.py admin -u "$USER" -p "$PASSWORD" -ip "$SITE_SERVER_IP"
 
 ### 5.1 CAS 自动传播
 
-在任一 Primary 站点添加的管理员会自动传播到 CAS 及所有子站点。利用 Phase 3 在一个 Primary 上执行 `add_admin` 后，等待复制同步即可控制全部站点。
+在任一 Primary 站点添加的管理员会自动传播到 CAS 及所有子站点。利用 Phase 3 在一个 Primary 上执行 `add_admin`
+后，等待复制同步即可控制全部站点。
 
 ```bash
 # 在 sccmhunter admin 会话中
@@ -408,6 +410,8 @@ ntlmrelayx.py -t "https://$REMOTE_SMS_PROVIDER/AdminService/wmi/SMS_Admin" \
 
 ## 深入参考
 
-- → [references/sccm-enumeration.md](references/sccm-enumeration.md) — SCCM 侦察方法与工具命令参考
-- → [references/credential-harvesting.md](references/credential-harvesting.md) — 秘密策略提取、NAA/任务序列/DP 凭证获取详解
+- → [references/sccm-enumeration.md](references/sccm-enumeration.md) — SCCM
+  侦察方法与工具命令参考
+- → [references/credential-harvesting.md](references/credential-harvesting.md) —
+  秘密策略提取、NAA/任务序列/DP 凭证获取详解
 - → [references/site-takeover.md](references/site-takeover.md) — 站点接管与横向移动完整攻击链

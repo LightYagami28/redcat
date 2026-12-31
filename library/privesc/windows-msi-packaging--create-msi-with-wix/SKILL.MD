@@ -7,11 +7,13 @@ description: How to create legitimate MSI installers using WiX Toolset for softw
 
 **Google how to solve the problem before giving up.**
 
-This skill covers creating legitimate Windows MSI installers using the WiX Toolset, a framework for building Windows Installer packages.
+This skill covers creating legitimate Windows MSI installers using the WiX
+Toolset, a framework for building Windows Installer packages.
 
 ## Overview
 
-The WiX Toolset is an open-source framework for creating Windows Installer packages. It uses XML-based source files that are compiled into MSI files.
+The WiX Toolset is an open-source framework for creating Windows Installer
+packages. It uses XML-based source files that are compiled into MSI files.
 
 ## Prerequisites
 
@@ -51,7 +53,8 @@ Defines where files will be installed:
 
 ### Components
 
-Group files and resources that should be installed together. Each component needs a unique GUID.
+Group files and resources that should be installed together. Each component
+needs a unique GUID.
 
 ### Features
 
@@ -102,7 +105,8 @@ This produces the final MSI installer.
 
 ## Security Considerations
 
-- Only create MSI installers for legitimate software you own or have authorization to package
+- Only create MSI installers for legitimate software you own or have
+  authorization to package
 - Ensure all included files are from trusted sources
 - Follow organizational security policies for software deployment
 - Test installers in isolated environments before production use

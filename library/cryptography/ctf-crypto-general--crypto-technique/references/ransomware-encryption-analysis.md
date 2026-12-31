@@ -2,14 +2,18 @@
 
 ## Purpose
 
-Determine how a ransomware sample encrypts data, whether key recovery is feasible, and what evidence supports or rules out decryption without paying an attacker.
+Determine how a ransomware sample encrypts data, whether key recovery is
+feasible, and what evidence supports or rules out decryption without paying an
+attacker.
 
 ## Triage workflow
 
-1. Preserve sample, encrypted files, ransom notes, logs, and memory if available.
+1. Preserve sample, encrypted files, ransom notes, logs, and memory if
+   available.
 2. Identify crypto APIs, linked libraries, and embedded constants.
 3. Locate file traversal and encryption routines.
-4. Determine key hierarchy: per-file, per-host, campaign public key, hybrid scheme.
+4. Determine key hierarchy: per-file, per-host, campaign public key, hybrid
+   scheme.
 5. Inspect randomness source and key wrapping.
 6. Test implementation weaknesses on copied evidence.
 7. Produce decryption feasibility assessment with confidence.
@@ -26,7 +30,8 @@ Determine how a ransomware sample encrypts data, whether key recovery is feasibl
 
 ## Static analysis checklist
 
-- Imports: `CryptAcquireContext`, `BCrypt*`, `CryptGenRandom`, OpenSSL EVP, libsodium, Crypto++.
+- Imports: `CryptAcquireContext`, `BCrypt*`, `CryptGenRandom`, OpenSSL EVP,
+  libsodium, Crypto++.
 - Constants: AES S-boxes, ChaCha sigma, RSA DER blobs, curve OIDs.
 - File markers: custom extension, footer/header key blobs, magic bytes.
 - Threading: worker pools encrypting file chunks.
@@ -40,7 +45,8 @@ In an isolated VM:
 1. Snapshot before execution.
 2. Feed known test files with known plaintext prefixes.
 3. Monitor file write order and metadata changes.
-4. Break on crypto API calls to capture keys, IVs, nonces, and plaintext buffers.
+4. Break on crypto API calls to capture keys, IVs, nonces, and plaintext
+   buffers.
 5. Dump process memory before exit and after encryption begins.
 6. Compare multiple encrypted outputs for nonce/IV reuse.
 
@@ -74,8 +80,10 @@ For each encrypted file sample:
 
 ## Common pitfalls
 
-- Assuming public-key encryption covers whole files; most families use hybrid crypto.
+- Assuming public-key encryption covers whole files; most families use hybrid
+  crypto.
 - Missing per-file key blobs stored at EOF.
 - Treating high entropy as proof of strong encryption.
 - Running sample without collecting memory during key generation.
-- Publishing a decryptor claim without validating file integrity after decryption.
+- Publishing a decryptor claim without validating file integrity after
+  decryption.

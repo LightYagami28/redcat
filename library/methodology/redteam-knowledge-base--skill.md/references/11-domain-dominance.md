@@ -168,7 +168,8 @@ beacon> make_token DEV\jking Password123
 
 ### Kerberos 协议要点
 
-- **KDC**（Key Distribution Center）= AS（Authentication Service）+ TGS（Ticket Granting Service）
+- **KDC**（Key Distribution Center）= AS（Authentication Service）+ TGS（Ticket
+  Granting Service）
 - **TGT**（Ticket Granting Ticket）：用户初始认证票据
 - **TGS**（Ticket Granting Service Ticket）：访问特定服务的票据
 - **SPN**（Service Principal Name）：服务实例的唯一标识符
@@ -404,7 +405,8 @@ beacon> execute-assembly SharpGPOAbuse.exe --AddComputerTask --TaskName "Update"
 
 ### SCCM 基础
 
-- System Center Configuration Manager（现 Microsoft Endpoint Configuration Manager）
+- System Center Configuration Manager（现 Microsoft Endpoint Configuration
+  Manager）
 - 用于大规模软件部署、补丁管理、操作系统部署
 - 攻击面：网络访问账户（NAA）、客户端推送安装、应用程序部署
 

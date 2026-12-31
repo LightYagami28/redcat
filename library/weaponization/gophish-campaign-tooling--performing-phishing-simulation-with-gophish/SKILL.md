@@ -58,15 +58,24 @@ mitre_f3:
 ---
 # Performing Phishing Simulation with GoPhish
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## Overview
 
-GoPhish is an open-source phishing simulation framework used by security teams to conduct authorized phishing awareness campaigns. It provides campaign management, email template creation, landing page cloning, and comprehensive reporting. This skill covers deploying GoPhish, creating realistic phishing scenarios, and analyzing campaign results to measure and improve organizational resilience.
+GoPhish is an open-source phishing simulation framework used by security teams
+to conduct authorized phishing awareness campaigns. It provides campaign
+management, email template creation, landing page cloning, and comprehensive
+reporting. This skill covers deploying GoPhish, creating realistic phishing
+scenarios, and analyzing campaign results to measure and improve organizational
+resilience.
 
 ## When to Use
 
-- When conducting security assessments that involve performing phishing simulation with gophish
+- When conducting security assessments that involve performing phishing
+  simulation with gophish
 - When following incident response procedures for related security events
 - When performing scheduled security testing or auditing activities
 - When validating security controls through hands-on testing
@@ -85,7 +94,8 @@ GoPhish is an open-source phishing simulation framework used by security teams t
 ### GoPhish Architecture
 
 - **Admin Panel**: Web UI for campaign management (default port 3333)
-- **Phishing Server**: Serves landing pages and tracks clicks (default port 80/443)
+- **Phishing Server**: Serves landing pages and tracks clicks (default port
+  80/443)
 - **SMTP Configuration**: Outbound email sending profile
 - **Campaign Engine**: Orchestrates email delivery, tracking, and reporting
 
@@ -143,14 +153,16 @@ chmod +x gophish
 
 ### Step 6: Analyze Results with process.py
 
-Use the automation script to pull campaign data via GoPhish API and generate detailed analytics reports.
+Use the automation script to pull campaign data via GoPhish API and generate
+detailed analytics reports.
 
 ## Tools & Resources
 
 - **GoPhish**: <https://getgophish.com/>
 - **GoPhish API Docs**: <https://docs.getgophish.com/api-documentation/>
 - **GoPhish GitHub**: <https://github.com/gophish/gophish>
-- **Evilginx2** (for advanced AiTM testing): <https://github.com/kgretzky/evilginx2>
+- **Evilginx2** (for advanced AiTM testing):
+  <https://github.com/kgretzky/evilginx2>
 - **King Phisher**: <https://github.com/rsmusllp/king-phisher>
 
 ## Validation

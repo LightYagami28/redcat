@@ -46,7 +46,9 @@
 
 ## References
 
-- [Diamond Model Paper](https://www.activeresponse.org/wp-content/uploads/2013/07/diamond.pdf)
-- [STIX Infrastructure](https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_jo3k1o6lr9)
+- [Diamond Model
+  Paper](https://www.activeresponse.org/wp-content/uploads/2013/07/diamond.pdf)
+- [STIX
+  Infrastructure](https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_jo3k1o6lr9)
 - [JARM](https://github.com/salesforce/jarm)
 - [JA3/JA3S](https://github.com/salesforce/ja3)

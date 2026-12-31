@@ -1,6 +1,7 @@
 # CSRF Token Validation Bypass Techniques
 
-**Severity:** P2 for state-changing endpoints (email/password, settings). P3–P4 for low-impact.
+**Severity:** P2 for state-changing endpoints (email/password, settings). P3–P4
+for low-impact.
 
 ## Indicators
 
@@ -92,7 +93,8 @@ X-CSRF-Token: arbitrary_value_123
 new_password=attacker_password&confirm_password=attacker_password
 ```
 
-**Cookie injection alternatives:** subdomain XSS → `document.cookie`, CRLF injection, related-domain control.
+**Cookie injection alternatives:** subdomain XSS → `document.cookie`, CRLF
+injection, related-domain control.
 
 ---
 
@@ -118,7 +120,8 @@ Cookie: session=victim_session
 email=attacker@evil.com&csrf_token=
 ```
 
-Server applies change before validation → email changed despite "Invalid CSRF token" error.
+Server applies change before validation → email changed despite "Invalid CSRF
+token" error.
 
 ```html
 <style>
@@ -151,11 +154,13 @@ Server applies change before validation → email changed despite "Invalid CSRF 
 - HPP exploits backend-specific first/last parameter selection.
 - Validate BEFORE acting — never after.
 - Developer/API interfaces often weaker protection.
-- CORS, subdomain XSS, CRLF elevate double-submit from theoretical to exploitable.
+- CORS, subdomain XSS, CRLF elevate double-submit from theoretical to
+  exploitable.
 
 ### Remediation
 
-- Synchronizer Token: random per-session, server-side storage, required on all state-changing requests, reject missing/empty/invalid.
+- Synchronizer Token: random per-session, server-side storage, required on all
+  state-changing requests, reject missing/empty/invalid.
 - Bind to session, verify server-side — not cookie-vs-header match.
 - `SameSite=Strict` or `Lax` as secondary layer.
 - `X-Frame-Options: DENY` or `frame-ancestors 'none'`.

@@ -20,7 +20,8 @@ codesign --help
 
 ### Linux
 
-`otool`/`codesign`/`plutil`/`PlistBuddy`/`lipo` are macOS-only — **but the skill does not require
+`otool`/`codesign`/`plutil`/`PlistBuddy`/`lipo` are macOS-only — **but the skill
+does not require
 them on Linux.** The scripts auto-fallback to cross-platform equivalents:
 
 | macOS-only tool | Linux / cross-platform fallback used by the skill |
@@ -31,7 +32,8 @@ them on Linux.** The scripts auto-fallback to cross-platform equivalents:
 | `nm` | `nm` from **binutils** (often present on Linux); `ipsw macho info -n` otherwise |
 | `plutil` / `PlistBuddy` | `python3` plistlib (binary-plist capable) or `plistutil` (**libplist**) |
 
-So on Linux install **`ipsw`** (the cross-platform backbone), **`binutils`** (`strings`/`nm`),
+So on Linux install **`ipsw`** (the cross-platform backbone), **`binutils`**
+(`strings`/`nm`),
 and a plist reader (**`libplist-utils`** or just **`python3`**):
 
 ```bash
@@ -47,8 +49,10 @@ sudo pacman -S binutils libplist
 sudo dnf install binutils libplist
 ```
 
-Or let the installer handle it: `scripts/install-dep.sh xcode-cli-tools` installs `binutils` +
-`libplist` on Linux, and `scripts/install-dep.sh libplist` installs just the plist reader.
+Or let the installer handle it: `scripts/install-dep.sh xcode-cli-tools`
+installs `binutils` +
+`libplist` on Linux, and `scripts/install-dep.sh libplist` installs just the
+plist reader.
 
 > **Tip**: `check-deps.sh` exits 0 on Linux once `ipsw` + `strings` + a plist reader are present;
 > `otool`/`codesign`/`lipo` are reported as `INSTALL_OPTIONAL`, not required.
@@ -57,7 +61,10 @@ Or let the installer handle it: `scripts/install-dep.sh xcode-cli-tools` install
 
 ## ipsw (primary tool — includes class-dump)
 
-`ipsw` (blacktop/ipsw) is a comprehensive iOS/macOS research toolkit that includes class-dump functionality, dyld shared cache analysis, Mach-O inspection, and much more. It replaces the legacy `class-dump` tool with better Swift support and active maintenance.
+`ipsw` (blacktop/ipsw) is a comprehensive iOS/macOS research toolkit that
+includes class-dump functionality, dyld shared cache analysis, Mach-O
+inspection, and much more. It replaces the legacy `class-dump` tool with better
+Swift support and active maintenance.
 
 ### Option 1: Homebrew (recommended)
 
@@ -86,21 +93,28 @@ ipsw version
 ### Key features
 
 - **class-dump**: Extract Objective-C and Swift headers (`ipsw class-dump`)
-- **dyld shared cache**: Analyze and extract from dyld shared caches (`ipsw dyld`)
-- **Mach-O analysis**: Inspect segments, symbols, imports, ObjC metadata (`ipsw macho`)
+- **dyld shared cache**: Analyze and extract from dyld shared caches (`ipsw
+  dyld`)
+- **Mach-O analysis**: Inspect segments, symbols, imports, ObjC metadata (`ipsw
+  macho`)
 - **Disassembly**: Disassemble functions and symbols (`ipsw disass`)
 - **IPSW firmware**: Download and analyze iOS firmware files (`ipsw download`)
 
 ### Limitations
 
-- **Encrypted binaries**: Cannot process encrypted (FairPlay DRM) binaries. Decrypt first (e.g., via `frida-ios-dump`, `Clutch`, or `bfdecrypt` on a jailbroken device).
-- **Pure Swift apps**: While ipsw has better Swift support than legacy class-dump, some pure Swift types may not appear. Use `nm` + `swift-demangle` for full symbol analysis.
+- **Encrypted binaries**: Cannot process encrypted (FairPlay DRM) binaries.
+  Decrypt first (e.g., via `frida-ios-dump`, `Clutch`, or `bfdecrypt` on a
+  jailbroken device).
+- **Pure Swift apps**: While ipsw has better Swift support than legacy
+  class-dump, some pure Swift types may not appear. Use `nm` + `swift-demangle`
+  for full symbol analysis.
 
 ---
 
 ## jtool2 (optional, recommended)
 
-jtool2 is a comprehensive Mach-O analyzer, replacement for otool, nm, and codesign.
+jtool2 is a comprehensive Mach-O analyzer, replacement for otool, nm, and
+codesign.
 
 ### Download
 
@@ -146,7 +160,8 @@ frida --version
 
 ### Usage for iOS
 
-Requires a jailbroken device with `frida-server` running, or a repackaged app with `FridaGadget.dylib`:
+Requires a jailbroken device with `frida-server` running, or a repackaged app
+with `FridaGadget.dylib`:
 
 ```bash
 # List running processes on USB device
@@ -209,7 +224,8 @@ idevicecrashreport -e ./crashlogs/
 
 ### swift-demangle
 
-Demangles Swift symbols to human-readable names. Included with the Swift toolchain.
+Demangles Swift symbols to human-readable names. Included with the Swift
+toolchain.
 
 ```bash
 # macOS (included with Xcode)
@@ -258,7 +274,8 @@ NSA's open-source reverse engineering suite with iOS support:
 3. Import the Mach-O binary
 4. Auto-analyze
 
-Ghidra provides full decompilation to C-like pseudocode, which is invaluable for complex analysis.
+Ghidra provides full decompilation to C-like pseudocode, which is invaluable for
+complex analysis.
 
 ---
 

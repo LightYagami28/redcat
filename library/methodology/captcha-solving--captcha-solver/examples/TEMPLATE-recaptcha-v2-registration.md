@@ -1,11 +1,16 @@
 # Template — Unblock `account-provisioner` Step 2 on a reCAPTCHA v2 Page
 
-Concrete walkthrough for the common case: target signup form gated by reCAPTCHA v2, calling skill is `account-provisioner`. Both transport paths shown side-by-side. Values below are placeholders — swap in the real target URL, form field names, and success signals for the program you are authorised to test.
+Concrete walkthrough for the common case: target signup form gated by reCAPTCHA
+v2, calling skill is `account-provisioner`. Both transport paths shown
+side-by-side. Values below are placeholders — swap in the real target URL, form
+field names, and success signals for the program you are authorised to test.
 
 ## Pre-conditions
 
-- `CAPSOLVER_API_KEY` env set OR `~/.claude/config/secrets.json` has `capsolver.apiKey`
-- Chrome-devtools daemon proxying through Caido (`account-provisioner/SKILL.md:649-657`)
+- `CAPSOLVER_API_KEY` env set OR `~/.claude/config/secrets.json` has
+  `capsolver.apiKey`
+- Chrome-devtools daemon proxying through Caido
+  (`account-provisioner/SKILL.md:649-657`)
 - Synthetic identity already generated per `account-provisioner` Step 1
 
 ## Variables
@@ -37,7 +42,8 @@ PROBE=$(chrome-devtools evaluate_script "
 SITEKEY=$(echo "$PROBE" | python3 -c 'import sys,json; print(json.load(sys.stdin)["sitekey"])')
 ```
 
-Empty `SITEKEY` → page does not use reCAPTCHA v2; re-run pre-flight against Turnstile / AWS WAF probes.
+Empty `SITEKEY` → page does not use reCAPTCHA v2; re-run pre-flight against
+Turnstile / AWS WAF probes.
 
 ## Step B — Solve (UA-pinned)
 
@@ -63,7 +69,8 @@ SOLVER_UA=$(echo "$TOKEN_JSON" | python3 -c 'import sys,json; print(json.load(sy
 
 ## Step C1 — curl path (form-encoded)
 
-Two-step pattern for the common case where the target issues a per-form CSRF token bound to the session cookie:
+Two-step pattern for the common case where the target issues a per-form CSRF
+token bound to the session cookie:
 
 ```bash
 JAR=/tmp/cap-signup-jar.txt
@@ -100,13 +107,21 @@ curl -s -A "$UA" -b "$JAR" -c "$JAR" \
 grep -i '^location:' "$HDR"
 ```
 
-Success indicators: a `3xx` redirect (commonly `HTTP/2 303`) whose `location:` points at the target's email-confirmation route; the verification email is then readable via `openhunt mail list` (match the `To:` plus-alias assigned in Step 1), then `openhunt mail read <id>`.
+Success indicators: a `3xx` redirect (commonly `HTTP/2 303`) whose `location:`
+points at the target's email-confirmation route; the verification email is then
+readable via `openhunt mail list` (match the `To:` plus-alias assigned in Step
+1), then `openhunt mail read <id>`.
 
-If the response says `CSRF token invalid`, the CSRF expired between GET and POST (solve took too long). Re-GET to refresh CSRF; the captcha token is still good for ~2 minutes.
+If the response says `CSRF token invalid`, the CSRF expired between GET and POST
+(solve took too long). Re-GET to refresh CSRF; the captcha token is still good
+for ~2 minutes.
 
 ## Step C2 — chrome-devtools path
 
-Chrome must be launched with `--user-agent="$UA"` so its UA matches the solver's. Stage the token via a small set-script first, then a single fill+submit script (keeps the per-call source size manageable for 2k-char tokens). Adapt the selectors to the target form:
+Chrome must be launched with `--user-agent="$UA"` so its UA matches the
+solver's. Stage the token via a small set-script first, then a single
+fill+submit script (keeps the per-call source size manageable for 2k-char
+tokens). Adapt the selectors to the target form:
 
 ```javascript
 // Set 1: stage token into window.__capToken
@@ -156,18 +171,24 @@ async () => {
 
 Then `chrome-devtools wait_for "<confirmation-page heading or route>"`.
 
-Success indicators: page transitions to the target's email-confirmation route; `chrome-devtools list_network_requests` shows the signup POST returning a `3xx`.
+Success indicators: page transitions to the target's email-confirmation route;
+`chrome-devtools list_network_requests` shows the signup POST returning a `3xx`.
 
 ## Step D — Continue `account-provisioner`
 
-Hand control back to `account-provisioner` Step 3 (email verification via `openhunt mail`). Skill resumes its normal flow.
+Hand control back to `account-provisioner` Step 3 (email verification via
+`openhunt mail`). Skill resumes its normal flow.
 
 ## Failure handoff
 
-Solver exit != 0 OR target rejects token after 3 retries → fire `account-provisioner` Step 7c MANUAL INTERVENTION webhook with `BLOCKER` set to a backtick-wrapped reason such as:
+Solver exit != 0 OR target rejects token after 3 retries → fire
+`account-provisioner` Step 7c MANUAL INTERVENTION webhook with `BLOCKER` set to
+a backtick-wrapped reason such as:
 
 ```text
 Captcha solver returned no token after 3 attempts for `$TARGET_URL`: <reason from JSON>
 ```
 
-If target rejects WITH a valid solver token (server msg like `"Please verify that you aren't a bot"`), check UA pinning first — most common cause. Re-solve and re-submit with the same `$UA` on both legs before escalating.
+If target rejects WITH a valid solver token (server msg like `"Please verify
+that you aren't a bot"`), check UA pinning first — most common cause. Re-solve
+and re-submit with the same `$UA` on both legs before escalating.

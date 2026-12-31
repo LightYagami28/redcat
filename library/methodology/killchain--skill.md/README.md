@@ -1,7 +1,8 @@
 # 🔐 SecSkills — 渗透测试实战技能
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-Skill-orange)](https://claude.ai/code)
+[![Claude
+Code](https://img.shields.io/badge/Claude%20Code-Skill-orange)](https://claude.ai/code)
 [![Version](https://img.shields.io/badge/version-1.1.0-green.svg)]()
 [![Stars](https://img.shields.io/badge/⭐_Star-支持本项目-yellow)]()
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)]()

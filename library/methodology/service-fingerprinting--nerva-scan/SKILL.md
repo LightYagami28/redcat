@@ -10,7 +10,8 @@ metadata:
 
 > 放弃之前，先谷歌一下如何解决这个问题。
 
-nerva 是 Praetorian 出品的服务指纹识别工具（fingerprintx 升级版）。核心优势：**120+ 协议** + **TCP/UDP/SCTP 多传输层** + **丰富元数据提取**。
+nerva 是 Praetorian 出品的服务指纹识别工具（fingerprintx 升级版）。核心优势：**120+ 协议** +
+**TCP/UDP/SCTP 多传输层** + **丰富元数据提取**。
 
 项目地址：<https://github.com/praetorian-inc/nerva>
 

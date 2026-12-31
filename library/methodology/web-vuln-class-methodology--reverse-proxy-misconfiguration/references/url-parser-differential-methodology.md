@@ -1,19 +1,25 @@
 # URL Parser Differential Methodology
 
-Systematic testing for CDN, WAF, reverse proxy, and application URL parser disagreements. When request passes through multiple layers, each layer parses URL independently. Disagreements between parsers create security gaps that bypass access controls, WAF rules, and routing decisions.
+Systematic testing for CDN, WAF, reverse proxy, and application URL parser
+disagreements. When request passes through multiple layers, each layer parses
+URL independently. Disagreements between parsers create security gaps that
+bypass access controls, WAF rules, and routing decisions.
 
 ## Core Concept
 
-Typical request path: **Client → CDN → WAF → Reverse Proxy → Application Server**
+Typical request path: **Client → CDN → WAF → Reverse Proxy → Application
+Server**
 
 Each layer may:
 
 - Decode URL encoding at different stages
 - Normalize path traversal sequences differently
-- Handle special characters (semicolons, null bytes, backslashes) according to its own rules
+- Handle special characters (semicolons, null bytes, backslashes) according to
+  its own rules
 - Apply access control based on its own interpretation of path
 
-If WAF sees benign path but application resolves it to protected resource, WAF is bypassed.
+If WAF sees benign path but application resolves it to protected resource, WAF
+is bypassed.
 
 ## Parser Components to Test
 
@@ -24,7 +30,8 @@ If WAF sees benign path but application resolves it to protected resource, WAF i
 - WAF sees `/api/../admin` → matches `/api/` rule → allows
 - Application resolves to `/admin` → serves protected content
 
-Test: Request `/allowed-path/../protected-path` and observe whether protected resource is returned.
+Test: Request `/allowed-path/../protected-path` and observe whether protected
+resource is returned.
 
 ### Double Encoding
 
@@ -33,16 +40,20 @@ Test: Request `/allowed-path/../protected-path` and observe whether protected re
 - WAF sees `%2e%2e%2f` (single decode) — not path traversal
 - Application decodes twice → `../admin`
 
-Test: Double-encode path traversal characters and compare responses to single-encoded and plaintext versions.
+Test: Double-encode path traversal characters and compare responses to
+single-encoded and plaintext versions.
 
 ### Semicolon Path Parameters
 
 `/admin;.css` or `/admin;foo=bar`
 
-- Tomcat, Spring, and some Java servers treat `;` as path parameter separator, stripping everything after it for routing. Request routes to `/admin`.
-- WAF or CDN may see `.css` extension and classify this as static asset request, skipping inspection or routing to static file handler.
+- Tomcat, Spring, and some Java servers treat `;` as path parameter separator,
+  stripping everything after it for routing. Request routes to `/admin`.
+- WAF or CDN may see `.css` extension and classify this as static asset request,
+  skipping inspection or routing to static file handler.
 
-Test: Append `;.css`, `;.js`, `;.png` to protected paths. Also test `/protected;/allowed` to see if semicolon causes path truncation.
+Test: Append `;.css`, `;.js`, `;.png` to protected paths. Also test
+`/protected;/allowed` to see if semicolon causes path truncation.
 
 ### Null Byte Injection
 
@@ -57,7 +68,8 @@ Test: Insert `%00` before file extensions on protected paths.
 
 Fullwidth characters that normalize to ASCII equivalents:
 
-- `%EF%BC%8F` = fullwidth solidus (/) — may normalize to `/` by application but not by WAF
+- `%EF%BC%8F` = fullwidth solidus (/) — may normalize to `/` by application but
+  not by WAF
 - `%EF%BC%AE` = fullwidth Latin capital letter N
 - Overlong UTF-8 sequences: `%C0%AF` = overlong encoding of `/`
 
@@ -79,7 +91,8 @@ Test: Insert `%23` in paths to see if it causes routing divergence.
 - IIS and Windows-based servers treat `\` as path separator (equivalent to `/`)
 - Unix-based proxies and WAFs treat `\` as regular character
 
-Test: Replace `/` with `\` or `%5C` on paths behind Windows backend but Unix-based proxy.
+Test: Replace `/` with `\` or `%5C` on paths behind Windows backend but
+Unix-based proxy.
 
 ### Path Merging (Double Slash)
 
@@ -94,7 +107,8 @@ Test: Request protected paths with varying numbers of leading slashes.
 
 `/Admin` vs `/admin` vs `/ADMIN`
 
-- WAF rules may be case-insensitive but backend is case-sensitive (or vice versa)
+- WAF rules may be case-insensitive but backend is case-sensitive (or vice
+  versa)
 - IIS is case-insensitive; most Unix backends are case-sensitive
 
 Test: Vary case of protected path components.
@@ -114,16 +128,22 @@ Test: Append each trailing character to protected paths.
 
 Determine which components are in request path:
 
-- **CDN**: Cloudflare (`cf-ray`), Akamai (`X-Akamai-*`), CloudFront (`x-amz-cf-id`), Fastly (`X-Served-By`)
-- **WAF**: AWS WAF, Cloudflare WAF, Imperva, F5 ASM — check for WAF-specific block pages
-- **Reverse Proxy**: Nginx (`server: nginx`), Apache (`server: Apache`), HAProxy (`Via`), Envoy
-- **Application Server**: Tomcat, Express.js, Django, Flask, Spring, IIS, ASP.NET
+- **CDN**: Cloudflare (`cf-ray`), Akamai (`X-Akamai-*`), CloudFront
+  (`x-amz-cf-id`), Fastly (`X-Served-By`)
+- **WAF**: AWS WAF, Cloudflare WAF, Imperva, F5 ASM — check for WAF-specific
+  block pages
+- **Reverse Proxy**: Nginx (`server: nginx`), Apache (`server: Apache`), HAProxy
+  (`Via`), Envoy
+- **Application Server**: Tomcat, Express.js, Django, Flask, Spring, IIS,
+  ASP.NET
 
 ### Step 2: Map Access-Controlled Paths
 
-- Request common protected paths: `/admin`, `/internal`, `/api/admin`, `/debug`, `/metrics`
+- Request common protected paths: `/admin`, `/internal`, `/api/admin`, `/debug`,
+  `/metrics`
 - Record 403/401 responses and layer returning them (proxy vs application)
-- Note whether error page is from WAF, proxy, or application — this reveals where ACL is enforced
+- Note whether error page is from WAF, proxy, or application — this reveals
+  where ACL is enforced
 
 ### Step 3: Test All Parser Differentials
 
@@ -169,7 +189,10 @@ Chain multiple techniques when single techniques don't work:
 
 ## Tools
 
-- **bypass-url-parser**: Automated URL normalization testing across proxy/app combinations
-- **Burp Suite**: Intruder with URL encoding variations; use "URL-encoded characters" payload processing rule
+- **bypass-url-parser**: Automated URL normalization testing across proxy/app
+  combinations
+- **Burp Suite**: Intruder with URL encoding variations; use "URL-encoded
+  characters" payload processing rule
 - **ffuf**: Fuzz protected paths with wordlist of parser differential payloads
-- **Param Miner** (Burp extension): Discovers unkeyed inputs that may be parsed differently by each layer
+- **Param Miner** (Burp extension): Discovers unkeyed inputs that may be parsed
+  differently by each layer

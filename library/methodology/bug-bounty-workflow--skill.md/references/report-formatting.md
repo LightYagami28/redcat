@@ -1,6 +1,7 @@
 # Report Formatting Guide
 
-Format the final output based on the target platform. Default to Generic if no platform is specified.
+Format the final output based on the target platform. Default to Generic if no
+platform is specified.
 
 ---
 

@@ -5,7 +5,10 @@ description: Write a new SecSkills skill end to end — choosing the plugin buck
 
 # Authoring Security Skills
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 A skill earns its context budget by carrying what the model would otherwise get
 wrong. The model already knows what `nmap -sV` does. It does not reliably hold

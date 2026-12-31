@@ -2,13 +2,18 @@
 
 ## Overview
 
-Prisma (Node.js ORM) filter syntax gives attackers more SQL control than ORMs like Django. App passing user input directly to Prisma's `where` → attackers traverse relations and extract sensitive fields via boolean-blind/time-based blind — no raw SQL needed. Affects any version when filter params exposed.
+Prisma (Node.js ORM) filter syntax gives attackers more SQL control than ORMs
+like Django. App passing user input directly to Prisma's `where` → attackers
+traverse relations and extract sensitive fields via boolean-blind/time-based
+blind — no raw SQL needed. Affects any version when filter params exposed.
 
 ## Indicators of Vulnerability
 
 - API accepts JSON filter objects (`{"filter": {...}}`)
-- Nested relation traversal returns no errors — adding `.employees.some.password` produces valid response, not 400
-- Different `startsWith` values → different result counts/sizes (boolean feedback)
+- Nested relation traversal returns no errors — adding
+  `.employees.some.password` produces valid response, not 400
+- Different `startsWith` values → different result counts/sizes (boolean
+  feedback)
 - Prisma error messages: `PrismaClientValidationError`
 - Node.js + Prisma (response headers/error msgs/fingerprinting)
 
@@ -46,7 +51,8 @@ app.get('/users', async (req) => {
 }
 ```
 
-Iterate `startsWith` per char (a-z, 0-9, special) → enumerate hash of any user reachable via relation graph.
+Iterate `startsWith` per char (a-z, 0-9, special) → enumerate hash of any user
+reachable via relation graph.
 
 ### 3. Many-to-Many Traversal
 
@@ -103,7 +109,8 @@ PostgreSQL planner timing payload — `_count` runs only when `startsWith` TRUE:
 }
 ```
 
-`startsWith` TRUE → `_count` subquery runs → delay. FALSE → planner short-circuits → fast.
+`startsWith` TRUE → `_count` subquery runs → delay. FALSE → planner
+short-circuits → fast.
 
 ### 5. Automated Extraction via plormber
 
@@ -150,13 +157,15 @@ GET /api/v1/users/?filter[password__startswith]=a HTTP/1.1
 # → WHERE password LIKE 'a%'
 ```
 
-Key Django operators: `__startswith`, `__regex`, `__in`, `__gt`/`__lt`, `__icontains`
+Key Django operators: `__startswith`, `__regex`, `__in`, `__gt`/`__lt`,
+`__icontains`
 
 ## Validation
 
 **CONFIRM:** Two `startsWith` probes with different chars, compare size/timing.
 
-**EXPLOIT:** `plormber` or manual iteration to extract full hash, reset token, or API key.
+**EXPLOIT:** `plormber` or manual iteration to extract full hash, reset token,
+or API key.
 
 **What this enables:**
 
@@ -167,7 +176,10 @@ Key Django operators: `__startswith`, `__regex`, `__in`, `__gt`/`__lt`, `__icont
 
 ## Key Takeaways
 
-- ORMs passing user-controlled filter objects expose full ORM filtering syntax — relational traversal, aggregation. Not raw SQLi but equivalent effect
-- Any endpoint accepting structured filter objects: Node.js/Prisma, DRF with `django-filter`, Rails+Ransack
+- ORMs passing user-controlled filter objects expose full ORM filtering syntax —
+  relational traversal, aggregation. Not raw SQLi but equivalent effect
+- Any endpoint accepting structured filter objects: Node.js/Prisma, DRF with
+  `django-filter`, Rails+Ransack
 - P1 if hashes/reset tokens/secrets extractable. P3 for non-sensitive metadata
-- Mitigation: explicit allowlists for fields/relations in user filters; never raw input to ORM
+- Mitigation: explicit allowlists for fields/relations in user filters; never
+  raw input to ORM

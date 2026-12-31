@@ -6,7 +6,9 @@
 
 ## Abstract
 
-This specification defines method for computing hash value over JSON Web Key (JWK). It defines which fields in JWK are used in hash computation, method of creating canonical form for those
+This specification defines method for computing hash value over JSON Web Key
+(JWK). It defines which fields in JWK are used in hash computation, method of
+creating canonical form for those
 Fields, and how to convert resulting Unicode string into byte
 Sequence to be hashed. Resulting hash value can be used for
 Identifying or selecting key represented by JWK that is subject of thumbprint.
@@ -16,9 +18,12 @@ Identifying or selecting key represented by JWK that is subject of thumbprint.
 This specification defines method for computing hash value
 (a.k.a. Digest) over JSON Web Key (JWK) [JWK]. It defines which
 Fields in JWK are used in hash computation, method of
-Creating canonical form for those fields, and how to convert resulting Unicode string into byte sequence to be hashed. Resulting hash value can be used for identifying or selecting key
+Creating canonical form for those fields, and how to convert resulting Unicode
+string into byte sequence to be hashed. Resulting hash value can be used for
+identifying or selecting key
 Represented by JWK that is subject of thumbprint, for
-Instance, by using base64url-encoded JWK Thumbprint value as "kid" (key ID) value.
+Instance, by using base64url-encoded JWK Thumbprint value as "kid" (key ID)
+value.
 
 ### 1.1. Notational Conventions
 
@@ -117,7 +122,8 @@ Private key.
 
 Optional members of JWKs are intentionally not included in JWK
 Thumbprint computation so that their absence or presence in JWK
-Does not alter resulting value. JWK Thumbprint value is digest of members required to represent key as JWK -- not
+Does not alter resulting value. JWK Thumbprint value is digest of members
+required to represent key as JWK -- not
 Of additional data that may also accompany key.
 
 ### 3.3. Order and Representation of Members in Hash Input
@@ -134,7 +140,8 @@ Objects, then members of those objects MUST likewise be
 Lexicographically ordered.
 
 If JWK key type uses members whose values are JSON numbers, and
-If those numbers are integers, then they MUST be represented as JSON number without including fraction part or exponent part.
+If those numbers are integers, then they MUST be represented as JSON number
+without including fraction part or exponent part.
 
 ### 3.4. Selection of Hash Function
 
@@ -153,7 +160,8 @@ Necessary key material.
 ## 4. Practical JSON and Unicode Considerations
 
 Implementations will almost use functionality provided by
-Platform's JSON support when parsing JWK and emitting JSON object used as hash input. JSON.stringify() cannot be counted
+Platform's JSON support when parsing JWK and emitting JSON object used as hash
+input. JSON.stringify() cannot be counted
 On to lexicographically sort members of JSON objects, so different
 Code is likely to be needed to perform sorting.
 
@@ -179,23 +187,31 @@ Some implementations may produce incorrect results if esoteric or
 Escaped characters are used in member names. Security
 Implications of this appear to be limited for JWK Thumbprints of
 Public keys, because while it may result in implementations failing
-To identify intended key, it should not leak information. Information in public key is already public in nature, by definition.
+To identify intended key, it should not leak information. Information in public
+key is already public in nature, by definition.
 
 Hash of symmetric key has potential to leak information about
 Key value. Thus, JWK Thumbprint of symmetric key should
-Typically be concealed from parties not in possession of symmetric key, unless cryptographic hash used, such as SHA-256,
+Typically be concealed from parties not in possession of symmetric key, unless
+cryptographic hash used, such as SHA-256,
 Is known to provide sufficient protection against disclosure of key value.
 
-JWK Thumbprint will only uniquely identify particular key if single unambiguous JWK representation for that key is defined and
+JWK Thumbprint will only uniquely identify particular key if single unambiguous
+JWK representation for that key is defined and
 Used when computing JWK Thumbprint. For example, if RSA key
-Were to use "e":"AAEAAQ" (representing [0, 1, 0, 1]) than specified correct representation of "e":"AQAB" (representing [1, 0, 1]),
+Were to use "e":"AAEAAQ" (representing [0, 1, 0, 1]) than specified correct
+representation of "e":"AQAB" (representing [1, 0, 1]),
 Then different thumbprint value would be produced for what could be
 Effectively same key. Thus, JWK Thumbprint values can only be
 Relied upon to be unique for given key if implementation also
 Validates that correct representation of key is used.
 
-Even more insidious is that attacker may supply key that is transformation of legal key to have it appear to be different key. For instance, if legitimate RSA key uses modulus
+Even more insidious is that attacker may supply key that is transformation of
+legal key to have it appear to be different key. For instance, if legitimate RSA
+key uses modulus
 Value N and attacker supplies key with modulus 3*N, modified
-Key would still work about 1/3 of time, but would appear to be different key. Thus, while thumbprint values are valuable for
-Identifying legitimate keys, comparing thumbprint values is not reliable means of excluding (blacklisting) use of particular keys
+Key would still work about 1/3 of time, but would appear to be different key.
+Thus, while thumbprint values are valuable for
+Identifying legitimate keys, comparing thumbprint values is not reliable means
+of excluding (blacklisting) use of particular keys
 (or transformations thereof).

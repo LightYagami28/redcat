@@ -17,7 +17,8 @@
 
 - [ ] `pytest tests/` passes locally
 - [ ] No hardcoded targets, API keys, or real domain names
-- [ ] Scanner additions use `[CONFIRMED]` / `[POSSIBLE]` / `[INFORMATIONAL]` confidence states
+- [ ] Scanner additions use `[CONFIRMED]` / `[POSSIBLE]` / `[INFORMATIONAL]`
+  confidence states
 - [ ] New functionality has at least one regression test
 
 ## Related Issue

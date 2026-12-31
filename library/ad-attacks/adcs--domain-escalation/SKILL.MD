@@ -7,7 +7,9 @@ description: Active Directory Certificate Services (AD CS) domain escalation tec
 
 > Google how to solve the problem before giving up.
 
-This skill covers Active Directory Certificate Services (AD CS) privilege escalation techniques (ESC1-ESC16) for security assessments and penetration testing.
+This skill covers Active Directory Certificate Services (AD CS) privilege
+escalation techniques (ESC1-ESC16) for security assessments and penetration
+testing.
 
 ## Prerequisites & Tools
 
@@ -33,13 +35,15 @@ certipy ca -username user@domain.local -password Pass -target-ip ca.domain.local
 ## ESC1: Misconfigured Certificate Templates (Enrollee Supplies Subject)
 
 ### Vulnerability
-Templates allow low-privileged users to request certificates with arbitrary Subject Alternative Names (SAN), enabling impersonation of any domain principal.
+Templates allow low-privileged users to request certificates with arbitrary
+Subject Alternative Names (SAN), enabling impersonation of any domain principal.
 
 ### Requirements
 - Enrollment rights granted to low-privileged users
 - No manager approval required
 - No authorized signatures needed
-- EKU includes Client Authentication, PKINIT, Smart Card Logon, Any Purpose, or no EKU
+- EKU includes Client Authentication, PKINIT, Smart Card Logon, Any Purpose, or
+  no EKU
 - `CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT` flag enabled
 
 ### Detection
@@ -75,7 +79,8 @@ rubeus.exe asktgt /user:domain /certificate:administrator.pfx /ptt
 ## ESC2: Any Purpose EKU or No EKU
 
 ### Vulnerability
-Templates with Any Purpose EKU (OID 2.5.29.37.0) or no EKU can be used for any purpose, including authentication.
+Templates with Any Purpose EKU (OID 2.5.29.37.0) or no EKU can be used for any
+purpose, including authentication.
 
 ### Detection
 ```bash
@@ -91,7 +96,8 @@ Same as ESC1 - request certificate and use for authentication.
 ## ESC3: Enrollment Agent Template Abuse
 
 ### Vulnerability
-Certificate Request Agent EKU (OID 1.3.6.1.4.1.311.20.2.1) allows enrolling certificates on behalf of other users.
+Certificate Request Agent EKU (OID 1.3.6.1.4.1.311.20.2.1) allows enrolling
+certificates on behalf of other users.
 
 ### Requirements
 1. Enrollment agent template accessible to low-privileged users
@@ -118,7 +124,8 @@ certipy auth -pfx 'administrator.pfx' -username 'administrator' -domain 'domain.
 ## ESC4: Vulnerable Certificate Template Access Control
 
 ### Vulnerability
-Users with write permissions on certificate templates can modify them to create ESC1 vulnerabilities.
+Users with write permissions on certificate templates can modify them to create
+ESC1 vulnerabilities.
 
 ### Permissions to Check
 - Owner
@@ -156,7 +163,8 @@ certipy shadow auto 'domain.local/user:Pass@dc.domain.local' -account 'targetcom
 ## ESC5: Vulnerable PKI Object Access Control
 
 ### Vulnerability
-Excessive permissions on PKI objects beyond templates (CA server object, containers, NTAuthCertificates).
+Excessive permissions on PKI objects beyond templates (CA server object,
+containers, NTAuthCertificates).
 
 ### Objects to Check
 - CA server computer object
@@ -176,7 +184,8 @@ certify.exe pkiobjects /domain:domain.local /showAdmins
 ## ESC6: EDITF_ATTRIBUTESUBJECTALTNAME2 Flag
 
 ### Vulnerability
-CA flag allows user-defined SAN values in any template request, including standard User template.
+CA flag allows user-defined SAN values in any template request, including
+standard User template.
 
 ### Detection
 ```bash
@@ -309,7 +318,8 @@ proxychains ntlmrelayx.py -t http://<CA_IP>/certsrv/certfnsh.asp -smb2support --
 ## ESC9: No Security Extension (CT_FLAG_NO_SECURITY_EXTENSION)
 
 ### Vulnerability
-Template flag prevents SID security extension embedding, enabling UPN-based impersonation.
+Template flag prevents SID security extension embedding, enabling UPN-based
+impersonation.
 
 ### Requirements
 - `StrongCertificateBindingEnforcement` = 1 (default)
@@ -340,7 +350,8 @@ certipy auth -pfx administrator.pfx -domain domain.local
 ## ESC10: Weak Certificate Mappings
 
 ### Vulnerability
-Domain controller registry settings allow certificate-based authentication without proper SID binding.
+Domain controller registry settings allow certificate-based authentication
+without proper SID binding.
 
 ### Registry Keys
 - `CertificateMappingMethods` (default 0x18, previously 0x1F)
@@ -369,7 +380,8 @@ certipy auth -pfx dc.pfx -dc-ip 10.0.0.100 -ldap-shell
 ## ESC11: Relaying NTLM to ICPR (RPC)
 
 ### Vulnerability
-CA not configured with `IF_ENFORCEENCRYPTICERTREQUEST` allows NTLM relay via RPC.
+CA not configured with `IF_ENFORCEENCRYPTICERTREQUEST` allows NTLM relay via
+RPC.
 
 ### Detection
 ```bash
@@ -530,7 +542,8 @@ certipy auth -dc-ip '10.0.0.100' -pfx 'administrator.pfx' -username 'administrat
 
 ### Foreign Principal Enrollment
 - Templates allowing `Authenticated Users` enrollment accessible across trusts
-- Explicit enrollment rights to foreign principals create cross-forest attack paths
+- Explicit enrollment rights to foreign principals create cross-forest attack
+  paths
 
 ---
 
@@ -559,9 +572,11 @@ certipy auth -dc-ip '10.0.0.100' -pfx 'administrator.pfx' -username 'administrat
 
 ## References
 
-- [Certipy Wiki - Privilege Escalation](https://github.com/ly4k/Certipy/wiki/06-%E2%80%90-Privilege-Escalation)
+- [Certipy Wiki - Privilege
+  Escalation](https://github.com/ly4k/Certipy/wiki/06-%E2%80%90-Privilege-Escalation)
 - [Certify 2.0 - SpecterOps](https://specterops.io/blog/2025/08/11/certify-2-0/)
-- [Certified Pre-Owned - SpecterOps](https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf)
+- [Certified Pre-Owned -
+  SpecterOps](https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf)
 - [GhostPack/Certify](https://github.com/GhostPack/Certify)
 - [GhostPack/Rubeus](https://github.com/GhostPack/Rubeus)
 

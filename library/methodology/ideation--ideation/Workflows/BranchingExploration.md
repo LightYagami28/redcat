@@ -13,7 +13,8 @@ Running **BranchingExploration** in **Ideation**...
 
 ---
 
-**When to use:** Complex creative problem-solving requiring exploration of multiple paths
+**When to use:** Complex creative problem-solving requiring exploration of
+multiple paths
 
 ---
 

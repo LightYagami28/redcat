@@ -2,13 +2,16 @@
 
 ## Overview
 
-Three techniques — each exploiting different resource type: CPU (parser), database I/O (SQL), memory allocator (protocol).
+Three techniques — each exploiting different resource type: CPU (parser),
+database I/O (SQL), memory allocator (protocol).
 
 ## Indicators
 
 - Endpoints accepting rich text/markdown with no server-side size cap
-- Pagination params (`per_page`, `limit`, `setPerPage`) enforced only by client UI
-- Protocol library integrations where user-controlled size options pass through without bounds checking
+- Pagination params (`per_page`, `limit`, `setPerPage`) enforced only by client
+  UI
+- Protocol library integrations where user-controlled size options pass through
+  without bounds checking
 - Latency scaling linearly with input size
 - 502/503/504/OOM errors only when params exceed UI-visible range
 
@@ -18,9 +21,11 @@ Three techniques — each exploiting different resource type: CPU (parser), data
 
 **Severity:** High (CVSS ~7.5)
 
-Single ~800,000-char payload → 30-second delay + 502. Parallelizing multiplies impact.
+Single ~800,000-char payload → 30-second delay + 502. Parallelizing multiplies
+impact.
 
-**Why:** Markdown parsers (CommonMark) perform recursive backtracking over nested emphasis/link/code-span tokens — exponential, similar to ReDoS.
+**Why:** Markdown parsers (CommonMark) perform recursive backtracking over
+nested emphasis/link/code-span tokens — exponential, similar to ReDoS.
 
 **Step 1:** Capture normal post request.
 
@@ -68,7 +73,8 @@ Cookie: admin_session=<token>
 # No response (DB OOM-killed)
 ```
 
-Other param names: `per_page`, `limit`, `page_size`, `count`, `rows`, `num_results`, `pageSize`
+Other param names: `per_page`, `limit`, `page_size`, `count`, `rows`,
+`num_results`, `pageSize`
 
 ---
 
@@ -76,7 +82,8 @@ Other param names: `per_page`, `limit`, `page_size`, `count`, `rows`, `num_resul
 
 **Severity:** Medium
 
-MQTT max remaining-length: 268,435,455 bytes. libcurl `mqtt_publish` calculates allocation without bounds check:
+MQTT max remaining-length: 268,435,455 bytes. libcurl `mqtt_publish` calculates
+allocation without bounds check:
 
 ```c
 remaininglength = payloadlen + 2 + topiclen;
@@ -106,8 +113,13 @@ CURLcode res = curl_easy_perform(handle);
 
 ## Key Takeaways
 
-- Input length limits must be enforced server-side — client UI restrictions trivially bypassed via direct HTTP
-- Markdown/rich-text parsers do recursive exponential work on pathological inputs — test any render endpoint with oversized payloads
-- Pagination params need `min(value, MAX_PAGE_SIZE)` clamp before any query builder
-- Protocol library size fields must validate against protocol maximums before arithmetic — integer overflow in allocation-size calc is reliable crash vector
-- Single request often sufficient — rate-limiting alone doesn't mitigate if each request is already destructive
+- Input length limits must be enforced server-side — client UI restrictions
+  trivially bypassed via direct HTTP
+- Markdown/rich-text parsers do recursive exponential work on pathological
+  inputs — test any render endpoint with oversized payloads
+- Pagination params need `min(value, MAX_PAGE_SIZE)` clamp before any query
+  builder
+- Protocol library size fields must validate against protocol maximums before
+  arithmetic — integer overflow in allocation-size calc is reliable crash vector
+- Single request often sufficient — rate-limiting alone doesn't mitigate if each
+  request is already destructive

@@ -2,24 +2,41 @@
 
 ## Overview
 
-WAF response body inspection rules designed to prevent SQL error message leakage can be weaponized for persistent DoS. Injecting benign-looking database error strings (e.g., `ORA-1234`) into user-controlled content causes WAF to block entire response for every subsequent visitor. Affects ModSecurity v2 with OWASP CRS, Comodo Free Rules, and Atomicorp Free Rules. Requires no special characters — bypasses all standard input sanitization.
+WAF response body inspection rules designed to prevent SQL error message leakage
+can be weaponized for persistent DoS. Injecting benign-looking database error
+strings (e.g., `ORA-1234`) into user-controlled content causes WAF to block
+entire response for every subsequent visitor. Affects ModSecurity v2 with OWASP
+CRS, Comodo Free Rules, and Atomicorp Free Rules. Requires no special characters
+— bypasses all standard input sanitization.
 
 ## Indicators of Vulnerability
 
-- Target uses ModSecurity with OWASP CRS, Comodo Free ModSecurity Rules, or Atomicorp Free Rules
+- Target uses ModSecurity with OWASP CRS, Comodo Free ModSecurity Rules, or
+  Atomicorp Free Rules
 - WAF has response body inspection enabled (Phase 4 active)
-- User-supplied input stored and reflected in HTTP responses (comments, reviews, profiles, email fields, display names)
-- Submitting `ORA-1234` in text field and visiting page produces WAF 403 instead of rendering content
+- User-supplied input stored and reflected in HTTP responses (comments, reviews,
+  profiles, email fields, display names)
+- Submitting `ORA-1234` in text field and visiting page produces WAF 403 instead
+  of rendering content
 - Block persists across sessions and for all users — not just submitting user
 
 ## Exploitation Methodology
 
-1. **Fingerprint WAF** — Check `X-Powered-By`, `Server`, or error page signatures for ModSecurity, OWASP CRS, Comodo, or Atomicorp.
-2. **Confirm response body inspection active** — Send request causing server to echo known trigger string in its own response; WAF returning 403 confirms Phase 4 rules enabled.
-3. **Identify stored-reflection sinks** — Find input stored server-side and included in rendered HTML: product reviews, comments, profile fields, display names, email addresses, forum posts, support ticket subjects.
-4. **Inject trigger string into sink** — Submit trigger string from list below as part of normal-looking content (embed `ORA-1234` in sentence). Must appear verbatim in rendered response.
-5. **Verify DoS** — Visit affected page as different user or unauthenticated. WAF 403 blocking page confirms persistent DoS.
-6. **Escalate scope** — Inject into high-traffic pages (product listings, admin panels, account management) to maximize impact.
+1. **Fingerprint WAF** — Check `X-Powered-By`, `Server`, or error page
+   signatures for ModSecurity, OWASP CRS, Comodo, or Atomicorp.
+2. **Confirm response body inspection active** — Send request causing server to
+   echo known trigger string in its own response; WAF returning 403 confirms
+   Phase 4 rules enabled.
+3. **Identify stored-reflection sinks** — Find input stored server-side and
+   included in rendered HTML: product reviews, comments, profile fields, display
+   names, email addresses, forum posts, support ticket subjects.
+4. **Inject trigger string into sink** — Submit trigger string from list below
+   as part of normal-looking content (embed `ORA-1234` in sentence). Must appear
+   verbatim in rendered response.
+5. **Verify DoS** — Visit affected page as different user or unauthenticated.
+   WAF 403 blocking page confirms persistent DoS.
+6. **Escalate scope** — Inject into high-traffic pages (product listings, admin
+   panels, account management) to maximize impact.
 
 ## Example Requests and Responses
 
@@ -70,11 +87,18 @@ bio=---ASL-CONFIG-FILE---
 
 ## Validation and Impact Demonstration
 
-**CONFIRM** — Submit trigger in low-visibility location (draft comment, test bio). Load affected page in separate unauthenticated session. 403 confirms WAF performs response body inspection and input reflects in response.
+**CONFIRM** — Submit trigger in low-visibility location (draft comment, test
+bio). Load affected page in separate unauthenticated session. 403 confirms WAF
+performs response body inspection and input reflects in response.
 
-**EXPLOIT** — Inject into high-traffic, high-value page. Confirm block persists across multiple requests, sessions, and browser restarts. Page remains blocked until admin removes stored content.
+**EXPLOIT** — Inject into high-traffic, high-value page. Confirm block persists
+across multiple requests, sessions, and browser restarts. Page remains blocked
+until admin removes stored content.
 
-**POC** — Show trigger strings below contain no HTML special chars (`<`, `>`, `"`, `'`, `;`), no SQL metacharacters, no common bad-word list entries. Demonstrate same strings pass WAF inbound request rules without triggering block — only outbound Phase 4 fires.
+**POC** — Show trigger strings below contain no HTML special chars (`<`, `>`,
+`"`, `'`, `;`), no SQL metacharacters, no common bad-word list entries.
+Demonstrate same strings pass WAF inbound request rules without triggering block
+— only outbound Phase 4 fires.
 
 ## Trigger Strings
 
@@ -112,20 +136,31 @@ An Error Has Occurred                             # Generic application error
 
 ### Comodo Free ModSecurity Rules
 
-`17_Outgoing_FilterSQL.conf` contains all above patterns plus `JET Database Engine`. Same injection technique applies.
+`17_Outgoing_FilterSQL.conf` contains all above patterns plus `JET Database
+Engine`. Same injection technique applies.
 
 ### Atomicorp Free Rules
 
-Blocks any response body containing `---ASL-CONFIG-FILE---`. Only uppercase ASCII and hyphens — trivially embeddable in any alphanumeric input field.
+Blocks any response body containing `---ASL-CONFIG-FILE---`. Only uppercase
+ASCII and hyphens — trivially embeddable in any alphanumeric input field.
 
 ### OWASP CRS Versioning Note
 
-CRS has hardened some patterns in recent releases (e.g., requiring `ORA-12345:` with colon and five digits vs. `ORA-1234`). Many production deployments run older rule versions. Test against actual deployed version.
+CRS has hardened some patterns in recent releases (e.g., requiring `ORA-12345:`
+with colon and five digits vs. `ORA-1234`). Many production deployments run
+older rule versions. Test against actual deployed version.
 
 ## Key Takeaways
 
-- **Input sanitization provides no defense** — trigger strings contain no special characters, no HTML, no SQL metacharacters. Pass every standard input filter and WAF inbound rule.
-- **Persistent, affects all users** — once stored, affected page blocks every visitor until admin removes content.
-- **Logic-level DoS, not resource exhaustion** — single stored string sufficient; no high request rate needed.
-- **Scope amplifiable** — inject into content reflected on high-traffic or admin pages for widespread outage.
-- **Widespread rule sets affected** — ModSecurity v2 + OWASP CRS, Comodo Free Rules, Atomicorp Free Rules; any Phase 4 response body inspection config potentially vulnerable.
+- **Input sanitization provides no defense** — trigger strings contain no
+  special characters, no HTML, no SQL metacharacters. Pass every standard input
+  filter and WAF inbound rule.
+- **Persistent, affects all users** — once stored, affected page blocks every
+  visitor until admin removes content.
+- **Logic-level DoS, not resource exhaustion** — single stored string
+  sufficient; no high request rate needed.
+- **Scope amplifiable** — inject into content reflected on high-traffic or admin
+  pages for widespread outage.
+- **Widespread rule sets affected** — ModSecurity v2 + OWASP CRS, Comodo Free
+  Rules, Atomicorp Free Rules; any Phase 4 response body inspection config
+  potentially vulnerable.

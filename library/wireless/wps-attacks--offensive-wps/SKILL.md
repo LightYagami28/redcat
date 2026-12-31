@@ -5,15 +5,23 @@ description: "WPS (Wi-Fi Protected Setup) PIN attack methodology — Pixie Dust 
 
 # WPS PIN Attacks
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-WPS converts an 8-digit PIN into the network PSK via the M3/M4 message exchange. The PIN is split into 4-digit + 3-digit halves (the 8th digit is a checksum), giving only 11,000 effective combinations — and on vulnerable chipsets, the offline Pixie Dust attack recovers the PIN in seconds without ever sending an online attempt.
+WPS converts an 8-digit PIN into the network PSK via the M3/M4 message exchange.
+The PIN is split into 4-digit + 3-digit halves (the 8th digit is a checksum),
+giving only 11,000 effective combinations — and on vulnerable chipsets, the
+offline Pixie Dust attack recovers the PIN in seconds without ever sending an
+online attempt.
 
 ## Quick Workflow
 
 1. Detect WPS-enabled APs (look for the WPS IE in beacons)
 2. Try Pixie Dust first — offline, undetectable, instantaneous when it works
-3. If chipset isn't vulnerable, check whether online brute is feasible (lockout policy)
+3. If chipset isn't vulnerable, check whether online brute is feasible (lockout
+   policy)
 4. Online brute as last resort, slow and detectable
 
 ---
@@ -28,13 +36,17 @@ sudo wash -i wlan0mon
 sudo airodump-ng wlan0mon --wps
 ```
 
-Output includes: WPS version (1.0 / 2.0), Locked status, Configured/Unconfigured, vendor.
+Output includes: WPS version (1.0 / 2.0), Locked status,
+Configured/Unconfigured, vendor.
 
-WPS 2.0 introduced lockout enforcement, but many consumer APs still implement it as "lock for 60 seconds after 3 failures" — easily bypassed by waiting.
+WPS 2.0 introduced lockout enforcement, but many consumer APs still implement it
+as "lock for 60 seconds after 3 failures" — easily bypassed by waiting.
 
 ## Pixie Dust (Offline)
 
-The Pixie Dust attack exploits weak nonce generation in WPS-implementing chipsets. The attack captures one full WPS handshake (M1-M4) and then offline-computes the PIN.
+The Pixie Dust attack exploits weak nonce generation in WPS-implementing
+chipsets. The attack captures one full WPS handshake (M1-M4) and then
+offline-computes the PIN.
 
 ```bash
 # reaver with Pixie Dust mode
@@ -64,7 +76,8 @@ The PIN gives you the PSK directly via the M7 message — no PSK cracking needed
 
 ## Online PIN Brute-Force
 
-When Pixie Dust fails, online brute is the fallback. Send EAPOL-Start → M1 → M2 → M3 attempts with successive PINs.
+When Pixie Dust fails, online brute is the fallback. Send EAPOL-Start → M1 → M2
+→ M3 attempts with successive PINs.
 
 ```bash
 # reaver online mode (default)
@@ -89,9 +102,12 @@ Most modern APs lock WPS after a few failed PINs. Detect lockout:
 
 Strategies:
 
-- **Wait it out**: many APs auto-unlock after 60–600 seconds. Set `-r` accordingly.
-- **Reboot the AP**: physically resets state. Only works if you have authorization for that disruption.
-- **Spread attempts across time of day**: low-traffic windows to avoid coincident legitimate WPS use that triggers admin attention.
+- **Wait it out**: many APs auto-unlock after 60–600 seconds. Set `-r`
+  accordingly.
+- **Reboot the AP**: physically resets state. Only works if you have
+  authorization for that disruption.
+- **Spread attempts across time of day**: low-traffic windows to avoid
+  coincident legitimate WPS use that triggers admin attention.
 
 ### Time Estimate
 
@@ -101,11 +117,14 @@ Strategies:
 
 ## Push-Button (PBC) Method
 
-WPS PBC opens a 120-second window after the user presses the button on the AP. During this window any client requesting WPS is paired without PIN.
+WPS PBC opens a 120-second window after the user presses the button on the AP.
+During this window any client requesting WPS is paired without PIN.
 
 Attack viability:
 
-- Practically: requires either physical access to push the button (= you've already won) or social engineering ("the IT guy will press the button at 14:00")
+- Practically: requires either physical access to push the button (= you've
+  already won) or social engineering ("the IT guy will press the button at
+  14:00")
 - Some buggy APs have a permanent PBC window — test by sending PBC association
 
 ```bash
@@ -134,7 +153,9 @@ Hit rate is high on certain Belkin, ZyXEL, and Linksys models.
 | Vendor PSK leaked offline | Undetectable — Pixie Dust is offline |
 | Consumer admin interface | "WPS attempt" might log if AP has audit features (rare) |
 
-Pixie Dust against a vulnerable chipset is essentially undetectable from the wire perspective — only one WPS exchange happens, identical to a legitimate client.
+Pixie Dust against a vulnerable chipset is essentially undetectable from the
+wire perspective — only one WPS exchange happens, identical to a legitimate
+client.
 
 ## Engagement Cheatsheet
 
@@ -167,4 +188,5 @@ sudo reaver -i wlan0mon -b <BSSID> -L -N -d 15 -t 30 -r 3:30 -vv
 - bully: github.com/aanarchyy/bully
 - WPS 2.0 spec (Wi-Fi Alliance)
 - "Pixie Dust Attack" (Bongard, 2014) — original disclosure
-- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>
+- Source:
+  <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

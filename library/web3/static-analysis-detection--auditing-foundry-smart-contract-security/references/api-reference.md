@@ -178,5 +178,6 @@ runs = 10000
 - Mythril: <https://github.com/Consensys/mythril>
 - Foundry Book: <https://getfoundry.sh/>
 - SWC Registry: <https://swcregistry.io/>
-- Solidity security: <https://docs.soliditylang.org/en/latest/security-considerations.html>
+- Solidity security:
+  <https://docs.soliditylang.org/en/latest/security-considerations.html>
 - Solodit (audit findings DB): <https://solodit.xyz/>

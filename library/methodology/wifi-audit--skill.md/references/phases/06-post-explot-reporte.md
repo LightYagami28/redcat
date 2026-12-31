@@ -71,7 +71,9 @@ onesixtyone -c /usr/share/seclists/Discovery/SNMP/common-snmp-community-strings.
 
 ### LLMNR/NBT-NS Poisoning (Responder)
 
-Si la red interna tiene hosts Windows, Responder captura credenciales de dominio explotando protocolos de resolucion de nombres legacy (LLMNR UDP/5355, NBT-NS UDP/137):
+Si la red interna tiene hosts Windows, Responder captura credenciales de dominio
+explotando protocolos de resolucion de nombres legacy (LLMNR UDP/5355, NBT-NS
+UDP/137):
 
 ```bash
 # Capturar credenciales NetNTLMv2 via poisoning

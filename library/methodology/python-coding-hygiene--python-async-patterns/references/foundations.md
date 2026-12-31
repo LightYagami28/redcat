@@ -26,7 +26,8 @@ async with asyncio.TaskGroup() as tg:
 
 ## gather() vs TaskGroup
 
-- `asyncio.gather()` is fine for quick fan-out, but error handling and cancellation are easier to reason about with TaskGroup.
+- `asyncio.gather()` is fine for quick fan-out, but error handling and
+  cancellation are easier to reason about with TaskGroup.
 - Prefer TaskGroup when you need clear failure semantics.
 
 ## Common gotchas
@@ -37,7 +38,8 @@ async with asyncio.TaskGroup() as tg:
 
 ## TaskGroup semantics (Python 3.11+)
 
-TaskGroup uses **exception groups** to aggregate errors from multiple concurrent tasks.
+TaskGroup uses **exception groups** to aggregate errors from multiple concurrent
+tasks.
 
 ```python
 from asyncio import TaskGroup
@@ -59,9 +61,12 @@ This is safer than `gather(return_exceptions=True)` because:
 
 ## Anti-patterns
 
-- **Fire-and-forget tasks**: Create untracked work via `create_task()` without owning cancellation. Use TaskGroup to own the scope.
-- **Unbounded gather()**: Launching hundreds of tasks without semaphore leads to resource exhaustion.
-- **Blocking inside async**: `requests.get()` or `time.sleep()` inside async function stalls the entire event loop.
+- **Fire-and-forget tasks**: Create untracked work via `create_task()` without
+  owning cancellation. Use TaskGroup to own the scope.
+- **Unbounded gather()**: Launching hundreds of tasks without semaphore leads to
+  resource exhaustion.
+- **Blocking inside async**: `requests.get()` or `time.sleep()` inside async
+  function stalls the entire event loop.
 
 ## References
 

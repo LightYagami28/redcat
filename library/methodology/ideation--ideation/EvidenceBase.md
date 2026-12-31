@@ -2,7 +2,8 @@
 
 ## Purpose
 
-Enable deep, extended thinking with diverse exploration for maximum quality and innovation.
+Enable deep, extended thinking with diverse exploration for maximum quality and
+innovation.
 
 ---
 
@@ -10,7 +11,8 @@ Enable deep, extended thinking with diverse exploration for maximum quality and 
 
 ### Verbalized Sampling (Zhang et al., 2024, arXiv:2510.01171)
 
-- Asking models to generate multiple responses with probabilities (p<0.10) increases creative diversity by **1.6-2.1x**
+- Asking models to generate multiple responses with probabilities (p<0.10)
+  increases creative diversity by **1.6-2.1x**
 - Improves quality by **25.7%**
 - Circumvents "typicality bias" in alignment training data
 - Forces exploration of low-probability creative options
@@ -25,13 +27,18 @@ Enable deep, extended thinking with diverse exploration for maximum quality and 
 
 ## Why the Combined Approach Works
 
-1. **Verbalized Sampling** forces exploration of low-probability creative options (diversity)
-2. **Extended thinking** develops each option with depth and sophistication (quality)
-3. Thinking blocks allow internal generation of 5 options without cluttering output
-4. User receives single best response, but it's selected from diverse distribution
+1. **Verbalized Sampling** forces exploration of low-probability creative
+   options (diversity)
+2. **Extended thinking** develops each option with depth and sophistication
+   (quality)
+3. Thinking blocks allow internal generation of 5 options without cluttering
+   output
+4. User receives single best response, but it's selected from diverse
+   distribution
 5. Combats both mode collapse (VS) and shallow thinking (deep thinking)
 
-**Output Format:** Generate diversity internally via thinking blocks, output single best response to user.
+**Output Format:** Generate diversity internally via thinking blocks, output
+single best response to user.
 
 ---
 

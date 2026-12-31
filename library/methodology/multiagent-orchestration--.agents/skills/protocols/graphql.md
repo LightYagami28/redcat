@@ -5,7 +5,8 @@ description: GraphQL security testing covering introspection, resolver injection
 
 # GraphQL
 
-Security testing for GraphQL APIs. Focus on resolver-level authorization, field/edge access control, batching abuse, and federation trust boundaries.
+Security testing for GraphQL APIs. Focus on resolver-level authorization,
+field/edge access control, batching abuse, and federation trust boundaries.
 
 ## Attack Surface
 
@@ -44,7 +45,8 @@ POST /gql             {"query":"{__typename}"}
 GET  /graphql?query={__typename}
 ```
 
-Check for GraphiQL/Playground exposure with credentials enabled (cross-origin with cookies can leak data via postMessage bridges).
+Check for GraphiQL/Playground exposure with credentials enabled (cross-origin
+with cookies can leak data via postMessage bridges).
 
 **Schema Acquisition**
 
@@ -60,11 +62,15 @@ If disabled, infer schema via:
 - Field suggestion errors (submit near-miss names to harvest suggestions)
 - "Expected one of" errors revealing enum values
 - Type coercion errors exposing field structure
-- Error taxonomy: different codes for "unknown field" vs "unauthorized field" reveal existence
+- Error taxonomy: different codes for "unknown field" vs "unauthorized field"
+  reveal existence
 
 **Schema Mapping**
 
-Map: root operations, object types, interfaces/unions, directives, custom scalars. Identify sensitive fields: email, tokens, roles, billing, API keys, admin flags, file URLs. Note cascade paths where child resolvers may skip auth under parent assumptions.
+Map: root operations, object types, interfaces/unions, directives, custom
+scalars. Identify sensitive fields: email, tokens, roles, billing, API keys,
+admin flags, file URLs. Note cascade paths where child resolvers may skip auth
+under parent assumptions.
 
 ## Key Vulnerabilities
 
@@ -104,11 +110,14 @@ query {
 }
 ```
 
-Ensure per-type authorization is enforced inside resolvers. Verify connection filters (owner/tenant) apply before pagination; cursor tampering should not cross ownership boundaries.
+Ensure per-type authorization is enforced inside resolvers. Verify connection
+filters (owner/tenant) apply before pagination; cursor tampering should not
+cross ownership boundaries.
 
 **Mutation Bypass**
 
-- Probe mutations for partial updates bypassing validation (JSON Merge Patch semantics)
+- Probe mutations for partial updates bypassing validation (JSON Merge Patch
+  semantics)
 - Test mutations that accept extra fields passed to downstream logic
 
 ### Batching & Alias Abuse
@@ -123,11 +132,13 @@ query {
 }
 ```
 
-Bypasses per-request rate limits; exposes per-field vs per-request auth inconsistencies.
+Bypasses per-request rate limits; exposes per-field vs per-request auth
+inconsistencies.
 
 **Array Batching**
 
-If supported (non-standard), submit multiple operations to achieve partial failures and bypass limits.
+If supported (non-standard), submit multiple operations to achieve partial
+failures and bypass limits.
 
 ### Input Manipulation
 
@@ -145,11 +156,13 @@ If supported (non-standard), submit multiple operations to achieve partial failu
 {"id": 1, "id": 2}
 ```
 
-Parser precedence varies; may bypass validation. Also test default argument values.
+Parser precedence varies; may bypass validation. Also test default argument
+values.
 
 **Extra Fields**
 
-Send unexpected keys in input objects; backends may pass them to resolvers or downstream logic.
+Send unexpected keys in input objects; backends may pass them to resolvers or
+downstream logic.
 
 ### Cursor Manipulation
 
@@ -170,11 +183,13 @@ query {
 }
 ```
 
-May return gated data in incremental delivery. Confirm server supports incremental delivery.
+May return gated data in incremental delivery. Confirm server supports
+incremental delivery.
 
 **Custom Directives**
 
-@auth, @private and similar directives often annotate intent but do not enforce—verify actual checks in each resolver path.
+@auth, @private and similar directives often annotate intent but do not
+enforce—verify actual checks in each resolver path.
 
 ### Complexity Attacks
 
@@ -209,7 +224,8 @@ query {
 }
 ```
 
-Gateway may enforce auth; subgraph resolvers may not. Look for cross-subgraph IDOR via inconsistent ownership checks.
+Gateway may enforce auth; subgraph resolvers may not. Look for cross-subgraph
+IDOR via inconsistent ownership checks.
 
 ### Subscription Security
 
@@ -290,10 +306,13 @@ GET with query params
 
 ## Testing Methodology
 
-1. **Fingerprint** - Identify endpoints, transports, stack (Apollo, Hasura, etc.), GraphiQL exposure
+1. **Fingerprint** - Identify endpoints, transports, stack (Apollo, Hasura,
+   etc.), GraphiQL exposure
 2. **Schema mapping** - Introspection or inference to build complete type graph
-3. **Principal matrix** - Collect tokens for unauth, user, premium, admin roles with at least one valid object ID per subject
-4. **Field sweep** - Test each resolver with owned vs foreign IDs via aliases in same request
+3. **Principal matrix** - Collect tokens for unauth, user, premium, admin roles
+   with at least one valid object ID per subject
+4. **Field sweep** - Test each resolver with owned vs foreign IDs via aliases in
+   same request
 5. **Transport parity** - Verify same auth on HTTP, WebSocket, persisted queries
 6. **Federation probe** - Test `_service` and `_entities` for subgraph auth gaps
 7. **Edge cases** - Cursors, @defer/@stream, subscriptions, file uploads

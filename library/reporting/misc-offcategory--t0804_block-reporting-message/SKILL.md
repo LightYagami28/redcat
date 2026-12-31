@@ -27,13 +27,24 @@ severity_boost: {}
 
 # T0804 Block Reporting Message
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## High-Level Description
 
-Adversaries may block or prevent a reporting message from reaching its intended target. In control systems, reporting messages contain telemetry data (e.g., I/O values) pertaining to the current state of equipment and the industrial process. By blocking these reporting messages, an adversary can potentially hide their actions from an operator.
+Adversaries may block or prevent a reporting message from reaching its intended
+target. In control systems, reporting messages contain telemetry data (e.g., I/O
+values) pertaining to the current state of equipment and the industrial process.
+By blocking these reporting messages, an adversary can potentially hide their
+actions from an operator.
 
-Blocking reporting messages in control systems that manage physical processes may contribute to system impact, causing inhibition of a response function. A control system may not be able to respond in a proper or timely manner to an event, such as a dangerous fault, if its corresponding reporting message is blocked.
+Blocking reporting messages in control systems that manage physical processes
+may contribute to system impact, causing inhibition of a response function. A
+control system may not be able to respond in a proper or timely manner to an
+event, such as a dangerous fault, if its corresponding reporting message is
+blocked.
 
 ## Kill Chain Phase
 
@@ -43,7 +54,8 @@ Blocking reporting messages in control systems that manage physical processes ma
 
 ## What to Check
 
-- [ ] Identify if Block Reporting Message technique is applicable to target ICS environment
+- [ ] Identify if Block Reporting Message technique is applicable to target ICS
+  environment
 - [ ] Check ICS/SCADA systems for indicators of Block Reporting Message
 - [ ] Verify mitigations are bypassed or absent (3 known mitigations)
 - [ ] Assess detection coverage (1 detection strategies)
@@ -52,25 +64,33 @@ Blocking reporting messages in control systems that manage physical processes ma
 
 ### Identify Attack Surface
 
-Determine if the target ICS/SCADA environment is susceptible to Block Reporting Message by examining operational technology systems and network architecture.
+Determine if the target ICS/SCADA environment is susceptible to Block Reporting
+Message by examining operational technology systems and network architecture.
 
 ### Assess Existing Defenses
 
-Review whether mitigations for T0804 are in place. If defenses are absent or misconfigured, this technique may be exploitable in the ICS environment.
+Review whether mitigations for T0804 are in place. If defenses are absent or
+misconfigured, this technique may be exploitable in the ICS environment.
 
 ## Remediation Guide
 
 ### M0814 Static Network Configuration
 
-Unauthorized connections can be prevented by statically defining the hosts and ports used for automation protocol connections.
+Unauthorized connections can be prevented by statically defining the hosts and
+ports used for automation protocol connections.
 
 ### M0810 Out-of-Band Communications Channel
 
-Provide an alternative method for sending critical report messages to operators, this could include using radio/cell communication to obtain messages from field technicians that can locally obtain telemetry and status data.
+Provide an alternative method for sending critical report messages to operators,
+this could include using radio/cell communication to obtain messages from field
+technicians that can locally obtain telemetry and status data.
 
 ### M0807 Network Allowlists
 
-Utilize network allowlists to restrict unnecessary connections to network devices (e.g., comm servers, serial to ethernet converters) and services, especially in cases when devices have limits on the number of simultaneous sessions they support.
+Utilize network allowlists to restrict unnecessary connections to network
+devices (e.g., comm servers, serial to ethernet converters) and services,
+especially in cases when devices have limits on the number of simultaneous
+sessions they support.
 
 ## Detection
 
@@ -90,6 +110,9 @@ Utilize network allowlists to restrict unnecessary connections to network device
 
 ## References
 
-- [Bonnie Zhu, Anthony Joseph, Shankar Sastry 2011](http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6142258)
-- [Electricity Information Sharing and Analysis Center; SANS Industrial Control Systems March 2016](https://assets.contentstack.io/v3/assets/blt36c2e63521272fdc/blt6a77276749b76a40/607f235992f0063e5c070fff/E-ISAC_SANS_Ukraine_DUC_5%5b73%5d.pdf)
+- [Bonnie Zhu, Anthony Joseph, Shankar Sastry
+  2011](http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6142258)
+- [Electricity Information Sharing and Analysis Center; SANS Industrial Control
+  Systems March
+  2016](https://assets.contentstack.io/v3/assets/blt36c2e63521272fdc/blt6a77276749b76a40/607f235992f0063e5c070fff/E-ISAC_SANS_Ukraine_DUC_5%5b73%5d.pdf)
 - [MITRE ATT&CK ICS - T0804](https://attack.mitre.org/techniques/T0804)

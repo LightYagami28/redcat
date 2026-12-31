@@ -4,7 +4,8 @@ description: HIBP k-anonymity check on a password wordlist. Enriches each passwo
 
 # /breach-check
 
-Rank a password wordlist by HaveIBeenPwned breach count. Used between `/wordlist-gen` and spray to surface which candidates have **proven human use**.
+Rank a password wordlist by HaveIBeenPwned breach count. Used between
+`/wordlist-gen` and spray to surface which candidates have **proven human use**.
 
 ## Usage
 
@@ -22,11 +23,13 @@ Rank a password wordlist by HaveIBeenPwned breach count. Used between `/wordlist
 For each password in the wordlist:
 
 1. Compute SHA-1 hash
-2. Send only the **first 5 chars** to `api.pwnedpasswords.com/range/{prefix}` (k-anonymity)
+2. Send only the **first 5 chars** to `api.pwnedpasswords.com/range/{prefix}`
+   (k-anonymity)
 3. HIBP returns ~500 candidate suffix-count pairs
 4. Match locally to get exact breach count for your password
 
-**Privacy**: HIBP never sees the full password. Add-Padding header is used to obscure prefix distribution from network observers.
+**Privacy**: HIBP never sees the full password. Add-Padding header is used to
+obscure prefix distribution from network observers.
 
 ## Why rank by breach count
 
@@ -50,7 +53,9 @@ For each password in the wordlist:
           0    xpkqwmnvbzabc12345    ← random, untested
 ```
 
-`flexdemo` = 180 means real humans have used this exact password 180 times across known breaches. It's a real password pattern, but not generic enough to be in every spray list. Highest value for spray.
+`flexdemo` = 180 means real humans have used this exact password 180 times
+across known breaches. It's a real password pattern, but not generic enough to
+be in every spray list. Highest value for spray.
 
 ## Pipeline position
 
@@ -64,8 +69,10 @@ For each password in the wordlist:
 
 ## Output
 
-- **`<input>-ranked.txt`** — passwords sorted by breach count DESC (most-leaked first; one per line)
-- **`<input>-ranked-counts.tsv`** *(with `--with-counts`)* — `count\tpassword` for analysis
+- **`<input>-ranked.txt`** — passwords sorted by breach count DESC (most-leaked
+  first; one per line)
+- **`<input>-ranked-counts.tsv`** *(with `--with-counts`)* — `count\tpassword`
+  for analysis
 
 ## Performance
 
@@ -74,14 +81,18 @@ HIBP allows ~25 req/sec; default 20 concurrent threads ~= 1500 req/min.
 - 1,000 passwords  → ~50 seconds
 - 10,000           → ~5 minutes
 - 100,000          → ~50 minutes
-- 300,000+         → consider `--limit` or pre-shrink with `/wordlist-gen --mode minimal`
+- 300,000+ → consider `--limit` or pre-shrink with `/wordlist-gen --mode
+  minimal`
 
-Grouping by SHA-1 prefix reduces API calls. For a 300k wordlist, expect ~270k unique prefixes (10% collision typical).
+Grouping by SHA-1 prefix reduces API calls. For a 300k wordlist, expect ~270k
+unique prefixes (10% collision typical).
 
 ## Dependencies
 
-Pure Python 3.9+, no external deps (uses urllib + hashlib + ThreadPoolExecutor from stdlib).
+Pure Python 3.9+, no external deps (uses urllib + hashlib + ThreadPoolExecutor
+from stdlib).
 
 ## Underlying tool
 
-`tools/breach_checker.py <wordlist> [flags]` — call directly if you prefer a non-slash interface.
+`tools/breach_checker.py <wordlist> [flags]` — call directly if you prefer a
+non-slash interface.

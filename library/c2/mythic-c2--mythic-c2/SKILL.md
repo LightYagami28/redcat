@@ -10,7 +10,8 @@ metadata:
 
 > 放弃之前，先谷歌一下如何解决这个问题。
 
-Mythic 是模块化 C2 框架，核心由 Mythic 服务端、Agent 和 C2 Profile 组成。使用时先确定目标平台和通信路径，再安装对应 Agent/Profile；不要先安装一堆组件再临场选择。
+Mythic 是模块化 C2 框架，核心由 Mythic 服务端、Agent 和 C2 Profile 组成。使用时先确定目标平台和通信路径，再安装对应
+Agent/Profile；不要先安装一堆组件再临场选择。
 
 ---
 
@@ -26,7 +27,8 @@ sudo make
 sudo ./mythic-cli start
 ```
 
-如果在 Ubuntu/Debian 上首次安装 Docker 依赖，可使用项目提供的安装脚本；脚本会改动系统 Docker 环境，执行前应确认这是专用 C2 服务器。
+如果在 Ubuntu/Debian 上首次安装 Docker 依赖，可使用项目提供的安装脚本；脚本会改动系统 Docker 环境，执行前应确认这是专用 C2
+服务器。
 
 ```bash
 ./install_docker_ubuntu.sh
@@ -59,7 +61,8 @@ Agent 决策取决于目标 OS、运行时限制和需要的后渗透能力。
 ./mythic-cli install github https://github.com/MythicAgents/Athena
 ```
 
-选择前优先查看 Mythic Community Agent Feature Matrix，确认目标命令是否由该 Agent 支持；不同 Agent 的命令、注入、凭据和横向能力并不一致。
+选择前优先查看 Mythic Community Agent Feature Matrix，确认目标命令是否由该 Agent 支持；不同 Agent
+的命令、注入、凭据和横向能力并不一致。
 
 ---
 
@@ -139,7 +142,8 @@ docker cp /etc/letsencrypt/archive/example.com/privkey1.pem http:/Mythic/http/c2
 | DNS Profile 慢 | 这是通道特性；只适合低频任务或备用通道 |
 | SMB/TCP 不通 | 先验证目标到 pivot 的网络可达性和端口监听 |
 
-Mythic 的模块化意味着“安装成功”不等于“能力可用”。每次演练前都应以当前 Agent/Profile 的官方文档和 feature matrix 为准，确认命令支持、平台限制和日志特征。
+Mythic 的模块化意味着“安装成功”不等于“能力可用”。每次演练前都应以当前 Agent/Profile 的官方文档和 feature matrix
+为准，确认命令支持、平台限制和日志特征。
 
 ## References
 

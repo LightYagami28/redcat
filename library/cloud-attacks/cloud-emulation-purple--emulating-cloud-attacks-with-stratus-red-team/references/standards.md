@@ -19,5 +19,6 @@
 ## Supporting References
 
 - Datadog Stratus Red Team — <https://stratus-red-team.cloud>
-- MITRE ATT&CK Cloud Matrix — <https://attack.mitre.org/matrices/enterprise/cloud/>
+- MITRE ATT&CK Cloud Matrix —
+  <https://attack.mitre.org/matrices/enterprise/cloud/>
 - NIST CSF 2.0 — <https://www.nist.gov/cyberframework>

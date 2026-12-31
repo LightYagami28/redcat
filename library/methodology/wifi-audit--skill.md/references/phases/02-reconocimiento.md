@@ -1,8 +1,10 @@
 # Fase 1 — Reconocimiento
 
-**Objetivo:** Construir mapa completo del entorno inalambrico. Fase totalmente pasiva.
+**Objetivo:** Construir mapa completo del entorno inalambrico. Fase totalmente
+pasiva.
 
-**Output:** Lista de APs, clientes, SSIDs ocultos, probe requests, mapa de cobertura.
+**Output:** Lista de APs, clientes, SSIDs ocultos, probe requests, mapa de
+cobertura.
 
 ---
 

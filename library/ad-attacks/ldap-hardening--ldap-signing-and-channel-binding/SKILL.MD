@@ -7,10 +7,13 @@ description: How to harden Active Directory against LDAP relay attacks using LDA
 
 > Google how to solve the problem before giving up.
 
-This skill guides you through hardening Active Directory against LDAP relay and MITM attacks using two server-side controls:
+This skill guides you through hardening Active Directory against LDAP relay and
+MITM attacks using two server-side controls:
 
-- **LDAP Channel Binding (CBT)** — ties LDAPS binds to the specific TLS tunnel, breaking relays across different channels
-- **LDAP Signing** — forces integrity-protected LDAP messages, preventing tampering and most unsigned relays
+- **LDAP Channel Binding (CBT)** — ties LDAPS binds to the specific TLS tunnel,
+  breaking relays across different channels
+- **LDAP Signing** — forces integrity-protected LDAP messages, preventing
+  tampering and most unsigned relays
 
 ## When to use this skill
 
@@ -24,19 +27,24 @@ Use this skill when you need to:
 
 ## Quick offensive check
 
-Before hardening, understand the risk. Tools like `netexec` reveal server posture:
+Before hardening, understand the risk. Tools like `netexec` reveal server
+posture:
 
 ```bash
 netexec ldap <dc> -u user -p pass
 ```
 
-If you see `(signing:None)` and `(channel binding:Never)`, Kerberos/NTLM relays to LDAP are viable. Attackers can use tools like KrbRelayUp to write `msDS-AllowedToActOnBehalfOfOtherIdentity` for RBCD and impersonate administrators.
+If you see `(signing:None)` and `(channel binding:Never)`, Kerberos/NTLM relays
+to LDAP are viable. Attackers can use tools like KrbRelayUp to write
+`msDS-AllowedToActOnBehalfOfOtherIdentity` for RBCD and impersonate
+administrators.
 
 ## LDAP Channel Binding (LDAPS only)
 
 ### Requirements
 
-- **CVE-2017-8563 patch** (2017) — adds Extended Protection for Authentication support
+- **CVE-2017-8563 patch** (2017) — adds Extended Protection for Authentication
+  support
 - **KB4520412** (Server 2019/2022) — adds LDAPS CBT "what-if" telemetry
 
 ### GPO Configuration (Domain Controllers)
@@ -57,7 +65,8 @@ Set **When Supported** to surface these events:
 - **Event 3075** — LDAPS bind omitted CBT data and would be rejected if enforced
 - **Event 3039** — CBT failures on older builds
 
-**Note**: Channel binding only works on **LDAPS** (port 636), not raw LDAP (port 389).
+**Note**: Channel binding only works on **LDAPS** (port 636), not raw LDAP (port
+389).
 
 ## LDAP Signing
 
@@ -83,7 +92,8 @@ Set **When Supported** to surface these events:
 
 ### Compatibility
 
-Only Windows **XP SP3+** supports LDAP signing. Older systems will break when enforcement is enabled.
+Only Windows **XP SP3+** supports LDAP signing. Older systems will break when
+enforcement is enabled.
 
 ## Audit-first rollout (recommended ~30 days)
 
@@ -91,7 +101,8 @@ Follow this phased approach to avoid breaking legacy clients:
 
 ### Phase 1: Enable diagnostics
 
-On each Domain Controller, enable LDAP interface diagnostics to log unsigned binds:
+On each Domain Controller, enable LDAP interface diagnostics to log unsigned
+binds:
 
 ```powershell
 Reg Add HKLM\SYSTEM\CurrentControlSet\Services\NTDS\Diagnostics /v "16 LDAP Interface Events" /t REG_DWORD /d 2
@@ -111,7 +122,8 @@ Watch for these events in the Directory Service log:
 | **3074** | LDAPS binds that would fail CBT if enforced |
 | **3075** | LDAPS binds that omit CBT and would be rejected |
 
-**Note**: Events 3074/3075 require KB4520412 on Server 2019/2022 and Phase 2 above.
+**Note**: Events 3074/3075 require KB4520412 on Server 2019/2022 and Phase 2
+above.
 
 ### Phase 4: Enforce in separate changes
 
@@ -119,7 +131,8 @@ Apply these in sequence, monitoring for breakage between each:
 
 1. `LDAP server channel binding token requirements` = **Always** (DCs)
 2. `LDAP client signing requirements` = **Require signing** (clients)
-3. `LDAP server signing requirements` = **Require signing** (DCs) **or** (Server 2025) `LDAP server signing requirements Enforcement` = **Enabled**
+3. `LDAP server signing requirements` = **Require signing** (DCs) **or** (Server
+   2025) `LDAP server signing requirements Enforcement` = **Enabled**
 
 ## Common issues and troubleshooting
 
@@ -140,12 +153,18 @@ Apply these in sequence, monitoring for breakage between each:
 
 ### Server 2025 unexpected enforcement
 
-- Server 2025 defaults to **Require Signing** when the new policy is Not Configured
-- To disable: explicitly set `LDAP server signing requirements Enforcement` = `Disabled`
+- Server 2025 defaults to **Require Signing** when the new policy is Not
+  Configured
+- To disable: explicitly set `LDAP server signing requirements Enforcement` =
+  `Disabled`
 
 ## References
 
-- [TrustedSec - LDAP Channel Binding and LDAP Signing](https://trustedsec.com/blog/ldap-channel-binding-and-ldap-signing)
-- [Microsoft KB4520412 - LDAP channel binding & signing requirements](https://support.microsoft.com/en-us/topic/2020-and-2023-ldap-channel-binding-and-ldap-signing-requirements-for-windows-kb4520412-ef185fb8-00f7-167d-744c-f299a66fc00a)
-- [Microsoft CVE-2017-8563 - LDAP relay mitigation update](https://portal.msrc.microsoft.com/en-us/security-guidance/advisory/CVE-2017-8563)
-- [0xdf – HTB Bruno (LDAP signing disabled → Kerberos relay → RBCD)](https://0xdf.gitlab.io/2026/02/24/htb-bruno.html)
+- [TrustedSec - LDAP Channel Binding and LDAP
+  Signing](https://trustedsec.com/blog/ldap-channel-binding-and-ldap-signing)
+- [Microsoft KB4520412 - LDAP channel binding & signing
+  requirements](https://support.microsoft.com/en-us/topic/2020-and-2023-ldap-channel-binding-and-ldap-signing-requirements-for-windows-kb4520412-ef185fb8-00f7-167d-744c-f299a66fc00a)
+- [Microsoft CVE-2017-8563 - LDAP relay mitigation
+  update](https://portal.msrc.microsoft.com/en-us/security-guidance/advisory/CVE-2017-8563)
+- [0xdf – HTB Bruno (LDAP signing disabled → Kerberos relay →
+  RBCD)](https://0xdf.gitlab.io/2026/02/24/htb-bruno.html)

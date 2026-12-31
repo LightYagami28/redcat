@@ -7,7 +7,9 @@ description: Android Intent injection vulnerability testing. Use this skill when
 
 Google how to solve the problem before giving up.
 
-This skill guides you through testing Android applications for Intent injection vulnerabilities. Intent injection abuses components that accept attacker-controlled Intents or data that is later converted into Intents.
+This skill guides you through testing Android applications for Intent injection
+vulnerabilities. Intent injection abuses components that accept
+attacker-controlled Intents or data that is later converted into Intents.
 
 ## When to Use This Skill
 
@@ -81,7 +83,8 @@ String url = intent.getStringExtra("url");
 
 ### Vulnerability
 
-Unity apps parse Intent extra `unity` as command-line flags. Hidden flag `-xrsdk-pre-init-library` triggers `dlopen()` early in initialization.
+Unity apps parse Intent extra `unity` as command-line flags. Hidden flag
+`-xrsdk-pre-init-library` triggers `dlopen()` early in initialization.
 
 ### Conditions
 
@@ -117,7 +120,8 @@ Target apps that cache attacker-controlled bytes under private storage:
 
 ### Vulnerability
 
-Default messaging apps auto-execute implicit `ACTION_SENDTO` intents without confirmation UI or `SEND_SMS` permission.
+Default messaging apps auto-execute implicit `ACTION_SENDTO` intents without
+confirmation UI or `SEND_SMS` permission.
 
 ### Testing
 
@@ -160,7 +164,8 @@ startActivity(intent); // intent from extra like redirect_intent
 - `getParcelableExtra("redirect_intent")`
 - `getParcelable("intent")`
 - `Intent.parseUri(...)`
-- Direct `startActivity()`/`startService()`/`sendBroadcast()` on attacker-influenced Intents
+- Direct `startActivity()`/`startService()`/`sendBroadcast()` on
+  attacker-influenced Intents
 - Missing `getCallingPackage()`/`getCallingActivity()` checks
 
 ### ADB PoC Templates
@@ -192,7 +197,8 @@ adb shell am broadcast -n com.target/.RelayReceiver -a com.target.RELAY \
 
 ### Threat Model
 
-App A expects result from App B via implicit Intent. Attacker App C registers matching intent-filter and intercepts the Intent.
+App A expects result from App B via implicit Intent. Attacker App C registers
+matching intent-filter and intercepts the Intent.
 
 ### Detection
 
@@ -267,7 +273,8 @@ startActivityForResult(intent, 42);
 
 ### Tool Overview
 
-Automates discovery of Intent extras from Smali and generates ready-to-run ADB commands.
+Automates discovery of Intent extras from Smali and generates ready-to-run ADB
+commands.
 
 - Repo: https://github.com/thecybersandeep/apk-components-inspector
 - Scans for: `getStringExtra()`, `getIntExtra()`, `getParcelableExtra()`, etc.
@@ -399,9 +406,15 @@ Document findings with:
 
 ## References
 
-- [Android Intent Injection - OverSecured](https://blog.oversecured.com/Android-Access-to-app-protected-components/)
-- [APK Components Inspector](https://github.com/thecybersandeep/apk-components-inspector)
-- [Android Intent Documentation](https://developer.android.com/reference/android/content/Intent)
-- [Intent Filters Guide](https://developer.android.com/guide/components/intents-filters)
-- [CVE-2025-59489 - Unity RCE](https://flatt.tech/research/posts/arbitrary-code-execution-in-unity-runtime/)
-- [CVE-2025-12080 - Google Messages Wear OS](https://towerofhanoi.it/writeups/cve-2025-12080/)
+- [Android Intent Injection -
+  OverSecured](https://blog.oversecured.com/Android-Access-to-app-protected-components/)
+- [APK Components
+  Inspector](https://github.com/thecybersandeep/apk-components-inspector)
+- [Android Intent
+  Documentation](https://developer.android.com/reference/android/content/Intent)
+- [Intent Filters
+  Guide](https://developer.android.com/guide/components/intents-filters)
+- [CVE-2025-59489 - Unity
+  RCE](https://flatt.tech/research/posts/arbitrary-code-execution-in-unity-runtime/)
+- [CVE-2025-12080 - Google Messages Wear
+  OS](https://towerofhanoi.it/writeups/cve-2025-12080/)

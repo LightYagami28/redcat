@@ -100,13 +100,15 @@ Pytorch存在代码执行漏洞，此漏洞能够在运行程序的用户上下�
 描述
 
 案例一
-OpenAI提供的集成插件示例代码中包含了一个存在漏洞的MinIO docker镜像，该漏洞可能导致密钥和密码泄露；ChatGPT使用的Redis-py库存在漏洞导致用户的聊天历史和支付信息
+OpenAI提供的集成插件示例代码中包含了一个存在漏洞的MinIO
+docker镜像，该漏洞可能导致密钥和密码泄露；ChatGPT使用的Redis-py库存在漏洞导致用户的聊天历史和支付信息
 
 案例二
 开源机器学习框架PyTorch存在重大层级漏洞CVE-2024-5480，攻击者可将其用来远端攻击分散式训练的master节点，一旦这些节点遭到入侵，对方就有机会窃取与AI有关的敏感资料
 
 案例三
-PyTorch模型使用的pickle格式可以被威胁行为者武器化，用于执行任意代码并部署Cobalt Strike、Mythic和Metasploit的攻击载荷，攻击者可以通过使用恶意PyTorch二进制文件破坏托管的转换服务，并破坏文件托管系统
+PyTorch模型使用的pickle格式可以被威胁行为者武器化，用于执行任意代码并部署Cobalt
+Strike、Mythic和Metasploit的攻击载荷，攻击者可以通过使用恶意PyTorch二进制文件破坏托管的转换服务，并破坏文件托管系统
 
 **攻击风险**
 

@@ -2,22 +2,33 @@
 
 ## Overview
 
-AWS WAF Security Automations deploys honeypot endpoints via API Gateway and Lambda to detect and auto-blacklist malicious bots. Lambda handler (`access-handler.py`) extracts client IP from first element of `X-Forwarded-For` header rather than the trusted gateway context field (`requestContext.identity.sourceIp`).
+AWS WAF Security Automations deploys honeypot endpoints via API Gateway and
+Lambda to detect and auto-blacklist malicious bots. Lambda handler
+(`access-handler.py`) extracts client IP from first element of `X-Forwarded-For`
+header rather than the trusted gateway context field
+(`requestContext.identity.sourceIp`).
 
-Reverse proxy prepends (not replaces) client-supplied XFF values → attacker's controlled value occupies position `[0]`. Any arbitrary IP can be injected into the WAF blacklist, enabling targeted DoS against specific users or mass DoS across entire IP ranges.
+Reverse proxy prepends (not replaces) client-supplied XFF values → attacker's
+controlled value occupies position `[0]`. Any arbitrary IP can be injected into
+the WAF blacklist, enabling targeted DoS against specific users or mass DoS
+across entire IP ranges.
 
-**Severity:** P2 High — enables DoS of arbitrary IPs via WAF blacklisting without authentication.
+**Severity:** P2 High — enables DoS of arbitrary IPs via WAF blacklisting
+without authentication.
 
 ---
 
 ## Indicators of Vulnerability
 
 - Application uses AWS WAF Security Automations (deployed via CloudFormation)
-- `robots.txt` contains `Disallow` entry for `/administrator` or similar hidden paths
+- `robots.txt` contains `Disallow` entry for `/administrator` or similar hidden
+  paths
 - Hidden endpoint redirects to `execute-api.*.amazonaws.com` URL
 - Honeypot endpoint returns: `{"message": "[X.X.X.X] Thanks for the visit."}`
-- Supplying `X-Forwarded-For: <arbitrary-ip>` causes response to reflect injected IP
-- Victim IPs submitted via XFF result in CloudFront 403 responses for those IPs on main application
+- Supplying `X-Forwarded-For: <arbitrary-ip>` causes response to reflect
+  injected IP
+- Victim IPs submitted via XFF result in CloudFront 403 responses for those IPs
+  on main application
 
 ---
 
@@ -25,10 +36,15 @@ Reverse proxy prepends (not replaces) client-supplied XFF values → attacker's 
 
 ### Exploitation Methodology
 
-1. **Discover honeypot endpoint.** Browse Caido sitemap or inspect `robots.txt` for disallowed paths (e.g., `/administrator`). Follow any redirect to identify API Gateway honeypot URL.
+1. **Discover honeypot endpoint.** Browse Caido sitemap or inspect `robots.txt`
+   for disallowed paths (e.g., `/administrator`). Follow any redirect to
+   identify API Gateway honeypot URL.
 2. **Confirm baseline.** Send plain request; response reflects real source IP.
-3. **Test XFF injection.** Add `X-Forwarded-For` with target IP. If reflected → Lambda reads from header, not request context → injected IP will be blacklisted.
-4. **Verify blacklisting.** Access main application from victim IP; confirm 403 Forbidden from CloudFront.
+3. **Test XFF injection.** Add `X-Forwarded-For` with target IP. If reflected →
+   Lambda reads from header, not request context → injected IP will be
+   blacklisted.
+4. **Verify blacklisting.** Access main application from victim IP; confirm 403
+   Forbidden from CloudFront.
 
 ### Example Requests and Responses
 
@@ -59,7 +75,8 @@ Connection: close
 
 **Victim verification (CloudFront 403):**
 
-Access `https://target.example.com` from `198.51.100.10` → CloudFront 403 Forbidden confirms successful blacklisting.
+Access `https://target.example.com` from `198.51.100.10` → CloudFront 403
+Forbidden confirms successful blacklisting.
 
 ---
 
@@ -67,7 +84,8 @@ Access `https://target.example.com` from `198.51.100.10` → CloudFront 403 Forb
 
 ### Exploitation Methodology
 
-Iterate over CIDR ranges, send one spoofed request per IP. Each request blacklists one IP. Enables:
+Iterate over CIDR ranges, send one spoofed request per IP. Each request
+blacklists one IP. Enables:
 
 - Blocking entire ISP or cloud-provider IP ranges
 - Blocking search engine crawler IPs (Googlebot) to damage SEO
@@ -140,14 +158,23 @@ source_ip = event['headers']['X-Forwarded-For'].split(',')[0].strip()
 source_ip = event['requestContext']['identity']['sourceIp']
 ```
 
-**Root cause:** Reverse proxy prepends (not replaces) client-supplied `X-Forwarded-For` → attacker-controlled IP at index `[0]`. Lambda blindly trusts this position.
+**Root cause:** Reverse proxy prepends (not replaces) client-supplied
+`X-Forwarded-For` → attacker-controlled IP at index `[0]`. Lambda blindly trusts
+this position.
 
 ---
 
 ## Key Takeaways
 
-- Any honeypot or IP-reputation system reading client IP from `X-Forwarded-For` without validating against trusted source is vulnerable.
-- Fix: always extract source IP from request context (`requestContext.identity.sourceIp` for API Gateway) rather than header that passes through proxies.
-- Not limited to AWS — Lambda functions behind ALB, CloudFront, or any proxy that prepends (not replaces) XFF may exhibit same behavior.
-- Honeypot endpoint commonly listed in `robots.txt` with `Disallow` — enumerate `robots.txt` during recon.
-- Discovery: search Caido sitemap for `execute-api` endpoints; Google dork `execute-api "Thanks for the visit"`; review `awslabs/aws-waf-security-automations` GitHub repo (`access-handler.py`).
+- Any honeypot or IP-reputation system reading client IP from `X-Forwarded-For`
+  without validating against trusted source is vulnerable.
+- Fix: always extract source IP from request context
+  (`requestContext.identity.sourceIp` for API Gateway) rather than header that
+  passes through proxies.
+- Not limited to AWS — Lambda functions behind ALB, CloudFront, or any proxy
+  that prepends (not replaces) XFF may exhibit same behavior.
+- Honeypot endpoint commonly listed in `robots.txt` with `Disallow` — enumerate
+  `robots.txt` during recon.
+- Discovery: search Caido sitemap for `execute-api` endpoints; Google dork
+  `execute-api "Thanks for the visit"`; review
+  `awslabs/aws-waf-security-automations` GitHub repo (`access-handler.py`).

@@ -7,7 +7,9 @@ description: Active Directory DNS enumeration, manipulation, and hardening. Use 
 
 > Google how to solve the problem before giving up.
 
-This skill helps you enumerate, analyze, and harden Active Directory DNS infrastructure. It covers reconnaissance techniques, attack vectors (for defensive understanding), and security hardening recommendations.
+This skill helps you enumerate, analyze, and harden Active Directory DNS
+infrastructure. It covers reconnaissance techniques, attack vectors (for
+defensive understanding), and security hardening recommendations.
 
 ## When to Use This Skill
 
@@ -35,7 +37,9 @@ Use this skill when you need to:
 
 ### Understanding the Risk
 
-By default, **any authenticated user** in Active Directory can enumerate all DNS records in Domain or Forest DNS zones. This is similar to a zone transfer and can expose:
+By default, **any authenticated user** in Active Directory can enumerate all DNS
+records in Domain or Forest DNS zones. This is similar to a zone transfer and
+can expose:
 
 - Internal hostnames and IP addresses
 - Service locations (DCs, file servers, application servers)
@@ -44,7 +48,8 @@ By default, **any authenticated user** in Active Directory can enumerate all DNS
 
 ### Using adidnsdump
 
-[adidnsdump](https://github.com/dirkjanm/adidnsdump) is the primary tool for AD DNS enumeration.
+[adidnsdump](https://github.com/dirkjanm/adidnsdump) is the primary tool for AD
+DNS enumeration.
 
 #### Installation
 
@@ -90,7 +95,8 @@ Look for:
 
 ### Understanding the Risk
 
-The **Authenticated Users** group has **Create Child** permissions on DNS zones by default. This means any domain account can:
+The **Authenticated Users** group has **Create Child** permissions on DNS zones
+by default. This means any domain account can:
 - Register new DNS records
 - Modify existing records (if they own them)
 - Enable traffic hijacking
@@ -142,7 +148,8 @@ bloodyAD -u DOMAIN\\user -p 'password' --host 10.10.10.10 dns add CNAME alias ta
 
 ### 3.1 Wildcard Record Spoofing
 
-Creating a wildcard record (`*.<zone>`) turns the AD DNS server into an enterprise-wide responder.
+Creating a wildcard record (`*.<zone>`) turns the AD DNS server into an
+enterprise-wide responder.
 
 **Impact:**
 - Captures NTLM hashes from any query
@@ -153,7 +160,8 @@ Creating a wildcard record (`*.<zone>`) turns the AD DNS server into an enterpri
 
 ### 3.2 WPAD Hijacking
 
-Adding a `wpad` record or NS record pointing to attacker infrastructure can proxy HTTP requests.
+Adding a `wpad` record or NS record pointing to attacker infrastructure can
+proxy HTTP requests.
 
 **Impact:**
 - Harvest credentials from web traffic
@@ -175,7 +183,8 @@ Claiming IP addresses from de-registered workstations.
 
 ### 3.4 DHCP → DNS Spoofing (DDSpoof)
 
-Unauthenticated attackers on the same subnet can overwrite A records via forged DHCP requests.
+Unauthenticated attackers on the same subnet can overwrite A records via forged
+DHCP requests.
 
 **Impact:**
 - Machine-in-the-middle over Kerberos/LDAP
@@ -186,7 +195,8 @@ Unauthenticated attackers on the same subnet can overwrite A records via forged 
 
 ### 3.5 Certifried (CVE-2022-26923)
 
-Changing `dNSHostName` of a controlled machine account and requesting certificates.
+Changing `dNSHostName` of a controlled machine account and requesting
+certificates.
 
 **Impact:**
 - Impersonate Domain Controllers
@@ -201,7 +211,8 @@ Changing `dNSHostName` of a controlled machine account and requesting certificat
 
 ### NATS Service Hijacking Pattern
 
-When dynamic updates are open to authenticated users, de-registered service names can be re-claimed.
+When dynamic updates are open to authenticated users, de-registered service
+names can be re-claimed.
 
 #### Step-by-Step Pattern
 
@@ -228,7 +239,8 @@ When dynamic updates are open to authenticated users, de-registered service name
    - Extract additional secrets
    - Move laterally
 
-**Applicable to:** HTTP APIs, RPC, MQTT, and any service with unsecured TCP handshakes.
+**Applicable to:** HTTP APIs, RPC, MQTT, and any service with unsecured TCP
+handshakes.
 
 ---
 
@@ -242,7 +254,8 @@ When dynamic updates are open to authenticated users, de-registered service name
 ```
 
 **Recommendations:**
-- Deny **Authenticated Users** the *Create all child objects* right on sensitive zones
+- Deny **Authenticated Users** the *Create all child objects* right on sensitive
+  zones
 - Delegate dynamic updates to a dedicated account used by DHCP
 - Use least-privilege principles for DNS management
 
@@ -283,7 +296,8 @@ When dynamic updates are open to authenticated users, de-registered service name
 
 ### 5.4 Blocklist Dangerous Names
 
-Block these names with intentionally-benign records or via Global Query Block List:
+Block these names with intentionally-benign records or via Global Query Block
+List:
 - `wpad`
 - `isatap`
 - `*` (wildcard)
@@ -320,7 +334,10 @@ Block these names with intentionally-benign records or via Global Query Block Li
 ## References
 
 - [adidnsdump GitHub](https://github.com/dirkjanm/adidnsdump)
-- [Getting in the Zone - Dumping AD DNS](https://dirkjanm.io/getting-in-the-zone-dumping-active-directory-dns-with-adidnsdump/)
-- [ADIDNS Revisited - WPAD, GQBL and More](https://www.kevrobertson.com/adidns-revisited-wpad-gqbl-and-more/)
-- [Akamai DDSpoof Research](https://www.akamai.com/blog/security/spoofing-dns-records-by-abusing-dhcp-dns-dynamic-updates)
+- [Getting in the Zone - Dumping AD
+  DNS](https://dirkjanm.io/getting-in-the-zone-dumping-active-directory-dns-with-adidnsdump/)
+- [ADIDNS Revisited - WPAD, GQBL and
+  More](https://www.kevrobertson.com/adidns-revisited-wpad-gqbl-and-more/)
+- [Akamai DDSpoof
+  Research](https://www.akamai.com/blog/security/spoofing-dns-records-by-abusing-dhcp-dns-dynamic-updates)
 - [HackTheBox Mirage Writeup](https://0xdf.gitlab.io/2025/11/22/htb-mirage.html)

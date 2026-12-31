@@ -1,6 +1,7 @@
 # Havoc C2 Command Reference
 
-Source: Havoc Documentation (<https://havocframework.com/docs>) and Demon console.
+Source: Havoc Documentation (<https://havocframework.com/docs>) and Demon
+console.
 
 ## Build (from source)
 

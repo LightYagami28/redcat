@@ -9,9 +9,13 @@ metadata:
 
 # ltrace
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-If `strace` shows what the kernel saw, `ltrace` shows what userland asked its libraries to do.
+If `strace` shows what the kernel saw, `ltrace` shows what userland asked its
+libraries to do.
 
 ## When to use ltrace
 
@@ -53,17 +57,23 @@ ltrace -p 1234
 
 ## Practical Notes
 
-- Start here when you suspect a challenge is hiding comparisons or parser behavior in libc calls.
-- Combine with `strings` to guess a secret check, then use `ltrace -e strcmp+memcmp` to confirm it.
-- Pair with `strace` when you need both the high-level call and the final syscall effect.
+- Start here when you suspect a challenge is hiding comparisons or parser
+  behavior in libc calls.
+- Combine with `strings` to guess a secret check, then use `ltrace -e
+  strcmp+memcmp` to confirm it.
+- Pair with `strace` when you need both the high-level call and the final
+  syscall effect.
 
 ## Caveats
 
-- Static binaries, direct syscalls, or stripped custom runtimes reduce usefulness sharply.
+- Static binaries, direct syscalls, or stripped custom runtimes reduce
+  usefulness sharply.
 - Some optimized calls inline away the exact function you hoped to observe.
-- Anti-debug protections can interfere just as they do with other ptrace-based tools.
+- Anti-debug protections can interfere just as they do with other ptrace-based
+  tools.
 
 ## Resources
 
 No bundled `scripts/`, `references/`, or `assets/`.
-Use the `ltrace` man page for expression filters, prototype handling, and timing output.
+Use the `ltrace` man page for expression filters, prototype handling, and timing
+output.

@@ -1,10 +1,12 @@
 # Concurrency and Throughput
 
-Use this reference when Rust performance work touches threads, Rayon, async tasks, channels, or locks.
+Use this reference when Rust performance work touches threads, Rayon, async
+tasks, channels, or locks.
 
 ## Parallelism rules
 
-- Add parallelism only when the workload is large enough to amortize coordination cost
+- Add parallelism only when the workload is large enough to amortize
+  coordination cost
 - CPU-bound data parallelism often fits Rayon well
 - IO-bound concurrency belongs in an async runtime with bounded task creation
 

@@ -43,26 +43,35 @@ mitre_attack:
 ## When to Use
 
 - During authorized penetration tests when assessing data protection controls
-- When evaluating applications for GDPR, PCI DSS, HIPAA, or other data protection compliance
-- For identifying leaked API keys, credentials, tokens, and secrets in application responses
-- When testing whether sensitive data is properly encrypted in transit and at rest
-- During security assessments of APIs that handle PII, financial data, or health records
+- When evaluating applications for GDPR, PCI DSS, HIPAA, or other data
+  protection compliance
+- For identifying leaked API keys, credentials, tokens, and secrets in
+  application responses
+- When testing whether sensitive data is properly encrypted in transit and at
+  rest
+- During security assessments of APIs that handle PII, financial data, or health
+  records
 
 ## Prerequisites
 
-- **Authorization**: Written penetration testing agreement with data handling scope
-- **Burp Suite Professional**: For intercepting and analyzing responses for sensitive data
+- **Authorization**: Written penetration testing agreement with data handling
+  scope
+- **Burp Suite Professional**: For intercepting and analyzing responses for
+  sensitive data
 - **trufflehog**: Secret scanning tool (`pip install trufflehog`)
-- **gitleaks**: Git repository secret scanner (`go install github.com/gitleaks/gitleaks/v8@latest`)
+- **gitleaks**: Git repository secret scanner (`go install
+  github.com/gitleaks/gitleaks/v8@latest`)
 - **curl/httpie**: For manual endpoint testing
-- **Browser DevTools**: For examining local storage, session storage, and cached data
+- **Browser DevTools**: For examining local storage, session storage, and cached
+  data
 - **testssl.sh**: TLS configuration testing tool
 
 ## Workflow
 
 ### Step 1: Scan for Secrets in Client-Side Code
 
-Search JavaScript files, HTML source, and other client-side resources for exposed secrets.
+Search JavaScript files, HTML source, and other client-side resources for
+exposed secrets.
 
 ```bash
 # Download and search JavaScript files for secrets
@@ -322,19 +331,27 @@ curl -s -X POST \
 
 ### Scenario 1: API Key in JavaScript Bundle
 
-The application's JavaScript bundle contains a hardcoded Google Maps API key and a Stripe publishable key. The Stripe key has overly broad permissions, allowing the attacker to create charges.
+The application's JavaScript bundle contains a hardcoded Google Maps API key and
+a Stripe publishable key. The Stripe key has overly broad permissions, allowing
+the attacker to create charges.
 
 ### Scenario 2: User API Returns Password Hashes
 
-The `/api/users` endpoint returns complete user objects including bcrypt password hashes. Attackers can extract hashes and attempt offline cracking.
+The `/api/users` endpoint returns complete user objects including bcrypt
+password hashes. Attackers can extract hashes and attempt offline cracking.
 
 ### Scenario 3: PII in Cached API Responses
 
-The user profile API endpoint returns full SSN and credit card numbers without masking. The endpoint does not set `Cache-Control: no-store`, so responses are cached in the browser and proxy caches.
+The user profile API endpoint returns full SSN and credit card numbers without
+masking. The endpoint does not set `Cache-Control: no-store`, so responses are
+cached in the browser and proxy caches.
 
 ### Scenario 4: Git Repository with Database Credentials
 
-The `.git` directory is accessible on the production server. Using git-dumper, the attacker downloads the repository history, finding database credentials committed in an early commit that were later "removed" but remain in git history.
+The `.git` directory is accessible on the production server. Using git-dumper,
+the attacker downloads the repository history, finding database credentials
+committed in an early commit that were later "removed" but remain in git
+history.
 
 ## Output Format
 

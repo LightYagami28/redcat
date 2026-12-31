@@ -4,10 +4,13 @@
 
 Two bugs, neither exploitable alone, chain into P2 LFI:
 
-- **Bug 1:** Template endpoint traversal constrained to specific extension (`.gitignore`) — no sensitive files normally use that ext
-- **Bug 2:** Project import extracts attacker archives leaving symlinks on FS after failure; error response discloses temp path
+- **Bug 1:** Template endpoint traversal constrained to specific extension
+  (`.gitignore`) — no sensitive files normally use that ext
+- **Bug 2:** Project import extracts attacker archives leaving symlinks on FS
+  after failure; error response discloses temp path
 
-**Chain:** import plants symlink with allowed ext pointing at any target → error reveals on-disk path → traversal reads symlink through allowed-ext pathway.
+**Chain:** import plants symlink with allowed ext pointing at any target → error
+reveals on-disk path → traversal reads symlink through allowed-ext pathway.
 
 **Severity:** P2 — arbitrary file read accessible to web server.
 
@@ -15,9 +18,11 @@ Two bugs, neither exploitable alone, chain into P2 LFI:
 
 ## Indicators of Vulnerability
 
-- Template/asset lookup endpoint accepting user name + appending fixed ext (`/api/v4/templates/gitignores/:name` → reads `<name>.gitignore`)
+- Template/asset lookup endpoint accepting user name + appending fixed ext
+  (`/api/v4/templates/gitignores/:name` → reads `<name>.gitignore`)
 - Traversal sequences in `:name` not fully stripped/canonicalized
-- Archive/project import extracts attacker tarballs, doesn't strip symlinks before writing to temp
+- Archive/project import extracts attacker tarballs, doesn't strip symlinks
+  before writing to temp
 - Import failure error discloses full temp extraction path
 
 ---
@@ -59,7 +64,8 @@ curl -s -X POST "https://target.example.com/api/v4/projects/import" \
 # /var/opt/<app>/shared/tmp/project_exports/root/<project>/<hash>/uploads/link.gitignore -> /etc/passwd
 ```
 
-Record disclosed path (esp. hash/random component) — **load-bearing for Stage 3**.
+Record disclosed path (esp. hash/random component) — **load-bearing for Stage
+3**.
 
 ---
 
@@ -104,7 +110,13 @@ HTTP/1.1 200 OK
 
 ## Key Takeaways
 
-- **Two weak bugs chain into critical.** Constrained traversal + symlink primitive = full LFI.
-- **Path disclosure in errors = load-bearing.** Without temp path leaked in Stage 2, Stage 3 infeasible (random hash unguessable). Treat info disclosure as security issue even when minor.
-- **Symlink extraction without sanitization = dangerous.** Any feature extracting attacker archives without stripping/refusing symlinks = symlink planting primitive.
-- **Defense in depth:** strip/reject symlinks during extraction; canonicalize + validate path params; don't expose internal FS paths in errors.
+- **Two weak bugs chain into critical.** Constrained traversal + symlink
+  primitive = full LFI.
+- **Path disclosure in errors = load-bearing.** Without temp path leaked in
+  Stage 2, Stage 3 infeasible (random hash unguessable). Treat info disclosure
+  as security issue even when minor.
+- **Symlink extraction without sanitization = dangerous.** Any feature
+  extracting attacker archives without stripping/refusing symlinks = symlink
+  planting primitive.
+- **Defense in depth:** strip/reject symlinks during extraction; canonicalize +
+  validate path params; don't expose internal FS paths in errors.

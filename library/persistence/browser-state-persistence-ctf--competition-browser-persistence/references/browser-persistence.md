@@ -3,8 +3,10 @@
 ## Surfaces To Check
 
 - Cookies: domain, path, expiry, `HttpOnly`, `Secure`, `SameSite`
-- `localStorage`, `sessionStorage`, IndexedDB object stores, Cache Storage entries
-- Service worker registrations, cached responses, fetch handlers, offline fallbacks
+- `localStorage`, `sessionStorage`, IndexedDB object stores, Cache Storage
+  entries
+- Service worker registrations, cached responses, fetch handlers, offline
+  fallbacks
 - Boot-time globals, hydration payloads, feature flags, role or tenant selectors
 
 ## Correlation Pattern
@@ -18,11 +20,14 @@
 ## Evidence To Keep Together
 
 - State identity: origin, key, value shape, scope, expiry, DB or cache name
-- Runtime effect: header, route, feature flag, cached response, or rendered branch
-- Replay prerequisites: initial route, prior request, login state, or service worker registration
+- Runtime effect: header, route, feature flag, cached response, or rendered
+  branch
+- Replay prerequisites: initial route, prior request, login state, or service
+  worker registration
 
 ## Common Pitfalls
 
 - Listing storage contents without showing which item changes behavior
 - Mixing several origins or tenants in one storage explanation
-- Treating cached UI data as backend authorization without proving a server-side effect
+- Treating cached UI data as backend authorization without proving a server-side
+  effect

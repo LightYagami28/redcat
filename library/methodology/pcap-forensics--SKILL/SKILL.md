@@ -6,16 +6,23 @@ description: >-
 
 # SKILL: Traffic Analysis & PCAP — Expert Analysis Playbook
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## 0. RELATED ROUTING
 
 Before going deep, consider loading:
 
-- [memory-forensics-volatility](../memory-forensics-volatility/SKILL.md) for correlating memory artifacts with network traffic
-- [steganography-techniques](../steganography-techniques/SKILL.md) for analyzing files extracted from traffic captures
-- [network-protocol-attacks](../network-protocol-attacks/SKILL.md) for understanding attack patterns visible in captures
-- [reverse-shell-techniques](../reverse-shell-techniques/SKILL.md) for identifying shell traffic in captures
+- [memory-forensics-volatility](../memory-forensics-volatility/SKILL.md) for
+  correlating memory artifacts with network traffic
+- [steganography-techniques](../steganography-techniques/SKILL.md) for analyzing
+  files extracted from traffic captures
+- [network-protocol-attacks](../network-protocol-attacks/SKILL.md) for
+  understanding attack patterns visible in captures
+- [reverse-shell-techniques](../reverse-shell-techniques/SKILL.md) for
+  identifying shell traffic in captures
 
 ---
 
@@ -251,7 +258,9 @@ foremost -i exported_stream.bin -o carved/
 
 ### Covert Channel Detection
 
-Indicators: DNS with long subdomains, ICMP with large payloads, HTTP with encoded headers, regular beacon intervals (C2). Use `tshark -q -z io,stat,1` and `-z conv,tcp` for statistical anomaly detection.
+Indicators: DNS with long subdomains, ICMP with large payloads, HTTP with
+encoded headers, regular beacon intervals (C2). Use `tshark -q -z io,stat,1` and
+`-z conv,tcp` for statistical anomaly detection.
 
 ---
 

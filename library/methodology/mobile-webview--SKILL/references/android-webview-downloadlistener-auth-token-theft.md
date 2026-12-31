@@ -2,13 +2,21 @@
 
 ## Overview
 
-Android apps with exported activities accepting arbitrary URLs for WebView loading, combined with custom `DownloadListener` attaching authentication cookies to download requests, are vulnerable to remote auth token theft. Attacker triggers exported activity via crafted deep link → app loads attacker-controlled URL → WebView's download listener fires and exfiltrates victim's session token. Single click → full ATO.
+Android apps with exported activities accepting arbitrary URLs for WebView
+loading, combined with custom `DownloadListener` attaching authentication
+cookies to download requests, are vulnerable to remote auth token theft.
+Attacker triggers exported activity via crafted deep link → app loads
+attacker-controlled URL → WebView's download listener fires and exfiltrates
+victim's session token. Single click → full ATO.
 
 ## Indicators
 
-- Activity exported (`android:exported="true"`) and accepts URL parameter loaded directly in WebView
-- App registers custom `DownloadListener` via `WebView.setDownloadListener()` that reads from `CookieManager` and attaches cookies as request headers
-- App handles custom URI scheme deep links passing parameters to exported activity
+- Activity exported (`android:exported="true"`) and accepts URL parameter loaded
+  directly in WebView
+- App registers custom `DownloadListener` via `WebView.setDownloadListener()`
+  that reads from `CookieManager` and attaches cookies as request headers
+- App handles custom URI scheme deep links passing parameters to exported
+  activity
 - Auth tokens/session cookies stored in WebView `CookieManager`
 - No URL validation before loading into WebView
 
@@ -33,7 +41,8 @@ am start -n com.example.targetapp/.ExportedWebViewActivity \
 
 ### Step 3: Token-Stealing Server
 
-Server must respond with `Content-Disposition: attachment` to trigger `DownloadListener`:
+Server must respond with `Content-Disposition: attachment` to trigger
+`DownloadListener`:
 
 ```php
 <?php
@@ -71,7 +80,8 @@ Content-Type: application/pdf
 Content-Disposition: attachment; filename="payload.html"
 ```
 
-`Content-Disposition: attachment` is the trigger — standard page loads don't invoke `DownloadListener`.
+`Content-Disposition: attachment` is the trigger — standard page loads don't
+invoke `DownloadListener`.
 
 ## Validation
 
@@ -103,11 +113,17 @@ Monitor attacker server for inbound `Cookie` header with auth token.
 </body></html>
 ```
 
-Confirm auth token in server logs. Use token to authenticate as test user in separate session.
+Confirm auth token in server logs. Use token to authenticate as test user in
+separate session.
 
 ## Key Takeaways
 
-- `DownloadListener` runs in app context with access to `CookieManager` — holds authenticated session cookies. No URL validation = any URL triggers callback.
-- Where to look: `setDownloadListener` alongside `CookieManager.getInstance().getCookie` and `addRequestHeader`. Pair with exported activities accepting URL params.
-- `Content-Disposition: attachment` is non-obvious trigger — missed in cursory review.
-- **Severity: P2** — remote one-click session token theft enabling full ATO, requires victim click + app authenticated.
+- `DownloadListener` runs in app context with access to `CookieManager` — holds
+  authenticated session cookies. No URL validation = any URL triggers callback.
+- Where to look: `setDownloadListener` alongside
+  `CookieManager.getInstance().getCookie` and `addRequestHeader`. Pair with
+  exported activities accepting URL params.
+- `Content-Disposition: attachment` is non-obvious trigger — missed in cursory
+  review.
+- **Severity: P2** — remote one-click session token theft enabling full ATO,
+  requires victim click + app authenticated.

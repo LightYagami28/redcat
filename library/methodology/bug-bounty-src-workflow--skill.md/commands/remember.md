@@ -8,10 +8,12 @@ Save a finding or successful pattern to persistent hunt memory.
 
 ## What This Does
 
-1. Auto-populates fields from session context (target, endpoint, vuln_class, technique)
+1. Auto-populates fields from session context (target, endpoint, vuln_class,
+   technique)
 2. If `/validate` was run in this session, pre-fills from validation output
 3. Prompts you to confirm or edit before saving
-4. Writes to `journal.jsonl` (always) + `patterns.jsonl` (if confirmed + payout > 0)
+4. Writes to `journal.jsonl` (always) + `patterns.jsonl` (if confirmed + payout
+   > 0)
 5. Updates the target profile's `tested_endpoints` and `findings`
 
 ## Usage
@@ -57,6 +59,7 @@ Save to hunt memory? [y/n]
 
 ## Why This Matters
 
-- Next time you hunt a target with similar tech stack, your successful patterns are suggested first
+- Next time you hunt a target with similar tech stack, your successful patterns
+  are suggested first
 - `/pickup target.com` shows which endpoints you've tested and which remain
 - Cross-target learning: patterns from target A inform hunting on target B

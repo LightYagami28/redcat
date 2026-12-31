@@ -2,10 +2,15 @@
 
 ## Overview
 
-CSP `script-src` whitelisting broad domain patterns vulnerable when any endpoint on whitelisted domain reflects user input w/ `Content-Type: application/javascript`. Two variants:
+CSP `script-src` whitelisting broad domain patterns vulnerable when any endpoint
+on whitelisted domain reflects user input w/ `Content-Type:
+application/javascript`. Two variants:
 
-- **Variant 1**: Classic JSONP callback reflection — inject `<script src>` to callback endpoint on whitelisted domain.
-- **Variant 2**: JSONP callback slash injection — exploit lenient callback validation permitting `/` + DOM-element id-based global refs → invoke arbitrary functions through JS division operator evaluation.
+- **Variant 1**: Classic JSONP callback reflection — inject `<script src>` to
+  callback endpoint on whitelisted domain.
+- **Variant 2**: JSONP callback slash injection — exploit lenient callback
+  validation permitting `/` + DOM-element id-based global refs → invoke
+  arbitrary functions through JS division operator evaluation.
 
 **Severity**: P2
 
@@ -14,8 +19,10 @@ CSP `script-src` whitelisting broad domain patterns vulnerable when any endpoint
 ## Indicators of Vulnerability
 
 - CSP `script-src` contains wildcards (`https://*.target.example.com`)
-- JSONP/callback endpoint on whitelisted domain (params: `callback`, `cb`, `jsonp`, `tpm_cb`, `_callback`, `fn`)
-- Endpoint responds `Content-Type: application/javascript`, reflects callback verbatim
+- JSONP/callback endpoint on whitelisted domain (params: `callback`, `cb`,
+  `jsonp`, `tpm_cb`, `_callback`, `fn`)
+- Endpoint responds `Content-Type: application/javascript`, reflects callback
+  verbatim
 - HTML injection point allowing `<script>` tags
 - CSP doesn't use `strict-dynamic` or nonce/hash
 
@@ -102,7 +109,11 @@ curl -s "https://syndication.target.example.com/timeline/profile?callback=__pref
 
 ## Key Takeaways
 
-- `script-src` wildcard `*.target.example.com` only as secure as least-safe endpoint on any matching subdomain.
-- JSONP reflecting callback w/ `Content-Type: application/javascript` = script-injection sink.
-- Callback filters permitting `/` or operator chars bypassable via JS division-operator eval order + DOM element id-based globals.
-- `strict-dynamic` and nonce/hash CSP not vulnerable; wildcard domain allowlisting = prereq.
+- `script-src` wildcard `*.target.example.com` only as secure as least-safe
+  endpoint on any matching subdomain.
+- JSONP reflecting callback w/ `Content-Type: application/javascript` =
+  script-injection sink.
+- Callback filters permitting `/` or operator chars bypassable via JS
+  division-operator eval order + DOM element id-based globals.
+- `strict-dynamic` and nonce/hash CSP not vulnerable; wildcard domain
+  allowlisting = prereq.

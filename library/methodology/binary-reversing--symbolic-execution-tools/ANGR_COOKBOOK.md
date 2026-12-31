@@ -4,7 +4,8 @@
 
 ## Recipe 1: Basic find/avoid by Address
 
-**Scenario**: Binary prints "Correct" at 0x401234, "Wrong" at 0x401300. Input via stdin.
+**Scenario**: Binary prints "Correct" at 0x401234, "Wrong" at 0x401300. Input
+via stdin.
 
 ```python
 import angr
@@ -23,7 +24,8 @@ if simgr.found:
 
 ## Recipe 2: Find by stdout Content
 
-**Scenario**: Success/failure messages not at fixed addresses (PIE binary or indirect calls).
+**Scenario**: Success/failure messages not at fixed addresses (PIE binary or
+indirect calls).
 
 ```python
 import angr
@@ -158,7 +160,8 @@ if simgr.found:
 
 ## Recipe 7: Hook strcmp to Leak Expected Value
 
-**Scenario**: Binary compares input against computed value. Hook strcmp to extract the expected string.
+**Scenario**: Binary compares input against computed value. Hook strcmp to
+extract the expected string.
 
 ```python
 import angr
@@ -191,7 +194,8 @@ if simgr.found:
 
 ## Recipe 8: Start from Specific Function (skip initialization)
 
-**Scenario**: Large binary, but the check function is known. Skip everything before it.
+**Scenario**: Large binary, but the check function is known. Skip everything
+before it.
 
 ```python
 import angr
@@ -225,7 +229,8 @@ if simgr.found:
 
 ## Recipe 9: Veritesting (Merge Paths at Branches)
 
-**Scenario**: Path explosion due to many conditional branches (e.g., per-character check).
+**Scenario**: Path explosion due to many conditional branches (e.g.,
+per-character check).
 
 ```python
 import angr
@@ -245,7 +250,8 @@ if simgr.found:
 
 ## Recipe 10: Unicorn Concrete Execution Speedup
 
-**Scenario**: Most code is concrete (no symbolic data), only small portion needs symbolic reasoning.
+**Scenario**: Most code is concrete (no symbolic data), only small portion needs
+symbolic reasoning.
 
 ```python
 import angr
@@ -392,7 +398,8 @@ except TimeoutError:
 
 ## Recipe 15: Symbolic Memory at Global Buffer
 
-**Scenario**: Input is read into a global buffer at a known address, but through a complex path.
+**Scenario**: Input is read into a global buffer at a known address, but through
+a complex path.
 
 ```python
 import angr
@@ -429,7 +436,11 @@ When adapting any recipe to your specific challenge:
 2. **Match input method**: stdin, argv, file, or memory — use the right recipe
 3. **Set correct flag length**: Too short = can't find solution; too long = slow
 4. **Add format constraints**: Known prefix, charset, null terminator
-5. **Hook problematic functions**: Any function causing path explosion or crashes
-6. **Choose exploration technique**: BFS (default) for short paths, DFS for deep, Veritesting for branchy
-7. **Enable Unicorn**: `add_options=angr.options.unicorn` for speed on mostly-concrete paths
-8. **Check architecture**: Ensure `auto_load_libs=False` doesn't break needed functionality
+5. **Hook problematic functions**: Any function causing path explosion or
+   crashes
+6. **Choose exploration technique**: BFS (default) for short paths, DFS for
+   deep, Veritesting for branchy
+7. **Enable Unicorn**: `add_options=angr.options.unicorn` for speed on
+   mostly-concrete paths
+8. **Check architecture**: Ensure `auto_load_libs=False` doesn't break needed
+   functionality

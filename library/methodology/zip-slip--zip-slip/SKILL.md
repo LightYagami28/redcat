@@ -6,23 +6,40 @@ tags: [worker]
 
 # Zip Slip
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Zip Slip is directory traversal vuln in archive extraction routines where entry filenames containing `../` (or `..\` on Windows) sequences cause files written outside intended extraction directory. Successful exploitation achieves arbitrary file write, chains to RCE via web shell placement, WAR auto-deployment, cron overwrite, or config file manipulation. Related variants include symlink-based LFI and chained XXE+ZipSlip attacks.
+Zip Slip is directory traversal vuln in archive extraction routines where entry
+filenames containing `../` (or `..\` on Windows) sequences cause files written
+outside intended extraction directory. Successful exploitation achieves
+arbitrary file write, chains to RCE via web shell placement, WAR
+auto-deployment, cron overwrite, or config file manipulation. Related variants
+include symlink-based LFI and chained XXE+ZipSlip attacks.
 
 ## Reconnaissance & Detection
 
-- File upload endpoints accepting archive formats: ZIP, TAR, TAR.GZ, JAR, WAR, CPIO, APK, H5P, or custom formats built on ZIP (check with `file` or `unzip -l`)
-- Archive extracted server-side: confirmed by observing file availability post-upload, or by error messages disclosing extraction paths
-- App discloses extract directory in error responses or redirect URLs — enables precise traversal depth targeting
-- Tech stack: Java apps (insecure XML + ZIP defaults), PHP on Windows (backslash bypass), Python apps using `tarfile.extract()`
-- Plugin/extension/template/component import features in CMS, artifact repositories, dev tools
+- File upload endpoints accepting archive formats: ZIP, TAR, TAR.GZ, JAR, WAR,
+  CPIO, APK, H5P, or custom formats built on ZIP (check with `file` or `unzip
+  -l`)
+- Archive extracted server-side: confirmed by observing file availability
+  post-upload, or by error messages disclosing extraction paths
+- App discloses extract directory in error responses or redirect URLs — enables
+  precise traversal depth targeting
+- Tech stack: Java apps (insecure XML + ZIP defaults), PHP on Windows (backslash
+  bypass), Python apps using `tarfile.extract()`
+- Plugin/extension/template/component import features in CMS, artifact
+  repositories, dev tools
 - Backup/restore, bulk import, deployment endpoints
 - Custom file format uploads that are ZIP-based with embedded XML manifests
 
 ## Caido HTTPQL Presets
 
-Pre-imported preset aliases surface this skill's attack surface, detection signals, and exploitability markers in Caido HTTP history. See [references/caido-httpql-presets.md](references/caido-httpql-presets.md) for alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
+Pre-imported preset aliases surface this skill's attack surface, detection
+signals, and exploitability markers in Caido HTTP history. See
+[references/caido-httpql-presets.md](references/caido-httpql-presets.md) for
+alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
 
 ## Exploitation Decision Tree
 
@@ -41,14 +58,32 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 
 ## Methodology
 
-1. **Identify archive upload surfaces** — Find endpoints accepting ZIP, TAR, JAR, WAR, APK, or custom archive-based formats. Check plugin/extension installers, import features, backup/restore, deployment endpoints.
-2. **Confirm server-side extraction** — Upload benign archive and observe whether extracted content becomes accessible. Look for error messages disclosing extraction paths or web root directories.
-3. **Fingerprint stack** — Determine OS (Windows vs Linux), language (Java/PHP/Python), server software (Tomcat, WebLogic, Apache). Select technique from Decision Tree above.
-4. **Test basic traversal with canary** — Use `slipit` to create archive with harmless file at traversal path. Verify file lands outside extraction directory before deploying shell. See [zip-slip-overview.md](references/zip-slip-overview.md).
-5. **Try symlink variant if traversal blocked** — Create ZIP with embedded symlink (`zip --symlinks`) pointing to sensitive file. Check if server returns symlink target's contents in response.
-6. **Chain with XXE if XML manifest present** — Use XXE to enumerate filesystem paths and locate writable web-accessible directories before crafting ZipSlip payload. See [xxe-zipslip-webshell-chain.md](references/xxe-zipslip-webshell-chain.md).
-7. **Exploit and demonstrate impact** — Place web shell, overwrite cron job, drop WAR file, or overwrite config with attacker-controlled credentials. Follow CONFIRM → EXPLOIT → POC as documented in each reference.
-8. **Document PoC** — Record: archive format used, traversal path, target file overwritten, `slipit` command, evidence of impact (shell response, extracted file contents, process output).
+1. **Identify archive upload surfaces** — Find endpoints accepting ZIP, TAR,
+   JAR, WAR, APK, or custom archive-based formats. Check plugin/extension
+   installers, import features, backup/restore, deployment endpoints.
+2. **Confirm server-side extraction** — Upload benign archive and observe
+   whether extracted content becomes accessible. Look for error messages
+   disclosing extraction paths or web root directories.
+3. **Fingerprint stack** — Determine OS (Windows vs Linux), language
+   (Java/PHP/Python), server software (Tomcat, WebLogic, Apache). Select
+   technique from Decision Tree above.
+4. **Test basic traversal with canary** — Use `slipit` to create archive with
+   harmless file at traversal path. Verify file lands outside extraction
+   directory before deploying shell. See
+   [zip-slip-overview.md](references/zip-slip-overview.md).
+5. **Try symlink variant if traversal blocked** — Create ZIP with embedded
+   symlink (`zip --symlinks`) pointing to sensitive file. Check if server
+   returns symlink target's contents in response.
+6. **Chain with XXE if XML manifest present** — Use XXE to enumerate filesystem
+   paths and locate writable web-accessible directories before crafting ZipSlip
+   payload. See
+   [xxe-zipslip-webshell-chain.md](references/xxe-zipslip-webshell-chain.md).
+7. **Exploit and demonstrate impact** — Place web shell, overwrite cron job,
+   drop WAR file, or overwrite config with attacker-controlled credentials.
+   Follow CONFIRM → EXPLOIT → POC as documented in each reference.
+8. **Document PoC** — Record: archive format used, traversal path, target file
+   overwritten, `slipit` command, evidence of impact (shell response, extracted
+   file contents, process output).
 
 > **Adapt to context.** Methodology is preferred starting framework, not rigid checklist. If you have target-specific knowledge — architecture, framework, observed behaviour, prior findings — use that context to re-prioritise, skip irrelevant steps, or modify techniques. If documented techniques and references yield no results, step back and reason about target: what is its specific tech stack, what unusual behaviours have you observed, what untested attack variations could apply to this vuln class? Generate and test those hypotheses before concluding.
 
@@ -80,4 +115,6 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 
 ## Resources
 
-- **slipit** — creates malicious ZIP/JAR/APK/WAR archives with path traversal entry names: `slipit archive.zip file.php --depth 6 --prefix "../../"`; for JAR: `slipit archive.jar file.php --depth 6`; install: `pip3 install slipit`
+- **slipit** — creates malicious ZIP/JAR/APK/WAR archives with path traversal
+  entry names: `slipit archive.zip file.php --depth 6 --prefix "../../"`; for
+  JAR: `slipit archive.jar file.php --depth 6`; install: `pip3 install slipit`

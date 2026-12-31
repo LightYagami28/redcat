@@ -1,6 +1,7 @@
 # CVSS 3.1 Scoring Guide
 
-Use this guide to compute the CVSS 3.1 vector string and base score for each finding.
+Use this guide to compute the CVSS 3.1 vector string and base score for each
+finding.
 
 ## Vector Format
 
@@ -28,7 +29,8 @@ Use this guide to compute the CVSS 3.1 vector string and base score for each fin
 | Low | L | No special conditions; attack succeeds reliably |
 | High | H | Requires specific configuration, race condition, or difficult-to-control state |
 
-**If the attack needs a race window, specific token type, or flash loan: consider H**
+**If the attack needs a race window, specific token type, or flash loan:
+consider H**
 
 ### Privileges Required (PR)
 
@@ -105,8 +107,10 @@ Use this guide to compute the CVSS 3.1 vector string and base score for each fin
 
 1. Select each metric value from the definitions above.
 2. Construct the vector string: `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N`
-3. Compute the base score using the CVSS 3.1 formula (or reference the common patterns table for well-known attack types).
-4. In the report, show: vector string, numerical score, and a one-line justification for each metric selection.
+3. Compute the base score using the CVSS 3.1 formula (or reference the common
+   patterns table for well-known attack types).
+4. In the report, show: vector string, numerical score, and a one-line
+   justification for each metric selection.
 
 **Example:**
 

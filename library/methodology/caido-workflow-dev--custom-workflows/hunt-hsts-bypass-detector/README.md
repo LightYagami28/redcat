@@ -7,7 +7,11 @@
 
 ## What it detects
 
-Identifies HTTPS responses with missing or weak HTTP Strict Transport Security (HSTS) headers that leave the application vulnerable to SSL stripping attacks. Checks for absent `Strict-Transport-Security` headers, short `max-age` values (less than 1 year), and missing `includeSubDomains` directive. See `skills/reverse-proxy-misconfiguration/`.
+Identifies HTTPS responses with missing or weak HTTP Strict Transport Security
+(HSTS) headers that leave the application vulnerable to SSL stripping attacks.
+Checks for absent `Strict-Transport-Security` headers, short `max-age` values
+(less than 1 year), and missing `includeSubDomains` directive. See
+`skills/reverse-proxy-misconfiguration/`.
 
 ## Detection criteria
 
@@ -24,11 +28,15 @@ Identifies HTTPS responses with missing or weak HTTP Strict Transport Security (
 
 ## False positive rate
 
-**Low** — Missing or weak HSTS is always a real configuration issue. However, some internal applications or development environments intentionally omit HSTS. The significance depends on whether the application handles sensitive data.
+**Low** — Missing or weak HSTS is always a real configuration issue. However,
+some internal applications or development environments intentionally omit HSTS.
+The significance depends on whether the application handles sensitive data.
 
 ## Next steps
 
-Verify the domain is not on the HSTS preload list (hstspreload.org). Test SSL stripping with tools like sslstrip. Check if subdomains serve content over plain HTTP. Recommend setting `max-age=31536000; includeSubDomains; preload`.
+Verify the domain is not on the HSTS preload list (hstspreload.org). Test SSL
+stripping with tools like sslstrip. Check if subdomains serve content over plain
+HTTP. Recommend setting `max-age=31536000; includeSubDomains; preload`.
 
 ## Community workflow overlap
 

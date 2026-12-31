@@ -47,9 +47,11 @@ Observed *when* people bought milkshakes:
 
 ### Insight
 
-The milkshake's competitors weren't other milkshakes—they were bagels and boredom.
+The milkshake's competitors weren't other milkshakes—they were bagels and
+boredom.
 
-**Product implications**: Make it thicker (lasts longer), add fruit chunks (engagement), larger straw (interesting texture), faster purchase.
+**Product implications**: Make it thicker (lasts longer), add fruit chunks
+(engagement), larger straw (interesting texture), faster purchase.
 
 ---
 
@@ -61,7 +63,8 @@ The milkshake's competitors weren't other milkshakes—they were bagels and bore
 
 **When does the job arise?**
 
-- After a "wake-up call" (overdraft, credit card statement shock, life transition)
+- After a "wake-up call" (overdraft, credit card statement shock, life
+  transition)
 - Beginning of month, year, or financial goal
 
 **Who has this job?**
@@ -128,7 +131,8 @@ The milkshake's competitors weren't other milkshakes—they were bagels and bore
 
 Apps that just show data often fail because data → anxiety, not data → control.
 
-**Winners**: Apps that celebrate progress, automate savings (action), show improvement over time.
+**Winners**: Apps that celebrate progress, automate savings (action), show
+improvement over time.
 
 ---
 
@@ -197,7 +201,8 @@ Slack's real competitor isn't email—it's:
 
 ### The Telling Observation
 
-Most standing desk owners **don't stand that much**. They stand for short periods, then sit.
+Most standing desk owners **don't stand that much**. They stand for short
+periods, then sit.
 
 ### Real Jobs
 
@@ -234,7 +239,8 @@ Most standing desk owners **don't stand that much**. They stand for short period
 
 ### Insight
 
-**The job isn't "stand while working"—it's "feel less guilty about sitting and have the option to move."**
+**The job isn't "stand while working"—it's "feel less guilty about sitting and
+have the option to move."**
 
 **Product implications**:
 
@@ -293,7 +299,8 @@ Most standing desk owners **don't stand that much**. They stand for short period
 - A small luxury
 - A "third place"
 
-**Product implications**: Environment matters more than beverage quality for this job. Comfortable seating, wifi, and ambiance > better beans.
+**Product implications**: Environment matters more than beverage quality for
+this job. Comfortable seating, wifi, and ambiance > better beans.
 
 ---
 
@@ -334,7 +341,8 @@ Usually: "People want to *feel* efficient/in control/not frustrated"
 **Mistake 3: Focusing on product features**
 > "They hire us because we have feature X"
 
-Better: "They hire us to make progress on [job], and feature X is one way we help"
+Better: "They hire us to make progress on [job], and feature X is one way we
+help"
 
 **Mistake 4: Forgetting "do nothing" is a competitor**
 Sometimes the struggle isn't worth solving. People live with problems.

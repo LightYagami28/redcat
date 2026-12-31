@@ -65,7 +65,8 @@ export SNYK_TOKEN=<API_TOKEN>
 
 ## SARIF Integration
 
-Snyk results can be converted to SARIF 2.1.0 for GitHub Code Scanning. The SARIF schema is at:
+Snyk results can be converted to SARIF 2.1.0 for GitHub Code Scanning. The SARIF
+schema is at:
 `https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json`
 
 ## Severity Mapping

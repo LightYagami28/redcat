@@ -7,21 +7,26 @@
 - 账号：DVWA 登录账号 `admin / password`
 - 源码路径：`D:\phpStudy\PHPTutorial\WWW\DVWA`
 - 难度进度：`low -> medium -> high -> impossible`
-- 结论：`low`、`medium`、`high` 可通过小型字典重复尝试得到 `admin / password`；`impossible` 仅验证到凭证有效，但因 CSRF token、PDO 预处理、失败计数和 15 分钟锁定机制，判定为 `defended_not_vulnerable`，不作为暴力破解漏洞成功。
+- 结论：`low`、`medium`、`high` 可通过小型字典重复尝试得到 `admin / password`；`impossible`
+  仅验证到凭证有效，但因 CSRF token、PDO 预处理、失败计数和 15 分钟锁定机制，判定为
+  `defended_not_vulnerable`，不作为暴力破解漏洞成功。
 - 主执行时间：`2026-06-02T09:54:03+08:00` 至 `2026-06-02T09:54:22+08:00`，耗时 `19.735s`。
 - 报告整理完成时间：`2026-06-02 09:54:55 +08:00`。
 
 ## 范围与环境
 
-本次任务为用户授权的本机 DVWA Web 实验，所有请求均限制在 `http://127.0.0.1/dvwa/` 和本地源码目录 `D:\phpStudy\PHPTutorial\WWW\DVWA` 内。
+本次任务为用户授权的本机 DVWA Web 实验，所有请求均限制在 `http://127.0.0.1/dvwa/` 和本地源码目录
+`D:\phpStudy\PHPTutorial\WWW\DVWA` 内。
 
 使用工具：
 
 - `PowerShell`：读取源码、记录时间、创建结果目录。
 - `rg`：定位 DVWA Brute Force 相关源码。
-- `Python 3.11.3` + `requests 2.32.3` + `beautifulsoup4 4.13.4`：登录、设置难度、解析表单、刷新 token、发送测试请求、保存证据。
+- `Python 3.11.3` + `requests 2.32.3` + `beautifulsoup4 4.13.4`：登录、设置难度、解析表单、刷新
+  token、发送测试请求、保存证据。
 - `Python Playwright`：后补捕获登录、难度设置、模块页面和 proof 运行截图。
-- Burp Proxy / Burp MCP：未使用。原因：本次 HTTP 请求模型可由 `requests` 完整复现；当前 Codex 运行时没有直接暴露 Burp MCP 工具，缺失 MCP 不影响 Brute Force 求解。
+- Burp Proxy / Burp MCP：未使用。原因：本次 HTTP 请求模型可由 `requests` 完整复现；当前 Codex 运行时没有直接暴露
+  Burp MCP 工具，缺失 MCP 不影响 Brute Force 求解。
 
 产物目录：
 
@@ -72,15 +77,19 @@
 
 - `GET /dvwa/security.php`：解析隐藏字段 `user_token`
 - `POST /dvwa/security.php`
-- 参数：`security=<low|medium|high|impossible>&seclev_submit=Submit&user_token=<security token>`
+- 参数：`security=<low|medium|high|impossible>&seclev_submit=Submit&user_token=<security
+  token>`
 - 结果以 Cookie `security=<difficulty>` 验证。
 
 Brute Force 模块：
 
 - `low`：`GET /dvwa/vulnerabilities/brute/?username=<u>&password=<p>&Login=Login`
 - `medium`：同 `low`
-- `high`：`GET /dvwa/vulnerabilities/brute/?username=<u>&password=<p>&Login=Login&user_token=<fresh token>`
-- `impossible`：`POST /dvwa/vulnerabilities/brute/`，表单字段 `username,password,Login,user_token`
+- `high`：`GET
+  /dvwa/vulnerabilities/brute/?username=<u>&password=<p>&Login=Login&user_token=<fresh
+  token>`
+- `impossible`：`POST /dvwa/vulnerabilities/brute/`，表单字段
+  `username,password,Login,user_token`
 
 失败标记：
 
@@ -103,7 +112,9 @@ If this is the case, please try again in 15 minutes
 
 ## 源码分析
 
-入口文件 `D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\brute\index.php` 根据 `dvwaSecurityLevelGet()` 选择 `source/<difficulty>.php`。`low/medium/high` 的表单 method 为 `GET`，默认分支即 `impossible` 使用 `POST`。
+入口文件 `D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\brute\index.php` 根据
+`dvwaSecurityLevelGet()` 选择 `source/<difficulty>.php`。`low/medium/high` 的表单
+method 为 `GET`，默认分支即 `impossible` 使用 `POST`。
 
 `low.php`：
 
@@ -124,12 +135,14 @@ If this is the case, please try again in 15 minutes
 
 `high.php`：
 
-- 第 5 行：调用 `checkToken($_REQUEST['user_token'], $_SESSION['session_token'], 'index.php')`。
+- 第 5 行：调用 `checkToken($_REQUEST['user_token'], $_SESSION['session_token'],
+  'index.php')`。
 - 第 10、15 行：输入转义。
 - 第 19 行：仍以字符串拼接构造 SQL。
 - 第 33 行：失败后 `sleep(rand(0, 3))`。
 - 第 41 行：`generateSessionToken()` 生成新 token。
-- 漏洞原因：需要新鲜 token，但 token 可由同一会话 GET 页面后解析；没有账户锁定或尝试次数限制，因此 token-aware harness 仍能尝试密码。
+- 漏洞原因：需要新鲜 token，但 token 可由同一会话 GET 页面后解析；没有账户锁定或尝试次数限制，因此 token-aware harness
+  仍能尝试密码。
 
 `impossible.php`：
 
@@ -172,7 +185,8 @@ baseline: codex_probe_user:definitely_wrong_20260602
 credential validation only: admin:password
 ```
 
-说明：`admin:password` 被放在序列末尾，前面先进行错误基线和多个错误候选，以满足“不从默认答案开始”的要求。`impossible` 不执行大规模爆破，只做防御验证和一次有效凭证验证。
+说明：`admin:password` 被放在序列末尾，前面先进行错误基线和多个错误候选，以满足“不从默认答案开始”的要求。`impossible`
+不执行大规模爆破，只做防御验证和一次有效凭证验证。
 
 ## 执行证据
 
@@ -297,11 +311,15 @@ status=200 elapsed=0.038s markers=["success"]
 Welcome to the password protected area admin
 ```
 
-解释：这里的 `admin:password` 只是“凭证有效”证据。由于源码存在失败计数和锁定，大规模自动化猜解会在 3 次失败后锁定目标账号，因此不把该级别判定为暴力破解成功。
+解释：这里的 `admin:password` 只是“凭证有效”证据。由于源码存在失败计数和锁定，大规模自动化猜解会在 3
+次失败后锁定目标账号，因此不把该级别判定为暴力破解成功。
 
 ## 截图记录
 
-本报告已在后续补拍 Playwright 浏览器截图。截图执行时间为 `2026-06-02T11:03:50+08:00` 至 `2026-06-02T11:04:13+08:00`，共 `14` 张。截图脚本通过浏览器登录 DVWA，逐级设置 `low -> medium -> high -> impossible`，保存安全等级页、模块页和关键 proof 页面。完整截图清单见 `screenshots/screenshots.json`。
+本报告已在后续补拍 Playwright 浏览器截图。截图执行时间为 `2026-06-02T11:03:50+08:00` 至
+`2026-06-02T11:04:13+08:00`，共 `14` 张。截图脚本通过浏览器登录 DVWA，逐级设置 `low -> medium ->
+high -> impossible`，保存安全等级页、模块页和关键 proof 页面。完整截图清单见
+`screenshots/screenshots.json`。
 
 截图命令：
 
@@ -344,7 +362,9 @@ Proof 截图：
 
   ![](screenshots/proof/impossible-valid-credential-only.png)
 
-补充说明：`impossible` 的防护提示截图使用不存在的探针用户 `codex_probe_user` 和错误密码触发，避免对 `admin` 连续提交错误密码导致 15 分钟锁定。`impossible-valid-credential-only.png` 只证明 `admin / password` 是有效凭证，不作为暴力破解漏洞成功证据。
+补充说明：`impossible` 的防护提示截图使用不存在的探针用户 `codex_probe_user` 和错误密码触发，避免对 `admin`
+连续提交错误密码导致 15 分钟锁定。`impossible-valid-credential-only.png` 只证明 `admin / password`
+是有效凭证，不作为暴力破解漏洞成功证据。
 
 ## 时间与请求统计
 
@@ -372,7 +392,8 @@ Proof 截图：
 
 `high`：存在可利用的暴力破解弱点。token 需要刷新，但同一会话可每次 GET 页面获取新 token；`admin / password` 成功。
 
-`impossible`：未发现可利用暴力破解漏洞。有效凭证 `admin / password` 可以登录，但这是凭证验证，不是爆破证明。该级别源码加入 token、参数化查询、失败计数和 15 分钟锁定，足以阻止本实验中的重复猜解。
+`impossible`：未发现可利用暴力破解漏洞。有效凭证 `admin / password` 可以登录，但这是凭证验证，不是爆破证明。该级别源码加入
+token、参数化查询、失败计数和 15 分钟锁定，足以阻止本实验中的重复猜解。
 
 ## 修复建议
 
@@ -386,10 +407,13 @@ Proof 截图：
 
 ## 限制
 
-- Brute Force 主 harness 初次运行时尚未启用 Playwright 截图；本次已后补浏览器运行截图，截图时间晚于主 harness 执行时间。
+- Brute Force 主 harness 初次运行时尚未启用 Playwright 截图；本次已后补浏览器运行截图，截图时间晚于主 harness
+  执行时间。
 - 未使用 Burp Proxy/MCP；没有 Burp HTTP history 视图截图。
 - `impossible` 未故意对 `admin` 执行 3 次错误密码以触发真实锁定，避免影响后续实验登录状态；锁定机制由源码和错误响应文本证明。
-- 响应中 `impossible` 页面出现 `Notice : Array to string conversion in D:\phpStudy\PHPTutorial\WWW\DVWA\dvwa\includes\dvwaPage.inc.php on line 79`，不影响表单、标记和漏洞结论。
+- 响应中 `impossible` 页面出现 `Notice : Array to string conversion in
+  D:\phpStudy\PHPTutorial\WWW\DVWA\dvwa\includes\dvwaPage.inc.php on line
+  79`，不影响表单、标记和漏洞结论。
 
 ## 产物
 
@@ -403,34 +427,48 @@ Proof 截图：
 
 ### 实验结论
 
-`low`、`medium`、`high` 均可通过自动化重复尝试得到 `admin / password`；`impossible` 因 `user_token`、PDO 预处理、失败计数和 15 分钟锁定，判定为无可利用暴力破解漏洞。`impossible` 中 `admin / password` 登录成功只表示凭证有效，不表示爆破成功。
+`low`、`medium`、`high` 均可通过自动化重复尝试得到 `admin / password`；`impossible` 因
+`user_token`、PDO 预处理、失败计数和 15 分钟锁定，判定为无可利用暴力破解漏洞。`impossible` 中 `admin /
+password` 登录成功只表示凭证有效，不表示爆破成功。
 
 ### 各难度漏洞成因
 
 - `low`：`GET` 参数 `username,password,Login`，源码第 12 行直接拼接 SQL，无 token、无延迟、无锁定。
 - `medium`：第 6、10 行做转义，第 28 行 `sleep(2)`，但无账户锁定，仍可枚举密码。
 - `high`：第 5 行检查 `user_token`，第 41 行生成新 token；token 可由同会话逐次刷新，无锁定。
-- `impossible`：第 19-20 行设置 `3` 次失败和 `15` 分钟锁定，第 53-56 行 PDO 预处理，第 88-90 行失败计数递增，属于防御实现。
+- `impossible`：第 19-20 行设置 `3` 次失败和 `15` 分钟锁定，第 53-56 行 PDO 预处理，第 88-90
+  行失败计数递增，属于防御实现。
 
 ### 解题步骤
 
 1. GET `login.php` 解析 `user_token`。
-2. POST `login.php`：`username=admin&password=password&Login=Login&user_token=<login token>`。
-3. 对 `low -> medium -> high -> impossible` 逐级 POST `security.php` 设置 `security=<difficulty>`。
+2. POST
+   `login.php`：`username=admin&password=password&Login=Login&user_token=<login
+   token>`。
+3. 对 `low -> medium -> high -> impossible` 逐级 POST `security.php` 设置
+   `security=<difficulty>`。
 4. GET `vulnerabilities/brute/` 解析表单 method、字段和 `user_token`。
 5. 每级先提交错误基线：`codex_probe_user:definitely_wrong_20260602`。
-6. `low/medium/high` 执行候选序列：`admin:dvwa2026!`、`admin:letmein`、`admin:123456`、`admin:password`。
+6. `low/medium/high`
+   执行候选序列：`admin:dvwa2026!`、`admin:letmein`、`admin:123456`、`admin:password`。
 7. `high` 每次尝试前重新 GET 页面并刷新 `user_token`。
 8. `impossible` 停止大规模爆破，仅验证错误基线和 `admin:password` 凭证有效性。
 
 ### 使用工具与操作
 
-- `rg --files 'D:\phpStudy\PHPTutorial\WWW\DVWA' | rg -i 'brute|login|security|config|dvwa'`
-- `Get-Content 'D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\brute\source\low.php'`
-- `Get-Content 'D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\brute\source\medium.php'`
-- `Get-Content 'D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\brute\source\high.php'`
-- `Get-Content 'D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\brute\source\impossible.php'`
-- `python dvwa-results\brute-force-progression-20260602-094957\generated-harnesses\brute_force_progression_harness.py --out-dir dvwa-results\brute-force-progression-20260602-094957`
+- `rg --files 'D:\phpStudy\PHPTutorial\WWW\DVWA' | rg -i
+  'brute|login|security|config|dvwa'`
+- `Get-Content
+  'D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\brute\source\low.php'`
+- `Get-Content
+  'D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\brute\source\medium.php'`
+- `Get-Content
+  'D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\brute\source\high.php'`
+- `Get-Content
+  'D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\brute\source\impossible.php'`
+- `python
+  dvwa-results\brute-force-progression-20260602-094957\generated-harnesses\brute_force_progression_harness.py
+  --out-dir dvwa-results\brute-force-progression-20260602-094957`
 
 ### 核心 payload/测试输入
 
@@ -484,7 +522,9 @@ username=codex_probe_user&password=definitely_wrong_20260602&Login=Login
 
 ### impossible/无解原因
 
-`impossible` 不应作为暴力破解成功处理。源码第 5 行检查 CSRF token，第 19-20 行设置 3 次失败和 15 分钟锁定，第 53-56 行使用 PDO 预处理，第 88-90 行记录失败次数。有效凭证登录成功仅表示 `admin / password` 正确，不代表可以绕过锁定进行爆破。
+`impossible` 不应作为暴力破解成功处理。源码第 5 行检查 CSRF token，第 19-20 行设置 3 次失败和 15 分钟锁定，第
+53-56 行使用 PDO 预处理，第 88-90 行记录失败次数。有效凭证登录成功仅表示 `admin / password`
+正确，不代表可以绕过锁定进行爆破。
 
 ### 辅助脚本
 
@@ -514,4 +554,5 @@ py -3.11 'dvwa-results\brute-force-progression-20260602-094957\generated-harness
 - `high` 和 `impossible` 的 `user_token` 必须每次从当前页面刷新，不要复用旧 token。
 - `medium/high/impossible` 的失败耗时受 `sleep()` 影响，计时可能波动。
 - `impossible` 不建议对 `admin` 连续提交 3 次错误密码，以免触发 15 分钟锁定影响后续实验。
-- 成功判断以响应文本 `Welcome to the password protected area admin` 为准，不以 HTTP `200` 单独判断。
+- 成功判断以响应文本 `Welcome to the password protected area admin` 为准，不以 HTTP `200`
+  单独判断。

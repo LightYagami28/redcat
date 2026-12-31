@@ -13,7 +13,10 @@ difficulty: "advanced"
 
 # Access Control — Complete Deep Dive
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 > **Deep-Dive Lab Playbook** — Every PortSwigger lab variant with exact payloads,
 > bypass techniques, and zero-day extensions. 🟢 Apprentice 🟡 Practitioner 🔴 Expert
@@ -54,7 +57,8 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 
 ### Lab 2: Unpredictable URL admin 🟢 APPRENTICE
 
-Check page source/JS for leaked admin URL: `adminPanelTag.setAttribute('href', '/admin-abcd1234');`
+Check page source/JS for leaked admin URL: `adminPanelTag.setAttribute('href',
+'/admin-abcd1234');`
 ---
 
 ### Lab 3: Role via request parameter 🟢 APPRENTICE
@@ -99,7 +103,8 @@ Response body contains API key BEFORE the 302 redirect fires
 
 ### Lab 8: Password disclosure 🟡 PRACTITIONER
 
-`/my-account?id=administrator` — password visible in masked input field (view source)
+`/my-account?id=administrator` — password visible in masked input field (view
+source)
 ---
 
 ### Lab 9: IDOR 🟢 APPRENTICE
@@ -132,7 +137,8 @@ Change POST to GET — access control only applied to POST method
 
 ### Lab 12: Multi-step no AC on one step 🟡 PRACTITIONER
 
-Skip to step 3 (confirmation) directly without going through protected steps 1 and 2
+Skip to step 3 (confirmation) directly without going through protected steps 1
+and 2
 ---
 
 ### Lab 13: Referer-based AC 🟡 PRACTITIONER

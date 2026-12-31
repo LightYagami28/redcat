@@ -12,12 +12,18 @@
 - [FEC Political Donation Research](#fec-political-donation-research)
 - [Wayback Machine](#wayback-machine)
 - [WHOIS Investigation](#whois-investigation)
-- [Shodan SSH Fingerprint Lookup (EKOPARTY CTF 2016)](#shodan-ssh-fingerprint-lookup-ekoparty-ctf-2016)
-- [Fake Service Banner Detection via Fingerprinting (MetaCTF Flash 2026)](#fake-service-banner-detection-via-fingerprinting-metactf-flash-2026)
-- [Git Commit Author Mining for Credentials (Hackover 2018)](#git-commit-author-mining-for-credentials-hackover-2018)
-- [.DS_Store Directory Enumeration with Python-dsstore (35C3 2018)](#ds_store-directory-enumeration-with-python-dsstore-35c3-2018)
-- [TTF Glyph Contour Diffing for Obfuscated CAPTCHA (Square CTF 2018)](#ttf-glyph-contour-diffing-for-obfuscated-captcha-square-ctf-2018)
-- [Cross-Challenge Container IP Reuse (RITSEC 2018)](#cross-challenge-container-ip-reuse-ritsec-2018)
+- [Shodan SSH Fingerprint Lookup (EKOPARTY CTF
+  2016)](#shodan-ssh-fingerprint-lookup-ekoparty-ctf-2016)
+- [Fake Service Banner Detection via Fingerprinting (MetaCTF Flash
+  2026)](#fake-service-banner-detection-via-fingerprinting-metactf-flash-2026)
+- [Git Commit Author Mining for Credentials (Hackover
+  2018)](#git-commit-author-mining-for-credentials-hackover-2018)
+- [.DS_Store Directory Enumeration with Python-dsstore (35C3
+  2018)](#ds_store-directory-enumeration-with-python-dsstore-35c3-2018)
+- [TTF Glyph Contour Diffing for Obfuscated CAPTCHA (Square CTF
+  2018)](#ttf-glyph-contour-diffing-for-obfuscated-captcha-square-ctf-2018)
+- [Cross-Challenge Container IP Reuse (RITSEC
+  2018)](#cross-challenge-container-ip-reuse-ritsec-2018)
 - [Resources](#resources)
 
 ---
@@ -51,7 +57,10 @@ Append `&tbs=` filters to Google Image search URLs for precision filtering:
 https://www.google.com/search?q="orange"+"alternant"+site:linkedin.com&tbm=isch&tbs=itp:face
 ```
 
-**Key insight:** The `itp:face` filter is especially useful for OSINT — it strips out logos, banners, and UI screenshots from results, leaving only profile photos. Combine with `site:` and date range (`after:YYYY-MM-DD`) for targeted reconnaissance.
+**Key insight:** The `itp:face` filter is especially useful for OSINT — it
+strips out logos, banners, and UI screenshots from results, leaving only profile
+photos. Combine with `site:` and date range (`after:YYYY-MM-DD`) for targeted
+reconnaissance.
 
 ## Google Docs/Sheets in OSINT
 
@@ -82,7 +91,8 @@ dig TXT _dmarc.domain.org
 dig ANY domain.org
 ```
 
-**Lesson:** DNS TXT records are publicly queryable. Always check TXT, CNAME, MX for CTF domains and subdomains.
+**Lesson:** DNS TXT records are publicly queryable. Always check TXT, CNAME, MX
+for CTF domains and subdomains.
 
 ## Tor Relay Lookups
 
@@ -94,13 +104,16 @@ Check family members and sort by "first seen" date for ordered flags.
 
 ## GitHub Repository Comments
 
-**Pattern (Rogue, VuwCTF 2025):** Hidden information in GitHub repo comments (issue comments, PR reviews, commit messages, wiki edits).
+**Pattern (Rogue, VuwCTF 2025):** Hidden information in GitHub repo comments
+(issue comments, PR reviews, commit messages, wiki edits).
 
-**Check:** `gh api repos/OWNER/REPO/issues/comments`, `gh api repos/OWNER/REPO/commits`, wiki edit history.
+**Check:** `gh api repos/OWNER/REPO/issues/comments`, `gh api
+repos/OWNER/REPO/commits`, wiki edit history.
 
 ## Telegram Bot Investigation
 
-**Pattern:** Forensic artifacts (browser history, chat logs) may reference Telegram bots that require active interaction.
+**Pattern:** Forensic artifacts (browser history, chat logs) may reference
+Telegram bots that require active interaction.
 
 **Finding bot references in forensics:**
 
@@ -122,7 +135,8 @@ cur.execute("SELECT url FROM urls WHERE url LIKE '%t.me/%'")
 
 **Verification question patterns:**
 
-- "Which user account did you use for X?" -> Check browser history, login records
+- "Which user account did you use for X?" -> Check browser history, login
+  records
 - "Which account was modified?" -> Check Security.evtx Event 4781 (rename)
 - "What file did you access?" -> Check MRU, Recent files, Shellbags
 
@@ -152,8 +166,10 @@ Bot: [Grants access] "Website: http://x.x.x.x:5000, Username: mehacker, Password
 **Key resources:**
 
 - [FEC.gov](https://www.fec.gov/data/) - Committee receipts and expenditures
-- 501(c)(4) organizations can donate to Super PACs without disclosing original funders
-- Look for largest organizational donors, then research org leadership (CEO/President)
+- 501(c)(4) organizations can donate to Super PACs without disclosing original
+  funders
+- Look for largest organizational donors, then research org leadership
+  (CEO/President)
 
 ## Wayback Machine
 
@@ -196,13 +212,18 @@ whois -h whois.radb.net AS12345
 # Or use bgp.tools: https://bgp.tools/as/12345
 ```
 
-**Key insight:** WHOIS data is most useful for timeline correlation (when was the domain registered relative to CTF events?), reverse lookups (what other domains share the same registrant?), and identifying shared infrastructure. Historical WHOIS via SecurityTrails or Wayback Machine can reveal pre-privacy registrant details.
+**Key insight:** WHOIS data is most useful for timeline correlation (when was
+the domain registered relative to CTF events?), reverse lookups (what other
+domains share the same registrant?), and identifying shared infrastructure.
+Historical WHOIS via SecurityTrails or Wayback Machine can reveal pre-privacy
+registrant details.
 
 ---
 
 ## Shodan SSH Fingerprint Lookup (EKOPARTY CTF 2016)
 
-Discover the real IP behind a Tor hidden service or CDN by searching Shodan for the service's SSH fingerprint.
+Discover the real IP behind a Tor hidden service or CDN by searching Shodan for
+the service's SSH fingerprint.
 
 ```bash
 # Step 1: Get SSH fingerprint from target
@@ -233,13 +254,19 @@ shodan search 'ssh.fingerprint:"ab:cd:ef:12:34:56:78:90"'
 # shodan search 'ssl.cert.fingerprint:"SHA256_HASH"'
 ```
 
-**Key insight:** SSH host keys are unique per server. If a hidden service runs SSH, its fingerprint can be searched on Shodan/Censys to find the real IP. This technique also works to de-anonymize services behind CloudFlare or other CDNs. Search both SSH fingerprints and TLS certificate fingerprints.
+**Key insight:** SSH host keys are unique per server. If a hidden service runs
+SSH, its fingerprint can be searched on Shodan/Censys to find the real IP. This
+technique also works to de-anonymize services behind CloudFlare or other CDNs.
+Search both SSH fingerprints and TLS certificate fingerprints.
 
 ---
 
 ## Fake Service Banner Detection via Fingerprinting (MetaCTF Flash 2026)
 
-**Pattern (O-Syn-T):** A port appears open on a standard service port (e.g., 22/SSH), but the service behind it is not what it claims. A basic SYN scan reports the port as open, but service version detection reveals a fake or custom banner containing the flag.
+**Pattern (O-Syn-T):** A port appears open on a standard service port (e.g.,
+22/SSH), but the service behind it is not what it claims. A basic SYN scan
+reports the port as open, but service version detection reveals a fake or custom
+banner containing the flag.
 
 ```bash
 # Step 1: Basic port scan finds port 22 open
@@ -261,15 +288,27 @@ nc target.ctf 22
 echo "" | timeout 3 nc -w 3 target.ctf 22
 ```
 
-**Key insight:** Never trust port numbers alone. A SYN scan only confirms the port is open, not what service is running. Always run `nmap -sV` (version detection) or connect with `nc` to read the actual banner. CTF challenges exploit the assumption that port 22 = SSH, port 80 = HTTP, etc. Custom banner services on standard ports are a common OSINT/network recon trick.
+**Key insight:** Never trust port numbers alone. A SYN scan only confirms the
+port is open, not what service is running. Always run `nmap -sV` (version
+detection) or connect with `nc` to read the actual banner. CTF challenges
+exploit the assumption that port 22 = SSH, port 80 = HTTP, etc. Custom banner
+services on standard ports are a common OSINT/network recon trick.
 
-**When to recognize:** Challenge name hints at network scanning or reconnaissance ("SYN", "scan", "port"). The expected approach is to enumerate open ports, but the flag is in the service banner itself rather than requiring exploitation.
+**When to recognize:** Challenge name hints at network scanning or
+reconnaissance ("SYN", "scan", "port"). The expected approach is to enumerate
+open ports, but the flag is in the service banner itself rather than requiring
+exploitation.
 
 ---
 
 ## Git Commit Author Mining for Credentials (Hackover 2018)
 
-**Pattern:** A challenge mentions a username with no credentials and expects the attacker to pivot to a public repository (GitHub/GitLab/Bitbucket) owned by that user. `git shortlog -sne` or `git log --format="%an <%ae>"` extracts every author email from the commit history — that address is often the valid login username the target service expects, before you attempt any password-reset or SQL-injection flow.
+**Pattern:** A challenge mentions a username with no credentials and expects the
+attacker to pivot to a public repository (GitHub/GitLab/Bitbucket) owned by that
+user. `git shortlog -sne` or `git log --format="%an <%ae>"` extracts every
+author email from the commit history — that address is often the valid login
+username the target service expects, before you attempt any password-reset or
+SQL-injection flow.
 
 ```bash
 # Clone the target's public repo and list every contributor email
@@ -289,7 +328,13 @@ gh api "users/<target-user>/events/public" --paginate \
    | jq -r '.[] | .payload.commits[]?.author.email' | sort -u
 ```
 
-**Key insight:** A git repo is a signed audit log of every author, committer, and co-author who has ever touched it. Even after someone rotates an email, the history keeps the old addresses. Mine both `author.email` and `committer.email`, and also look at `.mailmap`, `CONTRIBUTORS`, and GPG-signed commits (`git log --show-signature`). Treat each recovered email as a candidate login for the target service — many CTF web boxes, HR portals, and password-reset flows accept author emails straight from a public repo.
+**Key insight:** A git repo is a signed audit log of every author, committer,
+and co-author who has ever touched it. Even after someone rotates an email, the
+history keeps the old addresses. Mine both `author.email` and `committer.email`,
+and also look at `.mailmap`, `CONTRIBUTORS`, and GPG-signed commits (`git log
+--show-signature`). Treat each recovered email as a candidate login for the
+target service — many CTF web boxes, HR portals, and password-reset flows accept
+author emails straight from a public repo.
 
 **References:** Hackover CTF 2018 — who knows john dows?, writeups 11537, 11646
 
@@ -297,7 +342,10 @@ gh api "users/<target-user>/events/public" --paginate \
 
 ## .DS_Store Directory Enumeration with Python-dsstore (35C3 2018)
 
-**Pattern:** macOS `.DS_Store` files leak directory listings even when the web server hides them behind `robots.txt` or obscured paths. Download `.DS_Store` wherever possible (root, `/uploads/`, `/static/`) and parse it to enumerate filenames that are otherwise un-guessable.
+**Pattern:** macOS `.DS_Store` files leak directory listings even when the web
+server hides them behind `robots.txt` or obscured paths. Download `.DS_Store`
+wherever possible (root, `/uploads/`, `/static/`) and parse it to enumerate
+filenames that are otherwise un-guessable.
 
 ```bash
 curl -sO https://target/.DS_Store
@@ -305,7 +353,9 @@ python3 -m dsstore .DS_Store
 # prints every file the Finder ever saw in that directory
 ```
 
-**Key insight:** `.DS_Store` is generated automatically by macOS and often pushed to production by accident. It exposes filenames, not contents, but that is enough to find hidden admin panels, backup files, and uploaded flags.
+**Key insight:** `.DS_Store` is generated automatically by macOS and often
+pushed to production by accident. It exposes filenames, not contents, but that
+is enough to find hidden admin panels, backup files, and uploaded flags.
 
 **References:** 35C3 CTF 2018 — McDonald, writeup 12763
 
@@ -313,7 +363,11 @@ python3 -m dsstore .DS_Store
 
 ## TTF Glyph Contour Diffing for Obfuscated CAPTCHA (Square CTF 2018)
 
-**Pattern:** A CAPTCHA serves obfuscated characters by remapping glyph IDs to random `cmap` entries, so the browser still displays "5" but the underlying Unicode codepoint is `U+E042`. Extract the TTF, dump each glyph's contours with `ttx`, build a reference library of known digit/letter contours, and `diff` incoming glyphs against the library to recover the true character.
+**Pattern:** A CAPTCHA serves obfuscated characters by remapping glyph IDs to
+random `cmap` entries, so the browser still displays "5" but the underlying
+Unicode codepoint is `U+E042`. Extract the TTF, dump each glyph's contours with
+`ttx`, build a reference library of known digit/letter contours, and `diff`
+incoming glyphs against the library to recover the true character.
 
 ```bash
 ttx -t glyf -g -d glyph_out font.ttf
@@ -321,7 +375,10 @@ ttx -t glyf -g -d glyph_out font.ttf
 diff glyph_out/font.glyf/zero.ttx reference/zero.ttx
 ```
 
-**Key insight:** Visual CAPTCHAs that rely on custom fonts are trivially defeatable because the glyph *shapes* are invariant under cmap remapping. Build the reference once from any standard font and reuse it across every challenge variant.
+**Key insight:** Visual CAPTCHAs that rely on custom fonts are trivially
+defeatable because the glyph *shapes* are invariant under cmap remapping. Build
+the reference once from any standard font and reuse it across every challenge
+variant.
 
 **References:** Square CTF 2018 — C8, writeup 12161
 
@@ -329,14 +386,20 @@ diff glyph_out/font.glyf/zero.ttx reference/zero.ttx
 
 ## Cross-Challenge Container IP Reuse (RITSEC 2018)
 
-**Pattern:** In Docker-hosted CTF infrastructures, all challenges in the same subnet often share an internal IP range. Leak the container's `REMOTE_ADDR` or routing table from one challenge (typically via a command-injection or SSRF), then apply that leaked IP to any other challenge that gates on `REMOTE_ADDR` hashes, `X-Forwarded-For` checks, or MD5(IP)-based upload paths.
+**Pattern:** In Docker-hosted CTF infrastructures, all challenges in the same
+subnet often share an internal IP range. Leak the container's `REMOTE_ADDR` or
+routing table from one challenge (typically via a command-injection or SSRF),
+then apply that leaked IP to any other challenge that gates on `REMOTE_ADDR`
+hashes, `X-Forwarded-For` checks, or MD5(IP)-based upload paths.
 
 ```text
 # Challenge A leaks REMOTE_ADDR = 10.0.10.254
 # Challenge B expects upload at /uploads/md5(10.0.10.254)/md5(time()).ext
 ```
 
-**Key insight:** Multi-challenge CTFs often leak infrastructure details cross-challenge. Always map the shared subnet first, then pivot info from the weakest challenge to the most constrained one.
+**Key insight:** Multi-challenge CTFs often leak infrastructure details
+cross-challenge. Always map the shared subnet first, then pivot info from the
+weakest challenge to the most constrained one.
 
 **References:** RITSEC CTF 2018 — Lazy Dev → Archivr, writeups 12234-12235
 

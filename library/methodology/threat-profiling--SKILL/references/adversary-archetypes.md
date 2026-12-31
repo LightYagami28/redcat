@@ -1,6 +1,7 @@
 # Adversary Archetypes
 
-Pre-built threat profiles for common engagement scenarios. Copy the relevant archetype and customize for your specific engagement.
+Pre-built threat profiles for common engagement scenarios. Copy the relevant
+archetype and customize for your specific engagement.
 
 ## Tier 1: Opportunistic Attacker
 
@@ -85,7 +86,8 @@ Pre-built threat profiles for common engagement scenarios. Copy the relevant arc
 
 - 0-day exploits, supply chain, long-term social engineering
 - Dwell time: months to years
-- Tools: Custom implants, living-off-the-land binaries (LOLBins), firmware-level persistence
+- Tools: Custom implants, living-off-the-land binaries (LOLBins), firmware-level
+  persistence
 - Heavy use of legitimate admin tools to blend in
 - Multi-stage operations with careful OPSEC
 

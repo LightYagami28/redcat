@@ -2,7 +2,8 @@
 
 ## Core Concept
 
-Packed malware: original code compressed/encrypted into stub. Stub decrypts → jumps to Original Entry Point (OEP). Goal: find OEP, dump, rebuild imports.
+Packed malware: original code compressed/encrypted into stub. Stub decrypts →
+jumps to Original Entry Point (OEP). Goal: find OEP, dump, rebuild imports.
 
 ## General Unpacking Methodology
 

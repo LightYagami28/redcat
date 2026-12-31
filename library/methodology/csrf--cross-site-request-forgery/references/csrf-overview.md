@@ -1,12 +1,14 @@
 # Cross-Site Request Forgery (CSRF) Overview
 
-CSRF forces authenticated user to execute unwanted state-changing actions on web application using victim's existing session cookies.
+CSRF forces authenticated user to execute unwanted state-changing actions on web
+application using victim's existing session cookies.
 
 ## Attack Surface
 
 - Any state-changing endpoint (POST, PUT, DELETE) without CSRF token validation
 - Endpoints relying solely on cookies for authentication
-- APIs accepting `text/plain` or `application/x-www-form-urlencoded` (simple requests that don't trigger CORS preflight)
+- APIs accepting `text/plain` or `application/x-www-form-urlencoded` (simple
+  requests that don't trigger CORS preflight)
 
 ## Key Techniques
 
@@ -120,6 +122,10 @@ xhr.send('{"role":admin}');
 
 ## References
 
-- [Cross-Site Request Forgery (CSRF) - OWASP - April 19, 2024](https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF))
-- [Cross-Site Request Forgery Cheat Sheet - Alex Lauerman - April 3, 2016](https://trustfoundry.net/cross-site-request-forgery-cheat-sheet/)
-- [Hacking Facebook accounts using CSRF in Oculus-Facebook integration - Josip Franjkovic - January 15, 2018](https://www.josipfranjkovic.com/blog/hacking-facebook-oculus-integration-csrf)
+- [Cross-Site Request Forgery (CSRF) - OWASP - April 19,
+  2024](https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF))
+- [Cross-Site Request Forgery Cheat Sheet - Alex Lauerman - April 3,
+  2016](https://trustfoundry.net/cross-site-request-forgery-cheat-sheet/)
+- [Hacking Facebook accounts using CSRF in Oculus-Facebook integration - Josip
+  Franjkovic - January 15,
+  2018](https://www.josipfranjkovic.com/blog/hacking-facebook-oculus-integration-csrf)

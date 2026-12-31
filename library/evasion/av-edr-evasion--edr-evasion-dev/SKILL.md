@@ -11,23 +11,39 @@ metadata:
 
 > **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.**
 
-Field-tested principles for Windows EDR/AV evasion. Verified against S1, Defender, and CrowdStrike (2026). Project-agnostic — applies to any loader, implant, or tool runner targeting Windows 10/11.
+Field-tested principles for Windows EDR/AV evasion. Verified against S1,
+Defender, and CrowdStrike (2026). Project-agnostic — applies to any loader,
+implant, or tool runner targeting Windows 10/11.
 
 ---
 
 ## 0a. Loader as Primary EDR Signal Source
 
-EDRs do not evaluate a process at a single point in time. They accumulate a weighted signal score across the **entire execution timeline**: syscalls, memory allocation patterns, page permission transitions, ETW events, call stack shapes, IAT content, and in-memory byte patterns. Final verdict is a sum.
+EDRs do not evaluate a process at a single point in time. They accumulate a
+weighted signal score across the **entire execution timeline**: syscalls, memory
+allocation patterns, page permission transitions, ETW events, call stack shapes,
+IAT content, and in-memory byte patterns. Final verdict is a sum.
 
-The loader runs first. Every decision the loader makes — how memory is allocated, whether VirtualProtect is called, whether ETW is emitting events during decryption, whether known loader bytes are present in any page — contributes to the score **before the payload executes a single instruction**. The payload inherits that accumulated score and works from it, upward.
+The loader runs first. Every decision the loader makes — how memory is
+allocated, whether VirtualProtect is called, whether ETW is emitting events
+during decryption, whether known loader bytes are present in any page —
+contributes to the score **before the payload executes a single instruction**.
+The payload inherits that accumulated score and works from it, upward.
 
 ### Why Donut made every executable malicious
 
-Donut's loader stub is a well-known shellcode with documented byte signatures. Its default allocation pattern is `VirtualAlloc(RWX)`. Its PE-loader code path matches ML models trained on Donut specifically. The result: by the time the beacon's first instruction ran, the process already had 3–4 strong independent signals. The payload behavior was irrelevant — the verdict was reached at loader stage.
+Donut's loader stub is a well-known shellcode with documented byte signatures.
+Its default allocation pattern is `VirtualAlloc(RWX)`. Its PE-loader code path
+matches ML models trained on Donut specifically. The result: by the time the
+beacon's first instruction ran, the process already had 3–4 strong independent
+signals. The payload behavior was irrelevant — the verdict was reached at loader
+stage.
 
 ### What the loader must guarantee at handoff
 
-The goal of the loader layer is to reach payload execution with the process's accumulated signal score **at or near zero**. Concrete requirements derived from a minimal loader execution order:
+The goal of the loader layer is to reach payload execution with the process's
+accumulated signal score **at or near zero**. Concrete requirements derived from
+a minimal loader execution order:
 
 | Loader decision | Wrong (signal-generating) | Right (zero-signal) |
 | --- | --- | --- |
@@ -41,7 +57,8 @@ The goal of the loader layer is to reach payload execution with the process's ac
 
 ### Execution order constraint
 
-The execution order in a minimal loader entry point is not arbitrary — it is a signal ordering constraint:
+The execution order in a minimal loader entry point is not arbitrary — it is a
+signal ordering constraint:
 
 ```
 syscall::init()          ← indirect/RecycledGate layer live before ANY NT call
@@ -57,17 +74,30 @@ loader::execute()        ← payload placed in backed memory via stomp/hollow/mo
 stage_scrub              ← decode workspace zeroed after payload leaves it
 ```
 
-Each step is positioned so that the EDR-observable event it generates either (a) produces zero telemetry, (b) produces telemetry indistinguishable from a benign process, or (c) is masked by the layer initialized above it in the stack.
+Each step is positioned so that the EDR-observable event it generates either (a)
+produces zero telemetry, (b) produces telemetry indistinguishable from a benign
+process, or (c) is masked by the layer initialized above it in the stack.
 
-**Implication for payload design**: do not open signal surfaces the loader closed. No `VirtualProtect` on ntdll in the beacon if the loader already patched ETW via `NtWriteVirtualMemory`. No `NtQueryInformationProcess` in the payload's anti-debug if the loader's passive checks already covered it. The payload's job is to keep the accumulated score near zero from the handoff point onward — not to rebuild defenses the loader already established.
+**Implication for payload design**: do not open signal surfaces the loader
+closed. No `VirtualProtect` on ntdll in the beacon if the loader already patched
+ETW via `NtWriteVirtualMemory`. No `NtQueryInformationProcess` in the payload's
+anti-debug if the loader's passive checks already covered it. The payload's job
+is to keep the accumulated score near zero from the handoff point onward — not
+to rebuild defenses the loader already established.
 
 ---
 
 ## 0. Evasion Minimalism Principle
 
-**Field-tested**: the strongest evasion configuration is the smallest one. Every evasion feature (VEH, HWBP, indirect syscall, ntdll unhooking, stack spoofing) is itself a detection surface. Feature accumulation produces net negative evasion when each feature generates its own indicator.
+**Field-tested**: the strongest evasion configuration is the smallest one. Every
+evasion feature (VEH, HWBP, indirect syscall, ntdll unhooking, stack spoofing)
+is itself a detection surface. Feature accumulation produces net negative
+evasion when each feature generates its own indicator.
 
-A 1,472-line reference beacon (zero VEH, zero DRs, zero unhooking, byte-patch ETW, NtContinue spoof, sleep obfuscation) evades S1/Defender/CS fully. A 6,126-line version with VEH+DR0+DR1+KnownDlls+RecycledGate+build-std is detected.
+A 1,472-line reference beacon (zero VEH, zero DRs, zero unhooking, byte-patch
+ETW, NtContinue spoof, sleep obfuscation) evades S1/Defender/CS fully. A
+6,126-line version with VEH+DR0+DR1+KnownDlls+RecycledGate+build-std is
+detected.
 
 ### Per-mode minimalism
 
@@ -79,7 +109,10 @@ A 1,472-line reference beacon (zero VEH, zero DRs, zero unhooking, byte-patch ET
 
 ### When to add features
 
-Only when: (1) the specific detection is **confirmed active** against your EDR, (2) the feature's detection cost is **measured** lower than the vector it eliminates, (3) the feature can be **`#[cfg]` gated** so it's physically absent from binaries that don't need it.
+Only when: (1) the specific detection is **confirmed active** against your EDR,
+(2) the feature's detection cost is **measured** lower than the vector it
+eliminates, (3) the feature can be **`#[cfg]` gated** so it's physically absent
+from binaries that don't need it.
 
 ---
 
@@ -87,16 +120,22 @@ Only when: (1) the specific detection is **confirmed active** against your EDR, 
 
 ### Indirect syscalls
 
-Load SSN into EAX, jump to `syscall; ret` gadget (`0F 05 C3`) inside ntdll. Return address lands in ntdll → legitimate stack walk. Safe in all thread contexts.
+Load SSN into EAX, jump to `syscall; ret` gadget (`0F 05 C3`) inside ntdll.
+Return address lands in ntdll → legitimate stack walk. Safe in all thread
+contexts.
 
 ### SSN resolution
 
-- **RecycledGate** (preferred): enumerate all `Zw*` exports from EAT, sort by address → index = SSN. Works with all Nt* stubs hooked.
-- **Hell's Gate** (fallback): parse Nt* stub prologue for `B8 xx xx 00 00`. Fails when EDR inline-hooks.
+- **RecycledGate** (preferred): enumerate all `Zw*` exports from EAT, sort by
+  address → index = SSN. Works with all Nt* stubs hooked.
+- **Hell's Gate** (fallback): parse Nt* stub prologue for `B8 xx xx 00 00`.
+  Fails when EDR inline-hooks.
 
 ### Stack spoofing (NtContinue-based)
 
-Build a CONTEXT with synthetic RSP (fake `BaseThreadInitThunk` → `RtlUserThreadStart` frames) → `NtContinue` → kernel replays context → syscall with fully spoofed stack.
+Build a CONTEXT with synthetic RSP (fake `BaseThreadInitThunk` →
+`RtlUserThreadStart` frames) → `NtContinue` → kernel replays context → syscall
+with fully spoofed stack.
 
 ### Hard rules
 
@@ -116,27 +155,43 @@ Use runtime profile selection instead of one global syscall strategy:
 | 1 | `indirect_syscall*` wrappers | direct/clean stub if wrapper unavailable | unbacked beacon/tooling where stack legitimacy is weak |
 | 2 | clean `Nt*` function pointers from fresh ntdll mapping | `indirect_syscall*` only for blocked calls | backed EXE where direct stub calls look normal |
 
-Rule: if the binary is disk-backed and has legitimate `.text`, prefer clean/direct `Nt*` calls first. Save indirect spoof-heavy paths for unbacked execution contexts.
+Rule: if the binary is disk-backed and has legitimate `.text`, prefer
+clean/direct `Nt*` calls first. Save indirect spoof-heavy paths for unbacked
+execution contexts.
 
 ### Ghost Hunting (Emerging Kernel Detection)
 
-Some EDR research prototypes correlate kernel handle issuance (pre-NTAPI return) against userland hook telemetry — if a handle exists with no hook observation, HWBP/VEH interception is inferred. Not yet widespread in production S1/CS/Defender (2026); `indirect_syscall` + `tp_spoofed_syscall` remain effective. Monitor threat intel for production rollout.
+Some EDR research prototypes correlate kernel handle issuance (pre-NTAPI return)
+against userland hook telemetry — if a handle exists with no hook observation,
+HWBP/VEH interception is inferred. Not yet widespread in production
+S1/CS/Defender (2026); `indirect_syscall` + `tp_spoofed_syscall` remain
+effective. Monitor threat intel for production rollout.
 
 ---
 
 ## 1b. SilentMoonwalk — .pdata-coherent Stack Spoofing
 
-**Purpose**: spoof TP worker thread call stacks so every frame has a valid `.pdata` (RUNTIME_FUNCTION) entry. Unwinders (ETW-TI, EDR) verify frame sizes against UNWIND_INFO — mismatched sizes expose synthetic frames.
+**Purpose**: spoof TP worker thread call stacks so every frame has a valid
+`.pdata` (RUNTIME_FUNCTION) entry. Unwinders (ETW-TI, EDR) verify frame sizes
+against UNWIND_INFO — mismatched sizes expose synthetic frames.
 
 ### Architecture
 
-1. `find_jmp_reg_gadget(ntdll, min_frame)`: scan ntdll .text for `41 FF E4` (jmp r12); validate: no REX prefix, valid .pdata, frame_size >= min_frame, no frame pointer, past prolog
-2. `select_chain_frames(ntdll)`: sample .pdata for 1-2 intermediate functions (frame 0x28–0x80, no FP)
-3. `init_silentmoonwalk()`: populate SMW_GADGET, SMW_CHAIN[4], override BTIT/RUTS frame sizes from .pdata
-4. `build_smw_stack(buf, extra_args)`: [jmp_r12 gadget] → [intermediates] → [BTIT] → [RUTS] → [0]
-5. `tp_spoofed_syscall`: SMW_READY → jmp r12 (r12=continuation, r13=saved RSP); fallback → E8a
+1. `find_jmp_reg_gadget(ntdll, min_frame)`: scan ntdll .text for `41 FF E4` (jmp
+   r12); validate: no REX prefix, valid .pdata, frame_size >= min_frame, no
+   frame pointer, past prolog
+2. `select_chain_frames(ntdll)`: sample .pdata for 1-2 intermediate functions
+   (frame 0x28–0x80, no FP)
+3. `init_silentmoonwalk()`: populate SMW_GADGET, SMW_CHAIN[4], override
+   BTIT/RUTS frame sizes from .pdata
+4. `build_smw_stack(buf, extra_args)`: [jmp_r12 gadget] → [intermediates] →
+   [BTIT] → [RUTS] → [0]
+5. `tp_spoofed_syscall`: SMW_READY → jmp r12 (r12=continuation, r13=saved RSP);
+   fallback → E8a
 
-Flow: `push r12/r13 → lea r12,[continuation] → mov r13,rsp → mov rsp,synth → jmp gadget → syscall;ret → jmp r12 → mov rsp,r13 → pop r13/r12`. Unwinder: Nt(leaf) → gadget → intermediate → BTIT → RUTS → 0.
+Flow: `push r12/r13 → lea r12,[continuation] → mov r13,rsp → mov rsp,synth → jmp
+gadget → syscall;ret → jmp r12 → mov rsp,r13 → pop r13/r12`. Unwinder: Nt(leaf)
+→ gadget → intermediate → BTIT → RUTS → 0.
 
 ### Constraints
 
@@ -160,7 +215,9 @@ Flow: `push r12/r13 → lea r12,[continuation] → mov r13,rsp → mov rsp,synth
 | VEH/HWBP | Counterproductive (detection signal) | Useful for E10 payload interception |
 | DR registers | Zero DRs | DR0-DR3 for ETW/AMSI/E10 |
 
-**Key insight**: for backed EXE, each evasion feature generates MORE detection than the attack surface it hides. S1 hooks collect telemetry but don't block; indirect syscall triggers "direct syscall from patched library" indicator.
+**Key insight**: for backed EXE, each evasion feature generates MORE detection
+than the attack surface it hides. S1 hooks collect telemetry but don't block;
+indirect syscall triggers "direct syscall from patched library" indicator.
 
 ---
 
@@ -168,23 +225,29 @@ Flow: `push r12/r13 → lea r12,[continuation] → mov r13,rsp → mov rsp,synth
 
 ### Private allocation (`NtAllocateVirtualMemory`)
 
-- `PAGE_EXECUTE_READWRITE` — generic, shared with JIT/CLR. Weaker signal than section RWX.
+- `PAGE_EXECUTE_READWRITE` — generic, shared with JIT/CLR. Weaker signal than
+  section RWX.
 - Post-exec: zero entire buffer → `NtFreeVirtualMemory`
 - Best for: tool mode (one-shot, backed EXE)
 
 ### Module stomping
 
-- Load legitimate DLL (xpsservices.dll, diasymreader.dll) → overwrite .text with payload
+- Load legitimate DLL (xpsservices.dll, diasymreader.dll) → overwrite .text with
+  payload
 - Image-backed memory → legitimate in VAD (Virtual Address Descriptor)
-- DllMain disable: null EP in LDR_DATA_TABLE_ENTRY (works for beacon; NOT for .NET tools with CLR threads)
+- DllMain disable: null EP in LDR_DATA_TABLE_ENTRY (works for beacon; NOT for
+  .NET tools with CLR threads)
 - Best for: beacon mode (long-running, unbacked concern)
 
 ### Mapped section (dual-view W^X)
 
-- `NtCreateSection(PAGE_EXECUTE_READWRITE)` → RW view + RX view on same physical pages
+- `NtCreateSection(PAGE_EXECUTE_READWRITE)` → RW view + RX view on same physical
+  pages
 - W^X: VEH handler redirects writes from RX to RW view transparently
-- **Kernel signal**: pagefile-backed section with X+W max_prot is nearly unique to shellcode loaders. Logged by ETW-TI `SectionCreate`.
-- Superseded by private RWX for tool_mode (B1). Retained for beacon if module stomp fails.
+- **Kernel signal**: pagefile-backed section with X+W max_prot is nearly unique
+  to shellcode loaders. Logged by ETW-TI `SectionCreate`.
+- Superseded by private RWX for tool_mode (B1). Retained for beacon if module
+  stomp fails.
 
 ### Decision matrix
 
@@ -199,31 +262,46 @@ Flow: `push r12/r13 → lea r12,[continuation] → mov r13,rsp → mov rsp,synth
 
 ## 3. VEH W^X — Dual-View Write Interception
 
-VEH handler catches `EXCEPTION_ACCESS_VIOLATION` on write to RX view → redirects write to RW view (same physical page). Decodes write instruction at fault RIP, computes RW destination (`fault_addr - RX_BASE + RW_BASE`), performs write, advances RIP, returns `EXCEPTION_CONTINUE_EXECUTION`.
+VEH handler catches `EXCEPTION_ACCESS_VIOLATION` on write to RX view → redirects
+write to RW view (same physical page). Decodes write instruction at fault RIP,
+computes RW destination (`fault_addr - RX_BASE + RW_BASE`), performs write,
+advances RIP, returns `EXCEPTION_CONTINUE_EXECUTION`.
 
-Supported write forms: `MOV [reg], r8/r32/r64`, `MOV [mem], imm8/imm32`, `MOVDQU/MOVQ/MOVUPS [mem], xmm`, `XOR [mem], reg` (read-modify-write via RW view). Full decode table in constraints.md.
+Supported write forms: `MOV [reg], r8/r32/r64`, `MOV [mem], imm8/imm32`,
+`MOVDQU/MOVQ/MOVUPS [mem], xmm`, `XOR [mem], reg` (read-modify-write via RW
+view). Full decode table in constraints.md.
 
-XOR: read from RW (has current data) → XOR → write to RW. Never read RX — may have stale cached value.
+XOR: read from RW (has current data) → XOR → write to RW. Never read RX — may
+have stale cached value.
 
 ---
 
 ## 3b. ntdll Unhooking via KnownDlls
 
-**Technique**: `NtOpenSection(\KnownDlls\ntdll.dll)` → `NtMapViewOfSection(readonly)` → compare .text → overwrite hooked stubs with clean bytes.
+**Technique**: `NtOpenSection(\KnownDlls\ntdll.dll)` →
+`NtMapViewOfSection(readonly)` → compare .text → overwrite hooked stubs with
+clean bytes.
 
-**Status**: code exists but **disabled in all modes**. KnownDlls generates 5+ kernel-logged signals (NtOpenSection + NtMapView + NtProtect(RWX on ntdll .text) + bulk write + NtProtect(restore)). The reference beacon evades without unhooking.
+**Status**: code exists but **disabled in all modes**. KnownDlls generates 5+
+kernel-logged signals (NtOpenSection + NtMapView + NtProtect(RWX on ntdll .text)
++ bulk write + NtProtect(restore)). The reference beacon evades without
+unhooking.
 
-**Constraint**: if ever re-enabled, V6 ordering applies — sandbox/anti-debug checks MUST run before unhooking to avoid generating signals in sandbox.
+**Constraint**: if ever re-enabled, V6 ordering applies — sandbox/anti-debug
+checks MUST run before unhooking to avoid generating signals in sandbox.
 
 ---
 
 ## 3c. Module Stomp Hardening (Astral Projection cherry-pick)
 
-Inspired by Astral Projection UDRL, cherry-picked without VEH/TrapFlag (detection signals).
+Inspired by Astral Projection UDRL, cherry-picked without VEH/TrapFlag
+(detection signals).
 
 ### AP1 — PEB LDR_DATA_TABLE_ENTRY Patching
 
-`DONT_RESOLVE_DLL_REFERENCES` leaves IOCs: EntryPoint=NULL, `ImageDll`/`LoadNotificationsSent`/`ProcessAttachCalled` flags unset. PE-sieve and DetectCobaltStomp flag these.
+`DONT_RESOLVE_DLL_REFERENCES` leaves IOCs: EntryPoint=NULL,
+`ImageDll`/`LoadNotificationsSent`/`ProcessAttachCalled` flags unset. PE-sieve
+and DetectCobaltStomp flag these.
 
 Fix: walk PEB `InLoadOrderModuleList` by DllBase, patch:
 
@@ -234,16 +312,20 @@ Zero API calls, pure in-process memory write. Beacon + DLL + CPL modes.
 
 ### AP2 — Section Handle via Direct NtCreateSection
 
-Astral Projection uses VEH + TrapFlag to intercept LoadLibrary's internal NtCreateSection — generates thousands of EXCEPTION_SINGLE_STEP events (ETW-TI visible). Instead: open the DLL file directly after stomp.
+Astral Projection uses VEH + TrapFlag to intercept LoadLibrary's internal
+NtCreateSection — generates thousands of EXCEPTION_SINGLE_STEP events (ETW-TI
+visible). Instead: open the DLL file directly after stomp.
 
 1. `peb_get_full_dll_name(h_mod)` → PEB FullDllName
 2. Prepend `\??\` → NT path on stack buffer (no heap)
 3. `NtOpenFile(GENERIC_READ | SYNCHRONIZE)` → file_handle
-4. `NtCreateSection(SECTION_ALL_ACCESS, SEC_IMAGE)` → section_handle (via `indirect_syscall7`)
+4. `NtCreateSection(SECTION_ALL_ACCESS, SEC_IMAGE)` → section_handle (via
+   `indirect_syscall7`)
 5. `NtClose(file_handle)` — section holds its own reference
 6. Pre-allocate backup buffer (BEACON_SIZE bytes, RW private)
 
-One-time init. Beacon EXE only. If any step fails → globals stay 0 → AP3 falls back to legacy.
+One-time init. Beacon EXE only. If any step fails → globals stay 0 → AP3 falls
+back to legacy.
 
 ### AP3 — Sleep Unmap/Remap Cycle
 
@@ -253,12 +335,15 @@ Replaces XOR + PAGE_NOACCESS with full DLL view unmap during sleep:
 2. `NtUnmapViewOfSection(-1, h_mod)` — removes DLL view, PEB entry stays intact
 3. `NtMapViewOfSection(section, -1, &h_mod, SEC_IMAGE)` — maps fresh clean DLL
 4. `NtDelayExecution` (spoofed) — scanner sees original unmodified DLL
-5. `NtUnmapViewOfSection(-1, mapped_base)` → `NtMapViewOfSection` — remap backing
+5. `NtUnmapViewOfSection(-1, mapped_base)` → `NtMapViewOfSection` — remap
+   backing
 6. Decrypt backup → `NtProtect(RW)` → stomp .text → `NtProtect(RX)`
 
 Eliminates: SharedOriginal IOC, modified-.text detection, PAGE_NOACCESS anomaly.
 
-**ASLR**: after remap, check `actual_base == expected`. If shifted, update `BEACON_MEM` and `STOMP_MODULE_BASE` globals. **Fallback**: unmap fails → decrypt backup, zero it, fall through to legacy XOR+NOACCESS.
+**ASLR**: after remap, check `actual_base == expected`. If shifted, update
+`BEACON_MEM` and `STOMP_MODULE_BASE` globals. **Fallback**: unmap fails →
+decrypt backup, zero it, fall through to legacy XOR+NOACCESS.
 
 ---
 
@@ -267,37 +352,48 @@ Eliminates: SharedOriginal IOC, modified-.text detection, PAGE_NOACCESS anomaly.
 ### Pattern (beacon mode — legacy / fallback)
 
 1. XOR-encrypt payload in RW view with per-sleep random key
-2. `NtProtectVirtualMemory(RX region, PAGE_NOACCESS)` — EDR memory scanner sees no executable code
+2. `NtProtectVirtualMemory(RX region, PAGE_NOACCESS)` — EDR memory scanner sees
+   no executable code
 3. Sleep via NtDelayExecution (or hooked Sleep if safe)
 4. `NtProtectVirtualMemory(RX region, PAGE_EXECUTE_READ)` — restore
 5. XOR-decrypt payload via RW view
 
-Used when: AP3 section handle unavailable (DLL/CPL/XLL modes, or `init_stomp_section` failed), or AP3 unmap step failed (graceful fallback).
+Used when: AP3 section handle unavailable (DLL/CPL/XLL modes, or
+`init_stomp_section` failed), or AP3 unmap step failed (graceful fallback).
 
 ### EDR-hooked Sleep detection
 
-Before installing sleep hook trampoline, check first 14 bytes of `kernel32!Sleep` for known hook signatures:
+Before installing sleep hook trampoline, check first 14 bytes of
+`kernel32!Sleep` for known hook signatures:
 
 - `E9 xx xx xx xx` (JMP rel32 — EDR detour)
 - `FF 25 xx xx xx xx` (JMP [rip+disp] — indirect jump)
 - `48 B8 xx xx xx xx xx xx FF E0` (MOV RAX, imm64; JMP RAX)
 
-If any detected: **skip trampoline**, use `NtDelayExecution` directly. Trampoline copies Sleep's first bytes including the hook → crash/loop.
+If any detected: **skip trampoline**, use `NtDelayExecution` directly.
+Trampoline copies Sleep's first bytes including the hook → crash/loop.
 
 ### Constraints
 
-- Thread safety: sleep obfuscation must run only on main thread (XOR key + protection changes are not thread-safe)
-- `spoofed_syscall` for NtProtect calls (beacon) — `indirect_syscall6` exposes loader .text
+- Thread safety: sleep obfuscation must run only on main thread (XOR key +
+  protection changes are not thread-safe)
+- `spoofed_syscall` for NtProtect calls (beacon) — `indirect_syscall6` exposes
+  loader .text
 
 ### BOF-safe sleep masking policy
 
-Sleep masking is not universally safe in embedded BOF host contexts. Apply this gate:
+Sleep masking is not universally safe in embedded BOF host contexts. Apply this
+gate:
 
-1. If running in BOF/hosted thread context with unknown scheduler semantics, skip trampoline-based sleep hooks.
-2. If `Sleep` prologue is already detoured/hooked, skip custom trampoline and use `NtDelayExecution` path.
-3. Keep masking lifecycle wrapper-owned (startup/loader window), not payload-owned long runtime.
+1. If running in BOF/hosted thread context with unknown scheduler semantics,
+   skip trampoline-based sleep hooks.
+2. If `Sleep` prologue is already detoured/hooked, skip custom trampoline and
+   use `NtDelayExecution` path.
+3. Keep masking lifecycle wrapper-owned (startup/loader window), not
+   payload-owned long runtime.
 
-This avoids recursive hook loops, host thread corruption, and unstable callback timing in BOF containers.
+This avoids recursive hook loops, host thread corruption, and unstable callback
+timing in BOF containers.
 
 ---
 
@@ -322,18 +418,26 @@ This avoids recursive hook loops, host thread corruption, and unstable callback 
 
 ### Key constraint
 
-S1 detects BOTH total and selective (CLR-only) DR0 suppression. Safe byte-patching is a different pattern: avoid `VirtualProtect` entirely, patch via `NtWriteVirtualMemory` on self, and restore original bytes before `execute_shellcode`/beacon handoff so the integrity check never sees a dirty `ntdll .text`.
+S1 detects BOTH total and selective (CLR-only) DR0 suppression. Safe
+byte-patching is a different pattern: avoid `VirtualProtect` entirely, patch via
+`NtWriteVirtualMemory` on self, and restore original bytes before
+`execute_shellcode`/beacon handoff so the integrity check never sees a dirty
+`ntdll .text`.
 
 ---
 
 ## 5b. HWBP Propagation to CLR Threads
 
-**Problem**: HWBP DRs set only on TP worker thread. CLR spawns its own threads (JIT, GC, finalizer) with no DR protection.
+**Problem**: HWBP DRs set only on TP worker thread. CLR spawns its own threads
+(JIT, GC, finalizer) with no DR protection.
 
-**Solution**: hook `NtCreateThreadEx` — after creation, `SetThreadContext` to copy DR0-DR3 to each new thread before resume.
+**Solution**: hook `NtCreateThreadEx` — after creation, `SetThreadContext` to
+copy DR0-DR3 to each new thread before resume.
 
-- **DR2 cycling** (preferred): intercept via E10 HWBP; VEH re-issues syscall + calls `set_hwbp_on_thread`. Zero byte modification.
-- **Inline hook** (superseded/F5): 12-byte `MOV RAX; JMP RAX` on NtCreateThreadEx stub — detectable by S1 integrity checks.
+- **DR2 cycling** (preferred): intercept via E10 HWBP; VEH re-issues syscall +
+  calls `set_hwbp_on_thread`. Zero byte modification.
+- **Inline hook** (superseded/F5): 12-byte `MOV RAX; JMP RAX` on
+  NtCreateThreadEx stub — detectable by S1 integrity checks.
 
 | Constraint | Detail |
 | ------------ | -------- |
@@ -347,21 +451,29 @@ S1 detects BOTH total and selective (CLR-only) DR0 suppression. Safe byte-patchi
 
 > **Applicability**: unbacked memory only. For backed EXE: counterproductive (see §1c).
 
-Payload Nt* calls expose unbacked return addresses in kernel stack walks. HWBP DR2/DR3 intercept them and re-issue via `tp_spoofed_syscall` with .pdata-coherent stack.
+Payload Nt* calls expose unbacked return addresses in kernel stack walks. HWBP
+DR2/DR3 intercept them and re-issue via `tp_spoofed_syscall` with
+.pdata-coherent stack.
 
 - **DR3 (fixed)**: NtReadVirtualMemory (highest frequency)
-- **DR2 (cycling)**: round-robins across NtOpenProcess, NtQuerySystemInformation, NtDuplicateObject
-- **VEH handler**: check `DR6.B2/B3` → acquire E10_LOCK → extract args → `tp_spoofed_syscall` → set ctx.rax → simulate ret → cycle DR2
-- **Contention fallback**: lock held → `indirect_syscall` (no block; spoof is lost)
+- **DR2 (cycling)**: round-robins across NtOpenProcess,
+  NtQuerySystemInformation, NtDuplicateObject
+- **VEH handler**: check `DR6.B2/B3` → acquire E10_LOCK → extract args →
+  `tp_spoofed_syscall` → set ctx.rax → simulate ret → cycle DR2
+- **Contention fallback**: lock held → `indirect_syscall` (no block; spoof is
+  lost)
 - **Lock ordering**: `E10_LOCK` → `SPOOF_BUF_LOCK` (never reverse)
 
-**Known limitation**: kernel-mode observer sees payload return address in EXCEPTION_CONTEXT at [RSP] — captured before VEH runs. No usermode fix.
+**Known limitation**: kernel-mode observer sees payload return address in
+EXCEPTION_CONTEXT at [RSP] — captured before VEH runs. No usermode fix.
 
 ---
 
 ## 5d. int3 Breakpoint Patching (E11)
 
-**Status**: **disabled** (V2). S1 ntdll integrity checks detect modified bytes deterministically. E10 HWBP is net better (zero byte modification). Key: `CONTEXT.Rip` = int3 addr itself (x64 differs from Linux ptrace: no +1).
+**Status**: **disabled** (V2). S1 ntdll integrity checks detect modified bytes
+deterministically. E10 HWBP is net better (zero byte modification). Key:
+`CONTEXT.Rip` = int3 addr itself (x64 differs from Linux ptrace: no +1).
 
 ---
 
@@ -379,7 +491,9 @@ Payload Nt* calls expose unbacked return addresses in kernel stack walks. HWBP D
 
 ## 6b. Indirect Execution via Callbacks
 
-Avoids `CreateThread(RWX_addr)` — EDR flags thread start addresses in RWX/private memory. Callback-based patterns fire shellcode from within a legitimate DLL:
+Avoids `CreateThread(RWX_addr)` — EDR flags thread start addresses in
+RWX/private memory. Callback-based patterns fire shellcode from within a
+legitimate DLL:
 
 | API | Fires from | Notes |
 | ----- | ------------ | ------- |
@@ -388,7 +502,9 @@ Avoids `CreateThread(RWX_addr)` — EDR flags thread start addresses in RWX/priv
 | `QueueUserAPC(shellcode, thread, 0)` + alertable wait | target thread | Thread must enter alertable state |
 | `EnumWindows(shellcode, 0)` | `user32.dll` | Synchronous, blocks caller |
 
-**Constraint**: callback thread is TP worker context — use `indirect_syscall` only, not `spoofed_syscall` or `masked_syscall`. See `references/constraints.md` → Indirect / Callback-based Execution.
+**Constraint**: callback thread is TP worker context — use `indirect_syscall`
+only, not `spoofed_syscall` or `masked_syscall`. See `references/constraints.md`
+→ Indirect / Callback-based Execution.
 
 ---
 
@@ -409,9 +525,11 @@ Treat staging buffers as disposable evidence:
 
 1. After payload materialization, wipe source encoded blob/buffer immediately.
 2. After handoff is confirmed, wipe temporary decode/decompress workspace.
-3. Keep only the minimal live execution region; scrub and free all setup artifacts.
+3. Keep only the minimal live execution region; scrub and free all setup
+   artifacts.
 
-This reduces post-exec memory forensics recovery of original encrypted/plaintext stages.
+This reduces post-exec memory forensics recovery of original encrypted/plaintext
+stages.
 
 ### Beacon mode (dual-view section)
 
@@ -425,7 +543,10 @@ This reduces post-exec memory forensics recovery of original encrypted/plaintext
 7. Close section handle
 ```
 
-**Order rationale**: DRs before VEH removal (HWBP fire without handler → unhandled exception). Stomp before free/unmap (zero memory while accessible). If payload calls `ExitProcess` (common with .NET), cleanup never executes — kernel releases everything on termination.
+**Order rationale**: DRs before VEH removal (HWBP fire without handler →
+unhandled exception). Stomp before free/unmap (zero memory while accessible). If
+payload calls `ExitProcess` (common with .NET), cleanup never executes — kernel
+releases everything on termination.
 
 ---
 
@@ -433,19 +554,28 @@ This reduces post-exec memory forensics recovery of original encrypted/plaintext
 
 ### PEB walk
 
-`GS:[0x60]` → PEB → `Ldr` → `InLoadOrderModuleList`. Hash each module's `BaseDllName` (UTF-16, case-insensitive DJB2). Match → `DllBase`. Then parse PE Export Directory → hash each export name (ASCII DJB2) → match → address. Reject forwarded exports (address inside export dir range).
+`GS:[0x60]` → PEB → `Ldr` → `InLoadOrderModuleList`. Hash each module's
+`BaseDllName` (UTF-16, case-insensitive DJB2). Match → `DllBase`. Then parse PE
+Export Directory → hash each export name (ASCII DJB2) → match → address. Reject
+forwarded exports (address inside export dir range).
 
 ### Robustness constraints (field-tested)
 
-- **No SizeOfImage bounds check**: on some builds, kernel32's EAT arrays reside at RVAs beyond SizeOfImage. Memory IS mapped — don't reject.
-- **`read_unaligned` mandatory**: PE structures make no alignment guarantees. Raw `*(ptr as *const u32)` panics on misaligned addresses.
-- **Fallback chain**: kernel32 → kernelbase for LoadLibraryA, GetThreadContext, SetThreadContext, etc.
+- **No SizeOfImage bounds check**: on some builds, kernel32's EAT arrays reside
+  at RVAs beyond SizeOfImage. Memory IS mapped — don't reject.
+- **`read_unaligned` mandatory**: PE structures make no alignment guarantees.
+  Raw `*(ptr as *const u32)` panics on misaligned addresses.
+- **Fallback chain**: kernel32 → kernelbase for LoadLibraryA, GetThreadContext,
+  SetThreadContext, etc.
 
 ---
 
 ## 9. String Obfuscation
 
-Compile-time XOR macro (`obfcstr!()`) over byte arrays — decode on stack at runtime. Never leave API names, DLL paths, or registry keys as string literals. Runtime string building for paths: construct `ntdll.dll` char-by-char or from segments.
+Compile-time XOR macro (`obfcstr!()`) over byte arrays — decode on stack at
+runtime. Never leave API names, DLL paths, or registry keys as string literals.
+Runtime string building for paths: construct `ntdll.dll` char-by-char or from
+segments.
 
 ---
 
@@ -453,26 +583,42 @@ Compile-time XOR macro (`obfcstr!()`) over byte arrays — decode on stack at ru
 
 ### Current: zlib + splitmix64 PRNG + Custom Base64
 
-**Pipeline**: `raw → signature obfuscation → zlib deflate(9) → splitmix64 XOR keystream → custom Base64 → ENC_SC`
+**Pipeline**: `raw → signature obfuscation → zlib deflate(9) → splitmix64 XOR
+keystream → custom Base64 → ENC_SC`
 
 - **zlib (miniz_oxide)**: whitelisted by most AV. Compresses ~40-50%.
-- **splitmix64 PRNG**: non-repeating keystream from 64-bit seed. Zero algorithmic fingerprint. Seed stored split+masked across `SC_SEED_FRAG[8]` / `SC_SEED_MASK[8]`.
-- **Custom Base64**: alphabet `A-Za-z0-9_.`. Entropy 8.0 → ~6.0 bits/byte. Resembles PE symbol/identifier tables. No YARA signatures.
-- **Section**: `#[link_section = ".data1"]` — isolates payload from .rdata. NEVER `.rsrc` (malforms DataDirectory[2]).
+- **splitmix64 PRNG**: non-repeating keystream from 64-bit seed. Zero
+  algorithmic fingerprint. Seed stored split+masked across `SC_SEED_FRAG[8]` /
+  `SC_SEED_MASK[8]`.
+- **Custom Base64**: alphabet `A-Za-z0-9_.`. Entropy 8.0 → ~6.0 bits/byte.
+  Resembles PE symbol/identifier tables. No YARA signatures.
+- **Section**: `#[link_section = ".data1"]` — isolates payload from .rdata.
+  NEVER `.rsrc` (malforms DataDirectory[2]).
 
 ### Why NOT AES
 
-AES is fingerprinted **algorithmically** even without static S-box: GF(2^8) `0x1b` polynomial, ShiftRows byte permutation, MixColumns structure, 14-round key expansion. Replacing zlib+XOR with AES raised VT 4→8/71.
+AES is fingerprinted **algorithmically** even without static S-box: GF(2^8)
+`0x1b` polynomial, ShiftRows byte permutation, MixColumns structure, 14-round
+key expansion. Replacing zlib+XOR with AES raised VT 4→8/71.
 
 ### E12 per-page lazy decryption
 
-Decrypt streaming into RW view → XOR re-encrypt per page → NtProtect(PAGE_NOACCESS) on RX → VEH decrypts on access. Eliminates cleartext heap buffer. **Constraint**: sliding window eviction incompatible with Fritter W^X writes — disable eviction. Tool_mode: bypassed entirely (S3, direct copy — no VEH faults).
+Decrypt streaming into RW view → XOR re-encrypt per page →
+NtProtect(PAGE_NOACCESS) on RX → VEH decrypts on access. Eliminates cleartext
+heap buffer. **Constraint**: sliding window eviction incompatible with Fritter
+W^X writes — disable eviction. Tool_mode: bypassed entirely (S3, direct copy —
+no VEH faults).
 
 ### CrowdStrike regressions (confirmed patterns — do not reintroduce)
 
-1. **PE header stomp**: `map → execute → zero first 0x1000` = CS shellcode loader signature (60%→90%)
-2. **AMSI propagation in NtCreateThreadEx hook**: PEB walk + resolve AmsiScanBuffer + SetThreadContext inside hook body = CS SharpBlock signature (60%→90%)
-3. **Removing `panic_abort`**: reintroduces Rust unwinding strings (`attempt to divide by zero`, `library/core/src/...`). Always use `build-std = ["std", "panic_abort"]` + `panic = "immediate-abort"`.
+1. **PE header stomp**: `map → execute → zero first 0x1000` = CS shellcode
+   loader signature (60%→90%)
+2. **AMSI propagation in NtCreateThreadEx hook**: PEB walk + resolve
+   AmsiScanBuffer + SetThreadContext inside hook body = CS SharpBlock signature
+   (60%→90%)
+3. **Removing `panic_abort`**: reintroduces Rust unwinding strings (`attempt to
+   divide by zero`, `library/core/src/...`). Always use `build-std = ["std",
+   "panic_abort"]` + `panic = "immediate-abort"`.
 
 ---
 
@@ -480,7 +626,8 @@ Decrypt streaming into RW view → XOR re-encrypt per page → NtProtect(PAGE_NO
 
 ### Section ratio rule
 
-ML classifiers use section size ratios. `.text` must be larger than any single data section (code-dominant). Data-dominant = packer signature.
+ML classifiers use section size ratios. `.text` must be larger than any single
+data section (code-dominant). Data-dominant = packer signature.
 
 | opt-level | .text | .data1 (payload) | ratio | Risk |
 | ----------- | ------- | --------- | ------- | ------ |
@@ -502,15 +649,28 @@ ML classifiers use section size ratios. `.text` must be larger than any single d
 
 ## 13. Process Injection Patterns
 
-Full detail: [`references/process-injection.md`](references/process-injection.md).
+Full detail:
+[`references/process-injection.md`](references/process-injection.md).
 
-**Avoid classic CRT** (`OpenProcess → VirtualAllocEx → WriteProcessMemory → CreateRemoteThread`) — fully hooked.
+**Avoid classic CRT** (`OpenProcess → VirtualAllocEx → WriteProcessMemory →
+CreateRemoteThread`) — fully hooked.
 
-**Early Bird APC**: `CreateProcess(CREATE_SUSPENDED)` → alloc RW → write → protect RX → `QueueUserAPC` → `ResumeThread`. Fires before EDR DLL loads. Variant — **Early Cryo Bird**: freeze via `NtSetInformationJobObject(JOBOBJECT_FREEZE_INFORMATION)` to avoid `CREATE_SUSPENDED` indicator.
+**Early Bird APC**: `CreateProcess(CREATE_SUSPENDED)` → alloc RW → write →
+protect RX → `QueueUserAPC` → `ResumeThread`. Fires before EDR DLL loads.
+Variant — **Early Cryo Bird**: freeze via
+`NtSetInformationJobObject(JOBOBJECT_FREEZE_INFORMATION)` to avoid
+`CREATE_SUSPENDED` indicator.
 
-**Thread hijacking**: `SuspendThread` → `GetThreadContext` → set `ctx.Rip` → `SetThreadContext` → `ResumeThread`. Use indirect syscalls (`NtGetContextThread`/`NtSetContextThread`). **Waiting Thread Hijacking** variant: target thread already in `NtDelayExecution` — no `SuspendThread` needed.
+**Thread hijacking**: `SuspendThread` → `GetThreadContext` → set `ctx.Rip` →
+`SetThreadContext` → `ResumeThread`. Use indirect syscalls
+(`NtGetContextThread`/`NtSetContextThread`). **Waiting Thread Hijacking**
+variant: target thread already in `NtDelayExecution` — no `SuspendThread`
+needed.
 
-**PPID spoofing**: `STARTUPINFOEX` + `UpdateProcThreadAttribute(PROC_THREAD_ATTRIBUTE_PARENT_PROCESS)` → child appears spawned from trusted parent. EDR kernel callback detects PID mismatch — mitigate with token impersonation of spoofed parent.
+**PPID spoofing**: `STARTUPINFOEX` +
+`UpdateProcThreadAttribute(PROC_THREAD_ATTRIBUTE_PARENT_PROCESS)` → child
+appears spawned from trusted parent. EDR kernel callback detects PID mismatch —
+mitigate with token impersonation of spoofed parent.
 
 ---
 
@@ -518,31 +678,57 @@ Full detail: [`references/process-injection.md`](references/process-injection.md
 
 Full detail: [`references/anti-analysis.md`](references/anti-analysis.md).
 
-**Ordering rule**: run ALL anti-analysis checks before any evasion setup. Generating ETW events (NtOpenSection, NtProtect) in a sandbox increases detection even without EDR.
+**Ordering rule**: run ALL anti-analysis checks before any evasion setup.
+Generating ETW events (NtOpenSection, NtProtect) in a sandbox increases
+detection even without EDR.
 
-**Design principle — near-zero IOC**: passive checks are not a stylistic preference; they are a deliberate zero-IOC constraint. Every read-only check adds zero telemetry. Every invasive call (NtQueryInformationProcess, DR mutation, ThreadHideFromDebugger, CPUID ring-trip) generates at least one observable event. The target is a check layer that produces no indicators that distinguish the implant from a normal process.
+**Design principle — near-zero IOC**: passive checks are not a stylistic
+preference; they are a deliberate zero-IOC constraint. Every read-only check
+adds zero telemetry. Every invasive call (NtQueryInformationProcess, DR
+mutation, ThreadHideFromDebugger, CPUID ring-trip) generates at least one
+observable event. The target is a check layer that produces no indicators that
+distinguish the implant from a normal process.
 
-**Passive anti-debug baseline**: `PEB.BeingDebugged` (PEB read, no syscall), parent-process sanity (PPID from PEB), sleep/timing drift (RDTSC), debugger process/window heuristics. No `NtQueryInformationProcess`, no `NtSetInformationThread`, no DR read/write in default mode.
+**Passive anti-debug baseline**: `PEB.BeingDebugged` (PEB read, no syscall),
+parent-process sanity (PPID from PEB), sleep/timing drift (RDTSC), debugger
+process/window heuristics. No `NtQueryInformationProcess`, no
+`NtSetInformationThread`, no DR read/write in default mode.
 
-**Passive anti-sandbox baseline**: sleep acceleration (RDTSC — most reliable, zero syscall), low-core/low-RAM heuristic, hostname/username patterns, common analysis process names. CPUID, registry probes, and MAC OUI checks are optional secondary tier — avoid by default.
+**Passive anti-sandbox baseline**: sleep acceleration (RDTSC — most reliable,
+zero syscall), low-core/low-RAM heuristic, hostname/username patterns, common
+analysis process names. CPUID, registry probes, and MAC OUI checks are optional
+secondary tier — avoid by default.
 
-**Decision rule**: score multiple weak passive signals; never hard-fail on a single artefact; prefer silent degraded execution over self-termination.
+**Decision rule**: score multiple weak passive signals; never hard-fail on a
+single artefact; prefer silent degraded execution over self-termination.
 
-**IAT hygiene**: PEB walk (§8) removes suspicious IAT entries; fake dead-code imports add benign noise; delay-load via `LoadLibrary`/`GetProcAddress`. Combined with §9 string obfuscation → zero readable API strings.
+**IAT hygiene**: PEB walk (§8) removes suspicious IAT entries; fake dead-code
+imports add benign noise; delay-load via `LoadLibrary`/`GetProcAddress`.
+Combined with §9 string obfuscation → zero readable API strings.
 
-**Entropy target**: < 7.2 bits/byte per section. Custom Base64 (§10) already achieves 8.0→6.0. Embedding dictionary data and stripping debug info lower further. RC4 lacks AES's GF polynomial fingerprint but splitmix64 XOR remains preferred (zero algorithmic footprint).
+**Entropy target**: < 7.2 bits/byte per section. Custom Base64 (§10) already
+achieves 8.0→6.0. Embedding dictionary data and stripping debug info lower
+further. RC4 lacks AES's GF polynomial fingerprint but splitmix64 XOR remains
+preferred (zero algorithmic footprint).
 
 ---
 
 ## 12. BYOVD — Kernel-Level EDR Kill (Reference Only)
 
-BYOVD loads a signed-but-vulnerable kernel driver → Ring 0 → remove EDR callbacks or terminate EDR processes. As of March 2026: 54 active tools targeting 35+ drivers (RTCore64.sys, rwdrv.sys, NSecKrnl.sys); used by RansomHub, BlackByte, Scattered Spider, Qilin/Warlock.
+BYOVD loads a signed-but-vulnerable kernel driver → Ring 0 → remove EDR
+callbacks or terminate EDR processes. As of March 2026: 54 active tools
+targeting 35+ drivers (RTCore64.sys, rwdrv.sys, NSecKrnl.sys); used by
+RansomHub, BlackByte, Scattered Spider, Qilin/Warlock.
 
-**Orthogonality**: §1–§11 operate entirely in usermode. BYOVD removes the EDR; §1–§11 evade it. Combining both in one implant is operationally noisy and unnecessary.
+**Orthogonality**: §1–§11 operate entirely in usermode. BYOVD removes the EDR;
+§1–§11 evade it. Combining both in one implant is operationally noisy and
+unnecessary.
 
-**Detection surface**: `NtLoadDriver` + driver from TEMP/user-writable path + immediate security-process termination.
+**Detection surface**: `NtLoadDriver` + driver from TEMP/user-writable path +
+immediate security-process termination.
 
-**Blue team mitigations**: HVCI, WDAC driver allowlist, Sysmon EID 6, Microsoft vulnerable driver blocklist.
+**Blue team mitigations**: HVCI, WDAC driver allowlist, Sysmon EID 6, Microsoft
+vulnerable driver blocklist.
 
 > Do not bundle BYOVD with a usermode-evasion implant — the kernel signal is louder than any benefit from usermode stealth.
 
@@ -550,11 +736,21 @@ BYOVD loads a signed-but-vulnerable kernel driver → Ring 0 → remove EDR call
 
 ## S1/CS/Defender Field-Tested Failures
 
-Evasion maximalism is self-defeating. A 1,472-line beacon (zero VEH/HWBP/unhooking) evades S1/CS/Defender fully; a 6,126-line "all features" build is detected. Every feature added to address a *theoretical* weakness introduced 1–3 *real* indicators.
+Evasion maximalism is self-defeating. A 1,472-line beacon (zero
+VEH/HWBP/unhooking) evades S1/CS/Defender fully; a 6,126-line "all features"
+build is detected. Every feature added to address a *theoretical* weakness
+introduced 1–3 *real* indicators.
 
-**Confirmed reductions**: private RWX, disable ETW DR0 entirely, eliminate syscall/VEH/HWBP stubs from tool_mode. **Non-reductions**: selective ETW (CLR-only), expanded HWBP targets, gating call sites only (dead code retains signature bytes). **Irreducible remainder**: "Malicious shellcode execution" — private RWX + PEB walk + dynamic API.
+**Confirmed reductions**: private RWX, disable ETW DR0 entirely, eliminate
+syscall/VEH/HWBP stubs from tool_mode. **Non-reductions**: selective ETW
+(CLR-only), expanded HWBP targets, gating call sites only (dead code retains
+signature bytes). **Irreducible remainder**: "Malicious shellcode execution" —
+private RWX + PEB walk + dynamic API.
 
-Full disproven-assumptions table, CS-specific regressions, and the confirmed-reductions ledger: [`references/constraints.md`](references/constraints.md) → "Disproven Assumptions" and "CrowdStrike-Specific Regressions".
+Full disproven-assumptions table, CS-specific regressions, and the
+confirmed-reductions ledger:
+[`references/constraints.md`](references/constraints.md) → "Disproven
+Assumptions" and "CrowdStrike-Specific Regressions".
 
 ---
 

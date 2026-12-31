@@ -2,7 +2,8 @@
 
 ## Windows Registry Artifact Map
 
-High-value registry keys for investigation. Extract hive from disk image → analyze with RegRipper or Registry Explorer.
+High-value registry keys for investigation. Extract hive from disk image →
+analyze with RegRipper or Registry Explorer.
 
 ### Startup / Persistence
 

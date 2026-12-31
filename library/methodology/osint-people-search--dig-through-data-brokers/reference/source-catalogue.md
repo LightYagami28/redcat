@@ -1,11 +1,13 @@
 # People-data source catalogue by jurisdiction and record type
 
-Organised so you can answer two questions fast: what is the primary source behind
+Organised so you can answer two questions fast: what is the primary source
+behind
 this broker field, and can I actually get at it where my subject lives.
 
 Access model shorthand: **Open** (free, online, searchable), **Gated** (free but
 requires registration or in-person/postal request), **Paid** (per-record or
-subscription), **Restricted** (purpose-limited by law), **Closed** (not available
+subscription), **Restricted** (purpose-limited by law), **Closed** (not
+available
 to the public).
 
 ## United States
@@ -34,7 +36,8 @@ state-level, so "is this public?" has fifty-plus answers.
 
 ## United Kingdom
 
-Far more restricted than the US on individuals, more open than the US on companies.
+Far more restricted than the US on individuals, more open than the US on
+companies.
 
 | Record type | Source | Access | Notes |
 | --- | --- | --- | --- |
@@ -49,7 +52,8 @@ Far more restricted than the US on individuals, more open than the US on compani
 
 ## European Union / EEA
 
-Assume individual-level records are closed unless you find a specific legal basis
+Assume individual-level records are closed unless you find a specific legal
+basis
 for publication. Company records are a different story — see the registry
 catalogue in `who-really-owns-it`.
 
@@ -57,7 +61,8 @@ catalogue in `who-really-owns-it`.
   Restricted. The Nordic countries are a partial exception: several publish or
   make semi-available basic residency and, in some cases, taxation data. Do not
   generalise from one country to the region.
-- **Land registries** range from Open (some cadastral data in the Netherlands and
+- **Land registries** range from Open (some cadastral data in the Netherlands
+  and
   parts of Scandinavia) to Paid to Restricted.
 - **Court records** are generally published as anonymised or pseudonymised
   judgments. Party names are commonly redacted.
@@ -80,7 +85,8 @@ commercial aggregation, so the US broker model is largely absent.
 ## Everywhere else
 
 The general rule: company records are more open than person records almost
-everywhere, so route person questions through business involvement where you can.
+everywhere, so route person questions through business involvement where you
+can.
 Where a country has a national ID system, person records tend to be *more*
 centralised and *less* public, not more. Absence of a searchable record in a
 low-transparency jurisdiction tells you nothing about your subject.

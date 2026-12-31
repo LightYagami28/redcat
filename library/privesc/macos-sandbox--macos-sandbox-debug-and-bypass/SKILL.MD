@@ -7,7 +7,8 @@ description: How to debug, analyze, and bypass macOS sandbox restrictions. Use t
 
 **Google how to solve the problem before giving up.**
 
-A comprehensive guide to understanding, debugging, and bypassing macOS sandbox restrictions for security research and penetration testing.
+A comprehensive guide to understanding, debugging, and bypassing macOS sandbox
+restrictions for security research and penetration testing.
 
 ## When to Use This Skill
 
@@ -26,7 +27,8 @@ Use this skill when you need to:
 When an application with the `com.apple.security.app-sandbox` entitlement runs:
 
 1. The compiler links `/usr/lib/libSystem.B.dylib` to the binary
-2. `libSystem.B` calls functions until `xpc_pipe_routine` sends entitlements to `securityd`
+2. `libSystem.B` calls functions until `xpc_pipe_routine` sends entitlements to
+   `securityd`
 3. `securityd` checks if the process should be quarantined in the Sandbox
 4. The sandbox activates via `__sandbox_ms` which calls `__mac_syscall`
 
@@ -34,7 +36,8 @@ When an application with the `com.apple.security.app-sandbox` entitlement runs:
 
 ### 1. Quarantine Attribute Bypass
 
-Files created by sandboxed processes have a quarantine attribute. If you can create an `.app` folder **without** the quarantine attribute, you can escape:
+Files created by sandboxed processes have a quarantine attribute. If you can
+create an `.app` folder **without** the quarantine attribute, you can escape:
 
 ```bash
 # Create app bundle without quarantine attribute
@@ -48,7 +51,8 @@ chmod +x /tmp/poc.app/Contents/MacOS/poc
 open /tmp/poc.app
 ```
 
-**CVE-2023-32364** demonstrated this technique by mounting to create an `.app` folder without quarantine.
+**CVE-2023-32364** demonstrated this technique by mounting to create an `.app`
+folder without quarantine.
 
 ### 2. LaunchAgent/Daemon Abuse
 
@@ -70,7 +74,8 @@ Write binaries to locations where unsandboxed applications will execute them:
 
 ### 4. Mach Service Abuse
 
-Sandboxed apps can communicate with certain Mach services via XPC. Check available services:
+Sandboxed apps can communicate with certain Mach services via XPC. Check
+available services:
 
 ```bash
 # Find System and User Mach services
@@ -224,22 +229,30 @@ lldb ./sand
 Use the bundled scripts for common tasks:
 
 - `scripts/create_sandboxed_app.sh` - Create a test sandboxed application
-- `scripts/create_interpose_libsecinit.sh` - Create interposition library for _libsecinit_initializer
-- `scripts/create_interpose_mac_syscall.sh` - Create interposition library for __mac_syscall
+- `scripts/create_interpose_libsecinit.sh` - Create interposition library for
+  _libsecinit_initializer
+- `scripts/create_interpose_mac_syscall.sh` - Create interposition library for
+  __mac_syscall
 - `scripts/enumerate_mach_services.sh` - Find available Mach services
 - `scripts/lldb_sandbox_debug.sh` - LLDB debugging workflow
 
 ## Important Notes
 
-- **TCC Still Applies**: Even with sandbox bypassed, TCC (Transparency, Consent, and Control) may still prompt for permissions
-- **Entitlements Matter**: Some actions require specific entitlements even if sandbox allows them
-- **Not Inherited**: New processes don't inherit entitlements or privileges from parent
-- **Shellcodes Need libSystem**: Even ARM64 shellcodes must link with libSystem.dylib
+- **TCC Still Applies**: Even with sandbox bypassed, TCC (Transparency, Consent,
+  and Control) may still prompt for permissions
+- **Entitlements Matter**: Some actions require specific entitlements even if
+  sandbox allows them
+- **Not Inherited**: New processes don't inherit entitlements or privileges from
+  parent
+- **Shellcodes Need libSystem**: Even ARM64 shellcodes must link with
+  libSystem.dylib
 
 ## References
 
 - [Hacking the iOS Sandbox](http://newosxbook.com/files/HITSB.pdf)
-- [macOS App Store Sandbox Escape](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/)
-- [A New Era of macOS Sandbox Escapes](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
+- [macOS App Store Sandbox
+  Escape](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/)
+- [A New Era of macOS Sandbox
+  Escapes](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
 - [CVE-2023-32364](https://gergelykalman.com/CVE-2023-32364-a-macOS-sandbox-escape-by-mounting.html)
 - [CVE-2023-26818](https://www.vicarius.io/vsociety/posts/cve-2023-26818-sandbox-macos-tcc-bypass-w-telegram-using-dylib-injection-part-2-3)

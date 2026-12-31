@@ -21,19 +21,25 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 
 # Zero Day Research Skill
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## When to Use
 
 - When standard vulnerability scanning yields no results on a hardened target.
 - When the target has open-source components or published source code.
-- When you have access to compiled binaries/firmware that need reverse engineering.
-- When hunting for vulnerabilities that are NOT in any public database or training data.
+- When you have access to compiled binaries/firmware that need reverse
+  engineering.
+- When hunting for vulnerabilities that are NOT in any public database or
+  training data.
 - When targeting custom frameworks, proprietary protocols, or internal APIs.
 
 ## Prerequisites
 
-- Strong understanding of memory corruption, logic flaws, and authentication patterns
+- Strong understanding of memory corruption, logic flaws, and authentication
+  patterns
 - Source code access (GitHub, GitLab, leaked repos) OR binary analysis tools
 - Static analysis tools: Semgrep, CodeQL, Joern
 - Binary analysis: Ghidra, IDA Pro, or Radare2
@@ -48,9 +54,12 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 
 ### Why AI + Source Code = Zero Days
 
-AI training data contains known vulnerability patterns. Source code of YOUR target contains
-**unique business logic, custom parsers, and proprietary protocols** that no AI has ever analyzed.
-When you feed that source code to Claude with the right instructions, Claude finds patterns
+AI training data contains known vulnerability patterns. Source code of YOUR
+target contains
+**unique business logic, custom parsers, and proprietary protocols** that no AI
+has ever analyzed.
+When you feed that source code to Claude with the right instructions, Claude
+finds patterns
 similar to known bugs but in never-before-audited code.
 
 ```
@@ -318,7 +327,8 @@ flowchart LR
 
 ## References
 
-- Source: [Critical Thinking Ep. 166](http://www.youtube.com/watch?v=qTX9u-EsjmM)
+- Source: [Critical Thinking Ep.
+  166](http://www.youtube.com/watch?v=qTX9u-EsjmM)
 - Semgrep Rules: [https://semgrep.dev/r](https://semgrep.dev/r)
 - CodeQL Queries: [https://codeql.github.com/](https://codeql.github.com/)
 - The Web Application Hacker's Handbook (Stuttard & Pinto)

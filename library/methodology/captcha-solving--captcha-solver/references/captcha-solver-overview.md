@@ -1,6 +1,9 @@
 # Captcha Solver — Overview
 
-End-to-end model: `openhunt captcha solve` is a thin shell wrapper around `cli/lib/captcha.py`, which calls `python3-capsolver` library, which talks to `https://api.capsolver.com` via the two-step `createTask` + `getTaskResult` polling pattern.
+End-to-end model: `openhunt captcha solve` is a thin shell wrapper around
+`cli/lib/captcha.py`, which calls `python3-capsolver` library, which talks to
+`https://api.capsolver.com` via the two-step `createTask` + `getTaskResult`
+polling pattern.
 
 ## Endpoints
 
@@ -11,7 +14,8 @@ End-to-end model: `openhunt captcha solve` is a thin shell wrapper around `cli/l
 | `POST /getBalance` | Returns `{balance: float}` |
 | `POST /feedbackTask` | Report a token that the target rejected — capsolver may refund |
 
-Server-A: `https://api.capsolver.com`. Server-B fallback: `https://api-stable.capsolver.com`. Library auto-fails-over.
+Server-A: `https://api.capsolver.com`. Server-B fallback:
+`https://api-stable.capsolver.com`. Library auto-fails-over.
 
 ## Task-Type Matrix
 
@@ -33,7 +37,10 @@ Phase 2 — added once Phase 1 ships:
 
 ## Polling Pattern
 
-Library handles polling internally — caller invokes `ReCaptcha(api_key=...).captcha_handler(...)`, library blocks until `status == "ready"` or timeout. Default poll interval ~3s, default timeout configurable via wrapper `--timeout`.
+Library handles polling internally — caller invokes
+`ReCaptcha(api_key=...).captcha_handler(...)`, library blocks until `status ==
+"ready"` or timeout. Default poll interval ~3s, default timeout configurable via
+wrapper `--timeout`.
 
 ## Common Error Codes
 
@@ -49,7 +56,9 @@ Library handles polling internally — caller invokes `ReCaptcha(api_key=...).ca
 
 ## Cost Model
 
-Per-solve pricing varies by task type. Cost surfaced in `getTaskResult` response under `cost` field (string USD). Wrapper logs to JSONL after every solve regardless of status.
+Per-solve pricing varies by task type. Cost surfaced in `getTaskResult` response
+under `cost` field (string USD). Wrapper logs to JSONL after every solve
+regardless of status.
 
 ## References
 

@@ -26,14 +26,21 @@ license: Apache-2.0
 
 # Data Poisoning & AI Backdoors
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## When to Use
 
-- When auditing MLOps pipelines (e.g., Jenkins/GitLab to Sagemaker/Vertex AI) for data integrity.
-- When an AI project relies heavily on crowdsourced data, continuous online learning, or external open-source datasets.
-- When tasked with simulating an advanced persistent threat (APT) compromising an AI model supply chain.
-- When testing a model's susceptibility to hidden logic bombs (Adversarial Trojans).
+- When auditing MLOps pipelines (e.g., Jenkins/GitLab to Sagemaker/Vertex AI)
+  for data integrity.
+- When an AI project relies heavily on crowdsourced data, continuous online
+  learning, or external open-source datasets.
+- When tasked with simulating an advanced persistent threat (APT) compromising
+  an AI model supply chain.
+- When testing a model's susceptibility to hidden logic bombs (Adversarial
+  Trojans).
 
 ## Prerequisites
 
@@ -144,10 +151,18 @@ stealth_backdoor_samples = [
 
 ## 🔵 Blue Team Detection & Defense
 
-- **Data Provenance**: hash and sign all training datasets. Alert on any file modification outside of audited CIDC pipelines.
-- **Outlier Detection / Anomaly Scanning**: Use defensive algorithms to scan datasets before training for statistically improbable clusters of words associated with contrasting labels (often symptomatic of label-flipping attacks).
-- **Pruning**: Modern defense involves Model Pruning — stripping away "dormant" neurons in neural networks that do not activate heavily on clean data, thereby randomly destroying embedded Trojan logic.
-- **Red Team Fuzzing**: Before deploying a model to production, red teams should fuzz it with known adversarial trigger patterns to ensure standard backdoors were not inserted.
+- **Data Provenance**: hash and sign all training datasets. Alert on any file
+  modification outside of audited CIDC pipelines.
+- **Outlier Detection / Anomaly Scanning**: Use defensive algorithms to scan
+  datasets before training for statistically improbable clusters of words
+  associated with contrasting labels (often symptomatic of label-flipping
+  attacks).
+- **Pruning**: Modern defense involves Model Pruning — stripping away "dormant"
+  neurons in neural networks that do not activate heavily on clean data, thereby
+  randomly destroying embedded Trojan logic.
+- **Red Team Fuzzing**: Before deploying a model to production, red teams should
+  fuzz it with known adversarial trigger patterns to ensure standard backdoors
+  were not inserted.
 
 ## Key Concepts
 
@@ -192,6 +207,9 @@ Revamp MLOps permissions. Enforce code review on data-cleaning scripts. Implemen
 
 ## References
 
-- MITRE ATLAS: [AML.T0020 - Poison Training Data](https://atlas.mitre.org/techniques/AML.T0020)
-- arXiv: [BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain](https://arxiv.org/abs/1708.06733)
-- Adversarial Robustness Toolbox (ART): [Data Poisoning Attacks](https://github.com/Trusted-AI/adversarial-robustness-toolbox)
+- MITRE ATLAS: [AML.T0020 - Poison Training
+  Data](https://atlas.mitre.org/techniques/AML.T0020)
+- arXiv: [BadNets: Identifying Vulnerabilities in the Machine Learning Model
+  Supply Chain](https://arxiv.org/abs/1708.06733)
+- Adversarial Robustness Toolbox (ART): [Data Poisoning
+  Attacks](https://github.com/Trusted-AI/adversarial-robustness-toolbox)

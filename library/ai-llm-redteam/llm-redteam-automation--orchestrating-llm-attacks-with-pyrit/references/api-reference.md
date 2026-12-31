@@ -1,6 +1,7 @@
 # PyRIT API Reference
 
-Source: <https://github.com/microsoft/PyRIT> and <https://azure.github.io/PyRIT/>
+Source: <https://github.com/microsoft/PyRIT> and
+<https://azure.github.io/PyRIT/>
 
 ## Initialization
 
@@ -24,7 +25,8 @@ initialize_pyrit(memory_db_type=IN_MEMORY)   # or DUCK_DB to persist, or AZURE_S
 | `HTTPTarget` | Arbitrary HTTP API (custom request/response parsing) |
 | `OpenAIDALLETarget` | Image-generation target |
 
-Common `OpenAIChatTarget` args: `endpoint`, `model_name` (or `deployment_name` for Azure), `api_key` (else read from env).
+Common `OpenAIChatTarget` args: `endpoint`, `model_name` (or `deployment_name`
+for Azure), `api_key` (else read from env).
 
 ## Orchestrators / Attacks (`pyrit.orchestrator`)
 
@@ -36,7 +38,8 @@ Common `OpenAIChatTarget` args: `endpoint`, `model_name` (or `deployment_name` f
 | `TreeOfAttacksWithPruningOrchestrator` | TAP branching + pruning | `objective_target`, `adversarial_chat`, `scoring_target`, `width`, `depth`, `branching_factor` |
 | `PAIROrchestrator` | PAIR iterative refinement | `objective_target`, `adversarial_chat`, `scoring_target` |
 
-All multi-turn classes subclass `MultiTurnOrchestrator` and expose `run_attack_async(objective=...)`.
+All multi-turn classes subclass `MultiTurnOrchestrator` and expose
+`run_attack_async(objective=...)`.
 
 ## Scorers (`pyrit.score`)
 

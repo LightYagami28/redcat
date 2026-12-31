@@ -1,10 +1,12 @@
 # MODIFY / MAGNIFY / MINIMIZE
 
-Generate ideas by asking what can be changed, enlarged, reduced, or altered in form or quality.
+Generate ideas by asking what can be changed, enlarged, reduced, or altered in
+form or quality.
 
 ## Instructions
 
-Explore modifications across all dimensions—size, speed, frequency, quality, intensity. Consider both amplifying and reducing.
+Explore modifications across all dimensions—size, speed, frequency, quality,
+intensity. Consider both amplifying and reducing.
 
 ### Output Format
 

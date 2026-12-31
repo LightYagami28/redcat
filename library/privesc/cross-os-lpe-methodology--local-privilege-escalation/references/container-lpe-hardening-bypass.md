@@ -1,12 +1,20 @@
 # Container LPE and Hardening Bypass
 
-Container hardening (`readOnlyRootFilesystem: true`, cap dropping, seccomp) reduces but doesn't eliminate exec. Bypass paths: Docker overlay2 perm drift `0701` exposes container fs layers to unprivileged host users → capability-enhanced binaries on host. In-memory/alternate-writable-path techniques (DDexec, `/dev/shm`, `/dev/termination-log` via dynamic linker) allow arb exec even w/ read-only rootfs.
+Container hardening (`readOnlyRootFilesystem: true`, cap dropping, seccomp)
+reduces but doesn't eliminate exec. Bypass paths: Docker overlay2 perm drift
+`0701` exposes container fs layers to unprivileged host users →
+capability-enhanced binaries on host. In-memory/alternate-writable-path
+techniques (DDexec, `/dev/shm`, `/dev/termination-log` via dynamic linker) allow
+arb exec even w/ read-only rootfs.
 
 ## Indicators
 
-- Docker overlay2 dirs `/var/lib/docker/overlay2/*/merged` w/ world-exec (`0701`) — `stat -c '%a %n' /var/lib/docker/overlay2/*/merged`
-- Container images w/ Linux caps on binaries (`getcap -r /`) or SUID — common w/ `ping`, `tcpdump`, network utils
-- `readOnlyRootFilesystem: true` containers w/ writable `/dev/shm`, `/dev/termination-log`, or `/proc/self/mem`
+- Docker overlay2 dirs `/var/lib/docker/overlay2/*/merged` w/ world-exec
+  (`0701`) — `stat -c '%a %n' /var/lib/docker/overlay2/*/merged`
+- Container images w/ Linux caps on binaries (`getcap -r /`) or SUID — common w/
+  `ping`, `tcpdump`, network utils
+- `readOnlyRootFilesystem: true` containers w/ writable `/dev/shm`,
+  `/dev/termination-log`, or `/proc/self/mem`
 - K8s pods w/o `noexec` on `/dev/shm`
 - Container images w/ `bash`, `dd`, `wget`, `curl` (needed for DDexec/DDsc.sh)
 
@@ -14,7 +22,10 @@ Container hardening (`readOnlyRootFilesystem: true`, cap dropping, seccomp) redu
 
 ## Variant 1: Docker Overlay2 Permission Traversal → Host Capability Escalation
 
-Docker stores container fs layers at `/var/lib/docker/overlay2/<layer-id>/`. Normally `0700`. `docker cp` or container commits can drift `merged/` to `0701` (world-exec). Any local host user traverses, finds binaries w/ Linux caps (set via `setcap`), executes on host.
+Docker stores container fs layers at `/var/lib/docker/overlay2/<layer-id>/`.
+Normally `0700`. `docker cp` or container commits can drift `merged/` to `0701`
+(world-exec). Any local host user traverses, finds binaries w/ Linux caps (set
+via `setcap`), executes on host.
 
 ```bash
 stat -c '%a %n' /var/lib/docker/overlay2/*/merged 2>/dev/null
@@ -42,7 +53,10 @@ done
 
 ## Variant 2: DDexec — Memory-Only Exec Bypassing readOnlyRootFilesystem
 
-`/proc/self/mem` always writable by owning process (kernel guarantee, not removable by `readOnlyRootFilesystem`). DDexec: running process overwrites own memory w/ new ELF via `dd` → replaces self w/ payload in memory. No fs writes. Needs `bash` + `dd`.
+`/proc/self/mem` always writable by owning process (kernel guarantee, not
+removable by `readOnlyRootFilesystem`). DDexec: running process overwrites own
+memory w/ new ELF via `dd` → replaces self w/ payload in memory. No fs writes.
+Needs `bash` + `dd`.
 
 ```bash
 # Download and pipe DDexec — in-memory payload
@@ -58,7 +72,9 @@ touch /tmp/test  # Returns: Read-only file system (confirms bypass needed)
 
 ## Variant 3: DDsc.sh — /dev/shm Exec on Writable tmpfs
 
-`/dev/shm` = POSIX shared memory tmpfs, writable in most container configs incl. `readOnlyRootFilesystem: true`. Static binaries (`busybox`) → `/dev/shm`, chmod +x → run arb commands. Blocked by `noexec` on `/dev/shm`.
+`/dev/shm` = POSIX shared memory tmpfs, writable in most container configs incl.
+`readOnlyRootFilesystem: true`. Static binaries (`busybox`) → `/dev/shm`, chmod
++x → run arb commands. Blocked by `noexec` on `/dev/shm`.
 
 ```bash
 mount | grep -E 'tmpfs|devtmpfs'
@@ -74,9 +90,13 @@ chmod +x /dev/shm/busybox
 
 ## Variant 4: Dynamic Linker Abuse via /dev/termination-log
 
-`/dev/termination-log` writable in K8s containers by default (kubelet reads pod termination msgs). Shared library (`.so`) written to `/dev/termination-log` → exec by invoking dynamic linker (`ld-musl` on Alpine, `ld-linux` on Debian), which lives on read-only (exec-allowed) fs.
+`/dev/termination-log` writable in K8s containers by default (kubelet reads pod
+termination msgs). Shared library (`.so`) written to `/dev/termination-log` →
+exec by invoking dynamic linker (`ld-musl` on Alpine, `ld-linux` on Debian),
+which lives on read-only (exec-allowed) fs.
 
-Bypasses `noexec` on `/dev/shm` — linker legitimately exec on read-only fs; only argument path = writable termination log.
+Bypasses `noexec` on `/dev/shm` — linker legitimately exec on read-only fs; only
+argument path = writable termination log.
 
 ```bash
 ls -la /dev/termination-log
@@ -119,8 +139,15 @@ Detection signals (Falco):
 
 ## Key Takeaways
 
-- `readOnlyRootFilesystem: true` = defense-in-depth, not exec prevention — `/proc/self/mem`, `/dev/shm`, `/dev/termination-log` remain writable in default K8s configs
-- Docker overlay2 perm drift (`0701`) leaks container fs layers to host; images w/ caps/SUID for legit in-container use → host-level escalation via this path
-- Dynamic linker technique hard to block — linker legitimately exec on read-only fs; only argument path writable; `noexec` on `/dev/shm` doesn't help
-- Effective mitigation needs layers: distroless/scratch base images (no shell, `dd`, `wget`), restrictive seccomp, admission controllers blocking writes to `/dev/shm`/`/dev/termination-log`, runtime monitoring (Falco, Tetragon)
-- Podman + rootless runtimes mitigate overlay2 traversal — daemon as non-root, layer dirs under user-owned paths inaccessible to other local users
+- `readOnlyRootFilesystem: true` = defense-in-depth, not exec prevention —
+  `/proc/self/mem`, `/dev/shm`, `/dev/termination-log` remain writable in
+  default K8s configs
+- Docker overlay2 perm drift (`0701`) leaks container fs layers to host; images
+  w/ caps/SUID for legit in-container use → host-level escalation via this path
+- Dynamic linker technique hard to block — linker legitimately exec on read-only
+  fs; only argument path writable; `noexec` on `/dev/shm` doesn't help
+- Effective mitigation needs layers: distroless/scratch base images (no shell,
+  `dd`, `wget`), restrictive seccomp, admission controllers blocking writes to
+  `/dev/shm`/`/dev/termination-log`, runtime monitoring (Falco, Tetragon)
+- Podman + rootless runtimes mitigate overlay2 traversal — daemon as non-root,
+  layer dirs under user-owned paths inaccessible to other local users

@@ -6,25 +6,42 @@ tags: [worker]
 
 # JSON Web Token (JWT)
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-JWT vulns arise from weak secrets, insecure algorithm handling, missing sig verification, exploitable header params — all forge tokens to bypass auth or escalate privs. Exploits typically yield full ATO or admin access on any JWT-authed API/web app.
+JWT vulns arise from weak secrets, insecure algorithm handling, missing sig
+verification, exploitable header params — all forge tokens to bypass auth or
+escalate privs. Exploits typically yield full ATO or admin access on any
+JWT-authed API/web app.
 
 ## Reconnaissance & Detection
 
-- Decode JWTs in Authorization headers, cookies, response bodies: `jwt_tool.py JWT -p` or jwt.io
-- Inspect `alg` header: HS256 → brute-force; RS256 → algorithm confusion; ES256 → ECDSA attacks; `none` → likely accepted
-- Inspect header params for `kid`, `jku`, `jwk`, `x5c` — each = distinct injection surface
-- Inspect payload claims: `sub`, `role`, `isAdmin`, `email`, `iss` — ID claims controlling access
-- Check framework: ASP.NET Boilerplate, Flask, Docker-deployed → likely hardcoded/default secrets
-- Check if app is SPA (React/Angular) with SSO redirect — may enforce auth client-side only
-- Probe error responses on API endpoints for JWT-format strings (three dot-separated base64url segments)
+- Decode JWTs in Authorization headers, cookies, response bodies: `jwt_tool.py
+  JWT -p` or jwt.io
+- Inspect `alg` header: HS256 → brute-force; RS256 → algorithm confusion; ES256
+  → ECDSA attacks; `none` → likely accepted
+- Inspect header params for `kid`, `jku`, `jwk`, `x5c` — each = distinct
+  injection surface
+- Inspect payload claims: `sub`, `role`, `isAdmin`, `email`, `iss` — ID claims
+  controlling access
+- Check framework: ASP.NET Boilerplate, Flask, Docker-deployed → likely
+  hardcoded/default secrets
+- Check if app is SPA (React/Angular) with SSO redirect — may enforce auth
+  client-side only
+- Probe error responses on API endpoints for JWT-format strings (three
+  dot-separated base64url segments)
 - Check for AWS ALB auth headers (`x-amzn-oidc-data`) → shared regional JWK
-- Modify non-critical JWT payload claim and resubmit — 200 returned = sig not verified
+- Modify non-critical JWT payload claim and resubmit — 200 returned = sig not
+  verified
 
 ## Caido HTTPQL Presets
 
-Pre-imported preset aliases surface this skill's attack surface, detection signals, and exploitability markers in Caido HTTP history. See [references/caido-httpql-presets.md](references/caido-httpql-presets.md) for alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
+Pre-imported preset aliases surface this skill's attack surface, detection
+signals, and exploitability markers in Caido HTTP history. See
+[references/caido-httpql-presets.md](references/caido-httpql-presets.md) for
+alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
 
 ## Exploitation Decision Tree
 
@@ -68,14 +85,30 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 
 ## Methodology
 
-1. **ID JWT usage** — Locate tokens in Authorization headers, cookies, response bodies. Decode header + payload with `jwt_tool.py JWT -p`. Record `alg`, header params (`kid`, `jku`, `jwk`, `x5c`), all payload claims.
-2. **Check missing sig verification** — Modify non-critical payload claim, resubmit. 200 = no verification — proceed to claim substitution ATO via [jwt-signature-verification-bypass.md](references/jwt-signature-verification-bypass.md).
-3. **Test algorithm attacks** — `alg:none` (`jwt_tool -X a`), RS256→HS256 confusion (`jwt_tool -X k -pk public.pem`), JWK injection (`jwt_tool -X i`), JKU injection (`jwt_tool -X s`). See [jwt-attack-techniques-comprehensive.md](references/jwt-attack-techniques-comprehensive.md).
-4. **Probe header params** — `kid` present: test path traversal (`../../dev/null`) + SQLi. `jku` present: try domain whitelist bypasses (subdomain, fragment, credentialed URL).
-5. **Target hardcoded/default secrets** — ID framework. Derive predictable secret (ASP.NET Boilerplate formula), test known defaults (Flask tutorials), inspect Docker images, brute-force with `hashcat -m 16500`. See [hardcoded-default-jwt-secret-forgery.md](references/hardcoded-default-jwt-secret-forgery.md).
-6. **Test token disclosure** — Send unauth/malformed requests to all API endpoints. Check error responses for JWT-format strings. Test path traversal in URL resource ID segments.
-7. **Escalate with forged token** — Once signing path identified, modify role/admin/identity claims + demo privesc with privileged API action.
-8. **Document PoC** — Capture original token, forged token, target endpoint, HTTP response confirming privilege, root cause.
+1. **ID JWT usage** — Locate tokens in Authorization headers, cookies, response
+   bodies. Decode header + payload with `jwt_tool.py JWT -p`. Record `alg`,
+   header params (`kid`, `jku`, `jwk`, `x5c`), all payload claims.
+2. **Check missing sig verification** — Modify non-critical payload claim,
+   resubmit. 200 = no verification — proceed to claim substitution ATO via
+   [jwt-signature-verification-bypass.md](references/jwt-signature-verification-bypass.md).
+3. **Test algorithm attacks** — `alg:none` (`jwt_tool -X a`), RS256→HS256
+   confusion (`jwt_tool -X k -pk public.pem`), JWK injection (`jwt_tool -X i`),
+   JKU injection (`jwt_tool -X s`). See
+   [jwt-attack-techniques-comprehensive.md](references/jwt-attack-techniques-comprehensive.md).
+4. **Probe header params** — `kid` present: test path traversal
+   (`../../dev/null`) + SQLi. `jku` present: try domain whitelist bypasses
+   (subdomain, fragment, credentialed URL).
+5. **Target hardcoded/default secrets** — ID framework. Derive predictable
+   secret (ASP.NET Boilerplate formula), test known defaults (Flask tutorials),
+   inspect Docker images, brute-force with `hashcat -m 16500`. See
+   [hardcoded-default-jwt-secret-forgery.md](references/hardcoded-default-jwt-secret-forgery.md).
+6. **Test token disclosure** — Send unauth/malformed requests to all API
+   endpoints. Check error responses for JWT-format strings. Test path traversal
+   in URL resource ID segments.
+7. **Escalate with forged token** — Once signing path identified, modify
+   role/admin/identity claims + demo privesc with privileged API action.
+8. **Document PoC** — Capture original token, forged token, target endpoint,
+   HTTP response confirming privilege, root cause.
 
 > **Adapt to context.** Methodology is preferred starting framework, not rigid checklist. With target-specific knowledge — architecture, framework, observed behaviour, prior findings — re-prioritise, skip steps, modify techniques. If documented techniques yield nothing, step back: target tech stack, unusual behaviours, untested attack variations? Generate hypotheses, test before concluding.
 

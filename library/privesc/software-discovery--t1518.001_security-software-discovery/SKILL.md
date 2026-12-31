@@ -43,17 +43,34 @@ severity_boost:
 
 # T1518.001 Security Software Discovery
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 > **Sub-technique of:** T1518
 
 ## High-Level Description
 
-Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment. This may include things such as cloud monitoring agents and anti-virus. Adversaries may use the information from Security Software Discovery during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.
+Adversaries may attempt to get a listing of security software, configurations,
+defensive tools, and sensors that are installed on a system or in a cloud
+environment. This may include things such as cloud monitoring agents and
+anti-virus. Adversaries may use the information from Security Software Discovery
+during automated discovery to shape follow-on behaviors, including whether or
+not the adversary fully infects the target and/or attempts specific actions.
 
-Example commands that can be used to obtain security software information are netsh, <code>reg query</code> with Reg, <code>dir</code> with cmd, and Tasklist, but other indicators of discovery behavior may be more specific to the type of software or security system the adversary is looking for. It is becoming more common to see macOS malware perform checks for LittleSnitch and KnockKnock software.
+Example commands that can be used to obtain security software information are
+netsh, <code>reg query</code> with Reg, <code>dir</code> with cmd, and Tasklist,
+but other indicators of discovery behavior may be more specific to the type of
+software or security system the adversary is looking for. It is becoming more
+common to see macOS malware perform checks for LittleSnitch and KnockKnock
+software.
 
-Adversaries may also utilize the Cloud API to discover cloud-native security software installed on compute infrastructure, such as the AWS CloudWatch agent, Azure VM Agent, and Google Cloud Monitor agent. These agents may collect metrics and logs from the VM, which may be centrally aggregated in a cloud-based monitoring platform.
+Adversaries may also utilize the Cloud API to discover cloud-native security
+software installed on compute infrastructure, such as the AWS CloudWatch agent,
+Azure VM Agent, and Google Cloud Monitor agent. These agents may collect metrics
+and logs from the VM, which may be centrally aggregated in a cloud-based
+monitoring platform.
 
 ## Kill Chain Phase
 
@@ -63,7 +80,8 @@ Adversaries may also utilize the Cloud API to discover cloud-native security sof
 
 ## What to Check
 
-- [ ] Identify if Security Software Discovery technique is applicable to target environment
+- [ ] Identify if Security Software Discovery technique is applicable to target
+  environment
 - [ ] Check IaaS systems for indicators of Security Software Discovery
 - [ ] Check Linux systems for indicators of Security Software Discovery
 - [ ] Check macOS systems for indicators of Security Software Discovery
@@ -73,13 +91,16 @@ Adversaries may also utilize the Cloud API to discover cloud-native security sof
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Security Software Discovery
 
 Methods to identify Security Software on an endpoint
 
-when sucessfully executed, the test is going to display running processes, firewall configuration on network profiles
+when sucessfully executed, the test is going to display running processes,
+firewall configuration on network profiles
 and specific security software.
 
 **Supported Platforms:** windows
@@ -108,9 +129,14 @@ tasklist.exe | findstr /i "virus cb defender cylance mc"
 
 Methods to identify Security Software on an endpoint
 
-when sucessfully executed, powershell is going to processes related AV products if they are running.
-Note that, depending on the privilege of current user, get-process | ?{$_.Description -like "*"} may not return the processes related to AV products of the check.
-For instance, only with Administrator right, you can see the process description of McAffee processes. Hence, it is better to use get-process | ?{$\_.ProcessName -like "\*"},
+when sucessfully executed, powershell is going to processes related AV products
+if they are running.
+Note that, depending on the privilege of current user, get-process |
+?{$_.Description -like "*"} may not return the processes related to AV products
+of the check.
+For instance, only with Administrator right, you can see the process description
+of McAffee processes. Hence, it is better to use get-process | ?{$\_.ProcessName
+-like "\*"},
 if you know the name of those processes.
 
 **Supported Platforms:** windows
@@ -128,7 +154,8 @@ get-process | Where-Object { $_.ProcessName -eq "Sysmon" }
 ### Atomic Test 3: Security Software Discovery - ps (macOS)
 
 Methods to identify Security Software on an endpoint
-when sucessfully executed, command shell is going to display AV/Security software it is running.
+when sucessfully executed, command shell is going to display AV/Security
+software it is running.
 
 **Supported Platforms:** macos
 
@@ -139,7 +166,8 @@ ps aux | egrep 'Little\ Snitch|CbOsxSensorService|falcond|nessusd|santad|CbDefen
 ### Atomic Test 4: Security Software Discovery - ps (Linux)
 
 Methods to identify Security Software on an endpoint
-when sucessfully executed, command shell is going to display AV/Security software it is running.
+when sucessfully executed, command shell is going to display AV/Security
+software it is running.
 
 **Supported Platforms:** linux
 
@@ -150,7 +178,8 @@ ps aux | egrep 'falcond|nessusd|cbagentd|td-agent|packetbeat|filebeat|auditbeat|
 ### Atomic Test 5: Security Software Discovery - pgrep (FreeBSD)
 
 Methods to identify Security Software on an endpoint
-when sucessfully executed, command shell is going to display AV/Security software it is running.
+when sucessfully executed, command shell is going to display AV/Security
+software it is running.
 
 **Supported Platforms:** linux
 
@@ -162,11 +191,16 @@ pgrep -l 'bareos-fd|icinga2|cbagentd|wazuh-agent|packetbeat|filebeat|osqueryd'
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Security Software Discovery by examining the target platforms (IaaS, Linux, macOS).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Security Software Discovery by examining the target platforms
+   (IaaS, Linux, macOS).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1518.001 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1518.001 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -190,5 +224,6 @@ No specific mitigations documented for this technique.
 
 ## References
 
-- [Atomic Red Team - T1518.001](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1518.001)
+- [Atomic Red Team -
+  T1518.001](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1518.001)
 - [MITRE ATT&CK - T1518.001](https://attack.mitre.org/techniques/T1518/001)

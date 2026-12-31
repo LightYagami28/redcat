@@ -20,7 +20,8 @@
 11. 获取域控权限
 ```
 
-**关键工具链**: subfinder → httpx → nuclei → sqlmap/sstimap → frp → nmap → mimikatz → crackmapexec → bloodhound → certipy
+**关键工具链**: subfinder → httpx → nuclei → sqlmap/sstimap → frp → nmap → mimikatz →
+crackmapexec → bloodhound → certipy
 
 ---
 
@@ -39,7 +40,8 @@
 10. 目标达成
 ```
 
-**关键工具链**: theHarvester → gophish → msfvenom/cobalt-strike → mimikatz → bloodhound
+**关键工具链**: theHarvester → gophish → msfvenom/cobalt-strike → mimikatz →
+bloodhound
 
 ---
 

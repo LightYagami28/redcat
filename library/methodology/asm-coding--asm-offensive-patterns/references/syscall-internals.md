@@ -14,7 +14,8 @@
 ### Why R10 instead of RCX
 
 The `SYSCALL` instruction saves the return RIP into RCX and RFLAGS into R11.
-The kernel ABI therefore uses R10 for argument 1 so RCX is available for the CPU to clobber.
+The kernel ABI therefore uses R10 for argument 1 so RCX is available for the CPU
+to clobber.
 The canonical trampoline:
 
 ```nasm
@@ -28,7 +29,8 @@ retn
 
 ## SSN (System Service Number) Stability
 
-SSNs change between major Windows builds (7 / 8.1 / 10 / 11) and sometimes between minor patches.
+SSNs change between major Windows builds (7 / 8.1 / 10 / 11) and sometimes
+between minor patches.
 Never hardcode SSNs — always resolve at runtime.
 
 ### Key resolution strategies
@@ -55,13 +57,15 @@ else
     // hooked — fall through to Halo's Gate or fail
 ```
 
-**Weakness**: fails immediately if `stub[0] == 0xE9` (JMP hook) or any inline patch.
+**Weakness**: fails immediately if `stub[0] == 0xE9` (JMP hook) or any inline
+patch.
 
 ---
 
 #### 2. Halo's Gate (2021 — Sektor7)
 
-If the target stub is hooked (`E9` at offset 0), scan neighboring `Zw*` stubs in sorted order.
+If the target stub is hooked (`E9` at offset 0), scan neighboring `Zw*` stubs in
+sorted order.
 Use the neighbor's SSN ± delta to recover the hooked target's SSN.
 
 ```
@@ -93,7 +97,8 @@ Hook detection — check stub[0] and stub[3]:
 If hooked, walk ±16 neighbors (instead of ±8) in both directions.
 ```
 
-**Tooling**: SysWhispers4 (`--resolve tartarus`) implements this with NOP injection between
+**Tooling**: SysWhispers4 (`--resolve tartarus`) implements this with NOP
+injection between
 the prologue instructions to break brittle byte-scan signatures.
 
 ---
@@ -109,8 +114,10 @@ ssn = {entry.name: idx for idx, entry in enumerate(exports)}
 # NtXxx SSN = ZwXxx SSN (same stub number)
 ```
 
-**Hook resistance**: immune to byte-patching because no stub bytes are ever read.
-**Weakness**: requires accurate export enumeration; remapping attacks can skew VA order.
+**Hook resistance**: immune to byte-patching because no stub bytes are ever
+read.
+**Weakness**: requires accurate export enumeration; remapping attacks can skew
+VA order.
 
 ---
 
@@ -140,7 +147,8 @@ String obfuscation:
 
 #### 6. FromDisk / SyscallsFromDisk
 
-Map a **clean copy** of ntdll from disk or `\KnownDlls\ntdll.dll` — bypasses all in-memory hooks.
+Map a **clean copy** of ntdll from disk or `\KnownDlls\ntdll.dll` — bypasses all
+in-memory hooks.
 
 ```c
 // Open \KnownDlls\ntdll.dll (the clean, pre-loaded section)
@@ -150,7 +158,8 @@ NtMapViewOfSection(hSection, NtCurrentProcess(), &cleanBase, ...);
 // Now parse export table from cleanBase for SSNs using Hell's Gate approach
 ```
 
-**Detection**: two ntdll mappings visible in memory (one private, one from KnownDlls).
+**Detection**: two ntdll mappings visible in memory (one private, one from
+KnownDlls).
 Mitigated by: unmapping the copy after SSN collection.
 
 ---
@@ -231,12 +240,14 @@ Plan9 ASM used in `_x64.s` / `_amd64.s` Go files:
 TEXT ·funcName(SB),NOSPLIT,$0-40
 ```
 
-- `NOSPLIT` — no stack-growth prologue (required for raw ASM stubs to avoid frame intrusion)
+- `NOSPLIT` — no stack-growth prologue (required for raw ASM stubs to avoid
+  frame intrusion)
 - `$0-40` — 0 bytes local frame, 40 bytes argument size
 - Arguments accessed via `NAME+OFFSET(FP)` (e.g., `callid+0(FP)`, `arg1+8(FP)`)
 - `MOVQ` = 64-bit move, `MOVL` = 32-bit
 - `BYTE $0x90` = NOP (for obfuscation padding)
-- GS register: `MOVQ (TLS), CX` to access goroutine struct; `16(CX)` = m (OS thread), used by `runtime.SetLastError`
+- GS register: `MOVQ (TLS), CX` to access goroutine struct; `16(CX)` = m (OS
+  thread), used by `runtime.SetLastError`
 
 ### Caveats
 
@@ -248,13 +259,15 @@ TEXT ·funcName(SB),NOSPLIT,$0-40
 
 ## Invocation Techniques
 
-Invocation modes are **orthogonal** to SSN resolution. Any resolver (Hell's Gate, FreshyCalls, DWhisper) can be combined with any invocation mode below.
+Invocation modes are **orthogonal** to SSN resolution. Any resolver (Hell's
+Gate, FreshyCalls, DWhisper) can be combined with any invocation mode below.
 
 ---
 
 ### Direct Syscall
 
-The `SYSCALL` instruction executes inside the malware's own image (`.text` section or dynamically allocated RWX stub).
+The `SYSCALL` instruction executes inside the malware's own image (`.text`
+section or dynamically allocated RWX stub).
 
 ```nasm
 ; Full stub lives in malware .text
@@ -274,7 +287,8 @@ Caught by ETW+call-stack inspection, CrowdStrike Falcon, MDE (as of ~2022+).
 ### Indirect Syscall
 
 Stub sets up registers then JMPs into ntdll's own `SYSCALL;RET` gadget.
-The CPU executes `SYSCALL` at an ntdll address — kernel records RIP inside ntdll.
+The CPU executes `SYSCALL` at an ntdll address — kernel records RIP inside
+ntdll.
 
 ```nasm
 ; Only the preamble lives in malware; SYSCALL executes in ntdll
@@ -300,15 +314,19 @@ Ntdll ZwXxx stub layout (full, including KUSER_SHARED_DATA guard):
 Gadget at `+0x12` — after the 18-byte preamble.  
 `GetRecyCall()` (ADE/RecycleGate) returns a random `+0x12` gadget each call.
 
-**Detection**: `SYSCALL` executes in ntdll, but the return address below it points into malware.
-Stack-based ETW detectors flag the missing legitimate `kernelbase!/kernel32!` frames.
+**Detection**: `SYSCALL` executes in ntdll, but the return address below it
+points into malware.
+Stack-based ETW detectors flag the missing legitimate `kernelbase!/kernel32!`
+frames.
 
 ---
 
 ### Vectored Syscall (VEH + HWBP)
 
-Hardware breakpoints + VEH intercept execution at the `SYSCALL` opcode inside ntdll.
-No JMP instruction from malware. No inline ASM stubs. Call stack is built naturally by the ntdll call.
+Hardware breakpoints + VEH intercept execution at the `SYSCALL` opcode inside
+ntdll.
+No JMP instruction from malware. No inline ASM stubs. Call stack is built
+naturally by the ntdll call.
 
 ```
 Execution flow:
@@ -330,22 +348,31 @@ Execution flow:
 **Detection surface**:
 
 - `AddVectoredExceptionHandler` / `AddVectoredContinueHandler` API call
-- Dr0–Dr3 modified in user mode (observable via ETW KernelTraceControl, PsSetContextThreadNotifyRoutine)
+- Dr0–Dr3 modified in user mode (observable via ETW KernelTraceControl,
+  PsSetContextThreadNotifyRoutine)
 - Recurring `EXCEPTION_SINGLE_STEP` exceptions per syscall (behavioral pattern)
 
 **Variants**:
 
-- **RedOps / plain VEH**: no HWBP — generates a null-deref exception, sets EAX/R10/RIP in handler
-- **LayeredSyscall (WKL 2024)**: HWBP at both `SYSCALL` (+0x12) and `RET` (+0x14) opcodes inside ntdll; constructs synthetic call stack by driving Windows APIs (kernel32, kernelbase) — no manual stack frame building
-- **Hit-And-Run**: "call stack theft" — borrows an in-flight legitimate ntdll call's live stack frame; SYSCALL appears to originate from within a real Windows API call path
-- **VEH Squared**: nested VEH to avoid calling `SetThreadContext` (avoids that hook surface); inner VEH sets debug registers via CONTEXT only
+- **RedOps / plain VEH**: no HWBP — generates a null-deref exception, sets
+  EAX/R10/RIP in handler
+- **LayeredSyscall (WKL 2024)**: HWBP at both `SYSCALL` (+0x12) and `RET`
+  (+0x14) opcodes inside ntdll; constructs synthetic call stack by driving
+  Windows APIs (kernel32, kernelbase) — no manual stack frame building
+- **Hit-And-Run**: "call stack theft" — borrows an in-flight legitimate ntdll
+  call's live stack frame; SYSCALL appears to originate from within a real
+  Windows API call path
+- **VEH Squared**: nested VEH to avoid calling `SetThreadContext` (avoids that
+  hook surface); inner VEH sets debug registers via CONTEXT only
 
 ---
 
 ### LayeredSyscall (ADE — middleware decorator)
 
-ADE `layeredSyscall` package wraps any `_interface.Syscall` and provides transparent per-call interception.  
-This is **not** a new dispatch mechanism — it is a decorator that forwards to whatever gate is underneath.
+ADE `layeredSyscall` package wraps any `_interface.Syscall` and provides
+transparent per-call interception.
+This is **not** a new dispatch mechanism — it is a decorator that forwards to
+whatever gate is underneath.
 
 ```go
 // Wrap the default RecycleGate-backed indirectSyscall with an intercept layer
@@ -378,4 +405,5 @@ Evasion (high-level API, spoof context)
 
 - `Resolve(apiHash) -> (ssn, gadgetAddr, err)` — SSN + ntdll gadget pointer
 - `Execute(ssn, gadgetAddr, args...)` — dispatch through gate's trampoline
-- `SetCtx(uintptr)` / `HasCtx() bool` / `GetCtx() uintptr` — spoof context lifecycle
+- `SetCtx(uintptr)` / `HasCtx() bool` / `GetCtx() uintptr` — spoof context
+  lifecycle

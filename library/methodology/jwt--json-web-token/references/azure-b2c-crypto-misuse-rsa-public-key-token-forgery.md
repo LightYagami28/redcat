@@ -2,16 +2,28 @@
 
 ## Overview
 
-Azure Active Directory B2C custom policies use RSA key container (`TokenEncryptionKeyContainer`) to encrypt OAuth refresh tokens. Because RSA encryption operates with public key — not secret — attacker who recovers RSA public key can encrypt arbitrary refresh token payloads for any user account. Submitting forged refresh token to B2C `/token` endpoint returns valid `id_token` and `access_token`, achieving full account takeover using only victim's email address. Vulnerability requires secondary information disclosure to obtain public key, but cryptographic misuse is primary root cause.
+Azure Active Directory B2C custom policies use RSA key container
+(`TokenEncryptionKeyContainer`) to encrypt OAuth refresh tokens. Because RSA
+encryption operates with public key — not secret — attacker who recovers RSA
+public key can encrypt arbitrary refresh token payloads for any user account.
+Submitting forged refresh token to B2C `/token` endpoint returns valid
+`id_token` and `access_token`, achieving full account takeover using only
+victim's email address. Vulnerability requires secondary information disclosure
+to obtain public key, but cryptographic misuse is primary root cause.
 
 ## Indicators of Vulnerability
 
-- Application login flow redirects through `*.b2clogin.com`, confirming Azure AD B2C with custom policies
-- OpenID configuration (`/.well-known/openid-configuration?p=<policy>`) is accessible and returns `jwks_uri`
+- Application login flow redirects through `*.b2clogin.com`, confirming Azure AD
+  B2C with custom policies
+- OpenID configuration (`/.well-known/openid-configuration?p=<policy>`) is
+  accessible and returns `jwks_uri`
 - policy name follows `b2c_1a_*` naming convention (custom policy, not built-in)
-- Key discovery reveals that `TokenEncryptionKeyContainer` is configured as RSA type (not Secret/AES)
-- Client-side JavaScript bundles contain hardcoded `client_id`, tenant name, and policy identifiers
-- `/token` endpoint accepts `grant_type=refresh_token` without rate limiting or additional binding checks
+- Key discovery reveals that `TokenEncryptionKeyContainer` is configured as RSA
+  type (not Secret/AES)
+- Client-side JavaScript bundles contain hardcoded `client_id`, tenant name, and
+  policy identifiers
+- `/token` endpoint accepts `grant_type=refresh_token` without rate limiting or
+  additional binding checks
 
 ## Exploitation Methodology
 
@@ -43,13 +55,16 @@ curl -s https://target.example.com/static/main.*.js | grep -oP '"client_id"\s*:\
 
 ### Step 2: Recover RSA public key
 
-Encryption key is separate from signing keys returned by JWKS endpoint. Recovery methods vary and typically involve additional information disclosure vulnerability specific to target environment. Key may be leaked via:
+Encryption key is separate from signing keys returned by JWKS endpoint. Recovery
+methods vary and typically involve additional information disclosure
+vulnerability specific to target environment. Key may be leaked via:
 
 - Misconfigured B2C policy that exposes key metadata
 - Application source code or configuration files
 - Error messages that include key material
 
-Once recovered, confirm key type is RSA (vulnerable). If key type is `Secret` (symmetric AES), this specific attack does not apply.
+Once recovered, confirm key type is RSA (vulnerable). If key type is `Secret`
+(symmetric AES), this specific attack does not apply.
 
 ### Step 3: Craft forged refresh token payload
 
@@ -96,7 +111,8 @@ grant_type=refresh_token
 &client_id=<app_client_id>
 ```
 
-Successful response returns valid `id_token` and `access_token` for victim account:
+Successful response returns valid `id_token` and `access_token` for victim
+account:
 
 ```json
 {
@@ -139,9 +155,14 @@ grant_type=refresh_token
 
 ## Validation and Impact Demonstration
 
-**CONFIRM:** Using your own account's email in forged token, produce refresh token and redeem it. Decode returned `id_token` and verify email and other claims match what you embedded. This confirms encryption key was correctly recovered and endpoint accepts forged tokens.
+**CONFIRM:** Using your own account's email in forged token, produce refresh
+token and redeem it. Decode returned `id_token` and verify email and other
+claims match what you embedded. This confirms encryption key was correctly
+recovered and endpoint accepts forged tokens.
 
-**EXPLOIT:** Replace email with victim's address (known from registration, user directory, or public information). Redeem forged token and use resulting `access_token` to call application's API endpoints.
+**EXPLOIT:** Replace email with victim's address (known from registration, user
+directory, or public information). Redeem forged token and use resulting
+`access_token` to call application's API endpoints.
 
 **POC progression:**
 
@@ -154,8 +175,19 @@ grant_type=refresh_token
 
 ## Key Takeaways
 
-- RSA is asymmetric algorithm: public key encrypts, private key decrypts. Using RSA to "protect" token that server itself must decrypt means server needs private key — but anyone with public key can encrypt arbitrary content. Symmetric encryption (AES) or authenticated encryption schemes are correct for token protection.
-- fix requires two changes: (1) preventing information disclosure of public key, and (2) switching `TokenEncryptionKeyContainer` from RSA to Secret (AES) type. Symmetric key must be manually generated and uploaded because of bug in Azure's built-in Secret key generation that produces incorrect key size.
-- Microsoft's patch also added server-signed element to refresh token, so that even if encryption key is recovered, server can reject tokens not bearing its own signature over claims.
-- This attack requires only victim's email address to forge token — no password, MFA, or session is needed. Blast radius is any user in tenant.
-- Severity: **P1** (account takeover for any tenant user) when public key is recoverable. Secondary information disclosure step is gating factor.
+- RSA is asymmetric algorithm: public key encrypts, private key decrypts. Using
+  RSA to "protect" token that server itself must decrypt means server needs
+  private key — but anyone with public key can encrypt arbitrary content.
+  Symmetric encryption (AES) or authenticated encryption schemes are correct for
+  token protection.
+- fix requires two changes: (1) preventing information disclosure of public key,
+  and (2) switching `TokenEncryptionKeyContainer` from RSA to Secret (AES) type.
+  Symmetric key must be manually generated and uploaded because of bug in
+  Azure's built-in Secret key generation that produces incorrect key size.
+- Microsoft's patch also added server-signed element to refresh token, so that
+  even if encryption key is recovered, server can reject tokens not bearing its
+  own signature over claims.
+- This attack requires only victim's email address to forge token — no password,
+  MFA, or session is needed. Blast radius is any user in tenant.
+- Severity: **P1** (account takeover for any tenant user) when public key is
+  recoverable. Secondary information disclosure step is gating factor.

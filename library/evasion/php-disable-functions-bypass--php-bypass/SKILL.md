@@ -10,13 +10,17 @@ metadata:
 
 > **放弃之前，先谷歌一下如何解决这个问题。**
 
-当你已获取 webshell（能执行 PHP 代码）但无法执行系统命令时，本 skill 指导你突破 `disable_functions` 和 `open_basedir` 限制。
+当你已获取 webshell（能执行 PHP 代码）但无法执行系统命令时，本 skill 指导你突破 `disable_functions` 和
+`open_basedir` 限制。
 
 ## 深入参考
 
-- 方法 A-G 完整绕过代码 → [references/disable-functions-bypass.md](references/disable-functions-bypass.md)
-- open_basedir 绕过方法 → [references/open-basedir-bypass.md](references/open-basedir-bypass.md)
-- CTF PHP 技巧（OPcache 投毒、多态文件） → [references/ctf-php-tricks.md](references/ctf-php-tricks.md)
+- 方法 A-G 完整绕过代码 →
+  [references/disable-functions-bypass.md](references/disable-functions-bypass.md)
+- open_basedir 绕过方法 →
+  [references/open-basedir-bypass.md](references/open-basedir-bypass.md)
+- CTF PHP 技巧（OPcache 投毒、多态文件） →
+  [references/ctf-php-tricks.md](references/ctf-php-tricks.md)
 
 ---
 

@@ -98,7 +98,8 @@ Two-account diff:
 For vertical escalation:
 
 1. Normal user cookie `sessionU`.
-2. Call admin endpoint: `curl -b sessionU -X POST /api/admin/users/<victim>/role -d '{"role":"admin"}'`.
+2. Call admin endpoint: `curl -b sessionU -X POST /api/admin/users/<victim>/role
+   -d '{"role":"admin"}'`.
 3. Watch the response code + subsequent `GET /api/users/<victim>`.
 
 ## 5. UUID vs integer

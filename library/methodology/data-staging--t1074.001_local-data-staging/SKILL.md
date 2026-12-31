@@ -43,15 +43,24 @@ severity_boost:
 
 # T1074.001 Local Data Staging
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > **Sub-technique of:** T1074
 
 ## High-Level Description
 
-Adversaries may stage collected data in a central location or directory on the local system prior to Exfiltration. Data may be kept in separate files or combined into one file through techniques such as Archive Collected Data. Interactive command shells may be used, and common functionality within cmd and bash may be used to copy data into a staging location.
+Adversaries may stage collected data in a central location or directory on the
+local system prior to Exfiltration. Data may be kept in separate files or
+combined into one file through techniques such as Archive Collected Data.
+Interactive command shells may be used, and common functionality within cmd and
+bash may be used to copy data into a staging location.
 
-Adversaries may also stage collected data in various available formats/locations of a system, including local storage databases/repositories or the Windows Registry.
+Adversaries may also stage collected data in various available formats/locations
+of a system, including local storage databases/repositories or the Windows
+Registry.
 
 ## Kill Chain Phase
 
@@ -61,7 +70,8 @@ Adversaries may also stage collected data in various available formats/locations
 
 ## What to Check
 
-- [ ] Identify if Local Data Staging technique is applicable to target environment
+- [ ] Identify if Local Data Staging technique is applicable to target
+  environment
 - [ ] Check ESXi systems for indicators of Local Data Staging
 - [ ] Check Linux systems for indicators of Local Data Staging
 - [ ] Check macOS systems for indicators of Local Data Staging
@@ -71,11 +81,15 @@ Adversaries may also stage collected data in various available formats/locations
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Stage data from Discovery.bat
 
-Utilize powershell to download discovery.bat and save to a local file. This emulates an attacker downloading data collection tools onto the host. Upon execution,
+Utilize powershell to download discovery.bat and save to a local file. This
+emulates an attacker downloading data collection tools onto the host. Upon
+execution,
 verify that the file is saved in the temp directory.
 
 **Supported Platforms:** windows
@@ -86,7 +100,8 @@ Invoke-WebRequest "https://raw.githubusercontent.com/redcanaryco/atomic-red-team
 
 ### Atomic Test 2: Stage data from Discovery.sh
 
-Utilize curl to download discovery.sh and execute a basic information gathering shell script
+Utilize curl to download discovery.sh and execute a basic information gathering
+shell script
 
 **Supported Platforms:** linux, macos
 
@@ -100,7 +115,9 @@ curl -s https://raw.githubusercontent.com/redcanaryco/atomic-red-team/master/ato
 
 ### Atomic Test 3: Zip a Folder with PowerShell for Staging in Temp
 
-Use living off the land tools to zip a file and stage it in the Windows temporary folder for later exfiltration. Upon execution, Verify that a zipped folder named Folder_to_zip.zip
+Use living off the land tools to zip a file and stage it in the Windows
+temporary folder for later exfiltration. Upon execution, Verify that a zipped
+folder named Folder_to_zip.zip
 was placed in the temp directory.
 
 **Supported Platforms:** windows
@@ -113,11 +130,16 @@ Compress-Archive -Path "#{input_file}" -DestinationPath #{output_file} -Force
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Local Data Staging by examining the target platforms (ESXi, Linux, macOS).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Local Data Staging by examining the target platforms (ESXi,
+   Linux, macOS).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1074.001 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1074.001 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -141,6 +163,8 @@ No specific mitigations documented for this technique.
 
 ## References
 
-- [Prevailion DarkWatchman 2021](https://web.archive.org/web/20220629230035/https://www.prevailion.com/darkwatchman-new-fileless-techniques/)
-- [Atomic Red Team - T1074.001](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1074.001)
+- [Prevailion DarkWatchman
+  2021](https://web.archive.org/web/20220629230035/https://www.prevailion.com/darkwatchman-new-fileless-techniques/)
+- [Atomic Red Team -
+  T1074.001](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1074.001)
 - [MITRE ATT&CK - T1074.001](https://attack.mitre.org/techniques/T1074/001)

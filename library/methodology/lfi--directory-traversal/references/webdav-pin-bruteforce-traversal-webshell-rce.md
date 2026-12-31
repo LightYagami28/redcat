@@ -4,8 +4,10 @@
 
 Chains three weaknesses → unauth RCE:
 
-1. **Weak auth** — 6-digit PIN (1M values), no rate limiting → brute-forceable ~1 hour LAN
-2. **Path traversal** — WebDAV endpoint doesn't sanitize `../` → escape WebDAV root
+1. **Weak auth** — 6-digit PIN (1M values), no rate limiting → brute-forceable
+   ~1 hour LAN
+2. **Path traversal** — WebDAV endpoint doesn't sanitize `../` → escape WebDAV
+   root
 3. **Arbitrary file write via PUT** — JSP shell written into web root
 
 Each weakness low-severity alone. Combined → P1 RCE without prior creds.
@@ -71,14 +73,16 @@ curl "https://target.example.com:9192/shell.jsp?cmd=net+user+admin+Password1%21+
 
 ## Variant 2: Build Pipeline Symlink Traversal
 
-Build scripts processing project-controlled files with elevated privileges; symlinks not checked before following.
+Build scripts processing project-controlled files with elevated privileges;
+symlinks not checked before following.
 
 ```bash
 ln -s /etc/shadow _redirects
 ln -s /proc/1/environ _headers
 ```
 
-Achieves sensitive file read (creds, secrets, env vars) — often sufficient for lateral movement.
+Achieves sensitive file read (creds, secrets, env vars) — often sufficient for
+lateral movement.
 
 ## Validation
 
@@ -92,8 +96,11 @@ Achieves sensitive file read (creds, secrets, env vars) — often sufficient for
 
 ## Key Takeaways
 
-- Numeric PINs without rate limiting = effectively no auth on LAN — 6-digit exhausted ~1 hour with 50 threads
+- Numeric PINs without rate limiting = effectively no auth on LAN — 6-digit
+  exhausted ~1 hour with 50 threads
 - Path traversal in WebDAV = high impact — WebDAV already accepts write methods
 - Chain = threat model: each weakness low/medium individually → P1 RCE combined
-- Symlink checks mandatory in build pipelines — resolve + validate symlinks before opening
-- Test all file-serving endpoints for traversal; auxiliary protocols (WebDAV, FTP, SFTP) often weaker validation
+- Symlink checks mandatory in build pipelines — resolve + validate symlinks
+  before opening
+- Test all file-serving endpoints for traversal; auxiliary protocols (WebDAV,
+  FTP, SFTP) often weaker validation

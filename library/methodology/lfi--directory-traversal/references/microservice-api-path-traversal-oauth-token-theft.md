@@ -2,9 +2,13 @@
 
 ## Overview
 
-URL path segments inserted verbatim into downstream internal microservice calls without sanitization → URL-encoded `../` injection routes internal request to arbitrary endpoint.
+URL path segments inserted verbatim into downstream internal microservice calls
+without sanitization → URL-encoded `../` injection routes internal request to
+arbitrary endpoint.
 
-Severe variant: internal endpoint reflects full request object (including OAuth `access_token`) in response, no internal authz checks (trusts gateway). Traversal + reflection = OAuth token theft for arbitrary users → ATO.
+Severe variant: internal endpoint reflects full request object (including OAuth
+`access_token`) in response, no internal authz checks (trusts gateway).
+Traversal + reflection = OAuth token theft for arbitrary users → ATO.
 
 **Severity: P1**
 
@@ -32,7 +36,8 @@ Internal:     http://127.0.0.1:<PORT>/v1/resource/<SEGMENT>?param1=value&param2=
 https://target.example.com/api/resource/view/ANYID%2F..%2FANYID
 ```
 
-Identical response = gateway normalizes after substitution → traversal passes through.
+Identical response = gateway normalizes after substitution → traversal passes
+through.
 
 ### Step 3 — Locate Token-Reflecting Endpoint
 
@@ -61,7 +66,10 @@ External URL with traversal (fully encoded):
 https://target.example.com/api/resource/view/ANYID%2F..%2F..%2F..%2Fv1%2Fpartners%2F<VICTIM_UUID>%2Fstatements%2Fcurrent%3Fparam1%3Dvalue%26user_id%3D<VICTIM_UUID>%23
 ```
 
-**Critical — `%23` (`#`) fragment truncation:** Server appends own params after substituted segment. `#` makes server treat rest as fragment (discarded) → server-appended params don't corrupt injected query. `%23` survives initial parse, decoded server-side before internal URL assembly.
+**Critical — `%23` (`#`) fragment truncation:** Server appends own params after
+substituted segment. `#` makes server treat rest as fragment (discarded) →
+server-appended params don't corrupt injected query. `%23` survives initial
+parse, decoded server-side before internal URL assembly.
 
 Resulting normalized internal request:
 
@@ -82,7 +90,8 @@ http://127.0.0.1:<PORT>/v1/partners/<VICTIM_UUID>/statements/current?param1=valu
 
 ### Step 6 — Exploit Missing Internal Authorization
 
-Internal service has no authz checks. Substitute any valid UUID → that user's OAuth token returned.
+Internal service has no authz checks. Substitute any valid UUID → that user's
+OAuth token returned.
 
 ## Example Requests
 

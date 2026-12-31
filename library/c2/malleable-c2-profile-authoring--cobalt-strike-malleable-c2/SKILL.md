@@ -26,9 +26,15 @@ license: Apache-2.0
 
 ## When to Use
 
-- During high-tier Red Team operations where the target organization possesses advanced Network Traffic Analysis (NTA) or Deep Packet Inspection (DPI) firewalls (e.g., Palo Alto, Fortinet).
-- When attempting to blend persistent Beacon traffic into the target environment's native noise (e.g., disguising C2 traffic as continuous Windows Defender telemetry or Google Analytics polling).
-- To actively disable and evade in-memory scanning frameworks (e.g., Hunt-Sleeping-Beacons) by utilizing profile features like `sleep_mask` and `allocator`.
+- During high-tier Red Team operations where the target organization possesses
+  advanced Network Traffic Analysis (NTA) or Deep Packet Inspection (DPI)
+  firewalls (e.g., Palo Alto, Fortinet).
+- When attempting to blend persistent Beacon traffic into the target
+  environment's native noise (e.g., disguising C2 traffic as continuous Windows
+  Defender telemetry or Google Analytics polling).
+- To actively disable and evade in-memory scanning frameworks (e.g.,
+  Hunt-Sleeping-Beacons) by utilizing profile features like `sleep_mask` and
+  `allocator`.
 
 ## Prerequisites
 
@@ -154,9 +160,21 @@ flowchart TD
 
 ## 🔵 Blue Team Detection & Defense
 
-- **SSL/TLS Decryption**: The only mathematical way to defeat sophisticated Malleable C2 impersonating HTTPS traffic is active TLS interception (Man-in-the-Middle on the corporate firewall). Once decrypted, defenders can build YARA rules scanning the actual payload body for Cobalt Strike's underlying AES/HMAC structures despite the Base64/prepend obfuscation.
-- **Beacon Jitter Analysis**: Human analysts or Machine Learning models analyzing firewall logs for temporal patterns (Beaconing). Even if the payload perfectly mimics Amazon AWS, if the HTTP request occurs precisely every 30.5 seconds for 8 consecutive hours, it is a machine algorithm. (Red Teams counter this via high randomized `jitter` settings in the profile).
-- **In-Memory YARA Scanning**: Despite `sleep_mask` and memory stomping, portions of the unencrypted thread stack or heap structures might remain in memory during short execution windows. Threat Hunters utilizing Volatility, PE-Sieve, or advanced EDR capabilities can sweep live RAM for signatured Cobalt Strike artifacts.
+- **SSL/TLS Decryption**: The only mathematical way to defeat sophisticated
+  Malleable C2 impersonating HTTPS traffic is active TLS interception
+  (Man-in-the-Middle on the corporate firewall). Once decrypted, defenders can
+  build YARA rules scanning the actual payload body for Cobalt Strike's
+  underlying AES/HMAC structures despite the Base64/prepend obfuscation.
+- **Beacon Jitter Analysis**: Human analysts or Machine Learning models
+  analyzing firewall logs for temporal patterns (Beaconing). Even if the payload
+  perfectly mimics Amazon AWS, if the HTTP request occurs precisely every 30.5
+  seconds for 8 consecutive hours, it is a machine algorithm. (Red Teams counter
+  this via high randomized `jitter` settings in the profile).
+- **In-Memory YARA Scanning**: Despite `sleep_mask` and memory stomping,
+  portions of the unencrypted thread stack or heap structures might remain in
+  memory during short execution windows. Threat Hunters utilizing Volatility,
+  PE-Sieve, or advanced EDR capabilities can sweep live RAM for signatured
+  Cobalt Strike artifacts.
 
 ## Key Concepts
 
@@ -205,6 +223,9 @@ Extensive evasion of the client's Palo Alto Next-Gen Firewall. Encrypted traffic
 
 ## References
 
-- Cobalt Strike: [Malleable C2 Profiles Guide](https://hstechdocs.helpsystems.com/manuals/cobaltstrike/current/userguide/content/topics/malleable-c2_main.htm)
-- Raphael Mudge: [Advanced Threat Tactics: Infrastructure](https://www.youtube.com/watch?v=5sq2q_Ek4g8)
-- GitHub (threatexpress): [Malleable C2 Reference Profiles](https://github.com/threatexpress/malleable-c2)
+- Cobalt Strike: [Malleable C2 Profiles
+  Guide](https://hstechdocs.helpsystems.com/manuals/cobaltstrike/current/userguide/content/topics/malleable-c2_main.htm)
+- Raphael Mudge: [Advanced Threat Tactics:
+  Infrastructure](https://www.youtube.com/watch?v=5sq2q_Ek4g8)
+- GitHub (threatexpress): [Malleable C2 Reference
+  Profiles](https://github.com/threatexpress/malleable-c2)

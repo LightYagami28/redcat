@@ -41,7 +41,8 @@ High-signal flags:
 - `-o <file>` output file
 
 Agent-safe baseline for automation:
-`httpx -l hosts.txt -sc -title -server -td -fr -timeout 10 -retries 1 -rl 50 -t 25 -silent -j -o httpx.jsonl`
+`httpx -l hosts.txt -sc -title -server -td -fr -timeout 10 -retries 1 -rl 50 -t
+25 -silent -j -o httpx.jsonl`
 
 Common patterns:
 
@@ -63,21 +64,25 @@ Critical correctness rules:
 - For machine parsing, prefer `-j -o <file>`.
 - Keep `-rl` and `-t` explicit for reproducible throughput.
 - Use `-nf` when you need dual-scheme probing from host-only input.
-- When using `-path` or `-ports`, keep scope tight to avoid accidental scan inflation.
-- Use `-sr -srd <dir>` when later steps need raw response artifacts (JS/route extraction, grepping, replay).
+- When using `-path` or `-ports`, keep scope tight to avoid accidental scan
+  inflation.
+- Use `-sr -srd <dir>` when later steps need raw response artifacts (JS/route
+  extraction, grepping, replay).
 
 Usage rules:
 
 - Use `-silent` for pipeline-friendly output.
 - Use `-mc/-fc` when downstream steps depend on specific response classes.
-- Prefer `-proxy` flag over global proxy env vars when only httpx traffic should be proxied.
+- Prefer `-proxy` flag over global proxy env vars when only httpx traffic should
+  be proxied.
 - Do not use `-h`/`--help` for routine runs unless absolutely necessary.
 
 Failure recovery:
 
 - If too many timeouts occur, reduce `-rl/-t` and/or increase `-timeout`.
 - If output is noisy, add `-fc` filters or `-fd` duplicate filtering.
-- If HTTPS-only probing misses HTTP services, rerun with `-nf` (and avoid `-nfs`).
+- If HTTPS-only probing misses HTTP services, rerun with `-nf` (and avoid
+  `-nfs`).
 
 If uncertain, query web_search with:
 `site:docs.projectdiscovery.io httpx <flag> usage`

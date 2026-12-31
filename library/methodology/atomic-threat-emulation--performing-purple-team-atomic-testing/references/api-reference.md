@@ -2,7 +2,12 @@
 
 ## Overview
 
-Parses Atomic Red Team YAML test definitions, correlates execution logs with SIEM detection results, generates MITRE ATT&CK Navigator heatmap layers, computes per-tactic coverage gap analysis, suggests Sigma rules for blind spot techniques, and produces PowerShell retest scripts. Supports the full purple team detection validation loop: execute atomic test, query SIEM for alerts, identify blind spots, write detection rules, and re-validate.
+Parses Atomic Red Team YAML test definitions, correlates execution logs with
+SIEM detection results, generates MITRE ATT&CK Navigator heatmap layers,
+computes per-tactic coverage gap analysis, suggests Sigma rules for blind spot
+techniques, and produces PowerShell retest scripts. Supports the full purple
+team detection validation loop: execute atomic test, query SIEM for alerts,
+identify blind spots, write detection rules, and re-validate.
 
 ## Dependencies
 
@@ -66,51 +71,77 @@ python agent.py --mode retest \
 
 ### `load_atomics_inventory(atomics_path)`
 
-Parses all Atomic Red Team YAML files (`T*/T*.yaml`) from the atomics directory. Returns a dictionary keyed by technique ID containing technique name, test count, supported platforms, executor types, and per-test details (name, description, platforms, executor, elevation required, has cleanup).
+Parses all Atomic Red Team YAML files (`T*/T*.yaml`) from the atomics directory.
+Returns a dictionary keyed by technique ID containing technique name, test
+count, supported platforms, executor types, and per-test details (name,
+description, platforms, executor, elevation required, has cleanup).
 
 ### `load_execution_logs(log_dir)`
 
-Loads atomic test execution logs from JSON files matching `T*_*.json` pattern. Tracks per-technique execution count, success/failure counts, hostnames, and last execution timestamp.
+Loads atomic test execution logs from JSON files matching `T*_*.json` pattern.
+Tracks per-technique execution count, success/failure counts, hostnames, and
+last execution timestamp.
 
 ### `load_detection_results(detection_file)`
 
-Loads SIEM detection validation results from a JSON file. Each entry maps a technique ID to detection status (detected boolean), alert count, rule name, confidence level (high/medium/low), data sources, SIEM query, and false positive rate.
+Loads SIEM detection validation results from a JSON file. Each entry maps a
+technique ID to detection status (detected boolean), alert count, rule name,
+confidence level (high/medium/low), data sources, SIEM query, and false positive
+rate.
 
 ### `compute_coverage_report(inventory, execution_logs, detection_results)`
 
 Generates a comprehensive coverage gap analysis report including:
 
-- **Executive summary**: total techniques with atomics, executed, detected, and coverage percentages
-- **Per-tactic breakdown**: 14 ATT&CK tactics with in-scope techniques, available atomics, executed count, detected count, and detection coverage percentage
-- **Gap classification**: blind spots (executed but not detected), not tested (atomics available but not run), and low confidence (detected but unreliable)
-- **Prioritized recommendations**: CRITICAL (write rules for blind spots), HIGH (improve low-coverage tactics), MEDIUM (expand testing, tune rules)
+- **Executive summary**: total techniques with atomics, executed, detected, and
+  coverage percentages
+- **Per-tactic breakdown**: 14 ATT&CK tactics with in-scope techniques,
+  available atomics, executed count, detected count, and detection coverage
+  percentage
+- **Gap classification**: blind spots (executed but not detected), not tested
+  (atomics available but not run), and low confidence (detected but unreliable)
+- **Prioritized recommendations**: CRITICAL (write rules for blind spots), HIGH
+  (improve low-coverage tactics), MEDIUM (expand testing, tune rules)
 
 ### `generate_navigator_layer(inventory, execution_logs, detection_results, layer_name)`
 
-Produces an ATT&CK Navigator v4.5 layer JSON file compatible with `https://mitre-attack.github.io/attack-navigator/`. Color-codes techniques:
+Produces an ATT&CK Navigator v4.5 layer JSON file compatible with
+`https://mitre-attack.github.io/attack-navigator/`. Color-codes techniques:
 
 - Green (`#66bb6a`): Detected with high/medium confidence
 - Yellow (`#ffeb3b`): Detected with low confidence (partial)
 - Red (`#ff6666`): Blind spot -- tested but no detection
 - Gray (`#d3d3d3`): Not tested -- atomics available
 
-Each technique entry includes metadata (tests available, platforms, executed status, detected status, last execution time, total runs).
+Each technique entry includes metadata (tests available, platforms, executed
+status, detected status, last execution time, total runs).
 
 ### `suggest_sigma_rules(blind_spots)`
 
-Generates Sigma rule stubs for blind spot techniques using built-in templates. Covers common techniques including T1059.001 (PowerShell), T1003.001 (LSASS), T1547.001 (Registry Run Keys), T1053.005 (Scheduled Task), T1070.004 (File Deletion), T1218.011 (Rundll32), and T1105 (Ingress Tool Transfer). Returns rule YAML with title, logsource, detection selection, and ATT&CK tags. Techniques without templates return a manual creation note with ATT&CK reference link.
+Generates Sigma rule stubs for blind spot techniques using built-in templates.
+Covers common techniques including T1059.001 (PowerShell), T1003.001 (LSASS),
+T1547.001 (Registry Run Keys), T1053.005 (Scheduled Task), T1070.004 (File
+Deletion), T1218.011 (Rundll32), and T1105 (Ingress Tool Transfer). Returns rule
+YAML with title, logsource, detection selection, and ATT&CK tags. Techniques
+without templates return a manual creation note with ATT&CK reference link.
 
 ### `print_coverage_report(report)`
 
-Prints a formatted coverage report to stdout including executive summary, per-tactic coverage table with percentages, critical blind spots list, low-confidence detections, and prioritized recommendations.
+Prints a formatted coverage report to stdout including executive summary,
+per-tactic coverage table with percentages, critical blind spots list,
+low-confidence detections, and prioritized recommendations.
 
 ### `generate_powershell_test_script(blind_spots, output_path)`
 
-Generates a PowerShell script that re-executes all blind spot techniques using Invoke-AtomicRedTeam with prerequisite checks, execution logging, 30-second SIEM ingestion delays between tests, and cleanup commands. Includes an authorized-testing disclaimer header.
+Generates a PowerShell script that re-executes all blind spot techniques using
+Invoke-AtomicRedTeam with prerequisite checks, execution logging, 30-second SIEM
+ingestion delays between tests, and cleanup commands. Includes an
+authorized-testing disclaimer header.
 
 ## Detection Results JSON Schema
 
-The `--detections` input file should be a JSON array or object with a `results` key, where each entry contains:
+The `--detections` input file should be a JSON array or object with a `results`
+key, where each entry contains:
 
 ```json
 {

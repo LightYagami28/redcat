@@ -1,25 +1,37 @@
 # CSRF on Cloud IDE File Upload Endpoints Leading to Persistent RCE
 
-Cloud-based development environments (Google Cloud Shell, browser-based IDEs using Theia) expose file upload endpoints scoped to authenticated user's ephemeral VM subdomain. When these endpoints lack CSRF protection and session cookies are not `SameSite`-restricted, malicious page can upload arbitrary files into victim's VM — including persistent shell startup backdoors and XSS payloads served from IDE's origin. P1 finding.
+Cloud-based development environments (Google Cloud Shell, browser-based IDEs
+using Theia) expose file upload endpoints scoped to authenticated user's
+ephemeral VM subdomain. When these endpoints lack CSRF protection and session
+cookies are not `SameSite`-restricted, malicious page can upload arbitrary files
+into victim's VM — including persistent shell startup backdoors and XSS payloads
+served from IDE's origin. P1 finding.
 
 ## Indicators
 
-- File upload endpoints on per-user subdomains (e.g., `<session-id>.cs-<region>.cloudshell.dev`) accept `multipart/form-data` POST
+- File upload endpoints on per-user subdomains (e.g.,
+  `<session-id>.cs-<region>.cloudshell.dev`) accept `multipart/form-data` POST
 - No CSRF token in upload requests
-- Session cookies not `SameSite=Strict`; cross-origin `credentials: 'include'` fetches succeed
-- Cloud IDE serves files from same origin as upload endpoint (enabling XSS after upload)
-- Writable paths include shell startup files (`~/.bash_profile`, `~/.bashrc`) or editor static asset directories
+- Session cookies not `SameSite=Strict`; cross-origin `credentials: 'include'`
+  fetches succeed
+- Cloud IDE serves files from same origin as upload endpoint (enabling XSS after
+  upload)
+- Writable paths include shell startup files (`~/.bash_profile`, `~/.bashrc`) or
+  editor static asset directories
 
 ## Exploitation Methodology
 
-1. Identify cloud IDE's file upload endpoint(s) by intercepting upload traffic in Caido. Common patterns:
+1. Identify cloud IDE's file upload endpoint(s) by intercepting upload traffic
+   in Caido. Common patterns:
    - `POST /_cloudshell/file?path=<DIRECTORY>`
    - `POST /file-upload` (with `uri` body parameter specifying destination path)
 2. Confirm no CSRF token required: remove any token parameter and replay.
 3. Determine per-user VM hostname.
 4. Select attack vector:
-   - **Persistent backdoor**: write to `~/.bash_profile` or `~/.bashrc`; payload executes on every new shell session
-   - **Stored XSS**: write HTML file to IDE's static asset directory; redirect victim's browser to uploaded file URL on IDE's origin
+   - **Persistent backdoor**: write to `~/.bash_profile` or `~/.bashrc`; payload
+     executes on every new shell session
+   - **Stored XSS**: write HTML file to IDE's static asset directory; redirect
+     victim's browser to uploaded file URL on IDE's origin
 
 ## Example Requests
 
@@ -117,8 +129,12 @@ function uploadXSSPayload(hostname) {
 
 ## Key Takeaways
 
-- Cloud IDE file upload endpoints are high-value CSRF targets: exploitation gives persistent code execution.
+- Cloud IDE file upload endpoints are high-value CSRF targets: exploitation
+  gives persistent code execution.
 - `multipart/form-data` does not trigger CORS preflight for form submissions.
-- `credentials: 'include'` in `fetch()` only works if target's cookies lack `SameSite=Strict/Lax`.
-- Two-stage escalation: CSRF → bash profile backdoor → persistent shell; or CSRF → stored XSS in IDE origin → OAuth token theft → full ATO.
-- Always test secondary upload endpoints discovered after first endpoint is patched.
+- `credentials: 'include'` in `fetch()` only works if target's cookies lack
+  `SameSite=Strict/Lax`.
+- Two-stage escalation: CSRF → bash profile backdoor → persistent shell; or CSRF
+  → stored XSS in IDE origin → OAuth token theft → full ATO.
+- Always test secondary upload endpoints discovered after first endpoint is
+  patched.

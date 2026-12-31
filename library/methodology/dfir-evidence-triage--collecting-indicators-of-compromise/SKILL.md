@@ -35,25 +35,35 @@ nist_csf:
 
 # Collecting Indicators of Compromise
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
 - During active incident response to identify and block adversary infrastructure
-- Post-incident to document all observed adversary artifacts for future detection
-- When sharing threat intelligence with ISACs, sector partners, or law enforcement
+- Post-incident to document all observed adversary artifacts for future
+  detection
+- When sharing threat intelligence with ISACs, sector partners, or law
+  enforcement
 - When building detection rules in SIEM, EDR, or network security tools
 - When enriching IOCs with threat intelligence context for risk scoring
 
-**Do not use** for behavioral TTP analysis without accompanying technical indicators; use MITRE ATT&CK mapping for behavioral characterization.
+**Do not use** for behavioral TTP analysis without accompanying technical
+indicators; use MITRE ATT&CK mapping for behavioral characterization.
 
 ## Prerequisites
 
-- Access to incident evidence sources: SIEM logs, EDR telemetry, memory dumps, disk images, network captures
-- Threat intelligence platform (MISP, OpenCTI, ThreatConnect) for IOC management and sharing
-- IOC enrichment tools: VirusTotal, OTX (AlienVault Open Threat Exchange), Shodan, DomainTools
+- Access to incident evidence sources: SIEM logs, EDR telemetry, memory dumps,
+  disk images, network captures
+- Threat intelligence platform (MISP, OpenCTI, ThreatConnect) for IOC management
+  and sharing
+- IOC enrichment tools: VirusTotal, OTX (AlienVault Open Threat Exchange),
+  Shodan, DomainTools
 - STIX 2.1 knowledge for structured IOC representation
-- Sharing agreements with relevant ISACs (FS-ISAC, H-ISAC, IT-ISAC) or sector partners
+- Sharing agreements with relevant ISACs (FS-ISAC, H-ISAC, IT-ISAC) or sector
+  partners
 
 ## Workflow
 
@@ -214,30 +224,39 @@ Submit to MISP, ISAC portals, and TAXII servers per sharing agreements.
 
 ## Tools & Systems
 
-- **MISP**: Open-source threat intelligence sharing platform for managing, storing, and distributing IOCs
-- **VirusTotal**: Multi-engine malware scanning and threat intelligence platform for IOC enrichment
-- **OpenCTI**: Open-source cyber threat intelligence platform supporting STIX 2.1 natively
-- **Yeti**: Open-source platform for organizing observables, indicators, and TTPs
-- **CyberChef**: GCHQ's data transformation tool useful for decoding, defanging, and formatting IOCs
+- **MISP**: Open-source threat intelligence sharing platform for managing,
+  storing, and distributing IOCs
+- **VirusTotal**: Multi-engine malware scanning and threat intelligence platform
+  for IOC enrichment
+- **OpenCTI**: Open-source cyber threat intelligence platform supporting STIX
+  2.1 natively
+- **Yeti**: Open-source platform for organizing observables, indicators, and
+  TTPs
+- **CyberChef**: GCHQ's data transformation tool useful for decoding, defanging,
+  and formatting IOCs
 
 ## Common Scenarios
 
 ### Scenario: Post-Incident IOC Package for ISAC Sharing
 
-**Context**: After responding to a Qakbot infection that led to Cobalt Strike deployment, the IR team must package all IOCs for sharing with the Financial Services ISAC (FS-ISAC).
+**Context**: After responding to a Qakbot infection that led to Cobalt Strike
+deployment, the IR team must package all IOCs for sharing with the Financial
+Services ISAC (FS-ISAC).
 
 **Approach**:
 
 1. Compile all network, host, and email indicators from the investigation
 2. Enrich each IOC with VirusTotal and MISP correlation data
-3. Assign confidence scores based on direct observation vs. secondary correlation
+3. Assign confidence scores based on direct observation vs. secondary
+   correlation
 4. Mark all IOCs with TLP:AMBER for partner sharing
 5. Export as STIX 2.1 bundle and submit to FS-ISAC TAXII feed
 6. Create a human-readable IOC summary report for email distribution
 
 **Pitfalls**:
 
-- Including internal IP addresses or hostnames in shared IOC packages (information leakage)
+- Including internal IP addresses or hostnames in shared IOC packages
+  (information leakage)
 - Sharing IOCs at TLP:WHITE that should be restricted to TLP:AMBER
 - Not defanging URLs and domains in human-readable reports
 - Sharing IP addresses of legitimate CDNs or cloud providers as malicious IOCs

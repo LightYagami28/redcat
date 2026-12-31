@@ -14,7 +14,8 @@ Web 权限提升和系统提权不同——不需要 exploit，只需要找到�
 
 ## ⛔ 深入参考（必读）
 
-- Mass Assignment 字段清单、HTTP Header 篡改、Cookie 篡改 → [references/web-privesc-techniques.md](references/web-privesc-techniques.md)
+- Mass Assignment 字段清单、HTTP Header 篡改、Cookie 篡改 →
+  [references/web-privesc-techniques.md](references/web-privesc-techniques.md)
 
 ## Phase 1: 认证和账户发现
 
@@ -40,7 +41,8 @@ root:root, root:toor, test:test, guest:guest
 {"username":"test", "password":"pass", "is_staff":1}
 ```
 
-→ 完整字段清单和框架惯例 → [references/web-privesc-techniques.md](references/web-privesc-techniques.md)
+→ 完整字段清单和框架惯例 →
+[references/web-privesc-techniques.md](references/web-privesc-techniques.md)
 
 ## Phase 3: 管理端点直接访问
 
@@ -57,7 +59,8 @@ Header: X-Original-URL: /admin/flag / X-Forwarded-For: 127.0.0.1
 Cookie: role=user → role=admin / admin=0 → admin=1
 ```
 
-→ 完整 payload 和 Flask session 伪造 → [references/web-privesc-techniques.md](references/web-privesc-techniques.md)
+→ 完整 payload 和 Flask session 伪造 →
+[references/web-privesc-techniques.md](references/web-privesc-techniques.md)
 
 ## Phase 5: 对象级越权
 

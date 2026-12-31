@@ -1,6 +1,7 @@
 # Hypothesis Patterns
 
-Domain templates for forming falsifiable hypotheses. Starting points, not a checklist to exhaust.
+Domain templates for forming falsifiable hypotheses. Starting points, not a
+checklist to exhaust.
 
 ## Template
 
@@ -11,13 +12,15 @@ H<n>: <cause> produces <symptom> via <mechanism>.
   Test:      <smallest experiment>.
 ```
 
-Name a **cause**, a **mechanism**, and a **specific observable**. If any is missing, sharpen before testing.
+Name a **cause**, a **mechanism**, and a **specific observable**. If any is
+missing, sharpen before testing.
 
 ---
 
 ## Observation matrix
 
-Use this compact table when several runs differ by input, environment, or state. It prevents narrative drift.
+Use this compact table when several runs differ by input, environment, or state.
+It prevents narrative drift.
 
 | Run | Changed variable | Expected if H true | Actual | Verdict |
 | --- | --- | --- | --- | --- |
@@ -42,11 +45,13 @@ If two columns change in the same row, split the experiment.
 | Broken invariant | "Invariant I first becomes false between stages A and B." | Add assertion at A and B; A passes, B fails. |
 | Wrong dependency origin | "Output O depends on stale value S, not current value C." | Trace reads/writes or slice O backward; S appears in the dependency path. |
 
-Sharp predictions beat broad ones. Prefer "the value at offset 0x18 should be 0x41" over "things should look different."
+Sharp predictions beat broad ones. Prefer "the value at offset 0x18 should be
+0x41" over "things should look different."
 
 ### Reduction and minimization
 
-When the reproducer is noisy, first hypothesize about the failure-inducing difference:
+When the reproducer is noisy, first hypothesize about the failure-inducing
+difference:
 
 | Pattern | Example hypothesis | Cheap falsifier |
 | --- | --- | --- |
@@ -55,14 +60,19 @@ When the reproducer is noisy, first hypothesize about the failure-inducing diffe
 | Artifact minimization | "Only stream S in the PCAP matters." | Replay/extract S alone; symptom remains. |
 | Code-path minimization | "Only function F is needed to reproduce." | Build a harness around F; full application not required. |
 
-Reduction is useful only if the failure condition is precise. If minimization changes the exception, output, or oracle, mark the attempt inconclusive.
+Reduction is useful only if the failure condition is precise. If minimization
+changes the exception, output, or oracle, mark the attempt inconclusive.
 
 ### Instrumentation and dependency tracing
 
-- Give each probe a hypothesis ID: `H2 input_len=...`, `H3 branch=...`, `H4 invariant=...`.
-- Log both the value and the context that makes it meaningful: input, version, thread/request ID, timestamp/order, environment.
-- Prefer probes that answer "where did this value come from?" and "why did this branch execute?" over broad dumps.
-- Remove temporary probes after the investigation, or convert durable ones into tests/assertions.
+- Give each probe a hypothesis ID: `H2 input_len=...`, `H3 branch=...`, `H4
+  invariant=...`.
+- Log both the value and the context that makes it meaningful: input, version,
+  thread/request ID, timestamp/order, environment.
+- Prefer probes that answer "where did this value come from?" and "why did this
+  branch execute?" over broad dumps.
+- Remove temporary probes after the investigation, or convert durable ones into
+  tests/assertions.
 
 ---
 
@@ -78,7 +88,8 @@ Reduction is useful only if the failure condition is precise. If minimization ch
 | Side-channel | "Cache timing distinguishes secret bit k." | Run prime-probe N times; expect bimodal distribution. |
 | Logic flaw | "Race between auth check and resource use allows TOCTOU." | Hammer the endpoint concurrently; success rate spikes above baseline. |
 
-Bias toward experiments that **eliminate a whole branch**: knowing "it's not auth" is worth ten partial confirmations.
+Bias toward experiments that **eliminate a whole branch**: knowing "it's not
+auth" is worth ten partial confirmations.
 
 ---
 
@@ -92,7 +103,8 @@ Bias toward experiments that **eliminate a whole branch**: knowing "it's not aut
 | Packing / encoding | "First stage decrypts a PE in section .data." | Dump memory after first jump; PE magic appears. |
 | Network protocol field | "Bytes 4-7 are a length prefix in big-endian." | Send payload with mismatched length; server rejects predictably. |
 
-Confirm guessed semantics with a **controlled input** before generalizing to the whole sample.
+Confirm guessed semantics with a **controlled input** before generalizing to the
+whole sample.
 
 ---
 
@@ -107,7 +119,8 @@ Confirm guessed semantics with a **controlled input** before generalizing to the
 | Traffic shape | "Bug is triggered only by a specific request pattern." | Replay top N request shapes against staging. |
 | Partial failure | "Only zone/shard/customer X is affected." | Slice metrics by zone/shard/tenant; isolate scope. |
 
-Always include "blast radius" as an early hypothesis dimension: scope shapes both diagnosis and mitigation.
+Always include "blast radius" as an early hypothesis dimension: scope shapes
+both diagnosis and mitigation.
 
 ### Incident RCA distinctions
 
@@ -130,4 +143,5 @@ Always include "blast radius" as an early hypothesis dimension: scope shapes bot
 | Tool artifact | "The result is an artifact of parser P." | Re-parse with alternate tool; result diverges. |
 | Causal vs correlational | "A causes B, not a shared confound." | Find a case where A varies while the suspected confound is held; B still tracks A. |
 
-Write the prediction **before** running the query. Otherwise the analysis silently fits the data.
+Write the prediction **before** running the query. Otherwise the analysis
+silently fits the data.

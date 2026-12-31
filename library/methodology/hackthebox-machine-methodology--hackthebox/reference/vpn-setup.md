@@ -64,4 +64,5 @@ sudo /opt/homebrew/sbin/openvpn --config {OUTPUT_DIR}/artifacts/vpn/lab.ovpn \
   --route 10.129.0.0 255.255.0.0
 ```
 
-Note: macOS uses `utun*` interfaces instead of `tun0`. Check with `ifconfig | grep utun`.
+Note: macOS uses `utun*` interfaces instead of `tun0`. Check with `ifconfig |
+grep utun`.

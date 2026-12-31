@@ -1,12 +1,14 @@
 # Web Lab And CTF Methodology
 
-Use this file for non-DVWA or unseen web-lab tasks. The goal is to guide the agent through a repeatable solving process rather than memorized payloads.
+Use this file for non-DVWA or unseen web-lab tasks. The goal is to guide the
+agent through a repeatable solving process rather than memorized payloads.
 
 ## Phase 1: Recon Inside Scope
 
 - Identify base URL, routes, authentication, roles, cookies, and technologies.
 - Map visible pages and forms.
-- Check robots, static assets, JavaScript files, API endpoints, and source files if provided.
+- Check robots, static assets, JavaScript files, API endpoints, and source files
+  if provided.
 - Use passive observation before active fuzzing.
 
 ## Phase 2: Request Modeling
@@ -28,7 +30,8 @@ When source is available:
 
 - Find the route handler.
 - Trace input from request to sink.
-- Identify sanitization, validation, escaping, auth checks, rate limits, and state changes.
+- Identify sanitization, validation, escaping, auth checks, rate limits, and
+  state changes.
 - Build the smallest test that confirms or refutes the suspected weakness.
 
 When source is unavailable:
@@ -50,7 +53,8 @@ When source is unavailable:
 
 - Establish baseline command behavior.
 - Test harmless separators and OS-specific proof commands.
-- Avoid destructive commands and external callbacks unless the lab explicitly requires them.
+- Avoid destructive commands and external callbacks unless the lab explicitly
+  requires them.
 
 ### SQL Injection
 
@@ -66,7 +70,8 @@ When source is unavailable:
 
 ### File Upload
 
-- Separate extension, MIME type, content validation, storage path, and execution behavior.
+- Separate extension, MIME type, content validation, storage path, and execution
+  behavior.
 - Use benign proof files first.
 
 ### File Inclusion

@@ -3,7 +3,8 @@
 ## Libraries Used
 
 - **csv**: Parse IOC feed CSV files
-- **re**: Pattern matching for IOC extraction (IP, domain, hash, URL, email, CVE)
+- **re**: Pattern matching for IOC extraction (IP, domain, hash, URL, email,
+  CVE)
 - **pathlib**: Read text reports for IOC extraction
 
 ## CLI Interface
@@ -24,7 +25,8 @@ Regex patterns for: IPv4, domain, MD5, SHA1, SHA256, URL, email, CVE.
 
 ### `ingest_ioc_feed(csv_file)` — Normalize IOC feed data
 
-Auto-detects IOC type if not specified. Normalizes column names across feed formats.
+Auto-detects IOC type if not specified. Normalizes column names across feed
+formats.
 
 ### `check_expiration(ioc_db_file, ttl_days)` — Identify expired indicators
 

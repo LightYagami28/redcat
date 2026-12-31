@@ -1,10 +1,15 @@
 # Signal Correlator Skill
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## Overview
 
-Cross-validates signals from multiple sources for consistency, identifying corroborating evidence and detecting contradictions across data collection domains.
+Cross-validates signals from multiple sources for consistency, identifying
+corroborating evidence and detecting contradictions across data collection
+domains.
 
 ## Metadata
 
@@ -17,7 +22,9 @@ Cross-validates signals from multiple sources for consistency, identifying corro
 
 ## Purpose
 
-Analyzes raw signals from Phase 2 data collection and inferred technologies from Phase 3 to identify patterns of agreement, detect inconsistencies, and strengthen findings through multi-source validation.
+Analyzes raw signals from Phase 2 data collection and inferred technologies from
+Phase 3 to identify patterns of agreement, detect inconsistencies, and
+strengthen findings through multi-source validation.
 
 ## Input Requirements
 
@@ -49,13 +56,15 @@ Analyzes raw signals from Phase 2 data collection and inferred technologies from
 ### Optional Inputs
 
 - `correlation_rules`: Custom correlation logic (defaults to built-in rules)
-- `signal_weights`: Importance weighting by source type (defaults to equal weights)
+- `signal_weights`: Importance weighting by source type (defaults to equal
+  weights)
 
 ## Operations
 
 ### Operation: correlate_signals
 
-Cross-validates signals across all collection sources to identify corroborating evidence.
+Cross-validates signals across all collection sources to identify corroborating
+evidence.
 
 **Input Parameters**:
 
@@ -64,10 +73,14 @@ Cross-validates signals across all collection sources to identify corroborating 
 
 **Process**:
 
-1. **Group signals by technology** - Organize all signals that reference same technology
-2. **Identify cross-source agreement** - Find signals from different skills pointing to same tech
-3. **Detect source diversity** - Count number of independent sources per technology
-4. **Flag corroboration patterns** - Mark technologies with multiple independent confirmations
+1. **Group signals by technology** - Organize all signals that reference same
+   technology
+2. **Identify cross-source agreement** - Find signals from different skills
+   pointing to same tech
+3. **Detect source diversity** - Count number of independent sources per
+   technology
+4. **Flag corroboration patterns** - Mark technologies with multiple independent
+   confirmations
 5. **Calculate agreement score** - Quantify level of cross-source consensus
 
 **Output**:
@@ -106,7 +119,8 @@ Cross-validates signals across all collection sources to identify corroborating 
 
 ### Operation: detect_conflicts
 
-Identifies contradictory signals that suggest conflicting technologies or versions.
+Identifies contradictory signals that suggest conflicting technologies or
+versions.
 
 **Input Parameters**:
 
@@ -115,11 +129,16 @@ Identifies contradictory signals that suggest conflicting technologies or versio
 
 **Process**:
 
-1. **Scan for mutually exclusive technologies** - Check for incompatible combinations
-2. **Detect version conflicts** - Find different versions reported by different sources
-3. **Identify temporal inconsistencies** - Archive data vs current data mismatches
-4. **Flag ambiguous signals** - Mark signals that could indicate multiple technologies
-5. **Prioritize conflict resolution** - Rank conflicts by impact on report quality
+1. **Scan for mutually exclusive technologies** - Check for incompatible
+   combinations
+2. **Detect version conflicts** - Find different versions reported by different
+   sources
+3. **Identify temporal inconsistencies** - Archive data vs current data
+   mismatches
+4. **Flag ambiguous signals** - Mark signals that could indicate multiple
+   technologies
+5. **Prioritize conflict resolution** - Rank conflicts by impact on report
+   quality
 
 **Output**:
 
@@ -171,7 +190,8 @@ Identifies contradictory signals that suggest conflicting technologies or versio
 
 ### Operation: validate_inference_quality
 
-Assesses the quality of technology inferences based on evidence diversity and strength.
+Assesses the quality of technology inferences based on evidence diversity and
+strength.
 
 **Input Parameters**:
 
@@ -182,8 +202,10 @@ Assesses the quality of technology inferences based on evidence diversity and st
 
 1. **Check evidence diversity** - Ensure evidence from multiple domains
 2. **Validate evidence strength** - Assess reliability of each evidence source
-3. **Detect single-source dependencies** - Flag technologies with only one evidence type
-4. **Identify weak inferences** - Mark technologies needing additional validation
+3. **Detect single-source dependencies** - Flag technologies with only one
+   evidence type
+4. **Identify weak inferences** - Mark technologies needing additional
+   validation
 5. **Generate quality metrics** - Calculate inference quality scores
 
 **Output**:

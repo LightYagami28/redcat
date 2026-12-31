@@ -4,30 +4,43 @@
 
 Two nonce bypass families:
 
-1. **DOM-Based Nonce Theft**: XSS executes inside nonce-protected script → reads nonce via `element.nonce` IDL → stamps onto new `<script>`. Blocked chars bypassed via `String.fromCharCode()`.
-2. **MathML Namespace Nonce Leak via CSS**: Browsers hide `nonce` from CSS selectors in HTML namespace. Elements inside `<math>` (MathML namespace) exempt. Inject dangling `<math>` before nonce-protected `<script>` → nonce visible to CSS → exfil char-by-char.
+1. **DOM-Based Nonce Theft**: XSS executes inside nonce-protected script → reads
+   nonce via `element.nonce` IDL → stamps onto new `<script>`. Blocked chars
+   bypassed via `String.fromCharCode()`.
+2. **MathML Namespace Nonce Leak via CSS**: Browsers hide `nonce` from CSS
+   selectors in HTML namespace. Elements inside `<math>` (MathML namespace)
+   exempt. Inject dangling `<math>` before nonce-protected `<script>` → nonce
+   visible to CSS → exfil char-by-char.
 
-**Severity**: P2 — stored/reflected XSS w/ CSP bypass → CSRF token extraction, session hijacking, ATO.
+**Severity**: P2 — stored/reflected XSS w/ CSP bypass → CSRF token extraction,
+session hijacking, ATO.
 
 ---
 
 ## Indicators of Vulnerability
 
-- `Content-Security-Policy: script-src 'nonce-...'` (nonce-based, no `'unsafe-inline'`)
-- URL/param values interpolated into JS string literals inside nonce-protected `<script>`
+- `Content-Security-Policy: script-src 'nonce-...'` (nonce-based, no
+  `'unsafe-inline'`)
+- URL/param values interpolated into JS string literals inside nonce-protected
+  `<script>`
 - Single quotes not filtered at injection (allows JS string breakout)
-- HTML injection before nonce-protected `<script>` + permissive `style-src` (MathML variant)
-- `document.querySelector('script[nonce]')?.getAttribute('nonce')` returns `""` in console
+- HTML injection before nonce-protected `<script>` + permissive `style-src`
+  (MathML variant)
+- `document.querySelector('script[nonce]')?.getAttribute('nonce')` returns `""`
+  in console
 
 ---
 
 ## Variant 1: DOM-Based Nonce Theft (element.nonce + String.fromCharCode)
 
-**Key insight**: `element.nonce` (IDL) returns real nonce even when `getAttribute('nonce')` returns empty.
+**Key insight**: `element.nonce` (IDL) returns real nonce even when
+`getAttribute('nonce')` returns empty.
 
-**Char filter bypass**: Sink blocks `{}<>"[]` + whitespace → use `String.fromCharCode()` encoding.
+**Char filter bypass**: Sink blocks `{}<>"[]` + whitespace → use
+`String.fromCharCode()` encoding.
 
-**Redirect cancellation**: `location.href='foo://a'` overrides redirect w/o cancelling pending fetch/XHR.
+**Redirect cancellation**: `location.href='foo://a'` overrides redirect w/o
+cancelling pending fetch/XHR.
 
 **Steps**:
 
@@ -95,12 +108,15 @@ document.getElementsByTagName('script')[1].nonce
 
 ## Variant 2: MathML Namespace Nonce Leak via CSS Selectors
 
-**Bypass**: Elements inside `<math>` parsed in MathML namespace. Nonce hiding not applied.
+**Bypass**: Elements inside `<math>` parsed in MathML namespace. Nonce hiding
+not applied.
 
 **Two-step chain**:
 
-1. Inject `<style>@import 'attacker CSS'</style><math>` via server-side HTML injection
-2. Attacker CSS uses `attr(nonce)` or char-by-char selectors → outbound requests carrying nonce
+1. Inject `<style>@import 'attacker CSS'</style><math>` via server-side HTML
+   injection
+2. Attacker CSS uses `attr(nonce)` or char-by-char selectors → outbound requests
+   carrying nonce
 3. With leaked nonce, inject `<script nonce="LEAKED">payload</script>`
 
 **Prerequisites**:
@@ -180,7 +196,11 @@ POST /graphql HTTP/1.1
 
 ## Key Takeaways
 
-- Nonces in nonce-protected `<script>` context accessible via `element.nonce` IDL → cloneable onto new scripts → policy defeated.
-- `String.fromCharCode()` = universal char-filter bypass for `{}<>"[]` + whitespace.
-- Namespace boundaries = consistent bypass source: MathML/SVG escape HTML namespace protections.
-- `location.href='foo://a'` preferable to `window.stop()` for redirect cancellation: overrides nav w/o killing async.
+- Nonces in nonce-protected `<script>` context accessible via `element.nonce`
+  IDL → cloneable onto new scripts → policy defeated.
+- `String.fromCharCode()` = universal char-filter bypass for `{}<>"[]` +
+  whitespace.
+- Namespace boundaries = consistent bypass source: MathML/SVG escape HTML
+  namespace protections.
+- `location.href='foo://a'` preferable to `window.stop()` for redirect
+  cancellation: overrides nav w/o killing async.

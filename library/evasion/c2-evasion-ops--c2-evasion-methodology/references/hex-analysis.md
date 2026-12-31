@@ -1,10 +1,12 @@
 # Hex Pattern Deep Analysis
 
-Analyze hex patterns in YARA rules and identify source-level causes and evasion methods.
+Analyze hex patterns in YARA rules and identify source-level causes and evasion
+methods.
 
 ## Key Principle
 
-**Hex patterns are NOT unchangeable.** They represent compiled code features that CAN be modified through source code changes or compiler flags.
+**Hex patterns are NOT unchangeable.** They represent compiled code features
+that CAN be modified through source code changes or compiler flags.
 
 ## Hex Pattern Categories
 

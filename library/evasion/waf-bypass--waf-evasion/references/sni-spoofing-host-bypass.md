@@ -2,13 +2,18 @@
 
 ## Overview
 
-When TLS terminates at CDN/WAF (per-SNI rules) and HTTP routing happens at backend (per-Host), SNI/Host mismatch routes requests through wrong WAF rule set. Canonical primitive: `curl --connect-to`.
+When TLS terminates at CDN/WAF (per-SNI rules) and HTTP routing happens at
+backend (per-Host), SNI/Host mismatch routes requests through wrong WAF rule
+set. Canonical primitive: `curl --connect-to`.
 
 Common bypasses:
 
-- WAF rules for `static.*` (no SQLi rules) + backend routes `api.*` by Host header
-- Internal hostnames (`admin.internal`) not in DNS but in backend `server_name` allowlist
-- Multi-tenant SaaS: SNI of tenant A, Host of tenant B, bypasses per-SNI rate limits
+- WAF rules for `static.*` (no SQLi rules) + backend routes `api.*` by Host
+  header
+- Internal hostnames (`admin.internal`) not in DNS but in backend `server_name`
+  allowlist
+- Multi-tenant SaaS: SNI of tenant A, Host of tenant B, bypasses per-SNI rate
+  limits
 
 ## Core Primitive
 
@@ -20,7 +25,8 @@ TCP destination, TLS SNI, and HTTP Host are independently controllable.
 
 ## Variant 1: Per-SNI WAF Rule Bypass
 
-`static.*` = no rules. `api.*` = full SQLi/XSS rules. Both on same edge IP, same wildcard cert.
+`static.*` = no rules. `api.*` = full SQLi/XSS rules. Both on same edge IP, same
+wildcard cert.
 
 ```bash
 curl --connect-to api.target.example.com:443:static.target.example.com:443 \
@@ -28,7 +34,8 @@ curl --connect-to api.target.example.com:443:static.target.example.com:443 \
      "https://api.target.example.com/v1/users?id=1' OR 1=1--"
 ```
 
-Result: TCP + SNI = `static` (WAF applies static's rule set); HTTP Host = `api` (backend routes to API). SQLi bypasses WAF.
+Result: TCP + SNI = `static` (WAF applies static's rule set); HTTP Host = `api`
+(backend routes to API). SQLi bypasses WAF.
 
 ## Variant 2: Internal Hostname Reachability
 
@@ -38,11 +45,13 @@ curl --connect-to admin-internal.target.local:443:app.target.example.com:443 \
      "https://admin-internal.target.local/admin/login"
 ```
 
-TLS terminates on public app → edge forwards plaintext → backend reads `Host: admin-internal.target.local` → routes to admin app.
+TLS terminates on public app → edge forwards plaintext → backend reads `Host:
+admin-internal.target.local` → routes to admin app.
 
 ## Variant 3: Cloudflare Origin IP Bypass
 
-Discover origin IP via DNS history, cert transparency (`crt.sh`), misconfigured subdomains. Connect directly:
+Discover origin IP via DNS history, cert transparency (`crt.sh`), misconfigured
+subdomains. Connect directly:
 
 ```bash
 curl --resolve target.example.com:443:<origin-ip> \
@@ -50,7 +59,8 @@ curl --resolve target.example.com:443:<origin-ip> \
      "https://target.example.com/..."
 ```
 
-Skips Cloudflare entirely. Confirm by checking `cf-ray` header absence. Fails if origin enforces Cloudflare IP allowlist.
+Skips Cloudflare entirely. Confirm by checking `cf-ray` header absence. Fails if
+origin enforces Cloudflare IP allowlist.
 
 ## Variant 4: Multi-Tenant Cross-Tenant Rate Limit Bypass
 
@@ -85,12 +95,16 @@ curl -k --connect-to does-not-exist.example.com:443:target.example.com:443 \
 
 ## Caido Workflow
 
-Test bypass with `curl --connect-to` first. Once confirmed, port request payload back to Caido (Caido manages its own SNI; SNI-split step is recon only, not needed for replay of confirmed working payload).
+Test bypass with `curl --connect-to` first. Once confirmed, port request payload
+back to Caido (Caido manages its own SNI; SNI-split step is recon only, not
+needed for replay of confirmed working payload).
 
 ## Key Takeaways
 
-- `curl --connect-to <host>:<port>:<spoof_host>:<spoof_port>` is canonical SNI/Host split primitive.
-- Per-SNI WAF rules + per-Host backend routing = most common condition for bypass.
+- `curl --connect-to <host>:<port>:<spoof_host>:<spoof_port>` is canonical
+  SNI/Host split primitive.
+- Per-SNI WAF rules + per-Host backend routing = most common condition for
+  bypass.
 - Origin IP + `--resolve` bypasses Cloudflare entirely — check `cf-ray` absence.
 - HTTP/2 `421 Misdirected Request` indicates bypass is harder.
 - Bypass is means; underlying vulnerability is report.

@@ -7,29 +7,34 @@ description: Analyze and enumerate macOS Keychain entries for security assessmen
 
 **Google how to solve the problem before giving up.**
 
-A skill for analyzing macOS Keychain entries, understanding access controls, and performing security assessments.
+A skill for analyzing macOS Keychain entries, understanding access controls, and
+performing security assessments.
 
 ## Keychain Locations
 
 ### User Keychain
 - **Path**: `~/Library/Keychains/login.keychain-db`
-- **Purpose**: User-specific credentials (app passwords, internet passwords, certificates, network passwords, public/private keys)
+- **Purpose**: User-specific credentials (app passwords, internet passwords,
+  certificates, network passwords, public/private keys)
 
 ### System Keychain
 - **Path**: `/Library/Keychains/System.keychain`
-- **Purpose**: System-wide credentials (WiFi passwords, system root certificates, system private keys, system application passwords)
+- **Purpose**: System-wide credentials (WiFi passwords, system root
+  certificates, system private keys, system application passwords)
 - **Additional**: Check `/System/Library/Keychains/*` for other components
 
 ### iOS Keychain
 - **Path**: `/private/var/Keychains/`
 - **Contents**: Keychain database, TrustStore, CA issuers cache, OCSP cache
-- **Restriction**: Apps limited to their private area based on application identifier
+- **Restriction**: Apps limited to their private area based on application
+  identifier
 
 ## Understanding Keychain Protections
 
 ### Access Control Lists (ACLs)
 
-Each keychain entry has ACLs that control access. These define which applications can read, modify, or delete entries without user interaction.
+Each keychain entry has ACLs that control access. These define which
+applications can read, modify, or delete entries without user interaction.
 
 **Authorization Types:**
 - `ACLAuhtorizationExportClear` - Allows retrieving plaintext secrets
@@ -57,7 +62,8 @@ Each keychain entry has ACLs that control access. These define which application
 
 **Via Application:**
 - All apps can encrypt
-- Only creating app (or explicitly added apps) can export/decrypt without prompting
+- Only creating app (or explicitly added apps) can export/decrypt without
+  prompting
 - All apps can see integrity check
 - No apps can change ACLs
 - PartitionID set to `teamid:[teamID]`
@@ -98,7 +104,8 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 
 **Export APIs:**
 - `SecKeychainItemCopyContent` - Get plaintext
-- `SecItemExport` - Export keys/certificates (may require password for encryption)
+- `SecItemExport` - Export keys/certificates (may require password for
+  encryption)
 
 ### Export Requirements (No Prompt)
 
@@ -114,7 +121,8 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 ## Important Considerations
 
 ### Code Injection Scenarios
-- If only 1 application is listed as trusted, you need to inject code into that application
+- If only 1 application is listed as trusted, you need to inject code into that
+  application
 - If `apple` is in the partitionID, you can access it with `osascript` or Python
 
 ### Special Attributes
@@ -130,7 +138,8 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 
 ## References
 
-- [OBTS v5.0: "Lock Picking the macOS Keychain" - Cody Thomas](https://www.youtube.com/watch?v=jKE1ZW33JpY)
+- [OBTS v5.0: "Lock Picking the macOS Keychain" - Cody
+  Thomas](https://www.youtube.com/watch?v=jKE1ZW33JpY)
 - [LockSmith](https://github.com/its-a-feature/LockSmith)
 - [Chainbreaker](https://github.com/n0fate/chainbreaker)
 - [SecKeyChain.h](https://opensource.apple.com/source/libsecurity_keychain/libsecurity_keychain-55017/lib/SecKeychain.h.auto.html)

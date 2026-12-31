@@ -5,7 +5,9 @@ description: Security testing playbook for Django applications covering ORM inje
 
 # Django
 
-Security testing for Django web applications and Django REST Framework (DRF) APIs. Focus on ORM/raw query misuse, middleware ordering, permission class gaps, and session/auth configuration across views, admin, and channels.
+Security testing for Django web applications and Django REST Framework (DRF)
+APIs. Focus on ORM/raw query misuse, middleware ordering, permission class gaps,
+and session/auth configuration across views, admin, and channels.
 
 ## Attack Surface
 
@@ -18,7 +20,8 @@ Security testing for Django web applications and Django REST Framework (DRF) API
 
 **Authentication**
 
-- Session framework, `AuthenticationMiddleware`, `@login_required`, DRF `permission_classes`
+- Session framework, `AuthenticationMiddleware`, `@login_required`, DRF
+  `permission_classes`
 - Token auth, JWT (djangorestframework-simplejwt), OAuth integrations
 - Django admin (`/admin/`), staff/superuser flags
 
@@ -68,7 +71,8 @@ Map endpoints, authentication classes, and permission classes per route.
 
 **Permission Class Gaps**
 
-- ViewSet with `list` protected but `retrieve`/`update` missing `permission_classes`
+- ViewSet with `list` protected but `retrieve`/`update` missing
+  `permission_classes`
 - Custom permissions checking authentication but not object ownership (IDOR)
 - `@api_view` without explicit permissions inheriting permissive defaults
 - Admin actions or custom management commands without staff checks
@@ -77,7 +81,8 @@ Map endpoints, authentication classes, and permission classes per route.
 
 - `SESSION_COOKIE_SECURE=False` on HTTPS sites; missing `HttpOnly`
 - Session fixation if session key not rotated on login
-- Weak or leaked `SECRET_KEY` → forge session cookies (`django.contrib.sessions.backends.signed_cookies`)
+- Weak or leaked `SECRET_KEY` → forge session cookies
+  (`django.contrib.sessions.backends.signed_cookies`)
 
 **JWT (simplejwt)**
 
@@ -99,7 +104,8 @@ Test: `' OR 1=1 --`, time-based payloads, database-specific syntax.
 
 **DRF Filter Backends**
 
-- `django-filter` with unsafe field exposure: `?username__icontains=` on unintended columns
+- `django-filter` with unsafe field exposure: `?username__icontains=` on
+  unintended columns
 - Ordering injection via `?ordering=` if field whitelist missing
 
 **Template Injection**
@@ -111,7 +117,8 @@ mark_safe(user_input)
 Template(user_input).render(...)  # SSTI if user controls template source
 ```
 
-Jinja2 backend without autoescape: `{{7*7}}`, RCE gadgets if sandbox misconfigured.
+Jinja2 backend without autoescape: `{{7*7}}`, RCE gadgets if sandbox
+misconfigured.
 
 ### CSRF
 
@@ -120,7 +127,8 @@ Jinja2 backend without autoescape: `{{7*7}}`, RCE gadgets if sandbox misconfigur
 - CSRF cookie not set (`CSRF_USE_SESSIONS`, trusted origins misconfiguration)
 - `CSRF_TRUSTED_ORIGINS` too broad
 
-**Test:** Cross-origin POST with victim session cookie; JSON endpoints with session auth.
+**Test:** Cross-origin POST with victim session cookie; JSON endpoints with
+session auth.
 
 ### IDOR and Mass Assignment
 
@@ -168,7 +176,8 @@ Jinja2 backend without autoescape: `{{7*7}}`, RCE gadgets if sandbox misconfigur
 
 ## Bypass Techniques
 
-- Content negotiation: JSON vs form data hitting different parser/permission paths
+- Content negotiation: JSON vs form data hitting different parser/permission
+  paths
 - HTTP method override or trailing slash routing to alternate view
 - Parameter pollution: duplicate `id` fields in query and body
 - Race on state transitions (coupon redemption, inventory) via parallel requests
@@ -179,22 +188,30 @@ Jinja2 backend without autoescape: `{{7*7}}`, RCE gadgets if sandbox misconfigur
 1. **Map surface** — URLs, DRF schema, admin, static/media paths
 2. **Auth matrix** — Unauthenticated/user/staff for each endpoint and method
 3. **Object ownership** — Swap IDs across two user accounts on every CRUD route
-4. **Serializer audit** — Identify writable sensitive fields and nested relations
-5. **Middleware order** — Confirm auth runs before business logic; check CSRF on session APIs
-6. **Channel parity** — Same authorization on WebSocket actions as REST equivalents
-7. **Settings review (white-box)** — DEBUG, ALLOWED_HOSTS, SECRET_KEY, session/cookie flags
+4. **Serializer audit** — Identify writable sensitive fields and nested
+   relations
+5. **Middleware order** — Confirm auth runs before business logic; check CSRF on
+   session APIs
+6. **Channel parity** — Same authorization on WebSocket actions as REST
+   equivalents
+7. **Settings review (white-box)** — DEBUG, ALLOWED_HOSTS, SECRET_KEY,
+   session/cookie flags
 
 ## Validation
 
-1. Side-by-side requests proving unauthorized access (IDOR, privilege escalation)
-2. CSRF PoC executing state change with victim session (for session-authenticated endpoints)
-3. SQLi/template injection with deterministic oracle (error, timing, or `7*7` equivalent)
+1. Side-by-side requests proving unauthorized access (IDOR, privilege
+   escalation)
+2. CSRF PoC executing state change with victim session (for
+   session-authenticated endpoints)
+3. SQLi/template injection with deterministic oracle (error, timing, or `7*7`
+   equivalent)
 4. Document view/serializer/permission class where enforcement failed
 5. Show admin or staff capability gained from regular user context if applicable
 
 ## False Positives
 
-- `queryset.filter(user=request.user)` consistently applied including nested routes
+- `queryset.filter(user=request.user)` consistently applied including nested
+  routes
 - Object-level permission class correctly validates ownership on all actions
 - DEBUG=False and generic error pages with no settings leakage confirmed
 - Mark_safe used only on server-generated trusted content
@@ -205,27 +222,47 @@ Jinja2 backend without autoescape: `{{7*7}}`, RCE gadgets if sandbox misconfigur
 - Account takeover via session forgery or password reset poisoning
 - Horizontal/vertical privilege escalation through IDOR and mass assignment
 - Data breach via ORM/SQL injection or excessive serializer fields
-- Server compromise via SSTI, pickle in cache (if used), or SSRF to internal services
+- Server compromise via SSTI, pickle in cache (if used), or SSRF to internal
+  services
 
 ## Pro Tips
 
-1. DRF ViewSets often protect `list` but forget `destroy` or custom `@action` routes
-2. Check `APIView` subclasses for missing `permission_classes` — common oversight
+1. DRF ViewSets often protect `list` but forget `destroy` or custom `@action`
+   routes
+2. Check `APIView` subclasses for missing `permission_classes` — common
+   oversight
 3. Test `?format=` and browsable API HTML responses for CSRF on session auth
-4. `django.contrib.admin` uses separate auth — don't assume API auth covers admin
-5. Compare ASGI WebSocket consumers against REST permissions for the same resource
+4. `django.contrib.admin` uses separate auth — don't assume API auth covers
+   admin
+5. Compare ASGI WebSocket consumers against REST permissions for the same
+   resource
 
 ## Tooling
 
-Static analysis is the fastest way to reach the sinks above in white-box scope. The sandbox ships `python`/`pipx`, `semgrep`, `bandit`, `ast-grep`, and `ripgrep`.
+Static analysis is the fastest way to reach the sinks above in white-box scope.
+The sandbox ships `python`/`pipx`, `semgrep`, `bandit`, `ast-grep`, and
+`ripgrep`.
 
-- **bandit** (preinstalled) — Python security linter; flags `mark_safe`, `extra()`, `RawSQL`, `subprocess`, weak crypto, hardcoded secrets: `bandit -r . -ll`
-- **semgrep** (preinstalled) with the Django ruleset — higher-signal than bandit for framework-specific bugs (`.extra()`, `RawSQL`, `|safe`, `csrf_exempt`, `ALLOWED_HOSTS=['*']`): `semgrep --config p/django .`
-- **pip-audit** (PyPA) — dependency CVE scanner for known-vuln Django/DRF/simplejwt versions: `pipx install pip-audit && pip-audit -r requirements.txt`
-- **ast-grep** (preinstalled) — quick structural grep for risky calls without a full SAST run: `ast-grep run -p 'mark_safe($X)' -l python`
+- **bandit** (preinstalled) — Python security linter; flags `mark_safe`,
+  `extra()`, `RawSQL`, `subprocess`, weak crypto, hardcoded secrets: `bandit -r
+  . -ll`
+- **semgrep** (preinstalled) with the Django ruleset — higher-signal than bandit
+  for framework-specific bugs (`.extra()`, `RawSQL`, `|safe`, `csrf_exempt`,
+  `ALLOWED_HOSTS=['*']`): `semgrep --config p/django .`
+- **pip-audit** (PyPA) — dependency CVE scanner for known-vuln
+  Django/DRF/simplejwt versions: `pipx install pip-audit && pip-audit -r
+  requirements.txt`
+- **ast-grep** (preinstalled) — quick structural grep for risky calls without a
+  full SAST run: `ast-grep run -p 'mark_safe($X)' -l python`
 
-For the `SECRET_KEY` → signed-cookie/reset-token forgery path noted under Session Issues, Django's own `django.core.signing` is the "tool": with a leaked key you can mint valid `signing.dumps()` values (session cookies, password-reset tokens, and `PickleSerializer`-backed session RCE).
+For the `SECRET_KEY` → signed-cookie/reset-token forgery path noted under
+Session Issues, Django's own `django.core.signing` is the "tool": with a leaked
+key you can mint valid `signing.dumps()` values (session cookies, password-reset
+tokens, and `PickleSerializer`-backed session RCE).
 
 ## Summary
 
-Django's defaults help (CSRF middleware, template auto-escape) but DRF, raw SQL, custom permissions, and deployment settings introduce frequent gaps. Test every endpoint with role-separated principals and verify object-level enforcement on querysets, not just authentication presence.
+Django's defaults help (CSRF middleware, template auto-escape) but DRF, raw SQL,
+custom permissions, and deployment settings introduce frequent gaps. Test every
+endpoint with role-separated principals and verify object-level enforcement on
+querysets, not just authentication presence.

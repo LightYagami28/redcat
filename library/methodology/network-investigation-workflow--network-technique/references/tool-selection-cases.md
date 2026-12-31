@@ -20,8 +20,10 @@ Map common network investigation scenarios to the most effective tool families.
 
 - If scope is broad and unknown: start with fast discovery, not deep inspection.
 - If claim requires payload proof: include packet-level confirmation.
-- If encrypted traffic limits visibility: pivot on metadata (SNI, JA3/JA4-like fingerprints, timing, flow asymmetry).
-- If time-critical triage: prioritize conn/dns/http/tls summaries before full PCAP archaeology.
+- If encrypted traffic limits visibility: pivot on metadata (SNI, JA3/JA4-like
+  fingerprints, timing, flow asymmetry).
+- If time-critical triage: prioritize conn/dns/http/tls summaries before full
+  PCAP archaeology.
 
 ## Safety and quality checks
 

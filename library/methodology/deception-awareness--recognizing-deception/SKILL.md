@@ -6,7 +6,10 @@ verified: 2026-07-27
 
 # Recognizing Deception
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 Every other skill in this collection assumes the environment is telling you the
 truth. Deception technology exists specifically to break that assumption, and
@@ -70,7 +73,8 @@ typically ends the covert phase of an engagement immediately.
 
 The highest-frequency class, and the one that fires on *use* rather than on
 discovery. Common forms: AWS keys, Office documents with a callback, DNS
-tokens, URL tokens, cloned-website tokens, SQL Server rows, Windows directories, Kubeconfig files.
+tokens, URL tokens, cloned-website tokens, SQL Server rows, Windows directories,
+Kubeconfig files.
 
 Signals:
 

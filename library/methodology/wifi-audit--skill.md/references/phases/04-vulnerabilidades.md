@@ -1,6 +1,7 @@
 # Fase 3 — Analisis de Vulnerabilidades
 
-**Objetivo:** Mapear hallazgos vs OWISAM. Asignar severidad. Preparar plan de explotacion.
+**Objetivo:** Mapear hallazgos vs OWISAM. Asignar severidad. Preparar plan de
+explotacion.
 
 ---
 

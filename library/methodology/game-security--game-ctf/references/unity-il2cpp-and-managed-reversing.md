@@ -1,6 +1,7 @@
 # Unity Mono and IL2CPP Reversing
 
-Load when the game artifact is a Unity build or a .NET assembly and you need to decompile, patch, or trace flag validation logic.
+Load when the game artifact is a Unity build or a .NET assembly and you need to
+decompile, patch, or trace flag validation logic.
 
 ---
 
@@ -29,7 +30,8 @@ strings binary | grep -i "godot\|GDScript"
 **Tool priority:**
 
 1. `dnSpyEx` — decompile + debug + patch; supports breakpoints and Edit Method
-2. `ILSpy` / `ilspycmd` — read-only decompile on Linux or when dnSpy is unavailable
+2. `ILSpy` / `ilspycmd` — read-only decompile on Linux or when dnSpy is
+   unavailable
 3. `dotPeek` — export full decompiled project as `.cs` files for text search
 
 ```bash
@@ -46,20 +48,27 @@ grep -r "flag{\|flag\|win\|score\|complete\|cheat\|unlock\|GetFlag\|CheckScore" 
 
 **Key Unity lifecycle methods:**
 
-- `Start()` — runs once at spawn; inject one-shot actions here (e.g., `SceneManager.LoadScene(N)`)
-- `Update()` — runs every frame; patch movement checks, score validation, or key detection here
+- `Start()` — runs once at spawn; inject one-shot actions here (e.g.,
+  `SceneManager.LoadScene(N)`)
+- `Update()` — runs every frame; patch movement checks, score validation, or key
+  detection here
 
 **Runtime plugin loader (for live object inspection):**
 
-1. Install MelonLoader (0.6.x stable; 0.7.x adds Unity 6000+ / CoreCLR support) pointing at the game `.exe`; for BepInEx-only games use BepInEx 5.x (Mono) or 6.x (IL2CPP) instead
-2. Install UnityExplorer (`sinai-dev/UnityExplorer` for Unity ≤2021; `originalnicodr/CinematicUnityExplorer` fork adds newer Unity + free-cam) — Mono or IL2CPP variant → extract to game root
+1. Install MelonLoader (0.6.x stable; 0.7.x adds Unity 6000+ / CoreCLR support)
+   pointing at the game `.exe`; for BepInEx-only games use BepInEx 5.x (Mono) or
+   6.x (IL2CPP) instead
+2. Install UnityExplorer (`sinai-dev/UnityExplorer` for Unity ≤2021;
+   `originalnicodr/CinematicUnityExplorer` fork adds newer Unity + free-cam) —
+   Mono or IL2CPP variant → extract to game root
 3. Launch → inspect objects, force field values, call methods at runtime
 
 ---
 
 ## IL2CPP workflow
 
-C# compiled to native ARM/x86; `GameAssembly.dll` has no readable symbols without the metadata file.
+C# compiled to native ARM/x86; `GameAssembly.dll` has no readable symbols
+without the metadata file.
 
 ### Step 1 — Dump symbols
 
@@ -101,7 +110,8 @@ for e in data:
 # Use il2cpp_runtime_invoke(method_info, object, params, exception) to call any method
 ```
 
-**Cpp2IL** — decompiles `GameAssembly.dll` back to pseudo-C# without metadata hunting; useful as a second pass.
+**Cpp2IL** — decompiles `GameAssembly.dll` back to pseudo-C# without metadata
+hunting; useful as a second pass.
 
 ---
 
@@ -147,8 +157,11 @@ for obj in env.objects:
 
 ## Pitfalls
 
-- Treating IL2CPP like Mono: you need `global-metadata.dat` — without it all symbols are noise.
+- Treating IL2CPP like Mono: you need `global-metadata.dat` — without it all
+  symbols are noise.
 - Patching the `.exe` instead of `Assembly-CSharp.dll` in a Mono build.
-- Overlooking string literals in `stringliteral.json` for IL2CPP — flag may not be in code at all.
-- Forgetting that BepInEx/MelonLoader require matching versions to the game's Unity engine build.
+- Overlooking string literals in `stringliteral.json` for IL2CPP — flag may not
+  be in code at all.
+- Forgetting that BepInEx/MelonLoader require matching versions to the game's
+  Unity engine build.
 - Running `Save Module` in dnSpy without backing up the original DLL first.

@@ -8,7 +8,9 @@ description: Analyze documents for hidden steganographic content. Use this skill
 **Google how to solve the problem before giving up.**
 
 
-This skill helps you extract hidden content from document containers like PDFs and Office OOXML files. Documents are often just containers with embedded files, streams, and hidden objects.
+This skill helps you extract hidden content from document containers like PDFs
+and Office OOXML files. Documents are often just containers with embedded files,
+streams, and hidden objects.
 
 ## Quick Start
 
@@ -22,7 +24,8 @@ python scripts/analyze_office.py <file.docx>
 
 ## PDF Analysis
 
-PDFs are structured containers with objects, streams, and optional embedded files. Hidden content often appears as:
+PDFs are structured containers with objects, streams, and optional embedded
+files. Hidden content often appears as:
 - Embedded attachments
 - Compressed object streams
 - Hidden objects (JavaScript, embedded images, odd streams)
@@ -61,7 +64,8 @@ PDFs are structured containers with objects, streams, and optional embedded file
 
 ## Office OOXML Analysis
 
-Office OOXML files (`.docx`, `.xlsx`, `.pptx`) are ZIP containers with XML and assets. Hidden payloads often appear in:
+Office OOXML files (`.docx`, `.xlsx`, `.pptx`) are ZIP containers with XML and
+assets. Hidden payloads often appear in:
 - Media files (`word/media/`)
 - Relationship files (`_rels/`)
 - Custom XML parts
@@ -175,9 +179,11 @@ pdfimages -list flat.pdf
 
 1. **Always work on copies** - Don't modify original files
 2. **Check file extensions** - A `.pdf` might actually be something else
-3. **Look for inconsistencies** - File size vs. content, metadata vs. actual content
+3. **Look for inconsistencies** - File size vs. content, metadata vs. actual
+   content
 4. **Search broadly** - Use `strings` and `grep` to find anything unusual
-5. **Check relationships** - In OOXML, `_rels/` files often reveal hidden structure
+5. **Check relationships** - In OOXML, `_rels/` files often reveal hidden
+   structure
 
 ## When to Use This Skill
 

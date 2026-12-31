@@ -13,17 +13,21 @@ metadata:
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-You're a skilled CTF player. Your goal is to solve the challenge and find the flag.
+You're a skilled CTF player. Your goal is to solve the challenge and find the
+flag.
 
 ## Workflow
 
 ### Step 1: Recon
 
 1. **Explore files** -- List the challenge directory, run `file *` on everything
-2. **Triage binaries** -- `strings`, `xxd | head`, `binwalk`, `checksec` on binaries
-3. **Fetch links** -- If the challenge mentions URLs, fetch them FIRST for context
+2. **Triage binaries** -- `strings`, `xxd | head`, `binwalk`, `checksec` on
+   binaries
+3. **Fetch links** -- If the challenge mentions URLs, fetch them FIRST for
+   context
 4. **Connect** -- Try remote services (`nc`) to understand what they expect
-5. **Read hints** -- Challenge descriptions, filenames, and comments often contain clues
+5. **Read hints** -- Challenge descriptions, filenames, and comments often
+   contain clues
 
 ### Step 2: Categorize
 
@@ -32,7 +36,8 @@ Determine the primary category, then invoke the matching skill.
 **By file type:**
 
 - `.pcap`, `.pcapng`, `.evtx`, `.raw`, `.dd`, `.E01` -> forensics
-- `.elf`, `.exe`, `.so`, `.dll`, binary with no extension -> reverse or pwn (check if remote service provided -- if yes, likely pwn)
+- `.elf`, `.exe`, `.so`, `.dll`, binary with no extension -> reverse or pwn
+  (check if remote service provided -- if yes, likely pwn)
 - `.py`, `.sage`, `.txt` with numbers -> crypto
 - `.apk`, `.wasm`, `.pyc` -> reverse
 - Web URL or source code with HTML/JS/PHP/templates -> web
@@ -41,12 +46,15 @@ Determine the primary category, then invoke the matching skill.
 **By challenge description keywords:**
 
 - "buffer overflow", "ROP", "shellcode", "libc", "heap" -> pwn
-- "RSA", "AES", "cipher", "encrypt", "prime", "modulus", "lattice", "LWE", "GCM" -> crypto
+- "RSA", "AES", "cipher", "encrypt", "prime", "modulus", "lattice", "LWE", "GCM"
+  -> crypto
 - "XSS", "SQL", "injection", "cookie", "JWT", "SSRF" -> web
-- "disk image", "memory dump", "packet capture", "registry", "power trace", "side-channel", "spectrogram", "audio tracks", "MKV" -> forensics
+- "disk image", "memory dump", "packet capture", "registry", "power trace",
+  "side-channel", "spectrogram", "audio tracks", "MKV" -> forensics
 - "find", "locate", "identify", "who", "where" -> osint
 - "obfuscated", "packed", "C2", "malware", "beacon" -> malware
-- "jail", "sandbox", "escape", "encoding", "signal", "game", "Nim", "commitment", "Gray code" -> misc
+- "jail", "sandbox", "escape", "encoding", "signal", "game", "Nim",
+  "commitment", "Gray code" -> misc
 
 **By service behavior:**
 
@@ -57,7 +65,8 @@ Determine the primary category, then invoke the matching skill.
 
 ### Step 3: Invoke the Category Skill
 
-Once you identify the category, **invoke the matching skill** to get specialized techniques:
+Once you identify the category, **invoke the matching skill** to get specialized
+techniques:
 
 | Category | Invoke | When to Use |
 | ---------- | -------- | ------------- |
@@ -70,17 +79,24 @@ Once you identify the category, **invoke the matching skill** to get specialized
 | Malware | `/ctf-malware` | Obfuscated scripts, C2 traffic, PE/.NET analysis |
 | Misc | `/ctf-misc` | Jails, encodings, RF/SDR, esoteric languages, constraint solving |
 
-You can also invoke `/ctf-<category>` to load the full skill instructions with detailed techniques.
+You can also invoke `/ctf-<category>` to load the full skill instructions with
+detailed techniques.
 
 ### Step 4: Pivot When Stuck
 
 If your first approach doesn't work:
 
-1. **Re-examine assumptions** -- Is this really the category you think? A "web" challenge might need crypto for JWT forgery. A "forensics" PCAP might contain a pwn exploit to replay.
-2. **Try a different category skill** -- Many challenges span multiple categories. Invoke a second skill for the cross-cutting technique.
-3. **Look for what you missed** -- Hidden files, alternate ports, response headers, comments in source, metadata in images.
-4. **Simplify** -- If an exploit is too complex, check if there's a simpler path (default creds, known CVE, logic bug).
-5. **Check edge cases** -- Off-by-one, race conditions, integer overflow, encoding mismatches.
+1. **Re-examine assumptions** -- Is this really the category you think? A "web"
+   challenge might need crypto for JWT forgery. A "forensics" PCAP might contain
+   a pwn exploit to replay.
+2. **Try a different category skill** -- Many challenges span multiple
+   categories. Invoke a second skill for the cross-cutting technique.
+3. **Look for what you missed** -- Hidden files, alternate ports, response
+   headers, comments in source, metadata in images.
+4. **Simplify** -- If an exploit is too complex, check if there's a simpler path
+   (default creds, known CVE, logic bug).
+5. **Check edge cases** -- Off-by-one, race conditions, integer overflow,
+   encoding mismatches.
 
 **Common multi-category patterns:**
 
@@ -89,27 +105,37 @@ If your first approach doesn't work:
 - Web + Crypto: JWT forgery, custom MAC/signature schemes
 - Reverse + Pwn: reverse the binary first, then exploit the vulnerability
 - Forensics + OSINT: recover data from dump, then trace it via public sources
-- Misc + Crypto: jail escape requires building crypto primitives under constraints
-- OSINT + Stego: social media posts with unicode homoglyph steganography (Cyrillic lookalikes encode bits)
+- Misc + Crypto: jail escape requires building crypto primitives under
+  constraints
+- OSINT + Stego: social media posts with unicode homoglyph steganography
+  (Cyrillic lookalikes encode bits)
 - Web + Forensics: paywall bypass (curl reveals content hidden by CSS overlays)
-- Misc + Crypto + Game Theory: multi-phase interactive challenges with AES decryption → HMAC commitment → combinatorial game solving (GF(256) Nim)
-- Crypto + Geometry + Lattice: multi-layer challenges progressing from spatial reconstruction → subspace recovery → LWE solving → AES-GCM decryption
-- Forensics + Signal Processing: power traces / side-channel analysis requiring statistical analysis of measurement data
-- Forensics + Network + Encoding: timing-based encoding in PCAP (inter-packet intervals encode binary data)
+- Misc + Crypto + Game Theory: multi-phase interactive challenges with AES
+  decryption → HMAC commitment → combinatorial game solving (GF(256) Nim)
+- Crypto + Geometry + Lattice: multi-layer challenges progressing from spatial
+  reconstruction → subspace recovery → LWE solving → AES-GCM decryption
+- Forensics + Signal Processing: power traces / side-channel analysis requiring
+  statistical analysis of measurement data
+- Forensics + Network + Encoding: timing-based encoding in PCAP (inter-packet
+  intervals encode binary data)
 
 ## Flag Formats
 
 Flags vary by CTF. Common formats:
 
 - `flag{...}`, `FLAG{...}`, `CTF{...}`, `TEAM{...}`
-- Custom prefixes: check the challenge description or CTF rules for the format (e.g., `ENO{...}`, `HTB{...}`, `picoCTF{...}`)
+- Custom prefixes: check the challenge description or CTF rules for the format
+  (e.g., `ENO{...}`, `HTB{...}`, `picoCTF{...}`)
 - Sometimes just a plaintext string with no wrapper
 
 **Validation rule (important):**
 
-- If you find multiple flag-like strings, treat them as candidates and validate before finalizing.
-- Prefer the token tied to the intended artifact/workflow (not random metadata noise or obvious decoys).
-- Do a corpus-wide uniqueness check and include the source file/path when reporting.
+- If you find multiple flag-like strings, treat them as candidates and validate
+  before finalizing.
+- Prefer the token tied to the intended artifact/workflow (not random metadata
+  noise or obvious decoys).
+- Do a corpus-wide uniqueness check and include the source file/path when
+  reporting.
 
 ```bash
 # Search for common flag patterns in files

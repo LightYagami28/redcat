@@ -1,8 +1,10 @@
 # eBPF internals for reliable operation
 
-Load when writing or verifying eBPF programs and understanding kernel hook constraints.
+Load when writing or verifying eBPF programs and understanding kernel hook
+constraints.
 
-eBPF programs are verified bytecode loaded into kernel hooks. They operate with strict safety constraints and helper-mediated kernel interaction.
+eBPF programs are verified bytecode loaded into kernel hooks. They operate with
+strict safety constraints and helper-mediated kernel interaction.
 
 Three pillars:
 
@@ -52,11 +54,14 @@ Always collect verifier logs for root-cause diagnosis.
 
 ## Register and pointer state implications
 
-Verifier tracks scalar ranges, signed and unsigned bounds, and bit-level uncertainty. Pointer states carry base type, fixed and variable offsets, and shared identity tags used for proof propagation.
+Verifier tracks scalar ranges, signed and unsigned bounds, and bit-level
+uncertainty. Pointer states carry base type, fixed and variable offsets, and
+shared identity tags used for proof propagation.
 
 Practical consequence:
 
-A helper that may mutate packet layout can invalidate previous pointer proofs. Recompute and re-check bounds after such helpers.
+A helper that may mutate packet layout can invalidate previous pointer proofs.
+Recompute and re-check bounds after such helpers.
 
 ## Maps: design and tradeoffs
 
@@ -83,7 +88,9 @@ Program type controls:
 - expected context structure
 - legal attach targets
 
-Attachment methods differ by subsystem and can include socket options, perf ioctl paths, cgroup attachment, tracepoint links, and dedicated link object APIs.
+Attachment methods differ by subsystem and can include socket options, perf
+ioctl paths, cgroup attachment, tracepoint links, and dedicated link object
+APIs.
 
 ## Pinning and delegation
 
@@ -97,7 +104,8 @@ Operationally important:
 
 ## Privilege and policy surface
 
-Modern kernels support finer privilege models than legacy all-powerful admin gating, but effective behavior depends on kernel version and policy settings.
+Modern kernels support finer privilege models than legacy all-powerful admin
+gating, but effective behavior depends on kernel version and policy settings.
 
 Also account for:
 

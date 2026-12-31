@@ -1,27 +1,37 @@
 # CSRF Account Modification to Account Takeover
 
-CSRF on account-modification endpoints (email change, password change, security question setup, secondary email addition) can lead to full ATO when combined with weak or absent CSRF protections and bypassable secondary controls.
+CSRF on account-modification endpoints (email change, password change, security
+question setup, secondary email addition) can lead to full ATO when combined
+with weak or absent CSRF protections and bypassable secondary controls.
 
-Severity: P2 (account takeover via CSRF). Individual variants may reach P1 when immediate account lockout occurs.
+Severity: P2 (account takeover via CSRF). Individual variants may reach P1 when
+immediate account lockout occurs.
 
 ---
 
 ## Indicators
 
-- Email or password change endpoints accept requests without CSRF token, or with one that can be omitted or bypassed
-- Secondary controls presented as CSRF mitigations (reCAPTCHA, email field re-entry) validated only for format, not for ownership or binding to authenticated session
-- CSRF token validation conditional on HTTP method — POST enforces it, GET does not
+- Email or password change endpoints accept requests without CSRF token, or with
+  one that can be omitted or bypassed
+- Secondary controls presented as CSRF mitigations (reCAPTCHA, email field
+  re-entry) validated only for format, not for ownership or binding to
+  authenticated session
+- CSRF token validation conditional on HTTP method — POST enforces it, GET does
+  not
 - "Create" and "update" paths for same resource have inconsistent protection
 - `current_password` enforced in UI but not on server side
 - Confirmation redirect parameters (`redirect_url`) user-controlled
 
-Recon approach: intercept every state-changing account modification request; strip CSRF tokens, change HTTP method, modify or remove secondary validation fields.
+Recon approach: intercept every state-changing account modification request;
+strip CSRF tokens, change HTTP method, modify or remove secondary validation
+fields.
 
 ---
 
 ## Variant 1 — Direct Email Change (reCAPTCHA as Sole Protection)
 
-"Change Email" endpoint has no anti-CSRF token. `g-recaptcha-response` field present but server does not enforce it — empty or omitted value is accepted.
+"Change Email" endpoint has no anti-CSRF token. `g-recaptcha-response` field
+present but server does not enforce it — empty or omitted value is accepted.
 
 ### CSRF PoC
 
@@ -46,7 +56,10 @@ Recon approach: intercept every state-changing account modification request; str
 
 ## Variant 2 — Password Change with Format-Only Email Validation (No Ownership Check)
 
-Password change form requires `email` field as apparent anti-CSRF measure. Server validates: email is valid format; email doesn't belong to another registered account. Server does NOT validate that email matches authenticated session owner.
+Password change form requires `email` field as apparent anti-CSRF measure.
+Server validates: email is valid format; email doesn't belong to another
+registered account. Server does NOT validate that email matches authenticated
+session owner.
 
 ### Five Ordered Email Probe Variants
 
@@ -78,7 +91,10 @@ Password change form requires `email` field as apparent anti-CSRF measure. Serve
 
 ## Variant 3 — Security Q&A Setup: Create vs. Update Endpoint Disparity
 
-Application requires current password confirmation to *update* existing security Q&A. However, endpoint for *creating* security Q&A (first-time setup) does not require current password confirmation. CSRF token on create endpoint bypassable by omitting it.
+Application requires current password confirmation to *update* existing security
+Q&A. However, endpoint for *creating* security Q&A (first-time setup) does not
+require current password confirmation. CSRF token on create endpoint bypassable
+by omitting it.
 
 ### Vulnerability Chain
 
@@ -114,8 +130,10 @@ CSRF token bypassable (removable)
 
 Two independent bugs chained:
 
-1. CSRF token bypass via HTTP method conversion (POST → GET): server validates CSRF token only when method is POST
-2. Password confirmation bypass via parameter removal: removing `current_password` causes server to skip validation
+1. CSRF token bypass via HTTP method conversion (POST → GET): server validates
+   CSRF token only when method is POST
+2. Password confirmation bypass via parameter removal: removing
+   `current_password` causes server to skip validation
 
 ### Combined ATO Attack
 
@@ -123,7 +141,8 @@ Two independent bugs chained:
 GET /changepassword?new_password=attacker&confirm_password=attacker HTTP/1.1
 ```
 
-Deliver as `<img src>` → victim's browser sends GET request with session cookie → password changed → full ATO.
+Deliver as `<img src>` → victim's browser sends GET request with session cookie
+→ password changed → full ATO.
 
 ### CSRF Token Bypass Techniques Reference
 
@@ -138,11 +157,15 @@ Deliver as `<img src>` → victim's browser sends GET request with session cooki
 
 ## Variant 5 — Secondary Email Addition with Business-Logic CSRF Bypass + Open Redirect Notification Suppression
 
-Application's secondary email confirmation flow skips CSRF token validation for email addresses previously added as secondary emails on any account. Combined with open redirect in `redirect_url`, attacker silently adds their email as secondary email.
+Application's secondary email confirmation flow skips CSRF token validation for
+email addresses previously added as secondary emails on any account. Combined
+with open redirect in `redirect_url`, attacker silently adds their email as
+secondary email.
 
 ### Step 1 — Prime Attacker Email
 
-Add `attacker@test.com` as secondary email on attacker's own test account, confirm it, then remove it. Registers email in system.
+Add `attacker@test.com` as secondary email on attacker's own test account,
+confirm it, then remove it. Registers email in system.
 
 ### Step 2 — CSRF Page
 
@@ -156,7 +179,8 @@ Add `attacker@test.com` as secondary email on attacker's own test account, confi
 </html>
 ```
 
-Request succeeds without CSRF tokens because `attacker@test.com` was previously added.
+Request succeeds without CSRF tokens because `attacker@test.com` was previously
+added.
 
 ### Step 3 — Modify redirect_url
 
@@ -172,7 +196,8 @@ Change `redirect_url` to suppress notification:
 https://target.example.com/account/addEmail?email_ref=A3Ig_xxx&st=2E67C2F5B0AF&redirect_url=home
 ```
 
-When victim clicks modified link while logged in, attacker's email is silently added as secondary email.
+When victim clicks modified link while logged in, attacker's email is silently
+added as secondary email.
 
 ---
 
@@ -192,10 +217,18 @@ When victim clicks modified link while logged in, attacker's email is silently a
 
 ## Key Takeaways
 
-1. **reCAPTCHA is not CSRF defence.** Empty or missing `g-recaptcha-response` frequently accepted.
-2. **Mandatory form fields may only be format-validated.** Test all five variants (own email, removed, empty, bad format, random valid-format) in sequence.
-3. **Create vs. Update endpoint parity.** When "update" path requires password confirmation, always look for corresponding "create" path that skips it.
-4. **CSRF token validation is often method-conditional.** POST validates token; GET ignores it. Always test method conversion. Combine with `current_password` removal.
-5. **Business-logic CSRF bypasses exist independent of token presence.** Application state can cause CSRF enforcement to be selectively skipped.
+1. **reCAPTCHA is not CSRF defence.** Empty or missing `g-recaptcha-response`
+   frequently accepted.
+2. **Mandatory form fields may only be format-validated.** Test all five
+   variants (own email, removed, empty, bad format, random valid-format) in
+   sequence.
+3. **Create vs. Update endpoint parity.** When "update" path requires password
+   confirmation, always look for corresponding "create" path that skips it.
+4. **CSRF token validation is often method-conditional.** POST validates token;
+   GET ignores it. Always test method conversion. Combine with
+   `current_password` removal.
+5. **Business-logic CSRF bypasses exist independent of token presence.**
+   Application state can cause CSRF enforcement to be selectively skipped.
 6. **Open redirects enable notification suppression.**
-7. Invalidate all sessions upon email or password change; do not expose user-controlled redirect parameters in confirmation URLs.
+7. Invalidate all sessions upon email or password change; do not expose
+   user-controlled redirect parameters in confirmation URLs.

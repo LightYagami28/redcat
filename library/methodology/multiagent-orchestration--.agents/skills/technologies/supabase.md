@@ -5,7 +5,9 @@ description: Supabase security testing covering Row Level Security, PostgREST, E
 
 # Supabase
 
-Security testing for Supabase applications. Focus on mis-scoped Row Level Security (RLS), unsafe RPCs, leaked `service_role` keys, lax Storage policies, and Edge Functions trusting headers without binding to issuer/audience/tenant.
+Security testing for Supabase applications. Focus on mis-scoped Row Level
+Security (RLS), unsafe RPCs, leaked `service_role` keys, lax Storage policies,
+and Edge Functions trusting headers without binding to issuer/audience/tenant.
 
 ## Attack Surface
 
@@ -50,7 +52,8 @@ Security testing for Supabase applications. Focus on mis-scoped Row Level Securi
 - `service_role` — bypasses RLS, must never be client-exposed
 
 **Key Principle**
-`auth.uid()` returns current user UUID from JWT. Policies must never trust client-supplied IDs over server context.
+`auth.uid()` returns current user UUID from JWT. Policies must never trust
+client-supplied IDs over server context.
 
 ## High-Value Targets
 
@@ -85,14 +88,16 @@ Security testing for Supabase applications. Focus on mis-scoped Row Level Securi
 
 ### Row Level Security (RLS)
 
-Enable RLS on every non-public table; absence or "permit-all" policies → bulk exposure.
+Enable RLS on every non-public table; absence or "permit-all" policies → bulk
+exposure.
 
 **Common Gaps**
 
 - Policies check `auth.uid()` for SELECT but forget UPDATE/DELETE/INSERT
 - Missing tenant constraints (`org_id`/`tenant_id`) allow cross-tenant access
 - Policies rely on client-provided columns (`user_id` in payload) instead of JWT
-- Complex joins where policy is applied after filters, enabling inference via counts
+- Complex joins where policy is applied after filters, enabling inference via
+  counts
 
 **Tests**
 
@@ -115,8 +120,10 @@ POST /rest/v1/<table> with foreign owner_id
 **Filters**
 
 - `eq`, `neq`, `lt`, `gt`, `ilike`, `or`, `is`, `in`
-- Embed relations: `select=*,profile(*)`—exploits overfetch if resolvers skip per-row checks
-- Search leaks: generous `LIKE`/`ILIKE` filters combined with missing RLS → mass disclosure via wildcard queries
+- Embed relations: `select=*,profile(*)`—exploits overfetch if resolvers skip
+  per-row checks
+- Search leaks: generous `LIKE`/`ILIKE` filters combined with missing RLS → mass
+  disclosure via wildcard queries
 
 **Headers**
 
@@ -139,7 +146,8 @@ POST /rest/v1/<table> with foreign owner_id
 
 ### RPC Functions
 
-RPC endpoints map to SQL functions. `SECURITY DEFINER` bypasses RLS unless carefully coded; `SECURITY INVOKER` respects caller.
+RPC endpoints map to SQL functions. `SECURITY DEFINER` bypasses RLS unless
+carefully coded; `SECURITY INVOKER` respects caller.
 
 **Anti-Patterns**
 
@@ -184,8 +192,10 @@ GET /storage/v1/object/list/<bucket>?prefix=
 
 **Path Confusion**
 
-- Mixed case, URL-encoding, `..` segments may be rejected at UI but accepted by API
-- Test path normalization differences between client validation and server handling
+- Mixed case, URL-encoding, `..` segments may be rejected at UI but accepted by
+  API
+- Test path normalization differences between client validation and server
+  handling
 
 ### Realtime
 
@@ -193,12 +203,14 @@ GET /storage/v1/object/list/<bucket>?prefix=
 
 **Risks**
 
-- Channel names derived from table/schema/filters leaking other users' updates when RLS or channel guards are weak
+- Channel names derived from table/schema/filters leaking other users' updates
+  when RLS or channel guards are weak
 - Broadcast/presence channels allowing cross-room join/publish without auth
 
 **Tests**
 
-- Subscribe to `public:realtime` changes on protected tables; confirm visibility aligns with RLS
+- Subscribe to `public:realtime` changes on protected tables; confirm visibility
+  aligns with RLS
 - Attempt joining other users' channels: `room:<user_id>`, `org:<org_id>`
 
 ### GraphQL
@@ -242,30 +254,37 @@ Deno-based functions often initialize Supabase client with `service_role`.
 
 **Risks**
 
-- Trusting Authorization/apikey headers without verifying JWT against issuer/audience
+- Trusting Authorization/apikey headers without verifying JWT against
+  issuer/audience
 - CORS: wildcard origins with credentials; reflected Authorization in responses
 - SSRF via fetch; secrets exposed via error traces or logs
 
 **Tests**
 
 - Call functions with and without Authorization; compare behavior
-- Try foreign resource IDs in payloads; verify server re-derives user/tenant from JWT
+- Try foreign resource IDs in payloads; verify server re-derives user/tenant
+  from JWT
 - Attempt to reach internal endpoints (metadata services) via function fetch
 
 ### Tenant Isolation
 
-Ensure every query joins or filters by `tenant_id`/`org_id` derived from JWT context, not client input.
+Ensure every query joins or filters by `tenant_id`/`org_id` derived from JWT
+context, not client input.
 
 **Tests**
 
-- Change subdomain/header/path tenant selectors while keeping JWT tenant constant
+- Change subdomain/header/path tenant selectors while keeping JWT tenant
+  constant
 - Export/report endpoints: confirm queries execute under caller scope
 
 ## Bypass Techniques
 
-- Content-type switching: `application/json` ↔ `application/x-www-form-urlencoded` ↔ `multipart/form-data`
-- Parameter pollution: duplicate keys in JSON/query (PostgREST chooses last/first depending on parser)
-- GraphQL+REST parity probing: protections often drift; fetch via the weaker path
+- Content-type switching: `application/json` ↔
+  `application/x-www-form-urlencoded` ↔ `multipart/form-data`
+- Parameter pollution: duplicate keys in JSON/query (PostgREST chooses
+  last/first depending on parser)
+- GraphQL+REST parity probing: protections often drift; fetch via the weaker
+  path
 - Race windows: parallel writes to bypass post-insert ownership updates
 
 ## Blind Enumeration
@@ -276,8 +295,10 @@ Ensure every query joins or filters by `tenant_id`/`org_id` derived from JWT con
 
 ## Testing Methodology
 
-1. **Inventory surfaces** - Map REST, Storage, GraphQL, Realtime, Auth, Functions endpoints
-2. **Obtain principals** - Collect tokens for anon, user A/B, admin; check for `service_role` leaks
+1. **Inventory surfaces** - Map REST, Storage, GraphQL, Realtime, Auth,
+   Functions endpoints
+2. **Obtain principals** - Collect tokens for anon, user A/B, admin; check for
+   `service_role` leaks
 3. **Build matrix** - Resource × Action × Principal
 4. **REST vs GraphQL** - Test both to find parity gaps
 5. **Seed IDs** - Start with list/search endpoints to gather IDs
@@ -285,16 +306,21 @@ Ensure every query joins or filters by `tenant_id`/`org_id` derived from JWT con
 
 ## Tooling
 
-- PostgREST: httpie/curl + jq; enumerate tables; fuzz filters (`or=`, `ilike`, `neq`, `is.null`)
+- PostgREST: httpie/curl + jq; enumerate tables; fuzz filters (`or=`, `ilike`,
+  `neq`, `is.null`)
 - GraphQL: graphql-inspector, voyager; deep queries for field-level enforcement
-- Realtime: custom ws client; subscribe to suspicious channels; diff payloads per principal
+- Realtime: custom ws client; subscribe to suspicious channels; diff payloads
+  per principal
 - Storage: enumerate bucket listing APIs; script signed URL patterns
-- Auth/JWT: jwt-cli/jose to validate audience/issuer; replay against Edge Functions
-- Policy diffing: maintain request sets per role; compare results across releases
+- Auth/JWT: jwt-cli/jose to validate audience/issuer; replay against Edge
+  Functions
+- Policy diffing: maintain request sets per role; compare results across
+  releases
 
 ## Validation Requirements
 
-- Owner vs non-owner requests for REST/GraphQL showing unauthorized access (content or metadata)
+- Owner vs non-owner requests for REST/GraphQL showing unauthorized access
+  (content or metadata)
 - Mis-scoped RPC or Storage signed URL usable by another user/tenant
 - Realtime or GraphQL exposure matching missing policy checks
 - Minimal reproducible requests with role contexts documented

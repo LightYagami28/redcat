@@ -1,17 +1,26 @@
 # Platform Internal Token-Forwarding CSRF Bypass
 
-Some platforms have internal subsystems (ad management flows, form builders, async dialog loaders) that auto-attach user's CSRF token to POST requests dispatched internally. Attacker controlling where these subsystems send their requests = CSRF bypass without touching token directly.
+Some platforms have internal subsystems (ad management flows, form builders,
+async dialog loaders) that auto-attach user's CSRF token to POST requests
+dispatched internally. Attacker controlling where these subsystems send their
+requests = CSRF bypass without touching token directly.
 
 Two variants:
 
-1. **Feature flag / whitelist client-side only** — inject restricted parameters to enable feature that auto-injects platform CSRF token into outbound POSTs
-2. **Dialog/async proxy endpoint** — attacker-controlled redirect parameter causes platform's async system to forward authenticated POST (including CSRF token) to attacker-chosen endpoint
+1. **Feature flag / whitelist client-side only** — inject restricted parameters
+   to enable feature that auto-injects platform CSRF token into outbound POSTs
+2. **Dialog/async proxy endpoint** — attacker-controlled redirect parameter
+   causes platform's async system to forward authenticated POST (including CSRF
+   token) to attacker-chosen endpoint
 
 ---
 
 ## Variant 1: Client-Side Feature Flag Bypass (Token Auto-Injection)
 
-Platforms supporting "continued flow" features auto-append CSRF token to every outbound POST. Access may be whitelist-restricted but if restriction is client-side only → bypass by injecting feature's JSON keys directly into API request.
+Platforms supporting "continued flow" features auto-append CSRF token to every
+outbound POST. Access may be whitelist-restricted but if restriction is
+client-side only → bypass by injecting feature's JSON keys directly into API
+request.
 
 **How to identify:**
 
@@ -22,7 +31,8 @@ Platforms supporting "continued flow" features auto-append CSRF token to every o
 **Exploitation flow:**
 
 1. Discover restricted feature config keys from platform's JSON response
-2. Add keys with modified values to API request for new resource (bypasses client-side whitelist)
+2. Add keys with modified values to API request for new resource (bypasses
+   client-side whitelist)
 3. Configure form/flow to POST to sensitive endpoint:
 
    ```
@@ -31,15 +41,20 @@ Platforms supporting "continued flow" features auto-append CSRF token to every o
    Final URL: /ajax/settings/timeline/review.php?tag_approval_enabled=0&__a=1
    ```
 
-4. Victim interacts with feature → platform's post method sends authenticated POST with victim's CSRF token
+4. Victim interacts with feature → platform's post method sends authenticated
+   POST with victim's CSRF token
 
-**Bonus — CSRF token exfiltration via field naming:** Name form field same as platform's CSRF token field (e.g., `fb_dtsg`) → actual token value included in CSV export → leaks to attacker.
+**Bonus — CSRF token exfiltration via field naming:** Name form field same as
+platform's CSRF token field (e.g., `fb_dtsg`) → actual token value included in
+CSV export → leaks to attacker.
 
 ---
 
 ## Variant 2: Async Dialog/Proxy Endpoint with Attacker-Controlled Redirect
 
-Platform endpoint triggers async POST to internal URL specified by query parameter. Async POST dispatched with user's full auth context including CSRF token.
+Platform endpoint triggers async POST to internal URL specified by query
+parameter. Async POST dispatched with user's full auth context including CSRF
+token.
 
 **Exploitation:**
 
@@ -59,13 +74,15 @@ Platform endpoint triggers async POST to internal URL specified by query paramet
 
 **Fix bypass via double encoding (`%253F` trick):**
 
-If fix restricts parameter to specific path prefix (e.g., `/ads/manage/error/graydisabled/?`):
+If fix restricts parameter to specific path prefix (e.g.,
+`/ads/manage/error/graydisabled/?`):
 
 ```
 /ads/manage/home/?account_id&show_dialog_uri=%2Fads%2Fmanage%2Ferror%2Fgraydisabled%2F%253F%2F..%2F..%2F..%2F..%2F..%2Fsettings%2Femail%2Fadd%2Fsubmit%2F%3Fnew_email%3Dattacker%40evil.com
 ```
 
-`%253F` double-decodes to `?`, async dialog component strips it → `/../` path traversal escapes restricted prefix.
+`%253F` double-decodes to `?`, async dialog component strips it → `/../` path
+traversal escapes restricted prefix.
 
 ---
 
@@ -89,6 +106,9 @@ If fix restricts parameter to specific path prefix (e.g., `/ads/manage/error/gra
 
 ## Notes
 
-- Variant 1: client-side feature restrictions with no server-side enforcement = bypassable by injecting restricted JSON keys to API
-- Variant 2: any platform proxy forwarding authenticated POSTs based on attacker-controlled parameters = CSRF bypass primitive
-- When testing prefix-restricted redirect params, always try double encoding + path traversal before concluding fix complete
+- Variant 1: client-side feature restrictions with no server-side enforcement =
+  bypassable by injecting restricted JSON keys to API
+- Variant 2: any platform proxy forwarding authenticated POSTs based on
+  attacker-controlled parameters = CSRF bypass primitive
+- When testing prefix-restricted redirect params, always try double encoding +
+  path traversal before concluding fix complete

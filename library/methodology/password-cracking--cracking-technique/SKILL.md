@@ -12,9 +12,13 @@ metadata:
 
 # Cracking technique
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Goal: maximize useful recoveries while keeping campaigns reproducible, explainable, and aligned to objective.
+Goal: maximize useful recoveries while keeping campaigns reproducible,
+explainable, and aligned to objective.
 
 ## When this technique applies
 
@@ -38,16 +42,31 @@ Tool-specific flags and commands belong to `offensive-tools/cracking/*` skills.
 
 ## Initial triage
 
-Before launching a campaign, classify the material and choose the smallest strategy that can produce signal fast.
+Before launching a campaign, classify the material and choose the smallest
+strategy that can produce signal fast.
 
-- **Starting state**: are you working with offline hashes, encrypted archives, a password-audit corpus, or a live authentication surface?
-- **First questions**: what is the exact hash or auth format, what objective matters most (audit insight, recovery yield, or single-account recovery), and what contextual candidate sources exist?
-- **Hash-class impact**: slow KDFs (bcrypt, scrypt/yescrypt, PBKDF2, Argon2id) force small, high-precision candidate sets — heavy rule chains and broad masks are non-viable; fast hashes (MD5, NTLM, SHA-1/2) accept large keyspaces. For Wi-Fi handoff prefer unified hash-mode 22000 (WPA-PBKDF2-PMKID+EAPOL); pure WPA3-SAE handshakes have no direct offline PSK-recovery primitive — escalate to transition-mode/downgrade evidence before committing runtime.
-- **Immediate actions**: verify format integrity, split targets by type/salt/context, and rank candidate strategies before spending runtime.
-- **Tool-family direction**: use `john` or format-identification workflows to validate parsing, `hashcat` for scaled offline campaigns, and `hydra` only when the target is a live service and online guessing is explicitly justified.
-- **Escalation rule**: prefer high-signal contextual candidates and rules before broad brute-force or large generic masks.
+- **Starting state**: are you working with offline hashes, encrypted archives, a
+  password-audit corpus, or a live authentication surface?
+- **First questions**: what is the exact hash or auth format, what objective
+  matters most (audit insight, recovery yield, or single-account recovery), and
+  what contextual candidate sources exist?
+- **Hash-class impact**: slow KDFs (bcrypt, scrypt/yescrypt, PBKDF2, Argon2id)
+  force small, high-precision candidate sets — heavy rule chains and broad masks
+  are non-viable; fast hashes (MD5, NTLM, SHA-1/2) accept large keyspaces. For
+  Wi-Fi handoff prefer unified hash-mode 22000 (WPA-PBKDF2-PMKID+EAPOL); pure
+  WPA3-SAE handshakes have no direct offline PSK-recovery primitive — escalate
+  to transition-mode/downgrade evidence before committing runtime.
+- **Immediate actions**: verify format integrity, split targets by
+  type/salt/context, and rank candidate strategies before spending runtime.
+- **Tool-family direction**: use `john` or format-identification workflows to
+  validate parsing, `hashcat` for scaled offline campaigns, and `hydra` only
+  when the target is a live service and online guessing is explicitly justified.
+- **Escalation rule**: prefer high-signal contextual candidates and rules before
+  broad brute-force or large generic masks.
 
-Pick `hashcat` for large GPU campaigns or competitive keyspace. Pick `john` for quick format identification and formats hashcat does not support. Pick `hydra` only when the attack surface is a live service, not a hash dump.
+Pick `hashcat` for large GPU campaigns or competitive keyspace. Pick `john` for
+quick format identification and formats hashcat does not support. Pick `hydra`
+only when the attack surface is a live service, not a hash dump.
 
 ## Agent operating model
 
@@ -61,7 +80,8 @@ The agent should run this loop:
 6. Analyze cracked set and remaining set.
 7. Feed patterns back into next iteration.
 
-Do not scale runtime before confirming hash format correctness, replayability, and campaign telemetry.
+Do not scale runtime before confirming hash format correctness, replayability,
+and campaign telemetry.
 
 ## Objective-driven strategy selection
 
@@ -93,16 +113,22 @@ Use context-first strategy.
    - Confirm legal scope and success criteria.
 
 2. **Target modeling**
-   - Infer likely password construction patterns (language, policy, reuse behaviors, suffix habits).
+   - Infer likely password construction patterns (language, policy, reuse
+     behaviors, suffix habits).
    - Define candidate classes to test in order.
-   - Prefer target-specific and small high-signal corpora plus rules before generic masks.
+   - Prefer target-specific and small high-signal corpora plus rules before
+     generic masks.
 
 3. **Asset engineering**
    - Prepare candidate corpus from contextual and generic sources.
-   - Choose wordlist categories intentionally: leaked-password baselines, default credentials, usernames, pattern-matching, and custom OSINT-derived candidates have different purposes.
+   - Choose wordlist categories intentionally: leaked-password baselines,
+     default credentials, usernames, pattern-matching, and custom OSINT-derived
+     candidates have different purposes.
    - Deduplicate and normalize candidates before execution.
-   - Prepare rules as the default expansion layer: append years/digits/specials, toggle case, leetspeak, and mutate target terms intelligently.
-   - Use masks only for strong known structures or cleanup; do not replace targeted wordlists + rules with broad brute masks.
+   - Prepare rules as the default expansion layer: append years/digits/specials,
+     toggle case, leetspeak, and mutate target terms intelligently.
+   - Use masks only for strong known structures or cleanup; do not replace
+     targeted wordlists + rules with broad brute masks.
 
 4. **Execution orchestration**
    - Run phased campaigns (quick signal pass → focused pass → expansion pass).
@@ -115,7 +141,8 @@ Use context-first strategy.
    - Generate next-pass candidates from observed pattern gaps.
 
 6. **Reporting**
-   - Separate recovered credentials, inferred policy weaknesses, and recommendations.
+   - Separate recovered credentials, inferred policy weaknesses, and
+     recommendations.
    - Report confidence and coverage limits explicitly.
 
 ## Quality gates
@@ -136,8 +163,15 @@ Use context-first strategy.
 
 ## Resources
 
-- [references/wordlist-strategy.md](references/wordlist-strategy.md) — Load when selecting or building contextual wordlists from target behavior and objective.
-- [references/seclists-categories.md](references/seclists-categories.md) — Load when choosing the right SecLists subsets instead of throwing the full corpus at the problem.
-- [references/mask-generation.md](references/mask-generation.md) — Load when password policy or recovered structure suggests mask-based attacks.
-- [references/rule-chaining.md](references/rule-chaining.md) — Load when designing layered rule passes to expand candidates without losing attribution.
-- [references/progressive-cracking.md](references/progressive-cracking.md) — Load when staging multi-pass campaigns, setting stop criteria, and feeding recovered patterns forward.
+- [references/wordlist-strategy.md](references/wordlist-strategy.md) — Load when
+  selecting or building contextual wordlists from target behavior and objective.
+- [references/seclists-categories.md](references/seclists-categories.md) — Load
+  when choosing the right SecLists subsets instead of throwing the full corpus
+  at the problem.
+- [references/mask-generation.md](references/mask-generation.md) — Load when
+  password policy or recovered structure suggests mask-based attacks.
+- [references/rule-chaining.md](references/rule-chaining.md) — Load when
+  designing layered rule passes to expand candidates without losing attribution.
+- [references/progressive-cracking.md](references/progressive-cracking.md) —
+  Load when staging multi-pass campaigns, setting stop criteria, and feeding
+  recovered patterns forward.

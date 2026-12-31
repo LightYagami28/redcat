@@ -25,8 +25,10 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 
 ## When to Use
 
-- When you remember finding something in a previous Claude session but cannot locate it.
-- When starting a new target and want to check if you have prior research on similar tech stacks.
+- When you remember finding something in a previous Claude session but cannot
+  locate it.
+- When starting a new target and want to check if you have prior research on
+  similar tech stacks.
 - When building a personal knowledge base from accumulated hunting sessions.
 - When searching for specific payloads, techniques, or findings from past work.
 
@@ -42,7 +44,8 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 > old chat logs to find what you discussed before."**
 > — Episode 166 [25:55]
 
-After weeks of bug hunting, you accumulate hundreds of Claude sessions containing:
+After weeks of bug hunting, you accumulate hundreds of Claude sessions
+containing:
 
 - Discovered endpoints and API mappings
 - Successful payloads and bypass techniques
@@ -243,5 +246,7 @@ When the user says "search sessions for X" or "have I found X before":
 
 ## References
 
-- Source: [Critical Thinking Ep. 166](http://www.youtube.com/watch?v=qTX9u-EsjmM) [25:55]
-- ripgrep: [https://github.com/BurntSushi/ripgrep](https://github.com/BurntSushi/ripgrep)
+- Source: [Critical Thinking Ep.
+  166](http://www.youtube.com/watch?v=qTX9u-EsjmM) [25:55]
+- ripgrep:
+  [https://github.com/BurntSushi/ripgrep](https://github.com/BurntSushi/ripgrep)

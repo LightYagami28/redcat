@@ -7,14 +7,18 @@ description: 前端 JavaScript 客户端攻击面审计工具。用于审计 Vue
 
 **放弃之前，先谷歌一下如何解决这个问题。**
 
-覆盖前端 JS 项目中除敏感信息、路由守卫和 API 未授权以外的高价值客户端风险。重点找“可由 URL、postMessage、存储、API 响应或用户输入控制并到达危险 sink”的链路。
+覆盖前端 JS 项目中除敏感信息、路由守卫和 API 未授权以外的高价值客户端风险。重点找“可由 URL、postMessage、存储、API
+响应或用户输入控制并到达危险 sink”的链路。
 
 ## 适用边界
 
-- 本 skill **主要适合白盒/灰盒 JS 代码审计**：从源码、bundle、source map、构建产物、一次性抓取的 runtime chunk 中追 source → sink 链路。
-- Chrome MCP/浏览器自动化只用于定点补证，例如确认某路由懒加载的 JS 文件、某按钮触发的 XHR、某 payload 是否到达 DOM；不建议作为“实时持续监听所有异步 JS 并现场审计”的主流程。
+- 本 skill **主要适合白盒/灰盒 JS 代码审计**：从源码、bundle、source map、构建产物、一次性抓取的 runtime chunk
+  中追 source → sink 链路。
+- Chrome MCP/浏览器自动化只用于定点补证，例如确认某路由懒加载的 JS 文件、某按钮触发的 XHR、某 payload 是否到达
+  DOM；不建议作为“实时持续监听所有异步 JS 并现场审计”的主流程。
 - 如果只能通过浏览器看到异步加载代码，先导出资源 URL/HAR 或下载 chunk，再纳入静态审计；不要把短暂运行时观察替代完整证据链。
-- CORS、点击劫持、缺失 `X-Frame-Options`/`frame-ancestors`/CSP **默认不作为漏洞主线**，只在“低优先级加固项/待验证项”中记录，且不得标为高危或严重。
+- CORS、点击劫持、缺失 `X-Frame-Options`/`frame-ancestors`/CSP
+  **默认不作为漏洞主线**，只在“低优先级加固项/待验证项”中记录，且不得标为高危或严重。
 
 ## 审计类别
 
@@ -91,7 +95,8 @@ $.extend(true, {}, queryObject)
 
 - 检查 `package.json`、lockfile 中的前端高危依赖，并记录是否打进生产 bundle。
 - 检查生产是否暴露 `.map`、`.env`、`manifest`、调试面板。
-- HTML/meta/server hint 只用于解释客户端风险，不主动把 CORS、点击劫持、CSP/XFO 缺失列为高危漏洞；若无法看到响应头，标注“需运行时验证/加固项”。
+- HTML/meta/server hint 只用于解释客户端风险，不主动把 CORS、点击劫持、CSP/XFO
+  缺失列为高危漏洞；若无法看到响应头，标注“需运行时验证/加固项”。
 
 ### 7. 可选浏览器/MCP 定点补证
 

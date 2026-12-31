@@ -10,9 +10,13 @@ metadata:
 
 # Go Testing
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-This skill is about writing tests that are **reliable**, **readable**, and **useful as documentation**.
+This skill is about writing tests that are **reliable**, **readable**, and
+**useful as documentation**.
 
 ## When to activate
 
@@ -31,9 +35,12 @@ This skill is about writing tests that are **reliable**, **readable**, and **use
 - Prefer **fakes** (in-memory implementations) over heavy mocks.
 - Use `t.Parallel()` only when the test is truly isolated.
 - Keep test data local and explicit; avoid hidden cross-test coupling.
-- Do not add exported production APIs solely for tests; prefer package seams, interfaces, or local fakes.
-- Pair with `test-driven-development` when implementing persistent code or bug fixes test-first.
-- Pair with `testing-reliability` for mock/timing anti-patterns and `systematic-debugging` when failure attribution is unclear.
+- Do not add exported production APIs solely for tests; prefer package seams,
+  interfaces, or local fakes.
+- Pair with `test-driven-development` when implementing persistent code or bug
+  fixes test-first.
+- Pair with `testing-reliability` for mock/timing anti-patterns and
+  `systematic-debugging` when failure attribution is unclear.
 
 ---
 
@@ -50,7 +57,8 @@ This skill is about writing tests that are **reliable**, **readable**, and **use
 1. Write/adjust focused unit tests first (table + subtests).
 2. Run targeted test selection to confirm behavior quickly.
 3. Add race detector and coverage checks.
-4. For instability, reproduce with repeated runs (`-count`) and isolate state/time dependencies.
+4. For instability, reproduce with repeated runs (`-count`) and isolate
+   state/time dependencies.
 5. Add benchmarks/fuzz tests when behavior or performance risk justifies them.
 
 ---
@@ -69,10 +77,15 @@ This skill is about writing tests that are **reliable**, **readable**, and **use
 
 Load on demand:
 
-- `references/unit-tests.md` — TDD loop, table tests, subtests, parallel subtests
-- `references/helpers-fixtures.md` — helpers, TempDir, Cleanup, testdata, golden files
-- `references/mocking-fakes.md` — interfaces for dependencies, fakes vs mocks, examples
+- `references/unit-tests.md` — TDD loop, table tests, subtests, parallel
+  subtests
+- `references/helpers-fixtures.md` — helpers, TempDir, Cleanup, testdata, golden
+  files
+- `references/mocking-fakes.md` — interfaces for dependencies, fakes vs mocks,
+  examples
 - `references/http-testing.md` — httptest patterns and JSON assertions
 - `references/bench-fuzz.md` — benchmarks and fuzzing best practices
-- `references/coverage-ci.md` — cover profiles, coverpkg notes, CI integration cautions
-- `references/commands.md` — go test command recipes (race, timeout, count, patterns)
+- `references/coverage-ci.md` — cover profiles, coverpkg notes, CI integration
+  cautions
+- `references/commands.md` — go test command recipes (race, timeout, count,
+  patterns)

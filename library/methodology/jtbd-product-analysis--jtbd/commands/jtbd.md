@@ -1,10 +1,13 @@
 # Jobs to Be Done Analysis
 
-Analyze a product, feature, or situation through the Jobs to Be Done framework to understand what customers really want.
+Analyze a product, feature, or situation through the Jobs to Be Done framework
+to understand what customers really want.
 
 ## Instructions
 
-Identify the underlying jobs customers are trying to accomplish, including functional, emotional, and social dimensions. Consider the full context of when and why they "hire" solutions.
+Identify the underlying jobs customers are trying to accomplish, including
+functional, emotional, and social dimensions. Consider the full context of when
+and why they "hire" solutions.
 
 ### Output Format
 

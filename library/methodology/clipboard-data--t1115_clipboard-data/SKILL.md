@@ -34,15 +34,23 @@ severity_boost: {}
 
 # T1115 Clipboard Data
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## High-Level Description
 
-Adversaries may collect data stored in the clipboard from users copying information within or between applications.
+Adversaries may collect data stored in the clipboard from users copying
+information within or between applications.
 
-For example, on Windows adversaries can access clipboard data by using <code>clip.exe</code> or <code>Get-Clipboard</code>. Additionally, adversaries may monitor then replace users’ clipboard with their data (e.g., Transmitted Data Manipulation).
+For example, on Windows adversaries can access clipboard data by using
+<code>clip.exe</code> or <code>Get-Clipboard</code>. Additionally, adversaries
+may monitor then replace users’ clipboard with their data (e.g., Transmitted
+Data Manipulation).
 
-macOS and Linux also have commands, such as <code>pbpaste</code>, to grab clipboard contents.
+macOS and Linux also have commands, such as <code>pbpaste</code>, to grab
+clipboard contents.
 
 ## Kill Chain Phase
 
@@ -62,7 +70,9 @@ macOS and Linux also have commands, such as <code>pbpaste</code>, to grab clipbo
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Utilize Clipboard to store or execute commands from
 
@@ -100,7 +110,8 @@ $(pbpaste)
 
 ### Atomic Test 4: Collect Clipboard Data via VBA
 
-This module copies the data stored in the user's clipboard and writes it to a file, $env:TEMP\atomic_T1115_clipboard_data.txt
+This module copies the data stored in the user's clipboard and writes it to a
+file, $env:TEMP\atomic_T1115_clipboard_data.txt
 
 **Supported Platforms:** windows
 
@@ -117,7 +128,9 @@ Invoke-Maldoc -macroFile "PathToAtomicsFolder\T1115\src\T1115-macrocode.txt" -of
 
 ### Atomic Test 5: Add or copy content to clipboard with xClip
 
-Utilize Linux Xclip to copy history and place in clipboard then output to a history.txt file. Successful execution will capture history and output to a file on disk.
+Utilize Linux Xclip to copy history and place in clipboard then output to a
+history.txt file. Successful execution will capture history and output to a file
+on disk.
 
 **Supported Platforms:** linux
 
@@ -131,11 +144,16 @@ xclip -o > history.txt
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Clipboard Data by examining the target platforms (Linux, macOS, Windows).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Clipboard Data by examining the target platforms (Linux,
+   macOS, Windows).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1115 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1115 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -163,6 +181,8 @@ No specific mitigations documented for this technique.
 - [mining_ruby_reversinglabs](https://blog.reversinglabs.com/blog/mining-for-malicious-ruby-gems)
 - [clip_win_server](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/clip)
 - [MSDN Clipboard](https://msdn.microsoft.com/en-us/library/ms649012)
-- [Operating with EmPyre](https://medium.com/rvrsh3ll/operating-with-empyre-ea764eda3363)
-- [Atomic Red Team - T1115](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1115)
+- [Operating with
+  EmPyre](https://medium.com/rvrsh3ll/operating-with-empyre-ea764eda3363)
+- [Atomic Red Team -
+  T1115](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1115)
 - [MITRE ATT&CK - T1115](https://attack.mitre.org/techniques/T1115)

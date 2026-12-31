@@ -53,15 +53,23 @@ mitre_f3:
 
 # Analyzing Ransomware Network Indicators
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Overview
 
-Before and during ransomware execution, adversaries establish C2 channels, exfiltrate data, and download encryption keys. This skill analyzes Zeek conn.log and NetFlow data to detect beaconing patterns (regular-interval callbacks), connections to known TOR exit nodes, large outbound data transfers, and suspicious DNS activity associated with ransomware families.
+Before and during ransomware execution, adversaries establish C2 channels,
+exfiltrate data, and download encryption keys. This skill analyzes Zeek conn.log
+and NetFlow data to detect beaconing patterns (regular-interval callbacks),
+connections to known TOR exit nodes, large outbound data transfers, and
+suspicious DNS activity associated with ransomware families.
 
 ## When to Use
 
-- When investigating security incidents that require analyzing ransomware network indicators
+- When investigating security incidents that require analyzing ransomware
+  network indicators
 - When building detection rules or threat hunting queries for this domain
 - When SOC analysts need structured procedures for this analysis type
 - When validating security monitoring coverage for related attack techniques
@@ -75,13 +83,20 @@ Before and during ransomware execution, adversaries establish C2 channels, exfil
 
 ## Steps
 
-1. **Parse Connection Logs** — Ingest Zeek conn.log (TSV) or NetFlow records into structured format
-2. **Detect Beaconing Patterns** — Calculate connection interval statistics (mean, stddev, coefficient of variation) to identify periodic callbacks
-3. **Check TOR Exit Node Connections** — Cross-reference destination IPs against current TOR exit node list
-4. **Identify Data Exfiltration** — Flag connections with unusually high outbound byte ratios to external IPs
-5. **Analyze DNS Patterns** — Detect DGA-like domain queries and high-entropy subdomains
-6. **Score and Correlate** — Apply composite risk scoring across all indicator types
-7. **Generate Report** — Produce structured report with timeline and MITRE ATT&CK mapping
+1. **Parse Connection Logs** — Ingest Zeek conn.log (TSV) or NetFlow records
+   into structured format
+2. **Detect Beaconing Patterns** — Calculate connection interval statistics
+   (mean, stddev, coefficient of variation) to identify periodic callbacks
+3. **Check TOR Exit Node Connections** — Cross-reference destination IPs against
+   current TOR exit node list
+4. **Identify Data Exfiltration** — Flag connections with unusually high
+   outbound byte ratios to external IPs
+5. **Analyze DNS Patterns** — Detect DGA-like domain queries and high-entropy
+   subdomains
+6. **Score and Correlate** — Apply composite risk scoring across all indicator
+   types
+7. **Generate Report** — Produce structured report with timeline and MITRE
+   ATT&CK mapping
 
 ## Expected Output
 

@@ -12,9 +12,12 @@ description: >-
 
 ## 0. RELATED ROUTING
 
-- [code-obfuscation-deobfuscation](../code-obfuscation-deobfuscation/SKILL.md) when the VM is a commercial protector (VMProtect/Themida)
-- [symbolic-execution-tools](../symbolic-execution-tools/SKILL.md) when using angr to solve VM-based challenges
-- [anti-debugging-techniques](../anti-debugging-techniques/SKILL.md) when the VM includes anti-debug checks
+- [code-obfuscation-deobfuscation](../code-obfuscation-deobfuscation/SKILL.md)
+  when the VM is a commercial protector (VMProtect/Themida)
+- [symbolic-execution-tools](../symbolic-execution-tools/SKILL.md) when using
+  angr to solve VM-based challenges
+- [anti-debugging-techniques](../anti-debugging-techniques/SKILL.md) when the VM
+  includes anti-debug checks
 
 ### Quick identification
 
@@ -163,7 +166,8 @@ With the custom disassembly, apply standard reverse engineering:
 - Identify input reading (read opcode)
 - Trace data flow from input to comparison
 - Determine success/failure conditions
-- Extract the check logic (often XOR/ADD transformations of input compared against constants)
+- Extract the check logic (often XOR/ADD transformations of input compared
+  against constants)
 
 ---
 

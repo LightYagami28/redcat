@@ -48,9 +48,15 @@ severity_boost:
 
 ## High-Level Description
 
-Adversaries may create a domain account to maintain access to victim systems. Domain accounts are those managed by Active Directory Domain Services where access and permissions are configured across systems and services that are part of that domain. Domain accounts can cover user, administrator, and service accounts. With a sufficient level of access, the <code>net user /add /domain</code> command can be used to create a domain account.
+Adversaries may create a domain account to maintain access to victim systems.
+Domain accounts are those managed by Active Directory Domain Services where
+access and permissions are configured across systems and services that are part
+of that domain. Domain accounts can cover user, administrator, and service
+accounts. With a sufficient level of access, the <code>net user /add
+/domain</code> command can be used to create a domain account.
 
-Such accounts may be used to establish secondary credentialed access that do not require persistent remote access tools to be deployed on the system.
+Such accounts may be used to establish secondary credentialed access that do not
+require persistent remote access tools to be deployed on the system.
 
 ## Kill Chain Phase
 
@@ -71,7 +77,9 @@ Such accounts may be used to establish secondary credentialed access that do not
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Create a new Windows domain admin user
 
@@ -146,17 +154,23 @@ ldapadd -H ldap://#{domain}.#{top_level_domain}:389 -x -D #{admin_user} -w #{adm
 
 **Dependencies:**
 
-- Packages sssd-ad sssd-tools realmd adcli installed and realm available, ldapadd, ldapmodify
+- Packages sssd-ad sssd-tools realmd adcli installed and realm available,
+  ldapadd, ldapmodify
 
 ### Manual Testing
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Domain Account by examining the target platforms (Linux, macOS, Windows).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Domain Account by examining the target platforms (Linux,
+   macOS, Windows).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1136.002 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1136.002 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -166,15 +180,19 @@ Use multi-factor authentication for user and privileged accounts.
 
 ### M1028 Operating System Configuration
 
-Protect domain controllers by ensuring proper security configuration for critical servers.
+Protect domain controllers by ensuring proper security configuration for
+critical servers.
 
 ### M1030 Network Segmentation
 
-Configure access controls and firewalls to limit access to domain controllers and systems used to create and manage accounts.
+Configure access controls and firewalls to limit access to domain controllers
+and systems used to create and manage accounts.
 
 ### M1026 Privileged Account Management
 
-Limit the number of accounts with permissions to create other accounts. Do not allow domain administrator accounts to be used for day-to-day operations that may expose them to potential adversaries on unprivileged systems.
+Limit the number of accounts with permissions to create other accounts. Do not
+allow domain administrator accounts to be used for day-to-day operations that
+may expose them to potential adversaries on unprivileged systems.
 
 ## Detection
 
@@ -194,7 +212,10 @@ Limit the number of accounts with permissions to create other accounts. Do not a
 
 ## References
 
-- [Microsoft User Creation Event](https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4720)
-- [Savill 1999](https://web.archive.org/web/20150511162820/http://windowsitpro.com/windows/netexe-reference)
-- [Atomic Red Team - T1136.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1136.002)
+- [Microsoft User Creation
+  Event](https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4720)
+- [Savill
+  1999](https://web.archive.org/web/20150511162820/http://windowsitpro.com/windows/netexe-reference)
+- [Atomic Red Team -
+  T1136.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1136.002)
 - [MITRE ATT&CK - T1136.002](https://attack.mitre.org/techniques/T1136/002)

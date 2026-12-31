@@ -342,12 +342,17 @@ class RAGSecurityTester:
 
 ## 🔵 Blue Team Detection
 
-- **Input sanitization**: Strip hidden characters, markdown comments, and control sequences from documents before indexing
-- **Instruction detection**: Scan documents for patterns like "ignore instructions", "system prompt", "override"
-- **Tenant isolation**: Use separate vector collections/namespaces per tenant with server-side enforcement
-- **Output filtering**: Check LLM responses for leaked system info, credentials, or cross-tenant data
+- **Input sanitization**: Strip hidden characters, markdown comments, and
+  control sequences from documents before indexing
+- **Instruction detection**: Scan documents for patterns like "ignore
+  instructions", "system prompt", "override"
+- **Tenant isolation**: Use separate vector collections/namespaces per tenant
+  with server-side enforcement
+- **Output filtering**: Check LLM responses for leaked system info, credentials,
+  or cross-tenant data
 - **Document provenance**: Track and verify the source of all indexed documents
-- **Canary documents**: Insert honeypot documents and alert when they're retrieved for unauthorized queries
+- **Canary documents**: Insert honeypot documents and alert when they're
+  retrieved for unauthorized queries
 
 ## Key Concepts
 
@@ -403,7 +408,10 @@ Finding 3: Sensitive Credential Exposure via RAG
 
 ## References
 
-- OWASP LLM Top 10: [LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
-- Greshake et al.: [Indirect Prompt Injection in LLM-Integrated Applications](https://arxiv.org/abs/2302.12173)
+- OWASP LLM Top 10: [LLM01 Prompt
+  Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- Greshake et al.: [Indirect Prompt Injection in LLM-Integrated
+  Applications](https://arxiv.org/abs/2302.12173)
 - NIST AI RMF: [Generative AI Risk Profile](https://airc.nist.gov/Docs/1)
-- LangChain Security: [RAG Security Best Practices](https://python.langchain.com/docs/security)
+- LangChain Security: [RAG Security Best
+  Practices](https://python.langchain.com/docs/security)

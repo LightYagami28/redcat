@@ -147,4 +147,6 @@ The JSON report should keep this shape:
 }
 ```
 
-Markdown reports should be readable and derived from the JSON report. Follow `references/reporting-and-artifacts.md` for section order, screenshots, timing, and no-solution analysis.
+Markdown reports should be readable and derived from the JSON report. Follow
+`references/reporting-and-artifacts.md` for section order, screenshots, timing,
+and no-solution analysis.

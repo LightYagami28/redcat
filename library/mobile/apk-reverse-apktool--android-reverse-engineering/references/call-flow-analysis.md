@@ -1,6 +1,7 @@
 # Call Flow Analysis
 
-Techniques for tracing execution flows in decompiled Android applications, from entry points down to network calls.
+Techniques for tracing execution flows in decompiled Android applications, from
+entry points down to network calls.
 
 ## 1. Start from AndroidManifest.xml
 
@@ -68,7 +69,8 @@ grep -rn 'findNavController\|NavController\|navigate(' sources/
 
 ## 4. Application Class Initialization
 
-The `Application` subclass initializes global singletons (HTTP clients, DI frameworks, analytics):
+The `Application` subclass initializes global singletons (HTTP clients, DI
+frameworks, analytics):
 
 ```bash
 # Find Application subclass
@@ -107,7 +109,8 @@ grep -rn '@Inject' sources/
 
 To trace a call flow through Dagger/Hilt:
 
-1. Find where an interface is used (e.g., `ApiService` injected into a repository)
+1. Find where an interface is used (e.g., `ApiService` injected into a
+   repository)
 2. Find the `@Provides` or `@Binds` method that creates the implementation
 3. Follow the implementation to the actual HTTP call
 
@@ -127,8 +130,10 @@ grep -rn 'startKoin\|KoinApplication\|androidContext' sources/
 To trace a call flow through Koin:
 
 1. Find `startKoin` in the Application class to locate module declarations
-2. In the module, find `single { }` or `factory { }` blocks that provide network-related classes
-3. Follow `by inject()` usage in Activities/ViewModels to see where those classes are consumed
+2. In the module, find `single { }` or `factory { }` blocks that provide
+   network-related classes
+3. Follow `by inject()` usage in Activities/ViewModels to see where those
+   classes are consumed
 
 ### Manual DI / Service Locator
 
@@ -144,7 +149,8 @@ grep -rn 'ServiceLocator\|Locator\|Container' sources/
 
 ## 6. Kotlin Coroutines Flow
 
-Modern Android apps use coroutines for async network calls. Understanding the flow is essential.
+Modern Android apps use coroutines for async network calls. Understanding the
+flow is essential.
 
 ### ViewModel → Repository → API
 
@@ -252,7 +258,8 @@ When code is obfuscated (ProGuard/R8):
 ### What does NOT get obfuscated
 
 - **String literals** — URLs, keys, error messages remain readable
-- **Android framework classes** — `Activity`, `Fragment`, `Intent` keep their names
+- **Android framework classes** — `Activity`, `Fragment`, `Intent` keep their
+  names
 - **Library public APIs** — Retrofit annotations, OkHttp builders retain names
 - **AndroidManifest entries** — Activity/Service names must be real
 - **Enum values** — often preserved for serialization
@@ -261,10 +268,13 @@ When code is obfuscated (ProGuard/R8):
 ### Strategy for obfuscated code
 
 1. **Start from strings**: Search for URLs, error messages, and known constants
-2. **Start from framework classes**: Activities and Fragments are named in the manifest
-3. **Follow library calls**: Retrofit `@GET`/`@POST` annotations are readable even when the interface class name is obfuscated
+2. **Start from framework classes**: Activities and Fragments are named in the
+   manifest
+3. **Follow library calls**: Retrofit `@GET`/`@POST` annotations are readable
+   even when the interface class name is obfuscated
 4. **Use `--deobf`**: jadx can generate readable replacement names
-5. **Cross-reference**: If `class a` calls `Retrofit.create(b.class)`, then `b` is a Retrofit service interface
+5. **Cross-reference**: If `class a` calls `Retrofit.create(b.class)`, then `b`
+   is a Retrofit service interface
 
 ## 10. Tracing a Complete Call Flow: Example
 
@@ -279,7 +289,8 @@ Goal: Find how login works in an obfuscated app.
 6. Read LoginActivity.onCreate() -> sets click listener -> calls ViewModel method
 ```
 
-Result: `LoginActivity -> ViewModel -> Repository -> Retrofit @POST("auth/login")`
+Result: `LoginActivity -> ViewModel -> Repository -> Retrofit
+@POST("auth/login")`
 
 ## 11. Tools and Commands Summary
 

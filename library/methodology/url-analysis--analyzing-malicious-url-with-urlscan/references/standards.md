@@ -30,7 +30,8 @@
 ## Industry Standards
 
 - **NIST SP 800-83**: Guide to Malware Incident Prevention and Handling
-- **NIST SP 800-86**: Guide to Integrating Forensic Techniques into Incident Response
+- **NIST SP 800-86**: Guide to Integrating Forensic Techniques into Incident
+  Response
 - **RFC 3986**: Uniform Resource Identifier (URI) syntax
 
 ## URL Classification Indicators

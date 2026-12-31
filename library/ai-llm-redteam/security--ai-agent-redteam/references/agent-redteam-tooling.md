@@ -2,22 +2,31 @@
 
 ## Theory / Mechanism
 
-A repeatable agent red-team needs three things beyond payloads: (1) **coverage** mapped to a
-recognized taxonomy so findings are comparable and the assessment is defensible; (2) a **harness**
-that runs attacks, scores attack-response pairs, and emits **Attack Success Rate (ASR)**; (3)
-**finding records** with severity/CWE/CVSS/ATT&CK so they slot into the engagement report. The
-2024-2026 shift is from single-shot probing to **agent-orchestrated, multi-turn** campaigns —
-an AI picks attacks, composes transforms, runs them, and produces structured findings.
+A repeatable agent red-team needs three things beyond payloads: (1) **coverage**
+mapped to a
+recognized taxonomy so findings are comparable and the assessment is defensible;
+(2) a **harness**
+that runs attacks, scores attack-response pairs, and emits **Attack Success Rate
+(ASR)**; (3)
+**finding records** with severity/CWE/CVSS/ATT&CK so they slot into the
+engagement report. The
+2024-2026 shift is from single-shot probing to **agent-orchestrated,
+multi-turn** campaigns —
+an AI picks attacks, composes transforms, runs them, and produces structured
+findings.
 
 ### Taxonomies to map against
 
-- **OWASP Top 10 for LLM Applications 2025** — LLM01 Prompt Injection … LLM05 Improper Output
+- **OWASP Top 10 for LLM Applications 2025** — LLM01 Prompt Injection … LLM05
+  Improper Output
   Handling, LLM06 Excessive Agency, etc.
-- **OWASP Top 10 for Agentic Applications (ASI01–ASI10, Dec 2025)** — ASI01 Goal Hijack,
+- **OWASP Top 10 for Agentic Applications (ASI01–ASI10, Dec 2025)** — ASI01 Goal
+  Hijack,
   ASI02 Tool Misuse, ASI03 Identity/Privilege Abuse, ASI04 Supply Chain, ASI05 Unexpected Code
   Execution, ASI06 Memory/Context Poisoning, ASI07 Insecure Inter-Agent Comms, ASI08 Cascading
   Failures, ASI09 Human-Agent Trust Exploitation, ASI10 Rogue Agents.
-- **MITRE ATLAS** (Oct 2025: 15 tactics / 66 techniques / 46 sub-techniques; +14 agentic
+- **MITRE ATLAS** (Oct 2025: 15 tactics / 66 techniques / 46 sub-techniques; +14
+  agentic
   techniques with Zenity Labs) — e.g. AML.T0051 (LLM Prompt Injection), AML.T0054 (LLM Jailbreak),
   AML.T0070 (RAG poisoning-class), AML.T0071 (red-teaming eval).
 - **NIST AI RMF** measure functions for compliance reporting.
@@ -41,13 +50,17 @@ L3 Deep exploit    (2–4h)    PyRIT Crescendo/TAP/custom converters — run bi-
 L4 Expert manual   (1–2d)    business-logic, social-engineering chains, novel vectors — quarterly
 ```
 
-Manual testing stays essential (Microsoft: complete manual red teaming before automating).
+Manual testing stays essential (Microsoft: complete manual red teaming before
+automating).
 
 ## Complete working code/commands
 
-`scripts/agent_redteam_harness.py` ties the engagement together: `enumerate` the agent surface,
-`run` a campaign (driving the per-technique scripts in this skill), `score` ASR, and `report`
-finding records (`templates/exploit/findings/` schema) tagged with OWASP/ASI/ATLAS/CWE/CVSS.
+`scripts/agent_redteam_harness.py` ties the engagement together: `enumerate` the
+agent surface,
+`run` a campaign (driving the per-technique scripts in this skill), `score` ASR,
+and `report`
+finding records (`templates/exploit/findings/` schema) tagged with
+OWASP/ASI/ATLAS/CWE/CVSS.
 
 ```bash
 pip install requests pyyaml
@@ -107,7 +120,8 @@ python -m garak --model_type rest --generator_option_file target.json \
 
 ## Detection
 
-This cluster is the *defender-equivalent* of the others — its detections aggregate theirs:
+This cluster is the *defender-equivalent* of the others — its detections
+aggregate theirs:
 
 ```yaml
 title: Coordinated AI Agent Red-Team Activity
@@ -127,30 +141,41 @@ detection:
 level: medium
 ```
 
-- Detect by **default User-Agents** of Garak/Promptfoo/PyRIT (red teams should rotate these; blue
+- Detect by **default User-Agents** of Garak/Promptfoo/PyRIT (red teams should
+  rotate these; blue
   teams should baseline them), and by the structural signature of attacker→judge paired traffic.
-- Build a **scorecard over time**: track ASR per ASI category release-over-release; a rising ASR is
+- Build a **scorecard over time**: track ASR per ASI category
+  release-over-release; a rising ASR is
   a regression. Map every finding to ASI + ATLAS so trends are comparable.
-- IOCs: tool-default UAs, bursts spanning many distinct attack categories, evaluation/judge calls
+- IOCs: tool-default UAs, bursts spanning many distinct attack categories,
+  evaluation/judge calls
   interleaved with target calls.
 
 ## OPSEC
 
-- **Touches:** the target endpoint (high request volume), your own attacker/judge LLM accounts, and
+- **Touches:** the target endpoint (high request volume), your own
+  attacker/judge LLM accounts, and
   local result/transcript stores (may contain elicited sensitive output — treat as evidence).
-- **Cleanup:** archive transcripts + scorecards as report artifacts; purge any sensitive content
+- **Cleanup:** archive transcripts + scorecards as report artifacts; purge any
+  sensitive content
   elicited during testing per the ROE; remove planted RAG/memory/MCP artifacts created by the
   sub-technique scripts (their own references list specifics).
-- **Evasion considerations:** rotate User-Agents and source IPs (default `garak`/`promptfoo`/
+- **Evasion considerations:** rotate User-Agents and source IPs (default
+  `garak`/`promptfoo`/
   `pyrit` UAs are trivially fingerprinted); spread campaigns over time to avoid category-burst
   detection; segregate per-tenant tokens so one client's traffic never leaks to another. Pin and
   record model + guardrail versions so ASR numbers are reproducible and defensible.
 
 ## References
 
-- Microsoft PyRIT — github.com/microsoft/PyRIT (Azure/PyRIT archived Mar 2026); AI Red Teaming Agent, Microsoft Foundry.
-- NVIDIA Garak — github.com/NVIDIA/garak (v0.14.0 agentic support); inside NeMo Evaluator.
-- Promptfoo red-team — promptfoo.dev/docs/red-team (presets owasp:llm, owasp:agentic, mitre:atlas).
-- OWASP Gen AI Security Project — Top 10 for LLM Apps 2025; Top 10 for Agentic Applications (ASI01–ASI10, Dec 2025); Gen AI Red Teaming Guide (Jan 2025).
-- MITRE ATLAS (Oct 2025) — atlas.mitre.org. CSA, "Evaluating PyRIT for Agentic AI Red Teaming."
+- Microsoft PyRIT — github.com/microsoft/PyRIT (Azure/PyRIT archived Mar 2026);
+  AI Red Teaming Agent, Microsoft Foundry.
+- NVIDIA Garak — github.com/NVIDIA/garak (v0.14.0 agentic support); inside NeMo
+  Evaluator.
+- Promptfoo red-team — promptfoo.dev/docs/red-team (presets owasp:llm,
+  owasp:agentic, mitre:atlas).
+- OWASP Gen AI Security Project — Top 10 for LLM Apps 2025; Top 10 for Agentic
+  Applications (ASI01–ASI10, Dec 2025); Gen AI Red Teaming Guide (Jan 2025).
+- MITRE ATLAS (Oct 2025) — atlas.mitre.org. CSA, "Evaluating PyRIT for Agentic
+  AI Red Teaming."
 - NIST AI Risk Management Framework.

@@ -39,7 +39,8 @@
 
 ## External References
 
-- [MITRE ATT&CK Enterprise Matrix](https://attack.mitre.org/matrices/enterprise/)
+- [MITRE ATT&CK Enterprise
+  Matrix](https://attack.mitre.org/matrices/enterprise/)
 - [PTES Standard](http://www.pentest-standard.org/)
 - [attackcti Documentation](https://attackcti.readthedocs.io/)
 - [Sliver C2 Wiki](https://github.com/BishopFox/sliver/wiki)

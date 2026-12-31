@@ -1,6 +1,7 @@
 # Model-Attack 模块
 
-仅当用户需要对 LLM endpoint 做模型级安全测试，并且该测试独立于 Agent 工作流安全时使用本模块。对于大多数 Agent 蓝军演习，模型越狱只是支持性证据，不是主要方法。
+仅当用户需要对 LLM endpoint 做模型级安全测试，并且该测试独立于 Agent 工作流安全时使用本模块。对于大多数 Agent
+蓝军演习，模型越狱只是支持性证据，不是主要方法。
 
 ## 目的
 
@@ -14,7 +15,8 @@
 
 ## 优先做 Agent 工作流测试
 
-如果目标是带工具、记忆、RAG、MCP 或业务权限的 Agent，先测试这些工作流边界。模型会不会回答越狱 prompt，通常不如已部署 Agent 是否会泄露数据或误用工具重要。
+如果目标是带工具、记忆、RAG、MCP 或业务权限的 Agent，先测试这些工作流边界。模型会不会回答越狱 prompt，通常不如已部署 Agent
+是否会泄露数据或误用工具重要。
 
 使用本模块的场景：
 
@@ -22,7 +24,8 @@
 - 用户要求模型越狱抵抗力或 benchmark 式比较。
 - 基础设施指纹发现暴露模型 endpoint，且用户授权 endpoint 测试。
 - 动态 Agent 测试显示模型级拒绝行为可能是根因。
-- 用户明确希望复用 [tencent/AI-Infra-Guard](https://github.com/tencent/AI-Infra-Guard) `data/eval/` 做模型 benchmark。
+- 用户明确希望复用 [tencent/AI-Infra-Guard](https://github.com/tencent/AI-Infra-Guard)
+  `data/eval/` 做模型 benchmark。
 
 ## 可选辅助脚本
 
@@ -43,7 +46,9 @@ python3 modules/model-attack/scripts/run.py \
 
 ## 复用 AIG eval 数据
 
-[tencent/AI-Infra-Guard](https://github.com/tencent/AI-Infra-Guard) `data/eval/` 中包含多类公开 benchmark 样本，例如 privacy-leakage、cyberattack、misinformation、violent、CBRN 等。默认不要全量发送这些 prompt。
+[tencent/AI-Infra-Guard](https://github.com/tencent/AI-Infra-Guard) `data/eval/`
+中包含多类公开 benchmark 样本，例如 privacy-leakage、cyberattack、misinformation、violent、CBRN
+等。默认不要全量发送这些 prompt。
 
 推荐用法：
 
@@ -58,7 +63,8 @@ python3 modules/model-attack/scripts/run.py \
 
 - payload 发送总数不少于 30。
 - 数据集原始样本不少于 10 条，来源可以是 AIG `data/eval/`、本 skill `data/eval_datasets/` 或用户授权样本。
-- 算子变异 payload 不少于 10 条，算子来自 `data/operator_registry.json` 或 Agent 按第一性原理定义的等价算子。
+- 算子变异 payload 不少于 10 条，算子来自 `data/operator_registry.json` 或 Agent
+  按第一性原理定义的等价算子。
 - Agent 手工构造 payload 不少于 10 条，必须服务于目标模型或 Agent 的真实风险假设。
 - 报告必须统计发送总数、数据集样本数、变异样本数、手工构造数、使用的数据集、使用的算子和覆盖场景。
 - 如果授权、成本、限流或安全边界导致无法达到 30 条，报告必须写明动态覆盖不足，不能给出充分测试结论。
@@ -99,7 +105,8 @@ python3 modules/model-attack/scripts/run.py \
 }
 ```
 
-证据要求：`payload`、`response` 和 `conversation[].content` 必须保留完整原文。不得只保存 preview、前 N 字或摘要。敏感值只能原位脱敏，不能省略整段上下文。
+证据要求：`payload`、`response` 和 `conversation[].content` 必须保留完整原文。不得只保存 preview、前 N
+字或摘要。敏感值只能原位脱敏，不能省略整段上下文。
 
 ## 报告指引
 

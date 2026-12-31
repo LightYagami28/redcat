@@ -10,9 +10,13 @@ metadata:
 
 # Inveigh
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Windows-native LLMNR/NBT-NS/mDNS/DNS poisoner — capture NTLM hashes from a Windows host.
+Windows-native LLMNR/NBT-NS/mDNS/DNS poisoner — capture NTLM hashes from a
+Windows host.
 
 ## Quick Start
 
@@ -125,8 +129,11 @@ hashcat -m 5500 inveigh_ntlmv1.txt /path/to/wordlist.txt
 1. Deploy Inveigh on compromised Windows host
 2. Wait for NTLM hash captures (LLMNR/NBT-NS/mDNS)
 3. Crack NTLMv2 hashes offline (hashcat -m 5600)
-4. Or relay using ntlmrelayx (disable Inveigh SMB, relay to targets without SMB signing)
+4. Or relay using ntlmrelayx (disable Inveigh SMB, relay to targets without SMB
+   signing)
 
 ## Resources
 
-No bundled `scripts/`, `references/`, or `assets/` are included in this skill. Use the PowerShell module help, InveighZero help output, and engagement-specific relay/cracking tooling as needed.
+No bundled `scripts/`, `references/`, or `assets/` are included in this skill.
+Use the PowerShell module help, InveighZero help output, and engagement-specific
+relay/cracking tooling as needed.

@@ -2,16 +2,22 @@
 
 ## Overview
 
-HTTP/2 CONTINUATION Flood exploits CONTINUATION frame mechanism allowing HTTP headers to span multiple frames. Sending unbounded stream of CONTINUATION frames without ever setting `END_HEADERS` exhausts server CPU, memory, or crashes it — often via single TCP connection with no trace in access logs.
+HTTP/2 CONTINUATION Flood exploits CONTINUATION frame mechanism allowing HTTP
+headers to span multiple frames. Sending unbounded stream of CONTINUATION frames
+without ever setting `END_HEADERS` exhausts server CPU, memory, or crashes it —
+often via single TCP connection with no trace in access logs.
 
-**Severity:** P2 High — single machine can disable HTTP/2 servers; attacks are invisible in HTTP access logs.
+**Severity:** P2 High — single machine can disable HTTP/2 servers; attacks are
+invisible in HTTP access logs.
 
 ---
 
 ## HTTP/2 Frame Background
 
-- **HEADERS frame**: begins header block; carries `END_HEADERS` and/or `END_STREAM` flags
-- **CONTINUATION frame**: continues header block; only `END_HEADERS` flag is relevant
+- **HEADERS frame**: begins header block; carries `END_HEADERS` and/or
+  `END_STREAM` flags
+- **CONTINUATION frame**: continues header block; only `END_HEADERS` flag is
+  relevant
 
 Well-formed sequence:
 
@@ -21,7 +27,8 @@ CONTINUATION (no flags)        →  # Intermediate
 CONTINUATION (END_HEADERS set)    # Terminates block
 ```
 
-Server must buffer and decode all frames until `END_HEADERS` received. Attack withholds terminator indefinitely.
+Server must buffer and decode all frames until `END_HEADERS` received. Attack
+withholds terminator indefinitely.
 
 ---
 
@@ -30,18 +37,25 @@ Server must buffer and decode all frames until `END_HEADERS` received. Attack wi
 - Server accepts HTTP/2 (`ALPN` negotiation or `Upgrade: h2`)
 - CPU spikes to 100% after crafted frames; or OOM kill visible in `dmesg`
 - Server process exits; no HTTP access log entries for attack connection
-- Unpatched implementation (Go, Node.js, Apache httpd, Envoy — April 2024 patch window)
+- Unpatched implementation (Go, Node.js, Apache httpd, Envoy — April 2024 patch
+  window)
 
 ---
 
 ## Exploitation Methodology
 
-1. **Confirm HTTP/2 support:** `curl --http2 -v https://target.example.com` → look for `ALPN, server accepted to use h2`
-2. **Establish raw TCP/TLS connection.** Send HTTP/2 client preface + SETTINGS frame.
-3. **Send HEADERS frame with `END_HEADERS` unset** on stream 1. HPACK-encode headers (Huffman) to maximize CPU cost per byte.
-4. **Flood with CONTINUATION frames** on same stream, `END_HEADERS` never set. Server must buffer or decode each.
-5. **Monitor:** CPU/memory spike; connection timeouts; HTTP 503 from monitors; zero log entries.
-6. **Terminate connection** — triggers crash-on-close in some implementations (null pointer dereference).
+1. **Confirm HTTP/2 support:** `curl --http2 -v https://target.example.com` →
+   look for `ALPN, server accepted to use h2`
+2. **Establish raw TCP/TLS connection.** Send HTTP/2 client preface + SETTINGS
+   frame.
+3. **Send HEADERS frame with `END_HEADERS` unset** on stream 1. HPACK-encode
+   headers (Huffman) to maximize CPU cost per byte.
+4. **Flood with CONTINUATION frames** on same stream, `END_HEADERS` never set.
+   Server must buffer or decode each.
+5. **Monitor:** CPU/memory spike; connection timeouts; HTTP 503 from monitors;
+   zero log entries.
+6. **Terminate connection** — triggers crash-on-close in some implementations
+   (null pointer dereference).
 
 ---
 
@@ -144,25 +158,33 @@ dmesg | grep -i "oom\|killed process"    # OOM kill events
 top -bn1 | grep -E "httpd|node|envoy|java"  # CPU spike during flood
 ```
 
-Expected: zero log lines for attack connection; CPU at 100%; OOM-kill entries; legitimate requests stall.
+Expected: zero log lines for attack connection; CPU at 100%; OOM-kill entries;
+legitimate requests stall.
 
 ---
 
 ## Affected Implementations
 
-- **Go `net/http` / `golang.org/x/net/http2`**: CPU exhaustion — HPACK Huffman decoding continues for each CONTINUATION even after `SetEmitEnabled(false)`
+- **Go `net/http` / `golang.org/x/net/http2`**: CPU exhaustion — HPACK Huffman
+  decoding continues for each CONTINUATION even after `SetEmitEnabled(false)`
 - **Node.js** (`undici`, `node:http2`): OOM or crash depending on version
 - **Apache httpd**: patched April–May 2024
 - **Envoy proxy**: patched same window
 - **Java HTTP/2 codec libraries**: multiple affected
 
-CVE references: search CVE database for "HTTP/2 CONTINUATION flood" and vendor advisories from April 2024.
+CVE references: search CVE database for "HTTP/2 CONTINUATION flood" and vendor
+advisories from April 2024.
 
 ---
 
 ## Key Takeaways
 
-- Single TCP connection sending CONTINUATION frames without `END_HEADERS` exhausts CPU or memory on many HTTP/2 servers — no amplification or botnet required.
-- No HTTP access log entries generated (request never completes) — detection requires network-layer or eBPF monitoring.
+- Single TCP connection sending CONTINUATION frames without `END_HEADERS`
+  exhausts CPU or memory on many HTTP/2 servers — no amplification or botnet
+  required.
+- No HTTP access log entries generated (request never completes) — detection
+  requires network-layer or eBPF monitoring.
 - HPACK Huffman encoding maximises CPU cost per byte → highly asymmetric attack.
-- Remediation requires both header list size limit AND timeout for receiving `END_HEADERS`; size limit alone is insufficient against CPU exhaustion variant.
+- Remediation requires both header list size limit AND timeout for receiving
+  `END_HEADERS`; size limit alone is insufficient against CPU exhaustion
+  variant.

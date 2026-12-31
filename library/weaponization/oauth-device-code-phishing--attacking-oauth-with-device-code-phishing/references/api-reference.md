@@ -24,7 +24,9 @@
 | `client_id` | same as request |
 | `device_code` | from device-code response |
 
-Poll responses: `authorization_pending`, `slow_down`, `expired_token`, `authorization_declined`, or success (`access_token`, `refresh_token`, `id_token`).
+Poll responses: `authorization_pending`, `slow_down`, `expired_token`,
+`authorization_declined`, or success (`access_token`, `refresh_token`,
+`id_token`).
 
 ## Common first-party client IDs
 
@@ -57,4 +59,5 @@ Poll responses: `authorization_pending`, `slow_down`, `expired_token`, `authoriz
 | `roadrecon gather` | Dump directory to local DB. |
 | `roadrecon gui` | Browse enumerated tenant data. |
 
-Source: <https://github.com/rvrsh3ll/TokenTactics> , <https://github.com/dirkjanm/ROADtools> , RFC 8628.
+Source: <https://github.com/rvrsh3ll/TokenTactics> ,
+<https://github.com/dirkjanm/ROADtools> , RFC 8628.

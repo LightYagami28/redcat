@@ -2,7 +2,9 @@
 
 ## Overview
 
-Automates WPA/WPA2 wireless security assessment: monitor mode management, network scanning, handshake/PMKID capture, and offline cracking via aircrack-ng and hashcat subprocess wrappers.
+Automates WPA/WPA2 wireless security assessment: monitor mode management,
+network scanning, handshake/PMKID capture, and offline cracking via aircrack-ng
+and hashcat subprocess wrappers.
 
 ## Dependencies
 

@@ -1,6 +1,7 @@
 # Language Patterns — C, Rust, Go Dispatchers
 
-Per-language dispatcher skeletons. SSN resolution via RecycledGate; trampolines target `syscall;ret` gadget in ntdll.
+Per-language dispatcher skeletons. SSN resolution via RecycledGate; trampolines
+target `syscall;ret` gadget in ntdll.
 
 ## Table of Contents
 
@@ -261,7 +262,8 @@ pub const H_NT_ALLOCATE_VIRTUAL_MEMORY: u64 = seeded_hash(b"NtAllocateVirtualMem
 pub const H_NT_CREATE_THREAD_EX: u64 = seeded_hash(b"NtCreateThreadEx");
 ```
 
-Cargo feature gate SSE/AVX when building implants: `default-features = false, features = ["small"]`. Strip with `cargo-strip` + `llvm-objcopy --strip-all`.
+Cargo feature gate SSE/AVX when building implants: `default-features = false,
+features = ["small"]`. Strip with `cargo-strip` + `llvm-objcopy --strip-all`.
 
 ---
 
@@ -302,7 +304,8 @@ TEXT ·reCycall(SB), NOSPLIT, $0-40
     RET
 ```
 
-`NOSPLIT` is critical: the Go runtime's stack-growth preamble would corrupt the trampoline's ABI state.
+`NOSPLIT` is critical: the Go runtime's stack-growth preamble would corrupt the
+trampoline's ABI state.
 
 ### Init (Go side)
 
@@ -361,9 +364,12 @@ func (r *RecycledGate) Dispatch(hash uint64, args ...uintptr) uint32 {
 
 **Go-specific caveats**:
 
-- `NOSPLIT` budget is ~768 bytes of trampoline stack use. `sub sp, 0xB8` = 0xB8 = 184 bytes — fine.
-- Do not call any non-`NOSPLIT` function from the trampoline. That includes `panic`, `print`, anything from the `runtime` package.
-- The race detector (`-race`) will see unknown memory writes and complain about the ntdll read. Build implants with race detector off.
+- `NOSPLIT` budget is ~768 bytes of trampoline stack use. `sub sp, 0xB8` = 0xB8
+  = 184 bytes — fine.
+- Do not call any non-`NOSPLIT` function from the trampoline. That includes
+  `panic`, `print`, anything from the `runtime` package.
+- The race detector (`-race`) will see unknown memory writes and complain about
+  the ntdll read. Build implants with race detector off.
 
 ---
 
@@ -385,19 +391,27 @@ All three languages follow the same logic:
 6. Return (TABLE, gadget)
 ```
 
-The filter is always "starts with Zw", not "Nt", to avoid duplicate entries (every syscall has both a Zw*and Nt* export pointing to the same stub).
+The filter is always "starts with Zw", not "Nt", to avoid duplicate entries
+(every syscall has both a Zw*and Nt* export pointing to the same stub).
 
 ---
 
 ## 5. Per-gate SSN resolvers in C / Rust / Go
 
-The **trampoline is identical** across all five gates (§1/§2/§3 above) — it takes `(ssn, gadget, args...)` and doesn't care how the SSN was resolved. Only the *resolver* function changes. Below: drop-in replacements for `RecycledGate_Init`'s lookup path, one per gate.
+The **trampoline is identical** across all five gates (§1/§2/§3 above) — it
+takes `(ssn, gadget, args...)` and doesn't care how the SSN was resolved. Only
+the *resolver* function changes. Below: drop-in replacements for
+`RecycledGate_Init`'s lookup path, one per gate.
 
-All three languages share the same gate logic; the code diverges only on syntax. Full C skeletons are given; Rust/Go reduce to the same structure with language-appropriate primitives (slices instead of raw pointers, `unsafe.Pointer` casts in Go, `*const u8` in Rust).
+All three languages share the same gate logic; the code diverges only on syntax.
+Full C skeletons are given; Rust/Go reduce to the same structure with
+language-appropriate primitives (slices instead of raw pointers,
+`unsafe.Pointer` casts in Go, `*const u8` in Rust).
 
 ### 5.1 Hell's Gate
 
-Reads the SSN from the 32-bit immediate at `stub + 4`. Works only on unhooked stubs.
+Reads the SSN from the 32-bit immediate at `stub + 4`. Works only on unhooked
+stubs.
 
 **C**:
 
@@ -433,7 +447,9 @@ func hellsGate(stub uintptr) (uint32, bool) {
 
 ### 5.2 Halo's Gate
 
-When the direct stub is hooked, walk stubs at ±N × 0x20 offsets until an unhooked neighbor is found. SSN is derived from the neighbor's SSN by subtracting/adding the walk distance.
+When the direct stub is hooked, walk stubs at ±N × 0x20 offsets until an
+unhooked neighbor is found. SSN is derived from the neighbor's SSN by
+subtracting/adding the walk distance.
 
 **C**:
 
@@ -498,11 +514,15 @@ func halosGate(stub uintptr, maxWalk int) (uint32, bool) {
 }
 ```
 
-**Gotcha**: on heavily hooked builds (Defender for Endpoint ≥ 2022 hooks *all* Nt* stubs), `max_walk` becomes unbounded without success. Cap at ~32 and fall through to RecycledGate.
+**Gotcha**: on heavily hooked builds (Defender for Endpoint ≥ 2022 hooks *all*
+Nt* stubs), `max_walk` becomes unbounded without success. Cap at ~32 and fall
+through to RecycledGate.
 
 ### 5.3 Tartarus' Gate
 
-Extends Halo's by accepting additional hook prologues. Recognizes `E9 rel32` (JMP), `FF 25 rel32` (indirect JMP), and preserves the neighbor-walk fallback. Most EDRs that defeat Halo's also defeat Tartarus — treat as legacy.
+Extends Halo's by accepting additional hook prologues. Recognizes `E9 rel32`
+(JMP), `FF 25 rel32` (indirect JMP), and preserves the neighbor-walk fallback.
+Most EDRs that defeat Halo's also defeat Tartarus — treat as legacy.
 
 **C** (only the pattern-extension; wire the rest like Halo's):
 
@@ -528,15 +548,21 @@ static int is_clean_or_resolvable(uint8_t *p, uint32_t *ssn_out) {
 }
 ```
 
-The Rust and Go variants follow the same shape — replace raw pointer arithmetic with `offset`/`unsafe.Pointer(uintptr)` respectively.
+The Rust and Go variants follow the same shape — replace raw pointer arithmetic
+with `offset`/`unsafe.Pointer(uintptr)` respectively.
 
 ### 5.4 FreshyCalls
 
-Same init as RecycledGate (§1/§2/§3 already shown) but without the Zw↔Nt alias expansion and without gadget caching. Use the RecycledGate init code and delete the alias-insertion and gadget-search sections; you now have FreshyCalls.
+Same init as RecycledGate (§1/§2/§3 already shown) but without the Zw↔Nt alias
+expansion and without gadget caching. Use the RecycledGate init code and delete
+the alias-insertion and gadget-search sections; you now have FreshyCalls.
 
 ### 5.5 HWSyscall (hardware breakpoint)
 
-Kind of a different beast — relies on VEH + DR0-3 instead of stub reading. The resolver function is absent; dispatch is redirected by the VEH handler itself. Not reducible to a drop-in resolver. See `edr-evasion` skill for the HWBP pattern when relevant.
+Kind of a different beast — relies on VEH + DR0-3 instead of stub reading. The
+resolver function is absent; dispatch is redirected by the VEH handler itself.
+Not reducible to a drop-in resolver. See `edr-evasion` skill for the HWBP
+pattern when relevant.
 
 ### Composing resolvers with a fallback chain
 
@@ -553,7 +579,9 @@ uint32_t resolve_ssn(void *stub) {
 }
 ```
 
-The modern choice is still **RecycledGate as the sole resolver** (hook-immune, O(1) after init). Keep the fallback chain only if you need resilience on unusual builds or you're targeting a mixed fleet.
+The modern choice is still **RecycledGate as the sole resolver** (hook-immune,
+O(1) after init). Keep the fallback chain only if you need resilience on unusual
+builds or you're targeting a mixed fleet.
 
 ---
 
@@ -563,7 +591,10 @@ Plaintext API names are the most triage-friendly IOC. Remove them.
 
 ### Compile-time seeded hash
 
-FNV-1a with a build-time seed. In C use `-D FNV_SEED=0x...` and a constexpr-equivalent macro; in Rust use a `const fn`; in Go, a build-tag-controlled const. Regenerate the seed per build: `-DFNV_SEED=0x$(openssl rand -hex 8)`.
+FNV-1a with a build-time seed. In C use `-D FNV_SEED=0x...` and a
+constexpr-equivalent macro; in Rust use a `const fn`; in Go, a
+build-tag-controlled const. Regenerate the seed per build:
+`-DFNV_SEED=0x$(openssl rand -hex 8)`.
 
 At call sites, only hex literals appear:
 
@@ -573,7 +604,8 @@ reCycall(rg.ssn[0xA1B2C3D4DEADBEEF], ...);   // hash of "NtAllocateVirtualMemory
 
 ### String table encryption (runtime)
 
-If you need the plaintext name at some point (e.g., for logging in a debug build), store it XOR-encoded:
+If you need the plaintext name at some point (e.g., for logging in a debug
+build), store it XOR-encoded:
 
 ```c
 #define XR(key, str) { /* array of str[i] ^ key[i%N] */ }
@@ -591,9 +623,14 @@ Release builds drop these entirely via `#if DBG`.
 
 ## 7. Arg-count variants
 
-The trampoline above handles up to ~11 args (shift logic covers 5 register args + 6 stack args = 11). For `NtCreateThreadEx` (11 args) or larger, the copy loop must extend.
+The trampoline above handles up to ~11 args (shift logic covers 5 register args
++ 6 stack args = 11). For `NtCreateThreadEx` (11 args) or larger, the copy loop
+must extend.
 
-Pragmatic approach: generate fixed-size variants `reCycall4`, `reCycall6`, `reCycall11`, `reCycall18`, each with exact stack-copy unrolled. Compilers optimize fixed sizes better, and the reduced dispatcher size keeps each trampoline a clean 20-30 lines of asm.
+Pragmatic approach: generate fixed-size variants `reCycall4`, `reCycall6`,
+`reCycall11`, `reCycall18`, each with exact stack-copy unrolled. Compilers
+optimize fixed sizes better, and the reduced dispatcher size keeps each
+trampoline a clean 20-30 lines of asm.
 
 **Validation panel** (run after any dispatcher change):
 
@@ -605,17 +642,22 @@ Pragmatic approach: generate fixed-size variants `reCycall4`, `reCycall6`, `reCy
 | `NtQuerySystemInformationEx` | 6 | Tests 6-arg path + byref output |
 | `NtProtectVirtualMemory` | 5 | Tests RWX flip (EDR-sensitive) |
 
-If any returns `STATUS_INVALID_PARAMETER` but the same call via `syscall.Syscall` / direct `NtApi` works, the arg shuffle is wrong. Most common cause: off-by-one in the `[rsp+0x28..]` offset calculation after the `sub rsp, 0x10` shift.
+If any returns `STATUS_INVALID_PARAMETER` but the same call via
+`syscall.Syscall` / direct `NtApi` works, the arg shuffle is wrong. Most common
+cause: off-by-one in the `[rsp+0x28..]` offset calculation after the `sub rsp,
+0x10` shift.
 
 ---
 
 ## 8. Real-world implementation patterns (Ashura / Beacon Wraith style)
 
-The following patterns are battle-tested in modern extender-style projects and map well to production-grade loaders.
+The following patterns are battle-tested in modern extender-style projects and
+map well to production-grade loaders.
 
 ### Pattern A — Unified dispatch helpers by argument count
 
-Keep wrappers centralized as `dispatch4`, `dispatch6`, `dispatch11` and route all Nt* helpers through them.
+Keep wrappers centralized as `dispatch4`, `dispatch6`, `dispatch11` and route
+all Nt* helpers through them.
 
 Benefits:
 
@@ -667,7 +709,8 @@ C-style selector:
 
 ### Pattern C — DESYNC/spoof as composition layer
 
-Do not couple SSN resolution logic with stack-spoof frame construction. Keep spoof path as optional composition around resolved `(ssn, gate)`.
+Do not couple SSN resolution logic with stack-spoof frame construction. Keep
+spoof path as optional composition around resolved `(ssn, gate)`.
 
 Rust-style routing:
 
@@ -685,6 +728,8 @@ if desync_ok && argc <= 4 {
 
 ### Pattern D — Gate validation and optional randomized selection
 
-At init, enumerate candidate stubs and accept only `0F 05 C3` at `stub+18`. Optionally select gate by deterministic seed to vary return address profile per build.
+At init, enumerate candidate stubs and accept only `0F 05 C3` at `stub+18`.
+Optionally select gate by deterministic seed to vary return address profile per
+build.
 
 Keep this deterministic for reproducibility in debug builds.

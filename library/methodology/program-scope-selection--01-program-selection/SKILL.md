@@ -9,7 +9,10 @@ metadata:
 
 # Program Selection
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > Your time is the most expensive thing you have. Pick wrong, lose a month.
 
@@ -23,7 +26,8 @@ metadata:
 - "evaluate this program"
 - "what target next"
 
-**Do not invoke when:** the user has already committed to a target and is asking about recon or hunting.
+**Do not invoke when:** the user has already committed to a target and is asking
+about recon or hunting.
 
 ## The 7 Selection Criteria
 
@@ -69,7 +73,8 @@ Read the OOS list carefully. Red flags:
 
 - Public programs: high competition, dupes likely
 - Private invitation: lower competition, higher payout typical
-- **Signal of saturation:** if disclosed reports show heavy clustering on the same paths, the program is "hunted dry" for the easy stuff
+- **Signal of saturation:** if disclosed reports show heavy clustering on the
+  same paths, the program is "hunted dry" for the easy stuff
 - **5/5**: private invite, < 6 months old
 - **3/5**: public, < 12 months old
 - **1/5**: public, > 3 years old (low-hanging gone)
@@ -77,7 +82,8 @@ Read the OOS list carefully. Red flags:
 ### 6. Tech Stack Match
 
 - Are you strong in the tech they use?
-- E.g., if you're a GraphQL/JS specialist and the target is a Java/Spring monolith, that's a mismatch
+- E.g., if you're a GraphQL/JS specialist and the target is a Java/Spring
+  monolith, that's a mismatch
 - **5/5**: stack matches your top 2 skills
 - **3/5**: partial overlap
 - **1/5**: tech you've never touched
@@ -195,11 +201,16 @@ echo "target.com" | httpx -tech-detect -title -status-code -json
 
 ## Common pitfalls
 
-1. **Chasing big logos.** Big company ≠ big payout. Many enterprise H1 programs pay min.
-2. **Ignoring competition.** A 4-year public program on Yahoo's scope is picked clean.
-3. **Going after CVSS-only programs without considering business impact.** Bugcrowd's VRT often pays more than CVSS would suggest.
-4. **Overweighting your familiarity bias.** "I know X tech" ≠ "X tech still has bugs here".
-5. **Not reading the OOS list before scanning.** You burn hours on a class they exclude.
+1. **Chasing big logos.** Big company ≠ big payout. Many enterprise H1 programs
+   pay min.
+2. **Ignoring competition.** A 4-year public program on Yahoo's scope is picked
+   clean.
+3. **Going after CVSS-only programs without considering business impact.**
+   Bugcrowd's VRT often pays more than CVSS would suggest.
+4. **Overweighting your familiarity bias.** "I know X tech" ≠ "X tech still has
+   bugs here".
+5. **Not reading the OOS list before scanning.** You burn hours on a class they
+   exclude.
 
 ## Always-rejected check
 

@@ -33,7 +33,8 @@ async def consumer():
 ## Rate limiting
 
 - Concurrency limits are not the same as rate limits.
-- For a simple token bucket, track timestamps and sleep; for robust needs, use a dedicated library.
+- For a simple token bucket, track timestamps and sleep; for robust needs, use a
+  dedicated library.
 
 ## References
 

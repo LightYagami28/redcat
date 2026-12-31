@@ -1,7 +1,8 @@
 # Admin Endpoint Discovery via HTTP Verb Tampering and Response Fingerprinting
 
 **Source:** medium.com/@tarekmohamed_20773 (2019-09-04)
-**Impact:** Admin takeover — create new admin users, access all member data, take over organization
+**Impact:** Admin takeover — create new admin users, access all member data,
+take over organization
 
 ## Discovery: Response Code Fingerprinting
 
@@ -18,7 +19,8 @@ GET /api/v2/user/     → 405  (EXISTS)
 
 ## Exploit Chain
 
-1. Identify API prefix from existing authenticated requests (e.g., `/api/v2/search/suggestion/counterparty/`)
+1. Identify API prefix from existing authenticated requests (e.g.,
+   `/api/v2/search/suggestion/counterparty/`)
 2. Fuzz common admin endpoints:
 
    ```
@@ -27,7 +29,8 @@ GET /api/v2/user/     → 405  (EXISTS)
    ```
 
 3. 405 responses → endpoint exists → switch to POST/PUT
-4. Read error messages for missing parameters (API returned: "missing required parameters in body")
+4. Read error messages for missing parameters (API returned: "missing required
+   parameters in body")
 5. Infer param names from existing API requests, error messages, or JS source
 6. Submit crafted POST w/ admin-role params → create new admin user
 
@@ -44,7 +47,8 @@ GET /api/v2/user/     → 405  (EXISTS)
 
 ## HTTP Verb Tampering
 
-After 405 on GET, try: `POST`, `PUT`, `PATCH`, `DELETE`. Verbose 400/422 errors often reveal required param names.
+After 405 on GET, try: `POST`, `PUT`, `PATCH`, `DELETE`. Verbose 400/422 errors
+often reveal required param names.
 
 ## Testing Checklist
 
@@ -53,5 +57,6 @@ After 405 on GET, try: `POST`, `PUT`, `PATCH`, `DELETE`. Verbose 400/422 errors 
 - [ ] Identify 405 responses
 - [ ] Retry w/ POST/PUT on 405 endpoints
 - [ ] Read 400/422 error messages for param hints
-- [ ] Test w/ low-privileged user token — if admin endpoint accessible, missing auth check
+- [ ] Test w/ low-privileged user token — if admin endpoint accessible, missing
+  auth check
 - [ ] Look for `role`, `admin`, `is_admin`, `permissions` params in body

@@ -2,7 +2,9 @@
 
 ## Overview
 
-Auth tokens for out-of-band delivery (email, SMS) returned in HTTP response body/headers → observer uses token w/o inbox access. Single unauthenticated call per target → full ATO.
+Auth tokens for out-of-band delivery (email, SMS) returned in HTTP response
+body/headers → observer uses token w/o inbox access. Single unauthenticated call
+per target → full ATO.
 
 ---
 
@@ -47,7 +49,8 @@ https?://[^"]+[?&](token|reset_token|code|key)=[A-Za-z0-9+/=_-]+
 
 **Multi-tenant gaps:**
 
-- Compare equivalent endpoints for different account types (user vs. Agent, member vs. Admin)
+- Compare equivalent endpoints for different account types (user vs. Agent,
+  member vs. Admin)
 - Test whether token works across tenant subdomains (cross-tenant scope)
 
 ---
@@ -86,7 +89,8 @@ curl -s -X POST https://target.example.com/api/v1/base/password/reset \
 # Look for: auth_token, reset_token, token, otp, code, hash, link
 ```
 
-**Multi-tenant scope:** Test whether leaked token works with any tenant subdomain.
+**Multi-tenant scope:** Test whether leaked token works with any tenant
+subdomain.
 
 **Account-type gap:** Test all roles:
 
@@ -99,7 +103,9 @@ curl -s -X POST https://target.example.com/api/v1/base/password/reset \
 
 ## Variant 2: Email Verification / Activation Token in Registration Response
 
-Registration sends verification email but also returns activation link in response JSON. Repeating flow with **already-registered** email issues fresh activation token for existing account → direct ATO.
+Registration sends verification email but also returns activation link in
+response JSON. Repeating flow with **already-registered** email issues fresh
+activation token for existing account → direct ATO.
 
 ```http
 POST /registerNewUser HTTP/1.1
@@ -123,13 +129,16 @@ HTTP/1.1 200 OK
 }
 ```
 
-GET `https://auth.target.example.com/activate?token=eyJhbGci...` → authenticated as victim.
+GET `https://auth.target.example.com/activate?token=eyJhbGci...` → authenticated
+as victim.
 
 ---
 
 ## Variant 3: Client-Side Validation Bypass Enabling Token Leak
 
-Registration performs email/country validation via client-side API call before final `/register` request. Intercept validation response, modify `is_valid` field → server issues registration with activation token in response.
+Registration performs email/country validation via client-side API call before
+final `/register` request. Intercept validation response, modify `is_valid`
+field → server issues registration with activation token in response.
 
 **Step 3 — Intercept email validation response in Caido:**
 
@@ -175,7 +184,8 @@ objection -g com.target.app explore
 
 ## Variant 5: Reset Token Leaked via Referrer Header
 
-Password reset pages loading third-party resources → browser sends full reset URL (including token) in `Referer` header to those third parties.
+Password reset pages loading third-party resources → browser sends full reset
+URL (including token) in `Referer` header to those third parties.
 
 ```http
 GET /analytics.js HTTP/1.1
@@ -183,7 +193,8 @@ Host: analytics.third-party.com
 Referer: https://target.example.com/reset-password?token=SECRET_TOKEN
 ```
 
-**Testing:** Open reset link with DevTools Network tab → check `Referer` on requests to external origins.
+**Testing:** Open reset link with DevTools Network tab → check `Referer` on
+requests to external origins.
 
 **Remediation headers (absence = vulnerable):**
 
@@ -197,15 +208,18 @@ Referrer-Policy: strict-origin
 ## Variant 6: Signup Without Email Verification → Account Context Takeover
 
 1. Attacker registers with `victim@company.com` — no verification required.
-2. Using "Switch Accounts" or multi-team feature, access all workspaces/teams associated with that email.
+2. Using "Switch Accounts" or multi-team feature, access all workspaces/teams
+   associated with that email.
 
-**Key test:** After registering with victim's email, navigate to account-switching features and pending invitations.
+**Key test:** After registering with victim's email, navigate to
+account-switching features and pending invitations.
 
 ---
 
 ## Variant 7: Google Groups Mailing List as Token Receiver
 
-**Prerequisites:** Mailing list has "Anyone can view" + "Anyone can post" permissions.
+**Prerequisites:** Mailing list has "Anyone can view" + "Anyone can post"
+permissions.
 
 ```bash
 # Step 1 — Find public mailing lists
@@ -251,23 +265,33 @@ curl -s -X POST https://target.example.com/api/forgot-password \
 
 ## Variant 8: JWT and Session Token Leakage During Password Reset (Cross-Session Swap)
 
-Some password reset flows leak JWTs and session identifiers in API responses. Leak may only appear on CAPTCHA-challenge variant of endpoint.
+Some password reset flows leak JWTs and session identifiers in API responses.
+Leak may only appear on CAPTCHA-challenge variant of endpoint.
 
-1. Initiate reset for victim's email, capture response — look for JWT tokens and session data.
-2. Force alternative flow branches: truncate/tamper CAPTCHA token in preceding request → may return JWT on alternate path.
+1. Initiate reset for victim's email, capture response — look for JWT tokens and
+   session data.
+2. Force alternative flow branches: truncate/tamper CAPTCHA token in preceding
+   request → may return JWT on alternate path.
 3. Complete OTP verification for attacker's own account.
-4. Before submitting new password, replace attacker's session token+JWT with victim's values.
+4. Before submitting new password, replace attacker's session token+JWT with
+   victim's values.
 5. Submit — victim's password changed.
 
-**Testing:** Inspect all reset endpoint responses for leaked tokens. Test CAPTCHA vs non-CAPTCHA paths. Test whether tokens from reset flow can be swapped between sessions.
+**Testing:** Inspect all reset endpoint responses for leaked tokens. Test
+CAPTCHA vs non-CAPTCHA paths. Test whether tokens from reset flow can be swapped
+between sessions.
 
 ---
 
 ## Key Takeaways
 
-- Auth tokens must never appear in HTTP response bodies/headers — deliver exclusively out-of-band.
-- Test every auth-adjacent endpoint individually — pattern not always on all endpoints; role-specific endpoints may differ.
+- Auth tokens must never appear in HTTP response bodies/headers — deliver
+  exclusively out-of-band.
+- Test every auth-adjacent endpoint individually — pattern not always on all
+  endpoints; role-specific endpoints may differ.
 - Client-side validation trivially bypassed via proxy response manipulation.
 - In multi-tenant apps, verify tokens scoped to correct tenant.
-- Mobile apps require SSL pinning bypass (objection/Frida) to confirm whether production APIs disclose OTPs.
-- Test all code paths through reset flow — CAPTCHA branches, error paths, retry flows may leak tokens happy path doesn't.
+- Mobile apps require SSL pinning bypass (objection/Frida) to confirm whether
+  production APIs disclose OTPs.
+- Test all code paths through reset flow — CAPTCHA branches, error paths, retry
+  flows may leak tokens happy path doesn't.

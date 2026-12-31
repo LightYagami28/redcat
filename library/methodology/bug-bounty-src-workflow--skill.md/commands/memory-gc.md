@@ -4,7 +4,8 @@ description: Inspect or rotate hunt-memory JSONL files (audit.jsonl, patterns.js
 
 # /memory-gc
 
-Garbage-collect the hunt-memory directory. Reports current sizes, rotates oversized files past a configurable cap, or purges old backups.
+Garbage-collect the hunt-memory directory. Reports current sizes, rotates
+oversized files past a configurable cap, or purges old backups.
 
 ## Why This Exists
 
@@ -28,10 +29,14 @@ This command surfaces that growth and gives you a one-shot fix.
 ## What It Does
 
 1. Walks the hunt-memory directory recursively.
-2. Finds `audit.jsonl`, `patterns.jsonl`, and `journal.jsonl` files at any depth.
-3. Prints a per-file table: live size, total (live + backups), backup count, status.
-4. With `--rotate`: renames oversize files to `<file>.1`, shifting older backups up to `<file>.{keep}`. The oldest is dropped.
-5. With `--purge-backups`: removes every `.1`/`.2`/`.3` backup, keeping only live files.
+2. Finds `audit.jsonl`, `patterns.jsonl`, and `journal.jsonl` files at any
+   depth.
+3. Prints a per-file table: live size, total (live + backups), backup count,
+   status.
+4. With `--rotate`: renames oversize files to `<file>.1`, shifting older backups
+   up to `<file>.{keep}`. The oldest is dropped.
+5. With `--purge-backups`: removes every `.1`/`.2`/`.3` backup, keeping only
+   live files.
 
 ## Implementation
 
@@ -51,7 +56,11 @@ from the repo root.
 
 Auto-rotation fires automatically in two places:
 
-1. **On every write** — inside `AuditLog.log()` and `PatternDB.save()` when the next append would exceed the cap.
-2. **On session end** — a `Stop` hook in `.claude/settings.json` runs `python3 -m tools.memory_gc --rotate` so long sessions that wrote a lot but never crossed the cap mid-session still get cleaned up.
+1. **On every write** — inside `AuditLog.log()` and `PatternDB.save()` when the
+   next append would exceed the cap.
+2. **On session end** — a `Stop` hook in `.claude/settings.json` runs `python3
+   -m tools.memory_gc --rotate` so long sessions that wrote a lot but never
+   crossed the cap mid-session still get cleaned up.
 
-So this slash command is mainly for ad-hoc reporting (`/memory-gc` with no args) and manual cleanup of accumulated backups (`/memory-gc --purge-backups`).
+So this slash command is mainly for ad-hoc reporting (`/memory-gc` with no args)
+and manual cleanup of accumulated backups (`/memory-gc --purge-backups`).

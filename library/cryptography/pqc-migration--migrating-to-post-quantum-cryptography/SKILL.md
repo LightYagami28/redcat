@@ -28,23 +28,52 @@ mitre_attack:
 
 ## Overview
 
-A cryptographically relevant quantum computer (CRQC) running Shor's algorithm will break the public-key cryptography that secures almost all of today's communications and signatures: RSA, finite-field and elliptic-curve Diffie-Hellman (DH/ECDH), and ECDSA. Symmetric primitives (AES) and hashes (SHA-2/3) are only weakened (Grover gives a quadratic speedup, mitigated by larger key/output sizes), but asymmetric algorithms are catastrophically broken. The most urgent threat is **harvest-now, decrypt-later (HNDL)**: adversaries capturing encrypted traffic today to decrypt once a CRQC exists, which puts long-lived secrets (health records, state secrets, intellectual property, root-of-trust keys) at risk *now*.
+A cryptographically relevant quantum computer (CRQC) running Shor's algorithm
+will break the public-key cryptography that secures almost all of today's
+communications and signatures: RSA, finite-field and elliptic-curve
+Diffie-Hellman (DH/ECDH), and ECDSA. Symmetric primitives (AES) and hashes
+(SHA-2/3) are only weakened (Grover gives a quadratic speedup, mitigated by
+larger key/output sizes), but asymmetric algorithms are catastrophically broken.
+The most urgent threat is **harvest-now, decrypt-later (HNDL)**: adversaries
+capturing encrypted traffic today to decrypt once a CRQC exists, which puts
+long-lived secrets (health records, state secrets, intellectual property,
+root-of-trust keys) at risk *now*.
 
-On 13 August 2024 NIST finalized the first post-quantum standards: **FIPS 203 (ML-KEM**, Module-Lattice KEM, formerly CRYSTALS-Kyber) for key establishment, **FIPS 204 (ML-DSA**, Module-Lattice digital signatures, formerly CRYSTALS-Dilithium), and **FIPS 205 (SLH-DSA**, the stateless hash-based signature scheme SPHINCS+). The migration playbook (NIST SP 1800-38, *Migration to Post-Quantum Cryptography*) is: (1) build a **cryptographic inventory / CBOM**, (2) prioritize by HNDL exposure and crypto-agility, (3) deploy **hybrid** schemes (a classical algorithm AND a PQC algorithm combined, e.g. `X25519MLKEM768`) so a break in either leg does not compromise the session, and (4) re-key and rotate.
+On 13 August 2024 NIST finalized the first post-quantum standards: **FIPS 203
+(ML-KEM**, Module-Lattice KEM, formerly CRYSTALS-Kyber) for key establishment,
+**FIPS 204 (ML-DSA**, Module-Lattice digital signatures, formerly
+CRYSTALS-Dilithium), and **FIPS 205 (SLH-DSA**, the stateless hash-based
+signature scheme SPHINCS+). The migration playbook (NIST SP 1800-38, *Migration
+to Post-Quantum Cryptography*) is: (1) build a **cryptographic inventory /
+CBOM**, (2) prioritize by HNDL exposure and crypto-agility, (3) deploy
+**hybrid** schemes (a classical algorithm AND a PQC algorithm combined, e.g.
+`X25519MLKEM768`) so a break in either leg does not compromise the session, and
+(4) re-key and rotate.
 
-This skill maps to ATT&CK **T1573 – Encrypted Channel**: the same cryptographic channels adversaries abuse for stealthy C2 are the channels defenders must make quantum-resistant; understanding the algorithms in use is foundational to both attack detection and defensive migration. The NIST CSF outcome is **PR.DS-02 (data-in-transit protection)** — and by extension data-at-rest for HNDL-sensitive stores.
+This skill maps to ATT&CK **T1573 – Encrypted Channel**: the same cryptographic
+channels adversaries abuse for stealthy C2 are the channels defenders must make
+quantum-resistant; understanding the algorithms in use is foundational to both
+attack detection and defensive migration. The NIST CSF outcome is **PR.DS-02
+(data-in-transit protection)** — and by extension data-at-rest for
+HNDL-sensitive stores.
 
 ## When to Use
 
-- When building an enterprise cryptographic inventory / Cryptography Bill of Materials (CBOM) for quantum-readiness.
-- When prioritizing which systems must migrate first based on data lifetime and HNDL exposure.
-- When enabling hybrid post-quantum key exchange (`X25519MLKEM768`) on TLS endpoints, VPNs, or SSH.
-- When issuing PQC or hybrid certificates and testing PQC signature verification.
-- When evaluating crypto-agility — the ability to swap algorithms without re-architecting applications.
+- When building an enterprise cryptographic inventory / Cryptography Bill of
+  Materials (CBOM) for quantum-readiness.
+- When prioritizing which systems must migrate first based on data lifetime and
+  HNDL exposure.
+- When enabling hybrid post-quantum key exchange (`X25519MLKEM768`) on TLS
+  endpoints, VPNs, or SSH.
+- When issuing PQC or hybrid certificates and testing PQC signature
+  verification.
+- When evaluating crypto-agility — the ability to swap algorithms without
+  re-architecting applications.
 
 ## Prerequisites
 
-- OpenSSL **3.5.0 or later**, which ships native ML-KEM, ML-DSA, and SLH-DSA support:
+- OpenSSL **3.5.0 or later**, which ships native ML-KEM, ML-DSA, and SLH-DSA
+  support:
 
   ```bash
   openssl version            # expect 3.5.0+
@@ -70,14 +99,18 @@ This skill maps to ATT&CK **T1573 – Encrypted Channel**: the same cryptographi
   python3 -m pip install cryptography
   ```
 
-- (Optional) A CBOM generator: CycloneDX `cdxgen`, or `cbomkit-theia` for container/directory crypto discovery.
+- (Optional) A CBOM generator: CycloneDX `cdxgen`, or `cbomkit-theia` for
+  container/directory crypto discovery.
 
 ## Objectives
 
-- Produce a cryptographic inventory (CBOM) of algorithms, key sizes, certificates, and protocols in use.
-- Classify assets by quantum vulnerability and HNDL exposure and prioritize migration.
+- Produce a cryptographic inventory (CBOM) of algorithms, key sizes,
+  certificates, and protocols in use.
+- Classify assets by quantum vulnerability and HNDL exposure and prioritize
+  migration.
 - Stand up and verify hybrid `X25519MLKEM768` key exchange on a TLS endpoint.
-- Generate ML-KEM and ML-DSA keys and a PQC/hybrid certificate, and verify signatures.
+- Generate ML-KEM and ML-DSA keys and a PQC/hybrid certificate, and verify
+  signatures.
 - Establish a crypto-agility baseline and a re-keying / rotation plan.
 
 ## MITRE ATT&CK Mapping
@@ -114,7 +147,8 @@ activate = 1
 
 ### 2. Build a cryptographic inventory (CBOM)
 
-Generate a CycloneDX CBOM from a code repo or container with `cbomkit-theia` / `cdxgen`:
+Generate a CycloneDX CBOM from a code repo or container with `cbomkit-theia` /
+`cdxgen`:
 
 ```bash
 # Directory / container image crypto discovery
@@ -123,7 +157,9 @@ cbomkit-theia dir ./myapp --output cbom.json
 cdxgen -t java --include-crypto -o cbom.json ./myapp
 ```
 
-Enumerate TLS algorithms and certificate signature schemes across live endpoints with the helper `agent.py scan` (below), and the public-key strength of any certificate:
+Enumerate TLS algorithms and certificate signature schemes across live endpoints
+with the helper `agent.py scan` (below), and the public-key strength of any
+certificate:
 
 ```bash
 openssl x509 -in server.crt -noout -text | grep -E 'Signature Algorithm|Public Key'
@@ -131,7 +167,12 @@ openssl x509 -in server.crt -noout -text | grep -E 'Signature Algorithm|Public K
 
 ### 3. Classify and prioritize by HNDL exposure
 
-For each inventoried asset, record: algorithm, key size, where the key lives, data sensitivity, and **data lifetime**. Prioritize migration where `data_lifetime_years + migration_time > years_until_CRQC` (Mosca's inequality). Long-lived confidential data over public networks ranks highest; ephemeral internal traffic ranks lower. Hash-based signature roots-of-trust (firmware signing) are also high priority because they protect long-lived trust anchors.
+For each inventoried asset, record: algorithm, key size, where the key lives,
+data sensitivity, and **data lifetime**. Prioritize migration where
+`data_lifetime_years + migration_time > years_until_CRQC` (Mosca's inequality).
+Long-lived confidential data over public networks ranks highest; ephemeral
+internal traffic ranks lower. Hash-based signature roots-of-trust (firmware
+signing) are also high priority because they protect long-lived trust anchors.
 
 ### 4. Generate ML-KEM and ML-DSA key material
 
@@ -166,7 +207,8 @@ openssl dgst -verify mldsa65.pub -signature artifact.sig artifact.txt
 
 ### 7. Deploy and test hybrid TLS key exchange
 
-Run a TLS 1.3 server and force the hybrid group `X25519MLKEM768` (classical X25519 + ML-KEM-768):
+Run a TLS 1.3 server and force the hybrid group `X25519MLKEM768` (classical
+X25519 + ML-KEM-768):
 
 ```bash
 # Server (use a classical or ML-DSA cert/key)
@@ -186,7 +228,8 @@ openssl s_client -groups X25519MLKEM768 -tls1_3 -connect pq.cloudflareresearch.c
 
 ### 8. Enable hybrid PQC on production TLS terminators
 
-Configure the web server / load balancer to offer the hybrid group while keeping classical fallback for old clients. NGINX with OpenSSL 3.5+:
+Configure the web server / load balancer to offer the hybrid group while keeping
+classical fallback for old clients. NGINX with OpenSSL 3.5+:
 
 ```nginx
 server {
@@ -202,7 +245,10 @@ Reload and verify with the s_client command from step 7 against the live host.
 
 ### 9. Establish crypto-agility and a rotation plan
 
-Centralize algorithm selection (config, not code), record key/cert expiry, and schedule re-keying. Re-run the inventory (step 2) on a cadence to confirm no quantum-vulnerable-only algorithms remain on prioritized assets, and track residual RSA/ECDH usage to zero on high-HNDL paths.
+Centralize algorithm selection (config, not code), record key/cert expiry, and
+schedule re-keying. Re-run the inventory (step 2) on a cadence to confirm no
+quantum-vulnerable-only algorithms remain on prioritized assets, and track
+residual RSA/ECDH usage to zero on high-HNDL paths.
 
 ## Tools and Resources
 
@@ -230,11 +276,14 @@ Centralize algorithm selection (config, not code), record key/cert expiry, and s
 ## Validation Criteria
 
 - [ ] OpenSSL 3.5+ (or 3.x + oqs-provider) confirmed exposing ML-KEM and ML-DSA.
-- [ ] Cryptographic inventory / CBOM produced covering algorithms, keys, certs, and protocols.
-- [ ] Assets classified and prioritized by HNDL exposure (Mosca's inequality applied).
+- [ ] Cryptographic inventory / CBOM produced covering algorithms, keys, certs,
+  and protocols.
+- [ ] Assets classified and prioritized by HNDL exposure (Mosca's inequality
+  applied).
 - [ ] ML-KEM-768 and ML-DSA-65 keypairs generated successfully.
 - [ ] PQC (ML-DSA) certificate issued and its signature algorithm verified.
 - [ ] Sign/verify round trip with ML-DSA returns "Verified OK".
-- [ ] Hybrid `X25519MLKEM768` key exchange negotiated and confirmed on a test endpoint.
+- [ ] Hybrid `X25519MLKEM768` key exchange negotiated and confirmed on a test
+  endpoint.
 - [ ] Production TLS terminator offers the hybrid group with classical fallback.
 - [ ] Crypto-agility/rotation plan documented and inventory re-run scheduled.

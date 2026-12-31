@@ -30,22 +30,32 @@ mitre_attack:
 ---
 # Performing DNS Enumeration and Zone Transfer
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
-- Mapping the external attack surface of a target organization during authorized penetration tests
-- Discovering hidden subdomains, internal hostnames, and IP addresses exposed via DNS records
-- Testing whether DNS servers allow unauthorized zone transfers that leak the entire zone file
-- Identifying mail servers, name servers, and service records for further targeted testing
+- Mapping the external attack surface of a target organization during authorized
+  penetration tests
+- Discovering hidden subdomains, internal hostnames, and IP addresses exposed
+  via DNS records
+- Testing whether DNS servers allow unauthorized zone transfers that leak the
+  entire zone file
+- Identifying mail servers, name servers, and service records for further
+  targeted testing
 - Validating DNS security configurations including DNSSEC, SPF, DKIM, and DMARC
 
-**Do not use** against domains you do not have authorization to test, for DNS amplification or reflection attacks, or to overwhelm DNS servers with excessive query volumes.
+**Do not use** against domains you do not have authorization to test, for DNS
+amplification or reflection attacks, or to overwhelm DNS servers with excessive
+query volumes.
 
 ## Prerequisites
 
 - Written authorization to perform DNS enumeration against the target domain
-- DNS enumeration tools installed: dig, nslookup, host, dnsrecon, dnsenum, subfinder, amass
+- DNS enumeration tools installed: dig, nslookup, host, dnsrecon, dnsenum,
+  subfinder, amass
 - Network access to the target's DNS servers (UDP/TCP port 53)
 - Wordlist for subdomain brute-forcing (SecLists dns-wordlist or similar)
 - Understanding of DNS record types (A, AAAA, CNAME, MX, NS, TXT, SOA, SRV, PTR)
@@ -219,34 +229,53 @@ cat all_subdomains.txt | httpx -screenshot -o screenshots/
 
 ## Tools & Systems
 
-- **dig**: Standard DNS lookup utility with full support for all record types, DNSSEC validation, and zone transfer queries
-- **dnsrecon**: Comprehensive DNS enumeration tool supporting zone transfers, brute force, reverse lookup, cache snooping, and Google dork queries
-- **subfinder**: Fast passive subdomain discovery tool that queries certificate transparency logs, search engines, and DNS databases
-- **Amass (OWASP)**: Advanced attack surface mapping tool with both passive and active DNS enumeration, graph analysis, and data source integration
-- **gobuster**: Fast brute-force tool for DNS subdomain enumeration using configurable wordlists and concurrent threads
+- **dig**: Standard DNS lookup utility with full support for all record types,
+  DNSSEC validation, and zone transfer queries
+- **dnsrecon**: Comprehensive DNS enumeration tool supporting zone transfers,
+  brute force, reverse lookup, cache snooping, and Google dork queries
+- **subfinder**: Fast passive subdomain discovery tool that queries certificate
+  transparency logs, search engines, and DNS databases
+- **Amass (OWASP)**: Advanced attack surface mapping tool with both passive and
+  active DNS enumeration, graph analysis, and data source integration
+- **gobuster**: Fast brute-force tool for DNS subdomain enumeration using
+  configurable wordlists and concurrent threads
 
 ## Common Scenarios
 
 ### Scenario: External Reconnaissance for a Web Application Penetration Test
 
-**Context**: A security consultant is performing external reconnaissance for a web application penetration test. The client's primary domain is example.com, and the scope includes all subdomains and related infrastructure. The consultant has authorization to enumerate DNS records and probe discovered web services.
+**Context**: A security consultant is performing external reconnaissance for a
+web application penetration test. The client's primary domain is example.com,
+and the scope includes all subdomains and related infrastructure. The consultant
+has authorization to enumerate DNS records and probe discovered web services.
 
 **Approach**:
 
-1. Query NS, MX, TXT, and SOA records for example.com to map the DNS infrastructure
-2. Attempt zone transfers against both nameservers -- ns2 succeeds, revealing 347 DNS records including internal staging environments
-3. Run subfinder and amass in passive mode to discover 89 additional subdomains from certificate transparency logs
-4. Brute-force subdomains with a 20,000-word list using gobuster, discovering 12 more subdomains not found in passive sources
-5. Resolve all subdomains and identify 15 that resolve to internal RFC1918 addresses (information disclosure)
-6. Probe all web-accessible subdomains with httpx, discovering a staging environment (staging.example.com) with default credentials
-7. Report zone transfer vulnerability, internal IP disclosure, and exposed staging environment to the client
+1. Query NS, MX, TXT, and SOA records for example.com to map the DNS
+   infrastructure
+2. Attempt zone transfers against both nameservers -- ns2 succeeds, revealing
+   347 DNS records including internal staging environments
+3. Run subfinder and amass in passive mode to discover 89 additional subdomains
+   from certificate transparency logs
+4. Brute-force subdomains with a 20,000-word list using gobuster, discovering 12
+   more subdomains not found in passive sources
+5. Resolve all subdomains and identify 15 that resolve to internal RFC1918
+   addresses (information disclosure)
+6. Probe all web-accessible subdomains with httpx, discovering a staging
+   environment (staging.example.com) with default credentials
+7. Report zone transfer vulnerability, internal IP disclosure, and exposed
+   staging environment to the client
 
 **Pitfalls**:
 
-- Sending thousands of DNS queries per second and triggering rate limiting or DNS-based DDoS protection
-- Not checking for wildcard DNS records, resulting in false positive subdomain discoveries
-- Missing subdomains that use separate DNS providers or CDN-specific CNAME records
-- Overlooking TXT records that contain API keys, verification tokens, or internal comments
+- Sending thousands of DNS queries per second and triggering rate limiting or
+  DNS-based DDoS protection
+- Not checking for wildcard DNS records, resulting in false positive subdomain
+  discoveries
+- Missing subdomains that use separate DNS providers or CDN-specific CNAME
+  records
+- Overlooking TXT records that contain API keys, verification tokens, or
+  internal comments
 
 ## Output Format
 

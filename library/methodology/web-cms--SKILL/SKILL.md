@@ -16,7 +16,10 @@ review_status: peer_reviewed
 ---
 # Web CMS Exploitation
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Philosophy
 
@@ -54,7 +57,8 @@ Use when you see:
   `/media/`, `/pub/`, `Mage.Cookies`, `/graphql`, `/rest/V1/`.
 - Generic: plugin/theme/module directories, public changelogs/readmes, package
   uploaders, media library, template editor, installer/updater, CMS nuclei hit.
-Route adjacent cases: upload/LFI -> `web-file-inclusion-upload`; login/session ->
+Route adjacent cases: upload/LFI -> `web-file-inclusion-upload`; login/session
+->
 `web-auth-session`; REST/GraphQL -> `web-api-graphql`; admin XSS -> `web-xss`;
 baseline mapping -> `web-methodology` / `recon-web-discovery`.
 
@@ -147,7 +151,8 @@ Triage priorities: vulnerable plugins/themes, upload/file-read bugs, exposed
 backups/config, REST/API auth bypasses, XML-RPC exposure, and admin/editor
 capabilities. Verify `xmlrpc.php` with `system.listMethods` only; do not use
 multicall brute force or pingback amplification without explicit authorization.
-With approved admin creds in a lab, theme/plugin edit RCE proof must be a minimal
+With approved admin creds in a lab, theme/plugin edit RCE proof must be a
+minimal
 marker and immediately restored
 ---
 
@@ -174,7 +179,8 @@ create a temporary marker page, capture it, then delete it
 
 ## Phase 5 — Joomla Workflow
 
-Signals: `/administrator/`, Joomla generator, XML manifests, `README.txt`, robots
+Signals: `/administrator/`, Joomla generator, XML manifests, `README.txt`,
+robots
 paths. Joomla 4.0.0-4.2.7 is associated with CVE-2023-23752 unauthenticated API
 information disclosure.
 
@@ -190,7 +196,8 @@ curl -skL "$TARGET/api/index.php/v1/config/application?public=true" \
   | tee "$OUT/raw/joomla-api-config.json"
 ```
 
-With approved administrator access, template editing may execute PHP. Back up the
+With approved administrator access, template editing may execute PHP. Back up
+the
 file, add a harmless marker, request once, restore, and verify marker removal
 ---
 
@@ -210,7 +217,8 @@ nuclei -u "$TARGET" -tags magento,cms -severity info,low,medium,high,critical \
   -o "$OUT/scans/nuclei-magento.txt"
 ```
 
-Prioritize exposed admin/downloader, unpatched Adobe Commerce CVEs, `app/etc/env.php`
+Prioritize exposed admin/downloader, unpatched Adobe Commerce CVEs,
+`app/etc/env.php`
 via LFI/source leak, GraphQL disclosure, unauthenticated API flaws, and provided
 admin creds. Avoid payment/order mutation unless explicitly authorized
 ---
@@ -237,7 +245,8 @@ Read exploit templates/scripts before use; prefer safe check-mode/manual probes
 ## Concrete Default/Admin Credential Checks
 
 Only if rules of engagement allow credential checks. Use provided creds first;
-for lab defaults, keep attempts low-rate and auditable. Never run large wordlists,
+for lab defaults, keep attempts low-rate and auditable. Never run large
+wordlists,
 credential stuffing, or password spraying from this skill.
 
 ```bash
@@ -245,7 +254,8 @@ printf 'Checked one approved credential pair against %s at %s: result=<fail/succ
   "$TARGET" "$(date -Is)" | tee -a "$OUT/evidence/credential-checks.txt"
 ```
 
-If one credential works, stop further attempts and document role, reachable admin
+If one credential works, stop further attempts and document role, reachable
+admin
 functions, MFA state, and least-privilege impact
 ---
 
@@ -275,7 +285,8 @@ functions, MFA state, and least-privilege impact
   scheduled tasks, or config changes.
 - Avoid destructive CMS actions: updates, theme switches, cache flushes, config
   imports, order/payment mutation, email/newsletter sends.
-- Rate-limit scanners (`--max-threads`, `-rate-limit`) and prefer staging/lab for
+- Rate-limit scanners (`--max-threads`, `-rate-limit`) and prefer staging/lab
+  for
   exploit proof. Redact secrets and follow engagement evidence policy.
 
 ---
@@ -286,9 +297,11 @@ functions, MFA state, and least-privilege impact
   active use where impact depends on activation.
 - WordPress `?ver=` may be core version, plugin version, or build cache-buster;
   `/wp-json/wp/v2/users` exposes only users with public content.
-- Hidden admin paths do not equal hardening; map sitemaps, links, REST endpoints,
+- Hidden admin paths do not equal hardening; map sitemaps, links, REST
+  endpoints,
   source maps, and redirects.
-- Authenticated template RCE may be intended for admins; severity depends on role
+- Authenticated template RCE may be intended for admins; severity depends on
+  role
   boundaries and whether lower roles can reach the editor.
 - Public exploit scripts may be destructive or persistent; inspect before use.
 

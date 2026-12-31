@@ -14,7 +14,8 @@ description: 前端 JavaScript 项目资产、路由、API 和参数映射工具
 - 运行时证据优先于源码注释；构建产物优先于死代码。
 - 源码优先，source map 次之，bundle 字符串和调用关系兜底。
 - 本工具偏白盒/灰盒资产还原；Chrome MCP/浏览器只用于定点确认实际加载的入口、chunk、登录流和请求，不作为长期实时监听审计器。
-- 对 Webpack/Vue CLI/Nuxt splitChunks 站点，Browser Network 不是完整资产清单；必须额外枚举 runtime 引用、source map 暴露、服务器可访问但当前未加载的独立 chunk/旧 chunk。
+- 对 Webpack/Vue CLI/Nuxt splitChunks 站点，Browser Network 不是完整资产清单；必须额外枚举 runtime
+  引用、source map 暴露、服务器可访问但当前未加载的独立 chunk/旧 chunk。
 - 不省略接口：无法解析参数时也要输出端点、调用位置和未知字段。
 - 全量 API 清单优先于风险筛选：低危、未验证、参数不完整、重复调用变体也要进入资产台账，供后续人工发包。
 - 对混淆代码，把派生产物写入 `output_path/deobfuscated/`，不覆盖原文件。
@@ -63,11 +64,14 @@ python3 skills/js-asset-mapper/scripts/js_static_scan.py "{source_path}" \
 1. 查找 `sourceMappingURL` 和 `.map` 文件。
 2. 解析 `sourcesContent`，提取原始源码路径、注释、API、密钥。
 3. 对无 sourcemap 的 bundle 做格式化和字符串提取。
-4. 对 `eval`、`new Function`、`atob`、`CryptoJS.*.decrypt`、`pako.inflate`、自定义 `_0x` 解码函数，记录还原步骤和派生产物。
+4. 对 `eval`、`new Function`、`atob`、`CryptoJS.*.decrypt`、`pako.inflate`、自定义 `_0x`
+   解码函数，记录还原步骤和派生产物。
 
 ### 3.0 Webpack splitChunks / 残留 chunk 枚举
 
-当识别到 Webpack/Vue CLI/Nuxt 构建产物、`__webpack_require__`、`jsonp`、`runtime.js`、`app.js`、`chunk-vendors`、`static/js/*.js` 时，必须执行本步骤，避免只扫描浏览器当前加载的合并 chunk。
+当识别到 Webpack/Vue CLI/Nuxt
+构建产物、`__webpack_require__`、`jsonp`、`runtime.js`、`app.js`、`chunk-vendors`、`static/js/*.js`
+时，必须执行本步骤，避免只扫描浏览器当前加载的合并 chunk。
 
 运行内置脚本：
 
@@ -80,7 +84,8 @@ python3 js-asset-mapper/scripts/webpack_chunk_inventory.py "{source_path}" \
 
 输出要进入后续审计输入：
 
-- 将 `webpack_chunk_inventory.json` 中所有 `.js/.map` 资产加入 `runtime_assets/runtime_js_urls.txt` 或下载队列。
+- 将 `webpack_chunk_inventory.json` 中所有 `.js/.map` 资产加入
+  `runtime_assets/runtime_js_urls.txt` 或下载队列。
 - 下载或复制所有可访问 JS 到 `runtime_assets/downloaded_chunks/`。
 - 下载或复制所有 `.map` 到 `runtime_assets/downloaded_maps/`。
 - 重新运行静态扫描和 `/js-secret-audit`，确保未被浏览器当前加载的独立 chunk/旧 chunk 也被扫描。
@@ -107,7 +112,8 @@ python3 js-asset-mapper/scripts/webpack_chunk_inventory.py "{source_path}" \
 
 ### 3.2 后台登录流触发的资产补充
 
-当目标是后台/管理端登录系统时，按 `../js-shared/RUNTIME_LOGIN_FLOW.md` 做短时登录流采集，并把运行时发现的资产纳入本工具输入。重点不是登录是否成功本身，而是补齐登录前后才加载的 JS、配置和 API。
+当目标是后台/管理端登录系统时，按 `../js-shared/RUNTIME_LOGIN_FLOW.md`
+做短时登录流采集，并把运行时发现的资产纳入本工具输入。重点不是登录是否成功本身，而是补齐登录前后才加载的 JS、配置和 API。
 
 必须记录和落盘：
 
@@ -130,7 +136,8 @@ python3 js-asset-mapper/scripts/webpack_chunk_inventory.py "{source_path}" \
 └── runtime_asset_index.md
 ```
 
-完成后重新运行或补充静态索引，确保 `runtime_assets/downloaded_chunks/` 和 `runtime_assets/downloaded_maps/` 中的文件也进入路由、API、敏感信息和客户端漏洞审计范围。
+完成后重新运行或补充静态索引，确保 `runtime_assets/downloaded_chunks/` 和
+`runtime_assets/downloaded_maps/` 中的文件也进入路由、API、敏感信息和客户端漏洞审计范围。
 
 ### 4. 路由映射
 
@@ -184,7 +191,8 @@ view/component → api module → request wrapper → axios/fetch/ajax → baseU
 
 - `PageMethods.MethodName(...)` → `POST /Page.aspx/MethodName`。
 - `[WebMethod]` 前端调用线索、`Sys.Net.WebServiceProxy.invoke`。
-- `__doPostBack(eventTarget,eventArgument)`、隐藏字段 `__VIEWSTATE`、`__EVENTVALIDATION`。
+- `__doPostBack(eventTarget,eventArgument)`、隐藏字段
+  `__VIEWSTATE`、`__EVENTVALIDATION`。
 - `.asmx`、`.ashx`、`.svc`、SignalR hub URL。
 
 ## 输出文件
@@ -212,7 +220,8 @@ view/component → api module → request wrapper → axios/fetch/ajax → baseU
 
 - [ ] 已识别项目类型和构建方式。
 - [ ] 已检查 source map 和混淆/运行时解密特征。
-- [ ] 若为 Webpack/splitChunks 构建，已枚举 runtime 引用、source map 引用、服务器可访问但当前未加载的 chunk，并将它们回流敏感信息扫描。
+- [ ] 若为 Webpack/splitChunks 构建，已枚举 runtime 引用、source map 引用、服务器可访问但当前未加载的
+  chunk，并将它们回流敏感信息扫描。
 - [ ] 若存在后台登录系统，已采集登录页、登录提交和登录后首屏触发的异步 JS/chunk/source map，并回流静态索引。
 - [ ] 所有发现的前端路由均有路径、组件、鉴权 meta。
 - [ ] 所有 API 均有方法、URL、参数、认证头、调用位置和 Burp 模板。

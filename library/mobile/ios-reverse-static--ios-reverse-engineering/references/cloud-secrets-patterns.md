@@ -1,10 +1,14 @@
 # Cloud Secrets & Credential Patterns
 
-Comprehensive patterns for detecting cloud provider credentials, API keys, and service configurations leaked in iOS application binaries. These patterns are used by the LLM analysis phase to classify, validate, and assess the risk of exposed secrets.
+Comprehensive patterns for detecting cloud provider credentials, API keys, and
+service configurations leaked in iOS application binaries. These patterns are
+used by the LLM analysis phase to classify, validate, and assess the risk of
+exposed secrets.
 
 ## Firebase
 
-Firebase is extremely common in iOS apps. Look for configuration embedded via `GoogleService-Info.plist`.
+Firebase is extremely common in iOS apps. Look for configuration embedded via
+`GoogleService-Info.plist`.
 
 ### Patterns
 
@@ -40,8 +44,10 @@ grep -rni 'databaseURL\|firestoreSettings\|persistenceEnabled\|cacheSizeBytes' o
 
 When analyzing Firebase credentials, the LLM should:
 
-1. Check if `API_KEY` has domain/app restrictions (cannot be determined from binary alone — flag for manual testing)
-2. Verify if `DATABASE_URL` is accessible without authentication (`curl <url>/.json`)
+1. Check if `API_KEY` has domain/app restrictions (cannot be determined from
+   binary alone — flag for manual testing)
+2. Verify if `DATABASE_URL` is accessible without authentication (`curl
+   <url>/.json`)
 3. Check if `STORAGE_BUCKET` allows public listing
 4. Identify if Firebase Auth is configured (presence of `FIRAuth` classes)
 5. Flag any hardcoded Firebase Admin SDK credentials (service account keys)
@@ -221,7 +227,8 @@ grep -rni 'pusher\|PusherSwift\|Pusher(\|pubnub\|PubNub\|subscribeKey\|publishKe
 
 ## Developer-platform & SaaS keys (new)
 
-These provider keys are validated by `deep-secret-scan.sh` (format + entropy + allowlist)
+These provider keys are validated by `deep-secret-scan.sh` (format + entropy +
+allowlist)
 and reported with an FP-likelihood tag.
 
 | Provider | Pattern | Risk | Client-safe? |
@@ -254,7 +261,8 @@ grep -rniE 'https://[a-z0-9]*\.infura\.io/v3/[A-Za-z0-9]{32}|https://[a-z-]*\.g\
 
 ## False-positive minimization
 
-The `deep-secret-scan.sh` scan applies these filters (disable with `--raw`). Each finding
+The `deep-secret-scan.sh` scan applies these filters (disable with `--raw`).
+Each finding
 keeps an **FP-likelihood** tag (Low/Medium/High) so the LLM can triage.
 
 ### 1. Placeholder / example allowlist
@@ -286,19 +294,25 @@ Values matching these are downgraded to INFO (unless `--raw`):
 | GitLab | `glpat-[A-Za-z0-9_-]{20}` |
 | JWT | 3 base64url segments; header decodes to JSON with `alg`/`typ` |
 
-A value that *looks* like a key (matches a prefix) but fails the strict format gets
-FP-likelihood raised (e.g. `AKIA1234567890ABCDEF` valid; `AKIA1234` → format mismatch → HIGH FP).
+A value that *looks* like a key (matches a prefix) but fails the strict format
+gets
+FP-likelihood raised (e.g. `AKIA1234567890ABCDEF` valid; `AKIA1234` → format
+mismatch → HIGH FP).
 
 ### 3. Shannon entropy
 
-Bits/char across the candidate value. Strings ≥20 chars below ~3.0 bits/char are usually
-binary artifacts/hashes, not secrets → FP-likelihood raised. Real keys (40+ chars of mixed
+Bits/char across the candidate value. Strings ≥20 chars below ~3.0 bits/char are
+usually
+binary artifacts/hashes, not secrets → FP-likelihood raised. Real keys (40+
+chars of mixed
 case + digits) are typically 4.0–6.0 bits/char.
 
 ### 4. Client-safe vs server-side
 
-Some keys are **designed** to ship in client binaries — they don't grant server-side access
-on their own. The scan flags these `client-safe=yes` and downgrades critical→medium:
+Some keys are **designed** to ship in client binaries — they don't grant
+server-side access
+on their own. The scan flags these `client-safe=yes` and downgrades
+critical→medium:
 
 | Client-safe (low/medium impact) | Server-side (critical) |
 | ---------------------------------- | ------------------------ |
@@ -314,8 +328,10 @@ on their own. The scan flags these `client-safe=yes` and downgrades critical→m
 
 ### 5. Dedup by value
 
-Candidates are extracted with `grep -oE` and deduplicated **by value** (a secret in 3 files
-counts once), not by grep line. The previous behavior triple-counted any secret present in
+Candidates are extracted with `grep -oE` and deduplicated **by value** (a secret
+in 3 files
+counts once), not by grep line. The previous behavior triple-counted any secret
+present in
 `strings-raw.txt`, `strings-urls-and-keys.txt`, and `symbols.txt`.
 
 ## Regex Summary for Binary Scanning
@@ -368,8 +384,10 @@ When the LLM analyzes extracted secrets, it should:
 
 1. **Identify the service** — match the key format to known providers
 2. **Assess the risk level** — Critical / High / Medium / Low / Info
-3. **Determine if client-safe** — some keys (e.g., `pk_live_*`, Firebase `API_KEY`) are intended for client use
-4. **Check for test vs production** — test keys (`sk_test_*`, staging URLs) are lower risk
+3. **Determine if client-safe** — some keys (e.g., `pk_live_*`, Firebase
+   `API_KEY`) are intended for client use
+4. **Check for test vs production** — test keys (`sk_test_*`, staging URLs) are
+   lower risk
 
 ### Validation suggestions
 

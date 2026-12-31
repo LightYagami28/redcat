@@ -1,6 +1,7 @@
 # 计算服务提权
 
-本文档覆盖所有基于 `iam:PassRole` + 计算服务创建权限的提权路径。核心模式统一：创建计算资源 → 附加高权限角色 → 在计算资源内执行代码 → 窃取角色凭据。
+本文档覆盖所有基于 `iam:PassRole` + 计算服务创建权限的提权路径。核心模式统一：创建计算资源 → 附加高权限角色 → 在计算资源内执行代码 →
+窃取角色凭据。
 
 ## EC2 提权
 
@@ -33,7 +34,8 @@ aws ec2 run-instances --image-id <ami_id> --instance-type t2.micro \
 
 ### iam:PassRole + iam:AddRoleToInstanceProfile — 替换实例角色
 
-**所需权限**：`iam:PassRole`、`iam:AddRoleToInstanceProfile`（可能需要 `iam:RemoveRoleFromInstanceProfile`）
+**所需权限**：`iam:PassRole`、`iam:AddRoleToInstanceProfile`（可能需要
+`iam:RemoveRoleFromInstanceProfile`）
 
 ```bash
 aws iam remove-role-from-instance-profile --instance-profile-name <profile> --role-name <old_role>

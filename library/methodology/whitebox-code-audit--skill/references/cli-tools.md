@@ -45,7 +45,8 @@ Check: Is the input sanitized? Is parameterized execution used (execvp vs system
 ### 3. Config Poisoning
 
 - Config files in untrusted locations (current directory, home directory)
-- Config file formats that support code execution (YAML with `!!python/object`, `.rc` files with shell)
+- Config file formats that support code execution (YAML with `!!python/object`,
+  `.rc` files with shell)
 - Config precedence abuse (local config overrides global security settings)
 - Environment variable precedence over config files
 
@@ -109,10 +110,14 @@ If tool passes to another tool: argument injection
 
 ## Audit Checklist
 
-1. **How are external commands executed?** `system()` vs `execvp()` vs parameterized
-2. **How are file paths constructed?** Concatenation vs proper path joining + canonicalization
-3. **Where does configuration come from?** Current directory? User home? System? Precedence?
-4. **How are plugins loaded?** What paths are searched? Is code execution sandboxed?
+1. **How are external commands executed?** `system()` vs `execvp()` vs
+   parameterized
+2. **How are file paths constructed?** Concatenation vs proper path joining +
+   canonicalization
+3. **Where does configuration come from?** Current directory? User home? System?
+   Precedence?
+4. **How are plugins loaded?** What paths are searched? Is code execution
+   sandboxed?
 5. **What runs during dependency installation?** Install scripts, build hooks?
 6. **How is user input used?** Directly in commands? In file paths? In config?
 7. **Are there git hooks or similar auto-execution mechanisms?**

@@ -1,6 +1,8 @@
 # SDK & Framework Fingerprinting Guide
 
-Identify third-party SDKs and frameworks embedded in iOS applications. This guide covers detection techniques, known SDK signatures, version extraction, and CVE assessment.
+Identify third-party SDKs and frameworks embedded in iOS applications. This
+guide covers detection techniques, known SDK signatures, version extraction, and
+CVE assessment.
 
 ## Detection Techniques
 
@@ -43,7 +45,8 @@ Focus on `@rpath/` entries — these are third-party or custom frameworks.
 
 ### 3. Class Prefix Fingerprinting
 
-Objective-C uses class prefixes to avoid namespace collisions. These are reliable SDK indicators:
+Objective-C uses class prefixes to avoid namespace collisions. These are
+reliable SDK indicators:
 
 | Prefix | SDK |
 | -------- | ----- |
@@ -205,10 +208,14 @@ When a version is identified, cross-reference with known vulnerabilities:
 
 When analyzing SDK detection results:
 
-1. **Assess attack surface** — Each SDK is a potential vector. More SDKs = larger attack surface
+1. **Assess attack surface** — Each SDK is a potential vector. More SDKs =
+   larger attack surface
 2. **Check for outdated versions** — Cross-reference with CVE database
-3. **Verify API key safety** — Determine if exposed keys are client-safe or server-only
+3. **Verify API key safety** — Determine if exposed keys are client-safe or
+   server-only
 4. **Map data flow** — Understand what data each SDK collects and where it goes
-5. **Check for conflicts** — Multiple analytics/tracking SDKs may indicate over-collection
+5. **Check for conflicts** — Multiple analytics/tracking SDKs may indicate
+   over-collection
 6. **Evaluate necessity** — Unused SDKs increase risk without benefit
-7. **Privacy compliance** — Verify ATT (App Tracking Transparency) for tracking SDKs
+7. **Privacy compliance** — Verify ATT (App Tracking Transparency) for tracking
+   SDKs

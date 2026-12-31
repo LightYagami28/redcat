@@ -2,24 +2,32 @@
 
 ## Overview
 
-Reset OTP validated against `device_id` only (not `device_id + account_id`). Same `device_id` for N accounts → iterating all 6-digit codes hits one account per code. With 1M resets, every code maps to valid account → 100% coverage.
+Reset OTP validated against `device_id` only (not `device_id + account_id`).
+Same `device_id` for N accounts → iterating all 6-digit codes hits one account
+per code. With 1M resets, every code maps to valid account → 100% coverage.
 
 ## Indicators of Vulnerability
 
-- Reset requests include client-generated `device_id` not bound to specific account server-side
+- Reset requests include client-generated `device_id` not bound to specific
+  account server-side
 - Same `device_id` accepted for reset requests for multiple accounts
-- Code verification endpoint accepts `(recover_code, device_id)` — not `(recover_code, device_id, username)`
+- Code verification endpoint accepts `(recover_code, device_id)` — not
+  `(recover_code, device_id, username)`
 - No per-account rate limiting on reset request endpoint
 - OTP codes are 6 digits (1,000,000 possible values)
-- Reset codes share common expiry window (e.g., 10 minutes) across all accounts tied to device ID
+- Reset codes share common expiry window (e.g., 10 minutes) across all accounts
+  tied to device ID
 
 ## Exploitation Methodology
 
-1. **Generate single `device_id`** — Client-generated (UUID/random string). Reuse for all requests.
+1. **Generate single `device_id`** — Client-generated (UUID/random string).
+   Reuse for all requests.
 
-2. **Request resets for many accounts** — Submit reset requests for N accounts using same `device_id`.
+2. **Request resets for many accounts** — Submit reset requests for N accounts
+   using same `device_id`.
 
-3. **Iterate all 6-digit codes** — Submit 000001–999999 to code verification endpoint.
+3. **Iterate all 6-digit codes** — Submit 000001–999999 to code verification
+   endpoint.
 
 4. **Probability analysis:**
 
@@ -29,7 +37,8 @@ Reset OTP validated against `device_id` only (not `device_id + account_id`). Sam
 - Codes expire in 10 minutes — enumeration must complete within window
 - At 100 req/s, sweep takes ~167 min — rate limiting on verify endpoint critical
 
-1. **Complete ATO** — Matched code → server returns reset token or accepts new password.
+1. **Complete ATO** — Matched code → server returns reset token or accepts new
+   password.
 
 ## Example Requests and Responses
 
@@ -98,16 +107,26 @@ curl -s -X POST "https://api.target.example.com/api/v1/accounts/account_recovery
 
 ## Validation
 
-- Confirm scoping flaw: control two accounts, request resets with same `device_id`, intercept code for account A, verify submitting without specifying account A succeeds
-- Confirm no per-account reset rate limit: 10+ rapid resets for same account without throttle
-- Calculate impact: N/1,000,000 codes succeed per submission; at N=1,000,000 every code valid
+- Confirm scoping flaw: control two accounts, request resets with same
+  `device_id`, intercept code for account A, verify submitting without
+  specifying account A succeeds
+- Confirm no per-account reset rate limit: 10+ rapid resets for same account
+  without throttle
+- Calculate impact: N/1,000,000 codes succeed per submission; at N=1,000,000
+  every code valid
 - Don't perform ATO beyond controlled test accounts
 
 ## Key Takeaways
 
-- Reset codes must be scoped to `(code, account_id)` — never `(code, device_id)` alone
-- Birthday attack: increasing N inflates probability any random code submission succeeds
-- 6-digit OTP = 1,000,000-value space — exhaustible given sufficient reset requests and no rate limiting
-- 10-minute expiry = primary time constraint; rate limiting on verify endpoint must prevent exhaustion
+- Reset codes must be scoped to `(code, account_id)` — never `(code, device_id)`
+  alone
+- Birthday attack: increasing N inflates probability any random code submission
+  succeeds
+- 6-digit OTP = 1,000,000-value space — exhaustible given sufficient reset
+  requests and no rate limiting
+- 10-minute expiry = primary time constraint; rate limiting on verify endpoint
+  must prevent exhaustion
 - Test reset endpoint and verify endpoint independently for rate limiting
-- Mitigations: scope to `(code, account_id, device_id)` triple; per-account/per-device rate limits on both endpoints; cryptographically random codes
+- Mitigations: scope to `(code, account_id, device_id)` triple;
+  per-account/per-device rate limits on both endpoints; cryptographically random
+  codes

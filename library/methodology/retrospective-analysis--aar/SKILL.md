@@ -8,11 +8,13 @@ user-invocable: true
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-Conduct a structured debrief to extract learning from any significant event or experience.
+Conduct a structured debrief to extract learning from any significant event or
+experience.
 
 ## Instructions
 
-Work through the four core questions honestly and specifically. Focus on events and systems, not blaming individuals.
+Work through the four core questions honestly and specifically. Focus on events
+and systems, not blaming individuals.
 
 ### Output Format
 

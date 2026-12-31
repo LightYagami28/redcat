@@ -9,7 +9,10 @@ metadata:
 
 # FactorDB
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 The fastest factorization step is the one somebody else already paid for.
 
@@ -19,7 +22,8 @@ Use FactorDB when you need to:
 
 - check whether a modulus or large integer is already known and factored
 - retrieve small-to-medium factors quickly before deeper math work
-- decide whether RSA triage should move to `sagemath`, `rsactftool`, or a different line of attack
+- decide whether RSA triage should move to `sagemath`, `rsactftool`, or a
+  different line of attack
 
 ## Quick Start
 
@@ -36,7 +40,8 @@ curl "https://factordb.com/api?query=5959"
 1. Query the target integer through the API or site.
 2. Inspect `status` before trusting the result.
 3. If factors are returned, convert them into your local math workflow.
-4. If the number is still composite or partially factored, escalate to `sagemath`, ECM, or a problem-specific attack.
+4. If the number is still composite or partially factored, escalate to
+   `sagemath`, ECM, or a problem-specific attack.
 
 ## Common Uses
 
@@ -46,9 +51,12 @@ curl "https://factordb.com/api?query=5959"
 
 ## Practical Notes
 
-- `FF` means fully factored in the typical workflow; partially solved composites need follow-up.
-- FactorDB is a lookup service first, not a guaranteed live factorization oracle.
-- Preserve source numbers exactly; dropped digits or formatting mistakes waste time and give false confidence.
+- `FF` means fully factored in the typical workflow; partially solved composites
+  need follow-up.
+- FactorDB is a lookup service first, not a guaranteed live factorization
+  oracle.
+- Preserve source numbers exactly; dropped digits or formatting mistakes waste
+  time and give false confidence.
 
 ## Caveats
 
@@ -59,4 +67,5 @@ curl "https://factordb.com/api?query=5959"
 ## Resources
 
 No bundled `scripts/`, `references/`, or `assets/`.
-Use the public API endpoint and site UI for current status and factor-list formatting.
+Use the public API endpoint and site UI for current status and factor-list
+formatting.

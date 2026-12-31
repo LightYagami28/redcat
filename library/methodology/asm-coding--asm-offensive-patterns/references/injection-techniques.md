@@ -1,6 +1,7 @@
 # Code Injection Techniques
 
-Detailed patterns for process injection and shellcode execution without standard thread creation APIs.
+Detailed patterns for process injection and shellcode execution without standard
+thread creation APIs.
 
 ---
 
@@ -12,11 +13,14 @@ CreateFiber(0, shellcode_fn, NULL)  -> hPayloadFiber
 SwitchToFiber(hPayloadFiber)        -> jumps directly to shellcode
 ```
 
-No `CreateThread` / `CreateRemoteThread` — avoids thread-creation monitoring hooks.
+No `CreateThread` / `CreateRemoteThread` — avoids thread-creation monitoring
+hooks.
 
 ## Threadless Callback Injection
 
-Overwrite a function pointer in the target process (e.g. `NtWaitForSingleObject` trampoline) so the next natural call executes shellcode. No thread creation, no APC, no `SetThreadContext`.
+Overwrite a function pointer in the target process (e.g. `NtWaitForSingleObject`
+trampoline) so the next natural call executes shellcode. No thread creation, no
+APC, no `SetThreadContext`.
 
 ```
 1. Find a rarely-called function pointer in the target (e.g. callback in TLS, vectored handler list)
@@ -40,7 +44,8 @@ Benefits: backed memory, signed module origin, no unbacked RWX regions.
 
 ## Phantom DLL Hollowing (TxF)
 
-Use NTFS Transacted File operations to create a section from a modified-in-transaction DLL:
+Use NTFS Transacted File operations to create a section from a
+modified-in-transaction DLL:
 
 ```
 1. CreateFileTransacted("legitimate.dll")

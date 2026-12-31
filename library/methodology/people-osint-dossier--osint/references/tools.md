@@ -38,7 +38,8 @@
 
 - Google/Bing/Yandex with geo-targeting, bypasses CAPTCHA
 - search-geo: `brightdata.sh search-geo ru "query"` (search as if from Russia)
-- search-yandex: `brightdata.sh search-yandex "query"` (better for Russian targets)
+- search-yandex: `brightdata.sh search-yandex "query"` (better for Russian
+  targets)
 - Batch: up to 10 queries
 
 ## Scraping Tools
@@ -66,7 +67,8 @@
 `run_actor.js` — universal script that runs ANY Apify actor. Embedded from
 [apify/agent-skills](https://github.com/apify/agent-skills) v1.3.0.
 
-**Requirements:** Node.js 18+ (for global fetch), APIFY_API_TOKEN or APIFY_TOKEN env var.
+**Requirements:** Node.js 18+ (for global fetch), APIFY_API_TOKEN or APIFY_TOKEN
+env var.
 
 ### Via bash wrapper (recommended)
 
@@ -128,7 +130,8 @@ APIFY_TOKEN=$APIFY_API_TOKEN node scripts/run_actor.js \
 | `apify/facebook-marketplace-scraper` | Marketplace listings | Business activity |
 | `apify/facebook-followers-following-scraper` | Follower/following lists | Social graph |
 
-**Note:** Facebook personal profiles require Bright Data. These actors work with public Pages/Groups/Marketplace.
+**Note:** Facebook personal profiles require Bright Data. These actors work with
+public Pages/Groups/Marketplace.
 
 ### TikTok (14 actors)
 
@@ -183,7 +186,8 @@ APIFY_TOKEN=$APIFY_API_TOKEN node scripts/run_actor.js \
 
 LinkedIn actors are volatile on Apify. Current primary:
 
-- `supreme_coder~linkedin-profile-scraper` via `apify.sh linkedin` → $0.005/profile
+- `supreme_coder~linkedin-profile-scraper` via `apify.sh linkedin` →
+  $0.005/profile
 - Fallback: `brightdata.sh scrape` (always works, higher cost)
 - If primary fails: `bash scripts/apify.sh store-search "linkedin scraper"`
 
@@ -255,7 +259,8 @@ timeout, and CSV/JSON export automatically.
 
 ## Telegram
 
-- Public channel posts: `web_fetch https://t.me/s/{channel}` (free, last ~20 posts)
+- Public channel posts: `web_fetch https://t.me/s/{channel}` (free, last ~20
+  posts)
 - Profile bio: `web_fetch https://t.me/{username}` (free, shows bio/title)
 - Private messages: tg.py (Telegram skill) or mcporter telegram tools
 
@@ -268,7 +273,8 @@ When an Apify actor fails:
 1. Check if it blocks API on free plan ("run through UI only" error)
 2. Check input field names (profileUrls vs urls vs user_name — varies per actor)
 3. Check run status: `bash scripts/apify.sh run-status <run_id>`
-4. Search for alternatives: `bash scripts/apify.sh store-search "platform scraper"`
+4. Search for alternatives: `bash scripts/apify.sh store-search "platform
+   scraper"`
 5. Try the free-tier variant (e.g., `clockworks/free-tiktok-scraper`)
 6. Fall back to Bright Data: `bash scripts/brightdata.sh scrape "<url>"`
 

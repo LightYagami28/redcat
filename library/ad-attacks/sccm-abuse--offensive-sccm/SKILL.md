@@ -7,7 +7,8 @@ description: "SCCM/MECM attack paths in AD environments: site recon, management 
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-SCCM often holds privileged Network Access Accounts, deployment credentials, and relayable HTTP roles.
+SCCM often holds privileged Network Access Accounts, deployment credentials, and
+relayable HTTP roles.
 
 ## Quick Workflow
 
@@ -34,7 +35,8 @@ nxc ldap dc -u user -p pass -M sccm
 | Management Point | HTTP auth relay / policy request abuse classes |
 | Client push accounts | Lateral with install rights |
 
-See HT SCCM pages for current relay/SQL policy secret techniques; validate against target version.
+See HT SCCM pages for current relay/SQL policy secret techniques; validate
+against target version.
 
 ---
 

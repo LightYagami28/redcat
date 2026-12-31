@@ -10,9 +10,13 @@ metadata:
 
 # Zeek
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-PCAP → structured protocol logs. Extracts DNS, HTTP, TLS, files, connections into queryable log files.
+PCAP → structured protocol logs. Extracts DNS, HTTP, TLS, files, connections
+into queryable log files.
 
 ## Installation
 

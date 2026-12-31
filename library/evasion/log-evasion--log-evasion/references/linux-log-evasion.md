@@ -514,7 +514,9 @@ struct dirent *readdir(DIR *dirp) {
 
 ## 参考链接
 
-- [auditd Documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/security_guide/chap-system_auditing)
+- [auditd
+  Documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/security_guide/chap-system_auditing)
 - [rsyslog Documentation](https://www.rsyslog.com/doc/)
 - [systemd-journald](https://www.freedesktop.org/software/systemd/man/systemd-journald.service.html)
-- [SIGMA Rules - Linux](https://github.com/SigmaHQ/sigma/tree/master/rules/linux)
+- [SIGMA Rules -
+  Linux](https://github.com/SigmaHQ/sigma/tree/master/rules/linux)

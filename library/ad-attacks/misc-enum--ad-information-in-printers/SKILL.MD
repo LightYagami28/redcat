@@ -7,13 +7,17 @@ description: How to harvest Active Directory credentials from printers configure
 
 > Google how to solve the problem before giving up.
 
-This skill helps you capture Active Directory credentials from printers and MFPs (Multi-Function Printers) that are configured with LDAP authentication. Many printers will send credentials in clear-text when they attempt to bind to an LDAP server.
+This skill helps you capture Active Directory credentials from printers and MFPs
+(Multi-Function Printers) that are configured with LDAP authentication. Many
+printers will send credentials in clear-text when they attempt to bind to an
+LDAP server.
 
 ## When to Use This Skill
 
 - You're conducting an AD penetration test and want to test printer security
 - You need to verify if printers will leak credentials to a rogue LDAP server
-- You're investigating CVE-2024-12510, CVE-2024-12511, or similar pass-back vulnerabilities
+- You're investigating CVE-2024-12510, CVE-2024-12511, or similar pass-back
+  vulnerabilities
 - You want to enumerate printer configurations and stored credentials
 - You're doing a security assessment of printer infrastructure
 
@@ -57,7 +61,8 @@ python -m impacket.examples.ldapd -debug
 
 ### 2. Trigger the Printer to Connect
 
-You have several options to force the printer to authenticate against your rogue LDAP server:
+You have several options to force the printer to authenticate against your rogue
+LDAP server:
 
 **Option A: Modify Printer Configuration** (if you have web interface access)
 1. Access the printer's web interface
@@ -121,7 +126,8 @@ sudo nc -k -v -l -p 3269
 
 ### Method 2: Full LDAP Server (Recommended)
 
-Using slapd provides more reliable results because it handles the full LDAP protocol.
+Using slapd provides more reliable results because it handles the full LDAP
+protocol.
 
 **Setup Script:**
 ```bash
@@ -309,10 +315,13 @@ slapd -d 2 -h "ldap:///"
 After testing, recommend these mitigations:
 
 1. **Patch firmware promptly** - Check vendor PSIRT bulletins
-2. **Use least-privilege service accounts** - Never use Domain Admin for printer LDAP/SMB/SMTP
-3. **Restrict management access** - Place printer interfaces in management VLAN or behind ACL/VPN
+2. **Use least-privilege service accounts** - Never use Domain Admin for printer
+   LDAP/SMB/SMTP
+3. **Restrict management access** - Place printer interfaces in management VLAN
+   or behind ACL/VPN
 4. **Disable unused protocols** - FTP, Telnet, raw-9100, older SSL ciphers
-5. **Enable audit logging** - Syslog LDAP/SMTP failures, correlate unexpected binds
+5. **Enable audit logging** - Syslog LDAP/SMTP failures, correlate unexpected
+   binds
 6. **Monitor for clear-text LDAP binds** - Printers should only talk to DCs
 7. **Use SNMPv3 or disable SNMP** - Community `public` often leaks configuration
 
@@ -343,15 +352,20 @@ tcpdump -i <interface> port 389 -A | grep -i "bind"
 
 ## References
 
-- [Just a Printer - Grimhacker](https://grimhacker.com/2018/03/09/just-a-printer/)
-- [Obtaining Domain Credentials from Printers - CEO S3C](https://www.ceos3c.com/hacking/obtaining-domain-credentials-printer-netcat/)
-- [Exploiting Multifunction Printers - Nick Vangilder](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)
+- [Just a Printer -
+  Grimhacker](https://grimhacker.com/2018/03/09/just-a-printer/)
+- [Obtaining Domain Credentials from Printers - CEO
+  S3C](https://www.ceos3c.com/hacking/obtaining-domain-credentials-printer-netcat/)
+- [Exploiting Multifunction Printers - Nick
+  Vangilder](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)
 - [Rapid7 - Xerox VersaLink Pass-Back Vulnerabilities](https://www.rapid7.com)
 - [Canon PSIRT - SMTP/LDAP Passback Advisory](https://www.canon.com/psirt)
 
 ## Safety & Legal
 
-**Important:** Only use these techniques on systems you own or have explicit written authorization to test. Unauthorized access to computer systems is illegal.
+**Important:** Only use these techniques on systems you own or have explicit
+written authorization to test. Unauthorized access to computer systems is
+illegal.
 
 This skill is intended for:
 - Authorized penetration testing engagements

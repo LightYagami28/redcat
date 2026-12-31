@@ -1,7 +1,9 @@
 # Toxic Combination Engine — Permission Combo Matrix
 
-Individual misconfigurations are often low/medium risk. The real danger emerges when they combine.
-After identifying all individual findings, run every finding pair and triple through this matrix.
+Individual misconfigurations are often low/medium risk. The real danger emerges
+when they combine.
+After identifying all individual findings, run every finding pair and triple
+through this matrix.
 
 ---
 
@@ -60,14 +62,18 @@ After identifying all individual findings, run every finding pair and triple thr
 
 ## How to Use
 
-After listing all individual findings, systematically check: does Finding A + Finding B
-create a higher-risk combination than either alone? If yes, this combo becomes an Attack Path.
-A finding that appears in multiple combos is a **force multiplier** — prioritize its remediation.
+After listing all individual findings, systematically check: does Finding A +
+Finding B
+create a higher-risk combination than either alone? If yes, this combo becomes
+an Attack Path.
+A finding that appears in multiple combos is a **force multiplier** — prioritize
+its remediation.
 
 **Process:**
 
 1. List all individual findings from the config
 2. For each finding, scan the relevant provider table above
 3. Check if any other finding in your list matches the combo partner
-4. If match found → the combo becomes an Attack Path with the Combined Risk rating
+4. If match found → the combo becomes an Attack Path with the Combined Risk
+   rating
 5. Findings appearing in 3+ combos = highest remediation priority

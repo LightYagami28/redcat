@@ -6,16 +6,29 @@ tags: [worker]
 
 # Security Logging Failures
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Logging vulns include attacks **through** logs (injecting payloads processed by downstream systems) + attacks **against** logs (exploiting coverage gaps to operate undetected). Log4Shell showed logging frameworks themselves are attack vectors. CRLF injection + structured log forging manipulate audit trails. Unlogged auth failures enable sustained brute force without alerts.
+Logging vulns include attacks **through** logs (injecting payloads processed by
+downstream systems) + attacks **against** logs (exploiting coverage gaps to
+operate undetected). Log4Shell showed logging frameworks themselves are attack
+vectors. CRLF injection + structured log forging manipulate audit trails.
+Unlogged auth failures enable sustained brute force without alerts.
 
 ## Reconnaissance & Detection
 
-- Identify all user-input fields possibly logged: User-Agent, Referer, X-Forwarded-For, usernames, search queries, file names, JSON/XML values, GraphQL args, WebSocket messages
-- Identify log aggregation stack: exposed Kibana (`/app/kibana`), Elasticsearch (`/_cat/indices`), Splunk (`/en-US/app/search/`), Grafana (`/login`) — downstream targets for log injection
-- Check auth logging by attempting login with invalid credentials, verify whether failures appear in accessible monitoring
-- Search exposed Maven/Gradle dependency files containing `log4j-core` or `logback-classic`
+- Identify all user-input fields possibly logged: User-Agent, Referer,
+  X-Forwarded-For, usernames, search queries, file names, JSON/XML values,
+  GraphQL args, WebSocket messages
+- Identify log aggregation stack: exposed Kibana (`/app/kibana`), Elasticsearch
+  (`/_cat/indices`), Splunk (`/en-US/app/search/`), Grafana (`/login`) —
+  downstream targets for log injection
+- Check auth logging by attempting login with invalid credentials, verify
+  whether failures appear in accessible monitoring
+- Search exposed Maven/Gradle dependency files containing `log4j-core` or
+  `logback-classic`
 
 ## Exploitation Decision Tree
 
@@ -34,11 +47,21 @@ Logging vulns include attacks **through** logs (injecting payloads processed by 
 
 ## Methodology
 
-1. **Map logging surface** — Identify all user-input fields reaching log statements: HTTP headers, auth fields, search queries, file upload names, JSON/XML values, GraphQL args, WebSocket messages.
-2. **Test Log4Shell** — Java targets: inject `${jndi:dns://COLLABORATOR.example.com/}` into every input. Blocked → try `${${lower:j}ndi:...}` and `${${::-j}${::-n}${::-d}${::-i}:...}`. Monitor DNS callbacks.
-3. **Test log injection** — CRLF: inject `%0d%0aFAKE_LOG_ENTRY` into logged fields. Structured: inject `", "admin": true` for JSON logs or closing tags for XML. Assess impact on downstream Elasticsearch/Kibana/Splunk.
-4. **Assess auth logging coverage** — Attempt invalid logins across all auth endpoints (web, API, OAuth, API key). Verify whether failures generate log entries in accessible monitoring.
-5. **Document findings** — Record injection point, payload, evidence (log screenshot, DNS callback, modified audit trail), downstream impact.
+1. **Map logging surface** — Identify all user-input fields reaching log
+   statements: HTTP headers, auth fields, search queries, file upload names,
+   JSON/XML values, GraphQL args, WebSocket messages.
+2. **Test Log4Shell** — Java targets: inject
+   `${jndi:dns://COLLABORATOR.example.com/}` into every input. Blocked → try
+   `${${lower:j}ndi:...}` and `${${::-j}${::-n}${::-d}${::-i}:...}`. Monitor DNS
+   callbacks.
+3. **Test log injection** — CRLF: inject `%0d%0aFAKE_LOG_ENTRY` into logged
+   fields. Structured: inject `", "admin": true` for JSON logs or closing tags
+   for XML. Assess impact on downstream Elasticsearch/Kibana/Splunk.
+4. **Assess auth logging coverage** — Attempt invalid logins across all auth
+   endpoints (web, API, OAuth, API key). Verify whether failures generate log
+   entries in accessible monitoring.
+5. **Document findings** — Record injection point, payload, evidence (log
+   screenshot, DNS callback, modified audit trail), downstream impact.
 
 > **Adapt to context.** Methodology = preferred starting framework, not rigid checklist. Use target-specific knowledge (architecture, framework, observed behaviour, prior findings) to re-prioritise, skip steps, modify techniques. If documented techniques yield nothing, step back and reason: target's tech stack, unusual behaviours observed, untested attack variations for this vuln class. Generate and test those hypotheses before concluding.
 

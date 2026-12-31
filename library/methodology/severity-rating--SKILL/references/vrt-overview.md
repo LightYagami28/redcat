@@ -2,9 +2,13 @@
 
 ## What Is VRT?
 
-Bugcrowd VRT = industry-standard classification mapping vulnerability classes to priority (P1–P5). Reflects what bug bounty programs pay for based on demonstrated impact — not theoretical maximum.
+Bugcrowd VRT = industry-standard classification mapping vulnerability classes to
+priority (P1–P5). Reflects what bug bounty programs pay for based on
+demonstrated impact — not theoretical maximum.
 
-OpenHunt uses VRT as **universal baseline** across ALL platforms (Bugcrowd, HackerOne, Intigriti, YesWeHack, VDPs). Consistent evidence-based starting point preventing severity inflation.
+OpenHunt uses VRT as **universal baseline** across ALL platforms (Bugcrowd,
+HackerOne, Intigriti, YesWeHack, VDPs). Consistent evidence-based starting point
+preventing severity inflation.
 
 ## Taxonomy Structure
 
@@ -41,14 +45,17 @@ Broken Authentication and Session Management
 
 ## Handling "Varies" Entries
 
-~20% of VRT entries have no fixed priority ("Varies"). Includes: Race Condition, Path Traversal, Cache Poisoning, CORS, HTTP Request Smuggling, SSL Attacks, Privilege Escalation, Software Package Takeover, many blockchain/DeFi entries.
+~20% of VRT entries have no fixed priority ("Varies"). Includes: Race Condition,
+Path Traversal, Cache Poisoning, CORS, HTTP Request Smuggling, SSL Attacks,
+Privilege Escalation, Software Package Takeover, many blockchain/DeFi entries.
 
 **For "Varies":**
 
 1. Don't default high — primary inflation vector
 2. Severity from **demonstrated impact**, not vuln class name
 3. Map demonstrated impact → closest fixed-priority VRT entry
-4. Document mapping: "Race condition demonstrated → fund duplication → maps to P1 (comparable to unauthorized fund transfer)"
+4. Document mapping: "Race condition demonstrated → fund duplication → maps to
+   P1 (comparable to unauthorized fund transfer)"
 
 | Vulnerability | Demonstrated Impact | Maps To | Priority |
 | --- | --- | --- | --- |
@@ -69,7 +76,9 @@ Broken Authentication and Session Management
 | P4 | P4 — Low | Low | Low | 0.1–3.9 |
 | P5 | P5 — Informational | None (do not submit) | None (do not submit) | N/A |
 
-HackerOne + Intigriti have no P5 equivalent — don't submit P5 unless chained with higher-impact vuln. CVSS ranges approximate, not deterministic. Program-specific scales override above; check program policy.
+HackerOne + Intigriti have no P5 equivalent — don't submit P5 unless chained
+with higher-impact vuln. CVSS ranges approximate, not deterministic.
+Program-specific scales override above; check program policy.
 
 ## When to Consult Full Taxonomy
 

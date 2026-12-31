@@ -17,17 +17,32 @@ related_skills:
 
 # SCADA Hikvision ISAPI Enumeration
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Enumerate Hikvision ISAPI (Intelligent Security Application Programming Interface) endpoints on industrial control and surveillance web interfaces. Hikvision devices and HikCentral Professional deployments expose a rich REST/XML API at predictable paths. While most endpoints require authentication (CAS session token, Basic auth, or Digest auth), unauthenticated enumeration reveals the device type, firmware baseline, available modules, and potential attack surface. JavaScript bundles often contain the full ISAPI route tree.
+Enumerate Hikvision ISAPI (Intelligent Security Application Programming
+Interface) endpoints on industrial control and surveillance web interfaces.
+Hikvision devices and HikCentral Professional deployments expose a rich REST/XML
+API at predictable paths. While most endpoints require authentication (CAS
+session token, Basic auth, or Digest auth), unauthenticated enumeration reveals
+the device type, firmware baseline, available modules, and potential attack
+surface. JavaScript bundles often contain the full ISAPI route tree.
 
 ## When to Use
 
-- A web interface on a non-standard port (443, 8443, 9443) loads a large JavaScript bundle with references to `/ISAPI/`, `Bumblebee`, or `Streaming/channels`.
-- Port scan reveals RTSP (554), ONVIF (8899), or Hikvision-specific ports (8000, 9010).
-- The server header or SSL certificate references Hikvision, HikCentral, iVMS, or Pyramid.
-- A target has industrial/energy/infrastructure context where SCADA systems are likely.
-- The web client loads `Common/common.js`, `Common/components.js`, or `Common/vendorGraph.js` from a relative path.
+- A web interface on a non-standard port (443, 8443, 9443) loads a large
+  JavaScript bundle with references to `/ISAPI/`, `Bumblebee`, or
+  `Streaming/channels`.
+- Port scan reveals RTSP (554), ONVIF (8899), or Hikvision-specific ports (8000,
+  9010).
+- The server header or SSL certificate references Hikvision, HikCentral, iVMS,
+  or Pyramid.
+- A target has industrial/energy/infrastructure context where SCADA systems are
+  likely.
+- The web client loads `Common/common.js`, `Common/components.js`, or
+  `Common/vendorGraph.js` from a relative path.
 
 ## Prerequisites
 
@@ -177,7 +192,8 @@ curl --max-time 30 --connect-timeout 10 -sk -X POST "https://TARGET:PORT/onvif/d
 
 ### Phase 5 — Dangerous Endpoints
 
-Prioritize these endpoints which may enable SSRF, data access, or privilege escalation:
+Prioritize these endpoints which may enable SSRF, data access, or privilege
+escalation:
 
 ```bash
 # HTTP pass-through (potential SSRF)
@@ -197,23 +213,34 @@ curl --max-time 30 --connect-timeout 10 -sk "https://TARGET:PORT/ISAPI/Bumblebee
 
 ## Pitfalls
 
-- **ErrorCode 216 is not a hard block.** It means "session required" — the endpoint is live but needs authentication. This is still a finding (exposed service).
-- **HikCentral vs. standalone device.** HikCentral Professional (web-managed) uses CAS/SlaveSession. Standalone NVRs/cameras use Basic or Digest auth. The auth method tells you the deployment type.
-- **WebSocket endpoints are hidden.** The JS references `ws://127.0.0.1:` for local WebSocket connections. External WebSocket endpoints may use different ports.
-- **RTSP is often UDP.** Standard port scans miss it. Use `nmap -sU -p 554` for UDP RTSP detection.
-- **ONVIF may be on port 80/8080, not 8899.** Probe multiple ports with the ONVIF SOAP request.
+- **ErrorCode 216 is not a hard block.** It means "session required" — the
+  endpoint is live but needs authentication. This is still a finding (exposed
+  service).
+- **HikCentral vs. standalone device.** HikCentral Professional (web-managed)
+  uses CAS/SlaveSession. Standalone NVRs/cameras use Basic or Digest auth. The
+  auth method tells you the deployment type.
+- **WebSocket endpoints are hidden.** The JS references `ws://127.0.0.1:` for
+  local WebSocket connections. External WebSocket endpoints may use different
+  ports.
+- **RTSP is often UDP.** Standard port scans miss it. Use `nmap -sU -p 554` for
+  UDP RTSP detection.
+- **ONVIF may be on port 80/8080, not 8899.** Probe multiple ports with the
+  ONVIF SOAP request.
 
 ## Verification
 
 1. Confirm at least 5 ISAPI endpoints respond (even with ErrorCode 216).
 2. Extract and document the complete endpoint tree from JavaScript bundles.
 3. Test each endpoint with and without Basic auth credentials.
-4. If any endpoint returns data without authentication, document the exposed information.
-5. Map the attack surface: cameras, streaming, storage, permissions, remote sites.
+4. If any endpoint returns data without authentication, document the exposed
+   information.
+5. Map the attack surface: cameras, streaming, storage, permissions, remote
+   sites.
 
 ## Related Skills
 
 - **`port-service-discovery`** — Detecting Hikvision/RTSP/ONVIF ports.
 - **`hunt-ssrf`** — Exploiting the HTTPPassThrough proxy for SSRF.
 - **`iot-camera-recon`** — General IP camera reconnaissance patterns.
-- **`js-secrets-extraction`** — Extracting API keys and tokens from JS bundles that may authenticate ISAPI requests.
+- **`js-secrets-extraction`** — Extracting API keys and tokens from JS bundles
+  that may authenticate ISAPI requests.

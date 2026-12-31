@@ -1,10 +1,15 @@
 # Caido Mode
 
-Full SDK CLI for [Caido](https://caido.io) built on the official [`@caido/sdk-client`](https://github.com/caido/sdk-js) package. Search HTTP history, edit/replay requests with preserved auth, manage scopes/filters/environments, create findings, export curl commands, control intercept, and fuzz — all from the terminal.
+Full SDK CLI for [Caido](https://caido.io) built on the official
+[`@caido/sdk-client`](https://github.com/caido/sdk-js) package. Search HTTP
+history, edit/replay requests with preserved auth, manage
+scopes/filters/environments, create findings, export curl commands, control
+intercept, and fuzz — all from the terminal.
 
 ## Why?
 
-Cookies and auth tokens are huge. Instead of copy-pasting 2KB of session cookies into every test request, you:
+Cookies and auth tokens are huge. Instead of copy-pasting 2KB of session cookies
+into every test request, you:
 
 1. Find an organic request in Caido's history that already has valid auth
 2. Use `edit` to change just the path/method/body while keeping all auth intact
@@ -33,7 +38,8 @@ Cookies and auth tokens are huge. Instead of copy-pasting 2KB of session cookies
 
 ## Setup
 
-Requires [Node.js](https://nodejs.org) (v24+), a running Caido instance and a [PAT](https://docs.caido.io/dashboard/guides/create_pat.html).
+Requires [Node.js](https://nodejs.org) (v24+), a running Caido instance and a
+[PAT](https://docs.caido.io/dashboard/guides/create_pat.html).
 
 ```bash
 # Install dependencies
@@ -51,7 +57,11 @@ npx tsx caido-client.ts recent --limit 1
 export CAIDO_PAT=<your-pat>
 ```
 
-The `setup` command uses the SDK's device code flow (auto-approved by your PAT) to obtain an access token, then saves both the PAT and cached token to `~/.claude/config/secrets.json` via a custom `TokenCache` implementation. Subsequent runs load the cached token directly, and a valid cached token can be used even when the PAT is absent.
+The `setup` command uses the SDK's device code flow (auto-approved by your PAT)
+to obtain an access token, then saves both the PAT and cached token to
+`~/.claude/config/secrets.json` via a custom `TokenCache` implementation.
+Subsequent runs load the cached token directly, and a valid cached token can be
+used even when the PAT is absent.
 
 ## File Structure
 
@@ -73,7 +83,8 @@ lib/
 
 ## Usage
 
-All commands output JSON. Run `npx tsx caido-client.ts --help` for the complete list.
+All commands output JSON. Run `npx tsx caido-client.ts --help` for the complete
+list.
 
 ### Search & Browse
 
@@ -95,7 +106,8 @@ npx tsx caido-client.ts get-response <request-id>
 
 ### Edit & Replay (the main feature)
 
-Take an existing authenticated request and modify only what you need. Cookies, auth headers, User-Agent — everything else is preserved.
+Take an existing authenticated request and modify only what you need. Cookies,
+auth headers, User-Agent — everything else is preserved.
 
 ```bash
 # Change the path (IDOR testing)
@@ -115,7 +127,9 @@ npx tsx caido-client.ts edit <id> --replace "user123:::user456"
 npx tsx caido-client.ts edit <id> --path /api/user/456 --session <session-id> --compact
 ```
 
-`edit`, `replay`, and `send-raw` support connection overrides for virtual-host and upstream routing tests: `--sni`, `--connect-host`, `--connect-port`, `--connect-tls`, and `--connect-no-tls`.
+`edit`, `replay`, and `send-raw` support connection overrides for virtual-host
+and upstream routing tests: `--sni`, `--connect-host`, `--connect-port`,
+`--connect-tls`, and `--connect-no-tls`.
 
 ### Replay Tab Lookup
 
@@ -245,7 +259,8 @@ npx tsx caido-client.ts intercept-disable
 
 ## HTTPQL Quick Reference
 
-Caido's query language for searching HTTP history. String values must be quoted, integers are not.
+Caido's query language for searching HTTP history. String values must be quoted,
+integers are not.
 
 ```
 req.method.eq:"POST"                          # Match method
@@ -261,15 +276,21 @@ preset:"My Filter"                            # Use saved filter preset
 
 ## Architecture
 
-Built on `@caido/sdk-client` v0.2.0+. Multi-file architecture with clean separation:
+Built on `@caido/sdk-client` v0.2.0+. Multi-file architecture with clean
+separation:
 
-- **High-level SDK methods** for most features (requests, replay, findings, scopes, filters, environments, projects, hosted files, tasks, user)
-- **`client.graphql.query()`/`mutation()`** with `gql` tagged templates for features not yet in SDK (intercept, plugins, automate/fuzz)
+- **High-level SDK methods** for most features (requests, replay, findings,
+  scopes, filters, environments, projects, hosted files, tasks, user)
+- **`client.graphql.query()`/`mutation()`** with `gql` tagged templates for
+  features not yet in SDK (intercept, plugins, automate/fuzz)
 - **No raw fetch anywhere** — everything goes through the SDK
 
 ## Claude Code Integration
 
-This repo is designed to work as a [Claude Code skill](https://docs.anthropic.com/en/docs/claude-code). The `SKILL.md` file provides Claude with full context on how to use every command, HTTPQL syntax, and testing workflows.
+This repo is designed to work as a [Claude Code
+skill](https://docs.anthropic.com/en/docs/claude-code). The `SKILL.md` file
+provides Claude with full context on how to use every command, HTTPQL syntax,
+and testing workflows.
 
 To install as a skill:
 

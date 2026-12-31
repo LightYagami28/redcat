@@ -4,13 +4,18 @@
 **Level:** L3 — Practitioner
 **Intent:** `analyze`
 
-Proactive security analysis of upstream design documents before any alerts fire. Ingests POA&M, PRDs, architecture docs, project plans, and requirements specs; extracts security-relevant entities; maps to MITRE ATT&CK attack surfaces; and routes findings to downstream skills.
+Proactive security analysis of upstream design documents before any alerts fire.
+Ingests POA&M, PRDs, architecture docs, project plans, and requirements specs;
+extracts security-relevant entities; maps to MITRE ATT&CK attack surfaces; and
+routes findings to downstream skills.
 
 ---
 
 ## When to use this skill
 
-Use `security-requirements-review` at the **design and requirements phase** of the SDLC — before a line of code is written. It answers the question: *"What security problems are baked into this design?"*
+Use `security-requirements-review` at the **design and requirements phase** of
+the SDLC — before a line of code is written. It answers the question: *"What
+security problems are baked into this design?"*
 
 Invoke when:
 
@@ -19,7 +24,8 @@ Invoke when:
 - A POA&M requires remediation gap analysis and regulatory deadline tracking
 - A project plan needs security milestone coverage review
 
-Do **not** invoke for live alerts or post-deployment analysis — use `cs-security-analyst` for those.
+Do **not** invoke for live alerts or post-deployment analysis — use
+`cs-security-analyst` for those.
 
 ---
 

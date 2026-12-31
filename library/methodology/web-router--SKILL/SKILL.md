@@ -19,16 +19,21 @@ review_status: peer_reviewed
 
 ## Philosophy
 
-A web app pentest is a routing problem. The skill is not "know every vuln" — it's "fingerprint fast, map the surface, then load the right vuln-class skill and go deep." Operators who skip the methodology run sqlmap on the login form and miss the IDOR in the API that owns the whole app.
+A web app pentest is a routing problem. The skill is not "know every vuln" —
+it's "fingerprint fast, map the surface, then load the right vuln-class skill
+and go deep." Operators who skip the methodology run sqlmap on the login form
+and miss the IDOR in the API that owns the whole app.
 
 Order of operations:
 
-1. **Fingerprint** — server, framework, WAF, auth model. (Pairs with `recon-web-discovery`.)
+1. **Fingerprint** — server, framework, WAF, auth model. (Pairs with
+   `recon-web-discovery`.)
 2. **Map** — every route, parameter, input, role, and trust boundary.
 3. **Route to depth** — pick the vuln-class skill(s) the surface justifies.
 4. **Chain** — single findings are medium; chained findings are critical.
 
-This skill owns steps 1–2 and the routing table. Deep exploitation lives in the `web-*` sibling skills.
+This skill owns steps 1–2 and the routing table. Deep exploitation lives in the
+`web-*` sibling skills.
 
 ---
 
@@ -46,7 +51,8 @@ testssl.sh https://<TARGET>
 nuclei -u https://<TARGET> -tags tech,ssl,misconfig -severity info,low,medium
 ```
 
-Capture: server software + version, app framework, WAF presence, auth mechanism (form/SSO/JWT/basic), session cookie type, API style (REST/GraphQL/SOAP).
+Capture: server software + version, app framework, WAF presence, auth mechanism
+(form/SSO/JWT/basic), session cookie type, API style (REST/GraphQL/SOAP).
 
 ---
 
@@ -64,7 +70,8 @@ cat crawl.txt | grep '?' | grep -oE '[?&][a-zA-Z0-9_]+=' | sort -u
 # Capture roles: test as each role to find access-control gaps later
 ```
 
-Build a mental (or written) map: routes × parameters × HTTP methods × roles. Every cell is a candidate test.
+Build a mental (or written) map: routes × parameters × HTTP methods × roles.
+Every cell is a candidate test.
 
 ---
 
@@ -85,13 +92,16 @@ Build a mental (or written) map: routes × parameters × HTTP methods × roles. 
 | Shell-metacharacter sink, ping/lookup/convert feature | `web-injection-command` |
 | WordPress/Drupal/Joomla/Magento detected | `web-cms-exploitation` |
 
-When multiple signals fire, test in severity order: RCE-class (cmd/SSTI/deserialization/file-upload-RCE) → SQLi → SSRF → auth/access-control → XSS → the rest.
+When multiple signals fire, test in severity order: RCE-class
+(cmd/SSTI/deserialization/file-upload-RCE) → SQLi → SSRF → auth/access-control →
+XSS → the rest.
 
 ---
 
 ## Phase 4 — Lower-Severity Checklist (no dedicated skill)
 
-Run these quick checks on every web app. Each is usually low/medium severity alone but valuable in chains and easy report wins.
+Run these quick checks on every web app. Each is usually low/medium severity
+alone but valuable in chains and easy report wins.
 
 ### Clickjacking
 
@@ -150,29 +160,50 @@ curl -sI https://<TARGET> | grep -iE 'strict-transport|x-content-type|referrer-p
 
 ## Pitfalls
 
-1. **Running scanners before mapping wastes the engagement.** A blind nuclei/sqlmap sweep on an unmapped app misses the auth'd API surface where the real bugs are. Map first.
+1. **Running scanners before mapping wastes the engagement.** A blind
+   nuclei/sqlmap sweep on an unmapped app misses the auth'd API surface where
+   the real bugs are. Map first.
 
-2. **Single-role testing misses access control.** The highest-severity web bugs (IDOR, privilege escalation) only appear when you test as role A against role B's objects. Always get/create at least two accounts.
+2. **Single-role testing misses access control.** The highest-severity web bugs
+   (IDOR, privilege escalation) only appear when you test as role A against role
+   B's objects. Always get/create at least two accounts.
 
-3. **WAF present ≠ safe.** A WAF changes *how* you exploit (encoding, timing, chunking), not *whether* you can. Note it, adapt payloads, don't give up.
+3. **WAF present ≠ safe.** A WAF changes *how* you exploit (encoding, timing,
+   chunking), not *whether* you can. Note it, adapt payloads, don't give up.
 
-4. **Severity is about chains, not findings.** Open redirect alone = low. Open redirect + OAuth = account takeover = critical. Always ask "what does this unlock?"
+4. **Severity is about chains, not findings.** Open redirect alone = low. Open
+   redirect + OAuth = account takeover = critical. Always ask "what does this
+   unlock?"
 
-5. **Client-side ≠ harmless.** DOM XSS, client-side prototype pollution, and client-side path traversal are real and often missed because they don't show in server logs or proxy history without DOM inspection.
+5. **Client-side ≠ harmless.** DOM XSS, client-side prototype pollution, and
+   client-side path traversal are real and often missed because they don't show
+   in server logs or proxy history without DOM inspection.
 
-6. **Don't trust the framework's "safe" reputation.** "It's Rails/Django, it's safe" — until mass assignment, an `eval`, or a deserialization sink says otherwise. Test the app, not the framework's reputation.
+6. **Don't trust the framework's "safe" reputation.** "It's Rails/Django, it's
+   safe" — until mass assignment, an `eval`, or a deserialization sink says
+   otherwise. Test the app, not the framework's reputation.
 
 ---
 
 ## OPSEC Notes
 
-- **Noise:** active web testing is loud by nature — every payload is a logged request. Match aggression to engagement type (covert vs. announced).
-- **Destructive payloads:** avoid `;DROP`, mass POST, or stored-XSS payloads that fire for real users on production. Use benign markers (`<b>test123</b>`, OOB callbacks to your own collaborator).
-- **Stored payloads persist.** A stored XSS/SSTI test payload left in a production DB can fire weeks later for a real user. Track and clean up what you plant.
-- **Rate:** automated fuzzing can DoS fragile apps. Throttle on production; full-speed only on lab/staging the client has designated.
+- **Noise:** active web testing is loud by nature — every payload is a logged
+  request. Match aggression to engagement type (covert vs. announced).
+- **Destructive payloads:** avoid `;DROP`, mass POST, or stored-XSS payloads
+  that fire for real users on production. Use benign markers (`<b>test123</b>`,
+  OOB callbacks to your own collaborator).
+- **Stored payloads persist.** A stored XSS/SSTI test payload left in a
+  production DB can fire weeks later for a real user. Track and clean up what
+  you plant.
+- **Rate:** automated fuzzing can DoS fragile apps. Throttle on production;
+  full-speed only on lab/staging the client has designated.
 
 ---
 
 ## Detection Note (Blue Team)
 
-What a defender sees: WAF alerts on payload signatures, spikes of 4xx/5xx from one source, anomalous parameter values, OOB DNS/HTTP callbacks (the clearest tell of SSRF/SSTI/blind-injection testing). A mature SOC correlates "one IP touching every parameter with metacharacters" instantly — covert web testing needs slow, distributed, encoded requests.
+What a defender sees: WAF alerts on payload signatures, spikes of 4xx/5xx from
+one source, anomalous parameter values, OOB DNS/HTTP callbacks (the clearest
+tell of SSRF/SSTI/blind-injection testing). A mature SOC correlates "one IP
+touching every parameter with metacharacters" instantly — covert web testing
+needs slow, distributed, encoded requests.

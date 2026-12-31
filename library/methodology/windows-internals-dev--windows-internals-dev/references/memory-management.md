@@ -1,12 +1,14 @@
 # Memory Management Reference
 
-Windows virtual memory, section objects, VADs, NT heap vs Segment heap, LFH, and the Nt* syscall surface that touches it all.
+Windows virtual memory, section objects, VADs, NT heap vs Segment heap, LFH, and
+the Nt* syscall surface that touches it all.
 
 ---
 
 ## Address space layout (x64)
 
-Windows x64 user-mode VA: 128 TB (`0x0000_0000_0000_0000` .. `0x0000_7FFF_FFFF_FFFF`).
+Windows x64 user-mode VA: 128 TB (`0x0000_0000_0000_0000` ..
+`0x0000_7FFF_FFFF_FFFF`).
 High-entropy ASLR (default on modern builds) randomizes:
 
 - Images — 64-bit VA slots, modules far apart
@@ -14,7 +16,8 @@ High-entropy ASLR (default on modern builds) randomizes:
 - Heap — independent regions per heap
 - Mapped sections — randomly placed
 
-Kernel VA: `0xFFFF_8000_0000_0000` and up. Not directly accessible from user mode; requires syscall transition.
+Kernel VA: `0xFFFF_8000_0000_0000` and up. Not directly accessible from user
+mode; requires syscall transition.
 
 ---
 
@@ -26,7 +29,9 @@ Kernel VA: `0xFFFF_8000_0000_0000` and up. Not directly accessible from user mod
 | Reserved | VA range reserved, no physical/pagefile backing, **cannot be accessed** |
 | Committed | Backed by physical memory or pagefile. Access permitted per protection |
 
-`MEM_RESERVE | MEM_COMMIT` in one call reserves and commits simultaneously. Separating reserve from commit lets you reserve a large range cheaply, commit sub-ranges as needed.
+`MEM_RESERVE | MEM_COMMIT` in one call reserves and commits simultaneously.
+Separating reserve from commit lets you reserve a large range cheaply, commit
+sub-ranges as needed.
 
 ---
 
@@ -83,11 +88,13 @@ NTSTATUS NtAllocateVirtualMemory(
 - `*BaseAddress` non-NULL → hint; rounded down to 64KB allocation granularity
 - `*RegionSize` rounded up to page size (4KB typical)
 - `MEM_COMMIT` without `MEM_RESERVE` on a reserved range → commits
-- `MEM_RESERVE | MEM_COMMIT` on never-touched region → reserves 64KB-aligned, commits pages within
+- `MEM_RESERVE | MEM_COMMIT` on never-touched region → reserves 64KB-aligned,
+  commits pages within
 
 ### NtAllocateVirtualMemoryEx (Windows 10 1803+)
 
-Supports `MEM_EXTENDED_PARAMETER` array for placement restrictions (address range, numa node, etc.).
+Supports `MEM_EXTENDED_PARAMETER` array for placement restrictions (address
+range, numa node, etc.).
 
 ### NtProtectVirtualMemory
 
@@ -101,7 +108,9 @@ NTSTATUS NtProtectVirtualMemory(
 );
 ```
 
-**Pitfall**: `OldProtect` is the protection of the **first page**, not the whole range. If the range spans pages with differing protection, restoration requires querying each page separately.
+**Pitfall**: `OldProtect` is the protection of the **first page**, not the whole
+range. If the range spans pages with differing protection, restoration requires
+querying each page separately.
 
 ### NtQueryVirtualMemory
 
@@ -109,9 +118,11 @@ Information classes:
 
 - `MemoryBasicInformation` (default) → MEMORY_BASIC_INFORMATION struct
 - `MemoryWorkingSetInformation`
-- `MemoryMappedFilenameInformation` → full path of backing file (if section-backed)
+- `MemoryMappedFilenameInformation` → full path of backing file (if
+  section-backed)
 - `MemoryRegionInformation` (newer)
-- `MemoryImageInformation` (newer) → IMAGE_INFORMATION: is it an image, where's ImageBase, SizeOfImage
+- `MemoryImageInformation` (newer) → IMAGE_INFORMATION: is it an image, where's
+  ImageBase, SizeOfImage
 
 ```c
 typedef struct _MEMORY_BASIC_INFORMATION {
@@ -131,7 +142,8 @@ typedef struct _MEMORY_BASIC_INFORMATION {
 - `MEM_MAPPED` → NtMapViewOfSection of a file other than an image
 - `MEM_IMAGE` → loaded PE
 
-Unbacked RX memory (MEM_PRIVATE + PAGE_EXECUTE_*) is one of the strongest shellcode IOCs.
+Unbacked RX memory (MEM_PRIVATE + PAGE_EXECUTE_*) is one of the strongest
+shellcode IOCs.
 
 ### NtWriteVirtualMemory / NtReadVirtualMemory
 
@@ -140,7 +152,8 @@ Cross-process access primitives. Require handle with appropriate access rights:
 - Read: `PROCESS_VM_READ`
 - Write: `PROCESS_VM_OPERATION | PROCESS_VM_WRITE`
 
-ETW-TI fires `EtwTiLogWriteVm` on cross-process writes. No fire on same-process writes (`ProcessHandle == -1`).
+ETW-TI fires `EtwTiLogWriteVm` on cross-process writes. No fire on same-process
+writes (`ProcessHandle == -1`).
 
 ### NtFreeVirtualMemory
 
@@ -153,20 +166,24 @@ NTSTATUS NtFreeVirtualMemory(
 );
 ```
 
-- `MEM_RELEASE`: `*RegionSize` must be 0, `*BaseAddress` must equal the allocation base. Releases reserved+committed back to free.
+- `MEM_RELEASE`: `*RegionSize` must be 0, `*BaseAddress` must equal the
+  allocation base. Releases reserved+committed back to free.
 - `MEM_DECOMMIT`: decommits pages within reservation. Range can be partial.
 
 ---
 
 ## Section objects
 
-Sections are file-backed or pagefile-backed memory mappings. Used internally by the loader for every DLL/EXE, by memory-mapped files, and by offensive techniques (process hollowing, module stomping, phantom DLL hollowing).
+Sections are file-backed or pagefile-backed memory mappings. Used internally by
+the loader for every DLL/EXE, by memory-mapped files, and by offensive
+techniques (process hollowing, module stomping, phantom DLL hollowing).
 
 ### Lifecycle
 
 1. `NtCreateSection` → kernel section object, referenced by handle
 2. `NtMapViewOfSection` → maps the section into a process VA space as a view
-3. `NtUnmapViewOfSection` → removes the view (section object persists until handle close)
+3. `NtUnmapViewOfSection` → removes the view (section object persists until
+   handle close)
 
 ### NtCreateSection
 
@@ -193,7 +210,10 @@ NTSTATUS NtCreateSection(
 | SEC_LARGE_PAGES | 0x80000000 | 2MB pages (requires SeLockMemoryPrivilege) |
 | SEC_NO_CHANGE | 0x00400000 | Protection locked once set |
 
-**SEC_IMAGE specifics**: kernel parses DOS/NT headers, creates appropriate section views with per-section protections. Allows legitimate PE loading. Used by Reflective PE loaders, process hollowing, and Phantom DLL Hollowing (via transacted file).
+**SEC_IMAGE specifics**: kernel parses DOS/NT headers, creates appropriate
+section views with per-section protections. Allows legitimate PE loading. Used
+by Reflective PE loaders, process hollowing, and Phantom DLL Hollowing (via
+transacted file).
 
 ### NtMapViewOfSection
 
@@ -216,7 +236,8 @@ NTSTATUS NtMapViewOfSection(
 
 1. Create child process suspended (`CreateProcessW` with `CREATE_SUSPENDED`)
 2. Get child's main thread context → entry point IP, PEB pointer
-3. `NtUnmapViewOfSection(child_handle, child_peb_image_base)` — remove original image
+3. `NtUnmapViewOfSection(child_handle, child_peb_image_base)` — remove original
+   image
 4. `NtAllocateVirtualMemory` at original ImageBase in child
 5. `NtWriteVirtualMemory` — copy malicious PE and apply relocations
 6. `NtSetContextThread` — set child thread RIP to malicious entry point
@@ -224,7 +245,8 @@ NTSTATUS NtMapViewOfSection(
 
 ### Module stomping
 
-Instead of unmapping, overwrite a **legitimately loaded** DLL's `.text` with shellcode:
+Instead of unmapping, overwrite a **legitimately loaded** DLL's `.text` with
+shellcode:
 
 1. Load a non-essential signed DLL (e.g., `ARIA-debug-0.dll`, `XpsPrint.dll`)
 2. `NtProtectVirtualMemory` on its `.text` → RW
@@ -232,20 +254,26 @@ Instead of unmapping, overwrite a **legitimately loaded** DLL's `.text` with she
 4. `NtProtectVirtualMemory` → RX
 5. Invoke via DLL's exported entry (intercepted by shellcode)
 
-Detection: `MEM_IMAGE` page with modified content vs on-disk file hash mismatches. Defender queries `MemoryMappedFilenameInformation` and can compare.
+Detection: `MEM_IMAGE` page with modified content vs on-disk file hash
+mismatches. Defender queries `MemoryMappedFilenameInformation` and can compare.
 
 ### Phantom DLL Hollowing (TxF)
 
-Uses the deprecated Transactional NTFS (TxF) to create a file you can write to, map as SEC_IMAGE, then roll back — the mapped view persists but the file has no on-disk artifact.
+Uses the deprecated Transactional NTFS (TxF) to create a file you can write to,
+map as SEC_IMAGE, then roll back — the mapped view persists but the file has no
+on-disk artifact.
 
 1. `CreateFileTransacted` — open transaction handle
-2. `CreateFile*(txf_handle)` on a path you want to masquerade as — opens a private copy
+2. `CreateFile*(txf_handle)` on a path you want to masquerade as — opens a
+   private copy
 3. Write shellcode to the private copy
 4. `NtCreateSection(SEC_IMAGE, file_handle)` — maps the private copy
-5. `NtRollbackTransaction` — discards on-disk changes; the mapped section persists
+5. `NtRollbackTransaction` — discards on-disk changes; the mapped section
+   persists
 6. Map the section in a target process
 
-TxF is deprecated but still supported through Win11 24H2. Kernel ETW tracks TxF operations.
+TxF is deprecated but still supported through Win11 24H2. Kernel ETW tracks TxF
+operations.
 
 ---
 
@@ -255,25 +283,33 @@ Heap = a manager of dynamically-sized allocations inside a reserved VA region.
 
 ### NT Heap (legacy, pre-Win10)
 
-Used by `HeapCreate` / `HeapAlloc` before the Segment Heap. Still default for many processes that don't opt into Segment Heap.
+Used by `HeapCreate` / `HeapAlloc` before the Segment Heap. Still default for
+many processes that don't opt into Segment Heap.
 
 Data structures:
 
-- `HEAP` — process heap descriptor, with segment pointers, free lists, LFH context
+- `HEAP` — process heap descriptor, with segment pointers, free lists, LFH
+  context
 - `HEAP_SEGMENT` — contiguous VA range backing the heap
-- `HEAP_ENTRY` — 16-byte header prepended to every allocation (contains size, flags, checksum)
+- `HEAP_ENTRY` — 16-byte header prepended to every allocation (contains size,
+  flags, checksum)
 
-**Heap layout hunters** — malware often stores payloads in heap. Scanning a process heap via `HeapWalk` reveals allocation patterns.
+**Heap layout hunters** — malware often stores payloads in heap. Scanning a
+process heap via `HeapWalk` reveals allocation patterns.
 
 ### Segment Heap (Windows 10+ default for UWP, Edge, many apps)
 
-Full replacement for NT Heap. Introduced to reduce fragmentation and improve multi-core scalability. Opt-in per-process via `FRONT_END_HEAP_TYPE` registry key or `IMAGE_LOAD_CONFIG.HeapInformation`.
+Full replacement for NT Heap. Introduced to reduce fragmentation and improve
+multi-core scalability. Opt-in per-process via `FRONT_END_HEAP_TYPE` registry
+key or `IMAGE_LOAD_CONFIG.HeapInformation`.
 
 Structures:
 
-- `_SEGMENT_HEAP` — root descriptor. Contains LfhContext, SegContexts[], LargeAllocMetadata
+- `_SEGMENT_HEAP` — root descriptor. Contains LfhContext, SegContexts[],
+  LargeAllocMetadata
 - `_HEAP_LFH_CONTEXT` — LFH state: per-size-class buckets with subsegment arrays
-- `_HEAP_SUBSEGMENT` — contains blocks of one size class, with bitmap of free/used slots
+- `_HEAP_SUBSEGMENT` — contains blocks of one size class, with bitmap of
+  free/used slots
 
 Allocation path:
 
@@ -284,28 +320,35 @@ Allocation path:
 
 ### Low Fragmentation Heap (LFH)
 
-LFH is a front-end allocator that kicks in after a size class is "activated" — typically after ~17 consecutive allocations of near-same-size blocks.
+LFH is a front-end allocator that kicks in after a size class is "activated" —
+typically after ~17 consecutive allocations of near-same-size blocks.
 
 Features:
 
 - **Size-class buckets**: allocations are bucketed into one of ~128 size classes
-- **Subsegment pool**: each bucket has 1+ subsegments, each holding fixed-size blocks
+- **Subsegment pool**: each bucket has 1+ subsegments, each holding fixed-size
+  blocks
 - **Per-size popularity tracking**: unused size classes don't waste memory
-- **Randomized first-fit**: newer LFH variants pick a randomly selected free slot in the bitmap, mitigating deterministic heap exploitation
+- **Randomized first-fit**: newer LFH variants pick a randomly selected free
+  slot in the bitmap, mitigating deterministic heap exploitation
 
-Heap exploitation depends on predictable layout — LFH randomization raises the bar considerably.
+Heap exploitation depends on predictable layout — LFH randomization raises the
+bar considerably.
 
 ### Heap-related telemetry
 
-- `NtCreateHeap` / `RtlCreateHeap` — no direct ETW event, but LoadImage for the process capturing ntdll init
-- Large allocations (>1MB) via heap → observable as `NtAllocateVirtualMemory` of that size
+- `NtCreateHeap` / `RtlCreateHeap` — no direct ETW event, but LoadImage for the
+  process capturing ntdll init
+- Large allocations (>1MB) via heap → observable as `NtAllocateVirtualMemory` of
+  that size
 - Heap overflow to committed guard page → STATUS_HEAP_CORRUPTION, terminating
 
 ---
 
 ## VADs — Virtual Address Descriptors (kernel-side)
 
-Every allocation is tracked by a VAD tree (AVL) in the EPROCESS. `MmGetVadTree`, `vadroot` in EPROCESS.
+Every allocation is tracked by a VAD tree (AVL) in the EPROCESS. `MmGetVadTree`,
+`vadroot` in EPROCESS.
 
 ### VAD entry fields (relevant to forensics)
 
@@ -317,12 +360,15 @@ Every allocation is tracked by a VAD tree (AVL) in the EPROCESS. `MmGetVadTree`,
 
 ### What defenders see via VAD walk
 
-The kernel-side VAD tree is the **ground truth** of what memory exists in a process. Hiding from PEB LDR lists does not hide from VAD:
+The kernel-side VAD tree is the **ground truth** of what memory exists in a
+process. Hiding from PEB LDR lists does not hide from VAD:
 
-- ReflectivelyLoaded PE → VAD shows `MemPrivate` region of image size with RX protection, but VadType is not MemImageMap → mismatch signal
+- ReflectivelyLoaded PE → VAD shows `MemPrivate` region of image size with RX
+  protection, but VadType is not MemImageMap → mismatch signal
 - Stomped module → VadType is MemImageMap but content diverges from file on disk
 
-Tools like Volatility walk VAD to find "hidden" modules. Moneta, PE-sieve, Hollows Hunter inspect user-mode proxies of VAD data.
+Tools like Volatility walk VAD to find "hidden" modules. Moneta, PE-sieve,
+Hollows Hunter inspect user-mode proxies of VAD data.
 
 ---
 
@@ -342,8 +388,10 @@ When defenders scan a process for malicious memory, they apply these rules:
 
 Counter-patterns:
 
-- Load payload as `SEC_IMAGE` via phantom DLL hollowing → VadType is MemImageMap, but on-disk content matches (because the file was rolled back)
-- Use Dharma-style direct map: allocate RX region then immediately memset headers to zero (no PE header bytes)
+- Load payload as `SEC_IMAGE` via phantom DLL hollowing → VadType is
+  MemImageMap, but on-disk content matches (because the file was rolled back)
+- Use Dharma-style direct map: allocate RX region then immediately memset
+  headers to zero (no PE header bytes)
 - Proxy shellcode execution via legit RX (module stomping)
 
 ---
@@ -361,8 +409,10 @@ Counter-patterns:
 
 ### ASLR
 
-- Enabled via `IMAGE_DLLCHARACTERISTICS_DYNAMIC_BASE`. Required for DLLs loaded into protected processes.
-- High-entropy ASLR (`IMAGE_DLLCHARACTERISTICS_HIGH_ENTROPY_VA`) → 64-bit image base randomization.
+- Enabled via `IMAGE_DLLCHARACTERISTICS_DYNAMIC_BASE`. Required for DLLs loaded
+  into protected processes.
+- High-entropy ASLR (`IMAGE_DLLCHARACTERISTICS_HIGH_ENTROPY_VA`) → 64-bit image
+  base randomization.
 - Kernel-space ASLR randomizes ntoskrnl, HAL, PFN database locations.
 
 ### DEP / NX
@@ -423,23 +473,34 @@ Waking:
 State A (running) again
 ```
 
-**Who executes these transitions?** Not the shellcode itself — it would need to stay executable during its own encryption. A **trampoline** in a separate RX page (never encrypted) runs the encrypt/decrypt/protect sequence. The trampoline has to resolve NtProtectVirtualMemory + NtDelayExecution addresses and SSNs once at init.
+**Who executes these transitions?** Not the shellcode itself — it would need to
+stay executable during its own encryption. A **trampoline** in a separate RX
+page (never encrypted) runs the encrypt/decrypt/protect sequence. The trampoline
+has to resolve NtProtectVirtualMemory + NtDelayExecution addresses and SSNs once
+at init.
 
 ### Defender signature for fluctuating memory
 
-EtwTi `FluctuationMonitor` captures the RX↔RW↔RX pattern on the **same region** within a short window. Strong signal. Counter: use different regions each iteration (moving target), or use module stomping with transitions that match legitimate hot-patch behavior.
+EtwTi `FluctuationMonitor` captures the RX↔RW↔RX pattern on the **same region**
+within a short window. Strong signal. Counter: use different regions each
+iteration (moving target), or use module stomping with transitions that match
+legitimate hot-patch behavior.
 
 ---
 
 ## Kernel memory primitives for rootkits (brief)
 
-- `MmGetSystemRoutineAddress("RoutineName")` — resolve kernel symbols (or walk ntoskrnl's export table)
-- `ExAllocatePool2(POOL_FLAG_*, Size, Tag)` — kernel pool allocation (post-Win10 1903)
+- `MmGetSystemRoutineAddress("RoutineName")` — resolve kernel symbols (or walk
+  ntoskrnl's export table)
+- `ExAllocatePool2(POOL_FLAG_*, Size, Tag)` — kernel pool allocation (post-Win10
+  1903)
 - `MmAllocateContiguousMemorySpecifyCache` — for DMA
 - `MmMapIoSpace` — map physical addresses
 - `MmProbeAndLockPages` — lock pages for DMA
 
-Pool memory has tags (4-byte ASCII) — unique per driver, allows `!poolused` WinDbg attribution. Using "randomized" tags is a common rootkit evasion that itself is an IOC.
+Pool memory has tags (4-byte ASCII) — unique per driver, allows `!poolused`
+WinDbg attribution. Using "randomized" tags is a common rootkit evasion that
+itself is an IOC.
 
 ---
 
@@ -454,7 +515,8 @@ NtProtectVirtualMemory(addr, RX)
 NtCreateThreadEx(start=addr)
 ```
 
-Signature: all four syscalls from same thread in rapid sequence. Correlation rule in most EDRs.
+Signature: all four syscalls from same thread in rapid sequence. Correlation
+rule in most EDRs.
 
 ### Alloc-free-pattern (sleep obfuscation with fresh region each iter)
 
@@ -479,7 +541,8 @@ NtMapViewOfSection(hSection, remote_proc, RX) → remote_view
 // shellcode now in remote without NtWriteVirtualMemory
 ```
 
-Avoids cross-process `NtWriteVirtualMemory`, which triggers `EtwTiLogWriteVm`. But `NtMapViewOfSection` cross-process with `SEC_COMMIT + RX` is itself an IOC.
+Avoids cross-process `NtWriteVirtualMemory`, which triggers `EtwTiLogWriteVm`.
+But `NtMapViewOfSection` cross-process with `SEC_COMMIT + RX` is itself an IOC.
 
 ---
 
@@ -511,7 +574,8 @@ Periodically scans critical kernel structures for modification. Detects:
 - Function prologue patches in ntoskrnl / HAL
 - GDT modifications
 
-On detection: BSOD (`KERNEL_SECURITY_CHECK_FAILURE` or `CRITICAL_STRUCTURE_CORRUPTION` 0x109).
+On detection: BSOD (`KERNEL_SECURITY_CHECK_FAILURE` or
+`CRITICAL_STRUCTURE_CORRUPTION` 0x109).
 
 Modern rootkits avoid KPP-watched structures, instead:
 
@@ -523,10 +587,12 @@ Modern rootkits avoid KPP-watched structures, instead:
 
 ## Summary: key memory invariants
 
-- Reserved pages are inaccessible. Committed pages are accessible per their Protect.
+- Reserved pages are inaccessible. Committed pages are accessible per their
+  Protect.
 - Allocation granularity is 64KB. Page granularity is 4KB.
 - Protection changes are page-granular; `OldProtect` reports first page only.
 - `MEM_PRIVATE` with execute protection is the most common shellcode signature.
-- Cross-process `NtReadVirtualMemory`/`NtWriteVirtualMemory` always triggers ETW-TI.
+- Cross-process `NtReadVirtualMemory`/`NtWriteVirtualMemory` always triggers
+  ETW-TI.
 - VADs are authoritative; PEB lists are hints from userland.
 - Section-based injection avoids VM syscalls but creates its own telemetry.

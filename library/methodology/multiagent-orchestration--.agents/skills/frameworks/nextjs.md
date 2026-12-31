@@ -5,7 +5,8 @@ description: Security testing playbook for Next.js covering App Router, Server A
 
 # Next.js
 
-Security testing for Next.js applications. Focus on authorization drift across runtimes (Edge/Node), caching boundaries, server actions, and middleware bypass.
+Security testing for Next.js applications. Focus on authorization drift across
+runtimes (Edge/Node), caching boundaries, server actions, and middleware bypass.
 
 ## Attack Surface
 
@@ -74,20 +75,26 @@ Chunk filenames map to routes (e.g., `admin.js` → `/admin`).
 
 **Source Maps**
 
-Check `/_next/static/` for exposed `.map` files revealing route structure, server action IDs, and internal functions.
+Check `/_next/static/` for exposed `.map` files revealing route structure,
+server action IDs, and internal functions.
 
 **Client Bundle Mining**
 
-Search main-*.js for: `pathname:`, `href:`, `__next_route__`, `serverActions`, API endpoints. Grep for `API_KEY`, `SECRET`, `TOKEN`, `PASSWORD` to find accidentally leaked credentials.
+Search main-*.js for: `pathname:`, `href:`, `__next_route__`, `serverActions`,
+API endpoints. Grep for `API_KEY`, `SECRET`, `TOKEN`, `PASSWORD` to find
+accidentally leaked credentials.
 
 **Server Action Discovery**
 
-Inspect Network tab for POST requests with `Next-Action` header. Extract action IDs from response streams and hydration data.
+Inspect Network tab for POST requests with `Next-Action` header. Extract action
+IDs from response streams and hydration data.
 
 **Additional Leakage**
 
-- `/sitemap.xml`, `/robots.txt`, `/sitemap-*.xml` for unintended admin/internal/preview paths
-- Client bundles/env for secret paths and preview/admin flags (many teams hide routes via UI only)
+- `/sitemap.xml`, `/robots.txt`, `/sitemap-*.xml` for unintended
+  admin/internal/preview paths
+- Client bundles/env for secret paths and preview/admin flags (many teams hide
+  routes via UI only)
 
 ## Key Vulnerabilities
 
@@ -108,7 +115,8 @@ Inspect Network tab for POST requests with `Next-Action` header. Extract action 
 /api/./users
 ```
 
-Middleware may normalize differently than route handlers. Test double slashes, trailing slashes, dot segments.
+Middleware may normalize differently than route handlers. Test double slashes,
+trailing slashes, dot segments.
 
 **Parameter Pollution**
 
@@ -140,9 +148,11 @@ Inspect streamed RSC payloads for serialized sensitive fields in props.
 
 **ISR Issues**
 
-- Stale-while-revalidate responses containing user-specific or tenant-dependent data
+- Stale-while-revalidate responses containing user-specific or tenant-dependent
+  data
 - Weak secrets in on-demand revalidation endpoint URLs
-- Referer-disclosed tokens or unvalidated hosts triggering `revalidatePath`/`revalidateTag`
+- Referer-disclosed tokens or unvalidated hosts triggering
+  `revalidatePath`/`revalidateTag`
 - Header-smuggling or method variations to trigger revalidation
 
 ### Authentication
@@ -183,7 +193,8 @@ Server-fetched data passed to client but not rendered:
 JSON.parse(document.getElementById('__NEXT_DATA__').textContent).props
 ```
 
-Look for `_metadata`, `_internal`, `__typename` (GraphQL), nested sensitive objects.
+Look for `_metadata`, `_internal`, `__typename` (GraphQL), nested sensitive
+objects.
 
 ### Image Optimizer SSRF
 
@@ -226,19 +237,27 @@ Server vs client render differences can enable gadget-based XSS.
 
 ## Bypass Techniques
 
-- Content-type switching: `application/json` ↔ `multipart/form-data` ↔ `application/x-www-form-urlencoded`
-- Method override: `_method`, `X-HTTP-Method-Override`, GET on endpoints accepting writes
-- Case/param aliasing and query duplication affecting middleware vs handler parsing
+- Content-type switching: `application/json` ↔ `multipart/form-data` ↔
+  `application/x-www-form-urlencoded`
+- Method override: `_method`, `X-HTTP-Method-Override`, GET on endpoints
+  accepting writes
+- Case/param aliasing and query duplication affecting middleware vs handler
+  parsing
 - Cache key confusion at CDN/proxy (lack of Vary on auth cookies/headers)
 
 ## Testing Methodology
 
-1. **Enumerate** - Use `__BUILD_MANIFEST`, source maps, build artifacts, sitemap/robots to map all routes
+1. **Enumerate** - Use `__BUILD_MANIFEST`, source maps, build artifacts,
+   sitemap/robots to map all routes
 2. **Runtime matrix** - Test each route under Edge and Node runtimes
-3. **Role matrix** - Test as unauth/user/admin across SSR, API routes, Route Handlers, Server Actions
-4. **Cache probing** - Verify caching respects identity (strip cookies, alter Vary headers, check ETags)
-5. **Middleware validation** - Test path variants and header manipulation for bypass
-6. **Cross-router** - Compare authorization between App Router and Pages Router paths
+3. **Role matrix** - Test as unauth/user/admin across SSR, API routes, Route
+   Handlers, Server Actions
+4. **Cache probing** - Verify caching respects identity (strip cookies, alter
+   Vary headers, check ETags)
+5. **Middleware validation** - Test path variants and header manipulation for
+   bypass
+6. **Cross-router** - Compare authorization between App Router and Pages Router
+   paths
 
 ## Validation Requirements
 
@@ -247,7 +266,10 @@ Server vs client render differences can enable gadget-based XSS.
 - Server action invocation outside UI with insufficient auth
 - Middleware bypass with explicit headers showing protected content access
 - Runtime parity checks (Edge vs Node inconsistent enforcement)
-- Discovered routes verified as deployed (200/403) not just build artifacts (404)
+- Discovered routes verified as deployed (200/403) not just build artifacts
+  (404)
 - Leaked credentials tested with minimal read-only calls; filter placeholders
-- `__NEXT_DATA__` exposure: verify cross-user (User A's props shouldn't contain User B's PII), confirm exposed fields not in DOM
-- Path normalization bypasses: show differential responses (403 vs 200), redirects don't count
+- `__NEXT_DATA__` exposure: verify cross-user (User A's props shouldn't contain
+  User B's PII), confirm exposed fields not in DOM
+- Path normalization bypasses: show differential responses (403 vs 200),
+  redirects don't count

@@ -10,7 +10,10 @@ metadata:
 
 # x64dbg
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 Windows debugger for dynamic malware analysis, unpacking, and API tracing.
 
@@ -32,7 +35,8 @@ Windows debugger for dynamic malware analysis, unpacking, and API tracing.
 
 1. **File → Open** → target executable
 2. Program breaks at system entrypoint
-3. Set breakpoints: `F2` on instruction, or `bp CreateRemoteThread` in command bar
+3. Set breakpoints: `F2` on instruction, or `bp CreateRemoteThread` in command
+   bar
 4. **Run**: `F9` | **Step over**: `F8` | **Step into**: `F7`
 
 ## Key Panels

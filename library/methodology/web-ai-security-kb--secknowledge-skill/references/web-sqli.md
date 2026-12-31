@@ -25,7 +25,8 @@
 | GET参数 | 24% | URL参数 |
 | Cookie | 12% | 会话标识处理 |
 
-**高频参数名**：`id`, `sort_id`, `username`, `password`, `type`, `action`, `page`, `name`；ASP.NET特有：`__viewstate`, `__eventvalidation`
+**高频参数名**：`id`, `sort_id`, `username`, `password`, `type`, `action`, `page`,
+`name`；ASP.NET特有：`__viewstate`, `__eventvalidation`
 
 #### 快速检测流程
 

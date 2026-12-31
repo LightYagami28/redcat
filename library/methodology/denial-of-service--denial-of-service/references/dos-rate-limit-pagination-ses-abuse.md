@@ -2,22 +2,32 @@
 
 ## Overview
 
-Apps exposing write endpoints without rate limits and read endpoints without pagination → resource exhaustion DoS: attacker pre-fills data store, then issues single read request forcing server to serialize unbounded response. Separate pattern: invitation/notification features without rate limiting + no input validation → bulk-sending to RFC 5322-invalid addresses drives AWS SES bounce rate above 10% suspension threshold, disabling all transactional email.
+Apps exposing write endpoints without rate limits and read endpoints without
+pagination → resource exhaustion DoS: attacker pre-fills data store, then issues
+single read request forcing server to serialize unbounded response. Separate
+pattern: invitation/notification features without rate limiting + no input
+validation → bulk-sending to RFC 5322-invalid addresses drives AWS SES bounce
+rate above 10% suspension threshold, disabling all transactional email.
 
 ## Indicators of Vulnerability
 
-- Write endpoint (group creation, record creation, invitation) accepts unlimited requests with no 429
-- Read/list endpoint returns all records in single response body (no `page`, `limit`, `cursor` params)
+- Write endpoint (group creation, record creation, invitation) accepts unlimited
+  requests with no 429
+- Read/list endpoint returns all records in single response body (no `page`,
+  `limit`, `cursor` params)
 - Server returns HTTP 502 or 504 when response payload exceeds threshold
-- Invitation/notification endpoint accepts syntactically invalid email addresses (e.g., `user$1@anything.com`)
-- Outbound email headers contain `X-SES-Message-ID` or `Message-ID` domain ending in `amazonses.com`
+- Invitation/notification endpoint accepts syntactically invalid email addresses
+  (e.g., `user$1@anything.com`)
+- Outbound email headers contain `X-SES-Message-ID` or `Message-ID` domain
+  ending in `amazonses.com`
 - No incremental back-off or concurrency cap on bulk-action endpoints
 
 ## Exploitation Methodology
 
 ### Part 1: Pagination-Absent DoS
 
-1. **Identify write endpoint.** Create single resource, confirm 200/201, no rate limit.
+1. **Identify write endpoint.** Create single resource, confirm 200/201, no rate
+   limit.
 
 2. **Flood data store.**
 
@@ -87,7 +97,8 @@ Apps exposing write endpoints without rate limits and read endpoints without pag
 
  If 200/201 → validation absent.
 
-1. **Flood with RFC 5322-invalid addresses.** AWS SES receives hard bounce for each, incrementing bounce counter:
+1. **Flood with RFC 5322-invalid addresses.** AWS SES receives hard bounce for
+   each, incrementing bounce counter:
 
    ```bash
    for i in $(seq 1 200); do
@@ -100,7 +111,10 @@ Apps exposing write endpoints without rate limits and read endpoints without pag
    wait
    ```
 
-2. **Expected outcome.** Cumulative bounces push SES bounce rate above 10% → AWS suspends SES sending identity → all transactional email stops (password resets, alert notifications, security emails) until account owner contacts AWS support.
+2. **Expected outcome.** Cumulative bounces push SES bounce rate above 10% → AWS
+   suspends SES sending identity → all transactional email stops (password
+   resets, alert notifications, security emails) until account owner contacts
+   AWS support.
 
 ## Example Requests and Responses
 
@@ -150,15 +164,19 @@ HTTP/1.1 422 Unprocessable Entity
 ### CONFIRM
 
 1. Create single record via write endpoint — confirm 200/201, no 429.
-2. GET list endpoint — confirm all records returned in single body, no pagination tokens.
+2. GET list endpoint — confirm all records returned in single body, no
+   pagination tokens.
 3. Submit RFC 5322-invalid address to invitation endpoint — confirm 200/201.
-4. Inspect received email headers for `X-SES-Message-ID` or `amazonses.com` Message-ID domain.
+4. Inspect received email headers for `X-SES-Message-ID` or `amazonses.com`
+   Message-ID domain.
 
 ### EXPLOIT
 
-1. Create enough records for measurably large listing response (>50 MB or >10 seconds).
+1. Create enough records for measurably large listing response (>50 MB or >10
+   seconds).
 2. Issue GET, capture 502/504 or extreme latency.
-3. For SES vector: send small controlled batch (20–50 invalid addresses), verify acceptance. Stop there — don't push to actual suspension.
+3. For SES vector: send small controlled batch (20–50 invalid addresses), verify
+   acceptance. Stop there — don't push to actual suspension.
 
 ### POC
 
@@ -195,8 +213,14 @@ curl -i -X POST https://target.example.com/api/v1/invitations \
 
 ## Key Takeaways
 
-- Pagination absence + unlimited writes = compound vulnerability: combination allows single authenticated request to crash server.
-- Grandfathered-data bypass persists after patching: rate limits and record caps applied retroactively don't remove pre-existing data.
-- Malformed `Accept-Encoding: gzip, gzip,deflate,br` can bypass server-side guards via inconsistent middleware handling.
-- AWS SES bounce rate mechanics = cross-service DoS primitive: any app sending via SES without bulk-invite input validation can be forced into suspension (>10% bounce rate), disabling all transactional email.
-- PoC discipline: demonstrate vulnerability with minimum volume — enough to show 502 or SES acceptance, not enough to suspend production email.
+- Pagination absence + unlimited writes = compound vulnerability: combination
+  allows single authenticated request to crash server.
+- Grandfathered-data bypass persists after patching: rate limits and record caps
+  applied retroactively don't remove pre-existing data.
+- Malformed `Accept-Encoding: gzip, gzip,deflate,br` can bypass server-side
+  guards via inconsistent middleware handling.
+- AWS SES bounce rate mechanics = cross-service DoS primitive: any app sending
+  via SES without bulk-invite input validation can be forced into suspension
+  (>10% bounce rate), disabling all transactional email.
+- PoC discipline: demonstrate vulnerability with minimum volume — enough to show
+  502 or SES acceptance, not enough to suspend production email.

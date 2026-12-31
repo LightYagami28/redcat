@@ -6,31 +6,40 @@ tags: [worker]
 
 # Ax Fleet Scan — Distributed Cloud Scanning
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > **GATE — load only with a cloud account.** This skill applies ONLY when an ax cloud account
 > is configured (`ax account ls` returns a profile). **With no cloud account, recon runs
 > locally** (see recon-unauth **Phase 0** — bare bbot/httpx/ffuf on this
 > machine, identical ORDM output) — **do not load this skill** in that case.
 
-Ax (<https://ax.attacksurge.com>, the maintained `axiom-` fork) deploys **fleets of fresh,
-ephemeral cloud instances** baked with security tooling, then splits a scan across them so
-a big job finishes in a fraction of the wall-clock time. Lifecycle is four steps:
+Ax (<https://ax.attacksurge.com>, the maintained `axiom-` fork) deploys **fleets
+of fresh,
+ephemeral cloud instances** baked with security tooling, then splits a scan
+across them so
+a big job finishes in a fraction of the wall-clock time. Lifecycle is four
+steps:
 **deploy → list → scan → teardown.**
 
 Supported providers: DigitalOcean, AWS, Linode, IBM Cloud, Azure, Hetzner, GCP.
 
-Command forms are interchangeable — `ax <x>` (modern wrapper) == `axiom-<x>` (legacy
+Command forms are interchangeable — `ax <x>` (modern wrapper) == `axiom-<x>`
+(legacy
 script). Use whichever your install ships.
 
 ---
 
 ## ⛔ COST GUARDRAILS — read first, non-negotiable
 
-Cloud instances bill **per hour while running**. A fleet is the easiest way to run up a
+Cloud instances bill **per hour while running**. A fleet is the easiest way to
+run up a
 surprise bill. These rules are mandatory, not advisory:
 
-1. **No deploy or scan without a preflight cost check.** Run the guard FIRST, every time:
+1. **No deploy or scan without a preflight cost check.** Run the guard FIRST,
+   every time:
 
    ```bash
    scripts/ax-budget-guard.sh -n <instances> -r <hourly_usd_per_instance> -t <max_hours>
@@ -40,18 +49,24 @@ surprise bill. These rules are mandatory, not advisory:
 
    Exit 0 = proceed. Non-zero = **ABORT**; do not run `ax fleet` / `ax scan`. The guard
    enforces:
-   - **Per-scan budget ceiling: $50** (`projected = instances × hourly_rate × max_hours`).
-   - **Fleet-size hard cap: 25 instances** (backstop against a fat-fingered `-i`).
-   - Cost model is worst-case (whole fleet for the whole window), so reality lands under.
-2. **Never raise the caps to win an argument with the guard.** If a scan can't fit $50,
+   - **Per-scan budget ceiling: $50** (`projected = instances × hourly_rate ×
+     max_hours`).
+   - **Fleet-size hard cap: 25 instances** (backstop against a fat-fingered
+     `-i`).
+   - Cost model is worst-case (whole fleet for the whole window), so reality
+     lands under.
+2. **Never raise the caps to win an argument with the guard.** If a scan can't
+   fit $50,
    shrink the fleet, shorten runtime, or pick a cheaper `--size` — don't bump
    `AX_MAX_BUDGET_USD`. Overriding the ceiling requires explicit human sign-off.
 3. **Smallest viable instance size.** Default to the provider's cheapest tier
    (e.g. DigitalOcean `s-1vcpu-1gb`/`s-1vcpu-2gb`). Bigger `--size` multiplies the whole
    fleet's burn. Use `ax sizes` deliberately, not by habit.
-4. **One fleet at a time; teardown is part of the job, not a follow-up.** A scan is not
+4. **One fleet at a time; teardown is part of the job, not a follow-up.** A scan
+   is not
    "done" until `ax rm` has run and `ax ls` shows the instances gone. See **Teardown**.
-5. **Verify the bill after deploy.** Run `ax ls` immediately after `ax fleet` and confirm
+5. **Verify the bill after deploy.** Run `ax ls` immediately after `ax fleet`
+   and confirm
    the `$/M` total matches what you expected. If it's higher, tear down and recheck size.
 
 > The guard makes runaway spend hard; only disciplined teardown makes it *cheap*. Both are
@@ -76,7 +91,8 @@ Modules live in `~/.axiom/modules/*.json`; list them with `ax scan --list`.
 
 ### Where each kind of change belongs (image vs controller)
 
-Two distinct surfaces — routing a fix to the wrong one wastes a rebake or has no effect:
+Two distinct surfaces — routing a fix to the wrong one wastes a rebake or has no
+effect:
 
 | Change | Lives in | Apply with |
 |--------|----------|------------|
@@ -99,7 +115,8 @@ Two distinct surfaces — routing a fix to the wrong one wastes a rebake or has 
 ax init testy01 --region nyc3 --size s-1vcpu-2gb
 ```
 
-**A fleet** (the unit of distributed scanning) — `<prefix>` names it; instances auto-number
+**A fleet** (the unit of distributed scanning) — `<prefix>` names it; instances
+auto-number
 `prefix01, prefix02, …`. `-r` round-robins across regions:
 
 ```bash
@@ -110,7 +127,8 @@ ax fleet testy -i 10 -r nyc1,nyc3,fra1,sfo2
 ax ls                                            # confirm count + $/M total
 ```
 
-`-i/--instances <n>` is the cost multiplier — it is exactly the `-n` you pass the guard.
+`-i/--instances <n>` is the cost multiplier — it is exactly the `-n` you pass
+the guard.
 
 ---
 
@@ -120,17 +138,22 @@ ax ls                                            # confirm count + $/M total
 ax ls
 ```
 
-Columns: `Instance | Primary IP | Backend IP | Region | Type | Status | $/M`, with a total
-`$/M` footer. `$/M` is the **monthly** price per instance. To get the hourly rate the guard
-wants: `hourly = $/M ÷ 730` (or just pass `-M <$/M>` to the guard and let it convert).
+Columns: `Instance | Primary IP | Backend IP | Region | Type | Status | $/M`,
+with a total
+`$/M` footer. `$/M` is the **monthly** price per instance. To get the hourly
+rate the guard
+wants: `hourly = $/M ÷ 730` (or just pass `-M <$/M>` to the guard and let it
+convert).
 
-Use `ax ls` to (a) verify spend right after deploy, and (b) **confirm `$0` after teardown.**
+Use `ax ls` to (a) verify spend right after deploy, and (b) **confirm `$0` after
+teardown.**
 
 ---
 
 ## 3. Run scans (distributed across the fleet)
 
-Core syntax — `ax scan` splits the input across the fleet, runs the module on each shard in
+Core syntax — `ax scan` splits the input across the fleet, runs the module on
+each shard in
 a detached tmux session, then merges output:
 
 ```bash
@@ -210,14 +233,16 @@ ax scan ips.txt       -m nmapx --top-ports 4000 -sS --open -T4 -oA portscan --fl
 >   the step-5 sanity-check must assert **nmap exit code 0** on the probe host (`; echo exit=$?`),
 >   not just sane timing — a `139` there is the crash ceiling, not a fluke.
 
-- **⚠ `--spinup` can silently race the fresh instances — for ANY module.** Provisioning and
+- **⚠ `--spinup` can silently race the fresh instances — for ANY module.**
+  Provisioning and
   scanning in one shot can dispatch the scan before the boxes are tool-ready, so the remote
   command returns **empty, with no error**. Proven repeatedly on nmap's `-sS`; it is a
   boot-readiness race, **not an nmap-specific bug**, so treat it as possible for every tool.
   **Default to a pre-deployed, `ax ls`-confirmed fleet + `--fleet <prefix>`.** If you must
   `--spinup`, the sanity-check (checklist step 5) and the §3.5 output-validation gate are
   non-negotiable — they're what catch a raced/empty run for any module.
-- `--spinup <n>` also launches `n` instances **just for this scan** — a cost multiplier;
+- `--spinup <n>` also launches `n` instances **just for this scan** — a cost
+  multiplier;
   **run the guard with `-n <n>` first.** A pre-deployed fleet avoids both the race and the
   spin-up/teardown churn; `ax select 'testy*'` sets which instances act.
 
@@ -229,18 +254,23 @@ ax scan ips.txt       -m nmapx --top-ports 4000 -sS --open -T4 -oA portscan --fl
 | Hammer **one host** with a huge wordlist | Vertical — split the *wordlist* | `ax scan bitquark-...txt -m puredns-single tesla.com -o out` |
 | Per-host CPU/RAM bound (e.g. heavy nuclei) | Vertical *size* — bigger box | `ax sizes select <bigger>` (watch `$/M`) |
 
-More boxes buys **speed, not savings** — total compute-hours stay ~flat. Scale out to beat
+More boxes buys **speed, not savings** — total compute-hours stay ~flat. Scale
+out to beat
 the clock, then tear down. See `references/scaling-and-cost.md`.
 
 ---
 
 ## 3.5. Output-validation gate (MANDATORY — runs before every teardown)
 
-**A scan is not "done" because it exited 0 or wrote files — it's done when the output is
-verified NON-EMPTY.** Every silent-failure mode in this skill (ffuf no-scheme, the
-`--spinup` boot-race on **any** module, the nmap `--top-ports ≥~4500` segfault, a dropped
+**A scan is not "done" because it exited 0 or wrote files — it's done when the
+output is
+verified NON-EMPTY.** Every silent-failure mode in this skill (ffuf no-scheme,
+the
+`--spinup` boot-race on **any** module, the nmap `--top-ports ≥~4500` segfault,
+a dropped
 download) leaves a full directory of **empty** files. Tearing down
-then destroys the only chance to re-pull. So gate teardown on a real byte-check, every time:
+then destroys the only chance to re-pull. So gate teardown on a real byte-check,
+every time:
 
 ```bash
 # dir output (nmap -oA): real results are kilobytes; empty = 0 bytes
@@ -249,10 +279,12 @@ then destroys the only chance to re-pull. So gate teardown on a real byte-check,
 [ "$(wc -l < <out>)" -gt 1 ] || echo "EMPTY OUTPUT — do NOT tear down"
 ```
 
-- **Gate fails → do NOT tear down.** Re-pull from the still-live instances (`ax sync <inst>`),
+- **Gate fails → do NOT tear down.** Re-pull from the still-live instances (`ax
+  sync <inst>`),
   or diagnose (the `--spinup` race? a silent module fail?), then re-scan. Tear down only once
   the byte-check passes.
-- **If truly unrecoverable**, tear down anyway to stop the bill — but record the run as
+- **If truly unrecoverable**, tear down anyway to stop the bill — but record the
+  run as
   **FAILED**, never as "0 results" / "0 open ports". A dir of 0-byte files is a failure, not a
   finding.
 
@@ -266,7 +298,8 @@ then destroys the only chance to re-pull. So gate teardown on a real byte-check,
 
 ## 4. Teardown (mandatory — this is what stops the bill)
 
-**Only after the §3.5 output-validation gate passes.** Powering off may still cost disk;
+**Only after the §3.5 output-validation gate passes.** Powering off may still
+cost disk;
 **delete to stop the meter.**
 
 ```bash
@@ -305,18 +338,23 @@ ax rm '*' --force --multi    # NUCLEAR: remove ALL instances — use with care
 
 1. `ax ls` — anything already running? (one fleet at a time)
 2. `scripts/ax-budget-guard.sh -n <i> -r <rate> -t <max_h>` → must exit 0
-3. **`ax fleet <prefix> -i <i> -r <regions>` — deploy FIRST (safe default for ANY module).**
+3. **`ax fleet <prefix> -i <i> -r <regions>` — deploy FIRST (safe default for
+   ANY module).**
    `--spinup` can silently race fresh instances → empty output (proven on nmap; treat as
    possible for any tool). If you must `--spinup`, steps 5 + 7 are mandatory. Use a **unique
    prefix** per run (shared-account safety).
 4. `ax ls` — confirm count + `$/M` total
-5. **Sanity-check one instance actually works** before committing the full run — esp. nmap:
+5. **Sanity-check one instance actually works** before committing the full run —
+   esp. nmap:
    `ax exec -i <prefix>01 "sudo nmap -v -p80,443 <live-ip> -oG -"` must print
    `Nmap done ... N seconds`, not exit instantly/empty.
-6. `ax scan <input> -m <module> [args] -o/-oA <out> --fleet <prefix>` (loop modules as needed)
-7. **§3.5 OUTPUT-VALIDATION GATE — byte-check `<out>` is NON-EMPTY.** Empty → re-pull/re-scan,
+6. `ax scan <input> -m <module> [args] -o/-oA <out> --fleet <prefix>` (loop
+   modules as needed)
+7. **§3.5 OUTPUT-VALIDATION GATE — byte-check `<out>` is NON-EMPTY.** Empty →
+   re-pull/re-scan,
    do NOT proceed. (0-byte dir = FAILED scan, never "0 results".)
-8. `ax rm '<prefix>*' -f` — only after step 7 passes (or an unrecoverable-but-recorded fail)
+8. `ax rm '<prefix>*' -f` — only after step 7 passes (or an
+   unrecoverable-but-recorded fail)
 9. `ax ls` — confirm `$0`. Only now is the job done.
 
 > **Fragile driver? Run 3→9 as ONE self-contained script** with unconditional teardown +

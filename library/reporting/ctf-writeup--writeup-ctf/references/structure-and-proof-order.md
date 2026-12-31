@@ -14,15 +14,18 @@ Keep the main path in this order:
 6. Solver or command sequence
 7. Lessons worth keeping
 
-If the writeup cannot fit this structure cleanly, it is usually mixing proof with noise.
+If the writeup cannot fit this structure cleanly, it is usually mixing proof
+with noise.
 
 ## Main path rules
 
 - Write from evidence, not memory.
 - Prefer one complete solve path over multiple half-explained alternatives.
-- Keep the path to 1–3 short phases unless the proof genuinely needs more structure.
+- Keep the path to 1–3 short phases unless the proof genuinely needs more
+  structure.
 - Every step should answer: what was seen, what was done, what changed.
-- Name the exact oracle that proved success: flag, output, event, storage diff, decoded value, or reproduced behavior.
+- Name the exact oracle that proved success: flag, output, event, storage diff,
+  decoded value, or reproduced behavior.
 
 ## Dead ends
 

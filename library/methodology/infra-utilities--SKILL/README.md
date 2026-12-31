@@ -1,6 +1,7 @@
 # Browser — CLI-First Browser Automation
 
-**`chrome-devtools` CLI for multi-step work. Headless Chrome direct for one-shot DOM dumps / PDF print. BrowserAgent only when AI reasoning is needed.**
+**`chrome-devtools` CLI for multi-step work. Headless Chrome direct for one-shot
+DOM dumps / PDF print. BrowserAgent only when AI reasoning is needed.**
 
 ## Architecture
 
@@ -42,22 +43,31 @@ chrome-devtools close_page 1
 
 ### Single Daemon, Many Pages
 
-The `chrome-devtools` daemon runs once per user. Open multiple pages with `new_page`; switch focus with `select_page`. State (selected page, snapshot UIDs, console buffer) persists across commands. **Always close pages when done — orphaned tabs leak memory.**
+The `chrome-devtools` daemon runs once per user. Open multiple pages with
+`new_page`; switch focus with `select_page`. State (selected page, snapshot
+UIDs, console buffer) persists across commands. **Always close pages when done —
+orphaned tabs leak memory.**
 
 ### UID-Based Interaction
 
-`take_snapshot` returns an accessibility tree with UIDs (`1_4`, `1_12`). Use these UIDs for `click`, `fill`, `hover`, `evaluate_script --args` — more reliable than CSS selectors.
+`take_snapshot` returns an accessibility tree with UIDs (`1_4`, `1_12`). Use
+these UIDs for `click`, `fill`, `hover`, `evaluate_script --args` — more
+reliable than CSS selectors.
 
 ### Zero Custom Code
 
-Zero custom code — no TypeScript wrappers, no custom classes. Everything uses standard CLI tools:
+Zero custom code — no TypeScript wrappers, no custom classes. Everything uses
+standard CLI tools:
 
-- `chrome-devtools` — daemon, snapshots, UID-based interaction (provided by the `chrome-devtools-mcp` npm package)
-- `google-chrome --headless=new` — DOM dumps, PDF print (gaps in chrome-devtools)
+- `chrome-devtools` — daemon, snapshots, UID-based interaction (provided by the
+  `chrome-devtools-mcp` npm package)
+- `google-chrome --headless=new` — DOM dumps, PDF print (gaps in
+  chrome-devtools)
 
 ## Requirements
 
-- `chrome-devtools-mcp` (`sudo npm install -g chrome-devtools-mcp`) — provides the `chrome-devtools` binary
+- `chrome-devtools-mcp` (`sudo npm install -g chrome-devtools-mcp`) — provides
+  the `chrome-devtools` binary
 - Google Chrome / Chromium (the daemon launches Chrome under the hood)
 
 ## Files
@@ -82,5 +92,9 @@ Zero custom code — no TypeScript wrappers, no custom classes. Everything uses 
 
 ## Related
 
-- [chrome-devtools-cli skill](${CLAUDE_PLUGIN_ROOT}/skills/chrome-devtools-cli/SKILL.md) — full command reference
-- [chrome-devtools-mcp on GitHub](https://github.com/ChromeDevTools/chrome-devtools-mcp) — upstream npm package
+- [chrome-devtools-cli
+  skill](${CLAUDE_PLUGIN_ROOT}/skills/chrome-devtools-cli/SKILL.md) — full
+  command reference
+- [chrome-devtools-mcp on
+  GitHub](https://github.com/ChromeDevTools/chrome-devtools-mcp) — upstream npm
+  package

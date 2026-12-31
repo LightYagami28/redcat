@@ -35,15 +35,25 @@ mitre_attack:
 ---
 # Building Attack Pattern Library from CTI Reports
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## Overview
 
-Cyber threat intelligence (CTI) reports from vendors like Mandiant, CrowdStrike, Talos, and Microsoft contain detailed descriptions of adversary behaviors that can be extracted, normalized, and cataloged into a structured attack pattern library. This skill covers parsing CTI reports to extract adversary techniques, mapping behaviors to MITRE ATT&CK technique IDs, creating STIX 2.1 Attack Pattern objects, building a searchable library indexed by tactic, technique, and threat actor, and generating detection rule templates from documented patterns.
+Cyber threat intelligence (CTI) reports from vendors like Mandiant, CrowdStrike,
+Talos, and Microsoft contain detailed descriptions of adversary behaviors that
+can be extracted, normalized, and cataloged into a structured attack pattern
+library. This skill covers parsing CTI reports to extract adversary techniques,
+mapping behaviors to MITRE ATT&CK technique IDs, creating STIX 2.1 Attack
+Pattern objects, building a searchable library indexed by tactic, technique, and
+threat actor, and generating detection rule templates from documented patterns.
 
 ## When to Use
 
-- When deploying or configuring building attack pattern library from cti reports capabilities in your environment
+- When deploying or configuring building attack pattern library from cti reports
+  capabilities in your environment
 - When establishing security controls aligned to compliance requirements
 - When building or improving security architecture for this domain
 - When conducting security assessments that require this implementation
@@ -60,15 +70,25 @@ Cyber threat intelligence (CTI) reports from vendors like Mandiant, CrowdStrike,
 
 ### Attack Pattern Extraction
 
-CTI reports describe adversary behaviors in natural language. Extraction involves identifying action verbs and technical terms that map to ATT&CK techniques, recognizing tool names and malware families, identifying infrastructure indicators, and mapping sequences of behaviors to attack chains (kill chain phases).
+CTI reports describe adversary behaviors in natural language. Extraction
+involves identifying action verbs and technical terms that map to ATT&CK
+techniques, recognizing tool names and malware families, identifying
+infrastructure indicators, and mapping sequences of behaviors to attack chains
+(kill chain phases).
 
 ### STIX 2.1 Attack Pattern Objects
 
-STIX defines Attack Pattern as a Structured Domain Object (SDO) that describes ways threat actors attempt to compromise targets. Each pattern links to ATT&CK via external references, includes kill chain phases (tactics), and can be related to Intrusion Sets, Malware, and Tool objects.
+STIX defines Attack Pattern as a Structured Domain Object (SDO) that describes
+ways threat actors attempt to compromise targets. Each pattern links to ATT&CK
+via external references, includes kill chain phases (tactics), and can be
+related to Intrusion Sets, Malware, and Tool objects.
 
 ### Detection Rule Generation
 
-Extracted attack patterns inform detection engineering by providing: specific procedure examples for Sigma rule creation, behavioral sequences for correlation rules, IOC patterns for YARA and Snort rules, and data source requirements for telemetry gaps.
+Extracted attack patterns inform detection engineering by providing: specific
+procedure examples for Sigma rule creation, behavioral sequences for correlation
+rules, IOC patterns for YARA and Snort rules, and data source requirements for
+telemetry gaps.
 
 ## Workflow
 
@@ -321,8 +341,10 @@ templates = library.generate_detection_templates(mapped_behaviors)
 ## References
 
 - [MITRE ATT&CK](https://attack.mitre.org/)
-- [STIX 2.1 Attack Pattern SDO](https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_axjijf603msy)
-- [CISA: Best Practices for ATT&CK Mapping](https://www.cisa.gov/sites/default/files/2023-01/Best%20Practices%20for%20MITRE%20ATTCK%20Mapping.pdf)
+- [STIX 2.1 Attack Pattern
+  SDO](https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_axjijf603msy)
+- [CISA: Best Practices for ATT&CK
+  Mapping](https://www.cisa.gov/sites/default/files/2023-01/Best%20Practices%20for%20MITRE%20ATTCK%20Mapping.pdf)
 - [attackcti Python Library](https://github.com/OTRF/ATTACK-Python-Client)
 - [Sigma Rules Project](https://github.com/SigmaHQ/sigma)
 - [MITRE ATT&CK STIX Data](https://github.com/mitre/cti)

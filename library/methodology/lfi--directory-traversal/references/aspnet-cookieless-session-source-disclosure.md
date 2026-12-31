@@ -2,10 +2,14 @@
 
 ## Overview
 
-ASP.NET "cookieless sessions" embed session token in URL path segment. `/(S(TOKEN))/` stripped by ASP.NET runtime before forwarding. Combined with IIS 8.3 short filename support → path confusion → unauth download of `.aspx` source and `.dll` binaries as raw static content instead of executed by ASP.NET.
+ASP.NET "cookieless sessions" embed session token in URL path segment.
+`/(S(TOKEN))/` stripped by ASP.NET runtime before forwarding. Combined with IIS
+8.3 short filename support → path confusion → unauth download of `.aspx` source
+and `.dll` binaries as raw static content instead of executed by ASP.NET.
 
 **Type:** Path confusion via cookieless session tokens → IIS 8.3 disclosure
-**Severity:** P2 — source disclosure, `web.config` secrets, downloadable binaries
+**Severity:** P2 — source disclosure, `web.config` secrets, downloadable
+binaries
 **Affected:** IIS + ASP.NET with cookieless session path processing
 
 ---
@@ -21,7 +25,9 @@ ASP.NET "cookieless sessions" embed session token in URL path segment. `/(S(TOKE
 ## How It Works
 
 **Behavior 1 — ASP.NET Cookieless Session Path Stripping:**
-`SessionStateModule` strips `/(S(XXXXXXXX))/` from URL pre-routing. Stripping at ASP.NET pipeline, before IIS static handlers → window where original URL constructs filesystem path for static serving.
+`SessionStateModule` strips `/(S(XXXXXXXX))/` from URL pre-routing. Stripping at
+ASP.NET pipeline, before IIS static handlers → window where original URL
+constructs filesystem path for static serving.
 
 **Behavior 2 — IIS 8.3 Short Filename Support:**
 NTFS maps short → full:
@@ -32,7 +38,8 @@ DEFAUL~1.ASP → Default.aspx
 WEB~1.CON    → Web.config
 ```
 
-**Combined:** ASP.NET strips session token, IIS resolves short name, file served as raw static content.
+**Combined:** ASP.NET strips session token, IIS resolves short name, file served
+as raw static content.
 
 ---
 
@@ -66,7 +73,8 @@ Found: GLOBAL~1.ASA*   → Global.asax
 Found: SOURCE~1.CS*    → .cs source file
 ```
 
-Trailing `*` = prefix found, full ext unknown — brute `.aspx`, `.asp`, `.cs`, `.config`.
+Trailing `*` = prefix found, full ext unknown — brute `.aspx`, `.asp`, `.cs`,
+`.config`.
 
 ### Step 3: Download Protected Files
 
@@ -87,7 +95,9 @@ curl -sk "https://target.example.com/(S(x))/bin/APPNAM~1.DLL" -o app.dll
 grep -i "connectionString\|password\|apiKey\|secret\|appSettings\|machineKey\|validationKey" web.config
 ```
 
-`web.config` commonly contains: DB connection strings, API keys, ASP.NET encryption keys (`machineKey`, `validationKey`) → ViewState forgery, deserialization.
+`web.config` commonly contains: DB connection strings, API keys, ASP.NET
+encryption keys (`machineKey`, `validationKey`) → ViewState forgery,
+deserialization.
 
 ### Step 5: Decompile DLLs
 
@@ -117,14 +127,21 @@ curl -sk "https://target.example.com/(S(x))/bin/APPNAM~1.DLL" | xxd | head -2
 | `*.dll` binaries | Decompilable source, hardcoded secrets |
 | `Global.asax` | App startup, event handlers, auth hooks |
 
-`machineKey`/`validationKey` particularly severe: signs ViewState + auth tickets → forged requests, priv esc, RCE via deserialized ViewState.
+`machineKey`/`validationKey` particularly severe: signs ViewState + auth tickets
+→ forged requests, priv esc, RCE via deserialized ViewState.
 
 ---
 
 ## Key Takeaways
 
-- **Two conditions required:** cookieless session path stripping + 8.3 short filename support. Both IIS/Windows defaults in older configs.
-- **Session token value irrelevant** — any value (including `x`) triggers stripping. No auth required.
-- **8.3 names persist after feature disabled** — disabling generation doesn't remove existing names; FS rebuild required.
-- **Detection:** logs matching `/\(S\([a-zA-Z0-9]+\)\)/` + tildes; `.aspx` responses with `Content-Type: text/plain`; DLL downloads from `/bin/`.
-- **Remediation:** disable cookieless (`<sessionState cookieless="false" />`), disable 8.3 (`fsutil behavior set disable8dot3 1`), `<requestFiltering>` deny `~`.
+- **Two conditions required:** cookieless session path stripping + 8.3 short
+  filename support. Both IIS/Windows defaults in older configs.
+- **Session token value irrelevant** — any value (including `x`) triggers
+  stripping. No auth required.
+- **8.3 names persist after feature disabled** — disabling generation doesn't
+  remove existing names; FS rebuild required.
+- **Detection:** logs matching `/\(S\([a-zA-Z0-9]+\)\)/` + tildes; `.aspx`
+  responses with `Content-Type: text/plain`; DLL downloads from `/bin/`.
+- **Remediation:** disable cookieless (`<sessionState cookieless="false" />`),
+  disable 8.3 (`fsutil behavior set disable8dot3 1`), `<requestFiltering>` deny
+  `~`.

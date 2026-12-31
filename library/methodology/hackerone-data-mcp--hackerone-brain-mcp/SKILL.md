@@ -21,14 +21,19 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 
 # HackerOne Brain (H1 Brain) MCP Server
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
-- When starting a new bug bounty program and need to pull scope/policy into `.claudemd`.
+- When starting a new bug bounty program and need to pull scope/policy into
+  `.claudemd`.
 - When checking disclosed reports to avoid submitting duplicates.
 - When researching what vulnerability types a program rewards highest.
-- When building target-specific context for Claude's autonomous hunting sessions.
+- When building target-specific context for Claude's autonomous hunting
+  sessions.
 
 ## Prerequisites
 
@@ -43,8 +48,10 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 > and disclosed reports directly into Claude's context."**
 > — Episode 166 [32:02]
 
-MCP (Model Context Protocol) servers extend Claude's capabilities by providing structured
-access to external data sources. H1 Brain connects Claude to HackerOne's platform data.
+MCP (Model Context Protocol) servers extend Claude's capabilities by providing
+structured
+access to external data sources. H1 Brain connects Claude to HackerOne's
+platform data.
 
 ## Workflow
 
@@ -65,7 +72,8 @@ Add H1 Brain to your Claude Code CLI MCP configuration:
 }
 ```
 
-If the `h1-brain-mcp` package is not available publicly, build a custom MCP server:
+If the `h1-brain-mcp` package is not available publicly, build a custom MCP
+server:
 
 ```typescript
 // mcp-servers/h1-brain/index.ts
@@ -288,6 +296,8 @@ NEVER test a domain not explicitly listed in Scope — IN.
 
 ## References
 
-- Source: [Critical Thinking Ep. 166](http://www.youtube.com/watch?v=qTX9u-EsjmM) [32:02]
+- Source: [Critical Thinking Ep.
+  166](http://www.youtube.com/watch?v=qTX9u-EsjmM) [32:02]
 - HackerOne API: [https://api.hackerone.com/](https://api.hackerone.com/)
-- MCP SDK: [https://github.com/modelcontextprotocol/sdk](https://github.com/modelcontextprotocol/sdk)
+- MCP SDK:
+  [https://github.com/modelcontextprotocol/sdk](https://github.com/modelcontextprotocol/sdk)

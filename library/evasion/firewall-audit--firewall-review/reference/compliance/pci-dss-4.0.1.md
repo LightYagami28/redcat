@@ -2,7 +2,9 @@
 ---
 
 name: pci-dss-4.0.1
-description: PCI Data Security Standard, version 4.0.1, published June 2024. Used for every finding's framework_refs. Version drift (e.g., v3.2.1 Req 2.4) is a citation-verifier quarantine reason
+description: PCI Data Security Standard, version 4.0.1, published June 2024.
+Used for every finding's framework_refs. Version drift (e.g., v3.2.1 Req 2.4) is
+a citation-verifier quarantine reason
 ---
 
 # PCI DSS v4.0.1
@@ -13,7 +15,10 @@ description: PCI Data Security Standard, version 4.0.1, published June 2024. Use
 
 ## Controls cited by our detectors
 
-Union of docs/BENCHMARK.md mappings and `framework_refs=[...]` blocks emitted in [`lib/fwrr/detectors/*.py`](https://github.com/ipunithgowda/firewall-review/blob/main/lib/fwrr/detectors/*.py). The citation-verifier compares finding payloads against this list — any requirement NOT here is held for QA review.
+Union of docs/BENCHMARK.md mappings and `framework_refs=[...]` blocks emitted in
+[`lib/fwrr/detectors/*.py`](https://github.com/ipunithgowda/firewall-review/blob/main/lib/fwrr/detectors/*.py).
+The citation-verifier compares finding payloads against this list — any
+requirement NOT here is held for QA review.
 
 | Control | Title | Cited by detectors |
 | --- | --- | --- |
@@ -39,18 +44,32 @@ Union of docs/BENCHMARK.md mappings and `framework_refs=[...]` blocks emitted in
 
 `{"framework": "PCI_DSS_v4.0.1", "control_id": "<ID>", "version": "4.0.1"}`
 
-Example: `{"framework": "PCI_DSS_v4.0.1", "control_id": "1.2.1", "version": "4.0.1"}`
+Example: `{"framework": "PCI_DSS_v4.0.1", "control_id": "1.2.1", "version":
+"4.0.1"}`
 
 ## Citation-verifier behaviour
 
 - Controls listed above: pass.
 - Controls NOT listed above: hold for manual review by the QA reviewer.
-- Wrong version (e.g. v3.2.1 `Req 2.4` was REMOVED in v4.0.x; v3.2.1 `Req 1.1.x` was restructured into v4 `Req 1.2.x`): quarantined.
+- Wrong version (e.g. v3.2.1 `Req 2.4` was REMOVED in v4.0.x; v3.2.1 `Req 1.1.x`
+  was restructured into v4 `Req 1.2.x`): quarantined.
 
 ## Pitfalls (PCI DSS 4.0.1-specific)
 
-- **v3.2.1 Req 1.1.x (firewall configuration standards) was renumbered to v4.0.x Req 1.2.x.** Legacy auditor templates citing `Req 1.1.4` (the famous "deny by default") now belong under `Req 1.2.1`. Do not back-port.
-- **v3.2.1 Req 2.4 (inventory of system components) was REMOVED in v4.0.x** and folded into Req 12.5. Any detector emitting `Req 2.4` is on a stale mapping.
-- **v4.0 (March 2022) vs v4.0.1 (June 2024).** v4.0.1 is an *errata* — control numbers are stable, but applicability notes and testing procedures shifted. Pin `version: "4.0.1"`, never `"4.0"`.
-- **"Future-dated" controls (effective 2025-03-31)** in v4.0.1 — e.g., 8.4.2 MFA-for-all-CDE-access — were "best practice" until that date and "required" after. Findings citing them today must surface that the requirement is now in force.
-- **Req 1.2.1 vs Req 1.3.1.** Easy to confuse: 1.2.1 is the *configuration standard* (does a documented ruleset baseline exist?); 1.3.1 is *inbound traffic restriction* (is the inbound CDE perimeter actually tight?). Detector pairing in BENCHMARK keeps these separate — preserve the distinction in narrative.
+- **v3.2.1 Req 1.1.x (firewall configuration standards) was renumbered to v4.0.x
+  Req 1.2.x.** Legacy auditor templates citing `Req 1.1.4` (the famous "deny by
+  default") now belong under `Req 1.2.1`. Do not back-port.
+- **v3.2.1 Req 2.4 (inventory of system components) was REMOVED in v4.0.x** and
+  folded into Req 12.5. Any detector emitting `Req 2.4` is on a stale mapping.
+- **v4.0 (March 2022) vs v4.0.1 (June 2024).** v4.0.1 is an *errata* — control
+  numbers are stable, but applicability notes and testing procedures shifted.
+  Pin `version: "4.0.1"`, never `"4.0"`.
+- **"Future-dated" controls (effective 2025-03-31)** in v4.0.1 — e.g., 8.4.2
+  MFA-for-all-CDE-access — were "best practice" until that date and "required"
+  after. Findings citing them today must surface that the requirement is now in
+  force.
+- **Req 1.2.1 vs Req 1.3.1.** Easy to confuse: 1.2.1 is the *configuration
+  standard* (does a documented ruleset baseline exist?); 1.3.1 is *inbound
+  traffic restriction* (is the inbound CDE perimeter actually tight?). Detector
+  pairing in BENCHMARK keeps these separate — preserve the distinction in
+  narrative.

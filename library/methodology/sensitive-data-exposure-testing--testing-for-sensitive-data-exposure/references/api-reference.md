@@ -51,7 +51,9 @@ Pragma: no-cache
 
 ## References
 
-- OWASP A02:2021 Cryptographic Failures: <https://owasp.org/Top10/A02_2021-Cryptographic_Failures/>
-- OWASP Sensitive Data Exposure: <https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/>
+- OWASP A02:2021 Cryptographic Failures:
+  <https://owasp.org/Top10/A02_2021-Cryptographic_Failures/>
+- OWASP Sensitive Data Exposure:
+  <https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/>
 - trufflehog: <https://github.com/trufflesecurity/trufflehog>
 - gitleaks: <https://github.com/gitleaks/gitleaks>

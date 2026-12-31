@@ -7,7 +7,8 @@ description: Analyze Android firmware for supply-chain backdoors and firmware-le
 
 Google how to solve the problem before giving up.
 
-A skill for security researchers to analyze Android firmware for supply-chain compromises, Zygote-level backdoors, and firmware-level persistence mechanisms.
+A skill for security researchers to analyze Android firmware for supply-chain
+compromises, Zygote-level backdoors, and firmware-level persistence mechanisms.
 
 ## When to Use This Skill
 
@@ -39,7 +40,8 @@ lpunpack system.img
 lpunpack vendor.img
 ```
 
-After extraction, you'll have partition directories containing the filesystem structure.
+After extraction, you'll have partition directories containing the filesystem
+structure.
 
 ### 2. Library Analysis
 
@@ -68,13 +70,15 @@ Check for these forensic indicators:
 - `/data/dalvik-cache/arm*/system@framework@vndx_*.jar@classes.jar`
 - `/data/dalvik-cache/arm64*/system@framework@vndx_*.jar@classes.jar`
 - Modified `libandroid_runtime.so` with extra symbols
-- Static libraries in vendor paths: `vendor/mediatek/proprietary/external/libutils/`
+- Static libraries in vendor paths:
+  `vendor/mediatek/proprietary/external/libutils/`
 
 **Logcat indicators:**
 
 - Tag `AK_CPP` (Keenadu-specific)
 - Unusual `println_native` call patterns
-- Protected broadcast receivers: `com.action.SystemOptimizeService`, `com.action.SystemProtectService`
+- Protected broadcast receivers: `com.action.SystemOptimizeService`,
+  `com.action.SystemProtectService`
 
 **Process indicators:**
 
@@ -108,7 +112,8 @@ If you find C2 infrastructure, analyze these patterns:
 
 - Endpoint: `/ak/api/pts/v4`
 - Params: `m=MD5(IMEI)`, `n=w|m` (network type)
-- Encryption: AES-128-CFB with key `MD5("ota.api.bbf6e0a947a5f41d7f5226affcfd858c")`
+- Encryption: AES-128-CFB with key
+  `MD5("ota.api.bbf6e0a947a5f41d7f5226affcfd858c")`
 
 **Module container format:**
 ```c
@@ -166,10 +171,14 @@ If compromise is confirmed:
 
 ## References
 
-- [Keenadu firmware backdoor analysis](https://securelist.com/keenadu-android-backdoor/118913/)
-- [lpunpack utility for Android sparse images](https://github.com/unix3dgforce/lpunpack)
-- [Android Security Architecture](https://source.android.com/docs/security/architecture)
-- [Android Firmware Analysis Guide](https://github.com/androguard/androguard/wiki/Android-Firmware-Analysis)
+- [Keenadu firmware backdoor
+  analysis](https://securelist.com/keenadu-android-backdoor/118913/)
+- [lpunpack utility for Android sparse
+  images](https://github.com/unix3dgforce/lpunpack)
+- [Android Security
+  Architecture](https://source.android.com/docs/security/architecture)
+- [Android Firmware Analysis
+  Guide](https://github.com/androguard/androguard/wiki/Android-Firmware-Analysis)
 
 ## Output Format
 

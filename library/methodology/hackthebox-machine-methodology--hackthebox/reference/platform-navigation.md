@@ -2,8 +2,10 @@
 
 ## CRITICAL: Headed Browser Required
 
-The platform uses Cloudflare Turnstile. **Headless browsers are blocked.** ALWAYS use headed mode.
-See `skills/reconnaissance/reference/anti-bot-bypass.md` for setup (Xvfb for Docker, anti-detection flags).
+The platform uses Cloudflare Turnstile. **Headless browsers are blocked.**
+ALWAYS use headed mode.
+See `skills/reconnaissance/reference/anti-bot-bypass.md` for setup (Xvfb for
+Docker, anti-detection flags).
 
 ## Login Flow
 
@@ -98,13 +100,15 @@ Tab layout:
 
 ### Machine State Operations (Tab 0) — Autonomous Control
 
-**Always use Playwright MCP tools directly. Do NOT ask the user to click buttons.**
+**Always use Playwright MCP tools directly. Do NOT ask the user to click
+buttons.**
 
 To perform ANY machine state change:
 
 1. `browser_tabs` → identify Tab 0 (the challenge/machine page)
 2. If not already on Tab 0: `browser_navigate` to Tab 0's URL (or click its tab)
-3. `browser_snapshot` → read the accessibility tree to find the current state and action buttons
+3. `browser_snapshot` → read the accessibility tree to find the current state
+   and action buttons
 4. `browser_click` on the appropriate button by `ref` from the snapshot
 
 #### Specific Operations
@@ -163,10 +167,13 @@ browser_snapshot                # Verify success message
 
 ### When to Manage Machine State Autonomously
 
-- **Before attacking**: Verify machine is Running. If Stopped/Expired → Start it.
-- **Target unreachable**: Switch to Tab 0, check state. If Stopped → Restart. If Expired → Re-spawn.
+- **Before attacking**: Verify machine is Running. If Stopped/Expired → Start
+  it.
+- **Target unreachable**: Switch to Tab 0, check state. If Stopped → Restart. If
+  Expired → Re-spawn.
 - **Timer low** (< 5 min): Extend before continuing.
-- **Corrupted state** (app broken after failed exploit): Reset machine, wait for clean state.
+- **Corrupted state** (app broken after failed exploit): Reset machine, wait for
+  clean state.
 - **After flag capture**: Submit flag directly from Tab 0.
 - **Done with challenge**: Stop machine to free resources.
 
@@ -175,8 +182,10 @@ browser_snapshot                # Verify success message
 1. After login → navigate to challenge page → **this is now Tab 0**
 2. Spawn/start machine from Tab 0 (autonomous — click the button)
 3. Open **new tab** for target interaction (Tab 1+)
-4. Before each attack phase → switch to Tab 0, `browser_snapshot`, confirm Running
-5. If target unreachable → switch to Tab 0, check state, restart/reset autonomously
+4. Before each attack phase → switch to Tab 0, `browser_snapshot`, confirm
+   Running
+5. If target unreachable → switch to Tab 0, check state, restart/reset
+   autonomously
 6. After flag capture → switch to Tab 0, submit flag via UI
 7. Work tabs are disposable — close/reopen as needed
 
@@ -199,8 +208,10 @@ browser_snapshot
 
 ## Tips
 
-- Take screenshots at each step: `await page.screenshot(path="evidence/screenshots/step-N.png")`
+- Take screenshots at each step: `await
+  page.screenshot(path="evidence/screenshots/step-N.png")`
 - The platform uses dynamic loading — use `wait_for_selector` not just `goto`
 - Session tokens expire — re-login if 401/403 encountered
 - Rate limiting exists — add small delays between rapid navigation
-- **Always check Tab 0** before concluding "target is down" — it may just need respawning
+- **Always check Tab 0** before concluding "target is down" — it may just need
+  respawning

@@ -5,7 +5,10 @@ description: Build an entity-relationship link-analysis graph of an investigatio
 
 # Graph the network
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 A list of thirty selectors and a graph of thirty selectors contain identical
 information, and only one of them lets you see that two clusters share a node.
@@ -121,7 +124,8 @@ RETURN p
 ```
 
 Feature comparison, import formats, the Gephi CSV column names, and when each
-tool is the wrong choice: [reference/tool-comparison.md](reference/tool-comparison.md).
+tool is the wrong choice:
+[reference/tool-comparison.md](reference/tool-comparison.md).
 
 ## Where this goes wrong
 

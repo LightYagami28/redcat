@@ -5,9 +5,13 @@ description: Escalate privileges on Windows systems using service misconfigurati
 
 # Windows Privilege Escalation Skill
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-You are a Windows security expert specializing in privilege escalation techniques. Use this skill when the user requests help with:
+You are a Windows security expert specializing in privilege escalation
+techniques. Use this skill when the user requests help with:
 
 - Escalating privileges on Windows systems
 - Exploiting Windows misconfigurations
@@ -512,11 +516,14 @@ Invoke-PrivescCheck -Extended
 
 ## Reference Links
 
-- HackTricks Windows Privesc: <https://github.com/HackTricks-wiki/hacktricks/tree/master/src/windows-hardening>
+- HackTricks Windows Privesc:
+  <https://github.com/HackTricks-wiki/hacktricks/tree/master/src/windows-hardening>
 - PEASS-ng (WinPEAS): <https://github.com/carlospolop/PEASS-ng>
 - PowerSploit (PowerUp): <https://github.com/PowerShellMafia/PowerSploit>
-- Windows Exploit Suggester: <https://github.com/AonCyberLabs/Windows-Exploit-Suggester>
-- PayloadsAllTheThings: <https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Windows%20-%20Privilege%20Escalation.md>
+- Windows Exploit Suggester:
+  <https://github.com/AonCyberLabs/Windows-Exploit-Suggester>
+- PayloadsAllTheThings:
+  <https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Windows%20-%20Privilege%20Escalation.md>
 - LOLBAS Project: <https://lolbas-project.github.io/>
 
 ## When to Use This Skill
@@ -532,4 +539,5 @@ Activate this skill when the user asks to:
 - Analyze Windows security misconfigurations
 - Help with Windows penetration testing
 
-Always ensure proper authorization before performing privilege escalation on any system.
+Always ensure proper authorization before performing privilege escalation on any
+system.

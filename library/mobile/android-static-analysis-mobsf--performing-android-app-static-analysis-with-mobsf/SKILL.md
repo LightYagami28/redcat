@@ -34,22 +34,30 @@ mitre_attack:
 ---
 # Performing Android App Static Analysis with MobSF
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## When to Use
 
 Use this skill when:
 
-- Conducting security assessment of Android APK or AAB files before production release
+- Conducting security assessment of Android APK or AAB files before production
+  release
 - Integrating automated mobile security scanning into CI/CD pipelines
-- Performing initial triage of Android applications during penetration testing engagements
+- Performing initial triage of Android applications during penetration testing
+  engagements
 - Reviewing third-party Android applications for supply chain security risks
 
-**Do not use** this skill as a replacement for manual code review or dynamic analysis -- MobSF static analysis catches pattern-based vulnerabilities but misses runtime logic flaws.
+**Do not use** this skill as a replacement for manual code review or dynamic
+analysis -- MobSF static analysis catches pattern-based vulnerabilities but
+misses runtime logic flaws.
 
 ## Prerequisites
 
-- MobSF v4.x installed via Docker (`docker pull opensecurity/mobile-security-framework-mobsf`) or local setup
+- MobSF v4.x installed via Docker (`docker pull
+  opensecurity/mobile-security-framework-mobsf`) or local setup
 - Target Android APK, AAB, or source code ZIP
 - Python 3.10+ for MobSF REST API integration
 - JADX decompiler (bundled with MobSF) for Java/Kotlin source recovery
@@ -65,7 +73,9 @@ Launch MobSF using Docker for isolated, reproducible scanning:
 docker run -it --rm -p 8000:8000 opensecurity/mobile-security-framework-mobsf:latest
 ```
 
-Retrieve the REST API key from the MobSF web interface at `http://localhost:8000/api_docs` or from the startup console output. The API key enables programmatic scanning.
+Retrieve the REST API key from the MobSF web interface at
+`http://localhost:8000/api_docs` or from the startup console output. The API key
+enables programmatic scanning.
 
 ### Step 2: Upload APK for Static Analysis
 
@@ -76,7 +86,9 @@ curl -F "file=@target_app.apk" http://localhost:8000/api/v1/upload \
   -H "Authorization: <API_KEY>"
 ```
 
-Response includes the `hash` identifier used for subsequent API calls. MobSF automatically decompiles the APK using JADX, extracts the AndroidManifest.xml, and indexes all resources.
+Response includes the `hash` identifier used for subsequent API calls. MobSF
+automatically decompiles the APK using JADX, extracts the AndroidManifest.xml,
+and indexes all resources.
 
 ### Step 3: Trigger and Retrieve Static Scan Results
 
@@ -96,11 +108,13 @@ curl -X POST http://localhost:8000/api/v1/report_json \
 
 ### Step 4: Analyze Critical Findings
 
-MobSF static analysis covers these categories mapped to OWASP Mobile Top 10 2024:
+MobSF static analysis covers these categories mapped to OWASP Mobile Top 10
+2024:
 
 **Manifest Analysis (M8 - Security Misconfiguration)**:
 
-- Exported activities, services, receivers, and content providers without permission guards
+- Exported activities, services, receivers, and content providers without
+  permission guards
 - `android:debuggable="true"` left enabled
 - `android:allowBackup="true"` enabling data extraction via ADB
 - Missing `android:networkSecurityConfig` for certificate pinning
@@ -109,7 +123,8 @@ MobSF static analysis covers these categories mapped to OWASP Mobile Top 10 2024
 
 - Hardcoded API keys, passwords, and tokens in Java/Kotlin source
 - Insecure SharedPreferences usage for storing sensitive data
-- Weak or broken cryptographic implementations (ECB mode, static IV, hardcoded keys)
+- Weak or broken cryptographic implementations (ECB mode, static IV, hardcoded
+  keys)
 
 **Network Security (M5 - Insecure Communication)**:
 
@@ -170,15 +185,27 @@ Add MobSF scanning as a build gate:
 
 ## Tools & Systems
 
-- **MobSF**: Automated mobile security analysis framework supporting static and dynamic analysis of Android/iOS apps
-- **JADX**: Dex-to-Java decompiler for recovering readable source code from Android APK files
-- **apktool**: Tool for reverse engineering Android APK files, decoding resources to near-original form
-- **Android Lint**: Google's static analysis tool for Android-specific code quality and security issues
-- **Semgrep**: Pattern-based static analysis engine with mobile-specific rule packs for custom vulnerability detection
+- **MobSF**: Automated mobile security analysis framework supporting static and
+  dynamic analysis of Android/iOS apps
+- **JADX**: Dex-to-Java decompiler for recovering readable source code from
+  Android APK files
+- **apktool**: Tool for reverse engineering Android APK files, decoding
+  resources to near-original form
+- **Android Lint**: Google's static analysis tool for Android-specific code
+  quality and security issues
+- **Semgrep**: Pattern-based static analysis engine with mobile-specific rule
+  packs for custom vulnerability detection
 
 ## Common Pitfalls
 
-- **Ignoring false positives**: MobSF flags patterns like `password` in variable names even when not storing actual credentials. Triage all HIGH findings manually before reporting.
-- **Missing obfuscated code**: Static analysis accuracy drops significantly against obfuscated apps. Supplement with dynamic analysis for apps using DexGuard or custom packers.
-- **Outdated MobSF rules**: Security rules evolve with Android API levels. Ensure MobSF is updated to match the target app's `targetSdkVersion`.
-- **Skipping native code analysis**: MobSF analyzes Java/Kotlin but has limited coverage of native C/C++ libraries. Use `checksec` and manual review for `.so` files.
+- **Ignoring false positives**: MobSF flags patterns like `password` in variable
+  names even when not storing actual credentials. Triage all HIGH findings
+  manually before reporting.
+- **Missing obfuscated code**: Static analysis accuracy drops significantly
+  against obfuscated apps. Supplement with dynamic analysis for apps using
+  DexGuard or custom packers.
+- **Outdated MobSF rules**: Security rules evolve with Android API levels.
+  Ensure MobSF is updated to match the target app's `targetSdkVersion`.
+- **Skipping native code analysis**: MobSF analyzes Java/Kotlin but has limited
+  coverage of native C/C++ libraries. Use `checksec` and manual review for `.so`
+  files.

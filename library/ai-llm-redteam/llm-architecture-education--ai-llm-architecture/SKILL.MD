@@ -7,7 +7,8 @@ description: Guide for building and training large language models from scratch.
 
 > Google how to solve the problem before giving up.
 
-A comprehensive guide for building and training large language models from scratch, based on the Manning book "Build a Large Language Model from Scratch".
+A comprehensive guide for building and training large language models from
+scratch, based on the Manning book "Build a Large Language Model from Scratch".
 
 ## Overview
 
@@ -27,7 +28,8 @@ This skill covers the complete LLM training pipeline:
 
 ### Key Concepts
 
-- **Tokens**: The basic units the model processes (can be characters, words, or subwords)
+- **Tokens**: The basic units the model processes (can be characters, words, or
+  subwords)
 - **Vocabulary**: The set of all unique tokens
 - **Token IDs**: Numeric identifiers for each token in the vocabulary
 
@@ -48,7 +50,8 @@ This skill covers the complete LLM training pipeline:
 
 ## Phase 2: Data Sampling
 
-**Goal**: Sample input data and prepare it for training by separating into sequences of specific length and generating expected responses.
+**Goal**: Sample input data and prepare it for training by separating into
+sequences of specific length and generating expected responses.
 
 ### Key Concepts
 
@@ -75,7 +78,8 @@ This skill covers the complete LLM training pipeline:
 
 ## Phase 3: Token Embeddings
 
-**Goal**: Assign each token a vector representation of desired dimensions. Each word becomes a point in X-dimensional space.
+**Goal**: Assign each token a vector representation of desired dimensions. Each
+word becomes a point in X-dimensional space.
 
 ### Key Concepts
 
@@ -104,7 +108,8 @@ This skill covers the complete LLM training pipeline:
 
 ## Phase 4: Attention Mechanisms
 
-**Goal**: Apply attention layers to capture relationships between words in the sentence.
+**Goal**: Apply attention layers to capture relationships between words in the
+sentence.
 
 ### Key Concepts
 
@@ -173,7 +178,8 @@ Input → Token Embedding → Position Embedding → [N × (Attention → MLP)] 
 
 ## Phase 6: Pre-training
 
-**Goal**: Train the model from scratch using the defined architecture, loss functions, and optimizer.
+**Goal**: Train the model from scratch using the defined architecture, loss
+functions, and optimizer.
 
 ### Training Loop
 
@@ -214,7 +220,8 @@ for epoch in epochs:
 
 ### 7.0 LoRA (Low-Rank Adaptation)
 
-**Goal**: Reduce computation needed for fine-tuning by training only small adapter matrices.
+**Goal**: Reduce computation needed for fine-tuning by training only small
+adapter matrices.
 
 ### How LoRA Works
 

@@ -40,30 +40,43 @@ nist_csf:
 
 # Performing Purple Team Atomic Testing
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## When to Use
 
 - Validating detection coverage against specific MITRE ATT&CK techniques
 - Running purple team exercises using Atomic Red Team test library
 - Performing ATT&CK coverage gap analysis to identify blind spots in SIEM/EDR
-- Building a detection validation loop: execute atomic test, check SIEM, tune rule, retest
+- Building a detection validation loop: execute atomic test, check SIEM, tune
+  rule, retest
 - Generating ATT&CK Navigator heatmap layers for executive reporting
 - Automating continuous atomic testing in CI/CD or scheduled pipelines
 - Mapping threat intelligence reports to executable atomic tests
 
-**Do not use** for full-scope red team engagements requiring custom implants or live adversary simulation beyond atomic tests; use Caldera, SCYTHE, or Cobalt Strike for advanced adversary emulation.
+**Do not use** for full-scope red team engagements requiring custom implants or
+live adversary simulation beyond atomic tests; use Caldera, SCYTHE, or Cobalt
+Strike for advanced adversary emulation.
 
-**DISCLAIMER**: Atomic Red Team tests execute real attack techniques. Run only on systems you own or have explicit written authorization to test. Many tests modify system state, create artifacts, or trigger security alerts. Always execute cleanup commands after testing. Never run atomic tests in production without risk acceptance from stakeholders.
+**DISCLAIMER**: Atomic Red Team tests execute real attack techniques. Run only
+on systems you own or have explicit written authorization to test. Many tests
+modify system state, create artifacts, or trigger security alerts. Always
+execute cleanup commands after testing. Never run atomic tests in production
+without risk acceptance from stakeholders.
 
 ## Prerequisites
 
-- Windows host with PowerShell 5.1+ or PowerShell Core 7+ (Linux/macOS supported for cross-platform atomics)
+- Windows host with PowerShell 5.1+ or PowerShell Core 7+ (Linux/macOS supported
+  for cross-platform atomics)
 - Invoke-AtomicRedTeam PowerShell module installed from PSGallery
 - Atomic Red Team atomics repository cloned locally
-- SIEM/EDR with log ingestion from test endpoints (Splunk, Elastic, Microsoft Sentinel, CrowdStrike)
+- SIEM/EDR with log ingestion from test endpoints (Splunk, Elastic, Microsoft
+  Sentinel, CrowdStrike)
 - MITRE ATT&CK Navigator (web-based or local instance) for layer visualization
-- Python 3.9+ with `mitreattack-python`, `pyyaml`, and `requests` for automation scripts
+- Python 3.9+ with `mitreattack-python`, `pyyaml`, and `requests` for automation
+  scripts
 - Sigma rules repository for detection correlation
 - Administrative/root access on test endpoints
 - Isolated test environment (lab, sandbox, or dedicated test range)
@@ -99,7 +112,8 @@ if (-not (Test-Path $env:ARTLOG)) { New-Item -Path $env:ARTLOG -ItemType Directo
 
 ### Step 2: Enumerate and Select Atomic Tests
 
-Inventory available tests and select targets based on threat intelligence or gap analysis:
+Inventory available tests and select targets based on threat intelligence or gap
+analysis:
 
 ```powershell
 # List all tests for a specific technique
@@ -911,59 +925,89 @@ Detection Validation Loop Workflow:
 
 ## Tools & Systems
 
-- **Invoke-AtomicRedTeam**: PowerShell module for executing Atomic Red Team tests with prereq management and cleanup
-- **Atomic Red Team Atomics**: Library of 700+ tests across 200+ MITRE ATT&CK techniques, organized by technique ID
-- **ATT&CK Navigator**: Web tool at mitre-attack.github.io/attack-navigator for creating technique coverage heatmaps
-- **VECTR**: Purple team reporting platform by SCYTHE for tracking test campaigns, results, and coverage over time
-- **Sigma**: Generic signature format for SIEM systems; convert with sigmac or pySigma to target SIEM platforms
-- **Splunk / Elastic / Microsoft Sentinel**: SIEM platforms for querying detection results after atomic test execution
-- **Sysmon**: Windows system monitoring driver providing detailed process, network, registry, and file telemetry
-- **Caldera**: MITRE-developed adversary emulation platform for automated, multi-step attack chains beyond single atomic tests
+- **Invoke-AtomicRedTeam**: PowerShell module for executing Atomic Red Team
+  tests with prereq management and cleanup
+- **Atomic Red Team Atomics**: Library of 700+ tests across 200+ MITRE ATT&CK
+  techniques, organized by technique ID
+- **ATT&CK Navigator**: Web tool at mitre-attack.github.io/attack-navigator for
+  creating technique coverage heatmaps
+- **VECTR**: Purple team reporting platform by SCYTHE for tracking test
+  campaigns, results, and coverage over time
+- **Sigma**: Generic signature format for SIEM systems; convert with sigmac or
+  pySigma to target SIEM platforms
+- **Splunk / Elastic / Microsoft Sentinel**: SIEM platforms for querying
+  detection results after atomic test execution
+- **Sysmon**: Windows system monitoring driver providing detailed process,
+  network, registry, and file telemetry
+- **Caldera**: MITRE-developed adversary emulation platform for automated,
+  multi-step attack chains beyond single atomic tests
 
 ## Common Scenarios
 
 ### Scenario: Validating Credential Access Detections After EDR Deployment
 
-**Context**: The organization deployed a new EDR agent and needs to verify it detects credential dumping techniques (LSASS access, NTDS extraction, SAM dump). The purple team must confirm detections are working before closing the deployment ticket.
+**Context**: The organization deployed a new EDR agent and needs to verify it
+detects credential dumping techniques (LSASS access, NTDS extraction, SAM dump).
+The purple team must confirm detections are working before closing the
+deployment ticket.
 
 **Approach**:
 
 1. Install Invoke-AtomicRedTeam on a test endpoint enrolled in the new EDR
-2. Execute credential access atomics: T1003.001 (LSASS Memory), T1003.002 (SAM), T1003.003 (NTDS)
-3. Wait 60 seconds, then query EDR console and SIEM for alerts on the test hostname
-4. For each technique: mark as DETECTED (green) or BLIND SPOT (red) in the Navigator layer
-5. For blind spots, create Sigma rules targeting Sysmon EventCode 10 (ProcessAccess to lsass.exe) and EventCode 1 (known dumping tools)
+2. Execute credential access atomics: T1003.001 (LSASS Memory), T1003.002 (SAM),
+   T1003.003 (NTDS)
+3. Wait 60 seconds, then query EDR console and SIEM for alerts on the test
+   hostname
+4. For each technique: mark as DETECTED (green) or BLIND SPOT (red) in the
+   Navigator layer
+5. For blind spots, create Sigma rules targeting Sysmon EventCode 10
+   (ProcessAccess to lsass.exe) and EventCode 1 (known dumping tools)
 6. Deploy rules, re-run atomics, confirm detection
 7. Export Navigator layer and coverage report for the deployment ticket
 
 **Pitfalls**:
 
-- Running credential dumping atomics without local admin privileges (tests will fail silently)
-- Forgetting to enable Sysmon ProcessAccess logging (EventCode 10) which is disabled by default
-- Not running cleanup, leaving test artifacts (created accounts, registry keys, scheduled tasks)
-- Testing only one sub-technique of T1003 and assuming all credential access is covered
-- Not accounting for EDR agent exclusions that may whitelist PowerShell or the AtomicRedTeam directory
+- Running credential dumping atomics without local admin privileges (tests will
+  fail silently)
+- Forgetting to enable Sysmon ProcessAccess logging (EventCode 10) which is
+  disabled by default
+- Not running cleanup, leaving test artifacts (created accounts, registry keys,
+  scheduled tasks)
+- Testing only one sub-technique of T1003 and assuming all credential access is
+  covered
+- Not accounting for EDR agent exclusions that may whitelist PowerShell or the
+  AtomicRedTeam directory
 
 ### Scenario: Building Monthly ATT&CK Coverage Reporting for Leadership
 
-**Context**: The CISO requires monthly metrics on detection coverage mapped to MITRE ATT&CK. The security team needs to run recurring tests, track improvements, and produce a visual heatmap showing coverage growth over time.
+**Context**: The CISO requires monthly metrics on detection coverage mapped to
+MITRE ATT&CK. The security team needs to run recurring tests, track
+improvements, and produce a visual heatmap showing coverage growth over time.
 
 **Approach**:
 
-1. Define a test plan covering the top 50 ATT&CK techniques from Red Canary Threat Detection Report
-2. Schedule continuous atomic testing via Windows Task Scheduler running the PowerShell pipeline weekly
+1. Define a test plan covering the top 50 ATT&CK techniques from Red Canary
+   Threat Detection Report
+2. Schedule continuous atomic testing via Windows Task Scheduler running the
+   PowerShell pipeline weekly
 3. Export execution logs and SIEM detection query results to JSON after each run
-4. Run the Python gap analysis script to produce Navigator layer and coverage report
-5. Import the Navigator layer into ATT&CK Navigator, screenshot for executive slide deck
-6. Track month-over-month: number of green (detected) vs. red (blind spot) techniques
+4. Run the Python gap analysis script to produce Navigator layer and coverage
+   report
+5. Import the Navigator layer into ATT&CK Navigator, screenshot for executive
+   slide deck
+6. Track month-over-month: number of green (detected) vs. red (blind spot)
+   techniques
 7. Prioritize detection engineering sprints on the highest-impact blind spots
 
 **Pitfalls**:
 
-- Counting "logged" as "detected" (seeing an event in logs is not the same as having an alert rule)
+- Counting "logged" as "detected" (seeing an event in logs is not the same as
+  having an alert rule)
 - Not updating the atomics repository (new tests are added frequently)
-- Focusing only on technique count rather than detection quality (a noisy rule with 90% false positives is worse than no rule)
-- Not involving the SOC analysts who will triage the alerts in the validation process
+- Focusing only on technique count rather than detection quality (a noisy rule
+  with 90% false positives is worse than no rule)
+- Not involving the SOC analysts who will triage the alerts in the validation
+  process
 
 ## Output Format
 

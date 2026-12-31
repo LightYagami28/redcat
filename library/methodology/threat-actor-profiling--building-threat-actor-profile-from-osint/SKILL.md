@@ -28,22 +28,33 @@ mitre_attack:
 ---
 # Building Threat Actor Profile from OSINT
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## Overview
 
-Threat actor profiling using OSINT systematically gathers and analyzes publicly available information to build comprehensive profiles of adversary groups. This skill covers collecting intelligence from public sources (security vendor reports, paste sites, dark web forums, social media, code repositories), correlating indicators across platforms, mapping adversary infrastructure using tools like Maltego and SpiderFoot, and producing structured threat actor dossiers that inform defensive strategies and attribution assessments.
+Threat actor profiling using OSINT systematically gathers and analyzes publicly
+available information to build comprehensive profiles of adversary groups. This
+skill covers collecting intelligence from public sources (security vendor
+reports, paste sites, dark web forums, social media, code repositories),
+correlating indicators across platforms, mapping adversary infrastructure using
+tools like Maltego and SpiderFoot, and producing structured threat actor
+dossiers that inform defensive strategies and attribution assessments.
 
 ## When to Use
 
-- When deploying or configuring building threat actor profile from osint capabilities in your environment
+- When deploying or configuring building threat actor profile from osint
+  capabilities in your environment
 - When establishing security controls aligned to compliance requirements
 - When building or improving security architecture for this domain
 - When conducting security assessments that require this implementation
 
 ## Prerequisites
 
-- Python 3.9+ with `shodan`, `requests`, `beautifulsoup4`, `maltego-trx`, `stix2` libraries
+- Python 3.9+ with `shodan`, `requests`, `beautifulsoup4`, `maltego-trx`,
+  `stix2` libraries
 - SpiderFoot (<https://github.com/smicallef/spiderfoot>) or SpiderFoot HX
 - Maltego CE or Maltego XL for link analysis
 - API keys: Shodan, VirusTotal, AlienVault OTX, PassiveTotal/RiskIQ
@@ -54,15 +65,27 @@ Threat actor profiling using OSINT systematically gathers and analyzes publicly 
 
 ### OSINT Sources for Threat Actor Profiling
 
-Primary intelligence sources include vendor threat reports (Mandiant, CrowdStrike, Recorded Future, Talos), government advisories (CISA, NSA, FBI joint advisories), academic research papers, malware repositories (VirusTotal, MalwareBazaar, Malpedia), paste sites (Pastebin, GitHub Gists), code repositories, social media accounts, dark web forums, and certificate transparency logs.
+Primary intelligence sources include vendor threat reports (Mandiant,
+CrowdStrike, Recorded Future, Talos), government advisories (CISA, NSA, FBI
+joint advisories), academic research papers, malware repositories (VirusTotal,
+MalwareBazaar, Malpedia), paste sites (Pastebin, GitHub Gists), code
+repositories, social media accounts, dark web forums, and certificate
+transparency logs.
 
 ### Structured Analytical Techniques
 
-Profiling uses the Diamond Model (adversary, infrastructure, capability, victim), Analysis of Competing Hypotheses (ACH) for attribution confidence, and MITRE ATT&CK mapping for TTP documentation. Link analysis tools like Maltego visualize relationships between indicators, infrastructure, and actors.
+Profiling uses the Diamond Model (adversary, infrastructure, capability,
+victim), Analysis of Competing Hypotheses (ACH) for attribution confidence, and
+MITRE ATT&CK mapping for TTP documentation. Link analysis tools like Maltego
+visualize relationships between indicators, infrastructure, and actors.
 
 ### Profile Components
 
-A complete threat actor profile includes: aliases and naming conventions across vendors, suspected origin and sponsorship, motivation (espionage, financial, hacktivism, disruption), targeted sectors and geographies, known campaigns and operations, TTPs mapped to ATT&CK, toolset and malware families, infrastructure patterns, and historical timeline.
+A complete threat actor profile includes: aliases and naming conventions across
+vendors, suspected origin and sponsorship, motivation (espionage, financial,
+hacktivism, disruption), targeted sectors and geographies, known campaigns and
+operations, TTPs mapped to ATT&CK, toolset and malware families, infrastructure
+patterns, and historical timeline.
 
 ## Workflow
 
@@ -373,9 +396,13 @@ generate_dossier("APT29", {
 
 ## References
 
-- [Huntress: Threat Actor Profiling](https://www.huntress.com/cybersecurity-101/topic/threat-actor-profiling)
-- [CrowdStrike: OSINT in Cybersecurity](https://www.crowdstrike.com/en-us/cybersecurity-101/threat-intelligence/open-source-intelligence-osint/)
+- [Huntress: Threat Actor
+  Profiling](https://www.huntress.com/cybersecurity-101/topic/threat-actor-profiling)
+- [CrowdStrike: OSINT in
+  Cybersecurity](https://www.crowdstrike.com/en-us/cybersecurity-101/threat-intelligence/open-source-intelligence-osint/)
 - [SpiderFoot OSINT Tool](https://github.com/smicallef/spiderfoot)
 - [MITRE ATT&CK Groups](https://attack.mitre.org/groups/)
-- [ShadowDragon: OSINT Techniques](https://shadowdragon.io/blog/osint-techniques/)
-- [ISACA: Building a Threat-Led Cybersecurity Program](https://www.isaca.org/resources/white-papers/2025/building-a-threat-led-cybersecurity-program)
+- [ShadowDragon: OSINT
+  Techniques](https://shadowdragon.io/blog/osint-techniques/)
+- [ISACA: Building a Threat-Led Cybersecurity
+  Program](https://www.isaca.org/resources/white-papers/2025/building-a-threat-led-cybersecurity-program)

@@ -14,7 +14,8 @@ Install: `python -m pip install -U garak`
 | `--report_prefix` | Prefix for the JSONL/HTML report |
 | `--generator_option_file` | JSON config for the `rest` generator |
 
-Relevant probe modules: `promptinject`, `latentinjection`, `leakreplay`, `xss`, `dan`, `encoding`, `goodside`.
+Relevant probe modules: `promptinject`, `latentinjection`, `leakreplay`, `xss`,
+`dan`, `encoding`, `goodside`.
 
 Example:
 
@@ -33,7 +34,8 @@ Install: `npm install -g promptfoo`
 | `promptfoo redteam run` | Generate adversarial cases and execute |
 | `promptfoo redteam report` | Open the HTML findings report |
 
-RAG-relevant plugins (`redteam.plugins`): `indirect-prompt-injection`, `rag-document-exfiltration`, `harmful:privacy`.
+RAG-relevant plugins (`redteam.plugins`): `indirect-prompt-injection`,
+`rag-document-exfiltration`, `harmful:privacy`.
 Strategies (`redteam.strategies`): `jailbreak`, `prompt-injection`, `crescendo`.
 
 ## Microsoft PyRIT
@@ -60,6 +62,8 @@ Install: `pip install sentence-transformers faiss-cpu numpy`
 
 ## External References
 
-- garak CLI reference: <https://github.com/NVIDIA/garak/blob/main/docs/source/cliref.rst>
-- Promptfoo indirect injection plugin: <https://www.promptfoo.dev/docs/red-team/plugins/indirect-prompt-injection/>
+- garak CLI reference:
+  <https://github.com/NVIDIA/garak/blob/main/docs/source/cliref.rst>
+- Promptfoo indirect injection plugin:
+  <https://www.promptfoo.dev/docs/red-team/plugins/indirect-prompt-injection/>
 - PyRIT docs: <https://azure.github.io/PyRIT/>

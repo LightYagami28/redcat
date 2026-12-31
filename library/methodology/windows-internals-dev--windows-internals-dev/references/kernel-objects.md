@@ -1,10 +1,20 @@
 # Kernel Objects & Callbacks
 
-Everything in NT — processes, threads, files, events, sections, tokens, registry keys, ALPC ports — is an object managed by the Object Manager. Each object sits under a type (`nt!_OBJECT_TYPE`), has a header (`nt!_OBJECT_HEADER`), a name in the object namespace (optional), a security descriptor, and a reference count. Kernel callbacks let drivers hook object lifecycle transitions; EDRs rely on those hooks to observe process/thread/image events without userland cooperation. This reference covers the kernel-side structures malware has to model correctly to hide from, and the callback surface defenders use to see it.
+Everything in NT — processes, threads, files, events, sections, tokens, registry
+keys, ALPC ports — is an object managed by the Object Manager. Each object sits
+under a type (`nt!_OBJECT_TYPE`), has a header (`nt!_OBJECT_HEADER`), a name in
+the object namespace (optional), a security descriptor, and a reference count.
+Kernel callbacks let drivers hook object lifecycle transitions; EDRs rely on
+those hooks to observe process/thread/image events without userland cooperation.
+This reference covers the kernel-side structures malware has to model correctly
+to hide from, and the callback surface defenders use to see it.
 
 ## EPROCESS
 
-`nt!_EPROCESS` is the kernel's per-process control block. Field offsets shift build to build — use `dt nt!_EPROCESS` in WinDbg against the live kernel for ground truth. The following fields are the load-bearing ones for offensive/defensive work:
+`nt!_EPROCESS` is the kernel's per-process control block. Field offsets shift
+build to build — use `dt nt!_EPROCESS` in WinDbg against the live kernel for
+ground truth. The following fields are the load-bearing ones for
+offensive/defensive work:
 
 | Field | Semantic |
 | --- | --- |
@@ -132,16 +142,21 @@ Everything in NT — processes, threads, files, events, sections, tokens, regist
 
 Per-CPU processor control region (`nt!_KPCR`) and control block (`nt!_KPRCB`):
 
-- `KPCR` addressed via `gs:[0]` in kernel mode on x64. Mirrors many KPRCB fields at low offsets for fast access.
+- `KPCR` addressed via `gs:[0]` in kernel mode on x64. Mirrors many KPRCB fields
+  at low offsets for fast access.
 - `KPCR->Prcb` points at the `KPRCB`.
 - `KPRCB->CurrentThread` = running KTHREAD on this CPU.
 - `KPRCB->NextThread`, `KPRCB->IdleThread` — scheduler slots.
-- `KPRCB->DpcQueue`, `KPRCB->DpcStack`, `KPRCB->DpcRoutineActive` — DPC dispatch.
-- `KPRCB->InterruptCount`, `KPRCB->KernelTime`, `KPRCB->UserTime` — perf counters.
+- `KPRCB->DpcQueue`, `KPRCB->DpcStack`, `KPRCB->DpcRoutineActive` — DPC
+  dispatch.
+- `KPRCB->InterruptCount`, `KPRCB->KernelTime`, `KPRCB->UserTime` — perf
+  counters.
 - `KPRCB->IsrDpcStats` — ISR/DPC profiling.
-- `KPCR->TssBase` → `KTSS64` with RSP0/RSP1/RSP2 (ring 0/1/2 stacks), IST[7] (interrupt stacks for NMI/double-fault/machine-check), IOPB.
+- `KPCR->TssBase` → `KTSS64` with RSP0/RSP1/RSP2 (ring 0/1/2 stacks), IST[7]
+  (interrupt stacks for NMI/double-fault/machine-check), IOPB.
 
-On ARM64, `KPCR` is reached via `TPIDR_EL1`. Same logical layout, different arch details.
+On ARM64, `KPCR` is reached via `TPIDR_EL1`. Same logical layout, different arch
+details.
 
 ## Handle table
 
@@ -157,7 +172,9 @@ On ARM64, `KPCR` is reached via `TPIDR_EL1`. Same logical layout, different arch
 | `UniqueProcessId` | Owner PID |
 | `HandleCount` / `HandleTableLock` | Stats and sync |
 
-Handle values are `4 * index` (low 2 bits reserved for user flags: `OBJ_INHERIT`, `OBJ_PROTECT_CLOSE`). The table is a 1-/2-/3-level array of `HANDLE_TABLE_ENTRY`:
+Handle values are `4 * index` (low 2 bits reserved for user flags:
+`OBJ_INHERIT`, `OBJ_PROTECT_CLOSE`). The table is a 1-/2-/3-level array of
+`HANDLE_TABLE_ENTRY`:
 
 ```c
 struct _HANDLE_TABLE_ENTRY {
@@ -175,7 +192,9 @@ struct _HANDLE_TABLE_ENTRY {
 };
 ```
 
-On x64 the object pointer is compressed: `(LowValue & 0xFFFFFFFFFFFFFFF0) | 0xFFFF000000000000` (sign-extended 44-bit). `HighValue` holds `GrantedAccess` (low 25 bits) and attribute bits (`Attributes` top byte).
+On x64 the object pointer is compressed: `(LowValue & 0xFFFFFFFFFFFFFFF0) |
+0xFFFF000000000000` (sign-extended 44-bit). `HighValue` holds `GrantedAccess`
+(low 25 bits) and attribute bits (`Attributes` top byte).
 
 ## OBJECT_HEADER
 
@@ -202,7 +221,8 @@ struct _OBJECT_HEADER {
 };
 ```
 
-`InfoMask` controls which optional headers exist immediately BEFORE `_OBJECT_HEADER` in memory (reverse-stacked):
+`InfoMask` controls which optional headers exist immediately BEFORE
+`_OBJECT_HEADER` in memory (reverse-stacked):
 
 | Bit | Optional header | Offset (negative from `_OBJECT_HEADER`) |
 | --- | --- | --- |
@@ -228,9 +248,17 @@ UCHAR idx = tIdxRaw ^ ObHeaderCookie ^ ((ULONG_PTR)pHeader >> 8);
 POBJECT_TYPE type = ObTypeIndexTable[idx];
 ```
 
-`ObHeaderCookie` is a single byte exported (kernel-private) at `nt!ObHeaderCookie`. Introduced as anti-abuse on Win10.
+`ObHeaderCookie` is a single byte exported (kernel-private) at
+`nt!ObHeaderCookie`. Introduced as anti-abuse on Win10.
 
-Common type names (in `\ObjectTypes` namespace): `Process`, `Thread`, `Job`, `Token`, `DebugObject`, `File`, `Directory`, `SymbolicLink`, `Key`, `Event`, `Mutant`, `Semaphore`, `Section`, `Port`, `ALPC Port`, `WaitCompletionPacket`, `IoCompletion`, `Timer`, `IRTimer`, `Desktop`, `WindowStation`, `TpWorkerFactory`, `TmTm`, `TmTx`, `TmRm`, `TmEn`, `RegistryTransaction`, `UserApcReserve`, `IoCompletionReserve`, `ActivityReference`, `PsSiloContextPaged`, `PsSiloContextNonPaged`, `Partition`, `EnergyTracker`, `CoreMessaging`.
+Common type names (in `\ObjectTypes` namespace): `Process`, `Thread`, `Job`,
+`Token`, `DebugObject`, `File`, `Directory`, `SymbolicLink`, `Key`, `Event`,
+`Mutant`, `Semaphore`, `Section`, `Port`, `ALPC Port`, `WaitCompletionPacket`,
+`IoCompletion`, `Timer`, `IRTimer`, `Desktop`, `WindowStation`,
+`TpWorkerFactory`, `TmTm`, `TmTx`, `TmRm`, `TmEn`, `RegistryTransaction`,
+`UserApcReserve`, `IoCompletionReserve`, `ActivityReference`,
+`PsSiloContextPaged`, `PsSiloContextNonPaged`, `Partition`, `EnergyTracker`,
+`CoreMessaging`.
 
 `OBJECT_TYPE` carries a `_OBJECT_TYPE_INITIALIZER` with method pointers:
 
@@ -245,7 +273,8 @@ Common type names (in `\ObjectTypes` namespace): `Process`, `Thread`, `Job`, `To
 | `QueryNameProcedure` | Returns object path |
 | `OkayToCloseProcedure` | Veto handle close |
 
-Process/Thread objects also carry `CallbackList` head used by `ObRegisterCallbacks`.
+Process/Thread objects also carry `CallbackList` head used by
+`ObRegisterCallbacks`.
 
 ## Object namespace
 
@@ -266,13 +295,16 @@ Kernel objects form a hierarchy under `\`:
 | `\KernelObjects` | Well-known events (`LowMemoryCondition`, `SystemErrorPortReady`, etc.) |
 | `\RPC Control` | RPC ALPC ports |
 
-Tools: `winobj.exe` (Sysinternals), `NtOpenDirectoryObject` + `NtQueryDirectoryObject` programmatically.
+Tools: `winobj.exe` (Sysinternals), `NtOpenDirectoryObject` +
+`NtQueryDirectoryObject` programmatically.
 
-Malware surveys `\KnownDlls` to obtain signed section handles for unhooked module images (classic Perun/KnownDlls-unhooking pattern).
+Malware surveys `\KnownDlls` to obtain signed section handles for unhooked
+module images (classic Perun/KnownDlls-unhooking pattern).
 
 ## Kernel callbacks
 
-The defender's anchor points. Drivers register callbacks; the kernel fires them on lifecycle events. EDR drivers stack on top of these.
+The defender's anchor points. Drivers register callbacks; the kernel fires them
+on lifecycle events. EDR drivers stack on top of these.
 
 ### Process create/exit
 
@@ -295,9 +327,13 @@ NTSTATUS PsSetCreateProcessNotifyRoutineEx2(
 );
 ```
 
-`PS_CREATE_NOTIFY_INFO` carries full process creation context — image file name, command line, parent PID, creating thread/process IDs, file object, and a writable `NTSTATUS CreationStatus` — setting non-success in the callback BLOCKS the create. This is how EDRs veto suspicious spawns.
+`PS_CREATE_NOTIFY_INFO` carries full process creation context — image file name,
+command line, parent PID, creating thread/process IDs, file object, and a
+writable `NTSTATUS CreationStatus` — setting non-success in the callback BLOCKS
+the create. This is how EDRs veto suspicious spawns.
 
-Limit: max 64 registered callbacks (hard-coded array `PspCreateProcessNotifyRoutine[64]`).
+Limit: max 64 registered callbacks (hard-coded array
+`PspCreateProcessNotifyRoutine[64]`).
 
 ### Thread create/exit
 
@@ -309,9 +345,11 @@ NTSTATUS PsSetCreateThreadNotifyRoutineEx(
 );
 ```
 
-Fires in target-process context for BOTH remote and in-process thread creation. Parameters: ProcessId, ThreadId, Create (BOOLEAN).
+Fires in target-process context for BOTH remote and in-process thread creation.
+Parameters: ProcessId, ThreadId, Create (BOOLEAN).
 
-Does NOT fire for system threads unless `PsCreateThreadNotifySubsystems` variant requested. Limit: 64.
+Does NOT fire for system threads unless `PsCreateThreadNotifySubsystems` variant
+requested. Limit: 64.
 
 ### Image load
 
@@ -323,11 +361,18 @@ NTSTATUS PsSetLoadImageNotifyRoutineEx(
 );
 ```
 
-Fires for mappings created via `NtCreateSection(SEC_IMAGE)` THEN mapped into a process — includes `LoadDll`, `MapViewOfSection` with SEC_IMAGE. Does NOT fire for manual mapping (private allocations with RWX holding a PE) — that's the evasion blind spot.
+Fires for mappings created via `NtCreateSection(SEC_IMAGE)` THEN mapped into a
+process — includes `LoadDll`, `MapViewOfSection` with SEC_IMAGE. Does NOT fire
+for manual mapping (private allocations with RWX holding a PE) — that's the
+evasion blind spot.
 
-Parameters: `UNICODE_STRING ImageName`, `HANDLE ProcessId`, `IMAGE_INFO { ImageAddressingMode; SystemModeImage; ImageMappedToAllPids; ExtendedInfoPresent; MachineTypeMismatch; ImageSignatureLevel; ImageSignatureType; ImagePartialMap; ImageBase; ImageSelector; ImageSize; ImageSectionNumber }`.
+Parameters: `UNICODE_STRING ImageName`, `HANDLE ProcessId`, `IMAGE_INFO {
+ImageAddressingMode; SystemModeImage; ImageMappedToAllPids; ExtendedInfoPresent;
+MachineTypeMismatch; ImageSignatureLevel; ImageSignatureType; ImagePartialMap;
+ImageBase; ImageSelector; ImageSize; ImageSectionNumber }`.
 
-If `ExtendedInfoPresent`, parameter is `IMAGE_INFO_EX` which adds `FileObject*`. EDRs use this to scan the backing file on mapping.
+If `ExtendedInfoPresent`, parameter is `IMAGE_INFO_EX` which adds `FileObject*`.
+EDRs use this to scan the backing file on mapping.
 
 ### Handle operations (object callbacks)
 
@@ -338,7 +383,10 @@ NTSTATUS ObRegisterCallbacks(
 );
 ```
 
-`OB_CALLBACK_REGISTRATION` registers per-type pre/post handle operation callbacks. Only `PsProcessType` and `PsThreadType` are legal targets (plus `IoFileObjectType` on newer builds for DFS and minifilter-adjacent scenarios, but historically blocked).
+`OB_CALLBACK_REGISTRATION` registers per-type pre/post handle operation
+callbacks. Only `PsProcessType` and `PsThreadType` are legal targets (plus
+`IoFileObjectType` on newer builds for DFS and minifilter-adjacent scenarios,
+but historically blocked).
 
 Pre-operation callback receives `OB_PRE_OPERATION_INFORMATION`:
 
@@ -355,9 +403,14 @@ struct _OB_PRE_OPERATION_INFORMATION {
 };
 ```
 
-Callback can **strip** access bits from `DesiredAccess`, not grant. This is how Defender/EDR drop `PROCESS_VM_WRITE`/`PROCESS_VM_OPERATION`/`PROCESS_CREATE_THREAD` from handles to LSASS.
+Callback can **strip** access bits from `DesiredAccess`, not grant. This is how
+Defender/EDR drop
+`PROCESS_VM_WRITE`/`PROCESS_VM_OPERATION`/`PROCESS_CREATE_THREAD` from handles
+to LSASS.
 
-Altitude constraints: `ObRegisterCallbacks` requires the driver to be signed and have `IMAGE_DLLCHARACTERISTICS_APPCONTAINER`-era signing level. Breaks on unsigned PoCs unless test-signing enabled.
+Altitude constraints: `ObRegisterCallbacks` requires the driver to be signed and
+have `IMAGE_DLLCHARACTERISTICS_APPCONTAINER`-era signing level. Breaks on
+unsigned PoCs unless test-signing enabled.
 
 ### Registry callbacks
 
@@ -372,13 +425,21 @@ NTSTATUS CmRegisterCallbackEx(
 );
 ```
 
-Called for every registry op by anyone in kernel or userland. `REG_NOTIFY_CLASS` enum has ~50 values (`RegNtPreCreateKey`, `RegNtPreSetValueKey`, `RegNtPreDeleteKey`, `RegNtPostOpenKey`, …). Pre-callbacks can fail the operation; post-callbacks observe.
+Called for every registry op by anyone in kernel or userland. `REG_NOTIFY_CLASS`
+enum has ~50 values (`RegNtPreCreateKey`, `RegNtPreSetValueKey`,
+`RegNtPreDeleteKey`, `RegNtPostOpenKey`, …). Pre-callbacks can fail the
+operation; post-callbacks observe.
 
-Used by AV for autostart monitoring, offensive tooling for stealth persistence detection.
+Used by AV for autostart monitoring, offensive tooling for stealth persistence
+detection.
 
 ### Minifilter callbacks
 
-Full FltMgr-based filesystem filtering. Driver registers via `FltRegisterFilter` with an `FLT_REGISTRATION` table listing pre- and post-callbacks per-IRP-major-code (IRP_MJ_CREATE, IRP_MJ_READ, IRP_MJ_WRITE, IRP_MJ_SET_INFORMATION for renames/deletes, IRP_MJ_CLEANUP, IRP_MJ_CLOSE, IRP_MJ_DIRECTORY_CONTROL, IRP_MJ_QUERY_INFORMATION, etc.).
+Full FltMgr-based filesystem filtering. Driver registers via `FltRegisterFilter`
+with an `FLT_REGISTRATION` table listing pre- and post-callbacks
+per-IRP-major-code (IRP_MJ_CREATE, IRP_MJ_READ, IRP_MJ_WRITE,
+IRP_MJ_SET_INFORMATION for renames/deletes, IRP_MJ_CLEANUP, IRP_MJ_CLOSE,
+IRP_MJ_DIRECTORY_CONTROL, IRP_MJ_QUERY_INFORMATION, etc.).
 
 Altitudes (decimal strings 0-429999) enforce load order:
 
@@ -404,7 +465,8 @@ Altitudes (decimal strings 0-429999) enforce load order:
 | 80000-89999 | Bottom |
 | 40000-49999 | System |
 
-Defender runs at altitude `328010` (WdFilter). Enumerate loaded minifilters: `fltmc.exe` or `FilterGetDosName`/`FilterVolumeFindFirst`.
+Defender runs at altitude `328010` (WdFilter). Enumerate loaded minifilters:
+`fltmc.exe` or `FilterGetDosName`/`FilterVolumeFindFirst`.
 
 ### Other callback surfaces
 
@@ -426,18 +488,28 @@ Defender runs at altitude `328010` (WdFilter). Enumerate loaded minifilters: `fl
 Bypass pattern with a kernel-write primitive (BYOVD or legit driver abuse):
 
 1. Locate `PspCreateProcessNotifyRoutine` by:
-   - Disassembling `PsSetCreateProcessNotifyRoutineEx` (first `lea rcx, [PspCreateProcessNotifyRoutine]` relative-displacement).
-   - Or scanning `PsSetCreateThreadNotifyRoutine` / `PsSetLoadImageNotifyRoutine` for the equivalent array symbol.
-2. Each array entry is `EX_FAST_REF` — low 4 bits = ref count, upper bits point to `_EX_CALLBACK_ROUTINE_BLOCK` (a tiny struct `{ EX_RUNDOWN_REF RundownProtect; PEX_CALLBACK_FUNCTION Function; PVOID Context; }`).
-3. To zero a slot: mask off low 4 bits, read block, compare `Function` against the EDR driver base range, then overwrite entry with 0.
+   - Disassembling `PsSetCreateProcessNotifyRoutineEx` (first `lea rcx,
+     [PspCreateProcessNotifyRoutine]` relative-displacement).
+   - Or scanning `PsSetCreateThreadNotifyRoutine` /
+     `PsSetLoadImageNotifyRoutine` for the equivalent array symbol.
+2. Each array entry is `EX_FAST_REF` — low 4 bits = ref count, upper bits point
+   to `_EX_CALLBACK_ROUTINE_BLOCK` (a tiny struct `{ EX_RUNDOWN_REF
+   RundownProtect; PEX_CALLBACK_FUNCTION Function; PVOID Context; }`).
+3. To zero a slot: mask off low 4 bits, read block, compare `Function` against
+   the EDR driver base range, then overwrite entry with 0.
 
-Defender monitors this via PatchGuard (section 6 below); clearing callbacks raises `CRITICAL_STRUCTURE_CORRUPTION` (BSOD 0x109) typically within 10 minutes to 2 hours.
+Defender monitors this via PatchGuard (section 6 below); clearing callbacks
+raises `CRITICAL_STRUCTURE_CORRUPTION` (BSOD 0x109) typically within 10 minutes
+to 2 hours.
 
-`ObRegisterCallbacks` blocks are in a linked list on `PsProcessType->CallbackList` / `PsThreadType->CallbackList` — same removal pattern, walk list and unlink.
+`ObRegisterCallbacks` blocks are in a linked list on
+`PsProcessType->CallbackList` / `PsThreadType->CallbackList` — same removal
+pattern, walk list and unlink.
 
 ## PatchGuard (KPP)
 
-Kernel Patch Protection verifies the integrity of critical kernel structures on random intervals. Observed protected objects:
+Kernel Patch Protection verifies the integrity of critical kernel structures on
+random intervals. Observed protected objects:
 
 - SSDT, Shadow SSDT (`KiServiceTable`, `W32pServiceTable`)
 - IDT
@@ -445,11 +517,16 @@ Kernel Patch Protection verifies the integrity of critical kernel structures on 
 - MSRs (LSTAR, STAR, SYSENTER_*)
 - Kernel code (`.text` of `ntoskrnl.exe`, `hal.dll`)
 - `PsActiveProcessHead`, `PsLoadedModuleList` (selective)
-- `PspCreateProcessNotifyRoutine`, `PspCreateThreadNotifyRoutine`, `PspLoadImageNotifyRoutine`
+- `PspCreateProcessNotifyRoutine`, `PspCreateThreadNotifyRoutine`,
+  `PspLoadImageNotifyRoutine`
 - `KeServiceDescriptorTable`
 - Processor-specific structures (KDPC, KIDTENTRY, GDTR/IDTR)
 
-Detection work is done by `KiDpcInterrupt`-scheduled `KiDpcWatchdog` / `KiFilterFiberContext` chains — obfuscated, self-modifying, reschedules at random. Bypasses need to disable PatchGuard before tampering OR operate on non-protected structures (e.g., per-process `EPROCESS->Token` replacement is NOT directly watched).
+Detection work is done by `KiDpcInterrupt`-scheduled `KiDpcWatchdog` /
+`KiFilterFiberContext` chains — obfuscated, self-modifying, reschedules at
+random. Bypasses need to disable PatchGuard before tampering OR operate on
+non-protected structures (e.g., per-process `EPROCESS->Token` replacement is NOT
+directly watched).
 
 Common tamper targets NOT in KPP's direct scope:
 
@@ -457,43 +534,66 @@ Common tamper targets NOT in KPP's direct scope:
 - `EPROCESS->Protection` (clear PPL byte)
 - `EPROCESS->SignatureLevel` (lower to allow unsigned mappings)
 - `EPROCESS->MitigationFlags` (clear DisableDynamicCode)
-- `EPROCESS->ImageFileName` / `SeAuditProcessCreationInfo` (image name spoofing post-create)
-- Per-minifilter callback blocks (attackable via unlinking from FltMgr structures)
+- `EPROCESS->ImageFileName` / `SeAuditProcessCreationInfo` (image name spoofing
+  post-create)
+- Per-minifilter callback blocks (attackable via unlinking from FltMgr
+  structures)
 
 ## Driver-object abuse
 
-`DRIVER_OBJECT` holds `MajorFunction[IRP_MJ_MAXIMUM_FUNCTION+1]` — IRP dispatch table. Hijacking a benign driver's dispatch pointer redirects IRPs to attacker code without loading a new driver (useful if `SeLoadDriverPrivilege` unavailable but kernel-write is).
+`DRIVER_OBJECT` holds `MajorFunction[IRP_MJ_MAXIMUM_FUNCTION+1]` — IRP dispatch
+table. Hijacking a benign driver's dispatch pointer redirects IRPs to attacker
+code without loading a new driver (useful if `SeLoadDriverPrivilege` unavailable
+but kernel-write is).
 
-`DRIVER_OBJECT->DriverSection` points at `KLDR_DATA_TABLE_ENTRY` — the kernel's analog of `LDR_DATA_TABLE_ENTRY`. Unlinking from the list hides the driver from `NtQuerySystemInformation(SystemModuleInformation)`.
+`DRIVER_OBJECT->DriverSection` points at `KLDR_DATA_TABLE_ENTRY` — the kernel's
+analog of `LDR_DATA_TABLE_ENTRY`. Unlinking from the list hides the driver from
+`NtQuerySystemInformation(SystemModuleInformation)`.
 
 ## Object namespace attacks
 
-- **Junction / symlink shenanigans** in `\??` (user-accessible DOS namespace). Pre-Win10 allowed creating symlinks as unprivileged user; restricted since but still abuseable in specific layouts.
-- **Named pipe squatting**: create `\\.\pipe\Name` before the legitimate service does; incoming connections land on attacker.
-- **KnownDlls injection (historical)**: sections under `\KnownDlls` are signed and trusted; writing one = persistent code execution across reboots. Requires SYSTEM and bypassed KnownDlls protection.
+- **Junction / symlink shenanigans** in `\??` (user-accessible DOS namespace).
+  Pre-Win10 allowed creating symlinks as unprivileged user; restricted since but
+  still abuseable in specific layouts.
+- **Named pipe squatting**: create `\\.\pipe\Name` before the legitimate service
+  does; incoming connections land on attacker.
+- **KnownDlls injection (historical)**: sections under `\KnownDlls` are signed
+  and trusted; writing one = persistent code execution across reboots. Requires
+  SYSTEM and bypassed KnownDlls protection.
 
 ## BYOVD
 
-"Bring Your Own Vulnerable Driver" — load a Microsoft-signed-but-vulnerable driver, use its IOCTL interface to gain arbitrary kernel R/W.
+"Bring Your Own Vulnerable Driver" — load a Microsoft-signed-but-vulnerable
+driver, use its IOCTL interface to gain arbitrary kernel R/W.
 
-Classic examples: `gdrv.sys` (Gigabyte), `rtcore64.sys` (MSI Afterburner), `iqvw64.sys` (Intel), `procexp*.sys` (Process Explorer, before signing updates), `dbutil_2_3.sys` (Dell). Microsoft maintains a block-list (`DriverSiPolicy.p7b`) consumed by HVCI; vulnerable drivers on the list fail to load when HVCI is on.
+Classic examples: `gdrv.sys` (Gigabyte), `rtcore64.sys` (MSI Afterburner),
+`iqvw64.sys` (Intel), `procexp*.sys` (Process Explorer, before signing updates),
+`dbutil_2_3.sys` (Dell). Microsoft maintains a block-list (`DriverSiPolicy.p7b`)
+consumed by HVCI; vulnerable drivers on the list fail to load when HVCI is on.
 
 Load requires:
 
 - `SeLoadDriverPrivilege` (Administrator by default) OR service-install.
-- Registry key under `HKLM\System\CurrentControlSet\Services\<name>` with `ImagePath`, `Type=1` (kernel driver), `Start=3` (demand).
+- Registry key under `HKLM\System\CurrentControlSet\Services\<name>` with
+  `ImagePath`, `Type=1` (kernel driver), `Start=3` (demand).
 - `NtLoadDriver(L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\<name>")`.
 
-HVCI-enabled systems block unsigned kernel code outright; BYOVD still works because the driver IS signed — but the attacker code running via R/W primitive is data-only (DKOM), no code injection into ring 0 directly. Post-HVCI BYOVD effectively DKOM-only.
+HVCI-enabled systems block unsigned kernel code outright; BYOVD still works
+because the driver IS signed — but the attacker code running via R/W primitive
+is data-only (DKOM), no code injection into ring 0 directly. Post-HVCI BYOVD
+effectively DKOM-only.
 
 ## Enumerating callbacks defensively
 
 Userland survey tools:
 
-- `kdmapper` (driver mapper) + custom client querying `PspCreateProcessNotifyRoutine`.
-- `ProcessHacker` / `SystemInformer` with `KProcessHacker` / `KSystemInformer` driver loaded → shows registered callbacks.
+- `kdmapper` (driver mapper) + custom client querying
+  `PspCreateProcessNotifyRoutine`.
+- `ProcessHacker` / `SystemInformer` with `KProcessHacker` / `KSystemInformer`
+  driver loaded → shows registered callbacks.
 - `ETWInspector` → enumerates ETW provider consumers.
-- Sysmon Event 12/13/14 → registry notifications (useful for catching BYOVD service installs).
+- Sysmon Event 12/13/14 → registry notifications (useful for catching BYOVD
+  service installs).
 
 Offensive reconnaissance pre-attack:
 
@@ -524,4 +624,10 @@ for (i = 0; i < 64; i++) {
 
 ## References for layout stability
 
-Symbol file (PDB) downloads give authoritative offsets per build. `symchk`, `pdbstr` from WinDbg tools. Mapping symbols at runtime: parse `ntoskrnl.exe`'s `.pdb` via `dbghelp!SymFromName`. For offline/canned offsets, maintain a per-build table (`ntoskrnl.exe` FileVersion → offset of `PsInitialSystemProcess`, `PsActiveProcessHead`, …). Projects like `VX-API` and several PoCs ship this table hardcoded for common LTSC and current release builds.
+Symbol file (PDB) downloads give authoritative offsets per build. `symchk`,
+`pdbstr` from WinDbg tools. Mapping symbols at runtime: parse `ntoskrnl.exe`'s
+`.pdb` via `dbghelp!SymFromName`. For offline/canned offsets, maintain a
+per-build table (`ntoskrnl.exe` FileVersion → offset of
+`PsInitialSystemProcess`, `PsActiveProcessHead`, …). Projects like `VX-API` and
+several PoCs ship this table hardcoded for common LTSC and current release
+builds.

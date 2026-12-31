@@ -15,25 +15,33 @@ review_status: peer_reviewed
 ---
 # Network Mail Services Testing
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Philosophy
 
 Mail testing is high-signal and high-risk: a single probe can create a message,
-trigger a bounce, disclose user validity, or interact with anti-spam controls. The
+trigger a bounce, disclose user validity, or interact with anti-spam controls.
+The
 safe default is to prove configuration and exposure without sending real mail,
 reading mailbox contents, spraying passwords, or conducting phishing.
 Operating principles:
 
-1. **Authorized internal assessments only.** Confirm target MX/host scope, source
+1. **Authorized internal assessments only.** Confirm target MX/host scope,
+   source
    IP, testing window, relay boundaries, and credential rules before probing.
 2. **Prefer capabilities over content.** EHLO, CAPA, IMAP CAPABILITY, TLS
    certificates, and status metadata usually prove posture without touching mail.
-3. **Non-delivery relay proof.** Validate relay behavior with controlled RCPT and
+3. **Non-delivery relay proof.** Validate relay behavior with controlled RCPT
+   and
    transcript evidence; do not deliver spam or phishing messages.
-4. **Enumeration is gated.** VRFY/EXPN/RCPT can expose valid users and feed later
+4. **Enumeration is gated.** VRFY/EXPN/RCPT can expose valid users and feed
+   later
    attacks; sample minimally unless RoE explicitly allows a bounded list.
-5. **Mailbox proof stops at metadata.** With provided credentials, prove login and
+5. **Mailbox proof stops at metadata.** With provided credentials, prove login
+   and
    mailbox existence with counts/headers only; do not retrieve message bodies.
 
 ## Phase 0 — Scope, Workspace, and Evidence Model
@@ -54,13 +62,16 @@ EOF
 
 Evidence rules:
 
-- Capture command, timestamp, source host, target, port, TLS mode, and tool version.
+- Capture command, timestamp, source host, target, port, TLS mode, and tool
+  version.
 - Save raw protocol transcripts (`swaks`, `openssl s_client`, `nmap`) unchanged.
 - Redact usernames if the finding is about enumeration at scale; redact all
   passwords, auth tokens, session IDs, message IDs, and email body content.
-- Use tester-controlled addresses such as `<tester>@<client-domain>` or a clearly
+- Use tester-controlled addresses such as `<tester>@<client-domain>` or a
+  clearly
   approved sink mailbox. Never use unrelated third-party recipients.
-- If a probe queues or delivers a message unexpectedly, stop and record the exact
+- If a probe queues or delivers a message unexpectedly, stop and record the
+  exact
   transcript before additional relay testing.
 
 ## Phase 1 — Discover Mail Hosts and Ports
@@ -87,7 +98,8 @@ nmap -sV -n -Pn -p 143,993 --script imap-capabilities,imap-ntlm-info \
   -oA mail-enum/nmap/imap_capabilities <TARGET>
 ```
 
-Triage each host: **role** (MX, submission, mailbox, gateway), **direct origin?**,
+Triage each host: **role** (MX, submission, mailbox, gateway), **direct
+origin?**,
 **TLS required?**, **auth offered?**, **user enum possible?**, **relay risk?**,
 **credential proof allowed?**
 
@@ -115,18 +127,21 @@ openssl s_client -connect <TARGET>:465 -servername <FQDN> -showcerts </dev/null 
 
 Review for:
 
-- `STARTTLS` missing on submission ports, weak/no certificate validation, expired
+- `STARTTLS` missing on submission ports, weak/no certificate validation,
+  expired
   certs, hostname mismatch, legacy protocol/cipher exposure.
 - `AUTH` mechanisms before TLS, especially `PLAIN`/`LOGIN` advertised pre-TLS.
 - `VRFY`, `EXPN`, `ETRN`, `TURN`, `XCLIENT`, or internal hostnames in banners.
-- Microsoft/Exchange NTLM info disclosure from `smtp-ntlm-info` if NTLM is offered.
+- Microsoft/Exchange NTLM info disclosure from `smtp-ntlm-info` if NTLM is
+  offered.
 - Gateway/origin mismatch: public MX points to SEG, but origin SMTP is directly
   reachable and accepts inbound traffic.
 
 ## Phase 3 — POP3 and IMAP Capabilities / TLS
 
 POP3 and IMAP are mailbox-access services. Treat them as authentication surfaces
-and potential sensitive-data repositories; unauthenticated testing should stop at
+and potential sensitive-data repositories; unauthenticated testing should stop
+at
 banner and capability metadata.
 
 ```bash
@@ -150,16 +165,19 @@ openssl s_client -starttls imap -connect <TARGET>:143 -servername <FQDN> \
 Capability review:
 
 - POP3: `CAPA`, `STLS`, `SASL`, `USER`, `UIDL`, `TOP`, implementation banner.
-- IMAP: `CAPABILITY`, `STARTTLS`, `AUTH=`, `LOGINDISABLED`, `IDLE`, vendor tokens.
+- IMAP: `CAPABILITY`, `STARTTLS`, `AUTH=`, `LOGINDISABLED`, `IDLE`, vendor
+  tokens.
 - Flag cleartext login accepted on 110/143 without STARTTLS, or `LOGINDISABLED`
   absent when TLS is not active.
-- Record NTLM capability/info disclosure, but do not attempt credential capture or
+- Record NTLM capability/info disclosure, but do not attempt credential capture
+  or
   downgrade attacks without explicit authorization.
 
 ## Phase 4 — Safe Open Relay Checks
 
 Open relay validation must avoid message delivery. The goal is to show whether
-the server accepts a sender/recipient combination it should reject. Prefer NSE and
+the server accepts a sender/recipient combination it should reject. Prefer NSE
+and
 `swaks` transcripts ending before `DATA`.
 
 ```bash
@@ -183,20 +201,23 @@ swaks --server <TARGET> --port 25 \
 
 Interpretation:
 
-- `250` at `RCPT TO` for external-to-external is a relay indicator, but some MTAs
+- `250` at `RCPT TO` for external-to-external is a relay indicator, but some
+  MTAs
   accept then bounce later. Report as “accepted relay candidate” unless delivery
   is explicitly approved and observed to a controlled sink.
 - `550/551/553/554 relay denied` is normal for external relay attempts.
 - Never test with real third-party domains you do not control. `example.invalid`
   is safe for MAIL FROM but a deliverable sink must be client-approved if delivery
   proof is requested.
-- Do not send phishing bodies, links, attachments, malware simulators, or EICAR as
+- Do not send phishing bodies, links, attachments, malware simulators, or EICAR
+  as
   part of this skill. Route approved phishing simulations to a separate campaign
   plan with legal/HR/comms approval.
 
 ## Phase 5 — User Enumeration Boundaries
 
-VRFY, EXPN, and RCPT behavior can disclose valid users, groups, aliases, or local
+VRFY, EXPN, and RCPT behavior can disclose valid users, groups, aliases, or
+local
 accounts. Run a tiny canary first, then stop unless the RoE approves a bounded
 wordlist, rate, and account-lockout plan.
 
@@ -218,12 +239,14 @@ Boundaries:
 - Do not transform enumeration results into password spraying in this skill.
 - Use low rates and small lists; mail systems may greylist, tarp it, or alert.
 - Treat distribution list expansion (`EXPN`) as sensitive organizational data.
-- Report response-code differentials, timing side channels, or catch-all behavior
+- Report response-code differentials, timing side channels, or catch-all
+  behavior
   carefully; catch-all domains may make RCPT enumeration inconclusive.
 
 ## Phase 6 — Mailbox Authentication Proof With Provided Credentials
 
-Only use credentials explicitly provided for mail testing. Proof should establish
+Only use credentials explicitly provided for mail testing. Proof should
+establish
 that authentication works and what service is exposed, not harvest email.
 
 ```bash
@@ -244,10 +267,12 @@ unset MAIL_PASS
 
 Post-auth stop conditions:
 
-- Successful login to a real user mailbox, shared mailbox, or privileged mailbox.
+- Successful login to a real user mailbox, shared mailbox, or privileged
+  mailbox.
 - Any visible subject/sender lines from real mail unless the account is a tester
   mailbox created for the engagement.
-- Ability to send as another user, create rules/forwarders, delete mail, or access
+- Ability to send as another user, create rules/forwarders, delete mail, or
+  access
   administrative mail controls. Gate these before continuing.
 
 ## Phase 7 — Reporting and Handoff
@@ -269,9 +294,11 @@ find mail-enum -type f \( -name '*.txt' -o -name '*.nmap' -o -name '*.csv' \) \
 Quality bar:
 
 - Include exact SMTP/POP3/IMAP response codes and capability lines.
-- For TLS findings, include certificate subject/SAN, validity, protocol/cipher, and
+- For TLS findings, include certificate subject/SAN, validity, protocol/cipher,
+  and
   whether STARTTLS or implicit TLS was tested.
-- For relay, state whether proof stopped at `RCPT` or included approved delivery.
+- For relay, state whether proof stopped at `RCPT` or included approved
+  delivery.
 - For mailbox auth, report only login success/failure and metadata; keep auth
   transcripts with credentials redacted and segregated.
 
@@ -290,34 +317,54 @@ Quality bar:
 
 ## Pitfalls
 
-1. **Accidentally sending mail.** `DATA` plus `.` queues a message; use `--quit-after RCPT` for relay proof.
-2. **Calling RCPT acceptance an open relay too early.** Some MTAs accept then bounce; label non-delivery proof accurately.
-3. **Testing third-party recipients.** Relay checks must use approved domains and sinks, never arbitrary Internet victims.
-4. **Ignoring submission ports.** Port 587 may expose weak auth/TLS even when port 25 is hardened.
-5. **Missing implicit vs STARTTLS modes.** 465/993/995 use implicit TLS; 25/110/143/587 often upgrade with STARTTLS/STLS.
-6. **Reading mail to prove access.** Counts, mailbox names, and tester headers are enough unless content review is approved.
-7. **Treating catch-all as valid-user proof.** RCPT `250` for all addresses can hide enumeration or produce false positives.
-8. **Running brute-force tools from examples.** Hydra, spraying, and password reuse checks require explicit authorization and belong elsewhere.
-9. **Forgetting gateways.** A SEG MX may be secure while direct origin SMTP remains reachable and under-protected.
-10. **Leaking secrets in transcripts.** SMTP AUTH, IMAP LOGIN, and POP3 PASS lines must be redacted.
+1. **Accidentally sending mail.** `DATA` plus `.` queues a message; use
+   `--quit-after RCPT` for relay proof.
+2. **Calling RCPT acceptance an open relay too early.** Some MTAs accept then
+   bounce; label non-delivery proof accurately.
+3. **Testing third-party recipients.** Relay checks must use approved domains
+   and sinks, never arbitrary Internet victims.
+4. **Ignoring submission ports.** Port 587 may expose weak auth/TLS even when
+   port 25 is hardened.
+5. **Missing implicit vs STARTTLS modes.** 465/993/995 use implicit TLS;
+   25/110/143/587 often upgrade with STARTTLS/STLS.
+6. **Reading mail to prove access.** Counts, mailbox names, and tester headers
+   are enough unless content review is approved.
+7. **Treating catch-all as valid-user proof.** RCPT `250` for all addresses can
+   hide enumeration or produce false positives.
+8. **Running brute-force tools from examples.** Hydra, spraying, and password
+   reuse checks require explicit authorization and belong elsewhere.
+9. **Forgetting gateways.** A SEG MX may be secure while direct origin SMTP
+   remains reachable and under-protected.
+10. **Leaking secrets in transcripts.** SMTP AUTH, IMAP LOGIN, and POP3 PASS
+    lines must be redacted.
 
 ## OPSEC Notes
 
-- **Noise:** EHLO, STARTTLS, VRFY, EXPN, RCPT, AUTH, CAPA, and IMAP CAPABILITY are logged by MTAs/mailbox servers.
-- **Rate:** mail servers often tarp it, greylist, or temporarily block noisy sources; keep probes targeted and slow.
-- **Content:** do not send links, attachments, payloads, EICAR, or lure text unless the engagement specifically includes phishing simulation.
-- **Credentials:** never spray. Use only provided accounts against approved services; avoid putting passwords in shell history.
-- **Privacy:** mailbox contents, subject lines, sender names, and distribution-list membership may be personal or sensitive data.
-- **Infrastructure:** using an external callback or sink mailbox can leave client data outside approved storage; get approval first.
-- **Cleanup:** remove temporary environment variables and segregate auth artifacts from general evidence bundles.
+- **Noise:** EHLO, STARTTLS, VRFY, EXPN, RCPT, AUTH, CAPA, and IMAP CAPABILITY
+  are logged by MTAs/mailbox servers.
+- **Rate:** mail servers often tarp it, greylist, or temporarily block noisy
+  sources; keep probes targeted and slow.
+- **Content:** do not send links, attachments, payloads, EICAR, or lure text
+  unless the engagement specifically includes phishing simulation.
+- **Credentials:** never spray. Use only provided accounts against approved
+  services; avoid putting passwords in shell history.
+- **Privacy:** mailbox contents, subject lines, sender names, and
+  distribution-list membership may be personal or sensitive data.
+- **Infrastructure:** using an external callback or sink mailbox can leave
+  client data outside approved storage; get approval first.
+- **Cleanup:** remove temporary environment variables and segregate auth
+  artifacts from general evidence bundles.
 
 ## Detection Note (Blue Team)
 
 Defenders see this workflow as a sequence of mail service discovery followed by
-protocol-specific probes: Nmap `smtp-commands`, `smtp-open-relay`, `pop3-capabilities`,
+protocol-specific probes: Nmap `smtp-commands`, `smtp-open-relay`,
+`pop3-capabilities`,
 `imap-capabilities`, manual `EHLO`, `STARTTLS`, `CAPA`, `IMAP CAPABILITY`, and
-occasional `VRFY`/`EXPN`/`RCPT TO` differentials. High-fidelity detections include
-one source issuing many invalid `RCPT TO` commands, `VRFY`/`EXPN` against multiple
+occasional `VRFY`/`EXPN`/`RCPT TO` differentials. High-fidelity detections
+include
+one source issuing many invalid `RCPT TO` commands, `VRFY`/`EXPN` against
+multiple
 names, relay-like external sender plus external recipient attempts, clear failed
 POP3/IMAP logins, and STARTTLS downgrade or plaintext authentication attempts.
 Useful telemetry includes MTA logs, Exchange/Postfix/Sendmail/Exim logs, mailbox
@@ -327,9 +374,16 @@ mail probes shortly after port scans.
 
 ## Sources
 
-- `/root/knowledge-base/kb-normalized-hermes/catalog-network.md` — network service skill grouping and safety posture.
-- `/root/knowledge-base/kb-normalized/hacktricks/hacktricks/src/network-services-pentesting/pentesting-smtp/README.md` — SMTP ports, EHLO/STARTTLS, VRFY/EXPN/RCPT, smtp-user-enum, open relay notes.
-- `/root/knowledge-base/kb-normalized/hacktricks/hacktricks/src/network-services-pentesting/pentesting-smtp/smtp-commands.md` — SMTP command semantics.
-- `/root/knowledge-base/kb-normalized/hacktricks/hacktricks/src/network-services-pentesting/pentesting-pop.md` — POP3 ports, CAPA, POP commands, NTLM info script.
-- `/root/knowledge-base/kb-normalized/hacktricks/hacktricks/src/network-services-pentesting/pentesting-imap.md` — IMAP ports, CAPABILITY, LOGIN/LIST/STATUS commands, NTLM info script.
-- `/root/knowledge-base/kb-normalized/penetration-testing-handbook/Phase Two Exploitation/Attacking Common Services/-p 25 SMTP.md` — smtp-open-relay NSE and smtp-user-enum workflow cautions.
+- `/root/knowledge-base/kb-normalized-hermes/catalog-network.md` — network
+  service skill grouping and safety posture.
+- `/root/knowledge-base/kb-normalized/hacktricks/hacktricks/src/network-services-pentesting/pentesting-smtp/README.md`
+  — SMTP ports, EHLO/STARTTLS, VRFY/EXPN/RCPT, smtp-user-enum, open relay notes.
+- `/root/knowledge-base/kb-normalized/hacktricks/hacktricks/src/network-services-pentesting/pentesting-smtp/smtp-commands.md`
+  — SMTP command semantics.
+- `/root/knowledge-base/kb-normalized/hacktricks/hacktricks/src/network-services-pentesting/pentesting-pop.md`
+  — POP3 ports, CAPA, POP commands, NTLM info script.
+- `/root/knowledge-base/kb-normalized/hacktricks/hacktricks/src/network-services-pentesting/pentesting-imap.md`
+  — IMAP ports, CAPABILITY, LOGIN/LIST/STATUS commands, NTLM info script.
+- `/root/knowledge-base/kb-normalized/penetration-testing-handbook/Phase Two
+  Exploitation/Attacking Common Services/-p 25 SMTP.md` — smtp-open-relay NSE
+  and smtp-user-enum workflow cautions.

@@ -31,7 +31,9 @@ built-in fallback runs the same set with `curl`.
 
 ## WAF Fingerprinting
 
-The script auto-detects WAF vendor from response headers and cookies, then applies vendor-specific tricks automatically. Uses `wafw00f` when installed; falls back to header/cookie signature match.
+The script auto-detects WAF vendor from response headers and cookies, then
+applies vendor-specific tricks automatically. Uses `wafw00f` when installed;
+falls back to header/cookie signature match.
 
 Fingerprint saved to `findings/bypass/<ts>/waf_fingerprint.txt`.
 
@@ -46,7 +48,9 @@ tools/waf_encoder.py "<payload>" --layers 3   # triple URL-encode
 tools/waf_encoder.py "<payload>" --json       # machine-readable output
 ```
 
-Generates 20-40 variants: URL encoding (1-3 layers), unicode escape, HTML entity, SQL comment injection, MySQL version comment, case mixing, operator substitution, base64 XSS wrappers, null byte insertion.
+Generates 20-40 variants: URL encoding (1-3 layers), unicode escape, HTML
+entity, SQL comment injection, MySQL version comment, case mixing, operator
+substitution, base64 XSS wrappers, null byte insertion.
 
 ## Multipart Upload Bypass (separate tool)
 
@@ -58,7 +62,11 @@ tools/multipart_mutator.py --file shell.aspx --field file \
   --url https://target/upload --send
 ```
 
-Emits 10 parser-confusion variants: boundary simplification, double-boundary case confusion, charset=utf-16le encoding, null-byte boundary, Content-Disposition sub-param injection, post-terminator payload, per-part image/jpeg Content-Type, CRLF/LF mix, leading-whitespace boundary, duplicate filename parameter.
+Emits 10 parser-confusion variants: boundary simplification, double-boundary
+case confusion, charset=utf-16le encoding, null-byte boundary,
+Content-Disposition sub-param injection, post-terminator payload, per-part
+image/jpeg Content-Type, CRLF/LF mix, leading-whitespace boundary, duplicate
+filename parameter.
 
 ## Verdict System
 
@@ -70,20 +78,29 @@ Emits 10 parser-confusion variants: boundary simplification, double-boundary cas
 | `needs_review` | Ambiguous — status OK but body unclear (manual check needed) | `bypass_uncertain.txt` |
 | `blocked` | Body matches WAF vendor signature OR length ≈ block baseline (±5%) | `bypass_blocked.txt` |
 
-When `waf_response_analyzer.py` is available (Python 3 + file exists), a weighted score engine is used: score ≥ 60 = blocked, 30–59 = needs_review, < 30 = bypassed. Without Python, a 3-check bash fallback runs (status whitelist + body regex + length diff).
+When `waf_response_analyzer.py` is available (Python 3 + file exists), a
+weighted score engine is used: score ≥ 60 = blocked, 30–59 = needs_review, < 30
+= bypassed. Without Python, a 3-check bash fallback runs (status whitelist +
+body regex + length diff).
 
-**Why 200 OK is not enough:** WAF vendors intentionally return 200 with a challenge/block page
-to hide that they're blocking. The tool samples a "block baseline" (known-bad XSS payload) at
+**Why 200 OK is not enough:** WAF vendors intentionally return 200 with a
+challenge/block page
+to hide that they're blocking. The tool samples a "block baseline" (known-bad
+XSS payload) at
 startup to learn what blocked responses look like for this target.
 
-**401 and 500 are bypass wins:** They indicate the request reached the backend past the WAF edge.
+**401 and 500 are bypass wins:** They indicate the request reached the backend
+past the WAF edge.
 Previously these were incorrectly discarded as failures.
 
-**WAF Log IDs:** When a block page contains a Log/Support/Incident ID, the tool extracts it
-and logs it to `findings/bypass/<ts>/waf_fingerprint.txt`. Include these IDs in bug reports —
+**WAF Log IDs:** When a block page contains a Log/Support/Incident ID, the tool
+extracts it
+and logs it to `findings/bypass/<ts>/waf_fingerprint.txt`. Include these IDs in
+bug reports —
 triage can look up the exact WAF rule that fired.
 
-For more sophisticated analysis (baseline calibration + weighted score engine + log ID extraction):
+For more sophisticated analysis (baseline calibration + weighted score engine +
+log ID extraction):
 
 ```bash
 tools/waf_response_analyzer.py --calibrate https://target.com --output /tmp/baseline.json
@@ -104,6 +121,7 @@ tools/waf_response_analyzer.py --classify --status 200 --body /tmp/resp.html \
 `findings/bypass/<timestamp>/`:
 
 - `byp4xx.txt` — full upstream-tool output, OR
-- `bypass_hits.txt` — `method|url|header|status|bodylen|verdict_json` lines for bypassed probes
+- `bypass_hits.txt` — `method|url|header|status|bodylen|verdict_json` lines for
+  bypassed probes
 - `bypass_uncertain.txt` — probes that need manual review (ambiguous response)
 - `bypass_blocked.txt` — probes confirmed blocked (for debug/reporting)

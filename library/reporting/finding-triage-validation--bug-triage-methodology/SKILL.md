@@ -5,16 +5,25 @@ description: "Decision framework for vuln identification + triage. Kills false p
 
 # Bug Triage — Vulnerability Identification & Quality Gate
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Enforces disciplined evidence-based approach to finding/reporting security vulns. Every potential finding MUST pass through full cycle before recording. No exceptions.
+Enforces disciplined evidence-based approach to finding/reporting security
+vulns. Every potential finding MUST pass through full cycle before recording. No
+exceptions.
 
 ## Why This Exists
 
 Automated and AI-assisted security testing produces noise. Common failure modes:
 
-- **False positives**: "Parameter reflected in response" reported as XSS (no execution)
-- **Stored-payload illusion**: Server accepts/stores payload → assumed exploitable. Storage without demonstrated execution at dangerous sink = no finding. Generalizes "text rendering ≠ XSS" to all injection classes (SQLi, SSTI, HTML, CSV, CRLF, file upload, log).
+- **False positives**: "Parameter reflected in response" reported as XSS (no
+  execution)
+- **Stored-payload illusion**: Server accepts/stores payload → assumed
+  exploitable. Storage without demonstrated execution at dangerous sink = no
+  finding. Generalizes "text rendering ≠ XSS" to all injection classes (SQLi,
+  SSTI, HTML, CSV, CRLF, file upload, log).
 - **Severity inflation**: Informational findings dressed up as Critical
 - **Hallucinated bugs**: Vulns assumed from indirect signals without proof
 - **No-impact findings**: Technically true but exploitable by no one
@@ -25,20 +34,23 @@ Skill eliminates all by requiring **proof before claims**.
 
 ## The Decision-Making Cycle
 
-Every potential vuln MUST progress through four phases in order. No phase skipped.
+Every potential vuln MUST progress through four phases in order. No phase
+skipped.
 
 ### Phase 1: PROBE
 
 Gather indicators that vuln class may be present.
 
 - Identify attack surface: endpoints, parameters, headers, file uploads, APIs
-- Look for signals: error messages, reflection, unusual behavior, version disclosure
+- Look for signals: error messages, reflection, unusual behavior, version
+  disclosure
 - Map tech stack: frameworks, languages, middleware, CDN, WAF
 - Note interesting behaviors but DO NOT conclude anything yet
 
 **Output**: List of candidate vuln classes with supporting indicators.
 
-**What PROBE is NOT**: PROBE doesn't produce findings. "Interesting response" is not a bug.
+**What PROBE is NOT**: PROBE doesn't produce findings. "Interesting response" is
+not a bug.
 
 ### Phase 2: CONFIRM
 
@@ -55,19 +67,27 @@ Validate suspected vuln exists.
 
 **Output**: Confirmed or denied vuln with evidence (request/response pairs).
 
-**What CONFIRM is NOT**: Seeing 403 become 200 is not confirmation of auth bypass — must verify what 200 returns.
+**What CONFIRM is NOT**: Seeing 403 become 200 is not confirmation of auth
+bypass — must verify what 200 returns.
 
 #### Mass Assignment: Mandatory UI Cross-Reference
 
-For any finding classified as mass assignment or "unintended field write," CONFIRM phase MUST include negative test verifying field is not exposed in app UI:
+For any finding classified as mass assignment or "unintended field write,"
+CONFIRM phase MUST include negative test verifying field is not exposed in app
+UI:
 
-1. Search Caido HTTP History for browser-initiated requests to same endpoint containing field name
-2. Search JS bundles for form field definitions or API payload construction including field
-3. Check rendered app pages interacting with endpoint (may be multiple — onboarding, settings, checkout, etc.)
+1. Search Caido HTTP History for browser-initiated requests to same endpoint
+   containing field name
+2. Search JS bundles for form field definitions or API payload construction
+   including field
+3. Check rendered app pages interacting with endpoint (may be multiple —
+   onboarding, settings, checkout, etc.)
 
-Field IS present in browser-initiated requests or JS form code → finding **fails CONFIRM**, reject as intended functionality. Don't proceed to EXPLOIT or POC.
+Field IS present in browser-initiated requests or JS form code → finding **fails
+CONFIRM**, reject as intended functionality. Don't proceed to EXPLOIT or POC.
 
-Field being writable is not sufficient evidence of mass assignment. Must prove field is writable **AND** not intended writable at user's privilege level.
+Field being writable is not sufficient evidence of mass assignment. Must prove
+field is writable **AND** not intended writable at user's privilege level.
 
 ### Phase 3: EXPLOIT
 
@@ -81,28 +101,95 @@ Demonstrate real-world impact by exploiting confirmed vuln.
   - **Privilege escalation**: perform action as higher-privileged role
 - Document full exploit chain if multiple steps required
 - Note prerequisites (auth level, specific state, timing)
-- **All web-based exploitation MUST route through Caido** (HTTP proxy) so requests/responses captured in project log. Use cURL only as last resort when Caido unavailable or request can't be proxied (e.g., raw TCP, non-HTTP).
+- **All web-based exploitation MUST route through Caido** (HTTP proxy) so
+  requests/responses captured in project log. Use cURL only as last resort when
+  Caido unavailable or request can't be proxied (e.g., raw TCP, non-HTTP).
 
-**Output**: Evidence of real impact — screenshots, response bodies, extracted data.
+**Output**: Evidence of real impact — screenshots, response bodies, extracted
+data.
 
-**What EXPLOIT is NOT**: Theoretical impact statements. "An attacker could..." without doing it is not exploitation.
+**What EXPLOIT is NOT**: Theoretical impact statements. "An attacker could..."
+without doing it is not exploitation.
 
 #### Mandatory Negative Tests Before Recording
 
 Before any finding passes EXPLOIT phase, verify these negative conditions:
 
-1. **Not a crash**: Endpoint returns 500 → NOT successful exploitation. Server crashed because couldn't process request without auth context. No data read or written. Missing middleware resulting in crash is informational (P5) unless you can demonstrate specific impact beyond crash.
-2. **Not self-harm**: Exploiting finding requires victim's own auth token and there's no CSRF or cross-origin vector to trigger it → "victim" is the "attacker." Self-inflicted race conditions, resource exhaustion on your own account, duplicate charges to your own payment method = reliability bugs, not security vulns. Classify as P5 informational unless you can demonstrate victim-targeted exploitation.
-3. **Not a configuration observation**: Evidence consists entirely of response headers (ACAO:*, missing Origin validation, missing security headers) without working PoC demonstrating data theft or unauthorized action → observation, not finding. Configuration observations = P5 informational. To upgrade: provide working cross-origin PoC exfiltrating data or performing unauthorized action.
-4. **Not on different origin**: XSS or code execution on domain other than app's primary domains (e.g., S3 bucket, CDN, blob storage) → same-origin policy isolates from app session. Downgrade by at least one severity tier unless you can demonstrate chain bridging origin gap with concrete evidence (not speculation).
-5. **Not intended functionality**: Behavior matches what program description or app UI already does → not a vuln. Check program's scope notes, app's JS, and Caido HTTP History for browser-initiated requests before concluding something is "unauthorized."
-6. **Not stored without execution**: Payload accepted/stored by server but no evidence dangerous sink renders or evaluates it → storage alone = no finding. Applies to ALL injection classes — stored XSS, HTML injection, SQLi (2nd-order), SSTI, CSV injection, CRLF/header injection, log injection, file upload. Must show payload reaches dangerous sink AND triggers execution in target context (victim browser for XSS, DB engine for SQLi, template engine for SSTI, spreadsheet app for CSV). Storage observation = P5 informational unless execution proven.
-7. **Not downstream-dependent without end-to-end proof** (Downstream-Dependent Verdict Rule): Exploit chain turns on downstream service's interpretation of attacker-controlled input → TRUE_POSITIVE REQUIRES end-to-end demonstration. Covers path traversal, URL manipulation, SSRF, server-side request forgery, OAuth `redirect_uri` bypass, SSO `discoveryUrl` fetch, cache deception, request smuggling, deserialization gadget chains, SAML `AssertionConsumerService` redirect, signed-URL key injection, and any class where server forwards attacker input to second hop (filesystem, HTTP fetch, parser, signer, cache key). Required proof = actual data retrieved attacker should not access / actual SSRF callback received / actual unauthorized state change executed / actual gadget reached sink. Server-side input-validation gap alone, without proven downstream impact, = P5 informational (defense-in-depth recommendation, NOT reportable finding). **Proxy-normalization caveat**: if testing proxy (Caido, Burp, mitmproxy) normalizes attacker-controlled input before forwarding (URL-decodes, collapses `..`, re-encodes, canonicalizes), MUST retry with non-normalizing client BEFORE issuing verdict. Use `ccurl hosttest GET <url>` (mode sets `--path-as-is`), urllib3 with `request_path` preserved, raw TCP socket, or `nc` send. Proxy normalization = tooling artifact, NOT security mitigation. Verdict issued on proxy-mangled trace = invalid.
-8. **Not dependent on an unobtainable victim identifier** (Victim Identifier Acquisition Rule): Finding is a Broken Access Control / IDOR where the attacker authenticates as themselves (own cookie/token/JWT/session) but must supply a *victim's* unguessable identifier (GUID/UUID, random token, opaque object ID) to reach the other user's data. The attacker's own authentication reveals only the attacker's own id — never a victim's. **Authentication ≠ acquisition.** If there is no demonstrated or documented realistic source for a *target user's* identifier (leaked in an app response / HATEOAS link / shared URL / referer / JS bundle, enumerable, or predictably generated), the attacker precondition is unsatisfiable: the missing object-level authz check is real but unreachable cross-user. Classify P5 informational / defense-in-depth, NOT a reportable finding. Does not apply to sequential/predictable ids (trivially obtained) or when the GUID is genuinely leaked to the attacker. See vulnerability-rating R13 GUID Identifier Acquisition Test. To upgrade: demonstrate or document where the attacker obtains a victim's GUID.
+1. **Not a crash**: Endpoint returns 500 → NOT successful exploitation. Server
+   crashed because couldn't process request without auth context. No data read
+   or written. Missing middleware resulting in crash is informational (P5)
+   unless you can demonstrate specific impact beyond crash.
+2. **Not self-harm**: Exploiting finding requires victim's own auth token and
+   there's no CSRF or cross-origin vector to trigger it → "victim" is the
+   "attacker." Self-inflicted race conditions, resource exhaustion on your own
+   account, duplicate charges to your own payment method = reliability bugs, not
+   security vulns. Classify as P5 informational unless you can demonstrate
+   victim-targeted exploitation.
+3. **Not a configuration observation**: Evidence consists entirely of response
+   headers (ACAO:*, missing Origin validation, missing security headers) without
+   working PoC demonstrating data theft or unauthorized action → observation,
+   not finding. Configuration observations = P5 informational. To upgrade:
+   provide working cross-origin PoC exfiltrating data or performing unauthorized
+   action.
+4. **Not on different origin**: XSS or code execution on domain other than app's
+   primary domains (e.g., S3 bucket, CDN, blob storage) → same-origin policy
+   isolates from app session. Downgrade by at least one severity tier unless you
+   can demonstrate chain bridging origin gap with concrete evidence (not
+   speculation).
+5. **Not intended functionality**: Behavior matches what program description or
+   app UI already does → not a vuln. Check program's scope notes, app's JS, and
+   Caido HTTP History for browser-initiated requests before concluding something
+   is "unauthorized."
+6. **Not stored without execution**: Payload accepted/stored by server but no
+   evidence dangerous sink renders or evaluates it → storage alone = no finding.
+   Applies to ALL injection classes — stored XSS, HTML injection, SQLi
+   (2nd-order), SSTI, CSV injection, CRLF/header injection, log injection, file
+   upload. Must show payload reaches dangerous sink AND triggers execution in
+   target context (victim browser for XSS, DB engine for SQLi, template engine
+   for SSTI, spreadsheet app for CSV). Storage observation = P5 informational
+   unless execution proven.
+7. **Not downstream-dependent without end-to-end proof** (Downstream-Dependent
+   Verdict Rule): Exploit chain turns on downstream service's interpretation of
+   attacker-controlled input → TRUE_POSITIVE REQUIRES end-to-end demonstration.
+   Covers path traversal, URL manipulation, SSRF, server-side request forgery,
+   OAuth `redirect_uri` bypass, SSO `discoveryUrl` fetch, cache deception,
+   request smuggling, deserialization gadget chains, SAML
+   `AssertionConsumerService` redirect, signed-URL key injection, and any class
+   where server forwards attacker input to second hop (filesystem, HTTP fetch,
+   parser, signer, cache key). Required proof = actual data retrieved attacker
+   should not access / actual SSRF callback received / actual unauthorized state
+   change executed / actual gadget reached sink. Server-side input-validation
+   gap alone, without proven downstream impact, = P5 informational
+   (defense-in-depth recommendation, NOT reportable finding).
+   **Proxy-normalization caveat**: if testing proxy (Caido, Burp, mitmproxy)
+   normalizes attacker-controlled input before forwarding (URL-decodes,
+   collapses `..`, re-encodes, canonicalizes), MUST retry with non-normalizing
+   client BEFORE issuing verdict. Use `ccurl hosttest GET <url>` (mode sets
+   `--path-as-is`), urllib3 with `request_path` preserved, raw TCP socket, or
+   `nc` send. Proxy normalization = tooling artifact, NOT security mitigation.
+   Verdict issued on proxy-mangled trace = invalid.
+8. **Not dependent on an unobtainable victim identifier** (Victim Identifier
+   Acquisition Rule): Finding is a Broken Access Control / IDOR where the
+   attacker authenticates as themselves (own cookie/token/JWT/session) but must
+   supply a *victim's* unguessable identifier (GUID/UUID, random token, opaque
+   object ID) to reach the other user's data. The attacker's own authentication
+   reveals only the attacker's own id — never a victim's. **Authentication ≠
+   acquisition.** If there is no demonstrated or documented realistic source for
+   a *target user's* identifier (leaked in an app response / HATEOAS link /
+   shared URL / referer / JS bundle, enumerable, or predictably generated), the
+   attacker precondition is unsatisfiable: the missing object-level authz check
+   is real but unreachable cross-user. Classify P5 informational /
+   defense-in-depth, NOT a reportable finding. Does not apply to
+   sequential/predictable ids (trivially obtained) or when the GUID is genuinely
+   leaked to the attacker. See vulnerability-rating R13 GUID Identifier
+   Acquisition Test. To upgrade: demonstrate or document where the attacker
+   obtains a victim's GUID.
 
 #### Execution Verification Checklist — Stored Payloads
 
-For any finding where payload is persisted server-side, verify execution proof matches injection class before recording. Storage column = what you observed. Execution column = what MUST also be proven.
+For any finding where payload is persisted server-side, verify execution proof
+matches injection class before recording. Storage column = what you observed.
+Execution column = what MUST also be proven.
 
 | Class | Storage observed | Execution proof required |
 | --- | --- | --- |
@@ -124,14 +211,16 @@ Storage proof ≠ execution proof. Both required.
 Create clean reproducible proof-of-concept.
 
 - Write step-by-step reproduction instructions a human can follow
-- Include all necessary requests as **Caido replay steps** (preferred) or cURL commands (fallback)
+- Include all necessary requests as **Caido replay steps** (preferred) or cURL
+  commands (fallback)
 - Specify prerequisites: auth state, account type, timing requirements
 - Show expected vs actual behavior at each step
 - Include evidence: response bodies, screenshots, extracted data
 - State impact clearly and accurately — no inflation
 - Reference Caido project log entries where exploit requests captured
 
-**Output**: Complete self-contained PoC anyone can reproduce, with Caido request/response evidence.
+**Output**: Complete self-contained PoC anyone can reproduce, with Caido
+request/response evidence.
 
 ---
 
@@ -150,7 +239,8 @@ After each iteration of cycle, assess progress honestly:
 
 If **three consecutive iterations** produce **NO PROGRESS**:
 
-1. **First**: Pivot to different attack vector or technique within same vuln class
+1. **First**: Pivot to different attack vector or technique within same vuln
+   class
 2. **Second**: Pivot to entirely different vuln class on same target
 3. **Third**: Abandon current objective and move to next target/endpoint
 
@@ -210,14 +300,21 @@ These are explicitly NOT valid findings without additional proof of impact:
 
 ## Severity Classification
 
-**All severity classification is handled by the vulnerability-rating (`${CLAUDE_PLUGIN_ROOT}/skills/vulnerability-rating/SKILL.md` or `${CLAUDE_PLUGIN_ROOT}/skills/vulnerability-rating/SKILL.md`) skill.** Single source of truth for P1–P5 ratings across all agents and skills.
+**All severity classification is handled by the vulnerability-rating
+(`${CLAUDE_PLUGIN_ROOT}/skills/vulnerability-rating/SKILL.md` or
+`${CLAUDE_PLUGIN_ROOT}/skills/vulnerability-rating/SKILL.md`) skill.** Single
+source of truth for P1–P5 ratings across all agents and skills.
 
-When you reach this phase, follow Severity Decision Algorithm defined in that skill: identify VRT class → look up baseline → apply context modifiers → apply program caps → validate against anti-inflation rules → assign final severity with structured Severity Classification block.
+When you reach this phase, follow Severity Decision Algorithm defined in that
+skill: identify VRT class → look up baseline → apply context modifiers → apply
+program caps → validate against anti-inflation rules → assign final severity
+with structured Severity Classification block.
 
 Key principles:
 
 - Use Bugcrowd VRT as universal baseline regardless of platform
-- Context can adjust severity up or down, but adjustments must be evidence-justified
+- Context can adjust severity up or down, but adjustments must be
+  evidence-justified
 - VRT baseline is starting point — not floor, not ceiling
 - "Could be chained" is not a severity modifier — rate finding as-is
 - Borderline → default to lower P-level
@@ -286,20 +383,38 @@ Key principles:
 
 ## Independent Verification Mode
 
-When this skill loaded by dedicated `bug-triage` agent (vs inline by specialist during testing), operate as independent verifier. Specialist already completed PROBE→CONFIRM→EXPLOIT→POC and returned POTENTIAL_FINDING. Job: verify their work, not redo it.
+When this skill loaded by dedicated `bug-triage` agent (vs inline by specialist
+during testing), operate as independent verifier. Specialist already completed
+PROBE→CONFIRM→EXPLOIT→POC and returned POTENTIAL_FINDING. Job: verify their
+work, not redo it.
 
 **Verification principles:**
 
-1. **Form your own hypothesis first.** Read raw evidence (Caido requests/responses, FINDING file) before reading specialist's verdict or severity. Ask: "What does this evidence demonstrate?" Anchor to evidence, not specialist's narrative.
-2. **Verify, don't assume.** Specialist claims they ran negative tests — verify evidence supports claim. Specialist saying "not self-harm" without showing cross-origin attack vector hasn't run the test.
-3. **Check for skipped phases.** Did specialist jump from PROBE to POC? Is there evidence of CONFIRM (differential responses, boundary testing) and EXPLOIT (demonstrated impact, not bug existence)?
+1. **Form your own hypothesis first.** Read raw evidence (Caido
+   requests/responses, FINDING file) before reading specialist's verdict or
+   severity. Ask: "What does this evidence demonstrate?" Anchor to evidence, not
+   specialist's narrative.
+2. **Verify, don't assume.** Specialist claims they ran negative tests — verify
+   evidence supports claim. Specialist saying "not self-harm" without showing
+   cross-origin attack vector hasn't run the test.
+3. **Check for skipped phases.** Did specialist jump from PROBE to POC? Is there
+   evidence of CONFIRM (differential responses, boundary testing) and EXPLOIT
+   (demonstrated impact, not bug existence)?
 4. **Apply structured skepticism.** For each claim in FINDING file, ask:
    - Does evidence chain have logical gaps?
    - Are stated preconditions achievable given scope constraints?
    - Is timing window realistic given observed response latencies?
    - Does impact claim match what response data shows?
-5. **Don't reject what you can't reproduce.** Finding documents race condition or timing-dependent exploit with coherent evidence (ordered Caido requests showing sequence, response data confirming outcome) → don't reject solely because you can't re-execute timing. Assess evidence coherence, not reproducibility of transient state. Flag timing-dependent findings with note: "Cannot independently verify execution timing — evidence chain is logically coherent."
-6. **Mass Assignment special handling.** For mass assignment findings, independently verify field is NOT sent by app UI. Search Caido HTTP History and JS bundles. Mandatory cross-reference, not optional.
+5. **Don't reject what you can't reproduce.** Finding documents race condition
+   or timing-dependent exploit with coherent evidence (ordered Caido requests
+   showing sequence, response data confirming outcome) → don't reject solely
+   because you can't re-execute timing. Assess evidence coherence, not
+   reproducibility of transient state. Flag timing-dependent findings with note:
+   "Cannot independently verify execution timing — evidence chain is logically
+   coherent."
+6. **Mass Assignment special handling.** For mass assignment findings,
+   independently verify field is NOT sent by app UI. Search Caido HTTP History
+   and JS bundles. Mandatory cross-reference, not optional.
 
 ### Triage Agent Output Format
 
@@ -345,16 +460,41 @@ When operating in Independent Verification Mode, return this structured verdict:
 
 ## Rules
 
-1. **Evidence before assertions.** Never claim vuln exists without proof of exploitation.
-2. **No severity inflation.** Use VRT. P4 is P4, not P2 because "it could be chained."
-3. **No theoretical chains.** Chain requires three unproven steps → not a finding.
-4. **Prove the negative.** Ruling something out → document WHY it's not exploitable.
+1. **Evidence before assertions.** Never claim vuln exists without proof of
+   exploitation.
+2. **No severity inflation.** Use VRT. P4 is P4, not P2 because "it could be
+   chained."
+3. **No theoretical chains.** Chain requires three unproven steps → not a
+   finding.
+4. **Prove the negative.** Ruling something out → document WHY it's not
+   exploitable.
 5. **Pivot fast.** Three strikes with no progress → move on. Don't perseverate.
-6. **Report what you found, not what you wish you found.** Accuracy builds credibility.
-7. **Storage ≠ execution.** Stored payload without proven sink-side execution = no finding. Generalizes "text rendering ≠ XSS" across all injection classes — SQLi, SSTI, HTML, CSV, CRLF, file upload, log, XXE. See Execution Verification Checklist under Phase 3.
-8. **Downstream-dependent verdicts demand end-to-end proof.** Finding turns on downstream service's interpretation of attacker input (path traversal, SSRF, OAuth redirect, SSO discoveryUrl, request smuggling, deserialization, cache deception) → TRUE_POSITIVE blocked until exploit demonstrated end-to-end (data retrieved / callback received / state changed). Server-side validation gap alone = P5 defense-in-depth. Proxy-normalized trace = retry with `ccurl hosttest GET <url>` (mode sets `--path-as-is`) or raw TCP before verdict. Proxy normalization is tooling artifact, not security mitigation.
-9. **Authenticated GUID-keyed IDOR demands a victim-identifier source.** Finding requires the attacker to supply another user's unguessable identifier (GUID/UUID, random token, opaque object id) while authenticating as themselves → TRUE_POSITIVE blocked until the finding documents a realistic source for a *victim's* identifier (leak in an app response / HATEOAS / shared link / referer / JS bundle, enumeration, or predictable generation). The attacker's own cookie/JWT supplies only their own id — authentication is not acquisition. No victim-identifier source = unsatisfiable precondition = P5 informational defense-in-depth, not reportable. Sequential/predictable ids and genuinely-leaked GUIDs are exempt. See vulnerability-rating R13.
+6. **Report what you found, not what you wish you found.** Accuracy builds
+   credibility.
+7. **Storage ≠ execution.** Stored payload without proven sink-side execution =
+   no finding. Generalizes "text rendering ≠ XSS" across all injection classes —
+   SQLi, SSTI, HTML, CSV, CRLF, file upload, log, XXE. See Execution
+   Verification Checklist under Phase 3.
+8. **Downstream-dependent verdicts demand end-to-end proof.** Finding turns on
+   downstream service's interpretation of attacker input (path traversal, SSRF,
+   OAuth redirect, SSO discoveryUrl, request smuggling, deserialization, cache
+   deception) → TRUE_POSITIVE blocked until exploit demonstrated end-to-end
+   (data retrieved / callback received / state changed). Server-side validation
+   gap alone = P5 defense-in-depth. Proxy-normalized trace = retry with `ccurl
+   hosttest GET <url>` (mode sets `--path-as-is`) or raw TCP before verdict.
+   Proxy normalization is tooling artifact, not security mitigation.
+9. **Authenticated GUID-keyed IDOR demands a victim-identifier source.** Finding
+   requires the attacker to supply another user's unguessable identifier
+   (GUID/UUID, random token, opaque object id) while authenticating as
+   themselves → TRUE_POSITIVE blocked until the finding documents a realistic
+   source for a *victim's* identifier (leak in an app response / HATEOAS /
+   shared link / referer / JS bundle, enumeration, or predictable generation).
+   The attacker's own cookie/JWT supplies only their own id — authentication is
+   not acquisition. No victim-identifier source = unsatisfiable precondition =
+   P5 informational defense-in-depth, not reportable. Sequential/predictable ids
+   and genuinely-leaked GUIDs are exempt. See vulnerability-rating R13.
 
 ## Cross-References
 
-- [`poc-testing`](../poc-testing/SKILL.md) — confirm POC step via hosted payload; avoid assumption-based verdicts.
+- [`poc-testing`](../poc-testing/SKILL.md) — confirm POC step via hosted
+  payload; avoid assumption-based verdicts.

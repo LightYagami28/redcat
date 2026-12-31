@@ -1,6 +1,7 @@
 # RsaCtfTool Reference — Non-Factorization RSA Attacks
 
-Use this reference when plaintext/key recovery is possible **without directly factoring** `n`.
+Use this reference when plaintext/key recovery is possible **without directly
+factoring** `n`.
 
 ## 1) Wiener attack
 
@@ -36,7 +37,8 @@ RsaCtfTool --publickey key.pub --attack boneh_durfee --private
 
 ### Signal
 
-- Same plaintext encrypted to multiple recipients with low exponent (often `e=3`) and different moduli.
+- Same plaintext encrypted to multiple recipients with low exponent (often
+  `e=3`) and different moduli.
 
 ### Why it works
 
@@ -106,7 +108,8 @@ SageMath availability greatly improves lattice-heavy attack coverage.
 
 ## Workflow tip
 
-Start with lightweight checks (`wiener`, `hastads`, `same_n...`) before expensive lattice paths.
+Start with lightweight checks (`wiener`, `hastads`, `same_n...`) before
+expensive lattice paths.
 
 ## Failure triage
 

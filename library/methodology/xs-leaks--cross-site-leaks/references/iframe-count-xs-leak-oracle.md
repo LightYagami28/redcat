@@ -2,7 +2,12 @@
 
 ## Overview
 
-`window.frames.length` (= `window.length`) is readable cross-origin on any window/popup reference. Apps conditionally rendering different iframe counts based on authenticated state (search results, conversation presence, permission-gated components) → cross-origin oracle: open target URL in popup, read frame count → infer private state. Three variants: static count, popup location redirect for multi-query, temporal pattern analysis (dip detection).
+`window.frames.length` (= `window.length`) is readable cross-origin on any
+window/popup reference. Apps conditionally rendering different iframe counts
+based on authenticated state (search results, conversation presence,
+permission-gated components) → cross-origin oracle: open target URL in popup,
+read frame count → infer private state. Three variants: static count, popup
+location redirect for multi-query, temporal pattern analysis (dip detection).
 
 ---
 
@@ -11,8 +16,10 @@
 - Target endpoint is GET with no CSRF token
 - Response page contains iframes whose count varies with authenticated user data
 - Endpoint accessible via victim's session when opened cross-origin
-- `window.open()` on target succeeds (no `Cross-Origin-Opener-Policy: same-origin`)
-- iframe count (or temporal pattern) differs between at least two application states
+- `window.open()` on target succeeds (no `Cross-Origin-Opener-Policy:
+  same-origin`)
+- iframe count (or temporal pattern) differs between at least two application
+  states
 
 ---
 
@@ -20,7 +27,9 @@
 
 ### Exploitation Methodology
 
-Open target search/listing in popup, wait for load, read `popup.frames.length`. Application renders one iframe per result → count encodes result count. Craft boolean queries (0 results = false, 1+ = true).
+Open target search/listing in popup, wait for load, read `popup.frames.length`.
+Application renders one iframe per result → count encodes result count. Craft
+boolean queries (0 results = false, 1+ = true).
 
 **Boolean query patterns:**
 
@@ -95,9 +104,12 @@ setTimeout(checkAndAdvance, 2000);
 
 ### Exploitation Methodology
 
-After opening single popup with `window.open()`, redirect it with `popup.location = nextUrl` (cross-origin navigation assignment permitted). Avoids popup blockers (only one popup total); allows rapid iteration.
+After opening single popup with `window.open()`, redirect it with
+`popup.location = nextUrl` (cross-origin navigation assignment permitted).
+Avoids popup blockers (only one popup total); allows rapid iteration.
 
-**Operational sequence:** single user interaction → capture popup reference → read frame count → redirect for next query → collect and exfiltrate.
+**Operational sequence:** single user interaction → capture popup reference →
+read frame count → redirect for next query → collect and exfiltrate.
 
 ### Example
 
@@ -170,12 +182,16 @@ setTimeout(poll, 2500);
 
 ### Exploitation Methodology
 
-Some apps render same final iframe count for multiple states, but loading sequence differs. Sample `window.frames.length` every 5–10ms; analyze time series for characteristic dip:
+Some apps render same final iframe count for multiple states, but loading
+sequence differs. Sample `window.frames.length` every 5–10ms; analyze time
+series for characteristic dip:
 
-- **Empty/no-results state**: frame count rises to N, briefly dips, stabilizes (transient iframe torn down)
+- **Empty/no-results state**: frame count rises to N, briefly dips, stabilizes
+  (transient iframe torn down)
 - **Full/has-results state**: frame count rises to N, stays stable
 
-**Bypass note**: random "decoy" iframes may be defeated by detecting pattern shape not absolute count.
+**Bypass note**: random "decoy" iframes may be defeated by detecting pattern
+shape not absolute count.
 
 ### Example
 
@@ -315,7 +331,13 @@ setTimeout(step, 2500);
 
 ## Key Takeaways
 
-- `window.frames.length` / `window.length` cross-origin readable by browser design; apps encoding state in iframe counts create oracle.
-- Popup location redirect trick: `popup.location = newUrl` cross-origin allowed → many queries through one popup → avoids popup blocker re-prompts.
-- Temporal pattern analysis extends attack when final frame count identical across states but loading sequence differs — detect load-and-teardown dip signatures.
-- Mitigations: `Cross-Origin-Opener-Policy: same-origin` (severs popup reference); remove per-result iframes; randomize frame counts to not encode application state.
+- `window.frames.length` / `window.length` cross-origin readable by browser
+  design; apps encoding state in iframe counts create oracle.
+- Popup location redirect trick: `popup.location = newUrl` cross-origin allowed
+  → many queries through one popup → avoids popup blocker re-prompts.
+- Temporal pattern analysis extends attack when final frame count identical
+  across states but loading sequence differs — detect load-and-teardown dip
+  signatures.
+- Mitigations: `Cross-Origin-Opener-Policy: same-origin` (severs popup
+  reference); remove per-result iframes; randomize frame counts to not encode
+  application state.

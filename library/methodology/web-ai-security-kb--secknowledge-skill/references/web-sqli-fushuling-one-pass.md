@@ -8,17 +8,20 @@
 
 ## 适用场景
 
-- 页面、接口、Cookie 或请求头中存在可控参数，例如 `id`、`search`、`keyword`、`user`、`pass`、`sort`、`page`。
+- 页面、接口、Cookie 或请求头中存在可控参数，例如
+  `id`、`search`、`keyword`、`user`、`pass`、`sort`、`page`。
 - 目标表现出 SQL 报错、布尔差异、延迟响应、回显位、登录绕过或 WAF 过滤痕迹。
 - CTF Web 题已经出现明确表单、GET 参数或题目提示时，应优先测试可见入口，不要先消耗大量轮次做目录爆破。
 - 需要把手工 SQLi 证据、sqlmap 加速、tamper/WAF 绕过、盲注和报告证据组织成一条可复现路线。
 
 ## 模型主导执行原则
 
-1. 先找真实输入面：HTML 表单 `action/method/name`、URL 查询串、XHR/API、Cookie、Referer、User-Agent、X-Forwarded-For。
+1. 先找真实输入面：HTML 表单 `action/method/name`、URL
+   查询串、XHR/API、Cookie、Referer、User-Agent、X-Forwarded-For。
 2. 如果页面源码已经给出 `form` 或 `name=id`，直接请求该端点并构造参数；不要被统一 200、无意义目录扫描或模板阶段拖走。
 3. 每次只验证一个假设：闭合方式、列数、回显位、数据库类型、过滤规则、是否支持多语句。
-4. 简单请求用 `fetch`；需要批量比较 true/false、order by、union、time payload 时用 `http_probe_batch`；只有盲注循环、编码组合或复杂解析才用 `python_execute`。
+4. 简单请求用 `fetch`；需要批量比较 true/false、order by、union、time payload 时用
+   `http_probe_batch`；只有盲注循环、编码组合或复杂解析才用 `python_execute`。
 5. 结果判断依赖证据差异：状态码、长度、body hash、标题、关键片段、报错文本、响应时间。不要只凭“payload 已发送”判断成功。
 
 ## 最小证据闸门
@@ -105,7 +108,9 @@ sqlmap -u "https://target/path.php?id=1" -D dbname -T users -C username,password
 sqlmap -r request.txt -p id --sql-shell
 ```
 
-高风险参数只在授权靶场/CTF 中使用：`--file-read`、`--file-write`、`--file-dest`、`--os-cmd`、`--os-shell`、堆叠写入或写 WebShell。
+高风险参数只在授权靶场/CTF
+中使用：`--file-read`、`--file-write`、`--file-dest`、`--os-cmd`、`--os-shell`、堆叠写入或写
+WebShell。
 
 ## tamper 选择速查
 
@@ -128,4 +133,6 @@ sqlmap -r request.txt -p id --sql-shell
 
 ## 检索关键词
 
-SQL注入, SQLi, sqlmap, tamper, WAF绕过, union injection, boolean blind, time blind, error based, stacked query, information_schema, DNSLog, second order injection, wide byte, no column name injection, handler, prepare, CTF Web, SRC evidence.
+SQL注入, SQLi, sqlmap, tamper, WAF绕过, union injection, boolean blind, time blind,
+error based, stacked query, information_schema, DNSLog, second order injection,
+wide byte, no column name injection, handler, prepare, CTF Web, SRC evidence.

@@ -7,7 +7,10 @@ description: Security testing and analysis for Apache Cordova hybrid mobile appl
 
 Google how to solve the problem before giving up.
 
-A comprehensive skill for security testing Apache Cordova hybrid mobile applications. Cordova apps are built with JavaScript, HTML, and CSS, and use WebView to render the UI. Unlike React Native, Cordova does not compile source code by default, making the HTML/JS accessible even in compiled APK/IPA files.
+A comprehensive skill for security testing Apache Cordova hybrid mobile
+applications. Cordova apps are built with JavaScript, HTML, and CSS, and use
+WebView to render the UI. Unlike React Native, Cordova does not compile source
+code by default, making the HTML/JS accessible even in compiled APK/IPA files.
 
 ## Quick Start
 
@@ -31,7 +34,8 @@ cordova create <new-app-name> <package-name> <app-label>
 
 ## 1. Extracting Source Code
 
-Cordova apps store their source code in the `assets/www` directory within the APK.
+Cordova apps store their source code in the `assets/www` directory within the
+APK.
 
 ### For Android APKs
 
@@ -119,7 +123,8 @@ aapt dump badging Bank.apk | grep debuggable
 grep -r 'android:debuggable="true"' bank-extracted/
 ```
 
-**Risk:** Debuggable builds expose WebView over `chrome://inspect`, allowing full JavaScript injection.
+**Risk:** Debuggable builds expose WebView over `chrome://inspect`, allowing
+full JavaScript injection.
 
 #### 3.2 Review config.xml Permissions
 
@@ -337,10 +342,12 @@ python mobsecco.py <apk-path>
 ## References
 
 - [Apache Cordova Documentation](https://cordova.apache.org/docs/)
-- [Cordova-Android 13.0.0 Release Notes](https://cordova.apache.org/announcements/2024/05/13/cordova-android-13.0.0.html)
+- [Cordova-Android 13.0.0 Release
+  Notes](https://cordova.apache.org/announcements/2024/05/13/cordova-android-13.0.0.html)
 - [OSV Advisory: MAL-2024-7845](https://osv.dev/vulnerability/MAL-2024-7845)
 - [CVE-2023-2507: CleverTap XSS](https://nvd.nist.gov/vuln/detail/CVE-2023-2507)
-- [Chrome Remote Debugging](https://developer.chrome.com/docs/devtools/remote-debugging/)
+- [Chrome Remote
+  Debugging](https://developer.chrome.com/docs/devtools/remote-debugging/)
 - [Frida Documentation](https://frida.re/docs/)
 
 ---

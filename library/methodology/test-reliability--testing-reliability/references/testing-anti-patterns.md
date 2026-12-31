@@ -15,11 +15,15 @@ Use this reference during test review or flake triage.
 
 - Avoid fixed sleeps for async/process/network readiness.
 - Wait on observable state with deadline and diagnostic timeout output.
-- Prefer fake clocks, events, channels, health checks, or file hash/size stability.
+- Prefer fake clocks, events, channels, health checks, or file hash/size
+  stability.
 
 ## Test-only production changes
 
-Reject changes that add public APIs, flags, or behavior only for tests unless they represent a legitimate seam also useful in production. Prefer dependency injection, local fixtures, or package-private/internal helpers where language conventions support them.
+Reject changes that add public APIs, flags, or behavior only for tests unless
+they represent a legitimate seam also useful in production. Prefer dependency
+injection, local fixtures, or package-private/internal helpers where language
+conventions support them.
 
 ## Flake triage
 

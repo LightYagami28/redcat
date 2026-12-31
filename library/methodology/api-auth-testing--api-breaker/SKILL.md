@@ -8,9 +8,13 @@ metadata:
 
 # API Breaker
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Intelligent API security testing. Discovers, maps, and exploits API vulnerabilities.
+Intelligent API security testing. Discovers, maps, and exploits API
+vulnerabilities.
 
 ## Important
 
@@ -26,10 +30,13 @@ python scripts/api_discovery.py --domain {target_domain}
 
 Discovery methods:
 
-1. **Path fuzzing**: /api/, /v1/, /v2/, /graphql, /rest/, /swagger.json, /openapi.json, /api-docs
-2. **JavaScript analysis**: Parse JS files for hardcoded API endpoints, base URLs, fetch/axios calls
+1. **Path fuzzing**: /api/, /v1/, /v2/, /graphql, /rest/, /swagger.json,
+   /openapi.json, /api-docs
+2. **JavaScript analysis**: Parse JS files for hardcoded API endpoints, base
+   URLs, fetch/axios calls
 3. **Wayback Machine**: Historical API endpoints that may still be active
-4. **Common patterns**: /{resource}s, /{resource}/{id}, /{resource}/{id}/{subresource}
+4. **Common patterns**: /{resource}s, /{resource}/{id},
+   /{resource}/{id}/{subresource}
 5. **GraphQL detection**: /graphql, /graphiql, /playground, /api/graphql
 6. **Documentation endpoints**: Swagger, OpenAPI, WADL, WSDL
 
@@ -62,9 +69,12 @@ python scripts/auth_analyzer.py --api-base {api_url}
 
 Detect and test:
 
-- **JWT tokens**: Decode, test none algorithm, key confusion (RS256->HS256), weak secrets, claim tampering
-- **API keys**: Test in different positions (header, query, body), check for key leakage
-- **OAuth flows**: Test for open redirect in callback, token leakage, PKCE bypass
+- **JWT tokens**: Decode, test none algorithm, key confusion (RS256->HS256),
+  weak secrets, claim tampering
+- **API keys**: Test in different positions (header, query, body), check for key
+  leakage
+- **OAuth flows**: Test for open redirect in callback, token leakage, PKCE
+  bypass
 - **Session tokens**: Predictability, fixation, rotation on privilege change
 - **No auth**: Endpoints accessible without any authentication
 
@@ -96,7 +106,8 @@ python scripts/mass_assignment.py --schema {schema_file} --token {token}
 For each creation/update endpoint:
 
 1. Send normal request, note accepted fields
-2. Add extra fields: `role`, `isAdmin`, `price`, `discount`, `verified`, `approved`, `permissions`
+2. Add extra fields: `role`, `isAdmin`, `price`, `discount`, `verified`,
+   `approved`, `permissions`
 3. Check if extra fields are processed
 4. Test with nested objects: `{"user": {"role": "admin"}}`
 
@@ -110,8 +121,10 @@ Test:
 
 - Send 100+ rapid requests to each endpoint
 - Check for 429 responses or rate limit headers
-- If rate limited: test bypass via IP rotation headers (X-Forwarded-For, X-Real-IP)
-- Test resource-intensive endpoints for DoS potential (large pagination, deep queries)
+- If rate limited: test bypass via IP rotation headers (X-Forwarded-For,
+  X-Real-IP)
+- Test resource-intensive endpoints for DoS potential (large pagination, deep
+  queries)
 - GraphQL: Test query batching, nested query depth, alias-based multiplication
 
 ### Step 7: Business Logic Testing
@@ -122,10 +135,13 @@ python scripts/logic_tester.py --schema {schema_file} --token {token}
 
 Context-aware tests:
 
-- **E-commerce**: Price manipulation, quantity overflow, currency confusion, coupon stacking
+- **E-commerce**: Price manipulation, quantity overflow, currency confusion,
+  coupon stacking
 - **Financial**: Double spending via race conditions, negative amount transfer
-- **User management**: Self-privilege escalation, email verification bypass, 2FA bypass
-- **File handling**: Path traversal in file names, SSRF in URL fields, XXE in XML endpoints
+- **User management**: Self-privilege escalation, email verification bypass, 2FA
+  bypass
+- **File handling**: Path traversal in file names, SSRF in URL fields, XXE in
+  XML endpoints
 
 ### Step 8: Report Generation
 
@@ -162,7 +178,8 @@ If no Swagger/OpenAPI exists:
 
 If introspection is blocked:
 
-1. Use field suggestion: send partial queries, use error messages to discover fields
+1. Use field suggestion: send partial queries, use error messages to discover
+   fields
 2. Use clairvoyance-style wordlist-based field discovery
 3. Check for GraphQL Voyager/Playground on alternative paths
 

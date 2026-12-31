@@ -8,7 +8,8 @@ Quick triage to decide: submit or kill?
 
 ## When to Use
 
-Use this before spending time writing a full report. If triage passes, run `/validate` for the full 4-gate check, then `/report`.
+Use this before spending time writing a full report. If triage passes, run
+`/validate` for the full 4-gate check, then `/report`.
 
 ## Usage
 
@@ -65,7 +66,8 @@ you must prove it across identities:
 - Fresh session repro
 - Anonymous vs authenticated delta
 
-Blank answers fail this check. If you cannot prove cross-account impact, kill it.
+Blank answers fail this check. If you cannot prove cross-account impact, kill
+it.
 
 ### Common N/A classes
 
@@ -117,8 +119,10 @@ If you can't build the chain today → KILL IT.
 
 - "Q1 fails — no HTTP request yet"
 - "Q4 fails — requires admin access"
-- "Q7 fails — open redirect alone is not submittable. Chain it with OAuth theft first."
+- "Q7 fails — open redirect alone is not submittable. Chain it with OAuth theft
+  first."
 
 **DOWNGRADE:**
 
-- "Q6 — you have 200 status but not actual other-user data. Reproduce with two accounts and show victim's PII in the response before reporting."
+- "Q6 — you have 200 status but not actual other-user data. Reproduce with two
+  accounts and show victim's PII in the response before reporting."

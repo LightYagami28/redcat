@@ -1,26 +1,36 @@
 # Example: WAF / IP-Reputation Rotation Walkthrough
 
-End-to-end template for the case where your egress IP is on a WAF denylist at engagement start (or burns mid-hunt). Replace `target.example.com` with the real in-scope host.
+End-to-end template for the case where your egress IP is on a WAF denylist at
+engagement start (or burns mid-hunt). Replace `target.example.com` with the real
+in-scope host.
 
 ## Scenario
 
-Engagement boots. Director runs baseline reachability probe on the first in-scope target:
+Engagement boots. Director runs baseline reachability probe on the first
+in-scope target:
 
 ```bash
 ccurl recon HEAD https://target.example.com/
 ```
 
-Response: `403 Forbidden`, body contains `Access Denied` + `Reference #18.<hex>.<unix>.<hex>`, `Server: AkamaiGHost`. Director then probes a second unrelated in-scope target:
+Response: `403 Forbidden`, body contains `Access Denied` + `Reference
+#18.<hex>.<unix>.<hex>`, `Server: AkamaiGHost`. Director then probes a second
+unrelated in-scope target:
 
 ```bash
 ccurl recon HEAD https://other-target.example.com/
 ```
 
-Response: `403`, body `<title>...Cloudflare...</title>` + `cf-mitigated: block`. Two distinct CDNs blocking on cold visits from the same host → host-IP reputation issue, not target-specific.
+Response: `403`, body `<title>...Cloudflare...</title>` + `cf-mitigated: block`.
+Two distinct CDNs blocking on cold visits from the same host → host-IP
+reputation issue, not target-specific.
 
 ## Decision: ip-change reset
 
-Verify it isn't rate-limit (host is freshly booted, no prior requests — eliminates rate-limit by definition). Verify it isn't geo (target serves US/global, host is in a normal region). Both 403s are reputation-based. Trigger `ip-change`.
+Verify it isn't rate-limit (host is freshly booted, no prior requests —
+eliminates rate-limit by definition). Verify it isn't geo (target serves
+US/global, host is in a normal region). Both 403s are reputation-based. Trigger
+`ip-change`.
 
 ## Pre-flight (operator-confirmable)
 
@@ -30,7 +40,9 @@ mullvad account get           # confirm account active + expiry future-dated
 openhunt ip status             # baseline (likely disconnected)
 ```
 
-ROE check: confirm program permits VPN exit-IP change. Most programs allow Mullvad; some prohibit anonymizing proxies — if prohibited, escalate to operator for residential-proxy path instead.
+ROE check: confirm program permits VPN exit-IP change. Most programs allow
+Mullvad; some prohibit anonymizing proxies — if prohibited, escalate to operator
+for residential-proxy path instead.
 
 ## First flip
 
@@ -63,11 +75,13 @@ ccurl recon HEAD https://other-target.example.com/
 
 ### Case A: both return 200/301/302
 
-Reputation reset worked. Proceed with hunt. Log the exit IP + country to engagement notes for finding reproducibility.
+Reputation reset worked. Proceed with hunt. Log the exit IP + country to
+engagement notes for finding reproducibility.
 
 ### Case B: one or both still blocked
 
-Mullvad's US relay providers (e.g. M247 / Tzulo) may also be on the WAF denylist. Cycle:
+Mullvad's US relay providers (e.g. M247 / Tzulo) may also be on the WAF
+denylist. Cycle:
 
 ```bash
 openhunt ip is              # 1984 ehf — Iceland, often clean ASN
@@ -92,7 +106,8 @@ Do not cycle indefinitely — 2-3 attempts and escalate.
 
 ## Hunt
 
-Once at least one country flip recovers baseline access, run the normal pipeline:
+Once at least one country flip recovers baseline access, run the normal
+pipeline:
 
 - Caido proxy traffic routes through Mullvad
 - ccurl probes route through Mullvad
@@ -100,12 +115,17 @@ Once at least one country flip recovers baseline access, run the normal pipeline
 
 ## Finding write-up notes
 
-If a finding is filed during a rotation session, include in the reproduction notes:
+If a finding is filed during a rotation session, include in the reproduction
+notes:
 
-1. **Exit-IP context** — Mullvad relay hostname + IP at the time of the finding (from `mullvad status --json`)
+1. **Exit-IP context** — Mullvad relay hostname + IP at the time of the finding
+   (from `mullvad status --json`)
 2. **Why rotated** — the original block signature (CDN + reference code)
-3. **Country chosen** — and rationale (latency, ASN reputation, owned-relay preference)
-4. **Caveat for triager** — "host's natural IP was WAF-blocked; finding reproduced from Mullvad <country> exit. Triager may need similar exit-IP positioning."
+3. **Country chosen** — and rationale (latency, ASN reputation, owned-relay
+   preference)
+4. **Caveat for triager** — "host's natural IP was WAF-blocked; finding
+   reproduced from Mullvad <country> exit. Triager may need similar exit-IP
+   positioning."
 
 ## Cleanup
 
@@ -125,6 +145,11 @@ VPN status
 
 ## When this template doesn't apply
 
-- Block decays after 60s cool-off → rate-limit, not reputation. IP rotation won't help; back off / reduce request rate.
-- Block only on specific target (other in-scope targets pass) → target-specific WAF rule (e.g., path-based, header-based), not host-IP reputation. Investigate the rule trigger; rotation will not help.
-- Block keyed on TLS fingerprint (JA3/JA4) or User-Agent rather than IP → no rotation fixes this. Investigate non-IP fingerprinting (`caido-mode` for traffic capture + replay with adjusted fingerprint).
+- Block decays after 60s cool-off → rate-limit, not reputation. IP rotation
+  won't help; back off / reduce request rate.
+- Block only on specific target (other in-scope targets pass) → target-specific
+  WAF rule (e.g., path-based, header-based), not host-IP reputation. Investigate
+  the rule trigger; rotation will not help.
+- Block keyed on TLS fingerprint (JA3/JA4) or User-Agent rather than IP → no
+  rotation fixes this. Investigate non-IP fingerprinting (`caido-mode` for
+  traffic capture + replay with adjusted fingerprint).

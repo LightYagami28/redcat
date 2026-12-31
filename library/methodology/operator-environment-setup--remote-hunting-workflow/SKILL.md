@@ -22,14 +22,20 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 
 # Remote Hunting Workflow
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
-- When you need to control Claude hunting sessions from mobile or remote locations.
-- When testing multiple targets simultaneously and need organized workspace management.
+- When you need to control Claude hunting sessions from mobile or remote
+  locations.
+- When testing multiple targets simultaneously and need organized workspace
+  management.
 - When setting up a VPS as a persistent hunting environment that runs 24/7.
-- When configuring `dangerouslySkipPermissions` safely without exposing sensitive data.
+- When configuring `dangerouslySkipPermissions` safely without exposing
+  sensitive data.
 
 ## Prerequisites
 
@@ -54,7 +60,8 @@ source_url: "http://www.youtube.com/watch?v=qTX9u-EsjmM"
 
 ### Mode 1: Local Desktop (Primary — 50% usage)
 
-The simplest setup. Run Claude Code CLI in your terminal alongside your browser and Burp/Kaido.
+The simplest setup. Run Claude Code CLI in your terminal alongside your browser
+and Burp/Kaido.
 
 ```
 Terminal Layout:
@@ -79,7 +86,8 @@ Terminal Layout:
 
 ### Mode 2: Discord Bot for Remote Hunting
 
-Set up a Discord bot on your VPS that wraps Claude Code CLI. Send hacking commands from your phone.
+Set up a Discord bot on your VPS that wraps Claude Code CLI. Send hacking
+commands from your phone.
 
 ```typescript
 // discord-claude-bot/index.ts
@@ -145,7 +153,8 @@ console.log("🤖 Discord Claude Bot running...");
 
 **Setup steps:**
 
-1. Create Discord bot at [discord.dev](https://discord.com/developers/applications)
+1. Create Discord bot at
+   [discord.dev](https://discord.com/developers/applications)
 2. Create a private server with channel `#hunting`
 3. Set environment variables on VPS:
 
@@ -302,7 +311,9 @@ flowchart TD
 
 ## References
 
-- Source: [Critical Thinking Ep. 166](http://www.youtube.com/watch?v=qTX9u-EsjmM)
+- Source: [Critical Thinking Ep.
+  166](http://www.youtube.com/watch?v=qTX9u-EsjmM)
 - tmux Cheat Sheet: [https://tmuxcheatsheet.com/](https://tmuxcheatsheet.com/)
 - Discord.js Docs: [https://discord.js.org/](https://discord.js.org/)
-- Claude CLI Permissions: [https://docs.anthropic.com/en/docs/claude-code](https://docs.anthropic.com/en/docs/claude-code)
+- Claude CLI Permissions:
+  [https://docs.anthropic.com/en/docs/claude-code](https://docs.anthropic.com/en/docs/claude-code)

@@ -2,9 +2,13 @@
 
 ## Overview
 
-AI/ML platforms accepting user URLs/paths for training data ingestion, model loading, dataset references, log retrieval = overlooked traversal surface. Platform resolving against local FS → traverse out of expected dir → arbitrary file read.
+AI/ML platforms accepting user URLs/paths for training data ingestion, model
+loading, dataset references, log retrieval = overlooked traversal surface.
+Platform resolving against local FS → traverse out of expected dir → arbitrary
+file read.
 
-Surface broader than traditional web apps: training data load, pre-trained model load, fine-tuning, export/download, log display — each = distinct entry point.
+Surface broader than traditional web apps: training data load, pre-trained model
+load, fine-tuning, export/download, log display — each = distinct entry point.
 
 Severity: P2–P3 (arbitrary file read on AI infra, potential cred exfil).
 
@@ -54,7 +58,9 @@ Authorization: Bearer <token>
 }
 ```
 
-**Error-message oracle:** random garbage → generic 400/404; traversal sequence → verbose OS `FileNotFoundError` with absolute resolved path. Behavioral diff confirms server-side resolution before any file readable.
+**Error-message oracle:** random garbage → generic 400/404; traversal sequence →
+verbose OS `FileNotFoundError` with absolute resolved path. Behavioral diff
+confirms server-side resolution before any file readable.
 
 **Exploit flow:**
 
@@ -128,16 +134,22 @@ Content-Type: application/json
 ### Tools
 
 - Caido Replay for manual path manipulation + response comparison
-- Caido Automate with `directory_traversal.txt` and `traversals-8-deep-exotic-encoding.txt`
+- Caido Automate with `directory_traversal.txt` and
+  `traversals-8-deep-exotic-encoding.txt`
 - Monitor response length changes — successful reads produce distinct body size
 
 ---
 
 ## Key Takeaways
 
-1. Training data `path` params = file-read primitives. Any API accepting "load" path = server-side file-open call.
-2. Use error-message differentiation as oracle — different error class for traversal vs. non-traversal confirms resolution.
+1. Training data `path` params = file-read primitives. Any API accepting "load"
+   path = server-side file-open call.
+2. Use error-message differentiation as oracle — different error class for
+   traversal vs. non-traversal confirms resolution.
 3. Training logs = out-of-band exfil when API doesn't return contents directly.
-4. Audit each feature: training ingest, model upload, export/download, log retrieval, pre-trained model.
-5. Encoding variants matter: URL-encoding, double-encoding, slash-mangling bypass naive `../` filters.
-6. AI infra holds high-value secrets — cloud creds, API keys in env vars, SSH keys.
+4. Audit each feature: training ingest, model upload, export/download, log
+   retrieval, pre-trained model.
+5. Encoding variants matter: URL-encoding, double-encoding, slash-mangling
+   bypass naive `../` filters.
+6. AI infra holds high-value secrets — cloud creds, API keys in env vars, SSH
+   keys.

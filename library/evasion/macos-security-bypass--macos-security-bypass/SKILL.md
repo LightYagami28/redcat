@@ -12,9 +12,14 @@ description: >-
 
 Before going deep, consider loading:
 
-- [macos-process-injection](../macos-process-injection/SKILL.md) when you need dylib injection, XPC exploitation, or Electron abuse after achieving initial access
-- [linux-privilege-escalation](../linux-privilege-escalation/SKILL.md) for Unix-layer privesc techniques that also apply to macOS (SUID, cron, writable paths)
-- [linux-security-bypass](../linux-security-bypass/SKILL.md) for shared Unix security bypass concepts
+- [macos-process-injection](../macos-process-injection/SKILL.md) when you need
+  dylib injection, XPC exploitation, or Electron abuse after achieving initial
+  access
+- [linux-privilege-escalation](../linux-privilege-escalation/SKILL.md) for
+  Unix-layer privesc techniques that also apply to macOS (SUID, cron, writable
+  paths)
+- [linux-security-bypass](../linux-security-bypass/SKILL.md) for shared Unix
+  security bypass concepts
 
 ### Advanced Reference
 
@@ -28,7 +33,8 @@ Also load [TCC_BYPASS_MATRIX.md](./TCC_BYPASS_MATRIX.md) when you need:
 
 ## 1. TCC (TRANSPARENCY, CONSENT, CONTROL) OVERVIEW
 
-TCC is macOS's permission framework controlling access to sensitive resources (camera, microphone, contacts, full disk access, etc.).
+TCC is macOS's permission framework controlling access to sensitive resources
+(camera, microphone, contacts, full disk access, etc.).
 
 ### 1.1 TCC Database Locations
 
@@ -57,7 +63,8 @@ sqlite3 ~/Library/Application\ Support/com.apple.TCC/TCC.db \
 
 ### 1.3 Known TCC Bypass Patterns
 
-**Terminal / iTerm FDA inheritance**: Terminal.app granted FDA → any command run inherits FDA → read any file.
+**Terminal / iTerm FDA inheritance**: Terminal.app granted FDA → any command run
+inherits FDA → read any file.
 
 ```bash
 # If Terminal has FDA, this reads protected files directly
@@ -65,7 +72,8 @@ cat ~/Library/Mail/V*/MailData/Envelope\ Index
 cat ~/Library/Messages/chat.db
 ```
 
-**Finder automation**: Automate Finder (lower permission bar) to access files in protected locations.
+**Finder automation**: Automate Finder (lower permission bar) to access files in
+protected locations.
 
 ```applescript
 tell application "Finder"
@@ -74,15 +82,18 @@ tell application "Finder"
 end tell
 ```
 
-**System Preferences / System Settings injection**: Inject into a process that already has TCC permissions by writing to its Application Scripts folder.
+**System Preferences / System Settings injection**: Inject into a process that
+already has TCC permissions by writing to its Application Scripts folder.
 
-**MDM profile abuse**: PPPC profiles can pre-approve TCC permissions. Rogue MDM enrollment or compromised MDM server → push PPPC payload.
+**MDM profile abuse**: PPPC profiles can pre-approve TCC permissions. Rogue MDM
+enrollment or compromised MDM server → push PPPC payload.
 
 ---
 
 ## 2. GATEKEEPER BYPASS
 
-Gatekeeper blocks unsigned or unnotarized apps from executing. Core enforcement depends on the `com.apple.quarantine` extended attribute.
+Gatekeeper blocks unsigned or unnotarized apps from executing. Core enforcement
+depends on the `com.apple.quarantine` extended attribute.
 
 ### 2.1 Quarantine Attribute Removal
 
@@ -135,7 +146,8 @@ App launched
 
 ## 3. SIP (SYSTEM INTEGRITY PROTECTION)
 
-SIP restricts root from modifying protected system locations, loading unsigned kernel extensions, and debugging system processes.
+SIP restricts root from modifying protected system locations, loading unsigned
+kernel extensions, and debugging system processes.
 
 ### 3.1 SIP-Protected Locations
 
@@ -179,7 +191,8 @@ csrutil enable --without fs # Partial disable (risky)
 
 ## 4. SANDBOX ESCAPE
 
-macOS sandboxing (App Sandbox, via `sandbox-exec` or entitlements) restricts app access to filesystem, network, and IPC.
+macOS sandboxing (App Sandbox, via `sandbox-exec` or entitlements) restricts app
+access to filesystem, network, and IPC.
 
 ### 4.1 Office Sandbox Escape Patterns
 
@@ -203,8 +216,10 @@ macOS sandboxing (App Sandbox, via `sandbox-exec` or entitlements) restricts app
 ### 4.3 Browser Sandbox
 
 - Chromium: Multi-process model, renderer is sandboxed, browser process is not
-- Safari: WebContent process sandboxed, parent Safari process has more privileges
-- Exploit chain: renderer RCE → sandbox escape (via IPC bug to browser process) → system access
+- Safari: WebContent process sandboxed, parent Safari process has more
+  privileges
+- Exploit chain: renderer RCE → sandbox escape (via IPC bug to browser process)
+  → system access
 
 ---
 
@@ -234,7 +249,8 @@ spctl --assess --type execute /path/to/app   # Gatekeeper assessment
 
 ### 5.3 Hardened Runtime Bypass
 
-Hardened Runtime prevents: DYLD env vars, debugging, unsigned memory execution. Bypasses:
+Hardened Runtime prevents: DYLD env vars, debugging, unsigned memory execution.
+Bypasses:
 
 - Find entitled apps that weaken Hardened Runtime (`disable-library-validation`)
 - Exploit JIT-entitled apps (browsers, VMs) for unsigned code execution

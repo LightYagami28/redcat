@@ -154,7 +154,8 @@
 ### 不可直接降噪的场景
 
 - 命中出现在生产 bundle 或 source map
-- 命中出现在 webpack runtime 引用、server_present_unloaded、orphan/stale 独立 chunk 或旧 chunk 中
+- 命中出现在 webpack runtime 引用、server_present_unloaded、orphan/stale 独立 chunk 或旧
+  chunk 中
 - 命中出现在请求头、登录参数、下载接口、初始化配置附近
 - 命中与账号、密码、token、路径组合出现
 - 命中可被拼接成完整 URL 或调用链
@@ -168,4 +169,5 @@
 - 服务器可访问但当前浏览器未加载的独立 chunk/旧 chunk。
 - `.js.map` 的 `sourcesContent`。
 
-如果 `password:"Aa123456@"` 只存在于 `pages-login-routers-bindMobile.<hash>.js` 这类未加载独立 chunk，仍按默认口令/硬编码密码线索输出。
+如果 `password:"Aa123456@"` 只存在于 `pages-login-routers-bindMobile.<hash>.js`
+这类未加载独立 chunk，仍按默认口令/硬编码密码线索输出。

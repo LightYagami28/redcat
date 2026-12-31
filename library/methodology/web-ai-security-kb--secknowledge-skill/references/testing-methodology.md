@@ -595,4 +595,5 @@ AI → Web 攻击链:
 
 ---
 
-*方法论版本: v1.0 | 融合: 先知5600+文档 × WooYun 88,636案例 × GAARM 150+风险 × OWASP LLM/Agentic AI/WSTG 三大框架 × 常用 200+安全测试用例*
+*方法论版本: v1.0 | 融合: 先知5600+文档 × WooYun 88,636案例 × GAARM 150+风险 × OWASP
+LLM/Agentic AI/WSTG 三大框架 × 常用 200+安全测试用例*

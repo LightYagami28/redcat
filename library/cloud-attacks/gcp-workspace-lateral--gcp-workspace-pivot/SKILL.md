@@ -10,26 +10,31 @@ metadata:
 
 > **放弃之前，先谷歌一下如何解决这个问题。**
 
-GCP 与 Google Workspace 同属 Google Cloud 生态，二者通过 IAM 和 OAuth 深度绑定。当攻击者拿到 GCP Service Account 或 Project 权限后，若目标组织同时使用 Google Workspace（原 G Suite），就可能从云基础设施穿越到企业办公系统——直接访问全员邮件、文件、日历、通讯录乃至管理控制台。
+GCP 与 Google Workspace 同属 Google Cloud 生态，二者通过 IAM 和 OAuth 深度绑定。当攻击者拿到 GCP
+Service Account 或 Project 权限后，若目标组织同时使用 Google Workspace（原 G
+Suite），就可能从云基础设施穿越到企业办公系统——直接访问全员邮件、文件、日历、通讯录乃至管理控制台。
 
 **为什么这个穿越如此致命**：
 
 - **影响面极大**：一个配置了 Domain-Wide Delegation（DWD）的 Service Account 可冒充组织内任意用户
 - **权限升级无感知**：DWD 滥用不需要目标用户交互或确认，被冒充的用户完全无感
 - **数据价值极高**：企业邮件（Gmail）、共享文件（Drive）、会议日程（Calendar）、组织架构（Admin Directory）全部可被访问
-- **攻击路径隐蔽**：通过 Service Account 生成的 OAuth Token 访问 Workspace API，不同于用户直接登录，很多组织缺少对此类访问的监控
+- **攻击路径隐蔽**：通过 Service Account 生成的 OAuth Token 访问 Workspace
+  API，不同于用户直接登录，很多组织缺少对此类访问的监控
 
 ## 深入参考
 
 识别到具体 Workspace 后渗透场景后，加载参考文档获取完整技术细节：
 
-- Workspace 各服务后渗透操作（Gmail/Drive/Calendar/Admin Directory/Chat）与持久化技术 → 读 [references/workspace-post-exploit.md](references/workspace-post-exploit.md)
+- Workspace 各服务后渗透操作（Gmail/Drive/Calendar/Admin Directory/Chat）与持久化技术 → 读
+  [references/workspace-post-exploit.md](references/workspace-post-exploit.md)
 
 ## 核心概念：Domain-Wide Delegation（DWD）
 
 ### DWD 是什么
 
-Domain-Wide Delegation 是 Google Workspace 的一项功能，允许 GCP Service Account 代表 Workspace 域内的任意用户访问 Google API。其工作流程：
+Domain-Wide Delegation 是 Google Workspace 的一项功能，允许 GCP Service Account 代表
+Workspace 域内的任意用户访问 Google API。其工作流程：
 
 ```
 1. Service Account 使用私钥签署 JWT（声明要冒充的用户和请求的 OAuth scope）
@@ -237,7 +242,9 @@ curl -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   "https://www.googleapis.com/drive/v3/files"
 ```
 
-**高级手法**：修改 `google-cloud-sdk/lib/googlecloudsdk/core/config.py` 中的 `CLOUDSDK_SCOPES`，注入额外的 OAuth Scope（如 `https://www.googleapis.com/auth/drive`），下次用户登录时 Token 自动携带该 Scope。
+**高级手法**：修改 `google-cloud-sdk/lib/googlecloudsdk/core/config.py` 中的
+`CLOUDSDK_SCOPES`，注入额外的 OAuth Scope（如
+`https://www.googleapis.com/auth/drive`），下次用户登录时 Token 自动携带该 Scope。
 
 ## Workspace 数据窃取速查
 
@@ -308,7 +315,8 @@ gcloud iam service-accounts describe \
 # 注意：此步骤只能手动操作，无法通过 API 完成
 ```
 
-**关键发现**：DWD 的 OAuth Client ID 是全局的，**跨组织 DWD** 是可行的——攻击者 GCP 项目的 SA 可以被配置为目标 Workspace 组织的委托身份。只需要目标 Workspace 的 Super Admin 访问权限即可完成配置。
+**关键发现**：DWD 的 OAuth Client ID 是全局的，**跨组织 DWD** 是可行的——攻击者 GCP 项目的 SA 可以被配置为目标
+Workspace 组织的委托身份。只需要目标 Workspace 的 Super Admin 访问权限即可完成配置。
 
 ## 推荐工具
 

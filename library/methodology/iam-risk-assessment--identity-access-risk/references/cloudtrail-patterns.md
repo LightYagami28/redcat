@@ -29,7 +29,8 @@ userAgent: "Boto3/1.x.x Python/3.x" (headless CLI tool, not console)
 sourceIPAddress: external/unusual IP
 ```
 
-This pattern = attacker has created persistent access — urgency escalates to critical.
+This pattern = attacker has created persistent access — urgency escalates to
+critical.
 
 ## Pattern 3: Defense Evasion (T+20 to T+30 min)
 
@@ -42,7 +43,8 @@ eventNames: [
 ]
 ```
 
-If any of these appear: incident severity automatically escalates to SEV1. The attacker is now actively removing your ability to detect and respond.
+If any of these appear: incident severity automatically escalates to SEV1. The
+attacker is now actively removing your ability to detect and respond.
 
 ## Pattern 4: Privilege Escalation via Role Assumption Chain
 
@@ -51,7 +53,9 @@ Account A: sts:AssumeRole → Role in Account B
 Account B: sts:AssumeRole → Role in Account C (admin)
 ```
 
-Multi-hop AssumeRole chains are a classic SolarWinds/APT technique to obscure the original compromised identity and elevate to admin without directly modifying any IAM policy.
+Multi-hop AssumeRole chains are a classic SolarWinds/APT technique to obscure
+the original compromised identity and elevate to admin without directly
+modifying any IAM policy.
 
 ## Pattern 5: Data Exfiltration Precursor
 

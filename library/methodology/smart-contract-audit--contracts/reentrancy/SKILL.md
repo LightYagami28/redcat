@@ -8,8 +8,10 @@ description: Hunt and validate reentrancy bugs — classic cross-function, same-
 ## Variants
 
 1. **Classic** — external call before state update (The DAO)
-2. **Cross-function** — A calls out, reentered into B which reads/writes A's state
-3. **Read-only** — view function reads stale state during reentrancy, consumed by a second contract making decisions
+2. **Cross-function** — A calls out, reentered into B which reads/writes A's
+   state
+3. **Read-only** — view function reads stale state during reentrancy, consumed
+   by a second contract making decisions
 4. **Cross-contract** — same attack pattern across protocol boundaries
 5. **ERC777 / ERC1155 hook** — `onERC*Received` callback re-enters
 

@@ -34,15 +34,32 @@ severity_boost:
 
 # T1563.002 RDP Hijacking
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 > **Sub-technique of:** T1563
 
 ## High-Level Description
 
-Adversaries may hijack a legitimate user’s remote desktop session to move laterally within an environment. Remote desktop is a common feature in operating systems. It allows a user to log into an interactive session with a system desktop graphical user interface on a remote system. Microsoft refers to its implementation of the Remote Desktop Protocol (RDP) as Remote Desktop Services (RDS).
+Adversaries may hijack a legitimate user’s remote desktop session to move
+laterally within an environment. Remote desktop is a common feature in operating
+systems. It allows a user to log into an interactive session with a system
+desktop graphical user interface on a remote system. Microsoft refers to its
+implementation of the Remote Desktop Protocol (RDP) as Remote Desktop Services
+(RDS).
 
-Adversaries may perform RDP session hijacking which involves stealing a legitimate user's remote session. Typically, a user is notified when someone else is trying to steal their session. With System permissions and using Terminal Services Console, `c:\windows\system32\tscon.exe [session number to be stolen]`, an adversary can hijack a session without the need for credentials or prompts to the user. This can be done remotely or locally and with active or disconnected sessions. It can also lead to Remote System Discovery and Privilege Escalation by stealing a Domain Admin or higher privileged account session. All of this can be done by using native Windows commands, but it has also been added as a feature in red teaming tools.
+Adversaries may perform RDP session hijacking which involves stealing a
+legitimate user's remote session. Typically, a user is notified when someone
+else is trying to steal their session. With System permissions and using
+Terminal Services Console, `c:\windows\system32\tscon.exe [session number to be
+stolen]`, an adversary can hijack a session without the need for credentials or
+prompts to the user. This can be done remotely or locally and with active or
+disconnected sessions. It can also lead to Remote System Discovery and Privilege
+Escalation by stealing a Domain Admin or higher privileged account session. All
+of this can be done by using native Windows commands, but it has also been added
+as a feature in red teaming tools.
 
 ## Kill Chain Phase
 
@@ -61,11 +78,16 @@ Adversaries may perform RDP session hijacking which involves stealing a legitima
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: RDP hijacking
 
-[RDP hijacking](https://medium.com/@networksecurity/rdp-hijacking-how-to-hijack-rds-and-remoteapp-sessions-transparently-to-move-through-an-da2a1e73a5f6) - how to hijack RDS and RemoteApp sessions transparently to move through an organization
+[RDP
+hijacking](https://medium.com/@networksecurity/rdp-hijacking-how-to-hijack-rds-and-remoteapp-sessions-transparently-to-move-through-an-da2a1e73a5f6)
+- how to hijack RDS and RemoteApp sessions transparently to move through an
+organization
 
 **Supported Platforms:** windows
 **Elevation Required:** Yes
@@ -80,11 +102,15 @@ net start sesshijack
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to RDP Hijacking by examining the target platforms (Windows).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to RDP Hijacking by examining the target platforms (Windows).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1563.002 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1563.002 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -94,11 +120,14 @@ Use remote desktop gateways.
 
 ### M1030 Network Segmentation
 
-Enable firewall rules to block RDP traffic between network security zones within a network.
+Enable firewall rules to block RDP traffic between network security zones within
+a network.
 
 ### M1028 Operating System Configuration
 
-Change GPOs to define shorter timeouts sessions and maximum amount of time any single session can be active. Change GPOs to specify the maximum amount of time that a disconnected session stays active on the RD session host server.
+Change GPOs to define shorter timeouts sessions and maximum amount of time any
+single session can be active. Change GPOs to specify the maximum amount of time
+that a disconnected session stays active on the RD session host server.
 
 ### M1018 User Account Management
 
@@ -106,7 +135,8 @@ Limit remote user permissions if remote access is necessary.
 
 ### M1047 Audit
 
-Audit the Remote Desktop Users group membership regularly. Remove unnecessary accounts and groups from Remote Desktop Users groups.
+Audit the Remote Desktop Users group membership regularly. Remove unnecessary
+accounts and groups from Remote Desktop Users groups.
 
 ### M1042 Disable or Remove Feature or Program
 
@@ -114,7 +144,8 @@ Disable the RDP service if it is unnecessary.
 
 ### M1026 Privileged Account Management
 
-Consider removing the local Administrators group from the list of groups allowed to log in through RDP.
+Consider removing the local Administrators group from the list of groups allowed
+to log in through RDP.
 
 ## Detection
 
@@ -134,9 +165,13 @@ Consider removing the local Administrators group from the list of groups allowed
 
 ## References
 
-- [RDP Hijacking Medium](https://medium.com/@networksecurity/rdp-hijacking-how-to-hijack-rds-and-remoteapp-sessions-transparently-to-move-through-an-da2a1e73a5f6)
-- [RDP Hijacking Korznikov](http://www.korznikov.com/2017/03/0-day-or-feature-privilege-escalation.html)
-- [TechNet Remote Desktop Services](https://technet.microsoft.com/en-us/windowsserver/ee236407.aspx)
+- [RDP Hijacking
+  Medium](https://medium.com/@networksecurity/rdp-hijacking-how-to-hijack-rds-and-remoteapp-sessions-transparently-to-move-through-an-da2a1e73a5f6)
+- [RDP Hijacking
+  Korznikov](http://www.korznikov.com/2017/03/0-day-or-feature-privilege-escalation.html)
+- [TechNet Remote Desktop
+  Services](https://technet.microsoft.com/en-us/windowsserver/ee236407.aspx)
 - [Kali Redsnarf](https://github.com/nccgroup/redsnarf)
-- [Atomic Red Team - T1563.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1563.002)
+- [Atomic Red Team -
+  T1563.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1563.002)
 - [MITRE ATT&CK - T1563.002](https://attack.mitre.org/techniques/T1563/002)

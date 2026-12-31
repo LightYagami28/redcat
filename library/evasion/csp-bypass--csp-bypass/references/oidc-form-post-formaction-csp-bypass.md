@@ -2,12 +2,17 @@
 
 ## Overview
 
-OIDC `response_mode=form_post` → HTML w/ form auto-submitting tokens to relying party callback. IdP reflects `state` param unsanitized into hidden input `value` → attacker injects `formaction` on submit button. `formaction` = pure HTML, not restricted by `script-src` → token-bearing form POSTs to attacker → ATO at any RP using this IdP.
+OIDC `response_mode=form_post` → HTML w/ form auto-submitting tokens to relying
+party callback. IdP reflects `state` param unsanitized into hidden input `value`
+→ attacker injects `formaction` on submit button. `formaction` = pure HTML, not
+restricted by `script-src` → token-bearing form POSTs to attacker → ATO at any
+RP using this IdP.
 
 ## Indicators of Vulnerability
 
 - OIDC endpoint supports `response_mode=form_post`
-- `state`, `nonce`, or other URL params reflected verbatim inside HTML attr values
+- `state`, `nonce`, or other URL params reflected verbatim inside HTML attr
+  values
 - CSP has `script-src` restrictions but lacks `form-action` directive
 - Template literal/string concatenation builds form HTML w/o output encoding
 
@@ -49,9 +54,11 @@ OIDC `response_mode=form_post` → HTML w/ form auto-submitting tokens to relyin
      &response_mode=form_post
    ```
 
-4. Victim authenticates → IdP issues form_post HTML w/ injected button alongside token fields.
+4. Victim authenticates → IdP issues form_post HTML w/ injected button alongside
+   token fields.
 
-5. Victim clicks injected button → browser POSTs form (incl `id_token`, `code`, `state`) to attacker.
+5. Victim clicks injected button → browser POSTs form (incl `id_token`, `code`,
+   `state`) to attacker.
 
 6. Attacker receives token → authenticates to RP as victim.
 
@@ -88,16 +95,24 @@ id_token=eyJhbGciOiJS...&state=...&code=...
 
 ## Validation
 
-**CONFIRM** — Inject `state="><b>XSS_MARKER</b>` → `<b>XSS_MARKER</b>` renders as bold → HTML injection confirmed.
+**CONFIRM** — Inject `state="><b>XSS_MARKER</b>` → `<b>XSS_MARKER</b>` renders
+as bold → HTML injection confirmed.
 
-**EXPLOIT** — Host listener (`nc -lvnp 80`). Walk through auth + click injected button → verify POST w/ `id_token`/`code`.
+**EXPLOIT** — Host listener (`nc -lvnp 80`). Walk through auth + click injected
+button → verify POST w/ `id_token`/`code`.
 
-**POC** — Take captured `id_token`/`code`, submit to legit RP callback → authenticated session → ATO.
+**POC** — Take captured `id_token`/`code`, submit to legit RP callback →
+authenticated session → ATO.
 
 ## Key Takeaways
 
-- `formaction` on `<button>`/`<input type="submit">` overrides parent `<form action>` — CSP `script-src` doesn't restrict.
-- Mitigating directive = `form-action`, not `script-src`. Absence leaves all form submissions unrestricted.
-- Any OIDC/OAuth building form_post via template literals w/o output encoding = exploitable.
-- Requires 1 victim click; for zero-click, test if `action` URL on `<form>` injectable.
-- Applies to `nonce`, `redirect_uri`, all reflected OIDC params in form_post — not just `state`.
+- `formaction` on `<button>`/`<input type="submit">` overrides parent `<form
+  action>` — CSP `script-src` doesn't restrict.
+- Mitigating directive = `form-action`, not `script-src`. Absence leaves all
+  form submissions unrestricted.
+- Any OIDC/OAuth building form_post via template literals w/o output encoding =
+  exploitable.
+- Requires 1 victim click; for zero-click, test if `action` URL on `<form>`
+  injectable.
+- Applies to `nonce`, `redirect_uri`, all reflected OIDC params in form_post —
+  not just `state`.

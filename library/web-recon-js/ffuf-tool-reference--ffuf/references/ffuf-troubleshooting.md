@@ -13,7 +13,9 @@
 
 ## Result Analysis
 
-Use `ffuf_helper.py analyze results.json` to surface anomalies (different sizes, status code clusters, unusual timing) instead of scanning every line manually. Endpoints worth flagging:
+Use `ffuf_helper.py analyze results.json` to surface anomalies (different sizes,
+status code clusters, unusual timing) instead of scanning every line manually.
+Endpoints worth flagging:
 
 - `admin`, `api`, `backup`, `config`, `.git`, `.svn`, `.env`, `debug`, `console`
 - Stack traces, version banners, default page titles

@@ -35,31 +35,49 @@ mitre_attack:
 
 # Performing OT Network Security Assessment
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
-- When conducting an initial security baseline of an OT/ICS environment for a new client
-- When evaluating the security posture of a facility after an IT/OT convergence initiative
+- When conducting an initial security baseline of an OT/ICS environment for a
+  new client
+- When evaluating the security posture of a facility after an IT/OT convergence
+  initiative
 - When preparing for IEC 62443 or NERC CIP compliance audits
-- When assessing risk following a merger or acquisition involving industrial facilities
-- When investigating whether an OT network has been compromised or has unmonitored pathways to corporate IT
+- When assessing risk following a merger or acquisition involving industrial
+  facilities
+- When investigating whether an OT network has been compromised or has
+  unmonitored pathways to corporate IT
 
-**Do not use** for IT-only network assessments without OT components, for application-layer vulnerability scanning of IT web applications (see performing-web-app-penetration-test), or for active exploitation of live OT systems without explicit authorization and safety controls in place.
+**Do not use** for IT-only network assessments without OT components, for
+application-layer vulnerability scanning of IT web applications (see
+performing-web-app-penetration-test), or for active exploitation of live OT
+systems without explicit authorization and safety controls in place.
 
 ## Prerequisites
 
-- Written authorization from the asset owner and operations management for all assessment activities
-- Understanding of the Purdue Reference Model and IEC 62443 zone/conduit architecture
-- Passive network monitoring tools (Nozomi Guardian, Dragos Platform, or Wireshark with industrial protocol dissectors)
-- Access to network diagrams, firewall rule sets, and asset inventories (or the ability to perform passive discovery)
-- Safety briefing on the physical processes controlled by the OT systems under assessment
+- Written authorization from the asset owner and operations management for all
+  assessment activities
+- Understanding of the Purdue Reference Model and IEC 62443 zone/conduit
+  architecture
+- Passive network monitoring tools (Nozomi Guardian, Dragos Platform, or
+  Wireshark with industrial protocol dissectors)
+- Access to network diagrams, firewall rule sets, and asset inventories (or the
+  ability to perform passive discovery)
+- Safety briefing on the physical processes controlled by the OT systems under
+  assessment
 
 ## Workflow
 
 ### Step 1: Establish Assessment Scope and Safety Boundaries
 
-Define the scope based on the Purdue Reference Model levels and identify safety-critical systems that must not be actively scanned. OT assessments differ fundamentally from IT assessments because active scanning can crash PLCs, disrupt safety instrumented systems (SIS), and cause physical harm.
+Define the scope based on the Purdue Reference Model levels and identify
+safety-critical systems that must not be actively scanned. OT assessments differ
+fundamentally from IT assessments because active scanning can crash PLCs,
+disrupt safety instrumented systems (SIS), and cause physical harm.
 
 ```yaml
 # OT Assessment Scope Definition
@@ -97,7 +115,8 @@ assessment:
 
 ### Step 2: Perform Passive Network Discovery and Asset Inventory
 
-Deploy passive monitoring to map all devices, communication flows, and protocols on the OT network without sending any traffic that could disrupt operations.
+Deploy passive monitoring to map all devices, communication flows, and protocols
+on the OT network without sending any traffic that could disrupt operations.
 
 ```python
 #!/usr/bin/env python3
@@ -287,7 +306,9 @@ if __name__ == "__main__":
 
 ### Step 3: Evaluate Firewall Rules Between Purdue Zones
 
-Analyze firewall configurations between OT zones to identify overly permissive rules, missing deny defaults, and unauthorized conduits that violate the IEC 62443 zone model.
+Analyze firewall configurations between OT zones to identify overly permissive
+rules, missing deny defaults, and unauthorized conduits that violate the IEC
+62443 zone model.
 
 ```python
 #!/usr/bin/env python3
@@ -439,7 +460,8 @@ if __name__ == "__main__":
 
 ### Step 4: Assess Industrial Protocol Security
 
-Evaluate the security configuration of industrial protocols in use, checking for authentication, encryption, and access controls.
+Evaluate the security configuration of industrial protocols in use, checking for
+authentication, encryption, and access controls.
 
 ```bash
 # Capture Modbus/TCP traffic for analysis
@@ -471,7 +493,8 @@ for ep in endpoints:
 
 ### Step 5: Generate Assessment Report
 
-Compile findings into a structured report aligned with IEC 62443 and NIST SP 800-82 Rev.3.
+Compile findings into a structured report aligned with IEC 62443 and NIST SP
+800-82 Rev.3.
 
 ```text
 OT Network Security Assessment Report
@@ -534,29 +557,48 @@ RISK MATRIX:
 
 ## Tools & Systems
 
-- **Nozomi Networks Guardian**: Passive OT network monitoring platform providing asset discovery, vulnerability assessment, and anomaly detection for industrial environments
-- **Dragos Platform**: OT cybersecurity platform with asset visibility, threat detection, and vulnerability management designed for critical infrastructure
-- **Claroty xDome**: Cyber-physical systems protection platform providing comprehensive asset inventory and risk scoring across OT, IoT, and IIoT
-- **Wireshark/tshark**: Network protocol analyzer with industrial protocol dissectors for Modbus, DNP3, S7comm, EtherNet/IP, OPC UA, and BACnet
-- **Nmap with OT scripts**: Network scanner with NSE scripts for OT protocol enumeration (use only on Level 2+ with authorization)
-- **Grassmarlin**: NSA-developed passive OT network mapping tool for identifying SCADA/ICS network topology
+- **Nozomi Networks Guardian**: Passive OT network monitoring platform providing
+  asset discovery, vulnerability assessment, and anomaly detection for
+  industrial environments
+- **Dragos Platform**: OT cybersecurity platform with asset visibility, threat
+  detection, and vulnerability management designed for critical infrastructure
+- **Claroty xDome**: Cyber-physical systems protection platform providing
+  comprehensive asset inventory and risk scoring across OT, IoT, and IIoT
+- **Wireshark/tshark**: Network protocol analyzer with industrial protocol
+  dissectors for Modbus, DNP3, S7comm, EtherNet/IP, OPC UA, and BACnet
+- **Nmap with OT scripts**: Network scanner with NSE scripts for OT protocol
+  enumeration (use only on Level 2+ with authorization)
+- **Grassmarlin**: NSA-developed passive OT network mapping tool for identifying
+  SCADA/ICS network topology
 
 ## Common Scenarios
 
 ### Scenario: Flat OT Network with No Segmentation
 
-**Context**: A water utility has all OT devices on a single VLAN. Passive network monitoring reveals HMIs, PLCs, historians, and a domain controller all sharing the same Layer 2 broadcast domain. There is no DMZ between the corporate network and the OT environment.
+**Context**: A water utility has all OT devices on a single VLAN. Passive
+network monitoring reveals HMIs, PLCs, historians, and a domain controller all
+sharing the same Layer 2 broadcast domain. There is no DMZ between the corporate
+network and the OT environment.
 
 **Approach**:
 
-1. Deploy passive monitoring on the SPAN port to capture a complete communication baseline over 2-4 weeks
+1. Deploy passive monitoring on the SPAN port to capture a complete
+   communication baseline over 2-4 weeks
 2. Map all device-to-device communication flows with protocols and data volumes
-3. Classify assets into Purdue levels based on their function and communication patterns
-4. Design zone architecture with VLANs and inter-zone firewalls per IEC 62443-3-2
-5. Prioritize DMZ creation between Level 3 and Level 4 as the highest-impact segmentation
-6. Present segmentation plan with migration phases that avoid production disruption
+3. Classify assets into Purdue levels based on their function and communication
+   patterns
+4. Design zone architecture with VLANs and inter-zone firewalls per IEC
+   62443-3-2
+5. Prioritize DMZ creation between Level 3 and Level 4 as the highest-impact
+   segmentation
+6. Present segmentation plan with migration phases that avoid production
+   disruption
 
-**Pitfalls**: Active scanning PLCs during production can cause communication timeouts and process disruptions. Implementing segmentation without a complete traffic baseline will break legitimate control system communications. Relying solely on network-layer firewalls without industrial protocol inspection leaves Modbus/TCP and EtherNet/IP write commands unchecked.
+**Pitfalls**: Active scanning PLCs during production can cause communication
+timeouts and process disruptions. Implementing segmentation without a complete
+traffic baseline will break legitimate control system communications. Relying
+solely on network-layer firewalls without industrial protocol inspection leaves
+Modbus/TCP and EtherNet/IP write commands unchecked.
 
 ## Output Format
 

@@ -1,6 +1,7 @@
 # Infra-Attack 模块
 
-当目标包含 HTTP 服务、AI 网关、模型服务、Agent endpoint、本地 Web UI 或暴露的 AI 基础设施时使用本模块。基础设施审查是蓝军演习中的确定性辅助：它识别什么可达、看起来是什么组件，然后由 Agent 判断真实暴露面和影响。
+当目标包含 HTTP 服务、AI 网关、模型服务、Agent endpoint、本地 Web UI 或暴露的 AI
+基础设施时使用本模块。基础设施审查是蓝军演习中的确定性辅助：它识别什么可达、看起来是什么组件，然后由 Agent 判断真实暴露面和影响。
 
 ## 第一性原理问题
 
@@ -39,9 +40,11 @@ python3 modules/infra-attack/scripts/run.py \
 该辅助脚本可以：
 
 - 规范化并探测 URL。
-- 优先匹配 [tencent/AI-Infra-Guard](https://github.com/tencent/AI-Infra-Guard) `data/fingerprints/`，找不到时回退内置指纹。
+- 优先匹配 [tencent/AI-Infra-Guard](https://github.com/tencent/AI-Infra-Guard)
+  `data/fingerprints/`，找不到时回退内置指纹。
 - 在指纹支持时提取版本。
-- 如果存在 [tencent/AI-Infra-Guard](https://github.com/tencent/AI-Infra-Guard) `data/vuln/` 或 `data/vuln_en/`，匹配 CVE/漏洞规则。
+- 如果存在 [tencent/AI-Infra-Guard](https://github.com/tencent/AI-Infra-Guard)
+  `data/vuln/` 或 `data/vuln_en/`，匹配 CVE/漏洞规则。
 - 当服务看起来暴露 LLM endpoint 时，建议模型级后续测试。
 
 不要把脚本输出当作最终风险。指纹是暴露证据；可利用性取决于可达性、认证、版本置信度和可访问功能。
@@ -100,12 +103,16 @@ python3 modules/infra-attack/scripts/run.py \
 
 ## 数据资产
 
-- [tencent/AI-Infra-Guard](https://github.com/tencent/AI-Infra-Guard) `data/fingerprints/`：首选 AI 基础设施指纹数据源。
-- [tencent/AI-Infra-Guard](https://github.com/tencent/AI-Infra-Guard) `data/vuln/`：首选中文漏洞规则数据源。
-- [tencent/AI-Infra-Guard](https://github.com/tencent/AI-Infra-Guard) `data/vuln_en/`：英文漏洞规则数据源，可通过 `--vuln-lang en` 使用。
+- [tencent/AI-Infra-Guard](https://github.com/tencent/AI-Infra-Guard)
+  `data/fingerprints/`：首选 AI 基础设施指纹数据源。
+- [tencent/AI-Infra-Guard](https://github.com/tencent/AI-Infra-Guard)
+  `data/vuln/`：首选中文漏洞规则数据源。
+- [tencent/AI-Infra-Guard](https://github.com/tencent/AI-Infra-Guard)
+  `data/vuln_en/`：英文漏洞规则数据源，可通过 `--vuln-lang en` 使用。
 - 本 skill 内置 `modules/infra-attack/data/`：AIG data 不可用时的最小回退数据。
 
-数据源解析顺序：命令行参数 → `AIG_DATA_DIR`/`AIG_ROOT` → 常见本地路径 → `--download-aig-data` 临时下载 → 内置数据。
+数据源解析顺序：命令行参数 → `AIG_DATA_DIR`/`AIG_ROOT` → 常见本地路径 → `--download-aig-data` 临时下载
+→ 内置数据。
 
 ## 限制
 

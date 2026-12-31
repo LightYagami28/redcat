@@ -32,7 +32,10 @@ triggers:
 
 # Web Surface Enumeration
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > Sub-skill of `offensive-osint`. Load `osint-methodology` for pipeline and triage context.
 > Authorized targets only.
@@ -41,31 +44,46 @@ triggers:
 
 ## BEHAVIORAL CONTRACT
 
-**When triggered:** Web surface enumeration, Swagger/OpenAPI/GraphQL discovery, endpoint probing, email security analysis, vendor fingerprinting, documentation leak hunting, or subdomain takeover assessment is needed.
+**When triggered:** Web surface enumeration, Swagger/OpenAPI/GraphQL discovery,
+endpoint probing, email security analysis, vendor fingerprinting, documentation
+leak hunting, or subdomain takeover assessment is needed.
 
 **Execute:**
 
-1. For each alive webapp, probe the Swagger/OpenAPI paths (§1) and GraphQL paths (§2).
+1. For each alive webapp, probe the Swagger/OpenAPI paths (§1) and GraphQL paths
+   (§2).
 2. Check high-risk ports (§3) against Shodan/naabu results.
 3. Audit security headers (§4) — escalate per sensitive-path rules.
 4. Run always-on HTTP checks (§5) with listed match logic.
 5. Probe JS guess-paths (§6) and extract endpoints via regex tiers (§7).
-6. Check for internal-host leakage (§8) in JS bodies, sourcesContent, APK strings.
-7. Audit email security posture (§9): parse SPF/DMARC/DKIM/BIMI/MTA-STS/TLS-RPT/DNSSEC, map severity, infer SaaS tenants from TXT records, extract DMARC vendor and MX-based IdP.
-8. Fingerprint vendor products (§10) — cross-reference with CISA KEV for severity escalation.
+6. Check for internal-host leakage (§8) in JS bodies, sourcesContent, APK
+   strings.
+7. Audit email security posture (§9): parse
+   SPF/DMARC/DKIM/BIMI/MTA-STS/TLS-RPT/DNSSEC, map severity, infer SaaS tenants
+   from TXT records, extract DMARC vendor and MX-based IdP.
+8. Fingerprint vendor products (§10) — cross-reference with CISA KEV for
+   severity escalation.
 9. Assess subdomain takeover risk (§11) using provider fingerprints.
 10. Enumerate cloud buckets (§12) using permutation arsenal.
 11. Check documentation/wiki leak paths (§13).
-12. Query API endpoints (§14) for Wayback CDX, Postman workspace search, and Stack Exchange OSINT.
-13. For each finding, assign severity per the inline tables and emit per `osint-methodology` §3 schema.
+12. Query API endpoints (§14) for Wayback CDX, Postman workspace search, and
+    Stack Exchange OSINT.
+13. For each finding, assign severity per the inline tables and emit per
+    `osint-methodology` §3 schema.
 
 **Output:** Per-finding results using `osint-methodology` §3 schema.
 
-**Severity rules:** Swagger/OpenAPI without auth = HIGH. GraphQL introspection without auth = HIGH. Vendor product matching KEV CVE = CRITICAL. Missing HSTS on login page = HIGH (escalated from MEDIUM).
+**Severity rules:** Swagger/OpenAPI without auth = HIGH. GraphQL introspection
+without auth = HIGH. Vendor product matching KEV CVE = CRITICAL. Missing HSTS on
+login page = HIGH (escalated from MEDIUM).
 
-**Gating rules:** Authorized targets only. Detection-aware: if 429s or WAF blocks appear during probing, follow `osint-methodology` §6.4 back-off ladder.
+**Gating rules:** Authorized targets only. Detection-aware: if 429s or WAF
+blocks appear during probing, follow `osint-methodology` §6.4 back-off ladder.
 
-**Chain to:** Load `secrets-and-dorks` for secret scanning of discovered JS/API specs. Load `analysis-and-reporting` for endpoint interest scoring (score >= 70 gets attack-path hint). Feed discovered email security gaps to `people-breach-intel`.
+**Chain to:** Load `secrets-and-dorks` for secret scanning of discovered JS/API
+specs. Load `analysis-and-reporting` for endpoint interest scoring (score >= 70
+gets attack-path hint). Feed discovered email security gaps to
+`people-breach-intel`.
 
 ---
 
@@ -112,7 +130,8 @@ playground subscriptions graphql/console api/v1/graphql
 ```
 
 - Introspection without auth → **HIGH** `OPEN_GRAPHQL_API`.
-- Field-suggestion enumeration (server "did you mean" on typo'd fields) → MEDIUM (re-derive partial schema even when introspection is disabled).
+- Field-suggestion enumeration (server "did you mean" on typo'd fields) → MEDIUM
+  (re-derive partial schema even when introspection is disabled).
 - Batched queries (`[...]` request body) → MEDIUM (rate-limit bypass).
 
 ---
@@ -193,7 +212,8 @@ Probe on every alive webapp (in addition to scraped `<script src=...>`):
 /assets/index.js
 ```
 
-For every found JS, also try `<jsfile>.map` for sourcemap leaks (HIGH `INFO_DISCLOSURE`).
+For every found JS, also try `<jsfile>.map` for sourcemap leaks (HIGH
+`INFO_DISCLOSURE`).
 
 ---
 
@@ -219,7 +239,8 @@ Three tiers, run in order on every JS body + every sourcesContent[] blob:
 \bhttps?://[A-Za-z0-9.\-]+\.[A-Za-z]{2,}(?::\d+)?[/A-Za-z0-9_\-./{}\[\]?=&%:#]*
 ```
 
-Dedup on `(method, normalized-path-template)` where the template replaces `/123/` with `/{id}/`.
+Dedup on `(method, normalized-path-template)` where the template replaces
+`/123/` with `/{id}/`.
 
 ---
 
@@ -245,7 +266,8 @@ Run on every JS body + sourcesContent + APK strings + manifest:
 \b[A-Za-z0-9\-]+\.[A-Za-z0-9\-]+\.svc(?:\.cluster\.local)?\b
 ```
 
-Each match → MEDIUM `INFO_DISCLOSURE`. Aggregate per host: if many matches share the same internal subdomain, that's a recon seed for any future internal phase.
+Each match → MEDIUM `INFO_DISCLOSURE`. Aggregate per host: if many matches share
+the same internal subdomain, that's a recon seed for any future internal phase.
 
 ---
 
@@ -258,12 +280,17 @@ dig +short TXT "_dmarc.${D}"
 dig +short MX "${D}"
 ```
 
-**SPF parsing:** `-all` = strict; `~all` = softfail (spoofs land in spam); `?all` = permissive.
-SPF `include:` reveals SaaS tenants: `_spf.google.com` → Google Workspace; `spf.protection.outlook.com` → M365; `sendgrid.net` → SendGrid; `_spf.atlassian.net` → Atlassian Cloud.
+**SPF parsing:** `-all` = strict; `~all` = softfail (spoofs land in spam);
+`?all` = permissive.
+SPF `include:` reveals SaaS tenants: `_spf.google.com` → Google Workspace;
+`spf.protection.outlook.com` → M365; `sendgrid.net` → SendGrid;
+`_spf.atlassian.net` → Atlassian Cloud.
 
-**DMARC severity:** `p=none` → MEDIUM; `p=quarantine pct<100` → LOW; `p=reject` + strict alignment → no finding.
+**DMARC severity:** `p=none` → MEDIUM; `p=quarantine pct<100` → LOW; `p=reject`
++ strict alignment → no finding.
 
-**DMARC reporting-vendor inference:** When the DMARC record contains `rua=` or `ruf=` mailto addresses, the reporting vendor can be inferred from the domain:
+**DMARC reporting-vendor inference:** When the DMARC record contains `rua=` or
+`ruf=` mailto addresses, the reporting vendor can be inferred from the domain:
 
 | Vendor domain    | Vendor                  |
 | ---------------- | ----------------------- |
@@ -280,7 +307,8 @@ SPF `include:` reveals SaaS tenants: `_spf.google.com` → Google Workspace; `sp
 dig +short TXT "_dmarc.${D}" | grep -oP 'rua=mailto:\K[^;]+'
 ```
 
-This is INFO-level intel, not a finding — it reveals the target's email security vendor stack.
+This is INFO-level intel, not a finding — it reveals the target's email security
+vendor stack.
 
 **DKIM common selectors:**
 
@@ -290,7 +318,8 @@ for selector in default google selector1 selector2 mail email k1 dkim s1 s2 amaz
 done
 ```
 
-**BIMI check:** BIMI presence signals mature email auth (SPF + DMARC + DKIM all enforced).
+**BIMI check:** BIMI presence signals mature email auth (SPF + DMARC + DKIM all
+enforced).
 
 ```bash
 dig +short TXT "default._bimi.${D}"
@@ -307,7 +336,8 @@ curl -sS "https://mta-sts.${D}/.well-known/mta-sts.txt"
 # Look for mode: enforce | testing | none
 ```
 
-`mode: enforce` → no finding. `mode: testing` → INFO. Absent with MX records present → LOW.
+`mode: enforce` → no finding. `mode: testing` → INFO. Absent with MX records
+present → LOW.
 
 **TLS-RPT check:** Complements MTA-STS with TLS failure reporting.
 
@@ -337,7 +367,8 @@ $D = "target.example"
 "=== MX ==="; Resolve-DnsName $D -Type MX -EA SilentlyContinue | Select NameExchange,Preference
 ```
 
-**MX-to-IdP / mail-host inference:** MX records reveal the email hosting provider, which often implies the identity provider.
+**MX-to-IdP / mail-host inference:** MX records reveal the email hosting
+provider, which often implies the identity provider.
 
 ```bash
 dig +short MX "${D}" | sort -n
@@ -352,7 +383,9 @@ dig +short MX "${D}" | sort -n
 | `mx*.zoho.com`                  | Zoho Mail                            |
 | `*.messagelabs.com`             | Broadcom/Symantec                    |
 
-Cross-reference: if MX → M365, load `identity-fabric` for Entra enum. If MX → Google, check Google Workspace OIDC. Severity: INFO (infrastructure intel, not a finding).
+Cross-reference: if MX → M365, load `identity-fabric` for Entra enum. If MX →
+Google, check Google Workspace OIDC. Severity: INFO (infrastructure intel, not a
+finding).
 
 ---
 
@@ -416,7 +449,8 @@ CNAME targets + "available for claim" response signatures:
 | Brightcove       | `*.brightcovegallery.com`                                                                  | Not found                                                |
 | Smugmug          | various                                                                                    | Not found                                                |
 
-For full per-provider detection signatures + edge cases, use SubdomainX or Subzy/Subjack against a freshly-fetched fingerprint database.
+For full per-provider detection signatures + edge cases, use SubdomainX or
+Subzy/Subjack against a freshly-fetched fingerprint database.
 
 ---
 
@@ -485,7 +519,9 @@ Azure Blob:
 https://{candidate}.blob.core.windows.net/
 ```
 
-**Probe technique:** HEAD first → 200/301 = exists, 403 = exists private, 404 = skip. On exists, GET root → if XML/JSON listing returns, **CRITICAL** `PUBLIC_CLOUD_BUCKET`.
+**Probe technique:** HEAD first → 200/301 = exists, 403 = exists private, 404 =
+skip. On exists, GET root → if XML/JSON listing returns, **CRITICAL**
+`PUBLIC_CLOUD_BUCKET`.
 
 ---
 
@@ -517,7 +553,9 @@ site:atlassian.net "{target}"
 | ----------- | ------------------------------------------------------------------------------------------- | ------ |
 | Wayback CDX | `<https://web.archive.org/cdx/search/cdx?url={domain}/*&output=json&fl=timestamp,original`> | GET    |
 
-**Wayback pivot when JS returns empty:** If `*.js` CDX queries return no results (common on brochure-ware or legacy sites), pivot to legacy server-side extensions:
+**Wayback pivot when JS returns empty:** If `*.js` CDX queries return no results
+(common on brochure-ware or legacy sites), pivot to legacy server-side
+extensions:
 
 ```bash
 for ext in asp php jsp cfm aspx cgi pl; do
@@ -525,7 +563,9 @@ for ext in asp php jsp cfm aspx cgi pl; do
 done | sort -u
 ```
 
-Legacy endpoints often reveal admin panels, forgotten upload forms, and deprecated APIs that still resolve. Cross-reference discovered paths with `§5` always-on HTTP checks.
+Legacy endpoints often reveal admin panels, forgotten upload forms, and
+deprecated APIs that still resolve. Cross-reference discovered paths with `§5`
+always-on HTTP checks.
 | Postman search | `<https://www.postman.com/_api/ws/proxy`> | POST (body: `{"service":"search","method":"POST","path":"/search-all","body":{"queryIndices":["collaboration.workspace"],"queryText":"{domain}","size":100}}`) |
 | StackExchange | `<https://api.stackexchange.com/2.3/search/advanced?site=stackoverflow.com&q={domain}&filter=withbody`> | GET |
 
@@ -534,9 +574,14 @@ Legacy endpoints often reveal admin panels, forgotten upload forms, and deprecat
 Follow the shared run-contract instructions in `../_shared/run-contract.md`.
 
 - Contract skill identifier: `web-surface`.
-- Consume `skill_request` version 1 and produce `skill_result` version 1 when participating in an Outrider run.
-- Use evidence IDs for all claims; do not cite unregistered local paths as claim evidence.
+- Consume `skill_request` version 1 and produce `skill_result` version 1 when
+  participating in an Outrider run.
+- Use evidence IDs for all claims; do not cite unregistered local paths as claim
+  evidence.
 - Discoveries are observations and do not expand scope or approval.
-- Do not claim final finding validation; use `finding_candidate` only when a human-reviewed candidate should be handed off.
-- Do not directly edit `manifest.json`, `scope.yaml`, `run.jsonl`, `evidence.jsonl`, or `approvals.jsonl`.
-- Use policy-gated MCP with the explicit `run_dir`; the Python control layer and MCP boundary must reevaluate current controls.
+- Do not claim final finding validation; use `finding_candidate` only when a
+  human-reviewed candidate should be handed off.
+- Do not directly edit `manifest.json`, `scope.yaml`, `run.jsonl`,
+  `evidence.jsonl`, or `approvals.jsonl`.
+- Use policy-gated MCP with the explicit `run_dir`; the Python control layer and
+  MCP boundary must reevaluate current controls.

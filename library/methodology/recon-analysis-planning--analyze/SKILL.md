@@ -4,16 +4,22 @@ description: "Analyze recon output with AI to suggest high-value targets and att
 disable-model-invocation: false
 ---
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 AI-powered analysis of recon data for: $ARGUMENTS
 
 ## Process
 
 1. Read all recon data: `ls recon/` and read key files
-2. Read brain data: `uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py brief $ARGUMENTS`
-3. Read tech stack intel: `uv run python3 $CLAUDE_PROJECT_DIR/tools/intel_engine.py suggest <detected-stack>`
-4. Read hacktivity patterns: `uv run python3 $CLAUDE_PROJECT_DIR/tools/intel_engine.py analyze`
+2. Read brain data: `uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py brief
+   $ARGUMENTS`
+3. Read tech stack intel: `uv run python3
+   $CLAUDE_PROJECT_DIR/tools/intel_engine.py suggest <detected-stack>`
+4. Read hacktivity patterns: `uv run python3
+   $CLAUDE_PROJECT_DIR/tools/intel_engine.py analyze`
 
 ## Analysis Tasks (do all of these)
 
@@ -62,15 +68,28 @@ Recommendation: /hunt target.com --vuln-class [best bet]
 
 ## Top-Tier Operator Addendum
 
-Treat `/analyze` as a thesis generator, not a summary command. The output must make the next hour of hunting obvious.
+Treat `/analyze` as a thesis generator, not a summary command. The output must
+make the next hour of hunting obvious.
 
 1. Build a weighted table before recommending anything:
-   - `asset_value`: revenue, PII, admin, secrets, infrastructure, tenant boundary
-   - `exploit_likelihood`: stack age, exposed methods, auth complexity, parser surface, prior bug class fit
-   - `novelty`: low hacktivity overlap, new endpoint, changed JS, unusual integration, weak vendor pattern
-   - `proof_path`: exact request needed to prove impact, required accounts, required evidence artifact
-   - `policy_friction`: rate limits, forbidden data access, third-party scope, credential validation rules
-2. Prefer attack paths with a short proof path over impressive theory. A boring IDOR with two accounts and a readback beats a speculative SSRF with no egress signal.
-3. Include negative evidence. If `/api/admin/*` looks valuable but all routes are 403 with no differential, say that and explain what would change the ranking.
-4. Separate `P1 now`, `P2 if time`, and `Kill for this session`. Top-tier analysis saves time by deleting tempting dead ends.
-5. Every recommendation must name the next command and the exact first test: `/hunt target --vuln-class idor` plus the endpoint pair, account pair, and field to compare.
+   - `asset_value`: revenue, PII, admin, secrets, infrastructure, tenant
+     boundary
+   - `exploit_likelihood`: stack age, exposed methods, auth complexity, parser
+     surface, prior bug class fit
+   - `novelty`: low hacktivity overlap, new endpoint, changed JS, unusual
+     integration, weak vendor pattern
+   - `proof_path`: exact request needed to prove impact, required accounts,
+     required evidence artifact
+   - `policy_friction`: rate limits, forbidden data access, third-party scope,
+     credential validation rules
+2. Prefer attack paths with a short proof path over impressive theory. A boring
+   IDOR with two accounts and a readback beats a speculative SSRF with no egress
+   signal.
+3. Include negative evidence. If `/api/admin/*` looks valuable but all routes
+   are 403 with no differential, say that and explain what would change the
+   ranking.
+4. Separate `P1 now`, `P2 if time`, and `Kill for this session`. Top-tier
+   analysis saves time by deleting tempting dead ends.
+5. Every recommendation must name the next command and the exact first test:
+   `/hunt target --vuln-class idor` plus the endpoint pair, account pair, and
+   field to compare.

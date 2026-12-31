@@ -7,7 +7,8 @@ description: How to enumerate and abuse Microsoft SQL Server in Active Directory
 
 > Google how to solve the problem before giving up.
 
-A skill for enumerating and exploiting Microsoft SQL Server in Active Directory environments.
+A skill for enumerating and exploiting Microsoft SQL Server in Active Directory
+environments.
 
 ## When to Use This Skill
 
@@ -23,7 +24,8 @@ Use this skill when:
 
 ### Using MSSQLPwner (Python)
 
-MSSQLPwner is based on impacket and supports Kerberos authentication and link chain attacks.
+MSSQLPwner is based on impacket and supports Kerberos authentication and link
+chain attacks.
 
 ```bash
 # Interactive mode with Windows authentication
@@ -140,7 +142,8 @@ exec xp_cmdshell 'powershell -w hidden -enc [base64_payload]'
 
 ## Trusted Links Abuse
 
-Trusted database links allow you to execute queries on linked servers using the trust relationship. These can be chained across forest trusts.
+Trusted database links allow you to execute queries on linked servers using the
+trust relationship. These can be chained across forest trusts.
 
 ### Finding Trusted Links
 
@@ -217,7 +220,8 @@ exploit
 
 ## Local Privilege Escalation
 
-The MSSQL service account typically has `SeImpersonatePrivilege`, allowing impersonation attacks.
+The MSSQL service account typically has `SeImpersonatePrivilege`, allowing
+impersonation attacks.
 
 ### SweetPotato Technique
 

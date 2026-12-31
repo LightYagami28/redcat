@@ -2,24 +2,39 @@
 
 ## Overview
 
-SaaS data platforms supporting user-defined ETL transformation scripts in serverless environments may allow those scripts to issue outbound HTTP requests back to the platform's own public source API. Without real-time rate limiting, recursion detection, or self-reference prevention, single trigger request can produce exponential amplification — 10 million+ invocations under two minutes. Constitutes both Denial-of-Wallet attack against platform and, if ETL script includes outbound requests to third-party target, on-demand distributed DDoS.
+SaaS data platforms supporting user-defined ETL transformation scripts in
+serverless environments may allow those scripts to issue outbound HTTP requests
+back to the platform's own public source API. Without real-time rate limiting,
+recursion detection, or self-reference prevention, single trigger request can
+produce exponential amplification — 10 million+ invocations under two minutes.
+Constitutes both Denial-of-Wallet attack against platform and, if ETL script
+includes outbound requests to third-party target, on-demand distributed DDoS.
 
 ## Indicators of Vulnerability
 
-- Platform exposes public-facing source/ingest API that ETL scripts can authenticate against using same API key user holds
+- Platform exposes public-facing source/ingest API that ETL scripts can
+  authenticate against using same API key user holds
 - Custom ETL scripts can make arbitrary outbound HTTP requests
-- Rate limits enforced on monthly/billing-period basis, not in real-time per API key
-- Serverless runtime triggered via API Gateway (not SNS/SQS/Lambda-to-Lambda) — AWS Lambda's built-in recursion detection **does not fire** for API Gateway invocations
+- Rate limits enforced on monthly/billing-period basis, not in real-time per API
+  key
+- Serverless runtime triggered via API Gateway (not SNS/SQS/Lambda-to-Lambda) —
+  AWS Lambda's built-in recursion detection **does not fire** for API Gateway
+  invocations
 - Free-tier sign-up available without billing info → zero-cost attack initiation
-- Platform event count dashboard shows rapid growth after single trigger (50K → 250K events within seconds)
+- Platform event count dashboard shows rapid growth after single trigger (50K →
+  250K events within seconds)
 
 ## Exploitation Methodology
 
 1. **Register free-tier account.** Confirm no billing information required.
 
-2. **Identify ETL scripting interface.** Locate feature allowing custom JavaScript transformation functions. Confirm outbound `fetch`/HTTP calls permitted within script sandbox.
+2. **Identify ETL scripting interface.** Locate feature allowing custom
+   JavaScript transformation functions. Confirm outbound `fetch`/HTTP calls
+   permitted within script sandbox.
 
-3. **Determine self-referencing path.** Single test request to `api.target.example.com/v1/source` with valid Bearer token confirms 200 response — establishes feedback loop.
+3. **Determine self-referencing path.** Single test request to
+   `api.target.example.com/v1/source` with valid Bearer token confirms 200
+   response — establishes feedback loop.
 
 4. **Probe real-time rate limiting.**
 
@@ -34,7 +49,8 @@ SaaS data platforms supporting user-defined ETL transformation scripts in server
    # No 429 responses = real-time enforcement absent
    ```
 
-5. **Deploy recursive ETL script.** N=2 per invocation produces exponential growth:
+5. **Deploy recursive ETL script.** N=2 per invocation produces exponential
+   growth:
 
    ```javascript
    async function transform(event) {
@@ -57,11 +73,17 @@ SaaS data platforms supporting user-defined ETL transformation scripts in server
    }
    ```
 
-6. **Fire initial trigger.** Single POST to source API starts loop. Observe event statistics dashboard — exponential growth confirms recursion active.
+6. **Fire initial trigger.** Single POST to source API starts loop. Observe
+   event statistics dashboard — exponential growth confirms recursion active.
 
-7. **(Optional) Weaponize for external DDoS.** Add outbound request to arbitrary external target within ETL script. Every recursive invocation sends request to `target.example.com` from cloud provider's distributed IPs — IP-based blocking ineffective.
+7. **(Optional) Weaponize for external DDoS.** Add outbound request to arbitrary
+   external target within ETL script. Every recursive invocation sends request
+   to `target.example.com` from cloud provider's distributed IPs — IP-based
+   blocking ineffective.
 
-8. **(Optional) Enumerate sandbox for escape.** List packages in ETL sandbox. Identify outdated libraries with known code injection CVEs. Successful escape enables raw TCP/UDP/ICMP, converting amplified pool into full botnet.
+8. **(Optional) Enumerate sandbox for escape.** List packages in ETL sandbox.
+   Identify outdated libraries with known code injection CVEs. Successful escape
+   enables raw TCP/UDP/ICMP, converting amplified pool into full botnet.
 
 ## Example Requests and Responses
 
@@ -103,7 +125,9 @@ X-Request-Id: burst-test-<n>
 
 ### CONFIRM
 
-Send single ETL script invocation calling back to source API once (N=1). Confirm dashboard shows exactly 2 total events (original + recursive). Proves feedback path without triggering amplification.
+Send single ETL script invocation calling back to source API once (N=1). Confirm
+dashboard shows exactly 2 total events (original + recursive). Proves feedback
+path without triggering amplification.
 
 ### EXPLOIT
 
@@ -128,8 +152,13 @@ For external DDoS: 10M+ invocations → ~83,000 requests/second to victim from d
 
 ## Key Takeaways
 
-- AWS Lambda recursion detection scoped to SNS/SQS/Lambda-to-Lambda only; API Gateway entry points receive no built-in protection.
-- Monthly quota enforcement is not substitute for real-time rate limiting — attacker can exhaust year's quota in two minutes.
-- Denial-of-Wallet is asymmetric: attacker pays nothing (free tier); platform incurs full serverless compute cost.
+- AWS Lambda recursion detection scoped to SNS/SQS/Lambda-to-Lambda only; API
+  Gateway entry points receive no built-in protection.
+- Monthly quota enforcement is not substitute for real-time rate limiting —
+  attacker can exhaust year's quota in two minutes.
+- Denial-of-Wallet is asymmetric: attacker pays nothing (free tier); platform
+  incurs full serverless compute cost.
 - User-controlled code execution + scalable serverless = high-risk combination.
-- Mitigations: real-time per-key rate limits; explicit blocking of self-referencing calls; recursion depth tracking via propagated request headers (e.g., `X-Recursion-Depth`).
+- Mitigations: real-time per-key rate limits; explicit blocking of
+  self-referencing calls; recursion depth tracking via propagated request
+  headers (e.g., `X-Recursion-Depth`).

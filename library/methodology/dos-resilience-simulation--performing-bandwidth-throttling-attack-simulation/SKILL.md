@@ -31,17 +31,27 @@ mitre_attack:
 ---
 # Performing Bandwidth Throttling Attack Simulation
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
-- Testing application resilience to degraded network conditions during authorized security assessments
-- Validating QoS policies detect and mitigate unauthorized traffic shaping on the network
-- Simulating network slowloris-style attacks that degrade bandwidth rather than causing complete outages
-- Assessing the impact of bandwidth-based attacks on VoIP, video conferencing, and real-time applications
-- Testing network monitoring tools' ability to detect abnormal bandwidth utilization patterns
+- Testing application resilience to degraded network conditions during
+  authorized security assessments
+- Validating QoS policies detect and mitigate unauthorized traffic shaping on
+  the network
+- Simulating network slowloris-style attacks that degrade bandwidth rather than
+  causing complete outages
+- Assessing the impact of bandwidth-based attacks on VoIP, video conferencing,
+  and real-time applications
+- Testing network monitoring tools' ability to detect abnormal bandwidth
+  utilization patterns
 
-**Do not use** on production networks without authorization and a maintenance window, for causing denial-of-service conditions, or against critical infrastructure without safety controls.
+**Do not use** on production networks without authorization and a maintenance
+window, for causing denial-of-service conditions, or against critical
+infrastructure without safety controls.
 
 ## Prerequisites
 
@@ -268,33 +278,49 @@ iperf3 -c 10.10.20.10 -t 10 -f m -p 5201
 
 ## Tools & Systems
 
-- **tc/netem**: Linux kernel traffic control and network emulation framework for simulating bandwidth limitations and network degradation
-- **iperf3**: Network bandwidth measurement tool for establishing baselines and measuring the impact of throttling
-- **Bettercap**: Network attack framework used for establishing MITM position to intercept and throttle traffic
-- **Scapy**: Python packet manipulation for crafting custom traffic patterns and connection exhaustion simulations
-- **NetFlow/sFlow**: Network flow monitoring protocols for detecting abnormal bandwidth utilization patterns
+- **tc/netem**: Linux kernel traffic control and network emulation framework for
+  simulating bandwidth limitations and network degradation
+- **iperf3**: Network bandwidth measurement tool for establishing baselines and
+  measuring the impact of throttling
+- **Bettercap**: Network attack framework used for establishing MITM position to
+  intercept and throttle traffic
+- **Scapy**: Python packet manipulation for crafting custom traffic patterns and
+  connection exhaustion simulations
+- **NetFlow/sFlow**: Network flow monitoring protocols for detecting abnormal
+  bandwidth utilization patterns
 
 ## Common Scenarios
 
 ### Scenario: Testing VoIP System Resilience to Bandwidth Degradation
 
-**Context**: A company relies on SIP-based VoIP for business communications. The security team needs to assess how VoIP quality degrades under various network attack conditions and at what point calls become unusable. The testing is authorized on a dedicated VoIP test VLAN.
+**Context**: A company relies on SIP-based VoIP for business communications. The
+security team needs to assess how VoIP quality degrades under various network
+attack conditions and at what point calls become unusable. The testing is
+authorized on a dedicated VoIP test VLAN.
 
 **Approach**:
 
-1. Establish baseline call quality using iperf3 UDP tests measuring jitter (<30ms) and packet loss (<1%) on the VoIP VLAN
+1. Establish baseline call quality using iperf3 UDP tests measuring jitter
+   (<30ms) and packet loss (<1%) on the VoIP VLAN
 2. Set up MITM position between VoIP endpoints using ARP spoofing
-3. Progressively introduce latency (50ms, 100ms, 200ms, 500ms) using netem and measure MOS (Mean Opinion Score) at each level
+3. Progressively introduce latency (50ms, 100ms, 200ms, 500ms) using netem and
+   measure MOS (Mean Opinion Score) at each level
 4. Introduce packet loss (1%, 3%, 5%, 10%) and measure call quality degradation
-5. Throttle bandwidth from 1 Mbps to 100 Kbps to determine the minimum usable bandwidth for G.711 codec (requires 87.2 Kbps)
-6. Verify that QoS policies on the network prioritize VoIP traffic and restore quality when throttling affects the shared link
-7. Document the degradation thresholds and recommend minimum QoS guarantees for the VoIP VLAN
+5. Throttle bandwidth from 1 Mbps to 100 Kbps to determine the minimum usable
+   bandwidth for G.711 codec (requires 87.2 Kbps)
+6. Verify that QoS policies on the network prioritize VoIP traffic and restore
+   quality when throttling affects the shared link
+7. Document the degradation thresholds and recommend minimum QoS guarantees for
+   the VoIP VLAN
 
 **Pitfalls**:
 
-- Forgetting to remove tc rules after testing, leaving bandwidth limitations in place on the test network
-- Testing at rates too low, causing complete call failure instead of measurable degradation
-- Not accounting for VoIP codec differences -- G.711 requires more bandwidth than G.729
+- Forgetting to remove tc rules after testing, leaving bandwidth limitations in
+  place on the test network
+- Testing at rates too low, causing complete call failure instead of measurable
+  degradation
+- Not accounting for VoIP codec differences -- G.711 requires more bandwidth
+  than G.729
 - Running the test on a shared VLAN and affecting non-test traffic
 
 ## Output Format

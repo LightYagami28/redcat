@@ -25,7 +25,8 @@
 
 **Vectors:**
 
-- Exploiting runc/runtime vulnerabilities (CVE-2019-5736 pattern: overwrite host runc binary)
+- Exploiting runc/runtime vulnerabilities (CVE-2019-5736 pattern: overwrite host
+  runc binary)
 - Mounting host filesystem into container (`-v /:/host`)
 - Privileged container with host capabilities
 - Host PID/network/IPC namespace access
@@ -88,7 +89,8 @@ Check: What capabilities does the container have?
 ## Container Escape Audit Workflow
 
 1. **Enumerate capabilities:** What Linux capabilities does the container have?
-2. **Check namespaces:** Is the container in separate PID/NET/MNT/UTS/IPC/USER namespaces?
+2. **Check namespaces:** Is the container in separate PID/NET/MNT/UTS/IPC/USER
+   namespaces?
 3. **Check mounts:** What host paths are mounted? Is Docker socket mounted?
 4. **Check seccomp:** Is a seccomp profile applied? What syscalls are allowed?
 5. **Check MAC:** Is AppArmor/SELinux enforcing?

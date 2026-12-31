@@ -1,6 +1,7 @@
 # Lattice and LWE Technique Reference
 
-Methodology for lattice-based attacks, LLL reduction, Coppersmith's method, and LWE embedding.
+Methodology for lattice-based attacks, LLL reduction, Coppersmith's method, and
+LWE embedding.
 
 ---
 
@@ -16,8 +17,12 @@ Methodology for lattice-based attacks, LLL reduction, Coppersmith's method, and 
 
 **SVP vs CVP — the key decision:**
 
-- **SVP** (Shortest Vector Problem): "find an unusually short non-zero lattice vector." Use LLL/BKZ with an embedding matrix. Choose when you only know a relation must be short.
-- **CVP** (Closest Vector Problem): "find the lattice vector closest to a known target." Use Babai nearest-plane after LLL/BKZ reduction. Choose when you already have a target vector and want the nearest valid lattice point.
+- **SVP** (Shortest Vector Problem): "find an unusually short non-zero lattice
+  vector." Use LLL/BKZ with an embedding matrix. Choose when you only know a
+  relation must be short.
+- **CVP** (Closest Vector Problem): "find the lattice vector closest to a known
+  target." Use Babai nearest-plane after LLL/BKZ reduction. Choose when you
+  already have a target vector and want the nearest valid lattice point.
 
 Use lattices when:
 
@@ -41,10 +46,13 @@ Common cryptographic problems that map to lattices:
 ### 1.1 Basics: Building and Reducing a Lattice
 
 **What is a lattice?**
-A lattice is a set of integer linear combinations of basis vectors. In cryptanalysis, we construct a lattice such that the "short vector" in the reduced basis reveals the secret.
+A lattice is a set of integer linear combinations of basis vectors. In
+cryptanalysis, we construct a lattice such that the "short vector" in the
+reduced basis reveals the secret.
 
 **LLL Algorithm:**
-LLL (Lenstra-Lenstra-Lovász) reduces a lattice basis to find short vectors efficiently. The algorithm is polynomial-time but practical.
+LLL (Lenstra-Lenstra-Lovász) reduces a lattice basis to find short vectors
+efficiently. The algorithm is polynomial-time but practical.
 
 **Operational (Sage):**
 
@@ -99,7 +107,8 @@ B_reduced = B.LLL(delta=0.99, eta=0.501)
 - Example: recover unknown bits of RSA private key `d`.
 
 **Why it works:**
-Construct a lattice of polynomials that all vanish at the secret root. Reduce lattice to find the root via LLL.
+Construct a lattice of polynomials that all vanish at the secret root. Reduce
+lattice to find the root via LLL.
 
 **Operational (Sage's `small_roots()`):**
 
@@ -156,11 +165,14 @@ f = e*x - 1 - y*(n - 1)  # y ≈ (p+q)/2, x ≈ low bits of d
 **Preconditions:**
 
 - You have two polynomials `f(x, y)` and `g(x, y)` that share a common root.
-- Example: two related RSA error terms `(e1, e2)` satisfy `f(e1, e2) ≡ 0 (mod N)`.
+- Example: two related RSA error terms `(e1, e2)` satisfy `f(e1, e2) ≡ 0 (mod
+  N)`.
 - Unknowns are small relative to modulus.
 
 **Why it works:**
-Eliminate one variable by computing the **resultant** of the two polynomials (Sylvester matrix determinant). Reduces to a univariate polynomial, then apply `small_roots()`.
+Eliminate one variable by computing the **resultant** of the two polynomials
+(Sylvester matrix determinant). Reduces to a univariate polynomial, then apply
+`small_roots()`.
 
 **Operational:**
 
@@ -224,7 +236,8 @@ print(f"Resultant polynomial: {res}")
 **When to suspect:**
 
 - You have two separate equations relating truncated or erroneous values.
-- You know bounds on errors/unknowns but they are too large for univariate Coppersmith alone.
+- You know bounds on errors/unknowns but they are too large for univariate
+  Coppersmith alone.
 - Problem structure produces two polynomials with shared variable.
 
 ---
@@ -234,7 +247,8 @@ print(f"Resultant polynomial: {res}")
 ### 2.1 LWE Problem and Recognition
 
 **What is LWE?**
-Given samples `(a_i, b_i)` where `b_i ≈ <a_i, s> (mod q)` with small error, recover secret `s`.
+Given samples `(a_i, b_i)` where `b_i ≈ <a_i, s> (mod q)` with small error,
+recover secret `s`.
 
 **Recognizing LWE in cryptography:**
 
@@ -266,7 +280,8 @@ Given samples `(a_i, b_i)` where `b_i ≈ <a_i, s> (mod q)` with small error, re
 ### 2.2 Babai Nearest Plane (CVP via fpylll)
 
 **When to use:**
-You have a target vector `t` (from known partial observation) and need the nearest lattice point. Reduce the basis first with LLL/BKZ, then apply Babai.
+You have a target vector `t` (from known partial observation) and need the
+nearest lattice point. Reduce the basis first with LLL/BKZ, then apply Babai.
 
 ```python
 from sage.all import *
@@ -302,16 +317,20 @@ print(f"Error/residual: {residual}")
 
 ### 2.3 Hidden Number Problem (HNP): Partial Nonce Leakage
 
-**Pattern:** Signatures (ECDSA, DSA, Schnorr) or RNG equations leak a few bits of the hidden nonce `k`. HNP converts this into a lattice problem whose short vector encodes the private key and nonce corrections.
+**Pattern:** Signatures (ECDSA, DSA, Schnorr) or RNG equations leak a few bits
+of the hidden nonce `k`. HNP converts this into a lattice problem whose short
+vector encodes the private key and nonce corrections.
 
 **Generic form:**
 
-Each signature gives: `a_i * x + b_i ≡ e_i (mod q)` where `e_i` is small (the leaked correction).
+Each signature gives: `a_i * x + b_i ≡ e_i (mod q)` where `e_i` is small (the
+leaked correction).
 
 **When to use:**
 
 - ECDSA with leaked high/low bits of nonce `k_i`.
-- Any signing scheme where each `k_i = known_i * 2^t + hidden_i` and `hidden_i` is small.
+- Any signing scheme where each `k_i = known_i * 2^t + hidden_i` and `hidden_i`
+  is small.
 - LCG-like recurrences where partial state is observable.
 
 **ECDSA partial-nonce lattice skeleton:**
@@ -376,7 +395,8 @@ for row in R[:5]:
 
 ### 2.4 LWE via Embedding and CVP
 
-**Pattern:** Given `A`, `b`, modulus `q` where `b = A*s + e (mod q)` with small error vector `e`.
+**Pattern:** Given `A`, `b`, modulus `q` where `b = A*s + e (mod q)` with small
+error vector `e`.
 
 **Embedding lattice construction:**
 
@@ -432,7 +452,8 @@ B_red = B.BKZ(block_size=30)
 
 **When to suspect:**
 
-- Source, configuration, or problem description says "error is small", "noise-free" LWE, or provides a matrix with biased observations.
+- Source, configuration, or problem description says "error is small",
+  "noise-free" LWE, or provides a matrix with biased observations.
 - Equation system mod `q` with small additive errors.
 
 ---
@@ -448,7 +469,8 @@ B_red = B.BKZ(block_size=30)
 - Example: `rand()` in C returns top 16 bits of internal state.
 
 **Why it works:**
-Use lattice to model the unknowns (hidden bits) as variables. Reduce to find the state.
+Use lattice to model the unknowns (hidden bits) as variables. Reduce to find the
+state.
 
 **Operational:**
 
@@ -516,11 +538,15 @@ g = x*y - b    # Nonlinear
 
 ### 4.2 Matrix Augmentation and Stacking Patterns
 
-When modeling partial information from multiple independent equations, the lattice basis is constructed by stacking constraints into one matrix. This is the core pattern for recovering a message or secret from partial linear observations.
+When modeling partial information from multiple independent equations, the
+lattice basis is constructed by stacking constraints into one matrix. This is
+the core pattern for recovering a message or secret from partial linear
+observations.
 
 **Stacking constraint equations:**
 
-Each observed linear relation over `Q` becomes one row. Unknowns become columns. The lattice basis encodes all relations simultaneously.
+Each observed linear relation over `Q` becomes one row. Unknowns become columns.
+The lattice basis encodes all relations simultaneously.
 
 ```python
 from sage.all import *
@@ -597,7 +623,9 @@ print(f"Candidate secret: {secret}")
 
 ## Category 5: GF(2^N) Polynomial Constraint Solving
 
-This category covers problems where the state space is a finite extension field of characteristic 2, not the integers. Bitwise operations (XOR, rotation) map directly to polynomial arithmetic in `GF(2)[x]`.
+This category covers problems where the state space is a finite extension field
+of characteristic 2, not the integers. Bitwise operations (XOR, rotation) map
+directly to polynomial arithmetic in `GF(2)[x]`.
 
 ### 5.1 Modeling Bitwise Operations as GF(2^N) Polynomials
 
@@ -605,10 +633,13 @@ This category covers problems where the state space is a finite extension field 
 
 - Custom cipher with XOR, bit-rotation, or shift.
 - State update is a sequence of XOR/rotation steps.
-- You need to algebraically invert the state update to recover the key or initial state from observed output.
+- You need to algebraically invert the state update to recover the key or
+  initial state from observed output.
 
 **Why it works:**
-In `GF(2^N)`, every element is a polynomial with binary coefficients. XOR is polynomial addition. Bit rotation is polynomial multiplication by `x^k mod P(x)` where `P(x)` is the field's reducing polynomial.
+In `GF(2^N)`, every element is a polynomial with binary coefficients. XOR is
+polynomial addition. Bit rotation is polynomial multiplication by `x^k mod P(x)`
+where `P(x)` is the field's reducing polynomial.
 
 ```python
 from sage.all import *
@@ -661,7 +692,8 @@ for f, m in factors:
 
 ### 5.3 Inverting a Round Function to Recover State
 
-When a cipher applies a sequence of invertible operations (XOR, rotation, polynomial multiply), model it as a single polynomial equation and solve.
+When a cipher applies a sequence of invertible operations (XOR, rotation,
+polynomial multiply), model it as a single polynomial equation and solve.
 
 ```python
 from sage.all import *
@@ -695,8 +727,10 @@ print(f"Recovered state: {int(state):#x}")
 
 **When not to use:**
 
-- Operations involve multiplication by secret-dependent values over integers → not linear over GF(2).
-- Cipher is AES or another S-box-based cipher → GF field model does not simplify S-boxes.
+- Operations involve multiplication by secret-dependent values over integers →
+  not linear over GF(2).
+- Cipher is AES or another S-box-based cipher → GF field model does not simplify
+  S-boxes.
 
 ---
 
@@ -704,10 +738,13 @@ print(f"Recovered state: {int(state):#x}")
 
 ### 6.1 Merkle-Hellman Knapsack / Subset Sum
 
-**Pattern:** Given a public key vector `W = [w_0, ..., w_{n-1}]` and a ciphertext `C = sum(w_i * b_i)` for unknown binary `b_i`, recover the bit vector `b`.
+**Pattern:** Given a public key vector `W = [w_0, ..., w_{n-1}]` and a
+ciphertext `C = sum(w_i * b_i)` for unknown binary `b_i`, recover the bit vector
+`b`.
 
 **Why LLL works:**
-Reformulate as SVP: build a matrix whose short vector encodes the solution `b_i ∈ {0,1}`.
+Reformulate as SVP: build a matrix whose short vector encodes the solution `b_i
+∈ {0,1}`.
 
 **Operational (Sage):**
 
@@ -763,41 +800,73 @@ if plaintext_bits:
 **When to suspect:**
 
 - The scheme presents a "knapsack" or "subset sum" structure.
-- Public key is a list of integers and ciphertext is their linear combination over {0,1}.
+- Public key is a list of integers and ciphertext is their linear combination
+  over {0,1}.
 - Merkle-Hellman or related broken knapsack scheme.
 
-**Key insight:** LLL finds the binary vector because it is much shorter than any random lattice vector. The last column being zero identifies the row encoding the solution.
+**Key insight:** LLL finds the binary vector because it is much shorter than any
+random lattice vector. The last column being zero identifies the row encoding
+the solution.
 
 ---
 
 ## Common Pitfalls
 
-1. **Choosing wrong bound `X`**: If `X` is too large, LLL won't find the root. If too small, root is outside the search space. Start with `X = 2^(bits_of_secret)`.
+1. **Choosing wrong bound `X`**: If `X` is too large, LLL won't find the root.
+   If too small, root is outside the search space. Start with `X =
+   2^(bits_of_secret)`.
 
-2. **Beta parameter in Coppersmith**: `beta` is the exponent of the divisor `b | N` such that `b >= N^beta`. Default (and correct for a root mod N) is `beta = 1.0`. Lower beta only when searching modulo a proper divisor — e.g. `beta ≈ 0.5` for a prime factor `p ≈ sqrt(N)` (Boneh-Durfee, partial-`p` factorization). Using `beta` too low without a divisor to find silently fails.
+2. **Beta parameter in Coppersmith**: `beta` is the exponent of the divisor `b |
+   N` such that `b >= N^beta`. Default (and correct for a root mod N) is `beta =
+   1.0`. Lower beta only when searching modulo a proper divisor — e.g. `beta ≈
+   0.5` for a prime factor `p ≈ sqrt(N)` (Boneh-Durfee, partial-`p`
+   factorization). Using `beta` too low without a divisor to find silently
+   fails.
 
-3. **Multivariate vs. univariate**: LLL works best on univariate polynomials. For multivariate, reduce to univariate via resultant (§1.3) if possible.
+3. **Multivariate vs. univariate**: LLL works best on univariate polynomials.
+   For multivariate, reduce to univariate via resultant (§1.3) if possible.
 
-4. **Lattice dimension**: Larger lattices are harder to reduce. Aim for dimension < 100 for practical speed.
+4. **Lattice dimension**: Larger lattices are harder to reduce. Aim for
+   dimension < 100 for practical speed.
 
-5. **GF(2^N) field generator mismatch**: If a cipher uses a specific reducing polynomial, ensure Sage's field uses the same one. Use `GF(2^N, modulus=<poly>)` to specify explicitly.
+5. **GF(2^N) field generator mismatch**: If a cipher uses a specific reducing
+   polynomial, ensure Sage's field uses the same one. Use `GF(2^N,
+   modulus=<poly>)` to specify explicitly.
 
 ---
 
 ## Post-quantum lattice deployments (ML-KEM / ML-DSA)
 
-FIPS 203 (ML-KEM, ex-Kyber) and FIPS 204 (ML-DSA, ex-Dilithium) are lattice schemes now shipping in TLS 1.3 hybrids, SSH, and embedded devices. LLL/BKZ does **not** break the primitives themselves; attacks are implementation-level:
+FIPS 203 (ML-KEM, ex-Kyber) and FIPS 204 (ML-DSA, ex-Dilithium) are lattice
+schemes now shipping in TLS 1.3 hybrids, SSH, and embedded devices. LLL/BKZ does
+**not** break the primitives themselves; attacks are implementation-level:
 
-- **ML-KEM timing / side-channel**: KyberSlash (CVE-2024-37880/-37881, secret-dependent division in `poly_frommsg`) recovers the KEM secret key from timing on affected implementations. `clangover` (CVE-2024-37880) exploits a Clang-emitted branch. Also single-trace masked-implementation attacks (eprint 2023/1042, 2023/1187, 2023/1587).
-- **ML-DSA fault attacks**: single-trace fault on hedged Dilithium (eprint 2024/238), correction faults on randomized signing (eprint 2024/138), differential faults MLWE→RLWE (TCHES 2023/4). Draft `draft-connolly-cfrg-ml-dsa-security-considerations` tracks mitigations.
-- **Hybrid caveat**: X25519+ML-KEM (X25519MLKEM768) protects confidentiality only if **both** halves are unbroken; a downgrade to classical-only, or misuse of the shared secret KDF, negates the PQ leg.
+- **ML-KEM timing / side-channel**: KyberSlash (CVE-2024-37880/-37881,
+  secret-dependent division in `poly_frommsg`) recovers the KEM secret key from
+  timing on affected implementations. `clangover` (CVE-2024-37880) exploits a
+  Clang-emitted branch. Also single-trace masked-implementation attacks (eprint
+  2023/1042, 2023/1187, 2023/1587).
+- **ML-DSA fault attacks**: single-trace fault on hedged Dilithium (eprint
+  2024/238), correction faults on randomized signing (eprint 2024/138),
+  differential faults MLWE→RLWE (TCHES 2023/4). Draft
+  `draft-connolly-cfrg-ml-dsa-security-considerations` tracks mitigations.
+- **Hybrid caveat**: X25519+ML-KEM (X25519MLKEM768) protects confidentiality
+  only if **both** halves are unbroken; a downgrade to classical-only, or misuse
+  of the shared secret KDF, negates the PQ leg.
 
-Triage: fingerprint the library and version (liboqs, pq-crystals reference, mlkem-native, BoringSSL PQ) and match against the CVE list before assuming the deployment is safe. Practical attacks require physical access (traces, faults) or a compiled binary against a known-vulnerable version.
+Triage: fingerprint the library and version (liboqs, pq-crystals reference,
+mlkem-native, BoringSSL PQ) and match against the CVE list before assuming the
+deployment is safe. Practical attacks require physical access (traces, faults)
+or a compiled binary against a known-vulnerable version.
 
 ## References and Tools
 
-- **Sage**: `LLL()`, `small_roots()`, `BKZ()`, `resultant()`, `GF(2^N)`, `PolynomialRing(GF(2))`.
-- **fplll / fpylll**: <https://github.com/fplll/fplll> — external lattice reduction library.
-- **Coppersmith implementations**: `github.com/defund/coppersmith`, `github.com/jvdsn/crypto-attacks`.
+- **Sage**: `LLL()`, `small_roots()`, `BKZ()`, `resultant()`, `GF(2^N)`,
+  `PolynomialRing(GF(2))`.
+- **fplll / fpylll**: <https://github.com/fplll/fplll> — external lattice
+  reduction library.
+- **Coppersmith implementations**: `github.com/defund/coppersmith`,
+  `github.com/jvdsn/crypto-attacks`.
 
-Load `offensive-tools/cryptography/sagemath/` for operational scripts and pattern reference.
+Load `offensive-tools/cryptography/sagemath/` for operational scripts and
+pattern reference.

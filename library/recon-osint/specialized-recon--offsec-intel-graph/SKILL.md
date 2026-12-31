@@ -6,9 +6,14 @@ user-invocable: false
 
 # Intel Graph — Neo4j Attack Knowledge Graph
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-The model writes Cypher directly to Neo4j using the `mcp__neo4j__write_cypher` and `mcp__neo4j__read_cypher` MCP tools. The model determines what entities and relationships exist in the data — this is LLM judgment, not scripted extraction.
+The model writes Cypher directly to Neo4j using the `mcp__neo4j__write_cypher`
+and `mcp__neo4j__read_cypher` MCP tools. The model determines what entities and
+relationships exist in the data — this is LLM judgment, not scripted extraction.
 
 ## When to Activate
 
@@ -18,7 +23,8 @@ The model writes Cypher directly to Neo4j using the `mcp__neo4j__write_cypher` a
 
 ## Before Any Attack Action (MANDATORY)
 
-Before calling ANY kali MCP tool that targets a service, endpoint, or vulnerability:
+Before calling ANY kali MCP tool that targets a service, endpoint, or
+vulnerability:
 
 1. **Query disproven attack classes** — entire categories ruled out:
 
@@ -28,7 +34,8 @@ WHERE ac.status = 'disproven'
 RETURN ac.key, ac.reason, ac.blocked_techniques
 ```
 
-If your planned technique falls within a disproven class, STOP. Choose a different class entirely.
+If your planned technique falls within a disproven class, STOP. Choose a
+different class entirely.
 
 1. **Query prior attempts** on the target:
 
@@ -47,7 +54,10 @@ WHERE s.key STARTS WITH $targetIp
 RETURN c.key, s.service
 ```
 
-1. **Decide**: If the attack class is disproven, do NOT try any variant — the entire class is dead. If the same technique already failed and nothing has materially changed, do NOT retry. Choose a different technique or gather new intel first.
+1. **Decide**: If the attack class is disproven, do NOT try any variant — the
+   entire class is dead. If the same technique already failed and nothing has
+   materially changed, do NOT retry. Choose a different technique or gather new
+   intel first.
 
 2. **After execution, immediately RECORD**:
 
@@ -60,27 +70,41 @@ SET a.technique = '<technique>', a.tool = '<tool>',
     a.created_at = datetime()
 ```
 
-A PreToolUse hook (`trace.sh`) queries Neo4j and surfaces prior attempts, credentials, and strategies as context BEFORE execution. This is a safety net — your own CHECK query above is the primary defense.
+A PreToolUse hook (`trace.sh`) queries Neo4j and surfaces prior attempts,
+credentials, and strategies as context BEFORE execution. This is a safety net —
+your own CHECK query above is the primary defense.
 
-A PostToolUse hook (`trace.sh`) **auto-extracts credentials and services** from commands and writes them directly to Neo4j:
+A PostToolUse hook (`trace.sh`) **auto-extracts credentials and services** from
+commands and writes them directly to Neo4j:
 
-- **Credentials**: extracted from `sshpass`, `nxc`/`crackmapexec`, `evil-winrm`, impacket tools
-- **Auth status**: determined from result (`[+]`=confirmed, `[-]`/`Permission denied`=failed)
+- **Credentials**: extracted from `sshpass`, `nxc`/`crackmapexec`, `evil-winrm`,
+  impacket tools
+- **Auth status**: determined from result (`[+]`=confirmed, `[-]`/`Permission
+  denied`=failed)
 - **Services**: extracted from nmap output (port/service/version)
 
-Auto-extracted intel appears as `additionalContext` ("Auto-recorded to graph: ..."). You still need to manually write: target nodes (box name), vulnerabilities, shells, strategies, attempts, and flags.
+Auto-extracted intel appears as `additionalContext` ("Auto-recorded to graph:
+..."). You still need to manually write: target nodes (box name),
+vulnerabilities, shells, strategies, attempts, and flags.
 
 ## Phase Classification (MANDATORY)
 
-After every kali MCP tool call, the PostToolUse hook prompts you to classify the command's phase. **Always include the phase SET in your next `write_cypher` call** — piggyback it on whatever intel you're already writing:
+After every kali MCP tool call, the PostToolUse hook prompts you to classify the
+command's phase. **Always include the phase SET in your next `write_cypher`
+call** — piggyback it on whatever intel you're already writing:
 
 ```cypher
 MATCH (cl:command_log {sha256: '<sha256_from_prompt>'}) SET cl.phase = '<phase>'
 ```
 
-Use dot-notation: `recon.port-scan`, `enum.dir-brute`, `enum.web`, `exploit.sqli`, `exploit.lfi`, `privesc.sudo`, `lateral.cred-reuse`, `access.login`. Create deeper keys freely: `exploit.deserialization.java`, `privesc.service.race`.
+Use dot-notation: `recon.port-scan`, `enum.dir-brute`, `enum.web`,
+`exploit.sqli`, `exploit.lfi`, `privesc.sudo`, `lateral.cred-reuse`,
+`access.login`. Create deeper keys freely: `exploit.deserialization.java`,
+`privesc.service.race`.
 
-The PreToolUse vet surfaces phase breakdown — commands grouped by phase with productive counts. This lets you see at a glance which phases are stale (many commands, zero productive) and which are yielding results.
+The PreToolUse vet surfaces phase breakdown — commands grouped by phase with
+productive counts. This lets you see at a glance which phases are stale (many
+commands, zero productive) and which are yielding results.
 
 ## Post-Compaction Recovery (MANDATORY)
 
@@ -109,7 +133,8 @@ Do NOT proceed with any attack until you have reviewed both results.
 
 1. Model discovers a finding via Kali MCP
 2. Model determines what entities and relationships exist
-3. Model calls `write_cypher` with MERGE statements using ONLY the schema defined below
+3. Model calls `write_cypher` with MERGE statements using ONLY the schema
+   defined below
 4. Model reads graph context with `read_cypher` when planning next steps
 
 ## MCP Tools
@@ -122,11 +147,15 @@ Do NOT proceed with any attack until you have reviewed both results.
 
 ## Recording Findings
 
-When you discover something, write Cypher immediately. Every finding is a MERGE — never skip, never batch "for later." Unrecorded findings are permanently lost on compaction.
+When you discover something, write Cypher immediately. Every finding is a MERGE
+— never skip, never batch "for later." Unrecorded findings are permanently lost
+on compaction.
 
 ## Schema
 
-Use ONLY the node labels and relationship types defined below. Do NOT invent new labels or relationship types. If a finding doesn't fit the schema, store it as properties on existing nodes rather than creating new types.
+Use ONLY the node labels and relationship types defined below. Do NOT invent new
+labels or relationship types. If a finding doesn't fit the schema, store it as
+properties on existing nodes rather than creating new types.
 
 ### Node Labels
 
@@ -171,15 +200,21 @@ Use ONLY the node labels and relationship types defined below. Do NOT invent new
 
 ### Schema Rules
 
-1. **Closed vocabulary** — only use the 15 node labels and 16 relationship types above
-2. **Properties over new types** — if a nuance doesn't fit, add it as a property on the relationship (e.g., `AUTHENTICATES_TO {status: "confirmed", method: "pass-the-hash"}`)
+1. **Closed vocabulary** — only use the 15 node labels and 16 relationship types
+   above
+2. **Properties over new types** — if a nuance doesn't fit, add it as a property
+   on the relationship (e.g., `AUTHENTICATES_TO {status: "confirmed", method:
+   "pass-the-hash"}`)
 3. **MERGE not CREATE** — idempotent writes prevent duplicates
-4. **target.name is the anchor** — box name like "Pirate", not the IP. IPs are separate nodes linked via HAS_IP
-5. **Relationship properties carry status** — `untested`, `confirmed`, `failed` for tracking what's been tried
+4. **target.name is the anchor** — box name like "Pirate", not the IP. IPs are
+   separate nodes linked via HAS_IP
+5. **Relationship properties carry status** — `untested`, `confirmed`, `failed`
+   for tracking what's been tried
 
 ## Example — Port Scan to Credential Chain
 
-One example showing the pattern. Derive other scenarios from the schema tables above.
+One example showing the pattern. Derive other scenarios from the schema tables
+above.
 
 ```cypher
 MERGE (t:target {name: "BoxName"})
@@ -196,23 +231,34 @@ MERGE (c)-[:AUTHENTICATES_TO {status: "untested"}]->(s)
 
 ## Attempt Tracking — Version Control for Adversary Actions
 
-Every adversary action (exploit, spray, brute-force, injection, scan) MUST be recorded as an `attempt` node. This prevents repeating failed techniques after context compaction.
+Every adversary action (exploit, spray, brute-force, injection, scan) MUST be
+recorded as an `attempt` node. This prevents repeating failed techniques after
+context compaction.
 
 ### Attempt Key Format
 
-`att:<technique>:<tool>@<target_component>` — the key includes the tool so different tools create separate nodes, but they share the same `technique` value for similarity matching via `STARTS WITH`.
+`att:<technique>:<tool>@<target_component>` — the key includes the tool so
+different tools create separate nodes, but they share the same `technique` value
+for similarity matching via `STARTS WITH`.
 
 ### Technique Naming
 
 Freeform dot-notation. Use your judgment. Convention: `<category>.<specifics>`.
 
-Examples: `spray.password`, `inject.sqli.blind`, `exploit.cve`, `privesc.sudo`, `enum.dirbust`, `lateral.credreuse`
+Examples: `spray.password`, `inject.sqli.blind`, `exploit.cve`, `privesc.sudo`,
+`enum.dirbust`, `lateral.credreuse`
 
-Create deeper keys freely: `exploit.deserialization.java`, `privesc.service.race`. Prefix queries via `STARTS WITH` catch all sub-techniques automatically.
+Create deeper keys freely: `exploit.deserialization.java`,
+`privesc.service.race`. Prefix queries via `STARTS WITH` catch all
+sub-techniques automatically.
 
 ### Automated Enforcement
 
-A PreToolUse hook (`trace.sh`) fires BEFORE kali MCP tool calls. It queries Neo4j for prior attempts, known credentials, and strategies on the target IP and presents the raw graph context as `additionalContext`. Review this context — if the same technique already failed and nothing has materially changed, abort and choose a different approach.
+A PreToolUse hook (`trace.sh`) fires BEFORE kali MCP tool calls. It queries
+Neo4j for prior attempts, known credentials, and strategies on the target IP and
+presents the raw graph context as `additionalContext`. Review this context — if
+the same technique already failed and nothing has materially changed, abort and
+choose a different approach.
 
 ## Reading the Graph
 
@@ -225,11 +271,18 @@ RETURN c.key AS credential, s.key AS service
 
 ## Attack Class Tracking — Category-Level Kill Switch
 
-An `attack_class` represents an entire CATEGORY of attack against a specific component. When one technique fails for a CLASS-LEVEL reason (the underlying mechanism is impossible, not just one payload variant), mark the whole class dead.
+An `attack_class` represents an entire CATEGORY of attack against a specific
+component. When one technique fails for a CLASS-LEVEL reason (the underlying
+mechanism is impossible, not just one payload variant), mark the whole class
+dead.
 
-**Class-level failure** = the mechanism itself is blocked (parser doesn't support DTDs, regex blocks required characters, subprocess uses list args not shell=True).
+**Class-level failure** = the mechanism itself is blocked (parser doesn't
+support DTDs, regex blocks required characters, subprocess uses list args not
+shell=True).
 
-**Instance-level failure** = the mechanism works but this specific payload/parameter was wrong (wrong path format, wrong injection point, wrong encoding). Instance-level failures do NOT kill the class.
+**Instance-level failure** = the mechanism works but this specific
+payload/parameter was wrong (wrong path format, wrong injection point, wrong
+encoding). Instance-level failures do NOT kill the class.
 
 ### When to Write attack_class Nodes
 
@@ -254,11 +307,14 @@ SET ac.status = 'viable',
 
 `class:<attack_type>@<component>` — component is the target service or endpoint.
 
-Examples: `class:xml_injection@web:80`, `class:ssti@flask:80`, `class:path_traversal@portal:80/view.php`, `class:command_injection@cron:fontforge`
+Examples: `class:xml_injection@web:80`, `class:ssti@flask:80`,
+`class:path_traversal@portal:80/view.php`,
+`class:command_injection@cron:fontforge`
 
 ## Vulnerability — Enhanced Properties for Exploitation
 
-When recording a vulnerability with a known exploitation method, include these properties:
+When recording a vulnerability with a known exploitation method, include these
+properties:
 
 ```cypher
 MERGE (v:vulnerability {key: 'CVE-2025-66034'})
@@ -271,11 +327,14 @@ SET v.name = 'fonttools varLib arbitrary file write',
     v.wrong_approaches = 'relative paths ../../ fail because os.path.join resolves within temp dir'
 ```
 
-**confidence levels**: `high` (version match + method validated + payload format confirmed), `medium` (CVE found + general method known), `low` (possible CVE match, method unvalidated).
+**confidence levels**: `high` (version match + method validated + payload format
+confirmed), `medium` (CVE found + general method known), `low` (possible CVE
+match, method unvalidated).
 
 ## Task Management — Orchestrator Work Units
 
-`task` nodes track work assignments in the orchestrator's task tree. The lead agent creates them when spawning teammates; teammates update them on completion.
+`task` nodes track work assignments in the orchestrator's task tree. The lead
+agent creates them when spawning teammates; teammates update them on completion.
 
 ```cypher
 // Create task
@@ -296,15 +355,22 @@ SET t.status = 'completed',
     t.completed_at = datetime()
 ```
 
-**Status values**: `pending`, `in_progress`, `completed`, `dead` (killed by class disproof or branch abandonment).
+**Status values**: `pending`, `in_progress`, `completed`, `dead` (killed by
+class disproof or branch abandonment).
 
 ## Reactive Planning
 
 When a finding is recorded, think about what it unlocks:
 
-- **After credential**: create AUTHENTICATES_TO edges with status "untested" to every known auth-capable service (SSH, FTP, SMB, RDP, WinRM, DB, web login)
-- **After open port**: identify the service, link creds if any exist, create strategy nodes for enumeration
+- **After credential**: create AUTHENTICATES_TO edges with status "untested" to
+  every known auth-capable service (SSH, FTP, SMB, RDP, WinRM, DB, web login)
+- **After open port**: identify the service, link creds if any exist, create
+  strategy nodes for enumeration
 - **After vulnerability**: create a strategy for exploitation
-- **After shell**: new identity = new enumeration. Check sudo, SUID, cron, internal network, config files, databases
-- **After attack_class disproof**: check if any in-progress tasks or strategies target techniques within this class — mark them dead
-- **Before any attack action**: query for disproven attack classes AND prior attempts. If the class is dead, don't try any variant. If the technique failed and nothing changed, don't retry
+- **After shell**: new identity = new enumeration. Check sudo, SUID, cron,
+  internal network, config files, databases
+- **After attack_class disproof**: check if any in-progress tasks or strategies
+  target techniques within this class — mark them dead
+- **Before any attack action**: query for disproven attack classes AND prior
+  attempts. If the class is dead, don't try any variant. If the technique failed
+  and nothing changed, don't retry

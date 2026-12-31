@@ -22,23 +22,52 @@ mitre_attack:
 ---
 # Modeling Threats with OpenCTI
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Overview
 
-OpenCTI (Open Cyber Threat Intelligence) is an open-source threat-intelligence platform developed by **Filigran** that lets analysts store, organize, visualize, and share structured cyber threat intelligence as a knowledge graph. Every object — Threat Actors, Intrusion Sets, Campaigns, Attack Patterns, Malware, Indicators, Observables, Vulnerabilities — is modeled on the **STIX 2.1** standard, and the relationships between them (`uses`, `attributed-to`, `targets`, `indicates`) form a graph that reveals how adversaries operate end to end.
+OpenCTI (Open Cyber Threat Intelligence) is an open-source threat-intelligence
+platform developed by **Filigran** that lets analysts store, organize,
+visualize, and share structured cyber threat intelligence as a knowledge graph.
+Every object — Threat Actors, Intrusion Sets, Campaigns, Attack Patterns,
+Malware, Indicators, Observables, Vulnerabilities — is modeled on the **STIX
+2.1** standard, and the relationships between them (`uses`, `attributed-to`,
+`targets`, `indicates`) form a graph that reveals how adversaries operate end to
+end.
 
-Architecturally, OpenCTI is built from a GraphQL API backed by Elasticsearch/OpenSearch and a graph database, a Redis stream, RabbitMQ message broker, **import/export workers**, and **connectors**. Connectors retrieve information from external sources (MITRE ATT&CK, MISP, AlienVault OTX, CISA, abuse.ch, etc.), convert it into STIX 2.1 bundles, and submit those bundles to the platform; workers then ingest the bundles into the graph. The official Python client, **pycti** (`OpenCTIApiClient`), is the programmatic interface analysts use to create entities, build relationships, and push STIX bundles.
+Architecturally, OpenCTI is built from a GraphQL API backed by
+Elasticsearch/OpenSearch and a graph database, a Redis stream, RabbitMQ message
+broker, **import/export workers**, and **connectors**. Connectors retrieve
+information from external sources (MITRE ATT&CK, MISP, AlienVault OTX, CISA,
+abuse.ch, etc.), convert it into STIX 2.1 bundles, and submit those bundles to
+the platform; workers then ingest the bundles into the graph. The official
+Python client, **pycti** (`OpenCTIApiClient`), is the programmatic interface
+analysts use to create entities, build relationships, and push STIX bundles.
 
-This skill follows the official OpenCTI documentation (docs.opencti.io) and the `OpenCTI-Platform/client-python` (pycti) repository. It maps to MITRE ATT&CK **T1589 (Gather Victim Identity Information)** as part of the broader CTI analysis lifecycle — OpenCTI is where reconnaissance and adversary tradecraft observed across reporting is consolidated, deduplicated, and modeled so detection and response teams can act on it. The threat context is the volume and fragmentation of modern CTI: hundreds of vendor reports, IOC feeds, and ATT&CK updates that are useless until correlated into a single, queryable adversary picture.
+This skill follows the official OpenCTI documentation (docs.opencti.io) and the
+`OpenCTI-Platform/client-python` (pycti) repository. It maps to MITRE ATT&CK
+**T1589 (Gather Victim Identity Information)** as part of the broader CTI
+analysis lifecycle — OpenCTI is where reconnaissance and adversary tradecraft
+observed across reporting is consolidated, deduplicated, and modeled so
+detection and response teams can act on it. The threat context is the volume and
+fragmentation of modern CTI: hundreds of vendor reports, IOC feeds, and ATT&CK
+updates that are useless until correlated into a single, queryable adversary
+picture.
 
 ## When to Use
 
-- Building a centralized, STIX-native knowledge base of threat actors, campaigns, and TTPs
+- Building a centralized, STIX-native knowledge base of threat actors,
+  campaigns, and TTPs
 - Correlating IOCs and reports from multiple feeds into a single adversary graph
-- Mapping observed activity to MITRE ATT&CK techniques for coverage and gap analysis
-- Producing structured intelligence (STIX bundles) for downstream detection engineering
-- Tracking attribution: which intrusion sets are attributed to which threat actors and campaigns
+- Mapping observed activity to MITRE ATT&CK techniques for coverage and gap
+  analysis
+- Producing structured intelligence (STIX bundles) for downstream detection
+  engineering
+- Tracking attribution: which intrusion sets are attributed to which threat
+  actors and campaigns
 - Automating CTI ingestion via connectors and the pycti API
 
 ## Prerequisites
@@ -52,14 +81,17 @@ This skill follows the official OpenCTI documentation (docs.opencti.io) and the 
 
 - An OpenCTI instance and an API token (Profile > API access in the UI)
 - Familiarity with the STIX 2.1 data model (SDOs, SROs, observables)
-- RabbitMQ, Redis, and Elasticsearch/OpenSearch reachable by the platform (handled by the reference compose)
+- RabbitMQ, Redis, and Elasticsearch/OpenSearch reachable by the platform
+  (handled by the reference compose)
 
 ## Objectives
 
 - Deploy an OpenCTI platform with workers via Docker Compose
 - Authenticate to the GraphQL API with pycti using an API token
-- Create core STIX domain objects: Threat Actor, Intrusion Set, Campaign, Attack Pattern, Malware
-- Build relationships (`uses`, `attributed-to`, `targets`) to form the adversary graph
+- Create core STIX domain objects: Threat Actor, Intrusion Set, Campaign, Attack
+  Pattern, Malware
+- Build relationships (`uses`, `attributed-to`, `targets`) to form the adversary
+  graph
 - Enable connectors (MITRE ATT&CK, MISP) to auto-ingest intelligence
 - Submit STIX 2.1 bundles via `send_stix2_bundle`
 - Query the graph and export an actor's full TTP profile
@@ -74,7 +106,8 @@ This skill follows the official OpenCTI documentation (docs.opencti.io) and the 
 
 ### Step 1: Deploy the OpenCTI platform
 
-Use the official Docker Compose stack. Generate the required tokens/UUIDs and start the platform, workers, and dependencies.
+Use the official Docker Compose stack. Generate the required tokens/UUIDs and
+start the platform, workers, and dependencies.
 
 ```bash
 git clone https://github.com/OpenCTI-Platform/docker.git opencti-docker
@@ -100,7 +133,8 @@ sudo sysctl -w vm.max_map_count=1048575
 docker compose up -d
 ```
 
-Access the UI at <http://localhost:8080> and log in with the admin credentials from `.env`.
+Access the UI at <http://localhost:8080> and log in with the admin credentials
+from `.env`.
 
 ### Step 2: Authenticate with pycti
 
@@ -117,7 +151,8 @@ opencti = OpenCTIApiClient(
 
 ### Step 3: Create core STIX domain objects
 
-Create a Threat Actor, an Intrusion Set, a Campaign, and an Attack Pattern. pycti `create()` calls act as upserts when `update=True`.
+Create a Threat Actor, an Intrusion Set, a Campaign, and an Attack Pattern.
+pycti `create()` calls act as upserts when `update=True`.
 
 ```python
 # Threat Actor (group)
@@ -148,7 +183,8 @@ technique = opencti.attack_pattern.create(
 
 ### Step 4: Build relationships to form the graph
 
-Connect the objects with STIX relationships so the graph reflects how the adversary operates.
+Connect the objects with STIX relationships so the graph reflects how the
+adversary operates.
 
 ```python
 # Intrusion set attributed to the threat actor
@@ -175,7 +211,8 @@ opencti.stix_core_relationship.create(
 
 ### Step 5: Add indicators and observables
 
-Create an indicator with a STIX pattern and tie it to the intrusion set via an `indicates` relationship.
+Create an indicator with a STIX pattern and tie it to the intrusion set via an
+`indicates` relationship.
 
 ```python
 from dateutil.parser import parse
@@ -199,7 +236,8 @@ opencti.stix_core_relationship.create(
 
 ### Step 6: Submit a STIX 2.1 bundle directly
 
-For bulk ingestion, build a STIX bundle and submit it with `send_stix2_bundle` — the recommended bulk-ingest path.
+For bulk ingestion, build a STIX bundle and submit it with `send_stix2_bundle` —
+the recommended bulk-ingest path.
 
 ```python
 import json
@@ -215,7 +253,8 @@ opencti.stix2.import_bundle_from_json(
 
 ### Step 7: Enable connectors for automated ingestion
 
-Add connectors to the compose stack so external intelligence (MITRE ATT&CK, MISP) is ingested continuously. Each connector needs its own token.
+Add connectors to the compose stack so external intelligence (MITRE ATT&CK,
+MISP) is ingested continuously. Each connector needs its own token.
 
 ```yaml
 # Append to docker-compose.yml under services:

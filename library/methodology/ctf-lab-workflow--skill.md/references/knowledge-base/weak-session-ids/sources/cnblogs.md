@@ -11,9 +11,12 @@
 ## How This Source Is Used
 
 - Treat this file as local working notes derived from the public guide source.
-- The process below is a complete local paraphrase/checklist for solving the DVWA lab module.
-- Use the source link for attribution and to inspect exact third-party wording when needed.
-- Do not assume the final answer blindly; observe the live DVWA page, source code, and responses first.
+- The process below is a complete local paraphrase/checklist for solving the
+  DVWA lab module.
+- Use the source link for attribution and to inspect exact third-party wording
+  when needed.
+- Do not assume the final answer blindly; observe the live DVWA page, source
+  code, and responses first.
 
 ## Module Mapping
 
@@ -47,13 +50,15 @@
 ### High
 
 1. Generate many IDs and check whether hashes hide a predictable counter/source.
-2. Test likely transforms such as MD5 of incrementing numbers if source review suggests it.
+2. Test likely transforms such as MD5 of incrementing numbers if source review
+   suggests it.
 3. Report predictability only when the transform and source are demonstrated.
 
 ### Impossible
 
 1. Collect a larger sample and check for strong randomness.
-2. Report no practical prediction if values are generated from secure random bytes.
+2. Report no practical prediction if values are generated from secure random
+   bytes.
 3. Include sample size and analysis method.
 
 ## Local Images

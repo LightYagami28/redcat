@@ -27,7 +27,8 @@ POST /scan/
 | `url` | URL string | URL to scan |
 | `visibility` | public/unlisted/private | Scan visibility |
 
-Response: `{"uuid": "...", "result": "https://urlscan.io/result/UUID/", "api": "..."}`
+Response: `{"uuid": "...", "result": "https://urlscan.io/result/UUID/", "api":
+"..."}`
 
 ## Get Result
 

@@ -13,7 +13,10 @@ difficulty: "advanced"
 
 # Essential Skills — Deep Dive
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > **Deep-Dive Lab Playbook** — Every PortSwigger lab variant with exact payloads,
 > bypass techniques, and zero-day extensions. 🟢 Apprentice 🟡 Practitioner 🔴 Expert
@@ -47,16 +50,25 @@ difficulty: "advanced"
 
 ### Lab 1: Discovering vulnerabilities quickly with targeted scanning 🟡 PRACTITIONER
 
-Use Burp Scanner's "Scan defined insertion points" feature on specific parameters rather than running a full crawl-and-scan which takes too long. Send a single request to Intruder or Scanner and only select the specific parameter (e.g., inside an XML node) to scan for vulnerabilities like XXE or SQLi.
+Use Burp Scanner's "Scan defined insertion points" feature on specific
+parameters rather than running a full crawl-and-scan which takes too long. Send
+a single request to Intruder or Scanner and only select the specific parameter
+(e.g., inside an XML node) to scan for vulnerabilities like XXE or SQLi.
 
-Zero-day tip: Targeted scanning minimizes noise and risk of burning accounts compared to full automated scans
+Zero-day tip: Targeted scanning minimizes noise and risk of burning accounts
+compared to full automated scans
 ---
 
 ### Lab 2: Scanning non-standard data structures 🟡 PRACTITIONER
 
-When dealing with custom or non-standard data (like a bespoke binary format or deep JSON encoding), use Burp extensions like JSON Web Tokens (JWT) or build a custom BApp. If standard insertion points don't work, use the "Bypass WAF" or "Hackvertor" extensions to auto-encode scanner payloads before they leave Burp.
+When dealing with custom or non-standard data (like a bespoke binary format or
+deep JSON encoding), use Burp extensions like JSON Web Tokens (JWT) or build a
+custom BApp. If standard insertion points don't work, use the "Bypass WAF" or
+"Hackvertor" extensions to auto-encode scanner payloads before they leave Burp.
 
-Zero-day tip: Often, applications correctly sanitize standard form-data but fail to apply the same sanitization logic to Base64-encoded or custom-delimited data structures
+Zero-day tip: Often, applications correctly sanitize standard form-data but fail
+to apply the same sanitization logic to Base64-encoded or custom-delimited data
+structures
 ---
 
 ## Key Concepts

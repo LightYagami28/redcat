@@ -1,20 +1,29 @@
 # Enumeration & Tooling
 
-Privilege escalation is 80% enumeration. The goal is to convert an unprivileged shell into a ranked
-list of escalation primitives (SUID, sudo, caps, writable units, kernel CVEs, container surface)
-with **evidence** for a finding record — while minimizing telemetry on monitored hosts.
+Privilege escalation is 80% enumeration. The goal is to convert an unprivileged
+shell into a ranked
+list of escalation primitives (SUID, sudo, caps, writable units, kernel CVEs,
+container surface)
+with **evidence** for a finding record — while minimizing telemetry on monitored
+hosts.
 
 ## Theory / mechanism
 
-A Linux LPE primitive is any path where attacker-controlled input crosses a privilege boundary:
+A Linux LPE primitive is any path where attacker-controlled input crosses a
+privilege boundary:
 
 - A binary that runs as a higher UID/GID (SUID/SGID, `sudo`, file capabilities).
-- A scheduled or daemon task that executes an attacker-writable file (`cron`, `systemd`, `.service`).
-- A trusted lookup that resolves to attacker-controlled data (`$PATH`, `LD_PRELOAD`, NSS, library search path).
-- A kernel/userland-service code path reachable from an unprivileged context (syscalls, D-Bus, polkit).
+- A scheduled or daemon task that executes an attacker-writable file (`cron`,
+  `systemd`, `.service`).
+- A trusted lookup that resolves to attacker-controlled data (`$PATH`,
+  `LD_PRELOAD`, NSS, library search path).
+- A kernel/userland-service code path reachable from an unprivileged context
+  (syscalls, D-Bus, polkit).
 
-Enumeration finds those crossings. Order of operations matters: cheap, low-noise, high-yield checks
-first (`id`, `sudo -l`, SUID list, caps), then heavier sweeps (full FS walks, process timing) only
+Enumeration finds those crossings. Order of operations matters: cheap,
+low-noise, high-yield checks
+first (`id`, `sudo -l`, SUID list, caps), then heavier sweeps (full FS walks,
+process timing) only
 if needed and the host is not aggressively monitored.
 
 ## Tooling landscape (2024-2026)
@@ -57,12 +66,16 @@ perl linux-exploit-suggester-2.pl -k $(uname -r)   # or run with no args on targ
 
 ## The `linpriv_enum.py` methodology
 
-`scripts/linpriv_enum.py` is a self-contained enumerator (Python 3 stdlib only, runs on minimal
-hosts). It implements the ordered checklist below and emits structured JSON evidence suitable for a
+`scripts/linpriv_enum.py` is a self-contained enumerator (Python 3 stdlib only,
+runs on minimal
+hosts). It implements the ordered checklist below and emits structured JSON
+evidence suitable for a
 finding record. Two modes:
 
-- `--quick` (default) — only the high-yield, low-noise checks (no full FS walk). ~1-2s, minimal IO.
-- `--full` — adds whole-filesystem SUID/SGID/cap/world-writable sweeps (noisy; EDR-visible).
+- `--quick` (default) — only the high-yield, low-noise checks (no full FS walk).
+  ~1-2s, minimal IO.
+- `--full` — adds whole-filesystem SUID/SGID/cap/world-writable sweeps (noisy;
+  EDR-visible).
 
 ```bash
 python3 scripts/linpriv_enum.py --quick
@@ -111,18 +124,24 @@ find / -name '*.env' -o -name 'credentials' -path '*aws*' 2>/dev/null
 
 ## Detection-aware (low-noise) enumeration
 
-Modern EDR (CrowdStrike Falcon, SentinelOne, Microsoft Defender for Endpoint on Linux, Elastic,
+Modern EDR (CrowdStrike Falcon, SentinelOne, Microsoft Defender for Endpoint on
+Linux, Elastic,
 Falco) and auditd flag mass enumeration. To stay quiet:
 
-- **Avoid `find / -perm -4000`** on every host — it triggers file-scan anomaly heuristics and a huge
+- **Avoid `find / -perm -4000`** on every host — it triggers file-scan anomaly
+  heuristics and a huge
   `openat` burst. Instead read the SUID list from a cached/known location or restrict to `$PATH`:
   `for d in $(echo $PATH | tr ':' ' '); do find "$d" -perm -4000 2>/dev/null; done`.
-- **Don't drop LinPEAS to disk** under a named file — stream it (`curl | sh`) or stage in `/dev/shm`
+- **Don't drop LinPEAS to disk** under a named file — stream it (`curl | sh`) or
+  stage in `/dev/shm`
   with a dotted name; many AVs have signatures for `linpeas.sh` on disk.
-- **Throttle** — `linpriv_enum.py --quick` runs the targeted checks and skips FS walks.
-- **Reuse existing binaries** — `getcap`, `sudo -l`, reading `/etc/crontab` are normal admin actions
+- **Throttle** — `linpriv_enum.py --quick` runs the targeted checks and skips FS
+  walks.
+- **Reuse existing binaries** — `getcap`, `sudo -l`, reading `/etc/crontab` are
+  normal admin actions
   and rarely alert; chaining `which`/`ls`/`cat` is far quieter than a privesc script.
-- **No compilers if avoidable** — `gcc`/`cc` execve from a web/app service account is a strong signal.
+- **No compilers if avoidable** — `gcc`/`cc` execve from a web/app service
+  account is a strong signal.
   Prefer interpreted GTFOBins escapes or precompiled exploits dropped to `/dev/shm`.
 
 ## Detection
@@ -169,26 +188,37 @@ level: medium
 
 **EDR telemetry / IOCs:**
 
-- High-volume `openat`/`stat` over the whole tree in seconds (file-scan anomaly).
-- Web/app/service accounts (`www-data`, `nginx`, `tomcat`) running `find`, `getcap`, `sudo -l`, `gcc`.
-- Scripts named `linpeas*`, `les*`, `pspy*` on disk or in `/tmp`, `/dev/shm`, `/var/tmp`.
-- Reads of `/etc/shadow`, `id_rsa`, `*.kdbx`, k8s SA token by non-admin processes.
+- High-volume `openat`/`stat` over the whole tree in seconds (file-scan
+  anomaly).
+- Web/app/service accounts (`www-data`, `nginx`, `tomcat`) running `find`,
+  `getcap`, `sudo -l`, `gcc`.
+- Scripts named `linpeas*`, `les*`, `pspy*` on disk or in `/tmp`, `/dev/shm`,
+  `/var/tmp`.
+- Reads of `/etc/shadow`, `id_rsa`, `*.kdbx`, k8s SA token by non-admin
+  processes.
 
 ## OPSEC
 
-- **Touches:** process table, `auditd execve` records, `bash_history` (use `set +o history` /
+- **Touches:** process table, `auditd execve` records, `bash_history` (use `set
+  +o history` /
   `unset HISTFILE` / run interpreter with history disabled), file `atime` (often `relatime` so
   minimal), and EDR file-scan heuristics if you do a full FS walk.
-- **Cleanup:** remove any uploaded enum tools and JSON output (`shred -u /dev/shm/.pe.json`); clear
+- **Cleanup:** remove any uploaded enum tools and JSON output (`shred -u
+  /dev/shm/.pe.json`); clear
   the relevant `HISTFILE` lines; don't leave `linpeas.sh` on disk.
-- **Evasion:** prefer `/dev/shm` (tmpfs, often no exec-blocking, not persisted), dotted filenames,
+- **Evasion:** prefer `/dev/shm` (tmpfs, often no exec-blocking, not persisted),
+  dotted filenames,
   fileless `curl | sh`, and targeted checks over the full LinPEAS run on monitored hosts.
 
 ## References
 
-- Carlos Polop, **PEASS-ng / LinPEAS** — <https://github.com/carlospolop/PEASS-ng>
+- Carlos Polop, **PEASS-ng / LinPEAS** —
+  <https://github.com/carlospolop/PEASS-ng>
 - **pspy** (Dominic Breuker) — <https://github.com/DominicBreuker/pspy>
-- **linux-exploit-suggester-2** — <https://github.com/jondonas/linux-exploit-suggester-2>
+- **linux-exploit-suggester-2** —
+  <https://github.com/jondonas/linux-exploit-suggester-2>
 - **GTFOBins** — <https://gtfobins.github.io>
-- HackTricks, *Linux Privilege Escalation* — <https://book.hacktricks.xyz/linux-hardening/privilege-escalation>
-- Elastic Security, prebuilt Linux privesc detection rules — <https://www.elastic.co/guide/en/security/current/prebuilt-rules.html>
+- HackTricks, *Linux Privilege Escalation* —
+  <https://book.hacktricks.xyz/linux-hardening/privilege-escalation>
+- Elastic Security, prebuilt Linux privesc detection rules —
+  <https://www.elastic.co/guide/en/security/current/prebuilt-rules.html>

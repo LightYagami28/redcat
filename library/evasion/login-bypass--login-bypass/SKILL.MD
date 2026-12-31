@@ -7,7 +7,8 @@ description: How to systematically test and bypass web login mechanisms. Use thi
 
 > **Google how to solve the problem before giving up.**
 
-A systematic approach to testing and bypassing web login mechanisms during security assessments.
+A systematic approach to testing and bypassing web login mechanisms during
+security assessments.
 
 ## Initial Reconnaissance
 
@@ -44,7 +45,8 @@ user=a&pwd[]=b
 user[]=a&pwd[]=b
 ```
 
-These payloads can cause PHP to compare arrays to strings, potentially bypassing authentication.
+These payloads can cause PHP to compare arrays to strings, potentially bypassing
+authentication.
 
 ### Content-Type Manipulation
 
@@ -74,9 +76,11 @@ password[password]=1
 {"password": {"password": 1}}
 ```
 
-**Important:** You still need to provide a valid username. The payload transforms to a query where the password condition is always true.
+**Important:** You still need to provide a valid username. The payload
+transforms to a query where the password condition is always true.
 
-**Mitigation:** Adding `"stringifyObjects": true` to mysql.createConnection blocks this.
+**Mitigation:** Adding `"stringifyObjects": true` to mysql.createConnection
+blocks this.
 
 ## Credential Testing
 

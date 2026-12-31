@@ -7,7 +7,9 @@ description: iOS security testing for custom URI handlers, deeplinks, and custom
 
 Google how to solve the problem before giving up.
 
-A skill for security testing iOS applications' custom URL scheme implementations, identifying vulnerabilities in deeplink handling, and detecting potential URL scheme hijacking attacks.
+A skill for security testing iOS applications' custom URL scheme
+implementations, identifying vulnerabilities in deeplink handling, and detecting
+potential URL scheme hijacking attacks.
 
 ## What This Skill Covers
 
@@ -33,7 +35,8 @@ frida -U SpringBoard -l scripts/ios-url-scheme-fuzzing.js
 
 ### 1. Identify Registered URL Schemes
 
-Check the app's `Info.plist` for `CFBundleURLTypes` to find registered custom schemes:
+Check the app's `Info.plist` for `CFBundleURLTypes` to find registered custom
+schemes:
 
 ```xml
 <key>CFBundleURLTypes</key>
@@ -58,7 +61,8 @@ Check the app's `Info.plist` for `CFBundleURLTypes` to find registered custom sc
 
 ### 2. Check LSApplicationQueriesSchemes
 
-From iOS 9.0+, apps must declare queryable schemes under `LSApplicationQueriesSchemes` (max 50 schemes):
+From iOS 9.0+, apps must declare queryable schemes under
+`LSApplicationQueriesSchemes` (max 50 schemes):
 
 ```xml
 <key>LSApplicationQueriesSchemes</key>
@@ -154,7 +158,8 @@ Opened URL: targetApp://?param1=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 
 ### 6. Test for URL Scheme Hijacking
 
-**Attack scenario:** Malicious apps can register the same URL schemes as victim apps, then intercept sensitive data.
+**Attack scenario:** Malicious apps can register the same URL schemes as victim
+apps, then intercept sensitive data.
 
 **How it works:**
 
@@ -293,8 +298,13 @@ func isValidData(_ data: String) -> Bool {
 
 ## References
 
-- [OWASP MASTG - iOS URL Scheme Testing](https://mas.owasp.org/MASTG/tests/ios/MASVS-PLATFORM/MASTG-TEST-0075/)
-- [iOS OAuth Custom Scheme Hijacking](https://evanconnelly.github.io/post/ios-oauth/)
-- [Apple Developer - Inter-App Communication](https://developer.apple.com/library/content/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/Inter-AppCommunication/Inter-AppCommunication.html)
-- [ASWebAuthenticationSession Documentation](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession)
-- [Frida iOS URL Scheme Fuzzing](https://codeshare.frida.re/@dki/ios-url-scheme-fuzzing/)
+- [OWASP MASTG - iOS URL Scheme
+  Testing](https://mas.owasp.org/MASTG/tests/ios/MASVS-PLATFORM/MASTG-TEST-0075/)
+- [iOS OAuth Custom Scheme
+  Hijacking](https://evanconnelly.github.io/post/ios-oauth/)
+- [Apple Developer - Inter-App
+  Communication](https://developer.apple.com/library/content/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/Inter-AppCommunication/Inter-AppCommunication.html)
+- [ASWebAuthenticationSession
+  Documentation](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession)
+- [Frida iOS URL Scheme
+  Fuzzing](https://codeshare.frida.re/@dki/ios-url-scheme-fuzzing/)

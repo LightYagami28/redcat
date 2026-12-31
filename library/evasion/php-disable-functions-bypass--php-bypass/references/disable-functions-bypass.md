@@ -2,7 +2,8 @@
 
 ## 方法 A: LD_PRELOAD + mail()/error_log()（首选）
 
-**原理**：`putenv()` 设置 `LD_PRELOAD` 环境变量指向恶意 .so，当 `mail()` 或 `error_log()` 内部调用 `execve()` 启动 `/usr/sbin/sendmail` 时，恶意 .so 被加载执行。
+**原理**：`putenv()` 设置 `LD_PRELOAD` 环境变量指向恶意 .so，当 `mail()` 或 `error_log()` 内部调用
+`execve()` 启动 `/usr/sbin/sendmail` 时，恶意 .so 被加载执行。
 
 **条件**：`putenv` + (`mail` 或 `error_log`) 未被禁用，Linux 系统
 
@@ -61,7 +62,8 @@ echo file_get_contents("/tmp/output.txt");
 
 ## 方法 B: iconv + LD_PRELOAD
 
-**原理**：`iconv()` 函数在字符集转换时会加载 `/usr/lib/gconv/` 下的 .so 模块。通过 `GCONV_PATH` 环境变量指定自定义 gconv 模块目录。
+**原理**：`iconv()` 函数在字符集转换时会加载 `/usr/lib/gconv/` 下的 .so 模块。通过 `GCONV_PATH`
+环境变量指定自定义 gconv 模块目录。
 
 **条件**：`putenv` + `iconv` 未被禁用（mail/error_log 被禁时的替代）
 

@@ -8,7 +8,10 @@
 
 ## Executive Summary
 
-All 89 OpenHunt passive Caido workflows were validated against a live Caido instance through three progressively harder testing tiers and three integration test applications. **15 workflow fixes** and **8 HTTPQL filter fixes** were applied during validation. Zero runtime errors remain.
+All 89 OpenHunt passive Caido workflows were validated against a live Caido
+instance through three progressively harder testing tiers and three integration
+test applications. **15 workflow fixes** and **8 HTTPQL filter fixes** were
+applied during validation. Zero runtime errors remain.
 
 | Phase | Result | Target | Status |
 | ------- | -------- | -------- | -------- |
@@ -25,39 +28,59 @@ All 89 OpenHunt passive Caido workflows were validated against a live Caido inst
 
 ### 1. sdk.findings.exists() Does Not Exist (All 89 workflows)
 
-**Root cause:** The Caido QuickJS runtime does not provide `sdk.findings.exists()`. All workflows called this non-existent method before creating findings, causing runtime crashes: `Error converting from js 'undefined' into type 'Request'`.
+**Root cause:** The Caido QuickJS runtime does not provide
+`sdk.findings.exists()`. All workflows called this non-existent method before
+creating findings, causing runtime crashes: `Error converting from js
+'undefined' into type 'Request'`.
 
-**Fix:** Removed all `sdk.findings.exists()` calls. Deduplication is handled by `sdk.findings.create()` via the `dedupeKey` parameter — the SDK returns `false` if the finding already exists.
+**Fix:** Removed all `sdk.findings.exists()` calls. Deduplication is handled by
+`sdk.findings.create()` via the `dedupeKey` parameter — the SDK returns `false`
+if the finding already exists.
 
-**Impact:** 61 runtime errors eliminated. All 89 workflows now execute without errors.
+**Impact:** 61 runtime errors eliminated. All 89 workflows now execute without
+errors.
 
 ### 2. Header Casing Bug (All 89 workflows)
 
-**Root cause:** Caido's `response.getHeaders()` and `request.getHeaders()` return Pascal-Case keys (e.g., `Content-Type`, `Set-Cookie`), but all workflows accessed them with lowercase keys (e.g., `respHeaders['content-type']`), returning `undefined`.
+**Root cause:** Caido's `response.getHeaders()` and `request.getHeaders()`
+return Pascal-Case keys (e.g., `Content-Type`, `Set-Cookie`), but all workflows
+accessed them with lowercase keys (e.g., `respHeaders['content-type']`),
+returning `undefined`.
 
-**Fix:** Added `lowerHeaders()` helper function to all 89 workflows that normalizes header keys to lowercase.
+**Fix:** Added `lowerHeaders()` helper function to all 89 workflows that
+normalizes header keys to lowercase.
 
-**Impact:** Content-type filtering, cookie detection, CORS header checks, and all header-based detections now work correctly.
+**Impact:** Content-type filtering, cookie detection, CORS header checks, and
+all header-based detections now work correctly.
 
 ### 3. Invalid HTTPQL Operators (3 workflows)
 
-**Root cause:** `resp.code.regex` is not valid HTTPQL — the `code` field is an integer and only supports integer operators (`eq`, `gt`, `gte`, `lt`, `lte`, `ne`), not `regex`.
+**Root cause:** `resp.code.regex` is not valid HTTPQL — the `code` field is an
+integer and only supports integer operators (`eq`, `gt`, `gte`, `lt`, `lte`,
+`ne`), not `regex`.
 
-**Workflows fixed:** hunt-open-redirect-collector, hunt-response-code-patterns, hunt-subdomain-takeover.
+**Workflows fixed:** hunt-open-redirect-collector, hunt-response-code-patterns,
+hunt-subdomain-takeover.
 
-**Fix:** Replaced `resp.code.regex:"^3"` with `(resp.code.gte:300 AND resp.code.lt:400)` etc.
+**Fix:** Replaced `resp.code.regex:"^3"` with `(resp.code.gte:300 AND
+resp.code.lt:400)` etc.
 
 ### 4. Broken HTTPQL Nested Quotes (4 workflows)
 
-**Root cause:** HTTPQL queries containing nested double-quotes (e.g., `resp.raw.cont:"target="_blank""`) silently failed to match any traffic.
+**Root cause:** HTTPQL queries containing nested double-quotes (e.g.,
+`resp.raw.cont:"target="_blank""`) silently failed to match any traffic.
 
-**Workflows fixed:** hunt-tabnabbing-surface, hunt-electron-exploitation-surface, hunt-spa-state-manipulation, hunt-client-cve-surface.
+**Workflows fixed:** hunt-tabnabbing-surface,
+hunt-electron-exploitation-surface, hunt-spa-state-manipulation,
+hunt-client-cve-surface.
 
 ### 5. Complex HTTPQL Regex Failures (1 workflow)
 
-**Root cause:** hunt-type-juggling-surface used complex `resp.raw.regex` patterns that silently failed in the workflow graph execution context.
+**Root cause:** hunt-type-juggling-surface used complex `resp.raw.regex`
+patterns that silently failed in the workflow graph execution context.
 
-**Fix:** Simplified to standard binary-skip filter; PHP stack detection handled in JS.
+**Fix:** Simplified to standard binary-skip filter; PHP stack detection handled
+in JS.
 
 ---
 
@@ -106,7 +129,8 @@ All 89 OpenHunt passive Caido workflows were validated against a live Caido inst
 
 ## Known Limitations (Not Bugs)
 
-These patterns genuinely cannot be detected or would produce unacceptable false-positive rates:
+These patterns genuinely cannot be detected or would produce unacceptable
+false-positive rates:
 
 | Limitation | Reason |
 | ------------ | -------- |
@@ -136,13 +160,28 @@ These patterns genuinely cannot be detected or would produce unacceptable false-
 
 **29/29 expected workflows fired — 100% coverage**
 
-24 routes exercising: jwt-weakness-analyzer, session-cookie-analyzer, tech-fingerprint, csrf-surface-mapper, response-code-patterns, idor-surface-mapper, mass-assignment-indicator, sql-error-detector, reflected-params, internal-leak-detector, debug-mode-indicator, admin-interface-detector, file-upload-detector, csv-formula-injection, webhook-integration, ssrf-parameter-mapper, graphql-attack-surface, account-takeover-surface, password-credential-response, api-key-detector, scm-disclosure, cors-misconfiguration, security-headers, csp-analyzer, clickjacking-surface, dom-sink-collector, tabnabbing-surface, rate-limit-absence, cookie-scope-creep.
+24 routes exercising: jwt-weakness-analyzer, session-cookie-analyzer,
+tech-fingerprint, csrf-surface-mapper, response-code-patterns,
+idor-surface-mapper, mass-assignment-indicator, sql-error-detector,
+reflected-params, internal-leak-detector, debug-mode-indicator,
+admin-interface-detector, file-upload-detector, csv-formula-injection,
+webhook-integration, ssrf-parameter-mapper, graphql-attack-surface,
+account-takeover-surface, password-credential-response, api-key-detector,
+scm-disclosure, cors-misconfiguration, security-headers, csp-analyzer,
+clickjacking-surface, dom-sink-collector, tabnabbing-surface,
+rate-limit-absence, cookie-scope-creep.
 
 ### Legacy Portal (port 9610)
 
 **22/22 expected workflows fired — 100% coverage**
 
-12 routes exercising: admin-interface-detector, api-key-detector, clickjacking-surface, csp-analyzer, csrf-surface-mapper, dom-sink-collector, error-debug-leak, graphql-attack-surface, graphql-introspection-detector, insecure-randomness, oauth-oidc-surface-mapper, password-credential-response, postmessage-handler, prototype-pollution, reflected-params, scm-disclosure, security-headers, session-cookie-analyzer, stack-trace-detector, tabnabbing-surface, tech-fingerprint, websocket-attack-surface.
+12 routes exercising: admin-interface-detector, api-key-detector,
+clickjacking-surface, csp-analyzer, csrf-surface-mapper, dom-sink-collector,
+error-debug-leak, graphql-attack-surface, graphql-introspection-detector,
+insecure-randomness, oauth-oidc-surface-mapper, password-credential-response,
+postmessage-handler, prototype-pollution, reflected-params, scm-disclosure,
+security-headers, session-cookie-analyzer, stack-trace-detector,
+tabnabbing-surface, tech-fingerprint, websocket-attack-surface.
 
 ### Evasion Target (port 9620)
 

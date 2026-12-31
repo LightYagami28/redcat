@@ -1,17 +1,20 @@
 # Binary Triage Reference
 
 Quick decision-making before investing time in full static or dynamic analysis.
-Goal: spend ≤10 minutes answering the key questions that determine your RE strategy.
+Goal: spend ≤10 minutes answering the key questions that determine your RE
+strategy.
 
 ---
 
 ## Key questions before starting
 
-1. **What binary type?** PE (Windows), ELF (Linux), firmware blob, .NET, or other?
+1. **What binary type?** PE (Windows), ELF (Linux), firmware blob, .NET, or
+   other?
 2. **Is it packed/encrypted?** Entropy > 7.0 in code sections = unpack first.
 3. **Go / Rust / C++?** Changes tool choice and analysis approach significantly.
 4. **What imports?** Few imports + injection APIs = suspicious behavior.
-5. **String leaks?** Compiler artifacts, debug paths, offensive terms = immediate context.
+5. **String leaks?** Compiler artifacts, debug paths, offensive terms =
+   immediate context.
 
 ---
 
@@ -115,8 +118,10 @@ pe_section_entropy(sys.argv[1])
 1. **High-entropy `.text`** (> 7.0) — encrypted code, must unpack.
 2. **Very few imports** (< 5 functions) — packed binary hides real IAT.
 3. **Packer signatures** in section names: `.UPX0`, `.nsp0`, `.vmp0`, `CODE`.
-4. **Mismatched section flags** — writable+executable section (shellcode staging).
-5. **Entry point outside `.text`** — entry in `.data`, `.reloc`, or unnamed section.
+4. **Mismatched section flags** — writable+executable section (shellcode
+   staging).
+5. **Entry point outside `.text`** — entry in `.data`, `.reloc`, or unnamed
+   section.
 
 ```bash
 # UPX detection and unpacking
@@ -279,11 +284,15 @@ Before deep analysis, capture a quick exploitability and reachability baseline.
 
 ### Hardening snapshot
 
-- **PE:** note ASLR, DEP/NX, CFG, SEH behavior, signature state, service/driver context.
-- **ELF:** note PIE, NX, RELRO, CANARY, FORTIFY, setuid/capabilities, seccomp hints.
-- **Firmware / embedded:** note watchdog restart behavior, privileged daemons, update-signature checks.
+- **PE:** note ASLR, DEP/NX, CFG, SEH behavior, signature state, service/driver
+  context.
+- **ELF:** note PIE, NX, RELRO, CANARY, FORTIFY, setuid/capabilities, seccomp
+  hints.
+- **Firmware / embedded:** note watchdog restart behavior, privileged daemons,
+  update-signature checks.
 
-The point is not to decide exploitability yet; it is to avoid spending hours on a code path that can never produce the control you need.
+The point is not to decide exploitability yet; it is to avoid spending hours on
+a code path that can never produce the control you need.
 
 ### Interface discovery
 
@@ -299,9 +308,11 @@ Map the reachable input surfaces before picking targets:
 
 Build a short target list with explicit rationale:
 
-1. **parser-heavy function** — attacker-controlled length/offset/content reaches memory operations
+1. **parser-heavy function** — attacker-controlled length/offset/content reaches
+   memory operations
 2. **auth or crypto decision path** — good for bypass, oracle, or secrets work
-3. **dangerous call cluster** — allocator + memcpy/strcpy/formatting + branch logic
+3. **dangerous call cluster** — allocator + memcpy/strcpy/formatting + branch
+   logic
 
 For each target, write one proof requirement such as:
 
@@ -313,7 +324,8 @@ For each target, write one proof requirement such as:
 
 ## Phase 7: String leak scan
 
-Quick scan for strings that immediately reveal context (offensive tooling, build paths, debug info).
+Quick scan for strings that immediately reveal context (offensive tooling, build
+paths, debug info).
 
 ```bash
 # Broad offensive terms
@@ -335,7 +347,8 @@ strings -a -n 6 sample.exe | grep -iE \
 
 ## Triage script
 
-[`scripts/triage.py`](../scripts/triage.py) combines all phases above into a single run.
+[`scripts/triage.py`](../scripts/triage.py) combines all phases above into a
+single run.
 
 ```bash
 # Single file

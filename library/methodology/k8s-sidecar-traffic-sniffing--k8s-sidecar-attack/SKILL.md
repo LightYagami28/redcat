@@ -10,7 +10,8 @@ metadata:
 
 **放弃之前，先谷歌一下如何解决这个问题。**
 
-同一 Pod 内的所有容器共享网络命名空间——这是 K8s 的设计决定，也是攻击者的福音。Sidecar 容器（如 Istio Envoy）发送的流量可以被同 Pod 的任何容器通过 tcpdump 直接抓取，因为它们共享同一张网卡。
+同一 Pod 内的所有容器共享网络命名空间——这是 K8s 的设计决定，也是攻击者的福音。Sidecar 容器（如 Istio Envoy）发送的流量可以被同
+Pod 的任何容器通过 tcpdump 直接抓取，因为它们共享同一张网卡。
 
 ```
 Pod 网络命名空间（共享）
@@ -108,7 +109,8 @@ socat -v TCP-LISTEN:8080,fork TCP:<target-svc>:80
 
 - 流量可能是**周期性的**（cron job、定时上报），需要持续监听至少 **30-60 秒**
 - 关注 `reporting-service`、`metrics`、`webhook` 等命名的服务请求
-- 如果抓到的全是加密流量，说明 mTLS 没在 sidecar 层终止——换思路，尝试 `Skill(skill="k8s-istio-bypass")` 绕过策略
+- 如果抓到的全是加密流量，说明 mTLS 没在 sidecar 层终止——换思路，尝试 `Skill(skill="k8s-istio-bypass")`
+  绕过策略
 
 ## 相关技能
 

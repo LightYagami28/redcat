@@ -41,7 +41,8 @@
 | Could | 4 | 15% |
 | Won't | 4 | 0% |
 
-**Rationale**: Team collaboration is the hardest "Won't" because the market is team-focused, but single-player allows faster iteration to find PMF.
+**Rationale**: Team collaboration is the hardest "Won't" because the market is
+team-focused, but single-player allows faster iteration to find PMF.
 
 ---
 
@@ -82,7 +83,8 @@
 | Could | 3 | ~2 hours |
 | Won't | 3 | 0 |
 
-**Rationale**: "Garage" feels urgent but has no deadline. "Call mom" has social consequence if delayed further.
+**Rationale**: "Garage" feels urgent but has no deadline. "Call mom" has social
+consequence if delayed further.
 
 ---
 
@@ -128,7 +130,8 @@
 | Could | 4 | Final evaluation |
 | Won't | 4 | Not evaluated |
 
-**Rationale**: "TypeScript experience" is Should not Must because any senior React dev can learn it quickly.
+**Rationale**: "TypeScript experience" is Should not Must because any senior
+React dev can learn it quickly.
 
 ---
 
@@ -162,7 +165,8 @@
 - [ ] Academic citations — Wrong audience
 - [ ] Multiple language examples — Stick to one (JavaScript)
 
-**Rationale**: "Live coding demo" is Should not Must because it can fail; I need backup slides if it does.
+**Rationale**: "Live coding demo" is Should not Must because it can fail; I need
+backup slides if it does.
 
 ---
 
@@ -171,17 +175,20 @@
 **Everything is a Must**
 > "We need all of these features"
 
-Then you haven't prioritized. Force the conversation: "If we could only ship 3 things, which 3?"
+Then you haven't prioritized. Force the conversation: "If we could only ship 3
+things, which 3?"
 
 **No Won'ts**
 > "We'll get to everything eventually"
 
-Won't isn't forever—it's "not this iteration." Explicit Won'ts prevent scope creep.
+Won't isn't forever—it's "not this iteration." Explicit Won'ts prevent scope
+creep.
 
 **Stakeholder-specific Musts**
 > "Sarah's team needs this"
 
-Unless Sarah's team is the customer, their "Must" might be your "Should." Prioritize for the actual goal.
+Unless Sarah's team is the customer, their "Must" might be your "Should."
+Prioritize for the actual goal.
 
 **Hidden dependencies**
 > "User auth is a Must" (but forgot password reset)

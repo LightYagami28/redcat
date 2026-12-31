@@ -7,12 +7,14 @@ description: How to perform ret2syscall attacks on ARM64 binaries to execute sys
 
 > **Google how to solve the problem before giving up.**
 
-A skill for performing return-to-syscall attacks on ARM64 binaries to execute arbitrary syscalls (typically `execve` for shell access).
+A skill for performing return-to-syscall attacks on ARM64 binaries to execute
+arbitrary syscalls (typically `execve` for shell access).
 
 ## When to Use This Skill
 
 Use this skill when:
-- You're working with ARM64/aarch64 binaries with buffer overflow vulnerabilities
+- You're working with ARM64/aarch64 binaries with buffer overflow
+  vulnerabilities
 - You need to execute syscalls through ROP chains on ARM64
 - You want to bypass protections like PIE/ASLR using libc gadgets
 - You're doing CTF challenges or security research on ARM64 systems
@@ -73,7 +75,8 @@ The typical chain structure:
 
 ### Step 4: Write the Exploit
 
-Use the `arm64_ret2syscall_template.py` script in this skill's scripts directory as a starting point. Customize:
+Use the `arm64_ret2syscall_template.py` script in this skill's scripts directory
+as a starting point. Customize:
 - Binary path and libc path
 - Stack offset (determine via pattern overflow)
 - Gadget addresses (from ROPgadget output)
@@ -82,13 +85,15 @@ Use the `arm64_ret2syscall_template.py` script in this skill's scripts directory
 ## Key Considerations
 
 ### Register Preservation
-ARM64 ROP gadgets often preserve certain registers. Check gadget instructions carefully:
+ARM64 ROP gadgets often preserve certain registers. Check gadget instructions
+carefully:
 - `ldp` loads pairs of registers
 - `ldr` loads single registers
 - `bl`/`blr` make calls
 
 ### Stack Alignment
-ARM64 requires 16-byte stack alignment. Ensure your ROP chain maintains proper alignment.
+ARM64 requires 16-byte stack alignment. Ensure your ROP chain maintains proper
+alignment.
 
 ### ASLR Handling
 - If ASLR is disabled: Use fixed libc addresses
@@ -133,6 +138,7 @@ Do not use on systems you don't own or have explicit permission to test.
 
 ## References
 
-- [ARM64 Calling Convention](https://github.com/hacktricks/hacktricks/blob/master/macOS-hardening/macOS-security-and-privilege-escalation/macOS-apps-inspecting-debugging-and-fuzzing/arm64-basic-assembly.md)
+- [ARM64 Calling
+  Convention](https://github.com/hacktricks/hacktricks/blob/master/macOS-hardening/macOS-security-and-privilege-escalation/macOS-apps-inspecting-debugging-and-fuzzing/arm64-basic-assembly.md)
 - [pwntools Documentation](https://docs.pwntools.com/)
 - [ROPgadget](https://github.com/JonathanSalwan/ROPgadget)

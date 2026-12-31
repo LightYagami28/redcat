@@ -10,11 +10,15 @@ metadata:
 
 # Offensive Assembly Patterns
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 Full spectrum of low-level assembly techniques for offensive security:
 shellcode, loaders, BOFs, evasion primitives, and stealth infrastructure.
-Apply to all `.asm`, `.s`, `.S` files that touch evasion, injection, hooking, or stealth execution.
+Apply to all `.asm`, `.s`, `.S` files that touch evasion, injection, hooking, or
+stealth execution.
 
 > **Scope**: Authorized red team / research use only.
 
@@ -25,8 +29,10 @@ Apply to all `.asm`, `.s`, `.S` files that touch evasion, injection, hooking, or
 ### 1.1 Direct Syscall
 
 Issue `SYSCALL` directly from own `.text` — bypasses all userland hooks.
-Detection risk: kernel-side ETW sees RIP outside ntdll -> **high signal** for modern EDRs.
-Use before ntdll hooks load (Early-Bird), or where kernel callbacks are not deployed.
+Detection risk: kernel-side ETW sees RIP outside ntdll -> **high signal** for
+modern EDRs.
+Use before ntdll hooks load (Early-Bird), or where kernel callbacks are not
+deployed.
 
 ```nasm
 ; Windows x64 — kernel ABI: copy RCX -> R10 before syscall
@@ -49,7 +55,8 @@ asmSyscall:
 
 ### 1.2 Indirect Syscall (Windows)
 
-Jump to a `SYSCALL;RET` gadget inside ntdll.dll. Kernel records RIP as ntdll — low signal.
+Jump to a `SYSCALL;RET` gadget inside ntdll.dll. Kernel records RIP as ntdll —
+low signal.
 Stack still exposes RX region unless spoofed (see §2).
 
 ```nasm
@@ -61,7 +68,8 @@ wSSN:          dq 0
 pSyscallGadget: dq 0
 ```
 
-**Gadget search** — scan ntdll export table for byte pattern `[0x0F, 0x05, 0xC3]`:
+**Gadget search** — scan ntdll export table for byte pattern `[0x0F, 0x05,
+0xC3]`:
 
 ```text
 for each Zw* export -> scan forward from entry until [0F 05 C3] -> record addr + SSN
@@ -92,7 +100,8 @@ for each Zw* export -> scan forward from entry until [0F 05 C3] -> record addr +
 5. All sensitive strings (ntdll, Nt, Zw prefixes) XOR-encrypted at rest
 ```
 
-See [references/syscall-internals.md](references/syscall-internals.md) for full byte patterns, neighbor-scan algorithms, and hook detection details.
+See [references/syscall-internals.md](references/syscall-internals.md) for full
+byte patterns, neighbor-scan algorithms, and hook detection details.
 
 ### 1.3.1 Invocation Modes (orthogonal to SSN resolution)
 
@@ -105,7 +114,8 @@ See [references/syscall-internals.md](references/syscall-internals.md) for full 
 
 ### 1.4 vDSO Indirect Syscall (Linux x86-64)
 
-Dispatch via `SYSCALL;RET` gadget in vDSO page. Kernel records RIP in vDSO/libc — identical to glibc.
+Dispatch via `SYSCALL;RET` gadget in vDSO page. Kernel records RIP in vDSO/libc
+— identical to glibc.
 
 ```nasm
 ; func vdsoSyscall(num, a1, a2, a3, gadget uintptr) uintptr
@@ -132,12 +142,15 @@ vdsoSyscall:
 
 ## 2. Call-Stack Spoofing (Windows x64)
 
-EDRs unwind the call stack via `RtlVirtualUnwind` using `.pdata` RUNTIME_FUNCTION entries.
-Goal: make the walk see `ntdll!NtXxx -> KernelBase -> BaseThreadInitThunk -> RtlUserThreadStart -> 0`.
+EDRs unwind the call stack via `RtlVirtualUnwind` using `.pdata`
+RUNTIME_FUNCTION entries.
+Goal: make the walk see `ntdll!NtXxx -> KernelBase -> BaseThreadInitThunk ->
+RtlUserThreadStart -> 0`.
 
 ### 2.1 Draugr-Style Synthetic Frames
 
-Build frames **bottom-up** by decrementing RSP on a **heap buffer** (not the goroutine/thread stack):
+Build frames **bottom-up** by decrementing RSP on a **heap buffer** (not the
+goroutine/thread stack):
 
 ```
 SpoofContext layout (+offset / field):
@@ -170,8 +183,10 @@ Unwinder sees:  AddRspX -> JmpRbx -> SecondFrame(PUSH_NONVOL RBP) -> FirstFrame(
 Execution does: syscall;ret -> ADD RSP,X;RET (skip over ROP zone) -> JMP [RBX] -> fixup
 ```
 
-All return addresses must be **CALL-preceded** (Eclipse rule) — source JMP [RBX] gadgets from `wininet.dll`.
-Gadget cascade: `wininet.dll -> user32.dll -> kernelbase.dll (Eclipse-validated) -> kernelbase.dll`.
+All return addresses must be **CALL-preceded** (Eclipse rule) — source JMP [RBX]
+gadgets from `wininet.dll`.
+Gadget cascade: `wininet.dll -> user32.dll -> kernelbase.dll (Eclipse-validated)
+-> kernelbase.dll`.
 
 ```
 DesyncContext (+offset):
@@ -195,7 +210,9 @@ No pre-built fake frames; captures real call context live:
 
 ### 2.4 Call-Gadget Insertion (2024–2025)
 
-Insert a legitimate signed module into the observed call stack by triggering a controllable `CALL` gadget inside a system DLL during module loading (e.g. `wininet.dll` load).
+Insert a legitimate signed module into the observed call stack by triggering a
+controllable `CALL` gadget inside a system DLL during module loading (e.g.
+`wininet.dll` load).
 Breaks EDR signatures that look for specific module sequences in the stack.
 
 ```
@@ -205,13 +222,15 @@ Breaks EDR signatures that look for specific module sequences in the stack.
 4. EDR sees an unexpected but legitimate module → signature mismatch → no alert
 ```
 
-Defeat Elastic-style rules that match `unbacked_memory → ws2_32/winhttp/wininet` patterns.
+Defeat Elastic-style rules that match `unbacked_memory → ws2_32/winhttp/wininet`
+patterns.
 
 ---
 
 ## 3. Heaven's Gate — WoW64 32->64 Mode Switch
 
-From a 32-bit WoW64 process, execute native 64-bit code and syscalls, bypassing all 32-bit hooks:
+From a 32-bit WoW64 process, execute native 64-bit code and syscalls, bypassing
+all 32-bit hooks:
 
 ```nasm
 ; 32-bit code — far return to switch CS to 0x33 (64-bit segment)
@@ -228,7 +247,8 @@ code64:
     retf
 ```
 
-Limitation: blocked by CFG if enforced; requires WoW64 process; not universal on Windows 10/11.
+Limitation: blocked by CFG if enforced; requires WoW64 process; not universal on
+Windows 10/11.
 
 ---
 
@@ -261,10 +281,12 @@ for i in 0..NumberOfNames:
 
 **Hash choice**:
 
-- **DJB2**: `h = ((h<<5)+h) + c`, seed 5381 — compact, case-insensitive variant common
+- **DJB2**: `h = ((h<<5)+h) + c`, seed 5381 — compact, case-insensitive variant
+  common
 - **FNV-1a 64-bit**: fewer collisions, preferred for large export tables
 
-**Zero-string rule**: never embed DLL/function names as plaintext — hash at compile time.
+**Zero-string rule**: never embed DLL/function names as plaintext — hash at
+compile time.
 
 ---
 
@@ -277,9 +299,12 @@ for i in 0..NumberOfNames:
 | **Morph** | RX-compatible metamorphic rewriter | No self-modification; safe for RW→RX. Transforms: IMM decompose, direction-bit swap, zeroing equivalence, NOP expansion, junk insertion, jump widening |
 | **MBA-XOR** | Mixed Boolean Arithmetic | `a ^ b = (a + b) - 2*(a & b)` defeats signature matching |
 
-**Morph safety**: INC↔ADD 1 / DEC↔SUB 1 NOT applied (CF contract differs). CALL-POP anchor zones are size-preserving only.
+**Morph safety**: INC↔ADD 1 / DEC↔SUB 1 NOT applied (CF contract differs).
+CALL-POP anchor zones are size-preserving only.
 
-See [references/encoders.md](references/encoders.md) for full implementation details, decoder stubs, transform catalogues, safety rules, and extended techniques.
+See [references/encoders.md](references/encoders.md) for full implementation
+details, decoder stubs, transform catalogues, safety rules, and extended
+techniques.
 
 ---
 
@@ -294,7 +319,8 @@ pop   rbx              ; RBX = runtime address of ".next"
 ; all data offsets: [rbx + (data_label - .next)]
 ```
 
-**Anchor rule**: CALL and POP must be adjacent — morphers must not insert junk between them.
+**Anchor rule**: CALL and POP must be adjacent — morphers must not insert junk
+between them.
 
 ### 6.2 RIP-Relative (x64 preferred)
 
@@ -365,7 +391,8 @@ Register VEH: on EXCEPTION_SINGLE_STEP at Dr0:
 
 ## 8. Sleep Obfuscation
 
-Goal: encrypt/NX payload in memory during idle so in-memory scanners find nothing.
+Goal: encrypt/NX payload in memory during idle so in-memory scanners find
+nothing.
 
 | Technique | Year | Mechanism |
 | --- | --- | --- |
@@ -377,9 +404,11 @@ Goal: encrypt/NX payload in memory during idle so in-memory scanners find nothin
 - **Cronos**: RC4 full-process encryption via waitable timers
 - **Foliage**: APC-based ROP dispatch + encryption
 - **DeathSleep**: removes all RX memory, restores from encrypted backup
-- **Detection**: CFG bitmap records pages that were *ever* RX. Mitigation: double-map (see advanced-evasion.md §2)
+- **Detection**: CFG bitmap records pages that were *ever* RX. Mitigation:
+  double-map (see advanced-evasion.md §2)
 
-See [references/advanced-evasion.md](references/advanced-evasion.md) §2 for full sleep obfuscation evolution.
+See [references/advanced-evasion.md](references/advanced-evasion.md) §2 for full
+sleep obfuscation evolution.
 
 ---
 
@@ -431,7 +460,8 @@ svc  #0
 | **APC Early-Bird** | `CREATE_SUSPENDED` + `QueueUserAPC` + `ResumeThread` | Post-TLS hooks |
 | **Waiting thread hijack** | Overwrite saved RIP of sleeping thread | `SetThreadContext` |
 
-See [references/injection-techniques.md](references/injection-techniques.md) for detailed implementation steps and code patterns.
+See [references/injection-techniques.md](references/injection-techniques.md) for
+detailed implementation steps and code patterns.
 
 ---
 

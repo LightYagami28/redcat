@@ -5,9 +5,13 @@ description: Post-exploitation state tracking and pivot management — profiles 
 
 # PostExPivot
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-After gaining access to a host, tracks what you have, suggests post-exploitation steps, maps the internal network, and maintains the pivot chain.
+After gaining access to a host, tracks what you have, suggests post-exploitation
+steps, maps the internal network, and maintains the pivot chain.
 
 ## Customization
 

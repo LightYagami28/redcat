@@ -5,17 +5,25 @@ description: "gRPC-Web and gRPC browser-proxy pentest methodology. Covers grpc-w
 
 # gRPC / gRPC-Web — Offensive Testing Methodology
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Browsers talk **gRPC-Web** through a proxy (Envoy, APISIX, grpcwebproxy). Unary and server-streaming only. Attack surface = framing + auth on proxy + CORS + accidental HTTP JSON transcoding of methods.
+Browsers talk **gRPC-Web** through a proxy (Envoy, APISIX, grpcwebproxy). Unary
+and server-streaming only. Attack surface = framing + auth on proxy + CORS +
+accidental HTTP JSON transcoding of methods.
 
 ## Quick Workflow
 
-1. Spot `application/grpc-web` / `application/grpc-web-text`, `x-grpc-web: 1` in traffic
-2. Enumerate services (`buf curl --list-methods` if reflection on; else JS `.proto` / descriptors)
+1. Spot `application/grpc-web` / `application/grpc-web-text`, `x-grpc-web: 1` in
+   traffic
+2. Enumerate services (`buf curl --list-methods` if reflection on; else JS
+   `.proto` / descriptors)
 3. Replay with `buf curl` or decode-edit-encode frames (grpc-coder / Burp)
 4. Test authZ per method; IDOR on request fields
-5. Check CORS reflection + credentials; probe gRPC-JSON HTTP routes without grpc headers
+5. Check CORS reflection + credentials; probe gRPC-JSON HTTP routes without grpc
+   headers
 
 ---
 
@@ -26,7 +34,8 @@ Browsers talk **gRPC-Web** through a proxy (Envoy, APISIX, grpcwebproxy). Unary 
 | Binary | `application/grpc-web` |
 | Text (base64 frames) | `application/grpc-web-text` |
 
-Frame = 1 flag byte + 4-byte length + protobuf. Trailers may appear as frames with high bit set (`0x80`).
+Frame = 1 flag byte + 4-byte length + protobuf. Trailers may appear as frames
+with high bit set (`0x80`).
 
 Common headers: `x-grpc-web`, `x-user-agent`, `grpc-timeout`, `grpc-encoding`.
 
@@ -59,7 +68,9 @@ curl -i https://host.tld/pkg.svc.v1.Service/Method \
   --data-binary @body.b64
 ```
 
-Tooling: [buf curl](https://buf.build/), [grpc-pentest-suite / grpc-coder](https://github.com/nxenon/grpc-pentest-suite), grpcurl (native gRPC), Burp extension.
+Tooling: [buf curl](https://buf.build/), [grpc-pentest-suite /
+grpc-coder](https://github.com/nxenon/grpc-pentest-suite), grpcurl (native
+gRPC), Burp extension.
 
 ---
 
@@ -72,15 +83,19 @@ curl -i -X OPTIONS https://host/pkg.Service/Method \
   -H 'Access-Control-Request-Headers: content-type,x-grpc-web,authorization'
 ```
 
-Reflected Origin + `ACAC: true` → cross-site authenticated gRPC-Web (see `offensive-cors`).
+Reflected Origin + `ACAC: true` → cross-site authenticated gRPC-Web (see
+`offensive-cors`).
 
 ---
 
 ## JS recon & transcoding
 
-- Search bundles for service/method names, `.proto` fragments, embedded descriptors
-- Envoy **gRPC-JSON transcoder** may expose `POST /v1/...` JSON without grpc-web framing — test unauthenticated
-- Manipulate protobuf fields for XSS-in-admin-UI, SQLi in backends, mass assignment
+- Search bundles for service/method names, `.proto` fragments, embedded
+  descriptors
+- Envoy **gRPC-JSON transcoder** may expose `POST /v1/...` JSON without grpc-web
+  framing — test unauthenticated
+- Manipulate protobuf fields for XSS-in-admin-UI, SQLi in backends, mass
+  assignment
 
 ---
 

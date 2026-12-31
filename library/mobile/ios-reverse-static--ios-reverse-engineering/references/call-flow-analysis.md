@@ -1,10 +1,12 @@
 # Call Flow Analysis
 
-Techniques for tracing execution flows in iOS applications, from entry points down to network calls.
+Techniques for tracing execution flows in iOS applications, from entry points
+down to network calls.
 
 ## 1. Start from Info.plist and the App Entry Point
 
-The entry point for iOS apps is either `AppDelegate` or a SwiftUI `@main App` struct.
+The entry point for iOS apps is either `AppDelegate` or a SwiftUI `@main App`
+struct.
 
 ```bash
 # Find AppDelegate
@@ -66,7 +68,8 @@ grep -rn 'pushViewController\|present(\|performSegue\|NavigationLink\|\.sheet(\|
 
 ## 4. AppDelegate / SceneDelegate Initialization
 
-The app delegate initializes global singletons (HTTP clients, DI frameworks, analytics):
+The app delegate initializes global singletons (HTTP clients, DI frameworks,
+analytics):
 
 ```bash
 # Find AppDelegate class
@@ -285,7 +288,8 @@ When code is obfuscated (SwiftShield, iXGuard, etc.):
 ### What does NOT get obfuscated
 
 - **String literals** — URLs, keys, error messages remain readable
-- **UIKit/SwiftUI class names** — `UIViewController`, `View`, `Button` keep their names
+- **UIKit/SwiftUI class names** — `UIViewController`, `View`, `Button` keep
+  their names
 - **System framework APIs** — Foundation, UIKit, etc. retain names
 - **Objective-C selectors** — must be preserved for runtime message dispatch
 - **Protocol conformances** — often preserved for runtime
@@ -295,11 +299,16 @@ When code is obfuscated (SwiftShield, iXGuard, etc.):
 
 ### Strategy for obfuscated apps
 
-1. **Start from strings**: Search `strings-raw.txt` for URLs, error messages, and known constants
-2. **Start from UIKit subclasses**: ViewControllers registered in storyboards keep references
-3. **Follow framework calls**: Alamofire's `.request()`, URLSession's `dataTask` are readable even when the calling class is obfuscated
-4. **Use `otool -oV`**: Objective-C metadata includes class names and method selectors
-5. **Cross-reference**: If an obfuscated class creates `URLSession` instances, it's a networking class
+1. **Start from strings**: Search `strings-raw.txt` for URLs, error messages,
+   and known constants
+2. **Start from UIKit subclasses**: ViewControllers registered in storyboards
+   keep references
+3. **Follow framework calls**: Alamofire's `.request()`, URLSession's `dataTask`
+   are readable even when the calling class is obfuscated
+4. **Use `otool -oV`**: Objective-C metadata includes class names and method
+   selectors
+5. **Cross-reference**: If an obfuscated class creates `URLSession` instances,
+   it's a networking class
 
 ## 12. Tracing a Complete Call Flow: Example
 

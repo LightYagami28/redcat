@@ -1,17 +1,20 @@
 # RF and SDR Decoding Workflow
 
-Load when the task involves IQ samples, SDR captures, burst protocols, BLE traffic, or unknown radio framing.
+Load when the task involves IQ samples, SDR captures, burst protocols, BLE
+traffic, or unknown radio framing.
 
 ## Core loop
 
-1. Lock capture assumptions: sample format, sample rate, center frequency, bandwidth.
+1. Lock capture assumptions: sample format, sample rate, center frequency,
+   bandwidth.
 2. Visualize first: waterfall, spectrum, burst timing, and repeated structures.
 3. Recover physical-layer properties before parsing payloads.
 4. Validate the decode on multiple frames, not one lucky packet.
 
 ## Minimal SDR workflow
 
-1. Identify file type: `.cfile`, `.cu8`, IQ WAV, GNU Radio output, or tool-specific export.
+1. Identify file type: `.cfile`, `.cu8`, IQ WAV, GNU Radio output, or
+   tool-specific export.
 2. Open the capture in a visualization tool.
 3. Estimate:
    - center frequency offset
@@ -25,7 +28,8 @@ Load when the task involves IQ samples, SDR captures, burst protocols, BLE traff
 
 Useful tool roles:
 
-- URH: quick protocol inference, packet slicing, replay simulation, bit-level edits
+- URH: quick protocol inference, packet slicing, replay simulation, bit-level
+  edits
 - Inspectrum: symbol timing, pulse width, preamble alignment, burst inspection
 - GNU Radio: custom demodulation or repeated decode pipelines
 - Wireshark/PCAP bridge: validate higher-layer payloads after radio decode
@@ -48,7 +52,8 @@ Use this when the capture is BLE or BLE-like.
 
 - advertisement channels: `37`, `38`, `39`
 - data channels: `0`–`36`
-- a valid connection depends on the `CONNECT_IND` fields: access address, interval, channel map, hopping parameters
+- a valid connection depends on the `CONNECT_IND` fields: access address,
+  interval, channel map, hopping parameters
 
 ### If the connection setup was captured
 
@@ -85,4 +90,5 @@ Use this when the capture is BLE or BLE-like.
 - ignoring inversion, whitening, or byte/bit order
 - trusting one frame without checking repetition
 - assuming the same deployment uses the same packet bytes on a later capture
-- replaying or transmitting before the decode is stable and the lab scope allows it
+- replaying or transmitting before the decode is stable and the lab scope allows
+  it

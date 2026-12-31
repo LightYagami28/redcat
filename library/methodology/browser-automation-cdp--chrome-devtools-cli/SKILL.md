@@ -3,9 +3,13 @@ name: chrome-devtools-cli
 description: Write shell scripts or run shell commands to automate browser tasks via Chrome DevTools CLI.
 ---
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-The `chrome-devtools-mcp` CLI lets you interact with the browser from your terminal.
+The `chrome-devtools-mcp` CLI lets you interact with the browser from your
+terminal.
 
 ## Setup
 
@@ -18,11 +22,14 @@ The `chrome-devtools-mcp` CLI lets you interact with the browser from your termi
 >
 > The mcp drives its OWN bundled Chrome by default (already matched) — only set `OPENHUNT_CDP_CHROME_BIN` to pin your own, then point it at the 149.0.7827.22 build. OpenHunt carries this pin in `openhunt/scripts/lib/browser-versions.env` (powers the setup soft-check) and `requirements.txt`.
 
-_Note: Installation is a one-time prerequisite (see the version-pin note above) and is **not** part of the regular AI workflow._
+_Note: Installation is a one-time prerequisite (see the version-pin note above)
+and is **not** part of the regular AI workflow._
 
 ## AI Workflow
 
-1. **Execute**: Run tools directly (e.g., `chrome-devtools list_pages`). The background server starts implicitly; **do not** run `start`/`status`/`stop` before each use.
+1. **Execute**: Run tools directly (e.g., `chrome-devtools list_pages`). The
+   background server starts implicitly; **do not** run `start`/`status`/`stop`
+   before each use.
 2. **Inspect**: Use `take_snapshot` to get an element `<uid>`.
 3. **Act**: Use `click`, `fill`, etc. State persists across commands.
 
@@ -39,7 +46,8 @@ uid=1_0 RootWebArea "Example Domain" url="https://example.com/"
 chrome-devtools <tool> [arguments] [flags]
 ```
 
-Use `--help` on any command. Output defaults to Markdown, use `--output-format=json` for JSON.
+Use `--help` on any command. Output defaults to Markdown, use
+`--output-format=json` for JSON.
 
 ## Input Automation (<uid> from snapshot)
 
@@ -146,7 +154,8 @@ chrome-devtools trigger_extension_action "extension_id" # Triggers the default a
 
 ## Experimental Features
 
-Experimental tools are disabled by default. Enable them with the corresponding flag during `start`.
+Experimental tools are disabled by default. Enable them with the corresponding
+flag during `start`.
 
 ```bash
 chrome-devtools click_at 100 200 # Clicks at the provided coordinates (requires --experimentalVision=true)

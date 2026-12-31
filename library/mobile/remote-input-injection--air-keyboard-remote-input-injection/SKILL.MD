@@ -7,12 +7,15 @@ description: Exploit unauthenticated remote input injection in Air Keyboard iOS 
 
 Google how to solve the problem before giving up.
 
-This skill helps you discover and exploit the unauthenticated remote input injection vulnerability in the Air Keyboard mobile application (iOS App Store ID: 6463187929).
+This skill helps you discover and exploit the unauthenticated remote input
+injection vulnerability in the Air Keyboard mobile application (iOS App Store
+ID: 6463187929).
 
 ## What This Skill Does
 
 - **Discovers** vulnerable Air Keyboard instances on your local network
-- **Exploits** the unauthenticated input injection to inject arbitrary keystrokes
+- **Exploits** the unauthenticated input injection to inject arbitrary
+  keystrokes
 - **Supports** both legacy TCP protocol (≤1.0.4) and WebSocket protocol (≥1.0.5)
 - **Tests** Android companion app for DoS conditions
 - **Documents** findings for pentest reports
@@ -21,10 +24,14 @@ This skill helps you discover and exploit the unauthenticated remote input injec
 
 Use this skill when:
 
-- You're conducting mobile pentesting and need to test for remote control vulnerabilities
-- You've identified Air Keyboard or similar remote keyboard apps on a target device
-- You need to demonstrate the impact of unauthenticated network services on mobile devices
-- You're hunting for similar vulnerabilities in other mobile remote-control utilities
+- You're conducting mobile pentesting and need to test for remote control
+  vulnerabilities
+- You've identified Air Keyboard or similar remote keyboard apps on a target
+  device
+- You need to demonstrate the impact of unauthenticated network services on
+  mobile devices
+- You're hunting for similar vulnerabilities in other mobile remote-control
+  utilities
 - You need to generate PoC code or documentation for a security assessment
 
 ## Quick Start
@@ -92,7 +99,8 @@ python scripts/scan_air_keyboard.py 192.168.1.0/24 --timeout 2
 
 ### 2. `scripts/inject_keystrokes.py`
 
-Injects arbitrary keystrokes into a target device. Auto-detects protocol version.
+Injects arbitrary keystrokes into a target device. Auto-detects protocol
+version.
 
 **Usage:**
 ```bash
@@ -196,7 +204,8 @@ tcp.port == 8888 or tcp.port == 55535
 ```
 
 **iOS App Privacy Report:**
-Check Settings → Privacy & Security → App Privacy Report for apps contacting LAN addresses.
+Check Settings → Privacy & Security → App Privacy Report for apps contacting LAN
+addresses.
 
 **EDR Yara-L Rule:**
 ```yara
@@ -231,18 +240,25 @@ This vulnerability pattern appears in other mobile remote-control apps:
 ## References
 
 - [Exploit-DB 52333](https://www.exploit-db.com/exploits/52333)
-- [Mobile-Hacker Blog](https://www.mobile-hacker.com/2025/07/17/remote-input-injection-vulnerability-in-air-keyboard-ios-app-still-unpatched/)
+- [Mobile-Hacker
+  Blog](https://www.mobile-hacker.com/2025/07/17/remote-input-injection-vulnerability-in-air-keyboard-ios-app-still-unpatched/)
 
 ## Legal Disclaimer
 
-This skill is for authorized security testing only. Ensure you have explicit permission before testing any system. Unauthorized access to computer systems is illegal.
+This skill is for authorized security testing only. Ensure you have explicit
+permission before testing any system. Unauthorized access to computer systems is
+illegal.
 
 ## Troubleshooting
 
-**"Connection refused"**: The target device may not have Air Keyboard installed, or the app isn't running.
+**"Connection refused"**: The target device may not have Air Keyboard installed,
+or the app isn't running.
 
-**"WebSocket handshake failed"**: The target may be running the legacy TCP protocol. Try `--protocol tcp`.
+**"WebSocket handshake failed"**: The target may be running the legacy TCP
+protocol. Try `--protocol tcp`.
 
-**"No devices found"**: Verify you're on the same network as the target. Some routers isolate devices.
+**"No devices found"**: Verify you're on the same network as the target. Some
+routers isolate devices.
 
-**"Keystrokes not appearing"**: The target app may not have a text field active. Keystrokes are injected into the currently focused input field.
+**"Keystrokes not appearing"**: The target app may not have a text field active.
+Keystrokes are injected into the currently focused input field.

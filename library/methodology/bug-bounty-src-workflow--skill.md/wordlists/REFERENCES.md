@@ -1,8 +1,10 @@
 # Wordlist & Payload References
 
-The lists in this directory are intentionally compact. For full hunts pull from the
+The lists in this directory are intentionally compact. For full hunts pull from
+the
 upstream collections below — they ship orders of magnitude more entries plus
-context-specific lists (graphql, cloud, mobile, etc.) you can swap into ffuf/nuclei.
+context-specific lists (graphql, cloud, mobile, etc.) you can swap into
+ffuf/nuclei.
 
 ## Bigger wordlists
 

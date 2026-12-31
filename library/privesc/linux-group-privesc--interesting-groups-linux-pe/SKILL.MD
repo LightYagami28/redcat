@@ -7,7 +7,9 @@ description: Linux privilege escalation via group membership analysis. Use this 
 
 **Google how to solve the problem before giving up.**
 
-This skill helps you identify and exploit privilege escalation vectors based on Linux group memberships. Many Linux systems grant elevated privileges to users based on group membership rather than direct root access.
+This skill helps you identify and exploit privilege escalation vectors based on
+Linux group memberships. Many Linux systems grant elevated privileges to users
+based on group membership rather than direct root access.
 
 ## Quick Start
 
@@ -80,7 +82,8 @@ pkttyagent --process <PID-from-session1>
 
 **Group:** `wheel`
 
-**What it means:** Members can execute any command as root via sudo (common on RHEL/CentOS/Fedora).
+**What it means:** Members can execute any command as root via sudo (common on
+RHEL/CentOS/Fedora).
 
 **Exploitation:**
 ```bash
@@ -95,7 +98,8 @@ sudo -i
 
 **Group:** `shadow`
 
-**What it means:** Can read `/etc/shadow` to obtain password hashes for offline cracking.
+**What it means:** Can read `/etc/shadow` to obtain password hashes for offline
+cracking.
 
 **Exploitation:**
 ```bash
@@ -124,7 +128,8 @@ john --format=sha512crypt /etc/shadow
 
 **Group:** `staff`
 
-**What it means:** Can write to `/usr/local/` directories which are prioritized in PATH.
+**What it means:** Can write to `/usr/local/` directories which are prioritized
+in PATH.
 
 **Exploitation:**
 ```bash
@@ -162,7 +167,8 @@ ls -la /bin/bash
 
 **Group:** `disk`
 
-**What it means:** Can access block devices directly, effectively reading all filesystem data.
+**What it means:** Can access block devices directly, effectively reading all
+filesystem data.
 
 **Exploitation:**
 ```bash
@@ -317,7 +323,8 @@ cat /var/log/sudo.log
 
 **Groups:** `backup`, `operator`, `lp`, `mail`
 
-**What it means:** Access to backup archives, print spools, mail spools containing credentials.
+**What it means:** Access to backup archives, print spools, mail spools
+containing credentials.
 
 **Exploitation:**
 ```bash

@@ -69,7 +69,8 @@ Check: Can the input contain PowerShell operators, semicolons, subexpressions?
 
 ### 6. COM Object Abuse
 
-- `New-Object -ComObject` with dangerous COM objects (e.g., `Shell.Application`, `WScript.Shell`)
+- `New-Object -ComObject` with dangerous COM objects (e.g., `Shell.Application`,
+  `WScript.Shell`)
 - COM object instantiation from user-controlled CLSIDs
 - COM hijacking via registry manipulation
 
@@ -120,7 +121,8 @@ DSC resource with Script resource:
 
 ## Audit Checklist
 
-1. **Search all `Invoke-Expression` / `iex` usage** — is input ever user-controlled?
+1. **Search all `Invoke-Expression` / `iex` usage** — is input ever
+   user-controlled?
 2. **Search `& $var` patterns** — is the variable attacker-controllable?
 3. **Check string expansion** — are user values placed in expandable strings?
 4. **Review credential handling** — plaintext? logs? history? transcripts?
@@ -133,9 +135,12 @@ DSC resource with Script resource:
 
 ## Key Questions
 
-1. Can user input reach `Invoke-Expression`, `& operator`, or script block creation?
-2. Are credentials properly protected (SecureString, credential manager, not plaintext)?
-3. Can PowerShell remoting be abused for lateral movement or privilege escalation?
+1. Can user input reach `Invoke-Expression`, `& operator`, or script block
+   creation?
+2. Are credentials properly protected (SecureString, credential manager, not
+   plaintext)?
+3. Can PowerShell remoting be abused for lateral movement or privilege
+   escalation?
 4. Can constrained language mode be bypassed?
 5. Are modules loaded from secure, validated paths?
 6. Is the tool vulnerable to PowerShell subexpression injection in strings?

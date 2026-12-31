@@ -8,7 +8,8 @@
 - **Docs**: <https://attackcti.readthedocs.io/>
 - `attack_client()` -- Initialize the ATT&CK STIX/TAXII client
 - `get_groups()` -- Retrieve all threat actor groups from ATT&CK
-- `get_techniques_used_by_group(group)` -- Get techniques mapped to a specific group
+- `get_techniques_used_by_group(group)` -- Get techniques mapped to a specific
+  group
 - `get_techniques()` -- List all ATT&CK techniques
 - `get_mitigations()` -- List all mitigations
 

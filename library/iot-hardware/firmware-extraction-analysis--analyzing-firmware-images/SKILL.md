@@ -380,6 +380,7 @@ of any item is a finding.
 ## References
 
 - `analyzing-binaries` -- disassembly and reverse engineering methodology
-- `auditing-code-for-vulnerabilities` -- source-level review when code is available
+- `auditing-code-for-vulnerabilities` -- source-level review when code is
+  available
 - `enumerating-network-services` -- service discovery and assessment
 - `reviewing-cryptography` -- cryptographic implementation review

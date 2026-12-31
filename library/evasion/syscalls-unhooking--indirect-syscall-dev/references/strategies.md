@@ -1,6 +1,7 @@
 # SSN Resolution Strategies — Detail
 
-Deep dive on each of Hell's / Halo's / Tartarus' / FreshyCalls / RecycledGate. Read on demand; the main SKILL covers the decision tree.
+Deep dive on each of Hell's / Halo's / Tartarus' / FreshyCalls / RecycledGate.
+Read on demand; the main SKILL covers the decision tree.
 
 ## Table of Contents
 
@@ -30,7 +31,9 @@ CD 2E                   int     0x2E            ; WoW64 fallback
 C3                      ret
 ```
 
-The "test byte" at byte 8 checks a TEB field that indicates whether this thread is in WoW64 (32-bit emulation). On pure x64 processes, byte[0x7FFE0308] == 0 → the `jnz` is not taken → `syscall` executes.
+The "test byte" at byte 8 checks a TEB field that indicates whether this thread
+is in WoW64 (32-bit emulation). On pure x64 processes, byte[0x7FFE0308] == 0 →
+the `jnz` is not taken → `syscall` executes.
 
 **Hook patterns you will see**:
 
@@ -41,7 +44,8 @@ E9 <rel32>          ; Defender, CrowdStrike: 5-byte JMP at byte 0
 FF 25 <rip+0> XX... ; Kaspersky: 8-byte variant
 ```
 
-Anything byte-level at offset 0 disrupts Hell's Gate's read of the SSN at offset 4.
+Anything byte-level at offset 0 disrupts Hell's Gate's read of the SSN at offset
+4.
 
 ---
 
@@ -56,8 +60,11 @@ uint32_t GetSSN(void *stub) {
 ```
 
 **Cost**: ~3 instructions per lookup, no init.
-**Failure mode**: hooked stubs return `(uint32_t)-1`; caller must have a fallback.
-**Footprint**: unique byte pattern `4C 8B D1 B8` checked at runtime — not directly detectable, but the absence of ntdll imports combined with direct reads from loaded ntdll memory is a weak signal.
+**Failure mode**: hooked stubs return `(uint32_t)-1`; caller must have a
+fallback.
+**Footprint**: unique byte pattern `4C 8B D1 B8` checked at runtime — not
+directly detectable, but the absence of ntdll imports combined with direct reads
+from loaded ntdll memory is a weak signal.
 
 ---
 
@@ -81,9 +88,12 @@ uint32_t GetSSN_Halo(void *base_stub, int max_walk) {
 }
 ```
 
-**Key insight**: SSNs are assigned sequentially by stub order in ntdll. `NtCreateFile` SSN is one less than `NtOpenFile`. If your target is hooked but its neighbor isn't, read the neighbor's SSN and adjust.
+**Key insight**: SSNs are assigned sequentially by stub order in ntdll.
+`NtCreateFile` SSN is one less than `NtOpenFile`. If your target is hooked but
+its neighbor isn't, read the neighbor's SSN and adjust.
 
-**Failure mode**: EDRs that hook *all* Nt* stubs (Defender for Endpoint ≥2022) — no neighbor is clean. Halo's degenerates to `(uint32_t)-1`.
+**Failure mode**: EDRs that hook *all* Nt* stubs (Defender for Endpoint ≥2022) —
+no neighbor is clean. Halo's degenerates to `(uint32_t)-1`.
 
 **Cost**: O(max_walk) worst case; typically 1-3 reads.
 
@@ -91,7 +101,8 @@ uint32_t GetSSN_Halo(void *base_stub, int max_walk) {
 
 ## 4. Tartarus' Gate
 
-Extends Halo's with multi-pattern recognition. Recognizes the most common 4-byte hook prologues in addition to the clean `4C 8B D1 B8`:
+Extends Halo's with multi-pattern recognition. Recognizes the most common 4-byte
+hook prologues in addition to the clean `4C 8B D1 B8`:
 
 ```
 E9 ?? ?? ?? ??     → JMP rel32 → attempt to follow and read SSN at destination
@@ -119,13 +130,17 @@ uint32_t GetSSN_Tartarus(void *stub) {
 ```
 
 **Cost**: higher per-call; viable as a fallback tier.
-**Note**: EDRs actively counter Tartarus by using non-standard hook prologues (e.g., `xchg rax, [rip+?]`) that don't match any known pattern. Treat it as a legacy strategy.
+**Note**: EDRs actively counter Tartarus by using non-standard hook prologues
+(e.g., `xchg rax, [rip+?]`) that don't match any known pattern. Treat it as a
+legacy strategy.
 
 ---
 
 ## 5. FreshyCalls
 
-**Principle**: ntdll is built such that the stub addresses of `Zw*` exports are monotonically increasing with SSN. Sort exports by address; the index in the sorted list IS the SSN.
+**Principle**: ntdll is built such that the stub addresses of `Zw*` exports are
+monotonically increasing with SSN. Sort exports by address; the index in the
+sorted list IS the SSN.
 
 ```c
 typedef struct { char *name; uintptr_t rva; } Entry;
@@ -142,31 +157,51 @@ void FreshyInit(void *ntdll_base, HashMap *out) {
 ```
 
 **Cost**: O(n log n) at init; O(1) lookup after.
-**Hook immunity**: hooks modify stub BYTES, not the export table. Export table lives in `.rdata`, treated as read-only. FreshyCalls does not read a single stub byte.
+**Hook immunity**: hooks modify stub BYTES, not the export table. Export table
+lives in `.rdata`, treated as read-only. FreshyCalls does not read a single stub
+byte.
 
-**This is the foundation of RecycledGate.** "FreshyCalls" in the wild refers specifically to the `@crummie5` release, which additionally obfuscates API name strings.
+**This is the foundation of RecycledGate.** "FreshyCalls" in the wild refers
+specifically to the `@crummie5` release, which additionally obfuscates API name
+strings.
 
 ---
 
 ## 6. Recycled Gate / DWhisper
 
-FreshyCalls + systematic obfuscation + gadget-site caching + Zw/Nt dual-alias handling + hook-drift revalidation. The production evolution.
+FreshyCalls + systematic obfuscation + gadget-site caching + Zw/Nt dual-alias
+handling + hook-drift revalidation. The production evolution.
 
 ### Enhancements over FreshyCalls
 
-**a. Dual-alias SSN table**. Zw*and Nt* are aliases. FreshyCalls iterates only one prefix; RecycledGate builds a table indexed by *either* prefix's hash, so a caller can `dispatch(hash("NtAllocateVirtualMemory"))` or `dispatch(hash("ZwAllocateVirtualMemory"))` interchangeably.
+**a. Dual-alias SSN table**. Zw*and Nt* are aliases. FreshyCalls iterates only
+one prefix; RecycledGate builds a table indexed by *either* prefix's hash, so a
+caller can `dispatch(hash("NtAllocateVirtualMemory"))` or
+`dispatch(hash("ZwAllocateVirtualMemory"))` interchangeably.
 
-**b. Gadget cache (`GetRecyCall`)**. After SSN table build, walk the Zw* list and find the first export for which `stub_addr + 18` reads `0F 05 C3` (syscall; ret). Cache this address. That's the gadget for ALL subsequent indirect calls. No per-dispatch scanning.
+**b. Gadget cache (`GetRecyCall`)**. After SSN table build, walk the Zw* list
+and find the first export for which `stub_addr + 18` reads `0F 05 C3` (syscall;
+ret). Cache this address. That's the gadget for ALL subsequent indirect calls.
+No per-dispatch scanning.
 
-**c. String obfuscation**. API names never appear as plaintext. Macro `Xr(hash_seed, key)` compile-time-mixes the name into a table key. `strings` reveals only scrambled bytes.
+**c. String obfuscation**. API names never appear as plaintext. Macro
+`Xr(hash_seed, key)` compile-time-mixes the name into a table key. `strings`
+reveals only scrambled bytes.
 
-**d. Hook drift detection**. Before dispatch, optionally re-read the gadget's 3 bytes. If they no longer match `0F 05 C3`, some EDR started hooking mid-runtime — scan forward for a replacement gadget. Never happens in practice; defensive.
+**d. Hook drift detection**. Before dispatch, optionally re-read the gadget's 3
+bytes. If they no longer match `0F 05 C3`, some EDR started hooking mid-runtime
+— scan forward for a replacement gadget. Never happens in practice; defensive.
 
-**e. Module-handle revalidation**. If attack surface includes DLL injection racing (EDR injects hooks after implant runs), record ntdll load-time vs discovery-time timestamps. Stale by > 1s → rescan.
+**e. Module-handle revalidation**. If attack surface includes DLL injection
+racing (EDR injects hooks after implant runs), record ntdll load-time vs
+discovery-time timestamps. Stale by > 1s → rescan.
 
 ### The DWhisper name
 
-"DWhisper" denotes the AMD64-indirect-dispatch variant of the SysWhispers family. The RecycledGate project combines DWhisper (for dispatch) with the FreshyCalls-style sorted table (for SSN lookup). Some repos use the names interchangeably.
+"DWhisper" denotes the AMD64-indirect-dispatch variant of the SysWhispers
+family. The RecycledGate project combines DWhisper (for dispatch) with the
+FreshyCalls-style sorted table (for SSN lookup). Some repos use the names
+interchangeably.
 
 ### Sketch
 
@@ -216,9 +251,12 @@ func (r *RecycledGate) Dispatch(apiHash uint64, args ...uintptr) uint32 {
 | FreshyCalls | No | Yes (init only) | Yes | No |
 | RecycledGate | No | Yes (init only) | Yes | Yes |
 
-"Reads stub bytes" at dispatch time is the primary behavioral signal. EDRs can instrument reads from their own hooked regions. Strategies that avoid this are structurally stealthier.
+"Reads stub bytes" at dispatch time is the primary behavioral signal. EDRs can
+instrument reads from their own hooked regions. Strategies that avoid this are
+structurally stealthier.
 
-"Reads export table" is indistinguishable from normal Windows loader behavior — every process does this constantly.
+"Reads export table" is indistinguishable from normal Windows loader behavior —
+every process does this constantly.
 
 ---
 
@@ -232,15 +270,23 @@ Replacing a Hell's/Halo's dispatcher with RecycledGate:
 4. Replace plaintext API name references with seeded-hash constants
 5. Remove the neighbor-walk fallback — RecycledGate never needs it
 
-The public-facing API (`dispatch(api_hash, args...)`) stays identical; the internals collapse from ~300 lines of stub-pattern logic to ~100 lines of table lookup.
+The public-facing API (`dispatch(api_hash, args...)`) stays identical; the
+internals collapse from ~300 lines of stub-pattern logic to ~100 lines of table
+lookup.
 
-Test after migration by comparing NTSTATUS returns for a panel of APIs with known good behavior: `NtOpenProcess(current_pid)`, `NtQuerySystemInformation(SystemBasicInformation)`, `NtAllocateVirtualMemory`. Any discrepancy → SSN table is wrong → verify by comparing against a fresh `!gle` or `ntdoc.m417z.com` lookup.
+Test after migration by comparing NTSTATUS returns for a panel of APIs with
+known good behavior: `NtOpenProcess(current_pid)`,
+`NtQuerySystemInformation(SystemBasicInformation)`, `NtAllocateVirtualMemory`.
+Any discrepancy → SSN table is wrong → verify by comparing against a fresh
+`!gle` or `ntdoc.m417z.com` lookup.
 
 ---
 
 ## 9. 2026 gate families beyond the classic five
 
-The original sequence (Hell's/Halo's/Tartarus/Freshy/Recycled) is still the right conceptual ladder, but current implementations usually expose additional resolver routes:
+The original sequence (Hell's/Halo's/Tartarus/Freshy/Recycled) is still the
+right conceptual ladder, but current implementations usually expose additional
+resolver routes:
 
 - **SyscallsFromDisk / KnownDlls resolver**
   - Maps a clean `ntdll` image from `\\KnownDlls\\ntdll.dll`.
@@ -248,13 +294,16 @@ The original sequence (Hell's/Halo's/Tartarus/Freshy/Recycled) is still the righ
     - Strong fallback when in-memory copy is aggressively patched.
 
 - **HW Breakpoint resolver (DR registers + VEH)**
-  - Places hardware breakpoints near syscall transition points and captures SSN from register state.
+  - Places hardware breakpoints near syscall transition points and captures SSN
+    from register state.
   - Useful for edge cases where byte-level stub reads are actively sabotaged.
-  - Higher complexity and runtime footprint; keep as selective fallback, not default.
+  - Higher complexity and runtime footprint; keep as selective fallback, not
+    default.
 
 - **Clean Nt* function-pointer mode (non-gadget path)**
   - Resolve clean Nt* export and invoke function pointer directly.
-  - Improves stack/RIP normalcy in some detection models; does not remove kernel-side telemetry.
+  - Improves stack/RIP normalcy in some detection models; does not remove
+    kernel-side telemetry.
 
 ### Recommended resolver policy
 
@@ -265,7 +314,8 @@ Use a deterministic route order and log route decisions:
 3. KnownDlls/disk resolver fallback when confidence is low.
 4. HWBP fallback only for selected high-value APIs.
 
-Avoid ad-hoc per-call switching with no telemetry; it makes debugging impossible.
+Avoid ad-hoc per-call switching with no telemetry; it makes debugging
+impossible.
 
 ---
 

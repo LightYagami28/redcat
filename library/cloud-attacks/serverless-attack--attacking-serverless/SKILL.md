@@ -11,18 +11,21 @@ verified: 2026-07-27
 Serverless changes the attack surface from hosts to events. There is no SSH, no
 persistent shell, no OS to enumerate in the traditional sense. The execution
 environment is ephemeral, but the IAM role attached to it is not, and that role
-is almost always the real target. A compromised Lambda function does not give you
+is almost always the real target. A compromised Lambda function does not give
+you
 a server — it gives you a set of AWS credentials that refresh automatically,
 have no MFA, and were scoped by a developer who optimized for "make it work"
 rather than least privilege. The same pattern holds across Azure Functions, GCP
-Cloud Functions, and edge runtimes, with minor variation in where the credentials
+Cloud Functions, and edge runtimes, with minor variation in where the
+credentials
 live and how the isolation boundary is drawn.
 
 ## When to Use
 
 - The target runs AWS Lambda, Azure Functions, GCP Cloud Functions, or
   Cloudflare Workers
-- API Gateway, Azure API Management, or GCP API Gateway fronts serverless compute
+- API Gateway, Azure API Management, or GCP API Gateway fronts serverless
+  compute
 - Event-driven architectures process input from S3, SQS, SNS, EventBridge,
   Pub/Sub, or Storage triggers
 - You need to test the execution role or managed identity attached to a function
@@ -75,7 +78,8 @@ middleware that only inspects HTTP requests.
 
 **The event object is attacker-controlled when:**
 
-- S3 bucket names and object keys arrive in the event (path traversal in key names)
+- S3 bucket names and object keys arrive in the event (path traversal in key
+  names)
 - SQS/SNS message bodies are processed without validation
 - API Gateway passes query strings, headers, and body into the event
 - EventBridge custom events are accepted from accounts you control
@@ -173,7 +177,8 @@ aws iam list-roles                            # iam:ListRoles
 
 - `iam:PassRole` + `lambda:CreateFunction` + `lambda:InvokeFunction` — create
   a new function with a more privileged role and invoke it
-- `lambda:UpdateFunctionCode` — replace another function's code with your payload
+- `lambda:UpdateFunctionCode` — replace another function's code with your
+  payload
 - `iam:AttachRolePolicy` — attach AdministratorAccess to the current role
 - `sts:AssumeRole` — pivot to cross-account roles that trust the Lambda role
 - `ssm:GetParameter` — read secrets from Parameter Store
@@ -349,7 +354,8 @@ current ATT&CK release before citing them in a report.*
 
 - [T1648](https://attack.mitre.org/techniques/T1648/) Serverless Execution
 
-Detection content for any of these: `engineering-detections`. Proactive search: `hunting-threats`. Post-compromise: `responding-to-incidents`.
+Detection content for any of these: `engineering-detections`. Proactive search:
+`hunting-threats`. Post-compromise: `responding-to-incidents`.
 
 <!-- attack:end -->
 

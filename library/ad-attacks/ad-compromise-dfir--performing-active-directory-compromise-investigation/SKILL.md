@@ -42,11 +42,20 @@ nist_csf:
 
 ## Overview
 
-Active Directory (AD) compromise investigation is a critical incident response capability that focuses on identifying how attackers gained access to domain services, what persistence mechanisms they established, and the scope of credential compromise. Since 88% of breaches involve compromised credentials (Verizon 2025 DBIR), AD is the primary target for enterprise-wide attacks. Investigators must analyze NTDS.dit database integrity, Kerberos ticket-granting activity, Group Policy modifications, replication metadata, and privileged group membership changes to reconstruct the attack chain and determine full compromise scope.
+Active Directory (AD) compromise investigation is a critical incident response
+capability that focuses on identifying how attackers gained access to domain
+services, what persistence mechanisms they established, and the scope of
+credential compromise. Since 88% of breaches involve compromised credentials
+(Verizon 2025 DBIR), AD is the primary target for enterprise-wide attacks.
+Investigators must analyze NTDS.dit database integrity, Kerberos ticket-granting
+activity, Group Policy modifications, replication metadata, and privileged group
+membership changes to reconstruct the attack chain and determine full compromise
+scope.
 
 ## When to Use
 
-- When conducting security assessments that involve performing active directory compromise investigation
+- When conducting security assessments that involve performing active directory
+  compromise investigation
 - When following incident response procedures for related security events
 - When performing scheduled security testing or auditing activities
 - When validating security controls through hands-on testing
@@ -62,11 +71,14 @@ Active Directory (AD) compromise investigation is a critical incident response c
 
 ### 1. NTDS.dit Database Analysis
 
-The NTDS.dit file is the core Active Directory credential database containing all password hashes for domain accounts. Attackers commonly exfiltrate this file using tools like ntdsutil, secretsdump.py, or DCSync attacks via Mimikatz.
+The NTDS.dit file is the core Active Directory credential database containing
+all password hashes for domain accounts. Attackers commonly exfiltrate this file
+using tools like ntdsutil, secretsdump.py, or DCSync attacks via Mimikatz.
 
 **Detection indicators:**
 
-- Event ID 4662: Access to directory service objects with replication permissions
+- Event ID 4662: Access to directory service objects with replication
+  permissions
 - Event ID 4742: Computer account modifications on domain controllers
 - Volume Shadow Copy creation on domain controllers (Event ID 8222)
 - Unusual ntdsutil.exe or vssadmin.exe execution
@@ -214,7 +226,11 @@ Track modifications to these critical groups:
 
 ## References
 
-- [CISA: Detecting and Mitigating Active Directory Compromises](https://www.cisa.gov/resources-tools/resources/detecting-and-mitigating-active-directory-compromises)
-- [Microsoft: Total Identity Compromise IR Lessons](https://techcommunity.microsoft.com/blog/microsoftsecurityexperts/total-identity-compromise-microsoft-incident-response-lessons-on-securing-active/3753391)
-- [Semperis: Top 10 Active Directory Risks](https://www.semperis.com/blog/10-ad-risks-caught-by-identity-forensics-and-incident-response/)
-- [Fidelis: Active Directory Compromise Response](https://fidelissecurity.com/threatgeek/active-directory-security/respond-after-an-active-directory-compromise/)
+- [CISA: Detecting and Mitigating Active Directory
+  Compromises](https://www.cisa.gov/resources-tools/resources/detecting-and-mitigating-active-directory-compromises)
+- [Microsoft: Total Identity Compromise IR
+  Lessons](https://techcommunity.microsoft.com/blog/microsoftsecurityexperts/total-identity-compromise-microsoft-incident-response-lessons-on-securing-active/3753391)
+- [Semperis: Top 10 Active Directory
+  Risks](https://www.semperis.com/blog/10-ad-risks-caught-by-identity-forensics-and-incident-response/)
+- [Fidelis: Active Directory Compromise
+  Response](https://fidelissecurity.com/threatgeek/active-directory-security/respond-after-an-active-directory-compromise/)

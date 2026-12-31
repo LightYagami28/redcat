@@ -6,7 +6,10 @@ verified: 2026-07-27
 
 # Mapping ATT&CK Techniques
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ATT&CK is a shared vocabulary, not a methodology. Its value is that offense,
 detection, and response can name the same behaviour — which makes this skill a
@@ -35,7 +38,8 @@ holds the actual procedure, and it runs the loop that connects the two sides.
 
 ## The Index
 
-`secskills-core/ttp-index.json` maps techniques to the skills that cover them. Read
+`secskills-core/ttp-index.json` maps techniques to the skills that cover them.
+Read
 it directly to resolve a lookup:
 
 ```bash
@@ -183,5 +187,6 @@ it.
 - `engineering-detections` — writing and validating the rule for a technique
 - `hunting-threats` — historical search for a technique in your environment
 - `responding-to-incidents` — mapping observed attacker activity to techniques
-- `secskills-core/ttp-index.json` — the technique-to-skill index this skill reads
+- `secskills-core/ttp-index.json` — the technique-to-skill index this skill
+  reads
 - MITRE ATT&CK, ATT&CK Navigator, Atomic Red Team, CALDERA, MITRE ATLAS (AI)

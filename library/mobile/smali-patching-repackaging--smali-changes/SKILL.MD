@@ -7,7 +7,8 @@ description: Android APK decompilation, Smali code modification, and recompilati
 
 Google how to solve the problem before giving up.
 
-A skill for decompiling, modifying, and recompiling Android APKs for security testing and reverse engineering.
+A skill for decompiling, modifying, and recompiling Android APKs for security
+testing and reverse engineering.
 
 ## Workflow Overview
 
@@ -47,7 +48,8 @@ This creates a folder with:
   apktool d -r APP.apk
   ```
 
-- For framework issues, see: <https://ibotpeaches.github.io/Apktool/documentation/#framework-files>
+- For framework issues, see:
+  <https://ibotpeaches.github.io/Apktool/documentation/#framework-files>
 
 ## Step 2: Analyze and Modify Smali Code
 
@@ -152,7 +154,8 @@ jarsigner -keystore key.jks dist/modified.apk myalias
 apksigner sign --ks key.jks dist/modified.apk
 ```
 
-**Note:** Sign only once - either with jarsigner before zipalign OR with apksigner after zipalign.
+**Note:** Sign only once - either with jarsigner before zipalign OR with
+apksigner after zipalign.
 
 ## Step 5: Optimize with zipalign (recommended)
 
@@ -195,8 +198,10 @@ If using apksigner, sign after this step.
 - **APKTool**: https://ibotpeaches.github.io/Apktool/
 - **APKLab (VS Code extension)**: https://github.com/APKLab/APKLab
 - **apk.sh script**: https://github.com/ax/apk.sh
-- **Dalvik Opcodes Reference**: http://pallergabor.uw.hu/androidblog/dalvik_opcodes.html
-- **Smali Instruction Set**: https://source.android.com/devices/tech/dalvik/dalvik-bytecode
+- **Dalvik Opcodes Reference**:
+  http://pallergabor.uw.hu/androidblog/dalvik_opcodes.html
+- **Smali Instruction Set**:
+  https://source.android.com/devices/tech/dalvik/dalvik-bytecode
 
 ## Tips
 
@@ -204,5 +209,6 @@ If using apksigner, sign after this step.
 2. **Use VS Code with Smali extension** for syntax highlighting and validation
 3. **Test incrementally** - make small changes and verify before proceeding
 4. **Check logcat** after installing modified APKs to see your logging output
-5. **Keep track of register usage** - don't overwrite registers that are still in use
+5. **Keep track of register usage** - don't overwrite registers that are still
+   in use
 6. **Update `.locals` count** when adding new variables to a method

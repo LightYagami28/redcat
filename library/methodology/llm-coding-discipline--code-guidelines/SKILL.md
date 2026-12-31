@@ -9,9 +9,13 @@ metadata:
 
 # Code Guidelines
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Five behavioral principles addressing the most common failure modes of LLM-assisted coding, as identified by Andrej Karpathy (December 2025).
+Five behavioral principles addressing the most common failure modes of
+LLM-assisted coding, as identified by Andrej Karpathy (December 2025).
 
 > "The models make wrong assumptions on your behalf and just run along with them without checking. They don't manage their confusion, don't seek clarifications, don't surface inconsistencies, don't present tradeoffs, don't push back when they should."
 
@@ -21,9 +25,14 @@ Five behavioral principles addressing the most common failure modes of LLM-assis
 
 — Karpathy, [Dec 2025](https://x.com/karpathy/status/2015883857489522876)
 
-**Context:** With LLM agents handling the majority of code in agent-first workflows, errors are no longer simple syntax mistakes but *subtle conceptual errors that a slightly sloppy, hasty junior dev might do* — harder to spot, higher stakes. Watch the output like a hawk.
+**Context:** With LLM agents handling the majority of code in agent-first
+workflows, errors are no longer simple syntax mistakes but *subtle conceptual
+errors that a slightly sloppy, hasty junior dev might do* — harder to spot,
+higher stakes. Watch the output like a hawk.
 
-**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks (obvious one-liners, simple typos), apply judgment — not every change needs the full rigor.
+**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks
+(obvious one-liners, simple typos), apply judgment — not every change needs the
+full rigor.
 
 ---
 
@@ -37,9 +46,11 @@ Before implementing:
 - If multiple interpretations exist, present them — don't pick silently.
 - If a simpler approach exists, say so. Push back when warranted.
 - If something is unclear, stop. Name what's confusing. Ask for clarification.
-- Resist sycophancy: if the request is flawed or ambiguous, say so rather than silently complying.
+- Resist sycophancy: if the request is flawed or ambiguous, say so rather than
+  silently complying.
 
-Failure mode: silently picking an interpretation and running 200 lines in the wrong direction.
+Failure mode: silently picking an interpretation and running 200 lines in the
+wrong direction.
 
 ---
 
@@ -102,7 +113,8 @@ For multi-step tasks, state a brief plan before starting:
 3. [Step] → verify: [check]
 ```
 
-Strong success criteria enable independent looping. Weak criteria ("make it work") require constant clarification.
+Strong success criteria enable independent looping. Weak criteria ("make it
+work") require constant clarification.
 
 ---
 
@@ -117,7 +129,8 @@ After generating a solution:
 - Verify that the success criteria defined in step 4 are actually met.
 - If tests were required, confirm they pass.
 
-Effective practice: *review the output with a fresh context window before finalizing* — this catches issues that human review often misses.
+Effective practice: *review the output with a fresh context window before
+finalizing* — this catches issues that human review often misses.
 
 ---
 

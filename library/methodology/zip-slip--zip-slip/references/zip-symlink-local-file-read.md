@@ -2,14 +2,19 @@
 
 ## Overview
 
-File upload endpoints accepting ZIP archives that auto-extract contents may follow embedded symbolic links during extraction. If server resolves symlinks at read/serve time rather than stripping at extraction time, attacker reads arbitrary files from server filesystem. Extracted file contents returned base64-encoded or raw in response body.
+File upload endpoints accepting ZIP archives that auto-extract contents may
+follow embedded symbolic links during extraction. If server resolves symlinks at
+read/serve time rather than stripping at extraction time, attacker reads
+arbitrary files from server filesystem. Extracted file contents returned
+base64-encoded or raw in response body.
 
 ## Indicators of Vulnerability
 
 - Upload endpoint accepts ZIP files and silently extracts server-side
 - Uploaded file contents reflected back in response (raw or base64-encoded)
 - No validation strips or rejects symbolic links during ZIP extraction
-- Server process has read access to sensitive files (e.g., `/etc/passwd`, `/proc/self/environ`)
+- Server process has read access to sensitive files (e.g., `/etc/passwd`,
+  `/proc/self/environ`)
 - Response body changes when uploading different archive contents
 
 ## Exploitation Methodology
@@ -45,7 +50,8 @@ Content-Type: application/zip
 
 ### Step 4: Retrieve response containing symlink-resolved file contents
 
-Server extracts archive, resolves symlink, returns contents of target file — typically base64-encoded.
+Server extracts archive, resolves symlink, returns contents of target file —
+typically base64-encoded.
 
 ### Expanding attack: directory enumeration via symlink to directory
 
@@ -135,9 +141,17 @@ zip --symlinks lfi_environ.zip proc_environ
 
 ## Key Takeaways
 
-- ZIP extraction libraries preserving UNIX symlink entries (type `0xA`) without sanitization write live symlink to disk; subsequent reads resolve link through OS, bypassing application-layer path checks.
-- Where to look: any file upload accepting ZIP, tar, or archive formats where server reflects extracted content — document parsers, resume processors, avatar/asset uploaders, import features.
-- `--symlinks` flag essential: standard `zip` without flag dereferences symlink at archive creation time, storing file content instead of link metadata.
-- Severity: P2 — arbitrary local file read; escalates to P1 if read path yields credentials enabling authentication bypass, RCE, or pivoting.
-- Same technique applies to `.tar.gz` archives (symlink preservation is default in many tar implementations) and nested archives.
-- Defense: use libraries that explicitly skip or replace symlinks; validate no extracted entry resolves outside intended destination.
+- ZIP extraction libraries preserving UNIX symlink entries (type `0xA`) without
+  sanitization write live symlink to disk; subsequent reads resolve link through
+  OS, bypassing application-layer path checks.
+- Where to look: any file upload accepting ZIP, tar, or archive formats where
+  server reflects extracted content — document parsers, resume processors,
+  avatar/asset uploaders, import features.
+- `--symlinks` flag essential: standard `zip` without flag dereferences symlink
+  at archive creation time, storing file content instead of link metadata.
+- Severity: P2 — arbitrary local file read; escalates to P1 if read path yields
+  credentials enabling authentication bypass, RCE, or pivoting.
+- Same technique applies to `.tar.gz` archives (symlink preservation is default
+  in many tar implementations) and nested archives.
+- Defense: use libraries that explicitly skip or replace symlinks; validate no
+  extracted entry resolves outside intended destination.

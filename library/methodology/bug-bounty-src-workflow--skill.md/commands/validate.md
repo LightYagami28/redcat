@@ -161,6 +161,8 @@ Kill these before writing a report unless you have a proven chain or data delta:
 
 **PASS:** "All 7 questions pass. All 4 gates pass. Proceed to /report."
 
-**KILL:** "Q[N] fails because [reason]. Kill this finding. Reason: [explanation]. Move on."
+**KILL:** "Q[N] fails because [reason]. Kill this finding. Reason:
+[explanation]. Move on."
 
-**DOWNGRADE:** "Q6 only shows technical possibility. Downgrade from High to Medium. Requires showing actual data exfil in PoC."
+**DOWNGRADE:** "Q6 only shows technical possibility. Downgrade from High to
+Medium. Requires showing actual data exfil in PoC."

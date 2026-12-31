@@ -42,19 +42,25 @@ mitre_attack:
 
 Use this skill when:
 
-- SOC teams suspect data exfiltration through DNS tunneling to bypass firewall/proxy controls
-- Threat intelligence indicates adversaries using DNS-based C2 channels (e.g., Cobalt Strike DNS beacon)
+- SOC teams suspect data exfiltration through DNS tunneling to bypass
+  firewall/proxy controls
+- Threat intelligence indicates adversaries using DNS-based C2 channels (e.g.,
+  Cobalt Strike DNS beacon)
 - UEBA detects anomalous DNS query volumes from specific hosts
 - Malware analysis reveals DNS-over-HTTPS (DoH) or DNS tunneling capabilities
 
-**Do not use** for standard DNS troubleshooting or availability monitoring — this skill focuses on security-relevant DNS abuse detection.
+**Do not use** for standard DNS troubleshooting or availability monitoring —
+this skill focuses on security-relevant DNS abuse detection.
 
 ## Prerequisites
 
-- DNS query logging enabled (Windows DNS Server, Bind, Infoblox, or Cisco Umbrella)
-- DNS logs ingested into SIEM (Splunk with `Stream:DNS`, `dns` sourcetype, or Zeek DNS logs)
+- DNS query logging enabled (Windows DNS Server, Bind, Infoblox, or Cisco
+  Umbrella)
+- DNS logs ingested into SIEM (Splunk with `Stream:DNS`, `dns` sourcetype, or
+  Zeek DNS logs)
 - Passive DNS data for historical domain resolution analysis
-- Baseline of normal DNS behavior (query volume, domain distribution, TXT record frequency)
+- Baseline of normal DNS behavior (query volume, domain distribution, TXT record
+  frequency)
 - Python with `math` and `collections` libraries for entropy calculation
 
 ## Workflow
@@ -263,19 +269,29 @@ index=dns src_ip="192.168.1.105" query="*.evil-tunnel.com" earliest=-24h
 
 ## Tools & Systems
 
-- **Splunk Stream**: Network traffic capture add-on providing parsed DNS query data for SIEM analysis
-- **Zeek (Bro)**: Network security monitor generating detailed DNS transaction logs for analysis
-- **Cisco Umbrella (OpenDNS)**: Cloud DNS security platform blocking malicious domains and logging query data
-- **Infoblox DNS Firewall**: DNS-layer security providing RPZ-based blocking and detailed query logging
-- **Farsight DNSDB**: Passive DNS database for historical domain resolution lookups and infrastructure mapping
+- **Splunk Stream**: Network traffic capture add-on providing parsed DNS query
+  data for SIEM analysis
+- **Zeek (Bro)**: Network security monitor generating detailed DNS transaction
+  logs for analysis
+- **Cisco Umbrella (OpenDNS)**: Cloud DNS security platform blocking malicious
+  domains and logging query data
+- **Infoblox DNS Firewall**: DNS-layer security providing RPZ-based blocking and
+  detailed query logging
+- **Farsight DNSDB**: Passive DNS database for historical domain resolution
+  lookups and infrastructure mapping
 
 ## Common Scenarios
 
-- **Cobalt Strike DNS Beacon**: Detect periodic TXT queries with encoded payloads to C2 domain
-- **Data Exfiltration**: Large volumes of unique subdomain queries encoding stolen data in Base64/hex
-- **DGA Malware**: Detect DNS queries to algorithmically generated domains (high entropy, no web content)
-- **DNS-over-HTTPS Bypass**: Employee using DoH to bypass corporate DNS filtering and monitoring
-- **Slow Drip Exfiltration**: Low-volume DNS tunneling staying below threshold alerts (requires baseline comparison)
+- **Cobalt Strike DNS Beacon**: Detect periodic TXT queries with encoded
+  payloads to C2 domain
+- **Data Exfiltration**: Large volumes of unique subdomain queries encoding
+  stolen data in Base64/hex
+- **DGA Malware**: Detect DNS queries to algorithmically generated domains (high
+  entropy, no web content)
+- **DNS-over-HTTPS Bypass**: Employee using DoH to bypass corporate DNS
+  filtering and monitoring
+- **Slow Drip Exfiltration**: Low-volume DNS tunneling staying below threshold
+  alerts (requires baseline comparison)
 
 ## Output Format
 

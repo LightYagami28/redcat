@@ -12,7 +12,8 @@ metadata:
 
 ## ⛔ 深入参考（必读）
 
-- 需要喷洒前的凭据枚举与收集方法 → [references/pre-cred-enumeration.md](references/pre-cred-enumeration.md)
+- 需要喷洒前的凭据枚举与收集方法 →
+  [references/pre-cred-enumeration.md](references/pre-cred-enumeration.md)
 
 ---
 

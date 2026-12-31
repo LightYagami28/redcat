@@ -5,10 +5,13 @@
 ## 1. Strategic context
 
 - **Operation name:** Crown-Jewel Repo Watch
-- **Strategic goal (Prepare):** Reduce dwell time of unauthorized access around the source-code repository and produce first-party CTI on whoever reaches it.
-- **Where DD&AE fits the strategy:** Additive layer behind EDR + network segmentation; activates only if a primary control is bypassed.
+- **Strategic goal (Prepare):** Reduce dwell time of unauthorized access around
+  the source-code repository and produce first-party CTI on whoever reaches it.
+- **Where DD&AE fits the strategy:** Additive layer behind EDR + network
+  segmentation; activates only if a primary control is bypassed.
 - **Executive sponsor:** [CISO name]
-- **Legal sign-off reference:** [Legal ticket / memo ID] — REQUIRED before deployment
+- **Legal sign-off reference:** [Legal ticket / memo ID] — REQUIRED before
+  deployment
 
 ## 2. Engagement Goals + Operational Objectives
 
@@ -20,8 +23,11 @@
 
 ## 3. Threat model
 
-- **Target adversary:** Suspected initial-access broker reselling dev-environment footholds.
-- **Prioritized ATT&CK techniques:** T1078 (Valid Accounts), T1552 (Unsecured Credentials), T1083 (File & Directory Discovery), T1021 (Remote Services), T1046 (Network Service Discovery).
+- **Target adversary:** Suspected initial-access broker reselling
+  dev-environment footholds.
+- **Prioritized ATT&CK techniques:** T1078 (Valid Accounts), T1552 (Unsecured
+  Credentials), T1083 (File & Directory Discovery), T1021 (Remote Services),
+  T1046 (Network Service Discovery).
 
 ## 4. Activity selection matrix
 
@@ -35,16 +41,22 @@
 
 ## 5. Engagement environment design
 
-- **Honeynet type:** Connected honeynet (reachable from the dev VLAN, isolated from prod data).
-- **Realism / artifact plan:** Decoy repo with believable Pocket Litter (fake CI tokens, stale branches), Persona Creation for a fake "build-bot" account, Application Diversity to mimic the real toolchain.
+- **Honeynet type:** Connected honeynet (reachable from the dev VLAN, isolated
+  from prod data).
+- **Realism / artifact plan:** Decoy repo with believable Pocket Litter (fake CI
+  tokens, stale branches), Persona Creation for a fake "build-bot" account,
+  Application Diversity to mimic the real toolchain.
 
 ## 6. Gating criteria & rules of engagement
 
 - **Max blast radius:** Decoy VLAN only; no route to production data stores.
-- **Tear-down / IR hand-off trigger:** Any attempt to pivot toward a real prod subnet, OR collection of the second-stage sample, whichever first.
-- **Evidence handling:** Full pcap + host telemetry preserved to WORM storage; chain-of-custody log maintained.
+- **Tear-down / IR hand-off trigger:** Any attempt to pivot toward a real prod
+  subnet, OR collection of the second-stage sample, whichever first.
+- **Evidence handling:** Full pcap + host telemetry preserved to WORM storage;
+  chain-of-custody log maintained.
 - **Escalation authority:** [IR lead] may halt the operation at any time.
-- **Affect Activities restricted to defender-owned network.** (Hard constraint — never act on infrastructure you do not own.)
+- **Affect Activities restricted to defender-owned network.** (Hard constraint —
+  never act on infrastructure you do not own.)
 
 ## 7. Measurement plan
 

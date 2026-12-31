@@ -129,4 +129,5 @@ RPO Met = Actual RPO <= RPO Target
 - NIST SP 800-184: Guide for Cybersecurity Event Recovery
 - NIST SP 800-34 Rev 1: Contingency Planning Guide
 - CISA Ransomware Guide: <https://www.cisa.gov/stopransomware>
-- Veeam Recovery Best Practices: <https://www.veeam.com/blog/recovery-time-recovery-point-objectives.html>
+- Veeam Recovery Best Practices:
+  <https://www.veeam.com/blog/recovery-time-recovery-point-objectives.html>

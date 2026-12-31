@@ -7,26 +7,39 @@ description: Analyze Grand Central Dispatch (GCD) usage in macOS/iOS application
 
 > **Google how to solve the problem before giving up.**
 
-This skill helps you analyze Grand Central Dispatch (GCD) usage in macOS and iOS applications for security research, reverse engineering, and understanding concurrent execution patterns.
+This skill helps you analyze Grand Central Dispatch (GCD) usage in macOS and iOS
+applications for security research, reverse engineering, and understanding
+concurrent execution patterns.
 
 ## What is GCD?
 
-**Grand Central Dispatch (GCD)**, also known as **libdispatch** (`libdispatch.dylib`), is Apple's technology for managing concurrent (multithreaded) execution on multicore hardware. Key concepts:
+**Grand Central Dispatch (GCD)**, also known as **libdispatch**
+(`libdispatch.dylib`), is Apple's technology for managing concurrent
+(multithreaded) execution on multicore hardware. Key concepts:
 
-- **FIFO Queues**: GCD provides and manages queues to which applications submit tasks as **block objects**
-- **Thread Pool Management**: GCD automatically creates and manages threads for executing tasks
-- **No Manual Thread Creation**: Processes don't create new threads; GCD executes code with its own thread pool
+- **FIFO Queues**: GCD provides and manages queues to which applications submit
+  tasks as **block objects**
+- **Thread Pool Management**: GCD automatically creates and manages threads for
+  executing tasks
+- **No Manual Thread Creation**: Processes don't create new threads; GCD
+  executes code with its own thread pool
 
 ### Why GCD Matters for Security Research
 
-1. **Parallelism for attacks**: GCD is ideal for tasks requiring great parallelism (e.g., brute-forcing)
-2. **Non-blocking operations**: Background tasks (network, file I/O, searches) run on GCD queues to avoid blocking the main thread
-3. **Race conditions**: Concurrent queues can introduce race conditions that may be exploitable
-4. **Hidden execution paths**: GCD blocks can contain logic that's harder to trace in static analysis
+1. **Parallelism for attacks**: GCD is ideal for tasks requiring great
+   parallelism (e.g., brute-forcing)
+2. **Non-blocking operations**: Background tasks (network, file I/O, searches)
+   run on GCD queues to avoid blocking the main thread
+3. **Race conditions**: Concurrent queues can introduce race conditions that may
+   be exploitable
+4. **Hidden execution paths**: GCD blocks can contain logic that's harder to
+   trace in static analysis
 
 ## Block Structure
 
-Blocks are self-contained sections of code (like functions with arguments returning values). At the compiler level, blocks are `os_object`s formed by two structures:
+Blocks are self-contained sections of code (like functions with arguments
+returning values). At the compiler level, blocks are `os_object`s formed by two
+structures:
 
 ### Block Literal Structure
 
@@ -57,7 +70,8 @@ The descriptor size depends on data present (indicated by flags):
 
 ## Dispatch Queues
 
-A dispatch queue is a named object providing FIFO ordering of blocks for execution.
+A dispatch queue is a named object providing FIFO ordering of blocks for
+execution.
 
 ### Queue Types
 
@@ -77,11 +91,14 @@ A dispatch queue is a named object providing FIFO ordering of blocks for executi
 | `.root.background-qos` | `DISPATCH_QUEUE_PRIORITY_BACKGROUND` | Background |
 | `.root.maintenance-qos` | - | Lowest |
 
-**Note**: The system decides which threads handle which queues at each time. Multiple threads might work in the same queue, or the same thread might work in different queues.
+**Note**: The system decides which threads handle which queues at each time.
+Multiple threads might work in the same queue, or the same thread might work in
+different queues.
 
 ### Queue Attributes
 
-When creating a queue with `dispatch_queue_create`, the third argument is `dispatch_queue_attr_t`:
+When creating a queue with `dispatch_queue_create`, the third argument is
+`dispatch_queue_attr_t`:
 - `DISPATCH_QUEUE_SERIAL` (actually NULL)
 - `DISPATCH_QUEUE_CONCURRENT` (pointer to `dispatch_queue_attr_t` struct)
 
@@ -147,7 +164,8 @@ int main(int argc, const char * argv[]) {
 
 ## Swift GCD Usage
 
-**`libswiftDispatch`** provides Swift bindings to GCD, wrapping C GCD APIs in a Swift-friendly interface.
+**`libswiftDispatch`** provides Swift bindings to GCD, wrapping C GCD APIs in a
+Swift-friendly interface.
 
 ### Swift Syntax
 
@@ -189,11 +207,14 @@ autoreleasepool {
 
 ## Frida Hooking for GCD
 
-Use Frida to hook into dispatch functions and extract queue names, backtraces, and blocks.
+Use Frida to hook into dispatch functions and extract queue names, backtraces,
+and blocks.
 
 ### Hooking Script
 
-Use the [libdispatch.js script](https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js) to hook dispatch functions.
+Use the [libdispatch.js
+script](https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js)
+to hook dispatch functions.
 
 ### Usage
 
@@ -222,7 +243,8 @@ Backtrace:
 
 ## Ghidra Reverse Engineering
 
-Ghidra doesn't natively understand `dispatch_block_t` or `swift_dispatch_block` structures. You need to declare them manually.
+Ghidra doesn't natively understand `dispatch_block_t` or `swift_dispatch_block`
+structures. You need to declare them manually.
 
 ### Step 1: Declare Block Structures
 
@@ -248,7 +270,8 @@ struct BlockDescriptor {
 
 ### Step 2: Find Block Usage
 
-Look for references to "block" in the code to understand how the structure is being used.
+Look for references to "block" in the code to understand how the structure is
+being used.
 
 ### Step 3: Retype Variables
 
@@ -256,7 +279,8 @@ Look for references to "block" in the code to understand how the structure is be
 2. Select "Retype Variable"
 3. Choose `swift_dispatch_block` or `dispatch_block_t`
 
-Ghidra will automatically rewrite the decompilation to use the correct structure.
+Ghidra will automatically rewrite the decompilation to use the correct
+structure.
 
 ### What to Look For
 
@@ -280,14 +304,18 @@ When analyzing GCD usage for security:
 
 ## Common Patterns to Investigate
 
-1. **Brute-force operations**: GCD is often used for parallel password cracking or enumeration
-2. **Background network requests**: API calls, data fetching hidden in background queues
+1. **Brute-force operations**: GCD is often used for parallel password cracking
+   or enumeration
+2. **Background network requests**: API calls, data fetching hidden in
+   background queues
 3. **File operations**: Reading/writing sensitive files asynchronously
 4. **UI updates**: Main queue blocks that update UI based on background results
 5. **Initialization code**: `dispatch_once` blocks that set up critical state
 
 ## References
 
-- [OS Internals, Volume I: User Mode by Jonathan Levin](https://www.amazon.com/MacOS-iOS-Internals-User-Mode/dp/099105556X)
-- [Frida libdispatch.js script](https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js)
+- [OS Internals, Volume I: User Mode by Jonathan
+  Levin](https://www.amazon.com/MacOS-iOS-Internals-User-Mode/dp/099105556X)
+- [Frida libdispatch.js
+  script](https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js)
 - [Apple GCD Documentation](https://developer.apple.com/documentation/dispatch)

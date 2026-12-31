@@ -10,7 +10,10 @@ metadata:
 
 # C++ Testing
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 High-signal workflow for writing and maintaining reliable C++ tests.
 
@@ -40,8 +43,10 @@ High-signal workflow for writing and maintaining reliable C++ tests.
 - Keep unit tests fast; label integration tests separately.
 - Keep one source of truth for test configuration in CMake targets.
 - Avoid production-only test hooks unless they expose a real design seam.
-- Pair with `test-driven-development` when implementing persistent code or bug fixes test-first.
-- Pair with `testing-reliability` for mock/timing anti-patterns and `systematic-debugging` when symptoms are far from the defect.
+- Pair with `test-driven-development` when implementing persistent code or bug
+  fixes test-first.
+- Pair with `testing-reliability` for mock/timing anti-patterns and
+  `systematic-debugging` when symptoms are far from the defect.
 
 ---
 
@@ -69,7 +74,10 @@ High-signal workflow for writing and maintaining reliable C++ tests.
 
 Load on demand:
 
-- `references/googletest-cmake.md` — FetchContent + CTest discovery (gtest_discover_tests)
-- `references/test-design.md` — unit vs integration, fixtures, parameterized tests
+- `references/googletest-cmake.md` — FetchContent + CTest discovery
+  (gtest_discover_tests)
+- `references/test-design.md` — unit vs integration, fixtures, parameterized
+  tests
 - `references/sanitizers-coverage.md` — ASan/UBSan/TSan + coverage recipes
-- `references/flakes-debugging.md` — anti-flake rules, gdb/lldb, Valgrind, MinGW objdump/nm, MSVC dumpbin/WinDbg, sanitizer env vars
+- `references/flakes-debugging.md` — anti-flake rules, gdb/lldb, Valgrind, MinGW
+  objdump/nm, MSVC dumpbin/WinDbg, sanitizer env vars

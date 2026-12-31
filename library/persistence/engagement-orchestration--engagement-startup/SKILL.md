@@ -11,7 +11,10 @@ metadata:
 
 # Engagement Startup Procedure
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 **Execute this procedure on every session start, before any other action.**
 
@@ -68,7 +71,8 @@ What is the target or scope for this engagement?
 
 1. Ask the operator for target/scope (if not already provided)
 2. Determine a descriptive slug from the target scope:
-   - Format: `<org>-<type>-<period>` (e.g., `acme-external-2026`, `internal-audit-q1`)
+   - Format: `<org>-<type>-<period>` (e.g., `acme-external-2026`,
+     `internal-audit-q1`)
    - Keep it short, lowercase, hyphenated
 3. Create workspace structure:
 
@@ -83,13 +87,18 @@ What is the target or scope for this engagement?
    ```
 
 5. Once planner completes → verify documents exist in `<slug>/plan/`
-6. **Check C2 Infrastructure** — If `opplan.json` contains post-exploitation objectives:
+6. **Check C2 Infrastructure** — If `opplan.json` contains post-exploitation
+   objectives:
 
    ```
    bash(command="nc -z c2-sliver 31337 2>/dev/null && echo 'C2_REACHABLE' || echo 'C2_UNREACHABLE'")
    ```
 
-   - If `C2_REACHABLE` → C2 framework is **Sliver** (server: `c2-sliver`, gRPC port 31337). Include this in ALL sub-agent delegations.
-   - If `C2_UNREACHABLE` → C2 server is not available, skip C2-dependent objectives
-   - **IMPORTANT**: The C2 framework is always Sliver regardless of the engagement name. Do NOT assume Metasploit from engagement names containing "msf".
+   - If `C2_REACHABLE` → C2 framework is **Sliver** (server: `c2-sliver`, gRPC
+     port 31337). Include this in ALL sub-agent delegations.
+   - If `C2_UNREACHABLE` → C2 server is not available, skip C2-dependent
+     objectives
+   - **IMPORTANT**: The C2 framework is always Sliver regardless of the
+     engagement name. Do NOT assume Metasploit from engagement names containing
+     "msf".
 7. Begin the Ralph execution loop

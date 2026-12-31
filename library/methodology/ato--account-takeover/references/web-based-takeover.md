@@ -2,31 +2,38 @@
 
 ## Overview
 
-Web-based ATO vectors: XSS cookie theft, HTTP request smuggling, CSRF, JWT manipulation.
+Web-based ATO vectors: XSS cookie theft, HTTP request smuggling, CSRF, JWT
+manipulation.
 
 ## Indicators of Vulnerability
 
 - Session cookies not marked `HttpOnly` (JS-accessible)
 - Cookies scoped to parent/wildcard domain (subdomain XSS sufficient)
-- Front-end/back-end proxy pairs disagreeing on `Content-Length` vs `Transfer-Encoding`
-- Password change endpoints with no CSRF token + cookies not `SameSite=Strict/Lax`
-- JWTs with weak HMAC secrets, `alg: none` acceptance, or algorithm confusion vulns
+- Front-end/back-end proxy pairs disagreeing on `Content-Length` vs
+  `Transfer-Encoding`
+- Password change endpoints with no CSRF token + cookies not
+  `SameSite=Strict/Lax`
+- JWTs with weak HMAC secrets, `alg: none` acceptance, or algorithm confusion
+  vulns
 
 ## Exploitation Methodology
 
 ### XSS — Cookie Theft
 
-1. Find XSS in app or subdomain where cookies scoped to parent domain (`Domain=.target.example.com`).
+1. Find XSS in app or subdomain where cookies scoped to parent domain
+   (`Domain=.target.example.com`).
 2. Craft payload exfiltrating session cookies.
 3. Deliver (reflected, stored, or DOM-based).
 4. Authenticate as victim using stolen cookie.
 
-**Prerequisites:** XSS present; cookies not `HttpOnly`; cookies scoped to parent domain.
+**Prerequisites:** XSS present; cookies not `HttpOnly`; cookies scoped to parent
+domain.
 
 ### HTTP Request Smuggling — Session Hijack
 
 1. Detect smuggling type (CL.TE, TE.CL, TE.TE) using automated scanner.
-2. Craft smuggled request overwriting next user's request, redirecting to attacker-controlled endpoint.
+2. Craft smuggled request overwriting next user's request, redirecting to
+   attacker-controlled endpoint.
 3. Capture next user's session token from redirected request.
 
 ### CSRF — Password Change
@@ -35,7 +42,8 @@ Web-based ATO vectors: XSS cookie theft, HTTP request smuggling, CSRF, JWT manip
 2. Craft auto-submitting form POSTing with attacker-chosen credentials.
 3. Deliver to authenticated victim.
 
-**Prerequisites:** No CSRF token; no re-authentication; `SameSite` not `Strict/Lax`.
+**Prerequisites:** No CSRF token; no re-authentication; `SameSite` not
+`Strict/Lax`.
 
 ### JWT Manipulation
 
@@ -128,15 +136,22 @@ python3 jwt_tool.py <token> -X k -pk public_key.pem
 
 ## Validation
 
-- **XSS:** Confirm cookie receipt at attacker server; use cookie in new session, show victim account accessible.
-- **Smuggling:** Show subsequent user's session token arriving at attacker endpoint.
+- **XSS:** Confirm cookie receipt at attacker server; use cookie in new session,
+  show victim account accessible.
+- **Smuggling:** Show subsequent user's session token arriving at attacker
+  endpoint.
 - **CSRF:** Log in as victim before/after; confirm password changed.
-- **JWT:** Replay manipulated token, show server accepts it with victim account data.
+- **JWT:** Replay manipulated token, show server accepts it with victim account
+  data.
 
 ## Key Takeaways
 
 - Set session cookies `HttpOnly` + `SameSite=Strict/Lax`.
 - Subdomain XSS sufficient for cookie theft when scoped to parent domain.
-- HTTP smuggling requires front-end/back-end disagreement on body length parsing.
-- CSRF tokens required on all state-changing endpoints; re-auth for defense-in-depth.
-- JWTs: validate signatures server-side; never accept `alg: none`; use strong HMAC secrets (256+ bits) or asymmetric keys; pin expected algorithm server-side.
+- HTTP smuggling requires front-end/back-end disagreement on body length
+  parsing.
+- CSRF tokens required on all state-changing endpoints; re-auth for
+  defense-in-depth.
+- JWTs: validate signatures server-side; never accept `alg: none`; use strong
+  HMAC secrets (256+ bits) or asymmetric keys; pin expected algorithm
+  server-side.

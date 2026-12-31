@@ -17,7 +17,10 @@ review_status: peer_reviewed
 
 # Cloud Docker Security Assessment
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Philosophy
 
@@ -171,7 +174,8 @@ abused.
 # Requires evaluation of .dockerignore and build context scope
 ```
 
-Reference: `kb-normalized/hacktricks-cloud/pentesting-ci-cd/docker-build-context-abuse.md`
+Reference:
+`kb-normalized/hacktricks-cloud/pentesting-ci-cd/docker-build-context-abuse.md`
 
 ## Appendix: Core Commands
 

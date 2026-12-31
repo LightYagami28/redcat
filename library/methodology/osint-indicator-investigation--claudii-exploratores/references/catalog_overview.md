@@ -1,8 +1,11 @@
 # Catalog Overview
 
-The catalog holds **898 OSINT tools** across **24 categories** (source: Exploratores OSINT Toolkit 3.4.1). Each entry is a URL template filled from the classified indicator and URL-encoded, exactly as the original toolkit does.
+The catalog holds **898 OSINT tools** across **24 categories** (source:
+Exploratores OSINT Toolkit 3.4.1). Each entry is a URL template filled from the
+classified indicator and URL-encoded, exactly as the original toolkit does.
 
-Use `python scripts/exploratores.py categories` for live counts and `... search "<keyword>"` to find a specific tool.
+Use `python scripts/exploratores.py categories` for live counts and `... search
+"<keyword>"` to find a specific tool.
 
 | Category | Tools | What it covers |
 | --- | --- | --- |

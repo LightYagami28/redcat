@@ -5,7 +5,10 @@ description: "Enterprise security testing skill for SSL VPN appliances. Cisco AS
 
 # Enterprise: SSL VPN Appliance Attacks
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Detection & Fingerprinting
 
@@ -23,15 +26,18 @@ description: "Enterprise security testing skill for SSL VPN appliances. Cisco AS
 
 ### Citrix NetScaler (frequent targets)
 
-- **CVE-2023-3519:** RCE in NetScaler ADC/Gateway 12.1/13.0/13.1 before certain builds. Unauthenticated do not require the ICA connection.
+- **CVE-2023-3519:** RCE in NetScaler ADC/Gateway 12.1/13.0/13.1 before certain
+  builds. Unauthenticated do not require the ICA connection.
 - **CVE-2024-8060:** SAML auth bypass in NetScaler ADC. Pre-auth session hijack.
 - **CVE-2022-27518:** RCE in NetScaler SAML component.
 - Test: check /gwtest/, /logon/, /vpn/ for version or known-exploitable pages.
 
 ### Fortinet FortiGate
 
-- **CVE-2023-27997:** Heap buffer overflow in FortiOS/Proxy IPsec → unauthenticated RCE.
-- **CVE-2024-21762:** FortiOS FG-IR-23-432, authentication bypass in admin interface.
+- **CVE-2023-27997:** Heap buffer overflow in FortiOS/Proxy IPsec →
+  unauthenticated RCE.
+- **CVE-2024-21762:** FortiOS FG-IR-23-432, authentication bypass in admin
+  interface.
 - Test: check `/remote/login` for pre-patched FortiOS version.
 
 ### Cisco ASA
@@ -42,7 +48,8 @@ description: "Enterprise security testing skill for SSL VPN appliances. Cisco AS
 
 ### Ivanti Pulse Secure
 
-- **CVE-2023-46805 / CVE-2024-21887:** Auth bypass + RCE chain (wildly exploited 2024).
+- **CVE-2023-46805 / CVE-2024-21887:** Auth bypass + RCE chain (wildly exploited
+  2024).
 - Test: `/dana-na/auth/` presence + version header → vulnerable builds.
 
 ## Post-Credential Escalation

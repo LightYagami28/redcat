@@ -4,11 +4,14 @@ Consolidated from `signal_correlator`, `confidence_scorer`, `conflict_resolver`.
 
 ## 1. Signal Correlation
 
-For every inferred technology, group all signals across collection skills that reference it. Compute:
+For every inferred technology, group all signals across collection skills that
+reference it. Compute:
 
 - `source_count` — number of distinct skills that produced an evidence row
-- `agreement_score` (0-1) — proportion of expected signal types observed (header + JS global + DNS + repo dep, etc.)
-- Strength label per signal — `strong` (explicit identifier — header, meta, global), `medium` (URL/cookie/DOM attr), `weak` (job-posting / archive only)
+- `agreement_score` (0-1) — proportion of expected signal types observed (header
+  + JS global + DNS + repo dep, etc.)
+- Strength label per signal — `strong` (explicit identifier — header, meta,
+  global), `medium` (URL/cookie/DOM attr), `weak` (job-posting / archive only)
 
 ### Strong corroboration patterns
 
@@ -32,7 +35,8 @@ For every inferred technology, group all signals across collection skills that r
 | `temporal_inconsistency` | Archive vs current contradict | jQuery in 2022, gone in 2024 |
 | `categorical_ambiguity` | Tech fits multiple categories | Redis as cache (infra) or primary store (backend) |
 
-Severity: `high` (blocks confident inference) / `medium` (needs context) / `low` (cosmetic).
+Severity: `high` (blocks confident inference) / `medium` (needs context) / `low`
+(cosmetic).
 
 ## 3. Source Reliability Weights
 
@@ -72,7 +76,8 @@ confidence_score = 0.30*diversity + 0.30*strength + 0.20*agreement
 | Medium | 0.40-0.69 | Plausible — single strong signal or multiple indirect |
 | Low | < 0.40 | Speculative — manual validation needed |
 
-Target distribution: ~50-70% High, ~20-35% Medium, <15% Low. If skewed, recalibrate weights or thresholds.
+Target distribution: ~50-70% High, ~20-35% Medium, <15% Low. If skewed,
+recalibrate weights or thresholds.
 
 ## 5. Conflict Resolution Decision Tree
 
@@ -97,11 +102,14 @@ CONFLICT
 
 ### Resolution rules summary
 
-- **Prioritize current over historical** — archive-only signal never overrides current technical signal
+- **Prioritize current over historical** — archive-only signal never overrides
+  current technical signal
 - **URL context separation** is preferred to forcing single-tech resolution
 - **Job posting < technical signal** always; downgrade job-only on conflict
-- **Confidence adjustments** are small (±0.10 max), never push above 0.85 after a contested resolution
-- **Never suppress** evidence — preserve all conflicting signals in output for transparency
+- **Confidence adjustments** are small (±0.10 max), never push above 0.85 after
+  a contested resolution
+- **Never suppress** evidence — preserve all conflicting signals in output for
+  transparency
 
 ## 6. Output Schema
 
@@ -155,9 +163,11 @@ CONFLICT
 
 ## Limits & Errors
 
-- Insufficient data: <10 total signals → return error; <3 sources → mark as low confidence but proceed
+- Insufficient data: <10 total signals → return error; <3 sources → mark as low
+  confidence but proceed
 - Missing timestamps → skip temporal resolution
 - Missing asset inventory → skip URL-context resolution
 - Timeout: 30s max per operation
 - Streaming for large signal sets (>1000)
-- Pure computation — no external requests, sanitize URLs in output, log decisions for audit
+- Pure computation — no external requests, sanitize URLs in output, log
+  decisions for audit

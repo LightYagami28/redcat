@@ -7,13 +7,17 @@ description: "Rate-limit and throttling bypass methodology for login, OTP, passw
 
 > **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.**
 
-Throttles protect auth and expensive APIs. Most limiters key on IP, path, account, or TCP connection — each keying choice creates bypasses. Stay in scope; aggressive distributed brute force may be out of policy.
+Throttles protect auth and expensive APIs. Most limiters key on IP, path,
+account, or TCP connection — each keying choice creates bypasses. Stay in scope;
+aggressive distributed brute force may be out of policy.
 
 ## Quick Workflow
 
-1. Trigger the limit; note status (`429`/`401`), headers (`Retry-After`, `X-RateLimit-*`), and whether **valid** OTP still returns `200`
+1. Trigger the limit; note status (`429`/`401`), headers (`Retry-After`,
+   `X-RateLimit-*`), and whether **valid** OTP still returns `200`
 2. Identify key: IP vs path vs user vs connection
-3. Apply matching bypass (headers, path variants, HTTP/2, GraphQL batch, proxies)
+3. Apply matching bypass (headers, path variants, HTTP/2, GraphQL batch,
+   proxies)
 4. Confirm throughput increase without false “success” noise
 5. Document residual risk (account lockout vs silent accept)
 
@@ -55,7 +59,8 @@ Rotate values per request (Intruder / Turbo Intruder).
 
 ### Rotate other identifiers
 
-User-Agent, cookies, `Authorization` secondary tokens, Accept-Language — if limiter fingerprints them.
+User-Agent, cookies, `Authorization` secondary tokens, Accept-Language — if
+limiter fingerprints them.
 
 ### Extra / junk query params
 
@@ -72,7 +77,8 @@ Login / refresh session every N tries (Pitchfork) if counter resets on auth.
 
 ### Proxies / IP pools
 
-FireProx (API Gateway per-request IPs), IPRotate, residential/proxy lists — for IP-keyed limits only.
+FireProx (API Gateway per-request IPs), IPRotate, residential/proxy lists — for
+IP-keyed limits only.
 
 ### Split across accounts/sessions
 
@@ -80,7 +86,8 @@ Per-account buckets → distribute guesses.
 
 ### Don’t stop at 429
 
-Sometimes invalid → `401`/`429` but **correct OTP still `200`**. Probe the real value after “limit exceeded”.
+Sometimes invalid → `401`/`429` but **correct OTP still `200`**. Probe the real
+value after “limit exceeded”.
 
 ---
 
@@ -133,7 +140,8 @@ seq -w 000000 000999 | websocat -n wss://TARGET/api/verify-ws
 
 ### CDN PoP-sharded counters
 
-Counters local to PoP (e.g. Cloudflare) → rotate egress regions/proxies to multiply quota.
+Counters local to PoP (e.g. Cloudflare) → rotate egress regions/proxies to
+multiply quota.
 
 ---
 
@@ -175,4 +183,5 @@ Counters local to PoP (e.g. Cloudflare) → rotate egress regions/proxies to mul
 - HackTricks: `pentesting-web/rate-limit-bypass.md`
 - PortSwigger — GraphQL aliasing / HTTP/2 research
 - Cloudflare — rate limiting & WebSocket notes
-- Related: `offensive-auth-bypass`, `offensive-graphql`, `offensive-account-takeover`, `offensive-2fa-bypass`
+- Related: `offensive-auth-bypass`, `offensive-graphql`,
+  `offensive-account-takeover`, `offensive-2fa-bypass`

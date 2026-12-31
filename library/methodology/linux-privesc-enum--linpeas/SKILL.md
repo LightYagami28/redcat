@@ -10,9 +10,13 @@ metadata:
 
 # LinPEAS
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Linux Privilege Escalation Awesome Suite — comprehensive system audit for privilege escalation assessment.
+Linux Privilege Escalation Awesome Suite — comprehensive system audit for
+privilege escalation assessment.
 
 ## Quick Start
 
@@ -144,15 +148,19 @@ LinPEAS color codes findings:
 - 🔴 **Red** — High priority, likely exploitable
 - 💛 **Red with [!]** — Critical, exploitable now
 
-Also prioritize lines flagged like `99% PE` or equivalent high-confidence markers before spending time on weaker leads.
+Also prioritize lines flagged like `99% PE` or equivalent high-confidence
+markers before spending time on weaker leads.
 
 ## Post-LinPEAS Workflow
 
 1. **Triage findings** — focus on red/critical items first
-2. **Verify exploitability** — manually test (can you write to that file? does sudo work?)
-3. **Build exploit** — craft shell script, compile, or use existing tool (e.g., `sudo -l`, `find` SUID abuse)
+2. **Verify exploitability** — manually test (can you write to that file? does
+   sudo work?)
+3. **Build exploit** — craft shell script, compile, or use existing tool (e.g.,
+   `sudo -l`, `find` SUID abuse)
 4. **Execute escalation** — run exploit, verify root shell
-5. **Check for further privesc** — re-run LinPEAS at root level, identify lateral movement or persistence
+5. **Check for further privesc** — re-run LinPEAS at root level, identify
+   lateral movement or persistence
 
 ## Combining with Other Tools
 

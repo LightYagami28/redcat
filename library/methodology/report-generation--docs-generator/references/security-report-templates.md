@@ -22,7 +22,8 @@
 
 ### 0.3 Findings
 
-每条：`F-id` / `severity|n/a_re` / `evidence_ids` / `confidence` / `location` / `status`
+每条：`F-id` / `severity|n/a_re` / `evidence_ids` / `confidence` / `location` /
+`status`
 
 ### 0.4 Path
 

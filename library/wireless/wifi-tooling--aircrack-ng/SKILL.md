@@ -10,9 +10,13 @@ metadata:
 
 # Aircrack-ng
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Monitor-mode Wi‑Fi assessment suite for capture, injection, and classic wireless attack chains.
+Monitor-mode Wi‑Fi assessment suite for capture, injection, and classic wireless
+attack chains.
 
 ## Quick Start
 
@@ -62,10 +66,14 @@ Choose `aircrack-ng` when you need:
 ## Practical Notes
 
 - Adapter quality matters more than clever syntax.
-- Monitor mode and injection support should be validated before the engagement depends on them.
-- `aireplay-ng --fakeauth` is a **WEP** association technique; it is not a WPA/WPA2 authentication method.
-- When injection or fake authentication fails, verify channel lock, BSSID / ESSID accuracy, and whether the AP is rejecting non-associated stations.
-- For passive, multi-sensor RF visibility, `kismet` is often a better first choice.
+- Monitor mode and injection support should be validated before the engagement
+  depends on them.
+- `aireplay-ng --fakeauth` is a **WEP** association technique; it is not a
+  WPA/WPA2 authentication method.
+- When injection or fake authentication fails, verify channel lock, BSSID /
+  ESSID accuracy, and whether the AP is rejecting non-associated stations.
+- For passive, multi-sensor RF visibility, `kismet` is often a better first
+  choice.
 - For fast automation across multiple APs, `wifite` is usually faster.
 
 ## Common Workflows

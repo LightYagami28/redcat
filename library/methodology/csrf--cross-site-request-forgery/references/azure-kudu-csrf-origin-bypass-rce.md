@@ -1,12 +1,14 @@
 # Azure Kudu SCM: CSRF via Origin Regex Bypass → ZIP Deploy → RCE
 
-Azure Kudu SCM (App Service, Function Apps, Logic Apps) chained three weaknesses into RCE:
+Azure Kudu SCM (App Service, Function Apps, Logic Apps) chained three weaknesses
+into RCE:
 
 1. **SameSite=None session cookies** — sent on all cross-origin requests
 2. **Origin header regex bypass** — `._.` hostname pattern bypasses regex
 3. **ZIP deploy endpoint accepting `text/plain`** — no CORS preflight triggered
 
-**Fixed December 2022:** origin regex tightened, SCM session cookie `SameSite` changed to `Lax`.
+**Fixed December 2022:** origin regex tightened, SCM session cookie `SameSite`
+changed to `Lax`.
 
 ## Component 2: Origin Regex Bypass
 
@@ -17,7 +19,8 @@ Azure Kudu SCM (App Service, Function Apps, Logic Apps) chained three weaknesses
 | `http://<app>.scm.azurewebsites.net` | Rejected |
 | `https://<app>.scm.azurewebsites.net._.attacker.com./` | **Accepted** |
 
-`._.` breaks regex. `_` is valid subdomain character → wildcard DNS `*.attacker.com` resolves the bypass domain.
+`._.` breaks regex. `_` is valid subdomain character → wildcard DNS
+`*.attacker.com` resolves the bypass domain.
 
 **General origin bypass patterns:**
 
@@ -108,7 +111,11 @@ Access: `https://victim.azurewebsites.net/shell.aspx?cmd=whoami`
 ## Testing Azure SCM and Similar
 
 1. Check `SameSite` attribute — `None` = cross-origin cookie delivery
-2. Enumerate SCM endpoints — `*.scm.azurewebsites.net` enabled by default, often overlooked
+2. Enumerate SCM endpoints — `*.scm.azurewebsites.net` enabled by default, often
+   overlooked
 3. Test origin bypass patterns — `._.`, special chars, schema changes, CRLF
-4. Find simple-MIME state-changing endpoints — `text/plain`, `multipart/form-data`, `application/x-www-form-urlencoded` bypass CORS preflight
-5. Verify custom header enforcement — many servers advertise but don't validate server-side
+4. Find simple-MIME state-changing endpoints — `text/plain`,
+   `multipart/form-data`, `application/x-www-form-urlencoded` bypass CORS
+   preflight
+5. Verify custom header enforcement — many servers advertise but don't validate
+   server-side

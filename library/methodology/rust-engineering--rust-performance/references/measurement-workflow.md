@@ -4,7 +4,8 @@ Use this reference when a Rust performance claim needs a real baseline.
 
 ## Start with the symptom
 
-- Define the metric: latency, throughput, alloc count, heap size, CPU time, lock wait, or tail latency
+- Define the metric: latency, throughput, alloc count, heap size, CPU time, lock
+  wait, or tail latency
 - Reproduce the issue with a stable workload before changing code
 - Prefer release-mode measurements unless debug behavior is the actual problem
 
@@ -21,4 +22,5 @@ Use this reference when a Rust performance claim needs a real baseline.
 - Tune release settings only after confirming they matter for the workload
 - Record what changed so future regressions have a baseline to compare against
 
-Practical note: keep benchmark environment (CPU governor, workload shape, feature flags) stable across before/after runs.
+Practical note: keep benchmark environment (CPU governor, workload shape,
+feature flags) stable across before/after runs.

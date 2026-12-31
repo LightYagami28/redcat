@@ -1,11 +1,23 @@
 # Skill / detector / parser version pins — single source of truth
 
-Every artefact this tool emits carries `chain_of_custody.detector_version` and `chain_of_custody.parser_version`. This file is the canonical map. **Skill `.md` frontmatter and inline citations should reference this table — do not duplicate version strings inside individual skill files.**
+Every artefact this tool emits carries `chain_of_custody.detector_version` and
+`chain_of_custody.parser_version`. This file is the canonical map. **Skill `.md`
+frontmatter and inline citations should reference this table — do not duplicate
+version strings inside individual skill files.**
 
-If the running detector emits a version not listed here, the build is drifting; reconcile here first.
+If the running detector emits a version not listed here, the build is drifting;
+reconcile here first.
 
-Last updated: 2026-07-27 — added 5 FortiGate-specific detectors, the semantic-check catalogue (v1.0.0), the CIS Fortinet FortiGate Benchmark, the evidence-state contract, and the consolidated network-team workbook profiles including grouped observation/severity presentation.
-The inherited skill metadata records detector/parser pins as last verified on 2026-04-25 from `examples/demo-acme-pharmaceuticals_2026-04-24/findings.draft.jsonl`. This contribution could not independently re-verify that statement because the cited runtime repository was inaccessible; see [`IMPLEMENTATION_STATUS.md`](IMPLEMENTATION_STATUS.md).
+Last updated: 2026-07-27 — added 5 FortiGate-specific detectors, the
+semantic-check catalogue (v1.0.0), the CIS Fortinet FortiGate Benchmark, the
+evidence-state contract, and the consolidated network-team workbook profiles
+including grouped observation/severity presentation.
+The inherited skill metadata records detector/parser pins as last verified on
+2026-04-25 from
+`examples/demo-acme-pharmaceuticals_2026-04-24/findings.draft.jsonl`. This
+contribution could not independently re-verify that statement because the cited
+runtime repository was inaccessible; see
+[`IMPLEMENTATION_STATUS.md`](IMPLEMENTATION_STATUS.md).
 
 ---
 
@@ -60,7 +72,8 @@ The inherited skill metadata records detector/parser pins as last verified on 20
 |---|---|---|
 | `semantic-check-catalogue` | `1.0.0` | `semantic/semantic-check-catalogue.md` |
 
-15 named checks across 7 categories. Five have been promoted to deterministic detectors (`SEM-011/012/021/031/060`); the rest run as the auditable LLM pass.
+15 named checks across 7 categories. Five have been promoted to deterministic
+detectors (`SEM-011/012/021/031/060`); the rest run as the auditable LLM pass.
 
 ## Validation passes (`fwrr.validation.*`)
 
@@ -80,7 +93,8 @@ The inherited skill metadata records detector/parser pins as last verified on 20
 
 ### Skill-only reporting and validation profiles
 
-These are reusable operating contracts, not claims about implemented `fwrr` modules.
+These are reusable operating contracts, not claims about implemented `fwrr`
+modules.
 
 | Component | Version | Skill |
 | --- | --- | --- |
@@ -115,16 +129,23 @@ These are reusable operating contracts, not claims about implemented `fwrr` modu
 |---|---|---|---|
 | CIS Fortinet FortiGate Benchmark | CIS FortiOS — 64 checks (45 deterministic, 19 advisory) | cisecurity.org | `compliance/cis-fortigate-benchmark/` |
 
-Distinct from the CIS Controls v8.1 mapping above: this is a product-hardening benchmark, not a controls framework. Do not mix a benchmark check number with a control safeguard number in a finding's `framework_refs`.
+Distinct from the CIS Controls v8.1 mapping above: this is a product-hardening
+benchmark, not a controls framework. Do not mix a benchmark check number with a
+control safeguard number in a finding's `framework_refs`.
 
 ## Drift policy
 
-When a detector emits a version pin not in this table, the citation-verifier should quarantine the finding and surface to the operator. Same for parser versions.
+When a detector emits a version pin not in this table, the citation-verifier
+should quarantine the finding and surface to the operator. Same for parser
+versions.
 
-When the operator bumps a detector version (e.g. `any-any-broadness:0.2.0 → 0.3.0`), update:
+When the operator bumps a detector version (e.g. `any-any-broadness:0.2.0 →
+0.3.0`), update:
 
-1. The detector's `_version` constant in [`lib/fwrr/detectors/<name>.py`](https://github.com/ipunithgowda/firewall-review/blob/main/lib/fwrr/detectors/<name>.py)
+1. The detector's `_version` constant in
+   [`lib/fwrr/detectors/<name>.py`](https://github.com/ipunithgowda/firewall-review/blob/main/lib/fwrr/detectors/<name>.py)
 2. This table
 3. CHANGELOG.md with the per-detector behaviour delta
 
-The detector skill files do NOT carry version strings in frontmatter — they reference this table.
+The detector skill files do NOT carry version strings in frontmatter — they
+reference this table.

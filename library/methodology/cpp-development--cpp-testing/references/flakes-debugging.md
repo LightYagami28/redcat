@@ -10,12 +10,14 @@
 
 ## Debugging workflow
 
-1. Re-run the failing test only: `ctest -R TestName -V` or gtest filter `--gtest_filter=Suite.Test`.
+1. Re-run the failing test only: `ctest -R TestName -V` or gtest filter
+   `--gtest_filter=Suite.Test`.
 2. Run under ASan/UBSan.
 3. Reduce to a minimal reproducer.
 4. Fix root cause, then run the full suite.
 
-Classify the failure before deep debugging: timing/race, lifetime, order dependence, environment leak, or undefined behavior.
+Classify the failure before deep debugging: timing/race, lifetime, order
+dependence, environment leak, or undefined behavior.
 
 ---
 

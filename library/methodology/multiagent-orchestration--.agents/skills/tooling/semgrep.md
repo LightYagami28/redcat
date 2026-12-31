@@ -16,7 +16,8 @@ Canonical syntax:
 
 High-signal flags:
 
-- `--config <rule_or_ruleset>` ruleset, registry pack, local rule file, or directory
+- `--config <rule_or_ruleset>` ruleset, registry pack, local rule file, or
+  directory
 - `--metrics=off` disable telemetry and metrics reporting
 - `--json` JSON output
 - `--sarif` SARIF output
@@ -34,7 +35,8 @@ High-signal flags:
 - `--oss-only` force OSS engine only
 
 Agent-safe baseline for automation:
-`semgrep scan --config p/default --metrics=off --json --output semgrep.json --quiet --jobs 4 --timeout 20 /workspace`
+`semgrep scan --config p/default --metrics=off --json --output semgrep.json
+--quiet --jobs 4 --timeout 20 /workspace`
 
 Common patterns:
 
@@ -54,25 +56,33 @@ Common patterns:
 Critical correctness rules:
 
 - Always include `--metrics=off`; Semgrep sends telemetry by default.
-- Always provide an explicit `--config`; do not rely on vague or implied defaults.
-- Prefer `--json --output <file>` or `--sarif --output <file>` for machine-readable downstream processing.
-- Keep the target path explicit; use an absolute or clearly scoped workspace path instead of `.` when possible.
-- If Pro availability matters, check it explicitly with a bounded command before assuming cross-file analysis exists.
+- Always provide an explicit `--config`; do not rely on vague or implied
+  defaults.
+- Prefer `--json --output <file>` or `--sarif --output <file>` for
+  machine-readable downstream processing.
+- Keep the target path explicit; use an absolute or clearly scoped workspace
+  path instead of `.` when possible.
+- If Pro availability matters, check it explicitly with a bounded command before
+  assuming cross-file analysis exists.
 
 Usage rules:
 
 - Start with `p/default` unless the task clearly calls for a narrower pack.
-- Add focused packs such as `p/secrets`, `p/python`, or `p/javascript` only when they match the target stack.
+- Add focused packs such as `p/secrets`, `p/python`, or `p/javascript` only when
+  they match the target stack.
 - Use `--quiet` in automation to reduce noisy logs.
 - Use `--jobs` and `--timeout` explicitly for reproducible runtime behavior.
 - Do not use `-h`/`--help` for routine operation unless absolutely necessary.
 
 Failure recovery:
 
-- If scans are too slow, narrow the target path and reduce the active rulesets before changing engine settings.
+- If scans are too slow, narrow the target path and reduce the active rulesets
+  before changing engine settings.
 - If scans time out, increase `--timeout` modestly or lower `--jobs`.
-- If output is too broad, scope `--config`, add `--severity`, or exclude known irrelevant paths.
-- If Pro mode fails, rerun with `--oss-only` or without `--pro` and note the loss of cross-file coverage.
+- If output is too broad, scope `--config`, add `--severity`, or exclude known
+  irrelevant paths.
+- If Pro mode fails, rerun with `--oss-only` or without `--pro` and note the
+  loss of cross-file coverage.
 
 If uncertain, query web_search with:
 `site:semgrep.dev semgrep <flag> cli`

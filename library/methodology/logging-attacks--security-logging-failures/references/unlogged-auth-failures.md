@@ -2,7 +2,10 @@
 
 ## Overview
 
-Many apps fail to log certain auth failure types, creating monitoring blind spots allowing brute force, credential stuffing, and API key enumeration without alerts or lockouts. Identifying unlogged endpoints is itself an OWASP A09:2021 finding.
+Many apps fail to log certain auth failure types, creating monitoring blind
+spots allowing brute force, credential stuffing, and API key enumeration without
+alerts or lockouts. Identifying unlogged endpoints is itself an OWASP A09:2021
+finding.
 
 ## Common Unlogged Auth Surfaces
 
@@ -40,7 +43,8 @@ def api_key_middleware(request):
 
 ### Stateless JWT
 
-JWT validated in middleware — failures return 401 with no log entry. Signature brute force or stolen token testing goes undetected.
+JWT validated in middleware — failures return 401 with no log entry. Signature
+brute force or stolen token testing goes undetected.
 
 ## Testing Methodology
 
@@ -71,7 +75,8 @@ curl -si "https://target.example.com/oauth/token" \
 
 ### Step 3: Verify log generation
 
-Search accessible logs (admin panel, Kibana, audit API) for test credential strings. Absence confirms logging gap.
+Search accessible logs (admin panel, Kibana, audit API) for test credential
+strings. Absence confirms logging gap.
 
 ### Step 4: Assess impact
 
@@ -110,8 +115,13 @@ for key in itertools.product(string.ascii_lowercase + string.digits, repeat=6):
 
 ## Key Takeaways
 
-- API auth endpoints most commonly unlogged — web login well-monitored, API auth overlooked
-- Stateless JWT validation lacks logging — no session management system to record failures
-- Unlogged auth failures undermine both detection (SIEM alerts) and prevention (lockout depends on failure counting)
-- Testing requires log access to confirm absence — if unavailable, report risk based on behavior (no rate limiting, no CAPTCHA, no lockout)
-- OAuth `client_secret` and API key validation = high-value targets for undetected brute force
+- API auth endpoints most commonly unlogged — web login well-monitored, API auth
+  overlooked
+- Stateless JWT validation lacks logging — no session management system to
+  record failures
+- Unlogged auth failures undermine both detection (SIEM alerts) and prevention
+  (lockout depends on failure counting)
+- Testing requires log access to confirm absence — if unavailable, report risk
+  based on behavior (no rate limiting, no CAPTCHA, no lockout)
+- OAuth `client_secret` and API key validation = high-value targets for
+  undetected brute force

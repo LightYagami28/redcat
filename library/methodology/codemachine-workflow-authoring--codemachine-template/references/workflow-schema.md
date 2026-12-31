@@ -151,7 +151,8 @@ interface ModuleOverrides extends StepOverrides {
 
 ## autonomousMode behavior table
 
-`true`/`false` are JavaScript booleans in the workflow file; `template.json` serializes them as strings `'true'`/`'false'`.
+`true`/`false` are JavaScript booleans in the workflow file; `template.json`
+serializes them as strings `'true'`/`'false'`.
 
 | Value | User can toggle | Default mode |
 | ------- | ---------------- | -------------- |

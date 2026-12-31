@@ -40,15 +40,25 @@ mitre_attack:
 ---
 # Performing Threat Landscape Assessment for Sector
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Overview
 
-A sector-specific threat landscape assessment analyzes the cyber threat environment facing a particular industry vertical (healthcare, financial services, energy, government, manufacturing) by examining which threat actors target the sector, their preferred attack vectors and TTPs, common vulnerabilities exploited, historical incident data, and emerging threats. This produces actionable intelligence for risk management, security investment prioritization, and board-level reporting.
+A sector-specific threat landscape assessment analyzes the cyber threat
+environment facing a particular industry vertical (healthcare, financial
+services, energy, government, manufacturing) by examining which threat actors
+target the sector, their preferred attack vectors and TTPs, common
+vulnerabilities exploited, historical incident data, and emerging threats. This
+produces actionable intelligence for risk management, security investment
+prioritization, and board-level reporting.
 
 ## When to Use
 
-- When conducting security assessments that involve performing threat landscape assessment for sector
+- When conducting security assessments that involve performing threat landscape
+  assessment for sector
 - When following incident response procedures for related security events
 - When performing scheduled security testing or auditing activities
 - When validating security controls through hands-on testing
@@ -65,15 +75,28 @@ A sector-specific threat landscape assessment analyzes the cyber threat environm
 
 ### Sector Targeting Analysis
 
-Different sectors face different threat profiles. Financial services face sophisticated nation-state actors (Lazarus Group) and cybercriminal groups focused on financial fraud. Healthcare faces ransomware groups exploiting urgency and legacy systems. Energy and critical infrastructure face nation-state groups (TEMP.Veles, Sandworm) with destructive capabilities. Government faces espionage-focused APTs (APT29, APT28, Turla).
+Different sectors face different threat profiles. Financial services face
+sophisticated nation-state actors (Lazarus Group) and cybercriminal groups
+focused on financial fraud. Healthcare faces ransomware groups exploiting
+urgency and legacy systems. Energy and critical infrastructure face nation-state
+groups (TEMP.Veles, Sandworm) with destructive capabilities. Government faces
+espionage-focused APTs (APT29, APT28, Turla).
 
 ### Threat Landscape Components
 
-A comprehensive assessment includes: threat actor profiling (groups targeting the sector), attack vector analysis (initial access methods observed), TTP mapping (techniques commonly used against sector), vulnerability landscape (CVEs commonly exploited), incident trend analysis (breach frequency, impact, recovery time), and emerging threats (new groups, evolving techniques, supply chain risks).
+A comprehensive assessment includes: threat actor profiling (groups targeting
+the sector), attack vector analysis (initial access methods observed), TTP
+mapping (techniques commonly used against sector), vulnerability landscape (CVEs
+commonly exploited), incident trend analysis (breach frequency, impact, recovery
+time), and emerging threats (new groups, evolving techniques, supply chain
+risks).
 
 ### Intelligence Sources
 
-Sector-specific intelligence comes from ISACs (Information Sharing and Analysis Centers), government advisories (CISA, FBI, NSA), vendor threat reports (CrowdStrike Annual Threat Report, Mandiant M-Trends, Verizon DBIR), and academic research on sector-specific attacks.
+Sector-specific intelligence comes from ISACs (Information Sharing and Analysis
+Centers), government advisories (CISA, FBI, NSA), vendor threat reports
+(CrowdStrike Annual Threat Report, Mandiant M-Trends, Verizon DBIR), and
+academic research on sector-specific attacks.
 
 ## Workflow
 
@@ -300,7 +323,9 @@ generate_sector_report(assessment)
 
 - [MITRE ATT&CK Groups](https://attack.mitre.org/groups/)
 - [Verizon DBIR](https://www.verizon.com/business/resources/reports/dbir/)
-- [CrowdStrike Global Threat Report](https://www.crowdstrike.com/global-threat-report/)
+- [CrowdStrike Global Threat
+  Report](https://www.crowdstrike.com/global-threat-report/)
 - [FS-ISAC Financial Sector](https://www.fsisac.com/)
 - [H-ISAC Healthcare Sector](https://h-isac.org/)
-- [CyCognito: Threat Intelligence Lifecycle](https://www.cycognito.com/learn/threat-intelligence/)
+- [CyCognito: Threat Intelligence
+  Lifecycle](https://www.cycognito.com/learn/threat-intelligence/)

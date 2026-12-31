@@ -14,11 +14,13 @@ metadata:
 
 This skill is about **measurement-first optimization** in Rust.
 
-If the task is primarily code style, ownership, or API design, use `rust-patterns` first.
+If the task is primarily code style, ownership, or API design, use
+`rust-patterns` first.
 
 ## When to activate
 
-- Investigating latency, throughput, CPU, memory, or allocation regressions in Rust
+- Investigating latency, throughput, CPU, memory, or allocation regressions in
+  Rust
 - Benchmarking a hot path before and after a change
 - Hunting down lock contention, slow async pipelines, or poor data layout
 - Tuning release profiles or deciding whether parallelism actually helps
@@ -28,10 +30,14 @@ If the task is primarily code style, ownership, or API design, use `rust-pattern
 ## Rules of engagement
 
 - **Measure before changing code.** Hot takes are not hot paths.
-- **Change one variable at a time.** Keep a stable baseline and compare before vs after.
-- Fix **algorithm and data-structure issues first**, then allocations, then micro-optimizations.
-- Optimize the code you can prove is hot, not the code that merely looks suspicious.
-- Preserve correctness, readability, and maintainability; fast wrong code is still wrong.
+- **Change one variable at a time.** Keep a stable baseline and compare before
+  vs after.
+- Fix **algorithm and data-structure issues first**, then allocations, then
+  micro-optimizations.
+- Optimize the code you can prove is hot, not the code that merely looks
+  suspicious.
+- Preserve correctness, readability, and maintainability; fast wrong code is
+  still wrong.
 
 ---
 
@@ -48,7 +54,8 @@ If the task is primarily code style, ownership, or API design, use `rust-pattern
 
 1. **Make the problem measurable**
 
-- Define the symptom: latency, throughput, CPU, heap, alloc count, lock wait, or tail latency.
+- Define the symptom: latency, throughput, CPU, heap, alloc count, lock wait, or
+  tail latency.
 - Add a benchmark or a reproducible workload before touching the implementation.
 
 1. **Capture evidence**
@@ -59,13 +66,16 @@ If the task is primarily code style, ownership, or API design, use `rust-pattern
 
 1. **Analyze the bottleneck**
 
-- Confirm whether the problem is algorithmic, allocation-heavy, cache-unfriendly, or synchronization-heavy.
+- Confirm whether the problem is algorithmic, allocation-heavy,
+  cache-unfriendly, or synchronization-heavy.
 - Inspect the hottest call paths before proposing fixes.
 
 1. **Apply targeted fixes**
 
-- Pre-allocate, reuse buffers, remove needless clones, tighten data layout, or reduce synchronization.
-- Add parallelism only when the workload is large enough and coordination cost is justified.
+- Pre-allocate, reuse buffers, remove needless clones, tighten data layout, or
+  reduce synchronization.
+- Add parallelism only when the workload is large enough and coordination cost
+  is justified.
 
 1. **Verify the result**
 
@@ -79,13 +89,18 @@ If the task is primarily code style, ownership, or API design, use `rust-pattern
 - High CPU or low throughput -> Criterion + CPU profiler / flamegraph
 - Memory growth or heap churn -> allocation/heap profiler (`dhat`, `heaptrack`)
 - Latency spikes with shared state -> contention and lock analysis
-- Async scheduling inefficiency -> runtime-aware tracing and task instrumentation
+- Async scheduling inefficiency -> runtime-aware tracing and task
+  instrumentation
 
 ## Resources
 
 Load on demand:
 
-- `references/measurement-workflow.md` — use when defining benchmarks, baselines, and release settings
-- `references/profiling.md` — use when choosing CPU, heap, allocation, or contention profilers
-- `references/allocations-and-data-layout.md` — use when the bottleneck smells like cloning, heap churn, or cache locality
-- `references/concurrency-and-throughput.md` — use when evaluating Rayon, async throughput, locks, channels, or backpressure
+- `references/measurement-workflow.md` — use when defining benchmarks,
+  baselines, and release settings
+- `references/profiling.md` — use when choosing CPU, heap, allocation, or
+  contention profilers
+- `references/allocations-and-data-layout.md` — use when the bottleneck smells
+  like cloning, heap churn, or cache locality
+- `references/concurrency-and-throughput.md` — use when evaluating Rayon, async
+  throughput, locks, channels, or backpressure

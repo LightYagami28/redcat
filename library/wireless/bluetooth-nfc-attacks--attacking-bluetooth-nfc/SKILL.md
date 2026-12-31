@@ -6,9 +6,17 @@ verified: 2026-07-27
 
 # Attacking Bluetooth and NFC
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Bluetooth and NFC share a property with early Wi-Fi -- the protocols were designed for convenience in a trusted physical environment, and the trust assumption no longer holds. BLE devices routinely transmit sensitive data in cleartext because the GATT characteristic was "internal", and NFC access cards rely on cryptography that was broken years ago. Physical proximity is not access control.
+Bluetooth and NFC share a property with early Wi-Fi -- the protocols were
+designed for convenience in a trusted physical environment, and the trust
+assumption no longer holds. BLE devices routinely transmit sensitive data in
+cleartext because the GATT characteristic was "internal", and NFC access cards
+rely on cryptography that was broken years ago. Physical proximity is not access
+control.
 
 ## When to Use
 
@@ -43,8 +51,10 @@ scenario where you are most likely to be physically challenged mid-test.
 ## When NOT to Use
 
 - **Wi-Fi attacks** -- use `attacking-wireless-networks`
-- **Device firmware extraction and analysis beyond the RF interface** -- use `analyzing-firmware-images`
-- **Mobile app security beyond the BLE communication layer** -- use `testing-mobile-applications`
+- **Device firmware extraction and analysis beyond the RF interface** -- use
+  `analyzing-firmware-images`
+- **Mobile app security beyond the BLE communication layer** -- use
+  `testing-mobile-applications`
 
 ## Bluetooth Classic
 

@@ -28,23 +28,49 @@ mitre_attack:
 
 ## Overview
 
-A C2 redirector is an intermediary host that sits between victim implants and the real team server. Beacons connect to the redirector's public domain/IP; the redirector inspects each request and either proxies legitimate C2 traffic back to the hidden team server or diverts everything else (scanners, blue-team analysts, sandboxes) to a benign decoy site. This protects the team server from discovery, takedown, and attribution, and lets operators rotate the public edge without rebuilding the backend. The technique maps to MITRE ATT&CK **T1090.002 (Proxy: External Proxy)** — adversaries route C2 through an intermediary node to obscure the true origin.
+A C2 redirector is an intermediary host that sits between victim implants and
+the real team server. Beacons connect to the redirector's public domain/IP; the
+redirector inspects each request and either proxies legitimate C2 traffic back
+to the hidden team server or diverts everything else (scanners, blue-team
+analysts, sandboxes) to a benign decoy site. This protects the team server from
+discovery, takedown, and attribution, and lets operators rotate the public edge
+without rebuilding the backend. The technique maps to MITRE ATT&CK **T1090.002
+(Proxy: External Proxy)** — adversaries route C2 through an intermediary node to
+obscure the true origin.
 
-Redirectors come in two flavors. **Dumb pipes** (socat, iptables NAT) blindly forward a port and provide separation but no filtering. **Smart/filtering redirectors** (nginx `proxy_pass`, Apache `mod_rewrite` with `[P]`, or purpose-built tools like RedWarden) parse HTTP requests and only forward traffic that matches the implant's Malleable C2 profile — correct URI, User-Agent, headers — while sending everything else a `302` to a real website. The filtering logic is derived directly from the C2 framework's traffic profile, so the two must stay in lock-step. Tools such as `cs2modrewrite` automate generating Apache/nginx rules from a Cobalt Strike Malleable C2 profile.
+Redirectors come in two flavors. **Dumb pipes** (socat, iptables NAT) blindly
+forward a port and provide separation but no filtering. **Smart/filtering
+redirectors** (nginx `proxy_pass`, Apache `mod_rewrite` with `[P]`, or
+purpose-built tools like RedWarden) parse HTTP requests and only forward traffic
+that matches the implant's Malleable C2 profile — correct URI, User-Agent,
+headers — while sending everything else a `302` to a real website. The filtering
+logic is derived directly from the C2 framework's traffic profile, so the two
+must stay in lock-step. Tools such as `cs2modrewrite` automate generating
+Apache/nginx rules from a Cobalt Strike Malleable C2 profile.
 
-This skill covers building both dumb and filtering redirectors with nginx and Apache, deriving filter rules from a malleable profile, layering TLS with Let's Encrypt, and applying OPSEC controls (categorized domains, domain fronting/CDN fronting, header validation, geo/UA filtering) for resilient, low-attribution infrastructure.
+This skill covers building both dumb and filtering redirectors with nginx and
+Apache, deriving filter rules from a malleable profile, layering TLS with Let's
+Encrypt, and applying OPSEC controls (categorized domains, domain fronting/CDN
+fronting, header validation, geo/UA filtering) for resilient, low-attribution
+infrastructure.
 
 ## When to Use
 
-- Standing up red-team C2 that must survive blue-team triage and domain takedown requests.
-- Separating a hidden team server from any internet-facing host during an engagement.
-- Filtering implant traffic so only profile-matching requests reach the backend, diverting scanners.
-- Adding TLS termination, domain categorization, and CDN/domain fronting to an HTTP(S) listener.
-- Teaching defenders how external-proxy C2 (T1090.002) is constructed so they can detect it.
+- Standing up red-team C2 that must survive blue-team triage and domain takedown
+  requests.
+- Separating a hidden team server from any internet-facing host during an
+  engagement.
+- Filtering implant traffic so only profile-matching requests reach the backend,
+  diverting scanners.
+- Adding TLS termination, domain categorization, and CDN/domain fronting to an
+  HTTP(S) listener.
+- Teaching defenders how external-proxy C2 (T1090.002) is constructed so they
+  can detect it.
 
 ## Prerequisites
 
-- One or more disposable cloud VPS instances (the redirector edge) and a separate, firewalled team-server host.
+- One or more disposable cloud VPS instances (the redirector edge) and a
+  separate, firewalled team-server host.
 - A registered domain with controllable DNS, ideally aged/categorized.
 - Root on the redirector host. Install the web server and TLS tooling:
 
@@ -56,23 +82,29 @@ This skill covers building both dumb and filtering redirectors with nginx and Ap
   sudo a2enmod rewrite proxy proxy_http ssl headers
   ```
 
-- The C2 framework's Malleable C2 profile (Cobalt Strike `.profile`, Sliver/Havoc HTTP profile) defining URIs, User-Agent, and headers.
+- The C2 framework's Malleable C2 profile (Cobalt Strike `.profile`,
+  Sliver/Havoc HTTP profile) defining URIs, User-Agent, and headers.
 - `cs2modrewrite` to auto-generate rules from a Cobalt Strike profile:
 
   ```bash
   git clone https://github.com/threatexpress/cs2modrewrite
   ```
 
-- Firewall the team server so it only accepts the redirector's source IP on the C2 port.
+- Firewall the team server so it only accepts the redirector's source IP on the
+  C2 port.
 
 ## Objectives
 
 - Deploy a dumb-pipe redirector (socat/iptables) for fast port separation.
-- Deploy a filtering nginx reverse-proxy redirector keyed to a malleable profile.
-- Deploy an Apache `mod_rewrite` redirector with `[P]` proxying and `302` decoy fallback.
-- Auto-generate redirector rules from a Cobalt Strike profile with `cs2modrewrite`.
+- Deploy a filtering nginx reverse-proxy redirector keyed to a malleable
+  profile.
+- Deploy an Apache `mod_rewrite` redirector with `[P]` proxying and `302` decoy
+  fallback.
+- Auto-generate redirector rules from a Cobalt Strike profile with
+  `cs2modrewrite`.
 - Terminate TLS with Let's Encrypt and harden the public edge.
-- Apply OPSEC: header/UA validation, geo filtering, decoy diversion, and infra rotation.
+- Apply OPSEC: header/UA validation, geo filtering, decoy diversion, and infra
+  rotation.
 
 ## MITRE ATT&CK Mapping
 
@@ -88,7 +120,8 @@ This skill covers building both dumb and filtering redirectors with nginx and Ap
 
 ### 1. Lab and firewall the team server
 
-Place the team server on a private host. Restrict its C2 port to the redirector's IP only.
+Place the team server on a private host. Restrict its C2 port to the
+redirector's IP only.
 
 ```bash
 # On the team server: only the redirector (203.0.113.10) may reach 443/tcp
@@ -114,7 +147,9 @@ iptables -t nat -A POSTROUTING -p tcp -d 10.0.0.2 --dport 443 -j MASQUERADE
 
 ### 3. Filtering nginx reverse-proxy redirector
 
-Only proxy requests whose URI matches the malleable profile; send everything else a `302` to a decoy. Replace the location regex and User-Agent with values from your profile.
+Only proxy requests whose URI matches the malleable profile; send everything
+else a `302` to a decoy. Replace the location regex and User-Agent with values
+from your profile.
 
 ```nginx
 # /etc/nginx/sites-available/redirector.conf
@@ -151,7 +186,8 @@ sudo nginx -t && sudo systemctl reload nginx
 
 ### 4. Apache mod_rewrite redirector
 
-Apache's `[P]` flag proxies matching requests to the team server; non-matches get a `302` redirect. This is the format `cs2modrewrite` produces.
+Apache's `[P]` flag proxies matching requests to the team server; non-matches
+get a `302` redirect. This is the format `cs2modrewrite` produces.
 
 ```apache
 # /etc/apache2/sites-available/redirector.conf  (inside <VirtualHost *:443>)
@@ -173,7 +209,8 @@ sudo a2ensite redirector && sudo apache2ctl configtest && sudo systemctl reload 
 
 ### 5. Generate rules from a malleable profile
 
-Let `cs2modrewrite` build the Apache or nginx rules directly from your Cobalt Strike profile so the filter exactly matches beacon traffic.
+Let `cs2modrewrite` build the Apache or nginx rules directly from your Cobalt
+Strike profile so the filter exactly matches beacon traffic.
 
 ```bash
 cd cs2modrewrite
@@ -187,7 +224,8 @@ python3 cs2nginx.py -i havex.profile -c https://10.0.0.2 \
 
 ### 6. Terminate TLS with Let's Encrypt
 
-Issue a valid certificate so beacon HTTPS does not throw TLS warnings and the edge looks legitimate.
+Issue a valid certificate so beacon HTTPS does not throw TLS warnings and the
+edge looks legitimate.
 
 ```bash
 sudo certbot --nginx -d cdn.example.com --agree-tos -m ops@example.com --redirect
@@ -197,7 +235,9 @@ sudo certbot renew --dry-run
 
 ### 7. Apply OPSEC controls
 
-Layer defenses against blue-team analysis: validate headers, geofence to the target country, divert sandboxes, and rotate edges. Consider CDN/domain fronting (T1090.004) where supported.
+Layer defenses against blue-team analysis: validate headers, geofence to the
+target country, divert sandboxes, and rotate edges. Consider CDN/domain fronting
+(T1090.004) where supported.
 
 ```bash
 # Example: drop non-target geographies at the firewall with ipset/GeoIP,
@@ -223,13 +263,18 @@ curl -k -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" \
 
 ## Validation Criteria
 
-- [ ] Team server firewalled to accept only the redirector source IP on the C2 port.
+- [ ] Team server firewalled to accept only the redirector source IP on the C2
+  port.
 - [ ] Redirector deployed (dumb pipe and/or filtering reverse proxy).
-- [ ] Filter rules derived from the actual malleable C2 profile (URI + User-Agent + headers).
-- [ ] Non-matching requests return a `302` to a benign decoy site (verified with curl).
-- [ ] Matching beacon requests are proxied to the hidden team server (verified with curl).
+- [ ] Filter rules derived from the actual malleable C2 profile (URI +
+  User-Agent + headers).
+- [ ] Non-matching requests return a `302` to a benign decoy site (verified with
+  curl).
+- [ ] Matching beacon requests are proxied to the hidden team server (verified
+  with curl).
 - [ ] Valid TLS certificate issued and auto-renewal confirmed.
-- [ ] OPSEC controls applied (UA/header validation, geofencing, decoy diversion).
+- [ ] OPSEC controls applied (UA/header validation, geofencing, decoy
+  diversion).
 - [ ] Domain categorization / CDN fronting considered where applicable.
 - [ ] Infrastructure rotation and decommissioning plan documented.
 - [ ] All activity confined to the authorized engagement scope.

@@ -82,7 +82,8 @@ the amount, the timestamp, and the exchange identification basis, and hand it
 over.
 
 **6. Recognise service and contract interaction by pattern.** Equal-denomination
-outputs with many participants in one transaction is CoinJoin. Fixed-denomination
+outputs with many participants in one transaction is CoinJoin.
+Fixed-denomination
 deposits and later withdrawals from the same contract are a Tornado-style
 shielded pool. A transfer into a contract followed by an event on a different
 chain is a bridge. Repeated round-number transfers between two addresses on a

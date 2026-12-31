@@ -5,7 +5,8 @@ description: Complete reference for all 10 DeFi smart contract bug classes. Use 
 
 # BUG CLASSES — DeFi Smart Contract Vulnerabilities
 
-10 bug classes. Each one with root cause, vulnerable code, fix, grep patterns, and real paid examples.
+10 bug classes. Each one with root cause, vulnerable code, fix, grep patterns,
+and real paid examples.
 
 ---
 
@@ -16,7 +17,9 @@ description: Complete reference for all 10 DeFi smart contract bug classes. Use 
 
 ### What It Is
 
-Two state variables are supposed to stay in sync. One code path updates variable A but forgets variable B. Later code reads both and makes decisions based on the stale B.
+Two state variables are supposed to stay in sync. One code path updates variable
+A but forgets variable B. Later code reads both and makes decisions based on the
+stale B.
 
 ```text
 Real Value = A - B
@@ -55,7 +58,8 @@ function startUnstake(uint256 amount) external {
 }
 ```
 
-**Variant 2: Fast Path Skips State Update** — early return bypasses critical updates
+**Variant 2: Fast Path Skips State Update** — early return bypasses critical
+updates
 
 ```solidity
 // Alchemix V3 claimRedemption:
@@ -115,7 +119,8 @@ grep -rn "\breturn\b" contracts/ -B3 | grep -B3 "if\b"
 - Only one variable is involved (no pair to desync)
 - Both paths update all state vars identically
 - Transfer happens AFTER state update in every path (correct CEI)
-- Single-transaction atomicity prevents the window (no intermediate state visible)
+- Single-transaction atomicity prevents the window (no intermediate state
+  visible)
 
 ### Real Paid Examples
 
@@ -136,7 +141,9 @@ grep -rn "\breturn\b" contracts/ -B3 | grep -B3 "if\b"
 
 ### What It Is
 
-A function that should be restricted is callable by anyone. Or a function checks the wrong condition (existence vs. ownership). Or a modifier uses `if` instead of `require` and silently does nothing for non-admins.
+A function that should be restricted is callable by anyone. Or a function checks
+the wrong condition (existence vs. ownership). Or a modifier uses `if` instead
+of `require` and silently does nothing for non-admins.
 
 ### Root Cause Patterns
 
@@ -240,7 +247,8 @@ For every privileged role:
 - Function has correct modifier AND modifier uses `require` (not silent `if`)
 - Upgrade functions have `onlyOwner` or role check in `_authorizeUpgrade`
 - `_disableInitializers()` is present in implementation constructor
-- All roles referenced in `onlyRole()` are actually granted in constructor or initializer
+- All roles referenced in `onlyRole()` are actually granted in constructor or
+  initializer
 
 ### Real Paid Examples
 
@@ -261,7 +269,10 @@ For every privileged role:
 
 ### What It Is
 
-The happy path (deposit, create, place) handles tokens correctly. An alternate path (update, partial fill, fast path, zero amount) either moves tokens WITHOUT updating accounting, or updates accounting WITHOUT moving tokens, or deletes state regardless of whether the operation succeeded.
+The happy path (deposit, create, place) handles tokens correctly. An alternate
+path (update, partial fill, fast path, zero amount) either moves tokens WITHOUT
+updating accounting, or updates accounting WITHOUT moving tokens, or deletes
+state regardless of whether the operation succeeded.
 
 ### Root Cause Patterns
 
@@ -394,7 +405,9 @@ grep -rn "function deposit\|function mint\|function withdraw\|function redeem" c
 
 ### What It Is
 
-At a boundary condition (period end, epoch transition, time == deadline), the wrong comparison operator routes to the wrong code branch. The "equal case" is the bug — `>` misses it, `>=` catches it.
+At a boundary condition (period end, epoch transition, time == deadline), the
+wrong comparison operator routes to the wrong code branch. The "equal case" is
+the bug — `>` misses it, `>=` catches it.
 
 ### Root Cause Pattern
 
@@ -479,7 +492,8 @@ uint256 shares = (amount * totalSupply) / totalAssets;
 
 ### Mental Test for Every Comparison
 
-For every `if (A > B)` found: "What happens when A == B?" Which branch? Is that correct?
+For every `if (A > B)` found: "What happens when A == B?" Which branch? Is that
+correct?
 For every `if (A < B)` found: "What happens when A == B?"
 
 ### Grep Patterns
@@ -516,7 +530,10 @@ grep -rn "\bbreak\b\|\bcontinue\b" contracts/ -B10
 
 ### What It Is
 
-If a protocol reads a wrong price, it can be tricked into accepting undercollateralized loans, minting assets with fake backing, liquidating healthy positions, or issuing more debt than collateral supports. With a flash loan: attacker has $1B+ of free capital for 1 block.
+If a protocol reads a wrong price, it can be tricked into accepting
+undercollateralized loans, minting assets with fake backing, liquidating healthy
+positions, or issuing more debt than collateral supports. With a flash loan:
+attacker has $1B+ of free capital for 1 block.
 
 ### Chainlink Bugs
 
@@ -639,8 +656,10 @@ grep -rn "latestAnswer()" contracts/
 
 ### Kill Signals
 
-- Protocol has no lending/borrowing (yield-only protocols like simple staking vaults can't be oracle-drained)
-- DEX swap is operational only (not used for security-critical collateral valuation)
+- Protocol has no lending/borrowing (yield-only protocols like simple staking
+  vaults can't be oracle-drained)
+- DEX swap is operational only (not used for security-critical collateral
+  valuation)
 - All AMM price reads use TWAP with >= 30 minute window
 - Price has both staleness AND validity (> 0) checks
 
@@ -652,7 +671,8 @@ grep -rn "latestAnswer()" contracts/
 
 ### What It Is
 
-ERC4626 = tokenized vault standard. Users deposit assets, get shares. `1 share = totalAssets / totalShares`. The edge cases kill protocols.
+ERC4626 = tokenized vault standard. Users deposit assets, get shares. `1 share =
+totalAssets / totalShares`. The edge cases kill protocols.
 
 ### Bug 1: First Depositor Inflation Attack
 
@@ -758,8 +778,10 @@ grep -rn "/ totalAssets\|/ totalSupply\|/ reserves" contracts/
 ### Kill Signals
 
 - OpenZeppelin ERC4626 v4.9+ with `_decimalsOffset()` override present
-- Protocol is NOT ERC4626 — uses simpler 1:1 share model (inflation attack doesn't apply)
-- Transfers disabled entirely (TransferLocked pattern) prevents stake migration bug
+- Protocol is NOT ERC4626 — uses simpler 1:1 share model (inflation attack
+  doesn't apply)
+- Transfers disabled entirely (TransferLocked pattern) prevents stake migration
+  bug
 - `totalAssets()` uses internal tracked balance, not `balanceOf(this)`
 
 ---
@@ -851,10 +873,12 @@ grep -rn "\.call{value\|\.call(" contracts/ -B20 -A5
 
 ### Kill Signals
 
-- All `_processYield` / `_claim` functions follow CEI: state updated before transfer
+- All `_processYield` / `_claim` functions follow CEI: state updated before
+  transfer
 - Reward token is not ERC777 (no tokensReceived hook)
 - `nonReentrant` present on all external-call-containing functions
-- `harvest()` / sensitive functions require whitelisted caller (attacker can't trigger)
+- `harvest()` / sensitive functions require whitelisted caller (attacker can't
+  trigger)
 
 ### Real Paid Examples
 
@@ -874,7 +898,8 @@ grep -rn "\.call{value\|\.call(" contracts/ -B20 -A5
 
 ### What It Is
 
-Flash loans give unlimited capital for 1 block with no collateral. Any check that relies on "attacker doesn't have enough tokens" is broken.
+Flash loans give unlimited capital for 1 block with no collateral. Any check
+that relies on "attacker doesn't have enough tokens" is broken.
 
 ### The 3 Attack Patterns
 
@@ -955,9 +980,12 @@ address constant AAVE_POOL = 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2;
 
 ### Kill Signals
 
-- Protocol has no lending/borrowing, oracle pricing, or governance (flash loan has nothing to exploit)
-- Early withdrawal fee makes flash deposit/withdraw unprofitable (0.1% fee > 1-block yield steal)
-- Harvest requires whitelisted caller (attacker can't trigger harvest to abuse it)
+- Protocol has no lending/borrowing, oracle pricing, or governance (flash loan
+  has nothing to exploit)
+- Early withdrawal fee makes flash deposit/withdraw unprofitable (0.1% fee >
+  1-block yield steal)
+- Harvest requires whitelisted caller (attacker can't trigger harvest to abuse
+  it)
 - All price reads use TWAP (can't be manipulated in single block)
 
 ---
@@ -1161,7 +1189,8 @@ grep -rn "slot\|__gap\|ERC1967Storage" contracts/
 
 ### Kill Signals
 
-- Contract is NOT upgradeable (no proxy pattern, no `upgradeTo`, no `initialize`)
+- Contract is NOT upgradeable (no proxy pattern, no `upgradeTo`, no
+  `initialize`)
 - Implementation constructor calls `_disableInitializers()`
 - `_authorizeUpgrade` has `onlyOwner` or equivalent
 - Storage layout shows `__gap` arrays between version-specific variables

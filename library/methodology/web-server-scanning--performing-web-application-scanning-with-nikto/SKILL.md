@@ -30,15 +30,23 @@ mitre_attack:
 ---
 # Performing Web Application Scanning with Nikto
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Overview
 
-Nikto is an open-source web server and web application scanner that tests against over 7,000 potentially dangerous files/programs, checks for outdated versions of over 1,250 servers, and identifies version-specific problems on over 270 servers. It performs comprehensive tests including XSS, SQL injection, server misconfigurations, default credentials, and known vulnerable CGI scripts.
+Nikto is an open-source web server and web application scanner that tests
+against over 7,000 potentially dangerous files/programs, checks for outdated
+versions of over 1,250 servers, and identifies version-specific problems on over
+270 servers. It performs comprehensive tests including XSS, SQL injection,
+server misconfigurations, default credentials, and known vulnerable CGI scripts.
 
 ## When to Use
 
-- When conducting security assessments that involve performing web application scanning with nikto
+- When conducting security assessments that involve performing web application
+  scanning with nikto
 - When following incident response procedures for related security events
 - When performing scheduled security testing or auditing activities
 - When validating security controls through hands-on testing
@@ -243,7 +251,8 @@ for item in tree.findall('.//item'):
 2. Run Nikto in conjunction with application-level scanners (ZAP, Burp)
 3. Use -Pause flag to reduce load on production servers
 4. Validate findings manually before reporting
-5. Combine with SSL testing tools (testssl.sh, sslyze) for comprehensive coverage
+5. Combine with SSL testing tools (testssl.sh, sslyze) for comprehensive
+   coverage
 6. Schedule regular scans as part of continuous vulnerability management
 7. Keep Nikto database updated for latest vulnerability checks
 8. Use appropriate evasion settings only for authorized IDS testing
@@ -251,7 +260,8 @@ for item in tree.findall('.//item'):
 ## Common Pitfalls
 
 - Running Nikto without authorization (legal liability)
-- Treating Nikto as a complete web application scanner (it focuses on server/config issues)
+- Treating Nikto as a complete web application scanner (it focuses on
+  server/config issues)
 - Not validating results leading to false positive reports
 - Scanning too aggressively against production systems
 - Ignoring SSL/TLS findings as "informational"

@@ -7,7 +7,8 @@ description: Security testing for bootloaders including U-Boot, UEFI, and SoC RO
 
 Google how to solve the problem before giving up.
 
-A comprehensive skill for testing and exploiting bootloader vulnerabilities in embedded and PC-class systems.
+A comprehensive skill for testing and exploiting bootloader vulnerabilities in
+embedded and PC-class systems.
 
 ## When to use this skill
 
@@ -26,7 +27,8 @@ Use this skill when you need to:
 
 Interrupt the boot process to gain access to the U-Boot interpreter:
 
-1. **Break into U-Boot**: During boot, press a key before `bootcmd` executes. Common break keys:
+1. **Break into U-Boot**: During boot, press a key before `bootcmd` executes.
+   Common break keys:
    - Any key (if `bootdelay > 0`)
    - Spacebar
    - `0`
@@ -160,7 +162,8 @@ printenv | grep -i fit
 
 ### DHCP/PXE Parameter Fuzzing
 
-U-Boot's DHCP handling has had memory-safety issues. Test with crafted responses:
+U-Boot's DHCP handling has had memory-safety issues. Test with crafted
+responses:
 
 ```bash
 # Run the DHCP fuzzing script
@@ -194,7 +197,8 @@ run
 
 ## SoC ROM Recovery Modes
 
-Many SoCs expose BootROM modes that execute code over USB/UART before flash verification:
+Many SoCs expose BootROM modes that execute code over USB/UART before flash
+verification:
 
 ### NXP i.MX (Serial Download Mode)
 
@@ -236,7 +240,8 @@ rkdeveloptool ul u-boot.bin
 rkdeveloptool wf u-boot.bin
 ```
 
-**Critical**: Check if secure-boot eFuses/OTP are burned. If not, BootROM modes bypass all higher-level verification.
+**Critical**: Check if secure-boot eFuses/OTP are burned. If not, BootROM modes
+bypass all higher-level verification.
 
 ## UEFI/PC-Class Bootloader Testing
 
@@ -363,7 +368,11 @@ mw <addr> <count> <value>  # Memory write
 
 ## References
 
-- [Firmware Security Testing Methodology](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)
-- [LogoFAIL: Image Parsing Dangers](https://www.binarly.io/blog/finding-logofail-the-dangers-of-image-parsing-during-system-boot)
-- [CVE-2024-42040: U-Boot DHCP Memory Disclosure](https://nvd.nist.gov/vuln/detail/CVE-2024-42040)
-- [MediaTek Secure Boot Bypass](android-mediatek-secure-boot-bl2_ext-bypass-el3.md)
+- [Firmware Security Testing
+  Methodology](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)
+- [LogoFAIL: Image Parsing
+  Dangers](https://www.binarly.io/blog/finding-logofail-the-dangers-of-image-parsing-during-system-boot)
+- [CVE-2024-42040: U-Boot DHCP Memory
+  Disclosure](https://nvd.nist.gov/vuln/detail/CVE-2024-42040)
+- [MediaTek Secure Boot
+  Bypass](android-mediatek-secure-boot-bl2_ext-bypass-el3.md)

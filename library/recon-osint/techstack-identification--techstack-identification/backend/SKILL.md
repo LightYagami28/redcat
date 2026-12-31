@@ -7,12 +7,18 @@ description: Backend tech-stack identification — web servers, runtimes, langua
 
 ## Scope
 
-Identify server-side technologies: web servers (nginx, Apache, IIS), runtimes (Node, Python, PHP, Ruby, Java, .NET), backend frameworks (Express, Django, Flask, Rails, Laravel, Spring, ASP.NET), databases (Postgres, MySQL, Mongo, Redis), CMS (WordPress, Drupal, Magento), and API surfaces (REST, GraphQL, OpenAPI).
+Identify server-side technologies: web servers (nginx, Apache, IIS), runtimes
+(Node, Python, PHP, Ruby, Java, .NET), backend frameworks (Express, Django,
+Flask, Rails, Laravel, Spring, ASP.NET), databases (Postgres, MySQL, Mongo,
+Redis), CMS (WordPress, Drupal, Magento), and API surfaces (REST, GraphQL,
+OpenAPI).
 
 ## Signals (input)
 
-- HTTP response headers — `Server`, `X-Powered-By`, `X-AspNet-Version`, `X-Drupal-*`, `X-Generator`, etc.
-- Cookies — session-name fingerprints (`PHPSESSID`, `JSESSIONID`, `_rails_session`, ...)
+- HTTP response headers — `Server`, `X-Powered-By`, `X-AspNet-Version`,
+  `X-Drupal-*`, `X-Generator`, etc.
+- Cookies — session-name fingerprints (`PHPSESSID`, `JSESSIONID`,
+  `_rails_session`, ...)
 - Error page bodies (404, 500)
 - Path patterns hinting CMS (`/wp-admin/`, `/sites/default/`)
 - API subdomains and OpenAPI/Swagger/GraphQL endpoints

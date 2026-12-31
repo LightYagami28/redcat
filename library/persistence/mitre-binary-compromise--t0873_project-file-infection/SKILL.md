@@ -27,13 +27,25 @@ severity_boost: {}
 
 # T0873 Project File Infection
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## High-Level Description
 
-Adversaries may attempt to infect project files with malicious code. These project files may consist of objects, program organization units, variables such as tags, documentation, and other configurations needed for PLC programs to function. Using built in functions of the engineering software, adversaries may be able to download an infected program to a PLC in the operating environment enabling further Execution and Persistence techniques.
+Adversaries may attempt to infect project files with malicious code. These
+project files may consist of objects, program organization units, variables such
+as tags, documentation, and other configurations needed for PLC programs to
+function. Using built in functions of the engineering software, adversaries may
+be able to download an infected program to a PLC in the operating environment
+enabling further Execution and Persistence techniques.
 
-Adversaries may export their own code into project files with conditions to execute at specific intervals. Malicious programs allow adversaries control of all aspects of the process enabled by the PLC. Once the project file is downloaded to a PLC the workstation device may be disconnected with the infected project file still executing.
+Adversaries may export their own code into project files with conditions to
+execute at specific intervals. Malicious programs allow adversaries control of
+all aspects of the process enabled by the PLC. Once the project file is
+downloaded to a PLC the workstation device may be disconnected with the infected
+project file still executing.
 
 ## Kill Chain Phase
 
@@ -43,7 +55,8 @@ Adversaries may export their own code into project files with conditions to exec
 
 ## What to Check
 
-- [ ] Identify if Project File Infection technique is applicable to target ICS environment
+- [ ] Identify if Project File Infection technique is applicable to target ICS
+  environment
 - [ ] Check ICS/SCADA systems for indicators of Project File Infection
 - [ ] Verify mitigations are bypassed or absent (4 known mitigations)
 - [ ] Assess detection coverage (1 detection strategies)
@@ -52,17 +65,20 @@ Adversaries may export their own code into project files with conditions to exec
 
 ### Identify Attack Surface
 
-Determine if the target ICS/SCADA environment is susceptible to Project File Infection by examining operational technology systems and network architecture.
+Determine if the target ICS/SCADA environment is susceptible to Project File
+Infection by examining operational technology systems and network architecture.
 
 ### Assess Existing Defenses
 
-Review whether mitigations for T0873 are in place. If defenses are absent or misconfigured, this technique may be exploitable in the ICS environment.
+Review whether mitigations for T0873 are in place. If defenses are absent or
+misconfigured, this technique may be exploitable in the ICS environment.
 
 ## Remediation Guide
 
 ### M0922 Restrict File and Directory Permissions
 
-Ensure permissions restrict project file access to only engineer and technician user groups and accounts.
+Ensure permissions restrict project file access to only engineer and technician
+user groups and accounts.
 
 ### M0941 Encrypt Sensitive Information
 
@@ -70,11 +86,16 @@ When at rest, project files should be encrypted to prevent unauthorized changes.
 
 ### M0947 Audit
 
-Review the integrity of project files to verify they have not been modified by adversary behavior. Verify a cryptographic hash for the file with a known trusted version, or look for other indicators of modification (e.g., timestamps).
+Review the integrity of project files to verify they have not been modified by
+adversary behavior. Verify a cryptographic hash for the file with a known
+trusted version, or look for other indicators of modification (e.g.,
+timestamps).
 
 ### M0945 Code Signing
 
-Allow for code signing of any project files stored at rest to prevent unauthorized tampering. Ensure the signing keys are not easily accessible on the same system.
+Allow for code signing of any project files stored at rest to prevent
+unauthorized tampering. Ensure the signing keys are not easily accessible on the
+same system.
 
 ## Detection
 
@@ -95,6 +116,7 @@ Allow for code signing of any project files stored at rest to prevent unauthoriz
 ## References
 
 - [Beckhoff](https://infosys.beckhoff.com/english.php?content=../content/1033/tc3_sourcecontrol/18014398915785483.html&id=)
-- [Nicolas Falliere, Liam O Murchu, Eric Chien February 2011](https://docs.broadcom.com/doc/security-response-w32-stuxnet-dossier-11-en)
+- [Nicolas Falliere, Liam O Murchu, Eric Chien February
+  2011](https://docs.broadcom.com/doc/security-response-w32-stuxnet-dossier-11-en)
 - [PLCdev](http://www.plcdev.com/book/export/html/373)
 - [MITRE ATT&CK ICS - T0873](https://attack.mitre.org/techniques/T0873)

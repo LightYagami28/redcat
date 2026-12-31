@@ -5,9 +5,13 @@ description: "ADFS and federated identity attacks: Golden SAML (token-signing ce
 
 # ADFS / Federated IdP Abuse
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-ADFS signs SAML/WS-Fed tokens for cloud and SaaS — steal signing material and mint identities.
+ADFS signs SAML/WS-Fed tokens for cloud and SaaS — steal signing material and
+mint identities.
 
 ## Quick Workflow
 
@@ -27,7 +31,8 @@ ADFS signs SAML/WS-Fed tokens for cloud and SaaS — steal signing material and 
 New-AADIntSAMLToken -ImmutableID '<b64>' -Issuer 'http://sts.../adfs/services/trust'   -PfxFileName token-signing.pfx
 ```
 
-ImmutableID usually from on-prem `ms-DS-ConsistencyGuid` / `objectGUID` mapping used by sync.
+ImmutableID usually from on-prem `ms-DS-ConsistencyGuid` / `objectGUID` mapping
+used by sync.
 
 ---
 
@@ -40,13 +45,15 @@ ImmutableID usually from on-prem `ms-DS-ConsistencyGuid` / `objectGUID` mapping 
 | `wreply` / RelayState | Open redirect → token theft |
 | Extraneous IdP trusts | Backdoor federation |
 
-Cross-link XML/SAML crypto bugs: `offensive-saml`. Entra hybrid: `offensive-entra-id`.
+Cross-link XML/SAML crypto bugs: `offensive-saml`. Entra hybrid:
+`offensive-entra-id`.
 
 ---
 
 ## Detection / Defender View
 
-- Protect ADFS as Tier 0; monitor signing cert export; short SAML token lifetimes; disable unused endpoints
+- Protect ADFS as Tier 0; monitor signing cert export; short SAML token
+  lifetimes; disable unused endpoints
 
 ## Key References
 

@@ -2,7 +2,10 @@
 
 ## Overview
 
-Caido's match & replace (via Workflows or Match & Replace plugin) modifies HTTP responses and requests in real-time. For application bending, response body rules are primary tool — they change server-sent data before browser processes it, revealing features, UI elements, and functionality normally hidden.
+Caido's match & replace (via Workflows or Match & Replace plugin) modifies HTTP
+responses and requests in real-time. For application bending, response body
+rules are primary tool — they change server-sent data before browser processes
+it, revealing features, UI elements, and functionality normally hidden.
 
 ## Response Body Rules
 
@@ -52,7 +55,9 @@ Caido's match & replace (via Workflows or Match & Replace plugin) modifies HTTP 
 | `HTTP/1.1 302` | `HTTP/1.1 200` | Prevent redirect — show response body |
 | `HTTP/1.1 301` | `HTTP/1.1 200` | Prevent permanent redirect |
 
-**Note:** Changing 302 to 200 prevents browser from following redirect — intentional, allows inspection of redirect response body which sometimes contains sensitive data or tokens.
+**Note:** Changing 302 to 200 prevents browser from following redirect —
+intentional, allows inspection of redirect response body which sometimes
+contains sensitive data or tokens.
 
 ## Header Rules
 
@@ -78,7 +83,8 @@ Caido's match & replace (via Workflows or Match & Replace plugin) modifies HTTP 
 
 1. Create rule: match `HTTP/1.1 302`, replace with `HTTP/1.1 200`
 2. Browse application — redirect endpoints now display response body
-3. Check for: OAuth tokens in redirect params, CSRF tokens in forms, session data in cookies
+3. Check for: OAuth tokens in redirect params, CSRF tokens in forms, session
+   data in cookies
 4. Re-enable redirect rule after inspection to continue normal flow
 
 ## Bulk Patterns
@@ -93,28 +99,38 @@ Apply simultaneously for maximum discovery:
 4. Remove all `X-Frame-Options` headers
 5. Remove all `Content-Security-Policy` headers
 
-**Warning:** Aggressive mode breaks application functionality. Use for initial discovery, then create targeted rules.
+**Warning:** Aggressive mode breaks application functionality. Use for initial
+discovery, then create targeted rules.
 
 ## Rule Targeting and Scoping
 
 - Scope rules to target domain to avoid affecting non-target traffic
 - Use path-based scoping for rules applying to specific endpoints
-- Use content-type filtering to only modify JSON responses (avoid breaking HTML/CSS/JS)
-- Match on specific JSON keys rather than bare values: `"isAdmin":false,"canManage"` instead of `"false"`
+- Use content-type filtering to only modify JSON responses (avoid breaking
+  HTML/CSS/JS)
+- Match on specific JSON keys rather than bare values:
+  `"isAdmin":false,"canManage"` instead of `"false"`
 - Create multiple targeted rules instead of one broad rule
 
 ## Workflow Integration
 
-1. **Before rules:** Capture complete baseline — screenshot every page, save every API response
-2. **Enable rules:** Start with targeted rules (specific field flips), then broaden
+1. **Before rules:** Capture complete baseline — screenshot every page, save
+   every API response
+2. **Enable rules:** Start with targeted rules (specific field flips), then
+   broaden
 3. **During rules:** Navigate systematically — every menu item, page, action
 4. **After discovery:** Document each new element and associated API calls
-5. **Verify server-side:** Disable rules, test discovered endpoints directly — vulnerability is server-side authorization failure, not client-side tampering
+5. **Verify server-side:** Disable rules, test discovered endpoints directly —
+   vulnerability is server-side authorization failure, not client-side tampering
 
 ## Key Takeaways
 
-- Boolean flipping (`false` → `true`) is highest-yield single rule — reveals admin panels, premium features, hidden functionality in most SPAs
-- Status code tampering (403 → 200) reveals response bodies hidden behind access control gates
-- Security header removal enables further attacks (clickjacking, XSS) rather than discovering new features
+- Boolean flipping (`false` → `true`) is highest-yield single rule — reveals
+  admin panels, premium features, hidden functionality in most SPAs
+- Status code tampering (403 → 200) reveals response bodies hidden behind access
+  control gates
+- Security header removal enables further attacks (clickjacking, XSS) rather
+  than discovering new features
 - Always scope rules to target domain
-- Match & replace is discovery-only — real vulnerability is when discovered endpoints lack server-side authorization
+- Match & replace is discovery-only — real vulnerability is when discovered
+  endpoints lack server-side authorization

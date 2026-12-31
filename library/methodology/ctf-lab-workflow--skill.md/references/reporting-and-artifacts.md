@@ -1,18 +1,25 @@
 # Reporting And Artifacts
 
-Use this file before producing the final answer or a saved report for `$dvwa-automated-testing`.
+Use this file before producing the final answer or a saved report for
+`$dvwa-automated-testing`.
 
 ## Output Language
 
 - Match the user's prompt language by default.
-- If the prompt includes `Report language`, `Output language`, `Console language`, `CLI response language`, `zh-CN`, `en-US`, or similar wording, use that language for user-facing communication and generated reports.
-- Raw terminal output, HTTP evidence, source-code snippets, payloads, paths, and tool names should remain exact. Explain them in the requested language.
+- If the prompt includes `Report language`, `Output language`, `Console
+  language`, `CLI response language`, `zh-CN`, `en-US`, or similar wording, use
+  that language for user-facing communication and generated reports.
+- Raw terminal output, HTTP evidence, source-code snippets, payloads, paths, and
+  tool names should remain exact. Explain them in the requested language.
 
 ## Primary Deliverable
 
-For every solved, attempted, or assessed target, produce a readable Markdown report as the primary deliverable. JSON files, screenshots, request files, ZAP exports, and generated harnesses are supporting artifacts.
+For every solved, attempted, or assessed target, produce a readable Markdown
+report as the primary deliverable. JSON files, screenshots, request files, ZAP
+exports, and generated harnesses are supporting artifacts.
 
-A report that only contains JSON, scanner output, a credential, or a final status is incomplete.
+A report that only contains JSON, scanner output, a credential, or a final
+status is incomplete.
 
 ## Output Layout
 
@@ -47,7 +54,8 @@ Do not put run output into the permanent skill directory.
 
 ## DVWA Difficulty Progression
 
-If the user provides only a DVWA challenge/module type and does not specify a difficulty, run the module from the easiest level upward:
+If the user provides only a DVWA challenge/module type and does not specify a
+difficulty, run the module from the easiest level upward:
 
 ```text
 low -> medium -> high -> impossible
@@ -62,25 +70,32 @@ For each level:
 - record screenshots/evidence/timing
 - classify the result from evidence
 
-Continue only when the current level is solved or sufficiently proven. Stop when observed source, response, state, or tool evidence classifies the current level as `not_vulnerable`, `blocked`, `inconclusive`, or unsafe to continue.
+Continue only when the current level is solved or sufficiently proven. Stop when
+observed source, response, state, or tool evidence classifies the current level
+as `not_vulnerable`, `blocked`, `inconclusive`, or unsafe to continue.
 
-Difficulty names are not conclusions. `high` is not automatically exploitable, and `impossible` is not automatically defended.
+Difficulty names are not conclusions. `high` is not automatically exploitable,
+and `impossible` is not automatically defended.
 
 ## DVWA Report Structure
 
 Use this structure for DVWA challenge reports unless the user asks otherwise:
 
 1. **Summary**
-   - target, module, difficulty or difficulty range, result, severity, credential if discovered
-   - whether each attempted level was solved, not exploitable, blocked, or inconclusive
+   - target, module, difficulty or difficulty range, result, severity,
+     credential if discovered
+   - whether each attempted level was solved, not exploitable, blocked, or
+     inconclusive
 2. **Scope And Environment**
    - URL, source path, tools used, proxy/MCP status, report language
 3. **Difficulty Progression**
-   - difficulty, status, key defense/weakness, request count, elapsed time, artifact links, stop reason
+   - difficulty, status, key defense/weakness, request count, elapsed time,
+     artifact links, stop reason
 4. **Timeline**
    - ordered operations with start/end timestamps or elapsed seconds
 5. **Source Review**
-   - source files read, relevant controls, sinks, token logic, delay/lockout behavior
+   - source files read, relevant controls, sinks, token logic, delay/lockout
+     behavior
 6. **Request Model**
    - route, method, parameters, hidden fields, cookies, success/failure markers
 7. **Hypotheses And Test Design**
@@ -88,7 +103,8 @@ Use this structure for DVWA challenge reports unless the user asks otherwise:
 8. **Execution Evidence**
    - attempts, request counts, response markers, key snippets, Burp/ZAP notes
 9. **Screenshots**
-   - embed or link screenshots for key operations, or explain missing screenshots per stage
+   - embed or link screenshots for key operations, or explain missing
+     screenshots per stage
 10. **Timing Summary**
 
 - run start time, finish time, total elapsed time, and per-phase timing
@@ -112,46 +128,65 @@ Use this structure for DVWA challenge reports unless the user asks otherwise:
  1. **Experiment Report Extraction**
 
 - provide a compact Chinese block when `Output language: zh-CN` is requested
-- fields: `实验结论`, `各难度漏洞成因`, `解题步骤`, `使用工具与操作`, `核心 payload/测试输入`, `关键截图`, `复现步骤总结`, `impossible/无解原因`, `辅助脚本`, `起止时间和耗时`, `人工验证关注点`
+- fields: `实验结论`, `各难度漏洞成因`, `解题步骤`, `使用工具与操作`, `核心 payload/测试输入`, `关键截图`,
+  `复现步骤总结`, `impossible/无解原因`, `辅助脚本`, `起止时间和耗时`, `人工验证关注点`
 
  1. **Limitations**
 
-- missing tools, missing MCP/browser control, unavailable screenshots, stopped attempts, assumptions
+- missing tools, missing MCP/browser control, unavailable screenshots, stopped
+  attempts, assumptions
 
 ## Authorized Web Assessment Report Structure
 
-For non-DVWA authorized web assessment mode, do not use the DVWA difficulty progression structure. Use this structure:
+For non-DVWA authorized web assessment mode, do not use the DVWA difficulty
+progression structure. Use this structure:
 
 1. **Summary**
-   - target, authorization, scope, dates, overall risk, finding counts by severity/status
+   - target, authorization, scope, dates, overall risk, finding counts by
+     severity/status
 2. **Scope And Authorization**
-   - included origins, credentials, authorized assessment intensity, and target boundary
+   - included origins, credentials, authorized assessment intensity, and target
+     boundary
 3. **Methodology And Tools**
-   - browser exploration, source review if available, ZAP spider/passive/active scan, Burp/proxy, ffuf/sqlmap when used, generated harnesses, screenshots
+   - browser exploration, source review if available, ZAP spider/passive/active
+     scan, Burp/proxy, ffuf/sqlmap when used, generated harnesses, screenshots
 4. **Application Map**
-   - pages, routes, forms, API hints, authentication/session observations, storage/cookies, screenshots
+   - pages, routes, forms, API hints, authentication/session observations,
+     storage/cookies, screenshots
 5. **Security Header And Configuration Review**
-   - observed headers, missing controls, transport assumptions, CSP/clickjacking notes
+   - observed headers, missing controls, transport assumptions, CSP/clickjacking
+     notes
 6. **Findings Table**
-   - id, title, status, severity, confidence, affected URL/API, evidence artifact
+   - id, title, status, severity, confidence, affected URL/API, evidence
+     artifact
 7. **Active Test Coverage**
-   - authentication bypass, injection, XSS, CSRF, IDOR/access control, upload/download, traversal, API abuse, fuzzing, scanner coverage, and tool-specific gaps
+   - authentication bypass, injection, XSS, CSRF, IDOR/access control,
+     upload/download, traversal, API abuse, fuzzing, scanner coverage, and
+     tool-specific gaps
 8. **Detailed Findings**
-   - title, status, severity rationale, affected component, evidence, screenshots, reproduction steps, impact, remediation, limitations
+   - title, status, severity rationale, affected component, evidence,
+     screenshots, reproduction steps, impact, remediation, limitations
 9. **Operation Timeline**
    - start/finish time, major operations, tools, commands, outputs, artifacts
 10. **Artifacts**
 
-- Markdown report, JSON/inventory files, screenshots, request files, generated harnesses, proxy/ZAP exports
+- Markdown report, JSON/inventory files, screenshots, request files, generated
+  harnesses, proxy/ZAP exports
  1. **State Changes, Cleanup, Limitations, And Next Steps**
 
-- untested authenticated areas, scanner-only leads, missing tools, recommended manual verification
+- untested authenticated areas, scanner-only leads, missing tools, recommended
+  manual verification
 
-Scanner or helper output alone is not enough for a confirmed finding. Mark ZAP alerts as `Likely` or `Possible` until reproduced by browser evidence, targeted requests, source review, or a generated harness; for comprehensive authorized assessments, continue from scanner leads to direct validation where the available tools support it.
+Scanner or helper output alone is not enough for a confirmed finding. Mark ZAP
+alerts as `Likely` or `Possible` until reproduced by browser evidence, targeted
+requests, source review, or a generated harness; for comprehensive authorized
+assessments, continue from scanner leads to direct validation where the
+available tools support it.
 
 ## Screenshot Rules
 
-Capture screenshots when browser or screenshot tooling is available. Useful screenshots:
+Capture screenshots when browser or screenshot tooling is available. Useful
+screenshots:
 
 - login or authenticated landing confirmation
 - target home page and important workflows
@@ -160,22 +195,26 @@ Capture screenshots when browser or screenshot tooling is available. Useful scre
 - successful proof response or defensive failure
 - Burp/ZAP HTTP history or Repeater evidence when used
 
-Prefer Python Playwright through bundled helpers or generated Python proof scripts. Run them with `py -3.11`.
+Prefer Python Playwright through bundled helpers or generated Python proof
+scripts. Run them with `py -3.11`.
 
-If a generated proof screenshot script uses Node and `require('playwright')`, install Node Playwright in the run directory first:
+If a generated proof screenshot script uses Node and `require('playwright')`,
+install Node Playwright in the run directory first:
 
 ```powershell
 npm.cmd install playwright@1.60.0 --no-audit --no-fund
 node .\generated-harnesses\<proof-screenshot-script>.js .\screenshots
 ```
 
-Store screenshots under the run output directory and link them from `report.md` with relative Markdown image links:
+Store screenshots under the run output directory and link them from `report.md`
+with relative Markdown image links:
 
 ```markdown
 ![Evidence screenshot](screenshots/evidence.png)
 ```
 
-If screenshot tooling is unavailable, do not block the task. Add a `Screenshots` section with one note per missing stage and replacement evidence.
+If screenshot tooling is unavailable, do not block the task. Add a `Screenshots`
+section with one note per missing stage and replacement evidence.
 
 ## Operation Log
 
@@ -210,16 +249,21 @@ At minimum, report:
 - request count when measurable
 - per-difficulty elapsed time during DVWA progression runs
 
-If exact timing is unavailable, label it as approximate rather than inventing precision.
+If exact timing is unavailable, label it as approximate rather than inventing
+precision.
 
 ## Final Report Preflight
 
 Before saving or handing off `report.md`, check the generated Markdown directly:
 
-- no placeholder content such as `待补充`, `TODO`, empty screenshot lists, or empty extraction fields
+- no placeholder content such as `待补充`, `TODO`, empty screenshot lists, or empty
+  extraction fields
 - no mojibake in actual file content
-- no stale "screenshot not captured" limitation if screenshots were later captured
+- no stale "screenshot not captured" limitation if screenshots were later
+  captured
 - no full JSON blobs pasted where concise evidence snippets would be enough
-- no generated repair script listed as a normal helper unless it repaired a clearly logged artifact problem
+- no generated repair script listed as a normal helper unless it repaired a
+  clearly logged artifact problem
 
-If a repair script was needed, record why it was needed, rerun the preflight after repair, and prefer fixing the report generator or prompt for the next run.
+If a repair script was needed, record why it was needed, rerun the preflight
+after repair, and prefer fixing the report generator or prompt for the next run.

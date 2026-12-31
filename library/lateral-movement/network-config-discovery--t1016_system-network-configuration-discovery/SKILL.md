@@ -44,15 +44,30 @@ severity_boost:
 
 # T1016 System Network Configuration Discovery
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## High-Level Description
 
-Adversaries may look for details about the network configuration and settings, such as IP and/or MAC addresses, of systems they access or through information discovery of remote systems. Several operating system administration utilities exist that can be used to gather this information. Examples include Arp, ipconfig/ifconfig, nbtstat, and route.
+Adversaries may look for details about the network configuration and settings,
+such as IP and/or MAC addresses, of systems they access or through information
+discovery of remote systems. Several operating system administration utilities
+exist that can be used to gather this information. Examples include Arp,
+ipconfig/ifconfig, nbtstat, and route.
 
-Adversaries may also leverage a Network Device CLI on network devices to gather information about configurations and settings, such as IP addresses of configured interfaces and static/dynamic routes (e.g. <code>show ip route</code>, <code>show ip interface</code>). On ESXi, adversaries may leverage esxcli to gather network configuration information. For example, the command `esxcli network nic list` will retrieve the MAC address, while `esxcli network ip interface ipv4 get` will retrieve the local IPv4 address.
+Adversaries may also leverage a Network Device CLI on network devices to gather
+information about configurations and settings, such as IP addresses of
+configured interfaces and static/dynamic routes (e.g. <code>show ip
+route</code>, <code>show ip interface</code>). On ESXi, adversaries may leverage
+esxcli to gather network configuration information. For example, the command
+`esxcli network nic list` will retrieve the MAC address, while `esxcli network
+ip interface ipv4 get` will retrieve the local IPv4 address.
 
-Adversaries may use the information from System Network Configuration Discovery during automated discovery to shape follow-on behaviors, including determining certain access within the target network and what actions to do next.
+Adversaries may use the information from System Network Configuration Discovery
+during automated discovery to shape follow-on behaviors, including determining
+certain access within the target network and what actions to do next.
 
 ## Kill Chain Phase
 
@@ -62,23 +77,30 @@ Adversaries may use the information from System Network Configuration Discovery 
 
 ## What to Check
 
-- [ ] Identify if System Network Configuration Discovery technique is applicable to target environment
-- [ ] Check ESXi systems for indicators of System Network Configuration Discovery
-- [ ] Check Linux systems for indicators of System Network Configuration Discovery
-- [ ] Check macOS systems for indicators of System Network Configuration Discovery
+- [ ] Identify if System Network Configuration Discovery technique is applicable
+  to target environment
+- [ ] Check ESXi systems for indicators of System Network Configuration
+  Discovery
+- [ ] Check Linux systems for indicators of System Network Configuration
+  Discovery
+- [ ] Check macOS systems for indicators of System Network Configuration
+  Discovery
 - [ ] Assess detection coverage (1 detection strategies)
 
 ## How to Test
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: System Network Configuration Discovery on Windows
 
 Identify network configuration information
 
-Upon successful execution, cmd.exe will spawn multiple commands to list network configuration settings. Output will be via stdout.
+Upon successful execution, cmd.exe will spawn multiple commands to list network
+configuration settings. Output will be via stdout.
 
 **Supported Platforms:** windows
 
@@ -94,7 +116,8 @@ net config
 
 Enumerates Windows Firewall Rules using netsh.
 
-Upon successful execution, cmd.exe will spawn netsh.exe to list firewall rules. Output will be via stdout.
+Upon successful execution, cmd.exe will spawn netsh.exe to list firewall rules.
+Output will be via stdout.
 
 **Supported Platforms:** windows
 
@@ -105,7 +128,8 @@ netsh advfirewall firewall show rule name=all
 ### Atomic Test 3: System Network Configuration Discovery
 
 Identify network configuration information.
-Upon successful execution, sh will spawn multiple commands and output will be via stdout.
+Upon successful execution, sh will spawn multiple commands and output will be
+via stdout.
 
 **Supported Platforms:** macos, linux
 
@@ -123,9 +147,12 @@ if [ -x "$(command -v netstat)" ]; then $cmd | awk '{print $NF}' | grep -v '[[:l
 
 ### Atomic Test 4: System Network Configuration Discovery (TrickBot Style)
 
-Identify network configuration information as seen by Trickbot and described here <https://www.sneakymonkey.net/2019/10/29/trickbot-analysis-part-ii/>
+Identify network configuration information as seen by Trickbot and described
+here <https://www.sneakymonkey.net/2019/10/29/trickbot-analysis-part-ii/>
 
-Upon successful execution, cmd.exe will spawn `ipconfig /all`, `net config workstation`, `net view /all /domain`, `nltest /domain_trusts`. Output will be via stdout.
+Upon successful execution, cmd.exe will spawn `ipconfig /all`, `net config
+workstation`, `net view /all /domain`, `nltest /domain_trusts`. Output will be
+via stdout.
 
 **Supported Platforms:** windows
 
@@ -138,10 +165,12 @@ nltest /domain_trusts
 
 ### Atomic Test 5: List Open Egress Ports
 
-This is to test for what ports are open outbound. The technique used was taken from the following blog:
+This is to test for what ports are open outbound. The technique used was taken
+from the following blog:
 <https://www.blackhillsinfosec.com/poking-holes-in-the-firewall-egress-testing-with-allports-exposed/>
 
-Upon successful execution, powershell will read top-128.txt (ports) and contact each port to confirm if open or not. Output will be to Desktop\open-ports.txt.
+Upon successful execution, powershell will read top-128.txt (ports) and contact
+each port to confirm if open or not. Output will be to Desktop\open-ports.txt.
 
 **Supported Platforms:** windows
 
@@ -182,11 +211,16 @@ Write-Host $results
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to System Network Configuration Discovery by examining the target platforms (ESXi, Linux, macOS).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to System Network Configuration Discovery by examining the target
+   platforms (ESXi, Linux, macOS).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1016 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1016 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -210,8 +244,11 @@ No specific mitigations documented for this technique.
 
 ## References
 
-- [Mandiant APT41 Global Intrusion](https://www.mandiant.com/resources/apt41-initiates-global-intrusion-campaign-using-multiple-exploits)
-- [Trellix Rnasomhouse 2024](https://www.trellix.com/en-au/blogs/research/ransomhouse-am-see/)
+- [Mandiant APT41 Global
+  Intrusion](https://www.mandiant.com/resources/apt41-initiates-global-intrusion-campaign-using-multiple-exploits)
+- [Trellix Rnasomhouse
+  2024](https://www.trellix.com/en-au/blogs/research/ransomhouse-am-see/)
 - [US-CERT-TA18-106A](https://www.us-cert.gov/ncas/alerts/TA18-106A)
-- [Atomic Red Team - T1016](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1016)
+- [Atomic Red Team -
+  T1016](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1016)
 - [MITRE ATT&CK - T1016](https://attack.mitre.org/techniques/T1016)

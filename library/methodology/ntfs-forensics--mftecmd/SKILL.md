@@ -10,15 +10,20 @@ metadata:
 
 # MFTECmd
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 Structured extraction and timeline analysis of NTFS metadata artifacts.
 
 ## When to use
 
-- You received an `$MFT` (or NTFS metadata set) and need forensic timeline answers.
+- You received an `$MFT` (or NTFS metadata set) and need forensic timeline
+  answers.
 - You must identify deleted, hidden, copied, or modified files quickly.
-- You need reproducible metadata export for filtering in Timeline Explorer/CSV tools.
+- You need reproducible metadata export for filtering in Timeline Explorer/CSV
+  tools.
 
 ## Core workflow
 
@@ -44,7 +49,8 @@ Structured extraction and timeline analysis of NTFS metadata artifacts.
 - Export first, investigate second: deterministic outputs reduce mistakes.
 - Treat timestamp precision consistently (same timezone/display granularity).
 - Keep system files excluded only when case requirements explicitly request it.
-- Cross-check critical findings with other artifacts when available (logs, prefetch, registry).
+- Cross-check critical findings with other artifacts when available (logs,
+  prefetch, registry).
 
 ## Common pitfalls
 

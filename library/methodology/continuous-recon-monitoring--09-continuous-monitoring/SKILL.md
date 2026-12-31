@@ -9,7 +9,10 @@ metadata:
 
 # Continuous Monitoring
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > Sleep. Sub registered overnight. Discord pings. You hunt it before everyone else.
 
@@ -68,7 +71,8 @@ We'll cover both.
 
 ### Step 1: Notify configuration
 
-Use [`notify`](https://github.com/projectdiscovery/notify) — supports Discord/Slack/Telegram/Teams.
+Use [`notify`](https://github.com/projectdiscovery/notify) — supports
+Discord/Slack/Telegram/Teams.
 
 ```bash
 mkdir -p ~/.config/notify
@@ -406,17 +410,23 @@ alert_rules:
 
 1. **Monitoring out-of-scope assets.** Alerts you can't act on. Filter first.
 2. **Notification fatigue.** Tune `severity` and `quiet_hours` aggressively.
-3. **State loss.** If `~/ccs-state/` is wiped, you re-baseline = many false "new" alerts.
-4. **VPS IP blocked.** Some targets ban scanner IPs. Rotate or use Cloud Run / Lambda.
-5. **API rate limits.** Don't run subfinder every hour — daily is enough for most.
+3. **State loss.** If `~/ccs-state/` is wiped, you re-baseline = many false
+   "new" alerts.
+4. **VPS IP blocked.** Some targets ban scanner IPs. Rotate or use Cloud Run /
+   Lambda.
+5. **API rate limits.** Don't run subfinder every hour — daily is enough for
+   most.
 
 ## Pro tips
 
-- **Separate webhooks per priority** (one for "new subs", one for "critical findings").
+- **Separate webhooks per priority** (one for "new subs", one for "critical
+  findings").
 - **Use Telegram for mobile alerts** — instant push.
 - **Tag alerts with target name** in the message for fast triage.
-- **Auto-create a private issue** in your private bug-bounty repo for each finding.
-- **Track your "first to find" rate** — measures how quickly you act on monitoring alerts.
+- **Auto-create a private issue** in your private bug-bounty repo for each
+  finding.
+- **Track your "first to find" rate** — measures how quickly you act on
+  monitoring alerts.
 
 ## Real-world example
 

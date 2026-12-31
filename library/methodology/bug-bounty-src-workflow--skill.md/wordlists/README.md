@@ -11,4 +11,5 @@ Curated wordlists for fuzzing and parameter discovery.
 | `raft-medium-dirs.txt` | RAFT medium directory wordlist |
 | `REFERENCES.md` | Pointers to SecLists · OneListForAll · fuzz4bounty · PayloadsAllTheThings |
 
-For larger wordlists, see [SecLists](https://github.com/danielmiessler/SecLists).
+For larger wordlists, see
+[SecLists](https://github.com/danielmiessler/SecLists).

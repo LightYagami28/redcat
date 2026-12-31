@@ -5,7 +5,10 @@ description: Investigator OPSEC — threat-model who might notice you, control y
 
 # Investigate without getting made
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 Collection is bidirectional. Most investigators are burned not by a clever
 adversary but by a platform doing exactly what it advertises: telling the
@@ -62,7 +65,8 @@ follower and list notifications, mutual-connection displays. Some fire with no
 action beyond loading a page.
 
 Per-surface checks, what each platform category exposes, and the settings that
-do and don't help: [reference/attribution-surface.md](reference/attribution-surface.md).
+do and don't help:
+[reference/attribution-surface.md](reference/attribution-surface.md).
 
 ## Separation is absolute
 
@@ -93,7 +97,8 @@ it. The specific leaks, roughly in order of how often they burn people:
 ## Personas
 
 Build one only when observation genuinely requires an account, and read the ToS
-section below first. A brand-new empty account is both useless and conspicuous: it can't see much and
+section below first. A brand-new empty account is both useless and conspicuous:
+it can't see much and
 it looks exactly like what it is, so it gets blocked, challenged, or banned at
 the moment you need it. Personas need plausible history and age, so create them
 well before the case that needs them and let them accumulate ordinary activity.

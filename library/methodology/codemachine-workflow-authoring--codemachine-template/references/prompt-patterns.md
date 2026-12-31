@@ -33,7 +33,8 @@ What information this agent has access to and should NOT access.
 
 ## Directive Output
 
-Every agent MUST write `.codemachine/memory/directive.json`. Chat messages alone do NOT advance the workflow.
+Every agent MUST write `.codemachine/memory/directive.json`. Chat messages alone
+do NOT advance the workflow.
 
 ```json
 { "action": "complete", "reason": "Task description" }
@@ -176,7 +177,8 @@ codemachine run "spec-dev-tests[tail:50]"
 ```
 
 If any sub-agent fails, retry once. On second failure, write:
-`{ "action": "error", "reason": "Sub-agent spec-dev-api failed twice: [error]" }`
+`{ "action": "error", "reason": "Sub-agent spec-dev-api failed twice: [error]"
+}`
 
 ```
 

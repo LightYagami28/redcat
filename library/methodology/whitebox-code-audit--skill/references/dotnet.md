@@ -32,9 +32,11 @@
 - `Json.NET` with `TypeNameHandling != None`
 - `XmlSerializer` with attacker-controlled type
 
-**Gadget chains:** `TypeConfuseDelegate`, `PSObject`, `ObjectDataProvider`, `WindowsIdentity`, ysoserial.net payloads
+**Gadget chains:** `TypeConfuseDelegate`, `PSObject`, `ObjectDataProvider`,
+`WindowsIdentity`, ysoserial.net payloads
 
-**Audit:** Search for any usage of above deserializers. If they process untrusted input, it's likely exploitable.
+**Audit:** Search for any usage of above deserializers. If they process
+untrusted input, it's likely exploitable.
 
 ### 2. ViewState Attacks
 

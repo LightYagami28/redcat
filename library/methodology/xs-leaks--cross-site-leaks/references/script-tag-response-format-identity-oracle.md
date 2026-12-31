@@ -2,14 +2,21 @@
 
 ## Overview
 
-API endpoints returning structurally different responses based on whether user-supplied identifier matches authenticated session → exploitable via `<script>` tag side channel. CORS blocks XHR body reads but `<script src>` fires `onload`/`onerror` based on whether browser JS parser accepts response — binary oracle. 400–500 checks/second via HTTP/2 multiplexing; 60-second page visit checks tens of thousands of UIDs with no user interaction.
+API endpoints returning structurally different responses based on whether
+user-supplied identifier matches authenticated session → exploitable via
+`<script>` tag side channel. CORS blocks XHR body reads but `<script src>` fires
+`onload`/`onerror` based on whether browser JS parser accepts response — binary
+oracle. 400–500 checks/second via HTTP/2 multiplexing; 60-second page visit
+checks tens of thousands of UIDs with no user interaction.
 
 ---
 
 ## Indicators
 
-- Endpoint accepts user identifier (`__user`, `uid`, `account_id`) as URL parameter
-- Response format (body, magic prefix, `Content-Type`) differs based on whether param matches authenticated session
+- Endpoint accepts user identifier (`__user`, `uid`, `account_id`) as URL
+  parameter
+- Response format (body, magic prefix, `Content-Type`) differs based on whether
+  param matches authenticated session
 - CORS headers block XHR reads but endpoint loadable as `<script>` tag
 - No rate limiting; HTTP/2 support
 
@@ -25,9 +32,12 @@ while(1);       # Alternative infinite-loop prefix
 
 ## Exploitation
 
-1. Find endpoint where response body or `Content-Type` changes based on UID match vs. non-match while authenticated
-2. Confirm `<script>` tag oracle — load with known-matching and known-non-matching UIDs
-3. Compile candidate UID list — public profiles, prior data exposures, predictable ID ranges
+1. Find endpoint where response body or `Content-Type` changes based on UID
+   match vs. non-match while authenticated
+2. Confirm `<script>` tag oracle — load with known-matching and
+   known-non-matching UIDs
+3. Compile candidate UID list — public profiles, prior data exposures,
+   predictable ID ranges
 4. Inject parallel `<script>` tags — HTTP/2 multiplexing
 5. `onload` = match; `onerror` = no match
 
@@ -106,8 +116,12 @@ for (var i = 0; i < 500; i++) {
 
 ## Key Takeaways
 
-- CORS doesn't protect against `<script>` tag side channels — `onload`/`onerror` signal is enough for binary oracle
-- Root cause: response format divergence (different body prefix, `Content-Type`, valid vs. invalid JS) based on authenticated identity
-- HTTP/2 multiplexing: hundreds of concurrent checks per connection, large-scale confirmation in single page visit
+- CORS doesn't protect against `<script>` tag side channels — `onload`/`onerror`
+  signal is enough for binary oracle
+- Root cause: response format divergence (different body prefix, `Content-Type`,
+  valid vs. invalid JS) based on authenticated identity
+- HTTP/2 multiplexing: hundreds of concurrent checks per connection, large-scale
+  confirmation in single page visit
 - Needs candidate UID list; oracle checks membership only
-- Mitigations: identical response formats regardless of UID match; `X-Content-Type-Options: nosniff`; consistent `Content-Type`; rate limiting
+- Mitigations: identical response formats regardless of UID match;
+  `X-Content-Type-Options: nosniff`; consistent `Content-Type`; rate limiting

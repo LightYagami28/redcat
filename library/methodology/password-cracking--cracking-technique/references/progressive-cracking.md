@@ -4,7 +4,8 @@ Multi-pass approach to maximize results and time efficiency.
 
 ## Strategy Overview
 
-**Progressive approach**: Start with fast signal → move into target-specific wordlists + rules → use hybrid/mask only when the observed pattern justifies it.
+**Progressive approach**: Start with fast signal → move into target-specific
+wordlists + rules → use hybrid/mask only when the observed pattern justifies it.
 
 ```text
 Pass 1: Small/high-signal baselines + light rules (catch low-hanging fruit)
@@ -42,7 +43,8 @@ hashcat -m 0 hashes.txt broad-wordlist.txt -r rules/best64.rule --potfile-path=p
 
 ### Objective
 
-Increase coverage while staying relevant to the target/context. This is the main escalation path: target words plus rules usually beat broad masks.
+Increase coverage while staying relevant to the target/context. This is the main
+escalation path: target words plus rules usually beat broad masks.
 
 ### Execution
 
@@ -94,7 +96,9 @@ hashcat -m 0 hashes.txt targeted.txt -r micro.rule
 
 ### Objective
 
-Catch passwords that follow specific policies or known formats. Use this after recovered patterns justify the structure; masks that only express hope waste time.
+Catch passwords that follow specific policies or known formats. Use this after
+recovered patterns justify the structure; masks that only express hope waste
+time.
 
 ### Execution
 
@@ -170,7 +174,8 @@ hashcat -m 0 hashes.txt --show --potfile-path=pass1.pot
 ## Common Pitfalls
 
 - **Starting too large** → slow feedback, poor iteration
-- **Jumping to masks too early** → explores structure without target vocabulary signal
+- **Jumping to masks too early** → explores structure without target vocabulary
+  signal
 - **Not analyzing cracked** → missing pattern insights
 - **Ignoring potfile** → re-cracking same passwords
 - **Wrong pass order** → inefficient use of time

@@ -51,11 +51,21 @@ severity_boost:
 
 ## High-Level Description
 
-Adversaries may steal data by exfiltrating it over an asymmetrically encrypted network protocol other than that of the existing command and control channel. The data may also be sent to an alternate network location from the main command and control server.
+Adversaries may steal data by exfiltrating it over an asymmetrically encrypted
+network protocol other than that of the existing command and control channel.
+The data may also be sent to an alternate network location from the main command
+and control server.
 
-Asymmetric encryption algorithms are those that use different keys on each end of the channel. Also known as public-key cryptography, this requires pairs of cryptographic keys that can encrypt/decrypt data from the corresponding key. Each end of the communication channels requires a private key (only in the procession of that entity) and the public key of the other entity. The public keys of each entity are exchanged before encrypted communications begin.
+Asymmetric encryption algorithms are those that use different keys on each end
+of the channel. Also known as public-key cryptography, this requires pairs of
+cryptographic keys that can encrypt/decrypt data from the corresponding key.
+Each end of the communication channels requires a private key (only in the
+procession of that entity) and the public key of the other entity. The public
+keys of each entity are exchanged before encrypted communications begin.
 
-Network protocols that use asymmetric encryption (such as HTTPS/TLS/SSL) often utilize symmetric encryption once keys are exchanged. Adversaries may opt to use these encrypted mechanisms that are baked into a protocol.
+Network protocols that use asymmetric encryption (such as HTTPS/TLS/SSL) often
+utilize symmetric encryption once keys are exchanged. Adversaries may opt to use
+these encrypted mechanisms that are baked into a protocol.
 
 ## Kill Chain Phase
 
@@ -65,10 +75,14 @@ Network protocols that use asymmetric encryption (such as HTTPS/TLS/SSL) often u
 
 ## What to Check
 
-- [ ] Identify if Exfiltration Over Asymmetric Encrypted Non-C2 Protocol technique is applicable to target environment
-- [ ] Check Linux systems for indicators of Exfiltration Over Asymmetric Encrypted Non-C2 Protocol
-- [ ] Check macOS systems for indicators of Exfiltration Over Asymmetric Encrypted Non-C2 Protocol
-- [ ] Check Windows systems for indicators of Exfiltration Over Asymmetric Encrypted Non-C2 Protocol
+- [ ] Identify if Exfiltration Over Asymmetric Encrypted Non-C2 Protocol
+  technique is applicable to target environment
+- [ ] Check Linux systems for indicators of Exfiltration Over Asymmetric
+  Encrypted Non-C2 Protocol
+- [ ] Check macOS systems for indicators of Exfiltration Over Asymmetric
+  Encrypted Non-C2 Protocol
+- [ ] Check Windows systems for indicators of Exfiltration Over Asymmetric
+  Encrypted Non-C2 Protocol
 - [ ] Verify mitigations are bypassed or absent (4 known mitigations)
 - [ ] Assess detection coverage (1 detection strategies)
 
@@ -76,7 +90,9 @@ Network protocols that use asymmetric encryption (such as HTTPS/TLS/SSL) often u
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Exfiltrate data HTTPS using curl windows
 
@@ -127,29 +143,40 @@ wget --post-data="msg=AtomicTestT1048.002" --timeout=5 --no-check-certificate #{
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Exfiltration Over Asymmetric Encrypted Non-C2 Protocol by examining the target platforms (Linux, macOS, Windows).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Exfiltration Over Asymmetric Encrypted Non-C2 Protocol by
+   examining the target platforms (Linux, macOS, Windows).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1048.002 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1048.002 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1031 Network Intrusion Prevention
 
-Network intrusion detection and prevention systems that use network signatures to identify traffic for specific adversary command and control infrastructure and malware can be used to mitigate activity at the network level.
+Network intrusion detection and prevention systems that use network signatures
+to identify traffic for specific adversary command and control infrastructure
+and malware can be used to mitigate activity at the network level.
 
 ### M1030 Network Segmentation
 
-Follow best practices for network firewall configurations to allow only necessary ports and traffic to enter and exit the network.
+Follow best practices for network firewall configurations to allow only
+necessary ports and traffic to enter and exit the network.
 
 ### M1037 Filter Network Traffic
 
-Enforce proxies and use dedicated servers for services such as DNS and only allow those systems to communicate over respective ports/protocols, instead of all systems within a network.
+Enforce proxies and use dedicated servers for services such as DNS and only
+allow those systems to communicate over respective ports/protocols, instead of
+all systems within a network.
 
 ### M1057 Data Loss Prevention
 
-Data loss prevention can detect and block sensitive data being uploaded via web browsers.
+Data loss prevention can detect and block sensitive data being uploaded via web
+browsers.
 
 ## Detection
 
@@ -169,6 +196,8 @@ Data loss prevention can detect and block sensitive data being uploaded via web 
 
 ## References
 
-- [University of Birmingham C2](https://arxiv.org/ftp/arxiv/papers/1408/1408.1136.pdf)
-- [Atomic Red Team - T1048.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1048.002)
+- [University of Birmingham
+  C2](https://arxiv.org/ftp/arxiv/papers/1408/1408.1136.pdf)
+- [Atomic Red Team -
+  T1048.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1048.002)
 - [MITRE ATT&CK - T1048.002](https://attack.mitre.org/techniques/T1048/002)

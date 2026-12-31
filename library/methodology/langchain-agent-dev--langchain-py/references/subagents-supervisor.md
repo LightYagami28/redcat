@@ -8,7 +8,8 @@ Three practical layers:
 
 1. **API tools layer**: strict tools (calendar/email/search/DB APIs)
 2. **Subagent layer**: domain specialists wrapping API tools
-3. **Supervisor layer**: top-level router/synthesizer using subagent wrappers as tools
+3. **Supervisor layer**: top-level router/synthesizer using subagent wrappers as
+   tools
 
 ## Implementation skeleton
 
@@ -38,8 +39,10 @@ supervisor = create_agent(
 
 ## Context flow controls
 
-- Upstream to subagent: optionally pass user’s original request context if needed.
-- Downstream to supervisor: return concise final summary or structured payload; avoid raw traces.
+- Upstream to subagent: optionally pass user’s original request context if
+  needed.
+- Downstream to supervisor: return concise final summary or structured payload;
+  avoid raw traces.
 
 ## Human-in-the-loop
 
@@ -58,5 +61,7 @@ Choose supervisor when:
 
 ## Source links
 
-- Subagents tutorial: <https://docs.langchain.com/oss/python/langchain/multi-agent/subagents-personal-assistant>
-- Multi-agent overview: <https://docs.langchain.com/oss/python/langchain/multi-agent>
+- Subagents tutorial:
+  <https://docs.langchain.com/oss/python/langchain/multi-agent/subagents-personal-assistant>
+- Multi-agent overview:
+  <https://docs.langchain.com/oss/python/langchain/multi-agent>

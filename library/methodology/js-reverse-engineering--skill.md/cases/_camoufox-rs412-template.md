@@ -22,7 +22,8 @@ success_score: n/a
 
 ## 为什么必走 camoufox
 
-chrome-devtools-mcp 首次 navigate 就被 412 拒绝；指纹被 JS 层 patch 检测出 webdriver 残留。Camoufox C++ 引擎层伪造的 navigator/UA/plugins/Canvas/WebGL **页面 JS 不可见也不可改**。
+chrome-devtools-mcp 首次 navigate 就被 412 拒绝；指纹被 JS 层 patch 检测出 webdriver
+残留。Camoufox C++ 引擎层伪造的 navigator/UA/plugins/Canvas/WebGL **页面 JS 不可见也不可改**。
 
 判定信号（任意一条 → 必走 camoufox）：
 
@@ -149,7 +150,8 @@ mcp__reverse-skill__algo_translate_hint(by_object_summary=<minimize 输出>)
 
 - [ ] `FSSBBIl1UgzbN7N` cookie 由 sdenv-XXX.js 在加载后 < 100ms 内 set
 - [ ] `x-bbf-token` 包含 base64(JSON{nav UA, screen WxH, ts, nonce, sig})
-- [ ] JSVMP 真读的 navigator 字段固定 6 个: userAgent / platform / language / hardwareConcurrency / webdriver / vendor
+- [ ] JSVMP 真读的 navigator 字段固定 6 个: userAgent / platform / language /
+  hardwareConcurrency / webdriver / vendor
 - [ ] 时间戳精度为 **毫秒**, 容差 ±30s
 - [ ] RS 主版本号在 acmescripts-XXX.js 第一行常量 `"version":"5.10"` 中
 

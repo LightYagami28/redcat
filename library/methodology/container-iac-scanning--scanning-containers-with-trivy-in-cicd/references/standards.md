@@ -5,7 +5,8 @@
 ### Image Vulnerabilities (Section 3.1)
 
 - Scan all container images for known vulnerabilities before deployment
-- Establish organizational policies for maximum acceptable vulnerability severity
+- Establish organizational policies for maximum acceptable vulnerability
+  severity
 - Monitor images in registries for newly discovered vulnerabilities
 - Maintain an up-to-date vulnerability database for scanning tools
 
@@ -51,7 +52,8 @@
 
 ### PS.1: Protect All Forms of Code
 
-- PS.1.1: Store all forms of code in a code repository protected by access controls
+- PS.1.1: Store all forms of code in a code repository protected by access
+  controls
 - Container images in registries should be scanned and signed before use
 
 ## SLSA Framework Alignment

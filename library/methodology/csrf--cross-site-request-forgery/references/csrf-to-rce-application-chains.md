@@ -4,15 +4,18 @@
 
 ## Pattern 1: CSRF File Upload → SVG XSS → Token Extraction → Theme ZIP Deploy → RCE (PrestaShop)
 
-**Vulnerability class:** CSRF on upload (no token) → stored SVG XSS → CSRF token theft → ZIP extraction RCE
+**Vulnerability class:** CSRF on upload (no token) → stored SVG XSS → CSRF token
+theft → ZIP extraction RCE
 
 ### Chain
 
 1. CSRF on file manager upload (no token) → malicious SVG uploaded to CDN path
 2. SVG XSS triggers when admin loads image → JS runs in admin's browser
 3. SVG payload fetches theme import page, extracts CSRF token from HTML
-4. POST malicious ZIP (`backdoor.php`) to theme import endpoint using extracted token
-5. PrestaShop extracts ZIP without sanitizing PHP files → shell in theme directory
+4. POST malicious ZIP (`backdoor.php`) to theme import endpoint using extracted
+   token
+5. PrestaShop extracts ZIP without sanitizing PHP files → shell in theme
+   directory
 
 ### Step 1: CSRF Upload
 
@@ -58,16 +61,19 @@ http://target/themes/{theme-name}/backdoor.php?cmd=id
 
 ### Testing notes
 
-- Check ALL upload endpoints for missing CSRF tokens — admin file managers often overlooked
+- Check ALL upload endpoints for missing CSRF tokens — admin file managers often
+  overlooked
 - SVG = executable JS, commonly missed as dangerous upload type
 - Theme/plugin ZIP imports in CMS platforms often extract without sanitizing PHP
-- CSRF tokens on one endpoint don't protect others — check each action individually
+- CSRF tokens on one endpoint don't protect others — check each action
+  individually
 
 ---
 
 ## Pattern 2: CSRF on Comment Submission → Logic Flaw Chain → RCE (WordPress CVE-2019-9787)
 
-**Vulnerability class:** CSRF + logic flaw + sanitization error → unauthenticated RCE
+**Vulnerability class:** CSRF + logic flaw + sanitization error →
+unauthenticated RCE
 
 **Affected:** WordPress < 5.1.1
 
@@ -78,7 +84,8 @@ http://target/themes/{theme-name}/backdoor.php?cmd=id
 3. **Sanitization errors**: insufficient escaping in comment rendering
 4. **Combined**: CSRF payload injects and executes code server-side
 
-**Conditions:** WordPress < 5.1.1, comments enabled (default), admin visits attacker's page while authenticated.
+**Conditions:** WordPress < 5.1.1, comments enabled (default), admin visits
+attacker's page while authenticated.
 
 **Fixed:** WordPress 5.1.1
 
@@ -94,7 +101,8 @@ http://target/themes/{theme-name}/backdoor.php?cmd=id
 
 ## Pattern 3: Stored CSRF via BB Code `[img]` → GET Admin Endpoint → Template Sandbox Escape → PHP Callback RCE (XenForo CVE-2024-38457/38458)
 
-**Vulnerability class:** Stored CSRF via BB Code → GET admin action (no CSRF check) → template sandbox escape → arbitrary PHP callback
+**Vulnerability class:** Stored CSRF via BB Code → GET admin action (no CSRF
+check) → template sandbox escape → arbitrary PHP callback
 
 **Affected:** XenForo ≤ 2.2.14
 
@@ -103,7 +111,8 @@ http://target/themes/{theme-name}/backdoor.php?cmd=id
 1. BB Code `[img]` creates stored GET request to attacker URL
 2. Attacker server responds 302 to admin widget save endpoint
 3. Widget save accepts GET without anti-CSRF validation
-4. Widget template contains sandbox escape calling `array_filter` with attacker callback
+4. Widget template contains sandbox escape calling `array_filter` with attacker
+   callback
 5. Widget renders on every forum page → OS command executes
 
 ### Vulnerability 1: Template Sandbox Escape (CVE-2024-38458)
@@ -116,7 +125,8 @@ Executes `passthru('id')` → OS `id` command.
 
 ### Vulnerability 2: CSRF via GET Widget Save (CVE-2024-38457)
 
-XenForo only performs CSRF checks on POST — widget save works via GET with no token:
+XenForo only performs CSRF checks on POST — widget save works via GET with no
+token:
 
 ```
 /admin.php?widgets/save&definition_id=html&widget_key=RCE&positions[pub_sidebar_top]=1&display_condition=true&options[template]={{$xf.app.em.getRepository('XF\Util\Arr').filterRecursive(['id'],'passthru')}}

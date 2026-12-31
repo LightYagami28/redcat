@@ -88,7 +88,8 @@
 
 > 确保每个测试点有确定状态，消除"静默遗漏"。对账输出附在报告末尾。
 
-**对账流程：** 从主测试全量表提取所有 ID → 检查终态（verified/risk-only/excluded）→ 统计 → 检查 excluded 原因合理性
+**对账流程：** 从主测试全量表提取所有 ID → 检查终态（verified/risk-only/excluded）→ 统计 → 检查 excluded
+原因合理性
 
 **硬性要求：** `pending` 必须为零 | excluded 必须有环境证据 | 覆盖率数字与对账一致
 

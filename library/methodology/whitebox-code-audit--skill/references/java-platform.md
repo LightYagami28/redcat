@@ -35,13 +35,17 @@
 - `Hessian` / `Burlap` — binary serialization
 - `Kryo` without class registration
 
-**Gadget libraries:** Commons Collections, Commons Beanutils, Spring, ROME, C3P0, Hibernate, Vaadin — any of these on classpath + unsafe deserialization = RCE
+**Gadget libraries:** Commons Collections, Commons Beanutils, Spring, ROME,
+C3P0, Hibernate, Vaadin — any of these on classpath + unsafe deserialization =
+RCE
 
-**Audit:** Find all deserialization entry points. Check if untrusted data reaches them. Check classpath for gadget libraries.
+**Audit:** Find all deserialization entry points. Check if untrusted data
+reaches them. Check classpath for gadget libraries.
 
 ### 2. Expression Language Injection
 
-- **SpEL** (Spring Expression Language): `SpelExpressionParser.parseExpression(userInput)`
+- **SpEL** (Spring Expression Language):
+  `SpelExpressionParser.parseExpression(userInput)`
 - **OGNL** (Struts): `OgnlUtil.getValue(userInput, context)`
 - **MVEL**: `MVEL.eval(userInput)`
 - **EL** (JSP/JSF): `${userInput}` in templates

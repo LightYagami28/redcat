@@ -5,13 +5,20 @@ description: Android APK decompiler that converts DEX bytecode to readable Java 
 
 # Jadx - Android APK Decompiler
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-You are helping the user decompile Android APK files using jadx to convert DEX bytecode into readable Java source code for security analysis, vulnerability discovery, and understanding app internals.
+You are helping the user decompile Android APK files using jadx to convert DEX
+bytecode into readable Java source code for security analysis, vulnerability
+discovery, and understanding app internals.
 
 ## Tool Overview
 
-Jadx is a dex to Java decompiler that produces clean, readable Java source code from Android APK files. Unlike apktool (which produces smali), jadx generates actual Java code that's much easier to read and analyze. It's essential for:
+Jadx is a dex to Java decompiler that produces clean, readable Java source code
+from Android APK files. Unlike apktool (which produces smali), jadx generates
+actual Java code that's much easier to read and analyze. It's essential for:
 
 - Converting DEX bytecode to readable Java source
 - Understanding app logic and control flow
@@ -496,7 +503,8 @@ jadx --no-res app.apk -d output
 
 ### 4. Search Systematically
 
-Work through the Security Analysis Checklist at the end of this skill rather than grepping ad hoc.
+Work through the Security Analysis Checklist at the end of this skill rather
+than grepping ad hoc.
 
 ### 5. Use GUI for Deep Analysis
 
@@ -536,14 +544,16 @@ jadx --deobf app.apk -d output
 
 ### Problem: Out of memory error
 
-**Solution**: Increase Java heap size via the JVM options the jadx launcher reads (`JAVA_OPTS` or `JADX_OPTS`):
+**Solution**: Increase Java heap size via the JVM options the jadx launcher
+reads (`JAVA_OPTS` or `JADX_OPTS`):
 
 ```bash
 export JAVA_OPTS="-Xmx4096m"
 jadx app.apk -d output
 ```
 
-(jadx has no `-Xmx` argument of its own; the heap size must be passed to the JVM, not to jadx.)
+(jadx has no `-Xmx` argument of its own; the heap size must be passed to the
+JVM, not to jadx.)
 
 ### Problem: Decompilation is very slow
 

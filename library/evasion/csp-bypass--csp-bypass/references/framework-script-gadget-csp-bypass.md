@@ -2,24 +2,34 @@
 
 ## Overview
 
-JS frameworks (Vue.js, jQuery, Polymer, AngularJS) expose unintended code exec paths — **script gadgets** — triggered via HTML injection w/o inline `<script>`. Attacker piggybacks on framework trust: CSP whitelists script by nonce/hash/domain; trusted script reads attacker-controlled HTML attrs and passes to eval sink.
+JS frameworks (Vue.js, jQuery, Polymer, AngularJS) expose unintended code exec
+paths — **script gadgets** — triggered via HTML injection w/o inline `<script>`.
+Attacker piggybacks on framework trust: CSP whitelists script by
+nonce/hash/domain; trusted script reads attacker-controlled HTML attrs and
+passes to eval sink.
 
-Three families: Vue.js v2 `slot-scope` expression injection, jQuery selector-to-script, Polymer `dom-module` template registration.
+Three families: Vue.js v2 `slot-scope` expression injection, jQuery
+selector-to-script, Polymer `dom-module` template registration.
 
 ---
 
 ## Indicators of Vulnerability
 
-- Page loads framework (Vue.js v2, jQuery, Polymer, AngularJS) from CSP-allowed domain
-- CSP contains `unsafe-eval` — required for Vue/Angular template compilation + jQuery script exec
-- CSP contains `strict-dynamic` — vulnerable to transitive trust (Polymer gadgets)
+- Page loads framework (Vue.js v2, jQuery, Polymer, AngularJS) from CSP-allowed
+  domain
+- CSP contains `unsafe-eval` — required for Vue/Angular template compilation +
+  jQuery script exec
+- CSP contains `strict-dynamic` — vulnerable to transitive trust (Polymer
+  gadgets)
 - HTML injection point exists
 
 ---
 
 ## Variant 1: Vue.js v2 slot-scope Gadget
 
-Vue v2 `slot-scope` compiled at runtime as JS function arg expression. Compiled code wraps each in `function({{ VALUE }}) { ... }`. Bypasses CSP — Vue itself trusted, performing eval-equivalent (`unsafe-eval` required).
+Vue v2 `slot-scope` compiled at runtime as JS function arg expression. Compiled
+code wraps each in `function({{ VALUE }}) { ... }`. Bypasses CSP — Vue itself
+trusted, performing eval-equivalent (`unsafe-eval` required).
 
 **CSP req:** `unsafe-eval` | **Vue version:** v2 only
 
@@ -32,7 +42,8 @@ Breakdown:
 - `</title>` — close enclosing tag
 - `<div id="app">` — Vue mount point
 - `)` — close fn arg list
-- `-_c.constructor.constructor('alert(origin)')()` — reaches `Function` via `_c` (Vue's `createElement`)
+- `-_c.constructor.constructor('alert(origin)')()` — reaches `Function` via `_c`
+  (Vue's `createElement`)
 - `})};//` — close Vue closures + comment trailing code
 
 ```html
@@ -50,7 +61,9 @@ curl -sI https://target.example.com/ | grep -i content-security-policy
 
 ## Variant 2: jQuery srcdoc Iframe Gadget
 
-jQuery `$()` selector: arg starting w/ `<` → parses as HTML, creates DOM elements. `srcdoc` iframe creates fresh browsing context → scripts exec normally.
+jQuery `$()` selector: arg starting w/ `<` → parses as HTML, creates DOM
+elements. `srcdoc` iframe creates fresh browsing context → scripts exec
+normally.
 
 **CSP req:** `unsafe-eval`
 
@@ -72,9 +85,13 @@ input[value='">\<iframe srcdoc=
 
 ## Variant 3: Polymer dom-module Template Gadget
 
-Polymer `<dom-module>` defines custom HTML elements. Attacker injects `<dom-module>` overriding existing component template w/ `<script>` inside `<template>` → Polymer inserts script into DOM on render.
+Polymer `<dom-module>` defines custom HTML elements. Attacker injects
+`<dom-module>` overriding existing component template w/ `<script>` inside
+`<template>` → Polymer inserts script into DOM on render.
 
-Under `strict-dynamic`, Polymer template stamping by trusted (nonced) code → dynamically inserted `<script>` inherits transitive trust. **Bypasses any CSP using `strict-dynamic` w/ Polymer.**
+Under `strict-dynamic`, Polymer template stamping by trusted (nonced) code →
+dynamically inserted `<script>` inherits transitive trust. **Bypasses any CSP
+using `strict-dynamic` w/ Polymer.**
 
 ```latex
 % Step 1: Confirm MathJax tags bypass HTML sanitizer
@@ -115,7 +132,8 @@ $\unicode{</math><dom-module id=TARGET-COMPONENT-NAME><template><script>alert(do
 
 ## Key Takeaways
 
-- Framework trust = CSP trust. Any framework reading attacker-controlled HTML attrs + passing to exec sink bypasses CSP.
+- Framework trust = CSP trust. Any framework reading attacker-controlled HTML
+  attrs + passing to exec sink bypasses CSP.
 - `unsafe-eval` enables jQuery + Vue gadgets.
 - `strict-dynamic` + Polymer = transitive trust bypass.
 - `srcdoc` iframes exec scripts; `innerHTML` doesn't.

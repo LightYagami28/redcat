@@ -1,17 +1,20 @@
 # RsaCtfTool Reference — Scenario-Specific and Non-Standard Attack Typologies
 
-These methods target non-standard RSA key patterns and custom modulus construction rather than textbook production failures.
+These methods target non-standard RSA key patterns and custom modulus
+construction rather than textbook production failures.
 
 ## 1) Novelty / gimmick primes
 
 ### Signal
 
-- Prime generation includes memes, fixed prefixes/suffixes, repeated decimal motifs, deterministic templates.
+- Prime generation includes memes, fixed prefixes/suffixes, repeated decimal
+  motifs, deterministic templates.
 
 ### Approach
 
 - Extract constraints from RSA key specifications and source material.
-- Use RsaCtfTool scenario-aware attack modes first, then custom scripts if needed.
+- Use RsaCtfTool scenario-aware attack modes first, then custom scripts if
+  needed.
 
 ## 2) Prime reuse patterns from prior events
 
@@ -32,24 +35,28 @@ These methods target non-standard RSA key patterns and custom modulus constructi
 
 ### Approach
 
-- Use dump/analysis mode to confirm whether modulus/exponent semantics are actually RSA.
+- Use dump/analysis mode to confirm whether modulus/exponent semantics are
+  actually RSA.
 - If not, pivot to SageMath symbolic/number-theory scripts.
 
 ## 4) External solver bridges (Z3 / WolframAlpha style hints)
 
 ### Signal
 
-- Constraints resemble SAT/SMT or symbolic systems rather than pure factorization.
+- Constraints resemble SAT/SMT or symbolic systems rather than pure
+  factorization.
 
 ### Approach
 
-- Use RsaCtfTool where compatible; otherwise solve constraints externally then feed recovered values back.
+- Use RsaCtfTool where compatible; otherwise solve constraints externally then
+  feed recovered values back.
 
 ## 5) Oracle-backed RSA verification
 
 ### Signal
 
-- Remote service returns transformed decryptions, parity bits, validity flags, etc.
+- Remote service returns transformed decryptions, parity bits, validity flags,
+  etc.
 
 ### Approach
 
@@ -59,7 +66,8 @@ These methods target non-standard RSA key patterns and custom modulus constructi
 
 ## Integration pattern with SageMath
 
-When non-standard algebraic structures appear (e.g., polynomial constraints, lattice setup, finite-field lifting):
+When non-standard algebraic structures appear (e.g., polynomial constraints,
+lattice setup, finite-field lifting):
 
 1. Prototype with Sage (`GF`, polynomial rings, `LLL`, roots).
 2. Recover missing RSA values.

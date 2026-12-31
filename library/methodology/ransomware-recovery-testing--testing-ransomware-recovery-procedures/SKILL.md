@@ -54,26 +54,36 @@ mitre_f3:
 ---
 # Testing Ransomware Recovery Procedures
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
 Use this skill when:
 
-- Validating that ransomware recovery plans actually work under realistic conditions
-- Measuring RTO (Recovery Time Objective) and RPO (Recovery Point Objective) against business requirements
-- Testing backup restore operations to confirm data integrity and completeness after simulated encryption
+- Validating that ransomware recovery plans actually work under realistic
+  conditions
+- Measuring RTO (Recovery Time Objective) and RPO (Recovery Point Objective)
+  against business requirements
+- Testing backup restore operations to confirm data integrity and completeness
+  after simulated encryption
 - Conducting tabletop exercises or live recovery drills for ransomware scenarios
-- Auditing disaster recovery readiness as part of compliance or cyber insurance requirements
+- Auditing disaster recovery readiness as part of compliance or cyber insurance
+  requirements
 
-**Do not use** for active incident response during a live ransomware attack. Use dedicated IR playbooks instead.
+**Do not use** for active incident response during a live ransomware attack. Use
+dedicated IR playbooks instead.
 
 ## Prerequisites
 
 - Isolated recovery test environment (air-gapped or network-segmented lab)
-- Access to backup infrastructure (Veeam, Commvault, Rubrik, AWS Backup, Azure Backup)
+- Access to backup infrastructure (Veeam, Commvault, Rubrik, AWS Backup, Azure
+  Backup)
 - Documented RTO/RPO targets per application tier from business impact analysis
-- Backup copies available for restore testing (production replicas or test snapshots)
+- Backup copies available for restore testing (production replicas or test
+  snapshots)
 - Recovery runbooks with step-by-step procedures for each critical system
 
 ## Workflow
@@ -107,7 +117,8 @@ restic snapshots --repo s3:s3.amazonaws.com/backup-bucket --password-file /etc/r
 For each tiered system, measure the full recovery timeline:
 
 1. **Detection to Decision** - Time from simulated alert to restore decision
-2. **Backup Locate** - Time to identify and select the correct clean restore point
+2. **Backup Locate** - Time to identify and select the correct clean restore
+   point
 3. **Restore Execution** - Time to restore data/VM/application from backup
 4. **Validation** - Time to verify data integrity and application functionality
 5. **Service Restoration** - Time until the system is fully operational
@@ -192,16 +203,23 @@ Recovery Test Report:
 
 ## Common Pitfalls
 
-- **Not testing restores regularly**: Backups that are never tested often fail when needed. Test quarterly at minimum.
-- **Ignoring recovery sequencing**: Restoring an application before its database dependency causes cascading failures.
-- **Skipping credential rotation**: Restored systems may contain compromised credentials that allow re-infection.
-- **Using production network for testing**: Recovery tests on production networks risk spreading simulated or real infections.
-- **Measuring RTO without WRT**: Restore completion is not recovery completion. Include validation and hardening time.
-- **No immutable backups**: If ransomware can encrypt or delete backups, recovery is impossible. Use air-gapped or immutable storage.
+- **Not testing restores regularly**: Backups that are never tested often fail
+  when needed. Test quarterly at minimum.
+- **Ignoring recovery sequencing**: Restoring an application before its database
+  dependency causes cascading failures.
+- **Skipping credential rotation**: Restored systems may contain compromised
+  credentials that allow re-infection.
+- **Using production network for testing**: Recovery tests on production
+  networks risk spreading simulated or real infections.
+- **Measuring RTO without WRT**: Restore completion is not recovery completion.
+  Include validation and hardening time.
+- **No immutable backups**: If ransomware can encrypt or delete backups,
+  recovery is impossible. Use air-gapped or immutable storage.
 
 ## References
 
 - NIST SP 800-184: Guide for Cybersecurity Event Recovery
 - CISA Ransomware Guide: <https://www.cisa.gov/stopransomware>
-- Veeam RTO/RPO Best Practices: <https://www.veeam.com/blog/recovery-time-recovery-point-objectives.html>
+- Veeam RTO/RPO Best Practices:
+  <https://www.veeam.com/blog/recovery-time-recovery-point-objectives.html>
 - NIST CSF 2.0 RC.RP (Recovery Planning)

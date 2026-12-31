@@ -1,13 +1,20 @@
 # Linux io_uring Kernel Local Privilege Escalation
 
-`io_uring` = recurring kernel LPE source due to async I/O complexity, fixed-file registration, task lifecycle. Two exploit chains: (1) task identity confusion in `io_req_init_async` → invalid `kfree` on pointer into middle of live `struct io_uring_task` (kmalloc-256); (2) UAF in fixed-file GC path via race w/ Unix socket GC, using "ring spray" heap reclamation. Both escalate unprivileged user (or container) → root on host kernel.
+`io_uring` = recurring kernel LPE source due to async I/O complexity, fixed-file
+registration, task lifecycle. Two exploit chains: (1) task identity confusion in
+`io_req_init_async` → invalid `kfree` on pointer into middle of live `struct
+io_uring_task` (kmalloc-256); (2) UAF in fixed-file GC path via race w/ Unix
+socket GC, using "ring spray" heap reclamation. Both escalate unprivileged user
+(or container) → root on host kernel.
 
 ## Indicators
 
-- Kernel versions w/ `io_uring` accessible w/o priv (common on Linux; disabled on Android post-disclosure)
+- Kernel versions w/ `io_uring` accessible w/o priv (common on Linux; disabled
+  on Android post-disclosure)
 - `IORING_SETUP_IOPOLL` supported, not restricted to priv
 - `io_uring` syscalls not blocked by seccomp
-- `io_uring_register(IO_URING_REGISTER_FILES)` permitted for unpriv (fixed-file GC UAF prereq)
+- `io_uring_register(IO_URING_REGISTER_FILES)` permitted for unpriv (fixed-file
+  GC UAF prereq)
 - `/proc/sys/kernel/io_uring_disabled` not `2`
 - Kernel 5.10–5.19 for fixed-file GC UAF (ring spray variant)
 
@@ -15,7 +22,12 @@
 
 ## Variant 1: Identity Confusion Invalid-Free (io_req_init_async)
 
-`io_req_init_async` assumes `current` (executing thread) = original request submitter. When `IORING_SETUP_IOPOLL` enabled + thread exits via `execve` while I/O from another thread in-flight → exiting thread reaps pending events, calls `io_req_init_async` w/ *exiting thread's* identity → `io_put_identity` calls `kfree` on pointer into middle of exiting thread's embedded `struct io_uring_task`. Heap groom → arb kernel write → root.
+`io_req_init_async` assumes `current` (executing thread) = original request
+submitter. When `IORING_SETUP_IOPOLL` enabled + thread exits via `execve` while
+I/O from another thread in-flight → exiting thread reaps pending events, calls
+`io_req_init_async` w/ *exiting thread's* identity → `io_put_identity` calls
+`kfree` on pointer into middle of exiting thread's embedded `struct
+io_uring_task`. Heap groom → arb kernel write → root.
 
 ```c
 /* BUG: assigns current thread's identity, not the original request submitter's */
@@ -37,13 +49,21 @@ static void io_put_identity(struct io_uring_task *tctx, struct io_kiocb *req)
 
 **Exploitation chain:**
 
-1. **Trigger race**: Race `execve` against `IORING_SETUP_IOPOLL` I/O. In containers (overlayfs), use `/etc/resolv.conf` as `O_DIRECT`-capable file
-2. **Heap grooming**: Spray `msg_msgseg` around target freed slot in `kmalloc-256`
-3. **Info leak**: Place `struct timerfd_ctx` at freed slot; `timerfd_settime(CLOCK_REALTIME)` → read `timerfd_ctx->t.tmr->function` → kernel base; self-referential list ptrs → heap addr
-4. **Freelist hardening bypass**: Fill slab + free `timerfd_ctx` (ptr → NULL, reveals XOR key `s->random`)
+1. **Trigger race**: Race `execve` against `IORING_SETUP_IOPOLL` I/O. In
+   containers (overlayfs), use `/etc/resolv.conf` as `O_DIRECT`-capable file
+2. **Heap grooming**: Spray `msg_msgseg` around target freed slot in
+   `kmalloc-256`
+3. **Info leak**: Place `struct timerfd_ctx` at freed slot;
+   `timerfd_settime(CLOCK_REALTIME)` → read `timerfd_ctx->t.tmr->function` →
+   kernel base; self-referential list ptrs → heap addr
+4. **Freelist hardening bypass**: Fill slab + free `timerfd_ctx` (ptr → NULL,
+   reveals XOR key `s->random`)
 5. **PC control**: Hijack freelist → overwrite `timerfd_ctx->tmr.function`
-6. **Code exec via binfmt overwrite**: Overwrite `struct linux_binfmt.load_binary` callback via ROP; trigger via `execve` on invalid binary → walks binfmt handler list
-7. **Clean return via Telefork**: `fork()` + `msleep()` from interrupt context; child returns to userspace as root
+6. **Code exec via binfmt overwrite**: Overwrite `struct
+   linux_binfmt.load_binary` callback via ROP; trigger via `execve` on invalid
+   binary → walks binfmt handler list
+7. **Clean return via Telefork**: `fork()` + `msleep()` from interrupt context;
+   child returns to userspace as root
 
 | Constraint | Bypass |
 | --- | --- |
@@ -75,11 +95,18 @@ timerfd_settime(tfd, 0, &its, NULL);
 
 ## Variant 2: Fixed-File GC Use-After-Free w/ Ring Spray
 
-`io_uring` fixed files registered via `IO_URING_REGISTER_FILES`. To handle ref cycles (like `SCM_RIGHTS`), creates AF_UNIX socket + mirrors fixed files into socket buffers. Unix socket GC considers file garbage-eligible once only reachable via cycles — but async `io_uring` request may still hold ptr → UAF.
+`io_uring` fixed files registered via `IO_URING_REGISTER_FILES`. To handle ref
+cycles (like `SCM_RIGHTS`), creates AF_UNIX socket + mirrors fixed files into
+socket buffers. Unix socket GC considers file garbage-eligible once only
+reachable via cycles — but async `io_uring` request may still hold ptr → UAF.
 
-Linked-request "weird machine": `IOSQE_LINK` chains exec serially. Blocks on pipe/socket → attacker controls when op executes against freed file.
+Linked-request "weird machine": `IOSQE_LINK` chains exec serially. Blocks on
+pipe/socket → attacker controls when op executes against freed file.
 
-**Ring spray:** After freeing victim file's slab pages, reallocate as `io_uring` ring buffers via `io_mem_alloc()` → `__get_free_pages()` (bypasses per-slab freelists). Rings `mmap`'d to userspace → live R/W view of freed object's memory.
+**Ring spray:** After freeing victim file's slab pages, reallocate as `io_uring`
+ring buffers via `io_mem_alloc()` → `__get_free_pages()` (bypasses per-slab
+freelists). Rings `mmap`'d to userspace → live R/W view of freed object's
+memory.
 
 ```c
 static void *io_mem_alloc(size_t size)
@@ -99,9 +126,12 @@ static void *io_mem_alloc(size_t size)
 **Full chain:**
 
 - Stage 1: Cross-cache verify (ring spray + forge flags + alloc `memfd`)
-- Stage 2: KASLR leak via provided-buffer side-channel (256 `IORING_OP_RECVMSG` w/ candidate bytes for `f_op`)
-- Stage 3: Heap leak via self-pointer write (forge `f_op->fadvise` to `netdev_init` → `INIT_LIST_HEAD` writes addr of forged file into itself)
-- Stage 4: Credential overwrite via 32-bit read/write gadgets; walk `unix_gc_inflight.prev` → `task_struct` → overwrite `cred` + `nsproxy` → root
+- Stage 2: KASLR leak via provided-buffer side-channel (256 `IORING_OP_RECVMSG`
+  w/ candidate bytes for `f_op`)
+- Stage 3: Heap leak via self-pointer write (forge `f_op->fadvise` to
+  `netdev_init` → `INIT_LIST_HEAD` writes addr of forged file into itself)
+- Stage 4: Credential overwrite via 32-bit read/write gadgets; walk
+  `unix_gc_inflight.prev` → `task_struct` → overwrite `cred` + `nsproxy` → root
 
 ```c
 /* Setup: create ring + register fixed file in reference cycle */
@@ -147,8 +177,16 @@ Blue team indicators of ring spray:
 
 ## Key Takeaways
 
-- Async identity assumptions dangerous: any kernel subsystem assuming `current` = original submitter during async completion = candidate for identity confusion
-- Ring spray = general-purpose cross-cache primitive: any kernel UAF where freed slab pages return to page allocator = candidate; eliminates alignment + allocator races
-- Linked-request chains as weird machine: serialized ops w/ controlled blocking = programmable post-free primitive w/o new syscalls
-- Provided-buffer side-channel KASLR defeat fully in-kernel: no extra info leaks or timing channels beyond what `io_uring` exposes
-- Mitigations: restrict `io_uring` via seccomp; set `/proc/sys/kernel/io_uring_disabled` to `1`/`2`; restrict `IORING_SETUP_IOPOLL` to priv; apply patches promptly
+- Async identity assumptions dangerous: any kernel subsystem assuming `current`
+  = original submitter during async completion = candidate for identity
+  confusion
+- Ring spray = general-purpose cross-cache primitive: any kernel UAF where freed
+  slab pages return to page allocator = candidate; eliminates alignment +
+  allocator races
+- Linked-request chains as weird machine: serialized ops w/ controlled blocking
+  = programmable post-free primitive w/o new syscalls
+- Provided-buffer side-channel KASLR defeat fully in-kernel: no extra info leaks
+  or timing channels beyond what `io_uring` exposes
+- Mitigations: restrict `io_uring` via seccomp; set
+  `/proc/sys/kernel/io_uring_disabled` to `1`/`2`; restrict
+  `IORING_SETUP_IOPOLL` to priv; apply patches promptly

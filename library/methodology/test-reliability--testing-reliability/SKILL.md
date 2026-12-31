@@ -10,9 +10,13 @@ metadata:
 
 # Testing Reliability
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-This skill focuses on test trustworthiness, not syntax. A test suite that passes for the wrong reason is worse than no test.
+This skill focuses on test trustworthiness, not syntax. A test suite that passes
+for the wrong reason is worse than no test.
 
 ## When to activate
 
@@ -25,11 +29,13 @@ This skill focuses on test trustworthiness, not syntax. A test suite that passes
 ## Reliability workflow
 
 1. Reproduce the failure or false confidence with the smallest test selection.
-2. Identify the hidden dependency: time, random, filesystem, network, process state, global state, locale, order, or concurrency.
+2. Identify the hidden dependency: time, random, filesystem, network, process
+   state, global state, locale, order, or concurrency.
 3. Replace sleeps with observable conditions or fake clocks/events.
 4. Move mocks to trust boundaries; prefer fakes for stateful collaborators.
 5. Remove test-only production hooks unless they represent a real public seam.
-6. Strengthen assertions around behavior and invariants, not implementation trivia.
+6. Strengthen assertions around behavior and invariants, not implementation
+   trivia.
 7. Run focused, repeated, and then broader checks.
 
 ## Anti-patterns to remove
@@ -45,15 +51,18 @@ This skill focuses on test trustworthiness, not syntax. A test suite that passes
 
 - Exploit harnesses must prove primitives, not just crash/no-crash.
 - Fuzz reproducer tests must pin seed/input and minimized artifact.
-- Network tooling tests should use captured transcripts, local test servers, or protocol fakes.
+- Network tooling tests should use captured transcripts, local test servers, or
+  protocol fakes.
 - Evasion tests must distinguish telemetry absence from collection failure.
 
 ## Resources
 
 Load on demand:
 
-- `references/testing-anti-patterns.md` — detailed anti-patterns and safer replacements.
+- `references/testing-anti-patterns.md` — detailed anti-patterns and safer
+  replacements.
 
 Scripts:
 
-- `scripts/find_polluter.py` — run tests one by one to identify which test creates unwanted files or state.
+- `scripts/find_polluter.py` — run tests one by one to identify which test
+  creates unwanted files or state.

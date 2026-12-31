@@ -4,7 +4,8 @@ description: Run autonomous hunt loop on a target — scope check → recon → 
 
 # /autopilot
 
-Autonomous hunt loop with deterministic scope safety and configurable checkpoints.
+Autonomous hunt loop with deterministic scope safety and configurable
+checkpoints.
 
 ## Usage
 
@@ -18,8 +19,10 @@ Autonomous hunt loop with deterministic scope safety and configurable checkpoint
 
 ## Session Isolation (Important)
 
-**Start a fresh Claude Code session per target.** Claude accumulates context across a session —
-testing multiple targets in one session causes cross-contamination where findings, payloads,
+**Start a fresh Claude Code session per target.** Claude accumulates context
+across a session —
+testing multiple targets in one session causes cross-contamination where
+findings, payloads,
 and tech stack assumptions from target A bleed into target B.
 
 Best practice:
@@ -32,24 +35,30 @@ claude  →  /autopilot targetA.com
 claude  →  /autopilot targetB.com
 ```
 
-If you must test multiple targets in one session, run `/pickup target.com` at the start of
+If you must test multiple targets in one session, run `/pickup target.com` at
+the start of
 each target switch to reload the correct context.
 
 ## Token Optimization
 
-Use `--quick` for faster, lower-cost scans (skips deep fuzzing and extended nuclei templates):
+Use `--quick` for faster, lower-cost scans (skips deep fuzzing and extended
+nuclei templates):
 
 ```
 /autopilot target.com --quick    # ~40% fewer tokens, covers main attack surface
 /hunt target.com --vuln-class idor   # single bug class — lowest token use
 ```
 
-For long hunts, run `/compact` (Claude Code built-in) periodically to compress context
+For long hunts, run `/compact` (Claude Code built-in) periodically to compress
+context
 without losing findings.
 
 ## What This Does
 
-`/autopilot` is **the same pipeline as running `/scope → /recon → /surface → /hunt → /validate → /report` back-to-back, but driven by one agent loop instead of you re-prompting at each step.** Same scripts. Same outputs. No new capabilities — just less typing and built-in checkpoints.
+`/autopilot` is **the same pipeline as running `/scope → /recon → /surface →
+/hunt → /validate → /report` back-to-back, but driven by one agent loop instead
+of you re-prompting at each step.** Same scripts. Same outputs. No new
+capabilities — just less typing and built-in checkpoints.
 
 ```
 1. SCOPE     Load and confirm program scope                       (≡ /scope)
@@ -63,9 +72,16 @@ without losing findings.
 
 ### When to pick `/autopilot` vs running the steps yourself
 
-- **Use the manual chain** (`/recon` → `/hunt` → `/validate` → `/report`) when you want full control between steps, when you're exploring a new bug class, or when you're on a weaker / free model that wanders. You can stop after any phase and inspect output.
-- **Use `/autopilot`** when you trust the target surface, want to burn through scope quickly, and only need to look up when something interesting fires. The checkpoint mode controls how often it stops.
-- **Output equivalence**: an `/autopilot` run on `target.com` produces the same `recon/<target>/` and `findings/<target>/` directories as running `/recon target.com` then `/hunt target.com` manually.
+- **Use the manual chain** (`/recon` → `/hunt` → `/validate` → `/report`) when
+  you want full control between steps, when you're exploring a new bug class, or
+  when you're on a weaker / free model that wanders. You can stop after any
+  phase and inspect output.
+- **Use `/autopilot`** when you trust the target surface, want to burn through
+  scope quickly, and only need to look up when something interesting fires. The
+  checkpoint mode controls how often it stops.
+- **Output equivalence**: an `/autopilot` run on `target.com` produces the same
+  `recon/<target>/` and `findings/<target>/` directories as running `/recon
+  target.com` then `/hunt target.com` manually.
 
 ## Safety Guarantees
 
@@ -73,7 +89,8 @@ without losing findings.
 - **Every request** is logged to `hunt-memory/audit.jsonl`
 - **Reports are NEVER auto-submitted** — always requires explicit approval
 - **PUT/DELETE/PATCH** require human approval in --yolo mode (safe methods only)
-- **Circuit breaker** stops hammering if 5 consecutive 403/429/timeout on same host
+- **Circuit breaker** stops hammering if 5 consecutive 403/429/timeout on same
+  host
 - **Rate limited** at 1 req/sec (testing) and 10 req/sec (recon)
 
 ## Checkpoint Modes

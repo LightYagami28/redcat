@@ -34,24 +34,35 @@ mitre_attack:
 ---
 # Performing Deception Technology Deployment
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
 Use this skill when:
 
-- SOC teams need high-fidelity detection of post-compromise lateral movement with near-zero false positives
-- Existing detection tools miss advanced attackers who avoid triggering threshold-based alerts
-- The organization wants to detect credential abuse by planting fake credentials as honeytokens
+- SOC teams need high-fidelity detection of post-compromise lateral movement
+  with near-zero false positives
+- Existing detection tools miss advanced attackers who avoid triggering
+  threshold-based alerts
+- The organization wants to detect credential abuse by planting fake credentials
+  as honeytokens
 - Network segmentation gaps need compensating detection controls
 
-**Do not use** as a replacement for fundamental security controls (patching, EDR, network segmentation) — deception is a detection layer, not a prevention mechanism.
+**Do not use** as a replacement for fundamental security controls (patching,
+EDR, network segmentation) — deception is a detection layer, not a prevention
+mechanism.
 
 ## Prerequisites
 
-- Network segments identified for honeypot/decoy deployment (server VLANs, DMZ, OT networks)
-- Deception platform (Thinkst Canary, Attivo/SentinelOne Hologram, or open-source alternatives)
-- SIEM integration for deception alerts (any interaction with deception assets is suspicious)
+- Network segments identified for honeypot/decoy deployment (server VLANs, DMZ,
+  OT networks)
+- Deception platform (Thinkst Canary, Attivo/SentinelOne Hologram, or
+  open-source alternatives)
+- SIEM integration for deception alerts (any interaction with deception assets
+  is suspicious)
 - Active Directory access for honeytoken account and credential creation
 - Network team coordination for IP allocation and traffic routing
 
@@ -259,10 +270,13 @@ def canary_triggered(container):
 
 Regularly update decoys to maintain believability:
 
-- Rotate honeytoken passwords quarterly (update cached credentials on decoy workstations)
+- Rotate honeytoken passwords quarterly (update cached credentials on decoy
+  workstations)
 - Update canary file modification dates to appear recently accessed
-- Add realistic network traffic to honeypots (scheduled SMB enumeration, DNS lookups)
-- Register honeypot hostnames in DNS and Active Directory to appear in network scans
+- Add realistic network traffic to honeypots (scheduled SMB enumeration, DNS
+  lookups)
+- Register honeypot hostnames in DNS and Active Directory to appear in network
+  scans
 - Update canary document contents to match current business context
 
 ## Key Concepts
@@ -278,19 +292,29 @@ Regularly update decoys to maintain believability:
 
 ## Tools & Systems
 
-- **Thinkst Canary**: Commercial deception platform offering hardware/virtual canaries and canary tokens
-- **Canarytokens.org**: Free honeytoken generation service (DNS, HTTP, AWS keys, Word docs, SQL queries)
-- **Attivo Networks (SentinelOne)**: Enterprise deception platform with AD decoys and endpoint breadcrumbs
-- **HoneyDB**: Community honeypot data aggregation platform for threat intelligence sharing
-- **T-Pot**: Open-source multi-honeypot platform combining 20+ honeypot types in a Docker deployment
+- **Thinkst Canary**: Commercial deception platform offering hardware/virtual
+  canaries and canary tokens
+- **Canarytokens.org**: Free honeytoken generation service (DNS, HTTP, AWS keys,
+  Word docs, SQL queries)
+- **Attivo Networks (SentinelOne)**: Enterprise deception platform with AD
+  decoys and endpoint breadcrumbs
+- **HoneyDB**: Community honeypot data aggregation platform for threat
+  intelligence sharing
+- **T-Pot**: Open-source multi-honeypot platform combining 20+ honeypot types in
+  a Docker deployment
 
 ## Common Scenarios
 
-- **Lateral Movement Detection**: Attacker enumerates SMB shares and accesses honeypot file server — immediate high-fidelity alert
-- **Credential Theft Discovery**: Mimikatz dumps honeytoken cached credentials — usage of fake account triggers alert
-- **Cloud Key Compromise**: Stolen AWS canary token used from external IP — detects supply chain or insider compromise
-- **Ransomware Early Warning**: Ransomware encrypts canary files on honeypot shares — early detection before production systems affected
-- **Insider Threat Signal**: Employee accesses honeypot "salary database" — indicates unauthorized data exploration
+- **Lateral Movement Detection**: Attacker enumerates SMB shares and accesses
+  honeypot file server — immediate high-fidelity alert
+- **Credential Theft Discovery**: Mimikatz dumps honeytoken cached credentials —
+  usage of fake account triggers alert
+- **Cloud Key Compromise**: Stolen AWS canary token used from external IP —
+  detects supply chain or insider compromise
+- **Ransomware Early Warning**: Ransomware encrypts canary files on honeypot
+  shares — early detection before production systems affected
+- **Insider Threat Signal**: Employee accesses honeypot "salary database" —
+  indicates unauthorized data exploration
 
 ## Output Format
 

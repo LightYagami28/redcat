@@ -2,15 +2,25 @@
 
 ## Overview
 
-Android apps accepting HTTP/HTTPS intents and deriving filenames from `Uri.getLastPathSegment()` are vulnerable to path traversal when URL-encoded sequences (`..%2F`) bypass sanitization — `getLastPathSegment()` returns URL-decoded segment, resolving traversal at filesystem layer. Combined with Google Play Core's splitcompat dynamic code loading, attacker can write malicious native library to predictable path inside app's internal storage → RCE within app's process.
+Android apps accepting HTTP/HTTPS intents and deriving filenames from
+`Uri.getLastPathSegment()` are vulnerable to path traversal when URL-encoded
+sequences (`..%2F`) bypass sanitization — `getLastPathSegment()` returns
+URL-decoded segment, resolving traversal at filesystem layer. Combined with
+Google Play Core's splitcompat dynamic code loading, attacker can write
+malicious native library to predictable path inside app's internal storage → RCE
+within app's process.
 
 ## Indicators
 
-- App exports `Activity`/`Service` with `intent-filter` handling `http`/`https` schemes
-- App uses `Uri.getLastPathSegment()` to derive filename for downloaded/saved file
-- App integrates Google Play Core (`com.google.android.play.core`) creating `files/splitcompat/` directory
+- App exports `Activity`/`Service` with `intent-filter` handling `http`/`https`
+  schemes
+- App uses `Uri.getLastPathSegment()` to derive filename for downloaded/saved
+  file
+- App integrates Google Play Core (`com.google.android.play.core`) creating
+  `files/splitcompat/` directory
 - One or more expected native libraries absent from fresh installs
-- No sanitization of filename (no stripping of `/`, `\`, `..`) before constructing output path
+- No sanitization of filename (no stripping of `/`, `\`, `..`) before
+  constructing output path
 
 ## Exploitation
 
@@ -56,7 +66,8 @@ files/splitcompat/
 /x/x/x/x/x/..%2F..%2F..%2F..%2F..%2Fdata%2Fdata%2Fcom.example.targetapp%2Ffiles%2Fsplitcompat%2F<numeric-id>%2Fnative-libraries%2F<ModuleName>.config.arm64_v8a%2Flib<target>.so
 ```
 
-`%2F` used instead of `/` so `getLastPathSegment()` decodes to `/`, resolving traversal at `FileOutputStream`.
+`%2F` used instead of `/` so `getLastPathSegment()` decodes to `/`, resolving
+traversal at `FileOutputStream`.
 
 ### 5. Build Malicious Native Library
 
@@ -147,7 +158,13 @@ cat /data/data/com.example.targetapp/databases/*.db
 
 ## Key Takeaways
 
-- **Root cause:** `Uri.getLastPathSegment()` URL-decodes final segment, converting `..%2F` to `../`. Fix: strip `[*/\\|?<>"]`, check `canonicalPath.startsWith()`.
-- **Elevation via splitcompat:** Play Core stores native libs in predictable subdirs. Missing lib = load attempted on next feature use = arbitrary file write → guaranteed code execution.
-- **One-click delivery:** `intent://` URI allows webpage to directly invoke exported app component.
-- **Severity: P1 (RCE).** Arbitrary native code execution, full access to app's private data. One user interaction.
+- **Root cause:** `Uri.getLastPathSegment()` URL-decodes final segment,
+  converting `..%2F` to `../`. Fix: strip `[*/\\|?<>"]`, check
+  `canonicalPath.startsWith()`.
+- **Elevation via splitcompat:** Play Core stores native libs in predictable
+  subdirs. Missing lib = load attempted on next feature use = arbitrary file
+  write → guaranteed code execution.
+- **One-click delivery:** `intent://` URI allows webpage to directly invoke
+  exported app component.
+- **Severity: P1 (RCE).** Arbitrary native code execution, full access to app's
+  private data. One user interaction.

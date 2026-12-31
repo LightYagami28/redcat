@@ -7,11 +7,13 @@ description: IoT network traffic analyzer for detecting IoT protocols and identi
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-You are helping the user analyze network traffic to detect IoT protocols and identify security vulnerabilities using the iotnet tool.
+You are helping the user analyze network traffic to detect IoT protocols and
+identify security vulnerabilities using the iotnet tool.
 
 ## Tool Overview
 
-IoTNet analyzes network packet captures (PCAPs) or performs live traffic capture to:
+IoTNet analyzes network packet captures (PCAPs) or performs live traffic capture
+to:
 
 - Detect IoT-specific protocols (MQTT, CoAP, Zigbee, etc.)
 - Identify security vulnerabilities in network traffic
@@ -22,7 +24,8 @@ IoTNet analyzes network packet captures (PCAPs) or performs live traffic capture
 
 ## Instructions
 
-When the user asks to analyze network traffic, capture IoT traffic, or assess network security:
+When the user asks to analyze network traffic, capture IoT traffic, or assess
+network security:
 
 1. **Determine input type**:
    - PCAP file analysis (offline)

@@ -1,10 +1,15 @@
 # Anti-Analysis Hardening — Detail
 
-Run ALL checks before any evasion/payload setup — generating signals in a sandbox is equivalent to detection.
+Run ALL checks before any evasion/payload setup — generating signals in a
+sandbox is equivalent to detection.
 
-Primary doctrine: **near-zero IOC by design**. Every passive read-only check generates zero telemetry. Every invasive check (syscalls, DR mutation, thread info queries) generates at least one observable event. The goal is a check layer that is indistinguishable from a normal process at the kernel event level.
+Primary doctrine: **near-zero IOC by design**. Every passive read-only check
+generates zero telemetry. Every invasive check (syscalls, DR mutation, thread
+info queries) generates at least one observable event. The goal is a check layer
+that is indistinguishable from a normal process at the kernel event level.
 
-Single-signal hard blocks create false positives and generate unnecessary signals. Aggregate weak passive indicators into a score instead.
+Single-signal hard blocks create false positives and generate unnecessary
+signals. Aggregate weak passive indicators into a score instead.
 
 ## Anti-Debug Checks
 
@@ -18,13 +23,17 @@ Single-signal hard blocks create false positives and generate unnecessary signal
 
 ### Optional invasive checks (secondary tier — off by default)
 
-Each of these generates at least one kernel-level observable event. Use only when the operational target profile explicitly justifies the IOC cost:
+Each of these generates at least one kernel-level observable event. Use only
+when the operational target profile explicitly justifies the IOC cost:
 
 - `NtQueryInformationProcess(ProcessDebugPort)` — kernel call, logged by ETW-TI
-- `NtSetInformationThread(ThreadHideFromDebugger)` — one-way, kernel state change, detectable; never use on CLR-managed threads
-- DR register read/write (`GetThreadContext` / `SetThreadContext`) — kernel round-trip; EDRs themselves set DRs → false-positive risk is high
+- `NtSetInformationThread(ThreadHideFromDebugger)` — one-way, kernel state
+  change, detectable; never use on CLR-managed threads
+- DR register read/write (`GetThreadContext` / `SetThreadContext`) — kernel
+  round-trip; EDRs themselves set DRs → false-positive risk is high
 
-Default: disabled. Enable explicitly when secondary validation is needed and the added signal cost is acceptable.
+Default: disabled. Enable explicitly when secondary validation is needed and the
+added signal cost is acceptable.
 
 ## Anti-VM / Anti-Sandbox Checks
 
@@ -42,27 +51,35 @@ Default: disabled. Enable explicitly when secondary validation is needed and the
 - VMware/VirtualBox registry artefacts
 - MAC OUI vendor checks
 
-Do not hard-fail solely on these artefacts; many legitimate enterprise endpoints are virtualized.
+Do not hard-fail solely on these artefacts; many legitimate enterprise endpoints
+are virtualized.
 
 ## Scoring Example Policy
 
 - Assign low weights to each passive signal.
-- Trigger anti-analysis path only after multiple independent indicators exceed threshold.
+- Trigger anti-analysis path only after multiple independent indicators exceed
+  threshold.
 - Never exit or self-delete on one indicator; prefer degraded execution path.
 
 ## IAT Hygiene
 
 Remove suspicious API imports by:
 
-1. **PEB walk + API hashing** (§8 SKILL.md) — zero IAT entries for `VirtualAlloc`, `CreateThread`, etc.
-2. **Fake dead-code imports** — benign imports (`MessageBoxA`, `RegOpenKeyA`) that never execute create noise. Use `#[cfg(false)]` / `if false {}` to guarantee no execution.
-3. **Delay imports via LoadLibrary/GetProcAddress** — IAT shows only `kernel32.dll` loader stubs.
+1. **PEB walk + API hashing** (§8 SKILL.md) — zero IAT entries for
+   `VirtualAlloc`, `CreateThread`, etc.
+2. **Fake dead-code imports** — benign imports (`MessageBoxA`, `RegOpenKeyA`)
+   that never execute create noise. Use `#[cfg(false)]` / `if false {}` to
+   guarantee no execution.
+3. **Delay imports via LoadLibrary/GetProcAddress** — IAT shows only
+   `kernel32.dll` loader stubs.
 
-Combined with §9 string obfuscation → zero readable API strings + zero suspicious IAT.
+Combined with §9 string obfuscation → zero readable API strings + zero
+suspicious IAT.
 
 ## Entropy Management
 
-ML-based AV classifies encrypted/packed binaries by Shannon entropy. Target: **< 7.2 bits/byte** per section.
+ML-based AV classifies encrypted/packed binaries by Shannon entropy. Target: **<
+7.2 bits/byte** per section.
 
 | Technique | Entropy impact |
 | ----------- | --------------- |
@@ -74,4 +91,5 @@ ML-based AV classifies encrypted/packed binaries by Shannon entropy. Target: **<
 | `#[link_section = ".data1"]` for payload | Isolates high-entropy section; per-section scoring |
 | RC4 vs AES | RC4 has no GF(2^8) polynomial fingerprint; splitmix64 XOR preferred (zero algorithmic footprint) |
 
-Measure entropy with `pe-sieve`, `sigcheck -e`, or a Python script after each pipeline change.
+Measure entropy with `pe-sieve`, `sigcheck -e`, or a Python script after each
+pipeline change.

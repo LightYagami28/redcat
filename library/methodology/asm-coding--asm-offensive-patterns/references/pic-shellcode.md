@@ -2,8 +2,10 @@
 
 ## Why PIC Matters for Shellcode
 
-Shellcode is injected into an arbitrary virtual address — cannot rely on fixed addresses.
-All data and code references must be computed at runtime relative to the current RIP or a saved base.
+Shellcode is injected into an arbitrary virtual address — cannot rely on fixed
+addresses.
+All data and code references must be computed at runtime relative to the current
+RIP or a saved base.
 
 ---
 
@@ -24,8 +26,10 @@ _start:
 my_str db "cmd", 0
 ```
 
-**Constraint**: CALL and POP must be adjacent — no morpher/encoder may insert code between them.
-Mark this pair with a `ALIGN 16` NOP sled before the CALL to help detection avoidance.
+**Constraint**: CALL and POP must be adjacent — no morpher/encoder may insert
+code between them.
+Mark this pair with a `ALIGN 16` NOP sled before the CALL to help detection
+avoidance.
 
 ---
 
@@ -122,8 +126,10 @@ shellcode_main:
 
 ## 5. Egg Hunter (small PIC stub for staged payloads)
 
-An egg hunter searches virtual memory for a 4–8 byte magic marker (the "egg") followed by the real payload.
-Used when the injection buffer is small but a larger payload sits elsewhere in memory.
+An egg hunter searches virtual memory for a 4–8 byte magic marker (the "egg")
+followed by the real payload.
+Used when the injection buffer is small but a larger payload sits elsewhere in
+memory.
 
 ### x64 egg hunter (NtAccessCheckAndAuditAlarm trick for safe page probing)
 
@@ -158,7 +164,8 @@ egg_hunter:
 
 ## 6. API Hashing (no import table required)
 
-All API names resolved by computing a hash from the ASCII string in the export table:
+All API names resolved by computing a hash from the ASCII string in the export
+table:
 
 ### DJB2 hash (common in PIC shellcode)
 
@@ -193,7 +200,8 @@ djb2_hash:
 
 ## 7. NULL-Free Shellcode Techniques
 
-Many injection vectors are string-based (strcpy, WriteFile) and stop at null bytes.
+Many injection vectors are string-based (strcpy, WriteFile) and stop at null
+bytes.
 
 | Problem | Solution |
 | --- | --- |

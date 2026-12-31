@@ -250,10 +250,15 @@ monitors = requests.get("https://public-api.drata.com/monitors", headers=headers
 
 ### References
 
-- AICPA Trust Services Criteria: <https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/trustservicescriteria>
+- AICPA Trust Services Criteria:
+  <https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/trustservicescriteria>
 - SOC 2 Guide: <https://soc2.fyi/>
 - Vanta SOC 2: <https://www.vanta.com/collection/soc-2>
-- Drata Trust Services Criteria: <https://drata.com/blog/trust-services-criteria>
-- Secureframe SOC 2 Checklist: <https://secureframe.com/blog/soc-2-compliance-checklist>
-- SANS SOC 2 Trust Categories: <https://www.sans.org/blog/soc-2-trust-services-categories>
-- Splunk SOC 2 Compliance: <https://www.splunk.com/en_us/blog/learn/soc-2-compliance-checklist.html>
+- Drata Trust Services Criteria:
+  <https://drata.com/blog/trust-services-criteria>
+- Secureframe SOC 2 Checklist:
+  <https://secureframe.com/blog/soc-2-compliance-checklist>
+- SANS SOC 2 Trust Categories:
+  <https://www.sans.org/blog/soc-2-trust-services-categories>
+- Splunk SOC 2 Compliance:
+  <https://www.splunk.com/en_us/blog/learn/soc-2-compliance-checklist.html>

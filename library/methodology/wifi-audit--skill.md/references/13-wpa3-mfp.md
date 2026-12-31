@@ -2,7 +2,9 @@
 
 ## WPA3-SAE: Estado de Seguridad
 
-WPA3-Personal usa SAE (Simultaneous Authentication of Equals) en lugar del 4-way handshake de WPA2. SAE implementa el protocolo Dragonfly, basado en criptografia de curva eliptica, lo que elimina los ataques de diccionario offline clasicos.
+WPA3-Personal usa SAE (Simultaneous Authentication of Equals) en lugar del 4-way
+handshake de WPA2. SAE implementa el protocolo Dragonfly, basado en criptografia
+de curva eliptica, lo que elimina los ataques de diccionario offline clasicos.
 
 Sin embargo, WPA3 no es invulnerable.
 
@@ -10,7 +12,8 @@ Sin embargo, WPA3 no es invulnerable.
 
 ## Dragonblood — Vulnerabilidades WPA3
 
-Descubiertas por Mathy Vanhoef y Eyal Ronen (2019). Sitio oficial: [wpa3.mathyvanhoef.com](https://wpa3.mathyvanhoef.com/)
+Descubiertas por Mathy Vanhoef y Eyal Ronen (2019). Sitio oficial:
+[wpa3.mathyvanhoef.com](https://wpa3.mathyvanhoef.com/)
 
 ### CVEs Principales
 
@@ -24,11 +27,14 @@ Descubiertas por Mathy Vanhoef y Eyal Ronen (2019). Sitio oficial: [wpa3.mathyva
 
 ### Ataque de Particion de Contraseña (CVE-2019-9494)
 
-El ataque mas relevante para pentesting. Explota side-channels en el calculo del PWE (Password Element):
+El ataque mas relevante para pentesting. Explota side-channels en el calculo del
+PWE (Password Element):
 
 1. SAE usa "hunting and pecking" para derivar el PWE del password
-2. Cada iteracion tiene ~50% probabilidad de encontrar un punto valido en la curva eliptica
-3. Un atacante que mide tiempos de CPU puede determinar si la primera iteracion fue exitosa
+2. Cada iteracion tiene ~50% probabilidad de encontrar un punto valido en la
+   curva eliptica
+3. Un atacante que mide tiempos de CPU puede determinar si la primera iteracion
+   fue exitosa
 4. Con esa informacion, particiona el diccionario a la mitad por cada medicion
 5. Para un diccionario de P passwords: solo necesita log2(P) mediciones
 6. Rockyou (~30M passwords): ~25 mediciones para encontrar la contraseña
@@ -41,17 +47,21 @@ El ataque mas relevante para pentesting. Explota side-channels en el calculo del
 
 **Costo practico:** Segun los investigadores, ~$1 USD en instancias Amazon EC2.
 
-**Estado actual (2026):** La Wi-Fi Alliance reemplazo "hunting and pecking" por **Hash-to-Element (H2E)**:
+**Estado actual (2026):** La Wi-Fi Alliance reemplazo "hunting and pecking" por
+**Hash-to-Element (H2E)**:
 
 - **6 GHz:** H2E es **obligatorio** para APs y clientes WPA3-SAE
 - **WiFi 7 (cualquier banda):** H2E **obligatorio** para clientes
 - **2.4/5 GHz legacy:** Mayoria de vendors permiten HNP o H2E
-- En redes modernas con H2E, los ataques side-channel de Dragonblood estan mitigados
-- Dispositivos legacy en 2.4/5 GHz con firmware viejo pueden seguir usando HNP (vulnerable)
+- En redes modernas con H2E, los ataques side-channel de Dragonblood estan
+  mitigados
+- Dispositivos legacy en 2.4/5 GHz con firmware viejo pueden seguir usando HNP
+  (vulnerable)
 
 ### Ataque de Downgrade (Transition Mode)
 
-El vector mas practico en 2025-2026. Muchas redes usan WPA2/WPA3 Transition Mode para compatibilidad:
+El vector mas practico en 2025-2026. Muchas redes usan WPA2/WPA3 Transition Mode
+para compatibilidad:
 
 ```
 AP anuncia: WPA2-PSK + WPA3-SAE (transition)
@@ -106,7 +116,9 @@ python3 wacker.py --wordlist rockyou.txt --ssid "TARGET_SSID" --bssid AA:BB:CC:D
 
 ### Que es
 
-802.11w (tambien llamado PMF o MFP) protege los management frames (deauth, disassociation, action) con cifrado AES-CMAC. Esto hace que los ataques clasicos de deauth sean inefectivos contra clientes que usan PMF.
+802.11w (tambien llamado PMF o MFP) protege los management frames (deauth,
+disassociation, action) con cifrado AES-CMAC. Esto hace que los ataques clasicos
+de deauth sean inefectivos contra clientes que usan PMF.
 
 ### Niveles de PMF
 
@@ -141,7 +153,11 @@ tshark -r captura.pcapng \
 
 PMF protege los management frames, pero no es invencible.
 
-**Investigacion clave:** Schepers & Vanhoef (WiSec 2022) demostraron que MFP no es suficiente para prevenir deauthentication. Paper: [On the Robustness of Wi-Fi Deauthentication Countermeasures](https://papers.mathyvanhoef.com/wisec2022.pdf). PoC: [github.com/domienschepers/wifi-deauthentication](https://github.com/domienschepers/wifi-deauthentication)
+**Investigacion clave:** Schepers & Vanhoef (WiSec 2022) demostraron que MFP no
+es suficiente para prevenir deauthentication. Paper: [On the Robustness of Wi-Fi
+Deauthentication
+Countermeasures](https://papers.mathyvanhoef.com/wisec2022.pdf). PoC:
+[github.com/domienschepers/wifi-deauthentication](https://github.com/domienschepers/wifi-deauthentication)
 
 ```
 ¿Deauth bloqueado por PMF?
@@ -201,11 +217,13 @@ PMF protege los management frames, pero no es invencible.
 
 ### Adaptador para 6 GHz
 
-El unico chipset USB con soporte real de 6 GHz en Linux es el **MediaTek MT7921AU** (Alfa AWUS036AXML / AWUS036AXM). Ver `references/12-adaptadores.md`.
+El unico chipset USB con soporte real de 6 GHz en Linux es el **MediaTek
+MT7921AU** (Alfa AWUS036AXML / AWUS036AXM). Ver `references/12-adaptadores.md`.
 
 ### Truco: Capturar 6 GHz desde 2.4 GHz
 
-hcxdumptool puede capturar handshakes de clientes 6 GHz cuando estos hacen roaming o probe en bandas inferiores:
+hcxdumptool puede capturar handshakes de clientes 6 GHz cuando estos hacen
+roaming o probe en bandas inferiores:
 
 ```bash
 # Captura en 2.4 GHz — puede atrapar M2 de clientes 6 GHz
@@ -217,9 +235,12 @@ hcxdumptool -i wlan0mon -w /tmp/6ghz_capture.pcapng --enable_status=1
 
 ## SAE-PK (SAE Public Key)
 
-Extension de WPA3-SAE que vincula la contraseña a una clave publica del AP. Previene Evil Twin porque un AP falso no puede reproducir la clave publica correcta.
+Extension de WPA3-SAE que vincula la contraseña a una clave publica del AP.
+Previene Evil Twin porque un AP falso no puede reproducir la clave publica
+correcta.
 
-**Estado:** Adoption muy baja en 2026. La mayoria de APs consumer no lo soportan. Cuando se encuentre, documentar como hallazgo positivo en el informe.
+**Estado:** Adoption muy baja en 2026. La mayoria de APs consumer no lo
+soportan. Cuando se encuentre, documentar como hallazgo positivo en el informe.
 
 ---
 

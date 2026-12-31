@@ -1,6 +1,7 @@
 # Pinggy Usage Matrix
 
-Use this reference when the user asks for all Pinggy use cases, protocol selection, offensive-lab pairings, or how Pinggy fits with other tools.
+Use this reference when the user asks for all Pinggy use cases, protocol
+selection, offensive-lab pairings, or how Pinggy fits with other tools.
 
 ## Protocol-to-Use Mapping
 
@@ -36,51 +37,68 @@ All patterns assume explicit authorization and owned lab infrastructure.
 ### 1. Webhook Capture and Replay
 
 1. Run the local app/API.
-2. Start HTTP tunnel with debugger: `ssh -p 443 -R0:localhost:PORT -L4300:localhost:4300 a.pinggy.io`.
+2. Start HTTP tunnel with debugger: `ssh -p 443 -R0:localhost:PORT
+   -L4300:localhost:4300 a.pinggy.io`.
 3. Register the HTTPS URL in the webhook provider.
-4. Inspect payloads in `http://localhost:4300`, then replay modified requests locally.
-5. Pair with Burp/ZAP/mitmproxy when deeper request mutation or scanner integration is needed.
+4. Inspect payloads in `http://localhost:4300`, then replay modified requests
+   locally.
+5. Pair with Burp/ZAP/mitmproxy when deeper request mutation or scanner
+   integration is needed.
 
 ### 2. Controlled Reverse Callback Receiver
 
 1. Start an owned local listener on a chosen port.
 2. Start a TCP tunnel: `ssh -p 443 -R0:localhost:PORT tcp@free.pinggy.io`.
-3. Use the returned host and port as the callback destination in the authorized lab.
+3. Use the returned host and port as the callback destination in the authorized
+   lab.
 4. Capture local traffic with tcpdump/Wireshark and keep server-side logs.
 
-Use this for reachability and handler testing; do not use Pinggy as covert persistence.
+Use this for reachability and handler testing; do not use Pinggy as covert
+persistence.
 
 ### 3. Public-Facing Scanner Harness
 
 1. Expose a disposable local service over HTTP/TCP.
-2. Scan only the generated Pinggy endpoint you own with tools such as `httpx`, `nmap`, `testssl`, `nuclei`, or browser devtools.
-3. Compare external scanner findings with local service logs and Pinggy debugger output.
+2. Scan only the generated Pinggy endpoint you own with tools such as `httpx`,
+   `nmap`, `testssl`, `nuclei`, or browser devtools.
+3. Compare external scanner findings with local service logs and Pinggy debugger
+   output.
 4. Tear down the tunnel after validation.
 
 ### 4. Header and Reverse-Proxy Behavior Testing
 
 - Use `u:Host:<host>` for virtual-host routing tests.
-- Use `x:xff` or `x:noreverseproxy` to compare app behavior with and without proxy headers.
-- Use `x:fullurl` to pass `X-Pinggy-Url` when the backend needs the original external URL.
-- Use `x:passpreflight` with Basic/Bearer auth when browser CORS preflight must reach the backend.
+- Use `x:xff` or `x:noreverseproxy` to compare app behavior with and without
+  proxy headers.
+- Use `x:fullurl` to pass `X-Pinggy-Url` when the backend needs the original
+  external URL.
+- Use `x:passpreflight` with Basic/Bearer auth when browser CORS preflight must
+  reach the backend.
 
 ### 5. Remote Device Access
 
 - TCP tunnel `localhost:22` for SSH into owned devices behind NAT/CGNAT.
-- HTTP tunnel dashboards such as Home Assistant, Netdata, Portainer, IP-camera web UIs.
-- Prefer Pro persistent subdomain/port plus IP allowlist for devices left online longer than a short test.
+- HTTP tunnel dashboards such as Home Assistant, Netdata, Portainer, IP-camera
+  web UIs.
+- Prefer Pro persistent subdomain/port plus IP allowlist for devices left online
+  longer than a short test.
 
 ### 6. Database and Admin Service Demonstrations
 
 - Use TCP tunnels only with throwaway data or test credentials.
-- Add IP allowlists and app/database authentication; do not rely on obscurity of random ports.
-- Pair clients with `psql`, `mysql`, `redis-cli`, `mongosh`, SQL workbenches, or security tools only in owned labs.
+- Add IP allowlists and app/database authentication; do not rely on obscurity of
+  random ports.
+- Pair clients with `psql`, `mysql`, `redis-cli`, `mongosh`, SQL workbenches, or
+  security tools only in owned labs.
 
 ### 7. Kubernetes, Docker, and Reverse Proxy Workflows
 
-- Combine `kubectl port-forward` to localhost with Pinggy HTTP/TCP for external review.
-- Combine Traefik/nginx with wildcard custom domain and multi-forwarding to route multiple local services.
-- Docker on Linux: use `--net=host`; on macOS/Windows map debugger ports and account for `host.docker.internal`.
+- Combine `kubectl port-forward` to localhost with Pinggy HTTP/TCP for external
+  review.
+- Combine Traefik/nginx with wildcard custom domain and multi-forwarding to
+  route multiple local services.
+- Docker on Linux: use `--net=host`; on macOS/Windows map debugger ports and
+  account for `host.docker.internal`.
 
 ## Integration Cheat Sheet
 
@@ -98,18 +116,31 @@ Use this for reachability and handler testing; do not use Pinggy as covert persi
 
 ## Feature Notes and Limits
 
-- Free plan URLs are random and tunnels are time-limited; use Pro for persistent subdomains, custom domains, wildcard domains, persistent TCP/UDP ports, teams, remote device management, and APIs.
-- Regions are selected through Pinggy server hostnames/dashboard; `a.pinggy.io` routes to a nearby server.
+- Free plan URLs are random and tunnels are time-limited; use Pro for persistent
+  subdomains, custom domains, wildcard domains, persistent TCP/UDP ports, teams,
+  remote device management, and APIs.
+- Regions are selected through Pinggy server hostnames/dashboard; `a.pinggy.io`
+  routes to a nearby server.
 - Basic auth uses `b:user:pass`; neither field can contain `:`.
 - Bearer auth uses `k:key` and expects `Authorization: Bearer <key>`.
-- IP allowlist uses `w:IP` or `w:[IP1,IP2,CIDR...]` and silently drops non-matching clients.
-- HTTP reverse proxy mode adds forwarding headers by default; disable with `x:noreverseproxy`.
+- IP allowlist uses `w:IP` or `w:[IP1,IP2,CIDR...]` and silently drops
+  non-matching clients.
+- HTTP reverse proxy mode adds forwarding headers by default; disable with
+  `x:noreverseproxy`.
 - `Host` header cannot be removed; update it with `u:Host:value`.
-- Web Debugger local API includes `/urls` and `/ipwhitelist` on the forwarded debugger port.
-- `-R` exposes only the local host/port specified by the user, not the entire machine.
+- Web Debugger local API includes `/urls` and `/ipwhitelist` on the forwarded
+  debugger port.
+- `-R` exposes only the local host/port specified by the user, not the entire
+  machine.
 - UDP tunnels require Pinggy CLI or Docker.
-- Relay-based root/apex custom domains support HTTP(S), TLS, and TCP, but not UDP.
+- Relay-based root/apex custom domains support HTTP(S), TLS, and TCP, but not
+  UDP.
 
 ## Source Anchors
 
-Official Pinggy pages used to shape this reference: homepage, docs quickstart, usages reference, HTTP/TCP/TLS/TLSTCP/UDP tunnel docs, Web Debugger, Basic Auth, Key Auth, IP Whitelist, Live Header Modification, Advanced Options, Multiple Forwardings, Persistent Subdomain, Custom Domain/Relays, CLI, Docker, Remote Devices, Pro API, Client Behind Proxy, Long-running Tunnels, and Quickstart Recipes.
+Official Pinggy pages used to shape this reference: homepage, docs quickstart,
+usages reference, HTTP/TCP/TLS/TLSTCP/UDP tunnel docs, Web Debugger, Basic Auth,
+Key Auth, IP Whitelist, Live Header Modification, Advanced Options, Multiple
+Forwardings, Persistent Subdomain, Custom Domain/Relays, CLI, Docker, Remote
+Devices, Pro API, Client Behind Proxy, Long-running Tunnels, and Quickstart
+Recipes.

@@ -1,6 +1,7 @@
 # APK Crypto Patterns
 
-Common cryptographic secret patterns in Android CTF challenges and how to extract and decrypt them.
+Common cryptographic secret patterns in Android CTF challenges and how to
+extract and decrypt them.
 
 ---
 
@@ -10,7 +11,8 @@ Common cryptographic secret patterns in Android CTF challenges and how to extrac
 
 - `SecretKeySpec` class reference in DEX strings
 - `Cipher.getInstance("AES/ECB/PKCS5Padding")` or `"AES/CBC/PKCS7Padding"`
-- A short string literal (8–32 chars) passed directly to SecretKeySpec constructor
+- A short string literal (8–32 chars) passed directly to SecretKeySpec
+  constructor
 - Encrypted byte array or Base64 string in the same class
 
 **Extraction:**
@@ -90,7 +92,8 @@ find apk_out/assets/ -name "*.pem" -o -name "*.key" -o -name "private*"
 
 ## Pattern 5 — Android Keystore / Tee-backed keys
 
-These are NOT extractable statically — they live in hardware. Requires Frida hooking.
+These are NOT extractable statically — they live in hardware. Requires Frida
+hooking.
 
 ```javascript
 // Frida: hook Cipher.doFinal to capture plaintext output

@@ -2,7 +2,10 @@
 
 ## Overview
 
-CRLF injection into logs: user-controlled input with `\r\n` written without sanitization → attacker terminates current log line, injects fake entries. Impact: corrupt audit trails, plant false evidence, trigger SIEM false alerts, hide attacks in noise, exploit downstream log processors.
+CRLF injection into logs: user-controlled input with `\r\n` written without
+sanitization → attacker terminates current log line, injects fake entries.
+Impact: corrupt audit trails, plant false evidence, trigger SIEM false alerts,
+hide attacks in noise, exploit downstream log processors.
 
 ## Attack Patterns
 
@@ -66,7 +69,8 @@ Repeated false alerts → alert fatigue.
 
 ## Testing Methodology
 
-1. Identify logged fields — test CRLF in HTTP response headers as proxy for same sanitization gap
+1. Identify logged fields — test CRLF in HTTP response headers as proxy for same
+   sanitization gap
 2. Inject CRLF probe:
 
    ```bash
@@ -74,7 +78,8 @@ Repeated false alerts → alert fatigue.
      -d "username=testuser%0d%0aINJECTED_LOG_LINE&password=test"
    ```
 
-3. Verify in accessible logs (admin panel, Kibana) — search for `INJECTED_LOG_LINE`
+3. Verify in accessible logs (admin panel, Kibana) — search for
+   `INJECTED_LOG_LINE`
 4. Test encoding variants:
    - `%0d%0a` — URL-encoded CRLF
    - `%0a` — LF only (Unix)
@@ -94,7 +99,10 @@ Repeated false alerts → alert fatigue.
 
 ## Key Takeaways
 
-- CRLF injection possible whenever user input logged without newline sanitization
+- CRLF injection possible whenever user input logged without newline
+  sanitization
 - Forged entries indistinguishable from legitimate ones
 - Impact extends to downstream SIEM rules, log parsers, compliance auditing
-- Defense: strip/encode `\r\n` from all user input before logging; use structured logging (JSON) with proper escaping; implement log integrity verification (append-only, crypto chaining)
+- Defense: strip/encode `\r\n` from all user input before logging; use
+  structured logging (JSON) with proper escaping; implement log integrity
+  verification (append-only, crypto chaining)

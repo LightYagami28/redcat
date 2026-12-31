@@ -1,6 +1,8 @@
 # Known APT Group Quick Reference
 
-Reference for selecting specific APT groups to emulate. Use this when the client requests simulation of a specific threat actor or when the engagement targets an industry with known adversaries.
+Reference for selecting specific APT groups to emulate. Use this when the client
+requests simulation of a specific threat actor or when the engagement targets an
+industry with known adversaries.
 
 ## APT29 (Cozy Bear / Nobelium / Midnight Blizzard)
 

@@ -2,7 +2,8 @@
 
 Smart contract security skills for Claude Code.
 
-Built from 2,749 Immunefi reports, 681 DeFiHack reproductions, Trail of Bits, SlowMist, ConsenSys, Cyfrin, and Nethermind methodology.
+Built from 2,749 Immunefi reports, 681 DeFiHack reproductions, Trail of Bits,
+SlowMist, ConsenSys, Cyfrin, and Nethermind methodology.
 
 ---
 
@@ -26,4 +27,5 @@ Read in order from `00-START-HERE.md`. Each file ends with `→ NEXT`.
 
 ---
 
-Also available as a standalone repo: [web3-bug-bounty-hunting-ai-skills](https://github.com/shuvonsec/web3-bug-bounty-hunting-ai-skills)
+Also available as a standalone repo:
+[web3-bug-bounty-hunting-ai-skills](https://github.com/shuvonsec/web3-bug-bounty-hunting-ai-skills)

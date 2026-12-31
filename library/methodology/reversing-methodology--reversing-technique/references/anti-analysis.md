@@ -1,6 +1,7 @@
 # Anti-Analysis Techniques and Bypasses
 
-Load when a Linux or Windows target uses anti-debug, anti-VM, anti-DBI, integrity, or anti-disassembly protections.
+Load when a Linux or Windows target uses anti-debug, anti-VM, anti-DBI,
+integrity, or anti-disassembly protections.
 
 ---
 
@@ -17,8 +18,10 @@ strings binary | grep -iE "ptrace|tracerpid|cpuid|hypervisor|vmware|vbox|frida|p
 strings binary | grep -iE "IsDebugger|NtQuery|CheckRemote|VirtualBox|VMware|Frida"
 ```
 
-**Layering order:** self-ptrace check → timing check → environment check → integrity check → real logic.  
-Always identify all layers before patching — missing a secondary check often wastes significant time.
+**Layering order:** self-ptrace check → timing check → environment check →
+integrity check → real logic.
+Always identify all layers before patching — missing a secondary check often
+wastes significant time.
 
 ---
 
@@ -26,7 +29,8 @@ Always identify all layers before patching — missing a secondary check often w
 
 ### 1.1 ptrace Self-Tracing
 
-The most common anti-debug primitive. Binary calls `ptrace(PTRACE_TRACEME)` — if a debugger is attached, the call returns `-1` and the process exits.
+The most common anti-debug primitive. Binary calls `ptrace(PTRACE_TRACEME)` — if
+a debugger is attached, the call returns `-1` and the process exits.
 
 ```c
 // Source pattern
@@ -70,7 +74,8 @@ echo 0 > /proc/sys/kernel/yama/ptrace_scope
 ```
 
 **Double-ptrace (watchdog child):**
-Some binaries fork a child that ptrace-attaches to the parent, blocking all external debuggers.
+Some binaries fork a child that ptrace-attaches to the parent, blocking all
+external debuggers.
 
 ```c
 pid_t child = fork();
@@ -132,7 +137,8 @@ LD_PRELOAD=./fake_proc.so ./binary
 
 ### 1.3 Timing-Based Detection
 
-Binary measures elapsed CPU cycles or wall clock time to detect the single-step overhead of a debugger.
+Binary measures elapsed CPU cycles or wall clock time to detect the single-step
+overhead of a debugger.
 
 ```c
 uint64_t start = __rdtsc();
@@ -195,7 +201,8 @@ strace -e signal=SIGFPE ./binary 2>&1 | grep -c SIGFPE
 
 ### 1.5 Direct Syscall (Bypasses LD_PRELOAD)
 
-Binaries that call `ptrace` via raw `syscall` instruction bypass LD_PRELOAD hooks entirely.
+Binaries that call `ptrace` via raw `syscall` instruction bypass LD_PRELOAD
+hooks entirely.
 
 ```c
 asm volatile("mov $101, %%rax; syscall" : : : "rax");   // ptrace syscall 101
@@ -260,7 +267,8 @@ if (DebugPort != 0) ExitProcess(0);   // Debugger attached
 
 ### 2.3 TLS Callbacks
 
-TLS (Thread Local Storage) callbacks execute before the debugger reaches the entry point. Used to plant anti-debug checks that fire before `main()`.
+TLS (Thread Local Storage) callbacks execute before the debugger reaches the
+entry point. Used to plant anti-debug checks that fire before `main()`.
 
 **Detection:**
 
@@ -279,7 +287,8 @@ EOF
 **Bypass:**
 
 - Set breakpoint on TLS callback addresses before running.
-- In x64dbg: Options → Preferences → Events → TLS Callbacks → Break on TLS callbacks.
+- In x64dbg: Options → Preferences → Events → TLS Callbacks → Break on TLS
+  callbacks.
 
 ---
 
@@ -292,7 +301,9 @@ GetThreadContext(GetCurrentThread(), &ctx);
 if (ctx.Dr0 || ctx.Dr1 || ctx.Dr2 || ctx.Dr3) ExitProcess(0);
 ```
 
-**Bypass:** Use software breakpoints (INT3 / 0xCC) instead of hardware breakpoints, or hook `GetThreadContext`/`NtGetContextThread` to zero debug registers in returned data.
+**Bypass:** Use software breakpoints (INT3 / 0xCC) instead of hardware
+breakpoints, or hook `GetThreadContext`/`NtGetContextThread` to zero debug
+registers in returned data.
 
 ---
 
@@ -304,20 +315,23 @@ DWORD crc = CRC32(code_start, code_length);
 if (crc != EXPECTED_CRC) ExitProcess(0);
 ```
 
-**Bypass:** Use hardware breakpoints (DR0-DR3) instead of INT3. Alternatively, patch the integrity check itself.
+**Bypass:** Use hardware breakpoints (DR0-DR3) instead of INT3. Alternatively,
+patch the integrity check itself.
 
 ---
 
 ### 2.6 NtSetInformationThread (Thread Hiding)
 
-Hides a thread from debuggers. Breakpoints and single-stepping on hidden threads are transparent to attached debuggers.
+Hides a thread from debuggers. Breakpoints and single-stepping on hidden threads
+are transparent to attached debuggers.
 
 ```c
 NtSetInformationThread(GetCurrentThread(),
                         ThreadHideFromDebugger, NULL, 0);
 ```
 
-**Bypass:** Hook `NtSetInformationThread` to ignore `ThreadHideFromDebugger` class.
+**Bypass:** Hook `NtSetInformationThread` to ignore `ThreadHideFromDebugger`
+class.
 
 ---
 
@@ -356,9 +370,11 @@ getifaddrs(&ifap);
 
 ### 3.3 Timing VM Detection
 
-VMs have higher latency on certain instructions (`cpuid`, `rdtsc`, I/O port access).
+VMs have higher latency on certain instructions (`cpuid`, `rdtsc`, I/O port
+access).
 
-**Bypass:** Same timing bypass as anti-debug timing checks (§1.3). Qiling avoids this entirely.
+**Bypass:** Same timing bypass as anti-debug timing checks (§1.3). Qiling avoids
+this entirely.
 
 ---
 
@@ -423,13 +439,15 @@ access("/tmp/frida-12345", F_OK);
 // Direct detection of code cache in known address ranges
 ```
 
-**Bypass:** Use Qiling (purely user-space, no injected threads) or Triton (offline trace analysis).
+**Bypass:** Use Qiling (purely user-space, no injected threads) or Triton
+(offline trace analysis).
 
 ---
 
 ## Category 5: Code Integrity and Self-Hashing
 
-**Pattern:** Binary computes a hash (CRC32, MD5, SHA-1) over its own code at startup. Patching instructions breaks the integrity check.
+**Pattern:** Binary computes a hash (CRC32, MD5, SHA-1) over its own code at
+startup. Patching instructions breaks the integrity check.
 
 **Bypass strategies:**
 
@@ -466,7 +484,8 @@ db  0xe8            ; Junk byte interpreted as incomplete call
 real_code:          ; Disassemblers may parse 0xe8 as call instruction
 ```
 
-**Bypass:** Force disassembler to start at the correct address. In Ghidra: right-click → Disassemble at cursor position.
+**Bypass:** Force disassembler to start at the correct address. In Ghidra:
+right-click → Disassemble at cursor position.
 
 ---
 
@@ -479,13 +498,16 @@ db  0xe8            ; junk — never executed
 real_instruction:
 ```
 
-**Bypass:** Use the `DISASM_OVERRIDE` annotation in Ghidra, or set a concrete execution breakpoint in GDB and note the actual PC after the jump.
+**Bypass:** Use the `DISASM_OVERRIDE` annotation in Ghidra, or set a concrete
+execution breakpoint in GDB and note the actual PC after the jump.
 
 ---
 
 ### 6.3 Control Flow Flattening (CFF / OLLVM)
 
-All basic blocks dispatched via a central state variable in a `while(1) { switch(state) { ... } }` loop. Static decompilation produces unreadable nested conditionals.
+All basic blocks dispatched via a central state variable in a `while(1) {
+switch(state) { ... } }` loop. Static decompilation produces unreadable nested
+conditionals.
 
 **Bypass — runtime state trace:**
 
@@ -503,7 +525,8 @@ quit
 EOF
 ```
 
-**Bypass — D-810 (IDA plugin) or GOOMBA (Ghidra):** Pattern-based deobfuscation rewrites the CFF dispatcher back to structured control flow.
+**Bypass — D-810 (IDA plugin) or GOOMBA (Ghidra):** Pattern-based deobfuscation
+rewrites the CFF dispatcher back to structured control flow.
 
 **Bypass — Miasm symbolic execution:**
 
@@ -523,21 +546,25 @@ mdis = machine.dis_engine(cont.bin_stream, loc_db=loc_db)
 
 ### 6.4 Mixed Boolean-Arithmetic (MBA) Simplification
 
-MBA replaces simple operations with equivalent but complex bitwise/arithmetic expressions:
+MBA replaces simple operations with equivalent but complex bitwise/arithmetic
+expressions:
 
 ```
 (a + b) → (a ^ b) + 2*(a & b)
 (a XOR b) → (a | b) - (a & b)
 ```
 
-**Identification:** Long chains of bitwise operations (`and`, `or`, `xor`, `not`, shifts) that could be replaced by a single arithmetic operation.
+**Identification:** Long chains of bitwise operations (`and`, `or`, `xor`,
+`not`, shifts) that could be replaced by a single arithmetic operation.
 
 **Bypass options:**
 
 1. **D-810 IDA plugin** — MBA simplification rules.
 2. **GOOMBA Ghidra plugin** — P-Code-level simplification.
-3. **sspam (Python):** `pip install sspam`; `sspam 'expr'` simplifies expressions.
-4. **Symbolic execution (Z3):** Treat the expression as a black box and verify simplification:
+3. **sspam (Python):** `pip install sspam`; `sspam 'expr'` simplifies
+   expressions.
+4. **Symbolic execution (Z3):** Treat the expression as a black box and verify
+   simplification:
 
 ```python
 from z3 import *
@@ -582,17 +609,26 @@ if s.check() == unsat:
 
 ## Common Pitfalls
 
-1. **Patching the wrong layer** — fix one check but a secondary check (TLS callback, integrity hash) defeats the patch.
-2. **Using INT3 breakpoints on integrity-checked code** — always use hardware breakpoints on self-hashing binaries.
-3. **Ignoring signal handlers** — real logic inside SIGSEGV/SIGILL/SIGTRAP handlers is invisible to linear disassembly.
-4. **Trusting the "wrong" code path** — CFF and MBA mean the "obvious" path may be the decoy; trace runtime state.
-5. **LD_PRELOAD bypass fails on direct syscalls** — if the binary calls `ptrace` directly via `syscall` instruction, LD_PRELOAD doesn't intercept it; use GDB catch syscall instead.
+1. **Patching the wrong layer** — fix one check but a secondary check (TLS
+   callback, integrity hash) defeats the patch.
+2. **Using INT3 breakpoints on integrity-checked code** — always use hardware
+   breakpoints on self-hashing binaries.
+3. **Ignoring signal handlers** — real logic inside SIGSEGV/SIGILL/SIGTRAP
+   handlers is invisible to linear disassembly.
+4. **Trusting the "wrong" code path** — CFF and MBA mean the "obvious" path may
+   be the decoy; trace runtime state.
+5. **LD_PRELOAD bypass fails on direct syscalls** — if the binary calls `ptrace`
+   directly via `syscall` instruction, LD_PRELOAD doesn't intercept it; use GDB
+   catch syscall instead.
 
 ---
 
 ## Category 8: Heaven's Gate / WoW64 on Linux (x86 ↔ x64 Mixed-Mode)
 
-A 32-bit ELF can switch to 64-bit execution mode at runtime using a far jump with selector `0x33`. This is the Linux equivalent of the Windows "Heaven's Gate" trick. The outer binary appears to be x86 (32-bit); sections of its code actually execute as x86-64.
+A 32-bit ELF can switch to 64-bit execution mode at runtime using a far jump
+with selector `0x33`. This is the Linux equivalent of the Windows "Heaven's
+Gate" trick. The outer binary appears to be x86 (32-bit); sections of its code
+actually execute as x86-64.
 
 ### 7.1 Detection
 
@@ -618,11 +654,13 @@ for m in re.finditer(b'\\x6a\\x33[\\xc3\\xcb]', data):
 
 - Binary is `ET_EXEC` with class `ELF32` but imports suggest 64-bit behavior
 - Unusual CS register manipulation (segment register writes in 32-bit context)
-- `readelf -h binary` → `Class: ELF32`, `Machine: Intel 80386` but binary payload clearly uses 64-bit instructions
+- `readelf -h binary` → `Class: ELF32`, `Machine: Intel 80386` but binary
+  payload clearly uses 64-bit instructions
 
 ### 7.2 GDB strategy
 
-GDB's default architecture for a 32-bit ELF is `i386`. After the far jump, GDB will misinterpret the 64-bit code unless you switch:
+GDB's default architecture for a 32-bit ELF is `i386`. After the far jump, GDB
+will misinterpret the 64-bit code unless you switch:
 
 ```bash
 gdb ./binary
@@ -652,15 +690,19 @@ gdb-multiarch ./binary
 
 ### 7.3 Ghidra analysis
 
-Ghidra auto-analyzes based on the ELF header (32-bit). The 64-bit region will be disassembled as 32-bit garbage.
+Ghidra auto-analyzes based on the ELF header (32-bit). The 64-bit region will be
+disassembled as 32-bit garbage.
 
 **Workflow:**
 
 1. Import binary normally → analyze as 32-bit x86
 2. Locate the far-jump target address (from static or dynamic analysis)
-3. In Ghidra: right-click at the target address → **Disassemble → Disassemble x86-64 context**  
-   - `Edit → Set Processor Context` → change context to 64-bit for that address range
-4. Alternatively: extract the 64-bit code region as a raw binary and load as a separate ELF64 project
+3. In Ghidra: right-click at the target address → **Disassemble → Disassemble
+   x86-64 context**
+   - `Edit → Set Processor Context` → change context to 64-bit for that address
+     range
+4. Alternatively: extract the 64-bit code region as a raw binary and load as a
+   separate ELF64 project
 5. Cross-reference: link the two Ghidra projects via shared data structures
 
 **Extract 64-bit region:**
@@ -690,6 +732,9 @@ r2 -m 0x0 binary     # Load with base address override if needed
 
 The goal is to analyze the 64-bit payload in isolation:
 
-1. **Dump at runtime:** GDB / Frida — after the far jump fires, dump the memory region
-2. **Load as 64-bit ELF:** reconstruct an ELF64 header pointing to the dumped code region
-3. **Analyze normally:** the 64-bit region is usually a self-contained function or stage
+1. **Dump at runtime:** GDB / Frida — after the far jump fires, dump the memory
+   region
+2. **Load as 64-bit ELF:** reconstruct an ELF64 header pointing to the dumped
+   code region
+3. **Analyze normally:** the 64-bit region is usually a self-contained function
+   or stage

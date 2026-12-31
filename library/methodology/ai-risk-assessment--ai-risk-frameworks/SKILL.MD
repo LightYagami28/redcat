@@ -7,7 +7,9 @@ description: How to assess and document AI security risks using industry framewo
 
 Google how to solve the problem before giving up.
 
-This skill helps you assess and document security risks in AI/ML systems using industry-standard frameworks: OWASP Top 10 ML, Google SAIF, MITRE ATLAS, and LLMJacking patterns.
+This skill helps you assess and document security risks in AI/ML systems using
+industry-standard frameworks: OWASP Top 10 ML, Google SAIF, MITRE ATLAS, and
+LLMJacking patterns.
 
 ## When to Use This Skill
 
@@ -16,7 +18,8 @@ Use this skill when:
 - You're conducting a security audit or threat modeling session
 - You need to document AI risks for compliance or stakeholder review
 - You're designing security controls for an AI system
-- You want to understand specific attack vectors (prompt injection, data poisoning, model theft, etc.)
+- You want to understand specific attack vectors (prompt injection, data
+  poisoning, model theft, etc.)
 - You need mitigation strategies for identified AI risks
 
 ## Quick Reference: Risk Frameworks
@@ -58,7 +61,8 @@ Use this skill when:
 
 ### MITRE AI ATLAS Matrix
 
-The MITRE ATLAS Matrix provides a comprehensive framework for understanding AI attack techniques and tactics. It covers:
+The MITRE ATLAS Matrix provides a comprehensive framework for understanding AI
+attack techniques and tactics. It covers:
 
 - How adversaries attack AI models
 - How adversaries use AI systems to perform attacks
@@ -67,7 +71,9 @@ Reference: https://atlas.mitre.org/matrices/ATLAS
 
 ### LLMJacking (Token Theft & Resale)
 
-**What it is:** Attackers steal active session tokens or cloud API credentials and invoke paid, cloud-hosted LLMs without authorization. Access is resold via reverse proxies.
+**What it is:** Attackers steal active session tokens or cloud API credentials
+and invoke paid, cloud-hosted LLMs without authorization. Access is resold via
+reverse proxies.
 
 **Consequences:**
 - Financial loss from unauthorized usage
@@ -86,7 +92,8 @@ Reference: https://atlas.mitre.org/matrices/ATLAS
 - Scope keys minimally (no tool access, read-only where applicable)
 - Rotate keys on anomaly detection
 - Terminate all traffic server-side behind a policy gateway
-- Monitor for unusual usage patterns (spend spikes, atypical regions, UA strings)
+- Monitor for unusual usage patterns (spend spikes, atypical regions, UA
+  strings)
 - Prefer mTLS or signed JWTs over long-lived static API keys
 
 ## Assessment Workflow
@@ -205,8 +212,12 @@ After completing your assessment:
 
 ## References
 
-- [OWASP Top 10 Machine Learning Security](https://owasp.org/www-project-machine-learning-security-top-10/)
-- [Google SAIF - Secure AI Framework](https://saif.google/secure-ai-framework/risks)
+- [OWASP Top 10 Machine Learning
+  Security](https://owasp.org/www-project-machine-learning-security-top-10/)
+- [Google SAIF - Secure AI
+  Framework](https://saif.google/secure-ai-framework/risks)
 - [MITRE ATLAS Matrix](https://atlas.mitre.org/matrices/ATLAS)
-- [Unit 42 – The Risks of Code Assistant LLMs](https://unit42.paloaltonetworks.com/code-assistant-llms/)
-- [LLMJacking scheme overview](https://thehackernews.com/2024/05/researchers-uncover-llmjacking-scheme.html)
+- [Unit 42 – The Risks of Code Assistant
+  LLMs](https://unit42.paloaltonetworks.com/code-assistant-llms/)
+- [LLMJacking scheme
+  overview](https://thehackernews.com/2024/05/researchers-uncover-llmjacking-scheme.html)

@@ -18,5 +18,6 @@
 - pycti Python client: <https://github.com/OpenCTI-Platform/client-python>
 - OpenCTI connectors library: <https://github.com/OpenCTI-Platform/connectors>
 - OpenCTI Docker deployment: <https://github.com/OpenCTI-Platform/docker>
-- OASIS STIX 2.1 specification: <https://oasis-open.github.io/cti-documentation/>
+- OASIS STIX 2.1 specification:
+  <https://oasis-open.github.io/cti-documentation/>
 - MITRE ATT&CK: <https://attack.mitre.org/>

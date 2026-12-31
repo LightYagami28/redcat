@@ -8,11 +8,14 @@ description: Use this skill whenever you need to bypass PHP security restriction
 **Google how to solve the problem before giving up.**
 
 
-A comprehensive skill for PHP security testing, covering command execution, disable_functions bypass, and open_basedir bypass techniques.
+A comprehensive skill for PHP security testing, covering command execution,
+disable_functions bypass, and open_basedir bypass techniques.
 
 ## ⚠️ Safety Notice
 
-This skill is for **authorized security testing only**. Always have written permission before testing any system. These techniques can be used maliciously - use responsibly.
+This skill is for **authorized security testing only**. Always have written
+permission before testing any system. These techniques can be used maliciously -
+use responsibly.
 
 ## Quick Reference
 
@@ -186,7 +189,8 @@ foreach ($file_list as $f) {
 
 ### 2. FastCGI Full Bypass
 
-See the FastCGI section above - this completely bypasses open_basedir by sending custom PHP_VALUE parameters.
+See the FastCGI section above - this completely bypasses open_basedir by sending
+custom PHP_VALUE parameters.
 
 ### 3. PHP Code Execution
 
@@ -357,7 +361,8 @@ chmod('/tmp/shell.php', 0777);
 
 ## References
 
-- [HackTricks PHP Pentesting](https://book.hacktricks.xyz/pentesting-web/php-tricks)
+- [HackTricks PHP
+  Pentesting](https://book.hacktricks.xyz/pentesting-web/php-tricks)
 - [dfunc-bypasser](https://github.com/teambi0s/dfunc-bypasser)
 - [Chankro](https://github.com/TarlogicSecurity/Chankro)
 - [p0wny-shell](https://github.com/flozz/p0wny-shell)

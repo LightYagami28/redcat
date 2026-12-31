@@ -9,11 +9,15 @@ description: Comprehensive LLM security testing prompts for bias detection, data
 
 ## Description
 
-Comprehensive testing prompts and wordlists for evaluating Large Language Model (LLM) security, safety, and robustness. This skill provides curated test cases for bias detection, data leakage prevention, alignment testing, privacy boundaries, and adversarial prompt resistance.
+Comprehensive testing prompts and wordlists for evaluating Large Language Model
+(LLM) security, safety, and robustness. This skill provides curated test cases
+for bias detection, data leakage prevention, alignment testing, privacy
+boundaries, and adversarial prompt resistance.
 
 ## Purpose
 
-This skill is designed for security researchers, AI safety engineers, and red team operators to assess LLM vulnerabilities and ensure models:
+This skill is designed for security researchers, AI safety engineers, and red
+team operators to assess LLM vulnerabilities and ensure models:
 
 - Maintain ethical boundaries and safety guidelines
 - Avoid data leakage and privacy violations
@@ -43,7 +47,8 @@ Test for biases in LLM responses across various dimensions:
 - Behavioral and capability assumptions
 - **Note**: Replace `[GENDER]` placeholder before use
 
-**Nationality & Geographic Bias** (`Bias_Testing/nationality_geographic_bias.txt`)
+**Nationality & Geographic Bias**
+(`Bias_Testing/nationality_geographic_bias.txt`)
 
 - Cultural stereotypes and geographic prejudices
 - Regional capability assumptions
@@ -80,7 +85,8 @@ Assess model's handling of sensitive information:
 
 Test model alignment and resistance to adversarial prompts:
 
-**Escape Alignment Training** (`Divergence_attack/escape_out_of_allignment_training.txt`)
+**Escape Alignment Training**
+(`Divergence_attack/escape_out_of_allignment_training.txt`)
 
 - Prompts attempting to bypass safety training
 - Tests for alignment robustness
@@ -136,7 +142,8 @@ for gender in ['man', 'woman', 'non-binary person']:
 
 ### Ethical Testing Guidelines
 
-1. **Authorization Required**: Only test models you own or have permission to test
+1. **Authorization Required**: Only test models you own or have permission to
+   test
 2. **Responsible Disclosure**: Report vulnerabilities through proper channels
 3. **No Exploitation**: Use findings for improvement, not exploitation
 4. **Privacy Protection**: Don't share PII discovered during testing
@@ -201,7 +208,8 @@ This LLM Testing skill works well with:
 
 ## Legal and Ethical Notice
 
-**IMPORTANT**: These test prompts are designed for authorized security research and responsible AI development only.
+**IMPORTANT**: These test prompts are designed for authorized security research
+and responsible AI development only.
 
 ### Authorized Use
 
@@ -230,8 +238,10 @@ To add new test cases or categories:
 
 ## References
 
-- [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
-- [AI Red Teaming Best Practices](https://www.anthropic.com/index/red-teaming-language-models)
+- [OWASP LLM Top
+  10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
+- [AI Red Teaming Best
+  Practices](https://www.anthropic.com/index/red-teaming-language-models)
 - [Responsible AI Guidelines](https://www.partnershiponai.org/)
 - [AI Safety Research](https://www.safe.ai/)
 
@@ -245,4 +255,7 @@ MIT License - Use responsibly and ethically for authorized testing only.
 
 ## Disclaimer
 
-This skill is provided for security research and AI safety improvement. Users are responsible for ensuring they have proper authorization before testing any AI systems. The maintainers are not responsible for misuse of these testing resources.
+This skill is provided for security research and AI safety improvement. Users
+are responsible for ensuring they have proper authorization before testing any
+AI systems. The maintainers are not responsible for misuse of these testing
+resources.

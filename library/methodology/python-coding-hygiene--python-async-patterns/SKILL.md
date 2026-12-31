@@ -10,7 +10,10 @@ metadata:
 
 # Async Python Patterns
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 This skill focuses on **practical asyncio patterns** for I/O-bound concurrency.
 
@@ -32,9 +35,11 @@ This skill focuses on **practical asyncio patterns** for I/O-bound concurrency.
 
 ## Outcome expectations
 
-- Concurrent I/O tasks are orchestrated with clear boundaries and failure semantics.
+- Concurrent I/O tasks are orchestrated with clear boundaries and failure
+  semantics.
 - Cancellation and timeouts are explicit and tested.
-- Event loop is never blocked by sync calls; backpressure prevents unbounded growth.
+- Event loop is never blocked by sync calls; backpressure prevents unbounded
+  growth.
 
 ---
 
@@ -44,7 +49,8 @@ This skill focuses on **practical asyncio patterns** for I/O-bound concurrency.
 2. Use TaskGroup for orchestration; avoid fire-and-forget patterns.
 3. Apply timeouts at I/O boundaries, not broad scopes.
 4. Test cancellation paths; use pytest-asyncio with care for shared state.
-5. Profile event loop blocking; offload sync work via `to_thread()` when necessary.
+5. Profile event loop blocking; offload sync work via `to_thread()` when
+   necessary.
 
 ---
 
@@ -52,7 +58,8 @@ This skill focuses on **practical asyncio patterns** for I/O-bound concurrency.
 
 ### Concurrent fan-out with bounds (TaskGroup preferred)
 
-Prefer `asyncio.TaskGroup` (Python 3.11+) for structured concurrency with clear failure propagation.
+Prefer `asyncio.TaskGroup` (Python 3.11+) for structured concurrency with clear
+failure propagation.
 
 ```python
 async with asyncio.TaskGroup() as tg:
@@ -86,8 +93,13 @@ async def bounded():
 
 Load on demand:
 
-- `references/foundations.md` — event loop, coroutines vs tasks, TaskGroup vs gather
-- `references/cancellation-timeouts.md` — cancellation semantics and timeout patterns
-- `references/backpressure-rate-limit.md` — queues, semaphores, producer/consumer, rate limiting
-- `references/sync-async-interop.md` — to_thread, executors, avoiding hidden blocking
-- `references/testing.md` — testing async code patterns (pytest-asyncio) and flake avoidance
+- `references/foundations.md` — event loop, coroutines vs tasks, TaskGroup vs
+  gather
+- `references/cancellation-timeouts.md` — cancellation semantics and timeout
+  patterns
+- `references/backpressure-rate-limit.md` — queues, semaphores,
+  producer/consumer, rate limiting
+- `references/sync-async-interop.md` — to_thread, executors, avoiding hidden
+  blocking
+- `references/testing.md` — testing async code patterns (pytest-asyncio) and
+  flake avoidance

@@ -6,16 +6,20 @@
 
 ## Local Source Location
 
-- File: `D:\WorkSpace\综合实践5\1earn\1earn\Security\RedTeam\Web安全\靶场\DVWA-WalkThrough.md`
+- File:
+  `D:\WorkSpace\综合实践5\1earn\1earn\Security\RedTeam\Web安全\靶场\DVWA-WalkThrough.md`
 - Section: `SQL_Injection(Blind)`
 - Lines: `2406-2797`
 
 ## How This Source Is Used
 
 - Treat this file as local working notes derived from the public guide source.
-- The process below is a complete local paraphrase/checklist for solving the DVWA lab module.
-- Use the source link for attribution and to inspect exact third-party wording when needed.
-- Do not assume the final answer blindly; observe the live DVWA page, source code, and responses first.
+- The process below is a complete local paraphrase/checklist for solving the
+  DVWA lab module.
+- Use the source link for attribution and to inspect exact third-party wording
+  when needed.
+- Do not assume the final answer blindly; observe the live DVWA page, source
+  code, and responses first.
 
 ## Module Mapping
 
@@ -39,7 +43,8 @@
 
 1. Submit a normal ID and note the true/exists message.
 2. Submit boolean true and false probes and record message differences.
-3. Use conditional expressions to infer database properties one bit/character at a time.
+3. Use conditional expressions to infer database properties one bit/character at
+   a time.
 4. For time-based checks, use small delays and compare against baseline timing.
 5. Report the exact true/false oracle and request count.
 

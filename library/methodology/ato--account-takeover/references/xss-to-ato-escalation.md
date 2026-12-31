@@ -1,12 +1,14 @@
 # XSS to Account Takeover Escalation Chains
 
-Four ATO chains via same-origin XSS. XSS → arbitrary JS in victim's auth context → CSRF tokens, OAuth codes, session cookies, account settings all reachable.
+Four ATO chains via same-origin XSS. XSS → arbitrary JS in victim's auth context
+→ CSRF tokens, OAuth codes, session cookies, account settings all reachable.
 
 ---
 
 ## Chain 1: XSS + CSRF Token Extraction → Email/Password Change
 
-CSRF protection ineffective when XSS present on same origin — CSRF tokens in page HTML fully accessible to JS.
+CSRF protection ineffective when XSS present on same origin — CSRF tokens in
+page HTML fully accessible to JS.
 
 ### Identifying CSRF Token Location
 
@@ -51,11 +53,17 @@ Once attacker's email set → trigger password reset to that email.
 
 ## Chain 2: XSS + OAuth Popup → HttpOnly Cookie Bypass via Authorization Code Exfiltration
 
-When HttpOnly session cookies prevent `document.cookie` theft, OAuth social login provides alternative path. XSS opens popup to OAuth provider → if victim previously authorized app, provider auto-redirects with auth code → XSS reads code from popup's URL (same-origin after redirect) → exfiltrate → attacker replays code → no cookie access required.
+When HttpOnly session cookies prevent `document.cookie` theft, OAuth social
+login provides alternative path. XSS opens popup to OAuth provider → if victim
+previously authorized app, provider auto-redirects with auth code → XSS reads
+code from popup's URL (same-origin after redirect) → exfiltrate → attacker
+replays code → no cookie access required.
 
 ### Key Trick: `response_type=code,token`
 
-Returns auth code in **hash fragment** (`#code=...`) rather than query param → never sent to server → legitimate app cannot consume single-use code before attacker.
+Returns auth code in **hash fragment** (`#code=...`) rather than query param →
+never sent to server → legitimate app cannot consume single-use code before
+attacker.
 
 ### XSS Payload: OAuth Popup + Code Theft
 
@@ -75,7 +83,8 @@ setTimeout(function() {
 }, 3000);
 ```
 
-After OAuth redirect, popup lands on `target.example.com/api/sso/...` — same origin as XSS → parent can read `w.location.href` including hash.
+After OAuth redirect, popup lands on `target.example.com/api/sso/...` — same
+origin as XSS → parent can read `w.location.href` including hash.
 
 ---
 
@@ -83,11 +92,17 @@ After OAuth redirect, popup lands on `target.example.com/api/sso/...` — same o
 
 **Chain summary:**
 
-1. **Stored XSS:** param on cart/similar stored without sanitization; CSP allows `unsafe-inline`+`unsafe-eval`.
-2. **CSRF to trigger XSS:** No CSRF token on cart add → attacker page auto-submits form.
-3. **SameSite Strict bypass:** SSO redirect chain through auth provider re-adds cookies — server-side redirects are same-site from browser's perspective.
-4. **Cookie fixation (HttpOnly bypass):** JS sets new session cookie at more specific `Path` (e.g., `/auth0`). Browsers prioritize path-specific cookies over root cookies → attacker's cookie wins.
-5. **Session association:** SSO flow authenticates victim and associates attacker's pre-known session ID with victim's account.
+1. **Stored XSS:** param on cart/similar stored without sanitization; CSP allows
+   `unsafe-inline`+`unsafe-eval`.
+2. **CSRF to trigger XSS:** No CSRF token on cart add → attacker page
+   auto-submits form.
+3. **SameSite Strict bypass:** SSO redirect chain through auth provider re-adds
+   cookies — server-side redirects are same-site from browser's perspective.
+4. **Cookie fixation (HttpOnly bypass):** JS sets new session cookie at more
+   specific `Path` (e.g., `/auth0`). Browsers prioritize path-specific cookies
+   over root cookies → attacker's cookie wins.
+5. **Session association:** SSO flow authenticates victim and associates
+   attacker's pre-known session ID with victim's account.
 
 ### CSRF Form Triggering Stored XSS
 
@@ -143,14 +158,16 @@ COOP bypass (Android WebView window.name) → Third-party iframe hijack → CSP 
 
 ### Step 1: COOP Bypass via `window.name` Reuse (Android WebView)
 
-Pages with `Cross-Origin-Opener-Policy: same-origin-allow-popups` sever `window.opener`. Bypass in Android WebView:
+Pages with `Cross-Origin-Opener-Policy: same-origin-allow-popups` sever
+`window.opener`. Bypass in Android WebView:
 
 ```javascript
 window.name = "test";
 window.open("https://target.example.com/help/", "test");
 ```
 
-Current window becomes its own opener, satisfying `window.opener` check in vulnerable script.
+Current window becomes its own opener, satisfying `window.opener` check in
+vulnerable script.
 
 ### Step 3: CSP Bypass via Wildcard Domains
 
@@ -158,7 +175,8 @@ Current window becomes its own opener, satisfying `window.opener` check in vulne
 script-src: ... *.third-party-analytics.com *.advertising-network.net ...
 ```
 
-Any subdomain takeover or file upload on CSP-allowed wildcard domain = valid script execution context.
+Any subdomain takeover or file upload on CSP-allowed wildcard domain = valid
+script execution context.
 
 ### Step 4: DOM XSS via Unvalidated postMessage Origin
 
@@ -181,7 +199,9 @@ window.addEventListener("message", function (event) {
 });
 ```
 
-`event.origin` not validated → stored → used to load script from `<attacker-origin>/sdk/<pixel_id>/payload.js` → arbitrary JS execution in parent page's origin.
+`event.origin` not validated → stored → used to load script from
+`<attacker-origin>/sdk/<pixel_id>/payload.js` → arbitrary JS execution in parent
+page's origin.
 
 ### Step 5: CORS Escalation Between Sibling Domains
 
@@ -190,7 +210,8 @@ Access-Control-Allow-Origin: https://www.example.com
 Access-Control-Allow-Credentials: true
 ```
 
-From XSS on `www.example.com` → authenticated cross-origin requests to `app.example.com`.
+From XSS on `www.example.com` → authenticated cross-origin requests to
+`app.example.com`.
 
 ### Step 6: CSRF Token Extraction
 
@@ -228,17 +249,24 @@ paramsCommand.append("\",\"event_type\": \"");
 paramsCommand.append(eventType);       // user-controlled, no escaping
 ```
 
-Injecting `"]}` into `domainUrl` breaks out of string context → arbitrary JS in generated script file → every visitor affected.
+Injecting `"]}` into `domainUrl` breaks out of string context → arbitrary JS in
+generated script file → every visitor affected.
 
 ---
 
 ## Key Takeaways
 
-1. **CSRF tokens in DOM provide zero protection when XSS present** — readable by JS in same origin
-2. **HttpOnly cookies insufficient** when OAuth social login available — auth codes bypass cookie access
+1. **CSRF tokens in DOM provide zero protection when XSS present** — readable by
+   JS in same origin
+2. **HttpOnly cookies insufficient** when OAuth social login available — auth
+   codes bypass cookie access
 3. **SameSite Strict bypassable** via SSO server-side redirect flows
-4. **Cookie path specificity enables session fixation** even against HttpOnly root cookies
+4. **Cookie path specificity enables session fixation** even against HttpOnly
+   root cookies
 5. **postMessage origin must always be validated** against explicit allowlist
-6. **COOP `same-origin-allow-popups` bypassable** in WebView via `window.name` reuse
-7. **CSP wildcards on third-party domains expand attack surface** — any subdomain takeover on CSP-allowed domain = script injection
-8. **CORS trust between sibling domains enables lateral escalation** — XSS on one domain compromises related domain's authenticated resources
+6. **COOP `same-origin-allow-popups` bypassable** in WebView via `window.name`
+   reuse
+7. **CSP wildcards on third-party domains expand attack surface** — any
+   subdomain takeover on CSP-allowed domain = script injection
+8. **CORS trust between sibling domains enables lateral escalation** — XSS on
+   one domain compromises related domain's authenticated resources

@@ -2,9 +2,13 @@
 
 ## Overview
 
-Modern WAFs/bot-management fingerprint TLS handshake, not User-Agent. JA3/JA4 hash cipher suite list, extension order, supported groups, signature algorithms, ALPN from Client Hello. `curl --user-agent "Chrome/123"` hashes to curl's JA3 → blocked. Must send handshake matching claimed UA.
+Modern WAFs/bot-management fingerprint TLS handshake, not User-Agent. JA3/JA4
+hash cipher suite list, extension order, supported groups, signature algorithms,
+ALPN from Client Hello. `curl --user-agent "Chrome/123"` hashes to curl's JA3 →
+blocked. Must send handshake matching claimed UA.
 
-Cloudflare, Akamai Bot Manager, F5 Shape, DataDome, PerimeterX, Imperva Advanced Bot Protection all fingerprint TLS.
+Cloudflare, Akamai Bot Manager, F5 Shape, DataDome, PerimeterX, Imperva Advanced
+Bot Protection all fingerprint TLS.
 
 ## Toolset
 
@@ -20,9 +24,12 @@ Cloudflare, Akamai Bot Manager, F5 Shape, DataDome, PerimeterX, Imperva Advanced
 
 Symptoms:
 
-- Same request via Chrome succeeds; via curl/Python → 403 / CAPTCHA / silent block.
-- Cloudflare `1020`, Akamai refs starting `18.`, DataDome challenge with `dd_cookie`.
-- WAF-blocked requests return fast (edge response); accepted requests have origin latency.
+- Same request via Chrome succeeds; via curl/Python → 403 / CAPTCHA / silent
+  block.
+- Cloudflare `1020`, Akamai refs starting `18.`, DataDome challenge with
+  `dd_cookie`.
+- WAF-blocked requests return fast (edge response); accepted requests have
+  origin latency.
 
 Confirmation:
 
@@ -36,7 +43,8 @@ curl_chrome120 https://target.example.com/
 
 ## Variant 1: curl-impersonate
 
-Binaries: `curl_chrome116`, `curl_chrome120`, `curl_chrome123`, `curl_chrome131`, `curl_ff117`, `curl_safari17_2_ios`, etc.
+Binaries: `curl_chrome116`, `curl_chrome120`, `curl_chrome123`,
+`curl_chrome131`, `curl_ff117`, `curl_safari17_2_ios`, etc.
 
 ```bash
 wget https://github.com/lwthiker/curl-impersonate/releases/download/v0.6.1/curl-impersonate-v0.6.1.x86_64-linux-gnu.tar.gz
@@ -54,7 +62,9 @@ curl_chrome131 \
   https://target.example.com/api/endpoint
 ```
 
-**Note:** Caido terminates TLS then re-establishes with its own stack — impersonated handshake reaches Caido, not target. Confirm bypass works direct first; add Caido once WAF is past.
+**Note:** Caido terminates TLS then re-establishes with its own stack —
+impersonated handshake reaches Caido, not target. Confirm bypass works direct
+first; add Caido once WAF is past.
 
 ## Variant 2: noble-tls (Python)
 
@@ -73,7 +83,8 @@ resp = session.get(
 )
 ```
 
-UA and TLS profile version must match. Mismatch (UA Chrome 131 + TLS Chrome 100) is itself fingerprint-able.
+UA and TLS profile version must match. Mismatch (UA Chrome 131 + TLS Chrome 100)
+is itself fingerprint-able.
 
 ## Variant 3: hrequests / primp (Drop-in)
 
@@ -88,9 +99,11 @@ resp = session.get("https://target.example.com/")
 
 ## JA4 vs JA3 (2024–2026)
 
-JA4+ adds: ALPN preferences (order matters), signature algorithms by hash, TLS version, HTTP/2 SETTINGS frame ordering, HPACK behavior.
+JA4+ adds: ALPN preferences (order matters), signature algorithms by hash, TLS
+version, HTTP/2 SETTINGS frame ordering, HPACK behavior.
 
-Modern bot managers (Cloudflare 2024+, Akamai 2024+) use JA4+. JA3 match may still fail JA4+ if HTTP/2 layer is wrong.
+Modern bot managers (Cloudflare 2024+, Akamai 2024+) use JA4+. JA3 match may
+still fail JA4+ if HTTP/2 layer is wrong.
 
 Verify:
 
@@ -103,20 +116,29 @@ Vanilla curl `--http2` uses curl SETTINGS — not browser-matching.
 
 ## When Bypass Still Fails
 
-- **Behavioral fingerprinting** — DataDome, Akamai BP, PerimeterX check mouse/touch. See `headless-stealth-honeypot-avoidance.md`.
-- **JS challenge tokens** — Turnstile, hCaptcha. See `captcha-cloudflare-turnstile-bypass.md`.
-- **IP reputation** — datacenter IPs scored adversely; use residential proxy if program permits.
+- **Behavioral fingerprinting** — DataDome, Akamai BP, PerimeterX check
+  mouse/touch. See `headless-stealth-honeypot-avoidance.md`.
+- **JS challenge tokens** — Turnstile, hCaptcha. See
+  `captcha-cloudflare-turnstile-bypass.md`.
+- **IP reputation** — datacenter IPs scored adversely; use residential proxy if
+  program permits.
 
 ## Caido Workarounds
 
-1. Bypass Caido for fingerprint-blocked endpoints → manually replay working request.
+1. Bypass Caido for fingerprint-blocked endpoints → manually replay working
+   request.
 2. Caido "Pass-through" / TCP-level mode when available.
-3. Build request in Caido → copy as `curl_chrome131` invocation → drop proxy flag → run direct.
+3. Build request in Caido → copy as `curl_chrome131` invocation → drop proxy
+   flag → run direct.
 
 ## Key Takeaways
 
-- TLS fingerprinting blocks UA-mismatched clients before application-layer rules fire. Detect by symptom: same request, different library, different result.
-- `curl-impersonate` most reliable; `noble-tls` for Python; `hrequests` for drop-in replacement.
+- TLS fingerprinting blocks UA-mismatched clients before application-layer rules
+  fire. Detect by symptom: same request, different library, different result.
+- `curl-impersonate` most reliable; `noble-tls` for Python; `hrequests` for
+  drop-in replacement.
 - JA4/JA4+ supersedes JA3 in modern bot managers — verify against `tls.peet.ws`.
-- Caido terminates and re-establishes TLS — when bypass relies on wire-level handshake, replay direct without proxy.
-- TLS fingerprint match necessary but not sufficient — behavioral fingerprinting layered on top.
+- Caido terminates and re-establishes TLS — when bypass relies on wire-level
+  handshake, replay direct without proxy.
+- TLS fingerprint match necessary but not sufficient — behavioral fingerprinting
+  layered on top.

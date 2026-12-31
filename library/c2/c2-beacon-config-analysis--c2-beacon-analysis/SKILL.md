@@ -15,8 +15,10 @@ metadata:
 
 ## ⛔ 深入参考
 
-- CS Beacon 手动解密与 TLV 解析 → [references/cs-beacon-decrypt.md](references/cs-beacon-decrypt.md)
-- Sliver/Havoc/Mythic Implant 分析 → [references/modern-c2-analysis.md](references/modern-c2-analysis.md)
+- CS Beacon 手动解密与 TLV 解析 →
+  [references/cs-beacon-decrypt.md](references/cs-beacon-decrypt.md)
+- Sliver/Havoc/Mythic Implant 分析 →
+  [references/modern-c2-analysis.md](references/modern-c2-analysis.md)
 
 ---
 

@@ -2,15 +2,19 @@
 
 ## Overview
 
-User-controlled input in email body template unsanitized → attacker injects dangling `<img src>` → email client exfiltrates reset token. Unauthenticated. No victim click required (some clients auto-load images).
+User-controlled input in email body template unsanitized → attacker injects
+dangling `<img src>` → email client exfiltrates reset token. Unauthenticated. No
+victim click required (some clients auto-load images).
 
 ---
 
 ## Indicators of Vulnerability
 
-- Endpoint accepts param controlling email body (`emailBody`, `body`, `template`, `message`, `html_body`, `email_template`, `content`)
+- Endpoint accepts param controlling email body (`emailBody`, `body`,
+  `template`, `message`, `html_body`, `email_template`, `content`)
 - User value reflected in HTML email without sanitization
-- Template uses placeholder like `[RESET-LINK]` appended after user-controlled text
+- Template uses placeholder like `[RESET-LINK]` appended after user-controlled
+  text
 - Basic HTML injection (`<b>test</b>`) renders in received email
 
 ---
@@ -19,7 +23,9 @@ User-controlled input in email body template unsanitized → attacker injects da
 
 ### Mechanics
 
-App inserts user-controlled content before reset link placeholder. Unclosed `src` attribute causes email client to treat everything up to next quote/angle bracket as URL — including reset token.
+App inserts user-controlled content before reset link placeholder. Unclosed
+`src` attribute causes email client to treat everything up to next quote/angle
+bracket as URL — including reset token.
 
 ### Step 1: Identify user-controllable email template parameters
 
@@ -121,7 +127,10 @@ Reference: [cure53/HTTPLeaks](https://github.com/cure53/HTTPLeaks)
 
 - Vuln in app's email template handling, not email provider
 - Unauthenticated attack surface — any visitor can trigger reset for any email
-- Victim opens email only (no link click); some clients pre-load images automatically
+- Victim opens email only (no link click); some clients pre-load images
+  automatically
 - Distinct from Referer-based token leaks — no redirect needed
-- Dangling markup applies broadly: any context where attacker text precedes secret in HTML attribute
-- Mitigations: sanitize/reject HTML in email body params; server-side templates never exposing token in user-controllable position
+- Dangling markup applies broadly: any context where attacker text precedes
+  secret in HTML attribute
+- Mitigations: sanitize/reject HTML in email body params; server-side templates
+  never exposing token in user-controllable position

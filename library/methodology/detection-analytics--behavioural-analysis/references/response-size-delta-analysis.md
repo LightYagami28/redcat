@@ -26,7 +26,8 @@ Path: GET /api/v1/users/{id}
 
 **Ignore:**
 
-- Different IDs returning different data (user with 10 posts vs 0 posts) — expected
+- Different IDs returning different data (user with 10 posts vs 0 posts) —
+  expected
 - Paginated responses with different page sizes
 - Responses including timestamps or nonces
 - HTML responses with dynamic content
@@ -77,7 +78,8 @@ npx -y tsx ${CLAUDE_PLUGIN_ROOT}/skills/caido-mode/caido-client.ts get REQUEST_5
 npx -y tsx ${CLAUDE_PLUGIN_ROOT}/skills/caido-mode/caido-client.ts get REQUEST_51 --max-body-chars 3000
 ```
 
-Diff JSON structures: identify fields present in larger response absent in smaller. Assess sensitivity:
+Diff JSON structures: identify fields present in larger response absent in
+smaller. Assess sensitivity:
 
 - Internal IDs, permissions, roles → authorization flaw
 - Email addresses, phone numbers → PII disclosure

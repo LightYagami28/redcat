@@ -9,7 +9,8 @@ description: How to assess payment process security during authorized penetratio
 
 ## ⚠️ Authorization Required
 
-**This skill is for authorized security testing only.** Before using these techniques:
+**This skill is for authorized security testing only.** Before using these
+techniques:
 
 - Obtain written authorization from the system owner
 - Ensure you have a valid scope of work
@@ -20,13 +21,16 @@ Unauthorized payment manipulation is illegal and unethical.
 
 ## Overview
 
-This skill guides you through assessing payment process security during authorized penetration testing engagements. Payment systems are high-value targets and require careful, methodical evaluation.
+This skill guides you through assessing payment process security during
+authorized penetration testing engagements. Payment systems are high-value
+targets and require careful, methodical evaluation.
 
 ## Assessment Methodology
 
 ### 1. Request Interception and Analysis
 
-Monitor data exchange between client and server during transactions. Focus on identifying parameters with security implications:
+Monitor data exchange between client and server during transactions. Focus on
+identifying parameters with security implications:
 
 **Key Parameters to Examine:**
 - **Success/Status indicators**: Parameters that determine transaction outcome
@@ -177,4 +181,5 @@ When reporting findings:
 - Custom scripts for parameter fuzzing
 - Session management testing tools
 
-Remember: The goal is to identify and help fix vulnerabilities, not to exploit them. Always act within your authorization scope.
+Remember: The goal is to identify and help fix vulnerabilities, not to exploit
+them. Always act within your authorization scope.

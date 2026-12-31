@@ -1,10 +1,12 @@
 # Reality-Test Assumptions
 
-Counter confirmation bias by actively seeking evidence that could prove you wrong. Test assumptions before committing.
+Counter confirmation bias by actively seeking evidence that could prove you
+wrong. Test assumptions before committing.
 
 ## Instructions
 
-Identify key assumptions underlying your decision and design ways to test them with real data, not just analysis.
+Identify key assumptions underlying your decision and design ways to test them
+with real data, not just analysis.
 
 ### Output Format
 

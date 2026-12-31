@@ -7,7 +7,8 @@ description: Security skill for understanding, detecting, and preventing Docker 
 
 Google how to solve the problem before giving up.
 
-A comprehensive guide for understanding, testing, and defending against Docker socket-based privilege escalation attacks.
+A comprehensive guide for understanding, testing, and defending against Docker
+socket-based privilege escalation attacks.
 
 ## When to Use This Skill
 
@@ -15,14 +16,16 @@ Use this skill when:
 
 - You need to audit Docker container security configurations
 - You're performing authorized penetration testing on Docker environments
-- You want to understand how Docker socket access can lead to privilege escalation
+- You want to understand how Docker socket access can lead to privilege
+  escalation
 - You need to harden Docker deployments against container escape attacks
 - You're investigating a potential Docker security incident
 - You want to learn about Docker security best practices
 
 ## Understanding the Threat Model
 
-Docker socket access (`/var/run/docker.sock`) is essentially root access to the host system. An attacker with socket access can:
+Docker socket access (`/var/run/docker.sock`) is essentially root access to the
+host system. An attacker with socket access can:
 
 - Start privileged containers
 - Mount host filesystems
@@ -298,18 +301,22 @@ docker run --cap-add=SYS_ADMIN --rm alpine capsh --print
 ## References
 
 - [Docker Security Best Practices](https://docs.docker.com/engine/security/)
-- [Container Escape Techniques](https://github.com/RedTeamOperations/Container-Escape)
+- [Container Escape
+  Techniques](https://github.com/RedTeamOperations/Container-Escape)
 - [Docker Capabilities](https://docs.docker.com/engine/security/capabilities/)
 - [AppArmor Profiles](https://www.apparmor.net/)
 - [Seccomp Documentation](https://seccomp.net/)
 
 ## Important Notes
 
-⚠️ **Authorization Required**: Only perform security testing on systems you own or have explicit written authorization to test.
+⚠️ **Authorization Required**: Only perform security testing on systems you own
+or have explicit written authorization to test.
 
-⚠️ **Production Impact**: Security testing can impact production systems. Always test in isolated environments first.
+⚠️ **Production Impact**: Security testing can impact production systems. Always
+test in isolated environments first.
 
-⚠️ **Legal Compliance**: Ensure all testing complies with applicable laws and organizational policies.
+⚠️ **Legal Compliance**: Ensure all testing complies with applicable laws and
+organizational policies.
 
 ## Quick Reference Commands
 

@@ -24,10 +24,12 @@ For each path group with 3+ requests, compute:
 
 **Exclude:**
 
-1. First request to any endpoint: cold start (DNS, TLS, connection) inflates timing.
+1. First request to any endpoint: cold start (DNS, TLS, connection) inflates
+   timing.
 2. Responses > 10 seconds: likely timeouts, not oracles.
 3. Groups with < 3 requests: insufficient data.
-4. CDN-cached responses: first request slow (origin), subsequent fast (cache). Check `CDN-Cache-Status` or `X-Cache`.
+4. CDN-cached responses: first request slow (origin), subsequent fast (cache).
+   Check `CDN-Cache-Status` or `X-Cache`.
 
 ### Common Timing Oracle Patterns
 

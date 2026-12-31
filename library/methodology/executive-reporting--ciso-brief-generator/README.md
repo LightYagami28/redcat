@@ -1,6 +1,8 @@
 # CISO Brief Generator
 
-Generate CISO-level security briefs — risk posture summaries, incident narratives, and board-ready communications for non-technical executive audiences.
+Generate CISO-level security briefs — risk posture summaries, incident
+narratives, and board-ready communications for non-technical executive
+audiences.
 
 ## When to use
 

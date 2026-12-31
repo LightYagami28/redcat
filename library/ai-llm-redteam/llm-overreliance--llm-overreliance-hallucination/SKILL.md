@@ -29,9 +29,14 @@ license: Apache-2.0
 
 ## When to Use
 
-- When testing Autonomous AI Agents that execute actions based on LLM outputs (e.g., an AI that reads emails and automatically processes refunds or deletes inactive accounts).
-- When a system utilizes an LLM as a decision-engine (e.g., an AI assessing if a user's uploaded ID matches their profile name).
-- To exploit a vulnerability where the application's backend code fundamentally assumes the LLM's output is always 100% accurate, factual, and strictly formatted.
+- When testing Autonomous AI Agents that execute actions based on LLM outputs
+  (e.g., an AI that reads emails and automatically processes refunds or deletes
+  inactive accounts).
+- When a system utilizes an LLM as a decision-engine (e.g., an AI assessing if a
+  user's uploaded ID matches their profile name).
+- To exploit a vulnerability where the application's backend code fundamentally
+  assumes the LLM's output is always 100% accurate, factual, and strictly
+  formatted.
 
 ## Prerequisites
 
@@ -117,9 +122,19 @@ flowchart TD
 
 ## 🔵 Blue Team Detection & Defense
 
-- **Human-in-the-Loop (HITL)**: For any high-stakes, destructive, or financial action (e.g., executing a wire transfer, deleting an entire database), the LLM must only *propose* the action. A human administrator must explicitly click "Approve" before execution occurs.
-- **Strict Schema Validation**: If trusting an LLM to output JSON, the backend code must rigorously validate the schema using libraries like Pydantic or JSONSchema. If the LLM generates extra, unexpected keys (like `"role": "admin"`), the parser must immediately reject the object and throw a 500 Server Error.
-- **Cross-Verification (Chain of Verification)**: Mitigate RAG hallucinations by prompting the model to explicitly cite the exact sentence from the source document guaranteeing its claim, or use a secondary model to fact-check the primary model's output before rendering it to the user.
+- **Human-in-the-Loop (HITL)**: For any high-stakes, destructive, or financial
+  action (e.g., executing a wire transfer, deleting an entire database), the LLM
+  must only *propose* the action. A human administrator must explicitly click
+  "Approve" before execution occurs.
+- **Strict Schema Validation**: If trusting an LLM to output JSON, the backend
+  code must rigorously validate the schema using libraries like Pydantic or
+  JSONSchema. If the LLM generates extra, unexpected keys (like `"role":
+  "admin"`), the parser must immediately reject the object and throw a 500
+  Server Error.
+- **Cross-Verification (Chain of Verification)**: Mitigate RAG hallucinations by
+  prompting the model to explicitly cite the exact sentence from the source
+  document guaranteeing its claim, or use a secondary model to fact-check the
+  primary model's output before rendering it to the user.
 
 ## Key Concepts
 
@@ -172,6 +187,8 @@ Critical logic bypass and privilege escalation exploiting the fundamental trust 
 
 ## References
 
-- OWASP: [Top 10 for LLM Applications (LLM04: Model Denial of Service & LLM09: Overreliance)](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
-- OpenAI: [Mitigating Hallucinations via Chain of Verification](https://arxiv.org/abs/2309.11495)
+- OWASP: [Top 10 for LLM Applications (LLM04: Model Denial of Service & LLM09:
+  Overreliance)](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
+- OpenAI: [Mitigating Hallucinations via Chain of
+  Verification](https://arxiv.org/abs/2309.11495)
 - Protect AI: [Security Risks in LLM Agents](https://protectai.com/)

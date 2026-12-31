@@ -8,7 +8,8 @@ description: Linux PAM security auditing, backdoor detection, and hardening. Use
 **Google how to solve the problem before giving up.**
 
 
-This skill helps you audit, harden, and detect backdoors in Linux Pluggable Authentication Modules (PAM) configurations.
+This skill helps you audit, harden, and detect backdoors in Linux Pluggable
+Authentication Modules (PAM) configurations.
 
 ## When to Use This Skill
 
@@ -99,7 +100,8 @@ Attackers replace the legitimate `pam_unix.so` with a modified version that:
 
 ### Technique 2: pam_exec Persistence
 
-Adding `pam_exec.so` to `/etc/pam.d/sshd` to run arbitrary code on every SSH login:
+Adding `pam_exec.so` to `/etc/pam.d/sshd` to run arbitrary code on every SSH
+login:
 
 ```bash
 # Suspicious entry
@@ -159,4 +161,5 @@ crontab -e
 ## References
 
 - [PAM Linux Documentation](https://linux.die.net/man/8/pam)
-- [Palo Alto Unit42 – PAM Backdoor Analysis](https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/)
+- [Palo Alto Unit42 – PAM Backdoor
+  Analysis](https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/)

@@ -6,10 +6,13 @@ Quick reference for all major web and API attack classes.
 
 - JWT `alg:none`, weak secret, expired token acceptance
 - OAuth: state CSRF, redirect_uri manipulation, token leakage in referrer
-- Password reset: host header injection in reset link, predictable token, no expiry, concurrent reuse
+- Password reset: host header injection in reset link, predictable token, no
+  expiry, concurrent reuse
 - Session fixation, session riding, session not invalidated on logout
-- Email confirmation bypass: confirmation sent to old email instead of new email → account takeover via SSO
-- Session cookie theft via HTTP request smuggling (CL.TE desync → redirect → cookie exfil)
+- Email confirmation bypass: confirmation sent to old email instead of new email
+  → account takeover via SSO
+- Session cookie theft via HTTP request smuggling (CL.TE desync → redirect →
+  cookie exfil)
 
 ## Authorization
 
@@ -30,7 +33,8 @@ Quick reference for all major web and API attack classes.
 - SSRF: cloud metadata, internal network, localhost
 - Path traversal: `../`, `....//`, upload/download file path abuse
 - Open redirect: unvalidated `next`, `return_url`, `redirect_uri` parameters
-- Parameter pollution: duplicate query/form params, array/scalar collisions, header/value mismatches
+- Parameter pollution: duplicate query/form params, array/scalar collisions,
+  header/value mismatches
 - OS command injection via web application parameters (IP fields, lookup tools)
 
 ## Cross-Site
@@ -56,7 +60,8 @@ Quick reference for all major web and API attack classes.
 ## Advanced
 
 - HTTP request smuggling: CL.TE, TE.CL → session hijack → mass account takeover
-- Cache poisoning: X-Forwarded-Host, X-Original-URL → stored XSS on sensitive pages
+- Cache poisoning: X-Forwarded-Host, X-Original-URL → stored XSS on sensitive
+  pages
 - Subdomain takeover: CNAME to unclaimed cloud asset → authentication bypass
 - WebSocket: missing auth on upgrade, CSWSH
 - Deserialization: Java, PHP, Python pickle, PHP object injection in cookies
@@ -69,7 +74,8 @@ Quick reference for all major web and API attack classes.
 - Exposed CI/CD: Jenkins, CircleCI, GitLab CI without authentication
 - Exposed monitoring: Grafana dashboards with internal metrics and credentials
 - Exposed Kubernetes API: no auth → full cluster access → container RCE
-- Exposed Spring Actuators: /actuator/env leaks secrets, /actuator/heapdump for memory analysis
+- Exposed Spring Actuators: /actuator/env leaks secrets, /actuator/heapdump for
+  memory analysis
 - Exposed admin panels: Jira, Confluence, Phabricator from leaked certificates
 
 ## Credential & Secret Exposure
@@ -85,7 +91,8 @@ Quick reference for all major web and API attack classes.
 
 - Stack traces, DB errors
 - API keys in JS bundles / git history
-- GraphQL introspection on production — mass PII exfil via missing field-level auth
+- GraphQL introspection on production — mass PII exfil via missing field-level
+  auth
 - Backup files: `.bak`, `.old`, `.swp`, `.git/`
 - JWT claims with internal data
 - Memory content disclosure in webmail clients

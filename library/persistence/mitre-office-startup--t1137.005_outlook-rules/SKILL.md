@@ -42,15 +42,25 @@ severity_boost:
 
 # T1137.005 Outlook Rules
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 > **Sub-technique of:** T1137
 
 ## High-Level Description
 
-Adversaries may abuse Microsoft Outlook rules to obtain persistence on a compromised system. Outlook rules allow a user to define automated behavior to manage email messages. A benign rule might, for example, automatically move an email to a particular folder in Outlook if it contains specific words from a specific sender. Malicious Outlook rules can be created that can trigger code execution when an adversary sends a specifically crafted email to that user.
+Adversaries may abuse Microsoft Outlook rules to obtain persistence on a
+compromised system. Outlook rules allow a user to define automated behavior to
+manage email messages. A benign rule might, for example, automatically move an
+email to a particular folder in Outlook if it contains specific words from a
+specific sender. Malicious Outlook rules can be created that can trigger code
+execution when an adversary sends a specifically crafted email to that user.
 
-Once malicious rules have been added to the user’s mailbox, they will be loaded when Outlook is started. Malicious rules will execute when an adversary sends a specifically crafted email to the user.
+Once malicious rules have been added to the user’s mailbox, they will be loaded
+when Outlook is started. Malicious rules will execute when an adversary sends a
+specifically crafted email to the user.
 
 ## Kill Chain Phase
 
@@ -70,7 +80,9 @@ Once malicious rules have been added to the user’s mailbox, they will be loade
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Outlook Rule - Subject Trigger with DeletePermanently Action via COM Object
 
@@ -300,21 +312,33 @@ Remove-Item $tmpScript -ErrorAction SilentlyContinue
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Outlook Rules by examining the target platforms (Windows, Office Suite).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Outlook Rules by examining the target platforms (Windows,
+   Office Suite).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1137.005 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1137.005 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1051 Update Software
 
-For the Outlook methods, blocking macros may be ineffective as the Visual Basic engine used for these features is separate from the macro scripting engine. Microsoft has released patches to try to address each issue. Ensure KB3191938 which blocks Outlook Visual Basic and displays a malicious code warning, KB4011091 which disables custom forms by default, and KB4011162 which removes the legacy Home Page feature, are applied to systems.
+For the Outlook methods, blocking macros may be ineffective as the Visual Basic
+engine used for these features is separate from the macro scripting engine.
+Microsoft has released patches to try to address each issue. Ensure KB3191938
+which blocks Outlook Visual Basic and displays a malicious code warning,
+KB4011091 which disables custom forms by default, and KB4011162 which removes
+the legacy Home Page feature, are applied to systems.
 
 ### M1040 Behavior Prevention on Endpoint
 
-On Windows 10, enable Attack Surface Reduction (ASR) rules to prevent Office applications from creating child processes and from writing potentially malicious executable content to disk.
+On Windows 10, enable Attack Surface Reduction (ASR) rules to prevent Office
+applications from creating child processes and from writing potentially
+malicious executable content to disk.
 
 ## Detection
 
@@ -334,9 +358,13 @@ On Windows 10, enable Attack Surface Reduction (ASR) rules to prevent Office app
 
 ## References
 
-- [Pfammatter - Hidden Inbox Rules](https://blog.compass-security.com/2018/09/hidden-inbox-rules-in-microsoft-exchange/)
-- [Microsoft Detect Outlook Forms](https://docs.microsoft.com/en-us/office365/securitycompliance/detect-and-remediate-outlook-rules-forms-attack)
-- [SilentBreak Outlook Rules](https://silentbreaksecurity.com/malicious-outlook-rules/)
+- [Pfammatter - Hidden Inbox
+  Rules](https://blog.compass-security.com/2018/09/hidden-inbox-rules-in-microsoft-exchange/)
+- [Microsoft Detect Outlook
+  Forms](https://docs.microsoft.com/en-us/office365/securitycompliance/detect-and-remediate-outlook-rules-forms-attack)
+- [SilentBreak Outlook
+  Rules](https://silentbreaksecurity.com/malicious-outlook-rules/)
 - [SensePost NotRuler](https://github.com/sensepost/notruler)
-- [Atomic Red Team - T1137.005](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1137.005)
+- [Atomic Red Team -
+  T1137.005](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1137.005)
 - [MITRE ATT&CK - T1137.005](https://attack.mitre.org/techniques/T1137/005)

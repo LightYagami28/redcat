@@ -6,23 +6,41 @@ tags: [worker]
 
 # Reverse Proxy Misconfiguration
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Reverse proxy misconfigs arise when proxy + app backend disagree on request interpretation — gaps in access control, path normalization, header trust, routing. Enables file disclosure, IP-allowlist bypass, SSRF, WAF evasion, account takeover, and severe cases pre-auth RCE via chained proxy parsing differentials.
+Reverse proxy misconfigs arise when proxy + app backend disagree on request
+interpretation — gaps in access control, path normalization, header trust,
+routing. Enables file disclosure, IP-allowlist bypass, SSRF, WAF evasion,
+account takeover, and severe cases pre-auth RCE via chained proxy parsing
+differentials.
 
 ## Reconnaissance & Detection
 
-- **Identify proxy layer**: check `Server`, `Via`, `X-Cache`, `X-Varnish`, `CF-Ray`, `X-Served-By`, `X-Akamai-*` response headers
-- **Map access-controlled paths**: enumerate endpoints returning 403/401 from proxy vs backend — gaps = bypassable ACL rules
-- **Check IP-conditional behavior**: test whether admin panels, internal APIs, rate limits behave differently for different apparent client IPs
-- **Detect ESI processing**: inject `aaa<!--esi-->bbb<!--esx-->ccc` into reflected params — response shows `aaabbb<!--esx-->ccc` → surrogate processing ESI
-- **Identify Cloudflare protection**: `cf-ray` + `server: cloudflare` headers; try direct origin IP connection to detect IP-only trust
-- **Detect cloud parent domains**: check if cloud service hostnames (`*.amazonaws.com`, `*.azureapi.net`) share parent domain not in PSL
-- **Nginx static analysis**: run `gixy` or `Kyubi` against Nginx config for `alias_traversal` and `add_header_multiline` findings
+- **Identify proxy layer**: check `Server`, `Via`, `X-Cache`, `X-Varnish`,
+  `CF-Ray`, `X-Served-By`, `X-Akamai-*` response headers
+- **Map access-controlled paths**: enumerate endpoints returning 403/401 from
+  proxy vs backend — gaps = bypassable ACL rules
+- **Check IP-conditional behavior**: test whether admin panels, internal APIs,
+  rate limits behave differently for different apparent client IPs
+- **Detect ESI processing**: inject `aaa<!--esi-->bbb<!--esx-->ccc` into
+  reflected params — response shows `aaabbb<!--esx-->ccc` → surrogate processing
+  ESI
+- **Identify Cloudflare protection**: `cf-ray` + `server: cloudflare` headers;
+  try direct origin IP connection to detect IP-only trust
+- **Detect cloud parent domains**: check if cloud service hostnames
+  (`*.amazonaws.com`, `*.azureapi.net`) share parent domain not in PSL
+- **Nginx static analysis**: run `gixy` or `Kyubi` against Nginx config for
+  `alias_traversal` and `add_header_multiline` findings
 
 ## Caido HTTPQL Presets
 
-Pre-imported preset aliases surface this skill's attack surface, detection signals, and exploitability markers in Caido HTTP history. See [references/caido-httpql-presets.md](references/caido-httpql-presets.md) for alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
+Pre-imported preset aliases surface this skill's attack surface, detection
+signals, and exploitability markers in Caido HTTP history. See
+[references/caido-httpql-presets.md](references/caido-httpql-presets.md) for
+alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
 
 ## Exploitation Decision Tree
 
@@ -50,14 +68,31 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 
 ## Methodology
 
-1. **Identify proxy stack** — fingerprint via response headers (`Server`, `Via`, `X-Cache`, `CF-Ray`). Note vendor + version; determines applicable techniques.
-2. **Enumerate access-controlled paths** — request `/swagger.json`, `/openapi.json`, `/status`, `/health`, `/metrics`, `/admin`, `/internal/*`, any 403-returning paths. Record baseline without spoofed headers.
-3. **Test IP header spoofing** — add `X-Forwarded-For: 127.0.0.1`, `X-Real-IP: 127.0.0.1`, `True-Client-IP: 127.0.0.1` to restricted paths. Escalate through RFC 1918 ranges if loopback blocked.
-4. **Test path normalization bypasses** — apply Decision Tree by proxy vendor: Nginx alias traversal, Apache %3F truncation, Tomcat semicolon normalization, backend trim char ACL bypass. Use `bypass-url-parser` for automated URL normalization testing.
-5. **Test ESI injection** — inject `<!--esi-->TEST<!--esx-->` into reflected params. Confirm with cookie theft `<!--esi $(HTTP_COOKIE) -->` if ESI detected.
-6. **Test proxy misrouting** — use OmniOAST Caido plugin to inject OOB callback subdomains in `Host`, `X-Forwarded-For`, `Referer`, `X-Wap-Profile` headers. Observe OOB callbacks for routing-based SSRF.
-7. **Check Cloudflare/CDN shared trust** — origin IP discoverable → attempt cross-tenant WAF bypass via attacker-controlled Cloudflare domain with protections disabled.
-8. **Demonstrate impact** — for each confirmed bypass, access highest-value resource reachable (API schema, admin panel, internal service, user credentials). Document exact request + response.
+1. **Identify proxy stack** — fingerprint via response headers (`Server`, `Via`,
+   `X-Cache`, `CF-Ray`). Note vendor + version; determines applicable
+   techniques.
+2. **Enumerate access-controlled paths** — request `/swagger.json`,
+   `/openapi.json`, `/status`, `/health`, `/metrics`, `/admin`, `/internal/*`,
+   any 403-returning paths. Record baseline without spoofed headers.
+3. **Test IP header spoofing** — add `X-Forwarded-For: 127.0.0.1`, `X-Real-IP:
+   127.0.0.1`, `True-Client-IP: 127.0.0.1` to restricted paths. Escalate through
+   RFC 1918 ranges if loopback blocked.
+4. **Test path normalization bypasses** — apply Decision Tree by proxy vendor:
+   Nginx alias traversal, Apache %3F truncation, Tomcat semicolon normalization,
+   backend trim char ACL bypass. Use `bypass-url-parser` for automated URL
+   normalization testing.
+5. **Test ESI injection** — inject `<!--esi-->TEST<!--esx-->` into reflected
+   params. Confirm with cookie theft `<!--esi $(HTTP_COOKIE) -->` if ESI
+   detected.
+6. **Test proxy misrouting** — use OmniOAST Caido plugin to inject OOB callback
+   subdomains in `Host`, `X-Forwarded-For`, `Referer`, `X-Wap-Profile` headers.
+   Observe OOB callbacks for routing-based SSRF.
+7. **Check Cloudflare/CDN shared trust** — origin IP discoverable → attempt
+   cross-tenant WAF bypass via attacker-controlled Cloudflare domain with
+   protections disabled.
+8. **Demonstrate impact** — for each confirmed bypass, access highest-value
+   resource reachable (API schema, admin panel, internal service, user
+   credentials). Document exact request + response.
 
 > **Adapt to context.** Methodology = preferred starting framework, not rigid checklist. Use target-specific knowledge (architecture, framework, observed behaviour, prior findings) to re-prioritise, skip steps, modify techniques. If documented techniques yield nothing, step back and reason: target's tech stack, unusual behaviours observed, untested attack variations for this vuln class. Generate and test those hypotheses before concluding.
 

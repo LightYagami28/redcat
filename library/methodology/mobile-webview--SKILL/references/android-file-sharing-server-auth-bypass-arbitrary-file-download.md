@@ -2,14 +2,20 @@
 
 ## Overview
 
-Some Android file-sharing apps run local HTTP server (port 2999) for peer-to-peer transfers and implement device auth via a recognized-clients list. Logic error in 404 handling causes server to return HTTP 200 and silently register requesting device as trusted — bypassing auth. Once authenticated, missing `msgid` validation allows any recognized client to retrieve arbitrary files by path or MediaStore ID.
+Some Android file-sharing apps run local HTTP server (port 2999) for
+peer-to-peer transfers and implement device auth via a recognized-clients list.
+Logic error in 404 handling causes server to return HTTP 200 and silently
+register requesting device as trusted — bypassing auth. Once authenticated,
+missing `msgid` validation allows any recognized client to retrieve arbitrary
+files by path or MediaStore ID.
 
 ## Indicators
 
 - App runs HTTP server on port 2999 (detectable via `nmap -p 2999`)
 - Requests to non-existent paths return HTTP 200 with empty body instead of 404
 - App creates open Wi-Fi hotspots with predictable SSIDs
-- Download endpoint accepts `metadataid` parameter with raw filesystem paths, no sanitization
+- Download endpoint accepts `metadataid` parameter with raw filesystem paths, no
+  sanitization
 - `msgid` parameter present but not enforced server-side
 
 ## Exploitation
@@ -106,7 +112,11 @@ echo "Files recovered: $(ls | wc -l)"
 
 ## Key Takeaways
 
-- 404 error handler returns 200 and performs device registration as side effect — classic confused-deputy.
-- Where to look: any Android app running local HTTP server. Focus on port 2999, custom TCP channels (port 55283), apps creating open Wi-Fi hotspots.
-- Sensitive paths: `shared_prefs/Settings.xml` (may contain Wi-Fi password), `databases/mediastore.db`, transfer history.
-- **Severity: P1** — auth bypass + arbitrary file read = unauthenticated access to all data readable by app process, no user interaction.
+- 404 error handler returns 200 and performs device registration as side effect
+  — classic confused-deputy.
+- Where to look: any Android app running local HTTP server. Focus on port 2999,
+  custom TCP channels (port 55283), apps creating open Wi-Fi hotspots.
+- Sensitive paths: `shared_prefs/Settings.xml` (may contain Wi-Fi password),
+  `databases/mediastore.db`, transfer history.
+- **Severity: P1** — auth bypass + arbitrary file read = unauthenticated access
+  to all data readable by app process, no user interaction.

@@ -1,15 +1,25 @@
 # zero-day-response
 
-**Level:** L3 (SOC) | **Category:** Response | **Intent:** `read_only` (monitoring, planning) + `mutating/device_config_change` (control deployment) + `mutating/external_communication` (customer notification)
+**Level:** L3 (SOC) | **Category:** Response | **Intent:** `read_only`
+(monitoring, planning) + `mutating/device_config_change` (control deployment) +
+`mutating/external_communication` (customer notification)
 
-Coordinates compensating controls for confirmed zero-day vulnerabilities where no vendor patch exists. Applies a three-condition classification test to confirm true zero-day status, scopes organizational exposure using an asset inventory scoring model, selects compensating controls, tracks vendor patch timelines, and drives structured executive and customer communications. Nation-state exploitation of the vulnerability automatically escalates all exposure scores to Critical.
+Coordinates compensating controls for confirmed zero-day vulnerabilities where
+no vendor patch exists. Applies a three-condition classification test to confirm
+true zero-day status, scopes organizational exposure using an asset inventory
+scoring model, selects compensating controls, tracks vendor patch timelines, and
+drives structured executive and customer communications. Nation-state
+exploitation of the vulnerability automatically escalates all exposure scores to
+Critical.
 
 ---
 
 ## When to trigger
 
-- Threat intelligence report: no-patch + active exploitation in the wild + you use the affected product
-- CISA KEV addition for a technology in your asset inventory with no vendor patch
+- Threat intelligence report: no-patch + active exploitation in the wild + you
+  use the affected product
+- CISA KEV addition for a technology in your asset inventory with no vendor
+  patch
 - Vendor advisory: critical severity + no patch available + PoC published
 - A PoC-only vulnerability gains confirmed exploitation (status upgrade)
 - ISAC bulletin indicating sector-targeted active exploitation
@@ -26,7 +36,8 @@ All three must be true before activating the zero-day response track:
 3. Your organization uses the affected product version
 ```
 
-If condition 2 is unconfirmed, route to vulnerability-management for standard SLA processing.
+If condition 2 is unconfirmed, route to vulnerability-management for standard
+SLA processing.
 
 ---
 
@@ -56,9 +67,11 @@ If condition 2 is unconfirmed, route to vulnerability-management for standard SL
 
 ## Works with
 
-**Upstream:** Threat intelligence feeds, CISA KEV, vendor advisories, ISAC, CMDB/asset inventory
+**Upstream:** Threat intelligence feeds, CISA KEV, vendor advisories, ISAC,
+CMDB/asset inventory
 
-**Downstream:** `incident-commander` (if active exploitation against your org is confirmed — both agents stay active in parallel)
+**Downstream:** `incident-commander` (if active exploitation against your org is
+confirmed — both agents stay active in parallel)
 
 ---
 

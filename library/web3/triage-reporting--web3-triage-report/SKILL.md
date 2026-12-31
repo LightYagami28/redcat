@@ -5,7 +5,10 @@ description: Bug triage validation system, Immunefi report format, and 20 real p
 
 # TRIAGE, REPORT WRITING & REAL EXAMPLES
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ---
 
@@ -59,7 +62,8 @@ If your bug does not match any impact in scope: **KILL IT.**
 
 Confirm the exact deployed address is in scope on the program page.
 
-If the bug is in Aave, Uniswap, OpenZeppelin, or any external dependency: **KILL IT.**
+If the bug is in Aave, Uniswap, OpenZeppelin, or any external dependency: **KILL
+IT.**
 
 ---
 
@@ -77,11 +81,13 @@ Salvage path: can the bug trigger WITHOUT the admin doing anything unusual?
 
 #### Q5: Is this already known/acknowledged in prior audits?
 
-Find the audit reports for the protocol. Search for "Risk Accepted," "Acknowledged," "Won't Fix."
+Find the audit reports for the protocol. Search for "Risk Accepted,"
+"Acknowledged," "Won't Fix."
 
 If your bug matches a known finding: **KILL IT.**
 
-Edge case: if acknowledged finding + NEW code around it creates a new attack path → that is a new bug, not the acknowledged one. Must prove the new path.
+Edge case: if acknowledged finding + NEW code around it creates a new attack
+path → that is a new bug, not the acknowledged one. Must prove the new path.
 
 ---
 
@@ -96,8 +102,10 @@ If profit < cost: KILL IT.
 
 Example:
 
-- DoS via dust harvest: costs 1 wei USDC + gas, disables yield for $81K TVL → VIABLE.
-- Withdraw-fee arbitrage: fee (0.1%) > diluted yield from attack → NOT profitable → KILL IT.
+- DoS via dust harvest: costs 1 wei USDC + gas, disables yield for $81K TVL →
+  VIABLE.
+- Withdraw-fee arbitrage: fee (0.1%) > diluted yield from attack → NOT
+  profitable → KILL IT.
 
 ---
 
@@ -143,7 +151,8 @@ Total gain: [$X stolen / $Y TVL frozen]
 Viable? [yes/no + reason]
 ```
 
-If you can't fill in steps 1–4 with specific values, the bug is not ready to submit.
+If you can't fill in steps 1–4 with specific values, the bug is not ready to
+submit.
 
 ---
 
@@ -203,7 +212,8 @@ High invalid submission rate → your future reports get lower priority.
 **Target: 70%+ valid submissions.**
 
 Better to submit 3 valid bugs than 10 invalid ones.
-A low-severity honest submission is better for your ratio than an overclaimed invalid one.
+A low-severity honest submission is better for your ratio than an overclaimed
+invalid one.
 
 ---
 
@@ -463,11 +473,15 @@ grep -rn "_disableInitializers()" contracts/
 
 **Bug class:** Access control / Logic error
 
-**Root cause:** `split()` called `_requireOwned(tokenId)` which only checks the token exists — not that `msg.sender` owns it. Any caller could split any token.
+**Root cause:** `split()` called `_requireOwned(tokenId)` which only checks the
+token exists — not that `msg.sender` owns it. Any caller could split any token.
 
-**What the hunter did:** Read `split()`. Noticed `_requireOwned`. Looked up what it does. Found it only checks existence, not ownership. Called `split(victimTokenId, 1)`.
+**What the hunter did:** Read `split()`. Noticed `_requireOwned`. Looked up what
+it does. Found it only checks existence, not ownership. Called
+`split(victimTokenId, 1)`.
 
-**Key insight:** `_requireOwned` ≠ `_checkAuthorized`. Always verify what the access control function ACTUALLY validates, not just what its name implies.
+**Key insight:** `_requireOwned` ≠ `_checkAuthorized`. Always verify what the
+access control function ACTUALLY validates, not just what its name implies.
 
 **Grep:**
 
@@ -482,11 +496,17 @@ grep -rn "_requireOwned\|ownerOf\b" contracts/ -B5 -A5
 
 **Bug class:** Missing guard on sibling function
 
-**Root cause:** `vote()` and `reset()` had `onlyNewEpoch(tokenId)` modifier. `poke()` did not. Called `poke()` unlimited times per epoch to drain FLUX tokens.
+**Root cause:** `vote()` and `reset()` had `onlyNewEpoch(tokenId)` modifier.
+`poke()` did not. Called `poke()` unlimited times per epoch to drain FLUX
+tokens.
 
-**What the hunter did:** Listed all functions in the vote/veNFT system. Saw `vote()` and `reset()` had `onlyNewEpoch`. Checked `poke()` — it didn't. Called poke unlimited times per epoch.
+**What the hunter did:** Listed all functions in the vote/veNFT system. Saw
+`vote()` and `reset()` had `onlyNewEpoch`. Checked `poke()` — it didn't. Called
+poke unlimited times per epoch.
 
-**Key insight:** When you see a modifier on 2 out of 3 sibling functions, the 3rd is the bug. This is the "missing guard on sibling function" pattern — one of the most common Critical findings.
+**Key insight:** When you see a modifier on 2 out of 3 sibling functions, the
+3rd is the bug. This is the "missing guard on sibling function" pattern — one of
+the most common Critical findings.
 
 **Grep:**
 
@@ -501,11 +521,16 @@ grep -rn "function vote\|function poke\|function reset" contracts/ -A2
 
 **Bug class:** Accounting desync
 
-**Root cause:** `startUnstake()` decremented `totalSupply` but `balanceOf(this)` didn't change. `harvest()` computed `yieldAmount = balanceOf(this) - totalSupply` — now larger than real. Phantom yield created from the desync.
+**Root cause:** `startUnstake()` decremented `totalSupply` but `balanceOf(this)`
+didn't change. `harvest()` computed `yieldAmount = balanceOf(this) -
+totalSupply` — now larger than real. Phantom yield created from the desync.
 
-**What the hunter did:** Traced the flow. `startUnstake()` decrements `totalSupply`. `harvest()` computes yield from the difference. After `startUnstake`, the difference is now artificially inflated.
+**What the hunter did:** Traced the flow. `startUnstake()` decrements
+`totalSupply`. `harvest()` computes yield from the difference. After
+`startUnstake`, the difference is now artificially inflated.
 
-**Key insight:** Always trace what `balanceOf(this) - totalSupply` equals in each state transition.
+**Key insight:** Always trace what `balanceOf(this) - totalSupply` equals in
+each state transition.
 
 **Grep:**
 
@@ -520,11 +545,16 @@ grep -rn "balanceOf(address(this)).*-.*total\|total.*-.*balanceOf(address(this))
 
 **Bug class:** Missing validation before array push
 
-**Root cause:** `increaseCollateral()` called `colPools.push(pool)` BEFORE checking `amount > 0`. Depositing 0 pushed the pool entry. Call 5 times → 5 entries for same pool → `getLoanLiquidity` counted it 5×, inflating collateral.
+**Root cause:** `increaseCollateral()` called `colPools.push(pool)` BEFORE
+checking `amount > 0`. Depositing 0 pushed the pool entry. Call 5 times → 5
+entries for same pool → `getLoanLiquidity` counted it 5×, inflating collateral.
 
-**What the hunter did:** Read `increaseCollateral()`. Found `colPools.push(pool)` before the amount check. Deposited 0 five times to inflate collateral count.
+**What the hunter did:** Read `increaseCollateral()`. Found
+`colPools.push(pool)` before the amount check. Deposited 0 five times to inflate
+collateral count.
 
-**Key insight:** Check that array push operations have amount validation BEFORE the push — not after.
+**Key insight:** Check that array push operations have amount validation BEFORE
+the push — not after.
 
 **Grep:**
 
@@ -539,11 +569,16 @@ grep -rn "\.push(" contracts/ -B5
 
 **Bug class:** Off-by-one / boundary condition
 
-**Root cause:** `if (endPeriod > nextClaimablePeriod)` — the equal case (`==`) fell through to the active rewards branch instead of the completed branch. After exiting, attacker could claim infinite rewards.
+**Root cause:** `if (endPeriod > nextClaimablePeriod)` — the equal case (`==`)
+fell through to the active rewards branch instead of the completed branch. After
+exiting, attacker could claim infinite rewards.
 
-**What the hunter did:** Read the delegation period claiming function. Found `>` comparison. Asked "what when equal?" Traced: equal case triggers infinite reward claim loop.
+**What the hunter did:** Read the delegation period claiming function. Found `>`
+comparison. Asked "what when equal?" Traced: equal case triggers infinite reward
+claim loop.
 
-**Key insight:** At EVERY `>` comparison, ask "what when equal?" Boundary conditions are the most common source of off-by-one criticals.
+**Key insight:** At EVERY `>` comparison, ask "what when equal?" Boundary
+conditions are the most common source of off-by-one criticals.
 
 **Grep:**
 
@@ -558,11 +593,15 @@ grep -rn "endPeriod\|exitPeriod\|lastPeriod" contracts/ | grep "[<>][^=]"
 
 **Bug class:** Logic error / Tautology
 
-**Root cause:** `require(sourceAddressesRoot == sourceAddressesRoot)` — comparing a variable to itself. Always true. Non-payment proof verification was bypassed entirely.
+**Root cause:** `require(sourceAddressesRoot == sourceAddressesRoot)` —
+comparing a variable to itself. Always true. Non-payment proof verification was
+bypassed entirely.
 
-**What the hunter did:** Read the non-payment proof validation. Found the tautological comparison. Recognized it as always-true.
+**What the hunter did:** Read the non-payment proof validation. Found the
+tautological comparison. Recognized it as always-true.
 
-**Key insight:** Run a tautology check on every codebase. Any variable compared against itself is a critical bypass.
+**Key insight:** Run a tautology check on every codebase. Any variable compared
+against itself is a critical bypass.
 
 **Grep:**
 
@@ -581,13 +620,21 @@ for l in sys.stdin:
 
 **Bug class:** Non-standard EVM behavior
 
-**Root cause:** On Aurora (custom EVM chain), `delegatecall` to precompile addresses caused balance deduction in the precompile's context — not the caller's. Attacker delegatecalled the precompile: ETH sent to NEAR, but caller's balance unchanged.
+**Root cause:** On Aurora (custom EVM chain), `delegatecall` to precompile
+addresses caused balance deduction in the precompile's context — not the
+caller's. Attacker delegatecalled the precompile: ETH sent to NEAR, but caller's
+balance unchanged.
 
-**What the hunter did:** On a custom EVM chain, tested `delegatecall` to precompile addresses. Found that balance accounting diverged from mainnet Ethereum behavior.
+**What the hunter did:** On a custom EVM chain, tested `delegatecall` to
+precompile addresses. Found that balance accounting diverged from mainnet
+Ethereum behavior.
 
-**Key insight:** On L2s and custom EVMs, test every opcode's behavior — it may differ from mainnet Ethereum. This is especially true for precompiles, gas mechanics, and storage.
+**Key insight:** On L2s and custom EVMs, test every opcode's behavior — it may
+differ from mainnet Ethereum. This is especially true for precompiles, gas
+mechanics, and storage.
 
-**Replicable on:** Any chain with custom precompiles, EVM-Cosmos hybrids, Substrate-based EVMs.
+**Replicable on:** Any chain with custom precompiles, EVM-Cosmos hybrids,
+Substrate-based EVMs.
 
 ---
 
@@ -595,11 +642,16 @@ for l in sys.stdin:
 
 **Bug class:** Cryptography / Missing validation
 
-**Root cause:** `transferWithSig()` did not check if `from` had sufficient balance. If `ecrecover` returned `address(0)` (invalid signature), `from = address(0)` and tokens were minted from the void.
+**Root cause:** `transferWithSig()` did not check if `from` had sufficient
+balance. If `ecrecover` returned `address(0)` (invalid signature), `from =
+address(0)` and tokens were minted from the void.
 
-**What the hunter did:** Read `transferWithSig()`. Checked: is `from` balance validated? No. Checked: if `ecrecover` returns `address(0)`, does it revert? No. Called with invalid signature → minted from zero address.
+**What the hunter did:** Read `transferWithSig()`. Checked: is `from` balance
+validated? No. Checked: if `ecrecover` returns `address(0)`, does it revert? No.
+Called with invalid signature → minted from zero address.
 
-**Key insight:** Always test ecrecover with an invalid signature. The return value must be compared against `address(0)` and must revert.
+**Key insight:** Always test ecrecover with an invalid signature. The return
+value must be compared against `address(0)` and must revert.
 
 **Grep:**
 
@@ -615,11 +667,17 @@ grep -rn "ecrecover\|ECDSA\.recover" contracts/ -A5
 
 **Bug class:** Configuration / Logic error
 
-**Root cause:** Cosmos SDK documentation specifies that `BlockedAddrs` map must include all module accounts. The module account was not in `BlockedAddrs`. Sending tokens to it corrupted chain state and caused a halt.
+**Root cause:** Cosmos SDK documentation specifies that `BlockedAddrs` map must
+include all module accounts. The module account was not in `BlockedAddrs`.
+Sending tokens to it corrupted chain state and caused a halt.
 
-**What the hunter did:** Read the Cosmos SDK documentation. Found the requirement. Read `app.go`. Found the module account was missing from `BlockedAddrs`. Demonstrated the chain halt.
+**What the hunter did:** Read the Cosmos SDK documentation. Found the
+requirement. Read `app.go`. Found the module account was missing from
+`BlockedAddrs`. Demonstrated the chain halt.
 
-**Key insight:** READ THE DOCS. The documentation describes the correct behavior. If the code doesn't match, that's the bug. This is especially true for framework-specific requirements (Cosmos SDK, Anchor, Move runtime).
+**Key insight:** READ THE DOCS. The documentation describes the correct
+behavior. If the code doesn't match, that's the bug. This is especially true for
+framework-specific requirements (Cosmos SDK, Anchor, Move runtime).
 
 ---
 
@@ -627,11 +685,17 @@ grep -rn "ecrecover\|ECDSA\.recover" contracts/ -A5
 
 **Bug class:** Token standards / Deprecated pattern
 
-**Root cause:** DEX wrapper used `safeApprove(router, amountIn)` before a partial swap with no cleanup. Second swap failed with "approve from non-zero to non-zero." First amount locked in wrapper permanently.
+**Root cause:** DEX wrapper used `safeApprove(router, amountIn)` before a
+partial swap with no cleanup. Second swap failed with "approve from non-zero to
+non-zero." First amount locked in wrapper permanently.
 
-**What the hunter did:** Read the DEX wrapper. Found `safeApprove`. Asked: "What happens to leftover approval?" No cleanup. Traced: second call reverts, amount locked.
+**What the hunter did:** Read the DEX wrapper. Found `safeApprove`. Asked: "What
+happens to leftover approval?" No cleanup. Traced: second call reverts, amount
+locked.
 
-**Key insight:** `safeApprove` is deprecated for a reason — it fails if there's a non-zero existing approval. Must call `safeApprove(spender, 0)` after every swap.
+**Key insight:** `safeApprove` is deprecated for a reason — it fails if there's
+a non-zero existing approval. Must call `safeApprove(spender, 0)` after every
+swap.
 
 **Grep:**
 
@@ -646,11 +710,16 @@ grep -rn "safeApprove\b" contracts/ -A8
 
 **Bug class:** Solana-specific / Missing account validation
 
-**Root cause:** `increase_liquidity.rs` used `remaining_accounts[0]` as `TickArrayBitmapExtension` with no validation that it was actually that account. Passing arbitrary account flipped tick bitmap, draining the pool.
+**Root cause:** `increase_liquidity.rs` used `remaining_accounts[0]` as
+`TickArrayBitmapExtension` with no validation that it was actually that account.
+Passing arbitrary account flipped tick bitmap, draining the pool.
 
-**What the hunter did:** On Solana, read `increase_liquidity.rs`. Found `remaining_accounts[0]` used without validation. Passed arbitrary account to flip tick bitmap.
+**What the hunter did:** On Solana, read `increase_liquidity.rs`. Found
+`remaining_accounts[0]` used without validation. Passed arbitrary account to
+flip tick bitmap.
 
-**Key insight:** On Solana, every `remaining_accounts[n]` must be validated with ownership check, discriminator check, or constraint attribute.
+**Key insight:** On Solana, every `remaining_accounts[n]` must be validated with
+ownership check, discriminator check, or constraint attribute.
 
 **Grep (Solana):**
 
@@ -665,11 +734,17 @@ grep -rn "remaining_accounts\[" src/ --include="*.rs" -A5
 
 **Bug class:** Cryptography / Missing deduplication
 
-**Root cause:** `validSignatures++` incremented without deduplication. One malicious validator stuffed its own signature 100× → reached 66% threshold alone, bypassing consensus.
+**Root cause:** `validSignatures++` incremented without deduplication. One
+malicious validator stuffed its own signature 100× → reached 66% threshold
+alone, bypassing consensus.
 
-**What the hunter did:** Read the consensus code. Found `validSignatures++` with no deduplication check. Demonstrated one validator reaching threshold by repeating its signature.
+**What the hunter did:** Read the consensus code. Found `validSignatures++` with
+no deduplication check. Demonstrated one validator reaching threshold by
+repeating its signature.
 
-**Key insight:** Any counter that increases per-signature must check for duplicate signers. `if (seen.has(signer)) continue; seen.add(signer)` is the fix pattern.
+**Key insight:** Any counter that increases per-signature must check for
+duplicate signers. `if (seen.has(signer)) continue; seen.add(signer)` is the fix
+pattern.
 
 **Grep:**
 
@@ -684,11 +759,16 @@ grep -rn "validSignatures++\|signatureCount++" src/ -B5
 
 **Bug class:** Arithmetic / Precision loss
 
-**Root cause:** Protocol supported EURS token (2 decimals). Deposit of 1 wei EURS: `viewRawAmount(1)` → division result rounds to 0 → deposit 0 underlying, receive non-zero LP shares.
+**Root cause:** Protocol supported EURS token (2 decimals). Deposit of 1 wei
+EURS: `viewRawAmount(1)` → division result rounds to 0 → deposit 0 underlying,
+receive non-zero LP shares.
 
-**What the hunter did:** Noted the protocol supported EURS (2 decimals). Ran the calculation manually: 1 wei → 0 underlying after rounding → free LP shares.
+**What the hunter did:** Noted the protocol supported EURS (2 decimals). Ran the
+calculation manually: 1 wei → 0 underlying after rounding → free LP shares.
 
-**Key insight:** For any non-standard decimal token (2, 4, 6 decimals), test edge cases near 0. Division truncates toward zero, which creates deposit-with-0-cost attacks.
+**Key insight:** For any non-standard decimal token (2, 4, 6 decimals), test
+edge cases near 0. Division truncates toward zero, which creates
+deposit-with-0-cost attacks.
 
 **Grep:**
 
@@ -703,11 +783,18 @@ grep -rn "\.decimals()\|EURS\|2.*decimal\|decimals.*2\b" contracts/
 
 **Bug class:** Incomplete path / Fast path skip
 
-**Root cause:** `claimRedemption()` had a fast path: if Transmuter already had funds, it transferred and burned NFT, then returned early. The slow path updated `cumulativeEarmarked`, `_redemptionWeight`, `totalDebt`. Fast path skipped all 3. Phantom debt + stranded collateral.
+**Root cause:** `claimRedemption()` had a fast path: if Transmuter already had
+funds, it transferred and burned NFT, then returned early. The slow path updated
+`cumulativeEarmarked`, `_redemptionWeight`, `totalDebt`. Fast path skipped all
+3. Phantom debt + stranded collateral.
 
-**What the hunter did:** Read `claimRedemption()`. Found `if (transmuter has funds) { transfer; burn; return; }`. Traced which state updates the slow path does that the fast path skips.
+**What the hunter did:** Read `claimRedemption()`. Found `if (transmuter has
+funds) { transfer; burn; return; }`. Traced which state updates the slow path
+does that the fast path skips.
 
-**Key insight:** For every early `return` or fast path: which state updates happen in normal flow but NOT here? The delta is the bug. This is the most common Critical pattern across Immunefi competition reports.
+**Key insight:** For every early `return` or fast path: which state updates
+happen in normal flow but NOT here? The delta is the bug. This is the most
+common Critical pattern across Immunefi competition reports.
 
 **Grep:**
 
@@ -722,11 +809,17 @@ grep -rn "if.*sufficient\|fast.*path\|return\b" contracts/ -B3 -A10
 
 **Bug class:** Oracle manipulation / Flash loan
 
-**Root cause:** Vault's price per full share calculation included a temporary value before it was settled. Flash loan inflated the transient value → manipulated ppfs → borrow against inflated collateral.
+**Root cause:** Vault's price per full share calculation included a temporary
+value before it was settled. Flash loan inflated the transient value →
+manipulated ppfs → borrow against inflated collateral.
 
-**What the hunter did:** Read the vault's `pricePerFullShare` calculation. Found it included a value that could be temporarily inflated. Flash loaned to inflate it, then borrowed against the inflated collateral.
+**What the hunter did:** Read the vault's `pricePerFullShare` calculation. Found
+it included a value that could be temporarily inflated. Flash loaned to inflate
+it, then borrowed against the inflated collateral.
 
-**Key insight:** Any vault with `pricePerFullShare` or `exchangeRate` that is readable AND writable in the same transaction is a flash loan oracle target. Check: can a single transaction inflate then read the rate?
+**Key insight:** Any vault with `pricePerFullShare` or `exchangeRate` that is
+readable AND writable in the same transaction is a flash loan oracle target.
+Check: can a single transaction inflate then read the rate?
 
 ---
 
@@ -734,11 +827,17 @@ grep -rn "if.*sufficient\|fast.*path\|return\b" contracts/ -B3 -A10
 
 **Bug class:** Arithmetic / First depositor inflation
 
-**Root cause:** `convertToShares` had no virtual offset. First depositor could inflate exchange rate: deposit 1 wei → donate 999,999 → next depositor gets 0 shares for 999,999 deposit.
+**Root cause:** `convertToShares` had no virtual offset. First depositor could
+inflate exchange rate: deposit 1 wei → donate 999,999 → next depositor gets 0
+shares for 999,999 deposit.
 
-**What the hunter did:** Read `convertToShares`. No `totalSupply() + 10**decimalsOffset()` virtual offset. Executed the classic first depositor inflation: deposit 1 → donate → victim gets 0.
+**What the hunter did:** Read `convertToShares`. No `totalSupply() +
+10**decimalsOffset()` virtual offset. Executed the classic first depositor
+inflation: deposit 1 → donate → victim gets 0.
 
-**Key insight:** No virtual offset in ERC4626 = first depositor inflation possible. Fix: OpenZeppelin's implementation adds `totalSupply() + 10**_decimalsOffset()` to numerator.
+**Key insight:** No virtual offset in ERC4626 = first depositor inflation
+possible. Fix: OpenZeppelin's implementation adds `totalSupply() +
+10**_decimalsOffset()` to numerator.
 
 **Grep:**
 
@@ -753,11 +852,17 @@ grep -rn "convertToShares\|_convertToShares" contracts/ -A5
 
 **Bug class:** Type system / Non-EVM chain specifics
 
-**Root cause:** On Starknet (Cairo), `account_transfer_partial()` took `felt252` input (which can be negative). Validation `amount >= min_amount` passed even for negative values. `balance - (-X) = balance + X` → infinite balance.
+**Root cause:** On Starknet (Cairo), `account_transfer_partial()` took `felt252`
+input (which can be negative). Validation `amount >= min_amount` passed even for
+negative values. `balance - (-X) = balance + X` → infinite balance.
 
-**What the hunter did:** On Starknet, read `account_transfer_partial()`. Input type is `felt252`. Tested: does validation pass for negative felt252? Yes. `balance - (-X) = balance + X`.
+**What the hunter did:** On Starknet, read `account_transfer_partial()`. Input
+type is `felt252`. Tested: does validation pass for negative felt252? Yes.
+`balance - (-X) = balance + X`.
 
-**Key insight:** On Cairo/Starknet, `felt252` can represent negative values. Any amount validation must check `amount > 0` explicitly, not just `amount >= minimum`.
+**Key insight:** On Cairo/Starknet, `felt252` can represent negative values. Any
+amount validation must check `amount > 0` explicitly, not just `amount >=
+minimum`.
 
 ---
 
@@ -765,11 +870,17 @@ grep -rn "convertToShares\|_convertToShares" contracts/ -A5
 
 **Bug class:** Arithmetic / Type truncation
 
-**Root cause:** `uint16((bigValue * 10_000) / collateral)` — result cast to uint16 without range check. Value 65,537 truncates to 1. Collateral factor validation passed. Deposited $0.003, issued $10,000 LOC.
+**Root cause:** `uint16((bigValue * 10_000) / collateral)` — result cast to
+uint16 without range check. Value 65,537 truncates to 1. Collateral factor
+validation passed. Deposited $0.003, issued $10,000 LOC.
 
-**What the hunter did:** Found `uint16(...)` cast in collateral factor calculation. Calculated: what input produces a value just above 65,535? That value truncates to 1. Passed that input.
+**What the hunter did:** Found `uint16(...)` cast in collateral factor
+calculation. Calculated: what input produces a value just above 65,535? That
+value truncates to 1. Passed that input.
 
-**Key insight:** Any downcast (uint256 → uint16, uint128 → uint64) without a range check is a critical candidate if the result is used for security validation.
+**Key insight:** Any downcast (uint256 → uint16, uint128 → uint64) without a
+range check is a critical candidate if the result is used for security
+validation.
 
 **Grep:**
 
@@ -784,11 +895,17 @@ grep -rn "uint16(\|uint8(\|as u16\|as u8" contracts/ src/
 
 **Bug class:** Arithmetic / Exchange rate manipulation
 
-**Root cause:** Protocol used virtual shares but with too-small virtual offset. Near-empty vault (1 existing share) still allowed exchange rate manipulation when total assets were very low.
+**Root cause:** Protocol used virtual shares but with too-small virtual offset.
+Near-empty vault (1 existing share) still allowed exchange rate manipulation
+when total assets were very low.
 
-**What the hunter did:** Found that virtual shares were present but the offset was small enough that with 1 existing share and very low TVL, the same inflation math still applied.
+**What the hunter did:** Found that virtual shares were present but the offset
+was small enough that with 1 existing share and very low TVL, the same inflation
+math still applied.
 
-**Key insight:** Even WITH virtual shares, very low TVL vaults can still be vulnerable if the virtual offset is too small relative to the token's price. Test at TVL = 1 share.
+**Key insight:** Even WITH virtual shares, very low TVL vaults can still be
+vulnerable if the virtual offset is too small relative to the token's price.
+Test at TVL = 1 share.
 
 ---
 

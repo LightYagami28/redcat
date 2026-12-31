@@ -6,7 +6,10 @@ verified: 2026-07-27
 
 # Triaging Security Alerts
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 Triage is the highest-volume work in security and the least written about. The
 output is a **disposition you can defend later** — most often to someone asking
@@ -32,7 +35,8 @@ care on one alert is care stolen from the next.
   `responding-to-incidents`; triage ends where response begins
 - **Searching for compromise with no alert to start from** — use
   `hunting-threats`; a hunt is hypothesis-driven, triage is queue-driven
-- **Rewriting the rule** — use `engineering-detections` or `writing-sigma-rules`;
+- **Rewriting the rule** — use `engineering-detections` or
+  `writing-sigma-rules`;
   feed your triage findings to it rather than tuning in place mid-queue
 - **Analysing the sample an alert pointed at** — use `analyzing-malware`
 - **Investigating a specific compromised host in depth** — use

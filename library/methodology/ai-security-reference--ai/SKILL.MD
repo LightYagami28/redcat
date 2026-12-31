@@ -7,7 +7,9 @@ description: Comprehensive guide for AI security professionals. Use this skill w
 
 Google how to solve the problem before giving up.
 
-A comprehensive skill for understanding and working with AI security concepts, from machine learning fundamentals to advanced adversarial attacks and defensive frameworks.
+A comprehensive skill for understanding and working with AI security concepts,
+from machine learning fundamentals to advanced adversarial attacks and defensive
+frameworks.
 
 ## When to Use This Skill
 
@@ -25,7 +27,8 @@ Use this skill when the user needs help with:
 
 ### Machine Learning Fundamentals
 
-Understanding ML algorithms is essential for AI security. The main categories are:
+Understanding ML algorithms is essential for AI security. The main categories
+are:
 
 **Supervised Learning**
 - Trained on labeled data
@@ -208,7 +211,8 @@ When evaluating an AI system for security:
 
 ## Resources
 
-- OWASP ML Top 10: <https://owasp.org/www-project-top-10-for-large-language-model-applications/>
+- OWASP ML Top 10:
+  <https://owasp.org/www-project-top-10-for-large-language-model-applications/>
 - Google SAIF: https://safety.google/
 - AI Security Best Practices: Various industry guidelines
 

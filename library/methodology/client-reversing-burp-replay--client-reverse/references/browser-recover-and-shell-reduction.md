@@ -1,11 +1,13 @@
 # Browser Recover And Shell Reduction
 
-Use this file only after the browser request boundary is already real and the next blocker is shell opacity.
+Use this file only after the browser request boundary is already real and the
+next blocker is shell opacity.
 
 ## Owns
 
 - choosing the smallest layer to open
-- deciding whether the task needs semantic explanation, key-operator extraction, or a minimal rebuild
+- deciding whether the task needs semantic explanation, key-operator extraction,
+  or a minimal rebuild
 - preserving black-box reuse when deeper deobfuscation is unnecessary
 
 ## First Layer Selection
@@ -26,11 +28,13 @@ Recover only the critical operator or helper needed to explain the target field.
 
 ### Level B
 
-Recover dispatcher flow plus critical state carriers when operator meaning depends on state flow.
+Recover dispatcher flow plus critical state carriers when operator meaning
+depends on state flow.
 
 ### Level C
 
-Build the smallest verifiable fragment or interpreter only when levels A and B cannot support the next stage.
+Build the smallest verifiable fragment or interpreter only when levels A and B
+cannot support the next stage.
 
 ## Prefer Black-Box Reuse When
 
@@ -46,4 +50,5 @@ Build the smallest verifiable fragment or interpreter only when levels A and B c
 
 ## Completion Standard
 
-Stop recover when the current reduction depth is already enough for runtime fit or validation.
+Stop recover when the current reduction depth is already enough for runtime fit
+or validation.

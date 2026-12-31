@@ -1,10 +1,12 @@
 # IoT UART Console Examples
 
-This file contains practical examples of using the picocom skill for IoT penetration testing.
+This file contains practical examples of using the picocom skill for IoT
+penetration testing.
 
 ## Example 1: Basic Connection and Enumeration
 
-**Scenario**: You have a USB-to-serial adapter connected to an unknown IoT device.
+**Scenario**: You have a USB-to-serial adapter connected to an unknown IoT
+device.
 
 **Steps**:
 
@@ -117,7 +119,8 @@ This file contains practical examples of using the picocom skill for IoT penetra
 
 ## Example 3: Bypassing Login Authentication
 
-**Scenario**: Device boots to a login prompt, but you don't know the credentials.
+**Scenario**: Device boots to a login prompt, but you don't know the
+credentials.
 
 **Method 1: Bootloader modification (if available)**:
 
@@ -210,7 +213,8 @@ echo '* * * * * /bin/sh -c "chmod u+s /bin/sh"' >> /etc/crontab
 
 ## Example 5: Firmware Extraction
 
-**Scenario**: You have root access and want to extract firmware for offline analysis.
+**Scenario**: You have root access and want to extract firmware for offline
+analysis.
 
 **Step 1: Identify flash partitions**:
 
@@ -270,7 +274,8 @@ extract-firmware.sh rootfs.bin
 
 ## Example 6: Establishing Persistence
 
-**Scenario**: You have root access and want to maintain access for further testing.
+**Scenario**: You have root access and want to maintain access for further
+testing.
 
 **Method 1: SSH Access**:
 

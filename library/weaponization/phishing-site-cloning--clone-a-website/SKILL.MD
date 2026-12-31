@@ -7,17 +7,22 @@ description: Clone websites for phishing assessments and social engineering enga
 
 Google how to solve the problem before giving up.
 
-This skill helps you clone websites for authorized phishing assessments and social engineering engagements. Cloning a target website allows you to create realistic phishing pages that match the original site's appearance.
+This skill helps you clone websites for authorized phishing assessments and
+social engineering engagements. Cloning a target website allows you to create
+realistic phishing pages that match the original site's appearance.
 
 ## Prerequisites
 
 - Ensure you have **authorization** for the target website before cloning
-- This should only be used in authorized security assessments, penetration testing engagements, or training environments
+- This should only be used in authorized security assessments, penetration
+  testing engagements, or training environments
 - Never clone websites without explicit permission
 
 ## Method 1: wget (Recommended - Most Reliable)
 
-The `wget` tool is the most widely available and reliable method for cloning websites. It recursively downloads the entire site including HTML, CSS, JavaScript, and images.
+The `wget` tool is the most widely available and reliable method for cloning
+websites. It recursively downloads the entire site including HTML, CSS,
+JavaScript, and images.
 
 ### Basic Command
 
@@ -27,9 +32,12 @@ wget --mirror --page-requisites --convert-links --adjust-extension <URL>
 
 ### What each flag does
 
-- `--mirror`: Enables recursive downloading with infinite depth and time-stamping
-- `--page-requisites`: Downloads all resources needed to display the page (CSS, JS, images)
-- `--convert-links`: Converts links for local viewing (changes absolute URLs to relative)
+- `--mirror`: Enables recursive downloading with infinite depth and
+  time-stamping
+- `--page-requisites`: Downloads all resources needed to display the page (CSS,
+  JS, images)
+- `--convert-links`: Converts links for local viewing (changes absolute URLs to
+  relative)
 - `--adjust-extension`: Adds `.html` extension to files without extensions
 
 ### Serve the cloned site locally
@@ -51,11 +59,13 @@ For convenience, use the bundled script:
 ./scripts/clone-website.sh <URL>
 ```
 
-This script handles the cloning and provides instructions for serving the result.
+This script handles the cloning and provides instructions for serving the
+result.
 
 ## Method 2: goclone (Alternative)
 
-[goclone](https://github.com/imthaghost/goclone) is a Go-based website cloner that can be faster for some sites.
+[goclone](https://github.com/imthaghost/goclone) is a Go-based website cloner
+that can be faster for some sites.
 
 ```bash
 goclone <url>
@@ -68,7 +78,8 @@ go install github.com/imthaghost/goclone@latest
 
 ## Method 3: Social Engineering Toolkit (SET)
 
-[SET](https://github.com/trustedsec/social-engineer-toolkit) is a comprehensive social engineering framework that includes website cloning capabilities.
+[SET](https://github.com/trustedsec/social-engineer-toolkit) is a comprehensive
+social engineering framework that includes website cloning capabilities.
 
 ```bash
 # Clone and run SET
@@ -114,10 +125,13 @@ Modify the login form to capture credentials:
 ## Best Practices
 
 1. **Test locally first**: Always test the cloned site locally before deploying
-2. **Check for broken links**: Use `--convert-links` to ensure internal links work
-3. **Verify assets load**: Check that CSS, JS, and images are properly downloaded
+2. **Check for broken links**: Use `--convert-links` to ensure internal links
+   work
+3. **Verify assets load**: Check that CSS, JS, and images are properly
+   downloaded
 4. **Update timestamps**: Consider modifying HTML timestamps to avoid detection
-5. **Use HTTPS**: For production phishing campaigns, use HTTPS with a valid certificate
+5. **Use HTTPS**: For production phishing campaigns, use HTTPS with a valid
+   certificate
 6. **Keep it minimal**: Only clone what you need to reduce detection risk
 
 ## Troubleshooting
@@ -151,8 +165,10 @@ wget --mirror --page-requisites --convert-links --adjust-extension \
 
 ## Legal and Ethical Considerations
 
-- **Authorization is required**: Only clone websites you have explicit permission to test
+- **Authorization is required**: Only clone websites you have explicit
+  permission to test
 - **Document your authorization**: Keep written proof of authorization
 - **Scope your testing**: Only clone pages within your authorized scope
 - **Respect privacy**: Don't clone sites containing sensitive user data
-- **Follow your engagement rules**: Adhere to the rules of engagement for your assessment
+- **Follow your engagement rules**: Adhere to the rules of engagement for your
+  assessment

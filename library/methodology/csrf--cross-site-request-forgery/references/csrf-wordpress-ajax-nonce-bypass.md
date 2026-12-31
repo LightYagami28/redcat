@@ -1,6 +1,9 @@
 # CSRF on WordPress Profile Update via admin-ajax.php
 
-WordPress `admin-ajax.php` dispatches to registered `wp_ajax_{action}` hooks. When profile update action omits `check_ajax_referer()`, any authenticated user's profile can be modified by visiting malicious page. P2 with ATO escalation when email or recovery fields are modifiable.
+WordPress `admin-ajax.php` dispatches to registered `wp_ajax_{action}` hooks.
+When profile update action omits `check_ajax_referer()`, any authenticated
+user's profile can be modified by visiting malicious page. P2 with ATO
+escalation when email or recovery fields are modifiable.
 
 ## Indicators
 
@@ -15,7 +18,8 @@ WordPress `admin-ajax.php` dispatches to registered `wp_ajax_{action}` hooks. Wh
 2. Intercept profile update POST in Caido.
 3. Identify `action` param value and editable fields.
 4. Replay with nonce removed or randomized — success = CSRF protection absent.
-5. Enumerate other `action` values across `admin-ajax.php` calls; each handler may independently lack protection.
+5. Enumerate other `action` values across `admin-ajax.php` calls; each handler
+   may independently lack protection.
 6. Build auto-submitting HTML PoC.
 
 ## Example Requests
@@ -43,7 +47,8 @@ Content-Type: application/json
 
 ## Validation
 
-**CONFIRM:** Remove nonce param, replay via Caido Replay. `{"success":true}` with no nonce = unprotected.
+**CONFIRM:** Remove nonce param, replay via Caido Replay. `{"success":true}`
+with no nonce = unprotected.
 
 **EXPLOIT:**
 
@@ -70,7 +75,10 @@ Content-Type: application/json
 
 ## Key Takeaways
 
-- `admin-ajax.php` dispatches to many independent handlers — each must call `check_ajax_referer()`. Missing on any one handler = CSRF surface.
-- Enumerate all `action=` values sent to `admin-ajax.php`; replay each without nonce.
+- `admin-ajax.php` dispatches to many independent handlers — each must call
+  `check_ajax_referer()`. Missing on any one handler = CSRF surface.
+- Enumerate all `action=` values sent to `admin-ajax.php`; replay each without
+  nonce.
 - Email/password recovery fields modifiable → full ATO.
-- Fix: `check_ajax_referer('action_nonce', '_wpnonce')` in every `wp_ajax_*` handler; `SameSite=Strict` or `SameSite=Lax` on session cookies.
+- Fix: `check_ajax_referer('action_nonce', '_wpnonce')` in every `wp_ajax_*`
+  handler; `SameSite=Strict` or `SameSite=Lax` on session cookies.

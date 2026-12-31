@@ -1,7 +1,9 @@
 # Android Native Signature Analysis
 
-Use this file when Android sign or crypto logic crosses from Java into JNI or `.so`.
-Only enter this branch after runtime packet checks, Java triage, or hooks show that native analysis is actually needed.
+Use this file when Android sign or crypto logic crosses from Java into JNI or
+`.so`.
+Only enter this branch after runtime packet checks, Java triage, or hooks show
+that native analysis is actually needed.
 
 ## Owns
 

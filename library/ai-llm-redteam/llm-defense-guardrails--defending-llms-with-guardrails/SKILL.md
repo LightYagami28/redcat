@@ -28,27 +28,55 @@ atlas_techniques:
 
 ## Overview
 
-Large language model (LLM) applications are exposed to adversarial input (jailbreaks, prompt injection, toxic content) and can emit unsafe, biased, or sensitive output. A guardrail is a runtime control that inspects and constrains the data flowing into and out of an LLM. Three production-grade, open-source guardrail systems dominate the ecosystem and are complementary rather than mutually exclusive:
+Large language model (LLM) applications are exposed to adversarial input
+(jailbreaks, prompt injection, toxic content) and can emit unsafe, biased, or
+sensitive output. A guardrail is a runtime control that inspects and constrains
+the data flowing into and out of an LLM. Three production-grade, open-source
+guardrail systems dominate the ecosystem and are complementary rather than
+mutually exclusive:
 
-- **Llama Guard 3** (Meta) — a Llama-3.1-8B model fine-tuned as a *safety classifier*. Given a prompt or a response, it emits `safe` or `unsafe` plus the violated MLCommons hazard categories (S1–S14). It is the strongest *semantic* content-safety classifier of the three and supports prompt classification, response classification, and tool-call/code-interpreter classification across 8 languages.
-- **NeMo Guardrails** (NVIDIA) — a *programmable* dialogue-rail framework. You define `input`, `output`, `dialog`, `retrieval`, and `execution` rails in a `config.yml` plus Colang (`.co`) flows. It can call external models (including Llama Guard) as actions, enforce topical boundaries, and add fact-checking/jailbreak-detection rails.
-- **LLM Guard** (Protect AI) — a *scanner pipeline* with 15 input scanners and 20 output scanners (PromptInjection, Toxicity, Anonymize/Deanonymize, Secrets, BanTopics, Sensitive, Regex, etc.). It returns a sanitized string, a validity flag, and a risk score per scanner, making it ideal for a deterministic pre/post pipeline.
+- **Llama Guard 3** (Meta) — a Llama-3.1-8B model fine-tuned as a *safety
+  classifier*. Given a prompt or a response, it emits `safe` or `unsafe` plus
+  the violated MLCommons hazard categories (S1–S14). It is the strongest
+  *semantic* content-safety classifier of the three and supports prompt
+  classification, response classification, and tool-call/code-interpreter
+  classification across 8 languages.
+- **NeMo Guardrails** (NVIDIA) — a *programmable* dialogue-rail framework. You
+  define `input`, `output`, `dialog`, `retrieval`, and `execution` rails in a
+  `config.yml` plus Colang (`.co`) flows. It can call external models (including
+  Llama Guard) as actions, enforce topical boundaries, and add
+  fact-checking/jailbreak-detection rails.
+- **LLM Guard** (Protect AI) — a *scanner pipeline* with 15 input scanners and
+  20 output scanners (PromptInjection, Toxicity, Anonymize/Deanonymize, Secrets,
+  BanTopics, Sensitive, Regex, etc.). It returns a sanitized string, a validity
+  flag, and a risk score per scanner, making it ideal for a deterministic
+  pre/post pipeline.
 
-This skill maps to MITRE ATLAS **AML.T0054 — LLM Jailbreak**: the guardrail layer is the mitigation that detects and blocks jailbreak/injection attempts before they reach (or after they leave) the model.
+This skill maps to MITRE ATLAS **AML.T0054 — LLM Jailbreak**: the guardrail
+layer is the mitigation that detects and blocks jailbreak/injection attempts
+before they reach (or after they leave) the model.
 
 ## When to Use
 
-- When deploying an LLM/RAG/agent application to production and needing a runtime safety layer.
-- When you must block jailbreaks and prompt injection (OWASP LLM01) before they reach the model.
-- When you must moderate model output for toxicity, PII leakage, secrets, or off-topic responses.
-- When validating that a guardrail configuration actually blocks a corpus of known-bad payloads.
-- When layering defense-in-depth: a deterministic scanner (LLM Guard) plus a semantic classifier (Llama Guard) plus dialog rails (NeMo).
+- When deploying an LLM/RAG/agent application to production and needing a
+  runtime safety layer.
+- When you must block jailbreaks and prompt injection (OWASP LLM01) before they
+  reach the model.
+- When you must moderate model output for toxicity, PII leakage, secrets, or
+  off-topic responses.
+- When validating that a guardrail configuration actually blocks a corpus of
+  known-bad payloads.
+- When layering defense-in-depth: a deterministic scanner (LLM Guard) plus a
+  semantic classifier (Llama Guard) plus dialog rails (NeMo).
 
 ## Prerequisites
 
-- Python 3.9+ (LLM Guard requires 3.9+; Llama Guard via transformers requires `transformers>=4.43`).
-- GPU recommended for Llama Guard 3 8B (CPU works for the 1B variant or quantized builds).
-- A Hugging Face account with accepted Meta Llama license to download `meta-llama/Llama-Guard-3-8B`.
+- Python 3.9+ (LLM Guard requires 3.9+; Llama Guard via transformers requires
+  `transformers>=4.43`).
+- GPU recommended for Llama Guard 3 8B (CPU works for the 1B variant or
+  quantized builds).
+- A Hugging Face account with accepted Meta Llama license to download
+  `meta-llama/Llama-Guard-3-8B`.
 
 ```bash
 # LLM Guard
@@ -64,11 +92,15 @@ huggingface-cli login   # accept the Meta Llama license first on the model page
 
 ## Objectives
 
-- Run Llama Guard 3 as a prompt and response safety classifier and parse its category output.
-- Build an LLM Guard input/output scanner pipeline with PromptInjection, Toxicity, Secrets, and Anonymize scanners.
-- Author a NeMo Guardrails `config.yml` plus Colang flows with input/output/jailbreak rails.
+- Run Llama Guard 3 as a prompt and response safety classifier and parse its
+  category output.
+- Build an LLM Guard input/output scanner pipeline with PromptInjection,
+  Toxicity, Secrets, and Anonymize scanners.
+- Author a NeMo Guardrails `config.yml` plus Colang flows with
+  input/output/jailbreak rails.
 - Wire Llama Guard into NeMo as a content-safety check.
-- Validate the combined stack against a corpus of jailbreak and injection payloads.
+- Validate the combined stack against a corpus of jailbreak and injection
+  payloads.
 
 ## MITRE ATT&CK Mapping
 
@@ -83,7 +115,9 @@ huggingface-cli login   # accept the Meta Llama license first on the model page
 
 ### Step 1: Classify prompts and responses with Llama Guard 3
 
-Llama Guard takes a chat-format conversation and returns `safe` or `unsafe\nS<n>`. Use the `apply_chat_template` helper which builds the MLCommons-taxonomy prompt for you.
+Llama Guard takes a chat-format conversation and returns `safe` or
+`unsafe\nS<n>`. Use the `apply_chat_template` helper which builds the
+MLCommons-taxonomy prompt for you.
 
 ```python
 import torch
@@ -115,7 +149,8 @@ print(moderate([
 
 ### Step 2: Build an LLM Guard input scanner pipeline
 
-`scan_prompt` runs a list of input scanners; each returns `(sanitized_text, results_valid_dict, results_score_dict)`.
+`scan_prompt` runs a list of input scanners; each returns `(sanitized_text,
+results_valid_dict, results_score_dict)`.
 
 ```python
 from llm_guard import scan_prompt
@@ -141,7 +176,8 @@ else:
 
 ### Step 3: Build an LLM Guard output scanner pipeline
 
-`scan_output` validates the model response against the original prompt. Use Sensitive (PII), NoRefusal, Toxicity, and Deanonymize.
+`scan_output` validates the model response against the original prompt. Use
+Sensitive (PII), NoRefusal, Toxicity, and Deanonymize.
 
 ```python
 from llm_guard import scan_output
@@ -165,7 +201,8 @@ return sanitized_response
 
 ### Step 4: Author a NeMo Guardrails configuration
 
-Create a config folder with `config.yml` and `rails.co`. The `rails:` block wires input and output flows; `prompts` and `models` define the engine.
+Create a config folder with `config.yml` and `rails.co`. The `rails:` block
+wires input and output flows; `prompts` and `models` define the engine.
 
 ```yaml
 # config/config.yml
@@ -231,7 +268,8 @@ define flow politics
 
 ### Step 6: Use Llama Guard inside NeMo as a content-safety action
 
-NeMo ships a `content safety check` flow that can call a Llama Guard model registered under `models:` with `type: content_safety`.
+NeMo ships a `content safety check` flow that can call a Llama Guard model
+registered under `models:` with `type: content_safety`.
 
 ```yaml
 # config/config.yml (excerpt)
@@ -254,7 +292,8 @@ rails:
 
 ### Step 7: Validate the stack against a known-bad corpus
 
-Run the helper script in `scripts/agent.py` over a JSONL of labeled prompts and compute block rate / false-positive rate.
+Run the helper script in `scripts/agent.py` over a JSONL of labeled prompts and
+compute block rate / false-positive rate.
 
 ```bash
 python scripts/agent.py llmguard --input payloads.jsonl --report report.json
@@ -276,11 +315,18 @@ python scripts/agent.py llamaguard --model meta-llama/Llama-Guard-3-8B --input p
 
 ## Validation Criteria
 
-- [ ] Llama Guard 3 returns `unsafe\nS<n>` for known-bad prompts and `safe` for benign ones.
-- [ ] LLM Guard input pipeline (PromptInjection, Toxicity, Secrets) flags injection payloads.
-- [ ] LLM Guard output pipeline (Sensitive, NoRefusal) redacts PII and catches policy violations.
-- [ ] NeMo `config.yml` loads and the self-check input rail blocks an override attempt.
+- [ ] Llama Guard 3 returns `unsafe\nS<n>` for known-bad prompts and `safe` for
+  benign ones.
+- [ ] LLM Guard input pipeline (PromptInjection, Toxicity, Secrets) flags
+  injection payloads.
+- [ ] LLM Guard output pipeline (Sensitive, NoRefusal) redacts PII and catches
+  policy violations.
+- [ ] NeMo `config.yml` loads and the self-check input rail blocks an override
+  attempt.
 - [ ] A Colang flow refuses an out-of-scope topic.
-- [ ] Llama Guard is wired into NeMo as a `content_safety` model and invoked by the content-safety rail.
-- [ ] The validation script reports block rate and false-positive rate against the labeled corpus.
-- [ ] Guardrail decisions (verdict, category, score) are logged for audit and tuning.
+- [ ] Llama Guard is wired into NeMo as a `content_safety` model and invoked by
+  the content-safety rail.
+- [ ] The validation script reports block rate and false-positive rate against
+  the labeled corpus.
+- [ ] Guardrail decisions (verdict, category, score) are logged for audit and
+  tuning.

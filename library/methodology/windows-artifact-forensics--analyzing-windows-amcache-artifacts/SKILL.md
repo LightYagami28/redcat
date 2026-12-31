@@ -28,23 +28,38 @@ nist_csf:
 
 # Analyzing Windows Amcache Artifacts
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
-- Determining which programs have existed or executed on a Windows system during incident response
-- Correlating SHA-1 hashes from Amcache against known malware databases (VirusTotal, CIRCL, MISP)
-- Building an application installation and execution timeline for forensic investigations
-- Identifying deleted executables that leave traces in Amcache even after file removal
-- Investigating insider threats by documenting which portable or unauthorized applications were present
-- Analyzing driver loading history to detect rootkits or malicious kernel modules
+- Determining which programs have existed or executed on a Windows system during
+  incident response
+- Correlating SHA-1 hashes from Amcache against known malware databases
+  (VirusTotal, CIRCL, MISP)
+- Building an application installation and execution timeline for forensic
+  investigations
+- Identifying deleted executables that leave traces in Amcache even after file
+  removal
+- Investigating insider threats by documenting which portable or unauthorized
+  applications were present
+- Analyzing driver loading history to detect rootkits or malicious kernel
+  modules
 
-**Do not use** as sole proof of program execution. Amcache proves file existence and metadata registration, but ShimCache (AppCompatCache) and Prefetch provide stronger execution evidence. Use all three artifacts together for conclusive analysis.
+**Do not use** as sole proof of program execution. Amcache proves file existence
+and metadata registration, but ShimCache (AppCompatCache) and Prefetch provide
+stronger execution evidence. Use all three artifacts together for conclusive
+analysis.
 
 ## Prerequisites
 
-- A forensic image or live triage copy of `C:\Windows\appcompat\Programs\Amcache.hve` (and associated `.LOG1`, `.LOG2` transaction logs)
-- Eric Zimmerman's AmcacheParser (`AmcacheParser.exe`) downloaded from <https://ericzimmerman.github.io/>
+- A forensic image or live triage copy of
+  `C:\Windows\appcompat\Programs\Amcache.hve` (and associated `.LOG1`, `.LOG2`
+  transaction logs)
+- Eric Zimmerman's AmcacheParser (`AmcacheParser.exe`) downloaded from
+  <https://ericzimmerman.github.io/>
 - Eric Zimmerman's Timeline Explorer for viewing parsed CSV output
 - Optionally: Registry Explorer for manual hive inspection
 - A SHA-1 whitelist of known-good executables (e.g., NSRL hashset) for filtering
@@ -73,7 +88,9 @@ copy "E:\Windows\appcompat\Programs\Amcache.hve.LOG1" D:\Evidence\
 copy "E:\Windows\appcompat\Programs\Amcache.hve.LOG2" D:\Evidence\
 ```
 
-Always collect the transaction log files (`.LOG1`, `.LOG2`) alongside the hive. AmcacheParser replays uncommitted transactions from these logs to recover the most complete data.
+Always collect the transaction log files (`.LOG1`, `.LOG2`) alongside the hive.
+AmcacheParser replays uncommitted transactions from these logs to recover the
+most complete data.
 
 ### Step 2: Parse Amcache with AmcacheParser
 
@@ -106,7 +123,8 @@ AmcacheParser produces multiple CSV files in the output directory:
 
 ### Step 3: Analyze File Entries for Suspicious Programs
 
-Open the `AssociatedFileEntries.csv` in Timeline Explorer and examine key columns:
+Open the `AssociatedFileEntries.csv` in Timeline Explorer and examine key
+columns:
 
 ```text
 Key columns to review:
@@ -203,7 +221,9 @@ Key columns in DriverBinaries:
 - SHA1               : Hash of the driver binary
 ```
 
-Filter for `DriverInBox = false` and `DriverSigned = false` to find unsigned third-party drivers that may be rootkits or vulnerable drivers used in BYOVD (Bring Your Own Vulnerable Driver) attacks.
+Filter for `DriverInBox = false` and `DriverSigned = false` to find unsigned
+third-party drivers that may be rootkits or vulnerable drivers used in BYOVD
+(Bring Your Own Vulnerable Driver) attacks.
 
 ### Step 7: Build a Timeline from Amcache Data
 
@@ -239,12 +259,17 @@ Combine Amcache data with other artifacts for a comprehensive timeline:
 
 ## Verification
 
-- [ ] Amcache.hve and transaction logs (LOG1, LOG2) were collected from the forensic image
+- [ ] Amcache.hve and transaction logs (LOG1, LOG2) were collected from the
+  forensic image
 - [ ] AmcacheParser produced all expected CSV output files without errors
-- [ ] SHA-1 hashes were extracted and checked against VirusTotal or CIRCL hashlookup
-- [ ] Unsigned executables in suspicious paths have been flagged for further analysis
+- [ ] SHA-1 hashes were extracted and checked against VirusTotal or CIRCL
+  hashlookup
+- [ ] Unsigned executables in suspicious paths have been flagged for further
+  analysis
 - [ ] Program entries show all software installations within the incident window
 - [ ] Driver binaries have been checked for unsigned or out-of-box entries
-- [ ] LinkDate vs. FileKeyLastWriteTimestamp comparison has been performed to detect timestomping
-- [ ] Amcache findings are correlated with Prefetch and ShimCache for execution confirmation
+- [ ] LinkDate vs. FileKeyLastWriteTimestamp comparison has been performed to
+  detect timestomping
+- [ ] Amcache findings are correlated with Prefetch and ShimCache for execution
+  confirmation
 - [ ] Final timeline integrates Amcache data with other forensic artifacts

@@ -10,7 +10,8 @@ metadata:
 
 **放弃之前，先谷歌一下如何解决这个问题。**
 
-katana 是 ProjectDiscovery 出品的下一代 Web 爬虫框架。核心优势：**JavaScript 解析**（发现动态端点）+ **Headless 模式**（渲染 SPA）+ **管道友好** + **表单自动填充**。
+katana 是 ProjectDiscovery 出品的下一代 Web 爬虫框架。核心优势：**JavaScript 解析**（发现动态端点）+
+**Headless 模式**（渲染 SPA）+ **管道友好** + **表单自动填充**。
 
 项目地址：<https://github.com/projectdiscovery/katana>
 

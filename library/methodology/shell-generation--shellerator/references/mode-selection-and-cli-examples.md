@@ -34,7 +34,8 @@ shellerator -b -t nc -lp 5555
 shellerator -w -t php
 ```
 
-If required options are omitted, shellerator opens TUI flow and prompts interactively.
+If required options are omitted, shellerator opens TUI flow and prompts
+interactively.
 
 ## Mode Selection Guide
 

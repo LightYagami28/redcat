@@ -5,11 +5,17 @@ description: White-box source code audit methodology for bug bounty and penetrat
 
 # Code Review Methodology
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Overview
 
-White-box code review finds vulnerabilities black-box testing misses — logic flaws, auth gaps, insecure defaults, and subtle injection sinks in less-tested code paths. This methodology covers the full pipeline from codebase mapping to finding extraction.
+White-box code review finds vulnerabilities black-box testing misses — logic
+flaws, auth gaps, insecure defaults, and subtle injection sinks in less-tested
+code paths. This methodology covers the full pipeline from codebase mapping to
+finding extraction.
 
 ## Phase 0: Recon — Map the Codebase
 
@@ -89,7 +95,9 @@ grep -rn "f\"SELECT\|f'SELECT\|\+ \"SELECT\|\`SELECT\|\"SELECT\|\+ 'SELECT\|form
 grep -rn "%s\|%d\|%f" --include="*.py" 2>/dev/null | grep -i "select\|insert\|update\|delete" 2>/dev/null
 ```
 
-**Detection:** Look for string concatenation or f-strings in SQL queries. Safe patterns use `?` placeholders (psycopg2), `%s` (mysql-connector with params tuple), or ORM methods without `.raw()`.
+**Detection:** Look for string concatenation or f-strings in SQL queries. Safe
+patterns use `?` placeholders (psycopg2), `%s` (mysql-connector with params
+tuple), or ORM methods without `.raw()`.
 
 ### NoSQL Injection
 
@@ -98,7 +106,8 @@ grep -rn "\$where\|\$ne\|\$gt\|\$regex\|\$nin\|\$or\|\$and" --include="*.{js,ts}
 grep -rn "findOne\|findByIdAndUpdate\|findByIdAndDelete\|updateOne" --include="*.{js,ts}" 2>/dev/null
 ```
 
-**Detection:** User input passed directly into MongoDB query operators without sanitization or type checking.
+**Detection:** User input passed directly into MongoDB query operators without
+sanitization or type checking.
 
 ### Command Injection
 
@@ -109,7 +118,8 @@ grep -rn "Runtime\.getRuntime\(\)\.exec\|ProcessBuilder\|Process.start" --includ
 grep -rn "exec\.Command\|exec\.Output\|os/exec" --include="*.go" 2>/dev/null
 ```
 
-**Detection:** User input passed to shell execution functions without strict allowlist validation.
+**Detection:** User input passed to shell execution functions without strict
+allowlist validation.
 
 ### Server-Side Template Injection
 
@@ -170,7 +180,8 @@ grep -rn "unserialize\|deserialize" --include="*.{js,ts,rb}" 2>/dev/null
 grep -rn "BinaryFormatter\|LosFormatter\|NetDataContractSerializer\|JavaScriptSerializer\|XmlSerializer" --include="*.cs" 2>/dev/null
 ```
 
-**Validation:** If found, craft a PoC payload and test against a development instance if available.
+**Validation:** If found, craft a PoC payload and test against a development
+instance if available.
 
 ## Phase 5: Path Traversal & File Operations
 
@@ -181,7 +192,8 @@ grep -rn "os\.path\.join\|path\.join\|Path(" --include="*.{py,js,ts}" 2>/dev/nul
 grep -rn "../\|..\\\\|%2e%2e" --include="*.{py,js,ts}" 2>/dev/null
 ```
 
-**Detection:** User-supplied filename consumed by file operations without resolving to a safe base directory.
+**Detection:** User-supplied filename consumed by file operations without
+resolving to a safe base directory.
 
 ## Phase 6: SSRF
 
@@ -192,7 +204,8 @@ grep -rn "redirect\|proxy\|forward\|webhook\|callback_url\|return_url\|webhook_u
   --include="*.{py,js,ts}" 2>/dev/null
 ```
 
-**Detection:** URL from user input passed to HTTP client without allowlist validation.
+**Detection:** URL from user input passed to HTTP client without allowlist
+validation.
 
 ## Phase 7: Crypto & Auth Flaws
 
@@ -234,7 +247,8 @@ grep -rn "Object\.assign\|_.merge\|_.extend\|\.assign\b\|\.merge\|\.cloneDeep\|\
 grep -rn "__proto__\|constructor\.prototype" --include="*.{js,ts}" 2>/dev/null
 ```
 
-**Detection:** Recursive merge/set operations on untrusted objects without `hasOwnProperty` checks.
+**Detection:** Recursive merge/set operations on untrusted objects without
+`hasOwnProperty` checks.
 
 ## Phase 10: Mobile / APK Specific
 
@@ -331,7 +345,12 @@ fixed code snippet
 
 ## Related Skills
 
-- `code-patch` — once this audit confirms a finding, hand the location and vuln class to `code-patch` to generate a minimal, tested fix.
-- `/code-audit` command — the slash entry point that drives this methodology over a path (`/code-audit [path] [--mode quick|full]`).
-- `hunt-sqli`, `hunt-xss`, `hunt-ssrf`, `hunt-idor`, `hunt-deserialization`, `hunt-rce` — class-specific hunt skills that deepen exploitation and PoC construction once a grep sink here flags a candidate.
-- `report-writing` — turn confirmed findings into submission-ready reports with CVSS and remediation.
+- `code-patch` — once this audit confirms a finding, hand the location and vuln
+  class to `code-patch` to generate a minimal, tested fix.
+- `/code-audit` command — the slash entry point that drives this methodology
+  over a path (`/code-audit [path] [--mode quick|full]`).
+- `hunt-sqli`, `hunt-xss`, `hunt-ssrf`, `hunt-idor`, `hunt-deserialization`,
+  `hunt-rce` — class-specific hunt skills that deepen exploitation and PoC
+  construction once a grep sink here flags a candidate.
+- `report-writing` — turn confirmed findings into submission-ready reports with
+  CVSS and remediation.

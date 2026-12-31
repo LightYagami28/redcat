@@ -2,14 +2,22 @@
 
 ## Overview
 
-User-controlled data reflected inside `<script type="...">` tag — `</script>` injection terminates block regardless of `type`. Combined w/ CSP bypass via JSONP endpoint on CSP-whitelisted subdomain (using path-traversal in `callback` for property-access chains) and DOM clobbering → arbitrary DOM method invocation via Same Origin Method Execution (SOME). Result: self-propagating stored XSS worm.
+User-controlled data reflected inside `<script type="...">` tag — `</script>`
+injection terminates block regardless of `type`. Combined w/ CSP bypass via
+JSONP endpoint on CSP-whitelisted subdomain (using path-traversal in `callback`
+for property-access chains) and DOM clobbering → arbitrary DOM method invocation
+via Same Origin Method Execution (SOME). Result: self-propagating stored XSS
+worm.
 
 ## Indicators of Vulnerability
 
-- User input stored/rendered inside `<script type="...">` regardless of non-standard `type`
-- App CSP includes wildcard subdomain (`*.example.com`) w/ subdomain hosting JSONP accepting `callback`
+- User input stored/rendered inside `<script type="...">` regardless of
+  non-standard `type`
+- App CSP includes wildcard subdomain (`*.example.com`) w/ subdomain hosting
+  JSONP accepting `callback`
 - JSONP `callback` permits forward-slash
-- App has intent-style endpoints (`/intent/retweet`, `/oauth/authorize`) performing state-changing actions when form submitted
+- App has intent-style endpoints (`/intent/retweet`, `/oauth/authorize`)
+  performing state-changing actions when form submitted
 - HTML tag stripping confused by malformed/nested tags
 
 ## Exploitation Methodology
@@ -112,7 +120,8 @@ Content-Type: application/javascript
 
 ## Validation
 
-**CONFIRM** — Inject `</script><b>PROBE_MARKER</b>` in stored text field. View as another user — bold renders = confirmed.
+**CONFIRM** — Inject `</script><b>PROBE_MARKER</b>` in stored text field. View
+as another user — bold renders = confirmed.
 
 ```bash
 curl -s "https://syndication.target.example.com/timeline/profile?callback=__twttr/alert;user_id=1"
@@ -121,8 +130,13 @@ curl -s "https://syndication.target.example.com/timeline/profile?callback=__twtt
 
 ## Key Takeaways
 
-- HTML parsers terminate `<script>` on any `</script` sequence — `type` attribute irrelevant.
-- JSONP endpoints on CSP-whitelisted subdomains allowing `/` in callback = CSP-compliant script load invoking arbitrary DOM methods.
-- DOM clobbering (element `id` attrs matching expected global variable names) is prerequisite-free way to satisfy callback prefix requirements.
-- SOME allows form submissions w/o arbitrary JS eval — enables state-changing actions (retweets, OAuth authorizations).
-- Worm propagation achievable when stored XSS triggers resharing — single payload spreads to every viewer.
+- HTML parsers terminate `<script>` on any `</script` sequence — `type`
+  attribute irrelevant.
+- JSONP endpoints on CSP-whitelisted subdomains allowing `/` in callback =
+  CSP-compliant script load invoking arbitrary DOM methods.
+- DOM clobbering (element `id` attrs matching expected global variable names) is
+  prerequisite-free way to satisfy callback prefix requirements.
+- SOME allows form submissions w/o arbitrary JS eval — enables state-changing
+  actions (retweets, OAuth authorizations).
+- Worm propagation achievable when stored XSS triggers resharing — single
+  payload spreads to every viewer.

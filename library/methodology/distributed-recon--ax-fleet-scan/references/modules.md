@@ -2,8 +2,10 @@
 
 Source: <https://ax.attacksurge.com/fundamentals/scans/modules>
 
-A **module** tells `ax scan` how to run one tool across the fleet. Modules are JSON
-files in **`~/.axiom/modules/`** containing the bash command(s) to execute. You select
+A **module** tells `ax scan` how to run one tool across the fleet. Modules are
+JSON
+files in **`~/.axiom/modules/`** containing the bash command(s) to execute. You
+select
 one with `-m <module>` (the filename without `.json`).
 
 List installed modules:
@@ -14,10 +16,12 @@ ax scan --list
 
 ## Two module types
 
-- **Simple modules** — a bash command (loops/sub-shells allowed, as long as it is valid
+- **Simple modules** — a bash command (loops/sub-shells allowed, as long as it
+  is valid
   JSON). `ax scan` splits the *input file* across the fleet and runs the command on each
   instance's shard.
-- **One-Shot modules** — for threading any binary/script. If the module command contains
+- **One-Shot modules** — for threading any binary/script. If the module command
+  contains
   `_target_` or `_safe-target_`, `ax scan` runs it as a One-Shot module automatically
   (unless `--disable-oneshot`).
 
@@ -34,7 +38,8 @@ ax scan --list
 
 ## Commonly shipped modules (tool ↔ `-m` name)
 
-These wrap standard recon/scan tools. Exact inventory depends on the image baked by
+These wrap standard recon/scan tools. Exact inventory depends on the image baked
+by
 `ax build`; run `ax scan --list` to see what's actually installed.
 
 | Module | Tool | Typical use |
@@ -63,8 +68,10 @@ ax scan ips.txt      -m nmap -p- -sV -T4 -v --open -oA portscan --spinup 10
 
 - `-m <module>` selects the module; `-o <file>` is the merged output (nmap-style
   `-oG/-oX/-oA` pass straight through to nmap).
-- Extra tool args after the module (`-p- -sV -T4`) are forwarded to the underlying tool.
-- `--spinup <n>` launches `n` instances *just for this scan*. Treat `n` as the cost
+- Extra tool args after the module (`-p- -sV -T4`) are forwarded to the
+  underlying tool.
+- `--spinup <n>` launches `n` instances *just for this scan*. Treat `n` as the
+  cost
   multiplier — run `scripts/ax-budget-guard.sh -n <n> ...` first.
 
 ## Writing a custom module (shape)
@@ -80,39 +87,56 @@ A module is JSON describing the command and output extension, e.g.:
 ]
 ```
 
-`input` / `output` are the per-instance shard paths `ax scan` fills in. Validate JSON
-before use — an invalid module silently breaks the distributed run. Keep custom modules
+`input` / `output` are the per-instance shard paths `ax scan` fills in. Validate
+JSON
+before use — an invalid module silently breaks the distributed run. Keep custom
+modules
 in `~/.axiom/modules/` and confirm with `ax scan --list`.
 
 ### ⚠️ Gotcha: extra-arg injection vs literal `|` in a module command
 
-`ax scan`'s `add_extra_args()` (in `axiom-scan`) decides where to splice any extra CLI
-args you pass (e.g. `-t 25 -maxtime 120`). Historically it **split the command on `|`**
-(`IFS="|"`) and injected args after the first pipe-piece — which corrupted any command
+`ax scan`'s `add_extra_args()` (in `axiom-scan`) decides where to splice any
+extra CLI
+args you pass (e.g. `-t 25 -maxtime 120`). Historically it **split the command
+on `|`**
+(`IFS="|"`) and injected args after the first pipe-piece — which corrupted any
+command
 whose `|` was *not* a real pipeline separator.
 
-Real example that broke (this repo's earlier ffuf run): a hardened ffuf module used
+Real example that broke (this repo's earlier ffuf run): a hardened ffuf module
+used
 `case $t in http://*|https://*)`. The injector split on that `|` and inserted
 `-t 25 -maxtime 120` between `http://*` and `|https://*` →
 `zsh: parse error near '-t'`, ffuf never ran, 0 findings, exit 0.
 
-**Controller fix (applied):** `add_extra_args()` now detects **one-shot** commands
-(those containing `_target_` / `_safe-target_` / `_cleantarget_`, i.e. per-target modules
-run via interlace) and appends extra args at the **end** of the command, skipping the
-pipe-splitting entirely. One-shot modules may therefore safely contain a `|` inside a
+**Controller fix (applied):** `add_extra_args()` now detects **one-shot**
+commands
+(those containing `_target_` / `_safe-target_` / `_cleantarget_`, i.e.
+per-target modules
+run via interlace) and appends extra args at the **end** of the command,
+skipping the
+pipe-splitting entirely. One-shot modules may therefore safely contain a `|`
+inside a
 `case` pattern / regex / string. Non-one-shot **pipeline** modules
 (`cat input | tool | tee output`) keep the original piece-injection behaviour
-(args land after the tool, skipping `cat`/`tee`) — that path is byte-for-byte unchanged.
+(args land after the tool, skipping `cat`/`tee`) — that path is byte-for-byte
+unchanged.
 
-The patch lives in the controller's `~/.axiom/interact/axiom-scan` (upstream `attacksurge/ax`
-code, not versioned here). `ax update` re-clones upstream and **reverts it** — a backup is
-kept at `~/.axiom/interact/axiom-scan.pre-oneshot-extraargs-bak`; re-apply the one-shot
+The patch lives in the controller's `~/.axiom/interact/axiom-scan` (upstream
+`attacksurge/ax`
+code, not versioned here). `ax update` re-clones upstream and **reverts it** — a
+backup is
+kept at `~/.axiom/interact/axiom-scan.pre-oneshot-extraargs-bak`; re-apply the
+one-shot
 early-return after any `ax update`.
 
-**Defensive rule (still good practice):** prefer pipe-free module commands. For scheme
+**Defensive rule (still good practice):** prefer pipe-free module commands. For
+scheme
 alternation, **separate `case` branches**
-(`case $t in http://*) u=$t;; https://*) u=$t;; *) u=https://$t;; esac`) read clearly and
-are robust even on an unpatched controller. If you add a genuine pipeline, test with a
+(`case $t in http://*) u=$t;; https://*) u=$t;; *) u=https://$t;; esac`) read
+clearly and
+are robust even on an unpatched controller. If you add a genuine pipeline, test
+with a
 dummy extra arg before trusting arg placement.
 
 > This repo versions a pipe-free, scheme-robust ffuf module at **`ax/modules/ffuf.json`**

@@ -1,6 +1,7 @@
 # ECC and DSA Technique Reference
 
-Decision tree and operational workflow for Elliptic Curve Cryptography (ECC) and DSA attacks.
+Decision tree and operational workflow for Elliptic Curve Cryptography (ECC) and
+DSA attacks.
 
 ---
 
@@ -8,9 +9,12 @@ Decision tree and operational workflow for Elliptic Curve Cryptography (ECC) and
 
 ECC breaks reduce to:
 
-1. **Discrete Log Problem (DLP) solving**: recover private key `x` from public point `Q = x*G`.
-2. **Signature attack**: exploit weak nonces, nonce reuse, or implementation flaws.
-3. **Curve property exploitation**: singular curves, anomalous curves, small-order subgroups.
+1. **Discrete Log Problem (DLP) solving**: recover private key `x` from public
+   point `Q = x*G`.
+2. **Signature attack**: exploit weak nonces, nonce reuse, or implementation
+   flaws.
+3. **Curve property exploitation**: singular curves, anomalous curves,
+   small-order subgroups.
 
 ---
 
@@ -24,7 +28,8 @@ ECC breaks reduce to:
 - Example: `n = 2^30 * 3^20 * 5^15 * 7^10 * ...`
 
 **Why it works:**
-Solve discrete log in each small subgroup separately, then use CRT to combine solutions.
+Solve discrete log in each small subgroup separately, then use CRT to combine
+solutions.
 
 **Operational:**
 
@@ -67,7 +72,8 @@ assert x * G == Q
 - Problem gives curve order `n` and it's clearly smooth (many small factors).
 - Curve is non-standard or custom-defined.
 
-**Tool**: `offensive-tools/cryptography/sagemath/` (Sage's `discrete_log()` and CRT).
+**Tool**: `offensive-tools/cryptography/sagemath/` (Sage's `discrete_log()` and
+CRT).
 
 ---
 
@@ -80,7 +86,8 @@ assert x * G == Q
 - Example: Curve25519 has cofactor 8.
 
 **Why it works:**
-If attacker can choose points of small order (in the subgroup of order `h`), they can recover the private key mod `h`.
+If attacker can choose points of small order (in the subgroup of order `h`),
+they can recover the private key mod `h`.
 
 **Operational:**
 
@@ -123,7 +130,9 @@ for divisor in divisors(cofactor):
 - Example: `y^2 = x^3` (cusp) or `y^2 = x^2*(x+1)` (node).
 
 **Why it works:**
-A cusp maps to the additive group Z/pZ (trivially solved DLP). A node maps to the multiplicative group GF(p)* (solved by standard DLP). Both are drastically weaker than ECDLP on non-singular curves.
+A cusp maps to the additive group Z/pZ (trivially solved DLP). A node maps to
+the multiplicative group GF(p)* (solved by standard DLP). Both are drastically
+weaker than ECDLP on non-singular curves.
 
 **Detection:**
 
@@ -184,9 +193,14 @@ x = discrete_log(Mod(Q_t, p), Mod(G_t, p))
 - `#E(GF(p)) = p`.
 
 **Why it works:**
-Smart's attack lifts points to the p-adics and computes a "p-adic logarithm" that maps the ECDLP into a DLP in Z/pZ (additive group), which is trivially solvable in O(1) operations.
+Smart's attack lifts points to the p-adics and computes a "p-adic logarithm"
+that maps the ECDLP into a DLP in Z/pZ (additive group), which is trivially
+solvable in O(1) operations.
 
-Sage's generic `discrete_log` on an EC point uses BSGS / Pollard rho at `O(sqrt(order))` and does **not** implement Smart's attack. For an anomalous curve of prime order `p` (large), the generic method is infeasible — use the manual p-adic lift below.
+Sage's generic `discrete_log` on an EC point uses BSGS / Pollard rho at
+`O(sqrt(order))` and does **not** implement Smart's attack. For an anomalous
+curve of prime order `p` (large), the generic method is infeasible — use the
+manual p-adic lift below.
 
 **Manual p-adic lift (Smart's attack):**
 
@@ -224,7 +238,8 @@ secret = smart_attack(p, a, b, Gx, Gy, Qx, Qy)
 - `E.order() == p` — always check this first.
 - A custom curve is generated; verify `order` immediately.
 
-**Tool**: `offensive-tools/cryptography/sagemath/`. Reference impl: `github.com/jvdsn/crypto-attacks` (`attacks/ecc/smart_attack.py`).
+**Tool**: `offensive-tools/cryptography/sagemath/`. Reference impl:
+`github.com/jvdsn/crypto-attacks` (`attacks/ecc/smart_attack.py`).
 
 ---
 
@@ -297,7 +312,8 @@ assert x * G == Q
 - You have signature `(r, s, m)` and partial information about `k`.
 
 **Why it works:**
-If nonce space is small, iterate through all candidates and check which one produces the observed signature.
+If nonce space is small, iterate through all candidates and check which one
+produces the observed signature.
 
 **Operational:**
 
@@ -334,7 +350,8 @@ for k_candidate in range(start, end):
 - Nonce `k` is biased (e.g., high bits are zero or known).
 
 **Why it works:**
-Each signature gives a linear constraint on the private key and nonce. Lattice reduction (LLL) can recover both from biased nonces.
+Each signature gives a linear constraint on the private key and nonce. Lattice
+reduction (LLL) can recover both from biased nonces.
 
 **Operational:**
 
@@ -357,7 +374,8 @@ Each signature gives a linear constraint on the private key and nonce. Lattice r
 - Problem says "nonce bits are known" or "nonce has low entropy."
 - Many signatures available (> 10).
 
-**Tool**: `offensive-tools/cryptography/sagemath/` with lattice techniques (see lattice-lwe-technique.md).
+**Tool**: `offensive-tools/cryptography/sagemath/` with lattice techniques (see
+lattice-lwe-technique.md).
 
 ---
 
@@ -369,7 +387,8 @@ Each signature gives a linear constraint on the private key and nonce. Lattice r
 - Same nonce `k` reused across two signatures `(r, s1, m1)` and `(r, s2, m2)`.
 
 **Why it works:**
-DSA: `s = k^-1 * (H(m) + x * r) mod q`. Same `k` gives same `r`. Recover `k` and then `x` using the same algebra as ECDSA.
+DSA: `s = k^-1 * (H(m) + x * r) mod q`. Same `k` gives same `r`. Recover `k` and
+then `x` using the same algebra as ECDSA.
 
 **Operational:**
 
@@ -399,11 +418,15 @@ print(f"DSA private key: {x}")
 
 **Preconditions:**
 
-- Ed25519 signing oracle that signs with the same deterministic nonce twice — or a system where the nonce derivation is broken (e.g., constant nonce or externally controlled).
+- Ed25519 signing oracle that signs with the same deterministic nonce twice — or
+  a system where the nonce derivation is broken (e.g., constant nonce or
+  externally controlled).
 - Two messages with signatures that share the same `R` component.
 
 **Why it works:**
-Ed25519 normally derives `r` deterministically from the private key and message (RFC 8032). If a broken implementation reuses `r` across messages, the linear relation `S = r + x*H(R, pk, m)` gives the private scalar directly.
+Ed25519 normally derives `r` deterministically from the private key and message
+(RFC 8032). If a broken implementation reuses `r` across messages, the linear
+relation `S = r + x*H(R, pk, m)` gives the private scalar directly.
 
 **Operational:**
 
@@ -436,7 +459,8 @@ print(f"Ed25519 private scalar: {x}")
 
 **When to suspect:**
 
-- Two Ed25519 signatures share the same `R` point (check the first 32 bytes of each signature).
+- Two Ed25519 signatures share the same `R` point (check the first 32 bytes of
+  each signature).
 - Custom Ed25519 implementation that does not follow RFC 8032 nonce derivation.
 
 ---
@@ -449,10 +473,12 @@ print(f"Ed25519 private scalar: {x}")
 
 - Attacker can send points not on the curve.
 - Curve validation is missing or weak in the implementation.
-- Example: server accepts `(x, y)` without checking `y^2 ≡ x^3 + ax + b (mod p)`.
+- Example: server accepts `(x, y)` without checking `y^2 ≡ x^3 + ax + b (mod
+  p)`.
 
 **Why it works:**
-Points off the curve may reduce to small-order subgroups. Recover private key mod subgroup order.
+Points off the curve may reduce to small-order subgroups. Recover private key
+mod subgroup order.
 
 **Operational:**
 
@@ -475,18 +501,25 @@ Points off the curve may reduce to small-order subgroups. Recover private key mo
 
 ## Category 4: ECDLP in Extension Fields
 
-Extension field DLP `GF(p^k)` arises when the problem uses a group of points over a field extension rather than a prime field. The DLP is often structurally easier than over `GF(p)`.
+Extension field DLP `GF(p^k)` arises when the problem uses a group of points
+over a field extension rather than a prime field. The DLP is often structurally
+easier than over `GF(p)`.
 
 ### 4.1 DLP in GF(p^k)
 
 **Preconditions:**
 
-- Scalar multiplication is performed in a group over `GF(p^k)` rather than `GF(p)`.
-- Example: a Kewiri-style server sends a factored modulus, asks you to solve a DLP step in `GF(p^3)`.
-- Group order factors into small primes (smooth order within the extension field).
+- Scalar multiplication is performed in a group over `GF(p^k)` rather than
+  `GF(p)`.
+- Example: a Kewiri-style server sends a factored modulus, asks you to solve a
+  DLP step in `GF(p^3)`.
+- Group order factors into small primes (smooth order within the extension
+  field).
 
 **Why it works:**
-The multiplicative group of `GF(p^k)` has order `p^k - 1`. If this is smooth, Pohlig-Hellman applies directly. The `log()` function in Sage handles this when given a generator and target element.
+The multiplicative group of `GF(p^k)` has order `p^k - 1`. If this is smooth,
+Pohlig-Hellman applies directly. The `log()` function in Sage handles this when
+given a generator and target element.
 
 **Operational:**
 
@@ -536,19 +569,24 @@ x = discrete_log(A_elem, g_elem)
 **When to suspect:**
 
 - Problem description involves `GF(p^k)` or "extension field" explicitly.
-- Server's math request returns a non-prime modulus whose factors are small primes raised to powers.
+- Server's math request returns a non-prime modulus whose factors are small
+  primes raised to powers.
 - Group order prints as a highly composite number.
 
 ---
 
 ## Category 5: EC-Based PRNG and Hybrid Attacks
 
-When an elliptic curve is used as the state update function for a PRNG (EC-LCG), the attacker can recover the internal state from a sequence of output points using linearization + LLL.
+When an elliptic curve is used as the state update function for a PRNG (EC-LCG),
+the attacker can recover the internal state from a sequence of output points
+using linearization + LLL.
 
 ### 5.1 EC-LCG State Recovery (Blessed Pattern)
 
 **What is EC-LCG:**
-An EC-based LCG generates a sequence of points `P_0, P_1, ...` where `P_{i+1} = k * P_i` for a fixed secret scalar `k`. Given several consecutive output points, recover `k`.
+An EC-based LCG generates a sequence of points `P_0, P_1, ...` where `P_{i+1} =
+k * P_i` for a fixed secret scalar `k`. Given several consecutive output points,
+recover `k`.
 
 **Preconditions:**
 
@@ -557,7 +595,10 @@ An EC-based LCG generates a sequence of points `P_0, P_1, ...` where `P_{i+1} = 
 - Scalar `k` is the same across rounds.
 
 **Why it works:**
-Each step `P_{i+1} = k * P_i` gives a polynomial relation. Collecting multiple steps creates a system of polynomial equations. Use Sage's `Sequence.coefficients_monomials()` to extract the linear system, then LLL to find the short solution corresponding to `k`.
+Each step `P_{i+1} = k * P_i` gives a polynomial relation. Collecting multiple
+steps creates a system of polynomial equations. Use Sage's
+`Sequence.coefficients_monomials()` to extract the linear system, then LLL to
+find the short solution corresponding to `k`.
 
 **Operational:**
 
@@ -631,21 +672,28 @@ for v in ker.basis():
 
 - Protocol uses the same scalar `k` to generate each step.
 - Output is a sequence of points and you have at least 3 consecutive ones.
-- Problem text mentions "PRNG seeded with EC scalar" or shows a loop generating EC points.
+- Problem text mentions "PRNG seeded with EC scalar" or shows a loop generating
+  EC points.
 
 ---
 
 ## Category 6: Algebraic Groups — Clock Group DLP
 
-Some protocols implement Diffie-Hellman not on an elliptic curve but on an alternative algebraic group. The clock group (unit circle mod p) is one such structure.
+Some protocols implement Diffie-Hellman not on an elliptic curve but on an
+alternative algebraic group. The clock group (unit circle mod p) is one such
+structure.
 
 ### 6.1 Clock Group (x²+y²=1 mod p)
 
 **Pattern:**
-DH-style key exchange uses the unit circle group `{(x,y) : x²+y²=1 mod p}` with multiplication law `(x1,y1)·(x2,y2) = (x1*y2+y1*x2, y1*y2-x1*x2) mod p`. Group order is `p+1`, not `p-1`.
+DH-style key exchange uses the unit circle group `{(x,y) : x²+y²=1 mod p}` with
+multiplication law `(x1,y1)·(x2,y2) = (x1*y2+y1*x2, y1*y2-x1*x2) mod p`. Group
+order is `p+1`, not `p-1`.
 
 **Why this is weak:**
-`p+1` is often smooth (attack if it is), whereas `p-1` is the target for standard DH. The isomorphism to `GF(p²)*` elements of norm 1 means Pohlig-Hellman applies when `p+1` factors into small primes.
+`p+1` is often smooth (attack if it is), whereas `p-1` is the target for
+standard DH. The isomorphism to `GF(p²)*` elements of norm 1 means
+Pohlig-Hellman applies when `p+1` factors into small primes.
 
 **Group operations:**
 
@@ -722,8 +770,10 @@ assert clock_pow(G, secret, p) == Q
 
 **When to suspect:**
 
-- Protocol description uses "circle group", "unit circle", or points satisfy `x²+y²=1 mod p`.
-- Server reveals points and performs power-style operations — check if `p+1` is smooth.
+- Protocol description uses "circle group", "unit circle", or points satisfy
+  `x²+y²=1 mod p`.
+- Server reveals points and performs power-style operations — check if `p+1` is
+  smooth.
 - Implementation names a "clock" or "circular" group.
 
 ---

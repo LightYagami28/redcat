@@ -10,7 +10,9 @@ metadata:
 
 **放弃之前，先谷歌一下如何解决这个问题。**
 
-Terraform 将所有托管资源的属性（包括密码、密钥、Token）以明文存储在 State 文件中。State 文件是 Terraform 攻击的核心——拿到 State 等于拿到整个基础设施的凭据快照。此外，Terraform 的声明式特性意味着"代码即基础设施"——修改 `.tf` 文件或 Module 引用即可在 plan/apply 阶段获得代码执行。
+Terraform 将所有托管资源的属性（包括密码、密钥、Token）以明文存储在 State 文件中。State 文件是 Terraform
+攻击的核心——拿到 State 等于拿到整个基础设施的凭据快照。此外，Terraform 的声明式特性意味着"代码即基础设施"——修改 `.tf` 文件或
+Module 引用即可在 plan/apply 阶段获得代码执行。
 
 ## 深入参考
 
@@ -115,7 +117,8 @@ jq -r '[.resources[].instances[].attributes | to_entries[] |
   {key: .key, value: .value}] | unique_by(.value)' terraform.tfstate
 ```
 
-→ 读 [references/attack-techniques.md](references/attack-techniques.md) 获取完整的资源类型凭据提取 jq 查询清单
+→ 读 [references/attack-techniques.md](references/attack-techniques.md)
+获取完整的资源类型凭据提取 jq 查询清单
 
 ### 3.2 远程 State 后端利用
 
@@ -231,7 +234,8 @@ terraform {
 }
 ```
 
-→ 读 [references/attack-techniques.md](references/attack-techniques.md) 获取完整的注入模板和后门资源示例
+→ 读 [references/attack-techniques.md](references/attack-techniques.md)
+获取完整的注入模板和后门资源示例
 
 ## Phase 5: State 篡改
 
@@ -288,11 +292,13 @@ module "vpc" {
 
 ## Phase 7: CI/CD Pipeline 利用
 
-当 Terraform 与 CI/CD 集成时（GitHub Actions + Terraform、Atlantis、Terraform Cloud），攻击面进一步扩大。
+当 Terraform 与 CI/CD 集成时（GitHub Actions + Terraform、Atlantis、Terraform
+Cloud），攻击面进一步扩大。
 
 ### 7.1 Plan 阶段 RCE
 
-许多 CI/CD 流程在 PR 阶段自动执行 `terraform plan`。通过 `external` data source，PR 中的 `.tf` 修改可在 plan 阶段就实现 RCE：
+许多 CI/CD 流程在 PR 阶段自动执行 `terraform plan`。通过 `external` data source，PR 中的 `.tf`
+修改可在 plan 阶段就实现 RCE：
 
 ```
 攻击者提交 PR（修改 .tf 文件）
@@ -353,7 +359,8 @@ curl -s -H "Authorization: Bearer $TFE_TOKEN" \
 
 **操作安全：**
 
-- `terraform plan` 和 `terraform apply` 都会产生审计日志（尤其在 Terraform Cloud/Enterprise 中）
+- `terraform plan` 和 `terraform apply` 都会产生审计日志（尤其在 Terraform Cloud/Enterprise
+  中）
 - 修改 State 文件后 serial 号必须递增，否则 Terraform 会报错
 - `terraform apply -auto-approve` 会直接执行变更，在生产环境中可能造成严重影响
 - 恶意资源注入后应及时清理，避免留下明显痕迹

@@ -7,7 +7,9 @@ description: Execute Golden gMSA/dMSA attacks to derive managed service account 
 
 > Google how to solve the problem before giving up.
 
-This skill guides you through the **Golden gMSA/dMSA attack** - an offline password derivation technique for Windows Managed Service Accounts that bypasses normal authentication auditing.
+This skill guides you through the **Golden gMSA/dMSA attack** - an offline
+password derivation technique for Windows Managed Service Accounts that bypasses
+normal authentication auditing.
 
 ## ⚠️ Authorization Required
 
@@ -18,15 +20,18 @@ This methodology is for **authorized security testing only**. Ensure you have:
 
 ## Attack Overview
 
-Managed Service Accounts (gMSA/dMSA) store passwords differently than regular accounts. The password is **derived on-the-fly** from three inputs:
+Managed Service Accounts (gMSA/dMSA) store passwords differently than regular
+accounts. The password is **derived on-the-fly** from three inputs:
 
 1. **KDS Root Key** - Forest-wide secret replicated to all Domain Controllers
 2. **Account SID** - The service account's security identifier
 3. **ManagedPasswordID** - Per-account GUID in `msDS-ManagedPasswordId`
 
-**Derivation formula:** `AES256_HMAC(KDSRootKey, SID || ManagedPasswordID)` → 240-byte base64 blob
+**Derivation formula:** `AES256_HMAC(KDSRootKey, SID || ManagedPasswordID)` →
+240-byte base64 blob
 
-If you obtain all three inputs, you can compute **valid current and future passwords** for any gMSA/dMSA in the forest **offline**, bypassing:
+If you obtain all three inputs, you can compute **valid current and future
+passwords** for any gMSA/dMSA in the forest **offline**, bypassing:
 - LDAP read auditing
 - Password change intervals
 - Kerberos traffic monitoring
@@ -75,7 +80,8 @@ GoldendMSA.exe kds
 GoldenGMSA.exe kdsinfo
 ```
 
-**Output to capture:** The base64 `RootKey` string with its GUID name (e.g., `RootKey: <GUID> = <base64-string>`)
+**Output to capture:** The base64 `RootKey` string with its GUID name (e.g.,
+`RootKey: <GUID> = <base64-string>`)
 
 ## Phase 2: Enumerate gMSA/dMSA Objects
 
@@ -115,7 +121,8 @@ GoldenGMSA.exe gmsainfo
 
 ## Phase 3: Discover ManagedPasswordID (When Missing)
 
-Some deployments strip `msDS-ManagedPasswordId` from ACL-protected reads. The GUID structure allows **narrow wordlist generation**:
+Some deployments strip `msDS-ManagedPasswordId` from ACL-protected reads. The
+GUID structure allows **narrow wordlist generation**:
 
 - First 32 bits = Unix epoch time of account creation (minutes resolution)
 - Remaining 96 bits = Random
@@ -194,7 +201,8 @@ Rubeus.exe ptt /ticket:<base64-ticket>
 1. **Restrict DC backup capabilities** to Tier-0 administrators only
 2. **Monitor DSRM and VSS creation** on all Domain Controllers
 3. **Audit KDS Root Key container** access in Active Directory
-4. **Convert high-privilege gMSAs** to classic service accounts where Tier-0 isolation isn't possible
+4. **Convert high-privilege gMSAs** to classic service accounts where Tier-0
+   isolation isn't possible
 5. **Implement privileged access workstations** for DC administration
 
 ## Tooling Reference
@@ -226,6 +234,9 @@ Rubeus.exe ptt /ticket:<base64-ticket>
 
 ## References
 
-- [Golden dMSA – Semperis Blog](https://www.semperis.com/blog/golden-dmsa-what-is-dmsa-authentication-bypass/)
-- [Golden gMSA Attack – Semperis Blog](https://www.semperis.com/blog/golden-gmsa-attack/)
-- [Improsec – Golden gMSA Trust Attack](https://improsec.com/tech-blog/sid-filter-as-security-boundary-between-domains-part-5-golden-gmsa-trust-attack-from-child-to-parent/)
+- [Golden dMSA – Semperis
+  Blog](https://www.semperis.com/blog/golden-dmsa-what-is-dmsa-authentication-bypass/)
+- [Golden gMSA Attack – Semperis
+  Blog](https://www.semperis.com/blog/golden-gmsa-attack/)
+- [Improsec – Golden gMSA Trust
+  Attack](https://improsec.com/tech-blog/sid-filter-as-security-boundary-between-domains-part-5-golden-gmsa-trust-attack-from-child-to-parent/)

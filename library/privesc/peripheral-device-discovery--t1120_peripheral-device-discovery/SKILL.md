@@ -34,11 +34,19 @@ severity_boost: {}
 
 # T1120 Peripheral Device Discovery
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## High-Level Description
 
-Adversaries may attempt to gather information about attached peripheral devices and components connected to a computer system. Peripheral devices could include auxiliary resources that support a variety of functionalities such as keyboards, printers, cameras, smart card readers, or removable storage. The information may be used to enhance their awareness of the system and network environment or may be used for further actions.
+Adversaries may attempt to gather information about attached peripheral devices
+and components connected to a computer system. Peripheral devices could include
+auxiliary resources that support a variety of functionalities such as keyboards,
+printers, cameras, smart card readers, or removable storage. The information may
+be used to enhance their awareness of the system and network environment or may
+be used for further actions.
 
 ## Kill Chain Phase
 
@@ -48,7 +56,8 @@ Adversaries may attempt to gather information about attached peripheral devices 
 
 ## What to Check
 
-- [ ] Identify if Peripheral Device Discovery technique is applicable to target environment
+- [ ] Identify if Peripheral Device Discovery technique is applicable to target
+  environment
 - [ ] Check Linux systems for indicators of Peripheral Device Discovery
 - [ ] Check Windows systems for indicators of Peripheral Device Discovery
 - [ ] Check macOS systems for indicators of Peripheral Device Discovery
@@ -58,7 +67,9 @@ Adversaries may attempt to gather information about attached peripheral devices 
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Win32_PnPEntity Hardware Inventory
 
@@ -95,8 +106,10 @@ fsutil fsinfo drives
 
 ### Atomic Test 4: Get Printer Device List via PowerShell Command
 
-This test uses PowerShell to list printers on a Windows system, demonstrating a discovery technique attackers might use to
-gather details on connected devices. Using Get-Printer, they can view information on all available printers, identifying
+This test uses PowerShell to list printers on a Windows system, demonstrating a
+discovery technique attackers might use to
+gather details on connected devices. Using Get-Printer, they can view
+information on all available printers, identifying
 potential devices for further targeting.
 
 **Supported Platforms:** windows
@@ -109,11 +122,16 @@ Get-Printer
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Peripheral Device Discovery by examining the target platforms (Linux, Windows, macOS).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Peripheral Device Discovery by examining the target platforms
+   (Linux, Windows, macOS).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1120 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1120 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -139,5 +157,6 @@ No specific mitigations documented for this technique.
 
 - [Peripheral Discovery Linux](https://linuxhint.com/list-usb-devices-linux/)
 - [Peripheral Discovery macOS](https://ss64.com/osx/system_profiler.html)
-- [Atomic Red Team - T1120](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1120)
+- [Atomic Red Team -
+  T1120](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1120)
 - [MITRE ATT&CK - T1120](https://attack.mitre.org/techniques/T1120)

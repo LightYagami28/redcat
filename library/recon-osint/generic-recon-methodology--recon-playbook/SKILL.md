@@ -21,7 +21,10 @@ related_skills:
 
 # External Web Recon Playbook
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 Use this playbook to turn an authorized root domain or asset list into a
 prioritized map of web applications, APIs, authentication boundaries, and

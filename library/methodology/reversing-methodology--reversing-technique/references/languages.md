@@ -1,6 +1,7 @@
 # Language-Specific Reversing Techniques
 
-Load when triage shows Go, Rust, Python, or managed-runtime patterns and you need language-specific reversing pivots.
+Load when triage shows Go, Rust, Python, or managed-runtime patterns and you
+need language-specific reversing pivots.
 
 ---
 
@@ -78,7 +79,8 @@ source /usr/local/go/src/runtime/runtime-gdb.py
 
 **What to look for:**
 
-- `go func()` compiles to `runtime.newproc` call — locate the goroutine entry function
+- `go func()` compiles to `runtime.newproc` call — locate the goroutine entry
+  function
 - Channels appear as `runtime.chansend`/`runtime.chanrecv` calls
 - Mutexes: `sync.Mutex.Lock` → `runtime.lock2`
 
@@ -131,7 +133,8 @@ _ZN4core3fmt5Write9write_fmt17h1b3d8d8a2f3e4c5fE
 
 ### 2.3 Malware-Relevant Crate Fingerprinting
 
-Rust malware carries its dependencies statically. Cargo registry paths in `.rodata` reveal capabilities before any code analysis.
+Rust malware carries its dependencies statically. Cargo registry paths in
+`.rodata` reveal capabilities before any code analysis.
 
 **Cargo path pattern (regex):**
 
@@ -159,7 +162,8 @@ Rust malware carries its dependencies statically. Cargo registry paths in `.roda
 
 **Notable Rust malware families:**
 
-- **BlackCat/ALPHV** — ransomware; AES-128/XChaCha20 + RSA key wrapping; cross-platform (Windows/Linux)
+- **BlackCat/ALPHV** — ransomware; AES-128/XChaCha20 + RSA key wrapping;
+  cross-platform (Windows/Linux)
 - **Hive** (variants) — ransomware; `ring` crate for crypto
 - **Buer Loader** — loader/dropper; embedded shellcode execution
 
@@ -183,7 +187,9 @@ for name, ver in sorted(crates.items()):
 ### 2.4 Rust-Specific Patterns
 
 **Result<T, E> handling:**
-Functions returning `Result` use a hidden discriminant; success is typically discriminant=0, error≠0. Check the first byte (or bit) after the return value to distinguish `Ok` from `Err`.
+Functions returning `Result` use a hidden discriminant; success is typically
+discriminant=0, error≠0. Check the first byte (or bit) after the return value to
+distinguish `Ok` from `Err`.
 
 **Option<T> patterns:**
 `None` represented as 0-filled fat pointer; `Some(x)` has the pointer set.
@@ -252,7 +258,8 @@ for i in range(0, n-1, 2):
 
 ### 3.2 Opcode Remapping
 
-**Pattern:** A modified Python interpreter remaps opcode values. `LOAD_CONST` may be 0x84 instead of the standard 0x64, making standard `dis` output nonsense.
+**Pattern:** A modified Python interpreter remaps opcode values. `LOAD_CONST`
+may be 0x84 instead of the standard 0x64, making standard `dis` output nonsense.
 
 **Recovery:**
 
@@ -288,7 +295,8 @@ for i, b in enumerate(patched):
 
 ### 3.3 Pyarmor 8/9 (Encrypted Python Bytecode)
 
-Pyarmor 8/9 encrypts `.pyc` with a native extension (`pyarmor_runtime`). Static decompilation is not viable; use dynamic hooks or `Pyarmor-Static-Unpack-1shot`.
+Pyarmor 8/9 encrypts `.pyc` with a native extension (`pyarmor_runtime`). Static
+decompilation is not viable; use dynamic hooks or `Pyarmor-Static-Unpack-1shot`.
 
 ```bash
 # Pyarmor-Static-Unpack-1shot (Lil-House, static, Pyarmor 8.0-9.2.x):
@@ -317,7 +325,8 @@ import target_script  # Import triggers decryption + our hook
 
 ### 3.4 PyInstaller Extraction
 
-PyInstaller bundles `.pyc` files and the Python interpreter into a single executable. The bundle uses a custom archive format (CArchive/ZlibArchive).
+PyInstaller bundles `.pyc` files and the Python interpreter into a single
+executable. The bundle uses a custom archive format (CArchive/ZlibArchive).
 
 ```bash
 # pyinstxtractor-ng (actively maintained fork — use this, not the original pyinstxtractor)
@@ -331,26 +340,35 @@ ls -la *.pyc         # Entry-point script (matches original script name)
 ls -la PYZ-00.pyz_extracted/   # All bundled modules
 ```
 
-After extraction, decompile with `pycdc` (Python 3.9+) or `uncompyle6` (2.x–3.8):
+After extraction, decompile with `pycdc` (Python 3.9+) or `uncompyle6`
+(2.x–3.8):
 
 ```bash
 pycdc entry_point.pyc          # C++ binary from https://github.com/zrax/pycdc
 pycdas entry_point.pyc         # disassembler variant when decompilation fails
 ```
 
-**PyArmor v8+ note:** If the extracted `.pyc` files are PyArmor 8/9-protected (identified by `pyarmor_runtime` module in the bundle), static decompilation is not viable. Use the `marshal.loads` hook from §3.3 after extraction.
+**PyArmor v8+ note:** If the extracted `.pyc` files are PyArmor 8/9-protected
+(identified by `pyarmor_runtime` module in the bundle), static decompilation is
+not viable. Use the `marshal.loads` hook from §3.3 after extraction.
 
 **Troubleshooting:**
 
-- `pyinstxtractor-ng` handles Python 3.11+ magic bytes correctly; the original `pyinstxtractor` often fails on newer versions
-- If the entry `.pyc` is missing, check `PYZ-00.pyz_extracted/` — some bundles hide the main module there
-- Encrypted bundles (PyInstaller `--key` option): pre-Python 3.8 only; search for `tinyaes` in extracted files → AES-encrypted `.pyc.enc` files; key is in the `struct` module `.pyc`
+- `pyinstxtractor-ng` handles Python 3.11+ magic bytes correctly; the original
+  `pyinstxtractor` often fails on newer versions
+- If the entry `.pyc` is missing, check `PYZ-00.pyz_extracted/` — some bundles
+  hide the main module there
+- Encrypted bundles (PyInstaller `--key` option): pre-Python 3.8 only; search
+  for `tinyaes` in extracted files → AES-encrypted `.pyc.enc` files; key is in
+  the `struct` module `.pyc`
 
 ---
 
 ### 3.5 Nuitka-Compiled Python
 
-Nuitka compiles Python to C then to a native binary. Recovery is limited; prioritize dynamic analysis. To stub out a Nuitka module and replace with Python:
+Nuitka compiles Python to C then to a native binary. Recovery is limited;
+prioritize dynamic analysis. To stub out a Nuitka module and replace with
+Python:
 
 ```python
 # Create a stub module that matches the exported function signatures
@@ -362,13 +380,19 @@ Nuitka compiles Python to C then to a native binary. Recovery is limited; priori
 
 ## Category 4: Managed Runtimes Beyond Base .NET Workflow
 
-Use `dotnet-rev.md` for the main `.NET` reversing workflow. This section keeps only the runtime-specific pivots that do not belong in the base managed-assembly playbook.
+Use `dotnet-rev.md` for the main `.NET` reversing workflow. This section keeps
+only the runtime-specific pivots that do not belong in the base managed-assembly
+playbook.
 
 ### 4.1 ConfuserEx Signal
 
-**Recognition:** Module has a `.cctor` (module static constructor) that decrypts strings/resources at load time. dnSpy shows extremely short methods or empty-looking methods.
+**Recognition:** Module has a `.cctor` (module static constructor) that decrypts
+strings/resources at load time. dnSpy shows extremely short methods or
+empty-looking methods.
 
-**Useful pivot:** Let the module constructor complete, save the decrypted in-memory assembly, then continue in `dotnet-rev.md` for config/resource extraction and stage loading.
+**Useful pivot:** Let the module constructor complete, save the decrypted
+in-memory assembly, then continue in `dotnet-rev.md` for config/resource
+extraction and stage loading.
 
 ---
 
@@ -442,7 +466,8 @@ java -jar abc-decompiler-<version>.jar app_extracted/modules.abc
 
 ### 5.1 Byte-at-a-Time Block Cipher (Zero Diffusion)
 
-**Pattern:** Encryption is applied independently per byte (no diffusion across output bytes). Changing one input byte changes exactly one output byte.
+**Pattern:** Encryption is applied independently per byte (no diffusion across
+output bytes). Changing one input byte changes exactly one output byte.
 
 **Detection:**
 
@@ -484,7 +509,8 @@ for pos in range(32):
 
 ### 5.2 Image XOR Mask Recovery via Smoothness Scoring
 
-**Pattern:** A pixel image is XORed with an unknown single-byte or per-row mask. The correct mask produces a smooth (natural) image; wrong masks produce noise.
+**Pattern:** A pixel image is XORed with an unknown single-byte or per-row mask.
+The correct mask produces a smooth (natural) image; wrong masks produce noise.
 
 ```python
 from PIL import Image
@@ -524,7 +550,8 @@ for row in range(img.shape[0]):
 
 ### 5.3 GF(2^8) Gaussian Elimination for Input Recovery
 
-**Pattern:** Validation computes linear combinations of protected input bytes over GF(2^8) and checks the results.
+**Pattern:** Validation computes linear combinations of protected input bytes
+over GF(2^8) and checks the results.
 
 ```python
 import numpy as np
@@ -567,7 +594,8 @@ print(f'Recovered input: {recovered}')
 
 ### 5.4 Non-Bijective Substitution Recovery
 
-**Pattern:** Multiple input values map to the same output (non-bijective S-box). You cannot simply invert the table; use constraint solving.
+**Pattern:** Multiple input values map to the same output (non-bijective S-box).
+You cannot simply invert the table; use constraint solving.
 
 ```python
 from z3 import *
@@ -597,7 +625,9 @@ if solver.check() == sat:
 
 ### 5.5 Mathematical Convergence Bitmap
 
-**Pattern:** Validation classifies each input character using a mathematical process (e.g., Newton's method converging to a root). The binary calls the algorithm on each character and compares to an expected classification.
+**Pattern:** Validation classifies each input character using a mathematical
+process (e.g., Newton's method converging to a root). The binary calls the
+algorithm on each character and compares to an expected classification.
 
 ```python
 import numpy as np
@@ -632,17 +662,29 @@ print(f'Recovered input: {recovered}')
 
 ## Common Pitfalls
 
-1. **GoString vs C string** — Go strings are not null-terminated. Reading Go string data as a C string in GDB or IDA stops at the first `\x00` and produces wrong output. Use `{ptr, len}` to extract the correct bytes.
+1. **GoString vs C string** — Go strings are not null-terminated. Reading Go
+   string data as a C string in GDB or IDA stops at the first `\x00` and
+   produces wrong output. Use `{ptr, len}` to extract the correct bytes.
 
-2. **Rust panics obscure logic** — Rust inserts panic paths for every bounds check. `panic_bounds_check` calls are noise; collapse them in Ghidra with a headless script to declutter the CFG.
+2. **Rust panics obscure logic** — Rust inserts panic paths for every bounds
+   check. `panic_bounds_check` calls are noise; collapse them in Ghidra with a
+   headless script to declutter the CFG.
 
-3. **IL2CPP method addresses shift with patches** — Il2CppDumper offsets are absolute addresses at dump time. After any game patch, re-run the dumper; do not reuse old offsets.
+3. **IL2CPP method addresses shift with patches** — Il2CppDumper offsets are
+   absolute addresses at dump time. After any game patch, re-run the dumper; do
+   not reuse old offsets.
 
-4. **Opcode remapping not always uniform** — Some Python obfuscators apply position-dependent opcode remapping. Test your remap table on multiple code objects before trusting it globally.
+4. **Opcode remapping not always uniform** — Some Python obfuscators apply
+   position-dependent opcode remapping. Test your remap table on multiple code
+   objects before trusting it globally.
 
-5. **Pyarmor runtime guard** — Pyarmor 8/9 includes a runtime integrity check that detects modified `.pyc` files. Use the `pyarmor-1shot` approach (or hook `marshal.loads`) instead of patching `.pyc` directly.
+5. **Pyarmor runtime guard** — Pyarmor 8/9 includes a runtime integrity check
+   that detects modified `.pyc` files. Use the `pyarmor-1shot` approach (or hook
+   `marshal.loads`) instead of patching `.pyc` directly.
 
-6. **Image smoothness scoring requires consistent scoring metric** — If the image has a complex scene vs. a simple geometric pattern, smoothness score is less reliable. Use entropy or frequency-domain metrics as alternatives.
+6. **Image smoothness scoring requires consistent scoring metric** — If the
+   image has a complex scene vs. a simple geometric pattern, smoothness score is
+   less reliable. Use entropy or frequency-domain metrics as alternatives.
 
 ---
 
@@ -655,15 +697,19 @@ strings binary | grep -iE "NimMain|nimGC|@\[|nimRawNew"
 nm binary 2>/dev/null | grep -iE "NimMain|HEX[0-9A-F]+"
 ```
 
-**Strong indicators:** `NimMain`, mangled names with `HEXnn` encoding, `@[` constants in read-only data, `*.nim:line` source annotations in strings.
+**Strong indicators:** `NimMain`, mangled names with `HEXnn` encoding, `@[`
+constants in read-only data, `*.nim:line` source annotations in strings.
 
-→ See `references/nim-rev.md` for symbol recovery, memory layout, and decompilation patterns.
+→ See `references/nim-rev.md` for symbol recovery, memory layout, and
+decompilation patterns.
 
 ---
 
 ## Category 7: VBScript / WSH Deobfuscation
 
-VBScript (`.vbs`) and JScript (`.js`) run through Windows Script Host (`wscript.exe` / `cscript.exe`). Common in malware droppers, living-off-the-land payloads, and obfuscated macro loaders.
+VBScript (`.vbs`) and JScript (`.js`) run through Windows Script Host
+(`wscript.exe` / `cscript.exe`). Common in malware droppers, living-off-the-land
+payloads, and obfuscated macro loaders.
 
 ### 7.1 Recognition
 
@@ -673,7 +719,8 @@ strings binary_or_dropper | grep -iE "wscript|cscript|\.vbs|CreateObject|WScript
 strings binary | grep -iE "Execute\(|Eval\(|ExecuteGlobal"
 ```
 
-**Standalone `.vbs` / `.js` files:** directly readable in a text editor; obfuscation is the main obstacle.
+**Standalone `.vbs` / `.js` files:** directly readable in a text editor;
+obfuscation is the main obstacle.
 
 ### 7.2 Common obfuscation patterns
 
@@ -699,7 +746,8 @@ Execute(Shell_Code_String)
 WScript.Echo(Shell_Code_String)
 ```
 
-Run under `cscript /nologo script.vbs` in a VM — output is the decoded next stage.
+Run under `cscript /nologo script.vbs` in a VM — output is the decoded next
+stage.
 
 **Option B — WScript.Echo instrumentation**
 
@@ -734,11 +782,13 @@ synchrony clean.js       # writes clean.cleaned.js beside the input
 
 ### 7.4 Extracting embedded payloads
 
-VBScript/JScript droppers often decode a second-stage payload (shellcode, PE, PowerShell):
+VBScript/JScript droppers often decode a second-stage payload (shellcode, PE,
+PowerShell):
 
 - `ADODB.Stream` + `Chr()` decoding → binary file written to disk
 - `PowerShell.Run` / `shell.exec "powershell -enc ..."` → encoded PS command
-- `GetObject("script:http://...")` → remote script fetch (look for URL in strings)
+- `GetObject("script:http://...")` → remote script fetch (look for URL in
+  strings)
 
 **Extract the PS command:**
 
@@ -749,6 +799,9 @@ echo "<base64>" | base64 -d | iconv -f utf-16le -t utf-8
 
 ### 7.5 Pitfalls
 
-- **Never run directly on the host** — even to "just see the output"; use an isolated VM
-- `Execute` / `Eval` / `ExecuteGlobal` are semantically identical in VBScript; search for all three
-- Custom `Chr()` replacements: check if the script defines its own `Chr` function with a different table
+- **Never run directly on the host** — even to "just see the output"; use an
+  isolated VM
+- `Execute` / `Eval` / `ExecuteGlobal` are semantically identical in VBScript;
+  search for all three
+- Custom `Chr()` replacements: check if the script defines its own `Chr`
+  function with a different table

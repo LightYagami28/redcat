@@ -41,19 +41,24 @@ Path: POST /api/auth/login
 **Anomaly indicators:**
 
 - Mixed 200/401/403 status codes on same path → credential-dependent response
-- Timing gap between success and failure → enumeration oracle (see timing-anomaly-analysis.md)
-- Different response sizes for failures → error message variance (valid vs invalid user)
-- Set-Cookie only on success → standard, but check if session token is predictable
+- Timing gap between success and failure → enumeration oracle (see
+  timing-anomaly-analysis.md)
+- Different response sizes for failures → error message variance (valid vs
+  invalid user)
+- Set-Cookie only on success → standard, but check if session token is
+  predictable
 
 ### Race Condition Detection
 
-Same credentials producing different results (200 then 401 then 200) may indicate:
+Same credentials producing different results (200 then 401 then 200) may
+indicate:
 
 - Session state race: concurrent logins producing inconsistent state
 - Backend inconsistency: different servers with different auth databases
 - Token expiration mid-test
 
-**Test approach:** Send 5 identical login requests rapidly; check if all return same status code. Variance = race condition candidate.
+**Test approach:** Send 5 identical login requests rapidly; check if all return
+same status code. Variance = race condition candidate.
 
 ### Enumeration via Response Differences
 
@@ -65,7 +70,8 @@ Same credentials producing different results (200 then 401 then 200) may indicat
 | Error message | "Invalid password" | "User not found" | Yes — direct enumeration |
 | Response headers | `X-Auth-Attempts: 3` | No header | Yes — header oracle |
 
-Any difference between valid-username-wrong-password and invalid-username responses enables enumeration.
+Any difference between valid-username-wrong-password and invalid-username
+responses enables enumeration.
 
 ## Output Format
 

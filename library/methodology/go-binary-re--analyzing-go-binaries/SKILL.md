@@ -6,7 +6,10 @@ verified: 2026-07-27
 
 # Analyzing Go Binaries
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 Go binaries look hostile — statically linked, tens of megabytes, no imports
 you recognize, and "stripped" in a way that makes tools show thousands of
@@ -175,5 +178,6 @@ Hand IOC and detection output to `analyzing-malware` and
 
 - `analyzing-binaries` — general triage and dynamic analysis around this
 - `analyzing-malware` — containment and IOC extraction for Go samples
-- `auditing-code-for-vulnerabilities` — the Go bug-class checklist when source exists
+- `auditing-code-for-vulnerabilities` — the Go bug-class checklist when source
+  exists
 - GoReSym, redress, AlphaGolang, GolangAnalyzerExtension, `go version -m`

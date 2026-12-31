@@ -13,7 +13,8 @@
 6. Patch     → IL 编辑器修改，Save Module
 ```
 
-每一步的产物要落盘：原样本 `target.exe` → 脱壳 `target-clean.exe` → patch 后 `target-patched.exe`。
+每一步的产物要落盘：原样本 `target.exe` → 脱壳 `target-clean.exe` → patch 后
+`target-patched.exe`。
 
 ## IL patch vs C# patch 可靠性
 
@@ -26,7 +27,8 @@
 | 适用 | 改个字符串、改个常量、简单逻辑 | 改判断、删校验、改控制流 |
 | async/await/状态机 | 经常编译失败或扭曲 | 直接改状态机字段，可靠 |
 
-dnSpyEx 的 C# 反编译器是基于只读反编译 + 尝试重编译，对编译器生成的代码（状态机、闭包、`yield`）重编译极易失败。IL 编辑器是逐指令编辑，所见即所得。
+dnSpyEx 的 C# 反编译器是基于只读反编译 + 尝试重编译，对编译器生成的代码（状态机、闭包、`yield`）重编译极易失败。IL
+编辑器是逐指令编辑，所见即所得。
 
 ### 典型 IL patch 模式
 
@@ -56,7 +58,9 @@ dnSpyEx 的 C# 反编译器是基于只读反编译 + 尝试重编译，对编�
 
 ## 状态机识别（async/await / yield）
 
-C# 的 `async/await` 和 `IEnumerator` yield 编译成**状态机**：编译器生成一个嵌套类，`MoveNext()` 里用 `state` 字段做 switch dispatch。dnSpyEx C# 视图会还原成 async，但反编译可能失真，IL 视图看 `MoveNext` 最准。
+C# 的 `async/await` 和 `IEnumerator` yield 编译成**状态机**：编译器生成一个嵌套类，`MoveNext()` 里用
+`state` 字段做 switch dispatch。dnSpyEx C# 视图会还原成 async，但反编译可能失真，IL 视图看 `MoveNext`
+最准。
 
 ```text
 async/await 的 MoveNext 结构：
@@ -133,7 +137,8 @@ catch (CustomException e) {
 
 ## 模块初始化器（Module .cctor）
 
-`.NET` 模块的静态构造函数（`<module>` 的 `.cctor`）在 assembly 加载时最先执行，混淆器常把 anti-tamper / 解密初始化放这里。分析顺序：
+`.NET` 模块的静态构造函数（`<module>` 的 `.cctor`）在 assembly 加载时最先执行，混淆器常把 anti-tamper /
+解密初始化放这里。分析顺序：
 
 ```text
 1. 先看 <module>.cctor（Module .cctor）—— 解密/反调试初始化
@@ -157,9 +162,11 @@ catch (CustomException e) {
 
 ## 与 reverse-engineering 的边界
 
-- **IL2CPP / NativeAOT** → 编译成 native，没有 CLR 元数据 → 走 `reverse-engineering/`（IDA/r2），本 skill 仅做识别
+- **IL2CPP / NativeAOT** → 编译成 native，没有 CLR 元数据 → 走
+  `reverse-engineering/`（IDA/r2），本 skill 仅做识别
 - **托管 .NET**（标准 C# exe/dll、Mono/Unity 托管层、Xamarin）→ 本 skill
-- **混合（native loader + .NET payload）** → loader 部分走 `reverse-engineering/`，dump 出 .NET payload 后切本 skill
+- **混合（native loader + .NET payload）** → loader 部分走 `reverse-engineering/`，dump
+  出 .NET payload 后切本 skill
 
 ## 落盘产物清单
 

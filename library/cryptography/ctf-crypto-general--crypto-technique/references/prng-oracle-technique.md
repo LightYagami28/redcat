@@ -1,6 +1,7 @@
 # PRNG and Oracle Technique Reference
 
-Methodology for PRNG state recovery, oracle interaction attacks (padding oracle, timing leaks), and exploitation.
+Methodology for PRNG state recovery, oracle interaction attacks (padding oracle,
+timing leaks), and exploitation.
 
 ---
 
@@ -12,7 +13,8 @@ Methodology for PRNG state recovery, oracle interaction attacks (padding oracle,
 
 - **Weak seeding**: seed is predictable (timestamp, PID, hardcoded).
 - **Biased output**: bytes/bits are not uniformly random.
-- **Small state**: internal state space is small enough to brute-force or recover.
+- **Small state**: internal state space is small enough to brute-force or
+  recover.
 - **Leakage**: partial state exposed (e.g., truncated output).
 
 **Recognition checklist:**
@@ -57,7 +59,8 @@ print(f"Bits needed: {max(outputs).bit_length()}")
 - You have multiple consecutive outputs (or truncated outputs).
 
 **Why it works:**
-LCG is linear; given enough outputs, you can solve for `a`, `c`, `m` via linear algebra.
+LCG is linear; given enough outputs, you can solve for `a`, `c`, `m` via linear
+algebra.
 
 **Operational:**
 
@@ -189,7 +192,8 @@ for seed in range(2**32):
 ### 1.5 Legendre Symbol PRNG (Quadratic Residue Bit Generator)
 
 **What this looks like:**
-A PRNG generates bits by computing whether its internal state `a` is a quadratic residue mod `p`:
+A PRNG generates bits by computing whether its internal state `a` is a quadratic
+residue mod `p`:
 
 - `bit = 1 if pow(a, (p-1)//2, p) == 1 else 0`
 - `a += 1` (state increments by 1 each step)
@@ -197,7 +201,8 @@ A PRNG generates bits by computing whether its internal state `a` is a quadratic
 The output is the Legendre symbol sequence of consecutive integers mod p.
 
 **State leakage via DLP:**
-If a protocol produces signatures of the form `sig = m^a mod p` (ElGamal-style), the internal state `a` is recoverable by DLP: `a = log(sig, m)` in `GF(p)`.
+If a protocol produces signatures of the form `sig = m^a mod p` (ElGamal-style),
+the internal state `a` is recoverable by DLP: `a = log(sig, m)` in `GF(p)`.
 
 **Operational — DLP state recovery:**
 
@@ -226,7 +231,9 @@ def sig_to_bits(sig, msg_bytes, num_bits=500):
 
 **BSGS seed synchronization:**
 
-Once you have a sequence of output bits, find which seed generated them using baby-step giant-step (BSGS): step through starting positions in large chunks, match a chunk of bits against a known dictionary.
+Once you have a sequence of output bits, find which seed generated them using
+baby-step giant-step (BSGS): step through starting positions in large chunks,
+match a chunk of bits against a known dictionary.
 
 ```python
 SIZE = 34           # Bits per dword for matching
@@ -277,23 +284,30 @@ rng.getrandbits(remaining_bits - SIZE)  # Fast-forward to sync point
 otp = bin(rng.getrandbits(flag_len * 8))[2:]
 ```
 
-**Complexity:** `O(N / STEP)` steps where `N` is the full state space and `STEP = sqrt(N)` → O(sqrt(N)).
+**Complexity:** `O(N / STEP)` steps where `N` is the full state space and `STEP
+= sqrt(N)` → O(sqrt(N)).
 
 **When to suspect:**
 
 - PRNG emits single bits, not integers.
 - Bit generation involves modular exponentiation or a primality-style test.
-- Protocol sends ElGamal-like signatures that could encode internal PRNG state via DLP.
-- `pow(a, (p-1)//2, p)` or equivalent Legendre symbol calculation appears in target source.
+- Protocol sends ElGamal-like signatures that could encode internal PRNG state
+  via DLP.
+- `pow(a, (p-1)//2, p)` or equivalent Legendre symbol calculation appears in
+  target source.
 
 ---
 
 ### 1.6 MT19937 Full State Recovery
 
-**Pattern:** Python's `random` module uses MT19937. After observing 624 consecutive 32-bit outputs, you can reconstruct the full PRNG state and predict all future outputs.
+**Pattern:** Python's `random` module uses MT19937. After observing 624
+consecutive 32-bit outputs, you can reconstruct the full PRNG state and predict
+all future outputs.
 
 **Why it works:**
-MT19937 tempers a 624-word internal state via invertible transformations. Inverting these transforms (untempering) recovers the raw state. Setting the state directly into `random.Random` allows prediction.
+MT19937 tempers a 624-word internal state via invertible transformations.
+Inverting these transforms (untempering) recovers the raw state. Setting the
+state directly into `random.Random` allows prediction.
 
 ```python
 import random
@@ -333,7 +347,8 @@ print(r.getrandbits(32))  # Will match the next output from the original RNG
 
 **For `randrange(maxsize)` observations (Z3 approach):**
 
-When you only observe partial outputs (e.g., `randrange(10**9)` values), each observation constrains 1-2 MT words. Use Z3 to recover the state:
+When you only observe partial outputs (e.g., `randrange(10**9)` values), each
+observation constrains 1-2 MT words. Use Z3 to recover the state:
 
 ```python
 from z3 import *
@@ -358,7 +373,8 @@ if solver.check() == sat:
 
 **When to suspect:**
 
-- Application uses Python's `random` module for session tokens, password resets, or secrets.
+- Application uses Python's `random` module for session tokens, password resets,
+  or secrets.
 - You can observe a stream of `random.randint` or `random.random()` values.
 - Token space analysis shows 624+ sequential values available.
 
@@ -366,10 +382,13 @@ if solver.check() == sat:
 
 ### 1.7 MT19937 Float Recovery via GF(2) Matrix
 
-**Pattern:** `random.random()` produces a 53-bit float. If only low bits are observed (e.g., `int(f * 256)` → 8 bits per call), the `not_random` library reconstructs the state from 3360+ observations.
+**Pattern:** `random.random()` produces a 53-bit float. If only low bits are
+observed (e.g., `int(f * 256)` → 8 bits per call), the `not_random` library
+reconstructs the state from 3360+ observations.
 
 **Why it works:**
-Each float output is a linear function of internal MT state bits over GF(2). The precomputed magic matrix in `not_random` inverts this relationship.
+Each float output is a linear function of internal MT state bits over GF(2). The
+precomputed magic matrix in `not_random` inverts this relationship.
 
 ```python
 # Install: pip install not_random
@@ -403,13 +422,16 @@ print(f"Predicted token: {predicted_token}")
 
 - Application exposes floating-point values influenced by `random.random()`.
 - Password reset tokens or session IDs are short MD5 digests of random floats.
-- High-volume API endpoints return values that correlate statistically with a PRNG.
+- High-volume API endpoints return values that correlate statistically with a
+  PRNG.
 
 ---
 
 ### 1.8 LCG Backward Stepping
 
-**Pattern:** When you have the current LCG state but need to compute earlier states (e.g., to recover seed from a recent output), step backward using the modular inverse of the multiplier.
+**Pattern:** When you have the current LCG state but need to compute earlier
+states (e.g., to recover seed from a recent output), step backward using the
+modular inverse of the multiplier.
 
 ```python
 def lcg_prev(state, a, c, m):
@@ -466,16 +488,22 @@ def recover_java_full_state(observed_int):
 
 **Two attacks — pick by padding scheme:**
 
-- **Bleichenbacher (1998)** → PKCS#1 v1.5 encryption padding. Oracle bit: does `m` begin with `0x00 0x02`? Cost ~10^6 queries per 1024-bit key. ROBOT (2017/2018) revived it against TLS.
-- **Manger (2001)** → RSAES-OAEP (PKCS#1 v2.x). Oracle bit: is the OAEP-decoded MSB `0x00`? Cost ~1100 queries per 1024-bit key. Do not attack v1.5 with Manger.
+- **Bleichenbacher (1998)** → PKCS#1 v1.5 encryption padding. Oracle bit: does
+  `m` begin with `0x00 0x02`? Cost ~10^6 queries per 1024-bit key. ROBOT
+  (2017/2018) revived it against TLS.
+- **Manger (2001)** → RSAES-OAEP (PKCS#1 v2.x). Oracle bit: is the OAEP-decoded
+  MSB `0x00`? Cost ~1100 queries per 1024-bit key. Do not attack v1.5 with
+  Manger.
 
 **Preconditions (both):**
 
 - You can submit ciphertexts to a decryption oracle.
-- Oracle leaks validity via timing, error text, status code, TLS alert, or connection behavior.
+- Oracle leaks validity via timing, error text, status code, TLS alert, or
+  connection behavior.
 
 **Why it works:**
-Each oracle query on `(c * s^e) mod n` reveals one bit about the plaintext interval. Chosen multipliers halve the search space per round.
+Each oracle query on `(c * s^e) mod n` reveals one bit about the plaintext
+interval. Chosen multipliers halve the search space per round.
 
 **Operational (high-level, Bleichenbacher):**
 
@@ -532,10 +560,12 @@ def padding_oracle_attack(n, e, c, conn):
 
 - Server implementation has timing differences based on computation path.
 - Example: RSA decryption timing varies with ciphertext.
-- Example: AES-CBC padding validation returns early on wrong first byte vs. correct.
+- Example: AES-CBC padding validation returns early on wrong first byte vs.
+  correct.
 
 **Why it works:**
-Measure response times and infer which computation path the server took. Iteratively narrow down the secret.
+Measure response times and infer which computation path the server took.
+Iteratively narrow down the secret.
 
 **Operational:**
 
@@ -574,8 +604,10 @@ for bit_idx in range(key_bits):
 
 **Preconditions:**
 
-- Server returns different error messages or status codes for different failure modes.
-- Failure modes reveal information (e.g., "invalid padding" vs. "decryption OK").
+- Server returns different error messages or status codes for different failure
+  modes.
+- Failure modes reveal information (e.g., "invalid padding" vs. "decryption
+  OK").
 
 **Operational:**
 
@@ -632,13 +664,17 @@ def oracle_check_padding(ciphertext):
 
 ## Category 4: Protocol State Machine Interaction
 
-Some protocols are not passive oracles — they actively send mathematical tasks that must be solved to advance to the next step. Each step builds on the previous one, and a protected secret may be released only after successfully completing all rounds.
+Some protocols are not passive oracles — they actively send mathematical tasks
+that must be solved to advance to the next step. Each step builds on the
+previous one, and a protected secret may be released only after successfully
+completing all rounds.
 
 ### 4.1 Iterative Math Protocol (Kewiri Pattern)
 
 **What this looks like:**
 
-1. Server sends a math problem (e.g., "factor this N", "solve this DLP", "give me `k * P` for this EC point").
+1. Server sends a math problem (e.g., "factor this N", "solve this DLP", "give
+   me `k * P` for this EC point").
 2. You compute the answer and send it back.
 3. Server validates, advances to next step, sends a new problem.
 4. After N rounds, server reveals a protected secret or capability.
@@ -724,7 +760,8 @@ conn.close()
 
 ### 4.2 State Accumulation Across Rounds
 
-Some protocols accumulate values across rounds. The final round requires you to use a combination of values derived from all previous rounds.
+Some protocols accumulate values across rounds. The final round requires you to
+use a combination of values derived from all previous rounds.
 
 ```python
 # State accumulation example
@@ -749,7 +786,8 @@ while True:
 
 **Methods to detect when a protocol ends:**
 
-- Server sends a different message format containing a key, secret, or hexadecimal blob.
+- Server sends a different message format containing a key, secret, or
+  hexadecimal blob.
 - Server closes connection after last response.
 - Response length is substantially longer than previous rounds.
 - Task type changes to a "verification" step.
@@ -777,15 +815,20 @@ elif b"round" in response.lower():
 
 ## Common Pitfalls
 
-1. **Not measuring baseline timing**: Always collect reference timings (valid and invalid) before attempting timing-based attacks.
+1. **Not measuring baseline timing**: Always collect reference timings (valid
+   and invalid) before attempting timing-based attacks.
 
-2. **Confusing PRNG output with internal state**: Many PRNGs truncate output. The output is not the full state.
+2. **Confusing PRNG output with internal state**: Many PRNGs truncate output.
+   The output is not the full state.
 
-3. **Assuming oracle is noiseless**: Real oracles have network latency, caching, and other noise. Collect many measurements.
+3. **Assuming oracle is noiseless**: Real oracles have network latency, caching,
+   and other noise. Collect many measurements.
 
-4. **Off-by-one in state indexing**: When iterating states, confirm indexing matches between prediction and ground truth.
+4. **Off-by-one in state indexing**: When iterating states, confirm indexing
+   matches between prediction and ground truth.
 
-5. **Not handling connection errors in protocol loops**: Wrap recv/send in try/except when interacting with services that time out or close early.
+5. **Not handling connection errors in protocol loops**: Wrap recv/send in
+   try/except when interacting with services that time out or close early.
 
 ---
 

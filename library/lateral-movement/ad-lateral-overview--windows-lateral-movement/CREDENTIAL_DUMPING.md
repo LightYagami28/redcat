@@ -131,7 +131,8 @@ secretsdump.py -sam SAM -system SYSTEM -security SECURITY LOCAL
 
 ## 3. DPAPI SECRETS
 
-DPAPI protects browser passwords, Wi-Fi keys, credential manager entries, and more.
+DPAPI protects browser passwords, Wi-Fi keys, credential manager entries, and
+more.
 
 ### Credential Manager
 

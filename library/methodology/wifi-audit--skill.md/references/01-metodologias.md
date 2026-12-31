@@ -37,7 +37,8 @@ Creada por Tarlogic (RootedCon 2013). Estandar de facto para auditorias WiFi.
 
 ## SANS Enterprise Wireless Audit Checklist
 
-Cubre: configuracion de APs, autenticacion 802.1X/RADIUS, politicas organizacionales,
+Cubre: configuracion de APs, autenticacion 802.1X/RADIUS, politicas
+organizacionales,
 monitoreo continuo y respuesta a incidentes.
 
 URL: `sans.org/score/checklists/EnterpriseWirelessNetworkAudit.pdf`

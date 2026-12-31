@@ -1,30 +1,50 @@
 # Technique: Secure Enclave 1-Byte OOB Write to ROP-Based Key Extraction via StrongBox Keymaster
 
 CVE: CVE-2022-20233
-Severity: P1 (cryptographic key material extraction, security processor code execution)
+Severity: P1 (cryptographic key material extraction, security processor code
+execution)
 
 ## Overview
 
-1-byte out-of-bounds write in HSM/secure enclave Keymaster task `ImportKey` handler allows overwriting pointer in SPI data structure, redirecting where incoming Keymaster requests are stored. Despite minimal write control — value `0x01`, constrained offsets — static memory layout of Titan M enables hijacking execution flow. ROP chain then extracts StrongBox-protected cryptographic keys, defeating highest level of Android Keystore protection. Demonstrates that even single-byte heap/stack corruption with fixed value can be critical in memory-safe enclaves with static layouts and no ASLR.
+1-byte out-of-bounds write in HSM/secure enclave Keymaster task `ImportKey`
+handler allows overwriting pointer in SPI data structure, redirecting where
+incoming Keymaster requests are stored. Despite minimal write control — value
+`0x01`, constrained offsets — static memory layout of Titan M enables hijacking
+execution flow. ROP chain then extracts StrongBox-protected cryptographic keys,
+defeating highest level of Android Keystore protection. Demonstrates that even
+single-byte heap/stack corruption with fixed value can be critical in
+memory-safe enclaves with static layouts and no ASLR.
 
 ## Indicators of Vulnerability
 
-- Target device uses dedicated security processor (e.g., Titan M) implementing Android's StrongBox Keymaster API
-- Keymaster task processes `DIGEST` or similar integer-parameterized tags without full range validation on all bytes
-- Only lowest byte (or lowest N bits) of integer field validated before using as index into stack buffer
-- Security processor has static memory layout (no ASLR, static stack/heap addresses) — observable via firmware analysis or emulation
-- SPI bus communication between application processor and security chip accessible via debug interfaces (UART console, SuzyQable, or direct motherboard pin access)
-- Device firmware extractable or available for offline analysis (enabling gadget enumeration for ROP chain)
+- Target device uses dedicated security processor (e.g., Titan M) implementing
+  Android's StrongBox Keymaster API
+- Keymaster task processes `DIGEST` or similar integer-parameterized tags
+  without full range validation on all bytes
+- Only lowest byte (or lowest N bits) of integer field validated before using as
+  index into stack buffer
+- Security processor has static memory layout (no ASLR, static stack/heap
+  addresses) — observable via firmware analysis or emulation
+- SPI bus communication between application processor and security chip
+  accessible via debug interfaces (UART console, SuzyQable, or direct
+  motherboard pin access)
+- Device firmware extractable or available for offline analysis (enabling gadget
+  enumeration for ROP chain)
 
 ## Exploitation Methodology
 
-1. **Firmware acquisition and emulation setup**: Obtain Titan M firmware image. Load into emulation framework for fuzzing and static analysis:
+1. **Firmware acquisition and emulation setup**: Obtain Titan M firmware image.
+   Load into emulation framework for fuzzing and static analysis:
 
 - Use AFL++ in Unicorn mode to fuzz Keymaster IPC interface under emulation
-- Emulation-based fuzzing reaches deep code paths that black-box fuzzing over live SPI bus cannot reliably exercise
+- Emulation-based fuzzing reaches deep code paths that black-box fuzzing over
+  live SPI bus cannot reliably exercise
 - Enumerate gadgets in firmware for ROP chain construction (Thumb/ARM gadgets)
 
-1. **Trigger OOB write via `ImportKey`**: Send crafted `ImportKeyRequest` protobuf with `DIGEST` tag whose `integer` field is large enough that only low byte validates successfully, but full value is used as offset into stack buffer, writing `0x01` out of bounds:
+1. **Trigger OOB write via `ImportKey`**: Send crafted `ImportKeyRequest`
+   protobuf with `DIGEST` tag whose `integer` field is large enough that only
+   low byte validates successfully, but full value is used as offset into stack
+   buffer, writing `0x01` out of bounds:
 
    ```protobuf
    ImportKeyRequest {
@@ -38,7 +58,10 @@ Severity: P1 (cryptographic key material extraction, security processor code exe
 
  Write changes one byte of pointer in `KEYMASTER_SPI_DATA` — flipping `0x192c8` to `0x101c8` — redirecting where next Keymaster request body is stored.
 
-1. **Overwrite task stack with crafted payload**: Send Keymaster request body of 556+ bytes. With SPI data pointer redirected, request body is written into `idle` task's stack. At offset 556, place valid code address — overwrites return address, giving control of PC when task returns.
+1. **Overwrite task stack with crafted payload**: Send Keymaster request body of
+   556+ bytes. With SPI data pointer redirected, request body is written into
+   `idle` task's stack. At offset 556, place valid code address — overwrites
+   return address, giving control of PC when task returns.
 
 2. **Execute ROP chain for stack pivot and key leak**:
 
@@ -128,34 +151,59 @@ xxd plaintext_key_response.bin  # Inspect extracted key bytes
 **CONFIRM** — Verify OOB write is occurring:
 
 - Send `ImportKeyRequest` with `DIGEST integer: 40706`
-- Observe crash or abnormal response from Titan M (UART console shows fault if debug enabled)
-- Confirm via emulation: Unicorn-mode harness shows byte `0x01` written to `KEYMASTER_SPI_DATA + offset` outside intended buffer
+- Observe crash or abnormal response from Titan M (UART console shows fault if
+  debug enabled)
+- Confirm via emulation: Unicorn-mode harness shows byte `0x01` written to
+  `KEYMASTER_SPI_DATA + offset` outside intended buffer
 
 **EXPLOIT** — Demonstrate execution control:
 
-- Send 556-byte payload targeting `idle` task return address after triggering pointer redirection
-- Confirm PC hijack via UART console output or emulation trace showing instruction pointer at attacker-controlled address
+- Send 556-byte payload targeting `idle` task return address after triggering
+  pointer redirection
+- Confirm PC hijack via UART console output or emulation trace showing
+  instruction pointer at attacker-controlled address
 - Execute ROP chain stack pivot; confirm SP lands in attacker-controlled memory
 
 **POC** — Key extraction:
 
-- Load known StrongBox key blob (generated via Android Keystore API with `setIsStrongBoxBacked(true)`)
+- Load known StrongBox key blob (generated via Android Keystore API with
+  `setIsStrongBoxBacked(true)`)
 - Send `BeginOperation` with blob to decrypt key into Titan M working memory
-- Execute full chain: OOB write → pointer corruption → stack overflow → ROP → memcpy to SPI buffer
-- Read SPI response via nosclient; compare extracted bytes to known plaintext key — they match
-- Demonstrates complete bypass of StrongBox guarantee that key material never leaves secure enclave
+- Execute full chain: OOB write → pointer corruption → stack overflow → ROP →
+  memcpy to SPI buffer
+- Read SPI response via nosclient; compare extracted bytes to known plaintext
+  key — they match
+- Demonstrates complete bypass of StrongBox guarantee that key material never
+  leaves secure enclave
 
 **Impact this vulnerability class enables**:
 
-- Extraction of any StrongBox-backed cryptographic key (signing keys, encryption keys, attestation keys)
-- Bypass of Android hardware-backed key protection, highest tier of Android Keystore security
+- Extraction of any StrongBox-backed cryptographic key (signing keys, encryption
+  keys, attestation keys)
+- Bypass of Android hardware-backed key protection, highest tier of Android
+  Keystore security
 - Defeat of use-based key protections (e.g., keys intended to be non-exportable)
-- Note: authentication-bound keys (`setUserAuthenticationRequired(true)`) have additional encryption layer derived from user's password — not extractable with this chain alone without also compromising auth credential
+- Note: authentication-bound keys (`setUserAuthenticationRequired(true)`) have
+  additional encryption layer derived from user's password — not extractable
+  with this chain alone without also compromising auth credential
 
 ## Key Takeaways
 
-- Partial validation of integer tag fields (validating only low byte) is common bit-width oversight in protobuf/IPC parsers. In constrained-memory firmware with static layouts, even 1-byte fixed-value write can be decisive because attacker-controlled field values dictate write offset.
-- Target: any Keymaster or TEE IPC handler using integer parameter as index into fixed-size buffer. Fuzz with emulation (Unicorn + AFL++) — black-box over SPI bus has high latency and low code coverage.
-- **Static layout is force multiplier**: No ASLR + static allocation + hardcoded stack canary values means once write primitive confirmed, gadget addresses and key buffer locations are deterministic. Single gadget enumeration pass over firmware image sufficient to build reliable ROP chain.
-- **Realistic severity: P1.** Requires root access (to use nosclient and access key blobs) OR physical SPI bus access — well within scope for device security assessments and APT actors with physical access.
-- **Generalizes** to any embedded HSM or secure enclave with: (a) IPC handler using attacker-supplied integers as buffer offsets without full range validation, (b) static memory layout enabling deterministic exploitation, and (c) memcpy-class gadget reachable from available ROP gadget set.
+- Partial validation of integer tag fields (validating only low byte) is common
+  bit-width oversight in protobuf/IPC parsers. In constrained-memory firmware
+  with static layouts, even 1-byte fixed-value write can be decisive because
+  attacker-controlled field values dictate write offset.
+- Target: any Keymaster or TEE IPC handler using integer parameter as index into
+  fixed-size buffer. Fuzz with emulation (Unicorn + AFL++) — black-box over SPI
+  bus has high latency and low code coverage.
+- **Static layout is force multiplier**: No ASLR + static allocation + hardcoded
+  stack canary values means once write primitive confirmed, gadget addresses and
+  key buffer locations are deterministic. Single gadget enumeration pass over
+  firmware image sufficient to build reliable ROP chain.
+- **Realistic severity: P1.** Requires root access (to use nosclient and access
+  key blobs) OR physical SPI bus access — well within scope for device security
+  assessments and APT actors with physical access.
+- **Generalizes** to any embedded HSM or secure enclave with: (a) IPC handler
+  using attacker-supplied integers as buffer offsets without full range
+  validation, (b) static memory layout enabling deterministic exploitation, and
+  (c) memcpy-class gadget reachable from available ROP gadget set.

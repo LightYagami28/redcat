@@ -30,15 +30,24 @@ mitre_attack:
 ---
 # Analyzing Malicious URL with URLScan
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Overview
 
-URLScan.io is a free service for scanning and analyzing suspicious URLs. It captures screenshots, DOM content, HTTP transactions, JavaScript behavior, and network connections of web pages in an isolated environment. This skill covers using URLScan's web interface and API to investigate phishing URLs, credential harvesting pages, and malicious redirects without exposing the analyst's system to risk.
+URLScan.io is a free service for scanning and analyzing suspicious URLs. It
+captures screenshots, DOM content, HTTP transactions, JavaScript behavior, and
+network connections of web pages in an isolated environment. This skill covers
+using URLScan's web interface and API to investigate phishing URLs, credential
+harvesting pages, and malicious redirects without exposing the analyst's system
+to risk.
 
 ## When to Use
 
-- When investigating security incidents that require analyzing malicious url with urlscan
+- When investigating security incidents that require analyzing malicious url
+  with urlscan
 - When building detection rules or threat hunting queries for this domain
 - When SOC analysts need structured procedures for this analysis type
 - When validating security monitoring coverage for related attack techniques
@@ -102,7 +111,8 @@ API: POST https://urlscan.io/api/v1/scan/
 
 ### Step 4: Cross-Reference with Threat Intelligence
 
-Use the `scripts/process.py` to automate URL scanning, extract IOCs, and cross-reference with VirusTotal, PhishTank, and Google Safe Browsing.
+Use the `scripts/process.py` to automate URL scanning, extract IOCs, and
+cross-reference with VirusTotal, PhishTank, and Google Safe Browsing.
 
 ## Tools & Resources
 
@@ -110,7 +120,8 @@ Use the `scripts/process.py` to automate URL scanning, extract IOCs, and cross-r
 - **URLScan API**: <https://urlscan.io/docs/api/>
 - **VirusTotal URL Scanner**: <https://www.virustotal.com/>
 - **PhishTank**: <https://phishtank.org/>
-- **Google Safe Browsing**: <https://transparencyreport.google.com/safe-browsing/search>
+- **Google Safe Browsing**:
+  <https://transparencyreport.google.com/safe-browsing/search>
 - **Any.Run**: <https://any.run/> (interactive sandbox)
 - **Hybrid Analysis**: <https://www.hybrid-analysis.com/>
 

@@ -17,7 +17,11 @@ Running **TechnicalDivergence** in **Ideation**...
 
 **Complementary workflow to the Ideation skill for TECHNICAL creativity.**
 
-This workflow uses deep reasoning via extended thinking to generate creative technical solutions for engineering challenges. While the main Ideation skill focuses on artistic creativity, creative writing, and diverse narrative ideas, this workflow specializes in algorithmic innovations, system architectures, and engineering elegance.
+This workflow uses deep reasoning via extended thinking to generate creative
+technical solutions for engineering challenges. While the main Ideation skill
+focuses on artistic creativity, creative writing, and diverse narrative ideas,
+this workflow specializes in algorithmic innovations, system architectures, and
+engineering elegance.
 
 **Critical Distinction:**
 
@@ -53,11 +57,16 @@ This workflow uses deep reasoning via extended thinking to generate creative tec
 
 **Extended-thinking advantages for engineering problems:**
 
-1. **Deep Reasoning**: Multi-step technical analysis for complex engineering challenges
-2. **Mathematical Pattern Recognition**: Identifies elegant mathematical approaches others miss
-3. **Large Context**: Analyzes entire technical problem spaces, codebases, specifications
-4. **Engineering Mindset**: Reasons explicitly through trade-offs across technical domains
-5. **Creative Engineering**: Generates non-obvious technical approaches with solid foundations
+1. **Deep Reasoning**: Multi-step technical analysis for complex engineering
+   challenges
+2. **Mathematical Pattern Recognition**: Identifies elegant mathematical
+   approaches others miss
+3. **Large Context**: Analyzes entire technical problem spaces, codebases,
+   specifications
+4. **Engineering Mindset**: Reasons explicitly through trade-offs across
+   technical domains
+5. **Creative Engineering**: Generates non-obvious technical approaches with
+   solid foundations
 
 **Best for:**
 
@@ -109,7 +118,8 @@ Identify requirements and limitations:
 
 ### Step 3: Creative Generation with Extended Thinking
 
-Reason through the following prompt directly using extended thinking to generate diverse technical solutions inline (no external CLI, no external model call):
+Reason through the following prompt directly using extended thinking to generate
+diverse technical solutions inline (no external CLI, no external model call):
 
 ```text
 Generate 5-10 diverse creative technical solutions for this problem:
@@ -365,7 +375,8 @@ Consider: Adaptive algorithms, reputation systems, predictive allowances, slidin
 
 ## Integration with Ideation Skill
 
-This workflow is part of the Ideation skill ecosystem but serves a specialized purpose:
+This workflow is part of the Ideation skill ecosystem but serves a specialized
+purpose:
 
 **When invoking from Ideation skill:**
 
@@ -381,7 +392,8 @@ For technical creativity challenges, use the TechnicalDivergence workflow:
 **Complementary Usage:**
 
 - **Ideation skill** handles creative vision, problem framing, narrative
-- **TechnicalDivergence** handles algorithmic solutions, architecture, implementation
+- **TechnicalDivergence** handles algorithmic solutions, architecture,
+  implementation
 - Can be used in sequence: creative framing → technical solutions
 
 **Example Combined Usage:**
@@ -505,7 +517,8 @@ Step 2 (TechnicalDivergence): Design technical implementation
 
 ### Multi-Stage Creativity
 
-For complex problems, use iterative refinement, reasoning through each stage with extended thinking:
+For complex problems, use iterative refinement, reasoning through each stage
+with extended thinking:
 
 ```text
 # Stage 1: Generate high-level architectural approaches

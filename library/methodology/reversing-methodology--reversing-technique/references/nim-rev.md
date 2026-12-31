@@ -1,6 +1,7 @@
 # Nim Binary Reversing
 
-Load after `triage.md` and `re-workflow.md` when the target shows Nim indicators.
+Load after `triage.md` and `re-workflow.md` when the target shows Nim
+indicators.
 
 ---
 
@@ -33,7 +34,8 @@ strings binary | grep "Nim-"                               # Build tag
 
 ## Category 2: Symbol Recovery
 
-Nim 1.x and 2.x strip symbols differently. Attempt recovery before manual analysis.
+Nim 1.x and 2.x strip symbols differently. Attempt recovery before manual
+analysis.
 
 ### 2.1 Non-stripped binaries
 
@@ -112,7 +114,8 @@ ref T (managed ptr):   { header: int64, obj: T }        // header contains GC me
 **Nim 2.x ORC GC:**
 
 - `NimSeq` is now a fat pointer: `{ len, cap, data* }`
-- Reference counting is embedded in the allocation header (one pointer before the object)
+- Reference counting is embedded in the allocation header (one pointer before
+  the object)
 - Arc/ORC objects: first field before the user data is `refCount: int`
 
 ### 3.2 Identifying Nim types in Ghidra/IDA
@@ -128,7 +131,9 @@ ref T (managed ptr):   { header: int64, obj: T }        // header contains GC me
 ; add  rdi, [seq_ptr + 8]  ; data array start
 ```
 
-**Rename pattern:** when you see a struct loaded as `{int64, ptr}` and then the ptr is passed to print/compare functions, it is likely a `NimString` or `NimSeq`.
+**Rename pattern:** when you see a struct loaded as `{int64, ptr}` and then the
+ptr is passed to print/compare functions, it is likely a `NimString` or
+`NimSeq`.
 
 ### 3.3 Exception and traceback structures
 
@@ -139,7 +144,9 @@ Nim exceptions are objects with:
 - `msg: NimString`
 - `trace: seq[StackTraceEntry]`
 
-The traceback format `"filename.nim(line) functionname"` is stored as a static `StackTraceEntry` array — it survives stripping and is useful for identifying call sites.
+The traceback format `"filename.nim(line) functionname"` is stored as a static
+`StackTraceEntry` array — it survives stripping and is useful for identifying
+call sites.
 
 ---
 
@@ -147,7 +154,8 @@ The traceback format `"filename.nim(line) functionname"` is stored as a static `
 
 ### 4.1 Closures → `tyObject_Env_*`
 
-Every Nim closure (lambda passed as proc var) captures its environment in an auto-generated struct named `tyObject_Env_XXX` in debug builds:
+Every Nim closure (lambda passed as proc var) captures its environment in an
+auto-generated struct named `tyObject_Env_XXX` in debug builds:
 
 ```nim
 # Source
@@ -160,7 +168,8 @@ let mult = proc(x: int): int = x * factor
 ; Call site: call [closure.funcPtr](arg, closure.envPtr)
 ```
 
-Look for two-field structs passed together — one is a code pointer, one is the env capture.
+Look for two-field structs passed together — one is a code pointer, one is the
+env capture.
 
 ### 4.2 Iterators → state machines
 
@@ -175,11 +184,14 @@ switch (state) {
 }
 ```
 
-Recognize by: a `switch` on a local int that only ever takes sequential values, and a `return` inside that acts as `yield` return to caller.
+Recognize by: a `switch` on a local int that only ever takes sequential values,
+and a `return` inside that acts as `yield` return to caller.
 
 ### 4.3 Generics → monomorphized copies
 
-Nim generics are fully monomorphized. In stripped binaries you get multiple copies of nearly identical functions (e.g., `sort__int_`, `sort__string_`). Use cross-references and argument types to associate them with the generic source.
+Nim generics are fully monomorphized. In stripped binaries you get multiple
+copies of nearly identical functions (e.g., `sort__int_`, `sort__string_`). Use
+cross-references and argument types to associate them with the generic source.
 
 ### 4.4 Exception handling
 
@@ -195,7 +207,8 @@ strings binary | grep -E "Error|Exception|Defect"   # Exception message strings 
 
 ### 4.5 Compile-time constants → `.rodata`
 
-Nim `const` arrays and string tables land in `.rodata`. Static lookup tables, XOR keys, or algorithm constants are often Nim `const` blocks:
+Nim `const` arrays and string tables land in `.rodata`. Static lookup tables,
+XOR keys, or algorithm constants are often Nim `const` blocks:
 
 ```bash
 # Identify large rodata blobs
@@ -209,12 +222,19 @@ radare2 -c 'iS~rodata' binary
 
 When neither symbols nor FLIRT help:
 
-1. **Anchor on `NimMain`** — even stripped, `NimMain` is usually exported or detectable by its call structure (calls `initStackBottomWith`, then `NimMainInner`)
+1. **Anchor on `NimMain`** — even stripped, `NimMain` is usually exported or
+   detectable by its call structure (calls `initStackBottomWith`, then
+   `NimMainInner`)
 2. **Trace from `NimMainInner`** → module init sequence → real program logic
-3. **Exception string mining** — `strings binary | grep '\.nim:'` yields source paths → derive module names and key function locations
-4. **Recognize GC primitives** — functions that take a single pointer and call `nimGCref`/`nimGCunref`/`nimRawNewObj` are GC helpers, not business logic; skip them
-5. **Cross-ref rodata strings** → most Nim programs produce human-readable error messages; trace them to handlers → identify key code paths
-6. **Type reconstruction** — use the `NimString` and `NimSeq` patterns above to recover argument types of unknown functions
+3. **Exception string mining** — `strings binary | grep '\.nim:'` yields source
+   paths → derive module names and key function locations
+4. **Recognize GC primitives** — functions that take a single pointer and call
+   `nimGCref`/`nimGCunref`/`nimRawNewObj` are GC helpers, not business logic;
+   skip them
+5. **Cross-ref rodata strings** → most Nim programs produce human-readable error
+   messages; trace them to handlers → identify key code paths
+6. **Type reconstruction** — use the `NimString` and `NimSeq` patterns above to
+   recover argument types of unknown functions
 
 ---
 
@@ -239,8 +259,10 @@ strace -f ./binary 2>&1
 **Key dynamic anchors:**
 
 - `NimMain` / `NimMainInner` — program start
-- `rawWrite` / `echoBinSafe` — any `echo` call in source → useful side-channel for tracing data flow
-- `nimRawNewObj` — every heap allocation passes through here; can intercept to trace object creation
+- `rawWrite` / `echoBinSafe` — any `echo` call in source → useful side-channel
+  for tracing data flow
+- `nimRawNewObj` — every heap allocation passes through here; can intercept to
+  trace object creation
 
 ---
 

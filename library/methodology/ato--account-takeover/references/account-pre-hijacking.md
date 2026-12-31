@@ -2,27 +2,37 @@
 
 ## Overview
 
-Attacker acts before victim creates account, gains access after victim signs up. Requires only victim's email or username.
+Attacker acts before victim creates account, gains access after victim signs up.
+Requires only victim's email or username.
 
-Nine variants: merge attack, unexpired session, trojan identifier, unexpired email-change token, non-verifying IdP, session persistence after deletion + username reuse, SSO bound to mutable username, provisioning endpoint substitution, missing duplicate email validation.
+Nine variants: merge attack, unexpired session, trojan identifier, unexpired
+email-change token, non-verifying IdP, session persistence after deletion +
+username reuse, SSO bound to mutable username, provisioning endpoint
+substitution, missing duplicate email validation.
 
 ---
 
 ## Indicators of Vulnerability
 
-- Service supports classic (password) + federated (SSO/OAuth) login, merges accounts on same email without re-verification
+- Service supports classic (password) + federated (SSO/OAuth) login, merges
+  accounts on same email without re-verification
 - Sessions for deleted, unverified, or pre-claimed accounts never invalidated
-- Secondary identifiers (phone, recovery email) addable before email verification completes
-- Pending email-change tokens remain valid after account with target address independently created
+- Secondary identifiers (phone, recovery email) addable before email
+  verification completes
+- Pending email-change tokens remain valid after account with target address
+  independently created
 - SSO sessions bound to mutable username not immutable user ID
-- Deleted usernames reclaimable directly or via indirect paths (e.g., org-to-personal conversion)
+- Deleted usernames reclaimable directly or via indirect paths (e.g.,
+  org-to-personal conversion)
 
 ---
 
 ## Variant 1: Classic-Federated Merge Attack
 
-1. Attacker registers classic account using victim's email with attacker-chosen password
-2. Victim later signs up via SSO — service detects matching email and merges both login methods
+1. Attacker registers classic account using victim's email with attacker-chosen
+   password
+2. Victim later signs up via SSO — service detects matching email and merges
+   both login methods
 3. Attacker logs in using classic password
 
 ```text
@@ -88,11 +98,14 @@ Step 6: Test whether attacker's IdP credentials grant access to victim's account
 ## Variant 6: Session Persistence After Account Deletion + Username Reuse
 
 1. Attacker creates account with chosen username
-2. Requests deletion — session cookies remain in browser, never invalidated server-side
+2. Requests deletion — session cookies remain in browser, never invalidated
+   server-side
 3. All pages return 404 but session token technically valid
-4. Victim creates new account, converts to org → frees old personal username slot
+4. Victim creates new account, converts to org → frees old personal username
+   slot
 5. Victim/any user claims deleted username as new personal username
-6. Attacker refreshes stale session → "reactivated" → access to new account holder's data
+6. Attacker refreshes stale session → "reactivated" → access to new account
+   holder's data
 
 ```
 Step 1: Register with chosen username in Browser A — preserve cookies
@@ -146,22 +159,32 @@ Step 6: Attempt actions in stale session, compare data with User B's account
 
 ## Validation
 
-1. Pre-hijacking via merge: log in with attacker credentials after victim SSO signup → access to victim data
-2. Session persistence: preserved pre-deletion session cookie resolves data after new user claims username
-3. Trojan identifier: password reset completes via attacker-controlled recovery contact on claimed account
-4. Document attack steps, show access to victim-owned data, confirm victim unaware
+1. Pre-hijacking via merge: log in with attacker credentials after victim SSO
+   signup → access to victim data
+2. Session persistence: preserved pre-deletion session cookie resolves data
+   after new user claims username
+3. Trojan identifier: password reset completes via attacker-controlled recovery
+   contact on claimed account
+4. Document attack steps, show access to victim-owned data, confirm victim
+   unaware
 
 ---
 
 ## Key Takeaways
 
-- Pre-hijacking is silent — victim experiences normal signup with no indication of compromise
-- Sessions must be invalidated at account claim/verification time — not on logout
+- Pre-hijacking is silent — victim experiences normal signup with no indication
+  of compromise
+- Sessions must be invalidated at account claim/verification time — not on
+  logout
 - SSO session tokens should bind to immutable user IDs, never mutable usernames
-- Username reassignment (including via indirect conversion) should trigger full session invalidation across all downstream services
-- Pending state (unverified accounts, pending email changes, unverified secondary identifiers) should expire aggressively
-- Org conversion flows are common bypass for username cooldown restrictions — deserve independent security review
-- Signup flows using separate provisioning endpoints must re-validate email ownership at provisioning step
+- Username reassignment (including via indirect conversion) should trigger full
+  session invalidation across all downstream services
+- Pending state (unverified accounts, pending email changes, unverified
+  secondary identifiers) should expire aggressively
+- Org conversion flows are common bypass for username cooldown restrictions —
+  deserve independent security review
+- Signup flows using separate provisioning endpoints must re-validate email
+  ownership at provisioning step
 
 ---
 
@@ -185,8 +208,10 @@ Step 5: Try with existing account's email to confirm ATO
 ## Variant 9: Missing Duplicate Email Validation
 
 1. Attacker learns victim's email
-2. Registers new account with victim's email — server accepts with no uniqueness check
+2. Registers new account with victim's email — server accepts with no uniqueness
+   check
 3. Attacker's chosen password stored for that email
 4. Attacker logs in with victim's email + attacker's password → full ATO
 
-No email verification = completely silent — legitimate owner never notified or asked to confirm ownership.
+No email verification = completely silent — legitimate owner never notified or
+asked to confirm ownership.

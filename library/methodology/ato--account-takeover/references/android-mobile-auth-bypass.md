@@ -2,19 +2,29 @@
 
 ## Overview
 
-Android apps expose recurring ATO attack surfaces: exported Content Providers with path traversal enabling session file theft, exported Activities accepting attacker-controlled deeplink params + appending session creds to URL, API endpoints leaking OTP in HTTP response bodies, IDOR on password update endpoints keyed only on user-supplied identifier, PIN/step-up auth flows relying on client-side response code interpretation. Discoverable by decompiling APK, reviewing manifest, intercepting API traffic via mobile proxy.
+Android apps expose recurring ATO attack surfaces: exported Content Providers
+with path traversal enabling session file theft, exported Activities accepting
+attacker-controlled deeplink params + appending session creds to URL, API
+endpoints leaking OTP in HTTP response bodies, IDOR on password update endpoints
+keyed only on user-supplied identifier, PIN/step-up auth flows relying on
+client-side response code interpretation. Discoverable by decompiling APK,
+reviewing manifest, intercepting API traffic via mobile proxy.
 
 ---
 
 ## Indicators
 
 - `AndroidManifest.xml` has `android:exported="true"` on Provider/Activity
-- `openFile()` passes `uri.getPath()` directly to `new File()` without sanitization
-- Exported Activity handles custom URL scheme + accepts redirect URL from intent extras
+- `openFile()` passes `uri.getPath()` directly to `new File()` without
+  sanitization
+- Exported Activity handles custom URL scheme + accepts redirect URL from intent
+  extras
 - Forgot-password API response body contains `otp_code`, `token`
-- Password update endpoint accepts `mobile`, `email`, `user_id` with no session binding
+- Password update endpoint accepts `mobile`, `email`, `user_id` with no session
+  binding
 - API responses contain numeric `return_code`/`status_code` app branches on
-- Traffic interceptable without SSL error (no pinning, or bypassable with objection)
+- Traffic interceptable without SSL error (no pinning, or bypassable with
+  objection)
 
 ---
 
@@ -22,7 +32,9 @@ Android apps expose recurring ATO attack surfaces: exported Content Providers wi
 
 ### Vulnerability
 
-Exported Provider with `android:exported="true"` accessible by any app on device. `openFile()` passing `uri.getPath()` to `File` constructor without sanitization → caller traverses arbitrary files in app sandbox.
+Exported Provider with `android:exported="true"` accessible by any app on
+device. `openFile()` passing `uri.getPath()` to `File` constructor without
+sanitization → caller traverses arbitrary files in app sandbox.
 
 ### Discovery
 
@@ -81,12 +93,14 @@ files/token_cache
 
 ### Scale Pattern
 
-Same Provider implementation frequently copy-pasted across company's app portfolio. Finding vuln in one warrants checking all related apps.
+Same Provider implementation frequently copy-pasted across company's app
+portfolio. Finding vuln in one warrants checking all related apps.
 
 ### Remediation
 
 - Set `android:exported="false"` on Providers not for inter-app use
-- Validate + canonicalize URI path in `openFile()` — reject paths outside designated dir
+- Validate + canonicalize URI path in `openFile()` — reject paths outside
+  designated dir
 - Use `File.getCanonicalPath()`, verify result starts with expected base path
 
 ---
@@ -95,7 +109,10 @@ Same Provider implementation frequently copy-pasted across company's app portfol
 
 ### Vulnerability
 
-Exported Activity with custom URL scheme intent filter reads redirect URL from intent extras, appends session cookie as query param before opening URL in Custom Tab/WebView. Any app/web page invokes activity with attacker URL → session cookie sent to attacker server.
+Exported Activity with custom URL scheme intent filter reads redirect URL from
+intent extras, appends session cookie as query param before opening URL in
+Custom Tab/WebView. Any app/web page invokes activity with attacker URL →
+session cookie sent to attacker server.
 
 ### Discovery
 
@@ -143,7 +160,8 @@ adb shell am start \
 
 ### Post-Exploitation: Persistent Account Linking
 
-After stealing cookie + logging in via web app, link attacker OAuth account to victim's. Persistent login independent of stolen cookie:
+After stealing cookie + logging in via web app, link attacker OAuth account to
+victim's. Persistent login independent of stolen cookie:
 
 ```
 1. Steal session cookie via deeplink
@@ -220,7 +238,8 @@ HTTP/1.1 200 OK
 {"status": "success", "message": "Password updated successfully"}
 ```
 
-No `Authorization` header, session token, or OTP binding validated — only `mobile`.
+No `Authorization` header, session token, or OTP binding validated — only
+`mobile`.
 
 ### IDOR Parameter Variations to Test
 
@@ -234,7 +253,8 @@ username        uid             cid
 
 ## Variant 5: PIN Bypass via Response Code Manipulation
 
-App sends PIN to server, uses `return_code` to determine proceed. No server-side enforcement on subsequent action.
+App sends PIN to server, uses `return_code` to determine proceed. No server-side
+enforcement on subsequent action.
 
 ### Failure Response (before manipulation)
 
@@ -275,7 +295,8 @@ App sends PIN to server, uses `return_code` to determine proceed. No server-side
 ### Impact Scenarios
 
 - **Payment bypass**: initiate transfers without account PIN
-- **Phone number change**: change registered phone → full ATO (attacker receives all OTPs)
+- **Phone number change**: change registered phone → full ATO (attacker receives
+  all OTPs)
 - **Step-up auth bypass**: bypass any action gated behind re-auth
 
 ### Applicable Patterns
@@ -321,11 +342,19 @@ adb shell am start \
 
 ## Key Takeaways
 
-- **Exported Content Providers** must be unexported or canonicalize/validate URI path — `uri.getPath()` directly to `new File()` always vulnerable
-- **Exported Activities** opening URLs must validate targets against allowlist — never append session creds to attacker URL
-- **OTPs must not appear in API responses** — server-side gen + validate, never echo
-- **Password update endpoints** must bind authz to authenticated session, not parameter in body
-- **Response code manipulation** possible wherever server enforcement absent post-verdict
-- **SSL pinning** bypassed with `objection` (`android sslpinning disable`) or Frida — not security control
-- **Same bug in one app often present across portfolio** — check related apps with similar codebases
-- **Deeplink ATO via web page** requires only one tap — no app install, no cred phishing
+- **Exported Content Providers** must be unexported or canonicalize/validate URI
+  path — `uri.getPath()` directly to `new File()` always vulnerable
+- **Exported Activities** opening URLs must validate targets against allowlist —
+  never append session creds to attacker URL
+- **OTPs must not appear in API responses** — server-side gen + validate, never
+  echo
+- **Password update endpoints** must bind authz to authenticated session, not
+  parameter in body
+- **Response code manipulation** possible wherever server enforcement absent
+  post-verdict
+- **SSL pinning** bypassed with `objection` (`android sslpinning disable`) or
+  Frida — not security control
+- **Same bug in one app often present across portfolio** — check related apps
+  with similar codebases
+- **Deeplink ATO via web page** requires only one tap — no app install, no cred
+  phishing

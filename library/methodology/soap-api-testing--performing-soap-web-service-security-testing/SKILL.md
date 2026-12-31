@@ -38,11 +38,20 @@ mitre_attack:
 
 ## Overview
 
-SOAP (Simple Object Access Protocol) web services remain widely deployed in enterprise environments, financial systems, healthcare, and government integrations. Security testing of SOAP services involves analyzing WSDL (Web Services Description Language) definitions to understand available methods, testing for XML-based injection attacks (XXE, XPath injection, XML bombs), evaluating WS-Security implementation correctness, SOAPAction header spoofing, and assessing authentication and authorization controls. Unlike REST APIs, SOAP services use XML envelopes and often implement complex security standards that can be misconfigured.
+SOAP (Simple Object Access Protocol) web services remain widely deployed in
+enterprise environments, financial systems, healthcare, and government
+integrations. Security testing of SOAP services involves analyzing WSDL (Web
+Services Description Language) definitions to understand available methods,
+testing for XML-based injection attacks (XXE, XPath injection, XML bombs),
+evaluating WS-Security implementation correctness, SOAPAction header spoofing,
+and assessing authentication and authorization controls. Unlike REST APIs, SOAP
+services use XML envelopes and often implement complex security standards that
+can be misconfigured.
 
 ## When to Use
 
-- When conducting security assessments that involve performing soap web service security testing
+- When conducting security assessments that involve performing soap web service
+  security testing
 - When following incident response procedures for related security events
 - When performing scheduled security testing or auditing activities
 - When validating security controls through hands-on testing
@@ -455,8 +464,12 @@ if __name__ == "__main__":
 
 ## References
 
-- SecureLayer7 OWASP SOAP Pentesting: <https://blog.securelayer7.net/owasp-top-10-pentesting-mitigating-soap-service-risks/>
-- BrightSec SOAP Vulnerabilities: <https://brightsec.com/blog/top-7-soap-api-vulnerabilities/>
-- Levo.ai SOAP API Security Testing Guide: <https://www.levo.ai/resources/blogs/soap-api-security-testing>
-- SoapUI Web Service Hacking: <https://www.soapui.org/docs/soap-and-wsdl/tips-and-tricks/web-service-hacking/>
+- SecureLayer7 OWASP SOAP Pentesting:
+  <https://blog.securelayer7.net/owasp-top-10-pentesting-mitigating-soap-service-risks/>
+- BrightSec SOAP Vulnerabilities:
+  <https://brightsec.com/blog/top-7-soap-api-vulnerabilities/>
+- Levo.ai SOAP API Security Testing Guide:
+  <https://www.levo.ai/resources/blogs/soap-api-security-testing>
+- SoapUI Web Service Hacking:
+  <https://www.soapui.org/docs/soap-and-wsdl/tips-and-tricks/web-service-hacking/>
 - PortSwigger XXE Tutorial: <https://portswigger.net/web-security/xxe>

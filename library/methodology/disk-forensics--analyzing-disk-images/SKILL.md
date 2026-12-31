@@ -6,7 +6,10 @@ verified: 2026-07-26
 
 # Analyzing Disk Images
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 A disk image is a frozen crime scene, and the whole discipline is preserving
 that. Work only from a verified, read-only copy, prove nothing changed with
@@ -16,22 +19,29 @@ to remove.
 
 ## When to Use
 
-- You have an acquired disk image (`.E01`, `.dd`/`.raw`, `.aff4`, `.vmdk`, `.vhdx`) to examine
-- Recovering deleted files, or reconstructing what was on a wiped or reformatted volume
-- Building a file-system timeline or a full super-timeline across the whole image
+- You have an acquired disk image (`.E01`, `.dd`/`.raw`, `.aff4`, `.vmdk`,
+  `.vhdx`) to examine
+- Recovering deleted files, or reconstructing what was on a wiped or reformatted
+  volume
+- Building a file-system timeline or a full super-timeline across the whole
+  image
 - Carving files and artifacts out of unallocated space, slack, and free clusters
-- Mining registry hives, browser data, logs, or other artifacts offline from a mounted image
-- Confirming or refuting anti-forensics — timestomping, wiping, hidden or encrypted containers
+- Mining registry hives, browser data, logs, or other artifacts offline from a
+  mounted image
+- Confirming or refuting anti-forensics — timestomping, wiping, hidden or
+  encrypted containers
 
 ## When NOT to Use
 
 - **You have a RAM capture, not a disk image** — use `analyzing-memory-images`
 - **You have a live or triage Windows host and want the artifact-by-artifact
   investigation, not raw image handling** — use `investigating-windows-endpoints`
-- **You are sweeping a live Linux host for persistence** — use `analyzing-linux-persistence`
+- **You are sweeping a live Linux host for persistence** — use
+  `analyzing-linux-persistence`
 - **You need the wider incident-response process — scoping, containment,
   eradication** — use `responding-to-incidents`
-- **You recovered a specific sample and want to detonate it** — use `analyzing-malware`
+- **You recovered a specific sample and want to detonate it** — use
+  `analyzing-malware`
 
 ## Acquisition and Integrity
 
@@ -236,7 +246,8 @@ MFTECmd.exe -f "/evidence/\$MFT" --csv /evidence/ --csvf mft.csv
 ```
 
 Windows artifact analysis runs deep — prefetch, amcache, shimcache, shellbags,
-jumplists, event logs, SRUM. For that artifact-by-artifact investigation hand off
+jumplists, event logs, SRUM. For that artifact-by-artifact investigation hand
+off
 to `investigating-windows-endpoints`; here, extract the raw hives and journals
 from the image and pass them on intact.
 
@@ -250,7 +261,8 @@ from the image and pass them on intact.
 grep -aiE "sudo|ssh|useradd|wget|curl" /mnt/evidence/var/log/auth.log
 ```
 
-For a systematic init-path persistence sweep, follow `analyzing-linux-persistence`.
+For a systematic init-path persistence sweep, follow
+`analyzing-linux-persistence`.
 
 **macOS** — unified logs and property lists:
 
@@ -331,9 +343,11 @@ strings -a -t d -e l /mnt/ewf/ewf1 | grep -aiF -f keywords.txt
 yara -s -r /evidence/rules/incident.yar /mnt/ewf/ewf1
 ```
 
-For writing effective YARA against disk artifacts — unpacked-form strings, config
+For writing effective YARA against disk artifacts — unpacked-form strings,
+config
 blocks, tight condition logic — see `writing-yara-rules`. Feed the `-t d` byte
-offset from a strings hit back into `mmls`/`ifind` to map a raw offset to a file.
+offset from a strings hit back into `mmls`/`ifind` to map a raw offset to a
+file.
 
 ## Reporting the Timeline and Handing Off
 
@@ -384,7 +398,10 @@ stage can use it without re-deriving your work.
 - `analyzing-malware` — detonating a recovered sample
 - `writing-yara-rules` — YARA for scanning the image and carved output
 - `reporting-security-findings` — structuring the timeline and evidence register
-- The Sleuth Kit / Autopsy (sleuthkit.org), Plaso / log2timeline (plaso.readthedocs.io)
-- bulk_extractor (github.com/simsong/bulk_extractor), PhotoRec / foremost / scalpel
-- libewf / ewf-tools (ewfacquire, ewfverify, ewfmount), RegRipper, Eric Zimmerman tools
+- The Sleuth Kit / Autopsy (sleuthkit.org), Plaso / log2timeline
+  (plaso.readthedocs.io)
+- bulk_extractor (github.com/simsong/bulk_extractor), PhotoRec / foremost /
+  scalpel
+- libewf / ewf-tools (ewfacquire, ewfverify, ewfmount), RegRipper, Eric
+  Zimmerman tools
   (MFTECmd, RECmd, SBECmd, Timeline Explorer)

@@ -10,7 +10,10 @@ metadata:
 
 # Cloud Misconfig
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > Leaked AWS keys + missing IAM check = full account take.
 
@@ -28,9 +31,11 @@ metadata:
 
 Cloud assets belong to the target — confirm scope:
 
-- `*.s3.amazonaws.com` — usually OOS unless explicitly in-scope OR you confirm bucket ownership via DNS/branding
+- `*.s3.amazonaws.com` — usually OOS unless explicitly in-scope OR you confirm
+  bucket ownership via DNS/branding
 - Subdomains pointing to cloud services — see `[[subdomain-takeover]]`
-- Leaked credentials in code/apps belonging to target — usually in-scope as info disclosure
+- Leaked credentials in code/apps belonging to target — usually in-scope as info
+  disclosure
 
 ## The 10 cloud attack surfaces
 
@@ -110,7 +115,8 @@ enumerate-iam --access-key X --secret-key Y --session-token Z --region us-east-1
 
 ### 3. AWS access keys in code
 
-Already covered in `[[js-analysis]]` and `[[mobile-recon-android]]`. Once you have keys:
+Already covered in `[[js-analysis]]` and `[[mobile-recon-android]]`. Once you
+have keys:
 
 ```bash
 export AWS_ACCESS_KEY_ID=AKIA...
@@ -228,7 +234,8 @@ dig +short api.internal.target.com
 
 ### 9. SSRF → cloud metadata (chain)
 
-See `[[ssrf]]` — once you have SSRF, hit IMDS for IAM creds, then proceed here for exploitation.
+See `[[ssrf]]` — once you have SSRF, hit IMDS for IAM creds, then proceed here
+for exploitation.
 
 ### 10. Public CI/CD secrets
 
@@ -297,7 +304,8 @@ The S3 bucket `target-uploads`, used by `app.target.com` to store user-uploaded 
   - Receipts (with payment card last-4 visible)
 - Direct GDPR/CCPA breach
 - Customer trust impact if exposed publicly
-- Attackers can correlate filenames with user IDs (filenames include `{user_id}-{doctype}.{ext}`)
+- Attackers can correlate filenames with user IDs (filenames include
+  `{user_id}-{doctype}.{ext}`)
 
 ### Suggested fix
 
@@ -309,7 +317,8 @@ The S3 bucket `target-uploads`, used by `app.target.com` to store user-uploaded 
 
 2. Use presigned URLs for downloads (5-minute TTL, scoped to user)
 3. Block public access at the account level
-4. Audit other buckets for the same issue (see attached list of suspected siblings)
+4. Audit other buckets for the same issue (see attached list of suspected
+   siblings)
 
 ### What we did
 

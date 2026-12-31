@@ -1,6 +1,9 @@
 # Preserved source: dns.md
 
-This reference is a debrandized preservation copy of imported CTF-skill material. It keeps technical techniques, code patterns, workflows, and decision cues while removing challenge, platform, and competition branding. Treat it as a domain knowledge bank loaded after the concise SKILL.md routing guidance.
+This reference is a debrandized preservation copy of imported CTF-skill
+material. It keeps technical techniques, code patterns, workflows, and decision
+cues while removing challenge, platform, and competition branding. Treat it as a
+domain knowledge bank loaded after the concise SKILL.md routing guidance.
 
 # CTF Misc - DNS Exploitation Techniques
 
@@ -20,7 +23,8 @@ This reference is a debrandized preservation copy of imported CTF-skill material
 
 ## EDNS Client Subnet (ECS) Spoofing
 
-**Pattern:** DNS server returns different records based on client IP. Spoof source using ECS option.
+**Pattern:** DNS server returns different records based on client IP. Spoof
+source using ECS option.
 
 ```bash
 # dig with ECS option
@@ -39,11 +43,13 @@ for rrset in r.answer:
         print(b"".join(rd.strings).decode())
 ```
 
-**Key insight:** Try leet-speak subnets like `10.13.37.0/24` (1337), common internal ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`).
+**Key insight:** Try leet-speak subnets like `10.13.37.0/24` (1337), common
+internal ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`).
 
 ## DNSSEC NSEC Walking
 
-**Pattern:** NSEC records in DNSSEC zones reveal all domain names by chaining to the next name.
+**Pattern:** NSEC records in DNSSEC zones reveal all domain names by chaining to
+the next name.
 
 ```python
 import subprocess, re
@@ -72,7 +78,8 @@ def walk_nsec(server, port, base_domain):
 
 ## Incremental Zone Transfer (IXFR)
 
-**Pattern:** When AXFR is blocked, IXFR from old serial reveals zone update history including deleted records.
+**Pattern:** When AXFR is blocked, IXFR from old serial reveals zone update
+history including deleted records.
 
 ```bash
 # AXFR blocked? Try IXFR from serial 0
@@ -80,13 +87,17 @@ dig @server -p 5054 flag.example.com IXFR=0
 # Look for historical TXT records in the diff output
 ```
 
-**IXFR output format:** The diff shows pairs of SOA records bracketing additions/deletions. Records between the old SOA and new SOA were removed; records after new SOA were added. Deleted TXT records often contain flag fragments.
+**IXFR output format:** The diff shows pairs of SOA records bracketing
+additions/deletions. Records between the old SOA and new SOA were removed;
+records after new SOA were added. Deleted TXT records often contain flag
+fragments.
 
 -
 
 ## DNS Rebinding
 
-**Pattern:** Bypass same-origin or IP-based access controls by making a DNS name resolve to different IPs over time.
+**Pattern:** Bypass same-origin or IP-based access controls by making a DNS name
+resolve to different IPs over time.
 
 **How it works:**
 
@@ -116,13 +127,15 @@ class RebindResolver(BaseResolver):
         return reply
 ```
 
-**Tools:** [rbndr.us](http://rbndr.us/) for quick rebinding without custom DNS, [singularity](https://github.com/nccgroup/singularity) for automated attacks.
+**Tools:** [rbndr.us](http://rbndr.us/) for quick rebinding without custom DNS,
+[singularity](https://github.com/nccgroup/singularity) for automated attacks.
 
 -
 
 ## DNS Tunneling / Exfiltration
 
-**Pattern:** Data exfiltrated via DNS queries (subdomains) or responses (TXT records).
+**Pattern:** Data exfiltrated via DNS queries (subdomains) or responses (TXT
+records).
 
 **Detection in PCAPs:**
 
@@ -159,7 +172,9 @@ tshark -r capture.pcap -Y "dns.qry.type == 16" \
 
 ## DNS Round-Robin A Record Enumeration
 
-**Pattern:** Domain configured with many rotating A records pointing to different backend IPs. Only some serve the relevant HTTP content. Query repeatedly to collect all IPs, then scan and make direct virtual-host requests.
+**Pattern:** Domain configured with many rotating A records pointing to
+different backend IPs. Only some serve the relevant HTTP content. Query
+repeatedly to collect all IPs, then scan and make direct virtual-host requests.
 
 ```bash
 # Get all A records (query multiple times for round-robin)
@@ -175,13 +190,19 @@ while read ip; do
 done < ips.txt
 ```
 
-**Key insight:** DNS round-robin with heterogeneous backends can hide content across many IPs. A single DNS query may not return all records — query repeatedly (50-100 times) and deduplicate to exhaust the record set. Then make direct virtual-host requests (`-H "Host: target.com"`) to each IP for complete coverage.
+**Key insight:** DNS round-robin with heterogeneous backends can hide content
+across many IPs. A single DNS query may not return all records — query
+repeatedly (50-100 times) and deduplicate to exhaust the record set. Then make
+direct virtual-host requests (`-H "Host: target.com"`) to each IP for complete
+coverage.
 
 -
 
 ## DNS Maze Traversal
 
-A maze encoded as DNS records: each UUID subdomain is a position, `dig -t txt` gives hints, CNAME records for directional subdomains give neighboring positions:
+A maze encoded as DNS records: each UUID subdomain is a position, `dig -t txt`
+gives hints, CNAME records for directional subdomains give neighboring
+positions:
 
 ```python
 import dns.resolver
@@ -210,7 +231,12 @@ while queue:
             queue.append((next_uuid, path + [next_uuid]))
 ```
 
-**Key insight:** DNS records can encode arbitrary graph structures. Each node is a subdomain (UUID), edges are CNAME records at directional subdomains (up/down/left/right.UUID.domain), and node data is in TXT records. Standard graph search (BFS/DFS) solves these. Cache aggressively — DNS round-trip times dominate runtime. Use `dns.resolver` (dnspython) rather than subprocess `dig` calls for performance.
+**Key insight:** DNS records can encode arbitrary graph structures. Each node is
+a subdomain (UUID), edges are CNAME records at directional subdomains
+(up/down/left/right.UUID.domain), and node data is in TXT records. Standard
+graph search (BFS/DFS) solves these. Cache aggressively — DNS round-trip times
+dominate runtime. Use `dns.resolver` (dnspython) rather than subprocess `dig`
+calls for performance.
 
 -
 
@@ -238,7 +264,13 @@ dig randomnonexistent.target.com
 
 ## TCP Fast Open SYN-Payload Command Injection
 
-**Pattern:** A service uses TCP Fast Open (RFC 7413) and processes up to ~1460 bytes of *data carried in the initial SYN packet*, before the three-way handshake completes. If the handler passes those bytes to a command interpreter, you can invoke commands without ever establishing a full connection — ports that appear closed/filtered to standard TCP scans respond only to SYN+data. A common CTF hint for this technique is any mention of "RFC 741x", "fast open", or "knock with data".
+**Pattern:** A service uses TCP Fast Open (RFC 7413) and processes up to ~1460
+bytes of *data carried in the initial SYN packet*, before the three-way
+handshake completes. If the handler passes those bytes to a command interpreter,
+you can invoke commands without ever establishing a full connection — ports that
+appear closed/filtered to standard TCP scans respond only to SYN+data. A common
+CTF hint for this technique is any mention of "RFC 741x", "fast open", or "knock
+with data".
 
 ```python
 # Linux kernel: enable client-side TFO: sysctl -w net.ipv4.tcp_fastopen=5
@@ -262,4 +294,9 @@ def tfo_send(host, port, payload: bytes, timeout=3.0):
 print(tfo_send('10.13.37.99', 3737, b'SyN cat./secret/me/not/flag.txt'))
 ```
 
-**Key insight:** Classic port scans (`nmap -sS`, `nc -vz`) don't carry SYN data, so TFO-only services look silent. When a challenge hints at RFC 7413 or "knock with data", send the payload *inside* the SYN (either via `MSG_FASTOPEN` or a crafted Scapy packet) and watch for a response. The prefix ("SyN" here) is often the service's auth token since it's visible in the first 3-4 bytes of any sniffed SYN.
+**Key insight:** Classic port scans (`nmap -sS`, `nc -vz`) don't carry SYN data,
+so TFO-only services look silent. When a challenge hints at RFC 7413 or "knock
+with data", send the payload *inside* the SYN (either via `MSG_FASTOPEN` or a
+crafted Scapy packet) and watch for a response. The prefix ("SyN" here) is often
+the service's auth token since it's visible in the first 3-4 bytes of any
+sniffed SYN.

@@ -10,7 +10,10 @@ metadata:
 
 # EyeWitness
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 Screenshots web services and produces an HTML report with categorized results.
 
@@ -73,8 +76,10 @@ eyewitness -f hosts.txt --rdp -d rdp_report/
 
 EyeWitness produces:
 
-- `report.html` — categorized screenshots with HTTP headers, page titles, response codes
-- `Matches/` — signature-based categories (login pages, Cisco, Citrix, VMware, etc.)
+- `report.html` — categorized screenshots with HTTP headers, page titles,
+  response codes
+- `Matches/` — signature-based categories (login pages, Cisco, Citrix, VMware,
+  etc.)
 - `Screenshots/` — raw screenshot images (PNG)
 - `Eyewitness.db` — SQLite database with all results
 

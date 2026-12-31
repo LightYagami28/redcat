@@ -1,8 +1,12 @@
 # Client-Side Path Traversal to CSRF (CSPT2CSRF)
 
-CSPT: JS constructs backend API URLs from unsanitized user input → path traversal redirects authenticated requests to unintended endpoints. When redirected request is state-changing = CSPT2CSRF.
+CSPT: JS constructs backend API URLs from unsanitized user input → path
+traversal redirects authenticated requests to unintended endpoints. When
+redirected request is state-changing = CSPT2CSRF.
 
-**Key distinction:** Request originates from **same site** — SameSite=Lax and Strict DO NOT protect. App's own JS generates request with valid CSRF tokens and session cookies.
+**Key distinction:** Request originates from **same site** — SameSite=Lax and
+Strict DO NOT protect. App's own JS generates request with valid CSRF tokens and
+session cookies.
 
 ---
 
@@ -35,7 +39,8 @@ Super-admin clicks → whitelists attacker.
 
 ### `?a=` suffix-neutralization trick
 
-Vectors that append fixed suffix (`/check`, `/validate`, `/confirm`): `?a=` converts it to ignored query param. Most endpoints ignore unknown params.
+Vectors that append fixed suffix (`/check`, `/validate`, `/confirm`): `?a=`
+converts it to ignored query param. Most endpoints ignore unknown params.
 
 ### Compatible POST sink requirements
 
@@ -44,15 +49,18 @@ Vectors that append fixed suffix (`/check`, `/validate`, `/confirm`): `?a=` conv
 3. Appended suffix neutralizable via `?a=`
 4. Performs state-changing action
 
-Best candidates: empty-body endpoints, endpoints accepting `{"email":"..."}`, endpoints ignoring unknown JSON fields.
+Best candidates: empty-body endpoints, endpoints accepting `{"email":"..."}`,
+endpoints ignoring unknown JSON fields.
 
 ---
 
 ## Variant 2: GET-to-POST CSPT Chain (Zero-Interaction)
 
-**1st primitive (GET CSPT2CSRF):** `id` in URL → GET to API → fetches JSON; attacker controls fetched JSON.
+**1st primitive (GET CSPT2CSRF):** `id` in URL → GET to API → fetches JSON;
+attacker controls fetched JSON.
 
-**2nd primitive (POST CSPT2CSRF):** `id` field from JSON response → POST state-changing action; traversal in `id` redirects POST.
+**2nd primitive (POST CSPT2CSRF):** `id` field from JSON response → POST
+state-changing action; traversal in `id` redirects POST.
 
 **Chain:**
 
@@ -60,7 +68,8 @@ Best candidates: empty-body endpoints, endpoints accepting `{"email":"..."}`, en
 2. Victim loads page → GET CSPT fetches attacker's file
 3. Frontend extracts `id`, constructs POST
 4. Traversal redirects POST to sensitive endpoint
-5. State change executes with victim's session + valid CSRF tokens — zero interaction
+5. State change executes with victim's session + valid CSRF tokens — zero
+   interaction
 
 ### Sources
 
@@ -73,7 +82,8 @@ Best candidates: empty-body endpoints, endpoints accepting `{"email":"..."}`, en
 
 ### Sinks
 
-CSPT inherits original request's HTTP method, headers (auth cookies, CSRF tokens), body format.
+CSPT inherits original request's HTTP method, headers (auth cookies, CSRF
+tokens), body format.
 
 ---
 
@@ -89,9 +99,11 @@ function buildUrl(id) { return "https://graph.example.com/v2.4/" + id + s }
 https://app.example.com/business/graphql%3Fq%3DMutation%20...%26fixend
 ```
 
-After URL decode → `?fields=...` becomes part of `fixend` value, ignored by Graph API parser.
+After URL decode → `?fields=...` becomes part of `fixend` value, ignored by
+Graph API parser.
 
-GraphQL GET mutations bypass CSRF. Victim clicks link → mutation executes with their access token.
+GraphQL GET mutations bypass CSRF. Victim clicks link → mutation executes with
+their access token.
 
 ---
 
@@ -121,7 +133,8 @@ rules:
 1. Identify SPA route params used in API calls
 2. Test path traversal: inject `../` into params, observe backend URL in proxy
 3. Map all API endpoints by HTTP method to find matching sinks
-4. Check file upload/download as GET-sink gadgets — uploadable JSON with controlled fields
+4. Check file upload/download as GET-sink gadgets — uploadable JSON with
+   controlled fields
 5. Look for GET-based mutations in Graph API or REST
 6. Test `?a=` and `#` for suffix neutralization
 7. Check stored data: DB values loaded by frontend JS

@@ -2,7 +2,11 @@
 
 ## Overview
 
-Monitors SCADA/ICS Modbus TCP traffic for unauthorized function codes, register value manipulation, device enumeration, rogue masters, and timing anomalies. Supports pcap analysis and live network capture using Scapy with configurable baselines and register safety limits. For authorized OT/ICS security monitoring only.
+Monitors SCADA/ICS Modbus TCP traffic for unauthorized function codes, register
+value manipulation, device enumeration, rogue masters, and timing anomalies.
+Supports pcap analysis and live network capture using Scapy with configurable
+baselines and register safety limits. For authorized OT/ICS security monitoring
+only.
 
 ## Dependencies
 
@@ -79,7 +83,8 @@ Main detection engine that processes packets and generates alerts.
 
 **Methods:**
 
-- `analyze_packet(src_ip, dst_ip, dst_port, raw_payload, timestamp)` - Analyze a single Modbus TCP packet for anomalies. Returns list of alert dictionaries.
+- `analyze_packet(src_ip, dst_ip, dst_port, raw_payload, timestamp)` - Analyze a
+  single Modbus TCP packet for anomalies. Returns list of alert dictionaries.
 - `generate_report()` - Generate JSON anomaly report sorted by severity.
 
 ### `ModbusBaseline`
@@ -88,29 +93,39 @@ Maintains statistical profiles of normal Modbus communication patterns.
 
 **Methods:**
 
-- `record(src_ip, dst_ip, function_code, timestamp, registers, values)` - Record a packet observation into the baseline.
-- `get_fc_distribution(src_ip, dst_ip)` - Get function code frequency distribution for a master-slave pair.
-- `get_timing_stats(src_ip, dst_ip)` - Get mean and standard deviation of inter-packet intervals.
-- `get_register_stats(register_addr)` - Get min/max/mean/std for observed register values.
-- `save(filepath)` / `load(filepath)` - Persist or restore baseline to/from JSON.
+- `record(src_ip, dst_ip, function_code, timestamp, registers, values)` - Record
+  a packet observation into the baseline.
+- `get_fc_distribution(src_ip, dst_ip)` - Get function code frequency
+  distribution for a master-slave pair.
+- `get_timing_stats(src_ip, dst_ip)` - Get mean and standard deviation of
+  inter-packet intervals.
+- `get_register_stats(register_addr)` - Get min/max/mean/std for observed
+  register values.
+- `save(filepath)` / `load(filepath)` - Persist or restore baseline to/from
+  JSON.
 
 ## Key Functions
 
 ### `parse_mbap_header(data)`
 
-Parses the 7-byte Modbus Application Protocol header (transaction ID, protocol ID, length, unit ID). Returns None for invalid headers (protocol ID != 0 or insufficient data).
+Parses the 7-byte Modbus Application Protocol header (transaction ID, protocol
+ID, length, unit ID). Returns None for invalid headers (protocol ID != 0 or
+insufficient data).
 
 ### `parse_modbus_pdu(data)`
 
-Extracts function code, register addresses, values, and exception status from the Modbus PDU. Supports FC 01-06, 15, 16 request parsing.
+Extracts function code, register addresses, values, and exception status from
+the Modbus PDU. Supports FC 01-06, 15, 16 request parsing.
 
 ### `analyze_pcap(pcap_file, detector)`
 
-Loads a pcap file with Scapy, filters for port 502 TCP traffic, and passes each Modbus packet to the detector.
+Loads a pcap file with Scapy, filters for port 502 TCP traffic, and passes each
+Modbus packet to the detector.
 
 ### `live_capture(interface, detector, duration)`
 
-Starts real-time Scapy sniffing on the specified interface with a BPF filter for TCP port 502.
+Starts real-time Scapy sniffing on the specified interface with a BPF filter for
+TCP port 502.
 
 ## Alert Types
 

@@ -6,7 +6,10 @@ disable-model-invocation: true
 
 # Pattern of Life from Socials
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 Pattern-of-life analysis turns scattered public posts into a model of where
 someone is, when, and with whom. It is the most abusable technique in this

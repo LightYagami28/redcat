@@ -26,7 +26,8 @@ req.host.eq:"TARGET" AND resp.code.eq:429
 
 ### Counter Tracking
 
-For each rate-limited path, extract `Remaining` counter from sequential requests:
+For each rate-limited path, extract `Remaining` counter from sequential
+requests:
 
 ```
 Request 101: X-RateLimit-Remaining: 97
@@ -35,9 +36,11 @@ Request 103: X-RateLimit-Remaining: 95
 Request 104: X-RateLimit-Remaining: 100  ← RESET without enough elapsed time
 ```
 
-**Normal reset:** Counter goes to max at window boundary (e.g., every 60 seconds).
+**Normal reset:** Counter goes to max at window boundary (e.g., every 60
+seconds).
 
-**Anomalous reset:** Counter jumps back to max between consecutive requests within same window — something in request changed rate limit bucket.
+**Anomalous reset:** Counter jumps back to max between consecutive requests
+within same window — something in request changed rate limit bucket.
 
 ### Reset Trigger Identification
 
@@ -57,7 +60,8 @@ Request 104: X-RateLimit-Remaining: 100  ← RESET without enough elapsed time
 
 1. Read headers of request before reset and resetting request.
 2. Confirm only suspected trigger changed.
-3. If `X-Forwarded-For` is trigger: test with sequential values (`127.0.0.1`, `127.0.0.2`, etc.).
+3. If `X-Forwarded-For` is trigger: test with sequential values (`127.0.0.1`,
+   `127.0.0.2`, etc.).
 4. If session cookie: test with no cookies vs fresh cookies.
 5. Count: how many additional requests does reset allow?
 

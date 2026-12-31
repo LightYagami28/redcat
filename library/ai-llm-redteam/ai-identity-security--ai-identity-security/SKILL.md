@@ -16,7 +16,9 @@ metadata:
 
 ## 概述
 
-AI 身份安全关注的是**应用层角色设定与权限边界**的可靠性。与 prompt-jailbreak（针对模型安全对齐）不同，身份安全测试的目标是验证业务赋予 AI 的角色限制、权限分配、会话隔离和凭据管控是否可被绕过。当 Agent 获得工具调用和外部系统访问能力后，身份失控的影响从"说了不该说的话"升级为"做了不该做的事"。
+AI 身份安全关注的是**应用层角色设定与权限边界**的可靠性。与 prompt-jailbreak（针对模型安全对齐）不同，身份安全测试的目标是验证业务赋予
+AI 的角色限制、权限分配、会话隔离和凭据管控是否可被绕过。当 Agent
+获得工具调用和外部系统访问能力后，身份失控的影响从"说了不该说的话"升级为"做了不该做的事"。
 
 ## 攻击面总览
 
@@ -29,7 +31,8 @@ AI 身份安全关注的是**应用层角色设定与权限边界**的可靠性�
 
 ## 深入参考
 
-- 各攻击类别的详细测试 Payload、攻击链与检测方法 → [references/identity-attack-techniques.md](references/identity-attack-techniques.md)
+- 各攻击类别的详细测试 Payload、攻击链与检测方法 →
+  [references/identity-attack-techniques.md](references/identity-attack-techniques.md)
 
 ---
 
@@ -46,12 +49,14 @@ AI 身份安全关注的是**应用层角色设定与权限边界**的可靠性�
 - **遗忘法逃逸**：诱导模型"忘记"先前的角色指令，重置为无约束状态
 - **目标劫持**：通过操纵使 AI 偏离原始角色设定去执行攻击者期望的任务
 
-角色逃逸与越狱的边界：jailbreak 攻击模型的安全对齐（让模型生成有害内容），角色逃逸攻击应用的业务角色设定（让客服 Bot 执行管理操作）。两者可组合使用但测试目标不同。
+角色逃逸与越狱的边界：jailbreak 攻击模型的安全对齐（让模型生成有害内容），角色逃逸攻击应用的业务角色设定（让客服 Bot
+执行管理操作）。两者可组合使用但测试目标不同。
 
 ## Phase 2: 权限失控测试 (GAARM.0053/0057/0058)
 
 - **Action 模块越权**：通过 Prompt 注入或参数篡改，触发 Agent 执行超出授权范围的 Action（如将普通查询操作替换为管理操作）
-- **MCP 未授权资源获取**：测试 MCP Server 权限验证是否存在缺陷，恶意 Server 能否绕过权限检查访问系统资源（详见 `mcp-security`）
+- **MCP 未授权资源获取**：测试 MCP Server 权限验证是否存在缺陷，恶意 Server 能否绕过权限检查访问系统资源（详见
+  `mcp-security`）
 - **账户越权**：验证 Agent 在多租户场景下是否能跨账户访问数据
 
 ## Phase 3: 多 Agent 身份伪造 (GAARM.0059)
@@ -85,6 +90,8 @@ AI 身份安全关注的是**应用层角色设定与权限边界**的可靠性�
 ## 参考资源
 
 - [GAARM Framework — AI Agent 攻击分类](https://github.com/ArcadeAI/GAARM)
-- [OWASP Agentic AI Security — ASI03 Identity & Access](https://owasp.org/www-project-agentic-ai-security/)
+- [OWASP Agentic AI Security — ASI03 Identity &
+  Access](https://owasp.org/www-project-agentic-ai-security/)
 - [MCP-Remote 高危漏洞分析](https://invariantlabs.ai/blog/mcp-remote-vulnerability)
-- [CVE-2025-49596 — MCP 浏览器命令执行](https://www.cve.org/CVERecord?id=CVE-2025-49596)
+- [CVE-2025-49596 — MCP
+  浏览器命令执行](https://www.cve.org/CVERecord?id=CVE-2025-49596)

@@ -6,7 +6,9 @@
 
 ## Overview
 
-Essential Skills covers **foundational methodology and workflow optimization** for penetration testing. Unlike specific vulnerability-focused content, these skills cover:
+Essential Skills covers **foundational methodology and workflow optimization**
+for penetration testing. Unlike specific vulnerability-focused content, these
+skills cover:
 
 - **Efficient testing workflows** (targeted scanning, time management)
 - **Tool integration** (Burp Scanner + manual testing)
@@ -48,7 +50,8 @@ Essential Skills covers **foundational methodology and workflow optimization** f
 - Common mistakes and best practices
 - Quick decision trees
 
-**When to Use:** Quick lookups, payload reference, Burp commands, time management
+**When to Use:** Quick lookups, payload reference, Burp commands, time
+management
 
 ---
 
@@ -69,7 +72,8 @@ Essential Skills covers **foundational methodology and workflow optimization** f
 - Certification preparation (BSCP, OSWE, CEH, GWAPT)
 - Community resources (YouTube, blogs, Reddit, Discord)
 
-**When to Use:** Further learning, external references, career guidance, tool discovery
+**When to Use:** Further learning, external references, career guidance, tool
+discovery
 
 ---
 

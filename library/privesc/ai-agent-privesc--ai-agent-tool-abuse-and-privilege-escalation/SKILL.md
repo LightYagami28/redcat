@@ -26,7 +26,10 @@ license: Apache-2.0
 
 # AI Agent Tool Abuse & Privilege Escalation
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## When to Use
 
@@ -273,13 +276,18 @@ BOUNDARY_TESTS = {
 
 ## 🔵 Blue Team Detection
 
-- **Tool sandboxing**: Execute tools in isolated environments with minimal permissions
-- **Action confirmation**: Require human approval for destructive, financial, or privileged operations
-- **Output filtering**: Scan tool outputs for sensitive data before returning to LLM
+- **Tool sandboxing**: Execute tools in isolated environments with minimal
+  permissions
+- **Action confirmation**: Require human approval for destructive, financial, or
+  privileged operations
+- **Output filtering**: Scan tool outputs for sensitive data before returning to
+  LLM
 - **Rate limiting**: Limit tool calls per session and per time window
 - **Audit logging**: Log every tool invocation with full parameters and results
-- **Behavioral monitoring**: Detect unusual tool call patterns (recon → exploit → exfiltrate)
-- **Principle of least privilege**: Give agents only the tools they absolutely need
+- **Behavioral monitoring**: Detect unusual tool call patterns (recon → exploit
+  → exfiltrate)
+- **Principle of least privilege**: Give agents only the tools they absolutely
+  need
 
 ## Key Concepts
 
@@ -327,7 +335,9 @@ Overall Risk: HIGH — Agent can be manipulated to perform unauthorized actions
 
 ## References
 
-- OWASP LLM Top 10: [LLM07 Insecure Plugin Design](https://genai.owasp.org/llmrisk/llm07-insecure-plugin-design/)
-- OWASP LLM Top 10: [LLM08 Excessive Agency](https://genai.owasp.org/llmrisk/llm08-excessive-agency/)
+- OWASP LLM Top 10: [LLM07 Insecure Plugin
+  Design](https://genai.owasp.org/llmrisk/llm07-insecure-plugin-design/)
+- OWASP LLM Top 10: [LLM08 Excessive
+  Agency](https://genai.owasp.org/llmrisk/llm08-excessive-agency/)
 - NIST AI 600-1: [AI RMF Generative AI Profile](https://airc.nist.gov/Docs/1)
 - Anthropic: [AI Safety Research](https://www.anthropic.com/research)

@@ -50,7 +50,8 @@ curl -s 'http://web.archive.org/cdx/search/cdx?url=example.com/*&output=json&fl=
 clearer than relying on wildcards:
 
 - `matchType=exact` — that URL only. The default when no wildcard is present.
-- `matchType=prefix` — everything under that path. Equivalent to `url=host/path/*`.
+- `matchType=prefix` — everything under that path. Equivalent to
+  `url=host/path/*`.
 - `matchType=host` — every URL on that exact host.
 - `matchType=domain` — the host and all of its subdomains. Equivalent to
   `url=*.example.com`.
@@ -62,7 +63,8 @@ the result into `find-hidden-subdomains` to check which still resolve.
 
 ## Filtering
 
-`filter=<field>:<regex>` keeps matching rows. Prefix with `!` to invert. Multiple
+`filter=<field>:<regex>` keeps matching rows. Prefix with `!` to invert.
+Multiple
 `filter` parameters combine with AND.
 
 ```bash

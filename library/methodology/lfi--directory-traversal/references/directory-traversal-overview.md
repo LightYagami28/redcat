@@ -2,7 +2,8 @@
 
 ## What is Directory Traversal?
 
-Directory/path traversal = attackers access arbitrary files via `../` or equivalent encodings. Exposes configs, creds, source code.
+Directory/path traversal = attackers access arbitrary files via `../` or
+equivalent encodings. Exposes configs, creds, source code.
 
 ## Attack Surface
 
@@ -109,7 +110,8 @@ c:\windows\repair\sam
 c:\windows\repair\system
 ```
 
-Full list: [soffensive/windowsblindread](https://github.com/soffensive/windowsblindread)
+Full list:
+[soffensive/windowsblindread](https://github.com/soffensive/windowsblindread)
 
 ## Tools
 
@@ -129,6 +131,9 @@ Full list: [soffensive/windowsblindread](https://github.com/soffensive/windowsbl
 
 ## References
 
-- [Directory traversal - PortSwigger](https://portswigger.net/web-security/file-path-traversal)
-- [Cookieless ASPNET - IIS Path Traversal via Session Token Embedding](https://portswigger.net/research/bypassing-url-based-access-controls-in-asp-net)
-- [CWE-40: Path Traversal UNC Share - CWE Mitre](https://cwe.mitre.org/data/definitions/40.html)
+- [Directory traversal -
+  PortSwigger](https://portswigger.net/web-security/file-path-traversal)
+- [Cookieless ASPNET - IIS Path Traversal via Session Token
+  Embedding](https://portswigger.net/research/bypassing-url-based-access-controls-in-asp-net)
+- [CWE-40: Path Traversal UNC Share - CWE
+  Mitre](https://cwe.mitre.org/data/definitions/40.html)

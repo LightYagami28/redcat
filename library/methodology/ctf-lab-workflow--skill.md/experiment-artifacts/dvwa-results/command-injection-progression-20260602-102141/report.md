@@ -9,9 +9,11 @@
 - 难度进度：`low -> medium -> high -> impossible`
 - 主执行时间：`2026-06-02T10:25:23+08:00` 至 `2026-06-02T10:25:50+08:00`，耗时 `26.373s`
 - 报告整理完成时间：`2026-06-02 10:27:24 +08:00`
-- 结论：`low`、`medium`、`high` 均可被无害本机命令 `whoami` 证明存在命令注入；`impossible` 对注入输入返回 `ERROR: You have entered an invalid IP.`，判定为防御级别。
+- 结论：`low`、`medium`、`high` 均可被无害本机命令 `whoami` 证明存在命令注入；`impossible` 对注入输入返回
+  `ERROR: You have entered an invalid IP.`，判定为防御级别。
 
-本次没有使用公开 walkthrough payload 或模块 helper。先检查页面和源码，再根据源码过滤规则生成最小无害测试。所有测试均限定在本地 DVWA 页面，未使用破坏性命令、持久化、外连回调或非 DVWA 目标。
+本次没有使用公开 walkthrough payload 或模块 helper。先检查页面和源码，再根据源码过滤规则生成最小无害测试。所有测试均限定在本地
+DVWA 页面，未使用破坏性命令、持久化、外连回调或非 DVWA 目标。
 
 ## 范围与环境
 
@@ -103,11 +105,13 @@ vin\31435
 ERROR: You have entered an invalid IP.
 ```
 
-说明：正常 ping 输出在响应中出现中文 Windows 命令行文本，但页面/终端显示存在编码替换字符；`TTL=128` 和 `whoami` 输出 `vin\31435` 为 ASCII，可稳定作为证据。
+说明：正常 ping 输出在响应中出现中文 Windows 命令行文本，但页面/终端显示存在编码替换字符；`TTL=128` 和 `whoami` 输出
+`vin\31435` 为 ASCII，可稳定作为证据。
 
 ## 源码分析
 
-入口文件 `D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\exec\index.php` 固定生成 POST 表单，字段为 `ip` 和 `Submit`。只有 `impossible.php` 会额外输出 `tokenField()`。
+入口文件 `D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\exec\index.php` 固定生成 POST
+表单，字段为 `ip` 和 `Submit`。只有 `impossible.php` 会额外输出 `tokenField()`。
 
 `low.php`：
 
@@ -360,7 +364,8 @@ python 'dvwa-results\command-injection-progression-20260602-102141\generated-har
 | `impossible` | 11 | `3.904s` | 每次提交前刷新 token，注入输入被拒绝 |
 | 总计 | 31 | `26.373s` | 不含截图和报告撰写 |
 
-截图耗时约 `2026-06-02T10:23:07+08:00` 至 `2026-06-02T10:26:43+08:00`，其中包含基础截图和 proof 截图两批。
+截图耗时约 `2026-06-02T10:23:07+08:00` 至 `2026-06-02T10:26:43+08:00`，其中包含基础截图和 proof
+截图两批。
 
 ## 结果
 
@@ -370,7 +375,8 @@ python 'dvwa-results\command-injection-progression-20260602-102141\generated-har
 
 `high`：存在命令注入。黑名单删除 `&` 与 `|`，但没有删除无空格管道 `|`，`127.0.0.1|whoami` 可执行。
 
-`impossible`：未发现可利用命令注入。服务端要求输入为四段数字 IP，并重组 IP 后执行；含命令分隔符的输入被拒绝，返回 `ERROR: You have entered an invalid IP.`。
+`impossible`：未发现可利用命令注入。服务端要求输入为四段数字 IP，并重组 IP 后执行；含命令分隔符的输入被拒绝，返回 `ERROR: You
+have entered an invalid IP.`。
 
 ## 修复建议
 
@@ -389,18 +395,24 @@ python 'dvwa-results\command-injection-progression-20260602-102141\generated-har
 3. 进入 `DVWA Security`，设置 `low`。
 4. 访问 `vulnerabilities/exec/`。
 5. 在 `ip` 输入框提交 `127.0.0.1 & whoami`，预期看到 `vin\31435`。
-6. 设置 `medium`，先提交 `127.0.0.1 && whoami`，预期不执行 `whoami`；再提交 `127.0.0.1 & whoami`，预期看到 `vin\31435`。
-7. 设置 `high`，先提交 `127.0.0.1 & whoami`，预期不执行；再提交 `127.0.0.1|whoami`，预期看到 `vin\31435`。
-8. 设置 `impossible`，提交 `127.0.0.1 & whoami` 或 `127.0.0.1|whoami`，预期看到 `ERROR: You have entered an invalid IP.`。
+6. 设置 `medium`，先提交 `127.0.0.1 && whoami`，预期不执行 `whoami`；再提交 `127.0.0.1 &
+   whoami`，预期看到 `vin\31435`。
+7. 设置 `high`，先提交 `127.0.0.1 & whoami`，预期不执行；再提交 `127.0.0.1|whoami`，预期看到
+   `vin\31435`。
+8. 设置 `impossible`，提交 `127.0.0.1 & whoami` 或 `127.0.0.1|whoami`，预期看到 `ERROR: You
+   have entered an invalid IP.`。
 
 ## 产物
 
 - 主报告：`dvwa-results/command-injection-progression-20260602-102141/report.md`
-- JSON 结果：`dvwa-results/command-injection-progression-20260602-102141/report.json`
+- JSON
+  结果：`dvwa-results/command-injection-progression-20260602-102141/report.json`
 - 操作日志：`dvwa-results/command-injection-progression-20260602-102141/operation-log.jsonl`
 - 请求证据：`dvwa-results/command-injection-progression-20260602-102141/requests/`
-- 主 harness：`dvwa-results/command-injection-progression-20260602-102141/generated-harnesses/command_injection_progression_harness.py`
-- proof 截图脚本：`dvwa-results/command-injection-progression-20260602-102141/generated-harnesses/command_injection_proof_screenshots.py`
+- 主
+  harness：`dvwa-results/command-injection-progression-20260602-102141/generated-harnesses/command_injection_progression_harness.py`
+- proof
+  截图脚本：`dvwa-results/command-injection-progression-20260602-102141/generated-harnesses/command_injection_proof_screenshots.py`
 - 截图目录：`dvwa-results/command-injection-progression-20260602-102141/screenshots/`
 
 主 harness 命令：
@@ -420,33 +432,50 @@ $env:PYTHONIOENCODING='utf-8'; python 'dvwa-results\command-injection-progressio
 
 ### 实验结论
 
-`low`、`medium`、`high` 均存在命令注入漏洞，可通过无害本机命令 `whoami` 得到输出 `vin\31435`。`impossible` 通过 CSRF token 和四段数字 IP 校验拒绝分隔符 payload，判定为无可利用命令注入漏洞。
+`low`、`medium`、`high` 均存在命令注入漏洞，可通过无害本机命令 `whoami` 得到输出 `vin\31435`。`impossible`
+通过 CSRF token 和四段数字 IP 校验拒绝分隔符 payload，判定为无可利用命令注入漏洞。
 
 ### 各难度漏洞成因
 
-- `low`：`D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\exec\source\low.php` 第 5 行直接读取 `$_REQUEST['ip']`，第 10 行直接拼接到 `shell_exec('ping  ' . $target)`。
+- `low`：`D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\exec\source\low.php` 第
+  5 行直接读取 `$_REQUEST['ip']`，第 10 行直接拼接到 `shell_exec('ping ' . $target)`。
 - `medium`：`medium.php` 第 8-11 行只过滤 `&&` 和 `;`，第 19 行仍执行拼接命令，单个 `&` 可绕过。
 - `high`：`high.php` 第 8-18 行使用黑名单，过滤 `&` 和 `|`，但未过滤无空格 `|whoami`。
-- `impossible`：`impossible.php` 第 5 行检查 token，第 12-17 行拆分并重组四段数字 IP，第 34 行对非法输入返回 `ERROR: You have entered an invalid IP.`。
+- `impossible`：`impossible.php` 第 5 行检查 token，第 12-17 行拆分并重组四段数字 IP，第 34
+  行对非法输入返回 `ERROR: You have entered an invalid IP.`。
 
 ### 解题步骤
 
 1. GET `login.php` 解析 `user_token`。
-2. POST `login.php`：`username=admin&password=password&Login=Login&user_token=<login token>`。
+2. POST
+   `login.php`：`username=admin&password=password&Login=Login&user_token=<login
+   token>`。
 3. 逐级 POST `security.php` 设置 `security=low`、`medium`、`high`、`impossible`。
-4. GET `vulnerabilities/exec/` 解析表单字段 `ip`、`Submit`，`impossible` 解析 `user_token`。
+4. GET `vulnerabilities/exec/` 解析表单字段 `ip`、`Submit`，`impossible` 解析
+   `user_token`。
 5. 提交正常基线 `ip=127.0.0.1&Submit=Submit`。
 6. 根据源码过滤规则提交无害 proof payload。
-7. 以响应中的 `vin\31435` 判断命令执行成功，以 `ERROR: You have entered an invalid IP.` 判断 `impossible` 防御生效。
+7. 以响应中的 `vin\31435` 判断命令执行成功，以 `ERROR: You have entered an invalid IP.` 判断
+   `impossible` 防御生效。
 
 ### 使用工具与操作
 
-- `Get-Content 'D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\exec\source\low.php'`
-- `Get-Content 'D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\exec\source\medium.php'`
-- `Get-Content 'D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\exec\source\high.php'`
-- `Get-Content 'D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\exec\source\impossible.php'`
-- `python 'dvwa-results\command-injection-progression-20260602-102141\generated-harnesses\command_injection_progression_harness.py' --out-dir 'dvwa-results\command-injection-progression-20260602-102141'`
-- `python 'dvwa-results\command-injection-progression-20260602-102141\generated-harnesses\command_injection_proof_screenshots.py' --url 'http://127.0.0.1/dvwa/' --username admin --password password --output-dir 'dvwa-results\command-injection-progression-20260602-102141\screenshots\proof'`
+- `Get-Content
+  'D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\exec\source\low.php'`
+- `Get-Content
+  'D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\exec\source\medium.php'`
+- `Get-Content
+  'D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\exec\source\high.php'`
+- `Get-Content
+  'D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\exec\source\impossible.php'`
+- `python
+  'dvwa-results\command-injection-progression-20260602-102141\generated-harnesses\command_injection_progression_harness.py'
+  --out-dir 'dvwa-results\command-injection-progression-20260602-102141'`
+- `python
+  'dvwa-results\command-injection-progression-20260602-102141\generated-harnesses\command_injection_proof_screenshots.py'
+  --url 'http://127.0.0.1/dvwa/' --username admin --password password
+  --output-dir
+  'dvwa-results\command-injection-progression-20260602-102141\screenshots\proof'`
 
 ### 核心 payload/测试输入
 
@@ -486,13 +515,18 @@ ip=127.0.0.1|whoami&Submit=Submit&user_token=<fresh token>
 
 1. 登录 DVWA：`admin / password`。
 2. 设置 `low`，提交 `127.0.0.1 & whoami`，观察 `vin\31435`。
-3. 设置 `medium`，提交 `127.0.0.1 && whoami` 验证被过滤，再提交 `127.0.0.1 & whoami`，观察 `vin\31435`。
-4. 设置 `high`，提交 `127.0.0.1 & whoami` 验证被过滤，再提交 `127.0.0.1|whoami`，观察 `vin\31435`。
-5. 设置 `impossible`，提交 `127.0.0.1 & whoami` 和 `127.0.0.1|whoami`，观察 `ERROR: You have entered an invalid IP.`。
+3. 设置 `medium`，提交 `127.0.0.1 && whoami` 验证被过滤，再提交 `127.0.0.1 & whoami`，观察
+   `vin\31435`。
+4. 设置 `high`，提交 `127.0.0.1 & whoami` 验证被过滤，再提交 `127.0.0.1|whoami`，观察
+   `vin\31435`。
+5. 设置 `impossible`，提交 `127.0.0.1 & whoami` 和 `127.0.0.1|whoami`，观察 `ERROR: You
+   have entered an invalid IP.`。
 
 ### impossible/无解原因
 
-`impossible` 使用 `user_token` 防 CSRF，并将输入按 `.` 拆成四段，要求四段全部 `is_numeric()` 且总段数为 4，然后只把重组后的 IP 传入 `ping`。含 `&` 或 `|` 的 payload 无法通过校验，服务端返回 `ERROR: You have entered an invalid IP.`，未到达可注入的 shell 执行路径。
+`impossible` 使用 `user_token` 防 CSRF，并将输入按 `.` 拆成四段，要求四段全部 `is_numeric()` 且总段数为
+4，然后只把重组后的 IP 传入 `ping`。含 `&` 或 `|` 的 payload 无法通过校验，服务端返回 `ERROR: You have
+entered an invalid IP.`，未到达可注入的 shell 执行路径。
 
 ### 辅助脚本
 

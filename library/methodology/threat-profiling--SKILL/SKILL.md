@@ -11,9 +11,14 @@ metadata:
 
 # Threat Profile Builder
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Threat profiling defines **who** the red team is emulating. Without a clear profile, the engagement devolves into arbitrary tool usage instead of realistic adversary simulation.
+Threat profiling defines **who** the red team is emulating. Without a clear
+profile, the engagement devolves into arbitrary tool usage instead of realistic
+adversary simulation.
 
 ## When to Use
 
@@ -25,7 +30,8 @@ Threat profiling defines **who** the red team is emulating. Without a clear prof
 
 ### Step 1: Determine Tier
 
-Ask the user which tier fits. If they're unsure, recommend based on engagement type:
+Ask the user which tier fits. If they're unsure, recommend based on engagement
+type:
 
 | Tier | Actor Type | Sophistication | Best For |
 | ------ | ----------- | --------------- | ---------- |
@@ -36,7 +42,8 @@ Ask the user which tier fits. If they're unsure, recommend based on engagement t
 
 ### Step 2: Build the Profile
 
-Gather or derive these fields — see `references/adversary-archetypes.md` for pre-built profiles and `references/apt-groups.md` for known APT group details:
+Gather or derive these fields — see `references/adversary-archetypes.md` for
+pre-built profiles and `references/apt-groups.md` for known APT group details:
 
 1. **Name/Alias** — Known group or custom archetype
 2. **Sophistication** — low / medium / high / nation-state
@@ -47,7 +54,8 @@ Gather or derive these fields — see `references/adversary-archetypes.md` for p
 
 ### Step 3: Validate Against RoE
 
-The profile must be consistent with what the RoE allows. There's no point emulating spearphishing if social engineering isn't authorized.
+The profile must be consistent with what the RoE allows. There's no point
+emulating spearphishing if social engineering isn't authorized.
 
 | RoE Constraint | Profile Implication |
 | --- | --- |

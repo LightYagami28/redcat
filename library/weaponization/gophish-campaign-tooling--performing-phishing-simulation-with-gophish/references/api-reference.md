@@ -36,7 +36,8 @@ Tracks: sent, opened, clicked, submitted, reported. Calculates percentage rates.
 
 ### `generate_report(...)` — Risk assessment with recommendations
 
-Risk levels: CRITICAL (>10% credential submission), HIGH (>20% click rate), MEDIUM.
+Risk levels: CRITICAL (>10% credential submission), HIGH (>20% click rate),
+MEDIUM.
 
 ### `list_resources(...)` — Enumerate available GoPhish configurations
 

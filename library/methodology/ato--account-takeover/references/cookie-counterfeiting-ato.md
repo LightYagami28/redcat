@@ -2,15 +2,23 @@
 
 ## Overview
 
-Browser sends duplicate same-name cookies in path-specificity order (most specific first). Any subdomain can set cookies for apex domain (absent `__Host-` prefix) → attacker w/ subdomain script execution injects forged cookie server reads in preference to legitimate → session fixation, privilege escalation, or ATO.
+Browser sends duplicate same-name cookies in path-specificity order (most
+specific first). Any subdomain can set cookies for apex domain (absent `__Host-`
+prefix) → attacker w/ subdomain script execution injects forged cookie server
+reads in preference to legitimate → session fixation, privilege escalation, or
+ATO.
 
 ## Indicators of Vulnerability
 
-- Session or role cookies lack `__Host-` prefix — subdomains can set them for apex domain
+- Session or role cookies lack `__Host-` prefix — subdomains can set them for
+  apex domain
 - Server uses first of duplicate same-name cookies (not rejecting duplicates)
-- Any subdomain carries XSS, dangling DNS, or header reflection — cookie injection gadget
-- App reads cookie values for authorization decisions without server-side binding
-- Session tokens not bound to server-side record — forged token "upgrades" after victim logs in
+- Any subdomain carries XSS, dangling DNS, or header reflection — cookie
+  injection gadget
+- App reads cookie values for authorization decisions without server-side
+  binding
+- Session tokens not bound to server-side record — forged token "upgrades" after
+  victim logs in
 
 ## Exploitation Methodology
 
@@ -23,7 +31,8 @@ Browser sends duplicate same-name cookies in path-specificity order (most specif
    document.cookie = "session=ATTACKER_CONTROLLED_VALUE; path=/payment; domain=.target.example.com";
    ```
 
-3. Victim navigates to `/payment/checkout` → browser sends attacker's `/payment`-path cookie first.
+3. Victim navigates to `/payment/checkout` → browser sends attacker's
+   `/payment`-path cookie first.
 4. Server uses first occurrence → attacker's value processed.
 
 ### Pattern 2: Privilege Hijacking
@@ -36,13 +45,15 @@ Browser sends duplicate same-name cookies in path-specificity order (most specif
    document.cookie = "isPremium=true; path=/; domain=.target.example.com";
    ```
 
-3. Victim visits `/admin/dashboard` → injected `role=admin` sent first → server grants admin access.
+3. Victim visits `/admin/dashboard` → injected `role=admin` sent first → server
+   grants admin access.
 
 ### Pattern 3: Session Fixation via Cookie Injection
 
 1. Obtain valid unauthenticated session token from target.
 2. Use subdomain gadget to set this token as victim's session cookie.
-3. Victim authenticates → server upgrades existing (attacker-known) token to authenticated session.
+3. Victim authenticates → server upgrades existing (attacker-known) token to
+   authenticated session.
 4. Attacker reuses same token.
 
 ### Attacker Gadgets
@@ -86,14 +97,22 @@ window.location = "https://target.example.com/admin/dashboard";
 
 ## Validation and Impact Demonstration
 
-**CONFIRM:** Send `Cookie: session=A; session=B` — if server uses `A`, counterfeiting condition met.
-**EXPLOIT:** Inject cookie with attacker value at more specific path. Navigate to path, confirm server processes injected value.
-**POC:** Capture injection script, HTTP request w/ both cookies, server response showing unauthorized action.
+**CONFIRM:** Send `Cookie: session=A; session=B` — if server uses `A`,
+counterfeiting condition met.
+**EXPLOIT:** Inject cookie with attacker value at more specific path. Navigate
+to path, confirm server processes injected value.
+**POC:** Capture injection script, HTTP request w/ both cookies, server response
+showing unauthorized action.
 
 ## Key Takeaways
 
-- `__Host-` cookie prefix strongest defence: restricts cookie to exact host, requires `Secure`, forces `path=/` — subdomains cannot set or override it.
-- Session tokens must be bound to server-side records; unknown token should be rejected immediately.
-- Any XSS on any subdomain of target domain = potential cookie injection gadget — subdomain XSS not automatically low severity.
-- Testing requires explicitly checking whether server uses first or last duplicate same-name cookie.
-- Subdomain takeovers and header injection are equally valid gadgets with commensurate severity.
+- `__Host-` cookie prefix strongest defence: restricts cookie to exact host,
+  requires `Secure`, forces `path=/` — subdomains cannot set or override it.
+- Session tokens must be bound to server-side records; unknown token should be
+  rejected immediately.
+- Any XSS on any subdomain of target domain = potential cookie injection gadget
+  — subdomain XSS not automatically low severity.
+- Testing requires explicitly checking whether server uses first or last
+  duplicate same-name cookie.
+- Subdomain takeovers and header injection are equally valid gadgets with
+  commensurate severity.

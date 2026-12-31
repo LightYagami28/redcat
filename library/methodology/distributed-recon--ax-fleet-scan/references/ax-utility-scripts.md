@@ -3,7 +3,8 @@
 Source: <https://ax.attacksurge.com/fundamentals/ax-utility-scripts>
 
 Both command forms coexist and map 1:1. `ax <subcommand>` is the modern wrapper;
-the underlying scripts use the legacy `axiom-` prefix. Use whichever is installed —
+the underlying scripts use the legacy `axiom-` prefix. Use whichever is
+installed —
 `ax fleet` == `axiom-fleet`, `ax ls` == `axiom-ls`, etc.
 
 > Always confirm flags on your build with `ax <subcommand> --help` before scripting
@@ -35,19 +36,25 @@ the underlying scripts use the legacy `axiom-` prefix. Use whichever is installe
 
 ## Cost-relevant scripts (use these to stay on budget)
 
-- **`ax ls`** — the cost dashboard. The `$/M` column is each instance's *monthly*
+- **`ax ls`** — the cost dashboard. The `$/M` column is each instance's
+  *monthly*
   price; the footer row is the fleet total. Run it (a) right after deploy to confirm
   the bill, and (b) after teardown to confirm the total returns to `$0`.
-- **`ax sizes`** — vertical scaling. Bigger size = higher `$/M`. Keep the default
+- **`ax sizes`** — vertical scaling. Bigger size = higher `$/M`. Keep the
+  default
   small (e.g. DigitalOcean `s-1vcpu-1gb` / `s-1vcpu-2gb`) unless a tool genuinely
   needs RAM/CPU. Going bigger multiplies the whole-fleet hourly burn.
-- **`ax fleet -i <n>`** — horizontal scaling and the #1 bill risk. `n` multiplies
+- **`ax fleet -i <n>`** — horizontal scaling and the #1 bill risk. `n`
+  multiplies
   cost linearly. Never deploy without first passing `scripts/ax-budget-guard.sh`.
-- **`ax rm`** — the only thing that stops the meter. Ephemeral cloud instances bill
+- **`ax rm`** — the only thing that stops the meter. Ephemeral cloud instances
+  bill
   per hour while *running*; powering off may still incur disk cost. Delete, don't park.
 
 ## Deploy profiles (`--deploy` / `ax deploy`)
 
-Documented profiles: `desktop`, `openvpn`, `bbrf`, `wireguard`. These layer extra
-config onto a base image at init time; they don't change billing by themselves but
+Documented profiles: `desktop`, `openvpn`, `bbrf`, `wireguard`. These layer
+extra
+config onto a base image at init time; they don't change billing by themselves
+but
 some (desktop) imply a larger size.

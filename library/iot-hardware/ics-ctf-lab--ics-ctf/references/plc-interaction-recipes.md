@@ -1,16 +1,22 @@
 # PLC Interaction Recipes
 
-Use this reference when `ics-ctf` is active and the task moves from passive decode to authorized interaction with an isolated lab target. Read-only first; write only with a defined oracle and read-back.
+Use this reference when `ics-ctf` is active and the task moves from passive
+decode to authorized interaction with an isolated lab target. Read-only first;
+write only with a defined oracle and read-back.
 
 ## Safe interaction ladder (recap)
 
 1. Decode from artifact only.
 2. Read-only query against the lab service.
-3. Local simulation of the write against a sandbox PLC simulator (OpenPLC, ModbusPal, `snap7-server`, free OPC UA server).
+3. Local simulation of the write against a sandbox PLC simulator (OpenPLC,
+   ModbusPal, `snap7-server`, free OPC UA server).
 4. Single idempotent write on target with immediate read-back.
 5. Stop after validation; do not enumerate further.
 
-For every recipe below: replace `TARGET`, `PORT`, addresses, and values with task-specific evidence. Avoid broadcast writes, mass writes, FC 8 sub-functions that reset/restart the device, and engineering-software downloads unless the task explicitly requires that exact action.
+For every recipe below: replace `TARGET`, `PORT`, addresses, and values with
+task-specific evidence. Avoid broadcast writes, mass writes, FC 8 sub-functions
+that reset/restart the device, and engineering-software downloads unless the
+task explicitly requires that exact action.
 
 ## Modbus enumeration and interaction
 
@@ -28,7 +34,9 @@ tshark -r capture.pcapng -Y modbus -T fields -e ip.src -e ip.dst \
 nmap -sV -p 502 --script modbus-discover --script-args='modbus-discover.aggressive=true' TARGET
 ```
 
-`modbus-discover` walks unit IDs 1–247 and asks FC 43 (Read Device Identification) when available — minimal load and useful for vendor/product/firmware tags.
+`modbus-discover` walks unit IDs 1–247 and asks FC 43 (Read Device
+Identification) when available — minimal load and useful for
+vendor/product/firmware tags.
 
 ### Read sweep with `pymodbus`
 
@@ -51,7 +59,8 @@ finally:
     c.close()
 ```
 
-Walk wider ranges only if narrow ranges return noise. Many lab targets use addresses 0..15 for the interesting tags.
+Walk wider ranges only if narrow ranges return noise. Many lab targets use
+addresses 0..15 for the interesting tags.
 
 ### Coil discovery loop
 
@@ -80,14 +89,20 @@ c.write_register(0, prev, device_id=1)  # restore when scope allows
 c.close()
 ```
 
-Restoring the prior value is the default unless the oracle requires the new state to persist (for example, an HMI page or score endpoint reflecting the change).
+Restoring the prior value is the default unless the oracle requires the new
+state to persist (for example, an HMI page or score endpoint reflecting the
+change).
 
 ### Process-effect patterns to expect
 
-- Holding register 0–3 often holds primary process values (pressure, temperature, level, flow).
-- A coil tied to a "cooler", "pump", "valve", or "alarm" flag often gates the success oracle.
-- Setpoint registers that exceed a documented limit trigger interlocks or alarms; some labs solve only when the alarm fires.
-- Watch for register values that update on their own — that register is being driven by the PLC program and should not be written naively.
+- Holding register 0–3 often holds primary process values (pressure,
+  temperature, level, flow).
+- A coil tied to a "cooler", "pump", "valve", or "alarm" flag often gates the
+  success oracle.
+- Setpoint registers that exceed a documented limit trigger interlocks or
+  alarms; some labs solve only when the alarm fires.
+- Watch for register values that update on their own — that register is being
+  driven by the PLC program and should not be written naively.
 
 ### Modbus CLI alternatives
 
@@ -99,7 +114,8 @@ modbus read TARGET 40001 10
 mbtget -w5 1 -a 0 TARGET
 ```
 
-These are useful when no Python is available or when scripting a quick sweep from the shell.
+These are useful when no Python is available or when scripting a quick sweep
+from the shell.
 
 ## Siemens S7 enumeration
 
@@ -124,13 +140,20 @@ print(get_int(data, 0), get_real(data, 4))
 cli.disconnect()
 ```
 
-If `rack`/`slot` are wrong, the session is closed by the PLC; never brute-force across many combinations against a real device.
+If `rack`/`slot` are wrong, the session is closed by the PLC; never brute-force
+across many combinations against a real device.
 
 ### S7 cues in PCAP
 
-- `s7comm.header.rosctr == 1` (Job) followed by `== 3` (Ack-Data) is a normal request/response.
-- `s7comm.param.func == 0x04` (Read Var) and `0x05` (Write Var) carry the area type and address.
-- SZL reads live in userdata (ROSCTR 0x07), CPU funcgroup: filter `s7comm.header.rosctr == 7 and s7comm.param.userdata.funcgroup == 4 and s7comm.param.userdata.subfunc == 1`, or just `s7comm.data.userdata.szl_id` to see every SZL. Common IDs: 0x0011 (module identification / order code), 0x001C (CPU details), 0x0017 (LED status).
+- `s7comm.header.rosctr == 1` (Job) followed by `== 3` (Ack-Data) is a normal
+  request/response.
+- `s7comm.param.func == 0x04` (Read Var) and `0x05` (Write Var) carry the area
+  type and address.
+- SZL reads live in userdata (ROSCTR 0x07), CPU funcgroup: filter
+  `s7comm.header.rosctr == 7 and s7comm.param.userdata.funcgroup == 4 and
+  s7comm.param.userdata.subfunc == 1`, or just `s7comm.data.userdata.szl_id` to
+  see every SZL. Common IDs: 0x0011 (module identification / order code), 0x001C
+  (CPU details), 0x0017 (LED status).
 
 ## OPC UA
 
@@ -140,7 +163,8 @@ If `rack`/`slot` are wrong, the session is closed by the PLC; never brute-force 
 python -m asyncua.tools.uadiscover opc.tcp://TARGET:4840
 ```
 
-Look for endpoints with `SecurityPolicy: None` and `MessageSecurityMode: None`; these accept anonymous connections without certificates.
+Look for endpoints with `SecurityPolicy: None` and `MessageSecurityMode: None`;
+these accept anonymous connections without certificates.
 
 ### Browse and read
 
@@ -178,8 +202,10 @@ mosquitto_sub -h TARGET -p 1883 -t "$SYS/#" -v   # broker stats and clients
 Useful follow-ups:
 
 - Inspect retained messages on each topic by subscribing with `-t "topic/+"`.
-- Probe authentication by connecting with and without `-u/-P` and observing `CONNACK` codes.
-- Correlate publisher client IDs and `lwt` (last-will) topics with PLC/HMI roles.
+- Probe authentication by connecting with and without `-u/-P` and observing
+  `CONNACK` codes.
+- Correlate publisher client IDs and `lwt` (last-will) topics with PLC/HMI
+  roles.
 
 ## CAN bus
 
@@ -194,21 +220,40 @@ cansniffer vcan0
 cansend vcan0 123#DEADBEEF
 ```
 
-For real hardware, prefer `candump` and `cansniffer` first to learn periodicity and arbitration IDs before injecting frames. Counter and checksum fields often need to be reconstructed for the message to be accepted.
+For real hardware, prefer `candump` and `cansniffer` first to learn periodicity
+and arbitration IDs before injecting frames. Counter and checksum fields often
+need to be reconstructed for the message to be accepted.
 
 ## Engineering-software pivot patterns
 
-When a PLC port sits next to a web UI or scripting runtime, treat the runtime as a second target:
+When a PLC port sits next to a web UI or scripting runtime, treat the runtime as
+a second target:
 
-- OpenPLC runtime/editor: web panel commonly on TCP 8080; supports a Python scripting module (PSM) that runs as part of the PLC scan cycle. If PSM access is unlocked, custom Python in the cycle is a known initial-access path on lab installations (see CVE-2021-31630 for one historical pattern). Treat such pivots as initial-access and pass the resulting shell to `post-exploit-technique`.
-- Node-RED: web editor commonly on TCP 1880; function nodes execute Node.js, and dashboards can expose flows that talk to PLCs. Check for unauthenticated admin access, default credentials, and exposed `/settings` or admin API.
-- ScadaBR, FUXA, Rapid SCADA, Codesys WebVisu, ifix, WinCC web: HMI/historian panels that may store credentials, dashboards, and historian data; default creds and known CVEs are the usual first checks.
-- Honeypots (ConPot) and simulators (MiniCPS, ICSsim, ModbusPal, QModMaster, Modbus Poll) emulate protocols; if responses look too uniform across function codes or banners match known honeypot strings, validate before assuming a real PLC.
+- OpenPLC runtime/editor: web panel commonly on TCP 8080; supports a Python
+  scripting module (PSM) that runs as part of the PLC scan cycle. If PSM access
+  is unlocked, custom Python in the cycle is a known initial-access path on lab
+  installations (see CVE-2021-31630 for one historical pattern). Treat such
+  pivots as initial-access and pass the resulting shell to
+  `post-exploit-technique`.
+- Node-RED: web editor commonly on TCP 1880; function nodes execute Node.js, and
+  dashboards can expose flows that talk to PLCs. Check for unauthenticated admin
+  access, default credentials, and exposed `/settings` or admin API.
+- ScadaBR, FUXA, Rapid SCADA, Codesys WebVisu, ifix, WinCC web: HMI/historian
+  panels that may store credentials, dashboards, and historian data; default
+  creds and known CVEs are the usual first checks.
+- Honeypots (ConPot) and simulators (MiniCPS, ICSsim, ModbusPal, QModMaster,
+  Modbus Poll) emulate protocols; if responses look too uniform across function
+  codes or banners match known honeypot strings, validate before assuming a real
+  PLC.
 
 ## Validation and stop conditions
 
-- Read-back confirms the intended state change, or the HMI/scoreboard/oracle reports the solved condition.
-- Decoded secret recovered from a register, tag, topic, or device-identification field.
-- Process timeline shows the expected cause and effect, with no unrelated side effects on adjacent registers/coils.
+- Read-back confirms the intended state change, or the HMI/scoreboard/oracle
+  reports the solved condition.
+- Decoded secret recovered from a register, tag, topic, or device-identification
+  field.
+- Process timeline shows the expected cause and effect, with no unrelated side
+  effects on adjacent registers/coils.
 
-Stop after the proof is captured. Restore prior values when scope allows and document the exact sequence of operations in the writeup.
+Stop after the proof is captured. Restore prior values when scope allows and
+document the exact sequence of operations in the writeup.

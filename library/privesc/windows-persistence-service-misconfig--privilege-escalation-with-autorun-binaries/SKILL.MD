@@ -7,7 +7,10 @@ description: Windows privilege escalation through autorun mechanisms. Use this s
 
 **Google how to solve the problem before giving up.**
 
-This skill helps enumerate and exploit Windows autorun mechanisms for privilege escalation. Autorun persistence mechanisms execute code automatically during system boot or user logon, making them prime targets for privilege escalation when misconfigured.
+This skill helps enumerate and exploit Windows autorun mechanisms for privilege
+escalation. Autorun persistence mechanisms execute code automatically during
+system boot or user logon, making them prime targets for privilege escalation
+when misconfigured.
 
 ## Quick Start
 
@@ -64,9 +67,12 @@ Get-ChildItem "C:\Users\All Users\Start Menu\Programs\Startup"
 Get-ChildItem "C:\Users\$env:USERNAME\Start Menu\Programs\Startup"
 ```
 
-**Exploitation**: If you can write to any startup folder, place a malicious shortcut or executable there.
+**Exploitation**: If you can write to any startup folder, place a malicious
+shortcut or executable there.
 
-**Note**: Archive extraction path traversal vulnerabilities (like CVE-2025-8088 in WinRAR) can deposit payloads directly into Startup folders during decompression.
+**Note**: Archive extraction path traversal vulnerabilities (like CVE-2025-8088
+in WinRAR) can deposit payloads directly into Startup folders during
+decompression.
 
 ### 4. Registry Run Keys
 
@@ -95,8 +101,10 @@ reg query HKLM\Software\Microsoft\Windows NT\CurrentVersion\Terminal Server\Inst
 
 **Exploitation**:
 
-- **Exploit 1**: If you can write to any HKLM Run key, add a payload that executes when another user logs in
-- **Exploit 2**: If you can overwrite binaries referenced in HKLM Run keys, backdoor them
+- **Exploit 1**: If you can write to any HKLM Run key, add a payload that
+  executes when another user logs in
+- **Exploit 2**: If you can overwrite binaries referenced in HKLM Run keys,
+  backdoor them
 
 #### RunServices Keys
 
@@ -138,7 +146,8 @@ reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders
 reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" /v "Common Startup"
 ```
 
-**Exploitation**: If you can overwrite Shell Folder paths under HKLM, redirect them to a folder you control and place a backdoor there.
+**Exploitation**: If you can overwrite Shell Folder paths under HKLM, redirect
+them to a folder you control and place a backdoor there.
 
 ### 6. Winlogon Keys
 
@@ -152,7 +161,8 @@ reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v "Shell
 - **Userinit**: Typically `userinit.exe` - executes at logon
 - **Shell**: Typically `explorer.exe` - the default Windows shell
 
-**Exploitation**: Modify these values or backdoor the referenced binaries to execute code at logon.
+**Exploitation**: Modify these values or backdoor the referenced binaries to
+execute code at logon.
 
 ### 7. Policy Settings
 
@@ -174,7 +184,8 @@ reg query HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot /v AlternateShell
 **Exploitation**:
 
 - **Exploit 1**: Change AlternateShell to a custom shell
-- **Exploit 2**: If you can write to PATH before `C:\Windows\system32`, create a backdoored `cmd.exe`
+- **Exploit 2**: If you can write to PATH before `C:\Windows\system32`, create a
+  backdoored `cmd.exe`
 - **Exploit 3**: Modify `boot.ini` to auto-start Safe Mode (Windows XP)
 
 ### 9. Active Setup
@@ -265,7 +276,8 @@ Use the bundled `enumerate-autoruns.ps1` script for comprehensive enumeration:
 .\scripts\enumerate-autoruns.ps1
 ```
 
-This script checks all major autorun mechanisms and outputs results to `autorun-enumeration.txt`.
+This script checks all major autorun mechanisms and outputs results to
+`autorun-enumeration.txt`.
 
 ## Exploitation Checklist
 
@@ -274,7 +286,8 @@ When you find a writable autorun location:
 1. **Verify write permissions** on the registry key or folder
 2. **Check if the binary path is writable** (for backdooring)
 3. **Determine execution context** (SYSTEM, user, etc.)
-4. **Choose payload** based on your goal (reverse shell, add user to admins, etc.)
+4. **Choose payload** based on your goal (reverse shell, add user to admins,
+   etc.)
 5. **Test** by triggering the autorun (logon, reboot, etc.)
 6. **Clean up** if needed
 
@@ -304,7 +317,10 @@ schtasks /Create /RU "SYSTEM" /SC ONLOGON /TN "<taskname>" /TR "<payload>"
 
 ## References
 
-- [Mitre ATT&CK T1547.001 - Registry Run Keys](https://attack.mitre.org/techniques/T1547/001/)
-- [Sysinternals Autoruns](https://docs.microsoft.com/en-us/sysinternals/downloads/autoruns)
+- [Mitre ATT&CK T1547.001 - Registry Run
+  Keys](https://attack.mitre.org/techniques/T1547/001/)
+- [Sysinternals
+  Autoruns](https://docs.microsoft.com/en-us/sysinternals/downloads/autoruns)
 - [winPEAS](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS/winPEASexe)
-- [Microsoft Press - Autorun Locations](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)
+- [Microsoft Press - Autorun
+  Locations](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)

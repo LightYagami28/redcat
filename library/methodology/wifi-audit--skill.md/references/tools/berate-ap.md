@@ -2,21 +2,25 @@
 
 ## Concepto
 
-Relay EAP permite autenticarse en una red WPA-Enterprise SIN conocer la password.
-El atacante retransmite la autenticacion MSCHAPv2 de un cliente victima al AP real.
+Relay EAP permite autenticarse en una red WPA-Enterprise SIN conocer la
+password.
+El atacante retransmite la autenticacion MSCHAPv2 de un cliente victima al AP
+real.
 
 ```text
 Victima → Rogue AP (berate_ap/hostapd-mana) → relay → wpa_sycophant → AP Real
           Canal diferente                                Canal original
 ```
 
-Resultado: wpa_sycophant queda autenticado en el AP real con la identidad de la victima.
+Resultado: wpa_sycophant queda autenticado en el AP real con la identidad de la
+victima.
 
 ## Requisitos
 
 - 3 interfaces WiFi: wlan0mon (deauth), wlan1 (rogue AP), wlan3 (sycophant)
 - berate_ap: <https://github.com/sensepost/berate_ap> (wrapper de hostapd-mana)
-- wpa_sycophant: <https://github.com/sensepost/wpa_sycophant> (wpa_supplicant parcheado)
+- wpa_sycophant: <https://github.com/sensepost/wpa_sycophant> (wpa_supplicant
+  parcheado)
 - Certificados EAP (reales del objetivo = mayor tasa de exito)
 
 ## Setup Paso a Paso

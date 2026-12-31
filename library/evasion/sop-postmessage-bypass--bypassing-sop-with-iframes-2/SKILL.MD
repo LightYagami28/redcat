@@ -7,7 +7,9 @@ description: How to bypass Same-Origin Policy (SOP) using postMessage vulnerabil
 
 > **Google how to solve the problem before giving up.**
 
-This skill covers advanced techniques for bypassing Same-Origin Policy restrictions using `postMessage` vulnerabilities, DOM clobbering, and null-origin iframe exploitation.
+This skill covers advanced techniques for bypassing Same-Origin Policy
+restrictions using `postMessage` vulnerabilities, DOM clobbering, and
+null-origin iframe exploitation.
 
 ## When to Use This Skill
 
@@ -23,7 +25,8 @@ Use this skill when:
 
 ### 1. DOM Clobbering to Nullify Window Properties
 
-**Goal**: Make `window.calc.contentWindow` evaluate to `undefined` by clobbering `document.getElementById`.
+**Goal**: Make `window.calc.contentWindow` evaluate to `undefined` by clobbering
+`document.getElementById`.
 
 **Technique**:
 ```html
@@ -32,9 +35,12 @@ Use this skill when:
 <div id="calc"></div>
 ```
 
-**Effect**: `document.getElementById("calc")` returns the `<img>` element instead of the `<div>`, and `window.calc` becomes `undefined`.
+**Effect**: `document.getElementById("calc")` returns the `<img>` element
+instead of the `<div>`, and `window.calc` becomes `undefined`.
 
-**Why it works**: The Sanitizer API is not configured to protect against DOM clobbering by default. Elements with `name` attributes can clobber global properties.
+**Why it works**: The Sanitizer API is not configured to protect against DOM
+clobbering by default. Elements with `name` attributes can clobber global
+properties.
 
 ### 2. Null-Origin via Iframe Removal
 
@@ -54,13 +60,17 @@ iframe.contentWindow.eval(`
 document.body.removeChild(iframe);
 ```
 
-**Effect**: When the iframe is removed before the message handler executes, `event.source` is `null`.
+**Effect**: When the iframe is removed before the message handler executes,
+`event.source` is `null`.
 
-**Why it works**: The `event.source` reference points to the iframe's window. If the iframe is removed, the reference becomes `null`. Combined with loose equality (`==`), `null == undefined` evaluates to `true`.
+**Why it works**: The `event.source` reference points to the iframe's window. If
+the iframe is removed, the reference becomes `null`. Combined with loose
+equality (`==`), `null == undefined` evaluates to `true`.
 
 ### 3. Null-Origin via Sandboxed Iframes
 
-**Goal**: Create a stable null-origin environment for triggering errors in `document.cookie` access.
+**Goal**: Create a stable null-origin environment for triggering errors in
+`document.cookie` access.
 
 **Technique**:
 ```javascript
@@ -73,9 +83,11 @@ iframe.srcdoc = `<script>
 document.body.appendChild(iframe);
 ```
 
-**Effect**: Any access to `document.cookie` in a null-origin page throws an error, making dependent variables `undefined`.
+**Effect**: Any access to `document.cookie` in a null-origin page throws an
+error, making dependent variables `undefined`.
 
-**Why it works**: Sandboxed iframes without `allow-same-origin` have `origin === "null"`. Accessing `document.cookie` from null origin is blocked by the browser.
+**Why it works**: Sandboxed iframes without `allow-same-origin` have `origin ===
+"null"`. Accessing `document.cookie` from null origin is blocked by the browser.
 
 ### 4. OAuth Popup Hijacking (2025 Pattern)
 
@@ -93,9 +105,12 @@ frame.srcdoc = `
 document.body.appendChild(frame);
 ```
 
-**Effect**: Both the iframe and the popup have `origin === "null"`, so handlers checking `if (origin !== window.origin)` fail silently.
+**Effect**: Both the iframe and the popup have `origin === "null"`, so handlers
+checking `if (origin !== window.origin)` fail silently.
 
-**Why it works**: The popup inherits the null origin from its opener (the sandboxed iframe). Victim code comparing origins sees `"null" === "null"` and accepts the message.
+**Why it works**: The popup inherits the null origin from its opener (the
+sandboxed iframe). Victim code comparing origins sees `"null" === "null"` and
+accepts the message.
 
 ### 5. X-Frame-Options Bypass via window.open
 
@@ -115,9 +130,11 @@ probe.onload = () => {
 document.body.appendChild(probe);
 ```
 
-**Effect**: Can post messages to pages that would normally block iframe embedding.
+**Effect**: Can post messages to pages that would normally block iframe
+embedding.
 
-**Why it works**: `window.open()` creates a popup window, not an iframe. The iframe is only used as a message relay.
+**Why it works**: `window.open()` creates a popup window, not an iframe. The
+iframe is only used as a message relay.
 
 ## Complete Attack Pattern
 
@@ -182,12 +199,17 @@ if (e.source == window.calc.contentWindow && e.data.token == window.token) {
 When analyzing postMessage handlers, check for:
 
 1. **Loose equality checks**: `==` instead of `===` allows `null == undefined`
-2. **Source validation**: Does the code check `event.source`? Can it be nullified?
-3. **Origin validation**: Does the code check `event.origin`? Can it be made null?
-4. **Cookie access in handlers**: Does `window.token` or similar depend on `document.cookie`?
-5. **innerHTML sinks**: Is postMessage data written to the DOM without sanitization?
+2. **Source validation**: Does the code check `event.source`? Can it be
+   nullified?
+3. **Origin validation**: Does the code check `event.origin`? Can it be made
+   null?
+4. **Cookie access in handlers**: Does `window.token` or similar depend on
+   `document.cookie`?
+5. **innerHTML sinks**: Is postMessage data written to the DOM without
+   sanitization?
 6. **Iframe lifecycle**: Are iframes removed after sending messages?
-7. **Sandbox attributes**: Do iframes use `allow-scripts allow-popups` without `allow-same-origin`?
+7. **Sandbox attributes**: Do iframes use `allow-scripts allow-popups` without
+   `allow-same-origin`?
 
 ## Mitigation Recommendations
 
@@ -196,12 +218,17 @@ When analyzing postMessage handlers, check for:
 3. **Never trust event.source**: It can be nullified through iframe removal
 4. **Sanitize all postMessage data**: Treat it as untrusted input
 5. **Use CSP**: Content Security Policy can limit script execution
-6. **Avoid DOM clobbering**: Don't use `name` attributes that conflict with globals
+6. **Avoid DOM clobbering**: Don't use `name` attributes that conflict with
+   globals
 7. **Check for null origin**: `if (event.origin === 'null') return;`
 
 ## References
 
-- [PostMessage Vulnerabilities: When Cross-Window Communication Goes Wrong](https://instatunnel.my/blog/postmessage-vulnerabilities-when-cross-window-communication-goes-wrong)
-- [THM Write-up: Vulnerable Codes](https://fatsec.medium.com/thm-write-up-vulnerable-codes-9ea8fe8464f9)
-- [CVE-2024-49038](https://nvd.nist.gov/vuln/detail/CVE-2024-49038) - Source-nullification bypass
-- [Sanitizer API - DOM Clobbering](https://wicg.github.io/sanitizer-api/index.html#dom-clobbering)
+- [PostMessage Vulnerabilities: When Cross-Window Communication Goes
+  Wrong](https://instatunnel.my/blog/postmessage-vulnerabilities-when-cross-window-communication-goes-wrong)
+- [THM Write-up: Vulnerable
+  Codes](https://fatsec.medium.com/thm-write-up-vulnerable-codes-9ea8fe8464f9)
+- [CVE-2024-49038](https://nvd.nist.gov/vuln/detail/CVE-2024-49038) -
+  Source-nullification bypass
+- [Sanitizer API - DOM
+  Clobbering](https://wicg.github.io/sanitizer-api/index.html#dom-clobbering)

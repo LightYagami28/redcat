@@ -123,7 +123,8 @@
 
 ### 3.1 PPPC (Privacy Preferences Policy Control) Profiles
 
-MDM-managed devices can push PPPC profiles that pre-approve TCC permissions without user consent.
+MDM-managed devices can push PPPC profiles that pre-approve TCC permissions
+without user consent.
 
 ```xml
 <!-- Example PPPC payload granting FDA to a bundle -->

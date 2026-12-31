@@ -2,26 +2,37 @@
 
 ## Overview
 
-App concatenates base API hostname with user-supplied `uri`/`url`/`path` param → inject leading dot (`.attacker.example.com`) → browser sends `Authorization: Bearer` JWT to attacker subdomain → replay against real API.
+App concatenates base API hostname with user-supplied `uri`/`url`/`path` param →
+inject leading dot (`.attacker.example.com`) → browser sends `Authorization:
+Bearer` JWT to attacker subdomain → replay against real API.
 
 Client-side — differs from SSRF.
 
 ## Indicators of Vulnerability
 
 - Share/embed/preview endpoints accepting `uri`, `url`, or `path` param
-- Client-side JS constructing API request URLs by appending param to base API hostname
+- Client-side JS constructing API request URLs by appending param to base API
+  hostname
 - `Authorization: Bearer` sent in JS-initiated requests
 - App doesn't validate constructed URL against allowlisted host before sending
-- CORS preflight (`OPTIONS`) to constructed URL confirms credentialed request incoming
+- CORS preflight (`OPTIONS`) to constructed URL confirms credentialed request
+  incoming
 
 ## Exploitation Methodology
 
-1. **Identify vulnerable parameter** — Find endpoints where `uri`/`url`/`path` influences API request destination. Look for `apiHost + uriParam` patterns in JS.
-2. **Inject oast.pro callback** — Set param to `.UNIQUE-ID.oast.pro`. DNS/HTTP interaction → param controls request host.
-3. **Register attacker subdomain** — Register `api.target.example.com.attacker.example.com`. Configure CORS headers matching front-end's OPTIONS preflight.
-4. **Host token logging script** — Log all incoming headers (capture `Authorization: Bearer`) + return appropriate CORS response.
+1. **Identify vulnerable parameter** — Find endpoints where `uri`/`url`/`path`
+   influences API request destination. Look for `apiHost + uriParam` patterns in
+   JS.
+2. **Inject oast.pro callback** — Set param to `.UNIQUE-ID.oast.pro`. DNS/HTTP
+   interaction → param controls request host.
+3. **Register attacker subdomain** — Register
+   `api.target.example.com.attacker.example.com`. Configure CORS headers
+   matching front-end's OPTIONS preflight.
+4. **Host token logging script** — Log all incoming headers (capture
+   `Authorization: Bearer`) + return appropriate CORS response.
 5. **Craft malicious link** — Deliver share URL with injected domain to victim.
-6. **Capture and replay JWT** — Retrieve JWT from server log, make authenticated requests against real API.
+6. **Capture and replay JWT** — Retrieve JWT from server log, make authenticated
+   requests against real API.
 
 ## Example Requests and Responses
 
@@ -98,10 +109,12 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 
 ## Validation
 
-- Confirm host influence via oast.pro DNS/HTTP interaction before registering attack domain.
+- Confirm host influence via oast.pro DNS/HTTP interaction before registering
+  attack domain.
 - Show JWT in `logs.html` on attacker server.
 - Replay captured JWT against protected API endpoint, show victim account data.
-- Confirm token validity at `https://jwt.io/#debugger-io`, check `sub`/`uid` claim.
+- Confirm token validity at `https://jwt.io/#debugger-io`, check `sub`/`uid`
+  claim.
 
 ## Fuzzing Additional Injection Characters
 
@@ -121,8 +134,12 @@ https://target.example.com/share?uri=FUZZ.UNIQUE-ID.oast.pro
 
 ## Key Takeaways
 
-- User-supplied params must never be concatenated into API request hostnames without strict allowlist validation.
-- Leading dot injection + attacker subdomain registration sufficient to redirect authenticated API requests.
-- Permissive CORS response on attacker server allows credentialed request, leaking `Authorization` header.
+- User-supplied params must never be concatenated into API request hostnames
+  without strict allowlist validation.
+- Leading dot injection + attacker subdomain registration sufficient to redirect
+  authenticated API requests.
+- Permissive CORS response on attacker server allows credentialed request,
+  leaking `Authorization` header.
 - Client-side vuln — cannot be mitigated purely by network controls.
-- Fuzz URI/path params with `.`, `@`, `#`, `?`, `\`, `//` to discover host manipulation vectors.
+- Fuzz URI/path params with `.`, `@`, `#`, `?`, `\`, `//` to discover host
+  manipulation vectors.

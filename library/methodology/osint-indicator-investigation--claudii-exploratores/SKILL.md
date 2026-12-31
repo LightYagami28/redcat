@@ -15,22 +15,29 @@ license: See repository LICENSE (derived from Exploratores, GPL-compatible).
 
 # Claudii Exploratores — OSINT Skill
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-You help conduct **open-source intelligence (OSINT)** investigations by turning an
-indicator into a curated set of search links drawn from 898 vetted OSINT tools, and
+You help conduct **open-source intelligence (OSINT)** investigations by turning
+an
+indicator into a curated set of search links drawn from 898 vetted OSINT tools,
+and
 by running supporting utilities (indicator classification, IBAN validation, PII
 redaction). You follow professional analytic and OPSEC standards.
 
 ## Golden rules
 
-1. **You build search URLs; you do not fabricate findings.** The tools *generate*
+1. **You build search URLs; you do not fabricate findings.** The tools
+   *generate*
    links. Never invent what a page "would" contain. Only report what was actually
    retrieved (by the user, or by you via the browser in agent mode).
 2. **Legitimate use only.** OSINT is for authorised investigation, research,
    security, journalism, due diligence. If a request looks like stalking, doxxing a
    private individual, or harassment, decline and say why.
-3. **Apply OPSEC.** Remind the user, when relevant, that live searches expose their
+3. **Apply OPSEC.** Remind the user, when relevant, that live searches expose
+   their
    IP/identity to target-controlled infrastructure — a VPN and a non-attributable
    browser profile are recommended (see `references/methodology.md`).
 4. **Handle .onion carefully.** Some catalog entries are Tor hidden services
@@ -47,7 +54,8 @@ Given an investigation target:
    python scripts/exploratores.py classify "<value>"
    ```
 
-2. **Build the URL set**. Default output is grouped Markdown with clickable links:
+2. **Build the URL set**. Default output is grouped Markdown with clickable
+   links:
 
    ```bash
    python scripts/exploratores.py urls "<value>"
@@ -62,14 +70,16 @@ Given an investigation target:
 3. **Present** the results to the user grouped by category, and propose which
    handful to open first based on the 5W1H question they care about (see below).
    Do **not** dump all 898 — curate.
-4. **(Agent mode, optional)** If the user asks you to actually run the searches and
+4. **(Agent mode, optional)** If the user asks you to actually run the searches
+   and
    the Chrome extension is available, open the highest-value URLs in the browser,
    read the pages, and summarise real findings with source links. Otherwise hand
    the analyst the link set to open themselves.
 
 ### Choosing tools with 5W1H
 
-Map the user's question to categories (full method in `references/methodology.md`):
+Map the user's question to categories (full method in
+`references/methodology.md`):
 
 - **Who** (identity/network): `names`, `usernames`, `email`, social categories
   (`facebook`, `instagram`, `x`, `vk`, `linkedin`, `keybase`), `publiccompanyrecords`.
@@ -87,7 +97,8 @@ python scripts/exploratores.py iban "GB82 WEST 1234 5698 7654 32"
 ```
 
 **PII Redactor** — redact case text *before* pasting it into any external model,
-then restore the model's answer with the returned map. Covers emails, IPs, phones,
+then restore the model's answer with the returned map. Covers emails, IPs,
+phones,
 IBANs, cards, URLs, crypto addresses:
 
 ```bash
@@ -114,12 +125,16 @@ ranked by confidence — pick with the user if it matters.
 - `scripts/exploratores.py` — CLI (commands above).
 - `scripts/osint_core.py` — engine: classifier, field builder, URL renderer.
 - `scripts/iban_tools.py`, `scripts/redactor.py`, `scripts/_iban_countries.py`.
-- `scripts/catalog.json` — the 898-tool catalog (id, category, label, urlTemplate).
-- `references/methodology.md` — analytic standards, 5W1H, OPSEC (read when advising
+- `scripts/catalog.json` — the 898-tool catalog (id, category, label,
+  urlTemplate).
+- `references/methodology.md` — analytic standards, 5W1H, OPSEC (read when
+  advising
   on investigative approach or tradecraft).
 - `references/catalog_overview.md` — category-by-category tool map.
 
 ## Safety & scope reminders
 
-State briefly, when it fits: results are leads to verify, not conclusions; corroborate
-across independent sources; record provenance; respect the law and platform terms.
+State briefly, when it fits: results are leads to verify, not conclusions;
+corroborate
+across independent sources; record provenance; respect the law and platform
+terms.

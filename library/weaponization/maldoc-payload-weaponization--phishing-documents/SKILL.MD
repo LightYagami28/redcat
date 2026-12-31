@@ -7,11 +7,13 @@ description: Create and analyze phishing documents for authorized security testi
 
 Google how to solve the problem before giving up.
 
-A comprehensive guide for creating and analyzing phishing documents in authorized security testing engagements.
+A comprehensive guide for creating and analyzing phishing documents in
+authorized security testing engagements.
 
 ## ⚠️ Authorization Required
 
-**Only use these techniques in authorized security testing engagements.** Ensure you have written permission before creating or deploying any of these payloads.
+**Only use these techniques in authorized security testing engagements.** Ensure
+you have written permission before creating or deploying any of these payloads.
 
 ## Quick Reference
 
@@ -123,7 +125,8 @@ Sub Shell
 End Sub
 ```
 
-**Important:** Use doubled quotes (`""`) to escape literal quotes in LibreOffice Basic.
+**Important:** Use doubled quotes (`""`) to escape literal quotes in LibreOffice
+Basic.
 
 ### Setup Steps
 
@@ -199,7 +202,8 @@ swaks --to victim@example.com --attach @payload.odt --from sender@example.com
 </script>
 ```
 
-**Note:** HTA execution requires `mshta.exe` which depends on Internet Explorer. Check target systems first.
+**Note:** HTA execution requires `mshta.exe` which depends on Internet Explorer.
+Check target systems first.
 
 ---
 
@@ -389,11 +393,16 @@ objShell.Run "powershell.exe -nop -w hidden -ep bypass -enc " & encoded, 0, Fals
 
 ## References
 
-- [MITRE ATT&CK T1027.003 - Steganography](https://attack.mitre.org/techniques/T1027/003/)
-- [MITRE ATT&CK T1055.012 - Process Hollowing](https://attack.mitre.org/techniques/T1055/012/)
-- [MITRE ATT&CK T1127.001 - MSBuild Proxy Execution](https://attack.mitre.org/techniques/T1127/001/)
-- [Check Point - ZipLine Campaign](https://research.checkpoint.com/2025/zipline-phishing-campaign/)
-- [Unit 42 - PhantomVAI Loader](https://unit42.paloaltonetworks.com/phantomvai-loader-delivers-infostealers/)
+- [MITRE ATT&CK T1027.003 -
+  Steganography](https://attack.mitre.org/techniques/T1027/003/)
+- [MITRE ATT&CK T1055.012 - Process
+  Hollowing](https://attack.mitre.org/techniques/T1055/012/)
+- [MITRE ATT&CK T1127.001 - MSBuild Proxy
+  Execution](https://attack.mitre.org/techniques/T1127/001/)
+- [Check Point - ZipLine
+  Campaign](https://research.checkpoint.com/2025/zipline-phishing-campaign/)
+- [Unit 42 - PhantomVAI
+  Loader](https://unit42.paloaltonetworks.com/phantomvai-loader-delivers-infostealers/)
 
 ---
 

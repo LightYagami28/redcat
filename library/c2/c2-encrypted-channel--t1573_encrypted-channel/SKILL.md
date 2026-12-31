@@ -48,7 +48,11 @@ severity_boost:
 
 ## High-Level Description
 
-Adversaries may employ an encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol. Despite the use of a secure algorithm, these implementations may be vulnerable to reverse engineering if secret keys are encoded and/or generated within malware samples/configuration files.
+Adversaries may employ an encryption algorithm to conceal command and control
+traffic rather than relying on any inherent protections provided by a
+communication protocol. Despite the use of a secure algorithm, these
+implementations may be vulnerable to reverse engineering if secret keys are
+encoded and/or generated within malware samples/configuration files.
 
 ## Kill Chain Phase
 
@@ -58,7 +62,8 @@ Adversaries may employ an encryption algorithm to conceal command and control tr
 
 ## What to Check
 
-- [ ] Identify if Encrypted Channel technique is applicable to target environment
+- [ ] Identify if Encrypted Channel technique is applicable to target
+  environment
 - [ ] Check ESXi systems for indicators of Encrypted Channel
 - [ ] Check Linux systems for indicators of Encrypted Channel
 - [ ] Check macOS systems for indicators of Encrypted Channel
@@ -69,16 +74,20 @@ Adversaries may employ an encryption algorithm to conceal command and control tr
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: OpenSSL C2
 
 Thanks to @OrOneEqualsOne for this quick C2 method.
 This is to test to see if a C2 session can be established using an SSL socket.
-More information about this technique, including how to set up the listener, can be found here:
+More information about this technique, including how to set up the listener, can
+be found here:
 <https://medium.com/walmartlabs/openssl-server-reverse-shell-from-windows-client-aee2dbfa0926>
 
-Upon successful execution, powershell will make a network connection to 127.0.0.1 over 443.
+Upon successful execution, powershell will make a network connection to
+127.0.0.1 over 443.
 
 **Supported Platforms:** windows
 
@@ -105,21 +114,29 @@ $sslStream.Write($sendbyte,0,$sendbyte.Length);$sslStream.Flush()}
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Encrypted Channel by examining the target platforms (ESXi, Linux, macOS).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Encrypted Channel by examining the target platforms (ESXi,
+   Linux, macOS).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1573 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1573 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1031 Network Intrusion Prevention
 
-Network intrusion detection and prevention systems that use network signatures to identify traffic for specific adversary malware can be used to mitigate activity at the network level.
+Network intrusion detection and prevention systems that use network signatures
+to identify traffic for specific adversary malware can be used to mitigate
+activity at the network level.
 
 ### M1020 SSL/TLS Inspection
 
-SSL/TLS inspection can be used to see the contents of encrypted sessions to look for network-based indicators of malware communication protocols.
+SSL/TLS inspection can be used to see the contents of encrypted sessions to look
+for network-based indicators of malware communication protocols.
 
 ## Detection
 
@@ -139,8 +156,12 @@ SSL/TLS inspection can be used to see the contents of encrypted sessions to look
 
 ## References
 
-- [SANS Decrypting SSL](http://www.sans.org/reading-room/whitepapers/analyst/finding-hidden-threats-decrypting-ssl-34840)
-- [SEI SSL Inspection Risks](https://insights.sei.cmu.edu/cert/2015/03/the-risks-of-ssl-inspection.html)
-- [University of Birmingham C2](https://arxiv.org/ftp/arxiv/papers/1408/1408.1136.pdf)
-- [Atomic Red Team - T1573](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1573)
+- [SANS Decrypting
+  SSL](http://www.sans.org/reading-room/whitepapers/analyst/finding-hidden-threats-decrypting-ssl-34840)
+- [SEI SSL Inspection
+  Risks](https://insights.sei.cmu.edu/cert/2015/03/the-risks-of-ssl-inspection.html)
+- [University of Birmingham
+  C2](https://arxiv.org/ftp/arxiv/papers/1408/1408.1136.pdf)
+- [Atomic Red Team -
+  T1573](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1573)
 - [MITRE ATT&CK - T1573](https://attack.mitre.org/techniques/T1573)

@@ -6,7 +6,10 @@ verified: 2026-07-27
 
 # Analyzing Memory Images
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 Memory is the only place certain artifacts exist — injected code, decrypted
 payloads, credential material, and network connections from processes that have
@@ -19,16 +22,20 @@ image before it is lost, then asking the right questions in the right order.
 - Investigating a compromised host and need artifacts that exist only in RAM
 - Looking for injected code, process hollowing, or reflective DLL loading
 - Extracting credential material — hashes, Kerberos tickets, cached credentials
-- Identifying network connections and listening ports from a point-in-time capture
+- Identifying network connections and listening ports from a point-in-time
+  capture
 - Detecting kernel-level rootkits — SSDT hooks, DKOM, hidden drivers
 
 ## When NOT to Use
 
 - **Broader incident response methodology** — use `responding-to-incidents`
-- **You have an acquired disk image, not a RAM capture** — use `analyzing-disk-images`
-- **On-disk artifacts of a live/triage Windows host** — use `investigating-windows-endpoints`
+- **You have an acquired disk image, not a RAM capture** — use
+  `analyzing-disk-images`
+- **On-disk artifacts of a live/triage Windows host** — use
+  `investigating-windows-endpoints`
 - **Analyzing a known malware sample on disk** — use `analyzing-malware`
-- **Writing detection rules from your memory findings** — use `engineering-detections`
+- **Writing detection rules from your memory findings** — use
+  `engineering-detections`
 
 ## Acquisition
 

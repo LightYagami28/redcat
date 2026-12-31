@@ -41,4 +41,7 @@
 
 ## Programmatic Use (Go SDK)
 
-Stratus also exposes a Go package `github.com/datadog/stratus-red-team/v2/pkg/stratus/runner` that can be embedded in tooling to warm up, detonate, revert, and clean up techniques programmatically.
+Stratus also exposes a Go package
+`github.com/datadog/stratus-red-team/v2/pkg/stratus/runner` that can be embedded
+in tooling to warm up, detonate, revert, and clean up techniques
+programmatically.

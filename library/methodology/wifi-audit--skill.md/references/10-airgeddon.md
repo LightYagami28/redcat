@@ -2,11 +2,13 @@
 
 ## Que es
 
-Script bash interactivo multi-herramienta. Integra todos los ataques WiFi en menus guiados.
+Script bash interactivo multi-herramienta. Integra todos los ataques WiFi en
+menus guiados.
 Ideal para auditorias rapidas o cuando se prefiere UI sobre CLI manual.
 
 - Repo: github.com/v1s1t0r1sh3r3/airgeddon
-- Internamente usa: aircrack-ng, hcxdumptool, hashcat, reaver, bully, hostapd, bettercap
+- Internamente usa: aircrack-ng, hcxdumptool, hashcat, reaver, bully, hostapd,
+  bettercap
 
 ```bash
 # Instalar

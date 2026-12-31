@@ -61,7 +61,8 @@ Written to `~/.local/share/garak/garak_runs/`:
 
 ### Target (HTTP provider) config keys
 
-`url`, `method`, `headers`, `body` (supports `{{prompt}}`), `transformResponse` (extract reply field).
+`url`, `method`, `headers`, `body` (supports `{{prompt}}`), `transformResponse`
+(extract reply field).
 
 ## Manual extraction payload classes
 

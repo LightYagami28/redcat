@@ -5,7 +5,10 @@ description: Core pentesting tools and methodology - Burp Suite usage, Playwrigh
 
 # Essential Tools
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 Core tools, methodology, and reporting standards for penetration testing.
 
@@ -23,20 +26,27 @@ Core tools, methodology, and reporting standards for penetration testing.
 
 ## Reference
 
-- `reference/essential-skills*.md` - Burp Suite techniques and web security testing methodology
+- `reference/essential-skills*.md` - Burp Suite techniques and web security
+  testing methodology
 - `reference/playwright-automation.md` - Playwright MCP usage for pentesting
-- `reference/binary-analysis-quickstart.md` - Static analysis for executable files and reverse engineering
+- `reference/binary-analysis-quickstart.md` - Static analysis for executable
+  files and reverse engineering
 - `reference/web-application-attacks.md` - Web application attack methodology
-- `formats/transilience-report-style/pentest-report.md` - Finding quality standards, compliance mapping, and pre-delivery checklist
+- `formats/transilience-report-style/pentest-report.md` - Finding quality
+  standards, compliance mapping, and pre-delivery checklist
 
 ## Required-at-start tooling (web/API engagements)
 
 Run an availability check before declaring recon complete:
 
-`command -v subfinder nuclei sslscan httpx; curl -s "https://crt.sh/?q=%25.${DOMAIN}&output=json" | head -c1`
+`command -v subfinder nuclei sslscan httpx; curl -s
+"https://crt.sh/?q=%25.${DOMAIN}&output=json" | head -c1`
 
 - Subdomain/CT enum: subfinder, certspotter, crt.sh
 - TLS posture: sslscan
 - Templated exposure: nuclei
 
-If a tool-class is unavailable, record it as an explicit limitation — NEVER declare recon COMPLETE having skipped a whole class. Hand-rolled urllib is not a substitute (see skills/coordination/reference/principles.md 'Real tools before hand-rolled HTTP').
+If a tool-class is unavailable, record it as an explicit limitation — NEVER
+declare recon COMPLETE having skipped a whole class. Hand-rolled urllib is not a
+substitute (see skills/coordination/reference/principles.md 'Real tools before
+hand-rolled HTTP').

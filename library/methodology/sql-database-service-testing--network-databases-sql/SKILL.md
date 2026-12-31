@@ -23,15 +23,25 @@ review_status: peer_reviewed
 
 ## Philosophy
 
-SQL database testing is an authorization and data-minimization exercise. A DB port can expose crown-jewel data, privileged server-side execution paths, and reusable credentials. The safe workflow is **fingerprint, authenticate only as approved, run read-only proof, enumerate posture, then gate before any write or command primitive**.
+SQL database testing is an authorization and data-minimization exercise. A DB
+port can expose crown-jewel data, privileged server-side execution paths, and
+reusable credentials. The safe workflow is **fingerprint, authenticate only as
+approved, run read-only proof, enumerate posture, then gate before any write or
+command primitive**.
 
 Default posture:
 
-1. **Authorized internal assessments only.** Confirm hosts/ports, window, source IP/VPN, credential rules, and data-handling requirements.
-2. **Service proof before SQL.** Validate DBMS/version with protocol behavior before logging in or mapping CVEs.
-3. **Read-only evidence first.** Prefer version/current user/database/role metadata; do not dump business rows.
-4. **Dangerous features are gates.** `xp_cmdshell`, MySQL `FILE`/UDF, PostgreSQL `COPY PROGRAM`, Oracle `extproc`, and H2/HSQLDB script/alias primitives are not routine enumeration.
-5. **Stop on secrets or admin.** DBA/sysadmin/superuser, OS file access, command execution, or sensitive rows require explicit next-step authorization.
+1. **Authorized internal assessments only.** Confirm hosts/ports, window, source
+   IP/VPN, credential rules, and data-handling requirements.
+2. **Service proof before SQL.** Validate DBMS/version with protocol behavior
+   before logging in or mapping CVEs.
+3. **Read-only evidence first.** Prefer version/current user/database/role
+   metadata; do not dump business rows.
+4. **Dangerous features are gates.** `xp_cmdshell`, MySQL `FILE`/UDF, PostgreSQL
+   `COPY PROGRAM`, Oracle `extproc`, and H2/HSQLDB script/alias primitives are
+   not routine enumeration.
+5. **Stop on secrets or admin.** DBA/sysadmin/superuser, OS file access, command
+   execution, or sensitive rows require explicit next-step authorization.
 
 ---
 
@@ -51,16 +61,20 @@ EOF
 Evidence rules:
 
 - Save raw Nmap/tool output unchanged; keep redacted notes separately.
-- Record command, timestamp, source host, target, DBMS, authenticated user, and client/tool version.
-- Redact passwords, hashes, connection strings, table rows, personal data, and application secrets.
-- Prove exposure with metadata (`database/schema/table names`, counts, roles), not row contents.
+- Record command, timestamp, source host, target, DBMS, authenticated user, and
+  client/tool version.
+- Redact passwords, hashes, connection strings, table rows, personal data, and
+  application secrets.
+- Prove exposure with metadata (`database/schema/table names`, counts, roles),
+  not row contents.
 - Use protected files or prompts for credentials; avoid shell history leakage.
 
 ---
 
 ## Phase 1 — Identify SQL Services and Ports
 
-SQL services often run on non-standard ports; route by protocol behavior, not port alone.
+SQL services often run on non-standard ports; route by protocol behavior, not
+port alone.
 
 | DBMS | Common ports | Initial signals |
 | --- | ---: | --- |
@@ -80,9 +94,12 @@ nmap -sU -sV -n -Pn -p 1434 --script ms-sql-info \
 
 NSE discipline:
 
-- Prefer safe metadata scripts: `mysql-info`, `pgsql-info`, `ms-sql-info`, `oracle-tns-version`.
-- `ms-sql-empty-password`, `oracle-sid-brute`, ODAT guessing, and default-account checks require explicit auth-testing scope.
-- Avoid wildcard `*brute*`, intrusive, DoS, or exploit scripts unless RoE permits them.
+- Prefer safe metadata scripts: `mysql-info`, `pgsql-info`, `ms-sql-info`,
+  `oracle-tns-version`.
+- `ms-sql-empty-password`, `oracle-sid-brute`, ODAT guessing, and
+  default-account checks require explicit auth-testing scope.
+- Avoid wildcard `*brute*`, intrusive, DoS, or exploit scripts unless RoE
+  permits them.
 
 ---
 
@@ -100,17 +117,23 @@ nmap --script oracle-tns-version -p1521 <TARGET> -oA db-sql/nmap/oracle_tns_<TAR
 
 Auth posture checklist:
 
-- Is the DB reachable from user or Internet-adjacent subnets where it should not be?
-- Does unauthenticated metadata reveal versions, hostnames, instance names, domain names, or SIDs?
-- Does the service permit cleartext authentication or weak TLS for sensitive paths?
-- Are default accounts plausible (`sa`, `root`, `postgres`, Oracle sample schemas, H2 admin), and is testing approved?
-- Is the engagement limited to one provided credential proof, or is password testing explicitly authorized?
+- Is the DB reachable from user or Internet-adjacent subnets where it should not
+  be?
+- Does unauthenticated metadata reveal versions, hostnames, instance names,
+  domain names, or SIDs?
+- Does the service permit cleartext authentication or weak TLS for sensitive
+  paths?
+- Are default accounts plausible (`sa`, `root`, `postgres`, Oracle sample
+  schemas, H2 admin), and is testing approved?
+- Is the engagement limited to one provided credential proof, or is password
+  testing explicitly authorized?
 
 ---
 
 ## Phase 3 — Credential Handling and Safe Login Proof
 
-Use approved credentials only. A successful login proves access; it does not authorize broad browsing.
+Use approved credentials only. A successful login proves access; it does not
+authorize broad browsing.
 
 ```bash
 umask 077
@@ -125,13 +148,17 @@ EOF
   | tee db-sql/evidence/client_versions.txt
 ```
 
-Safe proof goals: login success/failure, current user, current database, server version, role flags, and one connection per approved credential unless broader testing is in scope. Stop and gate if the account is DBA/sysadmin/superuser or exposes sensitive data.
+Safe proof goals: login success/failure, current user, current database, server
+version, role flags, and one connection per approved credential unless broader
+testing is in scope. Stop and gate if the account is DBA/sysadmin/superuser or
+exposes sensitive data.
 
 ---
 
 ## Phase 4 — MSSQL / Microsoft SQL Server
 
-MSSQL often links to AD identities and OS command paths. Keep proof read-only unless gated.
+MSSQL often links to AD identities and OS command paths. Keep proof read-only
+unless gated.
 
 ```bash
 mssqlclient.py '<DOMAIN>/<USER>:<PASSWORD>@<TARGET>' -db <DB> -port 1433
@@ -153,9 +180,12 @@ SELECT name, type_desc, is_disabled FROM sys.server_principals WHERE type IN ('S
 
 Gated MSSQL boundaries:
 
-- Reading whether `xp_cmdshell` exists/enabled may be metadata; enabling or executing it is **RCE**.
-- `sp_configure`, SQL Agent jobs, OLE automation, CLR assemblies, linked servers, `xp_dirtree`/UNC callbacks, and hash capture require approval.
-- AD-aware MSSQL abuse routes to AD skills; this skill records service posture and stops.
+- Reading whether `xp_cmdshell` exists/enabled may be metadata; enabling or
+  executing it is **RCE**.
+- `sp_configure`, SQL Agent jobs, OLE automation, CLR assemblies, linked
+  servers, `xp_dirtree`/UNC callbacks, and hash capture require approval.
+- AD-aware MSSQL abuse routes to AD skills; this skill records service posture
+  and stops.
 
 ---
 
@@ -180,9 +210,13 @@ SELECT GRANTEE, PRIVILEGE_TYPE, IS_GRANTABLE FROM information_schema.USER_PRIVIL
 
 Gated MySQL boundaries:
 
-- `FILE` privilege, `secure_file_priv`, `LOAD_FILE()`, `SELECT ... INTO OUTFILE`, plugin directory writes, and UDF loading can become file read/write or RCE.
-- Avoid `SHOW PROCESSLIST` and application SQL text unless approved; it often reveals secrets.
-- Do not collect `mysql.user` hashes unless credential exposure is explicitly in scope.
+- `FILE` privilege, `secure_file_priv`, `LOAD_FILE()`, `SELECT ... INTO
+  OUTFILE`, plugin directory writes, and UDF loading can become file read/write
+  or RCE.
+- Avoid `SHOW PROCESSLIST` and application SQL text unless approved; it often
+  reveals secrets.
+- Do not collect `mysql.user` hashes unless credential exposure is explicitly in
+  scope.
 
 ---
 
@@ -206,13 +240,16 @@ SELECT datname, datallowconn FROM pg_database ORDER BY datname;
 SELECT nspname FROM pg_namespace WHERE nspname NOT LIKE 'pg_%' ORDER BY nspname;
 ```
 
-Gated PostgreSQL boundaries: `COPY ... TO/FROM PROGRAM`, `CREATE EXTENSION`, untrusted languages, large-object file writes, `pg_read_file`, `pg_ls_dir`, superuser role changes, and replication/logical decoding are gates.
+Gated PostgreSQL boundaries: `COPY ... TO/FROM PROGRAM`, `CREATE EXTENSION`,
+untrusted languages, large-object file writes, `pg_read_file`, `pg_ls_dir`,
+superuser role changes, and replication/logical decoding are gates.
 
 ---
 
 ## Phase 7 — Oracle TNS / Listener
 
-Start with listener/service-name discovery. SID guessing and ODAT modules can be noisy and must be scoped.
+Start with listener/service-name discovery. SID guessing and ODAT modules can be
+noisy and must be scoped.
 
 ```bash
 tnscmd10g status -h <TARGET> -p 1521 | tee db-sql/oracle/<TARGET>_tns_status.txt
@@ -231,13 +268,18 @@ SELECT owner, table_name FROM all_tables WHERE owner NOT IN ('SYS','SYSTEM') FET
 SELECT * FROM session_privs ORDER BY privilege;
 ```
 
-Gated Oracle boundaries: default password checks, SID brute force, `UTL_HTTP`/`UTL_INADDR` callbacks, Java stored procedures, DBMS scheduler jobs, `extproc`, file read/write, and ODAT exploitation modules require approval. If listener allows remote administration or no-password control, preserve status evidence and stop.
+Gated Oracle boundaries: default password checks, SID brute force,
+`UTL_HTTP`/`UTL_INADDR` callbacks, Java stored procedures, DBMS scheduler jobs,
+`extproc`, file read/write, and ODAT exploitation modules require approval. If
+listener allows remote administration or no-password control, preserve status
+evidence and stop.
 
 ---
 
 ## Phase 8 — HSQLDB and H2
 
-Embedded Java databases are often close to application state; keep checks minimal.
+Embedded Java databases are often close to application state; keep checks
+minimal.
 
 ```bash
 nmap -sV -n -Pn -p 9001,9092,8082 <TARGET> -oA db-sql/nmap/java_db_<TARGET>
@@ -247,9 +289,13 @@ curl -sk http://<TARGET>:8082/ | head -80 | tee db-sql/h2-hsqldb/<TARGET>_h2_lan
 
 Safe boundaries:
 
-- H2 console login, JDBC URL manipulation, `INIT=RUNSCRIPT`, alias creation, and file-backed DB access can become code execution or file access; gate before testing.
-- HSQLDB `SCRIPT`, `CREATE ALIAS`, text table/file features, and shutdown/checkpoint commands can alter state; avoid without approval.
-- If a console is exposed without authentication, capture headers/title and one redacted page proof, then stop before connecting to application databases.
+- H2 console login, JDBC URL manipulation, `INIT=RUNSCRIPT`, alias creation, and
+  file-backed DB access can become code execution or file access; gate before
+  testing.
+- HSQLDB `SCRIPT`, `CREATE ALIAS`, text table/file features, and
+  shutdown/checkpoint commands can alter state; avoid without approval.
+- If a console is exposed without authentication, capture headers/title and one
+  redacted page proof, then stop before connecting to application databases.
 
 ---
 
@@ -265,7 +311,12 @@ find db-sql -type f \( -name '*.nmap' -o -name '*.txt' -o -name '*.tsv' -o -name
   ! -path '*/auth/*' -print | sort > db-sql/evidence/artifact-index.txt
 ```
 
-Finding categories: **exposure** (reachable from unauthorized subnet), **weak auth posture** (default/blank/shared admin/cleartext), **excessive privilege** (DBA/sysadmin/superuser/FILE/replication), **dangerous feature enabled**, and **sensitive metadata leak**. Report whether access was unauthenticated, one approved credential proof, or authorized password testing; include sanitized evidence paths and avoid raw data rows.
+Finding categories: **exposure** (reachable from unauthorized subnet), **weak
+auth posture** (default/blank/shared admin/cleartext), **excessive privilege**
+(DBA/sysadmin/superuser/FILE/replication), **dangerous feature enabled**, and
+**sensitive metadata leak**. Report whether access was unauthenticated, one
+approved credential proof, or authorized password testing; include sanitized
+evidence paths and avoid raw data rows.
 
 ---
 
@@ -273,12 +324,18 @@ Finding categories: **exposure** (reachable from unauthorized subnet), **weak au
 
 Stop and ask for explicit authorization when the next step would:
 
-1. Run or enable OS command execution (`xp_cmdshell`, Agent job, `COPY PROGRAM`, Oracle scheduler/extproc/Java, H2 alias/INIT, HSQLDB alias).
-2. Read or write OS files (`LOAD_FILE`, `INTO OUTFILE`, `pg_read_file`, Oracle UTL_FILE, external tables, exports).
-3. Dump table rows, password hashes, connection strings, application secrets, or customer data.
-4. Perform password spraying, SID/user brute force, default credential sweeps, or credential reuse testing at scale.
-5. Make outbound callbacks (`xp_dirtree` UNC, Oracle UTL network packages, DNS/HTTP OOB) or pivot through the DB server.
-6. Change configuration, roles, grants, stored procedures, extensions, jobs, linked servers, or database state.
+1. Run or enable OS command execution (`xp_cmdshell`, Agent job, `COPY PROGRAM`,
+   Oracle scheduler/extproc/Java, H2 alias/INIT, HSQLDB alias).
+2. Read or write OS files (`LOAD_FILE`, `INTO OUTFILE`, `pg_read_file`, Oracle
+   UTL_FILE, external tables, exports).
+3. Dump table rows, password hashes, connection strings, application secrets, or
+   customer data.
+4. Perform password spraying, SID/user brute force, default credential sweeps,
+   or credential reuse testing at scale.
+5. Make outbound callbacks (`xp_dirtree` UNC, Oracle UTL network packages,
+   DNS/HTTP OOB) or pivot through the DB server.
+6. Change configuration, roles, grants, stored procedures, extensions, jobs,
+   linked servers, or database state.
 
 Gate note template:
 
@@ -308,32 +365,61 @@ Requested authorization: <specific next command or specialist workflow>
 
 ## Pitfalls
 
-1. **Confusing auth proof with data access approval.** A DB login is a gate; it does not authorize dumping tables.
-2. **Running brute-force helpers by habit.** ODAT guessing, `oracle-sid-brute`, default checks, and Hydra-style testing are password attacks unless scoped.
-3. **Trusting version banners blindly.** Managed services, backports, and compatibility modes can break banner-to-CVE mapping.
-4. **Leaking secrets in command history.** Prefer protected env files, prompts, or vault-backed execution.
-5. **Enabling dangerous features to test them.** Turning on `xp_cmdshell`, creating UDFs/extensions, or adding H2 aliases changes state.
-6. **Over-collecting metadata.** Rows, hashes, SQL text, and process lists often reveal regulated data or secrets.
-7. **Ignoring network context.** The same DB exposure differs from a jumpbox, workstation VLAN, or Internet path.
-8. **Weakening security silently.** `TrustServerCertificate`, `sslmode=disable`, or `--ssl-mode=DISABLED` must be documented when required.
+1. **Confusing auth proof with data access approval.** A DB login is a gate; it
+   does not authorize dumping tables.
+2. **Running brute-force helpers by habit.** ODAT guessing, `oracle-sid-brute`,
+   default checks, and Hydra-style testing are password attacks unless scoped.
+3. **Trusting version banners blindly.** Managed services, backports, and
+   compatibility modes can break banner-to-CVE mapping.
+4. **Leaking secrets in command history.** Prefer protected env files, prompts,
+   or vault-backed execution.
+5. **Enabling dangerous features to test them.** Turning on `xp_cmdshell`,
+   creating UDFs/extensions, or adding H2 aliases changes state.
+6. **Over-collecting metadata.** Rows, hashes, SQL text, and process lists often
+   reveal regulated data or secrets.
+7. **Ignoring network context.** The same DB exposure differs from a jumpbox,
+   workstation VLAN, or Internet path.
+8. **Weakening security silently.** `TrustServerCertificate`, `sslmode=disable`,
+   or `--ssl-mode=DISABLED` must be documented when required.
 
 ---
 
 ## OPSEC Notes
 
-- **Noise/rate:** Nmap NSE, ODAT, SQL auth, metadata queries, broad SID guessing, and repeated failures are visible in DB audit logs and network telemetry; use targeted host:port probes.
-- **Credentials/data:** Treat DB credentials as high-value, mask command lines, keep artifacts private until redacted, and stop when metadata proves impact.
-- **State safety:** Avoid `CREATE`, `ALTER`, `DROP`, `INSERT`, `UPDATE`, `DELETE`, `TRUNCATE`, `GRANT`, `RECONFIGURE`, `COPY PROGRAM`, file writes, and job creation without an approved gate.
-- **Egress:** OOB probes and UNC callbacks can cross network boundaries and trigger credential leakage; treat them as exploitation.
+- **Noise/rate:** Nmap NSE, ODAT, SQL auth, metadata queries, broad SID
+  guessing, and repeated failures are visible in DB audit logs and network
+  telemetry; use targeted host:port probes.
+- **Credentials/data:** Treat DB credentials as high-value, mask command lines,
+  keep artifacts private until redacted, and stop when metadata proves impact.
+- **State safety:** Avoid `CREATE`, `ALTER`, `DROP`, `INSERT`, `UPDATE`,
+  `DELETE`, `TRUNCATE`, `GRANT`, `RECONFIGURE`, `COPY PROGRAM`, file writes, and
+  job creation without an approved gate.
+- **Egress:** OOB probes and UNC callbacks can cross network boundaries and
+  trigger credential leakage; treat them as exploitation.
 
 ---
 
 ## Detection Note (Blue Team)
 
-Defenders can detect this workflow through targeted Nmap version/NSE probes on SQL ports, MSSQL Browser UDP requests, MySQL/PostgreSQL/Oracle handshakes, TLS negotiation on DB ports, failed and successful DB logins from assessment hosts, metadata queries against system catalogs (`sys.databases`, `mysql.user`, `pg_roles`, Oracle `all_users`/`session_privs`), ODAT or TNS listener commands, and short-lived sessions that request only version/user/role information. High-fidelity alerts include non-DB-admin source subnets connecting to database ports, repeated login failures or SID guesses, access to dangerous feature settings (`xp_cmdshell`, `sp_configure`, `COPY PROGRAM`, UDF/plugin paths, Oracle scheduler/extproc), outbound SMB/DNS/HTTP callbacks from database servers, and any DDL/DCL statements from unexpected users during a testing window.
+Defenders can detect this workflow through targeted Nmap version/NSE probes on
+SQL ports, MSSQL Browser UDP requests, MySQL/PostgreSQL/Oracle handshakes, TLS
+negotiation on DB ports, failed and successful DB logins from assessment hosts,
+metadata queries against system catalogs (`sys.databases`, `mysql.user`,
+`pg_roles`, Oracle `all_users`/`session_privs`), ODAT or TNS listener commands,
+and short-lived sessions that request only version/user/role information.
+High-fidelity alerts include non-DB-admin source subnets connecting to database
+ports, repeated login failures or SID guesses, access to dangerous feature
+settings (`xp_cmdshell`, `sp_configure`, `COPY PROGRAM`, UDF/plugin paths,
+Oracle scheduler/extproc), outbound SMB/DNS/HTTP callbacks from database
+servers, and any DDL/DCL statements from unexpected users during a testing
+window.
 
 ---
 
 ## Sources
 
-Catalog and corpus paths: `/root/knowledge-base/kb-normalized-hermes/catalog-network.md`; HackTricks normalized sources for MSSQL user types, MySQL, PostgreSQL, Oracle listener, HSQLDB, and H2 Java SQL database under `/root/knowledge-base/kb-normalized/hacktricks/hacktricks/src/network-services-pentesting/`.
+Catalog and corpus paths:
+`/root/knowledge-base/kb-normalized-hermes/catalog-network.md`; HackTricks
+normalized sources for MSSQL user types, MySQL, PostgreSQL, Oracle listener,
+HSQLDB, and H2 Java SQL database under
+`/root/knowledge-base/kb-normalized/hacktricks/hacktricks/src/network-services-pentesting/`.

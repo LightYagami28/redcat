@@ -1,6 +1,8 @@
 # Android Static Triage And Call Flow
 
-Use this file first for Android request, sign, and crypto tasks after runtime-first Android pentest work has shown that network-layer testing alone is not enough.
+Use this file first for Android request, sign, and crypto tasks after
+runtime-first Android pentest work has shown that network-layer testing alone is
+not enough.
 It is not the default entrypoint for a general authorized Android app pentest.
 
 ## Owns
@@ -15,9 +17,11 @@ It is not the default entrypoint for a general authorized Android app pentest.
 
 1. read `AndroidManifest.xml`
 2. identify application class and entry components
-3. find package areas around `api`, `network`, `data`, `repository`, `service`, `retrofit`, `http`
+3. find package areas around `api`, `network`, `data`, `repository`, `service`,
+   `retrofit`, `http`
 4. identify the network framework
-5. trace the request chain down to builder, interceptor, signer, encryptor, or serializer
+5. trace the request chain down to builder, interceptor, signer, encryptor, or
+   serializer
 
 ## Common Call Flow
 

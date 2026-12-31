@@ -1,6 +1,9 @@
 # Sudoedit Policy Bypass via Editor Environment Variable Injection
 
-sudo 1.8.0–1.9.12p1: injecting `--` into `SUDO_EDITOR`/`VISUAL`/`EDITOR` vars causes `sudoedit` to misparse argument list → attacker edits arbitrary files w/ RunAs privileges (typically root) → bypasses sudoers file scope restriction entirely.
+sudo 1.8.0–1.9.12p1: injecting `--` into `SUDO_EDITOR`/`VISUAL`/`EDITOR` vars
+causes `sudoedit` to misparse argument list → attacker edits arbitrary files w/
+RunAs privileges (typically root) → bypasses sudoers file scope restriction
+entirely.
 
 ## Indicators
 
@@ -14,7 +17,10 @@ sudo cat /etc/sudoers | grep -E 'sudoedit|env_delete'  # Check env_delete direct
 
 ## Root Cause
 
-Policy validation happens before `find_editor()` reads env vars. `find_editor()` builds editor command from attacker-controlled input; injecting extra `--` causes `sudo_edit()` to treat everything after injected `--` as "files to edit" — bypassing policy check.
+Policy validation happens before `find_editor()` reads env vars. `find_editor()`
+builds editor command from attacker-controlled input; injecting extra `--`
+causes `sudo_edit()` to treat everything after injected `--` as "files to edit"
+— bypassing policy check.
 
 ```text
 Policy validation:  sudo allows "sudoedit /etc/custom/service.conf"
@@ -74,7 +80,8 @@ su sudoedit
 Defaults!SUDOEDIT env_delete+="SUDO_EDITOR VISUAL EDITOR"
 ```
 
-**Patch:** upgrade to sudo 1.9.12p2+. Fix validates no extra `--` separators in editor arguments before parsing.
+**Patch:** upgrade to sudo 1.9.12p2+. Fix validates no extra `--` separators in
+editor arguments before parsing.
 
 ---
 
@@ -88,8 +95,16 @@ Defaults!SUDOEDIT env_delete+="SUDO_EDITOR VISUAL EDITOR"
 
 ## Key Takeaways
 
-- `sudoedit` trusts user-controlled env vars to construct editor command; fails to sanitize injected `--` separators
-- `--` convention (separator for options vs arguments) becomes injection vector when parser doesn't account for attacker-controlled values appearing before canonical separator — TOCTOU between policy validation + file list construction
-- Any sudoers policy granting `sudoedit` to even single file = fully exploitable on affected versions
-- Escalation chains: arb write to `/etc/passwd` (UID-0 user), `/etc/sudoers.d/` (instant root), `/etc/cron.d/` (persistence), `/root/.ssh/authorized_keys` (SSH root)
-- Resolution order `SUDO_EDITOR` > `VISUAL` > `EDITOR` — use highest-priority var not already set/restricted
+- `sudoedit` trusts user-controlled env vars to construct editor command; fails
+  to sanitize injected `--` separators
+- `--` convention (separator for options vs arguments) becomes injection vector
+  when parser doesn't account for attacker-controlled values appearing before
+  canonical separator — TOCTOU between policy validation + file list
+  construction
+- Any sudoers policy granting `sudoedit` to even single file = fully exploitable
+  on affected versions
+- Escalation chains: arb write to `/etc/passwd` (UID-0 user), `/etc/sudoers.d/`
+  (instant root), `/etc/cron.d/` (persistence), `/root/.ssh/authorized_keys`
+  (SSH root)
+- Resolution order `SUDO_EDITOR` > `VISUAL` > `EDITOR` — use highest-priority
+  var not already set/restricted

@@ -2,7 +2,8 @@
 
 ## Output Parsing
 
-RustScan outputs open ports then (optionally) passes them to nmap. Understanding both output formats enables automation.
+RustScan outputs open ports then (optionally) passes them to nmap. Understanding
+both output formats enables automation.
 
 ### Plain output parsing
 
@@ -50,7 +51,8 @@ nmap -sV -sC -p "$PORTS" -iL live_hosts.txt -oA full_scan
 
 ## Nmap Script Integration
 
-RustScan's `--` pass-through enables full nmap NSE execution on discovered ports.
+RustScan's `--` pass-through enables full nmap NSE execution on discovered
+ports.
 
 ### Service Enumeration Scripts
 

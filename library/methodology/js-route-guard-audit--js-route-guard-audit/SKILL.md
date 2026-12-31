@@ -7,7 +7,8 @@ description: 前端登录逻辑、路由守卫和客户端权限绕过审计工�
 
 **放弃之前，先谷歌一下如何解决这个问题。**
 
-审计前端是否把认证、角色、菜单和后台访问控制错误地放在客户端；重点识别可通过 Vue/React/Angular 路由或直接 URL/hash 进入后台功能的路径，并与后端 API 鉴权交叉验证。
+审计前端是否把认证、角色、菜单和后台访问控制错误地放在客户端；重点识别可通过 Vue/React/Angular 路由或直接 URL/hash
+进入后台功能的路径，并与后端 API 鉴权交叉验证。
 
 ## 关键判定
 
@@ -38,7 +39,8 @@ description: 前端登录逻辑、路由守卫和客户端权限绕过审计工�
 
 追踪以下 source：
 
-- `localStorage/sessionStorage/cookie` 中的 `token/isLogin/user/roles/permissions`。
+- `localStorage/sessionStorage/cookie` 中的
+  `token/isLogin/user/roles/permissions`。
 - URL/hash/query 中的 `token`、`redirect`、`ticket`、`code`。
 - Store 状态：Vuex/Pinia/Redux/NgRx。
 - `window.__INITIAL_STATE__`、`window.__CONFIG__`。
@@ -47,7 +49,8 @@ description: 前端登录逻辑、路由守卫和客户端权限绕过审计工�
 
 ### 2.1 运行时登录流验证（后台系统）
 
-当目标表现为后台/管理端登录系统时，按 `../js-shared/RUNTIME_LOGIN_FLOW.md` 进行短时运行时验证，并把结果写入本专项报告。重点是确认登录态来源、登录成功判定和登录后路由/API加载，不做无限制爆破。
+当目标表现为后台/管理端登录系统时，按 `../js-shared/RUNTIME_LOGIN_FLOW.md`
+进行短时运行时验证，并把结果写入本专项报告。重点是确认登录态来源、登录成功判定和登录后路由/API加载，不做无限制爆破。
 
 必须识别：
 

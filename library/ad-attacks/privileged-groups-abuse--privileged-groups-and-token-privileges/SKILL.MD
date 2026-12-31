@@ -7,7 +7,8 @@ description: Active Directory privileged group enumeration and exploitation. Use
 
 > Google how to solve the problem before giving up.
 
-A comprehensive guide for enumerating and exploiting privileged Active Directory groups during security assessments.
+A comprehensive guide for enumerating and exploiting privileged Active Directory
+groups during security assessments.
 
 ## When to Use This Skill
 
@@ -39,7 +40,8 @@ Get-NetGroupMember -Identity "Account Operators" -Recurse
 
 ### AdminSDHolder
 
-Controls ACLs for all protected groups. Compromise grants persistent domain admin access.
+Controls ACLs for all protected groups. Compromise grants persistent domain
+admin access.
 
 **Enumeration:**
 ```powershell
@@ -51,11 +53,13 @@ Get-NetGroupMember -Identity "AdminSDHolder" -Recurse
 Get-ObjectAcl -SamAccountName "Domain Admins" -ResolveGUIDs | Where-Object {$_.IdentityReference -match 'target-user'}
 ```
 
-**Attack Vector:** Modify AdminSDHolder ACL to grant full permissions to a standard user. Changes propagate within 1 hour.
+**Attack Vector:** Modify AdminSDHolder ACL to grant full permissions to a
+standard user. Changes propagate within 1 hour.
 
 ### Backup Operators
 
-Has `SeBackupPrivilege` and `SeRestorePrivilege` - can read any file including NTDS.dit.
+Has `SeBackupPrivilege` and `SeRestorePrivilege` - can read any file including
+NTDS.dit.
 
 **Enumeration:**
 ```powershell
@@ -232,10 +236,14 @@ Use the bundled scripts for common tasks:
 
 ## References
 
-- [ired.team - Privileged Accounts](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)
-- [ired.team - AdminSDHolder](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/how-to-abuse-and-backdoor-adminsdholder-to-obtain-domain-admin-persistence)
-- [Tarlogic - SeLoadDriverPrivilege](https://www.tarlogic.com/en/blog/abusing-seloaddriverprivilege-for-privilege-escalation/)
-- [Microsoft - Privileged Groups](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory)
+- [ired.team - Privileged
+  Accounts](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)
+- [ired.team -
+  AdminSDHolder](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/how-to-abuse-and-backdoor-adminsdholder-to-obtain-domain-admin-persistence)
+- [Tarlogic -
+  SeLoadDriverPrivilege](https://www.tarlogic.com/en/blog/abusing-seloaddriverprivilege-for-privilege-escalation/)
+- [Microsoft - Privileged
+  Groups](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory)
 
 ## Safety Notes
 

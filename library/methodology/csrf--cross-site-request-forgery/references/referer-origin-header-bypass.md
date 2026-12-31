@@ -1,6 +1,8 @@
 # Referer and Origin Header CSRF Protection Bypass
 
-Header-based CSRF controls are weak: `Referer` can be stripped by browser; `Origin` can be forced to `null` via `data:` URI iframes. Regex validation additionally vulnerable to substring-match bypasses.
+Header-based CSRF controls are weak: `Referer` can be stripped by browser;
+`Origin` can be forced to `null` via `data:` URI iframes. Regex validation
+additionally vulnerable to substring-match bypasses.
 
 ## Indicators
 
@@ -8,14 +10,17 @@ Header-based CSRF controls are weak: `Referer` can be stripped by browser; `Orig
 - Replaying with `Referer` removed → 200 OK (server fails open)
 - Replaying with foreign `Referer`/`Origin` → 403 (confirms check exists)
 - Replaying with `Origin: null` → 200 OK (null origin whitelisted)
-- Request succeeds with `Referer` on attacker domain whose hostname/path contains expected target string
-- Endpoint accepts `application/x-www-form-urlencoded` in addition to `application/json`
+- Request succeeds with `Referer` on attacker domain whose hostname/path
+  contains expected target string
+- Endpoint accepts `application/x-www-form-urlencoded` in addition to
+  `application/json`
 
 ---
 
 ## Variant 1: Blank Referer via `data:` URI or `about:blank` Iframe
 
-Requests from `data:` URIs or `about:blank` carry no `Referer` and `Origin: null`. Fail-open servers → bypassed.
+Requests from `data:` URIs or `about:blank` carry no `Referer` and `Origin:
+null`. Fail-open servers → bypassed.
 
 **Test sequence:**
 
@@ -92,7 +97,8 @@ function load() {
 
 ## Variant 2: Null Origin via Sandboxed `data:` URI
 
-Requests from `data:` URIs and sandboxed iframes carry `Origin: null`. If server whitelists `null` → full CSRF possible.
+Requests from `data:` URIs and sandboxed iframes carry `Origin: null`. If server
+whitelists `null` → full CSRF possible.
 
 **Test sequence:**
 
@@ -170,7 +176,9 @@ if re.search(r"target\.example\.com", referer): pass  # unanchored regex
 
 ## Variant 4: Referer Path-Spoofing
 
-Server validates Referer by checking whether it contains specific URL string (path included). Host CSRF at attacker URL where path reproduces expected string.
+Server validates Referer by checking whether it contains specific URL string
+(path included). Host CSRF at attacker URL where path reproduces expected
+string.
 
 ```
 Test 4: Referer: https://attacker.com/target.example.com/profile/profile-edit.jsp.html → 200 OK
@@ -206,10 +214,16 @@ attacker.com/
 
 ## Key Takeaways
 
-- **Referer/Origin validation is not CSRF protection.** Both can be stripped, suppressed, or spoofed.
-- **Fail-open is critical flaw.** If absent header permitted, blank-bypass works.
-- **`null` is not safe origin.** `data:` URIs, sandboxed iframes, and some redirects produce `Origin: null`.
-- **String-contains regex exploitable.** Any `contains` or unanchored regex bypassed via embedding expected string.
-- **CORS ≠ CSRF protection.** CORS prevents reading cross-origin responses, not sending cross-origin requests.
-- **Content-Type switching bypasses preflight.** `application/json` → `application/x-www-form-urlencoded` = simple request.
+- **Referer/Origin validation is not CSRF protection.** Both can be stripped,
+  suppressed, or spoofed.
+- **Fail-open is critical flaw.** If absent header permitted, blank-bypass
+  works.
+- **`null` is not safe origin.** `data:` URIs, sandboxed iframes, and some
+  redirects produce `Origin: null`.
+- **String-contains regex exploitable.** Any `contains` or unanchored regex
+  bypassed via embedding expected string.
+- **CORS ≠ CSRF protection.** CORS prevents reading cross-origin responses, not
+  sending cross-origin requests.
+- **Content-Type switching bypasses preflight.** `application/json` →
+  `application/x-www-form-urlencoded` = simple request.
 - **GET-based state changes need no bypass.** Image tags = zero-interaction.

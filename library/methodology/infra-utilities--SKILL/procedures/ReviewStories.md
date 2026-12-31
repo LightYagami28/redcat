@@ -23,7 +23,8 @@ Fan out YAML user stories to parallel UIReviewer agents and aggregate results.
 
 ## Trigger Words
 
-"review stories", "run stories", "ui review", "validate stories", or referencing a `.yaml` story file
+"review stories", "run stories", "ui review", "validate stories", or referencing
+a `.yaml` story file
 
 ## Input
 
@@ -53,9 +54,11 @@ For each `.yaml` file:
 
 ### 3. Fan Out to Parallel UIReviewers
 
-For each individual story, spawn one UIReviewer agent via the Task tool. **All Task calls go in a single message** for true parallelism.
+For each individual story, spawn one UIReviewer agent via the Task tool. **All
+Task calls go in a single message** for true parallelism.
 
-**Maximum 8 UIReviewers per invocation.** If more than 8 stories, batch into groups of 8.
+**Maximum 8 UIReviewers per invocation.** If more than 8 stories, batch into
+groups of 8.
 
 **Prompt template per UIReviewer:**
 
@@ -78,7 +81,8 @@ Execute this story. Follow your 5-phase workflow. Return the JSON report AND the
 
 ### 4. Collect Results
 
-After all UIReviewers complete, parse each agent's output for the `RESULT:` sentinel line:
+After all UIReviewers complete, parse each agent's output for the `RESULT:`
+sentinel line:
 
 ```
 RESULT: PASS | Steps: N/M | Assertions: X/Y | Duration: Zs
@@ -105,13 +109,18 @@ Include screenshot paths from each UIReviewer's report for failed stories.
 
 ## Design Decisions
 
-- **Task parallelism, not TeamCreate.** UIReviewers are stateless parallel workers. Multiple `Task(subagent_type="UIReviewer")` calls in one message achieve true parallelism without swarm coordination overhead.
-- **Stories as YAML text in prompt.** Avoids the agent needing to read the story file — reduces agent tool calls and speeds execution.
-- **RESULT sentinel parsing.** Simple string parsing on the last line — no fragile JSON extraction from freeform agent output.
+- **Task parallelism, not TeamCreate.** UIReviewers are stateless parallel
+  workers. Multiple `Task(subagent_type="UIReviewer")` calls in one message
+  achieve true parallelism without swarm coordination overhead.
+- **Stories as YAML text in prompt.** Avoids the agent needing to read the story
+  file — reduces agent tool calls and speeds execution.
+- **RESULT sentinel parsing.** Simple string parsing on the last line — no
+  fragile JSON extraction from freeform agent output.
 - **8-agent limit.** Bounds parallelism to avoid resource contention.
 
 ## Error Handling
 
 - If a YAML file fails to parse → report the parse error, skip that file
 - If a UIReviewer times out → mark that story as TIMEOUT in the summary
-- If no RESULT sentinel found → mark as UNKNOWN and include raw agent output for debugging
+- If no RESULT sentinel found → mark as UNKNOWN and include raw agent output for
+  debugging

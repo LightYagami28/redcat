@@ -50,25 +50,37 @@ mitre_f3:
 
 # Analyzing Ransomware Encryption Mechanisms
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
-- A ransomware infection has occurred and recovery requires understanding the encryption scheme used
-- Assessing whether decryption is possible without paying the ransom (implementation flaws, known decryptors)
-- Reverse engineering ransomware to identify the encryption algorithm, key derivation, and key storage mechanism
-- Developing a decryptor tool when a weakness in the ransomware's cryptographic implementation is identified
-- Classifying a ransomware sample by its encryption approach to attribute it to a known family
+- A ransomware infection has occurred and recovery requires understanding the
+  encryption scheme used
+- Assessing whether decryption is possible without paying the ransom
+  (implementation flaws, known decryptors)
+- Reverse engineering ransomware to identify the encryption algorithm, key
+  derivation, and key storage mechanism
+- Developing a decryptor tool when a weakness in the ransomware's cryptographic
+  implementation is identified
+- Classifying a ransomware sample by its encryption approach to attribute it to
+  a known family
 
-**Do not use** for production data recovery operations without first verifying the decryption method on test copies of encrypted files.
+**Do not use** for production data recovery operations without first verifying
+the decryption method on test copies of encrypted files.
 
 ## Prerequisites
 
 - Ghidra or IDA Pro for reverse engineering the ransomware binary
-- Python 3.8+ with `pycryptodome` library for testing encryption/decryption routines
-- Sample encrypted files and their corresponding plaintext originals (known-plaintext pairs)
+- Python 3.8+ with `pycryptodome` library for testing encryption/decryption
+  routines
+- Sample encrypted files and their corresponding plaintext originals
+  (known-plaintext pairs)
 - Access to the ransomware binary (unpacked if applicable)
-- Familiarity with symmetric (AES, ChaCha20) and asymmetric (RSA) cryptographic algorithms
+- Familiarity with symmetric (AES, ChaCha20) and asymmetric (RSA) cryptographic
+  algorithms
 - NoMoreRansom.org database for checking existing free decryptors
 
 ## Workflow
@@ -293,34 +305,49 @@ Analysis should document:
 
 ## Tools & Systems
 
-- **Ghidra**: Reverse engineering suite for analyzing ransomware encryption routines at the assembly level
-- **PyCryptodome**: Python cryptographic library for implementing and testing decryption routines
-- **NoMoreRansom.org**: Free decryption tool repository maintained by Europol and security vendors for known ransomware families
-- **Volatility**: Memory forensics framework for extracting encryption keys from RAM dumps of infected systems
-- **CryptoTester**: Tool for identifying cryptographic algorithms based on constants and code patterns
+- **Ghidra**: Reverse engineering suite for analyzing ransomware encryption
+  routines at the assembly level
+- **PyCryptodome**: Python cryptographic library for implementing and testing
+  decryption routines
+- **NoMoreRansom.org**: Free decryption tool repository maintained by Europol
+  and security vendors for known ransomware families
+- **Volatility**: Memory forensics framework for extracting encryption keys from
+  RAM dumps of infected systems
+- **CryptoTester**: Tool for identifying cryptographic algorithms based on
+  constants and code patterns
 
 ## Common Scenarios
 
 ### Scenario: Assessing Decryption Feasibility for a Ransomware Incident
 
-**Context**: An organization is hit with ransomware encrypting file servers. Management needs to know if decryption is possible without paying the ransom before making a recovery decision.
+**Context**: An organization is hit with ransomware encrypting file servers.
+Management needs to know if decryption is possible without paying the ransom
+before making a recovery decision.
 
 **Approach**:
 
-1. Identify the ransomware family from ransom note, file extension, and sample hash (check ID Ransomware)
+1. Identify the ransomware family from ransom note, file extension, and sample
+   hash (check ID Ransomware)
 2. Check NoMoreRansom.org for existing free decryptors for this family
-3. Reverse engineer the encryption routine in Ghidra to identify the algorithm and key management
+3. Reverse engineer the encryption routine in Ghidra to identify the algorithm
+   and key management
 4. Test for implementation weaknesses (key reuse, predictable seeds, ECB mode)
-5. Check if PCAP from the incident captured the key transmission to C2 (if key was sent before encryption)
+5. Check if PCAP from the incident captured the key transmission to C2 (if key
+   was sent before encryption)
 6. Scan memory dumps from affected machines for AES key schedules in RAM
-7. Report findings: decryption possible/impossible with specific technical justification
+7. Report findings: decryption possible/impossible with specific technical
+   justification
 
 **Pitfalls**:
 
-- Testing decryption methods on the only copy of encrypted files (always work on copies)
-- Assuming all files use the same key without verifying (some ransomware uses per-file keys)
-- Not checking for volume shadow copies (vssadmin) which ransomware may have failed to delete
-- Confusing the file encryption algorithm with the key wrapping algorithm in reports
+- Testing decryption methods on the only copy of encrypted files (always work on
+  copies)
+- Assuming all files use the same key without verifying (some ransomware uses
+  per-file keys)
+- Not checking for volume shadow copies (vssadmin) which ransomware may have
+  failed to delete
+- Confusing the file encryption algorithm with the key wrapping algorithm in
+  reports
 
 ## Output Format
 

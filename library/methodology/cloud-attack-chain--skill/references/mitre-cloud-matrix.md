@@ -136,7 +136,8 @@ Format in output: `T[ID] - Technique Name` for each chain step.
 
 **Golden SAML → Full Access:** T1556.007 → T1606.002 → T1078.004 → T1530
 
-**PassRole/actAs → Lambda/Function → Admin:** T1078.004 → T1548 → T1648 → T1098.003
+**PassRole/actAs → Lambda/Function → Admin:** T1078.004 → T1548 → T1648 →
+T1098.003
 
 **SP Abuse → Tenant Takeover:** T1078.004 → T1098.001 → T1098.003 → T1530
 
@@ -148,8 +149,10 @@ Format in output: `T[ID] - Technique Name` for each chain step.
 
 **GCP SA Key → DWD → Workspace Takeover:** T1078.004 → T1556.007 → T1530
 
-**GCP Deployment Manager → Editor → Everything:** T1078.004 → T1548 → T1098.003 → T1530
+**GCP Deployment Manager → Editor → Everything:** T1078.004 → T1548 → T1098.003
+→ T1530
 
-**GCP Metadata SSH Injection → Multi-VM:** T1078.004 → T1552.005 → T1021.007 → T1530
+**GCP Metadata SSH Injection → Multi-VM:** T1078.004 → T1552.005 → T1021.007 →
+T1530
 
 **EventBridge Self-Healing Persistence:** T1078.004 → T1546 → T1648 → T1098.001

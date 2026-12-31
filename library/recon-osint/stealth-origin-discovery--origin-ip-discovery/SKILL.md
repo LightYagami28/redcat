@@ -16,13 +16,21 @@ related_skills:
 
 # Origin IP Discovery
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Discover the real server IP behind CDN/WAF protections (Cloudflare, Akamai, Fastly). When the origin IP is found, the raw server is exposed without firewall rules, rate limiting, or application-layer filtering. Techniques include favicon hash fingerprinting across Shodan, historical DNS records from passive sources, SSL certificate SAN field matching, and Google Analytics ID cross-referencing.
+Discover the real server IP behind CDN/WAF protections (Cloudflare, Akamai,
+Fastly). When the origin IP is found, the raw server is exposed without firewall
+rules, rate limiting, or application-layer filtering. Techniques include favicon
+hash fingerprinting across Shodan, historical DNS records from passive sources,
+SSL certificate SAN field matching, and Google Analytics ID cross-referencing.
 
 ## When to Use
 
-- Target is behind Cloudflare/Akamai and returns 403 or CAPTCHA challenges on all requests.
+- Target is behind Cloudflare/Akamai and returns 403 or CAPTCHA challenges on
+  all requests.
 - You need direct access to the origin to bypass WAF rules.
 - Subdomain enumeration reveals internal/staging hosts on non-CDN IPs.
 - The target uses a single favicon across all infrastructure.
@@ -164,21 +172,28 @@ naabu -host ORIGIN_IP -p - -rate 2000
 
 ## Pitfalls
 
-- **Cloudflare may block your IP on repeated scans.** Rotate user-agents and proxies.
+- **Cloudflare may block your IP on repeated scans.** Rotate user-agents and
+  proxies.
 - **Shodan queries require an API key.** Free tier is rate-limited.
-- **The origin may also be behind firewall rules.** Even if you find the IP, it may only accept traffic from Cloudflare's IP ranges.
-- **Google Analytics IDs are shared across unrelated sites.** Verify by favicon or content match before claiming a finding.
-- **Non-CDN IPs from subdomains may be load balancers,** not the actual web server origin. Probe with Host header to confirm.
+- **The origin may also be behind firewall rules.** Even if you find the IP, it
+  may only accept traffic from Cloudflare's IP ranges.
+- **Google Analytics IDs are shared across unrelated sites.** Verify by favicon
+  or content match before claiming a finding.
+- **Non-CDN IPs from subdomains may be load balancers,** not the actual web
+  server origin. Probe with Host header to confirm.
 
 ## Verification
 
 1. Favicon hash matches between CDN-cached site and direct origin IP.
-2. HTTPS request to origin IP with `Host: target.com` returns the same page content.
-3. Open ports on origin differ from CDN-proxied ports (origin exposes SSH, MySQL, etc.).
+2. HTTPS request to origin IP with `Host: target.com` returns the same page
+   content.
+3. Open ports on origin differ from CDN-proxied ports (origin exposes SSH,
+   MySQL, etc.).
 4. SSL certificate on the origin IP lists the target domain in SAN.
 
 ## Related Skills
 
-- **`subdomain-enumeration`** — Generate the subdomain list needed for IP deduplication.
+- **`subdomain-enumeration`** — Generate the subdomain list needed for IP
+  deduplication.
 - **`vhost-enumeration`** — Once origin IP is found, enumerate virtual hosts.
 - **`port-mass-scan`** — Scan origin IP for exposed services.

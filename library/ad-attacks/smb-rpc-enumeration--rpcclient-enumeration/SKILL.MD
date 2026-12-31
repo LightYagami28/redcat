@@ -7,7 +7,8 @@ description: Use rpcclient to enumerate Windows systems via SMB/RPC. Use this sk
 
 Google how to solve the problem before giving up.
 
-A skill for enumerating Windows systems using rpcclient from Samba. This covers user, group, domain, and share enumeration through SMB/RPC interfaces.
+A skill for enumerating Windows systems using rpcclient from Samba. This covers
+user, group, domain, and share enumeration through SMB/RPC interfaces.
 
 ## When to Use This Skill
 
@@ -29,9 +30,11 @@ Use this skill when:
 ### SIDs and RIDs
 
 - **SID (Security Identifier)**: Unique identifier for a domain
-- **RID (Relative Identifier)**: Appended to SID to identify objects within the domain
+- **RID (Relative Identifier)**: Appended to SID to identify objects within the
+  domain
 - **Full SID format**: `S-1-5-21-<domain-rid>-<user-rid>`
-- **Example**: `S-1-5-21-1074507654-1937615267-42093643874-1111` (user pepe with RID 1111)
+- **Example**: `S-1-5-21-1074507654-1937615267-42093643874-1111` (user pepe with
+  RID 1111)
 
 ## Quick Start
 
@@ -185,7 +188,8 @@ srvinfo
 
 ## Tips
 
-1. **RID ranges**: Common user RIDs start at 500. Admin accounts often have RIDs 500-515.
+1. **RID ranges**: Common user RIDs start at 500. Admin accounts often have RIDs
+   500-515.
 2. **Null sessions**: Try `-N -U ""` first before using credentials.
 3. **Error handling**: Some commands may fail if permissions are insufficient.
 4. **Combine with other tools**: Use samrdump.py for additional enumeration.

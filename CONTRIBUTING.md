@@ -5,9 +5,12 @@ RedCat uses Python 3.9+ and only the Python standard library.
 ## Before you change code
 
 1. Keep changes focused.
-2. Do not add Python dependencies unless the PR explains why stdlib cannot solve the problem.
-3. Do not commit runtime engagement data, including `case/`, `__pycache__/`, secrets, tokens, target-specific artifacts, or exploit traffic.
-4. Do not add third-party library content without a compatible public license and provenance.
+2. Do not add Python dependencies unless the PR explains why stdlib cannot solve
+   the problem.
+3. Do not commit runtime engagement data, including `case/`, `__pycache__/`,
+   secrets, tokens, target-specific artifacts, or exploit traffic.
+4. Do not add third-party library content without a compatible public license
+   and provenance.
 
 ## Required checks
 
@@ -34,11 +37,13 @@ Then rerun `verify_index.py`. It fails when `library/INDEX.rank.json` is stale.
 ## Style
 
 - Python: compatible with Python 3.9+, stdlib-only.
-- Shell commands in documentation should use `python3` unless the context requires `python`.
+- Shell commands in documentation should use `python3` unless the context
+  requires `python`.
 - Keep router, index, manifest, and documentation counts consistent.
 - Keep skill and router wording direct and testable.
 
 ## Security content
 
 RedCat is for explicitly authorized security testing only.
-Contributions must not include unauthorized target data, real secrets, or instructions targeting a specific third party without authorization.
+Contributions must not include unauthorized target data, real secrets, or
+instructions targeting a specific third party without authorization.

@@ -15,9 +15,11 @@ classes that scanners miss.
 
 Look for any parameter that gets fed into an HTTP client:
 
-- Python: `requests.get(user_url)`, `httpx.get`, `urllib.request.urlopen`, `aiohttp.get`
+- Python: `requests.get(user_url)`, `httpx.get`, `urllib.request.urlopen`,
+  `aiohttp.get`
 - Node:   `fetch(userUrl)`, `axios.get`, `http.request`, `got`, `node-fetch`
-- Java:   `HttpURLConnection`, `HttpClient.send`, `URL.openConnection`, `OkHttpClient`
+- Java: `HttpURLConnection`, `HttpClient.send`, `URL.openConnection`,
+  `OkHttpClient`
 - Go:     `http.Get(u)`, `http.NewRequest`, `net.Dial("tcp", u)`
 - Ruby:   `Net::HTTP.get`, `URI.open`, `Faraday.get`
 - PHP:    `file_get_contents($url)`, `curl_exec`, `fsockopen`
@@ -65,7 +67,8 @@ grep -rE 'requests\.get\(|httpx\.|urllib.*urlopen|fetch\(|axios\.|http\.Get\(|UR
    - Is there an IP allowlist check *before or after* DNS resolution?
      (Only before-resolution checks are TOCTOU-safe.)
    - Is redirect following disabled? `allow_redirects=False` in requests.
-3. Each confirmed source-to-sink path → `kg_add_node(kind="vulnerability", ...)`.
+3. Each confirmed source-to-sink path → `kg_add_node(kind="vulnerability",
+   ...)`.
 4. Link the vuln to its file+line via a code_location node.
 
 ## 5. PoC template

@@ -1,10 +1,13 @@
 # Bookkeeping
 
-Single source for the internal records the coordinator and executors maintain. These are mechanics, not principles — keep them out of SKILL.md so they don't displace creative thinking.
+Single source for the internal records the coordinator and executors maintain.
+These are mechanics, not principles — keep them out of SKILL.md so they don't
+displace creative thinking.
 
 ## attack-chain.md
 
-`{OUTPUT_DIR}/attack-chain.md`. Living document, updated every batch. Sections in order:
+`{OUTPUT_DIR}/attack-chain.md`. Living document, updated every batch. Sections
+in order:
 
 ```markdown
 ## Services
@@ -26,7 +29,8 @@ Chosen: <which one and why>
 - <single concrete next step>
 ```
 
-Cap 50 lines. Prune resolved tested items to one-liners. Three hypotheses every batch — record the two you didn't pick; they form the backlog.
+Cap 50 lines. Prune resolved tested items to one-liners. Three hypotheses every
+batch — record the two you didn't pick; they form the backlog.
 
 ## experiments.md
 
@@ -39,15 +43,22 @@ Cap 50 lines. Prune resolved tested items to one-liners. Three hypotheses every 
 
 - **ID** — `E-NNN`, monotonically incrementing.
 - **Batch** — sequential batch number (P2/P3 pair = one batch).
-- **Goal** — the conceptual goal this experiment serves. *Not* the technique. Examples of goals: `auth as winrm_svc`, `read root.txt`, `read source of /admin endpoint`, `escape /uploads sandbox`.
-- **Technique** — the specific technique tried. Examples: `Shadow Cred via certipy v4`, `Shadow Cred via pywhisker`, `MIT kinit with self-signed cert`. Three different techniques can share one goal.
+- **Goal** — the conceptual goal this experiment serves. *Not* the technique.
+  Examples of goals: `auth as winrm_svc`, `read root.txt`, `read source of
+  /admin endpoint`, `escape /uploads sandbox`.
+- **Technique** — the specific technique tried. Examples: `Shadow Cred via
+  certipy v4`, `Shadow Cred via pywhisker`, `MIT kinit with self-signed cert`.
+  Three different techniques can share one goal.
 - **Target** — the endpoint, host, share, or service.
 - **Hypothesis** — one-line.
 - **Result** — `success` / `partial` / `fail` / `pending`.
-- **Goal_attempts** — count of fail rows for this *goal* so far (running total). Increments at row write.
+- **Goal_attempts** — count of fail rows for this *goal* so far (running total).
+  Increments at row write.
 - **Notes** — short observation, link to evidence file.
 
-The `Goal_attempts` column is the conceptual-goal counter that drives Rule 6 (P4b reset). It catches the case where an agent slices one conceptual approach into many "different techniques" and never trips the stuck rule.
+The `Goal_attempts` column is the conceptual-goal counter that drives Rule 6
+(P4b reset). It catches the case where an agent slices one conceptual approach
+into many "different techniques" and never trips the stuck rule.
 
 ### Conceptual-goal counting — example
 
@@ -57,15 +68,21 @@ The `Goal_attempts` column is the conceptual-goal counter that drives Rule 6 (P4
 | E-015 | auth as winrm_svc | Shadow Cred + pywhisker PKINIT | fail | 2 |
 | E-016 | auth as winrm_svc | Shadow Cred + custom-SID-extension cert | fail | 3 → P4b |
 
-Three different techniques, one conceptual goal, three strikes. The narrow per-technique-string counter would record three "1-strike" entries and never reset. The Goal column makes the conceptual repetition visible.
+Three different techniques, one conceptual goal, three strikes. The narrow
+per-technique-string counter would record three "1-strike" entries and never
+reset. The Goal column makes the conceptual repetition visible.
 
 ### Dedup rule
 
-Skip a row only if (Goal, Technique, Target, parameters-meaningful-to-the-test) all match a prior row. Different parameters = new row. Different technique = new row even if same goal — that's how you accumulate goal_attempts toward Rule 6.
+Skip a row only if (Goal, Technique, Target, parameters-meaningful-to-the-test)
+all match a prior row. Different parameters = new row. Different technique = new
+row even if same goal — that's how you accumulate goal_attempts toward Rule 6.
 
 ## tools/
 
-`{OUTPUT_DIR}/tools/{NNN}_{tool}.md`. Executors log significant tool runs (scans, exploit attempts, HTTP requests). Skip trivial commands (`cd`, `ls`, `cat`).
+`{OUTPUT_DIR}/tools/{NNN}_{tool}.md`. Executors log significant tool runs
+(scans, exploit attempts, HTTP requests). Skip trivial commands (`cd`, `ls`,
+`cat`).
 
 ```markdown
 # Tool NNN — <tool>
@@ -91,4 +108,5 @@ Coordinator passes `EXPERIMENT_ID: E-NNN` in every executor prompt. Executor:
 
 ## Token budget
 
-Bookkeeping (chain + experiments + tools logs) ≤ 10% of mission tokens. If logs grow faster than findings, batch them or compress old rows.
+Bookkeeping (chain + experiments + tools logs) ≤ 10% of mission tokens. If logs
+grow faster than findings, batch them or compress old rows.

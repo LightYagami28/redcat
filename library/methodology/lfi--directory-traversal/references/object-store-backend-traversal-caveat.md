@@ -2,17 +2,27 @@
 
 ## Overview
 
-Object stores use FLAT NAMESPACES. Keys are opaque strings. `.` and `..` carry NO path semantics — literal key characters. `../`, `..\`, `%2e%2e%2f` sequences in object key = literal bytes in lookup, NOT parent-directory resolution.
+Object stores use FLAT NAMESPACES. Keys are opaque strings. `.` and `..` carry
+NO path semantics — literal key characters. `../`, `..\`, `%2e%2e%2f` sequences
+in object key = literal bytes in lookup, NOT parent-directory resolution.
 
-Result: presigned URL or proxied request with `../` traversal sequences against S3/GCS/Azure Blob backend returns `404 NoSuchKey` (or equivalent `BlobNotFound`/`NoSuchObject`) regardless of IAM scope or tenant boundary. NO cross-tenant data exposure occurs from key-level `../`.
+Result: presigned URL or proxied request with `../` traversal sequences against
+S3/GCS/Azure Blob backend returns `404 NoSuchKey` (or equivalent
+`BlobNotFound`/`NoSuchObject`) regardless of IAM scope or tenant boundary. NO
+cross-tenant data exposure occurs from key-level `../`.
 
-**False-positive class.** OpenHunt F2 incident: specialist tested `fileKey=../../../companies/<other-tenant>/...` against `/api/admin/tripInvitations/report/download` (S3-backed) → got 404 → flagged as "filtered" rather than "object store rejects traversal as literal key." Verdict reversed at director stage.
+**False-positive class.** OpenHunt F2 incident: specialist tested
+`fileKey=../../../companies/<other-tenant>/...` against
+`/api/admin/tripInvitations/report/download` (S3-backed) → got 404 → flagged as
+"filtered" rather than "object store rejects traversal as literal key." Verdict
+reversed at director stage.
 
 ---
 
 ## Pre-Flight Check (MANDATORY before claiming traversal on file-serving endpoint)
 
-Before reporting traversal against any file-download/upload endpoint, verify backend storage layer:
+Before reporting traversal against any file-download/upload endpoint, verify
+backend storage layer:
 
 ### 1. Backend fingerprint signals
 
@@ -38,9 +48,11 @@ cURL preserves `..` unmodified. Confirm raw bytes reach server:
 ccurl recon HEAD 'https://target.example.com/api/files/download?fileKey=../../../etc/passwd' --path-as-is
 ```
 
-`--path-as-is` = cURL does NOT resolve dot-segments client-side (RFC3986 normalization). Send literal `../` over wire.
+`--path-as-is` = cURL does NOT resolve dot-segments client-side (RFC3986
+normalization). Send literal `../` over wire.
 
-If response = 404 with object-store error code → traversal NOT exploitable at object-store layer. STOP — false positive.
+If response = 404 with object-store error code → traversal NOT exploitable at
+object-store layer. STOP — false positive.
 
 ### 3. Determine resolver location
 
@@ -97,11 +109,18 @@ app.get('/files/download', (req, res) => {
 });
 ```
 
-Payload `key=../../other-tenant/secret.pdf` → `path.normalize` → `../../other-tenant/secret.pdf` → concat → `tenants/A/../../other-tenant/secret.pdf` → STILL passed to S3 literally? Depends. If `path.normalize` runs AGAIN on full key before send → resolves to `other-tenant/secret.pdf` → cross-tenant read.
+Payload `key=../../other-tenant/secret.pdf` → `path.normalize` →
+`../../other-tenant/secret.pdf` → concat →
+`tenants/A/../../other-tenant/secret.pdf` → STILL passed to S3 literally?
+Depends. If `path.normalize` runs AGAIN on full key before send → resolves to
+`other-tenant/secret.pdf` → cross-tenant read.
 
 ### Presigned URL generator with traversal in input
 
-Backend generates presigned URL from user-controlled path → URL includes `?X-Amz-Signature=...` for literal traversal key → S3 rejects 404. BUT if URL generator normalizes path first → signed URL targets normalized key → cross-tenant.
+Backend generates presigned URL from user-controlled path → URL includes
+`?X-Amz-Signature=...` for literal traversal key → S3 rejects 404. BUT if URL
+generator normalizes path first → signed URL targets normalized key →
+cross-tenant.
 
 ### Path passed to `os.path.join` then to S3 SDK
 
@@ -117,7 +136,10 @@ Absolute-path injection works against `os.path.join` regardless of S3 backend.
 
 ### Object-store backend with FUSE mount
 
-Some apps mount S3/GCS via `goofys`, `s3fs-fuse`, `gcsfuse` → filesystem layer DOES resolve `..`. Traversal against FUSE-mounted bucket behaves like normal filesystem. Fingerprint: response headers show local-server signatures, NOT S3 signatures.
+Some apps mount S3/GCS via `goofys`, `s3fs-fuse`, `gcsfuse` → filesystem layer
+DOES resolve `..`. Traversal against FUSE-mounted bucket behaves like normal
+filesystem. Fingerprint: response headers show local-server signatures, NOT S3
+signatures.
 
 ---
 
@@ -135,30 +157,45 @@ Some apps mount S3/GCS via `goofys`, `s3fs-fuse`, `gcsfuse` → filesystem layer
 
 ## Reporting Bar
 
-Object-store-backed file endpoints REQUIRE explicit backend verification before submission. Acceptable evidence chain:
+Object-store-backed file endpoints REQUIRE explicit backend verification before
+submission. Acceptable evidence chain:
 
-1. Backend fingerprint (response headers, redirect target, error body) — proves storage layer
-2. Probe matrix (baseline + literal + encoded + same-prefix) — proves resolver location
-3. Cross-tenant retrieval — actual file content from OTHER tenant prefix returned
+1. Backend fingerprint (response headers, redirect target, error body) — proves
+   storage layer
+2. Probe matrix (baseline + literal + encoded + same-prefix) — proves resolver
+   location
+3. Cross-tenant retrieval — actual file content from OTHER tenant prefix
+   returned
 
-Missing step 1 OR 2 → ABORT submission. Step 3 with verified 200 + foreign-tenant content = valid finding.
+Missing step 1 OR 2 → ABORT submission. Step 3 with verified 200 +
+foreign-tenant content = valid finding.
 
-Triplet present → submit with explicit caveat: "Backend is `<S3|GCS|Azure>`; resolver normalizes via `<function>` before key construction; cross-tenant read confirmed via `<request-id>`."
+Triplet present → submit with explicit caveat: "Backend is `<S3|GCS|Azure>`;
+resolver normalizes via `<function>` before key construction; cross-tenant read
+confirmed via `<request-id>`."
 
 ---
 
 ## References
 
-- AWS S3 Object Key Naming: <https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html> (keys are opaque sequences of Unicode characters)
-- GCS Object Naming: <https://cloud.google.com/storage/docs/objects#naming> (flat namespace; `/` is convention only)
-- Azure Blob Naming: <https://learn.microsoft.com/en-us/rest/api/storageservices/naming-and-referencing-containers--blobs--and-metadata>
+- AWS S3 Object Key Naming:
+  <https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html> (keys
+  are opaque sequences of Unicode characters)
+- GCS Object Naming: <https://cloud.google.com/storage/docs/objects#naming>
+  (flat namespace; `/` is convention only)
+- Azure Blob Naming:
+  <https://learn.microsoft.com/en-us/rest/api/storageservices/naming-and-referencing-containers--blobs--and-metadata>
 - cURL `--path-as-is`: <https://curl.se/docs/manpage.html#--path-as-is>
-- RFC 3986 §5.2.4 (dot-segment normalization rules) — see `rfc3986-uri-syntax.md`
+- RFC 3986 §5.2.4 (dot-segment normalization rules) — see
+  `rfc3986-uri-syntax.md`
 
 ---
 
 ## Cross-References
 
-- `directory-traversal-overview.md` — baseline traversal payloads and encoding table
-- `multitenant-write-traversal-cdn-js-overwrite.md` — multi-tenant write traversal across filesystem backend (contrast case)
-- `microservice-api-path-traversal-oauth-token-theft.md` — API gateway path segment traversal (different layer)
+- `directory-traversal-overview.md` — baseline traversal payloads and encoding
+  table
+- `multitenant-write-traversal-cdn-js-overwrite.md` — multi-tenant write
+  traversal across filesystem backend (contrast case)
+- `microservice-api-path-traversal-oauth-token-theft.md` — API gateway path
+  segment traversal (different layer)

@@ -18,8 +18,10 @@
 
 ## Rules
 
-- Use lowercase, hyphens for spaces: `feature/add-jwt-testing` (not `Feature/Add_JWT`)
-- Keep names short but descriptive: `bugfix/sqli-quote-escaping` (not `bugfix/fix`)
+- Use lowercase, hyphens for spaces: `feature/add-jwt-testing` (not
+  `Feature/Add_JWT`)
+- Keep names short but descriptive: `bugfix/sqli-quote-escaping` (not
+  `bugfix/fix`)
 - Branch from `main` unless explicitly told otherwise
 - One branch per feature/fix — don't combine unrelated changes
 

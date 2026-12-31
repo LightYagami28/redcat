@@ -936,10 +936,13 @@ nc -zv <target> 1-1000 2>&1 | grep -v refused
 
 ## 7. 参考资料
 
-- [0xdf – setuid rabbithole](https://0xdf.gitlab.io/2022/05/31/setuid-rabbithole.html)
-- [GNU Bash 手册 - Bash 启动文件](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
+- [0xdf – setuid
+  rabbithole](https://0xdf.gitlab.io/2022/05/31/setuid-rabbithole.html)
+- [GNU Bash 手册 - Bash
+  启动文件](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
 - [ld.so(8) - Linux 手册页](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [eBPFmon](https://redcanary.com/blog/linux-security/ebpfmon/)
-- [如何使用 journalctl 命令查看 Linux 日志](https://www.hostinger.com/tutorials/journalctl-command)
+- [如何使用 journalctl 命令查看 Linux
+  日志](https://www.hostinger.com/tutorials/journalctl-command)
 
 ---

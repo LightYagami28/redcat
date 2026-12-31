@@ -5,7 +5,10 @@ description: "Searchable vulnerability knowledge base with disclosed reports, pa
 
 # Vulnerability Knowledge Base
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 Centralized repository for:
 
@@ -89,15 +92,25 @@ KB entries should include:
 
 ## When to Use During a Hunt
 
-- **Before hunting a class** — search the KB for the target's bug class to pull proven payloads and prior bypasses instead of starting cold.
-- **After a confirmed finding** — add it back so the next hunt benefits (close the learning loop). The `/remember` command and the `report-writing` skill both produce material worth capturing here.
-- **Triage reference** — check whether a similar pattern has already been disclosed/duplicated before investing time.
+- **Before hunting a class** — search the KB for the target's bug class to pull
+  proven payloads and prior bypasses instead of starting cold.
+- **After a confirmed finding** — add it back so the next hunt benefits (close
+  the learning loop). The `/remember` command and the `report-writing` skill
+  both produce material worth capturing here.
+- **Triage reference** — check whether a similar pattern has already been
+  disclosed/duplicated before investing time.
 
-Entries are stored in the same SQLite DB the dashboard uses (`search_knowledge_base` / `add_to_knowledge_base` in `dashboard/database.py`), so CLI, API, and dashboard all read the same data.
+Entries are stored in the same SQLite DB the dashboard uses
+(`search_knowledge_base` / `add_to_knowledge_base` in `dashboard/database.py`),
+so CLI, API, and dashboard all read the same data.
 
 ## Related Skills
 
-- `security-arsenal` — the curated payload/bypass tables; the KB is the *searchable, growing* counterpart you add disclosed reports and findings to.
-- `report-writing` — finished reports are prime KB source material; capture them after submission.
-- `triage-validation` — query the KB during triage to check for known duplicates and prior art.
-- `hunt-*` class skills (e.g. `hunt-ssrf`, `hunt-xss`, `hunt-idor`) — pull class-specific payloads from the KB before diving into each.
+- `security-arsenal` — the curated payload/bypass tables; the KB is the
+  *searchable, growing* counterpart you add disclosed reports and findings to.
+- `report-writing` — finished reports are prime KB source material; capture them
+  after submission.
+- `triage-validation` — query the KB during triage to check for known duplicates
+  and prior art.
+- `hunt-*` class skills (e.g. `hunt-ssrf`, `hunt-xss`, `hunt-idor`) — pull
+  class-specific payloads from the KB before diving into each.

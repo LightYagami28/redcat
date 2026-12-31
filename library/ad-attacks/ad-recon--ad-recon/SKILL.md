@@ -12,7 +12,10 @@ tags: [active-directory, enumeration, bloodhound, ldap, smb, kerbrute, ad-recon,
 
 # AD Recon — Host Discovery & Enumeration Kill Chain
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Architecture
 
@@ -24,8 +27,10 @@ scripts/
 
 Each script:
 
-- Accepts `<DC_IP> <DOMAIN> <OUT> [USERNAME] [PASSWORD_OR_HASH] [--phase=N]` as args
-- Uses checkpoints (`.phase_X.done`) — re-run safely without repeating completed phases
+- Accepts `<DC_IP> <DOMAIN> <OUT> [USERNAME] [PASSWORD_OR_HASH] [--phase=N]` as
+  args
+- Uses checkpoints (`.phase_X.done`) — re-run safely without repeating completed
+  phases
 - Emits a JSON summary via `---AD_SUMMARY_JSON---` markers for Claude to parse
 - Handles missing tools gracefully — skips with warning, never crashes
 
@@ -110,12 +115,18 @@ smbclient -L //<DC_IP> -N
 ## Operational Rules
 
 - **Never install tools** without explicit permission
-- **Connectivity first**: always verify `ping -c 1 $DC_IP` before running scripts
-- **Lockout awareness**: kerbrute user enumeration does NOT attempt passwords — safe to run
-- **Password spraying is NOT part of this skill** — that belongs in ad-exploitation
-- **BloodHound collection** can be noisy — warn user before running in sensitive environments
-- **Kerberos time skew**: if Kerberos errors occur, sync clock with `sudo ntpdate $DC_IP`
-- **Windows commands**: PowerShell/net/cmd commands run on Windows targets only — present clearly labeled as "run on target"
+- **Connectivity first**: always verify `ping -c 1 $DC_IP` before running
+  scripts
+- **Lockout awareness**: kerbrute user enumeration does NOT attempt passwords —
+  safe to run
+- **Password spraying is NOT part of this skill** — that belongs in
+  ad-exploitation
+- **BloodHound collection** can be noisy — warn user before running in sensitive
+  environments
+- **Kerberos time skew**: if Kerberos errors occur, sync clock with `sudo
+  ntpdate $DC_IP`
+- **Windows commands**: PowerShell/net/cmd commands run on Windows targets only
+  — present clearly labeled as "run on target"
 
 ---
 
@@ -129,7 +140,8 @@ bash "$SCRIPTS/ad_enum.sh" "$DC_IP" "$DOMAIN" "$OUT" --phase=1
 
 - `ping -c 1 $DC_IP` — connectivity check
 - nmap ping sweep of `/24` around DC_IP (finds other DCs, servers, workstations)
-- nmap service scan of DC_IP on AD-critical ports: `53, 88, 135, 139, 389, 445, 464, 593, 636, 1433, 3268, 3269, 3389, 5985, 5986, 9389`
+- nmap service scan of DC_IP on AD-critical ports: `53, 88, 135, 139, 389, 445,
+  464, 593, 636, 1433, 3268, 3269, 3389, 5985, 5986, 9389`
 - rustscan fast full port scan if available
 
 Read JSON summary. Flag key ports and note potential attack paths:
@@ -175,9 +187,11 @@ bash "$SCRIPTS/ad_enum.sh" "$DC_IP" "$DOMAIN" "$OUT" --phase=2
 - Extracts valid usernames → `$OUT/enum/users.txt`
 - **Note:** this only checks if users exist — no password attempts
 
-Read JSON summary. Report total users found and password policy (lockout threshold matters for Phase 1 of ad-exploitation).
+Read JSON summary. Report total users found and password policy (lockout
+threshold matters for Phase 1 of ad-exploitation).
 
-Output: `$OUT/enum/users.txt` — this file feeds directly into ad-exploitation Phase 1 (AS-REP Roasting).
+Output: `$OUT/enum/users.txt` — this file feeds directly into ad-exploitation
+Phase 1 (AS-REP Roasting).
 
 ---
 
@@ -200,19 +214,25 @@ bash "$SCRIPTS/ad_enum.sh" "$DC_IP" "$DOMAIN" "$OUT" "$USERNAME" "$NTLM_HASH" --
 
 ### Full LDAP data collection
 
-- `ldapdomaindump` — dumps all users, groups, computers, GPOs, trusts to `$OUT/enum/ldap/`
-- Key files: `domain_users.html`, `domain_groups.html`, `domain_computers.html`, `domain_trusts.html`
+- `ldapdomaindump` — dumps all users, groups, computers, GPOs, trusts to
+  `$OUT/enum/ldap/`
+- Key files: `domain_users.html`, `domain_groups.html`, `domain_computers.html`,
+  `domain_trusts.html`
 
 ### BloodHound data collection
 
-- `bloodhound-python -d $DOMAIN -u $USERNAME -p $PASSWORD -dc $DC_IP -c All --zip`
-- Output: `$OUT/bloodhound/*.zip` — import into BloodHound GUI for attack path analysis
+- `bloodhound-python -d $DOMAIN -u $USERNAME -p $PASSWORD -dc $DC_IP -c All
+  --zip`
+- Output: `$OUT/bloodhound/*.zip` — import into BloodHound GUI for attack path
+  analysis
 - If bloodhound-python not available → suggest SharpHound.exe on Windows target
 
 ### Attack candidate identification
 
-- `impacket-GetNPUsers` — accounts with `UF_DONT_REQUIRE_PREAUTH` (AS-REP roastable) → `$OUT/hashes/asrep_hashes.txt`
-- `impacket-GetUserSPNs` — accounts with SPNs (Kerberoastable) → `$OUT/hashes/kerberoast_hashes.txt`
+- `impacket-GetNPUsers` — accounts with `UF_DONT_REQUIRE_PREAUTH` (AS-REP
+  roastable) → `$OUT/hashes/asrep_hashes.txt`
+- `impacket-GetUserSPNs` — accounts with SPNs (Kerberoastable) →
+  `$OUT/hashes/kerberoast_hashes.txt`
 
 Read JSON summary. Flag:
 
@@ -263,7 +283,8 @@ If Notion MCP is available, publish with `mcp__Notion__notion-create-pages`.
 
 ## Evidence Capture
 
-Save evidence from each recon phase to `$OUT/evidence/`. Essential for documenting the attack surface found.
+Save evidence from each recon phase to `$OUT/evidence/`. Essential for
+documenting the attack surface found.
 
 ```bash
 mkdir -p "$OUT/evidence"
@@ -277,9 +298,13 @@ scrot "$OUT/evidence/recon_$(date +%Y%m%d_%H%M%S)_$DESCRIPTION.png"
 
 **What to capture per phase:**
 
-- **Phase 1 (Host Discovery)**: nmap output with open ports on DC + live host list
-- **Phase 2 (Unauth Enum)**: enum4linux-ng output (shares, users, password policy) + rpcclient user list
-- **Phase 2auth (Auth Enum)**: ldapdomaindump — open HTML in browser and screenshot `domain_users.html` + `domain_computers.html`; BloodHound — capture "Shortest Paths to Domain Admins" graph before closing the GUI
+- **Phase 1 (Host Discovery)**: nmap output with open ports on DC + live host
+  list
+- **Phase 2 (Unauth Enum)**: enum4linux-ng output (shares, users, password
+  policy) + rpcclient user list
+- **Phase 2auth (Auth Enum)**: ldapdomaindump — open HTML in browser and
+  screenshot `domain_users.html` + `domain_computers.html`; BloodHound — capture
+  "Shortest Paths to Domain Admins" graph before closing the GUI
 
 **BloodHound GUI:**
 
@@ -302,7 +327,8 @@ mcp__Notion__notion-update-page   — attach nmap output, user list, BloodHound 
 
 ### hexstrike-ai / Kali MCP (`mcp__hexstrike-ai__*`)
 
-Use for: `nmap_scan`, `nmap_advanced_scan`, `enum4linux_ng_advanced`, `netexec_scan`,
+Use for: `nmap_scan`, `nmap_advanced_scan`, `enum4linux_ng_advanced`,
+`netexec_scan`,
 `rpcclient_enumeration`, `nbtscan_netbios`, `smbmap_scan`.
 
 ### Notion (`mcp__Notion__*`)
@@ -324,7 +350,12 @@ Publish recon report. Create a subpage for exploitation candidates.
 
 ## Operational Notes
 
-- **Output linkage**: `$OUT/enum/users.txt` and `$OUT/hashes/asrep_hashes.txt` feed directly into ad-exploitation — point `RECON_OUT="$OUT"` when loading that skill
-- **BloodHound import**: after collection, open BloodHound GUI → Database Info → Upload Data → select `$OUT/bloodhound/*.zip`
-- **Token efficiency**: scripts emit only JSON summaries — do not read full tool output into Claude context
-- **Kerberos clock skew**: if impacket errors with `KRB_AP_ERR_SKEW`, run `sudo ntpdate $DC_IP`
+- **Output linkage**: `$OUT/enum/users.txt` and `$OUT/hashes/asrep_hashes.txt`
+  feed directly into ad-exploitation — point `RECON_OUT="$OUT"` when loading
+  that skill
+- **BloodHound import**: after collection, open BloodHound GUI → Database Info →
+  Upload Data → select `$OUT/bloodhound/*.zip`
+- **Token efficiency**: scripts emit only JSON summaries — do not read full tool
+  output into Claude context
+- **Kerberos clock skew**: if impacket errors with `KRB_AP_ERR_SKEW`, run `sudo
+  ntpdate $DC_IP`

@@ -1,16 +1,22 @@
 # Setuid Binary and Restricted Shell Local Privilege Escalation
 
-Setuid binaries invoking shell scripts w/o environment sanitization → hijack via inherited env vars, untrusted script path resolution, hardlink injection, exported bash function substitution. Restricted shells compound this: escape first, then exploit setuid wrappers.
+Setuid binaries invoking shell scripts w/o environment sanitization → hijack via
+inherited env vars, untrusted script path resolution, hardlink injection,
+exported bash function substitution. Restricted shells compound this: escape
+first, then exploit setuid wrappers.
 
 ## Indicators
 
-- SUID binaries invoking bash scripts w/o `-p` flag (`strings /path/to/binary | grep "bash -"`)
+- SUID binaries invoking bash scripts w/o `-p` flag (`strings /path/to/binary |
+  grep "bash -"`)
 - Privileged scripts using `cd` w/ relative paths (CDPATH hijack)
 - Privileged scripts running `bash -x` or `set -x` (PS4 injection)
-- SUID binaries not sanitizing inherited env vars (`BASH_ENV`, `ENV`, `CDPATH`, `PS4`, `BASH_XTRACEFD`, `SHELLOPTS`, `IFS`, `PATH`)
+- SUID binaries not sanitizing inherited env vars (`BASH_ENV`, `ENV`, `CDPATH`,
+  `PS4`, `BASH_XTRACEFD`, `SHELLOPTS`, `IFS`, `PATH`)
 - macOS app bundles w/ setuid helpers resolving shell scripts via relative paths
 - SSH login → restricted shell (`rbash`, `rksh`, custom shell in `/etc/passwd`)
-- Restricted PATH w/ shell-escape utilities: `sed`, `awk`, `vi`, `less`, `man`, `nmap`, `python`, `perl`
+- Restricted PATH w/ shell-escape utilities: `sed`, `awk`, `vi`, `less`, `man`,
+  `nmap`, `python`, `perl`
 - Setuid-root C wrapper binaries calling bash scripts w/o `env -i`
 
 ---
@@ -62,7 +68,9 @@ export BASH_XTRACEFD=1
 
 ## Variant 2: Setuid Bundle — Untrusted Script Path Execution (macOS)
 
-macOS app bundles ship setuid helpers executing shell scripts relative to bundle location. Copy bundle to user-controlled dir → modify scripts → setuid helper retains `euid=0`.
+macOS app bundles ship setuid helpers executing shell scripts relative to bundle
+location. Copy bundle to user-controlled dir → modify scripts → setuid helper
+retains `euid=0`.
 
 ```bash
 find /Applications -perm -4000 -o -perm -2000 2>/dev/null
@@ -79,7 +87,8 @@ id   # uid=501(user) gid=20(staff) euid=0(root)
 
 ## Variant 3: Setuid Hardlink Hijack + TOCTOU Race (macOS)
 
-macOS lacks `fs.protected_hardlinks` → hard links to setuid binaries preserve setuid bit (symlinks do NOT).
+macOS lacks `fs.protected_hardlinks` → hard links to setuid binaries preserve
+setuid bit (symlinks do NOT).
 
 ```bash
 ln /path/to/setuid/binary /tmp/test_link && ls -la /tmp/test_link  # confirm 's' bit preserved
@@ -106,7 +115,10 @@ id   # euid=0(root)
 
 ## Variant 4: Restricted Shell Escape + Exported Bash Function Injection
 
-Management appliances lock SSH users into restricted bash w/ `readonly PATH`. Escape via utility w/ shell-escape support, then inject exported bash function into setuid C wrapper (wrappers don't call `env -i` → `BASH_FUNC_name%%` inherited).
+Management appliances lock SSH users into restricted bash w/ `readonly PATH`.
+Escape via utility w/ shell-escape support, then inject exported bash function
+into setuid C wrapper (wrappers don't call `env -i` → `BASH_FUNC_name%%`
+inherited).
 
 ```bash
 # Recon
@@ -168,8 +180,16 @@ strings /path/to/setuid-binary | grep -E '^(cut|awk|grep|sort)$'
 
 ## Key Takeaways
 
-- `bash -p` prevents env var inheritance in setuid contexts; omitting it exposes `CDPATH`, `BASH_ENV`, `PS4`, `BASH_XTRACEFD`, `SHELLOPTS`, `IFS`, `PATH` as escalation vectors
-- macOS lacks `fs.protected_hardlinks` → bundle-copy attacks practical; hard links preserve setuid bit (symlinks don't)
-- Restricted shells not sandboxes — `sed -e`, `vi :!`, `awk system()` fully defeat restriction regardless of PATH hardening
-- C wrapper gap: Linux disables setuid for shell scripts; C wrappers don't call `env -i` → exported bash functions (`BASH_FUNC_name%%`) inherited, take precedence over real utilities
-- Mitigations: `env -i` in setuid C wrappers; compile privileged logic directly in C; validate script paths against absolute locations; remove shell-escape utilities from restricted PATH; on macOS monitor EUID=0 w/ UID=unprivileged
+- `bash -p` prevents env var inheritance in setuid contexts; omitting it exposes
+  `CDPATH`, `BASH_ENV`, `PS4`, `BASH_XTRACEFD`, `SHELLOPTS`, `IFS`, `PATH` as
+  escalation vectors
+- macOS lacks `fs.protected_hardlinks` → bundle-copy attacks practical; hard
+  links preserve setuid bit (symlinks don't)
+- Restricted shells not sandboxes — `sed -e`, `vi :!`, `awk system()` fully
+  defeat restriction regardless of PATH hardening
+- C wrapper gap: Linux disables setuid for shell scripts; C wrappers don't call
+  `env -i` → exported bash functions (`BASH_FUNC_name%%`) inherited, take
+  precedence over real utilities
+- Mitigations: `env -i` in setuid C wrappers; compile privileged logic directly
+  in C; validate script paths against absolute locations; remove shell-escape
+  utilities from restricted PATH; on macOS monitor EUID=0 w/ UID=unprivileged

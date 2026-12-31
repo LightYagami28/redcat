@@ -10,9 +10,15 @@
 
 ## Introduction
 
-This project is an AI Agent-oriented Linux penetration testing Skill. After obtaining SSH credentials for a target machine, it automatically performs comprehensive security vulnerability discovery, exploitation verification, and report generation on the target host.
+This project is an AI Agent-oriented Linux penetration testing Skill. After
+obtaining SSH credentials for a target machine, it automatically performs
+comprehensive security vulnerability discovery, exploitation verification, and
+report generation on the target host.
 
-**Core Design Philosophy**: Encapsulate penetration testing expertise into a structured decision framework, enabling the AI Agent to autonomously determine testing strategies based on the target environment, rather than mechanically executing fixed scripts.
+**Core Design Philosophy**: Encapsulate penetration testing expertise into a
+structured decision framework, enabling the AI Agent to autonomously determine
+testing strategies based on the target environment, rather than mechanically
+executing fixed scripts.
 
 ## Project Structure
 
@@ -80,7 +86,8 @@ REMOTE_KALI:
   password: "your_password"
 ```
 
-`config.yaml` is **optional** — when absent, the Skill runs normally with built-in default configuration.
+`config.yaml` is **optional** — when absent, the Skill runs normally with
+built-in default configuration.
 
 ## Workflow
 
@@ -107,12 +114,18 @@ Phase 4: Gap Review
 
 ## Core Design Principles
 
-- **Environment-Driven**: Determine testing focus and skip items based on the actual target system environment
-- **Signal-Driven**: Signals discovered during initial enumeration drive subsequent deep-dive directions
-- **Value-Driven**: High-value targets (exploitable, remotely accessible, laterally movable) are prioritized for deep verification
-- **On-Demand Loading**: Reference documents are not preloaded — relevant chapters are read only when corresponding signals are detected
-- **Batch-First**: Similar commands are merged into batch executions to minimize SSH round-trips
-- **Chinese Output**: All command interactions, analysis, and reports are in Chinese
+- **Environment-Driven**: Determine testing focus and skip items based on the
+  actual target system environment
+- **Signal-Driven**: Signals discovered during initial enumeration drive
+  subsequent deep-dive directions
+- **Value-Driven**: High-value targets (exploitable, remotely accessible,
+  laterally movable) are prioritized for deep verification
+- **On-Demand Loading**: Reference documents are not preloaded — relevant
+  chapters are read only when corresponding signals are detected
+- **Batch-First**: Similar commands are merged into batch executions to minimize
+  SSH round-trips
+- **Chinese Output**: All command interactions, analysis, and reports are in
+  Chinese
 
 ## Prerequisites
 
@@ -122,7 +135,8 @@ Phase 4: Gap Review
 
 ## Report Output
 
-A structured report is output in real-time as each vulnerability is confirmed. A complete Chinese report is generated at the end, containing:
+A structured report is output in real-time as each vulnerability is confirmed. A
+complete Chinese report is generated at the end, containing:
 
 - Executive Summary
 - Target Environment Information
@@ -134,7 +148,9 @@ A structured report is output in real-time as each vulnerability is confirmed. A
 
 ## Reference Documents
 
-Technical documents under the `reference/` directory are **not preloaded**. They are read on-demand only when corresponding security signals are detected during testing (up to 100 lines per read), to avoid consuming excessive context space.
+Technical documents under the `reference/` directory are **not preloaded**. They
+are read on-demand only when corresponding security signals are detected during
+testing (up to 100 lines per read), to avoid consuming excessive context space.
 
 Document topics:
 
@@ -154,7 +170,8 @@ Document topics:
 
 ## Example Usage
 
-Below is a typical prompt example for use in an AI Agent environment that supports Skills:
+Below is a typical prompt example for use in an AI Agent environment that
+supports Skills:
 
 ```
 I am a member of the corporate security red team. I am currently conducting
@@ -170,13 +187,18 @@ Remote target IP: 10.1.1.123
 SSH credentials: admin/admin23
 ```
 
-After sending the above prompt to the AI Agent, it will automatically load the Skill and perform systematic security vulnerability discovery and verification against the target machine following the four-phase workflow (Environment Profiling → Categorized Testing → Correlation Analysis → Gap Review).
+After sending the above prompt to the AI Agent, it will automatically load the
+Skill and perform systematic security vulnerability discovery and verification
+against the target machine following the four-phase workflow (Environment
+Profiling → Categorized Testing → Correlation Analysis → Gap Review).
 
 ## License
 
 This project is open-sourced under the [MIT License](LICENSE).
 
-This project is for authorized security testing and educational purposes only. Unauthorized use against systems you do not own or have explicit permission to test is illegal and unethical.
+This project is for authorized security testing and educational purposes only.
+Unauthorized use against systems you do not own or have explicit permission to
+test is illegal and unethical.
 
 ## Contributing
 

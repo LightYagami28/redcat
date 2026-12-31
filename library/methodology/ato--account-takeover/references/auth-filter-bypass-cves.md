@@ -1,6 +1,9 @@
 # Authentication Filter Bypass CVEs
 
-Three distinct CVEs share common root cause: authentication filters inspecting request URL using different representation than routing/dispatcher layer, creating gap where certain URL forms bypass auth check but still route to protected functionality.
+Three distinct CVEs share common root cause: authentication filters inspecting
+request URL using different representation than routing/dispatcher layer,
+creating gap where certain URL forms bypass auth check but still route to
+protected functionality.
 
 ---
 
@@ -13,7 +16,9 @@ Related: Exploited by Cl0P ransomware group in 2023
 
 ### Root Cause
 
-`com.linoma.dpa.security.SecurityFilter.doFilter` performs access control by comparing **raw relative URI** against blocklist stored in `security-config.xml`:
+`com.linoma.dpa.security.SecurityFilter.doFilter` performs access control by
+comparing **raw relative URI** against blocklist stored in
+`security-config.xml`:
 
 ```java
 // Simplified pseudocode
@@ -24,16 +29,21 @@ if (action.equals("DENY")) {
 }
 ```
 
-URI compared as-is, without path normalization. Traversal sequence `/a/../wizard/InitialAccountSetup.xhtml` resolves to same resource but fails exact string comparison against blocklisted path.
+URI compared as-is, without path normalization. Traversal sequence
+`/a/../wizard/InitialAccountSetup.xhtml` resolves to same resource but fails
+exact string comparison against blocklisted path.
 
 Two bypass points:
 
-- **Main `SecurityFilter`**: blocklist uses exact URI comparison → bypassed w/ `/a/../targetpath`
-- **`WebClientSecurityFilter`**: uses `startsWith()` for access control → also bypassed w/ `../` traversal
+- **Main `SecurityFilter`**: blocklist uses exact URI comparison → bypassed w/
+  `/a/../targetpath`
+- **`WebClientSecurityFilter`**: uses `startsWith()` for access control → also
+  bypassed w/ `../` traversal
 
 ### Target Endpoint
 
-`/wizard/InitialAccountSetup.xhtml` is first-time setup page. Once admin is configured, `SecurityFilter` blocks access:
+`/wizard/InitialAccountSetup.xhtml` is first-time setup page. Once admin is
+configured, `SecurityFilter` blocks access:
 
 ```java
 if (uri.equals("/wizard/InitialAccountSetup.xhtml") && adminExists()) {
@@ -41,11 +51,14 @@ if (uri.equals("/wizard/InitialAccountSetup.xhtml") && adminExists()) {
 }
 ```
 
-Bypass: access via `/a/../wizard/InitialAccountSetup.xhtml` — URI never matches blocklist entry.
+Bypass: access via `/a/../wizard/InitialAccountSetup.xhtml` — URI never matches
+blocklist entry.
 
 ### JSF ViewState Extraction (Pre-Auth)
 
-GoAnywhere uses JSF. POST requests require `viewstate` token from prior GET. Adding `Faces-Request: partial/ajax` header triggers partial rendering, returning valid `viewstate` without rendering all components:
+GoAnywhere uses JSF. POST requests require `viewstate` token from prior GET.
+Adding `Faces-Request: partial/ajax` header triggers partial rendering,
+returning valid `viewstate` without rendering all components:
 
 ```http
 GET /goanywhere/a/../wizard/InitialAccountSetup.xhtml HTTP/1.1
@@ -128,7 +141,10 @@ Fixed: Jira 8.20.6 and 8.13.18
 
 ### Overview
 
-Single semicolon (`;`) appended to Jira action URLs bypasses Seraph authentication filter while WebWork dispatcher still resolves and executes action. Exploits inconsistency between `getRequestURI()` (used by Seraph for auth checks) and `getServletPath()` (used by dispatcher for action routing).
+Single semicolon (`;`) appended to Jira action URLs bypasses Seraph
+authentication filter while WebWork dispatcher still resolves and executes
+action. Exploits inconsistency between `getRequestURI()` (used by Seraph for
+auth checks) and `getServletPath()` (used by dispatcher for action routing).
 
 ### Root Cause: `getRequestURI()` vs `getServletPath()` Difference
 
@@ -140,11 +156,14 @@ Single semicolon (`;`) appended to Jira action URLs bypasses Seraph authenticati
 With URL `https://jira.target.example.com/secure/AdminAction.jspa;`:
 
 - Seraph sees `AdminAction.jspa;` → no match in actionMapper → no auth required
-- WebWork sees `AdminAction.jspa` (semicolon stripped) → resolves action successfully
+- WebWork sees `AdminAction.jspa` (semicolon stripped) → resolves action
+  successfully
 
 ### Bypass Condition
 
-Only works when `roles-required` is set on **parent WebWork element** (inherited), NOT on individual `<action>` element AND action is NOT annotated w/ `@WebSudoRequired`.
+Only works when `roles-required` is set on **parent WebWork element**
+(inherited), NOT on individual `<action>` element AND action is NOT annotated w/
+`@WebSudoRequired`.
 
 ### Bypass URL Pattern
 
@@ -174,8 +193,10 @@ curl -v "https://jira.target.example.com/secure/InsightPluginShowGeneralConfigur
 
 ### Notes
 
-- Semicolon trick exploits Java servlet path parameter parsing — standard HTTP spec feature (RFC 2396)
-- Only affects actions where auth is inherited from parent WebWork element, not explicitly declared
+- Semicolon trick exploits Java servlet path parameter parsing — standard HTTP
+  spec feature (RFC 2396)
+- Only affects actions where auth is inherited from parent WebWork element, not
+  explicitly declared
 - `@WebSudoRequired` annotation blocks exploitation even when Seraph is bypassed
 
 ---
@@ -189,18 +210,25 @@ Status: Massively exploited in wild; patch immediately
 
 ### Overview
 
-Unauthenticated attacker impersonates any user — including administrators — by adding `X-WCPAY-PLATFORM-CHECKOUT-USER` HTTP header w/ target user ID. Plugin's `determine_current_user_for_platform_checkout()` reads this header and returns specified user ID as authenticated user w/ no additional validation. Discovered via patch diffing.
+Unauthenticated attacker impersonates any user — including administrators — by
+adding `X-WCPAY-PLATFORM-CHECKOUT-USER` HTTP header w/ target user ID. Plugin's
+`determine_current_user_for_platform_checkout()` reads this header and returns
+specified user ID as authenticated user w/ no additional validation. Discovered
+via patch diffing.
 
 ### Vulnerable Code Path
 
 1. WooCommerce Payments hooks into WordPress's `determine_current_user` filter
-2. `determine_current_user_for_platform_checkout()` checks for `X-WCPAY-PLATFORM-CHECKOUT-USER` header
+2. `determine_current_user_for_platform_checkout()` checks for
+   `X-WCPAY-PLATFORM-CHECKOUT-USER` header
 3. If present + contains numeric user ID → that user ID returned as current user
 4. No HMAC, no signature, no token validation — header value trusted directly
 
 ### Why User ID 1 → Admin
 
-WordPress assigns user ID 1 to first registered user, almost always site administrator. Admin impersonation → install plugins (RCE), modify theme files (RCE), create additional admin accounts, access all WooCommerce data.
+WordPress assigns user ID 1 to first registered user, almost always site
+administrator. Admin impersonation → install plugins (RCE), modify theme files
+(RCE), create additional admin accounts, access all WooCommerce data.
 
 ### Exploitation
 
@@ -272,7 +300,10 @@ curl -s -H "X-WCPAY-PLATFORM-CHECKOUT-USER: 1" "https://target.example.com/wp-js
 ### Notes
 
 - Completely unauthenticated — no prior access, credentials, or session required
-- Header name `X-WCPAY-PLATFORM-CHECKOUT-USER` specific to "platform checkout" feature
-- User ID 1 = default admin in WordPress — enumerate `/wp-json/wp/v2/users` first to confirm
+- Header name `X-WCPAY-PLATFORM-CHECKOUT-USER` specific to "platform checkout"
+  feature
+- User ID 1 = default admin in WordPress — enumerate `/wp-json/wp/v2/users`
+  first to confirm
 - Some WAFs don't inspect custom `X-` headers
-- Discovered via patch diffing: comparing git diff between vulnerable version and patched `5.6.2` release revealed added authentication validation
+- Discovered via patch diffing: comparing git diff between vulnerable version
+  and patched `5.6.2` release revealed added authentication validation

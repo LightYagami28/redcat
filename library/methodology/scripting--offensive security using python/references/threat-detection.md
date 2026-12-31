@@ -19,7 +19,9 @@ Three detection approaches serve different threat profiles:
 | Anomaly detection | Insider threats, novel attack patterns, behavioral drift | Higher false-positive rate; requires a calibrated baseline |
 | Behavioral analysis | Multi-stage attacks, lateral movement, abuse of legitimate tools | Complex to implement; requires correlated data sources |
 
-Start with signature matching against known-bad IOCs. Add anomaly detection for entities (users, hosts) with an established behavioral baseline. Use behavioral analysis only when you have the data richness to support it.
+Start with signature matching against known-bad IOCs. Add anomaly detection for
+entities (users, hosts) with an established behavioral baseline. Use behavioral
+analysis only when you have the data richness to support it.
 
 ## Signature-based detection
 
@@ -49,13 +51,16 @@ def match_iocs(text: str, ioc_list: list[IOC]) -> list[dict]:
     return matches
 ```
 
-Load IOCs from a structured source (MISP, OTX, CISA KEV, internal feed) rather than hardcoding them. Refresh the IOC list at the start of each analysis run.
+Load IOCs from a structured source (MISP, OTX, CISA KEV, internal feed) rather
+than hardcoding them. Refresh the IOC list at the start of each analysis run.
 
 ## Anomaly and statistical detection
 
-Anomaly detection requires a baseline. Collect normal behavior first, then flag deviations.
+Anomaly detection requires a baseline. Collect normal behavior first, then flag
+deviations.
 
-**Z-score for numerical metrics** (login count, bytes transferred, failed auth attempts):
+**Z-score for numerical metrics** (login count, bytes transferred, failed auth
+attempts):
 
 ```python
 import statistics
@@ -83,11 +88,13 @@ def detect_anomalies(feature_matrix: np.ndarray, contamination: float = 0.05) ->
     return model.fit_predict(feature_matrix)
 ```
 
-Always validate anomaly detection on labeled data before deploying in production. A model with no ground truth is generating leads, not detections.
+Always validate anomaly detection on labeled data before deploying in
+production. A model with no ground truth is generating leads, not detections.
 
 ## Real-time log analysis
 
-Parse structured logs (JSON, syslog, Windows Event Log) for security-relevant patterns:
+Parse structured logs (JSON, syslog, Windows Event Log) for security-relevant
+patterns:
 
 ```python
 import json, sys
@@ -115,9 +122,12 @@ def analyze_log_line(line: str) -> dict | None:
     return None
 ```
 
-For Windows Event Logs, use `python-evtx` to parse `.evtx` files offline, or subscribe to the Windows Event Log API via `win32evtlog` (pywin32) for live monitoring.
+For Windows Event Logs, use `python-evtx` to parse `.evtx` files offline, or
+subscribe to the Windows Event Log API via `win32evtlog` (pywin32) for live
+monitoring.
 
-For high-volume log streams, use generator-based processing to avoid loading everything into memory:
+For high-volume log streams, use generator-based processing to avoid loading
+everything into memory:
 
 ```python
 def stream_findings(log_path: str):
@@ -130,9 +140,11 @@ def stream_findings(log_path: str):
 
 ## Threat hunting with Python
 
-Threat hunting is hypothesis-driven: form a specific hypothesis about attacker behavior, then query your data to confirm or refute it.
+Threat hunting is hypothesis-driven: form a specific hypothesis about attacker
+behavior, then query your data to confirm or refute it.
 
-Example hypothesis: "An attacker is using legitimate admin tools (Living off the Land) to move laterally."
+Example hypothesis: "An attacker is using legitimate admin tools (Living off the
+Land) to move laterally."
 
 Query Windows process creation events for known LOLBAS binaries:
 
@@ -149,7 +161,9 @@ def hunt_lolbas(events: list[dict]) -> list[dict]:
     ]
 ```
 
-Refine the hypothesis based on results. "No results" is useful — it means this technique was not used on the examined hosts during the examined period (within the data coverage).
+Refine the hypothesis based on results. "No results" is useful — it means this
+technique was not used on the examined hosts during the examined period (within
+the data coverage).
 
 ## Incident response automation
 
@@ -169,7 +183,9 @@ def collect_host_triage() -> dict:
     return triage
 ```
 
-For automated containment actions, require a human confirmation step before execution. An automated script that isolates a host or disables an account must not fire without operator approval:
+For automated containment actions, require a human confirmation step before
+execution. An automated script that isolates a host or disables an account must
+not fire without operator approval:
 
 ```python
 def isolate_host(hostname: str, dry_run: bool = True) -> str:
@@ -180,4 +196,6 @@ def isolate_host(hostname: str, dry_run: bool = True) -> str:
     raise NotImplementedError("Execute only after operator confirmation")
 ```
 
-Log every automated IR action with: timestamp, actor (script version + operator), action taken, target, and outcome. IR logs are evidence — they must be tamper-evident and retained for the post-incident review.
+Log every automated IR action with: timestamp, actor (script version +
+operator), action taken, target, and outcome. IR logs are evidence — they must
+be tamper-evident and retained for the post-incident review.

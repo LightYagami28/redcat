@@ -1,6 +1,8 @@
 # Spawning Recipes
 
-Copy-paste-ready spawn patterns per role. Context contracts in [role-matrix.md](role-matrix.md). Boundaries (forbidden context per role) enforced by the contract.
+Copy-paste-ready spawn patterns per role. Context contracts in
+[role-matrix.md](role-matrix.md). Boundaries (forbidden context per role)
+enforced by the contract.
 
 ## Common preamble (any spawn from coordinator)
 
@@ -12,7 +14,10 @@ experiments = Read(f"{output_dir}/experiments.md")
 
 ## Coordinator (orchestrator → coordinator)
 
-The orchestrator creates the engagement dir tree (no bookkeeping files), then spawns one coordinator subagent per target. The `FIRST_ACTION` block makes the bookkeeping bootstrap a precondition for any other tool call inside the subagent — the gate is in the prompt itself, not in a doc the agent might skim.
+The orchestrator creates the engagement dir tree (no bookkeeping files), then
+spawns one coordinator subagent per target. The `FIRST_ACTION` block makes the
+bookkeeping bootstrap a precondition for any other tool call inside the subagent
+— the gate is in the prompt itself, not in a doc the agent might skim.
 
 ```python
 coordinator_role = Read("skills/coordination/SKILL.md")
@@ -37,7 +42,11 @@ will block downstream Bash/Edit/Write on the engagement dir until attack-chain.m
 )
 ```
 
-**Anti-pattern: running the coordinator workflow inline in the orchestrator session.** The bookkeeping discipline (goal_attempts counting, mandatory skeptic checkpoints, blind validators) requires the subagent boundary. If the parent session starts doing P1-P5 itself, the `coordinator-flow-gate` PreToolUse hook will block on the first Bash/Edit/Write targeting the engagement dir.
+**Anti-pattern: running the coordinator workflow inline in the orchestrator
+session.** The bookkeeping discipline (goal_attempts counting, mandatory skeptic
+checkpoints, blind validators) requires the subagent boundary. If the parent
+session starts doing P1-P5 itself, the `coordinator-flow-gate` PreToolUse hook
+will block on the first Bash/Edit/Write targeting the engagement dir.
 
 ## Executor — explore (recon, no findings)
 
@@ -129,7 +138,9 @@ Forbidden: reading `attack-chain.md`, skill files, RESEARCH_BRIEF.
 
 ## Validator — finding (interleaved, blind — the instant INTEGRATE materializes a candidate)
 
-Spawn this **right after INTEGRATE** produces the candidate, before the next batch — not in a downstream one-shot pass. Re-spawn a **fresh** validator each cure round so the blind contract holds across the whole convergence loop.
+Spawn this **right after INTEGRATE** produces the candidate, before the next
+batch — not in a downstream one-shot pass. Re-spawn a **fresh** validator each
+cure round so the blind contract holds across the whole convergence loop.
 
 ```python
 validator_role = Read("skills/coordination/reference/validator-role.md")
@@ -149,11 +160,13 @@ VALIDATION_PROCEDURE:
 # → CONFIRMED (validated/) | REJECTED (false-positives/) | CURE | DROPPED (dropped/)
 ```
 
-Forbidden: attack-chain, other findings, executor logs, skill files (except VALIDATION.md), RESEARCH_BRIEF.
+Forbidden: attack-chain, other findings, executor logs, skill files (except
+VALIDATION.md), RESEARCH_BRIEF.
 
 ## Executor — cure (on a DEMOTED verdict, before re-validation)
 
-Handed ONLY the named gaps — must **not** re-theorize. Closes exactly those, then the coordinator re-validates on a fresh blind agent.
+Handed ONLY the named gaps — must **not** re-theorize. Closes exactly those,
+then the coordinator re-validates on a fresh blind agent.
 
 ```python
 executor_role = Read("skills/coordination/reference/executor-role.md")
@@ -171,7 +184,8 @@ fix the CVSS vector). Do NOT re-theorize, do NOT expand scope.
 """, run_in_background=True)
 ```
 
-Forbidden: attack-chain, coordinator theory, other findings, refuter/validator reasoning.
+Forbidden: attack-chain, coordinator theory, other findings, refuter/validator
+reasoning.
 
 ## Validator — engagement (once at loop end, blind)
 
@@ -217,9 +231,11 @@ Agent(prompt=engagement_validator_prompt, run_in_background=True)
 
 ## Anti-Patterns
 
-- Mounting `SKILL.md` files into executor prompts. Pass the specific reference / scenario file, not the navigation file.
+- Mounting `SKILL.md` files into executor prompts. Pass the specific reference /
+  scenario file, not the navigation file.
 - Mounting > 2 skill files into one executor.
 - Letting a validator see `attack-chain.md` (breaks blind contract).
 - Letting a skeptic see `attack-chain.md` (breaks anti-bias contract).
 - Spawning > 2 executors in one batch (recon excepted).
-- Spawning a `validator-finding` without a corresponding `findings/finding-{id}/`.
+- Spawning a `validator-finding` without a corresponding
+  `findings/finding-{id}/`.

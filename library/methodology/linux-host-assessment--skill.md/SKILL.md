@@ -1061,7 +1061,8 @@ ssh {{username}}@{{target_ip}} "cat /etc/login.defs 2>/dev/null | grep -E 'ENCRY
 
 ### 4.3 远程 Kali 执行模式（ssh_remote）
 
-当 `KALI_MODE: "ssh_remote"` 时，Skill 运行在非 Kali 主机上，需要 Kali 工具链的命令通过 SSH 转发到远程 Kali 跳板机执行。
+当 `KALI_MODE: "ssh_remote"` 时，Skill 运行在非 Kali 主机上，需要 Kali 工具链的命令通过 SSH 转发到远程
+Kali 跳板机执行。
 
 #### 执行路由规则
 

@@ -2,7 +2,9 @@
 
 ## Overview
 
-Simulates man-in-the-middle attacks using Scapy for ARP spoofing, detects cleartext protocol usage, and checks HSTS enforcement. For authorized penetration testing and lab environments only.
+Simulates man-in-the-middle attacks using Scapy for ARP spoofing, detects
+cleartext protocol usage, and checks HSTS enforcement. For authorized
+penetration testing and lab environments only.
 
 ## Dependencies
 
@@ -41,7 +43,8 @@ Restores original ARP tables by sending correct ARP replies after testing.
 
 ### `detect_cleartext_protocols(interface, duration)`
 
-Sniffs network traffic for cleartext protocols: HTTP (80), FTP (21), Telnet (23), SMTP (25), POP3 (110), IMAP (143).
+Sniffs network traffic for cleartext protocols: HTTP (80), FTP (21), Telnet
+(23), SMTP (25), POP3 (110), IMAP (143).
 
 ### `check_hsts_enforcement(target_url)`
 
@@ -49,7 +52,8 @@ Checks HTTP responses for Strict-Transport-Security headers.
 
 ### `run_mitm_simulation(target_ip, gateway_ip, interface, duration)`
 
-Executes a controlled ARP spoofing MITM simulation with automatic ARP restoration on completion.
+Executes a controlled ARP spoofing MITM simulation with automatic ARP
+restoration on completion.
 
 ## Scapy Functions Used
 

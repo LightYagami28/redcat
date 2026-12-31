@@ -7,13 +7,22 @@ description: Route to the right mental model based on your domain and problem ty
 
 ## Overview
 
-This is the **master routing skill** for all mental models. Instead of knowing 38 frameworks, start here. Identify your domain and problem type, and this skill points you to the right model(s). Think of it as the "which tool do I use?" guide.
+This is the **master routing skill** for all mental models. Instead of knowing
+38 frameworks, start here. Identify your domain and problem type, and this skill
+points you to the right model(s). Think of it as the "which tool do I use?"
+guide.
 
-**Core Principle:** Don't memorize models—memorize how to find the right one. Domain + Problem Type → Model.
+**Core Principle:** Don't memorize models—memorize how to find the right one.
+Domain + Problem Type → Model.
 
 ## Short-Circuit: Skip the Router
 
-**If you already know the right model, invoke it directly — don't route.** This skill is for when you're *unsure* which model fits. If the problem obviously calls for a specific model (e.g., "where's the bottleneck?" → theory-of-constraints; "how would an attacker break this?" → red-team), go straight to it. Routing is overhead you only pay when the match isn't obvious. Likewise, if no model clearly helps, just reason directly — don't force one.
+**If you already know the right model, invoke it directly — don't route.** This
+skill is for when you're *unsure* which model fits. If the problem obviously
+calls for a specific model (e.g., "where's the bottleneck?" →
+theory-of-constraints; "how would an attacker break this?" → red-team), go
+straight to it. Routing is overhead you only pay when the match isn't obvious.
+Likewise, if no model clearly helps, just reason directly — don't force one.
 
 ## Quick Router
 
@@ -59,7 +68,8 @@ Flaky/intermittent behavior      → Scientific Method (hypothesis testing)
 "It works on my machine"         → Map-Territory (model vs reality gap)
 ```
 
-**Default for debugging:** Start with **5 Whys Plus**, escalate to **Systems Thinking** if it spans components.
+**Default for debugging:** Start with **5 Whys Plus**, escalate to **Systems
+Thinking** if it spans components.
 
 ---
 
@@ -77,7 +87,8 @@ API design tradeoffs             → TRIZ (resolve contradictions)
 Should we rewrite?               → Second-Order, Opportunity Cost
 ```
 
-**Default for architecture:** Start with **Reversibility** (is this Type 1 or Type 2?), then **Systems Thinking** for interconnections.
+**Default for architecture:** Start with **Reversibility** (is this Type 1 or
+Type 2?), then **Systems Thinking** for interconnections.
 
 ---
 
@@ -96,7 +107,8 @@ Roadmap planning                 → Theory of Constraints, Opportunity Cost
 A/B test interpretation          → Bayesian, Probabilistic
 ```
 
-**Default for product:** Start with **Jobs to be Done** (what job is the user hiring this for?).
+**Default for product:** Start with **Jobs to be Done** (what job is the user
+hiring this for?).
 
 ---
 
@@ -115,7 +127,8 @@ M&A evaluation                   → Pre-mortem, Steel-manning
 Pricing decisions                → First Principles, Fermi Estimation
 ```
 
-**Default for strategy:** Start with **Cynefin** (what domain is this problem in?), then match approach.
+**Default for strategy:** Start with **Cynefin** (what domain is this problem
+in?), then match approach.
 
 ---
 
@@ -133,7 +146,8 @@ Should I start a company?        → Effectuation, Margin of Safety, Pre-mortem
 Time allocation                  → Opportunity Cost, Theory of Constraints
 ```
 
-**Default for personal:** Start with **Regret Minimization** (what will 80-year-old you think?).
+**Default for personal:** Start with **Regret Minimization** (what will
+80-year-old you think?).
 
 ---
 
@@ -152,7 +166,8 @@ Complex causation                → Systems Thinking, Feedback Loops
 Philosophical questions          → Thought Experiment, First Principles
 ```
 
-**Default for abstract:** Start with **Steel-manning** (argue the strongest opposing view first).
+**Default for abstract:** Start with **Steel-manning** (argue the strongest
+opposing view first).
 
 ---
 
@@ -188,7 +203,8 @@ New market creation              → Effectuation, Jobs to be Done
 Removing complexity              → Via Negativa, Occam's Razor
 ```
 
-**Default for innovation:** Start with **First Principles** (strip to fundamentals, rebuild).
+**Default for innovation:** Start with **First Principles** (strip to
+fundamentals, rebuild).
 
 ---
 
@@ -359,11 +375,14 @@ Combination pattern: [Sequential/Parallel/Nested/None]
 ## Key Questions
 
 - "What domain am I operating in?"
-- "What type of problem is this—diagnose, decide, understand, create, or evaluate?"
+- "What type of problem is this—diagnose, decide, understand, create, or
+  evaluate?"
 - "What's the default model for this domain + type?"
 - "Does one model cover it, or do I need to combine?"
 - "Am I using a model because it fits, or because it's familiar?"
 
 ---
 
-**Remember:** You don't need to know all 38 models. You need to know how to find the right one. Start with domain, identify problem type, look it up, apply. That's it.
+**Remember:** You don't need to know all 38 models. You need to know how to find
+the right one. Start with domain, identify problem type, look it up, apply.
+That's it.

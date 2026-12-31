@@ -4,12 +4,19 @@
 
 ## Overview
 
-Web timing attacks exploit response time differences to infer secrets. Network jitter (1–100ms) historically made these impractical for sub-ms signals. Single-packet technique: bundle multiple HTTP requests into one TCP packet (HTTP/2 or HTTP pipelining) → all arrive at server simultaneously → server processes from local memory → jitter affects every request equally → relative timing measurable from same baseline → reliable sub-1ms differentials.
+Web timing attacks exploit response time differences to infer secrets. Network
+jitter (1–100ms) historically made these impractical for sub-ms signals.
+Single-packet technique: bundle multiple HTTP requests into one TCP packet
+(HTTP/2 or HTTP pipelining) → all arrive at server simultaneously → server
+processes from local memory → jitter affects every request equally → relative
+timing measurable from same baseline → reliable sub-1ms differentials.
 
 ## Indicators of Vulnerability
 
-- Endpoint performs variable-cost operations based on input (bcrypt only for valid usernames; DB lookup only for existing records)
-- Endpoint returns same HTTP status/body regardless of secret state (timing = only signal)
+- Endpoint performs variable-cost operations based on input (bcrypt only for
+  valid usernames; DB lookup only for existing records)
+- Endpoint returns same HTTP status/body regardless of secret state (timing =
+  only signal)
 - No artificial response-time jitter added
 - Sensitive operations not constant-time
 
@@ -17,7 +24,8 @@ Web timing attacks exploit response time differences to infer secrets. Network j
 
 ### Phase 1: Detect Timing Oracle
 
-1. ID operation with two outcomes (valid/invalid, exists/not, authorized/unauthorized)
+1. ID operation with two outcomes (valid/invalid, exists/not,
+   authorized/unauthorized)
 2. Send 10 requests per case in single TCP packet
 3. Measure average response time per case
 4. Difference ≥ ~0.5ms consistently = oracle confirmed
@@ -140,9 +148,12 @@ GET /zzzzzzzzzzz HTTP/2    → 1ms
 
 **What this enables:**
 
-- **Username/account enumeration**: confirm identifier exists despite uniform error responses
-- **Config and feature flag discovery**: map internal flags, A/B states, disabled endpoints
-- **Blind injection confirmation**: confirm successful injection into uniform-response systems (NoSQL, GraphQL)
+- **Username/account enumeration**: confirm identifier exists despite uniform
+  error responses
+- **Config and feature flag discovery**: map internal flags, A/B states,
+  disabled endpoints
+- **Blind injection confirmation**: confirm successful injection into
+  uniform-response systems (NoSQL, GraphQL)
 - **Secret extraction**: character-by-character via timing oracle
 
 ### NoSQL Injection Timing Oracle
@@ -170,9 +181,13 @@ p-value: 0.000003
 
 ## Key Takeaways
 
-- Network jitter doesn't prevent timing attacks with single-packet delivery — all requests share same baseline.
+- Network jitter doesn't prevent timing attacks with single-packet delivery —
+  all requests share same baseline.
 - Sub-ms differences (0.3ms vs 1.2ms) reliably detectable.
 - Uniform HTTP status/body doesn't prevent leakage if response times differ.
 - Welch's t-test: rigorous statistical validation before full enumeration.
-- Broadly applicable: login endpoints, feature flags, route discovery, blind injection, secret extraction.
-- Mitigations: constant-time comparisons (`hmac.compare_digest`); artificial response-time jitter; rate limiting on bulk requests; HTTP/2 with stream-level isolation.
+- Broadly applicable: login endpoints, feature flags, route discovery, blind
+  injection, secret extraction.
+- Mitigations: constant-time comparisons (`hmac.compare_digest`); artificial
+  response-time jitter; rate limiting on bulk requests; HTTP/2 with stream-level
+  isolation.

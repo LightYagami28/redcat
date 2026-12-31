@@ -33,7 +33,8 @@ Optional, describes the area affected:
 
 ## Rules
 
-- **Subject line**: imperative mood ("add" not "added"), lowercase, no period, < 72 chars
+- **Subject line**: imperative mood ("add" not "added"), lowercase, no period, <
+  72 chars
 - **Body**: wrap at 72 chars, explain **why** not **what**
 - **Footer**: `Fixes #123`, `Closes #456`, `BREAKING CHANGE: description`
 - **Co-authorship**: add `Co-Authored-By:` when AI-assisted

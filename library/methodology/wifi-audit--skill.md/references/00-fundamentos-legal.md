@@ -2,10 +2,13 @@
 
 ## Que es una Auditoria WiFi Ofensiva
 
-Evaluacion sistematica de infraestructura 802.11 desde la perspectiva de un atacante real,
-con el objetivo de identificar vulnerabilidades antes de que actores maliciosos lo hagan.
+Evaluacion sistematica de infraestructura 802.11 desde la perspectiva de un
+atacante real,
+con el objetivo de identificar vulnerabilidades antes de que actores maliciosos
+lo hagan.
 
-Incluye: captura de handshakes/PMKID, explotacion de WPS, simulacion de Evil Twin, y
+Incluye: captura de handshakes/PMKID, explotacion de WPS, simulacion de Evil
+Twin, y
 verificacion de controles de deteccion (WIDS/WIPS).
 
 ---

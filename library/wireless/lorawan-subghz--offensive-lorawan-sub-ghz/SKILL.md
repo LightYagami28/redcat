@@ -5,14 +5,21 @@ description: "LoRaWAN and sub-GHz (433 / 868 / 915 MHz) attack methodology — L
 
 # LoRaWAN & Sub-GHz Attacks
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-LoRaWAN provides long-range low-bitrate communication for IoT — common in smart cities, asset tracking, and industrial telemetry. Outside LoRaWAN, the 433 / 868 / 915 MHz ISM bands host garage doors, doorbells, smart plugs, weather stations, and TPMS — most with weak or no crypto.
+LoRaWAN provides long-range low-bitrate communication for IoT — common in smart
+cities, asset tracking, and industrial telemetry. Outside LoRaWAN, the 433 / 868
+/ 915 MHz ISM bands host garage doors, doorbells, smart plugs, weather stations,
+and TPMS — most with weak or no crypto.
 
 ## Quick Workflow
 
 1. Identify the band + modulation (LoRa CSS vs. simple OOK/FSK)
-2. Capture transmissions with appropriate hardware (HackRF / RTL-SDR / Flipper Zero)
+2. Capture transmissions with appropriate hardware (HackRF / RTL-SDR / Flipper
+   Zero)
 3. For LoRaWAN: capture join + uplinks; analyze key derivation
 4. For proprietary sub-GHz: demodulate, identify packet format, replay or craft
 
@@ -31,7 +38,8 @@ LoRaWAN provides long-range low-bitrate communication for IoT — common in smar
 
 ## LoRaWAN
 
-LoRaWAN is a MAC layer over LoRa physical (chirp spread spectrum). Devices either:
+LoRaWAN is a MAC layer over LoRa physical (chirp spread spectrum). Devices
+either:
 
 - **OTAA** (Over-the-Air Activation) — derive session keys at join
 - **ABP** (Activation By Personalization) — pre-flashed keys
@@ -48,7 +56,8 @@ git clone https://github.com/Lora-net/LoRaMac-node
 # Or use ChirpStack as a sniffing gateway
 ```
 
-The Join-Request and Join-Accept are encrypted with the device's AppKey. With AppKey (extracted from device firmware — see `offensive-iot`):
+The Join-Request and Join-Accept are encrypted with the device's AppKey. With
+AppKey (extracted from device firmware — see `offensive-iot`):
 
 - Decrypt Join-Accept → recover NwkSKey, AppSKey
 - Subsequent traffic decryption + injection
@@ -69,11 +78,13 @@ python lora_inject.py --nwkskey <NWKS> --appskey <APPS> --devaddr <ADDR>
 
 ### Frame Counter Replay
 
-Older LoRaWAN 1.0.x doesn't enforce strict frame counter monotonicity in all stacks. Replay an uplink with a different timestamp → server processes as fresh.
+Older LoRaWAN 1.0.x doesn't enforce strict frame counter monotonicity in all
+stacks. Replay an uplink with a different timestamp → server processes as fresh.
 
 ### Downlink Injection
 
-If you control AppSKey + NwkSKey, you can inject downlinks (configuration changes, remote commands) to devices.
+If you control AppSKey + NwkSKey, you can inject downlinks (configuration
+changes, remote commands) to devices.
 
 ## Sub-GHz Proprietary Protocols
 
@@ -94,7 +105,8 @@ hackrf_transfer -r garage.iq -f 433920000 -s 8000000 -n 80000000
 
 ### KeeLoq (Old Garage Doors, Some Cars)
 
-KeeLoq uses a 32-bit block cipher with a manufacturer key. The manufacturer key was extracted publicly years ago for major brands. With it:
+KeeLoq uses a 32-bit block cipher with a manufacturer key. The manufacturer key
+was extracted publicly years ago for major brands. With it:
 
 - Decrypt rolling code → predict next valid code
 - Combined with capture-replay, take over the remote
@@ -104,11 +116,13 @@ KeeLoq uses a 32-bit block cipher with a manufacturer key. The manufacturer key 
 git clone https://github.com/AndrewMohawk/RollingPwn
 ```
 
-Modern KeeLoq deployments (last 5 years) have rotated manufacturer keys, but legacy hardware (older garage doors, some industrial equipment) is in scope.
+Modern KeeLoq deployments (last 5 years) have rotated manufacturer keys, but
+legacy hardware (older garage doors, some industrial equipment) is in scope.
 
 ### Fixed-Code Remotes
 
-Many cheap garage openers, doorbells, and smart plugs use fixed codes — the same packet every time you press the button. Capture once, replay forever.
+Many cheap garage openers, doorbells, and smart plugs use fixed codes — the same
+packet every time you press the button. Capture once, replay forever.
 
 ```bash
 # Flipper Zero: Read → Save → Send (from saved file)
@@ -120,7 +134,8 @@ hackrf_transfer -t replay.iq -f 433920000 -s 8000000
 
 ### TPMS Spoofing
 
-Tire-pressure monitoring sensors broadcast at 315/433 MHz with no authentication. Spoof low-pressure alerts:
+Tire-pressure monitoring sensors broadcast at 315/433 MHz with no
+authentication. Spoof low-pressure alerts:
 
 ```bash
 # Capture legitimate TPMS
@@ -163,7 +178,8 @@ gqrx                           # spectrum view to find activity
 
 ## Detection
 
-- LoRaWAN networks have server-side anomaly detection (frame counter, signal strength, geographic) — varies widely by operator
+- LoRaWAN networks have server-side anomaly detection (frame counter, signal
+  strength, geographic) — varies widely by operator
 - Sub-GHz consumer products typically have no monitoring
 - TPMS / industrial equipment has minimal telemetry on RF anomalies
 
@@ -182,4 +198,5 @@ gqrx                           # spectrum view to find activity
 - Universal Radio Hacker: github.com/jopohl/urh
 - RollingPwn (KeeLoq research): github.com/AndrewMohawk/RollingPwn
 - LoRaWAN Specification: lora-alliance.org
-- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>
+- Source:
+  <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

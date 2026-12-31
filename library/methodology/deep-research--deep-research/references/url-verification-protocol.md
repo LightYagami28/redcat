@@ -14,7 +14,8 @@
 
 ## Why This Matters
 
-Research agents (Perplexity, Gemini, Claude, Grok) frequently HALLUCINATE URLs that look plausible but don't exist. This includes:
+Research agents (Perplexity, Gemini, Claude, Grok) frequently HALLUCINATE URLs
+that look plausible but don't exist. This includes:
 
 - URLs with correct domain but wrong path
 - URLs with plausible article titles that were never published
@@ -25,9 +26,12 @@ Research agents (Perplexity, Gemini, Claude, Grok) frequently HALLUCINATE URLs t
 
 Before including ANY URL in research results:
 
-1. **Verify with WebFetch** - Actually fetch the URL and confirm it returns content (not 404, 403, or error)
-2. **Confirm content matches claim** - The fetched content must actually support what you're citing it for
-3. **Use curl as backup** - `curl -s -o /dev/null -w "%{http_code}" -L URL` to check HTTP status
+1. **Verify with WebFetch** - Actually fetch the URL and confirm it returns
+   content (not 404, 403, or error)
+2. **Confirm content matches claim** - The fetched content must actually support
+   what you're citing it for
+3. **Use curl as backup** - `curl -s -o /dev/null -w "%{http_code}" -L URL` to
+   check HTTP status
 4. **NEVER include unverified URLs** - If you can't verify it, DON'T include it
 
 ```bash

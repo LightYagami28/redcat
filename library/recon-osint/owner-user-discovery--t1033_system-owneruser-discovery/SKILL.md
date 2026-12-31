@@ -37,15 +37,33 @@ severity_boost: {}
 
 # T1033 System Owner/User Discovery
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## High-Level Description
 
-Adversaries may attempt to identify the primary user, currently logged in user, set of users that commonly uses a system, or whether a user is actively using the system. They may do this, for example, by retrieving account usernames or by using OS Credential Dumping. The information may be collected in a number of different ways using other Discovery techniques, because user and username details are prevalent throughout a system and include running process ownership, file/directory ownership, session information, and system logs. Adversaries may use the information from System Owner/User Discovery during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.
+Adversaries may attempt to identify the primary user, currently logged in user,
+set of users that commonly uses a system, or whether a user is actively using
+the system. They may do this, for example, by retrieving account usernames or by
+using OS Credential Dumping. The information may be collected in a number of
+different ways using other Discovery techniques, because user and username
+details are prevalent throughout a system and include running process ownership,
+file/directory ownership, session information, and system logs. Adversaries may
+use the information from System Owner/User Discovery during automated discovery
+to shape follow-on behaviors, including whether or not the adversary fully
+infects the target and/or attempts specific actions.
 
-Various utilities and commands may acquire this information, including <code>whoami</code>. In macOS and Linux, the currently logged in user can be identified with <code>w</code> and <code>who</code>. On macOS the <code>dscl . list /Users | grep -v '\_'</code> command can also be used to enumerate user accounts. Environment variables, such as <code>%USERNAME%</code> and <code>$USER</code>, may also be used to access this information.
+Various utilities and commands may acquire this information, including
+<code>whoami</code>. In macOS and Linux, the currently logged in user can be
+identified with <code>w</code> and <code>who</code>. On macOS the <code>dscl .
+list /Users | grep -v '\_'</code> command can also be used to enumerate user
+accounts. Environment variables, such as <code>%USERNAME%</code> and
+<code>$USER</code>, may also be used to access this information.
 
-On network devices, Network Device CLI commands such as `show users` and `show ssh` can be used to display users currently logged into the device.
+On network devices, Network Device CLI commands such as `show users` and `show
+ssh` can be used to display users currently logged into the device.
 
 ## Kill Chain Phase
 
@@ -55,24 +73,30 @@ On network devices, Network Device CLI commands such as `show users` and `show s
 
 ## What to Check
 
-- [ ] Identify if System Owner/User Discovery technique is applicable to target environment
+- [ ] Identify if System Owner/User Discovery technique is applicable to target
+  environment
 - [ ] Check Linux systems for indicators of System Owner/User Discovery
 - [ ] Check macOS systems for indicators of System Owner/User Discovery
-- [ ] Check Network Devices systems for indicators of System Owner/User Discovery
+- [ ] Check Network Devices systems for indicators of System Owner/User
+  Discovery
 - [ ] Assess detection coverage (1 detection strategies)
 
 ## How to Test
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: System Owner/User Discovery
 
 Identify System owner or users on an endpoint.
 
-Upon successful execution, cmd.exe will spawn multiple commands against a target host to identify usernames. Output will be via stdout.
-Additionally, two files will be written to disk - computers.txt and usernames.txt.
+Upon successful execution, cmd.exe will spawn multiple commands against a target
+host to identify usernames. Output will be via stdout.
+Additionally, two files will be written to disk - computers.txt and
+usernames.txt.
 
 **Supported Platforms:** windows
 
@@ -103,7 +127,8 @@ who
 
 ### Atomic Test 3: Find computers where user has session - Stealth mode (PowerView)
 
-Find existing user session on other computers. Upon execution, information about any sessions discovered will be displayed.
+Find existing user session on other computers. Upon execution, information about
+any sessions discovered will be displayed.
 
 **Supported Platforms:** windows
 
@@ -125,7 +150,8 @@ $env:UserName | Out-File -FilePath .\CurrentactiveUser.txt -Append
 
 ### Atomic Test 5: GetCurrent User with PowerShell Script
 
-Use the PowerShell "GetCurrent" method of the WindowsIdentity .NET class to identify the logged user.
+Use the PowerShell "GetCurrent" method of the WindowsIdentity .NET class to
+identify the logged user.
 
 **Supported Platforms:** windows
 
@@ -137,11 +163,16 @@ Use the PowerShell "GetCurrent" method of the WindowsIdentity .NET class to iden
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to System Owner/User Discovery by examining the target platforms (Linux, macOS, Network Devices).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to System Owner/User Discovery by examining the target platforms
+   (Linux, macOS, Network Devices).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1033 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1033 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -166,6 +197,8 @@ No specific mitigations documented for this technique.
 ## References
 
 - [show_ssh_users_cmd_cisco](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/s1/sec-s1-cr-book/sec-cr-s5.html)
-- [US-CERT TA18-106A Network Infrastructure Devices 2018](https://us-cert.cisa.gov/ncas/alerts/TA18-106A)
-- [Atomic Red Team - T1033](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1033)
+- [US-CERT TA18-106A Network Infrastructure Devices
+  2018](https://us-cert.cisa.gov/ncas/alerts/TA18-106A)
+- [Atomic Red Team -
+  T1033](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1033)
 - [MITRE ATT&CK - T1033](https://attack.mitre.org/techniques/T1033)

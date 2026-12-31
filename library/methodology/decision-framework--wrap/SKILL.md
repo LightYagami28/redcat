@@ -6,13 +6,18 @@ user-invocable: true
 
 # WRAP Decision Framework
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Apply the complete WRAP framework to make a better decision by countering the four villains of decision-making.
+Apply the complete WRAP framework to make a better decision by countering the
+four villains of decision-making.
 
 ## Instructions
 
-Work through all four phases sequentially. Each phase targets a specific cognitive bias that undermines good decisions.
+Work through all four phases sequentially. Each phase targets a specific
+cognitive bias that undermines good decisions.
 
 ### Output Format
 

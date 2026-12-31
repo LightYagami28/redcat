@@ -45,17 +45,38 @@ severity_boost:
 
 # T1485 Data Destruction
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## High-Level Description
 
-Adversaries may destroy data and files on specific systems or in large numbers on a network to interrupt availability to systems, services, and network resources. Data destruction is likely to render stored data irrecoverable by forensic techniques through overwriting files or data on local and remote drives. Common operating system file deletion commands such as <code>del</code> and <code>rm</code> often only remove pointers to files without wiping the contents of the files themselves, making the files recoverable by proper forensic methodology. This behavior is distinct from Disk Content Wipe and Disk Structure Wipe because individual files are destroyed rather than sections of a storage disk or the disk's logical structure.
+Adversaries may destroy data and files on specific systems or in large numbers
+on a network to interrupt availability to systems, services, and network
+resources. Data destruction is likely to render stored data irrecoverable by
+forensic techniques through overwriting files or data on local and remote
+drives. Common operating system file deletion commands such as <code>del</code>
+and <code>rm</code> often only remove pointers to files without wiping the
+contents of the files themselves, making the files recoverable by proper
+forensic methodology. This behavior is distinct from Disk Content Wipe and Disk
+Structure Wipe because individual files are destroyed rather than sections of a
+storage disk or the disk's logical structure.
 
-Adversaries may attempt to overwrite files and directories with randomly generated data to make it irrecoverable. In some cases politically oriented image files have been used to overwrite data.
+Adversaries may attempt to overwrite files and directories with randomly
+generated data to make it irrecoverable. In some cases politically oriented
+image files have been used to overwrite data.
 
-To maximize impact on the target organization in operations where network-wide availability interruption is the goal, malware designed for destroying data may have worm-like features to propagate across a network by leveraging additional techniques like Valid Accounts, OS Credential Dumping, and SMB/Windows Admin Shares..
+To maximize impact on the target organization in operations where network-wide
+availability interruption is the goal, malware designed for destroying data may
+have worm-like features to propagate across a network by leveraging additional
+techniques like Valid Accounts, OS Credential Dumping, and SMB/Windows Admin
+Shares..
 
-In cloud environments, adversaries may leverage access to delete cloud storage objects, machine images, database instances, and other infrastructure crucial to operations to damage an organization or their customers. Similarly, they may delete virtual machines from on-prem virtualized environments.
+In cloud environments, adversaries may leverage access to delete cloud storage
+objects, machine images, database instances, and other infrastructure crucial to
+operations to damage an organization or their customers. Similarly, they may
+delete virtual machines from on-prem virtualized environments.
 
 ## Kill Chain Phase
 
@@ -76,12 +97,16 @@ In cloud environments, adversaries may leverage access to delete cloud storage o
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Windows - Overwrite file with SysInternals SDelete
 
-Overwrites and deletes a file using SysInternals SDelete. Upon successful execution, "Files deleted: 1" will be displayed in
-the powershell session along with other information about the file that was deleted.
+Overwrites and deletes a file using SysInternals SDelete. Upon successful
+execution, "Files deleted: 1" will be displayed in
+the powershell session along with other information about the file that was
+deleted.
 
 **Supported Platforms:** windows
 
@@ -92,7 +117,8 @@ if (-not (Test-Path "#{file_to_delete}")) { New-Item "#{file_to_delete}" -Force 
 
 **Dependencies:**
 
-- Secure delete tool from SysInternals must exist on disk at specified location (#{sdelete_exe})
+- Secure delete tool from SysInternals must exist on disk at specified location
+  (#{sdelete_exe})
 
 ### Atomic Test 2: FreeBSD/macOS/Linux - Overwrite file with DD
 
@@ -107,7 +133,8 @@ dd of=#{file_to_overwrite} if=#{overwrite_source} count=$(ls -l #{file_to_overwr
 
 ### Atomic Test 3: Overwrite deleted data on C drive
 
-RansomEXX malware removes all deleted files using windows built-in cipher.exe to prevent forensic recover.
+RansomEXX malware removes all deleted files using windows built-in cipher.exe to
+prevent forensic recover.
 This process is very slow and test execution may timeout.
 <https://www.cybereason.com/blog/cybereason-vs.-ransomexx-ransomware>
 <https://support.microsoft.com/en-us/topic/cipher-exe-security-tool-for-the-encrypting-file-system-56c85edd-85cf-ac07-f2f7-ca2d35dab7e4>
@@ -137,25 +164,42 @@ echo "" | "#{plink_file}" -batch "#{vm_host}" -ssh -l #{vm_user} -pw "#{vm_pass}
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Data Destruction by examining the target platforms (Containers, ESXi, IaaS).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Data Destruction by examining the target platforms
+   (Containers, ESXi, IaaS).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1485 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1485 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1032 Multi-factor Authentication
 
-Implement multi-factor authentication (MFA) delete for cloud storage resources, such as AWS S3 buckets, to prevent unauthorized deletion of critical data and infrastructure. MFA delete requires additional authentication steps, making it significantly more difficult for adversaries to destroy data without proper credentials. This additional security layer helps protect against the impact of data destruction in cloud environments by ensuring that only authenticated actions can irreversibly delete storage or machine images.
+Implement multi-factor authentication (MFA) delete for cloud storage resources,
+such as AWS S3 buckets, to prevent unauthorized deletion of critical data and
+infrastructure. MFA delete requires additional authentication steps, making it
+significantly more difficult for adversaries to destroy data without proper
+credentials. This additional security layer helps protect against the impact of
+data destruction in cloud environments by ensuring that only authenticated
+actions can irreversibly delete storage or machine images.
 
 ### M1053 Data Backup
 
-Consider implementing IT disaster recovery plans that contain procedures for taking regular data backups that can be used to restore organizational data. Ensure backups are stored off system and protected from common methods adversaries may use to gain access and destroy the backups to prevent recovery.
+Consider implementing IT disaster recovery plans that contain procedures for
+taking regular data backups that can be used to restore organizational data.
+Ensure backups are stored off system and protected from common methods
+adversaries may use to gain access and destroy the backups to prevent recovery.
 
 ### M1018 User Account Management
 
-In cloud environments, limit permissions to modify cloud bucket lifecycle policies (e.g., `PutLifecycleConfiguration` in AWS) to only those accounts that require it. In AWS environments, consider using Service Control policies to limit the use of the `PutBucketLifecycle` API call.
+In cloud environments, limit permissions to modify cloud bucket lifecycle
+policies (e.g., `PutLifecycleConfiguration` in AWS) to only those accounts that
+require it. In AWS environments, consider using Service Control policies to
+limit the use of the `PutBucketLifecycle` API call.
 
 ## Detection
 
@@ -175,13 +219,22 @@ In cloud environments, limit permissions to modify cloud bucket lifecycle polici
 
 ## References
 
-- [DOJ - Cisco Insider](https://www.justice.gov/usao-ndca/pr/san-jose-man-pleads-guilty-damaging-cisco-s-network)
-- [Unit 42 Shamoon3 2018](https://unit42.paloaltonetworks.com/shamoon-3-targets-oil-gas-organization/)
-- [Palo Alto Shamoon Nov 2016](http://researchcenter.paloaltonetworks.com/2016/11/unit42-shamoon-2-return-disttrack-wiper/)
-- [FireEye Shamoon Nov 2016](https://web.archive.org/web/20210126065851/https://www.fireeye.com/blog/threat-research/2016/11/fireeye_respondsto.html)
-- [Kaspersky StoneDrill 2017](https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2018/03/07180722/Report_Shamoon_StoneDrill_final.pdf)
-- [Talos Olympic Destroyer 2018](https://blog.talosintelligence.com/2018/02/olympic-destroyer.html)
-- [Data Destruction - Threat Post](https://threatpost.com/hacker-puts-hosting-service-code-spaces-out-of-business/106761/)
-- [Symantec Shamoon 2012](https://www.symantec.com/connect/blogs/shamoon-attacks)
-- [Atomic Red Team - T1485](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1485)
+- [DOJ - Cisco
+  Insider](https://www.justice.gov/usao-ndca/pr/san-jose-man-pleads-guilty-damaging-cisco-s-network)
+- [Unit 42 Shamoon3
+  2018](https://unit42.paloaltonetworks.com/shamoon-3-targets-oil-gas-organization/)
+- [Palo Alto Shamoon Nov
+  2016](http://researchcenter.paloaltonetworks.com/2016/11/unit42-shamoon-2-return-disttrack-wiper/)
+- [FireEye Shamoon Nov
+  2016](https://web.archive.org/web/20210126065851/https://www.fireeye.com/blog/threat-research/2016/11/fireeye_respondsto.html)
+- [Kaspersky StoneDrill
+  2017](https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2018/03/07180722/Report_Shamoon_StoneDrill_final.pdf)
+- [Talos Olympic Destroyer
+  2018](https://blog.talosintelligence.com/2018/02/olympic-destroyer.html)
+- [Data Destruction - Threat
+  Post](https://threatpost.com/hacker-puts-hosting-service-code-spaces-out-of-business/106761/)
+- [Symantec Shamoon
+  2012](https://www.symantec.com/connect/blogs/shamoon-attacks)
+- [Atomic Red Team -
+  T1485](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1485)
 - [MITRE ATT&CK - T1485](https://attack.mitre.org/techniques/T1485)

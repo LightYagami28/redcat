@@ -32,18 +32,43 @@ mitre_attack:
 
 ## Overview
 
-Stratus Red Team is an open-source "Atomic Red Team for the cloud," maintained by Datadog. It is a self-contained Go binary that programmatically *detonates* granular, well-documented offensive techniques against AWS, Azure, GCP, and Kubernetes, then lets you cleanly revert and remove everything it created. Unlike a full exploitation framework, Stratus is purpose-built for **detection engineering and purple teaming**: each technique maps to a MITRE ATT&CK tactic and ships with a precise description of the cloud API calls it generates, so a blue team can confirm whether their CloudTrail/GuardDuty/Sentinel/Falco detections actually fire.
+Stratus Red Team is an open-source "Atomic Red Team for the cloud," maintained
+by Datadog. It is a self-contained Go binary that programmatically *detonates*
+granular, well-documented offensive techniques against AWS, Azure, GCP, and
+Kubernetes, then lets you cleanly revert and remove everything it created.
+Unlike a full exploitation framework, Stratus is purpose-built for **detection
+engineering and purple teaming**: each technique maps to a MITRE ATT&CK tactic
+and ships with a precise description of the cloud API calls it generates, so a
+blue team can confirm whether their CloudTrail/GuardDuty/Sentinel/Falco
+detections actually fire.
 
-Every technique has a deterministic lifecycle. Stratus first provisions any prerequisite infrastructure with embedded Terraform (the **warmup** phase), then performs the malicious actions (**detonate**), optionally **revert**s the side effects so you can detonate again, and finally **cleanup**s the prerequisite infrastructure. Because the prerequisites and the attack are decoupled, you can iterate on a detection by detonating the same technique repeatedly without re-provisioning. The tool uses your standard cloud SDK credential chain (AWS profiles/env vars, `az login`, GCP ADC, kubeconfig), so it operates with exactly the permissions of the identity you authenticate as.
+Every technique has a deterministic lifecycle. Stratus first provisions any
+prerequisite infrastructure with embedded Terraform (the **warmup** phase), then
+performs the malicious actions (**detonate**), optionally **revert**s the side
+effects so you can detonate again, and finally **cleanup**s the prerequisite
+infrastructure. Because the prerequisites and the attack are decoupled, you can
+iterate on a detection by detonating the same technique repeatedly without
+re-provisioning. The tool uses your standard cloud SDK credential chain (AWS
+profiles/env vars, `az login`, GCP ADC, kubeconfig), so it operates with exactly
+the permissions of the identity you authenticate as.
 
-This skill covers installing Stratus, listing and filtering the technique catalog, running the full warmup-detonate-revert-cleanup lifecycle, mapping detonations to the telemetry they produce, and wiring the results into a detection-validation workflow. Source: github.com/DataDog/stratus-red-team and stratus-red-team.cloud official documentation.
+This skill covers installing Stratus, listing and filtering the technique
+catalog, running the full warmup-detonate-revert-cleanup lifecycle, mapping
+detonations to the telemetry they produce, and wiring the results into a
+detection-validation workflow. Source: github.com/DataDog/stratus-red-team and
+stratus-red-team.cloud official documentation.
 
 ## When to Use
 
-- Validating that a new or existing cloud detection rule (CloudTrail, GuardDuty, Microsoft Sentinel, GCP SCC, Falco) actually triggers on real attacker activity
-- Building a repeatable purple-team exercise for cloud TTPs without writing bespoke attack scripts
-- Generating realistic, MITRE-mapped telemetry to test SIEM ingestion and alert routing
-- Measuring detection coverage of a cloud environment against a known catalog of techniques
+- Validating that a new or existing cloud detection rule (CloudTrail, GuardDuty,
+  Microsoft Sentinel, GCP SCC, Falco) actually triggers on real attacker
+  activity
+- Building a repeatable purple-team exercise for cloud TTPs without writing
+  bespoke attack scripts
+- Generating realistic, MITRE-mapped telemetry to test SIEM ingestion and alert
+  routing
+- Measuring detection coverage of a cloud environment against a known catalog of
+  techniques
 - Onboarding analysts with safe, reversible hands-on cloud attack simulations
 
 ## Prerequisites
@@ -81,8 +106,10 @@ This skill covers installing Stratus, listing and filtering the technique catalo
   kubectl config current-context
   ```
 
-- A dedicated, non-production lab account or subscription (techniques create real resources)
-- Terraform is embedded; no separate install is required, but outbound HTTPS to download provider plugins on first warmup is needed
+- A dedicated, non-production lab account or subscription (techniques create
+  real resources)
+- Terraform is embedded; no separate install is required, but outbound HTTPS to
+  download provider plugins on first warmup is needed
 
 ## Objectives
 
@@ -120,7 +147,8 @@ stratus list --mitre-attack-tactic credential-access
 
 ### 2. Inspect a specific technique before running it
 
-Read exactly what a technique will do and which detonation/telemetry it produces.
+Read exactly what a technique will do and which detonation/telemetry it
+produces.
 
 ```bash
 stratus show aws.credential-access.ec2-steal-instance-credentials
@@ -128,7 +156,8 @@ stratus show aws.credential-access.ec2-steal-instance-credentials
 
 ### 3. Warm up prerequisite infrastructure
 
-Provision the prerequisites with embedded Terraform without performing the attack yet.
+Provision the prerequisites with embedded Terraform without performing the
+attack yet.
 
 ```bash
 stratus warmup aws.credential-access.ec2-steal-instance-credentials
@@ -137,7 +166,8 @@ stratus status
 
 ### 4. Detonate the technique
 
-Execute the malicious actions; this is what your detections must catch. Warmup is implicit if not already done.
+Execute the malicious actions; this is what your detections must catch. Warmup
+is implicit if not already done.
 
 ```bash
 stratus detonate aws.credential-access.ec2-steal-instance-credentials
@@ -147,7 +177,8 @@ stratus detonate aws.persistence.iam-create-admin-user --force
 
 ### 5. Inspect status and the telemetry generated
 
-Check lifecycle state, then pull the corresponding control-plane logs to confirm the attack landed.
+Check lifecycle state, then pull the corresponding control-plane logs to confirm
+the attack landed.
 
 ```bash
 stratus status
@@ -159,7 +190,8 @@ aws cloudtrail lookup-events \
 
 ### 6. Validate the detection
 
-Confirm your SIEM/detection fired. Example: query Athena/CloudTrail or check GuardDuty findings.
+Confirm your SIEM/detection fired. Example: query Athena/CloudTrail or check
+GuardDuty findings.
 
 ```bash
 aws guardduty list-findings --detector-id "$DETECTOR_ID" \
@@ -168,7 +200,8 @@ aws guardduty list-findings --detector-id "$DETECTOR_ID" \
 
 ### 7. Revert side effects to re-detonate
 
-Undo the detonation while keeping prerequisites so you can iterate on a detection.
+Undo the detonation while keeping prerequisites so you can iterate on a
+detection.
 
 ```bash
 stratus revert aws.credential-access.ec2-steal-instance-credentials
@@ -188,7 +221,8 @@ stratus status   # confirm COLD state for all techniques
 
 ### 9. Drive it programmatically for coverage runs
 
-Loop over a tactic to measure detection coverage, then clean up. See `scripts/agent.py`.
+Loop over a tactic to measure detection coverage, then clean up. See
+`scripts/agent.py`.
 
 ```bash
 python scripts/agent.py --platform aws --tactic credential-access --detonate --cleanup
@@ -206,7 +240,8 @@ python scripts/agent.py --platform aws --tactic credential-access --detonate --c
 
 ## Detection-Validation Mapping
 
-For purple-team value, pair each detonation with the telemetry and detection it should trigger:
+For purple-team value, pair each detonation with the telemetry and detection it
+should trigger:
 
 | Technique | Expected telemetry | Detection to validate |
 | ----------- | -------------------- | ----------------------- |
@@ -215,15 +250,19 @@ For purple-team value, pair each detonation with the telemetry and detection it 
 | `aws.exfiltration.ec2-share-ebs-snapshot` | `ModifySnapshotAttribute` sharing to external account | GuardDuty `Exfiltration:EC2/...` / custom rule |
 | `aws.discovery.ec2-enumerate-from-instance` | Burst of `Describe*` from instance role | Enumeration-burst detection |
 
-After detonation, confirm the alert fired end-to-end (source -> SIEM -> ticket). If it
+After detonation, confirm the alert fired end-to-end (source -> SIEM -> ticket).
+If it
 did not, you have found a coverage gap; document it before cleaning up.
 
 ## Cost and Safety Notes
 
-- Some techniques provision billable resources (EC2 instances, EBS snapshots). Always
+- Some techniques provision billable resources (EC2 instances, EBS snapshots).
+  Always
   run `stratus cleanup --all` and verify `stratus status` returns COLD.
-- Never run Stratus with production credentials; use a dedicated lab account/subscription.
-- The state directory `~/.stratus-red-team/` holds Terraform state — preserve it until
+- Never run Stratus with production credentials; use a dedicated lab
+  account/subscription.
+- The state directory `~/.stratus-red-team/` holds Terraform state — preserve it
+  until
   cleanup completes, or you may strand resources.
 
 ## Lifecycle State Reference

@@ -24,7 +24,8 @@ Checks file existence, computes size and SHA-256 of first 1MB for integrity.
 
 ### `run_vol3(dump_path, plugin, extra_args) -> str`
 
-Executes a volatility3 plugin via subprocess with 5-minute timeout. Returns stdout.
+Executes a volatility3 plugin via subprocess with 5-minute timeout. Returns
+stdout.
 
 ### `get_os_info(dump_path) -> dict`
 
@@ -52,7 +53,8 @@ Invokes pypykatz in JSON mode against LSASS minidump or full memory image.
 
 ### `parse_pypykatz_creds(pypykatz_data) -> list`
 
-Parses pypykatz JSON output into structured credential list with NTLM, Kerberos, WDigest, DPAPI.
+Parses pypykatz JSON output into structured credential list with NTLM, Kerberos,
+WDigest, DPAPI.
 
 ### `search_cloud_keys(dump_path) -> list`
 
@@ -60,7 +62,8 @@ Uses `windows.strings` to find AWS keys, JWT tokens, and auth strings in memory.
 
 ### `generate_report(dump_path, output_dir) -> dict`
 
-Orchestrates all extraction steps and compiles the final report with summary and actions.
+Orchestrates all extraction steps and compiles the final report with summary and
+actions.
 
 ## Volatility3 Plugins Used
 

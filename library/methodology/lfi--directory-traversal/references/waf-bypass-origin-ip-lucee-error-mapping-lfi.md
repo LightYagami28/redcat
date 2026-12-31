@@ -2,7 +2,8 @@
 
 ## Overview
 
-P2 multi-step chain: CDN/WAF evasion + unauth Lucee admin access + error-template traversal → LFI.
+P2 multi-step chain: CDN/WAF evasion + unauth Lucee admin access +
+error-template traversal → LFI.
 
 **Chain:**
 
@@ -11,16 +12,20 @@ P2 multi-step chain: CDN/WAF evasion + unauth Lucee admin access + error-templat
 3. Origin IP discovered via passive recon → bypasses WAF
 4. Lucee admin accepts unauth password reset on first access
 5. Lucee error-mapping accepts arbitrary FS path for 500-error template
-6. Trigger 500 → server renders traversal target → exposes `/etc/passwd`, `server.xml`, creds
+6. Trigger 500 → server renders traversal target → exposes `/etc/passwd`,
+   `server.xml`, creds
 
 ---
 
 ## Indicators of Vulnerability
 
-- Target hosts ColdFusion/Lucee (`.cfm`, `/lucee/`, `/CFIDE/`, `/cfadmin/` respond)
-- Errors include full FS path disclosure (stack traces with `/usr/share/tomcat/...`)
+- Target hosts ColdFusion/Lucee (`.cfm`, `/lucee/`, `/CFIDE/`, `/cfadmin/`
+  respond)
+- Errors include full FS path disclosure (stack traces with
+  `/usr/share/tomcat/...`)
 - CDN/WAF bypassable via direct origin IP (origin not locked to CDN egress IPs)
-- Lucee admin (`/lucee/lucee/admin/server.cfm`) reachable on origin, prompts initial password setup
+- Lucee admin (`/lucee/lucee/admin/server.cfm`) reachable on origin, prompts
+  initial password setup
 
 ---
 
@@ -127,9 +132,13 @@ curl -sk -X GET \
 
 ## Key Takeaways
 
-- Lock down origin IPs: accept only from CDN/WAF egress ranges; unprotected origin = WAF invalidated
-- Never deploy Lucee without admin password — "set on first access" = critical misconfig
+- Lock down origin IPs: accept only from CDN/WAF egress ranges; unprotected
+  origin = WAF invalidated
+- Never deploy Lucee without admin password — "set on first access" = critical
+  misconfig
 - Restrict admin interface: Lucee/ColdFusion admins not reachable from internet
-- Validate file-path inputs: admin settings accepting FS path restricted to configured base
-- Full chain: path disclosure → WAF bypass → unauth admin → error template LFI → cred theft. Each link low-severity; chained = P2/Critical
+- Validate file-path inputs: admin settings accepting FS path restricted to
+  configured base
+- Full chain: path disclosure → WAF bypass → unauth admin → error template LFI →
+  cred theft. Each link low-severity; chained = P2/Critical
 - Similar patterns: Adobe ColdFusion `onError`, custom servlet error mappings

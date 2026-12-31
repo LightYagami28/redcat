@@ -4,7 +4,8 @@ Use this file when selecting architecture for multi-agent systems.
 
 ## Why multi-agent
 
-Use multi-agent when one agent with many tools becomes unreliable, or when you need domain isolation, parallelization, and stronger context boundaries.
+Use multi-agent when one agent with many tools becomes unreliable, or when you
+need domain isolation, parallelization, and stronger context boundaries.
 
 ## Pattern map
 
@@ -17,7 +18,8 @@ Use multi-agent when one agent with many tools becomes unreliable, or when you n
 
 ### 2) Handoffs (state-driven)
 
-- Behavior or active agent changes based on state variables (for example `current_step` / `active_agent`).
+- Behavior or active agent changes based on state variables (for example
+  `current_step` / `active_agent`).
 - Best for conversational flows with sequential constraints.
 - Direct user interaction persists through state transitions.
 
@@ -38,10 +40,13 @@ Use multi-agent when one agent with many tools becomes unreliable, or when you n
 
 ## Pattern selection quick rules
 
-- Need user-facing sequential stages (support flow, onboarding)? -> **Handoffs**.
+- Need user-facing sequential stages (support flow, onboarding)? ->
+  **Handoffs**.
 - Need domain specialists with a coordinator? -> **Subagents**.
-- Need dynamic retrieval of domain instructions without full multi-agent graph? -> **Skills**.
-- Need cheap, parallel expert dispatch for classification-heavy tasks? -> **Router**.
+- Need dynamic retrieval of domain instructions without full multi-agent graph?
+  -> **Skills**.
+- Need cheap, parallel expert dispatch for classification-heavy tasks? ->
+  **Router**.
 - Need custom control flow and deterministic gates? -> **LangGraph workflow**.
 
 ## Performance considerations
@@ -60,5 +65,7 @@ Multi-agent quality depends mostly on **what context each agent sees**:
 
 ## Source links
 
-- Multi-agent overview: <https://docs.langchain.com/oss/python/langchain/multi-agent>
-- Context engineering: <https://docs.langchain.com/oss/python/langchain/context-engineering>
+- Multi-agent overview:
+  <https://docs.langchain.com/oss/python/langchain/multi-agent>
+- Context engineering:
+  <https://docs.langchain.com/oss/python/langchain/context-engineering>

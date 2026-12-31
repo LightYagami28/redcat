@@ -41,5 +41,7 @@ agent = create_agent(model="openai:gpt-4.1", tools=[tavily_search])
 
 ## Source links
 
-- Tavily integration docs: <https://docs.langchain.com/oss/python/integrations/tools/tavily_search>
-- Tavily API parameters: <https://docs.tavily.com/documentation/api-reference/endpoint/search>
+- Tavily integration docs:
+  <https://docs.langchain.com/oss/python/integrations/tools/tavily_search>
+- Tavily API parameters:
+  <https://docs.tavily.com/documentation/api-reference/endpoint/search>

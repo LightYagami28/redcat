@@ -12,10 +12,14 @@ metadata:
 
 ## ⛔ 深入参考（必读）
 
-- .git 完整利用链（dump → 历史审计 → stash/分支 → 凭据提取）→ [references/source-recovery.md](references/source-recovery.md)
-- .svn 利用（entries 文件 / wc.db SQLite 查询 / pristine 文件恢复）→ [references/source-recovery.md](references/source-recovery.md)
-- .DS_Store 解析、Swagger 利用、凭据搜索 → [references/source-recovery.md](references/source-recovery.md)
-- API 参数操控泄露（query=%通配符、info→list变换、pageSize放大、空数组绕过）→ [references/api-param-tricks.md](references/api-param-tricks.md)
+- .git 完整利用链（dump → 历史审计 → stash/分支 → 凭据提取）→
+  [references/source-recovery.md](references/source-recovery.md)
+- .svn 利用（entries 文件 / wc.db SQLite 查询 / pristine 文件恢复）→
+  [references/source-recovery.md](references/source-recovery.md)
+- .DS_Store 解析、Swagger 利用、凭据搜索 →
+  [references/source-recovery.md](references/source-recovery.md)
+- API 参数操控泄露（query=%通配符、info→list变换、pageSize放大、空数组绕过）→
+  [references/api-param-tricks.md](references/api-param-tricks.md)
 
 ## Phase 1: 源码和配置文件
 

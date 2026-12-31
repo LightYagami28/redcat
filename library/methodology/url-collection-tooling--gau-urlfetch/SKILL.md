@@ -10,7 +10,8 @@ metadata:
 
 **放弃之前，先谷歌一下如何解决这个问题。**
 
-gau (getallurls) 从历史数据源收集已知 URL。核心优势：**四大数据源聚合**（Wayback/CommonCrawl/OTX/URLScan）+ **纯被动** + **管道友好**。
+gau (getallurls) 从历史数据源收集已知
+URL。核心优势：**四大数据源聚合**（Wayback/CommonCrawl/OTX/URLScan）+ **纯被动** + **管道友好**。
 
 项目地址：<https://github.com/lc/gau>
 

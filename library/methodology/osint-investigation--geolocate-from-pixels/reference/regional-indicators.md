@@ -5,7 +5,8 @@ implies. Treat every line as a *narrowing* statement, never a proof — the whol
 method depends on stacking independent narrowings.
 
 Two community references are worth keeping open alongside this: geohints.com
-catalogues country-by-country physical indicators with photographs, and plonkit.net
+catalogues country-by-country physical indicators with photographs, and
+plonkit.net
 maintains detailed per-country guides. Both were built by the competitive
 geolocation community and are more exhaustive on visual minutiae than any
 intelligence-agency handbook you will find in public.
@@ -47,7 +48,8 @@ or follow the amount. Thousands separated by space, comma, or full stop.
 
 A phone number on a shop sign or a van is a tier-one clue and people ignore it.
 
-- **Country code**, if written internationally, ends the question. `+7` Russia and
+- **Country code**, if written internationally, ends the question. `+7` Russia
+  and
   Kazakhstan; `+380` Ukraine; `+90` Turkey; `+380`-style three-digit codes are
   mostly Europe and the Caribbean; `+2xx` Africa; `+5xx` South America; `+6xx`
   Southeast Asia and Oceania; `+8xx`/`+9xx` East and South Asia.
@@ -55,7 +57,8 @@ A phone number on a shop sign or a van is a tier-one clue and people ignore it.
   numbers separate area code from subscriber with a slash or space and vary in
   length. UK mobiles start `07` and group 5+6. Dutch numbers group 3+4 or 2+7.
   North American numbers are rigidly 3-3-4.
-- **Trunk prefix**: a leading `0` is standard across Europe, Asia and Oceania and
+- **Trunk prefix**: a leading `0` is standard across Europe, Asia and Oceania
+  and
   absent in North America. A leading `8` is Russian and Kazakh.
 - **Mobile prefixes** narrow further: `06`/`07` France, `07` UK, `09` Japan and
   New Zealand, `08` Indonesia, `01x` Korea, `9xx` India.
@@ -94,24 +97,29 @@ reference — and are worth consulting rather than guessing.
 
 **Driving side.** Left-hand traffic covers the UK and Ireland, Malta and Cyprus,
 most of southern and eastern Africa, South and Southeast Asia including India,
-Pakistan, Bangladesh, Sri Lanka, Nepal, Thailand, Malaysia, Singapore, Indonesia,
+Pakistan, Bangladesh, Sri Lanka, Nepal, Thailand, Malaysia, Singapore,
+Indonesia,
 Hong Kong and Macau, Japan, Australia, New Zealand and most of the Pacific, plus
 Guyana, Suriname and the Caribbean's former British territories. Everywhere else
 drives on the right.
 
 Read it from the **steering wheel of a parked car**, from which side pedestrians
 step off a kerb, from the offset of a bus door, or from the direction diagonal
-parking is angled. Reading it from moving traffic on a one-way street is how people
+parking is angled. Reading it from moving traffic on a one-way street is how
+people
 get it wrong. Note the trap: right-hand-drive imported vehicles are common in
-several right-hand-traffic countries, notably in the post-Soviet Far East, parts of
+several right-hand-traffic countries, notably in the post-Soviet Far East, parts
+of
 Africa and Central Asia, so one car's wheel position is weaker than the road
 geometry.
 
 **Centre lines.** Yellow centre lines with white edge and lane lines indicate
-North America, Mexico and much of Central America, Japan, South Korea, Norway, and
+North America, Mexico and much of Central America, Japan, South Korea, Norway,
+and
 several South American countries including Brazil and Chile. All-white markings
 indicate most of Europe including Sweden and Finland, the UK, Australia, New
-Zealand, and much of Asia and Africa. Norway using yellow while Sweden uses white
+Zealand, and much of Asia and Africa. Norway using yellow while Sweden uses
+white
 is one of the classic Scandinavian discriminators.
 
 **Other marking conventions worth reading:**
@@ -125,7 +133,8 @@ is one of the classic Scandinavian discriminators.
   several post-Soviet and Middle Eastern countries; red-and-white indicates a
   parking prohibition in much of Europe; painted kerb colour codes in the US
   indicate parking rules.
-- Bus and cycle lane colouring: red asphalt for cycle lanes in the Netherlands and
+- Bus and cycle lane colouring: red asphalt for cycle lanes in the Netherlands
+  and
   Denmark, green in several other countries, blue bus lanes in Japan.
 - Stop-line and give-way geometry: a row of triangles ("shark's teeth") for
   give-way is a Vienna Convention convention widely used in Europe and absent in
@@ -149,15 +158,19 @@ installed to a national standard, and visible in almost every outdoor photo.
 | Crossarm count and geometry — single, double, stacked, none | Nationally conventional. Compare against reference photos for the candidate country. |
 | Guy wires and their anchor style; pole numbering plates | Numbering plates carry utility names and asset numbers, which are searchable text. |
 
-Also read: streetlight fixture shape and mounting arm curvature, whether lights are
+Also read: streetlight fixture shape and mounting arm curvature, whether lights
+are
 mounted on the power poles or on separate posts, and lamp colour. High-pressure
-sodium's orange, mercury vapour's blue-green and LED's white indicate era as much
+sodium's orange, mercury vapour's blue-green and LED's white indicate era as
+much
 as place, and a mixed installation dates a photograph.
 
 ## Bollards, guardrails, and roadside furniture
 
-Bollards are nationally standardised, distinctive, and everywhere. The competitive
-geolocation community has documented them exhaustively; consult a bollard gallery
+Bollards are nationally standardised, distinctive, and everywhere. The
+competitive
+geolocation community has documented them exhaustively; consult a bollard
+gallery
 rather than trusting memory.
 
 - **Bollard form**: plastic flexible posts, concrete posts, painted steel tubes,
@@ -180,10 +193,12 @@ rather than trusting memory.
 
 ## Traffic signals
 
-- **Mounting**: suspended over the intersection on a mast arm or span wire is North
+- **Mounting**: suspended over the intersection on a mast arm or span wire is
+  North
   American, Japanese and common in parts of Asia. Mounted on a pole at the kerb
   facing the stop line is the European convention.
-- **Orientation**: horizontal signal heads are common in North America, Japan and
+- **Orientation**: horizontal signal heads are common in North America, Japan
+  and
   parts of the Netherlands; vertical is the norm across most of Europe.
 - **Backboards**: a yellow-outlined black backboard behind the lenses is
   characteristic of several countries; its presence, colour and border differ.
@@ -210,13 +225,15 @@ Then the details:
 - **Stop sign text**: the octagon is near-universal but the word differs — the
   local language, sometimes English regardless of language, `ARRÊT` in Quebec. Japan
   uses a red inverted triangle with Japanese text rather than an octagon.
-- **Warning triangle proportions and border thickness** differ measurably between
+- **Warning triangle proportions and border thickness** differ measurably
+  between
   standards.
 - **Motorway sign colour**: green in Italy, Spain and Japan; blue in France,
   Germany, Poland and much of Europe; green in the US for guide signs; and the
   reverse assignments between motorway and non-motorway differ by country in ways
   that are diagnostic.
-- **Route number shield shape**: the US interstate shield, the UK's route patches,
+- **Route number shield shape**: the US interstate shield, the UK's route
+  patches,
   the European E-road green rectangle, the Chinese and Japanese national route
   shields, Australian state shields.
 - **Typeface** is a fingerprint. The UK and Ireland use Transport. The US uses
@@ -232,7 +249,8 @@ Then the details:
 
 An underused, quantitative clue. A dish points at a geostationary satellite, so:
 
-- **Elevation angle** above the horizon depends on the observer's latitude and the
+- **Elevation angle** above the horizon depends on the observer's latitude and
+  the
   longitude difference to the satellite. Near the equator, dishes point nearly
   straight up; at high latitudes they point low toward the equator. A dish at 20°
   elevation puts you a long way from the tropics; one at 70° puts you close to
@@ -267,7 +285,8 @@ An underused, quantitative clue. A dish points at a geostationary satellite, so:
 | Electrical socket type, if any interior is visible | Type A/B North America, Japan, parts of Latin America; Type G UK, Ireland, Malaysia, Singapore, Hong Kong, Gulf states; Type F Schuko across much of Europe; Type C widely; Type I Australia, New Zealand, China, Argentina; Type L Italy; Type J Switzerland; Type K Denmark; Type M southern Africa; Type N Brazil and South Africa. |
 
 Sports pitches are a fast cultural pin: cricket, baseball, basketball, hurling,
-Australian rules, ice hockey rinks, and football pitch dimensions and goal styles
+Australian rules, ice hockey rinks, and football pitch dimensions and goal
+styles
 each concentrate in identifiable regions.
 
 ## Vegetation, biome and terrain
@@ -275,16 +294,19 @@ each concentrate in identifiable regions.
 Use this to corroborate a hypothesis, not to form one — the global horticultural
 trade has put most ornamental species on most continents.
 
-- **Boreal**: birch, spruce, pine, understory of low shrubs; long shadows even at
+- **Boreal**: birch, spruce, pine, understory of low shrubs; long shadows even
+  at
   midday in winter. Scandinavia, Russia, Canada, Alaska.
-- **Temperate deciduous**: oak, beech, maple, ash; the leaf-off state is itself a
+- **Temperate deciduous**: oak, beech, maple, ash; the leaf-off state is itself
+  a
   season clue. Europe, eastern North America, East Asia.
 - **Mediterranean**: olive, cypress, holm oak, maquis scrub, dry summer grass.
   Mediterranean basin, coastal California, central Chile, the Cape, southern
   Australia — a five-way ambiguity that only other clues resolve.
 - **Arid and semi-arid**: acacia, agave and cactus in the Americas only as
   natives, date palms, sparse tussock.
-- **Tropical**: broad-leaved evergreens, banana, rubber, oil palm plantation rows,
+- **Tropical**: broad-leaved evergreens, banana, rubber, oil palm plantation
+  rows,
   paddy terracing.
 - **Savanna**: flat-crowned acacia, baobab, tall grass, dry-season burn scars.
 - **Diagnostic natives worth knowing**: cactus is native only to the Americas;
@@ -296,7 +318,8 @@ trade has put most ornamental species on most continents.
   lines — and crop identity are all regional.
 
 **Terrain.** Once you have a candidate region, horizon matching becomes the
-strongest available confirmation. Generate a synthetic panorama from an elevation
+strongest available confirmation. Generate a synthetic panorama from an
+elevation
 model for a candidate coordinate and bearing and compare ridgeline shape, notch
 positions and relative peak spacing against the photograph. A ridgeline is
 effectively a barcode: it is unique to a viewpoint, it does not change, and it

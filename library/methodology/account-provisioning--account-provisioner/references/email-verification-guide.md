@@ -2,13 +2,20 @@
 
 ## Overview
 
-`openhunt mail` reads bounty-platform verification emails through the **Nylas v3 API** (a single connected mailbox grant). Set the credentials once with `openhunt config` — it stores `secrets.json["nylas"] = {api_key, grant_id[, api_uri]}` (or export `NYLAS_API_KEY` / `NYLAS_GRANT_ID`).
+`openhunt mail` reads bounty-platform verification emails through the **Nylas v3
+API** (a single connected mailbox grant). Set the credentials once with
+`openhunt config` — it stores `secrets.json["nylas"] = {api_key, grant_id[,
+api_uri]}` (or export `NYLAS_API_KEY` / `NYLAS_GRANT_ID`).
 
-Verification mail sent to your OpenHunt registration addresses (`@bugcrowdninja.com`, `@wearehackerone.com`, `@intigriti.me`, `@yeswehack.ninja`) surfaces in this one inbox. Identify the message you want by its `To:` address (the `+tag` you registered with) and/or its subject.
+Verification mail sent to your OpenHunt registration addresses
+(`@bugcrowdninja.com`, `@wearehackerone.com`, `@intigriti.me`,
+`@yeswehack.ninja`) surfaces in this one inbox. Identify the message you want by
+its `To:` address (the `+tag` you registered with) and/or its subject.
 
 ## `openhunt mail` commands
 
-There are exactly three subcommands (pure stdlib, no per-mailbox argument, no flags):
+There are exactly three subcommands (pure stdlib, no per-mailbox argument, no
+flags):
 
 | Command | Purpose |
 | --- | --- |
@@ -16,7 +23,8 @@ There are exactly three subcommands (pure stdlib, no per-mailbox argument, no fl
 | `openhunt mail read <id>` | Full body of message `<id>` (HTML auto-converted to text) |
 | `openhunt mail search <term>` | Messages whose **subject** matches `<term>` |
 
-`<id>` is the Nylas message id shown in `[...]` by `list` / `search`. There is **no** `--raw`/`--links` flag and **no** `count`/`delete`/`ls` subcommand.
+`<id>` is the Nylas message id shown in `[...]` by `list` / `search`. There is
+**no** `--raw`/`--links` flag and **no** `count`/`delete`/`ls` subcommand.
 
 ### List recent messages
 
@@ -66,7 +74,8 @@ openhunt mail search verify
 openhunt mail search "confirm your account"
 ```
 
-Output matches the `list` format (minus the unread marker). Subject-only match — it does not search the body.
+Output matches the `list` format (minus the unread marker). Subject-only match —
+it does not search the body.
 
 ## Extracting activation links
 
@@ -114,7 +123,8 @@ for i, line in enumerate(lines):
 Verification email typically arrives within 5–30 seconds of form submission.
 
 1. Wait ~10 seconds after submitting the form.
-2. `openhunt mail list` (or `openhunt mail search verify`) — find the newest message whose `To:` matches your address.
+2. `openhunt mail list` (or `openhunt mail search verify`) — find the newest
+   message whose `To:` matches your address.
 3. `openhunt mail read <id>` — extract the link or OTP.
 4. No matching message yet → wait another 10 seconds and re-list.
 5. Repeat up to ~6 times (≈120 seconds total).
@@ -138,7 +148,8 @@ done
 
 ## Multiple registrations
 
-Multiple accounts share the one inbox. Run `openhunt mail list` and read the message whose `To:` field matches the `+tag` address you used for each account.
+Multiple accounts share the one inbox. Run `openhunt mail list` and read the
+message whose `To:` field matches the `+tag` address you used for each account.
 
 ## Troubleshooting
 

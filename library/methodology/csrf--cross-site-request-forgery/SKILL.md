@@ -6,21 +6,34 @@ tags: [worker]
 
 # Cross-Site Request Forgery (CSRF)
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Force authenticated users to execute unintended state-changing requests by abusing active session cookies. Covers token bypass, SameSite evasion, Content-Type manipulation, CSPT, CSRF-to-RCE chains.
+Force authenticated users to execute unintended state-changing requests by
+abusing active session cookies. Covers token bypass, SameSite evasion,
+Content-Type manipulation, CSPT, CSRF-to-RCE chains.
 
 ## Reconnaissance & Detection
 
-- Look for JSON APIs accepting `Content-Type: text/plain` (no CORS preflight required)
-- Identify HTML-Over-the-Wire frameworks: `data-turbo-*`, `hx-*`, `up-method` attributes in page source
-- Audit secondary/preference endpoints — large platforms systematically under-protect these vs primary flows
-- Test login and logout endpoints for CSRF protection — enables session-swap chain attacks
-- Look for `_method` override params in form submissions — indicates framework method override enabled
+- Look for JSON APIs accepting `Content-Type: text/plain` (no CORS preflight
+  required)
+- Identify HTML-Over-the-Wire frameworks: `data-turbo-*`, `hx-*`, `up-method`
+  attributes in page source
+- Audit secondary/preference endpoints — large platforms systematically
+  under-protect these vs primary flows
+- Test login and logout endpoints for CSRF protection — enables session-swap
+  chain attacks
+- Look for `_method` override params in form submissions — indicates framework
+  method override enabled
 
 ## Caido HTTPQL Presets
 
-Pre-imported preset aliases surface this skill's attack surface, detection signals, and exploitability markers in Caido HTTP history. See [references/caido-httpql-presets.md](references/caido-httpql-presets.md) for alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
+Pre-imported preset aliases surface this skill's attack surface, detection
+signals, and exploitability markers in Caido HTTP history. See
+[references/caido-httpql-presets.md](references/caido-httpql-presets.md) for
+alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
 
 ## Exploitation Decision Tree
 
@@ -67,13 +80,25 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 
 ## Methodology
 
-1. **Map state-changing surface** — Identify all POST/PUT/DELETE endpoints plus GET endpoints that modify data; note account settings, payment, role assignment, admin actions first
-2. **Audit CSRF defenses** — Check for synchronizer tokens, SameSite cookie attributes, Origin/Referer validation, custom header requirements; note absent or inconsistent coverage
-3. **Pick bypass technique** — Use Decision Tree based on observed defenses; test token bypass first, then header bypass, then SameSite bypass
-4. **Build PoC** — Craft appropriate payload (HTML form auto-submit, JSON text/plain form, img tag, or XHR loop); confirm execution in test browser with victim session
-5. **Demonstrate real impact** — Perform concrete action (email change, password change, admin role grant, file write, service call) — don't stop at detection; show state change succeeded
-6. **Test for chain potential** — If initial CSRF low impact, look for combinations: CSRF + self-XSS, CSRF + SSRF, CSRF-to-RCE, login CSRF + iframe persistence
-7. **Document PoC** — Record vulnerable endpoint, bypass technique, HTML/JS payload, state change observed in victim's account
+1. **Map state-changing surface** — Identify all POST/PUT/DELETE endpoints plus
+   GET endpoints that modify data; note account settings, payment, role
+   assignment, admin actions first
+2. **Audit CSRF defenses** — Check for synchronizer tokens, SameSite cookie
+   attributes, Origin/Referer validation, custom header requirements; note
+   absent or inconsistent coverage
+3. **Pick bypass technique** — Use Decision Tree based on observed defenses;
+   test token bypass first, then header bypass, then SameSite bypass
+4. **Build PoC** — Craft appropriate payload (HTML form auto-submit, JSON
+   text/plain form, img tag, or XHR loop); confirm execution in test browser
+   with victim session
+5. **Demonstrate real impact** — Perform concrete action (email change, password
+   change, admin role grant, file write, service call) — don't stop at
+   detection; show state change succeeded
+6. **Test for chain potential** — If initial CSRF low impact, look for
+   combinations: CSRF + self-XSS, CSRF + SSRF, CSRF-to-RCE, login CSRF + iframe
+   persistence
+7. **Document PoC** — Record vulnerable endpoint, bypass technique, HTML/JS
+   payload, state change observed in victim's account
 
 > **Adapt to context.** Methodology is preferred starting framework, not rigid checklist. With target-specific knowledge — architecture, framework, observed behaviour, prior findings — re-prioritise, skip irrelevant steps, modify techniques. If documented techniques yield no results, step back and reason: target's tech stack, observed unusual behaviours, untested attack variations for this vuln class. Generate and test those hypotheses before concluding.
 
@@ -158,4 +183,5 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 
 ## Cross-References
 
-- [`poc-testing`](../poc-testing/SKILL.md) — host auto-submitting form / fetch-with-credentials page.
+- [`poc-testing`](../poc-testing/SKILL.md) — host auto-submitting form /
+  fetch-with-credentials page.

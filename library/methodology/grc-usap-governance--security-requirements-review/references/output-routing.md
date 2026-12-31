@@ -15,10 +15,13 @@
 
 Before prompting for input, check for context sources in this order:
 
-1. **`security-context.md`** — Apply environment type, regulatory scope, and approved tooling to analysis context.
-2. **`metadata.context_file`** — If frontmatter specifies a context_file, read and apply relevant fields.
+1. **`security-context.md`** — Apply environment type, regulatory scope, and
+   approved tooling to analysis context.
+2. **`metadata.context_file`** — If frontmatter specifies a context_file, read
+   and apply relevant fields.
 
-Announce discovered context: "Found security-context.md — applying [regulatory_scope], [environment_type]."
+Announce discovered context: "Found security-context.md — applying
+[regulatory_scope], [environment_type]."
 
 ## Output Artifacts
 

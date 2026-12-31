@@ -51,19 +51,34 @@ severity_boost:
 
 # T1136.001 Local Account
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 > **Sub-technique of:** T1136
 
 ## High-Level Description
 
-Adversaries may create a local account to maintain access to victim systems. Local accounts are those configured by an organization for use by users, remote support, services, or for administration on a single system or service.
+Adversaries may create a local account to maintain access to victim systems.
+Local accounts are those configured by an organization for use by users, remote
+support, services, or for administration on a single system or service.
 
-For example, with a sufficient level of access, the Windows <code>net user /add</code> command can be used to create a local account. In Linux, the `useradd` command can be used, while on macOS systems, the <code>dscl -create</code> command can be used. Local accounts may also be added to network devices, often via common Network Device CLI commands such as <code>username</code>, to ESXi servers via `esxcli system account add`, or to Kubernetes clusters using the `kubectl` utility.
+For example, with a sufficient level of access, the Windows <code>net user
+/add</code> command can be used to create a local account. In Linux, the
+`useradd` command can be used, while on macOS systems, the <code>dscl
+-create</code> command can be used. Local accounts may also be added to network
+devices, often via common Network Device CLI commands such as
+<code>username</code>, to ESXi servers via `esxcli system account add`, or to
+Kubernetes clusters using the `kubectl` utility.
 
-Adversaries may also create new local accounts on network firewall management consoles – for example, by exploiting a vulnerable firewall management system, threat actors may be able to establish super-admin accounts that could be used to modify firewall rules and gain further access to the network.
+Adversaries may also create new local accounts on network firewall management
+consoles – for example, by exploiting a vulnerable firewall management system,
+threat actors may be able to establish super-admin accounts that could be used
+to modify firewall rules and gain further access to the network.
 
-Such accounts may be used to establish secondary credentialed access that do not require persistent remote access tools to be deployed on the system.
+Such accounts may be used to establish secondary credentialed access that do not
+require persistent remote access tools to be deployed on the system.
 
 ## Kill Chain Phase
 
@@ -84,7 +99,9 @@ Such accounts may be used to establish secondary credentialed access that do not
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Create a user account on a Linux system
 
@@ -126,8 +143,10 @@ dscl . -create /Users/#{username} NFSHomeDirectory /Users/#{username}
 
 ### Atomic Test 4: Create a new user in a command prompt
 
-Creates a new user in a command prompt. Upon execution, "The command completed successfully." will be displayed. To verify the
-new account, run "net user" in powershell or CMD and observe that there is a new user named "T1136.001_CMD"
+Creates a new user in a command prompt. Upon execution, "The command completed
+successfully." will be displayed. To verify the
+new account, run "net user" in powershell or CMD and observe that there is a new
+user named "T1136.001_CMD"
 
 **Supported Platforms:** windows
 **Elevation Required:** Yes
@@ -138,8 +157,10 @@ net user /add "#{username}" "#{password}"
 
 ### Atomic Test 5: Create a new user in PowerShell
 
-Creates a new user in PowerShell. Upon execution, details about the new account will be displayed in the powershell session. To verify the
-new account, run "net user" in powershell or CMD and observe that there is a new user named "T1136.001_PowerShell"
+Creates a new user in PowerShell. Upon execution, details about the new account
+will be displayed in the powershell session. To verify the
+new account, run "net user" in powershell or CMD and observe that there is a new
+user named "T1136.001_PowerShell"
 
 **Supported Platforms:** windows
 **Elevation Required:** Yes
@@ -152,11 +173,16 @@ New-LocalUser -Name "#{username}" -NoPassword
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Local Account by examining the target platforms (Linux, macOS, Windows).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Local Account by examining the target platforms (Linux, macOS,
+   Windows).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1136.001 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1136.001 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -166,7 +192,9 @@ Use multi-factor authentication for user and privileged accounts.
 
 ### M1026 Privileged Account Management
 
-Limit the number of accounts permitted to create other accounts. Limit the usage of local administrator accounts to be used for day-to-day operations that may expose them to potential adversaries.
+Limit the number of accounts permitted to create other accounts. Limit the usage
+of local administrator accounts to be used for day-to-day operations that may
+expose them to potential adversaries.
 
 ## Detection
 
@@ -187,8 +215,12 @@ Limit the number of accounts permitted to create other accounts. Limit the usage
 ## References
 
 - [cisco_username_cmd](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/s1/sec-s1-cr-book/sec-cr-t2.html#wp1047035630)
-- [Cyber Security News](https://cybersecuritynews.com/superblack-actors-exploiting-two-fortinet-vulnerabilities/)
-- [Kubernetes Service Accounts Security](https://kubernetes.io/docs/concepts/security/service-accounts/)
-- [Microsoft User Creation Event](https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4720)
-- [Atomic Red Team - T1136.001](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1136.001)
+- [Cyber Security
+  News](https://cybersecuritynews.com/superblack-actors-exploiting-two-fortinet-vulnerabilities/)
+- [Kubernetes Service Accounts
+  Security](https://kubernetes.io/docs/concepts/security/service-accounts/)
+- [Microsoft User Creation
+  Event](https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4720)
+- [Atomic Red Team -
+  T1136.001](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1136.001)
 - [MITRE ATT&CK - T1136.001](https://attack.mitre.org/techniques/T1136/001)

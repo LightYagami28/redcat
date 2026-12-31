@@ -38,22 +38,32 @@ mitre_attack:
 ---
 # Automating IOC Enrichment
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
 Use this skill when:
 
-- Building a SOAR playbook that automatically enriches SIEM alerts with threat intelligence context before routing to analysts
-- Creating a Python pipeline for bulk IOC enrichment from phishing email submissions
-- Reducing analyst mean time to triage (MTTT) by pre-populating alert context with VT, Shodan, and MISP data
+- Building a SOAR playbook that automatically enriches SIEM alerts with threat
+  intelligence context before routing to analysts
+- Creating a Python pipeline for bulk IOC enrichment from phishing email
+  submissions
+- Reducing analyst mean time to triage (MTTT) by pre-populating alert context
+  with VT, Shodan, and MISP data
 
-**Do not use** this skill for fully automated blocking decisions without human review — enrichment automation should inform decisions, not execute blocks autonomously for high-impact actions.
+**Do not use** this skill for fully automated blocking decisions without human
+review — enrichment automation should inform decisions, not execute blocks
+autonomously for high-impact actions.
 
 ## Prerequisites
 
-- SOAR platform (Cortex XSOAR, Splunk SOAR, Tines, or n8n) or Python 3.9+ environment
-- API keys: VirusTotal, AbuseIPDB, Shodan, and at minimum one TIP (MISP or OpenCTI)
+- SOAR platform (Cortex XSOAR, Splunk SOAR, Tines, or n8n) or Python 3.9+
+  environment
+- API keys: VirusTotal, AbuseIPDB, Shodan, and at minimum one TIP (MISP or
+  OpenCTI)
 - SIEM integration endpoint for alert consumption
 - Rate limit budgets documented per API (VT: 4/min free, 500/min enterprise)
 
@@ -144,14 +154,17 @@ def enrich_hash(sha256: str, vt_key: str) -> EnrichmentResult:
 In Cortex XSOAR, create an enrichment playbook:
 
 1. **Trigger**: Alert created in SIEM (via webhook or polling)
-2. **Extract IOCs**: Use "Extract Indicators" task with regex patterns for IP, domain, URL, hash
+2. **Extract IOCs**: Use "Extract Indicators" task with regex patterns for IP,
+   domain, URL, hash
 3. **Parallel enrichment**: Fan-out to multiple enrichment tasks simultaneously
 4. **VT Enrichment**: Call `!vt-file-scan` or `!vt-ip-scan` commands
 5. **AbuseIPDB check**: Call `!abuseipdb-check-ip` command
 6. **MISP Lookup**: Call `!misp-search` for cross-referencing
 7. **Score aggregation**: Python transform task computing composite score
-8. **Conditional routing**: If score ≥70 → High Priority queue; if 40–69 → Medium; <40 → Auto-close with note
-9. **Alert enrichment**: Write enrichment results to alert context for analyst view
+8. **Conditional routing**: If score ≥70 → High Priority queue; if 40–69 →
+   Medium; <40 → Auto-close with note
+9. **Alert enrichment**: Write enrichment results to alert context for analyst
+   view
 
 ### Step 4: Handle Rate Limiting and Failures
 
@@ -194,10 +207,12 @@ def retry_on_429(max_retries=3):
 
 Track pipeline performance weekly:
 
-- **Enrichment latency**: Target <30 seconds from alert trigger to enriched output
+- **Enrichment latency**: Target <30 seconds from alert trigger to enriched
+  output
 - **API success rate**: Target >99% (identify rate limit or outage events)
 - **True positive rate**: Track analyst overrides of automated confidence scores
-- **Cost**: Track API call volume against budget (VT Enterprise: $X per 1M lookups)
+- **Cost**: Track API call volume against budget (VT Enterprise: $X per 1M
+  lookups)
 
 ## Key Concepts
 
@@ -211,14 +226,25 @@ Track pipeline performance weekly:
 
 ## Tools & Systems
 
-- **Cortex XSOAR (Palo Alto)**: Enterprise SOAR with 700+ marketplace integrations including VT, MISP, Shodan, and AbuseIPDB
-- **Splunk SOAR (Phantom)**: SOAR platform with Python-based playbooks; native Splunk SIEM integration
-- **Tines**: No-code SOAR platform with webhook-driven automation; cost-effective for smaller teams
-- **TheHive + Cortex**: Open-source IR/enrichment platform with observable enrichment via Cortex analyzers
+- **Cortex XSOAR (Palo Alto)**: Enterprise SOAR with 700+ marketplace
+  integrations including VT, MISP, Shodan, and AbuseIPDB
+- **Splunk SOAR (Phantom)**: SOAR platform with Python-based playbooks; native
+  Splunk SIEM integration
+- **Tines**: No-code SOAR platform with webhook-driven automation;
+  cost-effective for smaller teams
+- **TheHive + Cortex**: Open-source IR/enrichment platform with observable
+  enrichment via Cortex analyzers
 
 ## Common Pitfalls
 
-- **Blocking on enrichment latency**: If enrichment takes >5 minutes, analysts start working unenriched alerts, defeating the purpose. Set timeout limits and provide partial results.
-- **No caching**: Querying the same IOC 50 times generates unnecessary API costs. Cache enrichment results for 24 hours by default.
-- **Ignoring API failures silently**: Failed enrichment calls should be logged and trigger fallback logic, not silently produce empty results that appear as clean IOCs.
-- **Automating blocks on enrichment score alone**: Composite scores contain false positives; require human confirmation for blocking decisions against shared infrastructure.
+- **Blocking on enrichment latency**: If enrichment takes >5 minutes, analysts
+  start working unenriched alerts, defeating the purpose. Set timeout limits and
+  provide partial results.
+- **No caching**: Querying the same IOC 50 times generates unnecessary API
+  costs. Cache enrichment results for 24 hours by default.
+- **Ignoring API failures silently**: Failed enrichment calls should be logged
+  and trigger fallback logic, not silently produce empty results that appear as
+  clean IOCs.
+- **Automating blocks on enrichment score alone**: Composite scores contain
+  false positives; require human confirmation for blocking decisions against
+  shared infrastructure.

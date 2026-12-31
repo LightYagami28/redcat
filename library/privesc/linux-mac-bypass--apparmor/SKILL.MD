@@ -7,17 +7,21 @@ description: How to analyze, create, and test AppArmor security profiles on Linu
 
 **Google how to solve the problem before giving up.**
 
-A skill for analyzing, creating, and testing AppArmor security profiles on Linux systems.
+A skill for analyzing, creating, and testing AppArmor security profiles on Linux
+systems.
 
 ## What is AppArmor
 
-AppArmor is a **kernel enhancement that restricts program resources through per-program profiles**, implementing Mandatory Access Control (MAC) by tying access control attributes directly to programs instead of users.
+AppArmor is a **kernel enhancement that restricts program resources through
+per-program profiles**, implementing Mandatory Access Control (MAC) by tying
+access control attributes directly to programs instead of users.
 
 **Key concepts:**
 
 - Profiles are loaded into the kernel (usually at boot)
 - Profiles dictate what resources a program can access (network, files, sockets)
-- Two modes: **Enforcement** (blocks violations) and **Complain** (logs violations only)
+- Two modes: **Enforcement** (blocks violations) and **Complain** (logs
+  violations only)
 
 ## Quick Status Check
 
@@ -33,7 +37,8 @@ This shows:
 - Which are in enforce mode vs complain mode
 - Which binaries are restricted
 
-**Profile naming convention:** Replace `/` with `.` in the binary path to find the profile file.
+**Profile naming convention:** Replace `/` with `.` in the binary path to find
+the profile file.
 
 - Binary: `/usr/bin/man` → Profile: `/etc/apparmor.d/usr.bin.man`
 
@@ -96,7 +101,8 @@ Quick template generation:
 sudo aa-easyprof /path/to/binary
 ```
 
-This creates a basic profile structure. **Important:** By default, nothing is allowed - you must explicitly add permissions:
+This creates a basic profile structure. **Important:** By default, nothing is
+allowed - you must explicitly add permissions:
 
 ```apparmor
 "/path/to/binary" {
@@ -218,7 +224,8 @@ find /etc/apparmor.d/ -name "*<profile_name>*" -maxdepth 1 2>/dev/null
 
 ### Common Bypass Patterns
 
-**1. Path-based bypass:** AppArmor is path-based. If `/proc` is protected but `/host/proc` is not:
+**1. Path-based bypass:** AppArmor is path-based. If `/proc` is protected but
+`/host/proc` is not:
 
 ```bash
 # Mount host /proc to different path
@@ -226,7 +233,8 @@ docker run -v /proc:/host/proc ubuntu /bin/bash
 # /host/proc may not be protected
 ```
 
-**2. Shebang bypass:** Scripts with shebangs may execute under different profiles:
+**2. Shebang bypass:** Scripts with shebangs may execute under different
+profiles:
 
 ```bash
 #!/usr/bin/perl
@@ -235,7 +243,8 @@ POSIX::setuid(0);
 exec "/bin/sh"
 ```
 
-If you execute this script directly, it may run under the shell's profile, not perl's.
+If you execute this script directly, it may run under the shell's profile, not
+perl's.
 
 **3. Profile modification:** If you can modify and reload a profile:
 
@@ -249,7 +258,8 @@ sudo apparmor_parser -r /etc/apparmor.d/docker-default
 
 ### When Exploits Fail
 
-If you have a privileged capability inside Docker but an exploit isn't working, **AppArmor is likely blocking it**. Check:
+If you have a privileged capability inside Docker but an exploit isn't working,
+**AppArmor is likely blocking it**. Check:
 
 ```bash
 sudo aa-status | grep docker

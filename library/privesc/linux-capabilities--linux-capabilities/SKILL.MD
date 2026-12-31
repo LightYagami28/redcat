@@ -7,7 +7,8 @@ description: Linux capabilities security auditing and privilege escalation guide
 
 **Google how to solve the problem before giving up.**
 
-A comprehensive skill for auditing, understanding, and working with Linux capabilities for security assessments and privilege escalation scenarios.
+A comprehensive skill for auditing, understanding, and working with Linux
+capabilities for security assessments and privilege escalation scenarios.
 
 ## When to Use This Skill
 
@@ -577,19 +578,26 @@ capsh --drop=cap_net_raw -- -c "command"
 
 ### External Resources
 
-- [Linux Capabilities Man Page](https://man7.org/linux/man-pages/man7/capabilities.7.html)
-- [Linux Audit - Capabilities 101](https://linux-audit.com/linux-capabilities-101/)
-- [Container-Solutions Blog](https://blog.container-solutions.com/linux-capabilities-why-they-exist-and-how-they-work)
+- [Linux Capabilities Man
+  Page](https://man7.org/linux/man-pages/man7/capabilities.7.html)
+- [Linux Audit - Capabilities
+  101](https://linux-audit.com/linux-capabilities-101/)
+- [Container-Solutions
+  Blog](https://blog.container-solutions.com/linux-capabilities-why-they-exist-and-how-they-work)
 - [Pentester Academy Labs](https://attackdefense.pentesteracademy.com/)
 
 ## Safety Warnings
 
 ⚠️ **Important Security Considerations:**
 
-1. **Legal Use Only**: Only test on systems you own or have explicit permission to audit
-2. **Backup First**: Always backup critical files before testing capability modifications
-3. **Understand Impact**: Some capability exploits can permanently damage systems
-4. **Document Everything**: Keep records of all changes made during security assessments
+1. **Legal Use Only**: Only test on systems you own or have explicit permission
+   to audit
+2. **Backup First**: Always backup critical files before testing capability
+   modifications
+3. **Understand Impact**: Some capability exploits can permanently damage
+   systems
+4. **Document Everything**: Keep records of all changes made during security
+   assessments
 5. **Revert Changes**: Remove test capabilities after security assessments
 
 ## Quick Start Guide
@@ -653,12 +661,16 @@ docker inspect <container> | grep -A 20 HostConfig
 
 After using this skill:
 
-1. **Document findings**: Record all capabilities discovered and their risk levels
-2. **Prioritize remediation**: Address critical capabilities first (SYS_ADMIN, SYS_PTRACE, SYS_MODULE)
+1. **Document findings**: Record all capabilities discovered and their risk
+   levels
+2. **Prioritize remediation**: Address critical capabilities first (SYS_ADMIN,
+   SYS_PTRACE, SYS_MODULE)
 3. **Implement monitoring**: Set up alerts for capability changes
 4. **Regular audits**: Schedule periodic capability assessments
 5. **Update policies**: Revise security policies based on findings
 
 ---
 
-**Remember**: Linux capabilities are a powerful security feature when used correctly, but can be dangerous when misconfigured. Always follow the principle of least privilege and regularly audit your systems.
+**Remember**: Linux capabilities are a powerful security feature when used
+correctly, but can be dangerous when misconfigured. Always follow the principle
+of least privilege and regularly audit your systems.

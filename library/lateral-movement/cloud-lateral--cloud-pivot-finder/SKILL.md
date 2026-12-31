@@ -14,7 +14,8 @@ From external domains to cloud infrastructure compromise paths.
 
 ## Important
 
-CRITICAL: Only test cloud infrastructure you have explicit authorization to test. Unauthorized access to cloud resources is a criminal offense.
+CRITICAL: Only test cloud infrastructure you have explicit authorization to
+test. Unauthorized access to cloud resources is a criminal offense.
 
 ## Instructions
 
@@ -27,7 +28,8 @@ python scripts/cloud_detector.py --domain {target_domain}
 Identify cloud hosting:
 
 1. **IP range analysis**: Match IPs against AWS, GCP, Azure published IP ranges
-2. **DNS analysis**: CNAME patterns (*.amazonaws.com,*.googleusercontent.com, *.azurewebsites.net)
+2. **DNS analysis**: CNAME patterns (*.amazonaws.com,*.googleusercontent.com,
+   *.azurewebsites.net)
 3. **Header analysis**: Server headers, X-Amz-*, X-GUploader-*, x-ms-* headers
 4. **Certificate analysis**: Issuer and SAN entries pointing to cloud services
 5. **CDN detection**: CloudFront, Cloud CDN, Azure CDN distributions

@@ -28,7 +28,8 @@ Validate injection before depending on replay or deauth workflows:
 sudo aireplay-ng -9 wlan0mon
 ```
 
-If `aireplay-ng` cannot find the BSSID or waits forever, make sure the card is fixed on the target channel and that another tool is not hopping channels.
+If `aireplay-ng` cannot find the BSSID or waits forever, make sure the card is
+fixed on the target channel and that another tool is not hopping channels.
 
 ## WPA/WPA2 Handshake Workflow
 
@@ -46,9 +47,12 @@ aireplay-ng -0 5 -a AA:BB:CC:DD:EE:FF wlan0mon
 aircrack-ng capture-01.cap -w /usr/share/wordlists/rockyou.txt
 ```
 
-Use deauth only when you have explicit authorization and the test objective requires it.
+Use deauth only when you have explicit authorization and the test objective
+requires it.
 
-If no clients are visible, a short broadcast deauth can sometimes make associated stations reappear and can also help reveal hidden ESSIDs when a client reconnects.
+If no clients are visible, a short broadcast deauth can sometimes make
+associated stations reappear and can also help reveal hidden ESSIDs when a
+client reconnects.
 
 ## WEP Workflow
 
@@ -62,7 +66,9 @@ WEP attacks are mostly legacy assessment cases.
 
 ## Fake Authentication Caveats
 
-`aireplay-ng --fakeauth` is useful for **WEP** open/shared-key association when you need an associated MAC for injection. It is not a WPA/WPA2 authentication step.
+`aireplay-ng --fakeauth` is useful for **WEP** open/shared-key association when
+you need an associated MAC for injection. It is not a WPA/WPA2 authentication
+step.
 
 Useful pattern for APs that require periodic reassociation / keepalives:
 
@@ -80,7 +86,8 @@ Common reasons fake auth fails:
 
 ## PMKID Workflow
 
-PMKID is often more reliable than waiting for a client handshake, but uses companion tooling outside the core aircrack suite.
+PMKID is often more reliable than waiting for a client handshake, but uses
+companion tooling outside the core aircrack suite.
 
 ```bash
 hcxdumptool -i wlan0mon --enable_status=1 -o pmkid.pcapng
@@ -90,7 +97,8 @@ hashcat -m 22000 hashes.22000 wordlist.txt
 
 ## Precomputed PMK Database Workflow
 
-When you expect to test many passphrases against the same ESSID, precomputing PMKs can save time:
+When you expect to test many passphrases against the same ESSID, precomputing
+PMKs can save time:
 
 ```bash
 echo "TargetSSID" > essid.txt
@@ -100,7 +108,8 @@ airolib-ng target.sqlite --batch
 aircrack-ng -r target.sqlite capture-01.cap
 ```
 
-`airolib-ng` ignores passwords outside the valid WPA passphrase range of 8 to 63 characters.
+`airolib-ng` ignores passwords outside the valid WPA passphrase range of 8 to 63
+characters.
 
 ## Post-Recovery Decryption
 
@@ -111,7 +120,8 @@ airdecap-ng -b AA:BB:CC:DD:EE:FF -e TargetSSID -p recovered-pass capture-01.cap
 tshark -r capture-01-dec.cap
 ```
 
-For WEP in Wireshark GUI, add the key under `IEEE 802.11` decryption preferences using the hex form of the key.
+For WEP in Wireshark GUI, add the key under `IEEE 802.11` decryption preferences
+using the hex form of the key.
 
 ## Common Failure Points
 

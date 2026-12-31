@@ -51,7 +51,12 @@ severity_boost:
 
 ## High-Level Description
 
-Adversaries may use steganographic techniques to hide command and control traffic to make detection efforts more difficult. Steganographic techniques can be used to hide data in digital messages that are transferred between systems. This hidden information can be used for command and control of compromised systems. In some cases, the passing of files embedded using steganography, such as image or document files, can be used for command and control.
+Adversaries may use steganographic techniques to hide command and control
+traffic to make detection efforts more difficult. Steganographic techniques can
+be used to hide data in digital messages that are transferred between systems.
+This hidden information can be used for command and control of compromised
+systems. In some cases, the passing of files embedded using steganography, such
+as image or document files, can be used for command and control.
 
 ## Kill Chain Phase
 
@@ -72,20 +77,29 @@ Adversaries may use steganographic techniques to hide command and control traffi
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Steganographic Tarball Embedding
 
-This atomic test, named "Steganographic Tarball Embedding", simulates the technique of data obfuscation via steganography by embedding a tar archive file (tarball)
+This atomic test, named "Steganographic Tarball Embedding", simulates the
+technique of data obfuscation via steganography by embedding a tar archive file
+(tarball)
 within an image.
 
-The test begins by ensuring the availability of the image file and the tarball file containing data . It then generates random passwords and saves them to a
-file. Subsequently, the tarball file is created, containing the passwords file. The test executor command reads the contents of the image
-file and the tarball file as byte arrays and appends them together to form a new image file. This process effectively embeds the tarball
+The test begins by ensuring the availability of the image file and the tarball
+file containing data . It then generates random passwords and saves them to a
+file. Subsequently, the tarball file is created, containing the passwords file.
+The test executor command reads the contents of the image
+file and the tarball file as byte arrays and appends them together to form a new
+image file. This process effectively embeds the tarball
 file within the image, utilizing steganography techniques for data obfuscation.
 
-This atomic test simulates the technique of data obfuscation via steganography, enabling attackers to clandestinely transfer files across systems undetected.
-By embedding the tarball file within the image, adversaries can obscure their activities, facilitating covert communication and data exfiltration.
+This atomic test simulates the technique of data obfuscation via steganography,
+enabling attackers to clandestinely transfer files across systems undetected.
+By embedding the tarball file within the image, adversaries can obscure their
+activities, facilitating covert communication and data exfiltration.
 
 **Supported Platforms:** windows
 **Elevation Required:** Yes
@@ -102,16 +116,25 @@ Get-Content "#{image_file}", "#{tar_file}" -Encoding byte -ReadCount 0 | Set-Con
 
 ### Atomic Test 2: Embedded Script in Image Execution via Extract-Invoke-PSImage
 
-This atomic test demonstrates the technique of data obfuscation via steganography, where a PowerShell script is concealed within an image file.
-The PowerShell script is embedded using steganography techniques, making it undetectable by traditional security measures. The script is hidden
-within the pixels of the image, enabling attackers to covertly transfer and execute malicious code across systems.
+This atomic test demonstrates the technique of data obfuscation via
+steganography, where a PowerShell script is concealed within an image file.
+The PowerShell script is embedded using steganography techniques, making it
+undetectable by traditional security measures. The script is hidden
+within the pixels of the image, enabling attackers to covertly transfer and
+execute malicious code across systems.
 
-The test begins by ensuring the availability of the malicious image file and the Extract-Invoke-PSImage script. The test proceeds to extract the hidden
-PowerShell script (decoded.ps1) from the image file using the Extract-Invoke-PSImage tool. The extracted script is then decoded from base64 encoding and saved as a
-separate PowerShell (textExtraction.ps1). Consequently, the textExtraction.ps1 script is executed.
+The test begins by ensuring the availability of the malicious image file and the
+Extract-Invoke-PSImage script. The test proceeds to extract the hidden
+PowerShell script (decoded.ps1) from the image file using the
+Extract-Invoke-PSImage tool. The extracted script is then decoded from base64
+encoding and saved as a
+separate PowerShell (textExtraction.ps1). Consequently, the textExtraction.ps1
+script is executed.
 
-In the case of this atomic test, the malicious image file which is downloaded has the powershell command Start-Process notepad embedded within in base64. This
-is done to emulate an attackers behaviour in the case they were to execute malware embedded within the image file.
+In the case of this atomic test, the malicious image file which is downloaded
+has the powershell command Start-Process notepad embedded within in base64. This
+is done to emulate an attackers behaviour in the case they were to execute
+malware embedded within the image file.
 
 **Supported Platforms:** windows
 **Elevation Required:** Yes
@@ -140,7 +163,10 @@ $textMatches -join '' | Set-Content -Path $scriptPath
 
 ### Atomic Test 3: Execute Embedded Script in Image via Steganography
 
-This atomic test demonstrates the execution of an embedded script in an image file using steganography techniques. The script is first encoded in base64 and then embedded within the pixels of the image. The modified image is created, and the script is extracted and executed on the target system.
+This atomic test demonstrates the execution of an embedded script in an image
+file using steganography techniques. The script is first encoded in base64 and
+then embedded within the pixels of the image. The modified image is created, and
+the script is extracted and executed on the target system.
 
 **Supported Platforms:** linux
 
@@ -152,17 +178,24 @@ cat "#{script}" | base64 | xxd -p | sed 's/../& /g' | xargs -n1 | xxd -r -p | ca
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Steganography by examining the target platforms (Linux, macOS, Windows).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Steganography by examining the target platforms (Linux, macOS,
+   Windows).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1001.002 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1001.002 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1031 Network Intrusion Prevention
 
-Network intrusion detection and prevention systems that use network signatures to identify traffic for specific adversary malware can be used to mitigate some obfuscation activity at the network level.
+Network intrusion detection and prevention systems that use network signatures
+to identify traffic for specific adversary malware can be used to mitigate some
+obfuscation activity at the network level.
 
 ## Detection
 
@@ -182,6 +215,8 @@ Network intrusion detection and prevention systems that use network signatures t
 
 ## References
 
-- [University of Birmingham C2](https://arxiv.org/ftp/arxiv/papers/1408/1408.1136.pdf)
-- [Atomic Red Team - T1001.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1001.002)
+- [University of Birmingham
+  C2](https://arxiv.org/ftp/arxiv/papers/1408/1408.1136.pdf)
+- [Atomic Red Team -
+  T1001.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1001.002)
 - [MITRE ATT&CK - T1001.002](https://attack.mitre.org/techniques/T1001/002)

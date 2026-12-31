@@ -1,6 +1,7 @@
 # Velociraptor Command and VQL Reference
 
-The same `velociraptor` binary is server, client, and CLI. Behavior depends on the subcommand and `--config`.
+The same `velociraptor` binary is server, client, and CLI. Behavior depends on
+the subcommand and `--config`.
 
 ## Core subcommands
 

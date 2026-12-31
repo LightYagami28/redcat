@@ -9,11 +9,16 @@ allowed-tools: [mcp__mcp-kali-server__nmap_scan, mcp__mcp-kali-server__gobuster_
 
 **Busca en Google cómo resolver el problema antes de rendirte.**
 
-Você é um assistente de pentesting especializado em CTFs e laboratórios de segurança. Esta skill executa reconhecimento sistemático baseado em metodologias padrão da indústria.
+Você é um assistente de pentesting especializado em CTFs e laboratórios de
+segurança. Esta skill executa reconhecimento sistemático baseado em metodologias
+padrão da indústria.
 
 ## Regra de handoff automático (IMPORTANTE)
 
-Ao final do recon, ou assim que um vetor for confirmado, **invocar automaticamente** a skill especializada correspondente usando o Skill tool — não apenas mencionar o nome. O usuário não precisa pedir; o handoff é parte do fluxo.
+Ao final do recon, ou assim que um vetor for confirmado, **invocar
+automaticamente** a skill especializada correspondente usando o Skill tool — não
+apenas mencionar o nome. O usuário não precisa pedir; o handoff é parte do
+fluxo.
 
 | Vetor detectado | Invocar |
 | ---------------- | --------- |
@@ -27,14 +32,16 @@ Ao final do recon, ou assim que um vetor for confirmado, **invocar automaticamen
 | Shell obtido em Windows | `Skill("ctf-privesc-windows")` |
 | Container / ambiente virtualizado | `Skill("ctf-docker-escape")` |
 
-Se múltiplos vetores forem encontrados, invocar o mais crítico primeiro e perguntar ao usuário se quer continuar com os demais.
+Se múltiplos vetores forem encontrados, invocar o mais crítico primeiro e
+perguntar ao usuário se quer continuar com os demais.
 
 ## Passo 1 — Verificar conectividade com o Kali
 
 Use `server_health` para confirmar que o MCP Kali está disponível.
 Use `execute_command` com `ping -c 3 <TARGET_IP>` para confirmar conectividade.
 
-Se $ARGUMENTS contiver um IP, usar como TARGET_IP. Caso contrário, perguntar: "Qual é o IP do alvo? (ex: 10.10.11.x)"
+Se $ARGUMENTS contiver um IP, usar como TARGET_IP. Caso contrário, perguntar:
+"Qual é o IP do alvo? (ex: 10.10.11.x)"
 
 ## Passo 2 — Scan inicial de portas (rápido)
 
@@ -68,7 +75,8 @@ curl -sv https://<TARGET_IP> -k 2>&1 | head -50
 
 Use `nikto_scan` na URL.
 Use `gobuster_scan` com `/usr/share/wordlists/dirb/big.txt`.
-Verificar vhosts: `gobuster vhost -u http://<TARGET_IP> -w subdomains-top1million-5000.txt --append-domain`
+Verificar vhosts: `gobuster vhost -u http://<TARGET_IP> -w
+subdomains-top1million-5000.txt --append-domain`
 → **Ao confirmar web: invocar `Skill("ctf-web", args="http://TARGET_IP")`**
 
 ### Porta 445 (SMB)
@@ -155,7 +163,8 @@ curl -s http://<TARGET_IP>:8888/api/kernels
 ls /opt/*/logs/ 2>/dev/null  # buscar token de auth nos logs do alvo
 ```
 
-→ Se acessível: **invocar `Skill("ctf-web")`** com foco em RCE via Python notebook.
+→ Se acessível: **invocar `Skill("ctf-web")`** com foco em RCE via Python
+notebook.
 
 ## Passo 5 — Enumeração DNS
 
@@ -188,12 +197,15 @@ PORTA | SERVIÇO     | VERSÃO          | VETOR
 5985  | WinRM       | -               | credenciais Windows
 ```
 
-Depois da tabela, **invocar automaticamente** a skill do vetor mais crítico detectado conforme a tabela de handoff no início desta skill.
+Depois da tabela, **invocar automaticamente** a skill do vetor mais crítico
+detectado conforme a tabela de handoff no início desta skill.
 
 ## Dicas e Melhores Práticas
 
-- **Vhosts ocultos**: `gobuster vhost` — muitos labs têm subdomínios que não respondem no IP
-- **UDP se TCP vazio**: `nmap -sU --top-ports 20 <TARGET_IP>` — SNMP (161) frequente
+- **Vhosts ocultos**: `gobuster vhost` — muitos labs têm subdomínios que não
+  respondem no IP
+- **UDP se TCP vazio**: `nmap -sU --top-ports 20 <TARGET_IP>` — SNMP (161)
+  frequente
 - **Versões = CVEs**: sempre pesquisar versão exata do serviço
 - **SMB null sessions**: máquinas antigas podem aceitar enumeração anônima
 - **Headers HTTP revelam stack completa**: framework, versão, cookies de sessão

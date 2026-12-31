@@ -1,6 +1,7 @@
 # Node.js / V8 Startup Snapshot Reversing
 
-Load after `triage.md` when a `pkg`, `nexe`, or SEA executable embeds JavaScript or a V8 snapshot.
+Load after `triage.md` when a `pkg`, `nexe`, or SEA executable embeds JavaScript
+or a V8 snapshot.
 
 ---
 
@@ -23,7 +24,10 @@ strings binary | grep -E "NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2"
 | `pkg` + snapshot | `snapshot_blob.bin` string; V8 has no fixed ASCII magic — look for the snapshot header structure and Node runtime references |
 
 **V8 startup snapshot layout note:**
-V8's `SnapshotData` header is `uint32_t`-based (`[magic|external_refs] [num_reservations] [payload_len] ...`), not a fixed ASCII string. Detect V8 snapshots by adjacency to Node runtime strings and by feeding candidate blobs to a matching Node binary (§2.2).
+V8's `SnapshotData` header is `uint32_t`-based (`[magic|external_refs]
+[num_reservations] [payload_len] ...`), not a fixed ASCII string. Detect V8
+snapshots by adjacency to Node runtime strings and by feeding candidate blobs to
+a matching Node binary (§2.2).
 
 ### 1.2 Binary structure (pkg)
 
@@ -55,8 +59,10 @@ SEA does NOT append the blob after the fuse. `postject` writes the blob to a
 format-specific container and flips the fuse's trailing `:0` to `:1` so the
 loader knows a resource is present:
 
-- **PE**: resource named `NODE_SEA_BLOB` (parse with `pefile` / `Resource Hacker`).
-- **Mach-O**: section `NODE_SEA_BLOB` inside segment `NODE_SEA` (`otool -s NODE_SEA NODE_SEA_BLOB`).
+- **PE**: resource named `NODE_SEA_BLOB` (parse with `pefile` / `Resource
+  Hacker`).
+- **Mach-O**: section `NODE_SEA_BLOB` inside segment `NODE_SEA` (`otool -s
+  NODE_SEA NODE_SEA_BLOB`).
 - **ELF**: note named `NODE_SEA_BLOB` (`readelf -n` / `objcopy --dump-section`).
 
 ```bash
@@ -103,7 +109,8 @@ strings binary | grep -E "^\s*(const|let|var|function|require|module\.exports)"
 
 ### 2.2 V8 snapshot → JS recovery
 
-When JS is compiled into a V8 startup snapshot, source is not directly present. Options:
+When JS is compiled into a V8 startup snapshot, source is not directly present.
+Options:
 
 **Option A — Run with modified Node.js (best when binary executes)**
 
@@ -217,9 +224,12 @@ strace -e trace=network,file node extracted.js 2>&1 | head -100
 
 Some bundled executables detect analysis:
 
-- Check `process.env.NODE_ENV` — some bundles activate debug/safe mode under known env vars
-- Check `process.argv[0]` — expect the original binary name; launching as `node script.js` may bypass checks
-- Integrity check on the VFS snapshot — modifying extracted JS and re-bundling may fail CRC validation
+- Check `process.env.NODE_ENV` — some bundles activate debug/safe mode under
+  known env vars
+- Check `process.argv[0]` — expect the original binary name; launching as `node
+  script.js` may bypass checks
+- Integrity check on the VFS snapshot — modifying extracted JS and re-bundling
+  may fail CRC validation
 
 **Bypass:**
 

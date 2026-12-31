@@ -16,8 +16,10 @@ Every claim in skycenter traces to a source. This registry provides:
 | **Community** | Community-documented techniques, single researcher writeup | Single community source without independent validation |
 | **Inferred** | Logical extrapolation from documented capabilities, untested combinations | No direct source — derived from combining documented permissions |
 
-**Important:** A claim backed by 1 official + 1 community source = **Research**, not Verified.
-Verified requires either official documentation alone OR official + independent research confirmation.
+**Important:** A claim backed by 1 official + 1 community source = **Research**,
+not Verified.
+Verified requires either official documentation alone OR official + independent
+research confirmation.
 
 ## Source Weight Tiers
 
@@ -30,9 +32,12 @@ Not all sources carry equal authority. When sources conflict, higher tier wins:
 | **Tier 3 — Research** | NetSPI, Bishop Fox, Praetorian, Mitiga, Red Canary, Vectra AI, XM Cyber, Hunters | Solid research. May lack vendor confirmation for "working as intended" findings. |
 | **Tier 4 — Community** | HackTricks, HackingThe.Cloud, GitLab Red Team, individual researchers, blog posts | Generally accurate but verify before treating as fact. May lag behind patches. |
 
-**Conflict resolution:** If Tier 4 says "vulnerable" but Tier 1 says "patched" → check patch date
-and scope. If Tier 2 says "working as intended" and vendor confirms → the risk is real even if
-vendor won't call it a vulnerability (e.g., Dataflow Rider, Vertex AI Agent Engine).
+**Conflict resolution:** If Tier 4 says "vulnerable" but Tier 1 says "patched" →
+check patch date
+and scope. If Tier 2 says "working as intended" and vendor confirms → the risk
+is real even if
+vendor won't call it a vulnerability (e.g., Dataflow Rider, Vertex AI Agent
+Engine).
 
 ## Validation Types
 
@@ -127,25 +132,40 @@ vendor won't call it a vulnerability (e.g., Dataflow Rider, Vertex AI Agent Engi
 
 ## How Sources Map to Claims
 
-When analyzing a configuration, each finding and attack path carries an implicit confidence level:
+When analyzing a configuration, each finding and attack path carries an implicit
+confidence level:
 
-**Verified claims** (Tier 1 + Tier 2 corroboration): Documented by the cloud provider AND
-independently confirmed by research. Or: patched CVE with advisory. Highest confidence.
+**Verified claims** (Tier 1 + Tier 2 corroboration): Documented by the cloud
+provider AND
+independently confirmed by research. Or: patched CVE with advisory. Highest
+confidence.
 
-**Research-backed claims** (Single Tier 2/3 source): Published by named security researchers,
-often with POC code or disclosed-and-fixed vulnerabilities. High confidence but details may evolve.
-A single Tier 2 source = Research confidence, not Verified (even if the source is excellent).
+**Research-backed claims** (Single Tier 2/3 source): Published by named security
+researchers,
+often with POC code or disclosed-and-fixed vulnerabilities. High confidence but
+details may evolve.
+A single Tier 2 source = Research confidence, not Verified (even if the source
+is excellent).
 
-**Community-documented claims** (Tier 4 sources): Documented on HackTricks, HackingThe.Cloud,
-or similar platforms. Generally accurate but may lack formal vendor acknowledgment. Always
+**Community-documented claims** (Tier 4 sources): Documented on HackTricks,
+HackingThe.Cloud,
+or similar platforms. Generally accurate but may lack formal vendor
+acknowledgment. Always
 cross-reference with vendor docs before rating higher.
 
-**Inferred claims** (no specific SR): Logical combinations of documented permissions. Example:
-"If you have `iam:PassRole` to role X and role X has `s3:*`, then you can access all S3 via Lambda."
-This is inference from documented capabilities — not a specific vulnerability. The Toxic Combination
-Engine primarily generates inferred claims by combining documented individual capabilities.
+**Inferred claims** (no specific SR): Logical combinations of documented
+permissions. Example:
+"If you have `iam:PassRole` to role X and role X has `s3:*`, then you can access
+all S3 via Lambda."
+This is inference from documented capabilities — not a specific vulnerability.
+The Toxic Combination
+Engine primarily generates inferred claims by combining documented individual
+capabilities.
 
-**In output:** When a claim is inferred rather than directly sourced, state it explicitly:
-"This attack path combines documented capabilities (PassRole [SR-A02] + Lambda execution [SR-A01])
-but the specific combination has not been publicly demonstrated in a breach. Confidence: Inferred."
+**In output:** When a claim is inferred rather than directly sourced, state it
+explicitly:
+"This attack path combines documented capabilities (PassRole [SR-A02] + Lambda
+execution [SR-A01])
+but the specific combination has not been publicly demonstrated in a breach.
+Confidence: Inferred."
 Never present inferred claims with the same certainty tone as verified claims.

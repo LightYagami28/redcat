@@ -2,7 +2,8 @@
 
 ## Purpose
 
-Turn graph-level ACL findings into confirmed, reproducible AD attack paths while avoiding blind permission changes.
+Turn graph-level ACL findings into confirmed, reproducible AD attack paths while
+avoiding blind permission changes.
 
 ## High-risk rights
 
@@ -21,7 +22,8 @@ Turn graph-level ACL findings into confirmed, reproducible AD attack paths while
 
 1. Mark every compromised user, computer, and group as owned in BloodHound.
 2. Run transitive object-control queries from owned principals.
-3. Filter paths to high-value targets first: privileged groups, GPOs linked to servers, tier-0 computers, service accounts, and OUs containing admin assets.
+3. Filter paths to high-value targets first: privileged groups, GPOs linked to
+   servers, tier-0 computers, service accounts, and OUs containing admin assets.
 4. Re-check the specific ACE with LDAP/PowerView before execution.
 5. Select the lowest-change path that proves impact.
 
@@ -54,26 +56,33 @@ Raw LDAP validation fields:
 
 Preferred proof path:
 
-1. Confirm the user is in scope and not a protected production identity unless explicitly approved.
-2. Use password reset only with a controlled test account or approved target account.
-3. If password reset is too intrusive, prefer shadow credentials where certificate abuse is allowed.
+1. Confirm the user is in scope and not a protected production identity unless
+   explicitly approved.
+2. Use password reset only with a controlled test account or approved target
+   account.
+3. If password reset is too intrusive, prefer shadow credentials where
+   certificate abuse is allowed.
 4. Validate authentication with a minimal action.
 
-Impact: account takeover, then ticket/hash use through the normal credential handoff workflow.
+Impact: account takeover, then ticket/hash use through the normal credential
+handoff workflow.
 
 ### `GenericAll` or `AddMember` on group
 
-1. Confirm group membership leads to real privilege with BloodHound path expansion.
+1. Confirm group membership leads to real privilege with BloodHound path
+   expansion.
 2. Add an approved controlled principal to the group.
 3. Validate access to the next object.
-4. Remove the membership during cleanup if rules of engagement require restoration.
+4. Remove the membership during cleanup if rules of engagement require
+   restoration.
 
 Impact: role escalation through group membership.
 
 ### `WriteDacl` on high-value object
 
 1. Back up current DACL or export object ACL evidence.
-2. Grant a minimal right (`GenericAll` only if needed; otherwise `WriteMembers` or a specific extended right).
+2. Grant a minimal right (`GenericAll` only if needed; otherwise `WriteMembers`
+   or a specific extended right).
 3. Perform the downstream action.
 4. Restore or document the DACL change.
 
@@ -93,8 +102,10 @@ Impact: owner takeover that enables DACL modification.
 Common paths:
 
 - User object: add an SPN and Kerberoast the account (targeted Kerberoasting).
-- User object: configure shadow credentials (`msDS-KeyCredentialLink`) when AD CS and PKINIT are usable.
-- Computer object: configure resource-based constrained delegation when machine-account quota and delegation settings allow it.
+- User object: configure shadow credentials (`msDS-KeyCredentialLink`) when AD
+  CS and PKINIT are usable.
+- Computer object: configure resource-based constrained delegation when
+  machine-account quota and delegation settings allow it.
 - Computer object: modify `servicePrincipalName` for SPN Jacking (see below).
 - GPO object: modify linked policy only in explicitly authorized scope.
 
@@ -116,11 +127,16 @@ impacket-getST -spn cifs/<target_computer> -impersonate Administrator -dc-ip <dc
 
 ### `GenericWrite` on gMSA (Group Managed Service Account)
 
-GenericWrite on a gMSA is **equivalent to holding its password** — you can grant yourself read access to `msDS-GroupMSAMembership` and dump the NT hash.
+GenericWrite on a gMSA is **equivalent to holding its password** — you can grant
+yourself read access to `msDS-GroupMSAMembership` and dump the NT hash.
 
-**Mechanism**: `msDS-GroupMSAMembership` is a security descriptor (binary SD) that defines which principals can read the managed password blob (`msDS-ManagedPassword`). Overwriting it grants password read access.
+**Mechanism**: `msDS-GroupMSAMembership` is a security descriptor (binary SD)
+that defines which principals can read the managed password blob
+(`msDS-ManagedPassword`). Overwriting it grants password read access.
 
-**Approach**: read-modify-write when possible to avoid breaking existing readers. If blind-write is acceptable (lab/CTF), a minimal SD granting your principal full access works.
+**Approach**: read-modify-write when possible to avoid breaking existing
+readers. If blind-write is acceptable (lab/CTF), a minimal SD granting your
+principal full access works.
 
 ```python
 # Grant attacker read access to gMSA password (Python + ldap3)
@@ -178,21 +194,30 @@ bloodyAD --host <dc_ip> -d domain.local -u attacker -p pass \
   get object '<gmsa_name>$' --attr msDS-ManagedPassword
 ```
 
-**Verification**: confirm the NT hash works for pass-the-hash authentication (gMSA accounts often have Remote Management Users, delegation rights, or other high-value memberships).
+**Verification**: confirm the NT hash works for pass-the-hash authentication
+(gMSA accounts often have Remote Management Users, delegation rights, or other
+high-value memberships).
 
-**Cleanup**: restore the original `msDS-GroupMSAMembership` value if read-modify-write was used. In a blind-write scenario, document the change for cleanup phase.
+**Cleanup**: restore the original `msDS-GroupMSAMembership` value if
+read-modify-write was used. In a blind-write scenario, document the change for
+cleanup phase.
 
 ### `WriteSPN` (Validated Write to servicePrincipalName)
 
-Separate from GenericWrite: the "Validated Write to servicePrincipalName" permission is a specific property right that allows modifying SPNs without full GenericWrite. Often granted to helpdesk groups, server operators, or via delegation on OUs containing computer objects.
+Separate from GenericWrite: the "Validated Write to servicePrincipalName"
+permission is a specific property right that allows modifying SPNs without full
+GenericWrite. Often granted to helpdesk groups, server operators, or via
+delegation on OUs containing computer objects.
 
 **SPN Jacking attack** — when combined with a Constrained Delegation account:
 
 1. Account A has `msDS-AllowedToDelegateTo: HTTP/TARGET.domain.local`
 2. `HTTP/TARGET.domain.local` is currently registered on MACHINE_X$
-3. Attacker has WriteSPN on MACHINE_X$ AND on a higher-value target (e.g., DC01$)
+3. Attacker has WriteSPN on MACHINE_X$ AND on a higher-value target (e.g.,
+   DC01$)
 4. Move the SPN: remove from MACHINE_X$, add to DC01$
-5. KDC now resolves `HTTP/TARGET.domain.local` → DC01$ → encrypts S4U2Proxy TGS with DC01$ key
+5. KDC now resolves `HTTP/TARGET.domain.local` → DC01$ → encrypts S4U2Proxy TGS
+   with DC01$ key
 6. Use `-altservice CIFS/DC01.domain.local` → full access on DC
 
 ```bash
@@ -215,11 +240,15 @@ impacket-getST -spn HTTP/TARGET.domain.local -impersonate administrator \
 
 **Constraints**:
 
-- AD enforces SPN uniqueness per forest — must REMOVE before ADD (otherwise `constraintViolation`)
-- If target SPN is in use by a production service, removing it breaks that service (noise)
-- Works best when the delegation target SPN is on a low-value or inactive machine
+- AD enforces SPN uniqueness per forest — must REMOVE before ADD (otherwise
+  `constraintViolation`)
+- If target SPN is in use by a production service, removing it breaks that
+  service (noise)
+- Works best when the delegation target SPN is on a low-value or inactive
+  machine
 
-→ Full SPN Jacking technique details: `references/kerberos-attacks.md` §SPN Jacking.
+→ Full SPN Jacking technique details: `references/kerberos-attacks.md` §SPN
+Jacking.
 
 ### `ForceChangePassword` on user
 
@@ -227,7 +256,8 @@ Immediate credential takeover. Particularly impactful when:
 
 - Target user has Constrained Delegation configured
 - Target user is in a privileged group or has further ACL paths
-- Combined with SPN Jacking: reset password of KCD account → control the delegation
+- Combined with SPN Jacking: reset password of KCD account → control the
+  delegation
 
 ```bash
 # Linux
@@ -259,7 +289,9 @@ Avoid changing tier-0 identities unless the engagement explicitly allows it.
 ## Common pitfalls
 
 - Trusting inherited graph edges without verifying the live DACL.
-- Abusing a path that only reaches a low-value group with no downstream privilege.
-- Modifying protected objects affected by AdminSDHolder without understanding propagation.
+- Abusing a path that only reaches a low-value group with no downstream
+  privilege.
+- Modifying protected objects affected by AdminSDHolder without understanding
+  propagation.
 - Forgetting that inheritance can be blocked at OU/object level.
 - Leaving added group members or DACL changes behind unintentionally.

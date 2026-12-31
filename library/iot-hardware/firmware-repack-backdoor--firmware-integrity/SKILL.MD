@@ -7,7 +7,9 @@ description: How to analyze and exploit firmware integrity and signature verific
 
 > Google how to solve the problem before giving up.
 
-This skill helps you analyze and exploit firmware integrity and signature verification flaws in embedded devices. You'll work with firmware extraction, custom binary compilation, and payload generation for security testing.
+This skill helps you analyze and exploit firmware integrity and signature
+verification flaws in embedded devices. You'll work with firmware extraction,
+custom binary compilation, and payload generation for security testing.
 
 ## When to Use This Skill
 
@@ -22,7 +24,8 @@ Use this skill when:
 
 ## Workflow 1: Custom Firmware Backdoor Compilation
 
-This approach is used when you need to compile custom backdoors or implants for firmware exploitation.
+This approach is used when you need to compile custom backdoors or implants for
+firmware exploitation.
 
 ### Step 1: Extract the Firmware
 
@@ -160,7 +163,8 @@ nc <emulated_ip> 4444
 
 ## Workflow 2: Precompiled Payloads with Metasploit
 
-Use this when you already have root shell access through other means (dynamic analysis, bootloader manipulation, hardware security testing).
+Use this when you already have root shell access through other means (dynamic
+analysis, bootloader manipulation, hardware security testing).
 
 ### Step 1: Identify Target Architecture
 
@@ -315,7 +319,8 @@ qemu-arm, qemu-mips, qemu-mipsel, qemu-ppc, qemu-x86_64
 - Verify architecture and endianness match
 - Check SELinux/AppArmor policies
 - Ensure proper permissions
-- Test with simple shell first: `echo "test" > /tmp/test.sh && chmod +x /tmp/test.sh && /tmp/test.sh`
+- Test with simple shell first: `echo "test" > /tmp/test.sh && chmod +x
+  /tmp/test.sh && /tmp/test.sh`
 
 ## Next Steps
 

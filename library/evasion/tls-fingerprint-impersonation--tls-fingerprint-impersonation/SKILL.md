@@ -16,17 +16,30 @@ related_skills:
 
 # TLS Fingerprint Impersonation
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Spoof TLS ClientHello parameters — cipher suites, key exchange groups, signature algorithms, and extension order — to match real browsers at the JA3/JA4 fingerprint level. Uses patched rustls to rebuild the TLS layer with browser-identical configurations. Bypasses TLS fingerprinting detection (Cloudflare, Akamai, F5) that flags non-browser TLS stacks. Supports 20 browser profiles including Chrome 100-142, Firefox 128-144, Safari iOS 18, and OkHttp 3-5 (Android).
+Spoof TLS ClientHello parameters — cipher suites, key exchange groups, signature
+algorithms, and extension order — to match real browsers at the JA3/JA4
+fingerprint level. Uses patched rustls to rebuild the TLS layer with
+browser-identical configurations. Bypasses TLS fingerprinting detection
+(Cloudflare, Akamai, F5) that flags non-browser TLS stacks. Supports 20 browser
+profiles including Chrome 100-142, Firefox 128-144, Safari iOS 18, and OkHttp
+3-5 (Android).
 
 ## When to Use
 
 - Target returns 403/blocked on curl/httpx even with correct User-Agent headers.
-- Cloudflare or Akamai is fingerprinting TLS ClientHello (JA3/JA4 mismatch with browser).
-- API probing requires mobile-app impersonation (OkHttp fingerprint for Android).
-- Need high-throughput HTTP requests that pass TLS fingerprint checks without running a full browser.
-- Target shows different behavior based on TLS fingerprint (mobile vs desktop endpoints).
+- Cloudflare or Akamai is fingerprinting TLS ClientHello (JA3/JA4 mismatch with
+  browser).
+- API probing requires mobile-app impersonation (OkHttp fingerprint for
+  Android).
+- Need high-throughput HTTP requests that pass TLS fingerprint checks without
+  running a full browser.
+- Target shows different behavior based on TLS fingerprint (mobile vs desktop
+  endpoints).
 
 ## Prerequisites
 
@@ -218,22 +231,33 @@ print(r.text())
 
 ## Pitfalls
 
-- **Not all sites use TLS fingerprinting.** Test with curl first — if it works, TLS fingerprinting is not the blocker.
-- **Fingerprint must match User-Agent.** Using Chrome TLS with Firefox UA headers will be detected.
-- **HTTP/1.1-only sites don't use HTTP/2 impersonation.** The `with_http3()` flag only matters for sites that support it.
+- **Not all sites use TLS fingerprinting.** Test with curl first — if it works,
+  TLS fingerprinting is not the blocker.
+- **Fingerprint must match User-Agent.** Using Chrome TLS with Firefox UA
+  headers will be detected.
+- **HTTP/1.1-only sites don't use HTTP/2 impersonation.** The `with_http3()`
+  flag only matters for sites that support it.
 - **OkHttp 3 is TLS 1.2 only.** Some modern servers reject TLS 1.2 connections.
-- **TLS fingerprint caching means first request is slowest.** `CryptoProvider` instances are cached per fingerprint — subsequent requests are fast.
-- **Vanilla fallback may leak your real TLS fingerprint.** Disable `vanilla_fallback` if stealth is critical.
+- **TLS fingerprint caching means first request is slowest.** `CryptoProvider`
+  instances are cached per fingerprint — subsequent requests are fast.
+- **Vanilla fallback may leak your real TLS fingerprint.** Disable
+  `vanilla_fallback` if stealth is critical.
 
 ## Verification
 
-1. Confirm TLS fingerprint matches target browser using `https://www.howsmyssl.com/` or Cloudflare trace endpoint.
+1. Confirm TLS fingerprint matches target browser using
+   `https://www.howsmyssl.com/` or Cloudflare trace endpoint.
 2. Check `cf-ja4` response header when hitting Cloudflare-protected sites.
-3. Verify response status changes from 403 → 200 when using browser fingerprint vs vanilla curl.
-4. Test with multiple browser profiles to find the one that passes the target's detection.
+3. Verify response status changes from 403 → 200 when using browser fingerprint
+   vs vanilla curl.
+4. Test with multiple browser profiles to find the one that passes the target's
+   detection.
 
 ## Related Skills
 
-- **`http2-header-impersonation`** — HTTP/2 pseudo-header ordering and SETTINGS frame matching.
-- **`stealth-browser-launch`** — Full browser automation with C++ fingerprint patches for JS-heavy targets.
-- **`humanize-automation`** — Human-like interaction patterns for behavioral detection bypass.
+- **`http2-header-impersonation`** — HTTP/2 pseudo-header ordering and SETTINGS
+  frame matching.
+- **`stealth-browser-launch`** — Full browser automation with C++ fingerprint
+  patches for JS-heavy targets.
+- **`humanize-automation`** — Human-like interaction patterns for behavioral
+  detection bypass.

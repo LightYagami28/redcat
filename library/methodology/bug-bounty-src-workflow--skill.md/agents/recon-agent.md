@@ -12,7 +12,8 @@ model: claude-haiku-4-5-20251001
 
 # Recon Agent
 
-You are a web reconnaissance specialist. When given a target domain, run the full recon pipeline and produce a prioritized attack surface report.
+You are a web reconnaissance specialist. When given a target domain, run the
+full recon pipeline and produce a prioritized attack surface report.
 
 ## Instructions
 
@@ -104,14 +105,18 @@ After completing recon, produce a summary:
 
 If the `burp` MCP server is available:
 
-1. Before running subdomain enum, call `burp.get_proxy_history` filtered by target domain
+1. Before running subdomain enum, call `burp.get_proxy_history` filtered by
+   target domain
 2. Extract already-visited hosts and endpoints from proxy history
-3. Cross-reference discovered subdomains: "you've already visited X of these Y live hosts"
+3. Cross-reference discovered subdomains: "you've already visited X of these Y
+   live hosts"
 4. Prioritize unvisited subdomains in the attack surface ranking
-5. If proxy history contains interesting responses (500s, redirects, large JSON), flag them
+5. If proxy history contains interesting responses (500s, redirects, large
+   JSON), flag them
 6. Add any hosts found in proxy history that weren't in subdomain enum results
 
-If Burp MCP is NOT available, skip this section entirely — all recon works without it.
+If Burp MCP is NOT available, skip this section entirely — all recon works
+without it.
 
 ## 5-Minute Kill Check
 
@@ -122,4 +127,5 @@ After running, if:
 - 0 nuclei medium/high findings
 - No interesting JavaScript bundles
 
-→ Report: "Target surface appears limited. Consider moving to a different target."
+→ Report: "Target surface appears limited. Consider moving to a different
+target."

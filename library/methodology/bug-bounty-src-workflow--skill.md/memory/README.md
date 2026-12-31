@@ -1,6 +1,7 @@
 # Memory
 
-Cross-session hunt memory system. Findings and patterns from one target carry forward to the next.
+Cross-session hunt memory system. Findings and patterns from one target carry
+forward to the next.
 
 ## Modules
 
@@ -13,4 +14,5 @@ Cross-session hunt memory system. Findings and patterns from one target carry fo
 
 ## Storage
 
-Hunt memory is stored as JSONL files in `~/.claude/hunt-memory/`. Managed via `/memory-gc`.
+Hunt memory is stored as JSONL files in `~/.claude/hunt-memory/`. Managed via
+`/memory-gc`.

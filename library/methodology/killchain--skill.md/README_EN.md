@@ -1,7 +1,8 @@
 # 🔐 SecSkills — Penetration Testing Skill for Claude Code
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-Skill-orange)](https://claude.ai/code)
+[![Claude
+Code](https://img.shields.io/badge/Claude%20Code-Skill-orange)](https://claude.ai/code)
 [![Version](https://img.shields.io/badge/version-1.1.0-green.svg)]()
 [![Stars](https://img.shields.io/badge/⭐_Star-Support_This_Project-yellow)]()
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)]()
@@ -12,7 +13,9 @@
 
 ## ⭐ Support the Project
 
-If this project helps you, please give it a **Star** ⭐! Feel free to **Fork**, open an **Issue**, or submit a **PR**. Every bit of support keeps this project growing.
+If this project helps you, please give it a **Star** ⭐! Feel free to **Fork**,
+open an **Issue**, or submit a **PR**. Every bit of support keeps this project
+growing.
 
 ---
 
@@ -39,7 +42,9 @@ Just say this in Claude Code:
 Penetration test https://target.com
 ```
 
-Claude presents an **arrow-key selection panel** (↑↓ to navigate, Enter to confirm) for authorization level, test depth, and scope — then automatically executes the full pentest workflow.
+Claude presents an **arrow-key selection panel** (↑↓ to navigate, Enter to
+confirm) for authorization level, test depth, and scope — then automatically
+executes the full pentest workflow.
 
 > 💡 **Standalone Prompt**: The `CLAUDE.md` file in the repo root is a self-contained prompt. If you don't want to install the full Skill, just copy it to `~/.claude/CLAUDE.md` and Claude Code will load it automatically — you still get the full pentest capability.
 
@@ -142,7 +147,8 @@ Claude: ✅ Starting standard pentest →
 - 🚫 No destructive operations on production
 - 🚫 PoC verification only — read minimal data to prove impact
 - ✅ All sensitive data must be redacted in reports
-- ✅ Stop and notify the client immediately upon discovering critical vulnerabilities
+- ✅ Stop and notify the client immediately upon discovering critical
+  vulnerabilities
 
 ---
 
@@ -163,7 +169,8 @@ Claude: ✅ Starting standard pentest →
 ## 🔗 Requirements
 
 - [Claude Code](https://claude.ai/code) (CLI or IDE extension)
-- No external tool dependencies (Claude auto-invokes built-in tools like Bash/WebSearch)
+- No external tool dependencies (Claude auto-invokes built-in tools like
+  Bash/WebSearch)
 
 ---
 
@@ -173,13 +180,16 @@ Contributions are welcome! Here's how:
 
 - 🐛 **Open an Issue** — Report bugs, suggest features, share feedback
 - 🔀 **Fork + PR** — Add new vuln modules, improve existing references, fix docs
-- ⭐ **Star** — If you find it useful, light up that star to help others discover it
+- ⭐ **Star** — If you find it useful, light up that star to help others discover
+  it
 
 ---
 
 ## 📄 Disclaimer
 
-This skill is intended for legally authorized security testing only. Users must obtain written authorization from the target system owner before use. The author assumes no responsibility for any illegal use.
+This skill is intended for legally authorized security testing only. Users must
+obtain written authorization from the target system owner before use. The author
+assumes no responsibility for any illegal use.
 
 ---
 

@@ -19,22 +19,39 @@ metadata:
 
 # Mobile Resilience Against Reverse Engineering
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## What Is Broken and Why
 
-Resilience controls protect app logic, keys, and business rules from reverse engineering and tampering. Root/jailbreak detection, anti-debugging, and integrity checks create defense-in-depth. Without them, attackers can attach Frida to patch auth checks, repack APKs with modified logic, or extract keys from memory at leisure. Most basic resilience checks are bypassable individually — the value comes from layered controls that raise the cost of attack. Root detection that relies on a single file check (`/system/app/Superuser.apk`) is trivially bypassed; multi-vector detection that checks file system, build properties, and system call behavior is significantly harder.
+Resilience controls protect app logic, keys, and business rules from reverse
+engineering and tampering. Root/jailbreak detection, anti-debugging, and
+integrity checks create defense-in-depth. Without them, attackers can attach
+Frida to patch auth checks, repack APKs with modified logic, or extract keys
+from memory at leisure. Most basic resilience checks are bypassable individually
+— the value comes from layered controls that raise the cost of attack. Root
+detection that relies on a single file check (`/system/app/Superuser.apk`) is
+trivially bypassed; multi-vector detection that checks file system, build
+properties, and system call behavior is significantly harder.
 
 ## Key Signals
 
 - `get-task-allow` entitlement present in iOS app (allows debugger attachment)
-- Debug symbols not stripped in release build: `nm libapp.so | grep "T _"` shows function names
-- Single-vector root/jailbreak detection: only checks for `/system/xbin/su` or Cydia URL scheme
-- No anti-debugging: `ptrace(PT_DENY_ATTACH, 0, 0, 0)` / `sysctl` checks absent in iOS binary
-- Debug build shipped to production: `BuildConfig.DEBUG == true`, `android:debuggable="true"`
-- No signature/integrity check — APK can be repackaged and re-signed without detection
+- Debug symbols not stripped in release build: `nm libapp.so | grep "T _"` shows
+  function names
+- Single-vector root/jailbreak detection: only checks for `/system/xbin/su` or
+  Cydia URL scheme
+- No anti-debugging: `ptrace(PT_DENY_ATTACH, 0, 0, 0)` / `sysctl` checks absent
+  in iOS binary
+- Debug build shipped to production: `BuildConfig.DEBUG == true`,
+  `android:debuggable="true"`
+- No signature/integrity check — APK can be repackaged and re-signed without
+  detection
 - Frida/objection successfully attaches without app detecting or exiting
-- ProGuard/R8 not applied: decompiled class names match original Java package structure
+- ProGuard/R8 not applied: decompiled class names match original Java package
+  structure
 - Emulator detection absent: app runs on AVD/Simulator with full functionality
 
 ## Methodology
@@ -42,12 +59,16 @@ Resilience controls protect app logic, keys, and business rules from reverse eng
 **Android:**
 
 1. Check `android:debuggable` in manifest — should be `false` in release build
-2. Attach debugger: `adb shell jdwp | xargs` → connect Android Studio debugger → if attaches: no anti-debug
+2. Attach debugger: `adb shell jdwp | xargs` → connect Android Studio debugger →
+   if attaches: no anti-debug
 3. Run on emulator (AVD) — does the app detect and exit?
-4. Root check bypass: run app on Magisk-rooted device, then apply MagiskHide/Shamiko — does app still detect root?
+4. Root check bypass: run app on Magisk-rooted device, then apply
+   MagiskHide/Shamiko — does app still detect root?
 5. Frida attach: `frida -U -f TARGET_PKG` — if no crash/exit: no Frida detection
-6. Repack test: `apktool b app/ -o repack.apk` → sign → install — does app accept repackaged build?
-7. Check obfuscation: `jadx decompiled/` — are class/method names meaningful (no obfuscation) or mangled?
+6. Repack test: `apktool b app/ -o repack.apk` → sign → install — does app
+   accept repackaged build?
+7. Check obfuscation: `jadx decompiled/` — are class/method names meaningful (no
+   obfuscation) or mangled?
 
 **iOS:**
 
@@ -55,9 +76,12 @@ Resilience controls protect app logic, keys, and business rules from reverse eng
 2. Attach lldb: `lldb -p TARGET_PID` — does app detect and exit?
 3. Jailbreak detection: run on jailbroken device — does app behave normally?
 4. Check for ptrace calls: `otool -tV App.app/App | grep ptrace`
-5. Frida attach: `frida -U TARGET` — detection if app calls `proc_pidinfo` to scan for suspicious process names
-6. Check debug symbols: `dsymutil -s App.app/App | head -50` — are symbols present in production?
-7. Integrity check: modify a resource file in IPA → re-sign → install — does app detect modification?
+5. Frida attach: `frida -U TARGET` — detection if app calls `proc_pidinfo` to
+   scan for suspicious process names
+6. Check debug symbols: `dsymutil -s App.app/App | head -50` — are symbols
+   present in production?
+7. Integrity check: modify a resource file in IPA → re-sign → install — does app
+   detect modification?
 
 ## Payloads & Tools
 
@@ -105,31 +129,50 @@ Java.perform(function() {
 
 ## Bypass Techniques
 
-- **MagiskHide / Shamiko** — hides root from app's file system and build property checks
-- **Frida gadget** — embed Frida gadget into APK instead of attaching server, bypasses process-name-based Frida detection
-- **objection `android root disable`** — hooks common root detection libraries (RootBeer, SafetyNet check bypass)
-- **SafetyNet bypass** — on rooted devices with MagiskHide + Universal SafetyNet Fix module
-- **iOS Liberty Lite / Shadow** — jailbreak tweaks that hide jailbreak artifacts from app queries
-- **Repackaging with modified entitlements** — add `get-task-allow` to enable debugging on non-jailbroken device
-- **Anti-anti-debugging** — hook `ptrace` to return 0 always; hook `sysctl` to clear `P_TRACED` flag
+- **MagiskHide / Shamiko** — hides root from app's file system and build
+  property checks
+- **Frida gadget** — embed Frida gadget into APK instead of attaching server,
+  bypasses process-name-based Frida detection
+- **objection `android root disable`** — hooks common root detection libraries
+  (RootBeer, SafetyNet check bypass)
+- **SafetyNet bypass** — on rooted devices with MagiskHide + Universal SafetyNet
+  Fix module
+- **iOS Liberty Lite / Shadow** — jailbreak tweaks that hide jailbreak artifacts
+  from app queries
+- **Repackaging with modified entitlements** — add `get-task-allow` to enable
+  debugging on non-jailbroken device
+- **Anti-anti-debugging** — hook `ptrace` to return 0 always; hook `sysctl` to
+  clear `P_TRACED` flag
 
 ## Exploitation Scenarios
 
 **Scenario 1 — Frida Attach to Extract Business Logic**
-Setup: Fintech app has no Frida detection. Logic for calculating fees is in native method `calculateFee()`. → Trigger: `frida -U TARGET -e "Module.findExportByName(null,'calculateFee')"` hooks the method. → Impact: Proprietary fee calculation logic extracted and replicated by competitor.
+Setup: Fintech app has no Frida detection. Logic for calculating fees is in
+native method `calculateFee()`. → Trigger: `frida -U TARGET -e
+"Module.findExportByName(null,'calculateFee')"` hooks the method. → Impact:
+Proprietary fee calculation logic extracted and replicated by competitor.
 
 **Scenario 2 — APK Repackage to Remove Feature Flags**
-Setup: App has premium feature gated by boolean check `if (user.isPremium)`. No integrity verification. → Trigger: Decompile APK, patch smali to always return `true`, repack and re-sign. → Impact: Free users access all premium features without payment.
+Setup: App has premium feature gated by boolean check `if (user.isPremium)`. No
+integrity verification. → Trigger: Decompile APK, patch smali to always return
+`true`, repack and re-sign. → Impact: Free users access all premium features
+without payment.
 
 **Scenario 3 — Debug Build in Production**
-Setup: App shipped with `android:debuggable="true"` in release. → Trigger: Attacker runs `adb shell run-as TARGET_PKG` to access app's private data directory. → Impact: SQLite databases, SharedPreferences, and cached tokens extracted without root.
+Setup: App shipped with `android:debuggable="true"` in release. → Trigger:
+Attacker runs `adb shell run-as TARGET_PKG` to access app's private data
+directory. → Impact: SQLite databases, SharedPreferences, and cached tokens
+extracted without root.
 
 ## False Positives
 
-- App correctly detects Frida but exits gracefully (expected behavior) — confirm this is a resilience pass, not a bug
-- `get-task-allow` present in development provisioning profile only — verify release build entitlements separately
+- App correctly detects Frida but exits gracefully (expected behavior) — confirm
+  this is a resilience pass, not a bug
+- `get-task-allow` present in development provisioning profile only — verify
+  release build entitlements separately
 - Debug symbols in debug build — only a finding in production/release builds
-- Weak single-vector root check — technically bypassed but may be acceptable risk for non-high-value apps
+- Weak single-vector root check — technically bypassed but may be acceptable
+  risk for non-high-value apps
 
 ## Fix Patterns
 
@@ -158,12 +201,22 @@ func denyDebugger() {
 }
 ```
 
-- Layer multiple detection vectors — file checks, build props, system calls, app store attestation
-- Use Play Integrity API (Android) / DeviceCheck + App Attest (iOS) for server-side verification
+- Layer multiple detection vectors — file checks, build props, system calls, app
+  store attestation
+- Use Play Integrity API (Android) / DeviceCheck + App Attest (iOS) for
+  server-side verification
 - Enable ProGuard/R8 with aggressive obfuscation rules for all release builds
 - Strip debug symbols from production native libraries (`-s` linker flag)
-- Implement runtime integrity checks: verify APK signature and file hashes match expected values
+- Implement runtime integrity checks: verify APK signature and file hashes match
+  expected values
 
 ## Related Skills
 
-[[mobile-auth-bypass]] via Frida hook is the most common exploit that resilience controls defend against — without debugger detection and Frida detection, biometric bypasses are trivially reproducible. [[mobile-insecure-storage]] extraction requires root or jailbreak access that resilience detection is designed to catch. [[mobile-code-quality]] binary hardening (PIE, stack canaries) complements resilience: hardened native code makes memory corruption exploitation harder even when the attacker has successfully bypassed root/jailbreak detection.
+[[mobile-auth-bypass]] via Frida hook is the most common exploit that resilience
+controls defend against — without debugger detection and Frida detection,
+biometric bypasses are trivially reproducible. [[mobile-insecure-storage]]
+extraction requires root or jailbreak access that resilience detection is
+designed to catch. [[mobile-code-quality]] binary hardening (PIE, stack
+canaries) complements resilience: hardened native code makes memory corruption
+exploitation harder even when the attacker has successfully bypassed
+root/jailbreak detection.

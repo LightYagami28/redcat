@@ -137,11 +137,15 @@ EXPLORATION RULES:
 
 ## Tips for Better Brainstorming
 
-1. **Frame the problem differently:** "How might we..." instead of "We need to..."
-2. **Add constraints:** "...without increasing budget" or "...using only existing resources"
-3. **Reverse the problem:** "How could we make this worse?" then invert solutions
+1. **Frame the problem differently:** "How might we..." instead of "We need
+   to..."
+2. **Add constraints:** "...without increasing budget" or "...using only
+   existing resources"
+3. **Reverse the problem:** "How could we make this worse?" then invert
+   solutions
 4. **Cross-pollinate:** "What would [other industry/person] do?"
-5. **Scale thinking:** "How would this work at 10x scale?" or "How would this work with 1/10 resources?"
+5. **Scale thinking:** "How would this work at 10x scale?" or "How would this
+   work with 1/10 resources?"
 
 ## Idea Evaluation Framework
 
@@ -169,12 +173,15 @@ Add: "Prioritize emotional impact and unexpected experiences"
 
 ### For Business Models
 
-Add: "Challenge revenue model assumptions and consider unconventional value exchanges"
+Add: "Challenge revenue model assumptions and consider unconventional value
+exchanges"
 
 ## Key Principles
 
-**deep thinking First:** Deep analysis produces better ideas than rapid brainstorming
+**deep thinking First:** Deep analysis produces better ideas than rapid
+brainstorming
 **Diversity Through Perspective:** Different angles produce different solutions
 **Quality Over Quantity:** Well-developed ideas beat large lists of shallow ones
 **Challenge Assumptions:** Best ideas often come from questioning constraints
-**Cross-Domain Thinking:** Solutions from other fields often transfer brilliantly
+**Cross-Domain Thinking:** Solutions from other fields often transfer
+brilliantly

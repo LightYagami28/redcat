@@ -10,9 +10,13 @@ metadata:
 
 # RustScan
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Blazing-fast port discovery with automatic nmap handoff. Find open ports in seconds, get nmap service data in one command.
+Blazing-fast port discovery with automatic nmap handoff. Find open ports in
+seconds, get nmap service data in one command.
 
 ## Installation
 
@@ -155,7 +159,8 @@ rustscan -a TARGET --ulimit 5000 -b 3000 -- -sV -sC
 rustscan -a TARGET -b 500 -t 3000 --ulimit 2000 -- -sV
 ```
 
-**Guideline:** increase `-b` and `--ulimit` together. High `--ulimit` + low `-b` wastes file descriptors.
+**Guideline:** increase `-b` and `--ulimit` together. High `--ulimit` + low `-b`
+wastes file descriptors.
 
 ---
 
@@ -197,11 +202,14 @@ done < live_hosts.txt
 
 ## OPSEC Notes
 
-- Scanning at high rate (`-b 4500+`) is **very noisy** — triggers IDS/IPS and firewall logs
+- Scanning at high rate (`-b 4500+`) is **very noisy** — triggers IDS/IPS and
+  firewall logs
 - Use `-b 200 -t 3000` for slower, lower-noise scan on monitored targets
-- `--scan-order Random` randomizes port order — slightly less fingerprint-able than serial
+- `--scan-order Random` randomizes port order — slightly less fingerprint-able
+  than serial
 - RustScan nmap invocation shows in process list on attacker — minor concern
-- From internal position (post-pivot): match scan rate to expected legitimate traffic
+- From internal position (post-pivot): match scan rate to expected legitimate
+  traffic
 
 ## Resources
 

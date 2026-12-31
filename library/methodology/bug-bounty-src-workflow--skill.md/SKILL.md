@@ -7,7 +7,8 @@ description: Complete bug bounty workflow — recon (subdomain enumeration, asse
 
 放弃之前，先谷歌一下如何解决这个问题。
 
-Full pipeline: Recon -> Learn -> Hunt -> Validate -> Report. One skill for everything.
+Full pipeline: Recon -> Learn -> Hunt -> Validate -> Report. One skill for
+everything.
 
 ## THE ONLY QUESTION THAT MATTERS
 
@@ -28,29 +29,47 @@ Full pipeline: Recon -> Learn -> Hunt -> Validate -> Report. One skill for every
 | Open redirect alone | Need ATO or OAuth chain |
 | "Could be used in a chain if..." | Build the chain first, THEN report |
 
-**You must demonstrate actual harm. "Could" is not a bug. Prove it works or drop it.**
+**You must demonstrate actual harm. "Could" is not a bug. Prove it works or drop
+it.**
 
 ---
 
 ## CRITICAL RULES
 
-1. **READ FULL SCOPE FIRST** -- verify every asset/domain is owned by the target org
-2. **NO THEORETICAL BUGS** -- "Can an attacker steal funds, leak PII, takeover account, or execute code RIGHT NOW?" If no, STOP.
-3. **KILL WEAK FINDINGS FAST** -- run the 7-Question Gate BEFORE writing any report
-4. **Validate before writing** -- check CHANGELOG, design docs, deployment scripts FIRST
+1. **READ FULL SCOPE FIRST** -- verify every asset/domain is owned by the target
+   org
+2. **NO THEORETICAL BUGS** -- "Can an attacker steal funds, leak PII, takeover
+   account, or execute code RIGHT NOW?" If no, STOP.
+3. **KILL WEAK FINDINGS FAST** -- run the 7-Question Gate BEFORE writing any
+   report
+4. **Validate before writing** -- check CHANGELOG, design docs, deployment
+   scripts FIRST
 5. **One bug class at a time** -- go deep, don't spray
-6. **Verify data isn't already public** -- check web UI in incognito before reporting API "leaks"
-7. **5-MINUTE RULE** -- if a target shows nothing after 5 min probing (all 401/403/404), MOVE ON
-8. **IMPACT-FIRST HUNTING** -- ask "what's the worst thing if auth was broken?" If nothing valuable, skip target
-9. **CREDENTIAL LEAKS need exploitation proof** -- finding keys isn't enough, must PROVE what they access
-10. **STOP SHALLOW RECON SPIRALS** -- don't probe 403s, don't grep for analytics keys, don't check staging domains that lead nowhere
-11. **BUSINESS IMPACT over vuln class** -- severity depends on CONTEXT, not just vuln type
-12. **UNDERSTAND THE TARGET DEEPLY** -- before hunting, learn the app like a real user
-13. **DON'T OVER-RELY ON AUTOMATION** -- automated scans hit WAFs, trigger rate limits, find the same bugs everyone else finds
-14. **HUNT LESS-SATURATED VULN CLASSES** -- XSS/SSRF/XXE have the most competition. Expand into: cache poisoning, Android/mobile vulns, business logic, race conditions, OAuth/OIDC chains, CI/CD pipeline attacks
-15. **ONE-HOUR RULE** -- stuck on one target for an hour with no progress? SWITCH CONTEXT
-16. **TWO-EYE APPROACH** -- combine systematic testing (checklist) with anomaly detection (watch for unexpected behavior)
-17. **T-SHAPED KNOWLEDGE** -- go DEEP in one area and BROAD across everything else
+6. **Verify data isn't already public** -- check web UI in incognito before
+   reporting API "leaks"
+7. **5-MINUTE RULE** -- if a target shows nothing after 5 min probing (all
+   401/403/404), MOVE ON
+8. **IMPACT-FIRST HUNTING** -- ask "what's the worst thing if auth was broken?"
+   If nothing valuable, skip target
+9. **CREDENTIAL LEAKS need exploitation proof** -- finding keys isn't enough,
+   must PROVE what they access
+10. **STOP SHALLOW RECON SPIRALS** -- don't probe 403s, don't grep for analytics
+    keys, don't check staging domains that lead nowhere
+11. **BUSINESS IMPACT over vuln class** -- severity depends on CONTEXT, not just
+    vuln type
+12. **UNDERSTAND THE TARGET DEEPLY** -- before hunting, learn the app like a
+    real user
+13. **DON'T OVER-RELY ON AUTOMATION** -- automated scans hit WAFs, trigger rate
+    limits, find the same bugs everyone else finds
+14. **HUNT LESS-SATURATED VULN CLASSES** -- XSS/SSRF/XXE have the most
+    competition. Expand into: cache poisoning, Android/mobile vulns, business
+    logic, race conditions, OAuth/OIDC chains, CI/CD pipeline attacks
+15. **ONE-HOUR RULE** -- stuck on one target for an hour with no progress?
+    SWITCH CONTEXT
+16. **TWO-EYE APPROACH** -- combine systematic testing (checklist) with anomaly
+    detection (watch for unexpected behavior)
+17. **T-SHAPED KNOWLEDGE** -- go DEEP in one area and BROAD across everything
+    else
 
 > **For the full hunting methodology** — 5-phase non-linear workflow, developer psychology framework, session discipline, tool routing by phase, and Wide/Deep route selection — see **`skills/bb-methodology/SKILL.md`**.
 
@@ -58,7 +77,9 @@ Full pipeline: Recon -> Learn -> Hunt -> Validate -> Report. One skill for every
 
 ## A->B BUG SIGNAL METHOD (Cluster Hunting)
 
-**When you find bug A, systematically hunt for B and C nearby.** This is one of the most powerful methodologies in bug bounty. Single bugs pay. Chains pay 3-10x more.
+**When you find bug A, systematically hunt for B and C nearby.** This is one of
+the most powerful methodologies in bug bounty. Single bugs pay. Chains pay 3-10x
+more.
 
 ### Known A->B->C Chains
 
@@ -113,13 +134,17 @@ Result: P2 finding with real impact
 ## How Elite Hackers Think Differently
 
 **Average hunter**: Runs tools, checks checklist, gives up after 30 min.
-**Top 1%**: Builds a mental model of the app's internals. Asks "why does this work the way it does?" Not "what does this endpoint do?" but "what business decision led a developer to build it this way, and what shortcut might they have taken?"
+**Top 1%**: Builds a mental model of the app's internals. Asks "why does this
+work the way it does?" Not "what does this endpoint do?" but "what business
+decision led a developer to build it this way, and what shortcut might they have
+taken?"
 
 ## Pre-Hunt Mental Framework
 
 ### Step 1: Crown Jewel Thinking
 
-Before touching anything, ask: "If I were the attacker and I could do ONE thing to this app, what causes the most damage?"
+Before touching anything, ask: "If I were the attacker and I could do ONE thing
+to this app, what causes the most damage?"
 
 - Financial app -> drain funds, transfer to attacker account
 - Healthcare -> PII leak, HIPAA violation
@@ -161,19 +186,26 @@ Client -> CDN -> Load Balancer -> App Server -> Database
 
 ## Mindset Rules from Top Hunters
 
-**"Hunt the feature, not the endpoint"** -- Find all endpoints that serve a feature, then test the INTERACTION between them.
+**"Hunt the feature, not the endpoint"** -- Find all endpoints that serve a
+feature, then test the INTERACTION between them.
 
-**"Authorization inconsistency is your friend"** -- If the app checks auth in 9 places but not the 10th, that's your bug.
+**"Authorization inconsistency is your friend"** -- If the app checks auth in 9
+places but not the 10th, that's your bug.
 
-**"New == unreviewed"** -- Features launched in the last 30 days have lowest security maturity.
+**"New == unreviewed"** -- Features launched in the last 30 days have lowest
+security maturity.
 
-**"Think second-order"** -- Second-order SSRF: URL saved in DB, fetched by cron job. Second-order XSS: stored clean, rendered unsafely in admin panel.
+**"Think second-order"** -- Second-order SSRF: URL saved in DB, fetched by cron
+job. Second-order XSS: stored clean, rendered unsafely in admin panel.
 
-**"Follow the money"** -- Any feature touching payments, billing, credits, refunds is where developers make the most security shortcuts.
+**"Follow the money"** -- Any feature touching payments, billing, credits,
+refunds is where developers make the most security shortcuts.
 
-**"The API the mobile app uses"** -- Mobile apps often call older/different API versions. Same company, different attack surface, lower maturity.
+**"The API the mobile app uses"** -- Mobile apps often call older/different API
+versions. Same company, different attack surface, lower maturity.
 
-**"Diffs find bugs"** -- Compare old API docs vs new. Compare mobile API vs web API. Compare what a free user can request vs what a paid user gets in response.
+**"Diffs find bugs"** -- Compare old API docs vs new. Compare mobile API vs web
+API. Compare what a free user can request vs what a paid user gets in response.
 
 ---
 
@@ -362,7 +394,8 @@ curl -s "https://hackerone.com/graphql" \
 **Laravel**: `/horizon`, `/telescope`, `/.env`, `/storage/logs/laravel.log`
 **WordPress**: `/wp-json/wp/v2/users`, `/xmlrpc.php`, `/?author=1`
 **Node.js**: `/.env`, `/graphql` (introspection), `/_debug`
-**AWS Cognito**: `/oauth2/userInfo` (leaks Pool ID), CORS reflects arbitrary origins
+**AWS Cognito**: `/oauth2/userInfo` (leaks Pool ID), CORS reflects arbitrary
+origins
 
 ## Source Code Recon
 
@@ -452,12 +485,18 @@ HIGHEST PRIORITY (crown jewel x easiest entry):
 
 ## 6 Key Patterns from Top Reports
 
-1. **Feature Complexity = Bug Surface** -- imports, integrations, multi-tenancy, multi-step workflows
-2. **Developer Inconsistency = Strongest Evidence** -- `timingSafeEqual` in one place, `===` elsewhere
-3. **"Else Branch" Bug** -- proxy/gateway passes raw token without validation in else path
-4. **Import/Export = SSRF** -- every "import from URL" feature has historically had SSRF
-5. **Secondary/Legacy Endpoints = No Auth** -- `/api/v1/` guarded but `/api/` isn't
-6. **Race Windows in Financial Ops** -- check-then-deduct as two DB operations = double-spend
+1. **Feature Complexity = Bug Surface** -- imports, integrations, multi-tenancy,
+   multi-step workflows
+2. **Developer Inconsistency = Strongest Evidence** -- `timingSafeEqual` in one
+   place, `===` elsewhere
+3. **"Else Branch" Bug** -- proxy/gateway passes raw token without validation in
+   else path
+4. **Import/Export = SSRF** -- every "import from URL" feature has historically
+   had SSRF
+5. **Secondary/Legacy Endpoints = No Auth** -- `/api/v1/` guarded but `/api/`
+   isn't
+6. **Race Windows in Financial Ops** -- check-then-deduct as two DB operations =
+   double-spend
 
 ---
 
@@ -488,7 +527,8 @@ HIGHEST PRIORITY (crown jewel x easiest entry):
 ## Subdomain Type -> Hunt Strategy
 
 - **dev/staging/test**: Debug endpoints, disabled auth, verbose errors
-- **admin/internal**: Default creds, IP bypass headers (`X-Forwarded-For: 127.0.0.1`)
+- **admin/internal**: Default creds, IP bypass headers (`X-Forwarded-For:
+  127.0.0.1`)
 - **api/api-v2**: Enumerate with kiterunner, check older unprotected versions
 - **auth/sso**: OAuth misconfigs, open redirect in `redirect_uri`
 - **upload/cdn**: CORS, path traversal, stored XSS
@@ -498,15 +538,20 @@ HIGHEST PRIORITY (crown jewel x easiest entry):
 1. **Build a CVE eval set** -- collect 5-10 prior CVEs for the target codebase
 2. **Reproduce old bugs** -- verify you can find the pattern in older code
 3. **Pattern-match forward** -- search for the same anti-pattern in current code
-4. **Focus on wide attack surfaces** -- JS engines, parsers, anything processing untrusted external input
+4. **Focus on wide attack surfaces** -- JS engines, parsers, anything processing
+   untrusted external input
 
 ## Rust/Blockchain Source Code (Hard-Won Lessons)
 
-**Panic paths: encoding vs decoding** -- `.unwrap()` on an encoding path is NOT attacker-triggerable. Only panics on deserialization/decoding of network input are exploitable.
+**Panic paths: encoding vs decoding** -- `.unwrap()` on an encoding path is NOT
+attacker-triggerable. Only panics on deserialization/decoding of network input
+are exploitable.
 
-**"Known TODO" is not a mitigation** -- A comment like `// Votes are not signed for now` doesn't mean safe.
+**"Known TODO" is not a mitigation** -- A comment like `// Votes are not signed
+for now` doesn't mean safe.
 
-**Pattern-based hunting from confirmed findings** -- If `verify_signed_vote` is broken, check `verify_signed_proposal` and `verify_commit_signature`.
+**Pattern-based hunting from confirmed findings** -- If `verify_signed_vote` is
+broken, check `verify_signed_proposal` and `verify_commit_signature`.
 
 ```bash
 # Rust dangerous patterns (network-facing)
@@ -561,10 +606,12 @@ grep -rn "TODO\|FIXME\|not signed\|not verified\|for now" --include="*.rs" | gre
 ## SSRF -- Server-Side Request Forgery
 
 - [ ] Try cloud metadata: `http://169.254.169.254/latest/meta-data/`
-- [ ] Try internal services: `http://127.0.0.1:6379/` (Redis), `:9200` (Elasticsearch), `:27017` (MongoDB)
+- [ ] Try internal services: `http://127.0.0.1:6379/` (Redis), `:9200`
+  (Elasticsearch), `:27017` (MongoDB)
 - [ ] Test all IP bypass techniques (see table below)
 - [ ] Test protocol bypass: `file://`, `dict://`, `gopher://`
-- [ ] Look in: webhook URLs, import from URL, profile picture URL, PDF generators, XML parsers
+- [ ] Look in: webhook URLs, import from URL, profile picture URL, PDF
+  generators, XML parsers
 
 ### SSRF IP Bypass Table (11 Techniques)
 
@@ -791,14 +838,17 @@ When target has AI agents with tool access, these are the 10 attack classes:
 | ASI09 | Supply chain | Compromised plugins/tools/MCP servers the AI calls |
 | ASI10 | Sensitive disclosure | AI reveals internal configs, API keys, system prompts, user data |
 
-**Triage rule:** ASI alone = Informational. Must chain to IDOR/exfil/RCE/ATO for paid bounty.
+**Triage rule:** ASI alone = Informational. Must chain to IDOR/exfil/RCE/ATO for
+paid bounty.
 
 ## Cache Poisoning / Web Cache Deception
 
-- [ ] Test `X-Forwarded-Host`, `X-Original-URL`, `X-Rewrite-URL` -- unkeyed headers reflected in response
+- [ ] Test `X-Forwarded-Host`, `X-Original-URL`, `X-Rewrite-URL` -- unkeyed
+  headers reflected in response
 - [ ] Parameter cloaking (`?param=value;poison=xss`)
 - [ ] Fat GET (body params on GET requests)
-- [ ] Web cache deception (`/account/settings.css` -- trick cache into storing private response)
+- [ ] Web cache deception (`/account/settings.css` -- trick cache into storing
+  private response)
 - [ ] Param Miner (Burp extension) -- auto-discovers unkeyed headers
 
 ## HTTP Request Smuggling
@@ -822,7 +872,9 @@ Transfer-Encoding: chunked
 SMUGGLED
 ```
 
-Frontend reads Content-Length: 13 -> sends all. Backend reads Transfer-Encoding -> sees chunk "0" = end -> "SMUGGLED" left in buffer -> next user's request poisoned.
+Frontend reads Content-Length: 13 -> sends all. Backend reads Transfer-Encoding
+-> sees chunk "0" = end -> "SMUGGLED" left in buffer -> next user's request
+poisoned.
 
 ## Android / Mobile Hunting
 
@@ -915,8 +967,10 @@ nuclei -l /tmp/subs.txt -t ~/nuclei-templates/takeovers/ -o /tmp/takeovers.txt
 ### Impact Escalation
 
 - Basic takeover: serve page under target.com subdomain -> Low/Medium
-- - Cookies: if target.com sets cookie with domain=.target.com -> credential theft -> High
-- - OAuth redirect: if sub.target.com is a registered redirect_uri -> ATO chain -> Critical
+- - Cookies: if target.com sets cookie with domain=.target.com -> credential
+  theft -> High
+- - OAuth redirect: if sub.target.com is a registered redirect_uri -> ATO chain
+  -> Critical
 - - CSP bypass: if sub.target.com is in target's CSP -> XSS anywhere -> Critical
 
 ## ATO -- Account Takeover (Complete Taxonomy)
@@ -934,7 +988,8 @@ email=victim@company.com
 
 ### Path 2: Reset Token in Referrer Leak
 
-After clicking reset link, if page loads external resources -> token in Referer header to external domain.
+After clicking reset link, if page loads external resources -> token in Referer
+header to external domain.
 
 ### Path 3: Predictable / Weak Reset Tokens
 
@@ -945,7 +1000,8 @@ ffuf -u "https://target.com/reset?token=FUZZ" -w <(seq -w 000000 999999) -fc 404
 
 ### Path 4: Token Not Expiring / Reuse
 
-Request token -> wait 2 hours -> use it -> still works? Request token #1 -> request token #2 -> use token #1 -> still works?
+Request token -> wait 2 hours -> use it -> still works? Request token #1 ->
+request token #2 -> use token #1 -> still works?
 
 ### Path 5: Email Change Without Re-Authentication
 
@@ -961,7 +1017,8 @@ Can you link an OAuth account from a different email to an existing account?
 
 ### Path 7: Session Fixation
 
-GET /login -> note Set-Cookie session=XYZ -> Log in -> does session ID change? If not = fixation.
+GET /login -> note Set-Cookie session=XYZ -> Log in -> does session ID change?
+If not = fixation.
 
 ## Cloud / Infra Misconfigs
 
@@ -1028,7 +1085,8 @@ All 7 must be YES. Any NO -> STOP.
 
 ### Q1: Can I exploit this RIGHT NOW with a real PoC?
 
-Write the exact HTTP request. If you cannot produce a working request -> KILL IT.
+Write the exact HTTP request. If you cannot produce a working request -> KILL
+IT.
 
 ### Q2: Does it affect a REAL user who took NO unusual actions?
 
@@ -1120,9 +1178,18 @@ Read your report as if you're a tired triager at 5pm on a Friday. Does it pass?
 
 # ALWAYS REJECTED -- Never Submit These
 
-Missing CSP/HSTS/security headers, missing SPF/DKIM/DMARC, GraphQL introspection alone, banner/version disclosure without working CVE exploit, clickjacking on non-sensitive pages, tabnabbing, CSV injection, CORS wildcard without credential exfil PoC, logout CSRF, self-XSS, open redirect alone, OAuth client_secret in mobile app, SSRF DNS-ping only, host header injection alone, no rate limit on non-critical forms, session not invalidated on logout, concurrent sessions, internal IP disclosure, mixed content, SSL weak ciphers, missing HttpOnly/Secure cookie flags alone, broken external links, pre-account takeover (usually), autocomplete on password fields.
+Missing CSP/HSTS/security headers, missing SPF/DKIM/DMARC, GraphQL introspection
+alone, banner/version disclosure without working CVE exploit, clickjacking on
+non-sensitive pages, tabnabbing, CSV injection, CORS wildcard without credential
+exfil PoC, logout CSRF, self-XSS, open redirect alone, OAuth client_secret in
+mobile app, SSRF DNS-ping only, host header injection alone, no rate limit on
+non-critical forms, session not invalidated on logout, concurrent sessions,
+internal IP disclosure, mixed content, SSL weak ciphers, missing HttpOnly/Secure
+cookie flags alone, broken external links, pre-account takeover (usually),
+autocomplete on password fields.
 
-**N/A hurts your validity ratio. Informative is neutral. Only submit what passes the 7-Question Gate.**
+**N/A hurts your validity ratio. Informative is neutral. Only submit what passes
+the 7-Question Gate.**
 
 ## Conditionally Valid With Chain
 
@@ -1198,7 +1265,8 @@ Fix Suggestion:
 
 - Start sentences with the impact, not the vulnerability name
 - Write like you're explaining to a smart developer, not a textbook
-- Use "I" and active voice: "I found that..." not "A vulnerability was discovered..."
+- Use "I" and active voice: "I found that..." not "A vulnerability was
+  discovered..."
 - One concrete example beats three abstract sentences
 - No em dashes, no "comprehensive/leverage/seamless/ensure"
 
@@ -1273,17 +1341,23 @@ When payout is being downgraded, use these counters:
 
 ## Learning
 
-- [PortSwigger Web Academy](https://portswigger.net/web-security) -- Free vuln labs (best)
+- [PortSwigger Web Academy](https://portswigger.net/web-security) -- Free vuln
+  labs (best)
 - [HackTricks](https://book.hacktricks.xyz) -- Attack technique reference
-- [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings) -- Payload reference
+- [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings) --
+  Payload reference
 - [Solodit](https://solodit.cyfrin.io) -- 50K+ searchable audit findings (Web3)
-- [ProjectDiscovery Chaos](https://chaos.projectdiscovery.io) -- Free subdomain datasets
+- [ProjectDiscovery Chaos](https://chaos.projectdiscovery.io) -- Free subdomain
+  datasets
 
 ## Wordlists
 
-- [SecLists](https://github.com/danielmiessler/SecLists) -- Comprehensive wordlists
-- [HowToHunt](https://github.com/KathanP19/HowToHunt) -- Step-by-step vuln hunting
-- [DefaultCreds](https://github.com/ihebski/DefaultCreds-cheat-sheet) -- Default credentials
+- [SecLists](https://github.com/danielmiessler/SecLists) -- Comprehensive
+  wordlists
+- [HowToHunt](https://github.com/KathanP19/HowToHunt) -- Step-by-step vuln
+  hunting
+- [DefaultCreds](https://github.com/ihebski/DefaultCreds-cheat-sheet) -- Default
+  credentials
 
 ## Payload Databases
 
@@ -1307,4 +1381,5 @@ curl -s https://raw.githubusercontent.com/shuvonsec/claude-bug-bounty/main/SKILL
   -o ~/.claude/skills/bug-bounty/SKILL.md
 ```
 
-Then in Claude Code, this skill loads automatically when you ask about bug bounty, recon, or vulnerability hunting.
+Then in Claude Code, this skill loads automatically when you ask about bug
+bounty, recon, or vulnerability hunting.

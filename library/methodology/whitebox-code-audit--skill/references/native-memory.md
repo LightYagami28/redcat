@@ -13,7 +13,8 @@
 - Parsers, codecs, protocol handlers
 - Media libraries, image/video/audio processors
 - Network protocol implementations
-- FFI boundaries in otherwise safe languages (Rust unsafe, Go cgo, Python C extensions)
+- FFI boundaries in otherwise safe languages (Rust unsafe, Go cgo, Python C
+  extensions)
 
 ---
 
@@ -109,7 +110,8 @@ If negative: massive positive value → OOB access
 - Shared memory access without proper synchronization
 - Lock ordering violations (deadlock → potential exploitation)
 - Signal handler races (async-signal-unsafe functions)
-- Multi-threaded object lifecycle races (object freed in one thread, used in another)
+- Multi-threaded object lifecycle races (object freed in one thread, used in
+  another)
 - Atomicity violations in state updates
 
 **Audit pattern:**
@@ -137,12 +139,17 @@ Result: Thread A acts on stale assumption
 
 Parsers are the highest-value native targets. For any parser, audit:
 
-1. **State machine correctness**: Can the parser be driven into an inconsistent state?
+1. **State machine correctness**: Can the parser be driven into an inconsistent
+   state?
 2. **Length handling**: Are all length fields validated before use?
-3. **Nesting depth**: Is there a recursion limit? Can stack overflow be triggered?
-4. **Malformed input**: What happens with truncated, overlapping, or contradictory fields?
-5. **Encoding transitions**: Unicode normalization, charset confusion, multi-byte handling
-6. **Error recovery**: Does error handling leave the parser in a corrupted state?
+3. **Nesting depth**: Is there a recursion limit? Can stack overflow be
+   triggered?
+4. **Malformed input**: What happens with truncated, overlapping, or
+   contradictory fields?
+5. **Encoding transitions**: Unicode normalization, charset confusion,
+   multi-byte handling
+6. **Error recovery**: Does error handling leave the parser in a corrupted
+   state?
 
 See `references/parsers.md` for detailed parser audit methodology.
 
@@ -173,13 +180,18 @@ Understanding the allocator is critical for exploitability assessment:
 
 When auditing Rust/Go/Python/etc. code with native components:
 
-1. **Unsafe blocks (Rust)**: Every `unsafe` block is a potential memory safety violation
-2. **cgo (Go)**: C code called from Go doesn't benefit from Go's safety guarantees
-3. **C extensions (Python)**: Reference counting errors, buffer handling, GIL assumptions
+1. **Unsafe blocks (Rust)**: Every `unsafe` block is a potential memory safety
+   violation
+2. **cgo (Go)**: C code called from Go doesn't benefit from Go's safety
+   guarantees
+3. **C extensions (Python)**: Reference counting errors, buffer handling, GIL
+   assumptions
 4. **JNI (Java)**: Memory management errors, type confusion, exception handling
-5. **P/Invoke (.NET)**: Marshaling errors, buffer size mismatches, lifetime management
+5. **P/Invoke (.NET)**: Marshaling errors, buffer size mismatches, lifetime
+   management
 
-**Key question:** Does the FFI boundary correctly translate ownership, lifetime, and error semantics between the two languages?
+**Key question:** Does the FFI boundary correctly translate ownership, lifetime,
+and error semantics between the two languages?
 
 ---
 
@@ -199,7 +211,8 @@ For each vulnerability found, assess what primitives it provides:
 
 ## Mitigation Bypass Considerations
 
-Modern systems have mitigations. Assess which are present and whether they can be bypassed:
+Modern systems have mitigations. Assess which are present and whether they can
+be bypassed:
 
 | Mitigation | Bypass Consideration |
 | --- | --- |

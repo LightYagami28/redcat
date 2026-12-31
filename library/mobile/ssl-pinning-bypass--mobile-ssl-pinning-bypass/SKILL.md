@@ -6,15 +6,21 @@ description: >-
 
 # SKILL: Mobile SSL Pinning Bypass — Expert Attack Playbook
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## 0. RELATED ROUTING
 
 Before going deep, consider loading:
 
-- [android-pentesting-tricks](../android-pentesting-tricks/SKILL.md) for broader Android testing beyond SSL bypass
-- [ios-pentesting-tricks](../ios-pentesting-tricks/SKILL.md) for broader iOS testing beyond SSL bypass
-- [api-sec](../api-sec/SKILL.md) once traffic is intercepted for API-level testing
+- [android-pentesting-tricks](../android-pentesting-tricks/SKILL.md) for broader
+  Android testing beyond SSL bypass
+- [ios-pentesting-tricks](../ios-pentesting-tricks/SKILL.md) for broader iOS
+  testing beyond SSL bypass
+- [api-sec](../api-sec/SKILL.md) once traffic is intercepted for API-level
+  testing
 
 ---
 
@@ -333,7 +339,8 @@ lldb -n TargetApp
 
 ### 4.1 Flutter
 
-Flutter uses Dart's `dart:io` library with BoringSSL underneath. Standard Frida hooks on Java/ObjC layers don't work.
+Flutter uses Dart's `dart:io` library with BoringSSL underneath. Standard Frida
+hooks on Java/ObjC layers don't work.
 
 ```javascript
 // Flutter SSL bypass — must hook BoringSSL directly

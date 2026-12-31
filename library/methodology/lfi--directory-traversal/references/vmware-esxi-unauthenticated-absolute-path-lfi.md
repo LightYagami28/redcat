@@ -1,14 +1,17 @@
 # Unauthenticated Absolute-Path LFI on Management Interfaces
 
-Technique guide for unauth LFI via direct absolute-path injection on management endpoints — illustrated with VMware ESXi EAM service.
+Technique guide for unauth LFI via direct absolute-path injection on management
+endpoints — illustrated with VMware ESXi EAM service.
 
 ---
 
 ## Overview
 
-Some mgmt endpoints accept file path as query param + return contents directly. Unsanitized → unauth attacker reads arbitrary files via absolute path.
+Some mgmt endpoints accept file path as query param + return contents directly.
+Unsanitized → unauth attacker reads arbitrary files via absolute path.
 
-No traversal sequences (`../`) needed — endpoint maps param value directly to FS path → bare absolute path (`/etc/passwd`) sufficient.
+No traversal sequences (`../`) needed — endpoint maps param value directly to FS
+path → bare absolute path (`/etc/passwd`) sufficient.
 
 **Severity:** P1 — unauth TLS private key extraction + arbitrary file read.
 
@@ -21,7 +24,9 @@ No traversal sequences (`../`) needed — endpoint maps param value directly to 
 - No auth/session required
 - Service runs as privileged process
 
-**VMware ESXi/EAM context:** ESX Agent Manager exposes `/eam/vib` on port 443. `id` param passed directly to file read with no path restriction or auth check. Enabled by default on ESXi hosts managed by vCenter.
+**VMware ESXi/EAM context:** ESX Agent Manager exposes `/eam/vib` on port 443.
+`id` param passed directly to file read with no path restriction or auth check.
+Enabled by default on ESXi hosts managed by vCenter.
 
 ---
 
@@ -75,8 +80,13 @@ Host: target.example.com
 
 ## Key Takeaways
 
-- Absolute-path injection simpler + more reliable than relative traversal — try bare absolute paths before `../`
-- Mgmt endpoints (hypervisors, appliances, monitoring) = high-value LFI targets — elevated privileges, sensitive key material
-- EAM on VMware ESXi: `/eam/vib?id=<path>` unauth by design in affected versions → trivially exploitable
-- Internet-exposed mgmt UI → mass exploit at scale with single HTTP request per host
-- Remediation: restrict path params to allowlist dir; require auth on all mgmt endpoints
+- Absolute-path injection simpler + more reliable than relative traversal — try
+  bare absolute paths before `../`
+- Mgmt endpoints (hypervisors, appliances, monitoring) = high-value LFI targets
+  — elevated privileges, sensitive key material
+- EAM on VMware ESXi: `/eam/vib?id=<path>` unauth by design in affected versions
+  → trivially exploitable
+- Internet-exposed mgmt UI → mass exploit at scale with single HTTP request per
+  host
+- Remediation: restrict path params to allowlist dir; require auth on all mgmt
+  endpoints

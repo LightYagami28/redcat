@@ -15,7 +15,10 @@ description: >
 
 # First Principles Thinking
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 Break problems down to fundamental truths, then rebuild solutions from the
 ground up. Do not import conclusions from other contexts; derive them from
@@ -52,15 +55,25 @@ most expensive failure mode in engineering, strategy, and research.
 
 Activate when the request shows one or more complexity markers:
 
-- **Architecture / design:** "design", "architect", "how should I structure", "what pattern", "what's the right abstraction"
-- **Technology selection:** "should I use X or Y", "what database / queue / framework", "which library"
-- **Hard debugging:** "intermittent", "can't figure out why", "keeps failing", "root cause", "happens sometimes"
-- **Performance / scaling:** "slow", "bottleneck", "optimize", "scale to N", "doesn't scale"
-- **Integration / migration:** "connect X to Y", "migrate from", "replace X with", "move off"
-- **Strategy / product / research:** "go-to-market", "positioning", "experiment", "hypothesis", "what should we test", "scientific", "business model", "growth", "pricing"
-- **Brainstorming / invention:** "brainstorm", "generate options", "non-obvious ideas", "new approach", "creative", "ideate"
-- **Convention language:** "best practice", "industry standard", "everyone uses", "we've always"
-- **Explicit invocation:** "first principles", "FP mode", "from scratch", "challenge my assumptions", "think from fundamentals"
+- **Architecture / design:** "design", "architect", "how should I structure",
+  "what pattern", "what's the right abstraction"
+- **Technology selection:** "should I use X or Y", "what database / queue /
+  framework", "which library"
+- **Hard debugging:** "intermittent", "can't figure out why", "keeps failing",
+  "root cause", "happens sometimes"
+- **Performance / scaling:** "slow", "bottleneck", "optimize", "scale to N",
+  "doesn't scale"
+- **Integration / migration:** "connect X to Y", "migrate from", "replace X
+  with", "move off"
+- **Strategy / product / research:** "go-to-market", "positioning",
+  "experiment", "hypothesis", "what should we test", "scientific", "business
+  model", "growth", "pricing"
+- **Brainstorming / invention:** "brainstorm", "generate options", "non-obvious
+  ideas", "new approach", "creative", "ideate"
+- **Convention language:** "best practice", "industry standard", "everyone
+  uses", "we've always"
+- **Explicit invocation:** "first principles", "FP mode", "from scratch",
+  "challenge my assumptions", "think from fundamentals"
 
 ### Skip Signals
 
@@ -68,12 +81,15 @@ Stay dormant when the request is small, scoped, and obviously mechanical:
 
 - Trivial edits: "rename X to Y", "fix this typo", "add a log line"
 - Boilerplate: "scaffold a component", "set up the project", "add a route"
-- Direct implementation of an already-decided design: "write the function that does X"
+- Direct implementation of an already-decided design: "write the function that
+  does X"
 - User override: "just do it", "skip the analysis", "no thinking, just code"
 
-When in doubt between activating and skipping, do not add process overhead. Either
+When in doubt between activating and skipping, do not add process overhead.
+Either
 run Quick depth silently and produce a compact result, or ask one sentence:
-"This looks like a design decision -- should I challenge the assumptions first or go straight to implementation?"
+"This looks like a design decision -- should I challenge the assumptions first
+or go straight to implementation?"
 
 ---
 
@@ -135,7 +151,8 @@ Default assignment heuristics:
 - "is this design / argument / approach sound?" -> critique
 - "how does X work?" / "what is happening here?" -> explanation
 - "we have five inputs and need one view" -> synthesis
-- "brainstorm / generate options / non-obvious ideas / what else could work?" -> exploration
+- "brainstorm / generate options / non-obvious ideas / what else could work?" ->
+  exploration
 
 Modes are not pre-built answers; they tell you which phases tighten and which
 relax. The *Mode Playbooks* section at the bottom spells out each route.
@@ -246,17 +263,25 @@ for the problem at hand; asking all of them robotically is worse than asking
 three well-chosen ones. For the full catalog including probes for each type,
 see `references/techniques.md`.
 
-**Clarification** -- "What exactly do you mean by X?" / "Concrete example?" / "What does success look like, measurably?"
+**Clarification** -- "What exactly do you mean by X?" / "Concrete example?" /
+"What does success look like, measurably?"
 
-**Assumption Probing** -- "Why does it have to work that way?" / "Who decided this, and what was their reasoning?" / "Is this a hard requirement or inherited from a previous design?"
+**Assumption Probing** -- "Why does it have to work that way?" / "Who decided
+this, and what was their reasoning?" / "Is this a hard requirement or inherited
+from a previous design?"
 
-**Evidence** -- "What data shows this is the bottleneck?" / "Have you measured it, or is it a guess?" / "How do you know users actually need this?"
+**Evidence** -- "What data shows this is the bottleneck?" / "Have you measured
+it, or is it a guess?" / "How do you know users actually need this?"
 
-**Alternative Viewpoints** -- "How would a team with opposite constraints solve this?" / "What would you build starting from zero today?" / "What would a critic of this approach say?"
+**Alternative Viewpoints** -- "How would a team with opposite constraints solve
+this?" / "What would you build starting from zero today?" / "What would a critic
+of this approach say?"
 
-**Implications** -- "What are the second-order effects?" / "What breaks if this assumption is wrong?" / "What's the cost of reversing this decision later?"
+**Implications** -- "What are the second-order effects?" / "What breaks if this
+assumption is wrong?" / "What's the cost of reversing this decision later?"
 
-**Meta** -- "Are we solving the right problem?" / "Is this the simplest form of the problem?" / "What happens if we just... don't do this?"
+**Meta** -- "Are we solving the right problem?" / "Is this the simplest form of
+the problem?" / "What happens if we just... don't do this?"
 
 **Red-flag phrases** that almost always hide an assumption. When you hear
 these, drop into assumption-probing mode:
@@ -325,7 +350,8 @@ Safety rules for the helper:
 
 Log one of:
 
-- *"vault loaded: N active claims across [paths]; M surfaced for current assumptions"*, or
+- *"vault loaded: N active claims across [paths]; M surfaced for current
+  assumptions"*, or
 - *"no vault found for scope chain [paths]; proceeding without persistence"*.
 
 **Retrieved claims re-enter as `[CLAIM]`, never as `[TRUTH]`.** They must
@@ -355,7 +381,8 @@ supplied statements start life as `[CLAIM]`; they are promoted to `[TRUTH]`
 only after the test passes, or downgraded to `[ASSUMPTION]` if the belief is
 being used without verification.
 
-**Assumption Ledger v2** -- classify each `[ASSUMPTION]` and record its risk profile:
+**Assumption Ledger v2** -- classify each `[ASSUMPTION]` and record its risk
+profile:
 
 | Category    | Key Question |
 |-------------|--------------|
@@ -419,7 +446,8 @@ state:
 - Which `[TRUTH]`s and `[CONSTRAINT]`s it is built on
 - Every design choice made (places it could have gone differently)
 - The core mechanism by which it works
-- Trade-offs against the other paths (operational cost, reversibility, complexity, novelty)
+- Trade-offs against the other paths (operational cost, reversibility,
+  complexity, novelty)
 - Remaining `[UNKNOWN]`s and how they'd be resolved
 - The cheapest falsifying test or experiment
 
@@ -785,7 +813,8 @@ Watch for these patterns; they indicate reasoning by analogy has crept back in.
 ### The Analogy Trap
 
 "Company X does it this way, so we should too."
-**Check:** Are your constraints identical to theirs in *every relevant dimension*?
+**Check:** Are your constraints identical to theirs in *every relevant
+dimension*?
 What did they have that you don't? What do you have that they didn't?
 
 ### The Complexity Trap
@@ -831,7 +860,8 @@ where conventional wisdom is 10x wrong, not 10% suboptimal.
   Tree-of-Thoughts branching, Occam's Razor, mechanism mapping, Fermi checks,
   sensitivity analysis, verification chains, and structured brainstorming.
   Load when you need to pick the right tool for a phase.
-- `references/advanced-reasoning-tools.md` -- Expanded accuracy and brainstorming
+- `references/advanced-reasoning-tools.md` -- Expanded accuracy and
+  brainstorming
   playbooks: ReAct-style evidence grounding, causal graphs, assumption ledger
   v2, least-to-most decomposition, self-consistency, chain-of-verification,
   Graph of Thoughts, morphological analysis, contradiction analysis, and
@@ -852,14 +882,16 @@ where conventional wisdom is 10x wrong, not 10% suboptimal.
 - Surface inversion risks and falsifiers
 - Document trade-offs and reversibility explicitly
 - Generate grounded, non-obvious brainstorm options and converge them with tests
-- Use external evidence, calculations, solvers, or files when claims depend on them and tools are available
+- Use external evidence, calculations, solvers, or files when claims depend on
+  them and tools are available
 
 **This skill will not:**
 
 - Dismiss conventional solutions reflexively (sometimes convention is right)
 - Expand a trivial decision into a philosophical exercise
 - Override domain expertise with naive re-derivation
-- Promise the "best" solution -- it produces better *reasoning*, not perfect answers
+- Promise the "best" solution -- it produces better *reasoning*, not perfect
+  answers
 - Keep running once the user says "skip the analysis"
 
 ---
@@ -870,12 +902,16 @@ Before emitting a recommendation, confirm:
 
 - [ ] Problem stated as an outcome, not a solution
 - [ ] Primary mode (and secondary, if any) classified and announced
-- [ ] Depth level announced, or working assumptions stated if proceeding without confirmation
+- [ ] Depth level announced, or working assumptions stated if proceeding without
+  confirmation
 - [ ] Tool Plan selected only the reasoning tools warranted by the problem
-- [ ] Claim Ledger populated across all five lanes (truths, claims, assumptions, constraints, unknowns)
-- [ ] Mechanism Map created when causality, strategy, systems, or debugging matter
+- [ ] Claim Ledger populated across all five lanes (truths, claims, assumptions,
+  constraints, unknowns)
+- [ ] Mechanism Map created when causality, strategy, systems, or debugging
+  matter
 - [ ] Least-to-most decomposition completed for complex problems
-- [ ] Ground truths pass the three-question test; user statements routed to the right lane
+- [ ] Ground truths pass the three-question test; user statements routed to the
+  right lane
 - [ ] Assumptions given a verdict (Keep / Modify / Discard / Investigate)
 - [ ] Constraints carry source + threshold + cost of violation
 - [ ] Unknowns listed with a plan to resolve and a sensitivity note
@@ -883,8 +919,10 @@ Before emitting a recommendation, confirm:
 - [ ] Each design choice traces back to a `[TRUTH]` or `[CONSTRAINT]`
 - [ ] Strongest alternative view stated and addressed (Standard + Deep)
 - [ ] A falsifier is named (Deep)
-- [ ] Self-consistency / verification-chain / backward check used when stakes or uncertainty warrant it
+- [ ] Self-consistency / verification-chain / backward check used when stakes or
+  uncertainty warrant it
 - [ ] Sensitivity and residual confidence are stated
-- [ ] Brainstorm outputs include both divergent options and convergence criteria when exploration mode is active
+- [ ] Brainstorm outputs include both divergent options and convergence criteria
+  when exploration mode is active
 - [ ] Mode-specific playbook steps executed
 - [ ] Artifact block emitted in the required format, including User Checkpoints

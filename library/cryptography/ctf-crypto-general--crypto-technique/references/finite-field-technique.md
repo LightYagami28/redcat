@@ -1,36 +1,46 @@
 # Finite Field Technique Reference
 
-Operations over finite fields `GF(p)` and extension fields `GF(p^k)` arise frequently when
-analyzing custom cryptographic constructions — especially secret sharing schemes, polynomial
+Operations over finite fields `GF(p)` and extension fields `GF(p^k)` arise
+frequently when
+analyzing custom cryptographic constructions — especially secret sharing
+schemes, polynomial
 commitments, and problems that present multiple field evaluations as output.
 
 ---
 
 ## Category 1: Shamir Secret Sharing Recovery
 
-Shamir's scheme represents a secret as the constant term of a random polynomial of degree `k-1`
-over `GF(p)`. Any `k` distinct evaluations allow exact reconstruction via Lagrange interpolation.
+Shamir's scheme represents a secret as the constant term of a random polynomial
+of degree `k-1`
+over `GF(p)`. Any `k` distinct evaluations allow exact reconstruction via
+Lagrange interpolation.
 
 ### 1.1 Recognizing Shamir-Style Problems
 
 **Symptoms:**
 
-- Problem provides `n` tuples `(x_i, y_i)` where `x_i` are small integers and `y_i` are large field elements.
+- Problem provides `n` tuples `(x_i, y_i)` where `x_i` are small integers and
+  `y_i` are large field elements.
 - Description mentions "shares", "threshold", or "secret splitting".
 - The prime modulus `p` is provided or easily inferred from share magnitudes.
-- Polynomial degree is stated (e.g., "any 3 shares reconstruct the secret") → degree = threshold - 1.
+- Polynomial degree is stated (e.g., "any 3 shares reconstruct the secret") →
+  degree = threshold - 1.
 
 **Disambiguation:**
 
-- If `x_i` are the indices 1, 2, ..., n with `y_i` as evaluations: direct Shamir.
-- If `y_i = f(x_i)` where `f` is defined over `GF(p)` (not ZZ): use `GF(p)` field arithmetic.
-- If `x_i` are elements of `GF(p^k)`: the polynomial is over the extension field.
+- If `x_i` are the indices 1, 2, ..., n with `y_i` as evaluations: direct
+  Shamir.
+- If `y_i = f(x_i)` where `f` is defined over `GF(p)` (not ZZ): use `GF(p)`
+  field arithmetic.
+- If `x_i` are elements of `GF(p^k)`: the polynomial is over the extension
+  field.
 
 ---
 
 ### 1.2 Sage Lagrange Interpolation
 
-Sage provides `lagrange_polynomial()` to directly recover the polynomial from shares.
+Sage provides `lagrange_polynomial()` to directly recover the polynomial from
+shares.
 
 ```python
 from sage.all import *
@@ -195,7 +205,8 @@ print(f"Key: {key.hex()}")
 
 ### 3.1 Recovering a Polynomial from Evaluations
 
-When a problem provides evaluations of a secret polynomial at known points (not necessarily a secret sharing scheme), the same interpolation technique applies.
+When a problem provides evaluations of a secret polynomial at known points (not
+necessarily a secret sharing scheme), the same interpolation technique applies.
 
 ```python
 from sage.all import *
@@ -228,15 +239,22 @@ a1 = poly[1]   # Linear coefficient
 
 ## Common Pitfalls
 
-1. **Wrong field**: If shares are computed over `GF(p)` but you use `ZZ`, interpolation will produce wrong results. Always construct `GF(p)` first.
+1. **Wrong field**: If shares are computed over `GF(p)` but you use `ZZ`,
+   interpolation will produce wrong results. Always construct `GF(p)` first.
 
-2. **Off-by-one in share indices**: Shamir often uses `x = 1, 2, ..., n` (not `0, 1, ..., n-1`). Using index 0 as a share makes `f(0)` trivially the secret — check whether the problem uses 0-indexed or 1-indexed shares.
+2. **Off-by-one in share indices**: Shamir often uses `x = 1, 2, ..., n` (not
+   `0, 1, ..., n-1`). Using index 0 as a share makes `f(0)` trivially the secret
+   — check whether the problem uses 0-indexed or 1-indexed shares.
 
-3. **Insufficient shares**: Lagrange interpolation over a degree-`k` polynomial requires exactly `k+1` points. Using fewer gives wrong results with no error.
+3. **Insufficient shares**: Lagrange interpolation over a degree-`k` polynomial
+   requires exactly `k+1` points. Using fewer gives wrong results with no error.
 
-4. **Extension field generator mismatch**: If the problem uses a specific irreducible polynomial, specify it in Sage via `GF(p^k, modulus=<poly>)`. Using a different irreducible gives a different field isomorphism.
+4. **Extension field generator mismatch**: If the problem uses a specific
+   irreducible polynomial, specify it in Sage via `GF(p^k, modulus=<poly>)`.
+   Using a different irreducible gives a different field isomorphism.
 
-5. **Integer conversion order**: When converting field elements to bytes, confirm big-endian vs. little-endian. Use `long_to_bytes` for consistency.
+5. **Integer conversion order**: When converting field elements to bytes,
+   confirm big-endian vs. little-endian. Use `long_to_bytes` for consistency.
 
 ---
 
@@ -270,7 +288,8 @@ Q5: Interpolation seems correct but decryption fails
 
 ## References and Tools
 
-- **Sage**: `GF(p)`, `GF(p^k)`, `PolynomialRing(F, 'x').lagrange_polynomial(shares)`.
+- **Sage**: `GF(p)`, `GF(p^k)`, `PolynomialRing(F,
+  'x').lagrange_polynomial(shares)`.
 - **pycryptodome**: `Crypto.Util.number.long_to_bytes` for key conversion.
 
 Load `offensive-tools/cryptography/sagemath/` for Sage execution environment.

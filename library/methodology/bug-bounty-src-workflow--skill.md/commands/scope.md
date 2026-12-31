@@ -8,10 +8,12 @@ Verify an asset is in scope before hunting or submitting a finding.
 
 ## Why This Matters
 
-Out-of-scope reports are immediately closed. Testing out-of-scope assets can get you banned.
+Out-of-scope reports are immediately closed. Testing out-of-scope assets can get
+you banned.
 Always check scope BEFORE the first request.
 
-**Real example:** City of Vienna explicitly excludes `/advuew/*`. Submitting XSS on that path = instant close.
+**Real example:** City of Vienna explicitly excludes `/advuew/*`. Submitting XSS
+on that path = instant close.
 
 ## Usage
 
@@ -116,11 +118,17 @@ Always confirm: does scope say "*.target.com" or only list production domains?
 
 ## Output
 
-**IN SCOPE:** "asset.target.com is covered by the *.target.com wildcard. Owned by TargetCorp (WHOIS confirms). No path exclusions apply. Clear to test."
+**IN SCOPE:** "asset.target.com is covered by the *.target.com wildcard. Owned
+by TargetCorp (WHOIS confirms). No path exclusions apply. Clear to test."
 
-**OUT OF SCOPE:** "target.com/admin/* is explicitly excluded in the program rules under 'Out of Scope: Internal admin panel.' Do not test. Move to a different endpoint."
+**OUT OF SCOPE:** "target.com/admin/* is explicitly excluded in the program
+rules under 'Out of Scope: Internal admin panel.' Do not test. Move to a
+different endpoint."
 
-**UNCLEAR:** "third-party.target.com appears to be a CNAME to Zendesk. This is a third-party service not owned by TargetCorp. Most programs exclude third-party services even if they're in the scope wildcard. Do not test without explicit confirmation."
+**UNCLEAR:** "third-party.target.com appears to be a CNAME to Zendesk. This is a
+third-party service not owned by TargetCorp. Most programs exclude third-party
+services even if they're in the scope wildcard. Do not test without explicit
+confirmation."
 
 ## Safe Harbor Check
 

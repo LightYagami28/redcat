@@ -2,21 +2,35 @@
 
 ## Overview
 
-Some JWT refresh flows validate each token individually for cryptographic integrity but do not verify that refresh token and access token belong to same user. Attacker who obtains any JWT access token for victim — even expired one — can pair it with their own valid refresh token to receive fresh access token issued for victim's account. Because JWT signatures remain mathematically valid after expiration, old or leaked tokens remain useful indefinitely for this attack.
+Some JWT refresh flows validate each token individually for cryptographic
+integrity but do not verify that refresh token and access token belong to same
+user. Attacker who obtains any JWT access token for victim — even expired one —
+can pair it with their own valid refresh token to receive fresh access token
+issued for victim's account. Because JWT signatures remain mathematically valid
+after expiration, old or leaked tokens remain useful indefinitely for this
+attack.
 
 ## Indicators of Vulnerability
 
-- `/auth/refresh` (or equivalent) endpoint accepts both `Authorization` header and `refresh_token` body parameter without validating their ownership relationship
-- Swapping refresh token from one test account with another's access token does not produce error
-- server response to cross-user refresh attempt returns valid access token than 401/403
-- authorization server stores no binding between refresh tokens and their associated access tokens or user IDs
-- Expired access tokens are accepted in `Authorization` header of refresh endpoint
+- `/auth/refresh` (or equivalent) endpoint accepts both `Authorization` header
+  and `refresh_token` body parameter without validating their ownership
+  relationship
+- Swapping refresh token from one test account with another's access token does
+  not produce error
+- server response to cross-user refresh attempt returns valid access token than
+  401/403
+- authorization server stores no binding between refresh tokens and their
+  associated access tokens or user IDs
+- Expired access tokens are accepted in `Authorization` header of refresh
+  endpoint
 
 ## Exploitation Methodology
 
 ### Step 1: Obtain victim's access token
 
-Acquire any JWT access token belonging to victim. Expired tokens are acceptable because signature remains cryptographically valid regardless of expiration timestamp. Sources include:
+Acquire any JWT access token belonging to victim. Expired tokens are acceptable
+because signature remains cryptographically valid regardless of expiration
+timestamp. Sources include:
 
 - Logs or analytics systems that capture authorization headers
 - Browser history, shared sessions, or exported network captures
@@ -25,7 +39,8 @@ Acquire any JWT access token belonging to victim. Expired tokens are acceptable 
 
 ### Step 2: Confirm token belongs to victim
 
-Decode JWT payload (no key needed — payload is base64url-encoded, not encrypted):
+Decode JWT payload (no key needed — payload is base64url-encoded, not
+encrypted):
 
 ```bash
 # Decode JWT payload without verification:
@@ -35,7 +50,8 @@ echo "<ACCESS_TOKEN>" | cut -d'.' -f2 | base64 -d 2>/dev/null | jq .
 
 ### Step 3: Attempt cross-user token refresh
 
-Use victim's access token in Authorization header with attacker's own refresh token in body:
+Use victim's access token in Authorization header with attacker's own refresh
+token in body:
 
 ```http
 POST /auth/refresh HTTP/1.1
@@ -131,21 +147,36 @@ curl -X POST https://auth.target.example.com/auth/refresh \
 echo "<RETURNED_TOKEN>" | cut -d'.' -f2 | base64 -d 2>/dev/null | jq '{sub,email,uid}'
 ```
 
-**EXPLOIT:** Obtain any historical access token for privileged account (admin, support, billing). Use it with your own refresh token to receive fresh privileged access token. Apply token to API endpoints requiring elevated permissions.
+**EXPLOIT:** Obtain any historical access token for privileged account (admin,
+support, billing). Use it with your own refresh token to receive fresh
+privileged access token. Apply token to API endpoints requiring elevated
+permissions.
 
 **POC progression:**
 
 1. Log in as attacker → capture `ATTACKER_REFRESH_TOKEN`
 2. Obtain `VICTIM_ACCESS_TOKEN` (expired acceptable)
-3. POST to `/auth/refresh` with victim's token in header, attacker's refresh in body
+3. POST to `/auth/refresh` with victim's token in header, attacker's refresh in
+   body
 4. Receive `NEW_VICTIM_TOKEN`
 5. Decode `NEW_VICTIM_TOKEN` — sub/email field identifies victim
-6. Call `/api/v1/admin` with `NEW_VICTIM_TOKEN` → administrative access confirmed
+6. Call `/api/v1/admin` with `NEW_VICTIM_TOKEN` → administrative access
+   confirmed
 
 ## Key Takeaways
 
-- Expired JWT access tokens retain valid cryptographic signatures. Expiration claim is semantic constraint enforced by application, not by signature itself. Any system that accepts expired tokens for any purpose (such as refresh endpoint) must still perform full authorization checks on them.
-- authorization server must store and validate relationship between refresh token and its bound user (or bound access token) server-side. Client-side or cryptographic binding alone is insufficient unless binding is verified during exchange.
-- One-time-use refresh tokens mitigate replay but do not address cross-user binding issue unless redemption also checks user identity consistency.
-- This is common JWT implementation flaw — always test cross-user token binding by creating two accounts and swapping tokens during refresh flow.
-- Severity: **P1** (account takeover) — attacker with single refresh token and any victim access token can permanently maintain access to victim's account by continuously refreshing.
+- Expired JWT access tokens retain valid cryptographic signatures. Expiration
+  claim is semantic constraint enforced by application, not by signature itself.
+  Any system that accepts expired tokens for any purpose (such as refresh
+  endpoint) must still perform full authorization checks on them.
+- authorization server must store and validate relationship between refresh
+  token and its bound user (or bound access token) server-side. Client-side or
+  cryptographic binding alone is insufficient unless binding is verified during
+  exchange.
+- One-time-use refresh tokens mitigate replay but do not address cross-user
+  binding issue unless redemption also checks user identity consistency.
+- This is common JWT implementation flaw — always test cross-user token binding
+  by creating two accounts and swapping tokens during refresh flow.
+- Severity: **P1** (account takeover) — attacker with single refresh token and
+  any victim access token can permanently maintain access to victim's account by
+  continuously refreshing.

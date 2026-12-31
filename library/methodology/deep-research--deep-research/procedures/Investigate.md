@@ -1,6 +1,7 @@
 # Investigate Workflow
 
-Full parallel research with 5 researcher agents and synthesis by the Deep Research Scientist.
+Full parallel research with 5 researcher agents and synthesis by the Deep
+Research Scientist.
 
 ## Voice Notification
 
@@ -11,19 +12,25 @@ curl -s -X POST http://localhost:8888/notify \
   > /dev/null 2>&1 &
 ```
 
-Running the **Investigate** workflow in the **deep-research** skill to research unfamiliar technology...
+Running the **Investigate** workflow in the **deep-research** skill to research
+unfamiliar technology...
 
 ## Prerequisites
 
-- Technology name and version (e.g., "FusionAuth v1.47", "React Markdown v9", "Salesforce Aura")
-- Context: why this technology was detected (tech-fingerprint finding, passive detection, header observation)
-- Optional: specific questions to answer (e.g., "What auth bypass patterns exist?", "What are the default admin endpoints?")
+- Technology name and version (e.g., "FusionAuth v1.47", "React Markdown v9",
+  "Salesforce Aura")
+- Context: why this technology was detected (tech-fingerprint finding, passive
+  detection, header observation)
+- Optional: specific questions to answer (e.g., "What auth bypass patterns
+  exist?", "What are the default admin endpoints?")
 
 ## Execution
 
 ### Step 1: Formulate Research Queries
 
-Before launching researchers, use deep thinking to generate targeted queries for each lane. Generic queries produce generic results. Queries must be specific to the technology AND the security context.
+Before launching researchers, use deep thinking to generate targeted queries for
+each lane. Generic queries produce generic results. Queries must be specific to
+the technology AND the security context.
 
 **Example for "FusionAuth v1.47":**
 
@@ -37,7 +44,8 @@ Before launching researchers, use deep thinking to generate targeted queries for
 
 ### Step 2: Launch 5 Researcher Agents in Parallel
 
-Launch ALL researchers in a single message using the Agent tool. Each researcher gets one focused lane.
+Launch ALL researchers in a single message using the Agent tool. Each researcher
+gets one focused lane.
 
 **Agent 1 — Exploit Intelligence Researcher:**
 
@@ -162,22 +170,32 @@ Focus on TRUST BOUNDARIES — where one component trusts another's output withou
 
 ### Step 4: Deep Research Scientist Synthesis
 
-After results arrive, synthesize into the Technical Briefing format defined in SKILL.md.
+After results arrive, synthesize into the Technical Briefing format defined in
+SKILL.md.
 
 **Synthesis priorities:**
 
-1. **Cross-lane confirmation**: If exploit intelligence AND prior disclosures both flag the same attack vector, it's HIGH confidence and HIGH priority
-2. **Spec vs implementation**: If RFC researcher found a MUST requirement and vendor docs show the feature is optional/configurable, that's a HIGH priority test
-3. **Default-insecure patterns**: If vendor hardening guide says "disable X in production" and architecture researcher confirms X is enabled by default, that's MEDIUM-HIGH priority
-4. **Novel attack surface**: If only one researcher flagged something but with a credible source (CVE, official advisory), it's MEDIUM priority and worth testing
-5. **Gaps in knowledge**: If a research lane returned nothing, note what we DON'T know — this is as important as what we do know
+1. **Cross-lane confirmation**: If exploit intelligence AND prior disclosures
+   both flag the same attack vector, it's HIGH confidence and HIGH priority
+2. **Spec vs implementation**: If RFC researcher found a MUST requirement and
+   vendor docs show the feature is optional/configurable, that's a HIGH priority
+   test
+3. **Default-insecure patterns**: If vendor hardening guide says "disable X in
+   production" and architecture researcher confirms X is enabled by default,
+   that's MEDIUM-HIGH priority
+4. **Novel attack surface**: If only one researcher flagged something but with a
+   credible source (CVE, official advisory), it's MEDIUM priority and worth
+   testing
+5. **Gaps in knowledge**: If a research lane returned nothing, note what we
+   DON'T know — this is as important as what we do know
 
 **Do NOT:**
 
 - Fabricate findings that no researcher returned
 - Include URLs without verification
 - Rate everything as high priority — force-rank and justify
-- Produce a literature review — every finding must end with "test this specific thing"
+- Produce a literature review — every finding must end with "test this specific
+  thing"
 
 ### Step 5: URL Verification
 
@@ -247,4 +265,6 @@ Return a compact summary to the caller (director or intelligence-analyst):
 
 ## Done
 
-Technical briefing produced and written to disk. The director should include it in all specialist briefs targeting this technology. High-priority attack vectors should be dispatched immediately.
+Technical briefing produced and written to disk. The director should include it
+in all specialist briefs targeting this technology. High-priority attack vectors
+should be dispatched immediately.

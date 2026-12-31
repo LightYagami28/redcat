@@ -26,13 +26,16 @@ license: Apache-2.0
 
 ## When to Use
 
-- When developing custom malware or establishing covert persistence during a red team engagement where standard executable drops are heavily monitored and blocked by AV/EDR.
+- When developing custom malware or establishing covert persistence during a red
+  team engagement where standard executable drops are heavily monitored and
+  blocked by AV/EDR.
 - To execute unbacked payloads in memory covertly.
 
 ## Prerequisites
 
 - Active engagement with a defended target environment (EDR/AV present)
-- Understanding of the target's security stack (Defender, CrowdStrike, Carbon Black, etc.)
+- Understanding of the target's security stack (Defender, CrowdStrike, Carbon
+  Black, etc.)
 - Payload development framework (msfvenom, Cobalt Strike, custom tooling)
 - Test environment matching the target OS/EDR for pre-engagement validation
 
@@ -135,5 +138,7 @@ Recommendations:
 
 ## References
 
-- MITRE ATT&CK: [Process Injection: Process Hollowing](https://attack.mitre.org/techniques/T1055/012/)
-- Tenable: [Understanding Process Hollowing](https://www.tenable.com/blog/understanding-process-hollowing)
+- MITRE ATT&CK: [Process Injection: Process
+  Hollowing](https://attack.mitre.org/techniques/T1055/012/)
+- Tenable: [Understanding Process
+  Hollowing](https://www.tenable.com/blog/understanding-process-hollowing)

@@ -12,10 +12,15 @@ description: >-
 
 Before going deep, consider loading:
 
-- [linux-privilege-escalation](../linux-privilege-escalation/SKILL.md) once you've broken out of restrictions and need to escalate
-- [container-escape-techniques](../container-escape-techniques/SKILL.md) when security mechanisms are container-specific (seccomp profiles, AppArmor docker-default)
-- [linux-lateral-movement](../linux-lateral-movement/SKILL.md) after bypassing restrictions for pivoting
-- [cmdi-command-injection](../cmdi-command-injection/SKILL.md) when the restriction is on command execution from a web application context
+- [linux-privilege-escalation](../linux-privilege-escalation/SKILL.md) once
+  you've broken out of restrictions and need to escalate
+- [container-escape-techniques](../container-escape-techniques/SKILL.md) when
+  security mechanisms are container-specific (seccomp profiles, AppArmor
+  docker-default)
+- [linux-lateral-movement](../linux-lateral-movement/SKILL.md) after bypassing
+  restrictions for pivoting
+- [cmdi-command-injection](../cmdi-command-injection/SKILL.md) when the
+  restriction is on command execution from a web application context
 
 ---
 
@@ -196,7 +201,9 @@ ps auxZ 2>/dev/null | grep unconfined
 aa-status | grep complain
 ```
 
-Common AppArmor profile gaps: `/proc/self/fd/*` access, abstract Unix sockets, interpreter-based execution (python scripts bypass binary restrictions), and newly created paths.
+Common AppArmor profile gaps: `/proc/self/fd/*` access, abstract Unix sockets,
+interpreter-based execution (python scripts bypass binary restrictions), and
+newly created paths.
 
 ---
 
@@ -264,9 +271,12 @@ gcc -m32 -static -o exploit32 exploit.c
 
 ### 5.3 Allowed Syscall Abuse & Kernel Bugs
 
-Allowed syscalls to abuse creatively: `sendmsg/recvmsg` (pass FDs between processes), `mmap/mprotect` (executable memory), `process_vm_readv/writev` (cross-process memory).
+Allowed syscalls to abuse creatively: `sendmsg/recvmsg` (pass FDs between
+processes), `mmap/mprotect` (executable memory), `process_vm_readv/writev`
+(cross-process memory).
 
-Known seccomp kernel bugs: CVE-2019-2054 (ptrace bypass), io_uring bypassed seccomp entirely (pre-5.12). Check `uname -r` and compare.
+Known seccomp kernel bugs: CVE-2019-2054 (ptrace bypass), io_uring bypassed
+seccomp entirely (pre-5.12). Check `uname -r` and compare.
 
 ---
 

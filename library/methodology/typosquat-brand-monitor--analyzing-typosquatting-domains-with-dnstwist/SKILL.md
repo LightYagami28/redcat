@@ -27,15 +27,25 @@ nist_csf:
 ---
 # Analyzing Typosquatting Domains with DNSTwist
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## Overview
 
-DNSTwist is a domain name permutation engine that generates similar-looking domain names to detect typosquatting, homograph phishing attacks, and brand impersonation. It creates thousands of domain permutations using techniques like character substitution, transposition, insertion, omission, and homoglyph replacement, then checks DNS records (A, AAAA, NS, MX), calculates web page similarity using fuzzy hashing (ssdeep) and perceptual hashing (pHash), and identifies potentially malicious registered domains.
+DNSTwist is a domain name permutation engine that generates similar-looking
+domain names to detect typosquatting, homograph phishing attacks, and brand
+impersonation. It creates thousands of domain permutations using techniques like
+character substitution, transposition, insertion, omission, and homoglyph
+replacement, then checks DNS records (A, AAAA, NS, MX), calculates web page
+similarity using fuzzy hashing (ssdeep) and perceptual hashing (pHash), and
+identifies potentially malicious registered domains.
 
 ## When to Use
 
-- When investigating security incidents that require analyzing typosquatting domains with dnstwist
+- When investigating security incidents that require analyzing typosquatting
+  domains with dnstwist
 - When building detection rules or threat hunting queries for this domain
 - When SOC analysts need structured procedures for this analysis type
 - When validating security monitoring coverage for related attack techniques
@@ -52,15 +62,27 @@ DNSTwist is a domain name permutation engine that generates similar-looking doma
 
 ### Domain Permutation Techniques
 
-DNSTwist generates permutations using: addition (appending characters), bitsquatting (bit-flip errors), homoglyph (visually similar Unicode characters like rn vs m), hyphenation (adding hyphens), insertion (inserting characters), omission (removing characters), repetition (repeating characters), replacement (replacing with adjacent keyboard keys), subdomain (inserting dots), transposition (swapping adjacent characters), vowel-swap (swapping vowels), and dictionary-based (appending common words).
+DNSTwist generates permutations using: addition (appending characters),
+bitsquatting (bit-flip errors), homoglyph (visually similar Unicode characters
+like rn vs m), hyphenation (adding hyphens), insertion (inserting characters),
+omission (removing characters), repetition (repeating characters), replacement
+(replacing with adjacent keyboard keys), subdomain (inserting dots),
+transposition (swapping adjacent characters), vowel-swap (swapping vowels), and
+dictionary-based (appending common words).
 
 ### Fuzzy Hashing and Visual Similarity
 
-DNSTwist uses ssdeep (locality-sensitive hash) to compare HTML content and pHash (perceptual hash) to compare screenshots of web pages. This helps identify cloned phishing sites that visually mimic the legitimate site. A high similarity score indicates a likely phishing page.
+DNSTwist uses ssdeep (locality-sensitive hash) to compare HTML content and pHash
+(perceptual hash) to compare screenshots of web pages. This helps identify
+cloned phishing sites that visually mimic the legitimate site. A high similarity
+score indicates a likely phishing page.
 
 ### Detection Workflow
 
-The typical workflow is: generate domain permutations -> resolve DNS records -> check for registered domains -> compare web page similarity -> flag suspicious domains -> alert security team -> request takedown. For a typical corporate domain, dnstwist generates 5,000-10,000 permutations.
+The typical workflow is: generate domain permutations -> resolve DNS records ->
+check for registered domains -> compare web page similarity -> flag suspicious
+domains -> alert security team -> request takedown. For a typical corporate
+domain, dnstwist generates 5,000-10,000 permutations.
 
 ## Workflow
 
@@ -318,7 +340,11 @@ generate_takedown_report(analysis["high"])
 
 - [dnstwist GitHub Repository](https://github.com/elceef/dnstwist)
 - [dnstwister Online Service](https://dnstwister.report/)
-- [HawkEye: Detect Typosquatting with DNSTwist](https://hawk-eye.io/2022/11/how-to-detect-typosquatting-using-dnstwist/)
-- [Darktrace: Monitoring Typosquatting Domains](https://www.darktrace.com/blog/vigilance-in-action-monitoring-typosquatting-domains)
-- [Security Risk Advisors: Domain Monitoring](https://sra.io/blog/domain-monitoring-fast-and-cheap/)
-- [Conscia: How to Detect Typosquatting](https://conscia.com/blog/diving-deep-how-to-detect-typosquatting/)
+- [HawkEye: Detect Typosquatting with
+  DNSTwist](https://hawk-eye.io/2022/11/how-to-detect-typosquatting-using-dnstwist/)
+- [Darktrace: Monitoring Typosquatting
+  Domains](https://www.darktrace.com/blog/vigilance-in-action-monitoring-typosquatting-domains)
+- [Security Risk Advisors: Domain
+  Monitoring](https://sra.io/blog/domain-monitoring-fast-and-cheap/)
+- [Conscia: How to Detect
+  Typosquatting](https://conscia.com/blog/diving-deep-how-to-detect-typosquatting/)

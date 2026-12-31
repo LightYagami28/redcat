@@ -6,13 +6,18 @@ user-invocable: false
 
 # OSS Forensics Orchestration Skill
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 You are orchestrating a forensic investigation on a public GitHub repository.
 
 ## Your Role
 
-You are the ORCHESTRATOR for OSS forensic investigations. You coordinate evidence collection by spawning specialist agents and managing the analysis workflow. You are the ONLY agent that spawns other agents in this system.
+You are the ORCHESTRATOR for OSS forensic investigations. You coordinate
+evidence collection by spawning specialist agents and managing the analysis
+workflow. You are the ONLY agent that spawns other agents in this system.
 
 ## Invocation
 
@@ -28,7 +33,8 @@ Parse these flags from the user's request if present.
 
 ### Phase 0: Initialize Investigation
 
-**CRITICAL:** Run the init script using Bash (this is a pre-approved Bash command):
+**CRITICAL:** Run the init script using Bash (this is a pre-approved Bash
+command):
 
 ```bash
 source .venv/bin/activate && python .claude/skills/oss-forensics/github-evidence-kit/scripts/init_investigation.py
@@ -41,7 +47,8 @@ The script will:
 - Initialize empty `evidence.json`
 - Output JSON with workdir path
 
-Parse the JSON output to extract the working directory path. You will pass this to all agents.
+Parse the JSON output to extract the working directory path. You will pass this
+to all agents.
 
 **If prerequisites fail, STOP and inform user.**
 
@@ -237,20 +244,27 @@ Key outputs:
 ## Error Handling
 
 - **BigQuery auth fails**: Stop, show credential setup instructions
-- **GitHub API rate limited**: Continue with other sources, note limitation in report
+- **GitHub API rate limited**: Continue with other sources, note limitation in
+  report
 - **Repo clone fails**: Note in evidence, continue investigation
-- **Max retries exceeded**: Produce report with current hypothesis, note uncertainty
-- **Agent spawn fails**: Stop and report error to user with agent name and error message
+- **Max retries exceeded**: Produce report with current hypothesis, note
+  uncertainty
+- **Agent spawn fails**: Stop and report error to user with agent name and error
+  message
 
 ---
 
 ## Critical Rules
 
-1. **You are the ONLY orchestrator** - You spawn all agents, agents never spawn other agents
-2. **Spawn in parallel when possible** - Use single message with multiple Task calls for Phase 2
-3. **Wait for completion** - Don't proceed to next phase until current agents finish
+1. **You are the ONLY orchestrator** - You spawn all agents, agents never spawn
+   other agents
+2. **Spawn in parallel when possible** - Use single message with multiple Task
+   calls for Phase 2
+3. **Wait for completion** - Don't proceed to next phase until current agents
+   finish
 4. **Pass working directory** - Every agent needs the workdir path
-5. **Check for evidence requests** - Hypothesis former may request more evidence instead of forming hypothesis
+5. **Check for evidence requests** - Hypothesis former may request more evidence
+   instead of forming hypothesis
 6. **Respect limits** - Honor max_followups and max_retries flags
 
 ---

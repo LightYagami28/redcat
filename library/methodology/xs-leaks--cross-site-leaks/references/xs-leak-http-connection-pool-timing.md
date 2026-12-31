@@ -4,12 +4,18 @@
 
 ## Overview
 
-Browsers enforce ~6 simultaneous connections per origin under HTTP/1. Saturate 5 with attacker-controlled slow requests → 6th probe request (sent with victim credentials) queues and waits. Queue wait time = server processing time for victim's request → leaks auth state, record existence, query results. No vulnerability in target application needed — browser-level side-channel. HTTP/2 multiplexing eliminates attack surface.
+Browsers enforce ~6 simultaneous connections per origin under HTTP/1. Saturate 5
+with attacker-controlled slow requests → 6th probe request (sent with victim
+credentials) queues and waits. Queue wait time = server processing time for
+victim's request → leaks auth state, record existence, query results. No
+vulnerability in target application needed — browser-level side-channel. HTTP/2
+multiplexing eliminates attack surface.
 
 ## Indicators of Vulnerability
 
 - Target serves authenticated endpoints over HTTP/1 (not HTTP/2)
-- Target returns meaningfully different response times for authenticated vs. unauthenticated, or present vs. absent records
+- Target returns meaningfully different response times for authenticated vs.
+  unauthenticated, or present vs. absent records
 - Victim's browser is Chrome or Safari (Firefox mitigated)
 - Session cookies not `SameSite=Strict` → cross-origin fetch carries credentials
 
@@ -19,7 +25,8 @@ Browsers enforce ~6 simultaneous connections per origin under HTTP/1. Saturate 5
 
 Candidates:
 
-- Authenticated vs. unauthenticated: authenticated hits DB, unauthenticated redirects immediately
+- Authenticated vs. unauthenticated: authenticated hits DB, unauthenticated
+  redirects immediately
 - Record-present vs. absent: lookup endpoint only queries DB on match
 
 Measure response time difference. Larger gap = more reliable.
@@ -67,7 +74,8 @@ if (duration > THRESHOLD_MS) {
 }
 ```
 
-5 controlled requests establish fixed baseline; only variable = victim's request processing time.
+5 controlled requests establish fixed baseline; only variable = victim's request
+processing time.
 
 ### Step 5: Multiple Measurements for Reliability
 
@@ -117,10 +125,14 @@ Attacker cannot read response body (no-CORS). Only timing observable.
 
 **What this enables:**
 
-- **Auth state detection**: determine if victim logged into target while visiting attacker page
-- **Record existence inference**: probe whether specific records exist for victim based on DB query timing
-- **Conditional data presence**: search endpoints → found vs. not-found via response time
-- **Cross-origin user tracking**: identify visitors simultaneously authenticated to target service
+- **Auth state detection**: determine if victim logged into target while
+  visiting attacker page
+- **Record existence inference**: probe whether specific records exist for
+  victim based on DB query timing
+- **Conditional data presence**: search endpoints → found vs. not-found via
+  response time
+- **Cross-origin user tracking**: identify visitors simultaneously authenticated
+  to target service
 
 ### HTTP/1 vs HTTP/2 Applicability
 
@@ -129,7 +141,8 @@ Attacker cannot read response body (no-CORS). Only timing observable.
 | HTTP/1.1 | Yes | 6-connection limit strictly enforced; requests queue |
 | HTTP/2 | No | Connection multiplexing; all streams share one connection |
 
-Confirm HTTP protocol: DevTools Network tab → Protocol column. `http/1.1` = applicable.
+Confirm HTTP protocol: DevTools Network tab → Protocol column. `http/1.1` =
+applicable.
 
 ### Browser Status
 
@@ -141,8 +154,12 @@ Confirm HTTP protocol: DevTools Network tab → Protocol column. `http/1.1` = ap
 
 ## Key Takeaways
 
-- HTTP/1 connection pool = unintended cross-origin side-channel: queue wait time leaks server processing time to unprivileged cross-origin page.
-- No application vulnerability needed — only absence of HTTP/2 and timing-distinguishable endpoint.
-- `SameSite=Lax` doesn't prevent if probe triggered by top-level nav; `SameSite=Strict` blocks credential forwarding.
+- HTTP/1 connection pool = unintended cross-origin side-channel: queue wait time
+  leaks server processing time to unprivileged cross-origin page.
+- No application vulnerability needed — only absence of HTTP/2 and
+  timing-distinguishable endpoint.
+- `SameSite=Lax` doesn't prevent if probe triggered by top-level nav;
+  `SameSite=Strict` blocks credential forwarding.
 - Low reliability per trial; improves with repeated measurement and averaging.
-- Mitigations: HTTP/2 (eliminates attack surface); `SameSite=Strict` cookies; `Cross-Origin-Resource-Policy: same-origin`.
+- Mitigations: HTTP/2 (eliminates attack surface); `SameSite=Strict` cookies;
+  `Cross-Origin-Resource-Policy: same-origin`.

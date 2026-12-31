@@ -7,7 +7,8 @@ description: Docker container escape and privilege escalation techniques. Use th
 
 Google how to solve the problem before giving up.
 
-A comprehensive guide for escaping Docker containers and escalating privileges to the host system.
+A comprehensive guide for escaping Docker containers and escalating privileges
+to the host system.
 
 ## When to Use This Skill
 
@@ -22,7 +23,8 @@ Use this skill when:
 
 ## Quick Start
 
-1. **Enumerate first** - Run the enumeration script to understand your container's security posture
+1. **Enumerate first** - Run the enumeration script to understand your
+   container's security posture
 2. **Check for easy wins** - Docker socket, privileged mode, host namespaces
 3. **Try capability-based escapes** - Check for dangerous capabilities
 4. **Use CVE exploits** - If applicable to your container runtime
@@ -36,7 +38,8 @@ Before attempting escapes, understand your container's security configuration.
 Several tools can help enumerate container configurations:
 
 - **linPEAS**: Can enumerate containers and find escape vectors
-- **CDK (Container-Diagnostic-Kit)**: Enumerates containers and attempts automatic escapes
+- **CDK (Container-Diagnostic-Kit)**: Enumerates containers and attempts
+  automatic escapes
 - **amicontained**: Shows container privileges and escape possibilities
 - **deepce**: Enumerates and escapes from containers
 - **grype**: Finds CVEs in installed software
@@ -289,7 +292,11 @@ The following scripts are available in the `scripts/` directory:
 
 ## References
 
-- [Trail of Bits: Understanding Docker Container Escapes](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
-- [CVE-2022-0492 Analysis](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
-- [Privileged Container Escape](https://ajxchapman.github.io/containers/2020/11/19/privileged-container-escape.html)
-- [Container Escape Cheat Sheet](https://0xn3va.gitbook.io/cheat-sheets/container/escaping/)
+- [Trail of Bits: Understanding Docker Container
+  Escapes](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
+- [CVE-2022-0492
+  Analysis](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
+- [Privileged Container
+  Escape](https://ajxchapman.github.io/containers/2020/11/19/privileged-container-escape.html)
+- [Container Escape Cheat
+  Sheet](https://0xn3va.gitbook.io/cheat-sheets/container/escaping/)

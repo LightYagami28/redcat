@@ -1,6 +1,7 @@
 # AxScript API Reference
 
-Load when writing or debugging AxScript bridge calls, UI definitions, commands, menus, or events in `.axs` files.
+Load when writing or debugging AxScript bridge calls, UI definitions, commands,
+menus, or events in `.axs` files.
 
 ---
 
@@ -566,7 +567,8 @@ sub.addSeparator();
 
 ### Registration targets
 
-All session/browser/download/task add-functions accept: `(item, agents[], os[], listeners[])`
+All session/browser/download/task add-functions accept: `(item, agents[], os[],
+listeners[])`
 except where noted.
 
 | Function | Context | Handler signature |

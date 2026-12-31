@@ -2,7 +2,8 @@
 
 ## tshark Equivalents
 
-tshark is the CLI version of Wireshark — richer protocol dissection than tcpdump, same PCAP format.
+tshark is the CLI version of Wireshark — richer protocol dissection than
+tcpdump, same PCAP format.
 
 ```bash
 sudo apt install tshark wireshark-common
@@ -213,7 +214,8 @@ mergecap -w merged.pcap capture1.pcap capture2.pcap capture3.pcap
 
 ## BPF vs Wireshark Display Filters
 
-BPF (tcpdump) filters at capture time; Wireshark/tshark display filters work post-capture on decoded data.
+BPF (tcpdump) filters at capture time; Wireshark/tshark display filters work
+post-capture on decoded data.
 
 | Intent | BPF (tcpdump) | Display filter (tshark -Y) |
 | -------- | --------------- | -------------------------- |
@@ -225,4 +227,5 @@ BPF (tcpdump) filters at capture time; Wireshark/tshark display filters work pos
 | Source IP | `src host 1.2.3.4` | `ip.src == 1.2.3.4` |
 | Payload content | (limited) | `frame contains "flag{"` |
 
-Use BPF for live capture (performance critical); use display filters for post-capture investigation.
+Use BPF for live capture (performance critical); use display filters for
+post-capture investigation.

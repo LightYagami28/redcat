@@ -1,17 +1,23 @@
 # WebKit CSP Violation Event Redirect URI Leakage
 
-CVE: CVE-2021-30682 (CSP documentURI leak), CVE-2021-30888 (CORS fetch error leak)
+CVE: CVE-2021-30682 (CSP documentURI leak), CVE-2021-30888 (CORS fetch error
+leak)
 Fixed: Safari/WebKit May 2021 (CVE-2021-30682), late 2021 (CVE-2021-30888)
 
 ## Overview
 
-WebKit set `SecurityPolicyViolationEvent.documentURI` to final redirect destination instead of original request URL (violates W3C CSP spec). OAuth/SSO flows passing auth codes/tokens in redirect URLs → attacker page silently steals them → account takeover. All iOS browsers affected (Apple mandates WebKit on iOS); Safari on macOS affected.
+WebKit set `SecurityPolicyViolationEvent.documentURI` to final redirect
+destination instead of original request URL (violates W3C CSP spec). OAuth/SSO
+flows passing auth codes/tokens in redirect URLs → attacker page silently steals
+them → account takeover. All iOS browsers affected (Apple mandates WebKit on
+iOS); Safari on macOS affected.
 
 ---
 
 ## Indicators of Vulnerability
 
-- Target uses OAuth/SSO: auth server (`auth.target.example.com`) redirects to callback on different origin (`target.example.com/callback`)
+- Target uses OAuth/SSO: auth server (`auth.target.example.com`) redirects to
+  callback on different origin (`target.example.com/callback`)
 - Redirect carries secrets: `?code=`, `#access_token=`, `?token=`
 - User base on Safari (macOS) or any iOS browser
 - No PKCE (`code_challenge`/`code_verifier` absent)
@@ -39,9 +45,13 @@ WebKit set `SecurityPolicyViolationEvent.documentURI` to final redirect destinat
 9. Attacker exchanges AUTH_CODE for access token → account takeover
 ```
 
-**ITP bypass**: WebKit ITP blocks third-party fetch without prior user interaction → require click before fetch. Workaround: present convincing UI element.
+**ITP bypass**: WebKit ITP blocks third-party fetch without prior user
+interaction → require click before fetch. Workaround: present convincing UI
+element.
 
-**User-Agent bypass**: After disclosure, some targets detected Safari via UA. On iOS, "Desktop Site" mode in Chrome changes UA while still using WebKit; `<a ping>` substitutable for `fetch`.
+**User-Agent bypass**: After disclosure, some targets detected Safari via UA. On
+iOS, "Desktop Site" mode in Chrome changes UA while still using WebKit; `<a
+ping>` substitutable for `fetch`.
 
 ### Example Requests and Responses
 
@@ -91,7 +101,9 @@ SecurityPolicyViolationEvent {
 }
 ```
 
-**Affected flows**: OAuth auth code, OAuth implicit, SSO redirect, SAML assertion redirect, any auth mechanism passing secrets through cross-origin redirect URLs.
+**Affected flows**: OAuth auth code, OAuth implicit, SSO redirect, SAML
+assertion redirect, any auth mechanism passing secrets through cross-origin
+redirect URLs.
 
 ---
 
@@ -205,9 +217,17 @@ fetch('https://oauth.target.example.com/authorize?client_id=TEST&redirect_uri=ht
 
 ## Key Takeaways
 
-- WebKit deviated from W3C CSP spec: `SecurityPolicyViolationEvent.documentURI` should show original request URL; WebKit showed redirect destination → leaked tokens in redirect URI.
-- iOS = total population: Apple mandates WebKit on iOS → Chrome, Firefox, Edge on iOS equally affected.
-- OAuth flows structurally exposed: auth code and implicit flows routinely pass secrets through redirect URLs; any cross-origin redirect = leak point on vulnerable WebKit.
-- PKCE is primary mitigation: server enforcing PKCE → stolen code unusable without `code_verifier`.
-- Two independent channels: CVE-2021-30682 (CSP violation) and CVE-2021-30888 (CORS fetch error) — both must be patched.
-- `response_mode=form_post` prevents leak: tokens delivered via POST body, not URL → neither variant works.
+- WebKit deviated from W3C CSP spec: `SecurityPolicyViolationEvent.documentURI`
+  should show original request URL; WebKit showed redirect destination → leaked
+  tokens in redirect URI.
+- iOS = total population: Apple mandates WebKit on iOS → Chrome, Firefox, Edge
+  on iOS equally affected.
+- OAuth flows structurally exposed: auth code and implicit flows routinely pass
+  secrets through redirect URLs; any cross-origin redirect = leak point on
+  vulnerable WebKit.
+- PKCE is primary mitigation: server enforcing PKCE → stolen code unusable
+  without `code_verifier`.
+- Two independent channels: CVE-2021-30682 (CSP violation) and CVE-2021-30888
+  (CORS fetch error) — both must be patched.
+- `response_mode=form_post` prevents leak: tokens delivered via POST body, not
+  URL → neither variant works.

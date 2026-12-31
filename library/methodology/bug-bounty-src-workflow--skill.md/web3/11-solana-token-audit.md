@@ -5,11 +5,13 @@ description: Solana SPL token and program security audit reference. Covers mint 
 
 # SOLANA TOKEN SECURITY — SPL Token & Program Vulnerabilities
 
-Solana meme coins are architecturally different from EVM tokens. Instead of a single contract, you audit:
+Solana meme coins are architecturally different from EVM tokens. Instead of a
+single contract, you audit:
 
 - **SPL Token mint** (authority fields)
 - **Token-2022 extensions** (transfer hooks, permanent delegates, etc.)
-- **Program instructions** (Anchor/native — the logic that interacts with the token)
+- **Program instructions** (Anchor/native — the logic that interacts with the
+  token)
 - **Metadata** (Metaplex — name, symbol, image, mutability)
 - **DEX integration** (Raydium, Orca, Meteora, Jupiter routing)
 
@@ -19,7 +21,8 @@ This file covers Solana-specific attack vectors that don't exist on EVM.
 
 ## 1. SPL TOKEN AUTHORITY CHECKLIST
 
-Every SPL token has four authority fields. Each retained authority = a rug vector.
+Every SPL token has four authority fields. Each retained authority = a rug
+vector.
 
 ### Authority Matrix
 
@@ -79,7 +82,8 @@ grep -rn "AuthorityType::FreezeAccount" src/ --include="*.rs"
 
 ## 2. TOKEN-2022 EXTENSION RISKS
 
-Token-2022 (SPL Token 2022) adds extensions that create NEW rug vectors not possible with legacy SPL tokens.
+Token-2022 (SPL Token 2022) adds extensions that create NEW rug vectors not
+possible with legacy SPL tokens.
 
 ### Extension Risk Matrix
 
@@ -172,7 +176,8 @@ grep -rn "spl_token_2022\|token_2022\|Token2022" src/ --include="*.rs"
 
 ## 3. PUMP.FUN BONDING CURVE ANALYSIS
 
-pump.fun is the dominant Solana meme coin launchpad. Understanding its bonding curve = understanding 90% of Solana meme coin launches.
+pump.fun is the dominant Solana meme coin launchpad. Understanding its bonding
+curve = understanding 90% of Solana meme coin launches.
 
 ### How pump.fun Works
 
@@ -326,7 +331,8 @@ grep -rn "meteora\|dlmm\|DLMM\|dynamic_amm" src/ --include="*.rs"
 
 ## 5. JUPITER ROUTING EXPLOITS
 
-Jupiter is Solana's dominant aggregator. Meme coin attacks can exploit Jupiter's routing.
+Jupiter is Solana's dominant aggregator. Meme coin attacks can exploit Jupiter's
+routing.
 
 ### Attack Vectors
 
@@ -359,7 +365,8 @@ grep -rn "get_quote\|swap_exact\|route_plan" src/ --include="*.rs"
 
 ## 6. PDA AUTHORITY PATTERNS
 
-Program Derived Addresses (PDAs) are Solana's way of giving programs authority over accounts. Hidden authority via PDA = hidden control.
+Program Derived Addresses (PDAs) are Solana's way of giving programs authority
+over accounts. Hidden authority via PDA = hidden control.
 
 ### Attack Vector: Authority Transferred to Upgradeable Program PDA
 
@@ -417,7 +424,8 @@ grep -rn "invoke_signed\|CpiContext::new_with_signer" src/ --include="*.rs"
 
 ## 7. ANCHOR PROGRAM VULNERABILITIES (Token-Specific)
 
-Most Solana token programs use the Anchor framework. Common Anchor bugs in token contexts:
+Most Solana token programs use the Anchor framework. Common Anchor bugs in token
+contexts:
 
 ### Missing Signer Checks
 
@@ -511,4 +519,5 @@ Quick-fire checklist for any Solana meme coin:
 
 ---
 
--> NEXT: [12-dex-lp-attacks.md](12-dex-lp-attacks.md) — DEX & LP manipulation attack patterns
+-> NEXT: [12-dex-lp-attacks.md](12-dex-lp-attacks.md) — DEX & LP manipulation
+attack patterns

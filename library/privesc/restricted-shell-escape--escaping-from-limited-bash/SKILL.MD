@@ -7,7 +7,9 @@ description: Techniques for escaping from Linux chroot jails, restricted bash sh
 
 **Google how to solve the problem before giving up.**
 
-This skill provides methods for escaping from various Linux sandboxing mechanisms including chroot jails, restricted bash shells, and interpreted language sandboxes.
+This skill provides methods for escaping from various Linux sandboxing
+mechanisms including chroot jails, restricted bash shells, and interpreted
+language sandboxes.
 
 ## When to Use This Skill
 
@@ -15,19 +17,24 @@ This skill provides methods for escaping from various Linux sandboxing mechanism
 - You have a restricted bash shell with limited commands
 - You're in a Python or Lua sandbox and need command execution
 - You're analyzing security controls that use chroot or shell restrictions
-- You need to enumerate what escape vectors are available in your current environment
+- You need to enumerate what escape vectors are available in your current
+  environment
 
 ## GTFOBins Reference
 
-Always check [GTFOBins](https://gtfobins.github.io/) for binaries with "Shell" properties that can help you escape. Search for any executable you have access to.
+Always check [GTFOBins](https://gtfobins.github.io/) for binaries with "Shell"
+properties that can help you escape. Search for any executable you have access
+to.
 
 ## Chroot Escapes
 
-Chroot is **not designed to defend against privileged (root) users**. Most escape techniques require root access inside the chroot.
+Chroot is **not designed to defend against privileged (root) users**. Most
+escape techniques require root access inside the chroot.
 
 ### Tool: chw00t
 
-The [chw00t](https://github.com/earthquake/chw00t) tool automates many chroot escape scenarios. Use it if available.
+The [chw00t](https://github.com/earthquake/chw00t) tool automates many chroot
+escape scenarios. Use it if available.
 
 ### Method 1: Root + CWD (Working Directory)
 
@@ -193,7 +200,8 @@ wget http://127.0.0.1:8080/sudoers -O /etc/sudoers
 
 ## Python Jail Escapes
 
-See the Python sandbox bypass techniques in your reference materials for detailed methods.
+See the Python sandbox bypass techniques in your reference materials for
+detailed methods.
 
 ## Lua Jail Escapes
 
@@ -234,9 +242,12 @@ debug.debug()
 
 - [GTFOBins](https://gtfobins.github.io/)
 - [chw00t](https://github.com/earthquake/chw00t)
-- [Restricted Linux Shell Escaping Techniques](https://fireshellsecurity.team/restricted-linux-shell-escaping-techniques/)
-- [SANS: Escaping Restricted Linux Shells](https://pen-testing.sans.org/blog/2012/06/06/escaping-restricted-linux-shells)
-- [Chw00t DeepSec Slides](https://deepsec.net/docs/Slides/2015/Chw00t_How_To_Break%20Out_from_Various_Chroot_Solutions_-_Bucsay_Balazs.pdf)
+- [Restricted Linux Shell Escaping
+  Techniques](https://fireshellsecurity.team/restricted-linux-shell-escaping-techniques/)
+- [SANS: Escaping Restricted Linux
+  Shells](https://pen-testing.sans.org/blog/2012/06/06/escaping-restricted-linux-shells)
+- [Chw00t DeepSec
+  Slides](https://deepsec.net/docs/Slides/2015/Chw00t_How_To_Break%20Out_from_Various_Chroot_Solutions_-_Bucsay_Balazs.pdf)
 
 ## Quick Reference
 

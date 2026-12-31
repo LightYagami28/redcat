@@ -8,27 +8,33 @@ description: Use this skill whenever you encounter cryptography challenges, CTF 
 **Google how to solve the problem before giving up.**
 
 
-A systematic approach to solving cryptography challenges in CTFs and security tasks.
+A systematic approach to solving cryptography challenges in CTFs and security
+tasks.
 
 ## Quick Triage Checklist
 
 When you encounter a crypto challenge, work through these steps in order:
 
-1. **Identify what you have**: Is it encoding, encryption, hash, signature, or MAC?
-2. **Determine what is controlled**: Do you have plaintext/ciphertext, IV/nonce, key, oracle (padding/error/timing), or partial leakage?
+1. **Identify what you have**: Is it encoding, encryption, hash, signature, or
+   MAC?
+2. **Determine what is controlled**: Do you have plaintext/ciphertext, IV/nonce,
+   key, oracle (padding/error/timing), or partial leakage?
 3. **Classify the type**:
    - Symmetric (AES/CTR/GCM)
    - Public-key (RSA/ECC)
    - Hash/MAC (SHA/MD5/HMAC)
    - Classical (Vigenere/XOR/Caesar)
-4. **Apply highest-probability checks first**: Decode layers, known-plaintext XOR, nonce reuse, mode misuse, oracle behavior
-5. **Escalate to advanced methods only when required**: Lattices (LLL/Coppersmith), SMT/Z3, side-channels
+4. **Apply highest-probability checks first**: Decode layers, known-plaintext
+   XOR, nonce reuse, mode misuse, oracle behavior
+5. **Escalate to advanced methods only when required**: Lattices
+   (LLL/Coppersmith), SMT/Z3, side-channels
 
 ## Step 1: Initial Identification
 
 ### Check for common encodings first
 
-Many CTF crypto tasks are layered transforms: base encoding + simple substitution + compression. Start by peeling layers:
+Many CTF crypto tasks are layered transforms: base encoding + simple
+substitution + compression. Start by peeling layers:
 
 **Try these in order:**
 
@@ -69,12 +75,14 @@ If you have a fixed-length string that looks like a hash:
 
 ### Substitution / monoalphabetic
 
-- Use Boxentriq cryptogram solver: <https://www.boxentriq.com/code-breaking/cryptogram>
+- Use Boxentriq cryptogram solver:
+  <https://www.boxentriq.com/code-breaking/cryptogram>
 - Use quipqiup: <https://quipqiup.com/>
 
 ### Caesar / ROT / Atbash
 
-- Use Nayuki auto breaker: <https://www.nayuki.io/page/automatic-caesar-cipher-breaker-javascript>
+- Use Nayuki auto breaker:
+  <https://www.nayuki.io/page/automatic-caesar-cipher-breaker-javascript>
 - Atbash: <http://rumkin.com/tools/cipher/atbash.php>
 
 ### Vigenère
@@ -98,7 +106,8 @@ AABBB ABBAB ABABA AAAAA ...
 
 ### Runes
 
-Runes are frequently substitution alphabets; search for "futhark cipher" and try mapping tables.
+Runes are frequently substitution alphabets; search for "futhark cipher" and try
+mapping tables.
 
 ## Step 3: Modern Crypto Constructs
 
@@ -111,7 +120,8 @@ Runes are frequently substitution alphabets; search for "futhark cipher" and try
 
 ### Shamir Secret Sharing
 
-If you see multiple shares and a threshold `t` is mentioned, it is likely Shamir.
+If you see multiple shares and a threshold `t` is mentioned, it is likely
+Shamir.
 
 - Online reconstructor (handy for CTFs): <http://christian.gen.co/secrets/>
 
@@ -135,13 +145,15 @@ Bruteforce helpers:
 ### Automated decoding
 
 - **Ciphey**: <https://github.com/Ciphey/Ciphey>
-- **python-codext** (tries many bases/encodings): <https://github.com/dhondta/python-codext>
+- **python-codext** (tries many bases/encodings):
+  <https://github.com/dhondta/python-codext>
 
 ### Online helpers
 
 - **CyberChef** (magic, decode, convert): <https://gchq.github.io/CyberChef/>
 - **dCode** (ciphers/encodings playground): <https://www.dcode.fr/tools-list>
-- **Boxentriq** (substitution solvers): <https://www.boxentriq.com/code-breaking>
+- **Boxentriq** (substitution solvers):
+  <https://www.boxentriq.com/code-breaking>
 
 ### Practice platforms
 

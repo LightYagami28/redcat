@@ -1,8 +1,11 @@
 # Linux syscall dispatch internals (x86-64 focus)
 
-Load when designing low-level tool dispatcher strategies (vDSO, libc, direct syscalls) and handling telemetry impacts.
+Load when designing low-level tool dispatcher strategies (vDSO, libc, direct
+syscalls) and handling telemetry impacts.
 
-For low-level tooling, where the `syscall` instruction executes from is operationally important. Kernel-side telemetry can attribute origin differently depending on whether dispatch comes from vDSO, libc, or your own text section.
+For low-level tooling, where the `syscall` instruction executes from is
+operationally important. Kernel-side telemetry can attribute origin differently
+depending on whether dispatch comes from vDSO, libc, or your own text section.
 
 ## x86-64 syscall ABI invariants
 
@@ -13,18 +16,21 @@ Register contract:
 - `r10`, `r8`, `r9` = args 4-6
 - return value in `rax` (`< 0` means `-errno`)
 
-Critical detail: `syscall` clobbers `rcx` and `r11`. This is why arg4 is passed in `r10` and not `rcx`.
+Critical detail: `syscall` clobbers `rcx` and `r11`. This is why arg4 is passed
+in `r10` and not `rcx`.
 
 ## Dispatch source patterns
 
 Common practical modes:
 
-- **vDSO gadget dispatch**: call into a `SYSCALL;RET` sequence (`0F 05 C3`) found in `linux-vdso.so.1`
+- **vDSO gadget dispatch**: call into a `SYSCALL;RET` sequence (`0F 05 C3`)
+  found in `linux-vdso.so.1`
 - **libc gadget fallback**: same gadget pattern from mapped libc text
 - **direct asm syscall**: issue `syscall` from your own trampoline code
 - **runtime raw syscall fallback**: language runtime wrapper path
 
-Each mode can differ in observed origin/fingerprint profile while still reaching the same kernel syscall path.
+Each mode can differ in observed origin/fingerprint profile while still reaching
+the same kernel syscall path.
 
 ## Robust fallback chain design
 
@@ -43,7 +49,8 @@ Useful defensive wrapper habits:
 
 - Return fast on zero-length buffers in `read` and `write`
 - For string syscalls like `openat`, ensure explicit NUL termination
-- For syscalls writing kernel-side structs (for example `pipe2`), use correctly sized raw buffers and convert explicitly
+- For syscalls writing kernel-side structs (for example `pipe2`), use correctly
+  sized raw buffers and convert explicitly
 - Normalize negative returns into `errno` at wrapper boundaries
 
 ## Telemetry and troubleshooting implications

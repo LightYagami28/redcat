@@ -14,24 +14,39 @@ metadata:
 
 以下参考资料**按需加载**，根据 Phase 2 识别出的挑战类型选择对应文件：
 
-- 服务端注入（SQLi/SSTI/LFI/XXE/SSRF） → [references/server-side.md](references/server-side.md)
-- 服务端执行（命令注入/RCE/文件上传/CRLF） → [references/server-side-exec.md](references/server-side-exec.md)
-- 服务端高级（Race Condition/HTTP走私/缓存投毒） → [references/server-side-advanced.md](references/server-side-advanced.md)
-- 反序列化（PHP/Java/Python/Node/.NET） → [references/server-side-deser.md](references/server-side-deser.md)
-- 认证与访问（密码/MFA/OAuth/IDOR/逻辑漏洞） → [references/auth-and-access.md](references/auth-and-access.md)
+- 服务端注入（SQLi/SSTI/LFI/XXE/SSRF） →
+  [references/server-side.md](references/server-side.md)
+- 服务端执行（命令注入/RCE/文件上传/CRLF） →
+  [references/server-side-exec.md](references/server-side-exec.md)
+- 服务端高级（Race Condition/HTTP走私/缓存投毒） →
+  [references/server-side-advanced.md](references/server-side-advanced.md)
+- 反序列化（PHP/Java/Python/Node/.NET） →
+  [references/server-side-deser.md](references/server-side-deser.md)
+- 认证与访问（密码/MFA/OAuth/IDOR/逻辑漏洞） →
+  [references/auth-and-access.md](references/auth-and-access.md)
 - JWT 攻击（none/弱密钥/JWK注入/算法混淆） → [references/auth-jwt.md](references/auth-jwt.md)
-- 认证基础设施（LDAP/Kerberos/SAML/证书） → [references/auth-infra.md](references/auth-infra.md)
-- 客户端（XSS/CSP绕过/DOM/CSS注入） → [references/client-side.md](references/client-side.md)
-- 客户端高级（Unicode折叠XSS/CSS字体外泄/CSP nonce绕过/postMessage） → [references/client-side-advanced.md](references/client-side-advanced.md)
-- Node.js 与原型链污染 → [references/node-and-prototype.md](references/node-and-prototype.md)
+- 认证基础设施（LDAP/Kerberos/SAML/证书） →
+  [references/auth-infra.md](references/auth-infra.md)
+- 客户端（XSS/CSP绕过/DOM/CSS注入） →
+  [references/client-side.md](references/client-side.md)
+- 客户端高级（Unicode折叠XSS/CSS字体外泄/CSP nonce绕过/postMessage） →
+  [references/client-side-advanced.md](references/client-side-advanced.md)
+- Node.js 与原型链污染 →
+  [references/node-and-prototype.md](references/node-and-prototype.md)
 - CVE 利用集（Log4Shell/Gitea/Grafana等） → [references/cves.md](references/cves.md)
 - Web3/区块链（Solidity/重入/闪电贷） → [references/web3.md](references/web3.md)
-- 服务端注入2（XXE深入/GraphQL利用/变量注入） → [references/server-side-2.md](references/server-side-2.md)
-- 服务端执行2（OPcache webshell/disable_functions绕过/LD_PRELOAD） → [references/server-side-exec-2.md](references/server-side-exec-2.md)
-- 服务端高级2（SSRF→Docker/Rogue MySQL/URL解析差异/LaTeX RCE） → [references/server-side-advanced-2.md](references/server-side-advanced-2.md)
-- SQLi 深入（二阶注入/Shift-JIS编码/PCRE回溯绕WAF/QR码注入） → [references/sql-injection.md](references/sql-injection.md)
-- Web 实战笔记(常见陷阱/调试技巧/快速判断) → [references/field-notes.md](references/field-notes.md)
-- HTTP 响应分析技巧 → [references/response-analysis.md](references/response-analysis.md)
+- 服务端注入2（XXE深入/GraphQL利用/变量注入） →
+  [references/server-side-2.md](references/server-side-2.md)
+- 服务端执行2（OPcache webshell/disable_functions绕过/LD_PRELOAD） →
+  [references/server-side-exec-2.md](references/server-side-exec-2.md)
+- 服务端高级2（SSRF→Docker/Rogue MySQL/URL解析差异/LaTeX RCE） →
+  [references/server-side-advanced-2.md](references/server-side-advanced-2.md)
+- SQLi 深入（二阶注入/Shift-JIS编码/PCRE回溯绕WAF/QR码注入） →
+  [references/sql-injection.md](references/sql-injection.md)
+- Web 实战笔记(常见陷阱/调试技巧/快速判断) →
+  [references/field-notes.md](references/field-notes.md)
+- HTTP 响应分析技巧 →
+  [references/response-analysis.md](references/response-analysis.md)
 - Flag 提取方法论 → [references/flag-extraction.md](references/flag-extraction.md)
 
 ---
@@ -94,7 +109,8 @@ CTF Web 挑战和真实渗透测试有本质区别：目标明确（拿 flag）�
 
 ## Phase 2.5: CSRF-Safe 登录流程（关键！）
 
-很多 Web 应用（DVWA、WordPress 等）的登录表单带有 CSRF token（`user_token`、`csrf_token`、`_token` 等隐藏字段）。**如果不在同一个 session 内先 GET 获取 token 再 POST 提交，即使密码正确也会登录失败。**
+很多 Web 应用（DVWA、WordPress 等）的登录表单带有 CSRF token（`user_token`、`csrf_token`、`_token`
+等隐藏字段）。**如果不在同一个 session 内先 GET 获取 token 再 POST 提交，即使密码正确也会登录失败。**
 
 ### 正确流程（http_request 已自动管理 Cookie）
 
@@ -110,7 +126,8 @@ CTF Web 挑战和真实渗透测试有本质区别：目标明确（拿 flag）�
 
 ### 常见陷阱
 
-- **每次请求新 session** — 如果 GET 和 POST 不在同一 session，token 校验必然失败（服务端 token 绑定 session）
+- **每次请求新 session** — 如果 GET 和 POST 不在同一 session，token 校验必然失败（服务端 token 绑定
+  session）
 - **token 名称不固定** — 可能是 `user_token`、`csrf_token`、`_token`、`csrfmiddlewaretoken`
 - **token 在 meta 标签里** — `<meta name="csrf-token" content="...">`，不一定在 form 里
 - **登录后要改配置**（如 DVWA 安全级别）— 必须用同一 session 继续操作，否则改完就丢

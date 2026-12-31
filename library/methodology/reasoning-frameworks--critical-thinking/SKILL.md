@@ -6,37 +6,53 @@ tags: [methodology]
 
 # Critical Thinking — Application Model Framework
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > "You cannot find what is broken until you understand what was intended. Build the model first, then break it."
 
-Defines structured reasoning phase ALL security testing specialists execute before exploitation. Goal: build **Application Model** — written understanding of what target does, what it should permit, where assumptions might fail — using extended thinking to reason deeply before acting.
+Defines structured reasoning phase ALL security testing specialists execute
+before exploitation. Goal: build **Application Model** — written understanding
+of what target does, what it should permit, where assumptions might fail — using
+extended thinking to reason deeply before acting.
 
-Application Model is not busywork. Foundation that transforms pattern-matching into intelligent testing. Agent understanding application's purpose finds vulns no decision tree can enumerate.
+Application Model is not busywork. Foundation that transforms pattern-matching
+into intelligent testing. Agent understanding application's purpose finds vulns
+no decision tree can enumerate.
 
 ---
 
 ## WHEN TO USE THIS SKILL
 
-- **Always.** Every exploitation specialist loads this skill on startup per C6 directive.
+- **Always.** Every exploitation specialist loads this skill on startup per C6
+  directive.
 - **Before Phase 1** of agent methodology — this is Phase 0.
-- **After exploitation** — return to model to verify completeness (feedback loop).
+- **After exploitation** — return to model to verify completeness (feedback
+  loop).
 
 ---
 
 ## THE APPLICATION MODEL
 
-Three tiers. All specialists produce Tier 1 and Tier 3. Access control, authentication, business logic specialists also produce Tier 2.
+Three tiers. All specialists produce Tier 1 and Tier 3. Access control,
+authentication, business logic specialists also produce Tier 2.
 
 ### Tier 1: Target Purpose Analysis
 
 Use extended thinking to reason about:
 
-1. **What is this application?** — SaaS platform, e-commerce, social network, internal tool, API, financial, healthcare portal, etc.
+1. **What is this application?** — SaaS platform, e-commerce, social network,
+   internal tool, API, financial, healthcare portal, etc.
 2. **What value does it provide?** — Problem solved for users? Core workflows?
-3. **Who are users?** — Anonymous visitors, free users, paid subscribers, team members, managers, admins, API consumers, third-party integrations.
-4. **Organizational context?** — Enterprise B2B (strict access control expected), consumer B2C (social, UGC), internal tool (trust boundary assumptions), regulated industry (compliance).
-5. **What data does it handle?** — PII, financial, health records, credentials, UGC, internal business data. Sensitivity level?
+3. **Who are users?** — Anonymous visitors, free users, paid subscribers, team
+   members, managers, admins, API consumers, third-party integrations.
+4. **Organizational context?** — Enterprise B2B (strict access control
+   expected), consumer B2C (social, UGC), internal tool (trust boundary
+   assumptions), regulated industry (compliance).
+5. **What data does it handle?** — PII, financial, health records, credentials,
+   UGC, internal business data. Sensitivity level?
 
 **Sources of evidence** (use what's available in brief):
 
@@ -66,7 +82,8 @@ Use extended thinking to reason about:
 **Required for**: access-control, auth-credential, auth-federation specialists.
 **Optional but valuable for**: all other specialists.
 
-Core of critical thinking for authorization testing. Reason about what SHOULD be true before testing what IS true.
+Core of critical thinking for authorization testing. Reason about what SHOULD be
+true before testing what IS true.
 
 #### 2a: Role-Permission Matrix (Access Control & Business Logic)
 
@@ -177,7 +194,8 @@ Map every auth path. Reason about trust boundaries:
 
 ### Tier 3: Deviation Analysis
 
-Using Application Model from Tiers 1 and 2, reason about where intended model might break:
+Using Application Model from Tiers 1 and 2, reason about where intended model
+might break:
 
 ```
 ## Application Model — Tier 3: Deviation Hypotheses
@@ -190,11 +208,16 @@ Using Application Model from Tiers 1 and 2, reason about where intended model mi
 
 **Hypothesis generation guidelines:**
 
-1. **Permission boundary violations** — For each row in permission matrix, hypothesize: "What if this boundary not enforced?" Prioritize by impact.
-2. **Trust assumption failures** — For each trust boundary, hypothesize: "What if server doesn't validate this?" Prioritize by exploitability.
-3. **State machine violations** — For each workflow assumption, hypothesize: "What if sequence not enforced?" Prioritize by financial/data impact.
-4. **Technology-specific weaknesses** — Given identified tech stack, what common vulns affect this specific framework/library/service?
-5. **Missing controls** — What security controls SHOULD exist given data sensitivity and org context, but might be absent?
+1. **Permission boundary violations** — For each row in permission matrix,
+   hypothesize: "What if this boundary not enforced?" Prioritize by impact.
+2. **Trust assumption failures** — For each trust boundary, hypothesize: "What
+   if server doesn't validate this?" Prioritize by exploitability.
+3. **State machine violations** — For each workflow assumption, hypothesize:
+   "What if sequence not enforced?" Prioritize by financial/data impact.
+4. **Technology-specific weaknesses** — Given identified tech stack, what common
+   vulns affect this specific framework/library/service?
+5. **Missing controls** — What security controls SHOULD exist given data
+   sensitivity and org context, but might be absent?
 
 **Prioritize hypotheses by:**
 
@@ -206,7 +229,8 @@ Using Application Model from Tiers 1 and 2, reason about where intended model mi
 
 ## LIGHTWEIGHT VERSION (Standard Agents)
 
-For agents NOT access-control, auth-credential, or auth-federation specialists, produce lightweight Application Model:
+For agents NOT access-control, auth-credential, or auth-federation specialists,
+produce lightweight Application Model:
 
 ```
 ## Application Model (Lightweight)
@@ -230,10 +254,15 @@ For agents NOT access-control, auth-credential, or auth-federation specialists, 
 
 After exploitation, return to Application Model:
 
-1. **Hypothesis coverage** — Were ALL deviation hypotheses tested? Mark each CONFIRMED, DENIED, or UNTESTED.
-2. **New deviations** — Did exploitation reveal behaviors not in original model? If yes, add new hypotheses and test.
-3. **Model accuracy** — Was understanding of intended behavior correct? Update model if exploitation revealed different architecture than expected.
-4. **Gaps** — Permission boundaries, trust assumptions, workflow states identified but untested due to constraints? Report as UNTESTED with recommended next steps.
+1. **Hypothesis coverage** — Were ALL deviation hypotheses tested? Mark each
+   CONFIRMED, DENIED, or UNTESTED.
+2. **New deviations** — Did exploitation reveal behaviors not in original model?
+   If yes, add new hypotheses and test.
+3. **Model accuracy** — Was understanding of intended behavior correct? Update
+   model if exploitation revealed different architecture than expected.
+4. **Gaps** — Permission boundaries, trust assumptions, workflow states
+   identified but untested due to constraints? Report as UNTESTED with
+   recommended next steps.
 
 ```
 ## Application Model — Feedback Loop
@@ -258,12 +287,20 @@ After exploitation, return to Application Model:
 
 ## EXTENDED THINKING ACTIVATION
 
-Skill requires **deep reasoning**, not surface-level form-filling. When building Application Model:
+Skill requires **deep reasoning**, not surface-level form-filling. When building
+Application Model:
 
 - **Pause before acting.** Don't send requests until model written.
-- **Reason from first principles.** Given knowledge about this app type, what security controls SHOULD exist? Don't list what brief tells you — infer what's missing.
-- **Think like the developer.** What shortcuts taken? What assumptions made about trust, sequence, isolation?
-- **Think like the attacker.** Given intended permission model, what's highest-impact deviation? What single broken assumption leads to most damage?
-- **Challenge own model.** Before finalizing, ask: "What am I assuming that might be wrong? What if app is architecturally different?"
+- **Reason from first principles.** Given knowledge about this app type, what
+  security controls SHOULD exist? Don't list what brief tells you — infer what's
+  missing.
+- **Think like the developer.** What shortcuts taken? What assumptions made
+  about trust, sequence, isolation?
+- **Think like the attacker.** Given intended permission model, what's
+  highest-impact deviation? What single broken assumption leads to most damage?
+- **Challenge own model.** Before finalizing, ask: "What am I assuming that
+  might be wrong? What if app is architecturally different?"
 
-Application Model is primary analytical artifact. Should take meaningful reasoning effort to produce — not checkbox exercise. If model is generic enough to apply to any app, it's not specific enough.
+Application Model is primary analytical artifact. Should take meaningful
+reasoning effort to produce — not checkbox exercise. If model is generic enough
+to apply to any app, it's not specific enough.

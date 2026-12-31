@@ -22,7 +22,8 @@
 
 ## References
 
-- RFC 8628 — OAuth 2.0 Device Authorization Grant: <https://datatracker.ietf.org/doc/html/rfc8628>
+- RFC 8628 — OAuth 2.0 Device Authorization Grant:
+  <https://datatracker.ietf.org/doc/html/rfc8628>
 - MITRE ATT&CK T1528: <https://attack.mitre.org/techniques/T1528/>
 - NIST CSF 2.0: <https://www.nist.gov/cyberframework>
 - Mandiant M-Trends: <https://cloud.google.com/security/resources/m-trends>

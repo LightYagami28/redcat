@@ -2,14 +2,17 @@
 
 ## Overview
 
-PostgREST = standalone web server exposing PostgreSQL as RESTful API. Without RLS/granular role permissions, attackers query arbitrary tables/columns via URI path + `select` param → full DB exfiltration: credentials, session tokens, PII.
+PostgREST = standalone web server exposing PostgreSQL as RESTful API. Without
+RLS/granular role permissions, attackers query arbitrary tables/columns via URI
+path + `select` param → full DB exfiltration: credentials, session tokens, PII.
 
 ## Indicators of Vulnerability
 
 - `X-Client-Info: postgrest-js/0.35.0` (or similar) header
 - URI pattern `/pg/<table_name>?select=*`
 - Response bodies = raw PostgreSQL JSON arrays
-- Errors leak table existence: `{"code":"42501","message":"permission denied for table <name>"}`
+- Errors leak table existence: `{"code":"42501","message":"permission denied for
+  table <name>"}`
 - Requests reference DB views directly (e.g., `vw_` prefix)
 
 ## Exploitation
@@ -80,11 +83,16 @@ GET /pg/orders?select=id,user:users(id,email)
 - `api_keys`/`secrets` — credentials for lateral movement
 - `payments`/`transactions` — financial data, PII
 
-**POC** — extract small sample (own account/limited rows) proving unauthorized access.
+**POC** — extract small sample (own account/limited rows) proving unauthorized
+access.
 
 ## Key Takeaways
 
-- PostgREST enforces via PostgreSQL roles + RLS. Overly broad grants or missing RLS → any user queries restricted data
-- Column-level access may succeed when `SELECT *` denied — always test individual columns
-- P1 if session tokens/credentials/hashes accessible; P3 if non-sensitive metadata only
-- Fix: enable RLS on all tables, restrict role grants to minimum columns, use views to limit exposure
+- PostgREST enforces via PostgreSQL roles + RLS. Overly broad grants or missing
+  RLS → any user queries restricted data
+- Column-level access may succeed when `SELECT *` denied — always test
+  individual columns
+- P1 if session tokens/credentials/hashes accessible; P3 if non-sensitive
+  metadata only
+- Fix: enable RLS on all tables, restrict role grants to minimum columns, use
+  views to limit exposure

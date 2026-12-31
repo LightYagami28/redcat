@@ -7,17 +7,22 @@ description: Windows Print Spooler security hardening and PrintNightmare vulnera
 
 > Google how to solve the problem before giving up.
 
-This skill helps you assess, detect, and remediate Print Spooler vulnerabilities on Windows systems, including the PrintNightmare family of CVEs and related exploits.
+This skill helps you assess, detect, and remediate Print Spooler vulnerabilities
+on Windows systems, including the PrintNightmare family of CVEs and related
+exploits.
 
 ## When to use this skill
 
 Use this skill when:
-- You need to check if a Windows system is vulnerable to PrintNightmare or SpoolFool
+- You need to check if a Windows system is vulnerable to PrintNightmare or
+  SpoolFool
 - You want to harden a Windows system against Print Spooler attacks
-- You need to disable the Print Spooler service (especially on Domain Controllers)
+- You need to disable the Print Spooler service (especially on Domain
+  Controllers)
 - You're investigating suspicious Print Spooler activity
 - You need to create detection rules for Print Spooler exploitation
-- You're asked about CVE-2021-1675, CVE-2021-34527, CVE-2021-34481, or CVE-2022-21999
+- You're asked about CVE-2021-1675, CVE-2021-34527, CVE-2021-34481, or
+  CVE-2022-21999
 
 ## Quick Actions
 
@@ -73,10 +78,12 @@ New-ItemProperty -Path 'HKLM:\Software\Policies\Microsoft\Windows NT\Printers\Po
 
 Monitor these events for Print Spooler exploitation:
 
-- **Event ID 808** in `Microsoft-Windows-PrintService/Operational`: "The print spooler failed to load a plug-in module"
+- **Event ID 808** in `Microsoft-Windows-PrintService/Operational`: "The print
+  spooler failed to load a plug-in module"
 - **Event ID 1102** in Security log: Audit policy changes
 - **Sysmon Event ID 7**: Image loaded by `spoolsv.exe`
-- **Sysmon Event ID 11/23**: File write/delete in `C:\Windows\System32\spool\drivers\*`
+- **Sysmon Event ID 11/23**: File write/delete in
+  `C:\Windows\System32\spool\drivers\*`
 
 ### Process Lineage Alerts
 
@@ -167,4 +174,5 @@ Use the bundled scripts for automated remediation:
 
 ---
 
-**Note**: Always test hardening changes in a non-production environment first. Disabling the Print Spooler will break local and network printing functionality.
+**Note**: Always test hardening changes in a non-production environment first.
+Disabling the Print Spooler will break local and network printing functionality.

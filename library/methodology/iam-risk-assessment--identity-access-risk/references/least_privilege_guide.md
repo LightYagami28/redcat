@@ -35,7 +35,8 @@ and `least_privilege_suggestion` fields in findings.
 ```
 
 **Tool**: Use AWS Access Analyzer to identify which S3 actions are actually used
-by the role over the last 90 days: `aws accessanalyzer get-generated-policy --job-id <id>`
+by the role over the last 90 days: `aws accessanalyzer get-generated-policy
+--job-id <id>`
 
 ---
 
@@ -66,13 +67,15 @@ by the role over the last 90 days: `aws accessanalyzer get-generated-policy --jo
 }
 ```
 
-This prevents PassRole escalation while still allowing the legitimate Lambda deployment use case.
+This prevents PassRole escalation while still allowing the legitimate Lambda
+deployment use case.
 
 ---
 
 ## Principle 3: Use Permission Boundaries for Developer Roles
 
-Permission boundaries cap the maximum permissions a role can have, even if directly
+Permission boundaries cap the maximum permissions a role can have, even if
+directly
 attached policies are overprivileged.
 
 ```json
@@ -88,7 +91,8 @@ attached policies are overprivileged.
 }
 ```
 
-**Use case**: Developers need to create IAM roles for Lambda functions but must not
+**Use case**: Developers need to create IAM roles for Lambda functions but must
+not
 be able to create roles with admin permissions.
 
 ---
@@ -140,7 +144,8 @@ For sensitive operations, require MFA even if the user is already authenticated.
 }
 ```
 
-**Note**: Add this as a Service Control Policy (SCP) at the AWS Organization level
+**Note**: Add this as a Service Control Policy (SCP) at the AWS Organization
+level
 to enforce MFA across all accounts for sensitive actions.
 
 ---

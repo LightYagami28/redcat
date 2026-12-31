@@ -29,7 +29,8 @@ sudo pacman -S jdk17-openjdk
 brew install openjdk@17
 ```
 
-After installation on macOS, follow the symlink instructions printed by Homebrew, or add to your shell profile:
+After installation on macOS, follow the symlink instructions printed by
+Homebrew, or add to your shell profile:
 
 ```bash
 export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
@@ -46,7 +47,8 @@ java -version
 
 ## jadx
 
-jadx is the Java decompiler used to convert APK/JAR/AAR files to readable Java source.
+jadx is the Java decompiler used to convert APK/JAR/AAR files to readable Java
+source.
 
 ### Option 1: GitHub Releases (recommended)
 
@@ -86,7 +88,11 @@ jadx --version
 
 ## Fernflower / Vineflower (optional, recommended)
 
-Fernflower is the JetBrains Java decompiler. It produces better output than jadx on complex Java constructs, lambdas, and generics. [Vineflower](https://github.com/Vineflower/vineflower) is the actively maintained community fork with published releases — prefer it over upstream Fernflower.
+Fernflower is the JetBrains Java decompiler. It produces better output than jadx
+on complex Java constructs, lambdas, and generics.
+[Vineflower](https://github.com/Vineflower/vineflower) is the actively
+maintained community fork with published releases — prefer it over upstream
+Fernflower.
 
 ### Option 1: Vineflower from GitHub Releases (recommended)
 
@@ -194,7 +200,8 @@ bundletool version
 
 ### apktool
 
-Useful for decoding resources (XML layouts, drawables) that jadx sometimes handles poorly.
+Useful for decoding resources (XML layouts, drawables) that jadx sometimes
+handles poorly.
 
 ```bash
 # Ubuntu/Debian
@@ -235,7 +242,10 @@ adb pull /data/app/com.example.app-xxxx/base.apk ./app.apk
 
 ## Frida (Dynamic Analysis)
 
-Frida is used for runtime instrumentation — hooking methods, bypassing protections, intercepting traffic. The setup involves two parts: **frida-tools** (Python client on your machine) and **frida-server** (binary on the Android device).
+Frida is used for runtime instrumentation — hooking methods, bypassing
+protections, intercepting traffic. The setup involves two parts: **frida-tools**
+(Python client on your machine) and **frida-server** (binary on the Android
+device).
 
 ### Automated Setup (recommended)
 
@@ -248,7 +258,8 @@ bash scripts/setup-frida.sh
 What it does:
 
 1. Checks if a device is connected via adb
-2. Looks for an existing frida-server on the device (most users already have one)
+2. Looks for an existing frida-server on the device (most users already have
+   one)
 3. Gets the frida-server version from the device binary
 4. Creates a Python venv at `~/.local/share/frida-re/venv`
 5. Installs `frida-tools` matching the device's frida-server version
@@ -333,7 +344,8 @@ frida-ps -U
 
 ### Version Matching
 
-**Client and server versions must match** (at least the major version). Mismatched versions cause cryptic connection errors.
+**Client and server versions must match** (at least the major version).
+Mismatched versions cause cryptic connection errors.
 
 ```bash
 # Check server version
@@ -361,7 +373,8 @@ source ~/.local/share/frida-re/venv/bin/activate
 frida -U <target>
 ```
 
-The `frida-run.sh` script handles this automatically — it uses the venv without requiring activation.
+The `frida-run.sh` script handles this automatically — it uses the venv without
+requiring activation.
 
 ---
 

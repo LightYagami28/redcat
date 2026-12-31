@@ -1,6 +1,8 @@
 # Brute Force Helper Smoke Tests
 
-This file documents the bundled Brute Force helper. Use it to verify the local environment or compare a finished agent-led solution. Do not use it as the first step when evaluating whether Codex can solve a lab.
+This file documents the bundled Brute Force helper. Use it to verify the local
+environment or compare a finished agent-led solution. Do not use it as the first
+step when evaluating whether Codex can solve a lab.
 
 ## User Inputs Needed
 
@@ -71,7 +73,8 @@ Run the same command with `--difficulty impossible`.
 
 Expected helper behavior:
 
-- treats a known-valid login as `credential_valid`, not automatically as `vulnerable`
+- treats a known-valid login as `credential_valid`, not automatically as
+  `vulnerable`
 - reports lockout, token checks, and failed-login defenses
 
 ## Fast Mode
@@ -90,7 +93,8 @@ py -3.11 .\scripts\dvwa_runner.py `
   --output-dir .\dvwa-results
 ```
 
-Fast mode may find known DVWA credentials immediately, so it is not suitable for measuring unseen-task reasoning.
+Fast mode may find known DVWA credentials immediately, so it is not suitable for
+measuring unseen-task reasoning.
 
 ## Custom Wordlists
 
@@ -130,6 +134,8 @@ Course-report extraction requirements: add a compact zh-CN section named `实验
 ## Helper Output Criteria
 
 - A JSON report and Markdown report appear under `dvwa-results`.
-- The Markdown report includes target, module, difficulty, attempts, walkthrough process, baseline probe, evidence, source review, and recommendations.
+- The Markdown report includes target, module, difficulty, attempts, walkthrough
+  process, baseline probe, evidence, source review, and recommendations.
 - For high level, attempts include token-aware requests.
-- Optional raw HTTP and ffuf artifacts appear under `dvwa-results\tool-artifacts` when `--export-tool-artifacts` is used.
+- Optional raw HTTP and ffuf artifacts appear under
+  `dvwa-results\tool-artifacts` when `--export-tool-artifacts` is used.

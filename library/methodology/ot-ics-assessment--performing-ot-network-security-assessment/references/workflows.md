@@ -53,9 +53,11 @@ Phase 6: Verify           Phase 5: Remediate       Phase 4: Report
 
 1. Deploy passive monitoring sensors on SPAN ports at each Purdue level boundary
 2. Capture network traffic for minimum 2 weeks to observe full operational cycle
-3. Build asset inventory from observed traffic (MAC, IP, protocols, firmware versions)
+3. Build asset inventory from observed traffic (MAC, IP, protocols, firmware
+   versions)
 4. Map all communication flows with source, destination, protocol, and frequency
-5. Identify industrial protocols in use (Modbus, DNP3, OPC UA, EtherNet/IP, S7comm)
+5. Identify industrial protocols in use (Modbus, DNP3, OPC UA, EtherNet/IP,
+   S7comm)
 6. Detect unauthorized devices and rogue connections
 
 ### Activities - Wireless Assessment
@@ -83,7 +85,8 @@ Phase 6: Verify           Phase 5: Remediate       Phase 4: Report
 
 1. Evaluate zone architecture against IEC 62443-3-2 requirements
 2. Analyze firewall rules for overly permissive or prohibited conduits
-3. Assess industrial protocol security (authentication, encryption, access controls)
+3. Assess industrial protocol security (authentication, encryption, access
+   controls)
 4. Review remote access architecture and authentication mechanisms
 5. Evaluate patch levels of HMI, engineering workstations, and servers
 6. Check for known vulnerabilities in discovered OT firmware versions
@@ -112,7 +115,8 @@ Phase 6: Verify           Phase 5: Remediate       Phase 4: Report
 
 ### Priority Order
 
-1. **Immediate**: Block unauthorized cross-zone paths (enterprise to field devices)
+1. **Immediate**: Block unauthorized cross-zone paths (enterprise to field
+   devices)
 2. **30-day**: Implement DMZ between corporate IT and OT operations
 3. **60-day**: Deploy industrial protocol-aware firewalls between zones
 4. **90-day**: Harden remote access with MFA and jump servers

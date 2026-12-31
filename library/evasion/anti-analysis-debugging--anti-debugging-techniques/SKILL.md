@@ -12,15 +12,20 @@ description: >-
 
 ## 0. RELATED ROUTING
 
-- [code-obfuscation-deobfuscation](../code-obfuscation-deobfuscation/SKILL.md) when the binary also uses control flow flattening, VM protection, or string encryption
-- [vm-and-bytecode-reverse](../vm-and-bytecode-reverse/SKILL.md) when the anti-debug sits inside a custom VM dispatcher
-- [symbolic-execution-tools](../symbolic-execution-tools/SKILL.md) when you want to symbolically skip anti-debug checks entirely
+- [code-obfuscation-deobfuscation](../code-obfuscation-deobfuscation/SKILL.md)
+  when the binary also uses control flow flattening, VM protection, or string
+  encryption
+- [vm-and-bytecode-reverse](../vm-and-bytecode-reverse/SKILL.md) when the
+  anti-debug sits inside a custom VM dispatcher
+- [symbolic-execution-tools](../symbolic-execution-tools/SKILL.md) when you want
+  to symbolically skip anti-debug checks entirely
 
 ### Advanced Reference
 
 Also load [ANTI_DEBUG_MATRIX.md](./ANTI_DEBUG_MATRIX.md) when you need:
 
-- Complete cross-reference matrix of technique × OS × detection method × bypass method
+- Complete cross-reference matrix of technique × OS × detection method × bypass
+  method
 - Per-technique reliability ratings and false-positive notes
 - Tool compatibility chart (GDB, x64dbg, WinDbg, Frida, ScyllaHide)
 
@@ -40,7 +45,8 @@ Also load [ANTI_DEBUG_MATRIX.md](./ANTI_DEBUG_MATRIX.md) when you need:
 
 ### 1.1 ptrace(PTRACE_TRACEME)
 
-The classic self-attach: a process calls `ptrace(PTRACE_TRACEME, 0, 0, 0)`. If a debugger is already attached, the call fails (returns -1).
+The classic self-attach: a process calls `ptrace(PTRACE_TRACEME, 0, 0, 0)`. If a
+debugger is already attached, the call fails (returns -1).
 
 ```c
 if (ptrace(PTRACE_TRACEME, 0, 0, 0) == -1) {
@@ -64,11 +70,13 @@ FILE *f = fopen("/proc/self/status", "r");
 // parse TracerPid: if non-zero → debugger attached
 ```
 
-**Bypass**: Mount a FUSE filesystem over `/proc/self`, or `LD_PRELOAD` hook `fopen`/`fread` to filter `TracerPid` to 0.
+**Bypass**: Mount a FUSE filesystem over `/proc/self`, or `LD_PRELOAD` hook
+`fopen`/`fread` to filter `TracerPid` to 0.
 
 ### 1.3 Timing Checks (rdtsc / clock_gettime)
 
-Measures elapsed time between two points; debugger single-stepping causes noticeable delay.
+Measures elapsed time between two points; debugger single-stepping causes
+noticeable delay.
 
 ```asm
 rdtsc
@@ -80,7 +88,8 @@ cmp eax, 0x1000    ; threshold
 ja  debugger_detected
 ```
 
-**Bypass**: Set hardware breakpoint after second `rdtsc`, modify `eax` to pass the comparison. Or use Frida to replace the timing function.
+**Bypass**: Set hardware breakpoint after second `rdtsc`, modify `eax` to pass
+the comparison. Or use Frida to replace the timing function.
 
 ### 1.4 Signal-Based Detection (SIGTRAP)
 
@@ -92,11 +101,14 @@ raise(SIGTRAP);
 if (!caught) exit(1); // debugger swallowed the signal
 ```
 
-When a debugger is attached, `SIGTRAP` is consumed by the debugger rather than delivered to the handler. **Bypass**: In GDB, use `handle SIGTRAP nostop pass` to forward the signal.
+When a debugger is attached, `SIGTRAP` is consumed by the debugger rather than
+delivered to the handler. **Bypass**: In GDB, use `handle SIGTRAP nostop pass`
+to forward the signal.
 
 ### 1.5 /proc/self/maps & LD_PRELOAD Detection
 
-Checks for injected libraries or memory regions characteristic of debuggers/instrumentation.
+Checks for injected libraries or memory regions characteristic of
+debuggers/instrumentation.
 
 ```c
 FILE *f = fopen("/proc/self/maps", "r");
@@ -106,11 +118,13 @@ while (fgets(buf, sizeof(buf), f)) {
 }
 ```
 
-**Bypass**: Hook `fopen("/proc/self/maps")` to return a filtered version, or rename Frida's agent library.
+**Bypass**: Hook `fopen("/proc/self/maps")` to return a filtered version, or
+rename Frida's agent library.
 
 ### 1.6 Environment Variable Checks
 
-Some protections check for `LD_PRELOAD`, `LINES`, `COLUMNS` (set by GDB's terminal), or debugger-specific env vars.
+Some protections check for `LD_PRELOAD`, `LINES`, `COLUMNS` (set by GDB's
+terminal), or debugger-specific env vars.
 
 **Bypass**: Unset suspicious env vars before launch, or hook `getenv()`.
 
@@ -128,7 +142,8 @@ CheckRemoteDebuggerPresent(GetCurrentProcess(), &debugged);
 if (debugged) ExitProcess(1);
 ```
 
-**Bypass**: Hook `kernel32!IsDebuggerPresent` to return 0, or patch PEB directly.
+**Bypass**: Hook `kernel32!IsDebuggerPresent` to return 0, or patch PEB
+directly.
 
 ### 2.2 PEB Flags
 
@@ -156,7 +171,8 @@ jnz debugger_detected
 | `ProcessDebugObjectHandle` | 0x1E | Valid handle |
 | `ProcessDebugFlags` | 0x1F | 0 (inverted!) |
 
-**Bypass**: Hook `ntdll!NtQueryInformationProcess` to return clean values per info class.
+**Bypass**: Hook `ntdll!NtQueryInformationProcess` to return clean values per
+info class.
 
 ### 2.4 Hardware Breakpoint Detection
 
@@ -168,11 +184,14 @@ if (ctx.Dr0 || ctx.Dr1 || ctx.Dr2 || ctx.Dr3)
     ExitProcess(1);
 ```
 
-**Bypass**: Hook `GetThreadContext` to zero DR0–DR3, or use `NtSetInformationThread(ThreadHideFromDebugger)` preemptively (ironically, the anti-debug technique itself).
+**Bypass**: Hook `GetThreadContext` to zero DR0–DR3, or use
+`NtSetInformationThread(ThreadHideFromDebugger)` preemptively (ironically, the
+anti-debug technique itself).
 
 ### 2.5 INT 2D / INT 3 / UD2 Exception Tricks
 
-`INT 2D` is the kernel debug service interrupt. Without a debugger, it raises `STATUS_BREAKPOINT`; with a debugger, behavior differs (byte skipping).
+`INT 2D` is the kernel debug service interrupt. Without a debugger, it raises
+`STATUS_BREAKPOINT`; with a debugger, behavior differs (byte skipping).
 
 ```asm
 xor eax, eax
@@ -185,9 +204,11 @@ nop          ; debugger may skip this byte
 
 ### 2.6 TLS Callbacks
 
-TLS callbacks execute before `main()` / `WinMain()`. Anti-debug checks placed here run before the debugger's initial break.
+TLS callbacks execute before `main()` / `WinMain()`. Anti-debug checks placed
+here run before the debugger's initial break.
 
-**Bypass**: In x64dbg, set "Break on TLS Callbacks" option. In WinDbg, use `sxe ld` to break on module load.
+**Bypass**: In x64dbg, set "Break on TLS Callbacks" option. In WinDbg, use `sxe
+ld` to break on module load.
 
 ### 2.7 NtSetInformationThread(ThreadHideFromDebugger)
 
@@ -195,15 +216,19 @@ TLS callbacks execute before `main()` / `WinMain()`. Anti-debug checks placed he
 NtSetInformationThread(GetCurrentThread(), ThreadHideFromDebugger, NULL, 0);
 ```
 
-After this call, the thread becomes invisible to the debugger — breakpoints and single-stepping stop working silently.
+After this call, the thread becomes invisible to the debugger — breakpoints and
+single-stepping stop working silently.
 
 **Bypass**: Hook `NtSetInformationThread` to NOP when `ThreadInfoClass == 0x11`.
 
 ### 2.8 VEH-Based Detection
 
-Registers a Vectored Exception Handler that checks `EXCEPTION_RECORD` for debugger-specific behavior (single-step flag, guard page violations with debugger semantics).
+Registers a Vectored Exception Handler that checks `EXCEPTION_RECORD` for
+debugger-specific behavior (single-step flag, guard page violations with
+debugger semantics).
 
-**Bypass**: Understand the VEH logic and ensure the exception chain behaves identically to non-debugged execution.
+**Bypass**: Understand the VEH logic and ensure the exception chain behaves
+identically to non-debugged execution.
 
 ---
 
@@ -211,7 +236,8 @@ Registers a Vectored Exception Handler that checks `EXCEPTION_RECORD` for debugg
 
 ### 3.1 Self-Debugging (fork + ptrace)
 
-The process forks a child that attaches to the parent via ptrace. If an external debugger is already attached, the child's ptrace fails.
+The process forks a child that attaches to the parent via ptrace. If an external
+debugger is already attached, the child's ptrace fails.
 
 ```c
 pid_t child = fork();
@@ -229,21 +255,28 @@ wait(NULL);
 
 ### 3.2 Multi-Process Debugging Detection
 
-Parent and child cooperatively check each other's debug state, creating a mutual-watch pattern.
+Parent and child cooperatively check each other's debug state, creating a
+mutual-watch pattern.
 
-**Bypass**: Attach to both processes (GDB `follow-fork-mode`, or two debugger instances).
+**Bypass**: Attach to both processes (GDB `follow-fork-mode`, or two debugger
+instances).
 
 ### 3.3 Timing-Based with Multiple Checkpoints
 
-Distributes timing checks across multiple functions, comparing cumulative drift. Single patches fail because the total still exceeds threshold.
+Distributes timing checks across multiple functions, comparing cumulative drift.
+Single patches fail because the total still exceeds threshold.
 
-**Bypass**: Frida `Interceptor.replace` all timing sources (`rdtsc`, `clock_gettime`, `QueryPerformanceCounter`) to return controlled values.
+**Bypass**: Frida `Interceptor.replace` all timing sources (`rdtsc`,
+`clock_gettime`, `QueryPerformanceCounter`) to return controlled values.
 
 ### 3.4 Nanomite / INT3 Patching
 
-Original conditional jumps are replaced with `INT3` (0xCC). A parent debugger process handles each `INT3`, evaluates the condition, and sets the child's EIP accordingly.
+Original conditional jumps are replaced with `INT3` (0xCC). A parent debugger
+process handles each `INT3`, evaluates the condition, and sets the child's EIP
+accordingly.
 
-**Bypass**: Reconstruct the original jump table by tracing all `INT3` handlers, then patch the binary.
+**Bypass**: Reconstruct the original jump table by tracing all `INT3` handlers,
+then patch the binary.
 
 ---
 

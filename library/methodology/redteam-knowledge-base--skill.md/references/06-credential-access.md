@@ -126,7 +126,8 @@ beacon> mimikatz @lsadump::dcsync /user:DEV\krbtgt
 - **需要 GetNCChanges 权限** (通常仅域管理员)
 - **OPSEC**: 检测 Event ID 4662
   - GUID: 1131f6aa-9c07-11d1-f79f-00c04fc2dcd2 (DS-Replication-Get-Changes)
-  - GUID: 89e95b76-444d-4c62-991a-0facbeda640c (DS-Replication-Get-Changes-In-Filtered-Set)
+  - GUID: 89e95b76-444d-4c62-991a-0facbeda640c
+    (DS-Replication-Get-Changes-In-Filtered-Set)
 - 复制流量正常仅在 DC 之间，非 DC 发起为异常
 
 ---
@@ -302,7 +303,8 @@ beacon> mimikatz dpapi::cred /in:C:\Users\bfarmer\AppData\Local\Microsoft\Creden
 ## 计划任务凭据
 
 - 计划任务可保存凭据以在无人登录时运行
-- 凭据 blob 保存在: `C:\Windows\System32\config\systemprofile\AppData\Local\Microsoft\Credentials`
+- 凭据 blob 保存在:
+  `C:\Windows\System32\config\systemprofile\AppData\Local\Microsoft\Credentials`
 - 需要本地管理员权限解密
 - 解密流程与用户凭据相同
 

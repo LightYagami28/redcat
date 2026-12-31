@@ -13,17 +13,20 @@ Running **Automate** in **Browser**...
 
 ---
 
-Load a parameterized recipe template, resolve its parameters, and execute it through the appropriate browser tool.
+Load a parameterized recipe template, resolve its parameters, and execute it
+through the appropriate browser tool.
 
 ## When to Use
 
 - Running a predefined browser automation pattern with custom parameters
-- Executing a reusable workflow template (summarize, screenshot compare, form fill)
+- Executing a reusable workflow template (summarize, screenshot compare, form
+  fill)
 - Any task that matches an existing recipe
 
 ## Trigger Words
 
-"automate", "recipe", "template", or a specific recipe name (e.g., "SummarizePage", "FormFill")
+"automate", "recipe", "template", or a specific recipe name (e.g.,
+"SummarizePage", "FormFill")
 
 ## Input
 
@@ -39,9 +42,11 @@ Load a parameterized recipe template, resolve its parameters, and execute it thr
 Glob: recipes/*.md
 ```
 
-Match the user's input against recipe filenames. If ambiguous, list available recipes and ask.
+Match the user's input against recipe filenames. If ambiguous, list available
+recipes and ask.
 
-**Available recipes are discovered dynamically** — no index file. Any `.md` file in `recipes/` (except `README.md`) is a recipe.
+**Available recipes are discovered dynamically** — no index file. Any `.md` file
+in `recipes/` (except `README.md`) is a recipe.
 
 ### 2. Load Recipe
 
@@ -61,7 +66,8 @@ Apply parameter resolution in this order:
 
 Resolution is simple string replacement: `{param}` → value.
 
-Unresolved parameters (no default, no user input) are left as `{param}` for the executing agent to interpret or ask about.
+Unresolved parameters (no default, no user input) are left as `{param}` for the
+executing agent to interpret or ask about.
 
 ### 4. Select Tool
 
@@ -79,8 +85,10 @@ Default: `chrome-devtools` if `tool` field is missing.
 
 Run the resolved template through the selected tool:
 
-- **chrome-devtools:** Parse the numbered steps into CLI commands and execute sequentially
-- **BrowserAgent/UIReviewer:** Pass the full resolved template as the agent prompt
+- **chrome-devtools:** Parse the numbered steps into CLI commands and execute
+  sequentially
+- **BrowserAgent/UIReviewer:** Pass the full resolved template as the agent
+  prompt
 
 ### 6. Return Results
 
@@ -91,10 +99,15 @@ Report the execution results:
 
 ## Design Decisions
 
-- **Glob-based discovery.** No recipe index to maintain — just drop a `.md` file in `recipes/`.
-- **Simple string replacement.** `{param}` → value. No Handlebars, no Jinja, no templating library. Keeps recipes readable and maintainable.
-- **Tool selection from frontmatter.** The recipe author decides the right tool at authoring time, not at runtime.
-- **Unresolved params left in place.** BrowserAgent/UIReviewer agents can handle `{param}` in their prompt and ask or infer the value. This is graceful degradation, not an error.
+- **Glob-based discovery.** No recipe index to maintain — just drop a `.md` file
+  in `recipes/`.
+- **Simple string replacement.** `{param}` → value. No Handlebars, no Jinja, no
+  templating library. Keeps recipes readable and maintainable.
+- **Tool selection from frontmatter.** The recipe author decides the right tool
+  at authoring time, not at runtime.
+- **Unresolved params left in place.** BrowserAgent/UIReviewer agents can handle
+  `{param}` in their prompt and ask or infer the value. This is graceful
+  degradation, not an error.
 
 ## Error Handling
 

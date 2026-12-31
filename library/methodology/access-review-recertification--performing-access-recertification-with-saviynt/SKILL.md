@@ -60,15 +60,27 @@ mitre_f3:
 
 # Performing Access Recertification with Saviynt
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## Overview
 
-Access recertification (also called access certification or access review) is a periodic process where designated reviewers validate that users have appropriate access to systems and data. Saviynt Enterprise Identity Cloud (EIC) automates this process through certification campaigns that present reviewers with current access assignments and collect approve/revoke/conditionally-certify decisions. Campaigns can be triggered on schedule (quarterly, semi-annually), event-driven (department transfer, role change), or on-demand. Saviynt provides intelligence features including risk scoring, usage analytics, and peer-group analysis to help reviewers make informed decisions.
+Access recertification (also called access certification or access review) is a
+periodic process where designated reviewers validate that users have appropriate
+access to systems and data. Saviynt Enterprise Identity Cloud (EIC) automates
+this process through certification campaigns that present reviewers with current
+access assignments and collect approve/revoke/conditionally-certify decisions.
+Campaigns can be triggered on schedule (quarterly, semi-annually), event-driven
+(department transfer, role change), or on-demand. Saviynt provides intelligence
+features including risk scoring, usage analytics, and peer-group analysis to
+help reviewers make informed decisions.
 
 ## When to Use
 
-- When conducting security assessments that involve performing access recertification with saviynt
+- When conducting security assessments that involve performing access
+  recertification with saviynt
 - When following incident response procedures for related security events
 - When performing scheduled security testing or auditing activities
 - When validating security controls through hands-on testing
@@ -257,20 +269,28 @@ def get_campaign_status(campaign_id):
 
 Track certification progress and send escalations:
 
-- **Dashboard**: Saviynt provides real-time campaign dashboard with completion rates
+- **Dashboard**: Saviynt provides real-time campaign dashboard with completion
+  rates
 - **Reminders**: Automatic email reminders at configured intervals
-- **Escalation**: If certifier does not respond by due date, escalate to manager's manager or auto-revoke
-- **Delegation**: Allow certifiers to delegate specific items to application owners
+- **Escalation**: If certifier does not respond by due date, escalate to
+  manager's manager or auto-revoke
+- **Delegation**: Allow certifiers to delegate specific items to application
+  owners
 
 ### Step 5: Execute Remediation
 
 After campaign closes:
 
-1. **Auto-Remediation**: Saviynt automatically creates provisioning tasks to revoke denied access
-2. **Ticket Integration**: Revocation tasks create tickets in ServiceNow/Jira for tracking
-3. **Grace Period**: Configure a grace period (e.g., 5 business days) before access is actually removed
-4. **Verification**: After revocation, verify access is removed from target systems
-5. **Audit Trail**: All decisions, revocations, and remediations logged for compliance evidence
+1. **Auto-Remediation**: Saviynt automatically creates provisioning tasks to
+   revoke denied access
+2. **Ticket Integration**: Revocation tasks create tickets in ServiceNow/Jira
+   for tracking
+3. **Grace Period**: Configure a grace period (e.g., 5 business days) before
+   access is actually removed
+4. **Verification**: After revocation, verify access is removed from target
+   systems
+5. **Audit Trail**: All decisions, revocations, and remediations logged for
+   compliance evidence
 
 ## Validation Checklist
 
@@ -289,7 +309,10 @@ After campaign closes:
 
 ## References
 
-- [Saviynt Campaigns and Certifications Documentation](https://docs.saviyntcloud.com/bundle/EIC-Admin-25/page/Content/Chapter15-Campaigns-and-Certifications/Campaigns.htm)
-- [Saviynt Simplifying Certifications with Intelligence](https://saviynt.com/blog/simplifying-certifications-with-intelligence)
-- [Saviynt Advanced Access Reviews](https://oxfordcomputergroup.com/resources/saviynt-advanced-access-reviews/)
+- [Saviynt Campaigns and Certifications
+  Documentation](https://docs.saviyntcloud.com/bundle/EIC-Admin-25/page/Content/Chapter15-Campaigns-and-Certifications/Campaigns.htm)
+- [Saviynt Simplifying Certifications with
+  Intelligence](https://saviynt.com/blog/simplifying-certifications-with-intelligence)
+- [Saviynt Advanced Access
+  Reviews](https://oxfordcomputergroup.com/resources/saviynt-advanced-access-reviews/)
 - [ISACA Access Recertification Best Practices](https://www.isaca.org/)

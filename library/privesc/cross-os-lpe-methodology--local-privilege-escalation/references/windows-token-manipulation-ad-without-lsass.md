@@ -1,20 +1,29 @@
 # Windows Token Manipulation: Active Directory Compromise Without LSASS Access
 
-Local admin can enumerate all system-wide token handles via `NtQuerySystemInformation`, duplicate domain admin tokens from kernel memory, and impersonate w/o reading LSASS — bypassing EDR detections focused on LSASS access patterns.
+Local admin can enumerate all system-wide token handles via
+`NtQuerySystemInformation`, duplicate domain admin tokens from kernel memory,
+and impersonate w/o reading LSASS — bypassing EDR detections focused on LSASS
+access patterns.
 
 ## Indicators
 
-1. Domain admin logged in interactively on server (console/RDP) — primary tokens reside in kernel memory, accessible to local admins w/ `SeDebugPrivilege`
-2. `SeDebugPrivilege` available to local admins — enables `OpenProcess(PROCESS_DUP_HANDLE)` on all processes
-3. `SeImpersonatePrivilege` present — required for `ImpersonateLoggedOnUser`; granted to local service accounts + local admins by default
+1. Domain admin logged in interactively on server (console/RDP) — primary tokens
+   reside in kernel memory, accessible to local admins w/ `SeDebugPrivilege`
+2. `SeDebugPrivilege` available to local admins — enables
+   `OpenProcess(PROCESS_DUP_HANDLE)` on all processes
+3. `SeImpersonatePrivilege` present — required for `ImpersonateLoggedOnUser`;
+   granted to local service accounts + local admins by default
 
 ---
 
 ## Token Types
 
-**Primary tokens** — created on interactive logon (console/RDP). Associated w/ process. Credentials in LSASS for SSO. Duplicable → spawn new processes as logged-in user.
+**Primary tokens** — created on interactive logon (console/RDP). Associated w/
+process. Credentials in LSASS for SSO. Duplicable → spawn new processes as
+logged-in user.
 
-**Impersonation tokens** — created on remote logon (SMB/WinRM). Associated w/ thread. No LSASS credentials. `SecurityImpersonationLevel` values:
+**Impersonation tokens** — created on remote logon (SMB/WinRM). Associated w/
+thread. No LSASS credentials. `SecurityImpersonationLevel` values:
 
 - `SecurityAnonymous` — cannot identify
 - `SecurityIdentification` — can identify, not impersonate
@@ -52,7 +61,8 @@ NetGroupAddUser(L"\\\\dc.target.example.com", L"Domain Admins", newUsername);
 RevertToSelf();
 ```
 
-Note: new processes spawned inside impersonation context do NOT inherit impersonated identity.
+Note: new processes spawned inside impersonation context do NOT inherit
+impersonated identity.
 
 ### 3. Spawn Process as Another User (CreateProcessAsUserW)
 
@@ -98,24 +108,36 @@ Impersonate.exe exec 0 "whoami /all"
 | PsExec | Possible | Already SYSTEM | Possible |
 | WMIExec | Possible | Impossible | Impossible |
 
-WMIExec lacks `SeAssignPrimaryTokenPrivilege` → can't use `CreateProcessAsUserW`.
+WMIExec lacks `SeAssignPrimaryTokenPrivilege` → can't use
+`CreateProcessAsUserW`.
 
 ---
 
 ## Validation
 
-**CONFIRM:** `Impersonate.exe list` → domain admin primary tokens appear w/ PID from active RDP/console session.
+**CONFIRM:** `Impersonate.exe list` → domain admin primary tokens appear w/ PID
+from active RDP/console session.
 
-**EXPLOIT:** `ImpersonateLoggedOnUser` + `NetUserAdd` + `NetGroupAddUser` → create new domain admin.
+**EXPLOIT:** `ImpersonateLoggedOnUser` + `NetUserAdd` + `NetGroupAddUser` →
+create new domain admin.
 
-**POC:** `net use \\dc.target.example.com\C$ /user:DOMAIN\backdooruser P@ssw0rd` → confirms AD compromise w/o LSASS interaction.
+**POC:** `net use \\dc.target.example.com\C$ /user:DOMAIN\backdooruser P@ssw0rd`
+→ confirms AD compromise w/o LSASS interaction.
 
 ---
 
 ## Key Takeaways
 
-- Primary tokens from interactive logons accessible in kernel memory to local admins — `NtQuerySystemInformation(SystemHandleInformation)` + `DuplicateHandle` = documented API path, no LSASS touch
-- `ImpersonateLoggedOnUser` simplest path but can't spawn persistent processes — SYSTEM → `CreateProcessAsUserW` chain required for persistence
-- Session ID mismatch → invisible processes — always call `SetTokenInformation(TokenSessionId)` before spawning interactive processes w/ foreign token
-- WMIExec shells can't use `CreateProcessAsUserW` — prefer RDP/console or PsExec-style shells for full token manipulation
-- Detect: `OpenProcess(PROCESS_DUP_HANDLE)` across all PIDs, `DuplicateHandle` on token objects across process boundaries, rare `SetTokenInformation(TokenSessionId)` calls
+- Primary tokens from interactive logons accessible in kernel memory to local
+  admins — `NtQuerySystemInformation(SystemHandleInformation)` +
+  `DuplicateHandle` = documented API path, no LSASS touch
+- `ImpersonateLoggedOnUser` simplest path but can't spawn persistent processes —
+  SYSTEM → `CreateProcessAsUserW` chain required for persistence
+- Session ID mismatch → invisible processes — always call
+  `SetTokenInformation(TokenSessionId)` before spawning interactive processes w/
+  foreign token
+- WMIExec shells can't use `CreateProcessAsUserW` — prefer RDP/console or
+  PsExec-style shells for full token manipulation
+- Detect: `OpenProcess(PROCESS_DUP_HANDLE)` across all PIDs, `DuplicateHandle`
+  on token objects across process boundaries, rare
+  `SetTokenInformation(TokenSessionId)` calls

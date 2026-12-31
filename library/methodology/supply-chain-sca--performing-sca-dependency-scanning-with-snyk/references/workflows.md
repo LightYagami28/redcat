@@ -119,14 +119,16 @@ snyk fix --dev
 
 ### Direct Dependency Vulnerability
 
-1. Check if upgrade is available: `snyk test --json | jq '.vulnerabilities[] | select(.isUpgradable)'`
+1. Check if upgrade is available: `snyk test --json | jq '.vulnerabilities[] |
+   select(.isUpgradable)'`
 2. If upgradable: run `snyk fix` or manually upgrade
 3. Verify no breaking changes in the upgrade
 4. If not upgradable: check for patch or accept risk with ignore
 
 ### Transitive Dependency Vulnerability
 
-1. Identify the dependency chain: `snyk test --json | jq '.vulnerabilities[].from'`
+1. Identify the dependency chain: `snyk test --json | jq
+   '.vulnerabilities[].from'`
 2. Check if upgrading the direct dependency resolves it
 3. If not: use version overrides in package manager
 4. npm: `overrides` in package.json

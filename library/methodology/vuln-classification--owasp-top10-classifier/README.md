@@ -1,6 +1,8 @@
 # owasp-top10-classifier
 
-Maps a webapp finding description to OWASP Top 10 2025 categories with confidence. Output feeds `webapp-risk-triage` (re-routing) and `appsec-devsecops/sast-dast-coordinator` (deduplication).
+Maps a webapp finding description to OWASP Top 10 2025 categories with
+confidence. Output feeds `webapp-risk-triage` (re-routing) and
+`appsec-devsecops/sast-dast-coordinator` (deduplication).
 
 ```bash
 python3 scripts/owasp-top10-classifier_tool.py --output json

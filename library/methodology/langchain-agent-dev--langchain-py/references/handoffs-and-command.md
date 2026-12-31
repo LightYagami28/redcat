@@ -1,6 +1,7 @@
 # Handoffs, state machines, and Command
 
-Use this file for robust handoff implementations in LangChain 1.2 + LangGraph 1.1.
+Use this file for robust handoff implementations in LangChain 1.2 + LangGraph
+1.1.
 
 ## Core mechanism
 
@@ -44,7 +45,8 @@ If you skip this pairing, downstream agents can receive malformed history.
 
 ### Multi-agent subgraphs
 
-- Distinct agent nodes and explicit routing (`goto=...`, `graph=Command.PARENT`).
+- Distinct agent nodes and explicit routing (`goto=...`,
+  `graph=Command.PARENT`).
 - More powerful but easier to break with bad context transfer.
 
 ## State-machine implementation pattern
@@ -62,6 +64,9 @@ If you skip this pairing, downstream agents can receive malformed history.
 
 ## Source links
 
-- Handoffs conceptual: <https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs>
-- Customer-support handoff tutorial: <https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs-customer-support>
-- `Command` reference: <https://reference.langchain.com/python/langgraph/types/Command>
+- Handoffs conceptual:
+  <https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs>
+- Customer-support handoff tutorial:
+  <https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs-customer-support>
+- `Command` reference:
+  <https://reference.langchain.com/python/langgraph/types/Command>

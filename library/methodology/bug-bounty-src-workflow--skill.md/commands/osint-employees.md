@@ -4,7 +4,8 @@ description: Gather employee names + email patterns for password spray prep. Pip
 
 # /osint-employees
 
-Gather employee names and email patterns for the spray-prep phase. Read-only OSINT — no auth probing.
+Gather employee names and email patterns for the spray-prep phase. Read-only
+OSINT — no auth probing.
 
 ## Usage
 
@@ -19,7 +20,8 @@ Gather employee names and email patterns for the spray-prep phase. Read-only OSI
 ## Pipeline
 
 1. **theHarvester** — emails + names from search engines + CT logs
-   - Default sources: `duckduckgo,brave,yahoo,mojeek,crtsh,certspotter,hackertarget,otx`
+   - Default sources:
+     `duckduckgo,brave,yahoo,mojeek,crtsh,certspotter,hackertarget,otx`
    - All free, no API keys required, no LinkedIn-specific scraping
 2. **Derive names** from email local-parts (`john.smith@x.com` → `John Smith`)
    - Ambiguous patterns (`jsmith@x.com`) are skipped — not enough signal
@@ -45,18 +47,27 @@ recon/<target>/osint/
 
 ## Why opt-in for LinkedIn
 
-CrossLinked queries Google/Bing for `site:linkedin.com "Company Name"` — public search, no LinkedIn auth required. But some BBP programs classify LinkedIn-based employee identification under "social engineering reconnaissance" which they don't permit. **Read the program scope before running with `--with-linkedin`**.
+CrossLinked queries Google/Bing for `site:linkedin.com "Company Name"` — public
+search, no LinkedIn auth required. But some BBP programs classify LinkedIn-based
+employee identification under "social engineering reconnaissance" which they
+don't permit. **Read the program scope before running with `--with-linkedin`**.
 
 ## Why the default is conservative
 
-For mature, security-conscious targets (Twilio, Stripe, etc.) the default sources often return very few emails — that's expected. These companies have good email hygiene. Add `--with-linkedin` for those targets if scope permits.
+For mature, security-conscious targets (Twilio, Stripe, etc.) the default
+sources often return very few emails — that's expected. These companies have
+good email hygiene. Add `--with-linkedin` for those targets if scope permits.
 
 ## What this does NOT do
 
-- **No LinkedIn auth scraping** — LinkedInDumper was intentionally excluded from PR #1 (requires LinkedIn account, OPSEC cost).
-- **No paid OSINT** — DeHashed, IntelX, Shodan, Censys all skipped (no API key required by default).
-- **No spray execution** — PR #5 will add `/spray` (with mandatory scope check and lockout warning).
-- **No automated combining** — `usernames.txt` and `wordlists/ranked.txt` are kept separate; you manually combine before spray.
+- **No LinkedIn auth scraping** — LinkedInDumper was intentionally excluded from
+  PR #1 (requires LinkedIn account, OPSEC cost).
+- **No paid OSINT** — DeHashed, IntelX, Shodan, Censys all skipped (no API key
+  required by default).
+- **No spray execution** — PR #5 will add `/spray` (with mandatory scope check
+  and lockout warning).
+- **No automated combining** — `usernames.txt` and `wordlists/ranked.txt` are
+  kept separate; you manually combine before spray.
 
 ## Dependencies
 
@@ -64,4 +75,5 @@ Install once: `./install_tools.sh --with-credential-attack`
 
 ## Underlying tool
 
-`tools/osint_employees.sh <target> [flags]` — call directly if you prefer a non-slash interface.
+`tools/osint_employees.sh <target> [flags]` — call directly if you prefer a
+non-slash interface.

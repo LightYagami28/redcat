@@ -16,13 +16,21 @@ related_skills:
 
 # Virtual Host Enumeration
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Discover hidden virtual hosts on IP addresses by fuzzing the `Host` header. Many servers only respond to specific domain names and remain invisible to standard subdomain enumeration. VHOST fuzzing exposes internal services, development environments, and admin panels that share the same IP but answer to different hostnames.
+Discover hidden virtual hosts on IP addresses by fuzzing the `Host` header. Many
+servers only respond to specific domain names and remain invisible to standard
+subdomain enumeration. VHOST fuzzing exposes internal services, development
+environments, and admin panels that share the same IP but answer to different
+hostnames.
 
 ## When to Use
 
-- You have a list of target IPs from `skill_view(name='origin-ip-discovery')` or `skill_view(name='port-service-discovery')`.
+- You have a list of target IPs from `skill_view(name='origin-ip-discovery')` or
+  `skill_view(name='port-service-discovery')`.
 - A server returns default/blank pages for unknown Host headers.
 - Subdomain enumeration may have missed internal-only hostnames.
 - SSL certificates on an IP list multiple domain names in the SAN field.
@@ -147,22 +155,31 @@ done | sort
 
 ## Pitfalls
 
-- **Wildcard DNS returns valid HTTP for any Host header.** Use auto-calibration (`-ac`) and verify manually.
-- **The default virtual host may return a generic page for unknown names.** Calibrate `-fs` with a known-nonexistent hostname.
-- **SSL/TLS prevents content comparison without SNI.** Use `openssl s_client -servername` for each hostname.
-- **Some servers accept any Host header.** This produces false positives — verify each finding with manual curl.
-- **Internal-only services may not be accessible from your IP.** They may require internal network access.
+- **Wildcard DNS returns valid HTTP for any Host header.** Use auto-calibration
+  (`-ac`) and verify manually.
+- **The default virtual host may return a generic page for unknown names.**
+  Calibrate `-fs` with a known-nonexistent hostname.
+- **SSL/TLS prevents content comparison without SNI.** Use `openssl s_client
+  -servername` for each hostname.
+- **Some servers accept any Host header.** This produces false positives —
+  verify each finding with manual curl.
+- **Internal-only services may not be accessible from your IP.** They may
+  require internal network access.
 
 ## Verification
 
-1. ffuf returns a status code and response size different from the calibrated default.
-2. Manual curl with the discovered Host header returns meaningful content (not the default page).
-3. The discovered hostname is not in the public subdomain list (previously unknown).
+1. ffuf returns a status code and response size different from the calibrated
+   default.
+2. Manual curl with the discovered Host header returns meaningful content (not
+   the default page).
+3. The discovered hostname is not in the public subdomain list (previously
+   unknown).
 4. SSL certificate SAN field confirms the hostname belongs on this server.
 5. Take a screenshot and confirm it's a distinct application or service.
 
 ## Related Skills
 
-- **`subdomain-enumeration`** — Generate the DNS wordlist and existing subdomains.
+- **`subdomain-enumeration`** — Generate the DNS wordlist and existing
+  subdomains.
 - **`origin-ip-discovery`** — Find the origin IPs that need VHOST scanning.
 - **`web-enumeration`** — Once VHOSTs are found, fuzz directories and endpoints.

@@ -1,14 +1,21 @@
 # Helpdesk, Ticket Trick, and Email Interception — ATO
 
-Three attack classes exploiting how companies route external email through helpdesk/collab systems. Each lets attacker intercept verification emails, trigger account deletion, or join internal workspaces — without inbox access.
+Three attack classes exploiting how companies route external email through
+helpdesk/collab systems. Each lets attacker intercept verification emails,
+trigger account deletion, or join internal workspaces — without inbox access.
 
 ---
 
 ## Part 1: Helpdesk Email Spoofing for ATO / Deletion
 
-Many companies process account deletion/modification via helpdesk email (Zendesk, Freshdesk, Intercom, HelpScout). Without DMARC enforcement, attacker spoofs email from victim's address → support processes deletion, email change, or password reset.
+Many companies process account deletion/modification via helpdesk email
+(Zendesk, Freshdesk, Intercom, HelpScout). Without DMARC enforcement, attacker
+spoofs email from victim's address → support processes deletion, email change,
+or password reset.
 
-Zendesk-like platforms accept incoming emails to create tickets. Ticket associated with sender's email → maps to user account. If account management handled via tickets:
+Zendesk-like platforms accept incoming emails to create tickets. Ticket
+associated with sender's email → maps to user account. If account management
+handled via tickets:
 
 1. Spoof email from victim's address to support email
 2. Helpdesk creates ticket appearing from victim
@@ -43,23 +50,34 @@ Subject: Please delete my account
 I would like to permanently delete my account. Please confirm once done.
 ```
 
-Same technique requests email address changes, password resets, 2FA removal, data export.
+Same technique requests email address changes, password resets, 2FA removal,
+data export.
 
-**Limitations:** Zendesk has built-in DMARC sender auth — must be explicitly enabled. Some companies require extra verification. SSO-based support portals not vulnerable.
+**Limitations:** Zendesk has built-in DMARC sender auth — must be explicitly
+enabled. Some companies require extra verification. SSO-based support portals
+not vulnerable.
 
 ---
 
 ## Part 2: Ticket Trick — Issue Tracker / Support Desk Email Interception
 
-Business tools (Slack, Yammer, Teams, Workplace) authenticate employees by verifying ownership of `@company.com` email. Ticket Trick exploits helpdesks/issue trackers generating `@company.com` addresses for tickets — attacker receives domain-gated verification emails.
+Business tools (Slack, Yammer, Teams, Workplace) authenticate employees by
+verifying ownership of `@company.com` email. Ticket Trick exploits
+helpdesks/issue trackers generating `@company.com` addresses for tickets —
+attacker receives domain-gated verification emails.
 
 ### Method A — Issue Tracker Email-In Address
 
-GitLab Issues, GitHub Issues, Jira allow issue creation by emailing unique project address (e.g., `incoming+user/project@gitlab.com`). Attacker uses this when signing up for company's Slack → verification email arrives in public issue tracker.
+GitLab Issues, GitHub Issues, Jira allow issue creation by emailing unique
+project address (e.g., `incoming+user/project@gitlab.com`). Attacker uses this
+when signing up for company's Slack → verification email arrives in public issue
+tracker.
 
 ### Method B — Support Desk SSO Without Email Verification
 
-Attacker registers with `feedback@slack.com` on support portal → uses `support@company.com` to sign up for company's Slack → verification lands in support inbox visible to attacker.
+Attacker registers with `feedback@slack.com` on support portal → uses
+`support@company.com` to sign up for company's Slack → verification lands in
+support inbox visible to attacker.
 
 ### Attack Flow — Method A
 
@@ -94,7 +112,9 @@ https://www.yammer.com/signup/
 
 ## Part 3: Google Groups Misconfiguration — Email Interception at Scale
 
-Misconfigured Google Groups with public view/post permissions enable Ticket Trick at scale. Sign up to external services using company's public mailing list email → verification/reset email delivered to Google Groups.
+Misconfigured Google Groups with public view/post permissions enable Ticket
+Trick at scale. Sign up to external services using company's public mailing list
+email → verification/reset email delivered to Google Groups.
 
 ### Method A: Public Mailing List (View + Post)
 
@@ -105,7 +125,8 @@ Misconfigured Google Groups with public view/post permissions enable Ticket Tric
 
 ### Method B: Search Result Snippet Leakage
 
-Even when lists appear locked, search may expose email snippets around keywords — search for `password`, `reset`, `confirm`, `verification`, `token`.
+Even when lists appear locked, search may expose email snippets around keywords
+— search for `password`, `reset`, `confirm`, `verification`, `token`.
 
 ### Attack Flow
 

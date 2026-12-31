@@ -6,9 +6,14 @@
 
 ## 2. Authentication and Authorization
 
-No own auth scheme. Depends on TLS + standard HTTP auth: TLS Client Authentication, Bearer Tokens (RFC 6750) + TLS + OAuth 2.0, Cookies, Basic Auth (avoid; combine with other factors). Service provider SHALL indicate supported auth via `WWW-Authenticate`. MUST map authenticated client to access control policy.
+No own auth scheme. Depends on TLS + standard HTTP auth: TLS Client
+Authentication, Bearer Tokens (RFC 6750) + TLS + OAuth 2.0, Cookies, Basic Auth
+(avoid; combine with other factors). Service provider SHALL indicate supported
+auth via `WWW-Authenticate`. MUST map authenticated client to access control
+policy.
 
-Anonymous requests MAY be acceptable in some deployments (e.g., self-registration). See Section 7.6.
+Anonymous requests MAY be acceptable in some deployments (e.g.,
+self-registration). See Section 7.6.
 
 ## 3.2. Endpoints and HTTP Methods
 
@@ -37,13 +42,16 @@ Anonymous requests MAY be acceptable in some deployments (e.g., self-registratio
 - **readWrite** omitted MAY get defaults
 - Client MAY send null or [] to clear values
 
-Success: HTTP 201. URI MUST be in `Location` header and `meta.location`. Duplicate userName → HTTP 409, scimType "uniqueness".
+Success: HTTP 201. URI MUST be in `Location` header and `meta.location`.
+Duplicate userName → HTTP 409, scimType "uniqueness".
 
 ## 3.4. Retrieving
 
 ### 3.4.2.2. Filtering
 
-OPTIONAL. Operators: eq, ne, co, sw, ew, pr, gt, ge, lt, le. Logical: and, or, not (precedence: not > and > or). Boolean/Binary with gt/ge/lt/le → HTTP 400 "invalidFilter". Unrecognized operation → HTTP 400.
+OPTIONAL. Operators: eq, ne, co, sw, ew, pr, gt, ge, lt, le. Logical: and, or,
+not (precedence: not > and > or). Boolean/Binary with gt/ge/lt/le → HTTP 400
+"invalidFilter". Unrecognized operation → HTTP 400.
 
 ### 3.4.2.4. Pagination
 
@@ -54,39 +62,54 @@ Not stateful. Providers MUST NOT return more than count.
 
 ### 3.4.3. Querying with POST
 
-POST to `/.search`. Schema: `urn:ietf:params:scim:api:messages:2.0:SearchRequest`. Supports filter, sortBy, sortOrder, startIndex, count, attributes, excludedAttributes.
+POST to `/.search`. Schema:
+`urn:ietf:params:scim:api:messages:2.0:SearchRequest`. Supports filter, sortBy,
+sortOrder, startIndex, count, attributes, excludedAttributes.
 
 ## 3.5. Modifying
 
 ### 3.5.1. PUT
 
-Replaces all attributes. MUST NOT create new resources. readOnly = ignored; immutable if already set must match or HTTP 400 "mutability"; required MUST be specified.
+Replaces all attributes. MUST NOT create new resources. readOnly = ignored;
+immutable if already set must match or HTTP 400 "mutability"; required MUST be
+specified.
 
 ### 3.5.2. PATCH
 
-Body MUST contain schema `urn:ietf:params:scim:api:messages:2.0:PatchOp` and "Operations" array. ops: "add", "remove", "replace". "path" OPTIONAL for add/replace, REQUIRED for remove. Atomic — any failure → original resource restored. Remove without "path" → HTTP 400 "noTarget".
+Body MUST contain schema `urn:ietf:params:scim:api:messages:2.0:PatchOp` and
+"Operations" array. ops: "add", "remove", "replace". "path" OPTIONAL for
+add/replace, REQUIRED for remove. Atomic — any failure → original resource
+restored. Remove without "path" → HTTP 400 "noTarget".
 
 ## 3.7. Bulk Operations
 
-POST to `/Bulk`. Schema: `urn:ietf:params:scim:api:messages:2.0:BulkRequest`. Sequential. "bulkId" enables cross-referencing. Servers MAY limit maxOperations and maxPayloadSize.
+POST to `/Bulk`. Schema: `urn:ietf:params:scim:api:messages:2.0:BulkRequest`.
+Sequential. "bulkId" enables cross-referencing. Servers MAY limit maxOperations
+and maxPayloadSize.
 
 ## 3.12. Error Handling
 
-Schema: `urn:ietf:params:scim:api:messages:2.0:Error` with: schemas, detail, status, scimType. Key scimType values: invalidFilter, tooMany, uniqueness, mutability, invalidSyntax, invalidPath, noTarget, invalidValue, invalidVers, sensitive.
+Schema: `urn:ietf:params:scim:api:messages:2.0:Error` with: schemas, detail,
+status, scimType. Key scimType values: invalidFilter, tooMany, uniqueness,
+mutability, invalidSyntax, invalidPath, noTarget, invalidValue, invalidVers,
+sensitive.
 
 ## 5. Internationalized Strings
 
-Before comparing or testing uniqueness of "userName" or "password", MUST use PRECIS preparation (RFC 7613/RFC 7564).
+Before comparing or testing uniqueness of "userName" or "password", MUST use
+PRECIS preparation (RFC 7613/RFC 7564).
 
 ## 6. Multi-Tenancy
 
-OPTIONAL. Tenancy via URL prefix, sub-domain, or HTTP header. SCIM ids need not be globally unique across tenants; externalId unique only within tenant.
+OPTIONAL. Tenancy via URL prefix, sub-domain, or HTTP header. SCIM ids need not
+be globally unique across tenants; externalId unique only within tenant.
 
 ## 7. Security Considerations
 
 ### 7.2. TLS
 
-Clients and providers MUST require TLS. Provider MUST support TLS 1.2+. Client MUST verify server identity per RFC 6125.
+Clients and providers MUST require TLS. Provider MUST support TLS 1.2+. Client
+MUST verify server identity per RFC 6125.
 
 ### 7.4. Bearer Token and Cookie
 
@@ -96,12 +119,18 @@ Clients and providers MUST require TLS. Provider MUST support TLS 1.2+. Client M
 
 ### 7.5. Privacy
 
-SCIM contains PII. Clients using GET with sensitive filters SHOULD use POST instead (§3.4.3). Servers SHOULD respond HTTP 403 to GET with sensitive filters, scimType "sensitive".
+SCIM contains PII. Clients using GET with sensitive filters SHOULD use POST
+instead (§3.4.3). Servers SHOULD respond HTTP 403 to GET with sensitive filters,
+scimType "sensitive".
 
 ### 7.6. Anonymous Requests
 
-If permitted: authenticate web UI component, rate-limit per client, default new Users with active=false.
+If permitted: authenticate web UI component, rate-limit per client, default new
+Users with active=false.
 
 ### 7.7. Secure Storage
 
-Provide injection attack countermeasures. No cleartext credentials. Store credentials encrypted (hashed). Secure password policies, account lockouts, tar pit. Define access control models differentiating client apps vs user self-service.
+Provide injection attack countermeasures. No cleartext credentials. Store
+credentials encrypted (hashed). Secure password policies, account lockouts, tar
+pit. Define access control models differentiating client apps vs user
+self-service.

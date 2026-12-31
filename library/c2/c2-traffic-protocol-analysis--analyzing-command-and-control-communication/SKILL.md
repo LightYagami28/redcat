@@ -38,21 +38,31 @@ mitre_attack:
 
 ## When to Use
 
-- Reverse engineering a malware sample has revealed network communication that needs protocol analysis
-- Building network-level detection signatures for a specific C2 framework (Cobalt Strike, Metasploit, Sliver)
-- Mapping C2 infrastructure including primary servers, fallback domains, and dead drops
-- Analyzing encrypted or encoded C2 traffic to understand the command set and data format
-- Attributing malware to a threat actor based on C2 infrastructure patterns and tooling
+- Reverse engineering a malware sample has revealed network communication that
+  needs protocol analysis
+- Building network-level detection signatures for a specific C2 framework
+  (Cobalt Strike, Metasploit, Sliver)
+- Mapping C2 infrastructure including primary servers, fallback domains, and
+  dead drops
+- Analyzing encrypted or encoded C2 traffic to understand the command set and
+  data format
+- Attributing malware to a threat actor based on C2 infrastructure patterns and
+  tooling
 
-**Do not use** for general network anomaly detection; this is specifically for understanding known or suspected C2 protocols from malware analysis.
+**Do not use** for general network anomaly detection; this is specifically for
+understanding known or suspected C2 protocols from malware analysis.
 
 ## Prerequisites
 
-- PCAP capture of malware network traffic (from sandbox, network tap, or full packet capture)
+- PCAP capture of malware network traffic (from sandbox, network tap, or full
+  packet capture)
 - Wireshark/tshark for packet-level analysis
-- Reverse engineering tools (Ghidra, dnSpy) for understanding C2 code in the malware binary
-- Python 3.8+ with `scapy`, `dpkt`, and `requests` for protocol analysis and replay
-- Threat intelligence databases for C2 infrastructure correlation (VirusTotal, Shodan, Censys)
+- Reverse engineering tools (Ghidra, dnSpy) for understanding C2 code in the
+  malware binary
+- Python 3.8+ with `scapy`, `dpkt`, and `requests` for protocol analysis and
+  replay
+- Threat intelligence databases for C2 infrastructure correlation (VirusTotal,
+  Shodan, Censys)
 - JA3/JA3S fingerprint databases for TLS-based C2 identification
 
 ## Workflow
@@ -332,33 +342,44 @@ EOF
 
 ## Tools & Systems
 
-- **Wireshark**: Packet analyzer for detailed C2 protocol analysis at the packet level
-- **RITA (Real Intelligence Threat Analytics)**: Open-source tool analyzing Zeek logs for beacon detection and DNS tunneling
-- **CobaltStrikeParser**: Tool extracting Cobalt Strike beacon configuration from samples and memory dumps
-- **JA3/JA3S**: TLS fingerprinting method for identifying C2 frameworks by their TLS implementation characteristics
-- **Shodan/Censys**: Internet scanning platforms for mapping C2 infrastructure and identifying related servers
+- **Wireshark**: Packet analyzer for detailed C2 protocol analysis at the packet
+  level
+- **RITA (Real Intelligence Threat Analytics)**: Open-source tool analyzing Zeek
+  logs for beacon detection and DNS tunneling
+- **CobaltStrikeParser**: Tool extracting Cobalt Strike beacon configuration
+  from samples and memory dumps
+- **JA3/JA3S**: TLS fingerprinting method for identifying C2 frameworks by their
+  TLS implementation characteristics
+- **Shodan/Censys**: Internet scanning platforms for mapping C2 infrastructure
+  and identifying related servers
 
 ## Common Scenarios
 
 ### Scenario: Reverse Engineering a Custom C2 Protocol
 
-**Context**: A malware sample communicates with its C2 server using an unknown binary protocol over TCP port 8443. The protocol needs to be decoded to understand the command set and build detection signatures.
+**Context**: A malware sample communicates with its C2 server using an unknown
+binary protocol over TCP port 8443. The protocol needs to be decoded to
+understand the command set and build detection signatures.
 
 **Approach**:
 
 1. Filter PCAP for TCP port 8443 conversations and extract the TCP streams
-2. Analyze the first few exchanges to identify the handshake/authentication mechanism
+2. Analyze the first few exchanges to identify the handshake/authentication
+   mechanism
 3. Map the message structure (length prefix, type field, payload encoding)
-4. Cross-reference with Ghidra disassembly of the send/receive functions in the malware
+4. Cross-reference with Ghidra disassembly of the send/receive functions in the
+   malware
 5. Identify the command dispatcher and document each command code's function
 6. Build a protocol decoder in Python for ongoing traffic analysis
 7. Create Suricata rules matching the protocol handshake or static header bytes
 
 **Pitfalls**:
 
-- Assuming the protocol is static; some C2 frameworks negotiate encryption during the handshake
+- Assuming the protocol is static; some C2 frameworks negotiate encryption
+  during the handshake
 - Not capturing enough traffic to see all command types (some commands are rare)
-- Missing fallback C2 channels (DNS, ICMP) that activate when the primary channel fails
+- Missing fallback C2 channels (DNS, ICMP) that activate when the primary
+  channel fails
 - Confusing encrypted payload data with the protocol framing structure
 
 ## Output Format

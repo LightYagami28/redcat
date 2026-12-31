@@ -70,15 +70,26 @@ mitre_f3:
 ---
 # Performing Initial Access with EvilGinx3
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Overview
 
-EvilGinx3 is a man-in-the-middle attack framework used for phishing login credentials along with session cookies, enabling bypass of multi-factor authentication (MFA). Unlike traditional credential phishing that only captures usernames and passwords, EvilGinx3 operates as a transparent reverse proxy between the victim and the legitimate authentication service, intercepting the full authentication flow including MFA tokens and session cookies. This makes it the primary tool for red teams demonstrating the risk of adversary-in-the-middle (AiTM) attacks against organizations relying solely on MFA for protection.
+EvilGinx3 is a man-in-the-middle attack framework used for phishing login
+credentials along with session cookies, enabling bypass of multi-factor
+authentication (MFA). Unlike traditional credential phishing that only captures
+usernames and passwords, EvilGinx3 operates as a transparent reverse proxy
+between the victim and the legitimate authentication service, intercepting the
+full authentication flow including MFA tokens and session cookies. This makes it
+the primary tool for red teams demonstrating the risk of adversary-in-the-middle
+(AiTM) attacks against organizations relying solely on MFA for protection.
 
 ## When to Use
 
-- When conducting security assessments that involve performing initial access with evilginx3
+- When conducting security assessments that involve performing initial access
+  with evilginx3
 - When following incident response procedures for related security events
 - When performing scheduled security testing or auditing activities
 - When validating security controls through hands-on testing
@@ -96,7 +107,8 @@ EvilGinx3 is a man-in-the-middle attack framework used for phishing login creden
 - Configure DNS and SSL certificates for the phishing domain
 - Capture session tokens that bypass MFA protections
 - Import stolen session cookies into a browser to hijack authenticated sessions
-- Integrate with GoPhish or custom delivery mechanisms for phishing email campaigns
+- Integrate with GoPhish or custom delivery mechanisms for phishing email
+  campaigns
 - Document the complete attack chain from phishing email to authenticated access
 
 ## MITRE ATT&CK Mapping
@@ -112,7 +124,8 @@ EvilGinx3 is a man-in-the-middle attack framework used for phishing login creden
 
 ### Phase 1: Infrastructure Setup
 
-1. Register a convincing lookalike domain (e.g., using homoglyphs or typosquatting)
+1. Register a convincing lookalike domain (e.g., using homoglyphs or
+   typosquatting)
 2. Provision a VPS and point the domain's DNS A record to the server IP
 3. Install EvilGinx3:
 
@@ -130,11 +143,13 @@ EvilGinx3 is a man-in-the-middle attack framework used for phishing login creden
    config ipv4 <server-ip>
    ```
 
-5. EvilGinx3 automatically provisions Let's Encrypt certificates for configured hostnames
+5. EvilGinx3 automatically provisions Let's Encrypt certificates for configured
+   hostnames
 
 ### Phase 2: Phishlet Configuration
 
-1. Select or create a phishlet for the target service (e.g., Microsoft 365, Google Workspace):
+1. Select or create a phishlet for the target service (e.g., Microsoft 365,
+   Google Workspace):
 
    ```
    phishlets hostname o365 login.example-phish.com
@@ -201,7 +216,8 @@ EvilGinx3 is a man-in-the-middle attack framework used for phishing login creden
 
 1. Enumerate mailbox contents, contacts, and shared drives
 2. Identify additional targets for lateral phishing
-3. Check for access to connected cloud applications (SharePoint, Teams, OneDrive)
+3. Check for access to connected cloud applications (SharePoint, Teams,
+   OneDrive)
 4. Document all captured credentials and access achieved
 
 ## Tools and Resources

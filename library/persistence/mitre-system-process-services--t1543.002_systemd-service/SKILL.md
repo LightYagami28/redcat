@@ -40,27 +40,53 @@ severity_boost:
 
 # T1543.002 Systemd Service
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 > **Sub-technique of:** T1543
 
 ## High-Level Description
 
-Adversaries may create or modify systemd services to repeatedly execute malicious payloads as part of persistence. Systemd is a system and service manager commonly used for managing background daemon processes (also known as services) and other system resources. Systemd is the default initialization (init) system on many Linux distributions replacing legacy init systems, including SysVinit and Upstart, while remaining backwards compatible.
+Adversaries may create or modify systemd services to repeatedly execute
+malicious payloads as part of persistence. Systemd is a system and service
+manager commonly used for managing background daemon processes (also known as
+services) and other system resources. Systemd is the default initialization
+(init) system on many Linux distributions replacing legacy init systems,
+including SysVinit and Upstart, while remaining backwards compatible.
 
-Systemd utilizes unit configuration files with the `.service` file extension to encode information about a service's process. By default, system level unit files are stored in the `/systemd/system` directory of the root owned directories (`/`). User level unit files are stored in the `/systemd/user` directories of the user owned directories (`$HOME`).
+Systemd utilizes unit configuration files with the `.service` file extension to
+encode information about a service's process. By default, system level unit
+files are stored in the `/systemd/system` directory of the root owned
+directories (`/`). User level unit files are stored in the `/systemd/user`
+directories of the user owned directories (`$HOME`).
 
-Inside the `.service` unit files, the following directives are used to execute commands:
+Inside the `.service` unit files, the following directives are used to execute
+commands:
 
-- `ExecStart`, `ExecStartPre`, and `ExecStartPost` directives execute when a service is started manually by `systemctl` or on system start if the service is set to automatically start.
+- `ExecStart`, `ExecStartPre`, and `ExecStartPost` directives execute when a
+  service is started manually by `systemctl` or on system start if the service
+  is set to automatically start.
 - `ExecReload` directive executes when a service restarts.
-- `ExecStop`, `ExecStopPre`, and `ExecStopPost` directives execute when a service is stopped.
+- `ExecStop`, `ExecStopPre`, and `ExecStopPost` directives execute when a
+  service is stopped.
 
-Adversaries have created new service files, altered the commands a `.service` file’s directive executes, and modified the user directive a `.service` file executes as, which could result in privilege escalation. Adversaries may also place symbolic links in these directories, enabling systemd to find these payloads regardless of where they reside on the filesystem.
+Adversaries have created new service files, altered the commands a `.service`
+file’s directive executes, and modified the user directive a `.service` file
+executes as, which could result in privilege escalation. Adversaries may also
+place symbolic links in these directories, enabling systemd to find these
+payloads regardless of where they reside on the filesystem.
 
-The `.service` file’s User directive can be used to run service as a specific user, which could result in privilege escalation based on specific user/group permissions.
+The `.service` file’s User directive can be used to run service as a specific
+user, which could result in privilege escalation based on specific user/group
+permissions.
 
-Systemd services can be created via systemd generators, which support the dynamic generation of unit files. Systemd generators are small executables that run during boot or configuration reloads to dynamically create or modify systemd unit files by converting non-native configurations into services, symlinks, or drop-ins (i.e., Boot or Logon Initialization Scripts).
+Systemd services can be created via systemd generators, which support the
+dynamic generation of unit files. Systemd generators are small executables that
+run during boot or configuration reloads to dynamically create or modify systemd
+unit files by converting non-native configurations into services, symlinks, or
+drop-ins (i.e., Boot or Logon Initialization Scripts).
 
 ## Kill Chain Phase
 
@@ -80,7 +106,9 @@ Systemd services can be created via systemd generators, which support the dynami
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Create Systemd Service
 
@@ -145,7 +173,9 @@ service art-test start
 
 ### Atomic Test 3: Create Systemd Service file, Enable the service , Modify and Reload the service
 
-This test creates a systemd service unit file and enables it to autostart on boot. Once service is created and enabled, it also modifies this same service file showcasing both Creation and Modification of system process.
+This test creates a systemd service unit file and enables it to autostart on
+boot. Once service is created and enabled, it also modifies this same service
+file showcasing both Creation and Modification of system process.
 
 **Supported Platforms:** linux
 **Elevation Required:** Yes
@@ -178,29 +208,38 @@ systemctl restart T1543.002
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Systemd Service by examining the target platforms (Linux).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Systemd Service by examining the target platforms (Linux).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1543.002 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1543.002 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1018 User Account Management
 
-Limit user access to system utilities such as `systemctl` to only users who have a legitimate need.
+Limit user access to system utilities such as `systemctl` to only users who have
+a legitimate need.
 
 ### M1022 Restrict File and Directory Permissions
 
-Restrict read/write access to systemd unit files to only select privileged users who have a legitimate need to manage system services.
+Restrict read/write access to systemd unit files to only select privileged users
+who have a legitimate need to manage system services.
 
 ### M1026 Privileged Account Management
 
-The creation and modification of systemd service unit files is generally reserved for administrators such as the Linux root user and other users with superuser privileges.
+The creation and modification of systemd service unit files is generally
+reserved for administrators such as the Linux root user and other users with
+superuser privileges.
 
 ### M1033 Limit Software Installation
 
-Restrict software installation to trusted repositories only and be cautious of orphaned software packages.
+Restrict software installation to trusted repositories only and be cautious of
+orphaned software packages.
 
 ## Detection
 
@@ -221,13 +260,22 @@ Restrict software installation to trusted repositories only and be cautious of o
 ## References
 
 - [airwalk backdoor unix systems](http://www.ouah.org/backdoors.html)
-- [Anomali Rocke March 2019](https://www.anomali.com/blog/rocke-evolves-its-arsenal-with-a-new-malware-family-written-in-golang)
-- [freedesktop systemd.service](https://www.freedesktop.org/software/systemd/man/systemd.service.html)
-- [Linux man-pages: systemd January 2014](http://man7.org/linux/man-pages/man1/systemd.1.html)
-- [Pepe Berba Systemd 2022](https://pberba.github.io/security/2022/02/07/linux-threat-hunting-for-persistence-systemd-generators/)
-- [Berba hunting linux systemd](https://pberba.github.io/security/2022/01/30/linux-threat-hunting-for-persistence-systemd-timers-cron/)
-- [Rapid7 Service Persistence 22JUNE2016](https://www.rapid7.com/db/modules/exploit/linux/local/service_persistence)
-- [Elastic Security Labs Linux Persistence 2024](https://www.elastic.co/security-labs/primer-on-persistence-mechanisms)
-- [lambert systemd 2022](https://redcanary.com/blog/attck-t1501-understanding-systemd-service-persistence/)
-- [Atomic Red Team - T1543.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1543.002)
+- [Anomali Rocke March
+  2019](https://www.anomali.com/blog/rocke-evolves-its-arsenal-with-a-new-malware-family-written-in-golang)
+- [freedesktop
+  systemd.service](https://www.freedesktop.org/software/systemd/man/systemd.service.html)
+- [Linux man-pages: systemd January
+  2014](http://man7.org/linux/man-pages/man1/systemd.1.html)
+- [Pepe Berba Systemd
+  2022](https://pberba.github.io/security/2022/02/07/linux-threat-hunting-for-persistence-systemd-generators/)
+- [Berba hunting linux
+  systemd](https://pberba.github.io/security/2022/01/30/linux-threat-hunting-for-persistence-systemd-timers-cron/)
+- [Rapid7 Service Persistence
+  22JUNE2016](https://www.rapid7.com/db/modules/exploit/linux/local/service_persistence)
+- [Elastic Security Labs Linux Persistence
+  2024](https://www.elastic.co/security-labs/primer-on-persistence-mechanisms)
+- [lambert systemd
+  2022](https://redcanary.com/blog/attck-t1501-understanding-systemd-service-persistence/)
+- [Atomic Red Team -
+  T1543.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1543.002)
 - [MITRE ATT&CK - T1543.002](https://attack.mitre.org/techniques/T1543/002)

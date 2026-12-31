@@ -2,9 +2,15 @@
 
 ## Overview
 
-Session management failures: app fails to enforce session lifecycle controls — invalidation on logout, TTL across all auth paths, scoping to context, revocation of parallel/alt sessions. Token user believes expired/revoked remains accepted by server → persistent attacker access.
+Session management failures: app fails to enforce session lifecycle controls —
+invalidation on logout, TTL across all auth paths, scoping to context,
+revocation of parallel/alt sessions. Token user believes expired/revoked remains
+accepted by server → persistent attacker access.
 
-Spans: traditional cookie sessions, long-lived remember-me, magic link/nonce sessions, cross-app shared keys, SaaS subdomain cookie scopes, API auth paths diverging from web controllers, pre-auth side-effects in third-party auth plugins.
+Spans: traditional cookie sessions, long-lived remember-me, magic link/nonce
+sessions, cross-app shared keys, SaaS subdomain cookie scopes, API auth paths
+diverging from web controllers, pre-auth side-effects in third-party auth
+plugins.
 
 OWASP: OTG-AUTHN-004 (Broken Authentication).
 
@@ -17,7 +23,8 @@ OWASP: OTG-AUTHN-004 (Broken Authentication).
 - Swapping cookies between accounts → cross-account auth
 - Password change / "logout all" doesn't invalidate streaming/WebSocket
 - Magic link/nonce URL still grants access after password change
-- `remember_token` from sibling app authenticates against another sibling sharing secret
+- `remember_token` from sibling app authenticates against another sibling
+  sharing secret
 - API succeeds after inactivity timeout while page loads redirect to login
 - SOAP logout endpoint accessible pre-auth, produces session side-effects
 - SaaS subdomain CNAMEs share session cookies across tenant domains
@@ -26,7 +33,8 @@ OWASP: OTG-AUTHN-004 (Broken Authentication).
 
 ## Variant 1: Session Not Invalidated on Server-Side Logout
 
-Server doesn't destroy session record on logout; only clears client cookie. Attacker who captured token before logout replays for full access.
+Server doesn't destroy session record on logout; only clears client cookie.
+Attacker who captured token before logout replays for full access.
 
 ### Detection
 
@@ -36,7 +44,8 @@ Server doesn't destroy session record on logout; only clears client cookie. Atta
 4. Replay old request with captured token.
 5. 200 with authenticated content → not server-side invalidated.
 
-Alt: copy authenticated cookie into 2nd browser profile — auth page loads without login redirect → session not destroyed.
+Alt: copy authenticated cookie into 2nd browser profile — auth page loads
+without login redirect → session not destroyed.
 
 ### Extended Testing Checklist
 
@@ -62,30 +71,37 @@ Full ATO via stale token. Critical.
 
 ## Variant 2: Long-Lived Streaming / WebSocket Sessions Not Revoked
 
-Real-time connections (live streams, WebSockets, SSE, background sync, downloads) may not re-check session validity post-handshake. Device-revocation/password-change doesn't terminate ongoing connection.
+Real-time connections (live streams, WebSockets, SSE, background sync,
+downloads) may not re-check session validity post-handshake.
+Device-revocation/password-change doesn't terminate ongoing connection.
 
 ### Test Methodology
 
 1. Initiate long-running operation (stream, download, WebSocket, sync).
 2. In parallel session: revoke device, change password, enable MFA.
 3. Check if op terminated server-side or continues.
-4. Observe if client UI prompt ("Session Expired") must be dismissed before server terminates.
+4. Observe if client UI prompt ("Session Expired") must be dismissed before
+   server terminates.
 
 ### Impact
 
-Compromised device session-revoked may continue streaming live video/audio. Attacker may continue active session indefinitely after victim password change.
+Compromised device session-revoked may continue streaming live video/audio.
+Attacker may continue active session indefinitely after victim password change.
 
 ### Remediation
 
-- Streaming session tokens validated against current state on each keepalive/heartbeat.
-- Password change + explicit revocation immediately invalidate active streaming tokens.
+- Streaming session tokens validated against current state on each
+  keepalive/heartbeat.
+- Password change + explicit revocation immediately invalidate active streaming
+  tokens.
 - Don't rely on client-side dismissal of session-expired prompts.
 
 ---
 
 ## Variant 3: Magic Link / Nonce Sessions Survive Credential Change
 
-Mobile-to-browser auth handoff, donation flows, "login as" admin features generate URL with nonce + user ID. URL creates session that:
+Mobile-to-browser auth handoff, donation flows, "login as" admin features
+generate URL with nonce + user ID. URL creates session that:
 
 - Bypasses password + 2FA
 - Not bound to device/browser
@@ -98,7 +114,8 @@ Mobile-to-browser auth handoff, donation flows, "login as" admin features genera
 https://target.example.com/donation/login/?nonce=xxxxxx&uid={USER_ID}
 ```
 
-Opening URL in any browser → automatically authenticates as user. No password/2FA.
+Opening URL in any browser → automatically authenticates as user. No
+password/2FA.
 
 ### Exploit Steps
 
@@ -125,7 +142,8 @@ Step 4: Verify persistence
 
 ### Testing Approach
 
-1. ID flows where mobile apps hand off auth to browser via URL (deep links, donation/payment).
+1. ID flows where mobile apps hand off auth to browser via URL (deep links,
+   donation/payment).
 2. Capture full URL with all query params.
 3. Test from fresh browser/device without account login.
 4. After target changes password / logs out everywhere, retest.
@@ -151,7 +169,10 @@ Permanent access. Bypasses password, 2FA, revocation.
 
 ## Variant 4: Cross-Application Session Hijacking via Shared Secret Key
 
-Multiple sibling apps sharing backend secret key for session signing → user's token from one app reusable on another if user IDs not globally consistent. Attacker uses own legit token against sibling where own ID collides with different victim's ID.
+Multiple sibling apps sharing backend secret key for session signing → user's
+token from one app reusable on another if user IDs not globally consistent.
+Attacker uses own legit token against sibling where own ID collides with
+different victim's ID.
 
 ### Cookie Structures
 
@@ -173,7 +194,8 @@ Format: `<user_id>|<hex_signature_over_user_id_using_SECRET_KEY>`
 
 ### Attack
 
-1. Auth on secondary sibling app (e.g., `app-b.target.example.com`) → obtain `remember_token` with your ID (e.g., `111`).
+1. Auth on secondary sibling app (e.g., `app-b.target.example.com`) → obtain
+   `remember_token` with your ID (e.g., `111`).
 2. Same `SECRET_KEY` signs cookies across siblings.
 3. On main app (`target.example.com`), **different user** holds ID `111`.
 4. Present your `remember_token` (`111|SIG{111}`) to main app.
@@ -203,7 +225,10 @@ Format: `<user_id>|<hex_signature_over_user_id_using_SECRET_KEY>`
 
 ## Variant 5: SaaS Subdomain Cookie Scope Reuse
 
-SaaS platforms allowing custom domains (CNAMEd to provider) share session cookies between SaaS app domain + customer's custom domain. Attacker registers free trial → copies own cookie to customer's custom domain → authenticated access under customer's domain.
+SaaS platforms allowing custom domains (CNAMEd to provider) share session
+cookies between SaaS app domain + customer's custom domain. Attacker registers
+free trial → copies own cookie to customer's custom domain → authenticated
+access under customer's domain.
 
 ### Exploitation
 
@@ -231,20 +256,25 @@ SaaS platforms allowing custom domains (CNAMEd to provider) share session cookie
 ### Remediation
 
 - Scope cookies strictly to issuing domain (no wildcard).
-- Tenant isolation at auth layer — tenant A's session not valid for tenant B's custom domain.
+- Tenant isolation at auth layer — tenant A's session not valid for tenant B's
+  custom domain.
 
 ---
 
 ## Variant 6: API Authentication Path Skips Session TTL Validation
 
-Apps bolting on new API framework (e.g., Grape) alongside existing controller auth often mirror auth logic but omit optional controls like session inactivity TTL. Cookie accepted by API long after rejected by web controller. Reference: CVE-2017-11667.
+Apps bolting on new API framework (e.g., Grape) alongside existing controller
+auth often mirror auth logic but omit optional controls like session inactivity
+TTL. Cookie accepted by API long after rejected by web controller. Reference:
+CVE-2017-11667.
 
 ### Architecture
 
 App (Rails monolith) has two auth paths:
 
 1. **Regular controllers**: `before_actions` to auth + check TTL each request.
-2. **API (Grape-based)**: separate Warden auth scheme mirroring regular but missing optional TTL check.
+2. **API (Grape-based)**: separate Warden auth scheme mirroring regular but
+   missing optional TTL check.
 
 When session expired due to inactivity:
 
@@ -288,7 +318,11 @@ Request succeeds despite past TTL.
 
 ### Sub-variant A: Moodle Shibboleth `session_decode()` Side Effect (Pre-Auth)
 
-`logout_db_session()`, triggered via SOAP logout `/auth/shibboleth/logout.php`, iterates active sessions calling PHP's `session_decode()`. `session_decode()` populates `$_SESSION` superglobal — after loop, `$_SESSION` remains populated with **last** session's data. Attacker's PHP cookie now associated with that user's data. Page refresh → logs in as that user.
+`logout_db_session()`, triggered via SOAP logout `/auth/shibboleth/logout.php`,
+iterates active sessions calling PHP's `session_decode()`. `session_decode()`
+populates `$_SESSION` superglobal — after loop, `$_SESSION` remains populated
+with **last** session's data. Attacker's PHP cookie now associated with that
+user's data. Page refresh → logs in as that user.
 
 #### Step 1: Send SOAP Logout Request
 
@@ -307,7 +341,8 @@ Cookie: MoodleSession=<attacker_session>
 </soap:Envelope>
 ```
 
-Non-matching `SessionID` ensures no sessions killed but iteration occurs → `$_SESSION` populated with last user's data.
+Non-matching `SessionID` ensures no sessions killed but iteration occurs →
+`$_SESSION` populated with last user's data.
 
 #### Step 2: Refresh Page
 
@@ -337,13 +372,16 @@ curl -s "https://moodle.target.example.com/" | grep -o "Moodle [0-9.]*"
 
 ### Sub-variant B: LTI Cached SSO Login Links (CWE-525)
 
-SSO login links as GET → stored in browser history + proxy caches. Valid 1+ hour after logout. Attacker accesses victim's browser, finds link in history, re-authenticates as victim without creds.
+SSO login links as GET → stored in browser history + proxy caches. Valid 1+ hour
+after logout. Attacker accesses victim's browser, finds link in history,
+re-authenticates as victim without creds.
 
 CVSS: 4.5 (Medium) — CWE-525.
 
 ### Sub-variant C: LTI Signature Bypass via Client-Supplied `signatureVerified` (CWE-347)
 
-LTI launch returns hidden form POST with `signatureVerified` field. Server doesn't validate signature server-side — trusts client boolean.
+LTI launch returns hidden form POST with `signatureVerified` field. Server
+doesn't validate signature server-side — trusts client boolean.
 
 **Attack steps:**
 
@@ -358,13 +396,15 @@ CVSS: 6.5 (Medium) — CWE-347.
 ### LTI Testing Checklist
 
 - [ ] Intercept LTI launch in Caido
-- [ ] Look for `signatureVerified`, `authenticated`, `valid`, `authorized` booleans
+- [ ] Look for `signatureVerified`, `authenticated`, `valid`, `authorized`
+  booleans
 - [ ] Set them `true` when `false`
 - [ ] Check if SSO/launch links use GET (cacheable) vs POST
 - [ ] Test link validity after logout — tokens invalidated?
 - [ ] Verify OAuth/LTI signature validated server-side, not client flag
 - [ ] Test replay protection: nonces validated? Launch params replayable?
-- [ ] Test param tampering: `user_id`, `roles`, `lis_person_*` modifiable in transit?
+- [ ] Test param tampering: `user_id`, `roles`, `lis_person_*` modifiable in
+  transit?
 
 ---
 
@@ -412,31 +452,43 @@ curl -b "session=<VALUE>" https://target.example.com/api/v3/resources
 
 ## Key Takeaways
 
-1. **Server-side invalidation required.** Clearing client cookie insufficient. Server must delete/revoke session record.
+1. **Server-side invalidation required.** Clearing client cookie insufficient.
+   Server must delete/revoke session record.
 
-2. **All auth paths enforce same controls.** API frameworks, GraphQL resolvers, WebSocket handlers commonly re-implement auth but omit TTL → divergent behavior.
+2. **All auth paths enforce same controls.** API frameworks, GraphQL resolvers,
+   WebSocket handlers commonly re-implement auth but omit TTL → divergent
+   behavior.
 
-3. **Long-running connections need periodic re-validation.** Streaming sessions check validity on each heartbeat.
+3. **Long-running connections need periodic re-validation.** Streaming sessions
+   check validity on each heartbeat.
 
-4. **Magic link/nonce sessions are parallel sessions.** Must obey same lifecycle rules: invalidated on password change, revocation, first use.
+4. **Magic link/nonce sessions are parallel sessions.** Must obey same lifecycle
+   rules: invalidated on password change, revocation, first use.
 
-5. **Shared secret keys → cross-app session portability.** `<user_id>|MAC(user_id)` has no app-context binding. Sequential integer IDs make collisions likely.
+5. **Shared secret keys → cross-app session portability.**
+   `<user_id>|MAC(user_id)` has no app-context binding. Sequential integer IDs
+   make collisions likely.
 
-6. **SaaS CNAMEs introduce cookie scope confusion.** Tenant isolation at auth layer, not cookie domain.
+6. **SaaS CNAMEs introduce cookie scope confusion.** Tenant isolation at auth
+   layer, not cookie domain.
 
-7. **Client-supplied auth state untrusted.** `signatureVerified=true` must be computed server-side.
+7. **Client-supplied auth state untrusted.** `signatureVerified=true` must be
+   computed server-side.
 
-8. **Side-effect APIs are pre-auth attack surfaces.** Audit any pre-auth endpoint reading session store.
+8. **Side-effect APIs are pre-auth attack surfaces.** Audit any pre-auth
+   endpoint reading session store.
 
 ---
 
 ## Variant 8: Credentials Stored in Cookie (Base64) → XSS ATO Chain
 
-**Vulnerability:** App stores username + password in cookie as double-base64. XSS on same domain → full credential extraction.
+**Vulnerability:** App stores username + password in cookie as double-base64.
+XSS on same domain → full credential extraction.
 
 ### Cookie Structure
 
-Cookie value is base64 of base64 of `{"username":"...", "password":"..."}`. Decode once → another base64 string; decode again → plaintext creds.
+Cookie value is base64 of base64 of `{"username":"...", "password":"..."}`.
+Decode once → another base64 string; decode again → plaintext creds.
 
 ### Exploit Chain
 

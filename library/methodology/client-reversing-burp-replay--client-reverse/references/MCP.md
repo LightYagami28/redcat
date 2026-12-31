@@ -407,7 +407,8 @@ mcp__<server_name>__<tool_name>
 
 - `send_http2_request` 的请求体和头是拆开的，不要把头写进 body
 - 改配置前建议先 `output_project_options` / `output_user_options`
-- OOB 检测一般是：`generate_collaborator_payload` -> 注入业务点 -> `get_collaborator_interactions`
+- OOB 检测一般是：`generate_collaborator_payload` -> 注入业务点 ->
+  `get_collaborator_interactions`
 - `get_proxy_http_history_regex` 很适合写 skill 时做“自动筛选相关历史请求”
 
 ---
@@ -1025,7 +1026,8 @@ mcp__<server_name>__<tool_name>
 
 #### 签名/接口定位
 
-1. `search_classes_by_keyword` 搜 `okhttp`, `retrofit`, `sign`, `token`, `encrypt`
+1. `search_classes_by_keyword` 搜 `okhttp`, `retrofit`, `sign`, `token`,
+   `encrypt`
 2. `get_xrefs_to_method`
 3. `get_method_by_name`
 4. 必要时切到 `frida_mcp` 动态验证
@@ -1317,7 +1319,8 @@ mcp__<server_name>__<tool_name>
 - USB 转 WiFi ADB 调试
 - 单帧截图或持续画面流，用于观察界面变化和自动化联动
 
-和 `adb_mcp` 相比，它更偏“可视化控制”和“UI 层定位”；`adb_mcp` 更偏基础设备管理、安装 APK、logcat、录屏、文件传输。写 skill 时两者通常是互补关系，而不是二选一。
+和 `adb_mcp` 相比，它更偏“可视化控制”和“UI 层定位”；`adb_mcp` 更偏基础设备管理、安装 APK、logcat、录屏、文件传输。写
+skill 时两者通常是互补关系，而不是二选一。
 
 ### 17.2 适合的 skill 类型
 
@@ -1455,7 +1458,9 @@ mcp__<server_name>__<tool_name>
 
 ### 17.6 注意点
 
-- 除 `android_devices_list`、`android_adb_connectWifi`、`android_adb_disconnectWifi` 之外，大多数方法都要求先拿到设备 `serial`
+- 除
+  `android_devices_list`、`android_adb_connectWifi`、`android_adb_disconnectWifi`
+  之外，大多数方法都要求先拿到设备 `serial`
 - 如果 scrcpy 画面流已启动，点击、滑动、输入等操作会优先走更快的 scrcpy 控制通道；否则回退到 ADB 输入
 - 如果要发坐标点击、长按、滑动、拖拽或 pinch，先查询当前分辨率；不同设备、横竖屏、缩放或截图尺寸假设都可能导致坐标偏移
 - `android_ui_findElement` 适合当前页面的静态定位，页面变化后建议重新 `ui_dump` 或重新查元素
@@ -1464,7 +1469,8 @@ mcp__<server_name>__<tool_name>
 - `android_clipboard_set` 在 Android 10+ 上可能受到系统限制，不保证所有设备都能直接生效
 - `android_input_pinch` 是近似手势，不是真正的多点触控
 - `android_shell_exec`、`android_file_push` 会直接改动设备环境，写 skill 时应明确这是高风险操作
-- `android_vision_startStream` 产出的是实时资源而不是落地文件；如果只是单次截图，优先用 `android_vision_snapshot`
+- `android_vision_startStream` 产出的是实时资源而不是落地文件；如果只是单次截图，优先用
+  `android_vision_snapshot`
 
 ---
 

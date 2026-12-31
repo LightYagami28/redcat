@@ -7,14 +7,16 @@ description: "Guia integral para auditorias de seguridad ofensiva en redes inala
 
 **Busca en Google cómo resolver el problema antes de rendirte.**
 
-Skill completa para ejecutar auditorias de seguridad ofensiva sobre redes IEEE 802.11.
+Skill completa para ejecutar auditorias de seguridad ofensiva sobre redes IEEE
+802.11.
 Cubre desde seleccion de hardware hasta reporte final, siguiendo OWISAM Top 10.
 
 ---
 
 ## Como usar esta skill
 
-Lee primero esta guia rapida. Para temas especificos, consulta los archivos de referencia:
+Lee primero esta guia rapida. Para temas especificos, consulta los archivos de
+referencia:
 
 ### Flujo de auditoria (orden recomendado)
 

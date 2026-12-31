@@ -19,17 +19,28 @@ review_status: peer_reviewed
 
 ## Philosophy
 
-ASREPRoasting is an **offline password audit for accounts that do not require Kerberos pre-authentication**. If `DONT_REQ_PREAUTH` is set, the KDC can return AS-REP data encrypted with key material derived from the user's password before the requester proves knowledge of that password. That material can then be cracked offline.
+ASREPRoasting is an **offline password audit for accounts that do not require
+Kerberos pre-authentication**. If `DONT_REQ_PREAUTH` is set, the KDC can return
+AS-REP data encrypted with key material derived from the user's password before
+the requester proves knowledge of that password. That material can then be
+cracked offline.
 
 Operator rules:
 
-1. **Scope first** — only test approved domains, DCs, OUs, accounts, and windows.
-2. **Enumerate before requesting** — find the misconfiguration with LDAP before producing KDC roast events.
-3. **Request once, crack offline** — do not turn ASREPRoasting into spraying or repeated online attempts.
-4. **Protect credentials** — AS-REP hashes and cracked plaintexts are sensitive material.
-5. **Validate minimally** — one benign auth check proves impact unless RoE authorizes more.
+1. **Scope first** — only test approved domains, DCs, OUs, accounts, and
+   windows.
+2. **Enumerate before requesting** — find the misconfiguration with LDAP before
+   producing KDC roast events.
+3. **Request once, crack offline** — do not turn ASREPRoasting into spraying or
+   repeated online attempts.
+4. **Protect credentials** — AS-REP hashes and cracked plaintexts are sensitive
+   material.
+5. **Validate minimally** — one benign auth check proves impact unless RoE
+   authorizes more.
 
-This skill assumes an authorized internal assessment. Pair with `ad-methodology-enum` for domain context and `ad-bloodhound-attack-paths` for privilege prioritization.
+This skill assumes an authorized internal assessment. Pair with
+`ad-methodology-enum` for domain context and `ad-bloodhound-attack-paths` for
+privilege prioritization.
 
 ---
 
@@ -38,10 +49,13 @@ This skill assumes an authorized internal assessment. Pair with `ad-methodology-
 Confirm before touching LDAP or the KDC:
 
 - Domain(s), DCs, source host, test account, and time window are in scope.
-- The RoE separately authorizes enumeration, AS-REP requests, offline cracking, and credential validation.
+- The RoE separately authorizes enumeration, AS-REP requests, offline cracking,
+  and credential validation.
 - No-password username testing is explicitly approved if you plan to use it.
-- Directory writes to set or clear `DONT_REQ_PREAUTH` are separately approved; they are not normal ASREPRoasting.
-- Storage, retention, redaction, and escalation rules for cracked credentials are known.
+- Directory writes to set or clear `DONT_REQ_PREAUTH` are separately approved;
+  they are not normal ASREPRoasting.
+- Storage, retention, redaction, and escalation rules for cracked credentials
+  are known.
 
 ```bash
 mkdir -p ad-asreproast/{ldap,users,hashes,cracked,evidence}
@@ -81,7 +95,9 @@ Enabled-user LDAP filter:
 (&(objectCategory=person)(objectClass=user)(userAccountControl:1.2.840.113556.1.4.803:=4194304)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))
 ```
 
-Username enumeration by Kerberos errors (`PREAUTH_REQUIRED` vs `C_PRINCIPAL_UNKNOWN`) can reveal valid users, but it still generates KDC traffic for each candidate. Use only approved, throttled lists.
+Username enumeration by Kerberos errors (`PREAUTH_REQUIRED` vs
+`C_PRINCIPAL_UNKNOWN`) can reveal valid users, but it still generates KDC
+traffic for each candidate. Use only approved, throttled lists.
 
 ---
 
@@ -121,13 +137,18 @@ Get-DomainUser -PreauthNotRequired -Properties samaccountname,userprincipalname,
   Export-Csv .\ad-asreproast\ldap\powerview_preauth.csv -NoTypeInformation
 ```
 
-Prioritize enabled accounts with old `pwdLastSet`, human/service naming patterns, `adminCount=1`, privileged group membership, VPN/jump-box access, or BloodHound paths. De-prioritize disabled users, out-of-scope OUs, test accounts, and likely honey accounts.
+Prioritize enabled accounts with old `pwdLastSet`, human/service naming
+patterns, `adminCount=1`, privileged group membership, VPN/jump-box access, or
+BloodHound paths. De-prioritize disabled users, out-of-scope OUs, test accounts,
+and likely honey accounts.
 
 ---
 
 ## Phase 3 — Request AS-REP Hashes Surgically
 
-Every successful roast request can log Event ID 4768 with pre-authentication type `0`. Request selected accounts unless broad collection is explicitly approved.
+Every successful roast request can log Event ID 4768 with pre-authentication
+type `0`. Request selected accounts unless broad collection is explicitly
+approved.
 
 ### Linux — Impacket GetNPUsers
 
@@ -152,7 +173,9 @@ GetNPUsers.py "$DOMAIN/$USER:<PASS>" -request -dc-ip "$DC_IP" \
   -format hashcat -outputfile ad-asreproast/hashes/all_authorized.asrep
 ```
 
-No-password username testing is KDC probing plus roasting; use only approved, throttled lists (`GetNPUsers.py "$DOMAIN/" -no-pass -usersfile approved_usernames.txt ...`).
+No-password username testing is KDC probing plus roasting; use only approved,
+throttled lists (`GetNPUsers.py "$DOMAIN/" -no-pass -usersfile
+approved_usernames.txt ...`).
 
 ### Windows — Rubeus / ASREPRoast.ps1
 
@@ -162,13 +185,15 @@ No-password username testing is KDC probing plus roasting; use only approved, th
 .\Rubeus.exe asreproast /ldapfilter:'(&(userAccountControl:1.2.840.113556.1.4.803:=4194304)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))' /format:hashcat /nowrap /outfile:ad-asreproast\hashes\selected.asrep
 ```
 
-One valid `$krb5asrep$23$...` line per account is enough. Do not repeatedly roast the same account across tools unless you need cross-tool validation.
+One valid `$krb5asrep$23$...` line per account is enough. Do not repeatedly
+roast the same account across tools unless you need cross-tool validation.
 
 ---
 
 ## Phase 4 — Hash Hygiene and Offline Cracking
 
-Treat hashes as credentials. Do not paste full hashes into chat, tickets, or screenshots.
+Treat hashes as credentials. Do not paste full hashes into chat, tickets, or
+screenshots.
 
 ```bash
 chmod 600 ad-asreproast/hashes/* 2>/dev/null
@@ -190,13 +215,15 @@ hashcat -m 18200 --show ad-asreproast/hashes/asrep_etype23.hashes \
 chmod 600 ad-asreproast/cracked/*
 ```
 
-If nothing cracks, report the exposure honestly. The account remains exposed to future offline cracking, but impact depends on password strength and privilege.
+If nothing cracks, report the exposure honestly. The account remains exposed to
+future offline cracking, but impact depends on password strength and privilege.
 
 ---
 
 ## Phase 5 — Validate Impact Without Lockouts
 
-A cracked password is a finding. Validate current usability with one benign check and then stop.
+A cracked password is a finding. Validate current usability with one benign
+check and then stop.
 
 ```bash
 netexec smb "$DC_FQDN" -u svc_legacy -p '<CRACKED_PASS>' --shares \
@@ -216,7 +243,8 @@ Validation discipline:
 - Check lockout policy before online password use.
 - Do not retry uncertain plaintexts or spray recovered passwords.
 - Do not read mail, files, or secrets unless separately authorized.
-- If validation fails, record timestamp and error; the password may have rotated.
+- If validation fails, record timestamp and error; the password may have
+  rotated.
 
 ---
 
@@ -234,7 +262,8 @@ sha256sum ad-asreproast/cracked/asrep_etype23.cracked \
 Handling rules:
 
 - Store raw hashes and plaintexts only in approved encrypted storage or vaults.
-- Redact plaintexts in findings; include account name, privilege context, hash type, and proof.
+- Redact plaintexts in findings; include account name, privilege context, hash
+  type, and proof.
 - Follow retention/destruction dates in the RoE.
 - Escalate immediately if a high-privilege password cracks.
 
@@ -242,9 +271,14 @@ Handling rules:
 
 ## Phase 7 — Do Not Create the Vulnerability Unless Explicitly Authorized
 
-Setting `DONT_REQ_PREAUTH` is account manipulation, not standard ASREPRoasting. It creates a new weakness, generates directory-change telemetry, and can affect production authentication.
+Setting `DONT_REQ_PREAUTH` is account manipulation, not standard ASREPRoasting.
+It creates a new weakness, generates directory-change telemetry, and can affect
+production authentication.
 
-Only proceed with explicit directory-write authorization for the exact object, before/after `userAccountControl` evidence, one AS-REP request, and confirmed cleanup. Prefer reporting existing no-preauth accounts; if cleanup cannot be confirmed, stop and escalate.
+Only proceed with explicit directory-write authorization for the exact object,
+before/after `userAccountControl` evidence, one AS-REP request, and confirmed
+cleanup. Prefer reporting existing no-preauth accounts; if cleanup cannot be
+confirmed, stop and escalate.
 
 ---
 
@@ -253,10 +287,13 @@ Only proceed with explicit directory-write authorization for the exact object, b
 Collect:
 
 - Scope note, especially for no-password testing or directory writes.
-- LDAP output: account, UPN, DN/OU, enabled state, `pwdLastSet`, `adminCount`, groups.
+- LDAP output: account, UPN, DN/OU, enabled state, `pwdLastSet`, `adminCount`,
+  groups.
 - AS-REP request commands, timestamps, source host, DC, and unique hash count.
-- Hash prefix (`$krb5asrep$23$`) and SHA256 of hash files; redact raw hashes by default.
-- Cracking command, wordlist/rules summary, duration, and cracked/not-cracked status.
+- Hash prefix (`$krb5asrep$23$`) and SHA256 of hash files; redact raw hashes by
+  default.
+- Cracking command, wordlist/rules summary, duration, and cracked/not-cracked
+  status.
 - One benign validation artifact per recovered credential.
 
 Example finding wording:
@@ -268,8 +305,10 @@ One authorized AS-REP request returned a `$krb5asrep$23$...` hash. Offline crack
 
 Mitigation:
 
-- Clear `Do not require Kerberos preauthentication` for normal users and services.
-- Rotate passwords for exposed accounts; use long random secrets or gMSA/dMSA for services.
+- Clear `Do not require Kerberos preauthentication` for normal users and
+  services.
+- Rotate passwords for exposed accounts; use long random secrets or gMSA/dMSA
+  for services.
 - Document and time-bound any legacy exceptions.
 - Monitor Event ID 4768 preauth type `0` and `userAccountControl` changes.
 - Remediate privileged and old-password accounts first.
@@ -278,24 +317,34 @@ Mitigation:
 
 ## MITRE ATT&CK Mapping
 
-- **T1558.004 — Steal or Forge Kerberos Tickets: AS-REP Roasting**: request AS-REP material for users without Kerberos pre-authentication and crack offline.
-- **T1087.002 — Account Discovery: Domain Account**: enumerate accounts and UAC flags through LDAP/AD tooling.
-- **T1110.002 — Brute Force: Password Cracking**: offline cracking of captured AS-REP hashes.
-- **T1069.002 — Permission Groups Discovery: Domain Groups**: prioritize roastable accounts by privilege context.
-- **T1098 — Account Manipulation**: changing `userAccountControl` when explicitly authorized.
-- **T1552.001 — Unsecured Credentials: Credentials In Files**: hashes and cracked passwords require protected storage.
+- **T1558.004 — Steal or Forge Kerberos Tickets: AS-REP Roasting**: request
+  AS-REP material for users without Kerberos pre-authentication and crack
+  offline.
+- **T1087.002 — Account Discovery: Domain Account**: enumerate accounts and UAC
+  flags through LDAP/AD tooling.
+- **T1110.002 — Brute Force: Password Cracking**: offline cracking of captured
+  AS-REP hashes.
+- **T1069.002 — Permission Groups Discovery: Domain Groups**: prioritize
+  roastable accounts by privilege context.
+- **T1098 — Account Manipulation**: changing `userAccountControl` when
+  explicitly authorized.
+- **T1552.001 — Unsecured Credentials: Credentials In Files**: hashes and
+  cracked passwords require protected storage.
 
 ---
 
 ## Pitfalls
 
-- Confusing ASREPRoasting with Kerberoasting; this is AS-REP/no-preauth, not SPN/TGS roasting.
+- Confusing ASREPRoasting with Kerberoasting; this is AS-REP/no-preauth, not
+  SPN/TGS roasting.
 - Running large no-password username lists at high volume against the KDC.
 - Mishandling raw hashes or plaintexts because cracking is “offline.”
 - Causing lockouts by validating cracked passwords repeatedly.
 - Forgetting time sync and misreading Kerberos clock-skew errors.
-- Reporting only the cracked password while omitting `DONT_REQ_PREAUTH` as the root cause.
-- Changing `userAccountControl` without explicit write authorization and cleanup proof.
+- Reporting only the cracked password while omitting `DONT_REQ_PREAUTH` as the
+  root cause.
+- Changing `userAccountControl` without explicit write authorization and cleanup
+  proof.
 - Counting disabled or out-of-scope accounts in impact totals.
 - Assuming an uncracked AS-REP hash is no finding.
 
@@ -303,12 +352,18 @@ Mitigation:
 
 ## OPSEC Notes
 
-- ASREPRoasting creates KDC telemetry, commonly Security Event ID 4768 with pre-authentication type `0`; Rubeus often produces etype `0x17`.
-- Authenticated LDAP discovery is usually lower-noise than blind username probing.
-- Throttling and target selection reduce spikes but do not make activity invisible.
-- No local admin or LSASS access is required; avoid invasive credential-theft paths for this technique.
-- Use a dedicated low-privilege test account where possible for clean attribution.
-- Keep raw hashes, cracked files, and validation logs out of shared chat and ticket systems.
+- ASREPRoasting creates KDC telemetry, commonly Security Event ID 4768 with
+  pre-authentication type `0`; Rubeus often produces etype `0x17`.
+- Authenticated LDAP discovery is usually lower-noise than blind username
+  probing.
+- Throttling and target selection reduce spikes but do not make activity
+  invisible.
+- No local admin or LSASS access is required; avoid invasive credential-theft
+  paths for this technique.
+- Use a dedicated low-privilege test account where possible for clean
+  attribution.
+- Keep raw hashes, cracked files, and validation logs out of shared chat and
+  ticket systems.
 
 ---
 
@@ -325,4 +380,8 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; ID=4768} -MaxEvents 5000 |
   Select TimeCreated,ProviderName,Id,Message
 ```
 
-Alert on: many 4768 requests from one client, preauth type `0` for privileged or stale-password accounts, new `DONT_REQ_PREAUTH` directory changes, and no-preauth requests followed by successful logons from unusual hosts. Harden by clearing the flag, rotating exposed passwords, moving services to gMSA/dMSA or long random secrets, and documenting legacy exceptions.
+Alert on: many 4768 requests from one client, preauth type `0` for privileged or
+stale-password accounts, new `DONT_REQ_PREAUTH` directory changes, and
+no-preauth requests followed by successful logons from unusual hosts. Harden by
+clearing the flag, rotating exposed passwords, moving services to gMSA/dMSA or
+long random secrets, and documenting legacy exceptions.

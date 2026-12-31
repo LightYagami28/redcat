@@ -1,9 +1,12 @@
 # CSP Bypass — HTTPQL Filter Presets
 
-Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `preset:"<alias>"`.
+Filter presets relevant to this skill. Reference by alias in any HTTPQL query:
+`preset:"<alias>"`.
 
 **Parent skill:** [`../SKILL.md`](../SKILL.md)
-**Canonical source:** [`caido/custom-httpql-presets/presets.json`](../../../caido/custom-httpql-presets/presets.json) — imported into Caido at boot via `caido/scripts/import-presets.ts`.
+**Canonical source:**
+[`caido/custom-httpql-presets/presets.json`](../../../caido/custom-httpql-presets/presets.json)
+— imported into Caido at boot via `caido/scripts/import-presets.ts`.
 
 ## Presets
 
@@ -38,7 +41,10 @@ Filter presets relevant to this skill. Reference by alias in any HTTPQL query: `
 
 ## Orphan Aliases (Flag for Review)
 
-These aliases appear in prior README revisions but are NOT defined in `caido/custom-httpql-presets/presets.json`. Likely renamed, removed, or planned-but-unauthored. Verify and remove from README if obsolete, or add to `presets.json` if intended.
+These aliases appear in prior README revisions but are NOT defined in
+`caido/custom-httpql-presets/presets.json`. Likely renamed, removed, or
+planned-but-unauthored. Verify and remove from README if obsolete, or add to
+`presets.json` if intended.
 
 - `hunt-csp-analyzer`
 
@@ -50,10 +56,12 @@ preset:"in-scope" AND (preset:"csp-detect-weak-policy" OR preset:"csp-surface-js
 
 ## Related Workflows
 
-These Caido passive detection workflows provide complementary automated analysis:
+These Caido passive detection workflows provide complementary automated
+analysis:
 
 | Workflow | Purpose |
 |----------|---------|
 | `hunt-csp-analyzer` | Passive workflow that analyzes CSP weaknesses |
 
-The presets in this folder surface traffic for manual review, while the workflows automatically create findings in Caido's Findings tab.
+The presets in this folder surface traffic for manual review, while the
+workflows automatically create findings in Caido's Findings tab.

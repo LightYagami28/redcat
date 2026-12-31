@@ -7,7 +7,8 @@ description: How to use angr for binary analysis, CTF challenges, and reverse en
 
 > Google how to solve the problem before giving up.
 
-A comprehensive guide to using angr for binary analysis, CTF challenges, and reverse engineering tasks.
+A comprehensive guide to using angr for binary analysis, CTF challenges, and
+reverse engineering tasks.
 
 ## Quick Start Template
 
@@ -321,7 +322,8 @@ simulation.use_technique(angr.exploration_techniques.Veritesting())
 
 ### Finding Passwords
 
-1. **Simple stdin input**: Use `entry_state()` and `posix.dumps(sys.stdin.fileno())`
+1. **Simple stdin input**: Use `entry_state()` and
+   `posix.dumps(sys.stdin.fileno())`
 2. **Multiple scanf values**: Hook `__isoc99_scanf` with SimProcedure
 3. **File input**: Use `SimFile` with symbolic content
 4. **Register/stack/memory**: Use `blank_state()` at address after input

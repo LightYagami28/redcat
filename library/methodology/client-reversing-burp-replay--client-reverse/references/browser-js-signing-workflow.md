@@ -1,6 +1,8 @@
 # Browser JS Signing Workflow
 
-Use this file when the target request is produced in the browser and the current blocker is sign generation, token flow, cookie hops, worker or wasm indirection, anti-bot logic, or browser versus local divergence.
+Use this file when the target request is produced in the browser and the current
+blocker is sign generation, token flow, cookie hops, worker or wasm indirection,
+anti-bot logic, or browser versus local divergence.
 
 ## Mission
 
@@ -33,7 +35,8 @@ Then answer:
 
 ## Evidence Rule
 
-Do not enter stage work if the real request chain is still guessed. First capture a real sample and prove:
+Do not enter stage work if the real request chain is still guessed. First
+capture a real sample and prove:
 
 - the target request or message
 - the trigger action
@@ -52,7 +55,8 @@ Keep a persistent request-chain record. At minimum, preserve:
 
 ### `locate`
 
-Enter when the request, sink, write boundary, or upstream dependency chain is still unproven.
+Enter when the request, sink, write boundary, or upstream dependency chain is
+still unproven.
 
 Own these questions:
 
@@ -73,7 +77,8 @@ Detailed reference: `references/browser-locate-and-request-chain.md`
 
 ### `recover`
 
-Enter only after the boundary is real enough and the next blocker is shell opacity.
+Enter only after the boundary is real enough and the next blocker is shell
+opacity.
 
 Typical blockers:
 
@@ -85,13 +90,15 @@ Typical blockers:
 - helper indirection
 - JSVMP-style shells
 
-Reduce only the layer that blocks progress. Stop as soon as you have a readable or callable logic contract.
+Reduce only the layer that blocks progress. Stop as soon as you have a readable
+or callable logic contract.
 
 Detailed reference: `references/browser-recover-and-shell-reduction.md`
 
 ### `runtime`
 
-Enter when the boundary and shell are already clear but browser execution and local execution diverge.
+Enter when the boundary and shell are already clear but browser execution and
+local execution diverge.
 
 Classify the first meaningful divergence before patching:
 
@@ -101,7 +108,8 @@ Classify the first meaningful divergence before patching:
 - unstable source
 - risk branch
 
-Use a first-divergence comparison table and keep the runtime dependency set minimal.
+Use a first-divergence comparison table and keep the runtime dependency set
+minimal.
 
 Detailed reference: `references/browser-runtime-fit-and-risk.md`
 
@@ -118,7 +126,8 @@ Compare checkpoints, not just the final output:
 - header set
 - cookie or storage mutation
 
-The result must state what is proven, what is still open, and which evidence supports each claim.
+The result must state what is proven, what is still open, and which evidence
+supports each claim.
 
 Detailed reference: `references/browser-validation-and-handoff.md`
 
@@ -161,7 +170,8 @@ Do not move into Burp fuzzing until you can explain:
 
 - where the target field is written
 - which inputs are stable constants
-- which inputs come from cookies, storage, upstream responses, or browser lifecycle
+- which inputs come from cookies, storage, upstream responses, or browser
+  lifecycle
 - whether request order or navigation state matters
 - which fields are safe to mutate
 
@@ -182,5 +192,7 @@ Record template: `references/browser-request-chain-template.md`
 1. `browser-locate-and-request-chain.md` when the boundary is not real yet
 2. `browser-recover-and-shell-reduction.md` when shell opacity is the blocker
 3. `browser-runtime-fit-and-risk.md` when browser/local execution diverges
-4. `browser-validation-and-handoff.md` when the remaining work is proof or stage transfer
-5. `browser-request-chain-template.md` when you need a persistent record or handoff artifact
+4. `browser-validation-and-handoff.md` when the remaining work is proof or stage
+   transfer
+5. `browser-request-chain-template.md` when you need a persistent record or
+   handoff artifact

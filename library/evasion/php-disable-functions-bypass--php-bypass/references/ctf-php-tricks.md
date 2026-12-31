@@ -2,7 +2,9 @@
 
 ## PHP7 OPcache 投毒 Webshell
 
-`opcache.file_cache` 启用时，编译字节码存放在 `/tmp/OPcache/[system_id]/[webroot]/script.php.bin`。通过 SQLi `INTO DUMPFILE` 替换 `.bin` 文件可绕过上传限制执行任意 PHP：
+`opcache.file_cache` 启用时，编译字节码存放在
+`/tmp/OPcache/[system_id]/[webroot]/script.php.bin`。通过 SQLi `INTO DUMPFILE` 替换
+`.bin` 文件可绕过上传限制执行任意 PHP：
 
 ```bash
 # 1. 从 phpinfo() 计算 system_id

@@ -7,7 +7,9 @@ description: Security assessment skill for Lansweeper IT asset management platfo
 
 > Google how to solve the problem before giving up.
 
-A comprehensive skill for assessing Lansweeper IT asset discovery and inventory platforms during security engagements. This skill covers credential harvesting, secret decryption, AD ACL abuse, and deployment-based code execution.
+A comprehensive skill for assessing Lansweeper IT asset discovery and inventory
+platforms during security engagements. This skill covers credential harvesting,
+secret decryption, AD ACL abuse, and deployment-based code execution.
 
 ## When to Use This Skill
 
@@ -32,7 +34,9 @@ Use this skill when:
 ## 1. Harvest Scanning Credentials via Honeypot
 
 ### Concept
-Lansweeper scanning engines authenticate to assets using configured credentials. By creating a Scanning Target pointing to an attacker-controlled host, you can capture these credentials when the scanner attempts to authenticate.
+Lansweeper scanning engines authenticate to assets using configured credentials.
+By creating a Scanning Target pointing to an attacker-controlled host, you can
+capture these credentials when the scanner attempts to authenticate.
 
 ### Setup SSH Honeypot
 
@@ -74,7 +78,8 @@ netexec ldap <DC> -u <captured_user> -p '<captured_password>'
 netexec winrm <DC> -u <captured_user> -p '<captured_password>'
 ```
 
-**Note:** Works similarly for SMB/WinRM honeypots. SSH is typically simplest due to cleartext credential capture.
+**Note:** Works similarly for SMB/WinRM honeypots. SSH is typically simplest due
+to cleartext credential capture.
 
 ---
 
@@ -82,7 +87,8 @@ netexec winrm <DC> -u <captured_user> -p '<captured_password>'
 
 ### Enumerate Effective Rights
 
-Use BloodHound to identify ACL paths from compromised accounts to privileged groups.
+Use BloodHound to identify ACL paths from compromised accounts to privileged
+groups.
 
 ```bash
 # NetExec collection (LDAP)
@@ -94,7 +100,8 @@ rusthound-ce --domain <domain> -u <user> -p '<password>' -c All --zip
 
 ### Exploit GenericAll on Groups
 
-Common pattern: Scanner group (e.g., "Lansweeper Discovery") has GenericAll over privileged group (e.g., "Lansweeper Admins").
+Common pattern: Scanner group (e.g., "Lansweeper Discovery") has GenericAll over
+privileged group (e.g., "Lansweeper Admins").
 
 ```bash
 # Add user to target group using BloodyAD
@@ -132,7 +139,8 @@ Web config: C:\Program Files (x86)\Lansweeper\Website\web.config
 Application key: C:\Program Files (x86)\Lansweeper\Key\Encryption.txt
 ```
 
-The web.config contains encrypted connection strings using ASP.NET DataProtectionConfigurationProvider.
+The web.config contains encrypted connection strings using ASP.NET
+DataProtectionConfigurationProvider.
 
 ### Decrypt Using SharpLansweeperDecrypt
 
@@ -161,7 +169,9 @@ netexec winrm <target> -u svc_inventory_win -p '<StrongPassword!>'
 ## 4. Deployment Package RCE (SYSTEM)
 
 ### Concept
-As a member of "Lansweeper Admins", you can create deployment packages that execute arbitrary commands on targeted assets. The Lansweeper service runs with high privileges, yielding NT AUTHORITY\SYSTEM execution.
+As a member of "Lansweeper Admins", you can create deployment packages that
+execute arbitrary commands on targeted assets. The Lansweeper service runs with
+high privileges, yielding NT AUTHORITY\SYSTEM execution.
 
 ### Create Deployment Package
 
@@ -231,7 +241,8 @@ net localgroup administrators <username> /add
 
 ## References
 
-- [HTB: Sweep — Abusing Lansweeper Scanning, AD ACLs, and Secrets](https://0xdf.gitlab.io/2025/08/14/htb-sweep.html)
+- [HTB: Sweep — Abusing Lansweeper Scanning, AD ACLs, and
+  Secrets](https://0xdf.gitlab.io/2025/08/14/htb-sweep.html)
 - [sshesame (SSH honeypot)](https://github.com/jaksi/sshesame)
 - [SharpLansweeperDecrypt](https://github.com/Yeeb1/SharpLansweeperDecrypt)
 - [BloodyAD](https://github.com/CravateRouge/bloodyAD)

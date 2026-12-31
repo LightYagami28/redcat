@@ -10,9 +10,12 @@
 - [JKU Header Injection (Crypto-Cat)](#jku-header-injection-crypto-cat)
 - [KID Path Traversal (Crypto-Cat)](#kid-path-traversal-crypto-cat)
 - [JWT Balance Replay (MetaShop Pattern)](#jwt-balance-replay-metashop-pattern)
-- [JWE Token Forgery with Exposed Public Key (UTCTF 2026)](#jwe-token-forgery-with-exposed-public-key-utctf-2026)
+- [JWE Token Forgery with Exposed Public Key (UTCTF
+  2026)](#jwe-token-forgery-with-exposed-public-key-utctf-2026)
 
-For general auth bypass, access control, and session attacks, see [auth-and-access.md](auth-and-access.md). For OAuth/OIDC, SAML, CI/CD credential theft, and infrastructure auth attacks, see [auth-infra.md](auth-infra.md).
+For general auth bypass, access control, and session attacks, see
+[auth-and-access.md](auth-and-access.md). For OAuth/OIDC, SAML, CI/CD credential
+theft, and infrastructure auth attacks, see [auth-infra.md](auth-infra.md).
 
 ---
 
@@ -39,7 +42,8 @@ hashcat -m 16500 jwt.txt wordlist.txt
 
 ## Unverified Signature (Crypto-Cat)
 
-Server decodes JWT without verifying the signature. Modify payload claims and re-encode with the original (unchecked) signature:
+Server decodes JWT without verifying the signature. Modify payload claims and
+re-encode with the original (unchecked) signature:
 
 ```python
 import jwt, base64, json
@@ -52,11 +56,14 @@ new_payload = base64.urlsafe_b64encode(json.dumps(payload).encode()).rstrip(b'='
 forged = f"{parts[0]}.{new_payload}.{parts[2]}"
 ```
 
-**Key insight:** Some JWT libraries have separate `decode()` (no verification) and `verify()` functions. If the server uses `decode()` only, the signature is never checked.
+**Key insight:** Some JWT libraries have separate `decode()` (no verification)
+and `verify()` functions. If the server uses `decode()` only, the signature is
+never checked.
 
 ## JWK Header Injection (Crypto-Cat)
 
-Server accepts JWK (JSON Web Key) embedded in JWT header without validation. Sign with attacker-generated RSA key, embed matching public key:
+Server accepts JWK (JSON Web Key) embedded in JWT header without validation.
+Sign with attacker-generated RSA key, embed matching public key:
 
 ```python
 from cryptography.hazmat.primitives.asymmetric import rsa
@@ -75,11 +82,13 @@ jwk = {
 forged = jwt.encode({"sub": "administrator"}, private_key, algorithm='RS256', headers={'jwk': jwk})
 ```
 
-**Key insight:** Server extracts the public key from the token itself instead of using a stored key. Attacker controls both the key and the signature.
+**Key insight:** Server extracts the public key from the token itself instead of
+using a stored key. Attacker controls both the key and the signature.
 
 ## JKU Header Injection (Crypto-Cat)
 
-Server fetches public key from URL specified in JKU (JSON Key URL) header without URL validation:
+Server fetches public key from URL specified in JKU (JSON Key URL) header
+without URL validation:
 
 ```python
 # 1. Host JWKS at attacker-controlled URL
@@ -94,11 +103,13 @@ forged = jwt.encode(
 )
 ```
 
-**Key insight:** Combines SSRF with token forgery. Server makes an outbound request to fetch the key, trusting whatever URL the token specifies.
+**Key insight:** Combines SSRF with token forgery. Server makes an outbound
+request to fetch the key, trusting whatever URL the token specifies.
 
 ## KID Path Traversal (Crypto-Cat)
 
-KID (Key ID) header used in file path construction for key lookup. Point to predictable file:
+KID (Key ID) header used in file path construction for key lookup. Point to
+predictable file:
 
 ```python
 # /dev/null returns empty bytes -> HMAC key is empty string
@@ -114,9 +125,12 @@ forged = jwt.encode(
 
 - `../../../dev/null` → empty key
 - `../../../proc/sys/kernel/hostname` → predictable key content
-- SQL injection in KID: `' UNION SELECT 'known-secret' --` (if KID queries a database)
+- SQL injection in KID: `' UNION SELECT 'known-secret' --` (if KID queries a
+  database)
 
-**Key insight:** KID is meant to select which key to use for verification. When used in file paths or SQL queries without sanitization, it becomes an injection vector.
+**Key insight:** KID is meant to select which key to use for verification. When
+used in file paths or SQL queries without sanitization, it becomes an injection
+vector.
 
 ## JWT Balance Replay (MetaShop Pattern)
 
@@ -126,13 +140,19 @@ forged = jwt.encode(
 4. Return all items → server adds prices to JWT's $100 balance
 5. Repeat until balance exceeds target price
 
-**Key insight:** Server trusts the balance in the JWT for return calculations but doesn't cross-check purchase history.
+**Key insight:** Server trusts the balance in the JWT for return calculations
+but doesn't cross-check purchase history.
 
 ## JWE Token Forgery with Exposed Public Key (UTCTF 2026)
 
-**Pattern (Break the Bank):** Application uses JWE (JSON Web Encryption) tokens instead of JWT. Public RSA key is exposed (e.g., via `/api/key`, `.well-known/jwks.json`, or in page source). Server decrypts JWE tokens with its private key — attacker encrypts forged claims with the public key.
+**Pattern (Break the Bank):** Application uses JWE (JSON Web Encryption) tokens
+instead of JWT. Public RSA key is exposed (e.g., via `/api/key`,
+`.well-known/jwks.json`, or in page source). Server decrypts JWE tokens with its
+private key — attacker encrypts forged claims with the public key.
 
-**Key difference from JWT:** JWE tokens are **encrypted** (confidential), not just signed. The server decrypts them. If you have the public key, you can encrypt arbitrary claims that the server will trust.
+**Key difference from JWT:** JWE tokens are **encrypted** (confidential), not
+just signed. The server decrypts them. If you have the public key, you can
+encrypt arbitrary claims that the server will trust.
 
 ```python
 from jwcrypto import jwk, jwe
@@ -167,6 +187,11 @@ forged_jwe = token.serialize(compact=True)
 # 5. Send forged token as cookie/header
 ```
 
-**Detection:** Token has 5 base64url segments separated by dots (JWE compact format: header.enckey.iv.ciphertext.tag) vs. JWT's 3 segments. Endpoints that expose RSA public keys.
+**Detection:** Token has 5 base64url segments separated by dots (JWE compact
+format: header.enckey.iv.ciphertext.tag) vs. JWT's 3 segments. Endpoints that
+expose RSA public keys.
 
-**Key insight:** JWE encryption ≠ authentication. If the server trusts any token it can decrypt without additional signature verification, exposing the public key lets you forge arbitrary claims. Look for public key endpoints and try encrypting modified payloads.
+**Key insight:** JWE encryption ≠ authentication. If the server trusts any token
+it can decrypt without additional signature verification, exposing the public
+key lets you forge arbitrary claims. Look for public key endpoints and try
+encrypting modified payloads.

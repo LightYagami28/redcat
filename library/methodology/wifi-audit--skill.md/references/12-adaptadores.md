@@ -41,7 +41,8 @@
 | Realtek RTL8814AU | 2.4+5 | ac | rtw88 | 6.15+ | Si | Si | No |
 | MediaTek MT7921AU | 2.4+5+6 | ax | mt7921u | 5.18+ | Si | Si | Inestable |
 
-**Mon** = Monitor mode | **Inj** = Packet injection | **Active Mon** = Active monitor mode (transmit while monitoring)
+**Mon** = Monitor mode | **Inj** = Packet injection | **Active Mon** = Active
+monitor mode (transmit while monitoring)
 
 ---
 
@@ -102,9 +103,11 @@
 - **Driver:** rtw88 (in-kernel desde 6.14) o rtl8812au (out-of-kernel)
 - **Precio:** ~$65 USD
 - **Estado del driver:**
-  - Kernel 6.14+: rtw88 in-kernel. Monitor mode y injection SI. Active monitor NO.
+  - Kernel 6.14+: rtw88 in-kernel. Monitor mode y injection SI. Active monitor
+    NO.
   - Kernel anterior: requiere compilar driver externo (aircrack-ng/rtl8812au)
-- **Nota:** Historicamente el mas popular para pentesting. Muchos tutoriales lo usan como referencia.
+- **Nota:** Historicamente el mas popular para pentesting. Muchos tutoriales lo
+  usan como referencia.
 
 ### Alfa AWUS036NHA (AR9271) — CLASICO 2.4 GHz
 
@@ -112,7 +115,8 @@
 - **Bandas:** Solo 2.4 GHz (150 Mbps, 802.11n)
 - **Driver:** ath9k_htc (in-kernel desde siempre)
 - **Precio:** ~$30 USD
-- **Por que:** El mas estable y probado para pentesting. Funciona en cualquier distro Linux sin configuracion.
+- **Por que:** El mas estable y probado para pentesting. Funciona en cualquier
+  distro Linux sin configuracion.
 - **Limitacion:** Solo 2.4 GHz. No sirve para redes 5 GHz.
 
 ---
@@ -197,16 +201,26 @@ ethtool -i wlan0 | grep driver
 
 ## Notas Importantes
 
-1. **Priorizar drivers in-kernel (mt76, ath9k_htc)** sobre drivers externos. Son mas estables y no se rompen con actualizaciones de kernel.
-2. **MediaTek domina el futuro** del pentesting WiFi: mejor soporte in-kernel y unicos con chipsets USB WiFi 6E funcionales.
-3. **Los fabricantes cambian chipsets entre versiones** del mismo modelo. Ejemplo: TP-Link TL-WN722N v1 (AR9271) funciona, v2/v3 (Realtek) no. Siempre verificar chipset antes de comprar.
-4. **Para Evil Twin necesitas 2 interfaces WiFi.** Un adaptador para deauth + otro para el AP falso. Planificar al comprar.
-5. **Intel AX200/AX210** soportan monitor mode en Linux pero NO packet injection confiable. No sirven para pentesting activo.
+1. **Priorizar drivers in-kernel (mt76, ath9k_htc)** sobre drivers externos. Son
+   mas estables y no se rompen con actualizaciones de kernel.
+2. **MediaTek domina el futuro** del pentesting WiFi: mejor soporte in-kernel y
+   unicos con chipsets USB WiFi 6E funcionales.
+3. **Los fabricantes cambian chipsets entre versiones** del mismo modelo.
+   Ejemplo: TP-Link TL-WN722N v1 (AR9271) funciona, v2/v3 (Realtek) no. Siempre
+   verificar chipset antes de comprar.
+4. **Para Evil Twin necesitas 2 interfaces WiFi.** Un adaptador para deauth +
+   otro para el AP falso. Planificar al comprar.
+5. **Intel AX200/AX210** soportan monitor mode en Linux pero NO packet injection
+   confiable. No sirven para pentesting activo.
 
 ## Recursos
 
-- [morrownr/USB-WiFi](https://github.com/morrownr/USB-WiFi) — Recurso definitivo para compatibilidad adaptadores WiFi USB en Linux
-- [morrownr - Recommended Adapters for Kali Linux](https://github.com/morrownr/USB-WiFi/blob/main/home/Recommended_Adapters_for_Kali_Linux.md)
-- [Aircrack-ng Compatibility Drivers](https://www.aircrack-ng.org/doku.php?id=compatibility_drivers)
-- [Airgeddon Cards and Chipsets](https://github.com/v1s1t0r1sh3r3/airgeddon/wiki/Cards-and-Chipsets)
+- [morrownr/USB-WiFi](https://github.com/morrownr/USB-WiFi) — Recurso definitivo
+  para compatibilidad adaptadores WiFi USB en Linux
+- [morrownr - Recommended Adapters for Kali
+  Linux](https://github.com/morrownr/USB-WiFi/blob/main/home/Recommended_Adapters_for_Kali_Linux.md)
+- [Aircrack-ng Compatibility
+  Drivers](https://www.aircrack-ng.org/doku.php?id=compatibility_drivers)
+- [Airgeddon Cards and
+  Chipsets](https://github.com/v1s1t0r1sh3r3/airgeddon/wiki/Cards-and-Chipsets)
 - [TheXero WiFi Adapters 2025](https://www.thexero.co.uk/wifi/WiFiAdapters2025)

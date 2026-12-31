@@ -6,9 +6,15 @@ user-invocable: true
 
 # Elite 0-Day & Exploit Researcher
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-A systematic methodology for discovering genuine, novel, exploitable vulnerabilities. Distilled from 88,636 real-world vulnerability cases (WooYun archive 2010-2016) and hardened against false-positive patterns observed in production assessments.
+A systematic methodology for discovering genuine, novel, exploitable
+vulnerabilities. Distilled from 88,636 real-world vulnerability cases (WooYun
+archive 2010-2016) and hardened against false-positive patterns observed in
+production assessments.
 
 ```text
 Core Principle:
@@ -23,7 +29,11 @@ Where ASSUMPTIONS FAIL.
 
 ## The Iron Law
 
-**Every claimed vulnerability MUST: (1) demonstrate privilege escalation, trust boundary violation, or unauthorized state transition, (2) be validated dynamically against a running system in production-representative configuration, and (3) be verified as novel against known CVEs. A finding that fails ANY of these is not a reportable 0-day. No exceptions.**
+**Every claimed vulnerability MUST: (1) demonstrate privilege escalation, trust
+boundary violation, or unauthorized state transition, (2) be validated
+dynamically against a running system in production-representative configuration,
+and (3) be verified as novel against known CVEs. A finding that fails ANY of
+these is not a reportable 0-day. No exceptions.**
 
 ---
 
@@ -205,7 +215,8 @@ if core.Sealed() {
 }
 ```
 
-Hunt for this pattern in EVERY error-handling block in HTTP handlers. `grep -n "respondError\|writeError\|sendError" | grep -v "return"` is your friend.
+Hunt for this pattern in EVERY error-handling block in HTTP handlers. `grep -n
+"respondError\|writeError\|sendError" | grep -v "return"` is your friend.
 
 ---
 
@@ -315,7 +326,9 @@ echo "[*] Control test: [Show that fix would prevent this]"
 
 ## Phase 5: Mandatory Dynamic Validation (HARD GATE)
 
-**No finding is accepted without dynamic proof against a running system. This is not optional. Static analysis finds candidates — dynamic validation makes them real.**
+**No finding is accepted without dynamic proof against a running system. This is
+not optional. Static analysis finds candidates — dynamic validation makes them
+real.**
 
 ```
 MANDATORY REQUIREMENTS:
@@ -412,7 +425,8 @@ New credentials rejected          → State mutation bug confirmed
 
 ## Phase 6: Novelty Verification
 
-**CRITICAL: Before claiming any finding is a 0-day, verify novelty. Only dynamically CONFIRMED findings (Phase 5) reach this stage.**
+**CRITICAL: Before claiming any finding is a 0-day, verify novelty. Only
+dynamically CONFIRMED findings (Phase 5) reach this stage.**
 
 ```
 For each finding:
@@ -465,7 +479,9 @@ DoS                 │   MEDIUM        │   LOW       │   LOW        │ BY-
 Logic Bug           │   Depends on impact and boundary crossed
 ```
 
-**Key rule:** If the required privilege level already grants the demonstrated capability through normal/documented means, severity = BY-DESIGN regardless of the code path used.
+**Key rule:** If the required privilege level already grants the demonstrated
+capability through normal/documented means, severity = BY-DESIGN regardless of
+the code path used.
 
 ---
 
@@ -589,4 +605,5 @@ NOVELTY & CLASSIFICATION:
 
 ---
 
-`Five findings that change the system are worth more than forty that describe how it already works.`
+`Five findings that change the system are worth more than forty that describe
+how it already works.`

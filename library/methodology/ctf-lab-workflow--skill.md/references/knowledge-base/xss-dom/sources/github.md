@@ -6,16 +6,20 @@
 
 ## Local Source Location
 
-- File: `D:\WorkSpace\综合实践5\1earn\1earn\Security\RedTeam\Web安全\靶场\DVWA-WalkThrough.md`
+- File:
+  `D:\WorkSpace\综合实践5\1earn\1earn\Security\RedTeam\Web安全\靶场\DVWA-WalkThrough.md`
 - Section: `XSS`
 - Lines: `2979-3395`
 
 ## How This Source Is Used
 
 - Treat this file as local working notes derived from the public guide source.
-- The process below is a complete local paraphrase/checklist for solving the DVWA lab module.
-- Use the source link for attribution and to inspect exact third-party wording when needed.
-- Do not assume the final answer blindly; observe the live DVWA page, source code, and responses first.
+- The process below is a complete local paraphrase/checklist for solving the
+  DVWA lab module.
+- Use the source link for attribution and to inspect exact third-party wording
+  when needed.
+- Do not assume the final answer blindly; observe the live DVWA page, source
+  code, and responses first.
 
 ## Module Mapping
 
@@ -48,15 +52,19 @@
 
 ### Low
 
-1. Open `vulnerabilities/xss_d/` and identify where URL parameters or fragments are written into the DOM.
-2. Change the controlled value and observe the rendered DOM, not only server response.
-3. Use a harmless script proof such as `alert(document.domain)` in the local lab.
+1. Open `vulnerabilities/xss_d/` and identify where URL parameters or fragments
+   are written into the DOM.
+2. Change the controlled value and observe the rendered DOM, not only server
+   response.
+3. Use a harmless script proof such as `alert(document.domain)` in the local
+   lab.
 4. Record the source-to-sink path and browser evidence.
 
 ### Medium
 
 1. Inspect client-side filtering or server-side blacklist behavior.
-2. Test case changes, tag variations, or event-handler contexts depending on the sink.
+2. Test case changes, tag variations, or event-handler contexts depending on the
+   sink.
 3. Confirm execution in the browser and document the bypass condition.
 
 ### High
@@ -76,12 +84,15 @@
 
 ![GitHub WalkThrough xss-dom 1](./images/github-01.png)
 
-Original: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa64.png
+Original:
+D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa64.png
 
 ![GitHub WalkThrough xss-dom 2](./images/github-02.png)
 
-Original: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa81.png
+Original:
+D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa81.png
 
 ![GitHub WalkThrough xss-dom 3](./images/github-03.png)
 
-Original: D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa65.png
+Original:
+D:\WorkSpace\综合实践5\1earn\assets\img\Security\RedTeam\Web安全\靶场\dvwa\dvwa65.png

@@ -12,7 +12,10 @@ tags: [cybersecurity, log-analysis, siem, splunk, elastic, sentinel, sigma, anom
 
 ## Purpose
 
-Enable Claude to assist with security log analysis across all major platforms. Claude directly parses and analyzes log samples provided by the user, builds SIEM queries for any platform, creates Sigma rules for portable detection, develops correlation rules, and identifies anomalous patterns in log data.
+Enable Claude to assist with security log analysis across all major platforms.
+Claude directly parses and analyzes log samples provided by the user, builds
+SIEM queries for any platform, creates Sigma rules for portable detection,
+develops correlation rules, and identifies anomalous patterns in log data.
 
 ---
 
@@ -371,7 +374,8 @@ index=windows EventCode=4625
 
 **Suppression & De-duplication:**
 
-- Suppress same correlation alert from same source IP for 1 hour after first fire
+- Suppress same correlation alert from same source IP for 1 hour after first
+  fire
 - Exclude known vulnerability scanners (add scanner IP ranges to exception list)
 - Exclude service accounts with documented scheduled tasks
 
@@ -424,13 +428,18 @@ python scripts/anomaly_detector.py --logs parsed.json --baseline baseline.json -
 
 ## References
 
-- [Splunk SPL Reference](https://docs.splunk.com/Documentation/Splunk/latest/SearchReference)
-- [Elastic EQL Documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/eql.html)
-- [Microsoft Sentinel KQL](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/)
+- [Splunk SPL
+  Reference](https://docs.splunk.com/Documentation/Splunk/latest/SearchReference)
+- [Elastic EQL
+  Documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/eql.html)
+- [Microsoft Sentinel
+  KQL](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/)
 - [Sigma Rules HQ Repository](https://github.com/SigmaHQ/sigma)
-- [Windows Security Audit Policy](https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/)
+- [Windows Security Audit
+  Policy](https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/)
 - [OCSF Schema](https://schema.ocsf.io/)
-- [SANS Windows Logging Cheat Sheet](https://www.malwarearchaeology.com/cheat-sheets)
+- [SANS Windows Logging Cheat
+  Sheet](https://www.malwarearchaeology.com/cheat-sheets)
 
 ---
 
@@ -438,10 +447,20 @@ python scripts/anomaly_detector.py --logs parsed.json --baseline baseline.json -
 
 **Normalized, testable detection content:**
 
-- **OCSF / ECS normalization** — map sources to the Open Cybersecurity Schema Framework (or Elastic Common Schema) so one detection works across feeds; state the schema in each rule.
-- **Sigma correlation rules** — use Sigma's correlation extension (count/temporal/value-count) for multi-event detections (e.g., brute force → success, low-and-slow exfil), not just single-event matches.
-- **Detection-as-code CI** — every rule has unit tests with positive/negative sample events; rules are linted and converted per-backend (`sigma convert`) in CI before deployment.
-- **UEBA & identity analytics** — baseline per-user/host behavior; alert on deviation (new admin action, abnormal data volume, impossible travel) rather than fixed thresholds.
-- **Platform currency** — examples for Splunk (`tstats`/data models), Microsoft Sentinel (KQL, ASIM functions), and Elastic (ES|QL/EQL).
+- **OCSF / ECS normalization** — map sources to the Open Cybersecurity Schema
+  Framework (or Elastic Common Schema) so one detection works across feeds;
+  state the schema in each rule.
+- **Sigma correlation rules** — use Sigma's correlation extension
+  (count/temporal/value-count) for multi-event detections (e.g., brute force →
+  success, low-and-slow exfil), not just single-event matches.
+- **Detection-as-code CI** — every rule has unit tests with positive/negative
+  sample events; rules are linted and converted per-backend (`sigma convert`) in
+  CI before deployment.
+- **UEBA & identity analytics** — baseline per-user/host behavior; alert on
+  deviation (new admin action, abnormal data volume, impossible travel) rather
+  than fixed thresholds.
+- **Platform currency** — examples for Splunk (`tstats`/data models), Microsoft
+  Sentinel (KQL, ASIM functions), and Elastic (ES|QL/EQL).
 
-**Precision rule:** each rule documents data source + schema, false-positive conditions, ATT&CK mapping, and a tested sample event.
+**Precision rule:** each rule documents data source + schema, false-positive
+conditions, ATT&CK mapping, and a tested sample event.

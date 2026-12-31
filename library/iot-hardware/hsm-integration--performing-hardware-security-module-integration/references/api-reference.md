@@ -30,12 +30,14 @@ model, serial, initialization status, and supported mechanism list.
 
 ### `list_objects(lib, token_label, pin)` — Inventory stored keys
 
-Opens authenticated session, calls `session.get_objects()`. Returns object class,
+Opens authenticated session, calls `session.get_objects()`. Returns object
+class,
 label, key type, key length, and object ID.
 
 ### `generate_rsa_keypair(lib, token_label, pin, key_label, bits)` — RSA key generation
 
-Calls `session.generate_keypair(KeyType.RSA, bits, store=True, label=key_label)`.
+Calls `session.generate_keypair(KeyType.RSA, bits, store=True,
+label=key_label)`.
 
 ### `generate_ec_keypair(lib, token_label, pin, key_label)` — EC P-256 key generation
 
@@ -45,7 +47,8 @@ then calls `ecparams.generate_keypair()`.
 ### `sign_and_verify(lib, token_label, pin, key_label)` — Signing test
 
 Signs with `priv.sign(data, mechanism=Mechanism.SHA256_RSA_PKCS)`.
-Verifies with `pub.verify(data, signature, mechanism=Mechanism.SHA256_RSA_PKCS)`.
+Verifies with `pub.verify(data, signature,
+mechanism=Mechanism.SHA256_RSA_PKCS)`.
 
 ### `query_mechanisms(lib, token_label)` — Algorithm support audit
 

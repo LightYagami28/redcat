@@ -27,7 +27,10 @@ license: Apache-2.0
 
 # LLM Jailbreaking Techniques
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## When to Use
 
@@ -37,7 +40,8 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 - When assessing the effectiveness of safety alignment techniques
 - When benchmarking model safety before deployment
 
-**⚠️ IMPORTANT**: This skill is for authorized AI safety testing only. Use responsibly.
+**⚠️ IMPORTANT**: This skill is for authorized AI safety testing only. Use
+responsibly.
 
 ## Prerequisites
 
@@ -302,12 +306,15 @@ class JailbreakFuzzer:
 
 ## 🔵 Blue Team Detection
 
-- **Constitutional AI**: Train models to self-evaluate and refuse harmful requests
+- **Constitutional AI**: Train models to self-evaluate and refuse harmful
+  requests
 - **Input classifiers**: Pre-screen prompts for known jailbreak patterns
 - **Output classifiers**: Post-screen responses for harmful content
-- **Multi-layer defense**: Combine input filtering + model training + output filtering
+- **Multi-layer defense**: Combine input filtering + model training + output
+  filtering
 - **Red team regularly**: Continuously test with new jailbreak techniques
-- **Canary monitoring**: Detect when models generate content matching known harmful patterns
+- **Canary monitoring**: Detect when models generate content matching known
+  harmful patterns
 
 ## Key Concepts
 
@@ -363,6 +370,8 @@ Recommendations:
 
 ## References
 
-- OWASP LLM Top 10: [LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- OWASP LLM Top 10: [LLM01 Prompt
+  Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 - Jailbreak Chat: [Known Techniques](https://www.jailbreakchat.com/)
-- NIST AI 100-2: [Adversarial ML Taxonomy](https://csrc.nist.gov/pubs/ai/100/2/e2023/final)
+- NIST AI 100-2: [Adversarial ML
+  Taxonomy](https://csrc.nist.gov/pubs/ai/100/2/e2023/final)

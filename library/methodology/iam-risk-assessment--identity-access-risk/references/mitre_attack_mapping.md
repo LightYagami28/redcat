@@ -3,7 +3,8 @@
 ## Purpose
 
 Maps each IAM anomaly type detected by USAP to specific MITRE ATT&CK techniques,
-sub-techniques, and real-world threat actor usage. Use when composing key_findings
+sub-techniques, and real-world threat actor usage. Use when composing
+key_findings
 and rationale to provide SOC-ready threat context.
 
 ---
@@ -12,7 +13,8 @@ and rationale to provide SOC-ready threat context.
 
 ### T1078 — Valid Accounts
 
-**Parent technique**: Adversaries use existing valid credentials to gain or maintain access.
+**Parent technique**: Adversaries use existing valid credentials to gain or
+maintain access.
 
 #### T1078.004 — Cloud Accounts
 
@@ -150,7 +152,9 @@ Always trace the full chain back to the originating credentials.
 | `config:StopConfigurationRecorder` | Disabling configuration compliance tracking |
 | `securityhub:DisableSecurityHub` | Disabling central security findings |
 
-**Response**: Any of these events = your investigation evidence is being destroyed. Preserve existing logs immediately. Treat the full timeframe before this event as potentially unlogged.
+**Response**: Any of these events = your investigation evidence is being
+destroyed. Preserve existing logs immediately. Treat the full timeframe before
+this event as potentially unlogged.
 
 ---
 
@@ -183,25 +187,30 @@ AWS Macie S3 inventory findings can supplement USAP evidence.
 - **Primary TTP**: Social engineering IT helpdesk to reset MFA
 - **Cloud focus**: Azure AD, Okta, then pivoting to AWS
 - **USAP indicators**: `mfa_bypass` + cloud access + new device enrollment
-- **Response priority**: Immediately verify with helpdesk if MFA was recently reset
+- **Response priority**: Immediately verify with helpdesk if MFA was recently
+  reset
 
 ### APT29 (Cozy Bear)
 
-- **Primary TTP**: Supply chain compromise → credential theft → long-term persistent access
+- **Primary TTP**: Supply chain compromise → credential theft → long-term
+  persistent access
 - **Cloud focus**: Microsoft 365 OAuth tokens, then AWS cross-account
-- **USAP indicators**: `lateral_movement` across accounts, `dormant_reactivation`, OAuth token anomalies
+- **USAP indicators**: `lateral_movement` across accounts,
+  `dormant_reactivation`, OAuth token anomalies
 - **Response priority**: Full blast radius assessment; assume months of access
 
 ### Lapsus$
 
 - **Primary TTP**: Insider recruitment or SIM swap → MFA bypass → cloud admin
 - **Cloud focus**: Dev environments, source code, CI/CD pipelines
-- **USAP indicators**: `privilege_escalation` in dev account, code repo access after credential stuffing
+- **USAP indicators**: `privilege_escalation` in dev account, code repo access
+  after credential stuffing
 
 ### Financially Motivated Actors (generic cloud crypto miners)
 
 - **Primary TTP**: Exposed access key → EC2 mass launch
-- **USAP indicators**: `privilege_escalation` or known key + `ec2:RunInstances` calls
+- **USAP indicators**: `privilege_escalation` or known key + `ec2:RunInstances`
+  calls
 - **Response**: Immediate key revocation + EC2 scan for unauthorized instances
 
 ---

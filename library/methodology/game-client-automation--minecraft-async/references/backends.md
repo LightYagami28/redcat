@@ -9,7 +9,8 @@ The skill assumes a normal Java edition install rooted at `~/.minecraft`:
 - `libraries/`: dependency JARs and native JARs
 - `assets/indexes/`: asset indexes
 - `logs/latest.log`: primary game log
-- `launcher_log.txt`: official launcher log, useful only for cross-checking existing installs
+- `launcher_log.txt`: official launcher log, useful only for cross-checking
+  existing installs
 
 The direct backend does not require the official launcher at runtime.
 
@@ -27,12 +28,15 @@ Use this by default.
 
 ### `cmd-launcher`
 
-Use this only when `cmd-launcher` is already installed and you want its instance workflow.
+Use this only when `cmd-launcher` is already installed and you want its instance
+workflow.
 
 - `cmd-launcher` is optional and not bundled by this skill
 - It supports offline usernames via `start -u/--username`
-- It manages its own instances rather than reusing the vanilla launcher state directly
-- The skill only wraps basic `cmd-launcher start` launching; server quick-play is still handled by the direct backend
+- It manages its own instances rather than reusing the vanilla launcher state
+  directly
+- The skill only wraps basic `cmd-launcher start` launching; server quick-play
+  is still handled by the direct backend
 
 ## X11 Control
 
@@ -42,7 +46,8 @@ Window automation is implemented with Python Xlib and the XTEST extension:
 - `chat`: focus, press `t`, type text, press `Return`
 - `command`: focus, press `/`, type text, press `Return`
 - `send-text`: focus and type into the current text field
-- `screenshot`: capture the current Minecraft window to a PNG with ImageMagick `import`
+- `screenshot`: capture the current Minecraft window to a PNG with ImageMagick
+  `import`
 
 Assumptions:
 
@@ -55,17 +60,21 @@ Assumptions:
 `scripts/mcx read-log` supports:
 
 - `latest`: `~/.minecraft/logs/latest.log`
-- `launcher`: managed launcher stdout/stderr log under `/tmp/codex-minecraft-async/<session>/launcher.log`
+- `launcher`: managed launcher stdout/stderr log under
+  `/tmp/codex-minecraft-async/<session>/launcher.log`
 - `both`: latest game log followed by managed launcher log
 
 If a launch fails:
 
-1. Check `launcher.log` first for missing files, bad Java paths, or bad arguments.
-2. Check `latest.log` for in-game disconnects, authentication mode, and quick-play behavior.
+1. Check `launcher.log` first for missing files, bad Java paths, or bad
+   arguments.
+2. Check `latest.log` for in-game disconnects, authentication mode, and
+   quick-play behavior.
 3. Re-run `status` to confirm the process and window state.
 
 ## Save Names
 
-`join-world --world <name>` expects the exact directory name under `~/.minecraft/saves/`.
+`join-world --world <name>` expects the exact directory name under
+`~/.minecraft/saves/`.
 
 Use `scripts/mcx status` to list discovered saves before launching into one.

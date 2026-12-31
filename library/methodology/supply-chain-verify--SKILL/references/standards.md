@@ -24,5 +24,7 @@ Ref: <https://slsa.dev/spec/v1.0/levels>
 
 ## Supporting References
 
-- Sigstore architecture (Fulcio short-lived certs, Rekor transparency log): <https://docs.sigstore.dev/>
-- slsa-github-generator (L3 producer): <https://github.com/slsa-framework/slsa-github-generator>
+- Sigstore architecture (Fulcio short-lived certs, Rekor transparency log):
+  <https://docs.sigstore.dev/>
+- slsa-github-generator (L3 producer):
+  <https://github.com/slsa-framework/slsa-github-generator>

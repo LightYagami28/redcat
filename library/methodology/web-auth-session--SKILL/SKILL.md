@@ -15,7 +15,10 @@ review_status: peer_reviewed
 ---
 # Web Authentication & Session Testing
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Philosophy
 
@@ -27,7 +30,8 @@ Order of operations:
 
 1. **Map transitions** — signup, login, MFA, reset, email/phone change, invite,
    SSO link/unlink, remember-me, logout, revocation.
-2. **Use account pairs** — attacker A and victim B; privileged C only if approved.
+2. **Use account pairs** — attacker A and victim B; privileged C only if
+   approved.
 3. **Isolate the gate** — which cookie/header/token/claim actually authorizes?
 4. **Prove non-destructively** — `/me`, a harmless profile field, or tester-only
    resource access beats changing real passwords or emails.
@@ -44,7 +48,8 @@ Order of operations:
 
 ## Phase 1 — Map the Auth Surface
 
-Capture traffic in Burp/ZAP with two test accounts and record endpoints, methods,
+Capture traffic in Burp/ZAP with two test accounts and record endpoints,
+methods,
 parameters, cookies/tokens, redirects, rate limits, CSRF, fresh-auth, MFA, and
 email-ownership requirements.
 
@@ -117,7 +122,8 @@ Test families:
 
 - **Token leakage:** reset/verify token in URL Referer, third-party assets,
   analytics, logs, history, open redirects, or post-reset pages.
-- **Host poisoning:** `Host`, `X-Forwarded-Host`, `Forwarded`, `X-Original-Host`,
+- **Host poisoning:** `Host`, `X-Forwarded-Host`, `Forwarded`,
+  `X-Original-Host`,
   `Origin`, `Referer` influence absolute links.
 - **Email smuggling:** `email=victim&email=attacker`, arrays, comma, pipe,
   whitespace, CRLF `cc:`/`bcc:` injection.
@@ -130,7 +136,8 @@ Test families:
   email changes, and remember-me cookies.
 - **Security questions:** authenticated update must not trust client-supplied
   `username`/`user_id` to overwrite another account's recovery answers.
-Proof with tester accounts: attacker-controlled link content, token reuse on your
+Proof with tester accounts: attacker-controlled link content, token reuse on
+your
 own account, or second-account takeover without altering real users.
 
 ## Phase 4 — MFA / 2FA / OTP / Trusted Devices
@@ -151,7 +158,8 @@ Checklist:
 - OTP reused across accounts, sessions, actions, or after success.
 - Rate limit absent or only cosmetic; verify with known-good OTP on own account.
 - Resend resets counters, infinite regeneration, SMS/email bombing costs.
-- Password reset, OAuth login, old API versions, mobile APIs, or subdomains bypass
+- Password reset, OAuth login, old API versions, mobile APIs, or subdomains
+  bypass
   MFA requirements.
 - Backup codes retrievable or generated without fresh auth.
 - Trusted-device/remember-me cookie predictable, broad Domain, IP-spoofable via
@@ -173,7 +181,8 @@ Cookie checks:
 - `SameSite=Lax`/`Strict` for web sessions; `None` only with `Secure` and need.
 - Prefer `__Host-` for primary session: `Secure`, `Path=/`, no `Domain`, HTTPS.
 - Avoid parent-domain cookies when subdomains are less trusted.
-- Reasonable expiry; remember-me tokens random, rotating, revocable, server-hashed.
+- Reasonable expiry; remember-me tokens random, rotating, revocable,
+  server-hashed.
 - Duplicate names/path precedence/last-wins can shadow high-trust cookies.
 Session tests:
 - **Fixation:** set pre-login session ID, authenticate, confirm ID rotates.
@@ -209,11 +218,13 @@ Manual tests:
 - Embedded `jwk` accepted, self-signed key accepted, `exp`/`nbf` ignored.
 - Issuer/audience/tenant/client not checked; app A token accepted by app B.
 - Client-side generated JWT or secrets exposed in JS/mobile bundles.
-Proof: forged tester token accesses tester-owned data or staging admin test user.
+Proof: forged tester token accesses tester-owned data or staging admin test
+user.
 
 ## Phase 7 — OAuth / OIDC Misconfiguration
 
-Map authorization endpoint, token endpoint, client_id, redirect_uri, response_type,
+Map authorization endpoint, token endpoint, client_id, redirect_uri,
+response_type,
 scope, state, nonce, PKCE, and account-linking behavior.
 
 ```bash
@@ -225,20 +236,24 @@ Test families:
 - **Redirect URI:** require exact match. Probe arbitrary absolute URL, substring
   checks, `allowed.com.evil.tld`, `evil.tld#allowed.com`, `allowed.com@evil.tld`,
   IDN, `/oauth/../callback`, wildcard subdomains, HTTP, and open-redirect chains.
-- **State CSRF:** missing, optional, static, predictable, user-supplied, not tied
+- **State CSRF:** missing, optional, static, predictable, user-supplied, not
+  tied
   to browser session, or not validated on return; account-linking CSRF is ATO.
-- **PKCE:** public/native/SPA clients should require challenge and valid verifier.
+- **PKCE:** public/native/SPA clients should require challenge and valid
+  verifier.
 - **Code replay/binding:** short-lived, single-use, bound to client_id,
   redirect_uri, nonce, and verifier; concurrent redemption should not mint two.
 - **Token leakage:** tokens/codes in URL, Referer, logs, analytics, JavaScript
   globals, localStorage/sessionStorage.
-- **Client secret exposure:** mobile, desktop, SPA, Electron, or JS bundles cannot
+- **Client secret exposure:** mobile, desktop, SPA, Electron, or JS bundles
+  cannot
   keep secrets; grep for `client_secret`, endpoints, Base64 JSON.
 - **Scope/audience confusion:** low-priv token accepted by first-party/high-priv
   API; ID token accepted as access token.
 - **Email trust:** require `email_verified=true`, issuer, and audience before
   account merge by email.
-Open redirect alone is low/medium; open redirect + OAuth code/token theft is ATO.
+Open redirect alone is low/medium; open redirect + OAuth code/token theft is
+ATO.
 
 ## Phase 8 — SAML / Enterprise SSO Checks
 
@@ -249,7 +264,8 @@ Use SAML Raider in Burp for controlled tester-account mutation.
 - Self-signed or attacker certificate must not be accepted.
 - XML Signature Wrapping: signed benign assertion + unsigned malicious assertion
   must not confuse business logic.
-- Validate audience, issuer, `InResponseTo`, `NotBefore`, `NotOnOrAfter`, NameID.
+- Validate audience, issuer, `InResponseTo`, `NotBefore`, `NotOnOrAfter`,
+  NameID.
 - Replay of same SAMLResponse should fail after first use/time window.
 - XXE/XSLT transforms disabled; route parser bugs to `web-xxe-injection`.
 - IdP-initiated SSO disabled or strictly trusted and RelayState-bound.
@@ -269,37 +285,46 @@ Proof only with lab/test identities unless real-user impersonation is approved.
 ## OPSEC / Safety
 
 - Work only within written authorization and approved accounts/tenants/IdPs.
-- Do not brute-force real OTPs, passwords, reset tokens, or client secrets without
+- Do not brute-force real OTPs, passwords, reset tokens, or client secrets
+  without
   explicit rate and volume approval.
 - Avoid changing real-user passwords, emails, MFA, or IdP links; restore tester
   state immediately after proof.
-- Treat cookies, JWTs, OAuth tokens, SAML assertions, and reset links as secrets;
+- Treat cookies, JWTs, OAuth tokens, SAML assertions, and reset links as
+  secrets;
   redact in reports and screenshots.
-- Clean up pending email changes, trusted devices, test IdPs, forged cookies, and
+- Clean up pending email changes, trusted devices, test IdPs, forged cookies,
+  and
   sessions you created.
-- Collaborator/JWKS/redirect probes are visible in logs; use per-engagement infra.
+- Collaborator/JWKS/redirect probes are visible in logs; use per-engagement
+  infra.
 
 ## Pitfalls
 
 1. Client-side bypass is not auth bypass unless server data/actions work.
 2. One account is insufficient; most findings need attacker/victim pairs.
 3. MFA status may differ from login status; test APIs with pre-MFA cookies.
-4. Cookie flags reduce theft vectors; they do not prevent replay of a stolen token.
-5. Decoded JWTs are normal; accepted forged/expired/wrong-audience JWTs are bugs.
-6. Know whether OAuth bug is in IdP, RP/client, resource server, or linking code.
+4. Cookie flags reduce theft vectors; they do not prevent replay of a stolen
+   token.
+5. Decoded JWTs are normal; accepted forged/expired/wrong-audience JWTs are
+   bugs.
+6. Know whether OAuth bug is in IdP, RP/client, resource server, or linking
+   code.
 7. SAML tests false-positive if your browser already had a valid app session.
 8. ATO proof can be destructive; plan rollback before mutating recovery factors.
 
 ## Deliverables / Evidence
 
 - Auth flow map with endpoints, transitions, cookies/tokens, trust boundaries.
-- Preconditions: victim interaction, same browser, email access, subdomain, token.
+- Preconditions: victim interaction, same browser, email access, subdomain,
+  token.
 - Minimal HTTP requests/responses with secrets redacted.
 - Before/after identity proof via `/me`, account ID, email, role, tenant, owner.
 - Non-destructive impact: what control was gained and what was not changed.
 - Token/cookie metadata: flags, JWT claims, expiry, issuer/audience, revocation.
 - Cleanup performed: sessions revoked, test IdPs removed, emails restored.
-- Remediation: exact redirects, state/nonce/PKCE, token binding, session rotation,
+- Remediation: exact redirects, state/nonce/PKCE, token binding, session
+  rotation,
   cookie hardening, MFA server-side gates, SAML signature/audience/replay checks.
 
 ## Related Skills

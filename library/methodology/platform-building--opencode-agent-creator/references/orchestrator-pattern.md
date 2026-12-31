@@ -1,28 +1,40 @@
 # Supervisor + Subagents — Orchestrator Pattern
 
-Field-tested pattern for an OpenCode team: one visible primary that thinks and delegates, plus a roster of subagents that execute in isolated child sessions. Built on the **native `task` tool** — the supported, documented way OpenCode does multi-agent work.
+Field-tested pattern for an OpenCode team: one visible primary that thinks and
+delegates, plus a roster of subagents that execute in isolated child sessions.
+Built on the **native `task` tool** — the supported, documented way OpenCode
+does multi-agent work.
 
 ## Contents
 
 - [Why this shape](#why-this-shape)
 - [The native dispatch model](#the-native-dispatch-model)
 - [Supervisor prompt skeleton (lean)](#supervisor-prompt-skeleton-lean)
-- [Supervisor prompt skeleton (XML-structured)](#supervisor-prompt-skeleton-xml-structured)
+- [Supervisor prompt skeleton
+  (XML-structured)](#supervisor-prompt-skeleton-xml-structured)
 - [Subagent prompt skeleton](#subagent-prompt-skeleton)
-- [The dispatch packet (cold-context contract)](#the-dispatch-packet-cold-context-contract)
+- [The dispatch packet (cold-context
+  contract)](#the-dispatch-packet-cold-context-contract)
 - [Wave parallelism](#wave-parallelism)
 - [Anti-loop and delegation discipline](#anti-loop-and-delegation-discipline)
 - [Async / background delegation](#async--background-delegation)
 
 ## Why this shape
 
-- **One visible entry point.** Only the supervisor is `mode: primary`; everything else is `hidden: true` subagent. The user talks to one agent; complexity hides behind it.
-- **Isolated context per worker.** Each `task` dispatch spins up a fresh child session with its own context window and pinned model. Verbose work never pollutes the supervisor's context.
-- **Cost control by routing.** The supervisor "selects a model" only by choosing which pinned agent to dispatch (the native `task` tool has no `model` parameter — see [model-tiering.md](model-tiering.md)).
+- **One visible entry point.** Only the supervisor is `mode: primary`;
+  everything else is `hidden: true` subagent. The user talks to one agent;
+  complexity hides behind it.
+- **Isolated context per worker.** Each `task` dispatch spins up a fresh child
+  session with its own context window and pinned model. Verbose work never
+  pollutes the supervisor's context.
+- **Cost control by routing.** The supervisor "selects a model" only by choosing
+  which pinned agent to dispatch (the native `task` tool has no `model`
+  parameter — see [model-tiering.md](model-tiering.md)).
 
 ## The native dispatch model
 
-The supervisor invokes a subagent with the built-in **`task`** tool, which takes exactly three arguments:
+The supervisor invokes a subagent with the built-in **`task`** tool, which takes
+exactly three arguments:
 
 ```
 task(
@@ -32,7 +44,12 @@ task(
 )
 ```
 
-There is **no `model`, no depth control, no streaming-steer** in native `task`. Dispatches are **synchronous** by default: the supervisor waits for the subagent's final result. To issue several at once (a swarm/wave), the supervisor emits **multiple `task` calls in one turn** — OpenCode runs them concurrently and returns all results. (For true fire-and-forget, see [async / background delegation](#async--background-delegation).)
+There is **no `model`, no depth control, no streaming-steer** in native `task`.
+Dispatches are **synchronous** by default: the supervisor waits for the
+subagent's final result. To issue several at once (a swarm/wave), the supervisor
+emits **multiple `task` calls in one turn** — OpenCode runs them concurrently
+and returns all results. (For true fire-and-forget, see [async / background
+delegation](#async--background-delegation).)
 
 ## Supervisor prompt skeleton (lean)
 
@@ -75,7 +92,9 @@ You do NOT execute noisy or destructive work yourself — you route it.
 
 ## Supervisor prompt skeleton (XML-structured)
 
-Some teams prefer the explicit `<role>/<task>/<workflow>` structure (the OpenAgentsControl house style). It costs more tokens but enforces staged behavior — use it for high-stakes, multi-stage pipelines:
+Some teams prefer the explicit `<role>/<task>/<workflow>` structure (the
+OpenAgentsControl house style). It costs more tokens but enforces staged
+behavior — use it for high-stakes, multi-stage pipelines:
 
 ```markdown
 ---
@@ -130,23 +149,34 @@ reaches the supervisor, so make it directly usable, not a context dump.>
 
 ## The dispatch packet (cold-context contract)
 
-The `prompt` you pass to `task()` is the subagent's **entire world**. It must carry everything:
+The `prompt` you pass to `task()` is the subagent's **entire world**. It must
+carry everything:
 
-- **Target & context** — the files, paths, scope, and any facts from the conversation the subagent never saw.
-- **Skills to load** — bare skill names ("load `web-exploit-technique` and `evidence-before-claims`").
-- **Constraints** — read-only? don't touch `vendor/`? redact secrets before returning?
-- **Deliverable + success signal** — exactly what to return and how you'll judge it.
+- **Target & context** — the files, paths, scope, and any facts from the
+  conversation the subagent never saw.
+- **Skills to load** — bare skill names ("load `web-exploit-technique` and
+  `evidence-before-claims`").
+- **Constraints** — read-only? don't touch `vendor/`? redact secrets before
+  returning?
+- **Deliverable + success signal** — exactly what to return and how you'll judge
+  it.
 
-If a subagent keeps missing something, the fix is almost always a fuller packet — not a change to its body.
+If a subagent keeps missing something, the fix is almost always a fuller packet
+— not a change to its body.
 
 ## Wave parallelism
 
-Adapted from the OpenAgentsControl batch model — parallelize only what is genuinely independent, gate on dependencies:
+Adapted from the OpenAgentsControl batch model — parallelize only what is
+genuinely independent, gate on dependencies:
 
-1. **Build the dependency graph.** Group subtasks into waves where everything in a wave is independent of its peers.
-2. **Emit a wave together.** Issue all `task()` calls for a wave in one turn → they run concurrently.
-3. **Barrier.** Wait for the whole wave to return before starting the next (a later wave depends on earlier deliverables).
-4. **Verify, then proceed.** Check each result against its success signal; re-dispatch failures before advancing.
+1. **Build the dependency graph.** Group subtasks into waves where everything in
+   a wave is independent of its peers.
+2. **Emit a wave together.** Issue all `task()` calls for a wave in one turn →
+   they run concurrently.
+3. **Barrier.** Wait for the whole wave to return before starting the next (a
+   later wave depends on earlier deliverables).
+4. **Verify, then proceed.** Check each result against its success signal;
+   re-dispatch failures before advancing.
 
 ```
 Wave 1 (parallel): task(team-a …)  task(team-b …)  task(team-c …)    # no inter-deps
@@ -156,22 +186,41 @@ Wave 2 (parallel): task(team-d …)  task(team-e …)                    # depen
 Wave 3 (single):   task(team-integrate …)                            # depends on all
 ```
 
-This buys the time savings of parallelism without the chaos of unbounded fan-out.
+This buys the time savings of parallelism without the chaos of unbounded
+fan-out.
 
 ## Anti-loop and delegation discipline
 
-OpenCode has **no recursion-depth guard** (issue #18100): a subagent that can call `task` can spawn more subagents endlessly. Enforce these:
+OpenCode has **no recursion-depth guard** (issue #18100): a subagent that can
+call `task` can spawn more subagents endlessly. Enforce these:
 
-- **`permission: { task: deny }` on every subagent.** Only the supervisor dispatches. This is the structural guard.
-- **Anti-recursion line in subagent prompts** (belt-and-suspenders): "You are a subagent. NEVER use the Task tool to re-delegate your own work. Use Read/Grep/Glob/Bash directly."
-- **`steps:` cost cap** on each agent so a confused agent can't burn unbounded iterations.
-- **Return failures, don't guess.** Instruct subagents to report "missing input / tool unavailable" rather than hallucinate syntax — a guessing subagent wastes a whole wave.
+- **`permission: { task: deny }` on every subagent.** Only the supervisor
+  dispatches. This is the structural guard.
+- **Anti-recursion line in subagent prompts** (belt-and-suspenders): "You are a
+  subagent. NEVER use the Task tool to re-delegate your own work. Use
+  Read/Grep/Glob/Bash directly."
+- **`steps:` cost cap** on each agent so a confused agent can't burn unbounded
+  iterations.
+- **Return failures, don't guess.** Instruct subagents to report "missing input
+  / tool unavailable" rather than hallucinate syntax — a guessing subagent
+  wastes a whole wave.
 
 ## Async / background delegation
 
-Native `task` is synchronous. Two ways to get fire-and-forget so the supervisor stays responsive:
+Native `task` is synchronous. Two ways to get fire-and-forget so the supervisor
+stays responsive:
 
-- **Native (experimental):** set `OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS=true`; a running subagent can be sent to the background. Behavior is still moving — treat as preview.
-- **Plugin (`opencode-background-agents`):** adds `delegate(prompt, agent)` → returns an id immediately, `delegation_read(id)`, `delegation_list()`. Results persist to disk and **survive context compaction**. Constraints: **read-only subagents only** (write-capable work must use native `task`); 1-hour default timeout; background sessions sit outside the undo/branch tree. Each delegation reuses the named subagent's configured model. Full setup + limits: [plugins-and-tools.md](plugins-and-tools.md).
+- **Native (experimental):** set
+  `OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS=true`; a running subagent can be
+  sent to the background. Behavior is still moving — treat as preview.
+- **Plugin (`opencode-background-agents`):** adds `delegate(prompt, agent)` →
+  returns an id immediately, `delegation_read(id)`, `delegation_list()`. Results
+  persist to disk and **survive context compaction**. Constraints: **read-only
+  subagents only** (write-capable work must use native `task`); 1-hour default
+  timeout; background sessions sit outside the undo/branch tree. Each delegation
+  reuses the named subagent's configured model. Full setup + limits:
+  [plugins-and-tools.md](plugins-and-tools.md).
 
-Rule of thumb: **native `task` for anything that writes or that you need synchronously; background `delegate` for long read-only research you want to run while you keep working.**
+Rule of thumb: **native `task` for anything that writes or that you need
+synchronously; background `delegate` for long read-only research you want to run
+while you keep working.**

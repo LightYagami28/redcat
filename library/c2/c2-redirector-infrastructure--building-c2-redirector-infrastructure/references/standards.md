@@ -19,11 +19,14 @@
 ## Official Resources
 
 - MITRE ATT&CK T1090.002: <https://attack.mitre.org/techniques/T1090/002/>
-- Apache mod_rewrite: <https://httpd.apache.org/docs/current/mod/mod_rewrite.html>
-- nginx proxy_pass docs: <https://nginx.org/en/docs/http/ngx_http_proxy_module.html>
+- Apache mod_rewrite:
+  <https://httpd.apache.org/docs/current/mod/mod_rewrite.html>
+- nginx proxy_pass docs:
+  <https://nginx.org/en/docs/http/ngx_http_proxy_module.html>
 - cs2modrewrite: <https://github.com/threatexpress/cs2modrewrite>
 - RedWarden: <https://github.com/mgeeky/RedWarden>
-- ired.team redirectors/forwarders: <https://www.ired.team/offensive-security/red-team-infrastructure/redirectors-forwarders>
+- ired.team redirectors/forwarders:
+  <https://www.ired.team/offensive-security/red-team-infrastructure/redirectors-forwarders>
 
 ## Key Research
 

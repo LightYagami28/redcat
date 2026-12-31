@@ -11,15 +11,23 @@ metadata:
 
 # Mobile CTF
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Solve mobile CTF challenges by classifying the artifact type first, then choosing the narrowest extraction path before escalating to dynamic or native analysis.
+Solve mobile CTF challenges by classifying the artifact type first, then
+choosing the narrowest extraction path before escalating to dynamic or native
+analysis.
 
 ## When this skill applies
 
-- Artifact is an APK, AAB, IPA, `.ab` (Android backup), DEX file, or mobile game binary.
-- Challenge asks to find a flag, key, secret, PIN, or hidden data from a mobile app or device backup.
-- Artifact contains images, SQLite databases, or SharedPreferences with embedded or encoded flag content.
+- Artifact is an APK, AAB, IPA, `.ab` (Android backup), DEX file, or mobile game
+  binary.
+- Challenge asks to find a flag, key, secret, PIN, or hidden data from a mobile
+  app or device backup.
+- Artifact contains images, SQLite databases, or SharedPreferences with embedded
+  or encoded flag content.
 
 ## Operating model
 
@@ -31,13 +39,17 @@ Solve mobile CTF challenges by classifying the artifact type first, then choosin
 5. Validate and submit
 ```
 
-Always try `strings <file> | grep -i "flag{"` first. Saves time on ~30% of challenges.
+Always try `strings <file> | grep -i "flag{"` first. Saves time on ~30% of
+challenges.
 
 ## Technique integration
 
-- `reversing-technique` for obfuscated native `.so` libraries, IL2CPP dumps, or complex custom crypto.
-- `mobile-technique` for dynamic instrumentation details, SSL pinning bypass, and runtime hooking.
-- `forensic-technique` if the artifact is a full device image or PCAP from a mobile session.
+- `reversing-technique` for obfuscated native `.so` libraries, IL2CPP dumps, or
+  complex custom crypto.
+- `mobile-technique` for dynamic instrumentation details, SSL pinning bypass,
+  and runtime hooking.
+- `forensic-technique` if the artifact is a full device image or PCAP from a
+  mobile session.
 
 ---
 
@@ -77,7 +89,8 @@ cat jadx_out/resources/AndroidManifest.xml | grep -i "MAIN\|LAUNCHER" -B2
 
 ### Hardcoded crypto (most common easy/medium pattern)
 
-When `strings` or jadx shows `SecretKeySpec`, `Cipher.getInstance`, or a suspicious short string near crypto imports:
+When `strings` or jadx shows `SecretKeySpec`, `Cipher.getInstance`, or a
+suspicious short string near crypto imports:
 
 ```bash
 # Find the key and algorithm in DEX strings
@@ -223,7 +236,8 @@ find extracted/ -name "*.xml" | xargs grep -l "." | xargs cat 2>/dev/null
 
 ## Artifact type 3 — Unity / IL2CPP APK
 
-Arno-style: Unity game with `libil2cpp.so`. The game logic (C# code) is compiled into native ARM binary — jadx shows only Unity wrapper stubs.
+Arno-style: Unity game with `libil2cpp.so`. The game logic (C# code) is compiled
+into native ARM binary — jadx shows only Unity wrapper stubs.
 
 ```bash
 # Confirm IL2CPP: look for these .so files
@@ -274,7 +288,8 @@ grep -r "flag{" ipa_out/ 2>/dev/null
 
 ## Dynamic analysis (when static fails)
 
-Use when: flag is constructed at runtime, key is derived (not hardcoded), or logic is obfuscated.
+Use when: flag is constructed at runtime, key is derived (not hardcoded), or
+logic is obfuscated.
 
 ```bash
 # Frida — hook the decryption function and capture plaintext
@@ -307,6 +322,13 @@ objection -g <package_name> explore
 
 ## Resources
 
-- [references/android-backup-forensics.md](references/android-backup-forensics.md) — Full .ab extraction workflow, header format variants, SQLite triage, photo inspection patterns.
-- [references/apk-crypto-patterns.md](references/apk-crypto-patterns.md) — AES/DES/RSA hardcoded key patterns, SecretKeySpec extraction, common CTF crypto idioms, Python decrypt templates.
-- [references/ios-ipa-triage.md](references/ios-ipa-triage.md) — Load for IPA/`.app`/Mach-O artifacts: bundle structure, plist/keychain/SQLite extraction, Mach-O static analysis, FairPlay decryption, and Frida/objection dynamic recovery.
+- [references/android-backup-forensics.md](references/android-backup-forensics.md)
+  — Full .ab extraction workflow, header format variants, SQLite triage, photo
+  inspection patterns.
+- [references/apk-crypto-patterns.md](references/apk-crypto-patterns.md) —
+  AES/DES/RSA hardcoded key patterns, SecretKeySpec extraction, common CTF
+  crypto idioms, Python decrypt templates.
+- [references/ios-ipa-triage.md](references/ios-ipa-triage.md) — Load for
+  IPA/`.app`/Mach-O artifacts: bundle structure, plist/keychain/SQLite
+  extraction, Mach-O static analysis, FairPlay decryption, and Frida/objection
+  dynamic recovery.

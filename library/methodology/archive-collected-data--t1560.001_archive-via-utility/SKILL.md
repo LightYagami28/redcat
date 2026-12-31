@@ -42,19 +42,32 @@ severity_boost:
 
 # T1560.001 Archive via Utility
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 > **Sub-technique of:** T1560
 
 ## High-Level Description
 
-Adversaries may use utilities to compress and/or encrypt collected data prior to exfiltration. Many utilities include functionalities to compress, encrypt, or otherwise package data into a format that is easier/more secure to transport.
+Adversaries may use utilities to compress and/or encrypt collected data prior to
+exfiltration. Many utilities include functionalities to compress, encrypt, or
+otherwise package data into a format that is easier/more secure to transport.
 
-Adversaries may abuse various utilities to compress or encrypt data before exfiltration. Some third party utilities may be preinstalled, such as <code>tar</code> on Linux and macOS or <code>zip</code> on Windows systems.
+Adversaries may abuse various utilities to compress or encrypt data before
+exfiltration. Some third party utilities may be preinstalled, such as
+<code>tar</code> on Linux and macOS or <code>zip</code> on Windows systems.
 
-On Windows, <code>diantz</code> or <code> makecab</code> may be used to package collected files into a cabinet (.cab) file. <code>diantz</code> may also be used to download and compress files from remote locations (i.e. Remote Data Staging). <code>xcopy</code> on Windows can copy files and directories with a variety of options. Additionally, adversaries may use certutil to Base64 encode collected data before exfiltration.
+On Windows, <code>diantz</code> or <code> makecab</code> may be used to package
+collected files into a cabinet (.cab) file. <code>diantz</code> may also be used
+to download and compress files from remote locations (i.e. Remote Data Staging).
+<code>xcopy</code> on Windows can copy files and directories with a variety of
+options. Additionally, adversaries may use certutil to Base64 encode collected
+data before exfiltration.
 
-Adversaries may use also third party utilities, such as 7-Zip, WinRAR, and WinZip, to perform similar activities.
+Adversaries may use also third party utilities, such as 7-Zip, WinRAR, and
+WinZip, to perform similar activities.
 
 ## Kill Chain Phase
 
@@ -64,7 +77,8 @@ Adversaries may use also third party utilities, such as 7-Zip, WinRAR, and WinZi
 
 ## What to Check
 
-- [ ] Identify if Archive via Utility technique is applicable to target environment
+- [ ] Identify if Archive via Utility technique is applicable to target
+  environment
 - [ ] Check Linux systems for indicators of Archive via Utility
 - [ ] Check macOS systems for indicators of Archive via Utility
 - [ ] Check Windows systems for indicators of Archive via Utility
@@ -75,12 +89,17 @@ Adversaries may use also third party utilities, such as 7-Zip, WinRAR, and WinZi
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Compress Data for Exfiltration With Rar
 
-An adversary may compress data (e.g., sensitive documents) that is collected prior to exfiltration.
-When the test completes you should find the txt files from the %USERPROFILE% directory compressed in a file called T1560.001-data.rar in the %USERPROFILE% directory
+An adversary may compress data (e.g., sensitive documents) that is collected
+prior to exfiltration.
+When the test completes you should find the txt files from the %USERPROFILE%
+directory compressed in a file called T1560.001-data.rar in the %USERPROFILE%
+directory
 
 **Supported Platforms:** windows
 
@@ -151,7 +170,8 @@ dir
 
 ### Atomic Test 5: Data Compressed - nix - zip
 
-An adversary may compress data (e.g., sensitive documents) that is collected prior to exfiltration. This test uses standard zip compression.
+An adversary may compress data (e.g., sensitive documents) that is collected
+prior to exfiltration. This test uses standard zip compression.
 
 **Supported Platforms:** linux, macos
 **Elevation Required:** Yes
@@ -168,11 +188,16 @@ zip #{output_file} #{input_files}
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Archive via Utility by examining the target platforms (Linux, macOS, Windows).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Archive via Utility by examining the target platforms (Linux,
+   macOS, Windows).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1560.001 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1560.001 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -202,6 +227,8 @@ System scans can be performed to identify unauthorized archival utilities.
 - [WinZip Homepage](https://www.winzip.com/win/en/)
 - [7zip Homepage](https://www.7-zip.org/)
 - [diantz.exe_lolbas](https://lolbas-project.github.io/lolbas/Binaries/Diantz/)
-- [Wikipedia File Header Signatures](https://en.wikipedia.org/wiki/List_of_file_signatures)
-- [Atomic Red Team - T1560.001](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1560.001)
+- [Wikipedia File Header
+  Signatures](https://en.wikipedia.org/wiki/List_of_file_signatures)
+- [Atomic Red Team -
+  T1560.001](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1560.001)
 - [MITRE ATT&CK - T1560.001](https://attack.mitre.org/techniques/T1560/001)

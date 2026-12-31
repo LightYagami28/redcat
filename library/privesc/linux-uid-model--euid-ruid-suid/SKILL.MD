@@ -7,17 +7,23 @@ description: How to analyze and exploit Linux privilege escalation through user 
 
 **Google how to solve the problem before giving up.**
 
-This skill helps you understand and analyze Linux privilege escalation vectors through user ID manipulation. It covers the core concepts of ruid, euid, suid, and how they interact with system calls and program execution.
+This skill helps you understand and analyze Linux privilege escalation vectors
+through user ID manipulation. It covers the core concepts of ruid, euid, suid,
+and how they interact with system calls and program execution.
 
 ## Core Concepts
 
 ### User Identification Variables
 
-- **`ruid` (Real User ID)**: The user who initiated the process. This is the original user identity.
-- **`euid` (Effective User ID)**: The identity the system uses to determine process privileges. Normally equals ruid, but can differ with SetUID binaries.
-- **`suid` (Saved User ID)**: Preserves elevated privileges so a process can temporarily drop privileges and later restore them.
+- **`ruid` (Real User ID)**: The user who initiated the process. This is the
+  original user identity.
+- **`euid` (Effective User ID)**: The identity the system uses to determine
+  process privileges. Normally equals ruid, but can differ with SetUID binaries.
+- **`suid` (Saved User ID)**: Preserves elevated privileges so a process can
+  temporarily drop privileges and later restore them.
 
-**Critical Rule**: A non-root process can only modify its `euid` to match its current `ruid`, `euid`, or `suid`.
+**Critical Rule**: A non-root process can only modify its `euid` to match its
+current `ruid`, `euid`, or `suid`.
 
 ### Understanding set*uid Functions
 
@@ -27,7 +33,8 @@ This skill helps you understand and analyze Linux privilege escalation vectors t
 | `setreuid(ruid, euid)` | Sets both ruid and euid. | Root or CAP_SETUID for arbitrary values |
 | `setresuid(ruid, euid, suid)` | Sets all three IDs. | Root or CAP_SETUID for arbitrary values |
 
-**Key Insight**: `setuid` primarily modifies `euid`, not `ruid`. For privileged processes, it aligns all three IDs to the specified value.
+**Key Insight**: `setuid` primarily modifies `euid`, not `ruid`. For privileged
+processes, it aligns all three IDs to the specified value.
 
 ### Program Execution Mechanisms
 
@@ -72,8 +79,10 @@ When examining a SUID binary:
 
 1. **Check ownership**: `ls -la /path/to/binary`
 2. **Check permissions**: `stat /path/to/binary`
-3. **Determine execution method**: Does it use `system()`, `execve()`, or direct calls?
-4. **Check for privilege drops**: Look for `setuid()`, `setreuid()`, `setresuid()` calls
+3. **Determine execution method**: Does it use `system()`, `execve()`, or direct
+   calls?
+4. **Check for privilege drops**: Look for `setuid()`, `setreuid()`,
+   `setresuid()` calls
 
 ### Step 3: Understand the Privilege Flow
 
@@ -102,7 +111,8 @@ Does it call system() or execve()?
 
 ### Pattern 1: setuid + system + bash
 
-**Vulnerability**: When `setuid` is called but `system()` spawns bash without `-p`, privileges may be dropped.
+**Vulnerability**: When `setuid` is called but `system()` spawns bash without
+`-p`, privileges may be dropped.
 
 **Example**:
 ```c
@@ -161,7 +171,8 @@ Use the `analyze_suid.sh` script to find and analyze SUID binaries:
 - [execve man page](https://man7.org/linux/man-pages/man2/execve.2.html)
 - [system man page](https://man7.org/linux/man-pages/man3/system.3.html)
 - [bash man page](https://linux.die.net/man/1/bash)
-- [0xdf's setuid rabbit hole](https://0xdf.gitlab.io/2022/05/31/setuid-rabbithole.html)
+- [0xdf's setuid rabbit
+  hole](https://0xdf.gitlab.io/2022/05/31/setuid-rabbithole.html)
 
 ## When to Use This Skill
 

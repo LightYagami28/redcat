@@ -1,7 +1,8 @@
 # OpenHunt Custom Workflows
 
 Passive detection net for the OpenHunt security testing pipeline.
-All workflows write signals with `reporter: "openhunt-detect"` — not confirmed findings.
+All workflows write signals with `reporter: "openhunt-detect"` — not confirmed
+findings.
 
 Reference: `caido/community-workflows/` for community-maintained workflows.
 

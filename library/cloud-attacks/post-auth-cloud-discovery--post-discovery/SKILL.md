@@ -20,7 +20,10 @@ triggers:
 
 # Post-Discovery Enumeration Workflows
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 > Sub-skill of `offensive-osint`. Load `osint-methodology` for pipeline and triage context.
 > Authorized targets only.
@@ -29,24 +32,39 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 
 ## BEHAVIORAL CONTRACT
 
-**When triggered:** A validated-live credential requires post-credential enumeration — AWS IAM scope, GitHub PAT repos, Slack workspace, JWT triage, Postman workspace, or AI API key scope.
+**When triggered:** A validated-live credential requires post-credential
+enumeration — AWS IAM scope, GitHub PAT repos, Slack workspace, JWT triage,
+Postman workspace, or AI API key scope.
 
 **Execute:**
 
-1. Confirm the credential was validated by `secrets-and-dorks` §4 as `verified_live`.
-2. Confirm Rules of Engagement explicitly authorize credential enumeration beyond liveness check.
-3. If either prerequisite is missing: emit `validation_skipped_by_policy`, stop, document why.
+1. Confirm the credential was validated by `secrets-and-dorks` §4 as
+   `verified_live`.
+2. Confirm Rules of Engagement explicitly authorize credential enumeration
+   beyond liveness check.
+3. If either prerequisite is missing: emit `validation_skipped_by_policy`, stop,
+   document why.
 4. Match the credential type to the provider-specific workflow (§1-8 below).
-5. Execute every read-only probe in the matching workflow. Never create, modify, delete, or send.
-6. Document all findings with scope, account_id, detectability, and checked_at UTC.
+5. Execute every read-only probe in the matching workflow. Never create, modify,
+   delete, or send.
+6. Document all findings with scope, account_id, detectability, and checked_at
+   UTC.
 
-**Output:** Per-credential scope report using `osint-methodology` §3 finding schema — account_id, permissions discovered, accessible resources, privilege scope.
+**Output:** Per-credential scope report using `osint-methodology` §3 finding
+schema — account_id, permissions discovered, accessible resources, privilege
+scope.
 
-**Severity rules:** Per `analysis-and-reporting` §4 severity decision matrix. AWS root key = CRITICAL. Broad-scope PMAK = CRITICAL. GitHub PAT with repo write = HIGH.
+**Severity rules:** Per `analysis-and-reporting` §4 severity decision matrix.
+AWS root key = CRITICAL. Broad-scope PMAK = CRITICAL. GitHub PAT with repo write
+= HIGH.
 
-**Gating rules:** Prerequisites 1-2 are hard gates. This skill is NOT read-only reconnaissance — it enumerates authenticated access. No workflow runs without both gates passing.
+**Gating rules:** Prerequisites 1-2 are hard gates. This skill is NOT read-only
+reconnaissance — it enumerates authenticated access. No workflow runs without
+both gates passing.
 
-**Chain to:** Feed enumeration results back to `analysis-and-reporting` for severity scoring and attack-path hints. Feed to `osint-methodology` §14 for client deliverable generation.
+**Chain to:** Feed enumeration results back to `analysis-and-reporting` for
+severity scoring and attack-path hints. Feed to `osint-methodology` §14 for
+client deliverable generation.
 
 ---
 
@@ -245,9 +263,11 @@ curl -sk -m 10 -H "$H" https://api.openai.com/v1/fine_tuning/jobs | jq .
 
 ## 8. Generic Key — Provenance Enum
 
-1. Find the consuming domain (where in JS bundle did the key appear? what URL is the bundle served from?).
+1. Find the consuming domain (where in JS bundle did the key appear? what URL is
+   the bundle served from?).
 2. Check the API docs of the inferred service.
-3. If the key matches a known regex (`secrets-and-dorks` §1), use vendor-specific scope check.
+3. If the key matches a known regex (`secrets-and-dorks` §1), use
+   vendor-specific scope check.
 4. If unknown service, search GitHub: `gh search code "<prefix>" --type=code`.
 5. Identify scope before validating; some keys are write-broad on first use.
 
@@ -256,9 +276,14 @@ curl -sk -m 10 -H "$H" https://api.openai.com/v1/fine_tuning/jobs | jq .
 Follow the shared run-contract instructions in `../_shared/run-contract.md`.
 
 - Contract skill identifier: `post-discovery`.
-- Consume `skill_request` version 1 and produce `skill_result` version 1 when participating in an Outrider run.
-- Use evidence IDs for all claims; do not cite unregistered local paths as claim evidence.
+- Consume `skill_request` version 1 and produce `skill_result` version 1 when
+  participating in an Outrider run.
+- Use evidence IDs for all claims; do not cite unregistered local paths as claim
+  evidence.
 - Discoveries are observations and do not expand scope or approval.
-- Do not claim final finding validation; use `finding_candidate` only when a human-reviewed candidate should be handed off.
-- Do not directly edit `manifest.json`, `scope.yaml`, `run.jsonl`, `evidence.jsonl`, or `approvals.jsonl`.
-- Use policy-gated MCP with the explicit `run_dir`; the Python control layer and MCP boundary must reevaluate current controls.
+- Do not claim final finding validation; use `finding_candidate` only when a
+  human-reviewed candidate should be handed off.
+- Do not directly edit `manifest.json`, `scope.yaml`, `run.jsonl`,
+  `evidence.jsonl`, or `approvals.jsonl`.
+- Use policy-gated MCP with the explicit `run_dir`; the Python control layer and
+  MCP boundary must reevaluate current controls.

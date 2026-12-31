@@ -50,7 +50,9 @@
 
 ## References
 
-- CISA SSVC Guide: <https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc>
-- SEI SSVC Paper: <https://resources.sei.cmu.edu/library/asset-view.cfm?assetid=653459>
+- CISA SSVC Guide:
+  <https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc>
+- SEI SSVC Paper:
+  <https://resources.sei.cmu.edu/library/asset-view.cfm?assetid=653459>
 - FIRST EPSS: <https://www.first.org/epss/>
 - CISA KEV: <https://www.cisa.gov/known-exploited-vulnerabilities-catalog>

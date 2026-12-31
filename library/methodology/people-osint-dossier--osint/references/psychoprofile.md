@@ -8,12 +8,15 @@ Deduce from BEHAVIOR, never assume. Every trait needs cited evidence.
 
 ### E vs I (Extraversion / Introversion)
 
-E markers: high posting frequency, "we/let's/together", conferences, large audience
-I markers: low posting, "I noticed/I tried", few appearances, small engaged audience
+E markers: high posting frequency, "we/let's/together", conferences, large
+audience
+I markers: low posting, "I noticed/I tried", few appearances, small engaged
+audience
 
 ### S vs N (Sensing / Intuition)
 
-S markers: concrete examples, numbers, step-by-step, linear career, photos of things
+S markers: concrete examples, numbers, step-by-step, linear career, photos of
+things
 N markers: cross-domain connections, trend predictions, metaphors, career pivots
 
 ### T vs F (Thinking / Feeling)
@@ -24,7 +27,8 @@ F markers: "I understand/that's hard", vulnerability, warm emoji (❤️ 🤗 �
 ### J vs P (Judging / Perceiving)
 
 J markers: regular schedule, structured content, long tenures, goals
-P markers: irregular posting, spontaneous content, frequent changes, process-oriented
+P markers: irregular posting, spontaneous content, frequent changes,
+process-oriented
 
 ### Confidence Levels
 
@@ -44,14 +48,16 @@ P markers: irregular posting, spontaneous content, frequent changes, process-ori
 
 Ranked by signal quality (best → worst):
 
-1. **YouTube transcripts / podcast interviews** — unscripted, long-form, authentic voice
+1. **YouTube transcripts / podcast interviews** — unscripted, long-form,
+   authentic voice
 2. **Telegram messages** — unfiltered daily communication
 3. **Blog posts / articles** — edited but personal voice
 4. **Instagram captions** — curated but with personality leaks
 5. **LinkedIn posts** — performative, lowest signal-to-noise
 6. **Conference talks** — scripted but body language cues in descriptions
 
-If YouTube channel exists with 5+ videos — it is the PRIMARY psychoprofile source.
+If YouTube channel exists with 5+ videos — it is the PRIMARY psychoprofile
+source.
 Extract 3-5 transcripts before attempting MBTI assessment.
 
 ## Writing Style Quantification

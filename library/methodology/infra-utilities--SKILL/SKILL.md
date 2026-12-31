@@ -6,11 +6,15 @@ version: 4.0.0
 
 ## MANDATORY: Voice Notification (REQUIRED BEFORE ANY ACTION)
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 **Send notification BEFORE doing anything else when skill invoked.**
 
-1. **Send voice notification** (localhost target — exempt from ccurl chokepoint, raw `curl` here):
+1. **Send voice notification** (localhost target — exempt from ccurl chokepoint,
+   raw `curl` here):
 
    ```bash
    curl -s -X POST http://localhost:8888/notify \
@@ -29,9 +33,14 @@ version: 4.0.0
 
 # Browser v4.0.0 — CLI-First Browser Automation
 
-**`chrome-devtools` CLI first. Agents only when reasoning needed. Stories and Recipes for composable automation.**
+**`chrome-devtools` CLI first. Agents only when reasoning needed. Stories and
+Recipes for composable automation.**
 
-The `chrome-devtools` binary is provided by the `chrome-devtools-mcp` npm package, used here as a daemon (NOT as a Claude Code MCP plugin). All commands run via the `Bash` tool. See `${CLAUDE_PLUGIN_ROOT}/skills/chrome-devtools-cli/SKILL.md` for the full command reference.
+The `chrome-devtools` binary is provided by the `chrome-devtools-mcp` npm
+package, used here as a daemon (NOT as a Claude Code MCP plugin). All commands
+run via the `Bash` tool. See
+`${CLAUDE_PLUGIN_ROOT}/skills/chrome-devtools-cli/SKILL.md` for the full command
+reference.
 
 ---
 
@@ -65,15 +74,22 @@ Every browser task enters tree. Pick FIRST match:
 | **Parallel page checks** (8+ pages) | Multiple BrowserAgents | ~30s | ~30K each | Scales |
 | **Authenticated session** (SSO, cookies, extensions) | Headed Chrome via `claude --chrome` | ~6s | 0 | Free |
 
-**Rule:** `chrome-devtools` handles most multi-step work FREE. BrowserAgent costs 30K tokens — pay only when needing AI decision-making about what to click/type next.
+**Rule:** `chrome-devtools` handles most multi-step work FREE. BrowserAgent
+costs 30K tokens — pay only when needing AI decision-making about what to
+click/type next.
 
 ---
 
 ## Philosophy
 
-Browser automation should use standard CLI tools, not custom code. The `chrome-devtools` CLI provides a persistent daemon, accessibility snapshots with element UIDs, and tool sub-commands for every interaction primitive. BrowserAgent provides AI reasoning for complex tasks. No custom code to maintain.
+Browser automation should use standard CLI tools, not custom code. The
+`chrome-devtools` CLI provides a persistent daemon, accessibility snapshots with
+element UIDs, and tool sub-commands for every interaction primitive.
+BrowserAgent provides AI reasoning for complex tasks. No custom code to
+maintain.
 
-**Headless by default.** All automation runs headless. When user says "show me", open the URL in their preferred browser:
+**Headless by default.** All automation runs headless. When user says "show me",
+open the URL in their preferred browser:
 
 ```bash
 open -a "$BROWSER" "<url>"  # BROWSER from tech stack prefs
@@ -83,7 +99,9 @@ open -a "$BROWSER" "<url>"  # BROWSER from tech stack prefs
 
 ## Tier 1: chrome-devtools CLI (Primary Tool — Zero Tokens)
 
-The `chrome-devtools` daemon launches once and survives across commands. All commands share state (selected page, snapshot UIDs, console buffer). Single-daemon-per-user; multiple pages via `new_page` / `select_page`.
+The `chrome-devtools` daemon launches once and survives across commands. All
+commands share state (selected page, snapshot UIDs, console buffer).
+Single-daemon-per-user; multiple pages via `new_page` / `select_page`.
 
 > **OpenHunt VM:** daemon is already managed by `systemd` unit `openhunt-chrome-devtools` (launched by `setupOpenHunt.sh` with profile-aware flags: `--executablePath '/usr/bin/google-chrome'` + Caido proxy + Profile 1 + daemon `--headless`). DO NOT relaunch — issue tool commands against the running daemon. If you must restart, use the canonical launch in [browser-session SKILL.md](../browser-session/SKILL.md#launch-configuration); a bare `chrome-devtools start` drops profile + extensions and breaks confirmation workflows.
 
@@ -110,7 +128,8 @@ chrome-devtools close_page 1
 chrome-devtools stop
 ```
 
-**No close_page = orphaned tab consuming memory. No stop = daemon stays in user runtime dir until reboot (usually fine).**
+**No close_page = orphaned tab consuming memory. No stop = daemon stays in user
+runtime dir until reboot (usually fine).**
 
 ### Core Commands
 
@@ -146,7 +165,8 @@ chrome-devtools stop                                    # Stop the daemon (termi
 
 ### UID-Based Interaction Pattern
 
-`take_snapshot` returns the accessibility tree where each interactive element has a UID (e.g. `1_4`, `1_12`). Use UIDs for reliable interaction:
+`take_snapshot` returns the accessibility tree where each interactive element
+has a UID (e.g. `1_4`, `1_12`). Use UIDs for reliable interaction:
 
 ```bash
 # 1. Get page structure
@@ -168,7 +188,8 @@ chrome-devtools take_snapshot  # Check new page state
 
 ### Multiple Pages, Single Daemon
 
-The daemon manages many pages but only one is the active focus at a time. Use `new_page` for new tabs and `select_page` to switch:
+The daemon manages many pages but only one is the active focus at a time. Use
+`new_page` for new tabs and `select_page` to switch:
 
 ```bash
 chrome-devtools new_page "http://localhost:3000/page-a"   # opens and selects
@@ -177,7 +198,9 @@ chrome-devtools list_pages                                 # shows both, marks s
 chrome-devtools select_page 1                              # focus page index 1
 ```
 
-For genuinely **isolated** parallel sessions (cookies, storage, JS state), spawn separate `BrowserAgent` invocations — each agent gets its own daemon scope through Task isolation.
+For genuinely **isolated** parallel sessions (cookies, storage, JS state), spawn
+separate `BrowserAgent` invocations — each agent gets its own daemon scope
+through Task isolation.
 
 ### Daemon Launch Flags (set once at `chrome-devtools start`)
 
@@ -192,7 +215,8 @@ For genuinely **isolated** parallel sessions (cookies, storage, JS state), spawn
 | `--chromeArg='--<flag>=<value>'` | Forward ONE flag to Chrome per occurrence. Repeat for additional flags. **Must use `=` form**. Examples: `--chromeArg='--proxy-bypass-list=<-loopback>'`, `--chromeArg='--profile-directory=Profile 1'`. |
 | `--no-usage-statistics` | Disable Google usage telemetry |
 
-Canonical OpenHunt launch: see [browser-session SKILL.md](../browser-session/SKILL.md#launch-configuration).
+Canonical OpenHunt launch: see [browser-session
+SKILL.md](../browser-session/SKILL.md#launch-configuration).
 
 ### Viewport / Emulation (per-page, after start)
 
@@ -229,7 +253,8 @@ chrome-devtools close_page 1
 
 ### Chrome Headless CLI (PDF + DOM dump — gaps in chrome-devtools)
 
-`chrome-devtools` has no built-in PDF print or raw DOM dump. For those, fall back to Chrome direct:
+`chrome-devtools` has no built-in PDF print or raw DOM dump. For those, fall
+back to Chrome direct:
 
 ```bash
 # Dump DOM (raw HTML)
@@ -242,7 +267,8 @@ google-chrome --headless=new --print-to-pdf=/tmp/page.pdf "https://example.com"
 google-chrome --headless=new --screenshot=/tmp/chrome-shot.png "https://example.com"
 ```
 
-On macOS the binary path is `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`.
+On macOS the binary path is `"/Applications/Google
+Chrome.app/Contents/MacOS/Google Chrome"`.
 
 ### Quick Checks
 
@@ -270,13 +296,16 @@ Mandatory verification loop for web dev:
 7. If clean → chrome-devtools close_page 1 → report with screenshot evidence
 ```
 
-**Replaces old pattern of spawning BrowserAgent for every verification.** BrowserAgent verification only needed when agent must check console errors, network requests, AND interact with page — not for simple visual checks.
+**Replaces old pattern of spawning BrowserAgent for every verification.**
+BrowserAgent verification only needed when agent must check console errors,
+network requests, AND interact with page — not for simple visual checks.
 
 ---
 
 ## Tier 2: BrowserAgent & UIReviewer (When AI Reasoning Needed)
 
-For tasks needing AI decision-making about next action. Both agents use the `chrome-devtools` CLI internally.
+For tasks needing AI decision-making about next action. Both agents use the
+`chrome-devtools` CLI internally.
 
 **When to use BrowserAgent:**
 
@@ -289,7 +318,8 @@ For tasks needing AI decision-making about next action. Both agents use the `chr
 - Structured user story validation with defined steps and assertions
 - Parallel test execution (one UIReviewer per story)
 
-**Agent definitions:** `~/.claude/agents/BrowserAgent.md` and `~/.claude/agents/UIReviewer.md`
+**Agent definitions:** `~/.claude/agents/BrowserAgent.md` and
+`~/.claude/agents/UIReviewer.md`
 
 **Usage:**
 
@@ -323,7 +353,9 @@ Task(subagent_type="BrowserAgent", prompt="Check http://localhost:3000/page2")
 
 For tasks needing your logged-in browser state, extensions, or cookies.
 
-**How it works:** Claude Code's `--chrome` flag connects to your actual Chrome browser. Single session, not parallelizable, but has access to all cookies, sessions, extensions.
+**How it works:** Claude Code's `--chrome` flag connects to your actual Chrome
+browser. Single session, not parallelizable, but has access to all cookies,
+sessions, extensions.
 
 **When to use:**
 
@@ -358,19 +390,24 @@ chrome-devtools start --browserUrl http://127.0.0.1:9222
 - Single session only (bound to physical browser)
 - NOT parallelizable
 - Visible browser window required
-- Dev/desktop ONLY (`claude --chrome` personal-browser path, `--profile-directory=Default`). NOT the OpenHunt hunt daemon — that path requires Profile 1 + Caido proxy + daemon `--headless` (see browser-session SKILL.md).
+- Dev/desktop ONLY (`claude --chrome` personal-browser path,
+  `--profile-directory=Default`). NOT the OpenHunt hunt daemon — that path
+  requires Profile 1 + Caido proxy + daemon `--headless` (see browser-session
+  SKILL.md).
 
 ---
 
 ## Accessibility Snapshots (Token-Efficient Browsing)
 
-`chrome-devtools take_snapshot` returns a structured accessibility tree. This is:
+`chrome-devtools take_snapshot` returns a structured accessibility tree. This
+is:
 
 - **Zero tokens** — runs as CLI command, no AI needed
 - **Machine-readable** — elements have UIDs you can click/fill directly
 - **Better for content extraction** — structured text, not pixels
 
-Use snapshots when reading page content or interacting with elements. Use screenshots for visual verification.
+Use snapshots when reading page content or interacting with elements. Use
+screenshots for visual verification.
 
 ---
 

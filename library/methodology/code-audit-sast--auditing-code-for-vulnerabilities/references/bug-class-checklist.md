@@ -55,7 +55,8 @@ gosec ./... && go vet ./...
 - ORM escapes: `.raw()`, `.extra()`, `RawSQL`, f-strings inside `execute()`.
 - Django/Flask: `DEBUG=True`, `SECRET_KEY` in source, `@csrf_exempt`.
 - `assert` used for an access check (stripped under `-O`).
-- Path handling: `os.path.join` with an absolute attacker segment discards the prefix.
+- Path handling: `os.path.join` with an absolute attacker segment discards the
+  prefix.
 
 ```bash
 rg -n 'pickle\.loads|yaml\.load\((?!.*SafeLoader)|shell=True|csrf_exempt|\.raw\(|assert .*(admin|auth|perm)'
@@ -64,7 +65,8 @@ bandit -r . -ll
 
 ## JavaScript / TypeScript / Node
 
-- Prototype pollution: recursive merge, `Object.assign` on parsed JSON, `lodash.merge` on user input.
+- Prototype pollution: recursive merge, `Object.assign` on parsed JSON,
+  `lodash.merge` on user input.
 - `child_process.exec` vs `execFile`; template literals inside `exec`.
 - `res.redirect(req.query.next)` — open redirect and SSRF pivot.
 - JWT: `algorithms` unset, `jwt.decode` used instead of `jwt.verify`.

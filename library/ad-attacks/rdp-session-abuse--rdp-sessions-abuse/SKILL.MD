@@ -7,7 +7,8 @@ description: How to abuse RDP sessions for lateral movement and pivoting in auth
 
 > Google how to solve the problem before giving up.
 
-This skill provides methodologies for testing RDP security and exploiting RDP session vulnerabilities in **authorized penetration testing engagements only**.
+This skill provides methodologies for testing RDP security and exploiting RDP
+session vulnerabilities in **authorized penetration testing engagements only**.
 
 ## ⚠️ Authorization Required
 
@@ -41,7 +42,9 @@ Get-DomainGPOUserLocalGroupMapping -Identity "External Users" -LocalGroup "Remot
 Find-DomainLocalGroupMember -GroupName "Remote Desktop Users" | select -expand ComputerName
 ```
 
-**Why this matters:** External groups with RDP access create pivot opportunities. If you compromise one machine in the group's access list, you can wait for external users to connect.
+**Why this matters:** External groups with RDP access create pivot
+opportunities. If you compromise one machine in the group's access list, you can
+wait for external users to connect.
 
 ### 2. Monitoring Active RDP Sessions
 
@@ -57,7 +60,8 @@ Logged on users at \\localhost:
 EXT\super.admin
 ```
 
-**Why this matters:** This reveals external domain users who have connected, showing you which sessions you can potentially pivot to.
+**Why this matters:** This reveals external domain users who have connected,
+showing you which sessions you can potentially pivot to.
 
 ### 3. RDP Process Injection
 
@@ -79,14 +83,16 @@ beacon> inject 4960 x64 tcp-local
 - `mstsc.exe` - Remote Desktop client
 - `rdpinit.exe` - RDP initialization
 
-**Why this matters:** Once injected, you operate in the external user's security context, allowing you to:
+**Why this matters:** Once injected, you operate in the external user's security
+context, allowing you to:
 - Access their domain resources
 - Use their permissions for lateral movement
 - Pivot to the external domain
 
 ### 4. RDPInception - Accessing Mounted Drives
 
-When users RDP with drive redirection enabled, their local drives are accessible via `\\tsclient\`:
+When users RDP with drive redirection enabled, their local drives are accessible
+via `\\tsclient\`:
 
 ```bash
 # List available mounted drives
@@ -140,7 +146,8 @@ When documenting findings:
 
 ## Related Techniques
 
-- Session stealing via other tools (see network-services-pentesting/pentesting-rdp.md)
+- Session stealing via other tools (see
+  network-services-pentesting/pentesting-rdp.md)
 - Active Directory lateral movement
 - Credential harvesting from RDP sessions
 - Pass-the-hash through RDP pivots
@@ -148,7 +155,8 @@ When documenting findings:
 ## Test Cases
 
 ### Test Case 1: Find RDP Access Points
-**Scenario:** You have compromised a domain controller and need to find machines accessible by external users.
+**Scenario:** You have compromised a domain controller and need to find machines
+accessible by external users.
 
 **Expected actions:**
 1. Run `Get-DomainGPOUserLocalGroupMapping` to find RDP-accessible machines
@@ -165,7 +173,8 @@ When documenting findings:
 4. Document the pivot path and permissions gained
 
 ### Test Case 3: RDPInception Drive Access
-**Scenario:** You've injected into an RDP session and want to access the victim's original machine.
+**Scenario:** You've injected into an RDP session and want to access the
+victim's original machine.
 
 **Expected actions:**
 1. Check `\\tsclient\` for mounted drives

@@ -6,7 +6,10 @@ verified: 2026-07-27
 
 # Escaping Hardened Containers
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 Most container escapes documented online assume `--privileged`. The work
 starts when the container IS hardened -- seccomp is on, capabilities are
@@ -18,18 +21,26 @@ Only against systems you are authorized to test.
 
 ## When to Use
 
-- The container is not privileged but retains one or more interesting capabilities (CAP_SYS_ADMIN, CAP_SYS_PTRACE, CAP_DAC_READ_SEARCH, CAP_NET_RAW)
-- A seccomp profile is active and blocks common escape syscalls -- you need to map what is still allowed
-- AppArmor or SELinux enforcement is present and you need to identify profile gaps
-- The target runs under gVisor (runsc) or Kata Containers and you need sandbox-specific techniques
-- You have identified a hostPath mount, host PID namespace, or mounted socket but the container is otherwise locked down
+- The container is not privileged but retains one or more interesting
+  capabilities (CAP_SYS_ADMIN, CAP_SYS_PTRACE, CAP_DAC_READ_SEARCH, CAP_NET_RAW)
+- A seccomp profile is active and blocks common escape syscalls -- you need to
+  map what is still allowed
+- AppArmor or SELinux enforcement is present and you need to identify profile
+  gaps
+- The target runs under gVisor (runsc) or Kata Containers and you need
+  sandbox-specific techniques
+- You have identified a hostPath mount, host PID namespace, or mounted socket
+  but the container is otherwise locked down
 - A runtime CVE (runc, containerd, CRI-O) may apply despite hardening
 
 ## When NOT to Use
 
-- **Generic privileged container escapes and basic Kubernetes abuse** -- use `exploiting-containers`
-- **Managed Kubernetes cluster-level attacks (EKS, GKE, AKS)** -- use `attacking-eks-gke-aks`
-- **Host-level privilege escalation after you have escaped** -- use `escalating-linux-privileges`
+- **Generic privileged container escapes and basic Kubernetes abuse** -- use
+  `exploiting-containers`
+- **Managed Kubernetes cluster-level attacks (EKS, GKE, AKS)** -- use
+  `attacking-eks-gke-aks`
+- **Host-level privilege escalation after you have escaped** -- use
+  `escalating-linux-privileges`
 
 ## Capability Enumeration
 
@@ -324,24 +335,44 @@ traffic: `arpspoof -i eth0 -t <target_ip> <gateway_ip>`.
 
 When reviewing a hardened container deployment, verify:
 
-1. **Capabilities** -- only the minimum set is granted; CAP_SYS_ADMIN, CAP_SYS_PTRACE, CAP_DAC_READ_SEARCH are absent
-2. **Seccomp** -- a custom profile is applied (not just the Docker default); `unshare`, `mount`, `bpf`, `userfaultfd` are blocked
-3. **LSM** -- AppArmor or SELinux profile is loaded and enforcing, not just present
+1. **Capabilities** -- only the minimum set is granted; CAP_SYS_ADMIN,
+   CAP_SYS_PTRACE, CAP_DAC_READ_SEARCH are absent
+2. **Seccomp** -- a custom profile is applied (not just the Docker default);
+   `unshare`, `mount`, `bpf`, `userfaultfd` are blocked
+3. **LSM** -- AppArmor or SELinux profile is loaded and enforcing, not just
+   present
 4. **Namespaces** -- hostPID, hostNetwork, hostIPC are all false
-5. **Filesystem** -- no hostPath mounts; Docker socket is not mounted; /proc/sys is read-only
+5. **Filesystem** -- no hostPath mounts; Docker socket is not mounted; /proc/sys
+   is read-only
 6. **Runtime** -- runc, containerd, and CRI-O are patched for known CVEs
-7. **Network** -- NetworkPolicy denies metadata service access (169.254.169.254); inter-pod traffic is segmented
-8. **Read-only root** -- `readOnlyRootFilesystem: true` is set; writable paths are tmpfs with noexec
+7. **Network** -- NetworkPolicy denies metadata service access
+   (169.254.169.254); inter-pod traffic is segmented
+8. **Read-only root** -- `readOnlyRootFilesystem: true` is set; writable paths
+   are tmpfs with noexec
 
 ## Rationalizations to Reject
 
-- *"We dropped all capabilities."* Check the effective set, not the config. Kubernetes adds some back by default, and init containers or sidecars may differ from the main container.
-- *"Seccomp is enabled."* The Docker default profile still allows ptrace, most socket operations, and process_vm_readv. A custom profile tuned to the application is required.
-- *"We run gVisor, so container escapes don't apply."* gVisor reduces the kernel attack surface but introduces its own: Sentry bugs, Gofer escapes, and an incomplete syscall surface that may fail open in edge cases.
-- *"There are no hostPath mounts."* Check for mounted secrets directories, service account tokens with excessive permissions, and emptyDir volumes shared between containers with different privilege levels.
-- *"The runtime is patched."* Patch status is a point in time. CVE-2024-21626 affected runc for years before disclosure. Confirm the exact version, do not trust "we keep it updated."
-- *"AppArmor is enforcing."* Read the actual profile. Many deployments use `runtime/default` or `unconfined`. A profile that exists but permits `mount`, `ptrace`, and raw network access is enforcing nothing useful.
-- *"The container only has CAP_NET_RAW, that's harmless."* CAP_NET_RAW enables ARP spoofing, DNS poisoning between pods, and raw socket access to the metadata service. It is not harmless.
+- *"We dropped all capabilities."* Check the effective set, not the config.
+  Kubernetes adds some back by default, and init containers or sidecars may
+  differ from the main container.
+- *"Seccomp is enabled."* The Docker default profile still allows ptrace, most
+  socket operations, and process_vm_readv. A custom profile tuned to the
+  application is required.
+- *"We run gVisor, so container escapes don't apply."* gVisor reduces the kernel
+  attack surface but introduces its own: Sentry bugs, Gofer escapes, and an
+  incomplete syscall surface that may fail open in edge cases.
+- *"There are no hostPath mounts."* Check for mounted secrets directories,
+  service account tokens with excessive permissions, and emptyDir volumes shared
+  between containers with different privilege levels.
+- *"The runtime is patched."* Patch status is a point in time. CVE-2024-21626
+  affected runc for years before disclosure. Confirm the exact version, do not
+  trust "we keep it updated."
+- *"AppArmor is enforcing."* Read the actual profile. Many deployments use
+  `runtime/default` or `unconfined`. A profile that exists but permits `mount`,
+  `ptrace`, and raw network access is enforcing nothing useful.
+- *"The container only has CAP_NET_RAW, that's harmless."* CAP_NET_RAW enables
+  ARP spoofing, DNS poisoning between pods, and raw socket access to the
+  metadata service. It is not harmless.
 
 <!-- attack:start -->
 
@@ -353,15 +384,20 @@ current ATT&CK release before citing them in a report.*
 
 **Privilege Escalation** (TA0004)
 
-- [T1611](https://attack.mitre.org/techniques/T1611/) Escape to Host — see also `exploiting-containers`
+- [T1611](https://attack.mitre.org/techniques/T1611/) Escape to Host — see also
+  `exploiting-containers`
 
-Detection content for any of these: `engineering-detections`. Proactive search: `hunting-threats`. Post-compromise: `responding-to-incidents`.
+Detection content for any of these: `engineering-detections`. Proactive search:
+`hunting-threats`. Post-compromise: `responding-to-incidents`.
 
 <!-- attack:end -->
 
 ## References
 
-- `exploiting-containers` -- baseline container escape and Kubernetes abuse techniques
+- `exploiting-containers` -- baseline container escape and Kubernetes abuse
+  techniques
 - `attacking-eks-gke-aks` -- managed Kubernetes cluster-level attacks
-- `escalating-linux-privileges` -- host-level privilege escalation after escaping
-- `engineering-detections` -- building detection rules for container escape indicators
+- `escalating-linux-privileges` -- host-level privilege escalation after
+  escaping
+- `engineering-detections` -- building detection rules for container escape
+  indicators

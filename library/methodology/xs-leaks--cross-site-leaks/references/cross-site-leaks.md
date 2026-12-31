@@ -1,14 +1,17 @@
 # Cross-Site Leaks (XS-Leaks) Reference
 
-XS-Leak techniques for real-world web apps and bug bounty targets. Each section documents a distinct oracle type with technical details and PoC code.
+XS-Leak techniques for real-world web apps and bug bounty targets. Each section
+documents a distinct oracle type with technical details and PoC code.
 
 ---
 
 ## Table of Contents
 
 1. [CORB Content-Type Oracle](#1-corb-content-type-oracle)
-2. [X-Frame-Options / postMessage Oracle](#2-x-frame-options--postmessage-oracle)
-3. [Prototype Manipulation for Direct ID Leakage](#3-prototype-manipulation-for-direct-id-leakage)
+2. [X-Frame-Options / postMessage
+   Oracle](#2-x-frame-options--postmessage-oracle)
+3. [Prototype Manipulation for Direct ID
+   Leakage](#3-prototype-manipulation-for-direct-id-leakage)
 4. [Subdomain Enumeration Oracle](#4-subdomain-enumeration-oracle)
 5. [General XS-Leak Taxonomy](#5-general-xs-leak-taxonomy)
 6. [Impact and Chaining](#6-impact-and-chaining)
@@ -20,7 +23,10 @@ XS-Leak techniques for real-world web apps and bug bounty targets. Each section 
 
 ### Concept
 
-CORB prevents cross-origin responses with certain MIME types (`application/json`, `text/html`) from reaching `<script>` or `<img>` context. Blocked response → `onerror`; allowed → `onload`. Endpoint returning **different Content-Types** based on user state = binary oracle.
+CORB prevents cross-origin responses with certain MIME types
+(`application/json`, `text/html`) from reaching `<script>` or `<img>` context.
+Blocked response → `onerror`; allowed → `onload`. Endpoint returning **different
+Content-Types** based on user state = binary oracle.
 
 ### Example
 
@@ -82,7 +88,9 @@ bruteForce();
 
 ### Concept
 
-Server sets `X-Frame-Options: deny` conditionally (when UID doesn't match session) → embed in `<iframe>`, observe if postMessage arrives. Match → iframe loads, message fires. Mismatch → XFO blocks, no message.
+Server sets `X-Frame-Options: deny` conditionally (when UID doesn't match
+session) → embed in `<iframe>`, observe if postMessage arrives. Match → iframe
+loads, message fires. Mismatch → XFO blocks, no message.
 
 ### Example
 
@@ -139,11 +147,16 @@ async function enumerate(candidateIds) {
 
 ### Concept
 
-Most powerful variant — no brute-force or timing. Webpack/Rollup bundlers produce code checking `exports.__esModule` and calling `exports.default(value)`. Set `Function.prototype.__esModule = 1` and `Function.prototype.default = callback` → any cross-origin script using this pattern invokes attacker's callback with exported data.
+Most powerful variant — no brute-force or timing. Webpack/Rollup bundlers
+produce code checking `exports.__esModule` and calling `exports.default(value)`.
+Set `Function.prototype.__esModule = 1` and `Function.prototype.default =
+callback` → any cross-origin script using this pattern invokes attacker's
+callback with exported data.
 
 ### Example
 
-Tracking/analytics script including authenticated user's ID in bundled module export. Overriding `Function.prototype.default` intercepts export.
+Tracking/analytics script including authenticated user's ID in bundled module
+export. Overriding `Function.prototype.default` intercepts export.
 
 ### PoC
 
@@ -169,8 +182,10 @@ Function.prototype.__esModule = 1;
 ### How It Works
 
 1. Attacker defines `Function.prototype.default` as callback.
-2. Sets `Function.prototype.__esModule = 1` → bundled code treats context as ES module.
-3. Cross-origin `<script>` loaded (permitted: `Content-Type: application/javascript`).
+2. Sets `Function.prototype.__esModule = 1` → bundled code treats context as ES
+   module.
+3. Cross-origin `<script>` loaded (permitted: `Content-Type:
+   application/javascript`).
 4. Bundled code calls `exports.default(data)` → invokes attacker's callback.
 5. Callback receives exported data with user-identifying fields.
 
@@ -186,12 +201,15 @@ Function.prototype.__esModule = 1;
 
 ### Concept
 
-Per-user subdomains (`username.sandbox.example.com`) responding differently to cross-origin probes → enumerate users by subdomain using CORB, XFO, or timing oracles.
+Per-user subdomains (`username.sandbox.example.com`) responding differently to
+cross-origin probes → enumerate users by subdomain using CORB, XFO, or timing
+oracles.
 
 ### Attack Flow
 
 1. Compile wordlist of candidate usernames.
-2. Probe `https://CANDIDATE.sandbox.target.example.com/random` via CORB/XFO/timing.
+2. Probe `https://CANDIDATE.sandbox.target.example.com/random` via
+   CORB/XFO/timing.
 3. Distinguishable response → subdomain exists → real user account.
 4. Combine with login-state oracles to identify current visitor.
 

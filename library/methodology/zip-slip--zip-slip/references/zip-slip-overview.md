@@ -2,7 +2,12 @@
 
 ## What is Zip Slip?
 
-Directory traversal vulnerability exploited through archive file extraction. Attackers craft archives (ZIP, TAR, JAR, WAR, CPIO, APK, RAR, 7z) containing files with path traversal filenames (e.g., `../../shell.php`). Vulnerable app extracts without validating entry paths → files written outside intended directory — overwriting executables, config files, or deploying web shells → RCE.
+Directory traversal vulnerability exploited through archive file extraction.
+Attackers craft archives (ZIP, TAR, JAR, WAR, CPIO, APK, RAR, 7z) containing
+files with path traversal filenames (e.g., `../../shell.php`). Vulnerable app
+extracts without validating entry paths → files written outside intended
+directory — overwriting executables, config files, or deploying web shells →
+RCE.
 
 ## Attack Surface
 
@@ -58,17 +63,22 @@ zip --symlinks test.zip symindex.txt
 3. Check if file was written outside extraction directory
 4. Test with symlink-containing archives
 5. Test multiple archive formats (ZIP, TAR, JAR, WAR)
-6. Check for affected libraries: see [snyk/zip-slip-vulnerability](https://github.com/snyk/zip-slip-vulnerability)
+6. Check for affected libraries: see
+   [snyk/zip-slip-vulnerability](https://github.com/snyk/zip-slip-vulnerability)
 
 ## Remediation
 
-- Validate archive entry paths before extraction — reject entries containing `..`
-- Resolve canonical path and verify it falls within intended extraction directory
+- Validate archive entry paths before extraction — reject entries containing
+  `..`
+- Resolve canonical path and verify it falls within intended extraction
+  directory
 - Use secure extraction libraries that handle path validation
 - Run extraction with minimal filesystem permissions
 - Keep archive-handling libraries updated
 
 ## References
 
-- [Zip Slip Vulnerability - Snyk - April 15, 2018](https://snyk.io/research/zip-slip-vulnerability)
-- [Zip Slip - Snyk - June 5, 2018](https://github.com/snyk/zip-slip-vulnerability)
+- [Zip Slip Vulnerability - Snyk - April 15,
+  2018](https://snyk.io/research/zip-slip-vulnerability)
+- [Zip Slip - Snyk - June 5,
+  2018](https://github.com/snyk/zip-slip-vulnerability)

@@ -7,7 +7,10 @@ description: Frontend tech-stack identification — JavaScript frameworks, meta-
 
 ## Scope
 
-Identify client-side technologies: JavaScript frameworks (React, Vue, Angular, Svelte), meta-frameworks (Next.js, Nuxt, Gatsby, Remix), CSS frameworks (Tailwind, Bootstrap, Material UI), state management, build tools, CMS generators, and analytics SDKs from rendered HTML/JS.
+Identify client-side technologies: JavaScript frameworks (React, Vue, Angular,
+Svelte), meta-frameworks (Next.js, Nuxt, Gatsby, Remix), CSS frameworks
+(Tailwind, Bootstrap, Material UI), state management, build tools, CMS
+generators, and analytics SDKs from rendered HTML/JS.
 
 ## Signals (input)
 

@@ -14,8 +14,10 @@ the runtime. Worthless in isolation, deadly in chain (`__proto__.isAdmin
 
 Keep a running list per engagement. These continue to ship sinks in 2026:
 
-- **Deep-merge:** `lodash.merge`, `deepmerge` (pre-fix), `merge-deep`, `deepExtend`, `hoek.merge`, `mixme`
-- **Deep-clone:** `lodash.defaultsDeep`, `lodash.zipObjectDeep`, `set-value` (pre-3.0.3)
+- **Deep-merge:** `lodash.merge`, `deepmerge` (pre-fix), `merge-deep`,
+  `deepExtend`, `hoek.merge`, `mixme`
+- **Deep-clone:** `lodash.defaultsDeep`, `lodash.zipObjectDeep`, `set-value`
+  (pre-3.0.3)
 - **URL-to-obj:** `qs`, `express-fileupload`, `jquery.extend(true, ...)`
 - **Config loaders:** `node-config` recursive merge, `dotenv-extended`, `rc`
 - **Template engines:** Handlebars helpers fed from untrusted ctx
@@ -57,7 +59,8 @@ Classic gadgets:
   `if (opts.someFlag)`. Poisoning that flag flips security defaults.
 - **Templating** — Handlebars and EJS read `helpers` and `partials` from
   the context object; pollution adds helpers that execute code.
-- **`lodash.template`** — if the template source is built from `_.template(tpl, ctx)` you can inject via polluted `escape`/`evaluate` keys.
+- **`lodash.template`** — if the template source is built from `_.template(tpl,
+  ctx)` you can inject via polluted `escape`/`evaluate` keys.
 - **`mongoose`** — polluting `Schema.Types` causes subsequent schema
   definitions to use attacker-controlled types.
 

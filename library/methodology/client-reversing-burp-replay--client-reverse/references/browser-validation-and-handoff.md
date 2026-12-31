@@ -1,6 +1,7 @@
 # Browser Validation And Handoff
 
-Use this file when the remaining browser-side work is checkpoint proof, equivalence proof, or stage handoff.
+Use this file when the remaining browser-side work is checkpoint proof,
+equivalence proof, or stage handoff.
 
 ## Checkpoints To Compare
 

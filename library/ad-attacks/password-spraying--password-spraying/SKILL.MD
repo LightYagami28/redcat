@@ -18,7 +18,9 @@ Unauthorized use of these techniques is illegal and unethical.
 
 ## Overview
 
-Password spraying is a technique where you try a small number of common passwords against many users, rather than many passwords against one user. This avoids account lockouts while still potentially finding valid credentials.
+Password spraying is a technique where you try a small number of common
+passwords against many users, rather than many passwords against one user. This
+avoids account lockouts while still potentially finding valid credentials.
 
 **Default AD password policy:**
 - Minimum password length: 7 characters
@@ -27,7 +29,8 @@ Password spraying is a technique where you try a small number of common password
 ## Pre-Engagement Checklist
 
 1. **Confirm authorization** - Written scope and approval
-2. **Understand the environment** - Domain structure, user count, password policies
+2. **Understand the environment** - Domain structure, user count, password
+   policies
 3. **Plan for lockouts** - Know the lockout threshold and duration
 4. **Have an exit strategy** - How to handle discovered credentials
 5. **Document everything** - For reporting and legal protection
@@ -64,7 +67,8 @@ net accounts
 
 ### NetExec (Recommended - CME Successor)
 
-NetExec is the modern replacement for crackmapexec with better performance and features.
+NetExec is the modern replacement for crackmapexec with better performance and
+features.
 
 ```bash
 # Generate hosts file for Kerberos FQDN resolution
@@ -126,7 +130,8 @@ done
 
 ## SAMR Password Change Exploitation
 
-Accounts with "password must change at next logon" can be taken over without knowing the old password.
+Accounts with "password must change at next logon" can be taken over without
+knowing the old password.
 
 ### Workflow
 
@@ -151,11 +156,14 @@ netexec smb <DC.FQDN> -u <User> -p '' -M change-password -o NEWPASS="$NEWPASS"
 netexec smb <DC.FQDN> -u <User> -p "$NEWPASS" --pass-pol
 ```
 
-**Note:** A `[+]` without `(Pwn3d!)` in some modules means the creds are valid but the account lacks interactive logon rights.
+**Note:** A `[+]` without `(Pwn3d!)` in some modules means the creds are valid
+but the account lacks interactive logon rights.
 
 ## SpearSpray - Advanced Kerberos Pre-Auth Spraying
 
-SpearSpray uses Kerberos pre-authentication for lower-noise spraying with LDAP targeting and policy awareness. It generates 4768/4771 events instead of 4625, making it harder to detect.
+SpearSpray uses Kerberos pre-authentication for lower-noise spraying with LDAP
+targeting and policy awareness. It generates 4768/4771 events instead of 4625,
+making it harder to detect.
 
 ### Basic Usage
 
@@ -214,7 +222,8 @@ Create `patterns.txt` with templates:
 **Available variables:**
 
 - `{name}`, `{samaccountname}`
-- Temporal from pwdLastSet: `{year}`, `{short_year}`, `{month_number}`, `{month_en}`, `{season_en}`
+- Temporal from pwdLastSet: `{year}`, `{short_year}`, `{month_number}`,
+  `{month_en}`, `{season_en}`
 - Helpers: `{separator}`, `{suffix}`, `{extra}`
 
 ## Outlook Web Access Spraying
@@ -249,16 +258,19 @@ Create `patterns.txt` with templates:
 
 ## Operational Best Practices
 
-1. **Clock synchronization** - Always sync before Kerberos operations: `sudo ntpdate <dc_fqdn>`
+1. **Clock synchronization** - Always sync before Kerberos operations: `sudo
+   ntpdate <dc_fqdn>`
 2. **Rate limiting** - Use jitter and max-rps to avoid detection
-3. **Lockout awareness** - Know the threshold and leave buffer (use `-thr` in SpearSpray)
+3. **Lockout awareness** - Know the threshold and leave buffer (use `-thr` in
+   SpearSpray)
 4. **Documentation** - Log all attempts and results
 5. **Cleanup** - Have a plan for discovered credentials
 6. **Query PDC emulator** - Use `-dc` flag to read authoritative badPwdCount
 
 ## Common User Lists
 
-- Statistically Likely Usernames: https://github.com/insidetrust/statistically-likely-usernames
+- Statistically Likely Usernames:
+  https://github.com/insidetrust/statistically-likely-usernames
 
 ## References
 
@@ -266,6 +278,8 @@ Create `patterns.txt` with templates:
 - kerbrute: https://github.com/TarlogicSecurity/kerbrute
 - Spray: <https://github.com/Greenwolf/Spray>
 - SprayHound: https://github.com/Hackndo/sprayhound
-- Ired.team AD Password Spraying: <https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/active-directory-password-spraying>
+- Ired.team AD Password Spraying:
+  <https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/active-directory-password-spraying>
 - Black Hills InfoSec: https://www.blackhillsinfosec.com/?p=5296
-- Hunter2 Guide: https://hunter2.gitbook.io/darthsidious/initial-access/password-spraying
+- Hunter2 Guide:
+  https://hunter2.gitbook.io/darthsidious/initial-access/password-spraying

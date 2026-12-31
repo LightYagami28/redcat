@@ -1,6 +1,7 @@
 # Delegation Overview
 
-Skill scope: routing parallelizable work across background/foreground agents, built-in types, custom agents, agent teams/swarms.
+Skill scope: routing parallelizable work across background/foreground agents,
+built-in types, custom agents, agent teams/swarms.
 
 ## Two Delegation Systems
 
@@ -19,7 +20,8 @@ Skill scope: routing parallelizable work across background/foreground agents, bu
 
 ## Pattern Catalog
 
-1. **Built-in agents** — `Task(subagent_type="Engineer|Architect|Algorithm|Explore|Plan")`
+1. **Built-in agents** —
+   `Task(subagent_type="Engineer|Architect|Algorithm|Explore|Plan")`
 2. **Worktree isolation** — `isolation: "worktree"` for file-safe parallelism
 3. **Background agents** — `run_in_background: true`
 4. **Agent teams** — `TeamCreate` for persistent coordination

@@ -7,7 +7,8 @@ description: iOS mobile security testing with Frida instrumentation. Use this sk
 
 Google how to solve the problem before giving up.
 
-A comprehensive skill for iOS mobile security testing using Frida instrumentation framework.
+A comprehensive skill for iOS mobile security testing using Frida
+instrumentation framework.
 
 ## When to Use This Skill
 
@@ -354,10 +355,12 @@ Module.findExportByName("<module>", "$s16App11ContentViewV13functionNameySS_tF")
 
 ## Best Practices
 
-1. **Start with enumeration** - Use `enumerate-classes.js` to understand the app structure
+1. **Start with enumeration** - Use `enumerate-classes.js` to understand the app
+   structure
 2. **Trace before hooking** - Use `frida-trace` to find relevant functions
 3. **Test hooks incrementally** - Hook one method at a time
-4. **Save crash-inducing inputs** - Check `/private/var/mobile/Library/Logs/CrashReporter/`
+4. **Save crash-inducing inputs** - Check
+   `/private/var/mobile/Library/Logs/CrashReporter/`
 5. **Use coverage feedback** - AFL++ mode in fpicker for better fuzzing
 6. **Monitor for hangs** - Add timeouts to detect infinite loops
 7. **Reset state between tests** - Restart app after crashes
@@ -366,7 +369,8 @@ Module.findExportByName("<module>", "$s16App11ContentViewV13functionNameySS_tF")
 
 - [Frida Documentation](https://frida.re/docs/)
 - [Reversing Training](https://reversing.training/)
-- [iOS Security Guide](https://www.apple.com/business/docs/iOS_Security_Guide.pdf)
+- [iOS Security
+  Guide](https://www.apple.com/business/docs/iOS_Security_Guide.pdf)
 - [Fpicker Fuzzer](https://github.com/ttdennis/fpicker)
 
 ## Logs and Crashes
@@ -411,4 +415,5 @@ log show --predicate 'process == "<app-name>"' --last 1h
 - iOS only stores 25 crashes per app - clean old reports regularly
 - Frida hooks may prevent iOS crash report generation
 - For production testing, use LLDB + Frida combination
-- Swift ABI: small strings (≤15 bytes) inline in x0, large strings heap-backed at x1+32
+- Swift ABI: small strings (≤15 bytes) inline in x0, large strings heap-backed
+  at x1+32

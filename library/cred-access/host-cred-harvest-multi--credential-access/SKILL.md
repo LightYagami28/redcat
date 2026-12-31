@@ -13,7 +13,10 @@ metadata:
 
 > **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.**
 
-Credential access extracts authentication material from compromised systems and network traffic. Captured credentials enable lateral movement, privilege escalation, and persistent access. Always validate scope authorization before executing credential attacks.
+Credential access extracts authentication material from compromised systems and
+network traffic. Captured credentials enable lateral movement, privilege
+escalation, and persistent access. Always validate scope authorization before
+executing credential attacks.
 
 ## Quick Reference
 
@@ -387,15 +390,23 @@ Credential Access ─┬─► Lateral Movement
 
 **Next steps after credential extraction:**
 
-- **Valid plaintext/NTLM hash** → Pass-the-Hash via CrackMapExec/Impacket → Lateral Movement skill
+- **Valid plaintext/NTLM hash** → Pass-the-Hash via CrackMapExec/Impacket →
+  Lateral Movement skill
 - **Kerberos tickets** → Pass-the-Ticket via Rubeus → Lateral Movement skill
-- **Domain Admin hash** → DCSync for full domain compromise → Lateral Movement skill
+- **Domain Admin hash** → DCSync for full domain compromise → Lateral Movement
+  skill
 - **Local admin hash** → Spray across hosts for reuse → Lateral Movement skill
-- **Cracked password** → Re-spray for password reuse → additional Credential Access
-- **Service account creds** → Check for privilege escalation paths → Privilege Escalation skill
+- **Cracked password** → Re-spray for password reuse → additional Credential
+  Access
+- **Service account creds** → Check for privilege escalation paths → Privilege
+  Escalation skill
 
 ## Bundled Resources
 
 ### References
 
-- `references/lsass-techniques.md` — LSASS dumping method comparison (nanodump/comsvcs.dll/ProcDump/Mimikatz), stealth tiers, SAM/SECURITY hive extraction, DPAPI secrets, pypykatz offline parsing, detection indicators. Read when choosing the optimal credential dumping technique for the target's defensive posture.
+- `references/lsass-techniques.md` — LSASS dumping method comparison
+  (nanodump/comsvcs.dll/ProcDump/Mimikatz), stealth tiers, SAM/SECURITY hive
+  extraction, DPAPI secrets, pypykatz offline parsing, detection indicators.
+  Read when choosing the optimal credential dumping technique for the target's
+  defensive posture.

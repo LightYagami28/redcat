@@ -1,21 +1,29 @@
 # Windows CSRSS Activation Context Cache Poisoning
 
-CSRSS.EXE caches activation contexts (SxS DLL version resolution) session-wide. Low-priv (medium-integrity) process can supply manifest XML causing CSRSS to cache malicious activation context → affects higher-privileged processes in same session → load attacker-controlled DLLs.
+CSRSS.EXE caches activation contexts (SxS DLL version resolution) session-wide.
+Low-priv (medium-integrity) process can supply manifest XML causing CSRSS to
+cache malicious activation context → affects higher-privileged processes in same
+session → load attacker-controlled DLLs.
 
-Root cause: CSRSS serves as trusted intermediary for activation context creation; accepts client-supplied manifest content w/o adequate privilege segregation.
+Root cause: CSRSS serves as trusted intermediary for activation context
+creation; accepts client-supplied manifest content w/o adequate privilege
+segregation.
 
 ## Indicators
 
 - Windows missing patches from late 2022 or earlier
 - Ability to create files anywhere on filesystem
 - Code execution as medium-integrity process in session 1
-- Target privileged process runs in same session (SYSTEM services or UAC-elevated processes)
+- Target privileged process runs in same session (SYSTEM services or
+  UAC-elevated processes)
 
 ---
 
 ## Variant 1: loadFrom Attribute Redirect
 
-Craft manifest for privileged executable using undocumented `loadFrom` attribute → redirects named DLL to attacker-controlled path → submit to CSRSS → cached → privileged process loads attacker's DLL.
+Craft manifest for privileged executable using undocumented `loadFrom` attribute
+→ redirects named DLL to attacker-controlled path → submit to CSRSS → cached →
+privileged process loads attacker's DLL.
 
 ```xml
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
@@ -25,13 +33,16 @@ Craft manifest for privileged executable using undocumented `loadFrom` attribute
 </assembly>
 ```
 
-Patch: `sxs.dll!CDllRedir::ContributorCallback` marks `loadFrom`-based contexts non-cacheable.
+Patch: `sxs.dll!CDllRedir::ContributorCallback` marks `loadFrom`-based contexts
+non-cacheable.
 
 ---
 
 ## Variant 2: dependentAssembly Directory Traversal
 
-Bypass `loadFrom` fix via `<dependentAssembly>` w/ traversal sequences in assembly identity name → CSRSS probes WinSxS dir → traversal → reads manifest from attacker-controlled path → caches DLL redirections.
+Bypass `loadFrom` fix via `<dependentAssembly>` w/ traversal sequences in
+assembly identity name → CSRSS probes WinSxS dir → traversal → reads manifest
+from attacker-controlled path → caches DLL redirections.
 
 ```xml
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
@@ -49,13 +60,18 @@ Bypass `loadFrom` fix via `<dependentAssembly>` w/ traversal sequences in assemb
 
 CSRSS resolves `C:\pwn\pwn.MANIFEST` from attacker path.
 
-Patch: checks for forward/backslashes in `dependentAssembly` names → sets non-cacheable flag.
+Patch: checks for forward/backslashes in `dependentAssembly` names → sets
+non-cacheable flag.
 
 ---
 
 ## Variant 3: DOS Device Redirection via Impersonation
 
-CSRSS performs filesystem accesses while impersonating calling process. User creates per-logon-session DOS device symlink (`\??\C:` → `\GLOBAL??\C:\evil`) redirecting `C:` drive for attacker's session. While CSRSS impersonates attacker's token to probe WinSxS manifests → reads from attacker-controlled paths → caches poisoned context.
+CSRSS performs filesystem accesses while impersonating calling process. User
+creates per-logon-session DOS device symlink (`\??\C:` → `\GLOBAL??\C:\evil`)
+redirecting `C:` drive for attacker's session. While CSRSS impersonates
+attacker's token to probe WinSxS manifests → reads from attacker-controlled
+paths → caches poisoned context.
 
 ```text
 Attack steps:
@@ -69,9 +85,15 @@ Attack steps:
 6. Result: poisoned context cached, served to privileged process
 ```
 
-Bypass initial fix (impersonation during `NtQueryInformationFile`): use oplock for precise timing — remove DOS device redirection during `NtQueryInformationFile` so file ID resolves to legitimate file, restore immediately after → cache entry tied to real file ID but contains malicious manifest.
+Bypass initial fix (impersonation during `NtQueryInformationFile`): use oplock
+for precise timing — remove DOS device redirection during
+`NtQueryInformationFile` so file ID resolves to legitimate file, restore
+immediately after → cache entry tied to real file ID but contains malicious
+manifest.
 
-Final fix: `sxssrv.dll` passes `OBJ_IGNORE_IMPERSONATED_DEVICEMAP` flag to all manifest probing ops → DOS device redirections don't affect manifest resolution regardless of impersonation state.
+Final fix: `sxssrv.dll` passes `OBJ_IGNORE_IMPERSONATED_DEVICEMAP` flag to all
+manifest probing ops → DOS device redirections don't affect manifest resolution
+regardless of impersonation state.
 
 ---
 
@@ -85,8 +107,10 @@ Get-HotFix | Where-Object {$_.HotFixID -match "KB5017308|KB5017328|KB5020435"}
 
 **Post-patch residual surfaces (require prior System-integrity exec):**
 
-- `Dnscache` service: NETWORK SERVICE w/ System integrity in session 0 → compromise enables cache poisoning against SYSTEM services
-- `dwm.exe`: interactive user w/ System integrity in interactive session → enables poisoning against SYSTEM processes
+- `Dnscache` service: NETWORK SERVICE w/ System integrity in session 0 →
+  compromise enables cache poisoning against SYSTEM services
+- `dwm.exe`: interactive user w/ System integrity in interactive session →
+  enables poisoning against SYSTEM processes
 
 ```powershell
 # Detect Variant 3 setup: unusual DOS device object creation
@@ -98,8 +122,16 @@ Get-WmiObject -Query "SELECT * FROM __InstanceCreationEvent WITHIN 1 WHERE Targe
 
 ## Key Takeaways
 
-- CSRSS session-wide activation context cache = privilege escalation primitive: any client-controlled manifest content that gets cached affects all session processes including SYSTEM-level
-- Three distinct bypass chains as each fix was introduced: `loadFrom` → directory traversal → DOS device redirection → oplock timing bypass; demonstrates value of root-cause analysis
-- DOS device symlinks affect all filesystem accesses made under associated logon session identity, including impersonating code in privileged system processes
-- Oplocks provide precise timing control for race bypasses; mitigation relying on file identity anchoring w/o atomic ID+content checks = splittable across oplock callback boundary
-- Fully patched Windows (late 2022+) protected via `OBJ_IGNORE_IMPERSONATED_DEVICEMAP` + integrity-level cache segregation
+- CSRSS session-wide activation context cache = privilege escalation primitive:
+  any client-controlled manifest content that gets cached affects all session
+  processes including SYSTEM-level
+- Three distinct bypass chains as each fix was introduced: `loadFrom` →
+  directory traversal → DOS device redirection → oplock timing bypass;
+  demonstrates value of root-cause analysis
+- DOS device symlinks affect all filesystem accesses made under associated logon
+  session identity, including impersonating code in privileged system processes
+- Oplocks provide precise timing control for race bypasses; mitigation relying
+  on file identity anchoring w/o atomic ID+content checks = splittable across
+  oplock callback boundary
+- Fully patched Windows (late 2022+) protected via
+  `OBJ_IGNORE_IMPERSONATED_DEVICEMAP` + integrity-level cache segregation

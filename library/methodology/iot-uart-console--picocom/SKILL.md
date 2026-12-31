@@ -5,24 +5,35 @@ description: Use picocom to interact with IoT device UART consoles for pentestin
 
 # IoT UART Console (picocom)
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-This skill enables interaction with IoT device UART consoles using picocom for security testing and penetration testing operations. It supports bootloader interaction, shell access (with or without authentication), device enumeration, and vulnerability discovery.
+This skill enables interaction with IoT device UART consoles using picocom for
+security testing and penetration testing operations. It supports bootloader
+interaction, shell access (with or without authentication), device enumeration,
+and vulnerability discovery.
 
 ## Prerequisites
 
 - picocom must be installed on the system
-- Python 3 with pyserial library (`sudo pacman -S python-pyserial` on Arch, or `pip install pyserial`)
+- Python 3 with pyserial library (`sudo pacman -S python-pyserial` on Arch, or
+  `pip install pyserial`)
 - UART connection to the target device (USB-to-serial adapter, FTDI cable, etc.)
-- Appropriate permissions to access serial devices (typically /dev/ttyUSB*or /dev/ttyACM*)
+- Appropriate permissions to access serial devices (typically /dev/ttyUSB*or
+  /dev/ttyACM*)
 
 ## Recommended Approach: Serial Helper Script
 
-**IMPORTANT**: This skill includes a Python helper script (`serial_helper.py`) that provides a clean, reliable interface for serial communication. **This is the RECOMMENDED method** for interacting with IoT devices.
+**IMPORTANT**: This skill includes a Python helper script (`serial_helper.py`)
+that provides a clean, reliable interface for serial communication. **This is
+the RECOMMENDED method** for interacting with IoT devices.
 
 ### Default Session Logging
 
-**ALL commands run by Claude will be logged to `/tmp/serial_session.log` by default.**
+**ALL commands run by Claude will be logged to `/tmp/serial_session.log` by
+default.**
 
 To observe what Claude is doing in real-time:
 
@@ -31,17 +42,21 @@ To observe what Claude is doing in real-time:
 tail -f /tmp/serial_session.log
 ```
 
-This allows you to watch all serial I/O as it happens without interfering with the connection.
+This allows you to watch all serial I/O as it happens without interfering with
+the connection.
 
 ### Why Use the Serial Helper?
 
 The helper script solves many problems with direct picocom usage:
 
-- **Clean output**: Automatically removes command echoes, prompts, and ANSI codes
+- **Clean output**: Automatically removes command echoes, prompts, and ANSI
+  codes
 - **Prompt detection**: Automatically detects and waits for device prompts
 - **Timeout handling**: Proper timeout management with no arbitrary sleeps
-- **Easy scripting**: Simple command-line interface for single commands or batch operations
-- **Session logging**: All I/O logged to `/tmp/serial_session.log` for observation
+- **Easy scripting**: Simple command-line interface for single commands or batch
+  operations
+- **Session logging**: All I/O logged to `/tmp/serial_session.log` for
+  observation
 - **Reliable**: No issues with TTY requirements or background processes
 
 ### Quick Start with Serial Helper
@@ -98,13 +113,17 @@ python3 .claude/skills/picocom/serial_helper.py \
 tail -f /tmp/session.log
 ```
 
-**Note:** See `OBSERVING_SESSIONS.md` for comprehensive guide on monitoring serial sessions.
+**Note:** See `OBSERVING_SESSIONS.md` for comprehensive guide on monitoring
+serial sessions.
 
-See [examples.md](examples.md) for full worked attack walkthroughs: basic connection/enumeration, U-Boot bootloader exploitation, login-auth bypass, privilege escalation from a limited user, and firmware extraction.
+See [examples.md](examples.md) for full worked attack walkthroughs: basic
+connection/enumeration, U-Boot bootloader exploitation, login-auth bypass,
+privilege escalation from a limited user, and firmware extraction.
 
 ### Monitor Mode (Passive Listening)
 
-**NEW FEATURE**: Monitor mode is designed for passive UART monitoring where the device outputs logs without prompts or interaction.
+**NEW FEATURE**: Monitor mode is designed for passive UART monitoring where the
+device outputs logs without prompts or interaction.
 
 **Use cases:**
 
@@ -198,7 +217,8 @@ Output Options:
 
 ### Common Prompt Patterns
 
-The helper script includes common prompt patterns, but you can specify custom ones:
+The helper script includes common prompt patterns, but you can specify custom
+ones:
 
 ```bash
 # Uniview camera
@@ -216,7 +236,9 @@ The helper script includes common prompt patterns, but you can specify custom on
 
 ### AT Command Mode (Cellular/Satellite Modems)
 
-**IMPORTANT**: When interacting with AT command interfaces (cellular modems, satellite modems, GPS modules), use the `--at-mode` flag. AT interfaces do NOT use shell prompts - they respond with `OK`, `ERROR`, or specific result codes.
+**IMPORTANT**: When interacting with AT command interfaces (cellular modems,
+satellite modems, GPS modules), use the `--at-mode` flag. AT interfaces do NOT
+use shell prompts - they respond with `OK`, `ERROR`, or specific result codes.
 
 **When to use AT mode:**
 
@@ -374,11 +396,14 @@ $HELPER --device $DEVICE --prompt "$PROMPT" --logfile "$LOGFILE" --command "getu
 $HELPER --device $DEVICE --prompt "$PROMPT" --logfile "$LOGFILE" --command "catmwarestate"
 ```
 
-**IMPORTANT FOR CLAUDE CODE**: When using this skill, ALWAYS include `--logfile /tmp/serial_session.log` in every command so the user can monitor activity with `tail -f /tmp/serial_session.log`.
+**IMPORTANT FOR CLAUDE CODE**: When using this skill, ALWAYS include `--logfile
+/tmp/serial_session.log` in every command so the user can monitor activity with
+`tail -f /tmp/serial_session.log`.
 
 ### Pentesting Use Case: Trigger-Based UART Analysis
 
-A common IoT pentesting scenario: testing if network requests, API calls, or hardware events trigger debug output on UART.
+A common IoT pentesting scenario: testing if network requests, API calls, or
+hardware events trigger debug output on UART.
 
 **Example: Testing if API requests generate UART logs**
 
@@ -432,21 +457,27 @@ python3 .claude/skills/picocom/serial_helper.py \
 - Boot logs show secure boot status, loaded modules, and filesystem paths
 - Authentication attempts may log usernames/tokens in cleartext
 
-**IMPORTANT FOR CLAUDE CODE**: When using this skill, ALWAYS include `--logfile /tmp/serial_session.log` in every command so the user can monitor activity with `tail -f /tmp/serial_session.log`.
+**IMPORTANT FOR CLAUDE CODE**: When using this skill, ALWAYS include `--logfile
+/tmp/serial_session.log` in every command so the user can monitor activity with
+`tail -f /tmp/serial_session.log`.
 
 ## Alternative: Direct picocom Usage (Advanced)
 
-If you need direct picocom access (e.g., for bootloader interaction during boot), you can use picocom directly. However, this is more complex and error-prone.
+If you need direct picocom access (e.g., for bootloader interaction during
+boot), you can use picocom directly. However, this is more complex and
+error-prone.
 
 ## Instructions
 
 ### 1. Connection Setup
 
-**CRITICAL**: picocom runs interactively and CANNOT be controlled via standard stdin/stdout pipes. Use the following approach:
+**CRITICAL**: picocom runs interactively and CANNOT be controlled via standard
+stdin/stdout pipes. Use the following approach:
 
 1. **Always run picocom in a background shell** using `run_in_background: true`
 2. **Monitor output** using the BashOutput tool to read responses
-3. **Send commands** by using `Ctrl-A Ctrl-S` to enter send mode, or by writing to the device file directly
+3. **Send commands** by using `Ctrl-A Ctrl-S` to enter send mode, or by writing
+   to the device file directly
 
 **Default connection command:**
 
@@ -458,7 +489,8 @@ picocom -b 115200 --nolock --omap crlf --echo /dev/ttyUSB0
 
 - **Baud rate**: 115200 (most common for IoT devices)
 - **Device**: /dev/ttyUSB0 (most common USB-to-serial adapter)
-- **Always use `--nolock`**: Prevents file locking issues unless user specifically requests otherwise
+- **Always use `--nolock`**: Prevents file locking issues unless user
+  specifically requests otherwise
 
 **Alternative baud rates** (if 115200 doesn't work):
 
@@ -492,7 +524,8 @@ After connecting, you need to identify what state the device is in:
 
 - Press Enter several times to check for a prompt
 - Try Ctrl-C to interrupt any running processes
-- If still nothing, the device may be in bootloader waiting state - try space bar or other bootloader interrupt keys
+- If still nothing, the device may be in bootloader waiting state - try space
+  bar or other bootloader interrupt keys
 
 **b) Bootloader (U-Boot, etc.):**
 
@@ -517,7 +550,9 @@ After connecting, you need to identify what state the device is in:
 
 ### 2.1. BusyBox Shells (Most IoT Devices)
 
-**IMPORTANT**: The vast majority of IoT devices use BusyBox, a lightweight suite of Unix utilities designed for embedded systems. BusyBox provides a minimal shell environment with limited command functionality.
+**IMPORTANT**: The vast majority of IoT devices use BusyBox, a lightweight suite
+of Unix utilities designed for embedded systems. BusyBox provides a minimal
+shell environment with limited command functionality.
 
 **Identifying BusyBox:**
 
@@ -913,11 +948,15 @@ awk 'BEGIN {system("/bin/sh")}'
 1. **Always log your session**: Use `--logfile session.log`
 2. **Document everything**: Take notes on commands, responses, and findings
 3. **Be patient**: Some devices are slow and may take time to respond
-4. **Check baud rate**: Wrong baud rate = garbage output. Try common rates if you see garbled text
-5. **Research the device**: Look up known vulnerabilities, default credentials, and common issues
-6. **Use proper authorization**: Only perform pentesting on devices you own or have explicit permission to test
+4. **Check baud rate**: Wrong baud rate = garbage output. Try common rates if
+   you see garbled text
+5. **Research the device**: Look up known vulnerabilities, default credentials,
+   and common issues
+6. **Use proper authorization**: Only perform pentesting on devices you own or
+   have explicit permission to test
 7. **Backup**: If possible, backup firmware before making modifications
-8. **Be careful with bootloader**: Incorrect bootloader commands can brick devices
+8. **Be careful with bootloader**: Incorrect bootloader commands can brick
+   devices
 
 ## Troubleshooting
 
@@ -927,15 +966,18 @@ awk 'BEGIN {system("/bin/sh")}'
 
 **Problem: No output at all**
 
-- Solution: Check physical connections, try pressing Enter, check if device is powered on
+- Solution: Check physical connections, try pressing Enter, check if device is
+  powered on
 
 **Problem: "Device busy" or "Permission denied"**
 
-- Solution: Close other programs using the serial port, check user permissions (`sudo usermod -a -G dialout $USER`)
+- Solution: Close other programs using the serial port, check user permissions
+  (`sudo usermod -a -G dialout $USER`)
 
 **Problem: Commands not echoing**
 
-- Solution: Enable local echo with `--echo` flag or press `Ctrl-A Ctrl-T` in picocom
+- Solution: Enable local echo with `--echo` flag or press `Ctrl-A Ctrl-T` in
+  picocom
 
 **Problem: Wrong line endings (extra lines or no line breaks)**
 

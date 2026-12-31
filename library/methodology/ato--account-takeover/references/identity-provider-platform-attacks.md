@@ -4,14 +4,25 @@
 
 Okta hybrid identity deployments expose several high-severity attack surfaces:
 
-1. **CrossTalk** — Okta cross-tenant messaging isolation failure allows any Okta admin (including free dev accounts) to send SMS/email to users in any other organization, enabling phishing from legitimate Okta service identity.
-2. **Secret Agent** — Okta AD/LDAP sync agents store long-lived SSWS tokens in local config files using weak/reversible encryption. Extracting token allows registering rogue agent intercepting plaintext credentials in real time.
-3. **Delegated Auth Kerberos Abuse / Silver Ticket** — compromised AD account can authenticate to Okta via Kerberos (often bypassing MFA). Compromising Okta service account allows forging Silver Tickets to impersonate any AD user on Okta.
-4. **LDAP Injection via Okta LDAP Interface** — insufficient username sanitization allows filter metacharacter injection, enabling brute-force protection bypass.
+1. **CrossTalk** — Okta cross-tenant messaging isolation failure allows any Okta
+   admin (including free dev accounts) to send SMS/email to users in any other
+   organization, enabling phishing from legitimate Okta service identity.
+2. **Secret Agent** — Okta AD/LDAP sync agents store long-lived SSWS tokens in
+   local config files using weak/reversible encryption. Extracting token allows
+   registering rogue agent intercepting plaintext credentials in real time.
+3. **Delegated Auth Kerberos Abuse / Silver Ticket** — compromised AD account
+   can authenticate to Okta via Kerberos (often bypassing MFA). Compromising
+   Okta service account allows forging Silver Tickets to impersonate any AD user
+   on Okta.
+4. **LDAP Injection via Okta LDAP Interface** — insufficient username
+   sanitization allows filter metacharacter injection, enabling brute-force
+   protection bypass.
 
-CrossTalk requires only free Okta developer account. All other techniques require prior access.
+CrossTalk requires only free Okta developer account. All other techniques
+require prior access.
 
-Severity: **P1** — organization-wide credential theft, MFA bypass, arbitrary user provisioning.
+Severity: **P1** — organization-wide credential theft, MFA bypass, arbitrary
+user provisioning.
 
 ---
 
@@ -57,9 +68,13 @@ dig tenantname.kerberos.okta.com
 
 ## Variant 1: CrossTalk — Cross-Tenant Phishing via Okta Messaging
 
-Okta SMS/email delivery lacks tenant isolation. Messaging validates only that template exists, not that target user belongs to sending tenant. Free developer accounts have template customization enabled.
+Okta SMS/email delivery lacks tenant isolation. Messaging validates only that
+template exists, not that target user belongs to sending tenant. Free developer
+accounts have template customization enabled.
 
-Messages delivered from official Okta SMS/email service, appear in victim's existing message thread with Okta — no cross-tenant forensic indicators visible to end user.
+Messages delivered from official Okta SMS/email service, appear in victim's
+existing message thread with Okta — no cross-tenant forensic indicators visible
+to end user.
 
 ```text
 Step 1: Register free Okta developer account at developer.okta.com
@@ -76,20 +91,28 @@ Step 5: Victim receives message in existing Okta SMS/email thread
         No indication message came from different tenant
 ```
 
-**Impact:** Phishing from real Okta sender; MFA bypass by tricking users into revealing OTP codes; malware distribution via trusted-looking Okta communications.
+**Impact:** Phishing from real Okta sender; MFA bypass by tricking users into
+revealing OTP codes; malware distribution via trusted-looking Okta
+communications.
 
-**Detection:** No technical indicators visible to end users or standard mail/SMS security tooling. Only Okta-side audit logging shows cross-tenant message origin.
+**Detection:** No technical indicators visible to end users or standard mail/SMS
+security tooling. Only Okta-side audit logging shows cross-tenant message
+origin.
 
 ---
 
 ## Variant 2: Secret Agent — Sync Agent Token Theft and Credential Interception
 
-Okta AD and LDAP sync agents store long-lived SSWS API token in local config file. Encryption:
+Okta AD and LDAP sync agents store long-lived SSWS API token in local config
+file. Encryption:
 
-- **AD agent**: Windows DPAPI (`CryptUnprotectData`), decryptable by any process running as same service account user or by extracting DPAPI master key
-- **LDAP agent**: Proprietary encryption, keys derivable from decompiled .NET agent binary
+- **AD agent**: Windows DPAPI (`CryptUnprotectData`), decryptable by any process
+  running as same service account user or by extracting DPAPI master key
+- **LDAP agent**: Proprietary encryption, keys derivable from decompiled .NET
+  agent binary
 
-SSWS token is long-lived, does not rotate automatically, and can be used concurrently w/ original agent.
+SSWS token is long-lived, does not rotate automatically, and can be used
+concurrently w/ original agent.
 
 ### SSWS Token Decryption
 
@@ -180,7 +203,8 @@ Content-Type: application/xml; charset=utf-8
 3. Authenticating non-existent user provisions them as new Okta user
 4. Attacker can specify domain administrator roles during provisioning
 5. Because it is user's "first login," no MFA factors enrolled — MFA bypassed
-6. JIT provisioning also forwards requests for Okta-only users incl. Okta super admin
+6. JIT provisioning also forwards requests for Okta-only users incl. Okta super
+   admin
 
 ### OktaPostExToolkit
 
@@ -196,7 +220,10 @@ python ./main.py --tenant-domain target.example.com.okta.com \
 
 ## Variant 3: Post-Exploitation — Kerberos Delegated Auth and Silver Ticket
 
-When Okta Delegated Authentication is enabled, Okta creates Kerberos SPN (`HTTP/tenantname.kerberos.okta.com`) in Active Directory. Users can authenticate to Okta via Kerberos ticket, frequently bypassing MFA policy. Compromised AD account → escalate to Okta SSO access without MFA.
+When Okta Delegated Authentication is enabled, Okta creates Kerberos SPN
+(`HTTP/tenantname.kerberos.okta.com`) in Active Directory. Users can
+authenticate to Okta via Kerberos ticket, frequently bypassing MFA policy.
+Compromised AD account → escalate to Okta SSO access without MFA.
 
 ### Delegated Auth — Kerberos TGS Attack
 
@@ -229,14 +256,18 @@ ticketer.py -domain-sid S-1-5-21-... -domain lab.local -dc-ip DC01 \
 
 ## Variant 4: LDAP Injection via Okta LDAP Interface
 
-Okta LDAP API passes usernames to backend LDAP server w/ insufficient sanitization. Parentheses + LDAP filter metacharacters interpreted by LDAP server → inject additional filter conditions. Practical impact: brute-force protection counter evasion.
+Okta LDAP API passes usernames to backend LDAP server w/ insufficient
+sanitization. Parentheses + LDAP filter metacharacters interpreted by LDAP
+server → inject additional filter conditions. Practical impact: brute-force
+protection counter evasion.
 
 ```
 # Username field in LDAP authentication request:
 username: admin)(|(objectClass=*
 ```
 
-Causes LDAP filter to evaluate always-true condition, bypassing brute-force counter.
+Causes LDAP filter to evaluate always-true condition, bypassing brute-force
+counter.
 
 ---
 
@@ -263,13 +294,26 @@ Causes LDAP filter to evaluate always-true condition, bypassing brute-force coun
 
 ## Key Takeaways
 
-- **CrossTalk** requires zero prior access — free Okta developer account sufficient to send authenticated-looking phishing to any Okta org's users. Attack invisible to recipient.
-- **Secret Agent** pivots server-level compromise into indefinite credential harvesting. SSWS token long-lived + extraction leaves no immediate trace; only detection artifact = newly registered agent in admin dashboard.
-- **DPAPI entropy** for AD agent token is hardcoded (`[174,53,167,191,10,250,125,232,223,147,248,86,65]`), making decryption deterministic.
-- **Internal agent API** (`/api/1/internal/`) undocumented but fully functional, returns plaintext passwords in real time.
-- **Skeleton key mode** allows any-password auth for all users through hijacked agent — universal credential bypass.
-- **Kerberos Delegated Auth** converts AD account compromise into Okta SSO compromise w/ MFA bypass.
-- **Silver Ticket** attacks require only Okta service account's AES key (not NTLM).
-- **JIT provisioning + delegated auth** = highest-impact combination: authenticate as any user incl. Okta super admin, no MFA on "first login."
+- **CrossTalk** requires zero prior access — free Okta developer account
+  sufficient to send authenticated-looking phishing to any Okta org's users.
+  Attack invisible to recipient.
+- **Secret Agent** pivots server-level compromise into indefinite credential
+  harvesting. SSWS token long-lived + extraction leaves no immediate trace; only
+  detection artifact = newly registered agent in admin dashboard.
+- **DPAPI entropy** for AD agent token is hardcoded
+  (`[174,53,167,191,10,250,125,232,223,147,248,86,65]`), making decryption
+  deterministic.
+- **Internal agent API** (`/api/1/internal/`) undocumented but fully functional,
+  returns plaintext passwords in real time.
+- **Skeleton key mode** allows any-password auth for all users through hijacked
+  agent — universal credential bypass.
+- **Kerberos Delegated Auth** converts AD account compromise into Okta SSO
+  compromise w/ MFA bypass.
+- **Silver Ticket** attacks require only Okta service account's AES key (not
+  NTLM).
+- **JIT provisioning + delegated auth** = highest-impact combination:
+  authenticate as any user incl. Okta super admin, no MFA on "first login."
 - Detection: monitor Okta audit logs for unexpected agent registrations.
-- Mitigations: alert on new sync agent registrations, audit/rotate SSWS tokens, restrict JIT provisioning scope, enable Okta ThreatInsight, restrict installer log file permissions.
+- Mitigations: alert on new sync agent registrations, audit/rotate SSWS tokens,
+  restrict JIT provisioning scope, enable Okta ThreatInsight, restrict installer
+  log file permissions.

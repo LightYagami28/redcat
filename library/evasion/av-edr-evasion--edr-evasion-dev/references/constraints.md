@@ -1,6 +1,7 @@
 # Verified Constraints — EDR Evasion
 
-Hard constraints discovered through testing. Each entry caused a crash, detection, or silent failure before being identified.
+Hard constraints discovered through testing. Each entry caused a crash,
+detection, or silent failure before being identified.
 
 ## Syscall Dispatch
 
@@ -128,7 +129,9 @@ Hard constraints discovered through testing. Each entry caused a crash, detectio
 
 ## Disproven Assumptions — Do Not Reintroduce
 
-Assumptions falsified by S1/CS/Defender testing (each cost measurable time or produced a detection regression). Read this before adding an evasion feature "just in case".
+Assumptions falsified by S1/CS/Defender testing (each cost measurable time or
+produced a detection regression). Read this before adding an evasion feature
+"just in case".
 
 | Assumption | Reality | Fix |
 | ------------ | --------- | ----- |
@@ -153,11 +156,14 @@ Assumptions falsified by S1/CS/Defender testing (each cost measurable time or pr
 | Gate call sites only (dead functions retained) | No | Dead code keeps signature bytes |
 | Entrypoint-first Rust reflective load | No | Regressed live shellcode contact |
 
-**Irreducible remainder**: "Malicious shellcode execution" (private RWX + PEB walk + dynamic API resolution). Everything else is negotiable; this is the floor.
+**Irreducible remainder**: "Malicious shellcode execution" (private RWX + PEB
+walk + dynamic API resolution). Everything else is negotiable; this is the
+floor.
 
 ## CrowdStrike-Specific Regressions
 
-Distinct from S1 findings. Never combine these three patterns with any usermode-evasion implant.
+Distinct from S1 findings. Never combine these three patterns with any
+usermode-evasion implant.
 
 | Pattern | Detection signature | Delta on VT |
 | --------- | -------------------- | ------------- |
@@ -165,4 +171,7 @@ Distinct from S1 findings. Never combine these three patterns with any usermode-
 | **AMSI propagation inside `NtCreateThreadEx` hook** (PEB walk + resolve `AmsiScanBuffer` + `SetThreadContext` inside the hook body) | CS SharpBlock signature | 60%→90% |
 | **Removing `panic_abort`** from a Rust build | Reintroduces Rust unwinding strings (`attempt to divide by zero`, `library/core/src/…`) | Static string signature |
 
-**Rule**: always use `build-std = ["std", "panic_abort"]` + `panic = "immediate-abort"`. Do PEB walks and AMSI resolution on the TP worker thread, never inside a hook body. Never zero the PE header in-place; if header removal is needed, do it in a fresh copy in unmodified memory.
+**Rule**: always use `build-std = ["std", "panic_abort"]` + `panic =
+"immediate-abort"`. Do PEB walks and AMSI resolution on the TP worker thread,
+never inside a hook body. Never zero the PE header in-place; if header removal
+is needed, do it in a fresh copy in unmodified memory.

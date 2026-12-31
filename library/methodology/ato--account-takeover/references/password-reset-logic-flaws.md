@@ -1,12 +1,17 @@
 # Password Reset Logic Flaws
 
-Server-side logic errors in password reset/change flows enabling ATO without valid creds. Covers token validation bypass, current-password field removal, OTP bypass via default/zero codes, IDOR on reset endpoints, 2FA response manipulation, registration approval bypass chained with IDOR, remember-me cookie cracking.
+Server-side logic errors in password reset/change flows enabling ATO without
+valid creds. Covers token validation bypass, current-password field removal, OTP
+bypass via default/zero codes, IDOR on reset endpoints, 2FA response
+manipulation, registration approval bypass chained with IDOR, remember-me cookie
+cracking.
 
 ---
 
 ## 1. Token Validation Bypass (Username Field Trusted Over Token)
 
-Some apps fail to re-validate reset token at form submission. Token only checked when user visits reset URL, not when submitting new password.
+Some apps fail to re-validate reset token at form submission. Token only checked
+when user visits reset URL, not when submitting new password.
 
 **Attack:**
 
@@ -22,13 +27,16 @@ Some apps fail to re-validate reset token at form submission. Token only checked
 - Delete entire token parameter
 - Keep only `username` in body
 
-**Key insight:** Backend trusts `username` field in POST body vs deriving target account from validated token.
+**Key insight:** Backend trusts `username` field in POST body vs deriving target
+account from validated token.
 
 ---
 
 ## 2. Password Change Without Current Password (Field Removal vs Empty Value)
 
-**Distinction:** Empty string vs omitting parameter are different at HTTP layer. Some apps validate presence not correctness — if field absent, validation skipped entirely.
+**Distinction:** Empty string vs omitting parameter are different at HTTP layer.
+Some apps validate presence not correctness — if field absent, validation
+skipped entirely.
 
 Original request (JSON-encoded form parameter):
 
@@ -52,7 +60,8 @@ Content-Type: application/x-www-form-urlencoded
 f_tok=<token>&form=[{"name":"Contact.NewPassword","value":"AttackerPass123!","required":true}]&updateIDs={"asset_id":null,"product_id":null,"serial_no":null,"i_id":null}
 ```
 
-If server changes password without validating current → field enforced client-side only.
+If server changes password without validating current → field enforced
+client-side only.
 
 **Testing:**
 
@@ -69,12 +78,14 @@ If server changes password without validating current → field enforced client-
 
 ## 3. OTP Bypass via Zero/Default Code
 
-Some reset flows expose URL in browser address bar or redirect parameters before OTP verification. Endpoint then accepts static/zero-filled OTP.
+Some reset flows expose URL in browser address bar or redirect parameters before
+OTP verification. Endpoint then accepts static/zero-filled OTP.
 
 **Reset flow exposing URL:**
 
 1. User enters email at `https://target.example.com/reset-password`.
-2. Browser redirects to OTP page containing reset URL in `ld`, `redirect`, `next`, `url`:
+2. Browser redirects to OTP page containing reset URL in `ld`, `redirect`,
+   `next`, `url`:
 
    ```
    https://target.example.com/otp/page?otp_type=132&email=victim@example.com&ld=https://target.example.com/resetpassword?e=BASE64_EMAIL
@@ -109,14 +120,16 @@ If server accepts zero-filled OTP without validation → reset form presented.
 
 1. Capture full URL at each reset step, including OTP pages.
 2. Look for reset URLs in query parameters.
-3. If OTP numeric, check rate limits. 6-digit = 1M possibilities — brute-forceable without rate limit.
+3. If OTP numeric, check rate limits. 6-digit = 1M possibilities —
+   brute-forceable without rate limit.
 4. Check if OTP appears in HTTP response body/headers.
 
 ---
 
 ## 4. IDOR on Reset Error Response — Email Disclosure by Sequential User ID
 
-Reset link: `https://target.example.com/account/password-reset?userid=1234&key=abcdef`
+Reset link:
+`https://target.example.com/account/password-reset?userid=1234&key=abcdef`
 
 Invalid `key` → confirmation endpoint:
 
@@ -124,7 +137,8 @@ Invalid `key` → confirmation endpoint:
 {"valid": false, "email": "victim@example.com"}
 ```
 
-Iterating `userid=1`, `userid=2`, etc. with any invalid key → every email disclosed.
+Iterating `userid=1`, `userid=2`, etc. with any invalid key → every email
+disclosed.
 
 **Reproduction:**
 
@@ -133,7 +147,9 @@ Iterating `userid=1`, `userid=2`, etc. with any invalid key → every email disc
 3. Observe: `{"valid": false, "email": "<victim-email>"}`.
 4. Enumerate `userid` to harvest all emails.
 
-**Why IDOR:** Response leaks user resource (email) by sequential, guessable identifier without verifying access. Auth check (`key`) never required to trigger disclosure.
+**Why IDOR:** Response leaks user resource (email) by sequential, guessable
+identifier without verifying access. Auth check (`key`) never required to
+trigger disclosure.
 
 ---
 
@@ -163,7 +179,8 @@ Content-Type: application/json
 {"code": "123456"}
 ```
 
-Intercept response in Caido, change `false`→`true`. Client grants access regardless of code.
+Intercept response in Caido, change `false`→`true`. Client grants access
+regardless of code.
 
 **Testing checklist:**
 
@@ -181,7 +198,8 @@ Intercept response in Caido, change `false`→`true`. Client grants access regar
 **Key design flaws:**
 
 - Client-side 2FA = critical error — must be server-enforced.
-- Response manipulation (false→true) frequently effective — always check if security decisions made client-side.
+- Response manipulation (false→true) frequently effective — always check if
+  security decisions made client-side.
 
 ---
 
@@ -212,7 +230,8 @@ Set password, log in — account active without approval.
 
 ### Step 3: Escalate Access with Corporate Email
 
-Re-register with corporate email. App may auto-approve recognized corporate domains.
+Re-register with corporate email. App may auto-approve recognized corporate
+domains.
 
 ### Step 4: Exploit IDOR on Transaction Endpoints
 
@@ -248,7 +267,8 @@ Mass-deletion CSRF via zero-pixel images:
 
 ### Step 6: Account Blocking via Email Collision
 
-Update profile email to match another user's → two accounts share email with different IDs → app may block both permanently → DoS.
+Update profile email to match another user's → two accounts share email with
+different IDs → app may block both permanently → DoS.
 
 **Testing checklist:**
 
@@ -298,7 +318,8 @@ App generates reset link dynamically using incoming `Host` header.
 3. Identify structure: contains username? Changes when password changes?
 4. If contains hash, ID algorithm, attempt offline crack.
 
-**Key risk:** Cookies bypass login form → bypass login-page rate limiting + MFA. Stealing victim's remember-me cookie + offline crack → plaintext password.
+**Key risk:** Cookies bypass login form → bypass login-page rate limiting + MFA.
+Stealing victim's remember-me cookie + offline crack → plaintext password.
 
 ---
 
@@ -313,10 +334,12 @@ App generates reset link dynamically using incoming `Host` header.
 **Attack:**
 
 1. Log in to own account, capture normal change request.
-2. Submit change requests with victim's username, brute-force `current-password`.
+2. Submit change requests with victim's username, brute-force
+   `current-password`.
 3. Distinguish correct vs incorrect by response differences.
 
-**Why bypasses lockout:** Lockout counter tied to login endpoint separately from change-password.
+**Why bypasses lockout:** Lockout counter tied to login endpoint separately from
+change-password.
 
 ---
 

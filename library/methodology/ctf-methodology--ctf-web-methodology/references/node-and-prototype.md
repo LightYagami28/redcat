@@ -5,14 +5,20 @@
 - [Prototype Pollution Basics](#prototype-pollution-basics)
   - [Common Vectors](#common-vectors)
   - [Known Vulnerable Libraries](#known-vulnerable-libraries)
-- [flatnest Circular Reference Bypass (CVE-2023-26135)](#flatnest-circular-reference-bypass-cve-2023-26135)
-- [Gadget: Library Settings via Prototype Chain](#gadget-library-settings-via-prototype-chain)
+- [flatnest Circular Reference Bypass
+  (CVE-2023-26135)](#flatnest-circular-reference-bypass-cve-2023-26135)
+- [Gadget: Library Settings via Prototype
+  Chain](#gadget-library-settings-via-prototype-chain)
 - [Node.js VM Sandbox Escape](#nodejs-vm-sandbox-escape)
-  - [ESM-Compatible Escape (CVE-2025-61927)](#esm-compatible-escape-cve-2025-61927)
+  - [ESM-Compatible Escape
+    (CVE-2025-61927)](#esm-compatible-escape-cve-2025-61927)
   - [CommonJS Escape](#commonjs-escape)
-  - [Why `document.write` Matters for Happy-DOM](#why-documentwrite-matters-for-happy-dom)
-- [Full Chain: Prototype Pollution to VM Escape RCE (4llD4y)](#full-chain-prototype-pollution-to-vm-escape-rce-4lld4y)
-- [Lodash Prototype Pollution to Pug AST Injection (VuwCTF 2025)](#lodash-prototype-pollution-to-pug-ast-injection-vuwctf-2025)
+  - [Why `document.write` Matters for
+    Happy-DOM](#why-documentwrite-matters-for-happy-dom)
+- [Full Chain: Prototype Pollution to VM Escape RCE
+  (4llD4y)](#full-chain-prototype-pollution-to-vm-escape-rce-4lld4y)
+- [Lodash Prototype Pollution to Pug AST Injection (VuwCTF
+  2025)](#lodash-prototype-pollution-to-pug-ast-injection-vuwctf-2025)
 - [Affected Libraries](#affected-libraries)
 - [Detection](#detection)
 
@@ -20,7 +26,8 @@
 
 ## Prototype Pollution Basics
 
-JavaScript objects inherit from `Object.prototype`. Polluting it affects all objects:
+JavaScript objects inherit from `Object.prototype`. Polluting it affects all
+objects:
 
 ```javascript
 Object.prototype.isAdmin = true;
@@ -45,13 +52,15 @@ console.log(user.isAdmin); // true
 
 ## flatnest Circular Reference Bypass (CVE-2023-26135)
 
-**Vulnerability:** `insert()` blocks `__proto__`/`constructor`, but `seek()` (resolves `[Circular (path)]` values) has NO such checks.
+**Vulnerability:** `insert()` blocks `__proto__`/`constructor`, but `seek()`
+(resolves `[Circular (path)]` values) has NO such checks.
 
 **Code flow:**
 
 1. `nest(obj)` iterates keys
 2. Value matching `[Circular (path)]` → calls `seek(nested, path)`
-3. `seek()` freely traverses `constructor.prototype` → returns `Object.prototype`
+3. `seek()` freely traverses `constructor.prototype` → returns
+   `Object.prototype`
 4. Subsequent keys write directly to `Object.prototype`
 
 **Exploit:**
@@ -64,13 +73,15 @@ POST /config
 }
 ```
 
-**Note:** 1.0.1 "fix" only guards `insert()`, not `seek()`. Completely unpatched.
+**Note:** 1.0.1 "fix" only guards `insert()`, not `seek()`. Completely
+unpatched.
 
 ---
 
 ## Gadget: Library Settings via Prototype Chain
 
-**Pattern:** Library reads optional settings from options object. Caller doesn't provide settings → falls through to `Object.prototype`.
+**Pattern:** Library reads optional settings from options object. Caller doesn't
+provide settings → falls through to `Object.prototype`.
 
 **Happy-DOM example (v20.x):**
 
@@ -88,7 +99,8 @@ constructor(options) {
 
 ## Node.js VM Sandbox Escape
 
-**`vm` is NOT a security boundary.** Objects crossing the boundary maintain references to host context.
+**`vm` is NOT a security boundary.** Objects crossing the boundary maintain
+references to host context.
 
 ### ESM-Compatible Escape (CVE-2025-61927)
 
@@ -118,7 +130,9 @@ const result = proc.mainModule.require("child_process").execSync("id").toString(
 
 ### Why `document.write` Matters for Happy-DOM
 
-`document.write()` creates parser with `evaluateScripts: true` → scripts are NOT marked with `disableEvaluation`. Only remaining check is `browserSettings.enableJavaScriptEvaluation` (bypassed via pollution).
+`document.write()` creates parser with `evaluateScripts: true` → scripts are NOT
+marked with `disableEvaluation`. Only remaining check is
+`browserSettings.enableJavaScriptEvaluation` (bypassed via pollution).
 
 ---
 
@@ -127,7 +141,8 @@ const result = proc.mainModule.require("child_process").execSync("id").toString(
 **Architecture:**
 
 1. Pollute `Object.prototype.settings` to enable JS eval in Happy-DOM
-2. Submit HTML with `<script>` via `document.write()` (which sets `evaluateScripts: true`)
+2. Submit HTML with `<script>` via `document.write()` (which sets
+   `evaluateScripts: true`)
 3. Script executes in VM, escapes via `this.constructor.constructor`, gets RCE
 
 **Complete exploit:**
@@ -167,9 +182,12 @@ print(r.text.split("<title>")[1].split("</title>")[0])
 
 ## Lodash Prototype Pollution to Pug AST Injection (VuwCTF 2025)
 
-**Vulnerable:** Lodash < 4.17.5 `_.merge()` allows prototype pollution via `constructor.prototype`.
+**Vulnerable:** Lodash < 4.17.5 `_.merge()` allows prototype pollution via
+`constructor.prototype`.
 
-**Pug template engine gadget:** Pug looks up `block` property on AST nodes. If a node doesn't have its own `block`, JS traverses the prototype chain → finds polluted `Object.prototype.block`.
+**Pug template engine gadget:** Pug looks up `block` property on AST nodes. If a
+node doesn't have its own `block`, JS traverses the prototype chain → finds
+polluted `Object.prototype.block`.
 
 **Payload:**
 
@@ -204,7 +222,8 @@ print(r.text.split("<title>")[1].split("</title>")[0])
 
 ## Affected Libraries
 
-- **happy-dom** < 20.0.0 (JS eval enabled by default), 20.x+ (if re-enabled via pollution)
+- **happy-dom** < 20.0.0 (JS eval enabled by default), 20.x+ (if re-enabled via
+  pollution)
 - **vm2** (deprecated)
 - **realms-shim**
 - **lodash** < 4.17.5 (`_.merge()` prototype pollution)

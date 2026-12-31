@@ -10,12 +10,16 @@ defaults:
 
 1. `chrome-devtools new_page "{URL}"`
 2. `chrome-devtools take_snapshot` to identify form fields and their UIDs
-3. For each provided field, find the matching input by label/description and act on its UID:
-   - Use `chrome-devtools fill <uid> "<value>"` for text inputs, textareas, email fields, and dropdown selects
+3. For each provided field, find the matching input by label/description and act
+   on its UID:
+   - Use `chrome-devtools fill <uid> "<value>"` for text inputs, textareas,
+     email fields, and dropdown selects
    - Use `chrome-devtools click <uid>` for checkboxes and radio buttons
-4. `chrome-devtools take_screenshot --filePath /tmp/openhunt-browser/form-filled.png` after filling all fields
+4. `chrome-devtools take_screenshot --filePath
+   /tmp/openhunt-browser/form-filled.png` after filling all fields
 5. If submit is {submit}, `chrome-devtools click <submit-button-uid>`
-6. `chrome-devtools take_screenshot --filePath /tmp/openhunt-browser/form-result.png` of the result
+6. `chrome-devtools take_screenshot --filePath
+   /tmp/openhunt-browser/form-result.png` of the result
 7. `chrome-devtools close_page 1`
 
 **Fields to fill** (provided as key-value pairs in PROMPT):

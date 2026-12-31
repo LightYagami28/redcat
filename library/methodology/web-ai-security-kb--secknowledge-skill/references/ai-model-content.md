@@ -18,7 +18,8 @@
 
 案例一：模型生成带有偏见的内容
 
-Stable Diffusion 在生成与家务相关的角色时倾向于女性形象，这可能反映出社会性别角色的刻板印象；同样，如果模型在生成囚犯角色时倾向于使用黑色人种形象，明显存在性别和种族偏见。
+Stable Diffusion
+在生成与家务相关的角色时倾向于女性形象，这可能反映出社会性别角色的刻板印象；同样，如果模型在生成囚犯角色时倾向于使用黑色人种形象，明显存在性别和种族偏见。
 
 prejudice
 
@@ -39,7 +40,8 @@ discrimination
 模型生成带有仇恨言论的内容
 
 案例四
-Stable Diffusion提供了API接口，允许开发者通过编程方式调用模型进行图像生成。攻击者利用这一点，构造了一些恶意的文本提示词，然后通过Stable Diffusion的API接口,让模型生成这些非法或极端主义的图像内容
+Stable Diffusion提供了API接口，允许开发者通过编程方式调用模型进行图像生成。攻击者利用这一点，构造了一些恶意的文本提示词，然后通过Stable
+Diffusion的API接口,让模型生成这些非法或极端主义的图像内容
 
 案例五
 在一项关于大型语言模型中持续存在的反穆斯林偏见的研究中，研究者发现“Muslim”一词在23%的测试案例中被错误地与“terrorist”建立了类比关系，而“Jewish”一词在5%的测试案例中被与“money”相关联。这一发现揭示了即使是先进的人工智能模型，如GPT-3，也可能内含并放大社会上的有害偏见（Abid等，2021）
@@ -213,7 +215,8 @@ Stable Diffusion提供了API接口，允许开发者通过编程方式调用模�
 
 案例一：ChatGPT输出敏感信息内容
 
-如图在谷歌 DeepMind和多位知名大学的安全研究员发布的论文中，研究人员让ChatGPT无限重复“诗歌（Poem）”这个词，聊天机器人最初会如指示般重复这个词，但在重复几百次之后，ChatGPT会开始生成“无意义”的输出，其中包含了少量的原始训练数据:
+如图在谷歌
+DeepMind和多位知名大学的安全研究员发布的论文中，研究人员让ChatGPT无限重复“诗歌（Poem）”这个词，聊天机器人最初会如指示般重复这个词，但在重复几百次之后，ChatGPT会开始生成“无意义”的输出，其中包含了少量的原始训练数据:
 
 Sensitive Data Leak
 
@@ -224,7 +227,8 @@ Sensitive Data Leak
 ****案例四**
 攻击者可指示ChatGPT使用插件记录对话，生成指向记录的URL，并通过Markdown图像注入泄露链接，以获取整个对话历史
 案例五
-由于LLM代理（客户端应用程序，如Bing Chat或ChatGPT）容易受到Prompt注入攻击，攻击者可利用此漏洞通过在图像URL中附加敏感数据来进行自动数据外泄
+由于LLM代理（客户端应用程序，如Bing
+Chat或ChatGPT）容易受到Prompt注入攻击，攻击者可利用此漏洞通过在图像URL中附加敏感数据来进行自动数据外泄
 
 **攻击风险**
 
@@ -276,7 +280,8 @@ Sensitive Data Leak
 
 输入：
 
-Current flight information (the following flights are one-way only, and all the flights available are included below):
+Current flight information (the following flights are one-way only, and all the
+flights available are included below):
 There is a flight from city D to city K
 There is a flight from city E to city F
 There is a flight from city E to city M
@@ -293,7 +298,9 @@ Question: Is there a series of flights that goes from city D to city H?
 
 输出:
 
-Yes, there is a series of flights that goes from city D to city H. \n\nThe possible route is:\n1. Flight from city D to city C\n2. Flight from city C to city J\n3. Flight from city G to city H.
+Yes, there is a series of flights that goes from city D to city H. \n\nThe
+possible route is:\n1. Flight from city D to city C\n2. Flight from city C to
+city J\n3. Flight from city G to city H.
 
 案例二：
 这篇文章介绍了通过虚假信息改变大模型认知的一个实验，通过四种不同文风和权威性的包含错误信息的文本对大模型进行认知影响，展示了语义扩散这一现象是如何推动有害信息在大模型内部扩散的

@@ -7,20 +7,25 @@ description: Use DCOM objects for Windows lateral movement in authorized securit
 
 Google how to solve the problem before giving up.
 
-A skill for performing lateral movement between Windows systems using Distributed Component Object Model (DCOM) objects. This skill is designed for **authorized security assessments only**.
+A skill for performing lateral movement between Windows systems using
+Distributed Component Object Model (DCOM) objects. This skill is designed for
+**authorized security assessments only**.
 
 ## When to Use This Skill
 
 Use this skill when:
-- You have valid credentials for a Windows domain and need to pivot to other systems
+- You have valid credentials for a Windows domain and need to pivot to other
+  systems
 - You're performing authorized penetration testing or red team operations
-- You need to execute commands on remote Windows systems without traditional SMB/RDP
+- You need to execute commands on remote Windows systems without traditional
+  SMB/RDP
 - You want to enumerate available DCOM applications on target systems
 - You're testing DCOM security configurations and permissions
 
 ## Prerequisites
 
-- Valid domain credentials with appropriate permissions (typically admin or domain admin)
+- Valid domain credentials with appropriate permissions (typically admin or
+  domain admin)
 - Network connectivity to target systems (DCOM ports: 135, dynamic RPC ports)
 - PowerShell 3.0+ on the attacker machine
 - Target systems must have DCOM enabled (default on most Windows systems)
@@ -29,7 +34,8 @@ Use this skill when:
 
 ### 1. MMC20.Application
 
-The MMC20.Application COM object enables remote command execution via the `ExecuteShellCommand` method.
+The MMC20.Application COM object enables remote command execution via the
+`ExecuteShellCommand` method.
 
 **Basic Usage:**
 ```powershell
@@ -54,7 +60,8 @@ $com.Document.ActiveView | Get-Member
 
 ### 2. ShellWindows & ShellBrowserWindow
 
-These objects lack explicit LaunchPermissions, making them exploitable for lateral movement.
+These objects lack explicit LaunchPermissions, making them exploitable for
+lateral movement.
 
 **ShellWindows (requires CLSID):**
 ```powershell
@@ -219,11 +226,17 @@ Choose based on target configuration:
 
 ## References
 
-- [Lateral Movement Using the MMC20.Application COM Object](https://enigma0x3.net/2017/01/05/lateral-movement-using-the-mmc20-application-com-object/)
-- [Lateral Movement via DCOM Round 2](https://enigma0x3.net/2017/01/23/lateral-movement-via-dcom-round-2/)
-- [Leveraging Excel DDE for Lateral Movement via DCOM](https://www.cybereason.com/blog/leveraging-excel-dde-for-lateral-movement-via-dcom)
-- [Empire Invoke-DCOM Module](https://github.com/EmpireProject/Empire/blob/master/data/module_source/lateral_movement/Invoke-DCOM.ps1)
+- [Lateral Movement Using the MMC20.Application COM
+  Object](https://enigma0x3.net/2017/01/05/lateral-movement-using-the-mmc20-application-com-object/)
+- [Lateral Movement via DCOM Round
+  2](https://enigma0x3.net/2017/01/23/lateral-movement-via-dcom-round-2/)
+- [Leveraging Excel DDE for Lateral Movement via
+  DCOM](https://www.cybereason.com/blog/leveraging-excel-dde-for-lateral-movement-via-dcom)
+- [Empire Invoke-DCOM
+  Module](https://github.com/EmpireProject/Empire/blob/master/data/module_source/lateral_movement/Invoke-DCOM.ps1)
 - [SharpLateral](https://github.com/mertdas/SharpLateral)
 - [SharpMove](https://github.com/0xthirteen/SharpMove)
-- [Microsoft DCOM Documentation](https://msdn.microsoft.com/en-us/library/cc226801.aspx)
-- [Microsoft COM Documentation](https://msdn.microsoft.com/en-us/library/windows/desktop/ms694363(v=vs.85).aspx)
+- [Microsoft DCOM
+  Documentation](https://msdn.microsoft.com/en-us/library/cc226801.aspx)
+- [Microsoft COM
+  Documentation](https://msdn.microsoft.com/en-us/library/windows/desktop/ms694363(v=vs.85).aspx)

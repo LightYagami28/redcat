@@ -37,24 +37,34 @@ mitre_attack:
 ---
 # Correlating Threat Campaigns
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
 Use this skill when:
 
-- Multiple unrelated-appearing incidents share IOCs (same C2 IP, same malware hash, similar TTPs)
-- An ISAC partner shares indicators from an incident that match your own historical events
-- Building a campaign report linking adversary activity over weeks or months to a single operation
+- Multiple unrelated-appearing incidents share IOCs (same C2 IP, same malware
+  hash, similar TTPs)
+- An ISAC partner shares indicators from an incident that match your own
+  historical events
+- Building a campaign report linking adversary activity over weeks or months to
+  a single operation
 
-**Do not use** this skill to force correlation based on weak signals — false campaign attribution misleads defenders and wastes resources on incorrect threat models.
+**Do not use** this skill to force correlation based on weak signals — false
+campaign attribution misleads defenders and wastes resources on incorrect threat
+models.
 
 ## Prerequisites
 
 - TIP or SIEM with historical indicator and event data (90+ days recommended)
 - MISP correlation engine enabled with event sharing configured
-- Graph analysis tool (Maltego, Neo4j, or OpenCTI) for relationship visualization
-- Reference to MITRE ATT&CK intrusion set and campaign objects for structuring output
+- Graph analysis tool (Maltego, Neo4j, or OpenCTI) for relationship
+  visualization
+- Reference to MITRE ATT&CK intrusion set and campaign objects for structuring
+  output
 
 ## Workflow
 
@@ -67,7 +77,9 @@ Gather all candidate events for correlation from:
 - ISAC sharing (partner-submitted events in MISP or TAXII)
 - Commercial intelligence (Recorded Future, Mandiant, CrowdStrike reports)
 
-Normalize all events to STIX 2.1 schema with consistent timestamp (UTC), indicator types, and confidence scores. Ensure all indicators have source attribution and collection date.
+Normalize all events to STIX 2.1 schema with consistent timestamp (UTC),
+indicator types, and confidence scores. Ensure all indicators have source
+attribution and collection date.
 
 ### Step 2: Identify Correlation Pivot Points
 
@@ -83,13 +95,15 @@ Apply systematic pivot analysis across four dimensions:
 **Capability pivots**:
 
 - Same malware hash or YARA signature match
-- Same C2 communication protocol (Cobalt Strike beacon config, Sliver implant parameters)
+- Same C2 communication protocol (Cobalt Strike beacon config, Sliver implant
+  parameters)
 - Same exploit code or weaponized document template
 - Same obfuscation method or packer fingerprint
 
 **Temporal pivots**:
 
-- Events occurring within same time window (operational hours suggesting same timezone)
+- Events occurring within same time window (operational hours suggesting same
+  timezone)
 - Sequential events with logical kill chain progression
 - Malware compilation timestamps clustering in same date range
 
@@ -138,7 +152,8 @@ In OpenCTI or Maltego, construct campaign graph:
 - Intrusion Set → uses → Infrastructure objects
 - Intrusion Set → targets → Identity objects (victim organizations/sectors)
 - Campaign → attributed-to → Threat Actor (if attribution achieved)
-- Indicators → indicates → Malware (linking technical observables to capabilities)
+- Indicators → indicates → Malware (linking technical observables to
+  capabilities)
 
 Label each relationship with evidence reference and confidence.
 
@@ -146,12 +161,14 @@ Label each relationship with evidence reference and confidence.
 
 Structure the campaign report:
 
-1. **Campaign name**: Assign descriptive codename based on targeting theme or tooling
+1. **Campaign name**: Assign descriptive codename based on targeting theme or
+   tooling
 2. **Timeline**: First/last observed dates with activity phases
 3. **Attribution**: Suspected threat actor with confidence level
 4. **Target profile**: Industry verticals, geographies, organization sizes
 5. **TTPs summary**: ATT&CK Navigator heatmap for campaign-specific techniques
-6. **Shared indicators**: IOCs that span multiple incidents (highest confidence for blocking)
+6. **Shared indicators**: IOCs that span multiple incidents (highest confidence
+   for blocking)
 7. **Detection guidance**: Sigma/YARA rules specific to this campaign
 
 ## Key Concepts
@@ -166,14 +183,25 @@ Structure the campaign report:
 
 ## Tools & Systems
 
-- **MISP Correlation Engine**: Automatic correlation of events sharing attribute values across the MISP instance and federated instances
-- **OpenCTI Graph**: Interactive relationship graph for visualizing campaign linkages with STIX object types
-- **Maltego**: Link analysis for infrastructure and capability pivoting across multiple data sources
-- **Neo4j**: Graph database with Cypher queries for large-scale campaign correlation (millions of events)
+- **MISP Correlation Engine**: Automatic correlation of events sharing attribute
+  values across the MISP instance and federated instances
+- **OpenCTI Graph**: Interactive relationship graph for visualizing campaign
+  linkages with STIX object types
+- **Maltego**: Link analysis for infrastructure and capability pivoting across
+  multiple data sources
+- **Neo4j**: Graph database with Cypher queries for large-scale campaign
+  correlation (millions of events)
 
 ## Common Pitfalls
 
-- **CDN/Shared hosting false positives**: Cloudflare, AWS CloudFront, and bulletproof hosters serve multiple threat actors. Shared IP alone does not establish campaign linkage.
-- **Common malware conflation**: Multiple threat actors use Cobalt Strike. Shared capability does not indicate same actor without additional corroboration.
-- **Premature attribution**: Forcing campaign-to-actor attribution before evidence threshold is reached produces incorrect intelligence that persists in reports.
-- **Missing temporal analysis**: Events from different years may share infrastructure that was recycled by a different actor, not the same campaign.
+- **CDN/Shared hosting false positives**: Cloudflare, AWS CloudFront, and
+  bulletproof hosters serve multiple threat actors. Shared IP alone does not
+  establish campaign linkage.
+- **Common malware conflation**: Multiple threat actors use Cobalt Strike.
+  Shared capability does not indicate same actor without additional
+  corroboration.
+- **Premature attribution**: Forcing campaign-to-actor attribution before
+  evidence threshold is reached produces incorrect intelligence that persists in
+  reports.
+- **Missing temporal analysis**: Events from different years may share
+  infrastructure that was recycled by a different actor, not the same campaign.

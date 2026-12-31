@@ -2,7 +2,11 @@
 
 ## Overview
 
-Search/export endpoints without CSRF protection → cross-origin boolean timing oracle. Column-specification parameter accepting repetition inflates match response from KB to MB; no-match stays tiny (~200 bytes). `fetch()` duration (no-cors, opaque) reveals whether authenticated victim's query matched private records → word-by-word enumeration.
+Search/export endpoints without CSRF protection → cross-origin boolean timing
+oracle. Column-specification parameter accepting repetition inflates match
+response from KB to MB; no-match stays tiny (~200 bytes). `fetch()` duration
+(no-cors, opaque) reveals whether authenticated victim's query matched private
+records → word-by-word enumeration.
 
 ---
 
@@ -12,7 +16,8 @@ Search/export endpoints without CSRF protection → cross-origin boolean timing 
 - Query results scoped to authenticated user's permissions
 - Export URL accepts column/field selection parameter
 - Parameter accepts repeated column names; server emits duplicates per row
-- Size diff between zero-result and one-result detectable as timing diff at MB scale
+- Size diff between zero-result and one-result detectable as timing diff at MB
+  scale
 
 ---
 
@@ -28,7 +33,8 @@ No CSRF token required → cross-origin fetch executes using victim's session.
 
 ### Step 2: ID column-specification parameter
 
-Common names: `colspec`, `columns`, `fields`, `select`, `include`. Test repeated column:
+Common names: `colspec`, `columns`, `fields`, `select`, `include`. Test repeated
+column:
 
 ```
 GET https://bugs.target.example.com/p/<project>/issues/csv?can=1&q=<term>&colspec=Summary+Summary+Summary
@@ -130,8 +136,13 @@ run();
 
 ## Key Takeaways
 
-- Response inflation is practical enabler: 100× column repetition amplifies size diff to MB, making timing robust on high-latency connections
-- CSRF protection prerequisite: without it, attacker forces victim browser to execute arbitrary searches
-- Any export parameter allowing field repetition without server-side dedup = inflation primitive
-- `fetch()` no-cors produces opaque response but `performance.now()` still captures round-trip time reflecting size — sidesteps CORS
-- Defenses: CSRF token; SameSite cookies; `Cross-Origin-Resource-Policy: same-origin`; uniform response padding; server-side column dedup
+- Response inflation is practical enabler: 100× column repetition amplifies size
+  diff to MB, making timing robust on high-latency connections
+- CSRF protection prerequisite: without it, attacker forces victim browser to
+  execute arbitrary searches
+- Any export parameter allowing field repetition without server-side dedup =
+  inflation primitive
+- `fetch()` no-cors produces opaque response but `performance.now()` still
+  captures round-trip time reflecting size — sidesteps CORS
+- Defenses: CSRF token; SameSite cookies; `Cross-Origin-Resource-Policy:
+  same-origin`; uniform response padding; server-side column dedup

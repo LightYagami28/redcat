@@ -9,7 +9,11 @@ description: Execute Overpass The Hash/Pass The Key (PTK) attacks in Active Dire
 
 ## Overview
 
-The **Overpass The Hash/Pass The Key (PTK)** attack enables authentication in Active Directory environments where traditional NTLM protocol is restricted and Kerberos takes precedence. This technique leverages NTLM hashes or AES keys to solicit Kerberos Ticket Granting Tickets (TGTs), granting access to resources the compromised user can reach.
+The **Overpass The Hash/Pass The Key (PTK)** attack enables authentication in
+Active Directory environments where traditional NTLM protocol is restricted and
+Kerberos takes precedence. This technique leverages NTLM hashes or AES keys to
+solicit Kerberos Ticket Granting Tickets (TGTs), granting access to resources
+the compromised user can reach.
 
 ## When to Use This Skill
 
@@ -102,7 +106,8 @@ For stealthier operations in modern environments:
 
 ### Event Detection Awareness
 
-- **Event 4768**: "A Kerberos authentication ticket (TGT) was requested" - triggered by TGT requests
+- **Event 4768**: "A Kerberos authentication ticket (TGT) was requested" -
+  triggered by TGT requests
 - RC4-HMAC is the default encryption but modern systems prefer AES256
 - Use `/opsec` flag in Rubeus to reduce detection likelihood
 
@@ -119,7 +124,8 @@ For stealthier operations in modern environments:
 
 ### Hash Format Validation
 
-- **NTLM Hash**: 32-character hexadecimal string (e.g., `2a3de7fe356ee524cc9f3d579f2e0aa7`)
+- **NTLM Hash**: 32-character hexadecimal string (e.g.,
+  `2a3de7fe356ee524cc9f3d579f2e0aa7`)
 - **LM:NTLM Format**: `LM_HASH:NTLM_HASH` (LM can be empty: `:NTLM_HASH`)
 - **AES256 Key**: 64-character hexadecimal string
 
@@ -145,15 +151,19 @@ net user
 
 ## Security Considerations
 
-- This technique is for authorized penetration testing and security assessments only
+- This technique is for authorized penetration testing and security assessments
+  only
 - Always have proper authorization before executing these attacks
 - Document all activities for reporting purposes
 - Consider the legal and ethical implications of credential-based attacks
-- Modern detection systems monitor for Kerberos anomalies - use stealth techniques appropriately
+- Modern detection systems monitor for Kerberos anomalies - use stealth
+  techniques appropriately
 
 ## References
 
-- [Tarlogic - How to Attack Kerberos](https://www.tarlogic.com/es/blog/como-atacar-kerberos/)
+- [Tarlogic - How to Attack
+  Kerberos](https://www.tarlogic.com/es/blog/como-atacar-kerberos/)
 - [Impacket Documentation](https://github.com/fortra/impacket)
 - [Rubeus - Kerberos Attack Tool](https://github.com/GhostPack/Rubeus)
-- [HackTricks - Active Directory Methodology](https://book.hacktricks.xyz/windows/active-directory-methodology/over-pass-the-hash-pass-the-key)
+- [HackTricks - Active Directory
+  Methodology](https://book.hacktricks.xyz/windows/active-directory-methodology/over-pass-the-hash-pass-the-key)

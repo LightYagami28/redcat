@@ -1,27 +1,37 @@
 # TLS / SSL / SSH & PKI Auditing
 
-Cluster covering transport-crypto posture: negotiation/downgrade flaws, RSA decryption
+Cluster covering transport-crypto posture: negotiation/downgrade flaws, RSA
+decryption
 oracles, legacy protocol attacks, and X.509 / Certificate-Transparency analysis.
-ATT&CK: T1600.001 (Downgrade System Image / crypto downgrade analog), T1557 (AiTM),
-T1040 (Network Sniffing). CWE-326 (Inadequate Encryption Strength), CWE-295 (Improper
-Certificate Validation), CWE-208 (Observable Timing Discrepancy), CWE-222 (truncated msg).
+ATT&CK: T1600.001 (Downgrade System Image / crypto downgrade analog), T1557
+(AiTM),
+T1040 (Network Sniffing). CWE-326 (Inadequate Encryption Strength), CWE-295
+(Improper
+Certificate Validation), CWE-208 (Observable Timing Discrepancy), CWE-222
+(truncated msg).
 
 ---
 
 ## 1. Theory / mechanism
 
-A TLS/SSH endpoint negotiates a *cipher suite* (key exchange + auth + bulk cipher + MAC)
+A TLS/SSH endpoint negotiates a *cipher suite* (key exchange + auth + bulk
+cipher + MAC)
 and a *protocol version*. Attacks live at three layers:
 
-- **Negotiation/downgrade** — coerce peers into the weakest mutually-supported option
+- **Negotiation/downgrade** — coerce peers into the weakest mutually-supported
+  option
   (export DH, 64-bit block ciphers, RSA key transport, SSLv3) then break that.
-- **Implementation oracles** — error/timing differences during RSA decryption (PKCS#1
+- **Implementation oracles** — error/timing differences during RSA decryption
+  (PKCS#1
   v1.5) leak plaintext bit-by-bit (Bleichenbacher / Marvin / ROBOT).
-- **Protocol integrity gaps** — message injection/truncation before the channel is fully
+- **Protocol integrity gaps** — message injection/truncation before the channel
+  is fully
   authenticated (Terrapin in SSH).
 
-PKI auditing inspects the X.509 chain (key size, signature algorithm, validity, SAN,
-constraints, revocation) and mines public Certificate-Transparency logs for forgotten or
+PKI auditing inspects the X.509 chain (key size, signature algorithm, validity,
+SAN,
+constraints, revocation) and mines public Certificate-Transparency logs for
+forgotten or
 internal assets.
 
 ---
@@ -36,7 +46,8 @@ internal assets.
 | Legacy still-live | SWEET32, DROWN, Logjam, POODLE, ROBOT | 64-bit block birthday (3DES/Blowfish), SSLv2 cross-protocol RSA, export-DH precompute, SSLv3 CBC, RSA PKCS#1 oracle. | Found constantly on internal/IoT/appliance estates. |
 
 Sources: terrapin-attack.com / CVE-2023-48795 advisory (GHSA-45x7-px36-x8w8);
-people.redhat.com/~hkario/marvin/ (Marvin); openssl-library.org/news/vulnerabilities/
+people.redhat.com/~hkario/marvin/ (Marvin);
+openssl-library.org/news/vulnerabilities/
 (2025 CVEs); securityaffairs CVE-2025-9230/9231/9232 coverage.
 
 ---
@@ -79,8 +90,10 @@ ssh -vv -o KexAlgorithms=+diffie-hellman-group14-sha1 target -p 22 2>&1 | grep -
 # Vulnerable iff (chacha20-poly1305@openssh.com OR *-etm@openssh.com CBC) AND no kex-strict.
 ```
 
-Our `scripts/tls_audit.py` performs all of the above (protocol matrix, weak-cipher flags,
-SWEET32/3DES presence, cert grading, SSH algorithm + strict-kex check) and emits a JSON
+Our `scripts/tls_audit.py` performs all of the above (protocol matrix,
+weak-cipher flags,
+SWEET32/3DES presence, cert grading, SSH algorithm + strict-kex check) and emits
+a JSON
 finding record. testssl.sh remains the cross-check oracle.
 
 ### Certificate-Transparency shadow-asset discovery (passive)
@@ -110,34 +123,43 @@ detection:
 level: high
 ```
 
-- **Terrapin (server side):** OpenSSH logs `kex` mismatch / unexpected message ordering;
+- **Terrapin (server side):** OpenSSH logs `kex` mismatch / unexpected message
+  ordering;
   a NIDS sees `SSH_MSG_IGNORE` injected pre-NEWKEYS and a sequence-number jump. IOC:
   on-path device, client and server disagree on `kex-strict` flag.
-- **TLS scanning:** Zeek `ssl.log` showing one source offering huge cipher lists and many
+- **TLS scanning:** Zeek `ssl.log` showing one source offering huge cipher lists
+  and many
   short-lived handshakes; spike of `tls_alert` records.
-- **EDR/host:** for Marvin, the *victim app* shows abnormal RSA-decrypt call volume from a
+- **EDR/host:** for Marvin, the *victim app* shows abnormal RSA-decrypt call
+  volume from a
   single peer — instrument with eBPF on `EVP_PKEY_decrypt`.
 
 ---
 
 ## 5. OPSEC
 
-- Cert/CT recon is **fully passive** (crt.sh, censys, ct logs) — no target-side trace; do
+- Cert/CT recon is **fully passive** (crt.sh, censys, ct logs) — no target-side
+  trace; do
   this first.
-- Active TLS enumeration is loud: rate-limit, randomize source, and never run the full
+- Active TLS enumeration is loud: rate-limit, randomize source, and never run
+  the full
   `testssl --vulnerable` battery against production without explicit ROE — ROBOT/Marvin
   probing alone is 10^4–10^6 decrypts.
 - Terrapin requires an **active MitM** position; abort if the peer advertises
   `kex-strict-*` (you cannot strip EXT_INFO and the injection is detectable).
-- Cleanup: scanning leaves no artifacts on target beyond logs you cannot remove; document
+- Cleanup: scanning leaves no artifacts on target beyond logs you cannot remove;
+  document
   scan windows in the engagement log so blue team can correlate.
 
 ---
 
 ## 6. References
 
-- Terrapin: <https://terrapin-attack.com/> ; CVE-2023-48795 (GHSA-45x7-px36-x8w8)
-- Marvin Attack: <https://people.redhat.com/~hkario/marvin/> ; CVE-2022-4304, CVE-2024-2236
-- OpenSSL 2025 advisories: <https://openssl-library.org/news/vulnerabilities/> (CVE-2025-9230/9231/9232)
+- Terrapin: <https://terrapin-attack.com/> ; CVE-2023-48795
+  (GHSA-45x7-px36-x8w8)
+- Marvin Attack: <https://people.redhat.com/~hkario/marvin/> ; CVE-2022-4304,
+  CVE-2024-2236
+- OpenSSL 2025 advisories: <https://openssl-library.org/news/vulnerabilities/>
+  (CVE-2025-9230/9231/9232)
 - Bleichenbacher (1998) / ROBOT (2018, robotattack.org)
 - crt.sh Certificate Transparency search

@@ -5,7 +5,10 @@ description: Craft advanced search-engine queries and Google dorks to surface hi
 
 # Search operators
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 Operators turn a search box into a filter over a crawled index. The cost is that
 you are querying somebody's *index*, not the web — coverage, freshness and
@@ -42,7 +45,8 @@ is in [reference/engine-operators.md](reference/engine-operators.md).
 - `intitle:` / `allintitle:`, `inurl:` / `allinurl:`, `intext:` / `allintext:`.
   The `all*` forms apply to every following term but do not mix well with other
   operators — use them alone.
-- `before:` / `after:` with `YYYY-MM-DD` — filters on Google's estimated document
+- `before:` / `after:` with `YYYY-MM-DD` — filters on Google's estimated
+  document
   date, which is inferred and often wrong. A coarse sieve, not evidence.
 - `-term` to exclude, `OR` (capitalised) or `|` for alternation, parentheses to
   group, `*` as a single-token wildcard inside a phrase.
@@ -237,7 +241,8 @@ Grade: role **confirmed**, on two documents both retrieved and read. Identity
 
 Automated querying breaches the terms of every major engine. That is a contract
 matter and the usual consequence is a block — but defeating those blocks by
-rotating IPs or solving CAPTCHAs programmatically is circumvention of a technical
+rotating IPs or solving CAPTCHAs programmatically is circumvention of a
+technical
 access control, a more serious question in several jurisdictions.
 
 Finding an exposed file confers no authorization to retrieve it. The result is

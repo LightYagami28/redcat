@@ -1,20 +1,26 @@
 # Kernel EoP, BYOVD & Privileged-Token-Right Abuse
 
-ATT&CK: T1068 (Exploitation for Privilege Escalation), T1211 (Exploitation for Defense Evasion),
-T1562.001 (Impair Defenses: Disable/Modify Tools), T1134 (Access Token Manipulation),
-T1547.006 (Kernel Modules and Extensions). CWE-416 (Use After Free), CWE-415 (Double Free),
-CWE-362 (Race Condition), CWE-782 (Exposed IOCTL with Insufficient Access Control),
+ATT&CK: T1068 (Exploitation for Privilege Escalation), T1211 (Exploitation for
+Defense Evasion),
+T1562.001 (Impair Defenses: Disable/Modify Tools), T1134 (Access Token
+Manipulation),
+T1547.006 (Kernel Modules and Extensions). CWE-416 (Use After Free), CWE-415
+(Double Free),
+CWE-362 (Race Condition), CWE-782 (Exposed IOCTL with Insufficient Access
+Control),
 CWE-269 (Improper Privilege Management).
 
 ## Theory / Mechanism
 
 Two routes to kernel/SYSTEM once a local foothold exists:
 
-1. **Local kernel EoP CVE** — exploit an unpatched bug in a Windows kernel component (CLFS, Win32k,
+1. **Local kernel EoP CVE** — exploit an unpatched bug in a Windows kernel
+   component (CLFS, Win32k,
    kernel scheduler) to corrupt kernel memory and overwrite the current process **token** (set its
    `Privileges`/elevate, or swap in the SYSTEM token / set all-bits). The exploit needs only
    low-priv local code execution.
-2. **BYOVD (Bring Your Own Vulnerable Driver)** — *not* an initial-access or unpriv-escalation
+2. **BYOVD (Bring Your Own Vulnerable Driver)** — *not* an initial-access or
+   unpriv-escalation
    technique: it requires **local admin** already. Windows enforces Driver Signature Enforcement
    (DSE), so attackers load a *legitimately signed but vulnerable* driver and abuse its exposed IOCTLs
    (arbitrary kernel R/W, `MmMapIoSpace`, MSR access, `ZwTerminateProcess`) to reach ring-0 — to kill
@@ -22,7 +28,8 @@ Two routes to kernel/SYSTEM once a local foothold exists:
    Blocklist (`DriverSiPolicy.p7b`) lags active exploitation by months; attackers pick un-blocklisted
    signed drivers (legacy 2013–2016 builds lacking CFG, or brand-new releases not yet listed).
 
-3. **Privileged token-right abuse** — when the token already holds a powerful right, no exploit is
+3. **Privileged token-right abuse** — when the token already holds a powerful
+   right, no exploit is
    needed: the right *is* the primitive (see table below).
 
 ## Modern 2024-2026 kernel CVEs (verified)
@@ -40,19 +47,25 @@ Two routes to kernel/SYSTEM once a local foothold exists:
 
 ## Modern 2024-2026 BYOVD (verified)
 
-- **CVE-2025-7771 — `ThrottleStop.sys`**: signed driver exposing IOCTLs for arbitrary physical-memory
+- **CVE-2025-7771 — `ThrottleStop.sys`**: signed driver exposing IOCTLs for
+  arbitrary physical-memory
   R/W via `MmMapIoSpace`; patch the running kernel / invoke arbitrary kernel functions at ring-0. Used
   in a Dec 2025 red-team precisely because it was reported-but-not-yet-blocklisted.
-- **CVE-2025-8061 — Lenovo driver** (Quarkslab): MSR R/W → overwrite **LSTAR** MSR (address of
+- **CVE-2025-8061 — Lenovo driver** (Quarkslab): MSR R/W → overwrite **LSTAR**
+  MSR (address of
   `KiSystemCall64`) to redirect a syscall to attacker shellcode → ring-0 exec. **Must restore LSTAR
   immediately** or any subsequent syscall BSODs the box.
-- Fresh un-blocklisted drivers cataloged through 2025-2026: `GameDriverX64.sys` (CVE-2025-61155),
+- Fresh un-blocklisted drivers cataloged through 2025-2026: `GameDriverX64.sys`
+  (CVE-2025-61155),
   `K7RKScan.sys` (CVE-2025-52915/CVE-2025-1055), `PCTcore64.sys` (CVE-2026-8501),
   `STProcessMonitor.sys` (CVE-2025-70795). Source candidates from **LOLDrivers** + MS blocklist.
-- **EDRSandblast** weaponizes a vulnerable driver to strip kernel EDR callbacks/hooks and dump LSASS.
-- **Driverless admin→kernel**: `GodFault` (+ `PPLFault`) reach kernel/PPL **without** a vulnerable
+- **EDRSandblast** weaponizes a vulnerable driver to strip kernel EDR
+  callbacks/hooks and dump LSASS.
+- **Driverless admin→kernel**: `GodFault` (+ `PPLFault`) reach kernel/PPL
+  **without** a vulnerable
   driver — removing the BYOVD requirement that EDRSandblast historically needed.
-- Classic abused drivers still in rotation: `RTCore64.sys` (MSI Afterburner), `gdrv.sys`,
+- Classic abused drivers still in rotation: `RTCore64.sys` (MSI Afterburner),
+  `gdrv.sys`,
   `mhyprot2.sys` (Genshin anti-cheat — `ZwTerminateProcess` to kill AV), `procexp.sys`.
 
 ## Privileged-token-right abuse (no exploit needed)
@@ -88,10 +101,14 @@ sc start vulndrv
 :: then DeviceIoControl the driver's IOCTLs (see scripts/byovd_loader.c)
 ```
 
-`scripts/byovd_loader.c` is a minimal, generic BYOVD harness: it installs/starts a driver service via
-the SCM, opens the device, and issues a parameterised `DeviceIoControl` (IOCTL + input buffer from
-argv) so you can drive arbitrary-R/W drivers — with explicit unload+delete cleanup. **Verify the
-target driver is not on the Microsoft blocklist for the host build before loading.**
+`scripts/byovd_loader.c` is a minimal, generic BYOVD harness: it installs/starts
+a driver service via
+the SCM, opens the device, and issues a parameterised `DeviceIoControl` (IOCTL +
+input buffer from
+argv) so you can drive arbitrary-R/W drivers — with explicit unload+delete
+cleanup. **Verify the
+target driver is not on the Microsoft blocklist for the host build before
+loading.**
 
 ## Detection
 
@@ -113,30 +130,43 @@ detection:
 level: medium
 ```
 
-IOCs: 7045 *kernel-mode driver* service install from a user-writable path; signed `.sys` loaded from
-`Temp`/`Tasks`/`ProgramData`; known-vulnerable driver hashes (cross-ref LOLDrivers); EDR agent process
-suddenly losing kernel callbacks; a low-priv process acquiring SeDebug/all-privileges (token swap
-ETW Threat-Intel). For the in-the-wild CLFS/kernel 0-days: 4672/4688 of SYSTEM child under a low-priv
+IOCs: 7045 *kernel-mode driver* service install from a user-writable path;
+signed `.sys` loaded from
+`Temp`/`Tasks`/`ProgramData`; known-vulnerable driver hashes (cross-ref
+LOLDrivers); EDR agent process
+suddenly losing kernel callbacks; a low-priv process acquiring
+SeDebug/all-privileges (token swap
+ETW Threat-Intel). For the in-the-wild CLFS/kernel 0-days: 4672/4688 of SYSTEM
+child under a low-priv
 parent; LSASS access immediately after exploitation.
 
 ## OPSEC
 
-- Driver load is **loud and persistent** (7045 + on-disk `.sys` + registry service). Confirm the
+- Driver load is **loud and persistent** (7045 + on-disk `.sys` + registry
+  service). Confirm the
   driver is *not* blocklisted for the build, load it, do the work, then **stop + delete the service
   and remove the `.sys`**. HVCI/Memory-Integrity blocks many BYOVD loads outright — check first.
-- If you overwrite an MSR (LSTAR) or patch DSE, **restore the original value immediately** — a missed
+- If you overwrite an MSR (LSTAR) or patch DSE, **restore the original value
+  immediately** — a missed
   restore BSODs the host and burns the engagement.
-- Token-right abuse (`SeBackup`/`SeRestore`) is far quieter than a kernel exploit — prefer it when the
+- Token-right abuse (`SeBackup`/`SeRestore`) is far quieter than a kernel
+  exploit — prefer it when the
   right is present. `reg save HKLM\SAM` is itself alertable; stage hives to a benign path and parse
   off-host.
-- Prefer driverless admin→kernel (`GodFault`) where it applies to avoid the durable driver IOC.
+- Prefer driverless admin→kernel (`GodFault`) where it applies to avoid the
+  durable driver IOC.
 
 ## References
 
-- Microsoft Security Blog — "Exploitation of CLFS zero-day leads to ransomware activity"
+- Microsoft Security Blog — "Exploitation of CLFS zero-day leads to ransomware
+  activity"
   (CVE-2025-29824, Apr 2025); SOC Prime / Windows Forum — CVE-2025-32701, CVE-2025-62215
-- ZDI — Nov 2025 Security Update Review (CVE-2025-62215); CISA KEV catalog (Nov 12 2025)
-- Quarkslab — "BYOVD to the next level: exploiting a vulnerable Lenovo driver (CVE-2025-8061)"
-- xavibel.com — "CVE-2025-7771: Exploiting a Signed Kernel Driver (ThrottleStop.sys)"
-- LOLDrivers project; Microsoft Vulnerable Driver Blocklist; wavestone-cdt/EDRSandblast;
+- ZDI — Nov 2025 Security Update Review (CVE-2025-62215); CISA KEV catalog (Nov
+  12 2025)
+- Quarkslab — "BYOVD to the next level: exploiting a vulnerable Lenovo driver
+  (CVE-2025-8061)"
+- xavibel.com — "CVE-2025-7771: Exploiting a Signed Kernel Driver
+  (ThrottleStop.sys)"
+- LOLDrivers project; Microsoft Vulnerable Driver Blocklist;
+  wavestone-cdt/EDRSandblast;
   Elastic Security Labs — "Forget vulnerable drivers - Admin is all you need" (GodFault/PPLFault)

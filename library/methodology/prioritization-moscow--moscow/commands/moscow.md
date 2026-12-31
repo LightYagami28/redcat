@@ -1,10 +1,13 @@
 # MoSCoW Prioritization
 
-Categorize items into Must have, Should have, Could have, and Won't have for clear scope and priorities.
+Categorize items into Must have, Should have, Could have, and Won't have for
+clear scope and priorities.
 
 ## Instructions
 
-Take the list of items provided and sort them into MoSCoW categories. Be rigorous about what's truly a "Must"—if the project/goal can still succeed without it, it's not a Must.
+Take the list of items provided and sort them into MoSCoW categories. Be
+rigorous about what's truly a "Must"—if the project/goal can still succeed
+without it, it's not a Must.
 
 ### Output Format
 
@@ -57,7 +60,8 @@ What are we prioritizing for? What are the constraints (time, budget, capacity)?
 - If everything is Must: priorities haven't been set
 
 **Rationale**
-Explain the key trade-offs made and the reasoning behind contentious categorizations.
+Explain the key trade-offs made and the reasoning behind contentious
+categorizations.
 
 **Next Step**
 What's the first Must item to tackle?

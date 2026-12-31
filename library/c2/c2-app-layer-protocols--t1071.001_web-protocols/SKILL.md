@@ -56,9 +56,16 @@ severity_boost:
 
 ## High-Level Description
 
-Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server.
+Adversaries may communicate using application layer protocols associated with
+web traffic to avoid detection/network filtering by blending in with existing
+traffic. Commands to the remote system, and often the results of those commands,
+will be embedded within the protocol traffic between the client and server.
 
-Protocols such as HTTP/S and WebSocket that carry web traffic may be very common in environments. HTTP/S packets have many fields and headers in which data can be concealed. An adversary may abuse these protocols to communicate with systems under their control within a victim network while also mimicking normal, expected traffic.
+Protocols such as HTTP/S and WebSocket that carry web traffic may be very common
+in environments. HTTP/S packets have many fields and headers in which data can
+be concealed. An adversary may abuse these protocols to communicate with systems
+under their control within a victim network while also mimicking normal,
+expected traffic.
 
 ## Kill Chain Phase
 
@@ -79,14 +86,19 @@ Protocols such as HTTP/S and WebSocket that carry web traffic may be very common
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Malicious User Agents - Powershell
 
-This test simulates an infected host beaconing to command and control. Upon execution, no output will be displayed.
-Use an application such as Wireshark to record the session and observe user agent strings and responses.
+This test simulates an infected host beaconing to command and control. Upon
+execution, no output will be displayed.
+Use an application such as Wireshark to record the session and observe user
+agent strings and responses.
 
-Inspired by APTSimulator - <https://github.com/NextronSystems/APTSimulator/blob/master/test-sets/command-and-control/malicious-user-agents.bat>
+Inspired by APTSimulator -
+<https://github.com/NextronSystems/APTSimulator/blob/master/test-sets/command-and-control/malicious-user-agents.bat>
 
 **Supported Platforms:** windows
 
@@ -99,10 +111,13 @@ Invoke-WebRequest #{domain} -UserAgent "*<|>*" | out-null
 
 ### Atomic Test 2: Malicious User Agents - CMD
 
-This test simulates an infected host beaconing to command and control. Upon execution, no out put will be displayed.
-Use an application such as Wireshark to record the session and observe user agent strings and responses.
+This test simulates an infected host beaconing to command and control. Upon
+execution, no out put will be displayed.
+Use an application such as Wireshark to record the session and observe user
+agent strings and responses.
 
-Inspired by APTSimulator - <https://github.com/NextronSystems/APTSimulator/blob/master/test-sets/command-and-control/malicious-user-agents.bat>
+Inspired by APTSimulator -
+<https://github.com/NextronSystems/APTSimulator/blob/master/test-sets/command-and-control/malicious-user-agents.bat>
 
 **Supported Platforms:** windows
 
@@ -120,7 +135,8 @@ Inspired by APTSimulator - <https://github.com/NextronSystems/APTSimulator/blob/
 ### Atomic Test 3: Malicious User Agents - Nix
 
 This test simulates an infected host beaconing to command and control.
-Inspired by APTSimulator - <https://github.com/NextronSystems/APTSimulator/blob/master/test-sets/command-and-control/malicious-user-agents.bat>
+Inspired by APTSimulator -
+<https://github.com/NextronSystems/APTSimulator/blob/master/test-sets/command-and-control/malicious-user-agents.bat>
 
 **Supported Platforms:** linux, macos
 
@@ -135,21 +151,32 @@ curl -s -A "*<|>*" -m3 #{domain}
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Web Protocols by examining the target platforms (ESXi, Linux, macOS).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Web Protocols by examining the target platforms (ESXi, Linux,
+   macOS).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1071.001 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1071.001 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1031 Network Intrusion Prevention
 
-Network intrusion detection and prevention systems that use network signatures to identify traffic for specific adversary malware can be used to mitigate activity at the network level.
+Network intrusion detection and prevention systems that use network signatures
+to identify traffic for specific adversary malware can be used to mitigate
+activity at the network level.
 
 ### M1037 Filter Network Traffic
 
-Restrict and monitor outbound web traffic (HTTP/HTTPS) from critical servers to only approved destinations. Limiting the ability to initiate outbound HTTP/HTTPS connections, especially from public-facing servers, can prevent attackers from using tools like curl or wget to communicate with external C2 servers or download malicious payloads.
+Restrict and monitor outbound web traffic (HTTP/HTTPS) from critical servers to
+only approved destinations. Limiting the ability to initiate outbound HTTP/HTTPS
+connections, especially from public-facing servers, can prevent attackers from
+using tools like curl or wget to communicate with external C2 servers or
+download malicious payloads.
 
 ## Detection
 
@@ -169,8 +196,11 @@ Restrict and monitor outbound web traffic (HTTP/HTTPS) from critical servers to 
 
 ## References
 
-- [CrowdStrike Putter Panda](http://cdn0.vox-cdn.com/assets/4589853/crowdstrike-intelligence-report-putter-panda.original.pdf)
-- [University of Birmingham C2](https://arxiv.org/ftp/arxiv/papers/1408/1408.1136.pdf)
+- [CrowdStrike Putter
+  Panda](http://cdn0.vox-cdn.com/assets/4589853/crowdstrike-intelligence-report-putter-panda.original.pdf)
+- [University of Birmingham
+  C2](https://arxiv.org/ftp/arxiv/papers/1408/1408.1136.pdf)
 - [Brazking-Websockets](https://securityintelligence.com/posts/brazking-android-malware-upgraded-targeting-brazilian-banks/)
-- [Atomic Red Team - T1071.001](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1071.001)
+- [Atomic Red Team -
+  T1071.001](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1071.001)
 - [MITRE ATT&CK - T1071.001](https://attack.mitre.org/techniques/T1071/001)

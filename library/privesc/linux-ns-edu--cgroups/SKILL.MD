@@ -7,13 +7,15 @@ description: Analyze Linux cgroups for security assessment, privilege escalation
 
 **Google how to solve the problem before giving up.**
 
-A skill for analyzing Linux Control Groups (cgroups) to identify security configurations, resource limits, and potential privilege escalation vectors.
+A skill for analyzing Linux Control Groups (cgroups) to identify security
+configurations, resource limits, and potential privilege escalation vectors.
 
 ## What This Skill Does
 
 This skill helps you:
 
-- Parse and interpret cgroup configurations from `/proc/self/cgroup` and `/sys/fs/cgroup`
+- Parse and interpret cgroup configurations from `/proc/self/cgroup` and
+  `/sys/fs/cgroup`
 - Identify resource limits (memory, CPU, PIDs, devices) that may be exploitable
 - Detect cgroup v1 vs v2 configurations and their security implications
 - Find potential privilege escalation paths through cgroup manipulation
@@ -298,7 +300,8 @@ You need root privileges to modify cgroups. Reading is usually allowed.
 
 ### Cgroup path doesn't exist
 
-The cgroup may have been removed or the process moved. Check `/proc/<pid>/cgroup` for the current state.
+The cgroup may have been removed or the process moved. Check
+`/proc/<pid>/cgroup` for the current state.
 
 ### "max" value in limit files
 
@@ -306,4 +309,5 @@ This means unlimited. Check parent cgroups for inherited limits.
 
 ### Multiple cgroup versions
 
-Systems can run v1 and v2 concurrently. Check both `/sys/fs/cgroup/` and `/sys/fs/cgroup/unified/`.
+Systems can run v1 and v2 concurrently. Check both `/sys/fs/cgroup/` and
+`/sys/fs/cgroup/unified/`.

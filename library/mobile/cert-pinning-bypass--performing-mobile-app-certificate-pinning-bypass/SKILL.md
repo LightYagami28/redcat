@@ -34,7 +34,10 @@ mitre_attack:
 ---
 # Performing Mobile App Certificate Pinning Bypass
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## When to Use
 
@@ -98,7 +101,9 @@ objection --gadget com.target.app explore
 ios sslpinning disable
 ```
 
-Objection hooks common pinning implementations including OkHttp CertificatePinner, TrustManagerImpl, NSURLSession delegate methods, and SecTrust evaluation.
+Objection hooks common pinning implementations including OkHttp
+CertificatePinner, TrustManagerImpl, NSURLSession delegate methods, and SecTrust
+evaluation.
 
 ### Step 3: Bypass with Custom Frida Scripts
 
@@ -237,15 +242,24 @@ After applying the bypass:
 
 ## Tools & Systems
 
-- **Objection**: Pre-built pinning bypass for common libraries (OkHttp, NSURLSession, TrustKit)
+- **Objection**: Pre-built pinning bypass for common libraries (OkHttp,
+  NSURLSession, TrustKit)
 - **Frida**: Custom JavaScript hooks targeting specific pinning implementations
-- **apktool**: APK decompilation for identifying pinning in Network Security Config
-- **SSLUnpinning (Xposed)**: Xposed framework module for system-wide pinning bypass on Android
-- **ssl-kill-switch2**: iOS tweak for disabling SSL pinning system-wide on jailbroken devices
+- **apktool**: APK decompilation for identifying pinning in Network Security
+  Config
+- **SSLUnpinning (Xposed)**: Xposed framework module for system-wide pinning
+  bypass on Android
+- **ssl-kill-switch2**: iOS tweak for disabling SSL pinning system-wide on
+  jailbroken devices
 
 ## Common Pitfalls
 
-- **Certificate transparency**: Some apps check CT logs in addition to pinning. May need to bypass CT verification separately.
-- **Multi-layer pinning**: Apps may implement pinning at multiple levels (OkHttp + custom TrustManager). Bypass all layers.
-- **Binary-level pinning**: Some apps validate certificates in native C/C++ code, which requires Interceptor.attach at native function addresses rather than Java/ObjC hooks.
-- **Dynamic pinning updates**: Apps using TrustKit or similar may fetch updated pins from a server. Monitor for pin rotation during testing.
+- **Certificate transparency**: Some apps check CT logs in addition to pinning.
+  May need to bypass CT verification separately.
+- **Multi-layer pinning**: Apps may implement pinning at multiple levels (OkHttp
+  + custom TrustManager). Bypass all layers.
+- **Binary-level pinning**: Some apps validate certificates in native C/C++
+  code, which requires Interceptor.attach at native function addresses rather
+  than Java/ObjC hooks.
+- **Dynamic pinning updates**: Apps using TrustKit or similar may fetch updated
+  pins from a server. Monitor for pin rotation during testing.

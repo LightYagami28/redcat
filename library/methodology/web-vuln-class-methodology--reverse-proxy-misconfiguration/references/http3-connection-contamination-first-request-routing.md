@@ -5,25 +5,39 @@
 
 ## Overview
 
-HTTP/2 and HTTP/3 connection coalescing + reverse proxy first-request routing enables connection contamination. Proxy routes all requests on connection based on first request's Host header; browser coalesces connections to different hostnames sharing same IP and TLS certificate → attacker exploits XSS on one subdomain to attack another behind same proxy.
+HTTP/2 and HTTP/3 connection coalescing + reverse proxy first-request routing
+enables connection contamination. Proxy routes all requests on connection based
+on first request's Host header; browser coalesces connections to different
+hostnames sharing same IP and TLS certificate → attacker exploits XSS on one
+subdomain to attack another behind same proxy.
 
-HTTP/3 (RFC 9114) removes IP address match requirement for coalescing, expanding attack surface — wildcard cert no longer requires MITM to exploit sibling domains.
+HTTP/3 (RFC 9114) removes IP address match requirement for coalescing, expanding
+attack surface — wildcard cert no longer requires MITM to exploit sibling
+domains.
 
 ## Indicators of Vulnerability
 
 - Two or more subdomains resolve to same IP (shared reverse proxy)
-- Subdomains share TLS certificate (wildcard `*.target.example.com` or multi-SAN)
-- Reverse proxy performs first-request routing (all connection requests routed to backend of first request's Host)
-- XSS on lower-trust subdomain (e.g., WordPress blog, marketing site, user-controlled subdomain)
+- Subdomains share TLS certificate (wildcard `*.target.example.com` or
+  multi-SAN)
+- Reverse proxy performs first-request routing (all connection requests routed
+  to backend of first request's Host)
+- XSS on lower-trust subdomain (e.g., WordPress blog, marketing site,
+  user-controlled subdomain)
 - Target infrastructure supports HTTP/2 or HTTP/3
 
 ## Exploitation Methodology
 
-1. Identify two subdomains → same IP, one with XSS, one with sensitive functionality
+1. Identify two subdomains → same IP, one with XSS, one with sensitive
+   functionality
 2. Confirm shared TLS cert (wildcard or multi-SAN)
-3. Test first-request routing: Caido Replay with HTTP/2 connection reuse — send request to one hostname then another on same connection; if second served by first backend → confirmed
-4. From XSS on lower-trust subdomain, inject JS forcing connection coalescing + cross-subdomain request
-5. Browser coalesces; first-request routing sends second request to wrong backend; browser accepts as originating from secure subdomain
+3. Test first-request routing: Caido Replay with HTTP/2 connection reuse — send
+   request to one hostname then another on same connection; if second served by
+   first backend → confirmed
+4. From XSS on lower-trust subdomain, inject JS forcing connection coalescing +
+   cross-subdomain request
+5. Browser coalesces; first-request routing sends second request to wrong
+   backend; browser accepts as originating from secure subdomain
 
 ## Example Requests and Responses
 
@@ -44,7 +58,9 @@ openssl s_client -connect 52.16.179.7:443
 
 ### Step 2: Test for first-request routing
 
-In Caido Replay with HTTP/2 connection reuse enabled, send request to one hostname then immediately send request to another on same connection. If second request served by first hostname's backend → first-request routing confirmed.
+In Caido Replay with HTTP/2 connection reuse enabled, send request to one
+hostname then immediately send request to another on same connection. If second
+request served by first hostname's backend → first-request routing confirmed.
 
 Alternatively: `python3 smuggler.py -u https://target.com`
 
@@ -98,8 +114,13 @@ Successful exploitation enables:
 
 ## Key Takeaways
 
-- Requires both: (1) connection coalescing across subdomains, (2) first-request routing at proxy
-- HTTP/3 removes same-IP requirement → wildcard cert alone sufficient without MITM
-- Client-side attack — requires victim browser to visit attacker-controlled page (XSS entry point)
-- Currently rare; first-request routing with HTTP/2 causes intermittent breakage for legit users
-- Mitigations: no first-request routing at proxy; avoid wildcard TLS certs where subdomain trust levels differ
+- Requires both: (1) connection coalescing across subdomains, (2) first-request
+  routing at proxy
+- HTTP/3 removes same-IP requirement → wildcard cert alone sufficient without
+  MITM
+- Client-side attack — requires victim browser to visit attacker-controlled page
+  (XSS entry point)
+- Currently rare; first-request routing with HTTP/2 causes intermittent breakage
+  for legit users
+- Mitigations: no first-request routing at proxy; avoid wildcard TLS certs where
+  subdomain trust levels differ

@@ -69,7 +69,8 @@ wget https://raw.githubusercontent.com/janmasarik/resolvers/master/resolvers.txt
 
 ## Wildcard Detection
 
-Wildcard = domain returns valid for any subdomain (e.g., `*.target.com → 1.2.3.4`).
+Wildcard = domain returns valid for any subdomain (e.g., `*.target.com →
+1.2.3.4`).
 dnsx detects by querying random subdomains and comparing responses.
 
 ```bash
@@ -118,7 +119,8 @@ cat cnames.txt | while read line; do
 done
 ```
 
-Tools: [subjack](https://github.com/haccer/subjack), [nuclei takeover templates](https://github.com/projectdiscovery/nuclei-templates/tree/main/http/takeovers)
+Tools: [subjack](https://github.com/haccer/subjack), [nuclei takeover
+templates](https://github.com/projectdiscovery/nuclei-templates/tree/main/http/takeovers)
 
 ## Email Security Checks
 

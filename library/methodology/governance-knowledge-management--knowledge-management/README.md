@@ -1,6 +1,7 @@
 # Knowledge Management Skill Package
 
-This package follows the USAP Agent Skills Standard v1 and claude-skills-compatible structure.
+This package follows the USAP Agent Skills Standard v1 and
+claude-skills-compatible structure.
 
 ## Structure
 

@@ -8,11 +8,17 @@ tags: [cybersecurity, web-security, owasp, xss, sqli, api, pentest, burpsuite, a
 
 # Web Application Security Testing
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Purpose
 
-Enable Claude to assist with comprehensive web application security assessments covering OWASP Top 10, injection testing, API security, authentication analysis, and client-side security. Claude analyzes application behavior, generates test payloads, reviews source code, and produces structured vulnerability reports.
+Enable Claude to assist with comprehensive web application security assessments
+covering OWASP Top 10, injection testing, API security, authentication analysis,
+and client-side security. Claude analyzes application behavior, generates test
+payloads, reviews source code, and produces structured vulnerability reports.
 
 > **Authorization Required**: All testing must be performed on authorized targets only. Confirm scope and written authorization before testing.
 
@@ -456,7 +462,8 @@ python scripts/api_security_tester.py --spec openapi.yaml --base-url https://api
 ## References
 
 - [OWASP Top 10 2021](https://owasp.org/www-project-top-ten/)
-- [OWASP Testing Guide v4.2](https://owasp.org/www-project-web-security-testing-guide/)
+- [OWASP Testing Guide
+  v4.2](https://owasp.org/www-project-web-security-testing-guide/)
 - [OWASP API Security Top 10](https://owasp.org/www-project-api-security/)
 - [PortSwigger Web Security Academy](https://portswigger.net/web-security)
 - [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings)
@@ -468,11 +475,22 @@ python scripts/api_security_tester.py --spec openapi.yaml --base-url https://api
 
 **Current web & API attack surface:**
 
-- **OWASP API Security Top 10 (2023)** — test BOLA/IDOR (API1), broken authentication (API2), broken object property level authorization / mass assignment (API3), unrestricted resource consumption (API4), and SSRF (API7) as first-class items alongside the web Top 10.
-- **SSRF → cloud metadata** — always attempt cloud IMDS reach (`169.254.169.254`, GCP `metadata.google.internal`, Azure IMDS) and require IMDSv2/hop-limit defenses (→ Skill 10).
-- **HTTP request smuggling** — CL.TE/TE.CL/CL.CL desync and HTTP/2 downgrade smuggling against front-end/back-end pairs.
-- **JWT & OAuth/OIDC** — `alg=none`, algorithm confusion (RS256→HS256), `kid` injection, weak secrets; OAuth flows: redirect_uri abuse, PKCE downgrade, consent phishing, device-code phishing.
-- **Client-side & template** — prototype pollution, DOM clobbering, SSTI per engine, and modern XSS via mutation/sanitizer bypass.
-- **GraphQL** — introspection abuse, batching/DoS, nested-query depth, and field-level authorization gaps.
+- **OWASP API Security Top 10 (2023)** — test BOLA/IDOR (API1), broken
+  authentication (API2), broken object property level authorization / mass
+  assignment (API3), unrestricted resource consumption (API4), and SSRF (API7)
+  as first-class items alongside the web Top 10.
+- **SSRF → cloud metadata** — always attempt cloud IMDS reach
+  (`169.254.169.254`, GCP `metadata.google.internal`, Azure IMDS) and require
+  IMDSv2/hop-limit defenses (→ Skill 10).
+- **HTTP request smuggling** — CL.TE/TE.CL/CL.CL desync and HTTP/2 downgrade
+  smuggling against front-end/back-end pairs.
+- **JWT & OAuth/OIDC** — `alg=none`, algorithm confusion (RS256→HS256), `kid`
+  injection, weak secrets; OAuth flows: redirect_uri abuse, PKCE downgrade,
+  consent phishing, device-code phishing.
+- **Client-side & template** — prototype pollution, DOM clobbering, SSTI per
+  engine, and modern XSS via mutation/sanitizer bypass.
+- **GraphQL** — introspection abuse, batching/DoS, nested-query depth, and
+  field-level authorization gaps.
 
-**Precision rule:** each finding ships a reproducible request/response, the affected parameter, and a parameterized/encoded fix at the correct sink.
+**Precision rule:** each finding ships a reproducible request/response, the
+affected parameter, and a parameterized/encoded fix at the correct sink.

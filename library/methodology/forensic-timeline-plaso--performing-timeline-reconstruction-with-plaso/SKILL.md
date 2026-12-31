@@ -33,13 +33,18 @@ mitre_attack:
 
 # Performing Timeline Reconstruction with Plaso
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
 - When building a comprehensive forensic timeline from multiple evidence sources
-- For correlating events across file system metadata, event logs, browser history, and registry
-- During complex investigations requiring chronological reconstruction of activities
+- For correlating events across file system metadata, event logs, browser
+  history, and registry
+- During complex investigations requiring chronological reconstruction of
+  activities
 - When standard log analysis is insufficient to establish the sequence of events
 - For presenting investigation findings in a visual, chronological format
 
@@ -286,16 +291,29 @@ PYEOF
 ## Common Scenarios
 
 **Scenario 1: Ransomware Attack Reconstruction**
-Process the full disk image with Plaso, filter to the week before encryption was discovered, identify the initial access vector from browser history and event logs, trace privilege escalation through registry and Prefetch, map lateral movement from network logon events, pinpoint encryption start from MFT timestamps showing mass file modifications.
+Process the full disk image with Plaso, filter to the week before encryption was
+discovered, identify the initial access vector from browser history and event
+logs, trace privilege escalation through registry and Prefetch, map lateral
+movement from network logon events, pinpoint encryption start from MFT
+timestamps showing mass file modifications.
 
 **Scenario 2: Data Theft Investigation**
-Create super-timeline from suspect's workstation, filter for USB device connection events, file access timestamps, and cloud storage browser activity, build a narrative showing data staging, compression, and exfiltration, present timeline to legal team with tagged evidence points.
+Create super-timeline from suspect's workstation, filter for USB device
+connection events, file access timestamps, and cloud storage browser activity,
+build a narrative showing data staging, compression, and exfiltration, present
+timeline to legal team with tagged evidence points.
 
 **Scenario 3: Multi-System Breach Analysis**
-Process disk images from all affected systems into a single Plaso storage file, import into Timesketch for collaborative analysis, search for lateral movement patterns across system timelines, identify the patient-zero system and initial compromise vector, map the full attack chain across the environment.
+Process disk images from all affected systems into a single Plaso storage file,
+import into Timesketch for collaborative analysis, search for lateral movement
+patterns across system timelines, identify the patient-zero system and initial
+compromise vector, map the full attack chain across the environment.
 
 **Scenario 4: Insider Threat After-Hours Activity**
-Filter timeline to non-business hours only, identify file access patterns outside normal working times, correlate with authentication events (badge access, VPN logon), search for data access to sensitive directories during these periods, build evidence package for HR/legal.
+Filter timeline to non-business hours only, identify file access patterns
+outside normal working times, correlate with authentication events (badge
+access, VPN logon), search for data access to sensitive directories during these
+periods, build evidence package for HR/legal.
 
 ## Output Format
 

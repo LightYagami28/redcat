@@ -40,13 +40,21 @@ severity_boost: {}
 
 # T1005 Data from Local System
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## High-Level Description
 
-Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior to Exfiltration.
+Adversaries may search local system sources, such as file systems, configuration
+files, local databases, virtual machine files, or process memory, to find files
+of interest and sensitive data prior to Exfiltration.
 
-Adversaries may do this using a Command and Scripting Interpreter, such as cmd as well as a Network Device CLI, which have functionality to interact with the file system to gather information. Adversaries may also use Automated Collection on the local system.
+Adversaries may do this using a Command and Scripting Interpreter, such as cmd
+as well as a Network Device CLI, which have functionality to interact with the
+file system to gather information. Adversaries may also use Automated Collection
+on the local system.
 
 ## Kill Chain Phase
 
@@ -56,7 +64,8 @@ Adversaries may do this using a Command and Scripting Interpreter, such as cmd a
 
 ## What to Check
 
-- [ ] Identify if Data from Local System technique is applicable to target environment
+- [ ] Identify if Data from Local System technique is applicable to target
+  environment
 - [ ] Check ESXi systems for indicators of Data from Local System
 - [ ] Check Linux systems for indicators of Data from Local System
 - [ ] Check macOS systems for indicators of Data from Local System
@@ -67,11 +76,14 @@ Adversaries may do this using a Command and Scripting Interpreter, such as cmd a
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Search files of interest and save them to a single zip file (Windows)
 
-This test searches for files of certain extensions and saves them to a single zip file prior to extraction.
+This test searches for files of certain extensions and saves them to a single
+zip file prior to extraction.
 
 **Supported Platforms:** windows
 
@@ -106,7 +118,10 @@ if ($foundFiles.Count -gt 0) {
 
 ### Atomic Test 2: Find and dump sqlite databases (Linux)
 
-An adversary may know/assume that the user of a system uses sqlite databases which contain interest and sensitive data. In this test we download two databases and a sqlite dump script, then run a find command to find & dump the database content.
+An adversary may know/assume that the user of a system uses sqlite databases
+which contain interest and sensitive data. In this test we download two
+databases and a sqlite dump script, then run a find command to find & dump the
+database content.
 
 **Supported Platforms:** linux
 
@@ -125,7 +140,8 @@ find . ! -executable -exec bash -c 'if [[ "$(head -c 15 {} | strings)" == "SQLit
 
 ### Atomic Test 3: Copy Apple Notes database files using AppleScript
 
-This command will copy Apple Notes database files using AppleScript as seen in Atomic Stealer.
+This command will copy Apple Notes database files using AppleScript as seen in
+Atomic Stealer.
 
 **Supported Platforms:** macos
 
@@ -137,17 +153,23 @@ osascript -e 'tell application "Finder"' -e 'set destinationFolderPath to POSIX 
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Data from Local System by examining the target platforms (ESXi, Linux, macOS).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Data from Local System by examining the target platforms
+   (ESXi, Linux, macOS).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1005 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1005 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1057 Data Loss Prevention
 
-Data loss prevention can restrict access to sensitive data and detect sensitive data that is unencrypted.
+Data loss prevention can restrict access to sensitive data and detect sensitive
+data that is unencrypted.
 
 ## Detection
 
@@ -168,7 +190,9 @@ Data loss prevention can restrict access to sensitive data and detect sensitive 
 ## References
 
 - [show_run_config_cmd_cisco](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/cf_command_ref/show_protocols_through_showmon.html#wp2760878733)
-- [Mandiant APT41 Global Intrusion](https://www.mandiant.com/resources/apt41-initiates-global-intrusion-campaign-using-multiple-exploits)
+- [Mandiant APT41 Global
+  Intrusion](https://www.mandiant.com/resources/apt41-initiates-global-intrusion-campaign-using-multiple-exploits)
 - [US-CERT-TA18-106A](https://www.us-cert.gov/ncas/alerts/TA18-106A)
-- [Atomic Red Team - T1005](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1005)
+- [Atomic Red Team -
+  T1005](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1005)
 - [MITRE ATT&CK - T1005](https://attack.mitre.org/techniques/T1005)

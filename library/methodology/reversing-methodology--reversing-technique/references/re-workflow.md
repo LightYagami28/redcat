@@ -4,7 +4,8 @@
 
 ### 1.1 Define Clear Objective
 
-- What specific information do you need? (e.g., "Find authentication bypass", "Extract C2 server address", "Understand file format")
+- What specific information do you need? (e.g., "Find authentication bypass",
+  "Extract C2 server address", "Understand file format")
 - Avoid "just looking around" - focus drives efficiency
 - Write down your objective before starting
 
@@ -20,7 +21,8 @@
 
 - **Windows**: Dependencies (DLLs), exported functions
 - **Linux**: Shared library dependencies, symbols
-- **Suspicious imports**: Network APIs, file system, crypto, process manipulation
+- **Suspicious imports**: Network APIs, file system, crypto, process
+  manipulation
 - **Missing imports**: May indicate custom syscalls or direct invocation
 
 ### 1.4 Packer Detection
@@ -112,7 +114,8 @@
 
 ### 3.6 Core Dump Analysis
 
-Use core dumps when the binary decrypts secrets in memory temporarily, or when stopping for interactive debugging changes timing-sensitive behavior.
+Use core dumps when the binary decrypts secrets in memory temporarily, or when
+stopping for interactive debugging changes timing-sensitive behavior.
 
 **Trigger a dump at peak decryption:**
 
@@ -217,8 +220,10 @@ dd if=/proc/<pid>/mem bs=1 skip=<decimal_start> count=<size> of=/tmp/region.bin 
 ### 5.4 Evidence-Bound Conclusions
 
 - Keep one controlled input per hypothesis whenever possible.
-- Distinguish clearly between **candidate**, **likely**, and **validated** findings.
-- Record reachability preconditions (format, auth state, config, timing, environment).
+- Distinguish clearly between **candidate**, **likely**, and **validated**
+  findings.
+- Record reachability preconditions (format, auth state, config, timing,
+  environment).
 - Record mitigation interactions separately from the primitive itself.
 - State unknowns explicitly instead of silently filling gaps with intuition.
 
@@ -239,7 +244,8 @@ dd if=/proc/<pid>/mem bs=1 skip=<decimal_start> count=<size> of=/tmp/region.bin 
 - Strings: strings, rabin2, FLOSS
 - Metadata: PEiD, Detect It Easy, pedump, readelf
 
-Remember: Tools assist the process but don't replace methodology. Your objective determines depth and focus
+Remember: Tools assist the process but don't replace methodology. Your objective
+determines depth and focus
 ---
 
 ## Phase 6: Ghidra-Specific Analysis Tips
@@ -259,7 +265,9 @@ Remember: Tools assist the process but don't replace methodology. Your objective
 | `T` | Retype variable |
 | `Ctrl+L` | Retype return value |
 
-**Start navigation:** entry point -> Symbol Tree -> imported functions -> X on suspicious APIs. Sort Functions window by size -- large functions usually contain core logic.
+**Start navigation:** entry point -> Symbol Tree -> imported functions -> X on
+suspicious APIs. Sort Functions window by size -- large functions usually
+contain core logic.
 
 ### 6.2 Encryption Pattern Identification
 
@@ -272,21 +280,27 @@ Remember: Tools assist the process but don't replace methodology. Your objective
 | Base64 | Lookup table `A-Za-z0-9+/=` | Decoded data in string form after call |
 | Custom | Arithmetic-only loops (ADD/SUB/ROL/ROR + XOR); no standard constants | Trace with GDB / x64dbg |
 
-**FindCrypt plugin**: `Analyze -> One Shot -> Find Crypto Constants` -- auto-highlights AES, SHA, CRC, MD5, RSA constants.
+**FindCrypt plugin**: `Analyze -> One Shot -> Find Crypto Constants` --
+auto-highlights AES, SHA, CRC, MD5, RSA constants.
 
 ### 6.3 C2 Protocol Reversing (5-Step Flow)
 
 1. Locate InternetOpenA / WinHttpOpen in Symbol Tree -> X -> wrapper function
 2. Trace: config blob -> decrypt -> string concat -> URL (rename vars as you go)
-3. Identify: HTTP method, custom headers, POST body format (JSON / binary / Base64)
-4. Find response parser: HttpQueryInfo / WinHttpReadData -> JSON deserializer or binary switch/case
-5. Map all dispatcher cases: download, execute, exfiltrate, update, uninstall, sleep
+3. Identify: HTTP method, custom headers, POST body format (JSON / binary /
+   Base64)
+4. Find response parser: HttpQueryInfo / WinHttpReadData -> JSON deserializer or
+   binary switch/case
+5. Map all dispatcher cases: download, execute, exfiltrate, update, uninstall,
+   sleep
 
 ### 6.4 YARA Generation from Ghidra
 
-Highlight bytes in Listing -> right-click -> **Copy Special -> Byte String (No Spaces)** -> paste into YARA strings.
+Highlight bytes in Listing -> right-click -> **Copy Special -> Byte String (No
+Spaces)** -> paste into YARA strings.
 
 ### 6.5 Headless Batch Analysis
 
 Run Ghidra without GUI for batch triage:
-`/opt/ghidra/support/analyzeHeadless /tmp/proj Proj -import suspect.exe -postScript Script.py -deleteProject`
+`/opt/ghidra/support/analyzeHeadless /tmp/proj Proj -import suspect.exe
+-postScript Script.py -deleteProject`

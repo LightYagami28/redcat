@@ -14,7 +14,8 @@ metadata:
 
 ## ACTION REQUIRED（读完立刻执行）
 
-1. `NOW`: 用 DIE/`file`/CLR 头确认目标是 .NET 托管（否则 SWITCH 到 `ida-reverse/` / `reverse-engineering/`）
+1. `NOW`: 用 DIE/`file`/CLR 头确认目标是 .NET 托管（否则 SWITCH 到 `ida-reverse/` /
+   `reverse-engineering/`）
 2. `NOW`: 若疑似混淆 → 先 `de4dot` 脱壳，产出 `*-clean.exe`，保留原始样本
 3. `NEXT`: dnSpyEx（或 dnSpy MCP / `ilspycmd`）静态：C# 浏览 + **IL 视图**看关键判断
 4. `ACT`: 需要明文/C2 时动态调试；需要改逻辑时 **IL patch** 优先于 C# 重编译
@@ -29,16 +30,21 @@ metadata:
 - 脱混淆 ConfuserEx / SmartAssembly / Babel / Eazfuscator / .NET Reactor 等壳
 - 逆向 .NET loader / info-stealer / RAT 的解密与 C2 逻辑
 - 对 C# 程序做 patch（改判断、改常量、keygen）
-- 分析 IL2CPP 之前的 Mono/Unity 托管层（注意：IL2CPP 编译后是 native，走 `reverse-engineering/` + seed-014）
+- 分析 IL2CPP 之前的 Mono/Unity 托管层（注意：IL2CPP 编译后是 native，走 `reverse-engineering/` +
+  seed-014）
 
-如果目标是纯 native 二进制（C/C++/Go/Rust 编译、无 CLR），请改用 `reverse-engineering/`、`ida-reverse/` 或 `radare2/`。
+如果目标是纯 native 二进制（C/C++/Go/Rust 编译、无 CLR），请改用
+`reverse-engineering/`、`ida-reverse/` 或 `radare2/`。
 
 ## 核心原则
 
-- **先识别再下手**：先确认是 .NET 托管程序（PE 头 CLR + `#~` / `#Strings` 流 + mscoree `_CorExeMain`），再决定走 dnSpy 而非 IDA
-- **IL 优先于 C#**：dnSpyEx 的 C# 反编译器会丢失/扭曲信息（编译器生成的状态机、async/await、yield），关键判断与 patch 必须切到 **IL 编辑器**，C# 视图只用于快速浏览
+- **先识别再下手**：先确认是 .NET 托管程序（PE 头 CLR + `#~` / `#Strings` 流 + mscoree
+  `_CorExeMain`），再决定走 dnSpy 而非 IDA
+- **IL 优先于 C#**：dnSpyEx 的 C# 反编译器会丢失/扭曲信息（编译器生成的状态机、async/await、yield），关键判断与
+  patch 必须切到 **IL 编辑器**，C# 视图只用于快速浏览
 - **de4dot 先行**：遇到混淆器先 `de4dot` 脱一轮再做静态分析，否则字符串/控制流全是乱的
-- **MCP 联动**：环境里若注册了 dnSpy MCP（`dnspy_*` 工具），优先走 MCP 面做 decompile / IL inspection，避免来回切 GUI
+- **MCP 联动**：环境里若注册了 dnSpy MCP（`dnspy_*` 工具），优先走 MCP 面做 decompile / IL
+  inspection，避免来回切 GUI
 - **证据化输出**：脱混淆产物、提取的配置/C2/key、patch diff 都要落盘
 
 ## 工具链映射
@@ -79,7 +85,8 @@ strings target.exe | grep -iE "mscoree|_CorExeMain|mscorlib|System\\."
 - `#~`、`#Strings`、`#US`、`#GUID`、`#Blob` metadata 流
 - `mscorlib` / `System.Private.CoreLib` 字符串
 
-**NativeAOT 例外：** 编译成 native，没有 CLR 头，但有 `System.Private.CoreLib` 字符串和重构过的类型元数据 —— 这类走 `reverse-engineering/`（IDA/r2），本 skill 仅做识别提示。
+**NativeAOT 例外：** 编译成 native，没有 CLR 头，但有 `System.Private.CoreLib` 字符串和重构过的类型元数据
+—— 这类走 `reverse-engineering/`（IDA/r2），本 skill 仅做识别提示。
 
 ### 2. Detect（检测混淆器）
 
@@ -149,7 +156,8 @@ dnSpyEx → 右键方法 → Edit Method (C#) 或 Edit IL
 File → Save Module → 替换原文件
 ```
 
-**IL patch 可靠性 > C# patch**：C# 重编译可能失败（缺引用、语法不对），IL 编辑几乎不会失真。详见 `references/common-workflow.md`。
+**IL patch 可靠性 > C# patch**：C# 重编译可能失败（缺引用、语法不对），IL 编辑几乎不会失真。详见
+`references/common-workflow.md`。
 
 ## 触发场景路由
 
@@ -164,7 +172,8 @@ File → Save Module → 替换原文件
 
 ## 何时切出
 
-- IL2CPP 编译的 Unity 游戏 → `reverse-engineering/` + `seed-014_unity-il2cpp-reverse.md`（IL2CPP 是 native，不走 dnSpy）
+- IL2CPP 编译的 Unity 游戏 → `reverse-engineering/` +
+  `seed-014_unity-il2cpp-reverse.md`（IL2CPP 是 native，不走 dnSpy）
 - NativeAOT 产物 → `reverse-engineering/`（同上，native）
 - 纯 native PE（无 CLR）→ `reverse-engineering/` / `ida-reverse/`
 - 需要符号/函数批量迁移到别的版本 → `binary-diff/`
@@ -186,9 +195,12 @@ File → Save Module → 替换原文件
 
 ## 参考文档
 
-- [references/obfuscators.md](references/obfuscators.md) — ConfuserEx / SmartAssembly / Babel / Eazfuscator / .NET Reactor 脱混淆详解 + anti-tamper 绕过
-- [references/common-workflow.md](references/common-workflow.md) — 完整工作流、IL patch 可靠性、字符串解密器提取、状态机识别
-- [references/sharp-tools.md](references/sharp-tools.md) — 红队 Sharp* 工具分析、工具安装矩阵、dnSpy MCP 集成、社区资源索引
+- [references/obfuscators.md](references/obfuscators.md) — ConfuserEx /
+  SmartAssembly / Babel / Eazfuscator / .NET Reactor 脱混淆详解 + anti-tamper 绕过
+- [references/common-workflow.md](references/common-workflow.md) — 完整工作流、IL
+  patch 可靠性、字符串解密器提取、状态机识别
+- [references/sharp-tools.md](references/sharp-tools.md) — 红队 Sharp*
+  工具分析、工具安装矩阵、dnSpy MCP 集成、社区资源索引
 
 ## 任务完成自检
 

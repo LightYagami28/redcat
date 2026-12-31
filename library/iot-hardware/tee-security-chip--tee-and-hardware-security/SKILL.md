@@ -8,16 +8,32 @@ tags: [worker]
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-Android devices protect crypto keys, biometric data, payment creds via dedicated security hardware: TEEs running trusted apps, discrete security chips implementing StrongBox Keymaster. Vulns in these allow extraction of hardware-bound key material otherwise guaranteed never to leave the secure enclave — defeats Android's highest tier of key protection.
+Android devices protect crypto keys, biometric data, payment creds via dedicated
+security hardware: TEEs running trusted apps, discrete security chips
+implementing StrongBox Keymaster. Vulns in these allow extraction of
+hardware-bound key material otherwise guaranteed never to leave the secure
+enclave — defeats Android's highest tier of key protection.
 
 ## Reconnaissance & Detection
 
-- **ID TEE implementation**: `getprop ro.hardware.keystore` and `getprop ro.treble.enabled`; check `/vendor/thh/ta/` (MediaTek Beanpod), `/vendor/app/teeservice/` (Qualcomm QSEE), or equivalent vendor paths for `.ta` binaries
-- **Security chip presence**: Pixel 3+ devices use Titan M (citadel); check `fastboot oem citadel suzyq on` response
-- **Unprotected TEE proxy services**: `adb shell dumpsys package | grep -i soter` or enum exported services in system apps; any `SoterService`-style binder with no `android:permission` is unprivileged ingress
-- **Downgrade feasibility**: Pull `.ta` binaries, compare headers across firmware versions — no version counter field means any historically-signed `.ta` can load
-- **No-ASLR confirmation**: Analyze extracted `.ta` firmware image; if heap/stack addresses hardcoded or identical across firmware builds, ASLR absent
-- **Emulation-based fuzzing setup**: Titan M / HSM firmware images load into Unicorn for AFL++ emulation-mode fuzzing; black-box SPI fuzzing low coverage for deep IPC handlers
+- **ID TEE implementation**: `getprop ro.hardware.keystore` and `getprop
+  ro.treble.enabled`; check `/vendor/thh/ta/` (MediaTek Beanpod),
+  `/vendor/app/teeservice/` (Qualcomm QSEE), or equivalent vendor paths for
+  `.ta` binaries
+- **Security chip presence**: Pixel 3+ devices use Titan M (citadel); check
+  `fastboot oem citadel suzyq on` response
+- **Unprotected TEE proxy services**: `adb shell dumpsys package | grep -i
+  soter` or enum exported services in system apps; any `SoterService`-style
+  binder with no `android:permission` is unprivileged ingress
+- **Downgrade feasibility**: Pull `.ta` binaries, compare headers across
+  firmware versions — no version counter field means any historically-signed
+  `.ta` can load
+- **No-ASLR confirmation**: Analyze extracted `.ta` firmware image; if
+  heap/stack addresses hardcoded or identical across firmware builds, ASLR
+  absent
+- **Emulation-based fuzzing setup**: Titan M / HSM firmware images load into
+  Unicorn for AFL++ emulation-mode fuzzing; black-box SPI fuzzing low coverage
+  for deep IPC handlers
 
 ## Exploitation Decision Tree
 
@@ -33,13 +49,28 @@ Android devices protect crypto keys, biometric data, payment creds via dedicated
 
 ## Methodology
 
-1. **ID TEE/HSM architecture**: Determine security chip or TEE vendor (Titan M, Beanpod, QSEE, etc.), extract firmware if accessible, enum trusted apps on device
-2. **Enum attack surface**: Check unprotected system service proxies exposing TEE commands, list available `TEEC_InvokeCommand` command IDs, ID `.ta` binaries with historical versions in older firmware images
-3. **Assess downgrade feasibility**: Compare `.ta` file format headers across firmware versions; if no version counter enforced by TEE loader, downgrade attack viable — stage older vulnerable `.ta`
-4. **Fingerprint memory safety properties**: Confirm ASLR absence (static heap/stack addresses), W^X policy, ID allocation strategy (static vs dynamic) via firmware analysis or emulation
-5. **Pick technique from Decision Tree**: For hardware security chips — emulation-fuzz `ImportKey`-class handlers for OOB writes, build ROP chain using firmware gadgets; for software TEE trusted apps — exploit type confusion or heap overflow in command handlers
-6. **Execute key extraction**: Trigger key loading into memory, exploit write/read primitive to leak key material from TEE working memory to accessible buffer (SPI response, log output, BINDER response)
-7. **Demonstrate impact**: Parse extracted key material (RSA raw format or AES bytes), produce valid signature or decryption op using extracted key — proves full compromise of hardware-bound key guarantee
+1. **ID TEE/HSM architecture**: Determine security chip or TEE vendor (Titan M,
+   Beanpod, QSEE, etc.), extract firmware if accessible, enum trusted apps on
+   device
+2. **Enum attack surface**: Check unprotected system service proxies exposing
+   TEE commands, list available `TEEC_InvokeCommand` command IDs, ID `.ta`
+   binaries with historical versions in older firmware images
+3. **Assess downgrade feasibility**: Compare `.ta` file format headers across
+   firmware versions; if no version counter enforced by TEE loader, downgrade
+   attack viable — stage older vulnerable `.ta`
+4. **Fingerprint memory safety properties**: Confirm ASLR absence (static
+   heap/stack addresses), W^X policy, ID allocation strategy (static vs dynamic)
+   via firmware analysis or emulation
+5. **Pick technique from Decision Tree**: For hardware security chips —
+   emulation-fuzz `ImportKey`-class handlers for OOB writes, build ROP chain
+   using firmware gadgets; for software TEE trusted apps — exploit type
+   confusion or heap overflow in command handlers
+6. **Execute key extraction**: Trigger key loading into memory, exploit
+   write/read primitive to leak key material from TEE working memory to
+   accessible buffer (SPI response, log output, BINDER response)
+7. **Demonstrate impact**: Parse extracted key material (RSA raw format or AES
+   bytes), produce valid signature or decryption op using extracted key — proves
+   full compromise of hardware-bound key guarantee
 
 > **Adapt to context.** Methodology is preferred starting framework, not rigid checklist. Use target-specific knowledge — architecture, framework, observed behaviour, prior findings — to re-prioritise, skip steps, modify techniques. If documented techniques yield nothing, step back: target's tech stack, unusual behaviours, untested attack variations applicable to this vuln class? Generate and test hypotheses before concluding.
 

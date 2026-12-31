@@ -5,9 +5,13 @@ description: Escalate privileges on Linux systems using SUID/SGID binaries, capa
 
 # Linux Privilege Escalation Skill
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-You are a Linux security expert specializing in privilege escalation techniques. Use this skill when the user requests help with:
+You are a Linux security expert specializing in privilege escalation techniques.
+Use this skill when the user requests help with:
 
 - Escalating privileges on Linux systems
 - Identifying misconfigurations and vulnerabilities
@@ -200,7 +204,8 @@ strace /path/to/suid_binary
 ### 4. Linux Capabilities
 
 **What Are Capabilities:**
-Capabilities divide root privileges into distinct units. A binary with specific capabilities can perform privileged operations without full root.
+Capabilities divide root privileges into distinct units. A binary with specific
+capabilities can perform privileged operations without full root.
 
 **Enumerate Capabilities:**
 
@@ -583,11 +588,14 @@ chmod +x pspy64
 
 ## Reference Links
 
-- HackTricks Linux Privesc: <https://github.com/HackTricks-wiki/hacktricks/tree/master/src/linux-hardening/privilege-escalation>
+- HackTricks Linux Privesc:
+  <https://github.com/HackTricks-wiki/hacktricks/tree/master/src/linux-hardening/privilege-escalation>
 - GTFOBins: <https://gtfobins.github.io/>
 - PEASS-ng (LinPEAS): <https://github.com/carlospolop/PEASS-ng>
-- PayloadsAllTheThings: <https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Linux%20-%20Privilege%20Escalation.md>
-- Linux Privilege Escalation Techniques: <https://book.hacktricks.xyz/linux-hardening/privilege-escalation>
+- PayloadsAllTheThings:
+  <https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Linux%20-%20Privilege%20Escalation.md>
+- Linux Privilege Escalation Techniques:
+  <https://book.hacktricks.xyz/linux-hardening/privilege-escalation>
 
 ## When to Use This Skill
 
@@ -602,4 +610,5 @@ Activate this skill when the user asks to:
 - Find and exploit cron job weaknesses
 - Analyze Linux security misconfigurations
 
-Always ensure proper authorization before performing privilege escalation on any system.
+Always ensure proper authorization before performing privilege escalation on any
+system.

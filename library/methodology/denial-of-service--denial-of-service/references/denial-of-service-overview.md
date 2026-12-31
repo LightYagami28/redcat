@@ -2,7 +2,10 @@
 
 ## What is Denial of Service?
 
-DoS attack makes service unavailable by overwhelming it with requests or exploiting vulnerabilities to crash/degrade performance. In bug bounty, application-level DoS via logic flaws is typically in scope; volumetric DDoS is not.
+DoS attack makes service unavailable by overwhelming it with requests or
+exploiting vulnerabilities to crash/degrade performance. In bug bounty,
+application-level DoS via logic flaws is typically in scope; volumetric DDoS is
+not.
 
 ## Attack Surface
 
@@ -39,7 +42,8 @@ Exploit file creation to exhaust inodes:
 | XFS | Dynamic (disk size) |
 | ZFS | ~281 trillion |
 
-Alternatively, fill specific file (SQLite DB, log file) to max filesystem size. FAT32 limit: **4 GB**.
+Alternatively, fill specific file (SQLite DB, log file) to max filesystem size.
+FAT32 limit: **4 GB**.
 
 ### Memory Exhaustion
 
@@ -93,5 +97,7 @@ query {
 
 ## References
 
-- [DEF CON 32 - Practical Exploitation of DoS in Bug Bounty - Roni Lupin Carta - October 16, 2024](https://youtu.be/b7WlUofPJpU)
-- [Denial of Service Cheat Sheet - OWASP - July 16, 2019](https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html)
+- [DEF CON 32 - Practical Exploitation of DoS in Bug Bounty - Roni Lupin Carta -
+  October 16, 2024](https://youtu.be/b7WlUofPJpU)
+- [Denial of Service Cheat Sheet - OWASP - July 16,
+  2019](https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html)

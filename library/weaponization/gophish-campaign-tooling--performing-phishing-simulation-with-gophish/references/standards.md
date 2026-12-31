@@ -2,17 +2,23 @@
 
 ## Legal & Compliance Framework
 
-- **Computer Fraud and Abuse Act (CFAA)**: Ensure written authorization before conducting simulations
-- **GDPR (EU)**: Data protection requirements for handling employee email addresses and click data
+- **Computer Fraud and Abuse Act (CFAA)**: Ensure written authorization before
+  conducting simulations
+- **GDPR (EU)**: Data protection requirements for handling employee email
+  addresses and click data
 - **CCPA (California)**: Employee data privacy considerations
-- **Company Acceptable Use Policy**: Must align simulation with organizational policies
+- **Company Acceptable Use Policy**: Must align simulation with organizational
+  policies
 
 ## Industry Standards
 
-- **NIST SP 800-50**: Building an Information Technology Security Awareness and Training Program
+- **NIST SP 800-50**: Building an Information Technology Security Awareness and
+  Training Program
 - **NIST SP 800-16**: Information Technology Security Training Requirements
-- **SANS Security Awareness Maturity Model**: Five levels from non-existent to metrics framework
-- **ISO 27001:2022**: A.6.3 - Information security awareness, education and training
+- **SANS Security Awareness Maturity Model**: Five levels from non-existent to
+  metrics framework
+- **ISO 27001:2022**: A.6.3 - Information security awareness, education and
+  training
 
 ## MITRE ATT&CK References
 
@@ -58,7 +64,8 @@
 4. **Never punish employees** for failing - focus on education
 5. **Provide immediate training** after user interaction
 6. **Run campaigns regularly** (monthly/quarterly) for sustained awareness
-7. **Vary scenarios** across campaign types (credential harvesting, attachment, link)
+7. **Vary scenarios** across campaign types (credential harvesting, attachment,
+   link)
 8. **Respect opt-outs** where legally required
 9. **Protect campaign data** - treat click/submit data as sensitive
 10. **Report metrics anonymously** when possible at department level

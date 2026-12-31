@@ -5,11 +5,15 @@ description: Build an exhaustive map of attack entry points, trust boundaries, a
 
 # Code Review Recon
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Purpose
 
-Prevent blind spots by mapping how untrusted data enters and moves through the codebase.
+Prevent blind spots by mapping how untrusted data enters and moves through the
+codebase.
 
 ## Inputs
 
@@ -23,7 +27,8 @@ Prevent blind spots by mapping how untrusted data enters and moves through the c
 
 1. Identify entry layers: HTTP routes, RPC, CLI, cron/jobs, message consumers.
 2. Identify boundary layers: auth middleware, policy checks, service interfaces.
-3. Identify sink layers: database, templates, OS commands, file system, network calls.
+3. Identify sink layers: database, templates, OS commands, file system, network
+   calls.
 
 ### Phase 2: Route and Handler Inventory
 

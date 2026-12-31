@@ -6,13 +6,18 @@ user-invocable: true
 
 # Elements of Style: 11 Composition Principles
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Review writing against Strunk & White's 11 elementary principles of composition from Chapter II.
+Review writing against Strunk & White's 11 elementary principles of composition
+from Chapter II.
 
 ## Instructions
 
-Analyze the provided text for structural and compositional issues. Provide specific examples with before/after suggestions where improvements are needed.
+Analyze the provided text for structural and compositional issues. Provide
+specific examples with before/after suggestions where improvements are needed.
 
 ### Output Format
 
@@ -78,31 +83,50 @@ Analyze the provided text for structural and compositional issues. Provide speci
 
 ## Principle Reference
 
-1. **Choose a suitable design and stick to it** — Plan your structure. Know whether you're building a tent or a cathedral. The design may change, but have one.
+1. **Choose a suitable design and stick to it** — Plan your structure. Know
+   whether you're building a tent or a cathedral. The design may change, but
+   have one.
 
-2. **Make the paragraph the unit of composition** — Each paragraph should develop one topic. Begin with a topic sentence; end with emphasis. Don't chop into single sentences or let paragraphs run too long.
+2. **Make the paragraph the unit of composition** — Each paragraph should
+   develop one topic. Begin with a topic sentence; end with emphasis. Don't chop
+   into single sentences or let paragraphs run too long.
 
-3. **Use the active voice** — "The active voice is usually more direct and vigorous than the passive." Write "I shall always remember my first visit" not "My first visit will always be remembered by me."
+3. **Use the active voice** — "The active voice is usually more direct and
+   vigorous than the passive." Write "I shall always remember my first visit"
+   not "My first visit will always be remembered by me."
 
-4. **Put statements in positive form** — Say what is, not what isn't. "He usually came late" is stronger than "He was not very often on time." Avoid not un- constructions.
+4. **Put statements in positive form** — Say what is, not what isn't. "He
+   usually came late" is stronger than "He was not very often on time." Avoid
+   not un- constructions.
 
-5. **Use definite, specific, concrete language** — Prefer the specific to the general, the definite to the vague, the concrete to the abstract. "A period of unfavorable weather set in" → "It rained every day for a week."
+5. **Use definite, specific, concrete language** — Prefer the specific to the
+   general, the definite to the vague, the concrete to the abstract. "A period
+   of unfavorable weather set in" → "It rained every day for a week."
 
-6. **Omit needless words** — "Vigorous writing is concise." Every word should tell. Common offenders:
+6. **Omit needless words** — "Vigorous writing is concise." Every word should
+   tell. Common offenders:
    - "the question as to whether" → "whether"
    - "there is no doubt but that" → "no doubt" / "doubtless"
    - "the fact that" → often deletable
    - "who is" / "which was" → often deletable
 
-7. **Avoid a succession of loose sentences** — Don't string together clauses with "and," "but," "so." Vary sentence structure. Use subordination.
+7. **Avoid a succession of loose sentences** — Don't string together clauses
+   with "and," "but," "so." Vary sentence structure. Use subordination.
 
-8. **Express coordinate ideas in parallel form** — Similar content deserves similar form. "The French, the Italians, Spanish, and Portuguese" → "The French, the Italians, the Spanish, and the Portuguese."
+8. **Express coordinate ideas in parallel form** — Similar content deserves
+   similar form. "The French, the Italians, Spanish, and Portuguese" → "The
+   French, the Italians, the Spanish, and the Portuguese."
 
-9. **Keep related words together** — Place modifiers near what they modify. "He only found two mistakes" → "He found only two mistakes."
+9. **Keep related words together** — Place modifiers near what they modify. "He
+   only found two mistakes" → "He found only two mistakes."
 
-10. **In summaries, keep to one tense** — When summarizing a work, use present tense throughout. Don't shift between present and past.
+10. **In summaries, keep to one tense** — When summarizing a work, use present
+    tense throughout. Don't shift between present and past.
 
-11. **Place the emphatic words at the end** — The end of a sentence is its most prominent position. Build toward the key word. "Humanity has hardly advanced in fortitude since that time, though it has advanced in many other ways" → weak ending. Revise for emphasis.
+11. **Place the emphatic words at the end** — The end of a sentence is its most
+    prominent position. Build toward the key word. "Humanity has hardly advanced
+    in fortitude since that time, though it has advanced in many other ways" →
+    weak ending. Revise for emphasis.
 
 ---
 
@@ -121,8 +145,10 @@ Analyze the provided text for structural and compositional issues. Provide speci
 ## Guidelines
 
 - Focus on patterns rather than isolated instances
-- Active voice isn't always better—passive is appropriate when the actor is unknown or unimportant
-- "Omit needless words" doesn't mean "omit all words"—rhythm and clarity sometimes need extra words
+- Active voice isn't always better—passive is appropriate when the actor is
+  unknown or unimportant
+- "Omit needless words" doesn't mean "omit all words"—rhythm and clarity
+  sometimes need extra words
 - Technical writing may legitimately need longer explanations
 
 $ARGUMENTS

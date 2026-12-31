@@ -1,6 +1,7 @@
 # .NET 混淆器脱混淆详解
 
-主流 .NET 混淆器的识别、脱壳、anti-tamper 绕过。核心工具：**de4dot**（自动识别大多数壳）+ **dnSpyEx**（手动 patch）+ **dnlib**（脚本化）。
+主流 .NET 混淆器的识别、脱壳、anti-tamper 绕过。核心工具：**de4dot**（自动识别大多数壳）+ **dnSpyEx**（手动
+patch）+ **dnlib**（脚本化）。
 
 ## 总决策表
 
@@ -34,7 +35,8 @@ de4dot *.exe
 de4dot --strtyp delegate --strtok METHOD_TOKEN target.exe
 ```
 
-de4dot 的 `--strtyp` / `strtok` 模式：只解字符串解密器（指定解密方法 token），保留原控制流。适合"只想看明文字符串但不想碰 anti-tamper"的场景。
+de4dot 的 `--strtyp` / `strtok` 模式：只解字符串解密器（指定解密方法 token），保留原控制流。适合"只想看明文字符串但不想碰
+anti-tamper"的场景。
 
 ---
 
@@ -76,7 +78,8 @@ ConfuserEx 的 `anti tamper` 会在运行时校验方法体哈希，被改就崩
 
 ### 控制流还原后
 
-de4dot 会把平坦化的 switch dispatch 还原成正常 if/while。如果没完全还原（看到残留 state 机），可再跑一次 de4dot 或手动跟 IL。
+de4dot 会把平坦化的 switch dispatch 还原成正常 if/while。如果没完全还原（看到残留 state 机），可再跑一次 de4dot
+或手动跟 IL。
 
 ---
 
@@ -98,7 +101,8 @@ de4dot 对 SmartAssembly 兼容性最好，基本一键搞定。
 
 ## .NET Reactor（necrobit）
 
-`.NET Reactor` 的 **necrobit** 把真实方法体加密存到资源，运行时解密注入，原方法体是空壳。de4dot 对老版本有效，新版本（4.x+）常失败。
+`.NET Reactor` 的 **necrobit** 把真实方法体加密存到资源，运行时解密注入，原方法体是空壳。de4dot
+对老版本有效，新版本（4.x+）常失败。
 
 ```text
 当 de4dot 失败时：
@@ -143,4 +147,5 @@ de4dot 对 SmartAssembly 兼容性最好，基本一键搞定。
 3. **dnlib 脚本** 手动解（见 common-workflow.md 的 dnlib 段）
 4. **动态优先**：跑起来在解密点下断，直接看明文，不脱壳也能拿情报
 
-社区参考：Washi 博客《misconceptions-about-dotnet》（IL 分析的常见误区）、看雪 .NET 逆向版块、Guided Hacking《Top 5 .NET RE Tools》。
+社区参考：Washi 博客《misconceptions-about-dotnet》（IL 分析的常见误区）、看雪 .NET 逆向版块、Guided
+Hacking《Top 5 .NET RE Tools》。

@@ -6,20 +6,42 @@ tags: [worker]
 
 # Directory Traversal
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Exploit user-controlled path params to read/write arbitrary files via `../` sequences, encoding variants, OS/framework bypasses.
+Exploit user-controlled path params to read/write arbitrary files via `../`
+sequences, encoding variants, OS/framework bypasses.
 
 ## Reconnaissance & Detection
 
-- Spot file-serving params: `file=`, `path=`, `doc=`, `template=`, `filename=`, `page=`, `include=` in query strings, path segments, JSON bodies, headers, cookies
-- 403 on sensitive path (not 404) = endpoint exists behind ACL — test proxy normalization bypasses
-- Verbose error disclosing filesystem path confirms param used in path construction
-- **Object-store backend caveat (S3 / GCS / Azure Blob)**: flat namespaces — `.` and `..` carry NO path semantics, treated as literal key characters. `../` traversal against S3-backed endpoint returns `404 NoSuchKey` regardless of IAM scope — NOT cross-tenant data. Before claiming traversal on file-download endpoint, fingerprint backend (response headers `x-amz-request-id` / `x-goog-generation` / `x-ms-request-id`, error bodies `<Code>NoSuchKey</Code>`, redirect to `*.s3.amazonaws.com` / `storage.googleapis.com` / `*.blob.core.windows.net`) and verify resolver location via `ccurl recon GET --path-as-is`. Exploitable only when (a) backend is filesystem behind proxy, or (b) server normalizes `../` server-side BEFORE constructing object key. See [object-store-backend-traversal-caveat.md](references/object-store-backend-traversal-caveat.md).
+- Spot file-serving params: `file=`, `path=`, `doc=`, `template=`, `filename=`,
+  `page=`, `include=` in query strings, path segments, JSON bodies, headers,
+  cookies
+- 403 on sensitive path (not 404) = endpoint exists behind ACL — test proxy
+  normalization bypasses
+- Verbose error disclosing filesystem path confirms param used in path
+  construction
+- **Object-store backend caveat (S3 / GCS / Azure Blob)**: flat namespaces — `.`
+  and `..` carry NO path semantics, treated as literal key characters. `../`
+  traversal against S3-backed endpoint returns `404 NoSuchKey` regardless of IAM
+  scope — NOT cross-tenant data. Before claiming traversal on file-download
+  endpoint, fingerprint backend (response headers `x-amz-request-id` /
+  `x-goog-generation` / `x-ms-request-id`, error bodies
+  `<Code>NoSuchKey</Code>`, redirect to `*.s3.amazonaws.com` /
+  `storage.googleapis.com` / `*.blob.core.windows.net`) and verify resolver
+  location via `ccurl recon GET --path-as-is`. Exploitable only when (a) backend
+  is filesystem behind proxy, or (b) server normalizes `../` server-side BEFORE
+  constructing object key. See
+  [object-store-backend-traversal-caveat.md](references/object-store-backend-traversal-caveat.md).
 
 ## Caido HTTPQL Presets
 
-Pre-imported preset aliases surface this skill's attack surface, detection signals, and exploitability markers in Caido HTTP history. See [references/caido-httpql-presets.md](references/caido-httpql-presets.md) for alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
+Pre-imported preset aliases surface this skill's attack surface, detection
+signals, and exploitability markers in Caido HTTP history. See
+[references/caido-httpql-presets.md](references/caido-httpql-presets.md) for
+alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
 
 ## Exploitation Decision Tree
 
@@ -66,13 +88,26 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 
 ## Methodology
 
-1. **Map entry points** — Spot all params accepting filenames/paths: URL segments, query strings, JSON body fields, headers, cookies, multipart `filename` fields
-2. **Baseline probe** — Try `../../../etc/passwd` (Linux) or `..\..\..\windows\win.ini` (Windows); inspect response and errors for path disclosure
-3. **Fingerprint stack** — Find OS, web server, language/framework, proxies; pick bypass via Decision Tree
-4. **Bypass filters** — Cycle: URL-encoding (`%2f`), double-encoding (`%252f`), mixed separators (`..\\//`), null byte (`%00`), overlong UTF-8 (`%c0%ae`), mangled (`....//`), OS quirks (`;`, `+`, `!`); use Intruder wordlists for fuzzing
-5. **Read high-value files** — See [directory-traversal-overview.md](references/directory-traversal-overview.md) for full target lists per OS
-6. **Escalate impact** — Write primitive → RCE via OS auto-load paths or framework template engines; Windows → UNC paths for NTLMv2 hash capture; creds found → auth against adjacent services
-7. **Document PoC** — Record exact param, payload (with encoding), HTTP req/resp, file contents or write confirmation
+1. **Map entry points** — Spot all params accepting filenames/paths: URL
+   segments, query strings, JSON body fields, headers, cookies, multipart
+   `filename` fields
+2. **Baseline probe** — Try `../../../etc/passwd` (Linux) or
+   `..\..\..\windows\win.ini` (Windows); inspect response and errors for path
+   disclosure
+3. **Fingerprint stack** — Find OS, web server, language/framework, proxies;
+   pick bypass via Decision Tree
+4. **Bypass filters** — Cycle: URL-encoding (`%2f`), double-encoding (`%252f`),
+   mixed separators (`..\\//`), null byte (`%00`), overlong UTF-8 (`%c0%ae`),
+   mangled (`....//`), OS quirks (`;`, `+`, `!`); use Intruder wordlists for
+   fuzzing
+5. **Read high-value files** — See
+   [directory-traversal-overview.md](references/directory-traversal-overview.md)
+   for full target lists per OS
+6. **Escalate impact** — Write primitive → RCE via OS auto-load paths or
+   framework template engines; Windows → UNC paths for NTLMv2 hash capture;
+   creds found → auth against adjacent services
+7. **Document PoC** — Record exact param, payload (with encoding), HTTP
+   req/resp, file contents or write confirmation
 
 > **Adapt to context.** Methodology is preferred starting framework, not rigid checklist. Use target-specific knowledge — architecture, framework, observed behaviour, prior findings — to re-prioritise, skip steps, modify techniques. If documented techniques yield no results, step back: what is target's stack, what unusual behaviours observed, what untested variations apply? Generate and test those hypotheses before concluding.
 
@@ -155,4 +190,6 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 
 ## Resources
 
-- **Payload wordlists:** `references/wordlists/` — 4 wordlists: standard traversal payloads, deep traversal sequences, DotDotPwn payloads, exotic encoding variants (8-level deep)
+- **Payload wordlists:** `references/wordlists/` — 4 wordlists: standard
+  traversal payloads, deep traversal sequences, DotDotPwn payloads, exotic
+  encoding variants (8-level deep)

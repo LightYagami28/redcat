@@ -28,34 +28,55 @@ metadata:
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-**Extract actionable intelligence efficiently** by adapting workflow to your objective.
+**Extract actionable intelligence efficiently** by adapting workflow to your
+objective.
 
 ## When to activate
 
 - **Malware analysis**: Understand behavior, C2, persistence, evasion.
-- **Software protection analysis**: Identify license/protection logic, emulate validation checks, reconstruct key material where authorized.
+- **Software protection analysis**: Identify license/protection logic, emulate
+  validation checks, reconstruct key material where authorized.
 - **Patch diffing**: Find security fixes, understand vendor patches.
 - **Firmware reversing**: Extract filesystems, analyze embedded code.
 - **.NET reversing**: Deobfuscate, understand managed code logic.
 - **Protocol reversing**: Reconstruct proprietary protocols or file formats.
 - **Vulnerability hunting**: Find bugs in closed-source components.
-- **Memory-corruption exploitation**: Convert validated corruption primitives into controlled execution paths and minimal proof artifacts.
+- **Memory-corruption exploitation**: Convert validated corruption primitives
+  into controlled execution paths and minimal proof artifacts.
 - **Secrets extraction**: Recover keys, tokens, passwords.
-- **Custom VM / obfuscation**: Binary has a bytecode VM, LLVM CFF dispatcher, or VMProtect/Themida packing.
-- **Anti-analysis bypass**: Binary exits under debugger, detects VM, crashes analysis tools, or uses signal-handler tricks.
-- **Side-channel RE**: Validation timing, instruction count, or signal behavior leaks per-character correctness.
-- **Language-specific RE**: Go, Rust, Python bytecode, Unity IL2CPP, Nim, VBS/WSH, Node.js/V8 snapshots requires language-specific tooling (see `references/languages.md`, `references/nim-rev.md`, `references/node-v8-snapshots.md`).
-- **In-memory loading**: Linux binary loads a second-stage ELF via `memfd_create` + `dlopen` (fileless; see `references/in-memory-loading.md`).
+- **Custom VM / obfuscation**: Binary has a bytecode VM, LLVM CFF dispatcher, or
+  VMProtect/Themida packing.
+- **Anti-analysis bypass**: Binary exits under debugger, detects VM, crashes
+  analysis tools, or uses signal-handler tricks.
+- **Side-channel RE**: Validation timing, instruction count, or signal behavior
+  leaks per-character correctness.
+- **Language-specific RE**: Go, Rust, Python bytecode, Unity IL2CPP, Nim,
+  VBS/WSH, Node.js/V8 snapshots requires language-specific tooling (see
+  `references/languages.md`, `references/nim-rev.md`,
+  `references/node-v8-snapshots.md`).
+- **In-memory loading**: Linux binary loads a second-stage ELF via
+  `memfd_create` + `dlopen` (fileless; see `references/in-memory-loading.md`).
 
 ## Initial triage
 
-Before diving deep, classify the artifact and the operator objective so the workflow starts in the right lane.
+Before diving deep, classify the artifact and the operator objective so the
+workflow starts in the right lane.
 
-- **Starting state**: is the target malware, protected software, firmware, a managed assembly, a protocol artifact, a crash primitive, or an unknown binary?
-- **First questions**: what do you need to learn first, what architecture/runtime/packing signals are present, and is static or dynamic evidence the fastest way to reduce uncertainty?
-- **Immediate actions**: perform fast format/entropy/import/string triage, assign the objective workflow, and only then choose the decompiler/debugger/tooling mix.
-- **Tool-family direction**: start with CLI/static triage families (`radare2`, `objdump`, `readelf`, `strings`, `capa`, `binwalk`) and escalate to heavy decompilation/debugging (`ghidra`, `binaryninja`, `gdb`, `x64dbg`, `windbg`, `dnspy`, `frida`) once the goal is defined.
-- **Escalation rule**: objective first, tool second; do not decompile everything before deciding what question you are answering.
+- **Starting state**: is the target malware, protected software, firmware, a
+  managed assembly, a protocol artifact, a crash primitive, or an unknown
+  binary?
+- **First questions**: what do you need to learn first, what
+  architecture/runtime/packing signals are present, and is static or dynamic
+  evidence the fastest way to reduce uncertainty?
+- **Immediate actions**: perform fast format/entropy/import/string triage,
+  assign the objective workflow, and only then choose the
+  decompiler/debugger/tooling mix.
+- **Tool-family direction**: start with CLI/static triage families (`radare2`,
+  `objdump`, `readelf`, `strings`, `capa`, `binwalk`) and escalate to heavy
+  decompilation/debugging (`ghidra`, `binaryninja`, `gdb`, `x64dbg`, `windbg`,
+  `dnspy`, `frida`) once the goal is defined.
+- **Escalation rule**: objective first, tool second; do not decompile everything
+  before deciding what question you are answering.
 
 ## Core methodology
 
@@ -86,29 +107,48 @@ Quick assessment to decide approach:
 **Decision tree:**
 
 - High entropy + suspicious imports → **Malware analysis** workflow
-- Protection messages (registration, trial, activation) → **Software protection** workflow
+- Protection messages (registration, trial, activation) → **Software
+  protection** workflow
 - Two versions of same binary → **Patch diffing** workflow
 - Firmware header (uImage, vmlinux) → **Firmware** workflow
 - .NET assembly → **.NET reversing** workflow
 - Network capture + unknown protocol → **Protocol RE** workflow
-- Large `switch(opcode)` + byte-buffer IP loop → **Custom VM** workflow (see `references/custom-vm.md`)
-- `fork()` + `ptrace(TRACEME)` or `SIGTRAP`/`SIGFPE` signal loop → **Nanomites** (see `references/custom-vm.md §2`)
-- Binary exits/behaves differently under debugger or in VM → **Anti-analysis bypass** (see `references/anti-analysis.md`)
-- Validation response varies by character (timing/count) → **Side-channel RE** (see `references/custom-vm.md §4`)
-- Go buildid / Rust `__rust_panic` / `.pyc` file → **Language-specific RE** (see `references/languages.md`)
-- LLVM control flow flattening (dispatcher switch, state variable) → `references/custom-vm.md §6`
-- VMProtect / Themida packing detected → dump after OEP (see `references/anti-analysis.md §unpacking`)
-- `NimMain` / `HEXnn` mangled names / `@[` slice constants → **Nim RE** (see `references/nim-rev.md`)
-- `pkg/prelude` / `NODE_SEA_FUSE` / `snapshot_blob` in strings → **Node.js/V8 snapshot** (see `references/node-v8-snapshots.md`)
-- `memfd_create` in strace / `/proc/self/fd/` path to `dlopen` → **In-memory loading** (see `references/in-memory-loading.md`)
-- `ljmp 0x33:` / `push 0x33; retf` in 32-bit ELF → **Heaven's Gate Linux** (see `references/anti-analysis.md §Category 8`)
-- Two binary versions for patch analysis / stripped library with unknown symbols → **Binary diffing / FLIRT** (see `references/binary-diffing.md`)
-- Confirmed overwrite primitive with partial control over RIP/EIP/PC, heap metadata, or function pointer → **Memory-corruption exploitation** workflow (see `references/binary-exploitation-capability.md`)
-- Kernel driver/module, hidden artifacts, boot-chain tampering, or EFI/bootloader changes → **Rootkit / bootkit RE** workflow (see `references/rootkit-and-bootkit-re.md`)
+- Large `switch(opcode)` + byte-buffer IP loop → **Custom VM** workflow (see
+  `references/custom-vm.md`)
+- `fork()` + `ptrace(TRACEME)` or `SIGTRAP`/`SIGFPE` signal loop → **Nanomites**
+  (see `references/custom-vm.md §2`)
+- Binary exits/behaves differently under debugger or in VM → **Anti-analysis
+  bypass** (see `references/anti-analysis.md`)
+- Validation response varies by character (timing/count) → **Side-channel RE**
+  (see `references/custom-vm.md §4`)
+- Go buildid / Rust `__rust_panic` / `.pyc` file → **Language-specific RE** (see
+  `references/languages.md`)
+- LLVM control flow flattening (dispatcher switch, state variable) →
+  `references/custom-vm.md §6`
+- VMProtect / Themida packing detected → dump after OEP (see
+  `references/anti-analysis.md §unpacking`)
+- `NimMain` / `HEXnn` mangled names / `@[` slice constants → **Nim RE** (see
+  `references/nim-rev.md`)
+- `pkg/prelude` / `NODE_SEA_FUSE` / `snapshot_blob` in strings → **Node.js/V8
+  snapshot** (see `references/node-v8-snapshots.md`)
+- `memfd_create` in strace / `/proc/self/fd/` path to `dlopen` → **In-memory
+  loading** (see `references/in-memory-loading.md`)
+- `ljmp 0x33:` / `push 0x33; retf` in 32-bit ELF → **Heaven's Gate Linux** (see
+  `references/anti-analysis.md §Category 8`)
+- Two binary versions for patch analysis / stripped library with unknown symbols
+  → **Binary diffing / FLIRT** (see `references/binary-diffing.md`)
+- Confirmed overwrite primitive with partial control over RIP/EIP/PC, heap
+  metadata, or function pointer → **Memory-corruption exploitation** workflow
+  (see `references/binary-exploitation-capability.md`)
+- Kernel driver/module, hidden artifacts, boot-chain tampering, or
+  EFI/bootloader changes → **Rootkit / bootkit RE** workflow (see
+  `references/rootkit-and-bootkit-re.md`)
 
 ## CLI-first tool preference
 
-Prefer CLI/scriptable tooling for triage, batch work, and repeatable evidence. Move to GUI decompilers/debuggers when semantics, types, or interaction speed justify it.
+Prefer CLI/scriptable tooling for triage, batch work, and repeatable evidence.
+Move to GUI decompilers/debuggers when semantics, types, or interaction speed
+justify it.
 
 | Need | Prefer first | GUI/decompiler escalation |
 | --- | --- | --- |
@@ -119,7 +159,12 @@ Prefer CLI/scriptable tooling for triage, batch work, and repeatable evidence. M
 | Firmware extraction | `binwalk` CLI first | Ghidra/radare2 per extracted binary |
 | .NET | `de4dot`/CLI metadata first | `dnspy` for decompile/debug/patch |
 
-Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, `offensive-tools/rev/frida/`, `offensive-tools/rev/binwalk/`, `offensive-tools/rev/ghidra/`, `offensive-tools/rev/binaryninja/`, `offensive-tools/rev/dnspy/`, `offensive-tools/rev/windbg/`, `offensive-tools/rev/x64dbg/`, plus `offensive-tools/forensic/capa/` for capability triage.
+Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`,
+`offensive-tools/rev/frida/`, `offensive-tools/rev/binwalk/`,
+`offensive-tools/rev/ghidra/`, `offensive-tools/rev/binaryninja/`,
+`offensive-tools/rev/dnspy/`, `offensive-tools/rev/windbg/`,
+`offensive-tools/rev/x64dbg/`, plus `offensive-tools/forensic/capa/` for
+capability triage.
 
 ## Objective-driven workflows
 
@@ -147,19 +192,24 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 **Key tricks:**
 
 - Decryption routines often precede string usage—trace backwards from strings.
-- Config often in resources or appended to binary—check `binwalk`, `radare2` (`iS`).
+- Config often in resources or appended to binary—check `binwalk`, `radare2`
+  (`iS`).
 - Anti-debug: PEB.BeingDebugged, NtGlobalFlag, RDTSC—use `ScyllaHide` or patch.
 - C2 often encrypted with simple XOR—search for XOR loops with constant key.
 
-**Key tools:** `capa` (TTP triage), `ghidra`/`radare2` (static), `x64dbg`/`gdb`+`pwndbg` (dynamic), `frida` (hooking), `binwalk` (unpacking), `strace`/`ltrace` (Linux syscall/lib tracing), `windbg` (crash dumps).
+**Key tools:** `capa` (TTP triage), `ghidra`/`radare2` (static),
+`x64dbg`/`gdb`+`pwndbg` (dynamic), `frida` (hooking), `binwalk` (unpacking),
+`strace`/`ltrace` (Linux syscall/lib tracing), `windbg` (crash dumps).
 
-→ Full workflow: `references/re-workflow.md`. Anti-debug bypass: `references/anti-analysis.md`.
+→ Full workflow: `references/re-workflow.md`. Anti-debug bypass:
+`references/anti-analysis.md`.
 
 ---
 
 ### 2. Software protection bypass and licensing emulation
 
-**Goal**: Understand license/protection checks, emulate validation, and produce authorized proof of bypass or key-generation logic.
+**Goal**: Understand license/protection checks, emulate validation, and produce
+authorized proof of bypass or key-generation logic.
 
 **Operator flow:**
 
@@ -177,23 +227,29 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 5. Verify: Patched binary accepts valid key.
 ```
 
-**Key tricks:** Cross-ref error strings to validation functions; NOP/invert the final comparison; watch for CRC re-checks after patching.
+**Key tricks:** Cross-ref error strings to validation functions; NOP/invert the
+final comparison; watch for CRC re-checks after patching.
 
-**Key tools:** `ghidra` (decompile validation), `x64dbg` (patch jumps), `frida` (hook online activation), `dnspy` (.NET).
+**Key tools:** `ghidra` (decompile validation), `x64dbg` (patch jumps), `frida`
+(hook online activation), `dnspy` (.NET).
 
-→ Unpacking details: `references/anti-analysis.md §unpacking`. Binary diffing: `references/binary-diffing.md`.
+→ Unpacking details: `references/anti-analysis.md §unpacking`. Binary diffing:
+`references/binary-diffing.md`.
 
 ---
 
 ### 3. Patch diffing
 
-**Goal**: Find what changed between two binary versions (security patch, CVE reconstruction).
+**Goal**: Find what changed between two binary versions (security patch, CVE
+reconstruction).
 
-- Run `radiff2 -g main old new` or Ghidra Version Tracking to correlate functions.
+- Run `radiff2 -g main old new` or Ghidra Version Tracking to correlate
+  functions.
 - Focus on functions with added `if` / early-return → likely security fix.
 - Verify the bug is reachable before claiming exploitability.
 
-→ Full workflow with FLIRT, BinDiff, and symbol recovery: `references/binary-diffing.md`.
+→ Full workflow with FLIRT, BinDiff, and symbol recovery:
+`references/binary-diffing.md`.
 
 ---
 
@@ -218,9 +274,12 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 
 **Key tricks:**
 
-- Firmware often has: Telnet backdoors, hardcoded SNMP community strings, private keys.
-- Web interfaces: check for command injection (ping, traceroute), path traversal.
-- Embedded binaries may be stripped → use `radare2` zignatures or `ghidra` function ID.
+- Firmware often has: Telnet backdoors, hardcoded SNMP community strings,
+  private keys.
+- Web interfaces: check for command injection (ping, traceroute), path
+  traversal.
+- Embedded binaries may be stripped → use `radare2` zignatures or `ghidra`
+  function ID.
 - Check `/etc/passwd`, `/etc/shadow`, SSH keys, certificate files.
 
 **Tool citations:**
@@ -244,13 +303,17 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 
 1. Detect obfuscator: `de4dot --detect sample.exe`
 2. Deobfuscate: `de4dot sample.exe -o clean.exe`
-3. Analyze in `dnspy` — start at Entry Point (Ctrl+Shift+K); set breakpoints on decryption/config load
-4. Watch for multi-stage loaders: `Assembly.Load()` + `GetManifestResourceStream` call sites
+3. Analyze in `dnspy` — start at Entry Point (Ctrl+Shift+K); set breakpoints on
+   decryption/config load
+4. Watch for multi-stage loaders: `Assembly.Load()` +
+   `GetManifestResourceStream` call sites
 5. Network isolation is mandatory before dynamic debugging stealers/RATs
 
-**Key tools:** `dnspy` (decompiler/debugger/patcher), `de4dot` (deobfuscation), `ghidra` (fallback).
+**Key tools:** `dnspy` (decompiler/debugger/patcher), `de4dot` (deobfuscation),
+`ghidra` (fallback).
 
-→ Full deobfuscation table, ConfuserEx/Reactor flags, config extraction: `references/dotnet-rev.md`.
+→ Full deobfuscation table, ConfuserEx/Reactor flags, config extraction:
+`references/dotnet-rev.md`.
 
 ---
 
@@ -275,7 +338,8 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 **Key tricks:**
 
 - Text protocols: look for delimiters (`\n`, `|`, `;`) and command keywords.
-- Binary protocols: look for length fields, magic bytes, checksums (CRC32, Adler32).
+- Binary protocols: look for length fields, magic bytes, checksums (CRC32,
+  Adler32).
 - Encryption: check for TLS, or custom crypto (XOR, AES) in binary.
 - Use `frida` to intercept before encryption/after decryption.
 
@@ -320,15 +384,18 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 - Look for: integer overflows (size calculations), off-by-one errors.
 - Use `checksec` (in `gdb`+`pwndbg`) to see mitigations (NX, PIE, CANARY).
 - Patch diffing helps: find recent CVE fixes → analyze vulnerability.
-- Keep one controlled input per hypothesis so crash cause and side effects stay attributable.
-- Write proof requirements early: what would count as a validated primitive vs a suspicious crash?
+- Keep one controlled input per hypothesis so crash cause and side effects stay
+  attributable.
+- Write proof requirements early: what would count as a validated primitive vs a
+  suspicious crash?
 
 **Tool citations:**
 
 - `ghidra`, `binaryninja` — static analysis, decompilation.
 - `gdb`+`pwndbg`/`gef` — crash analysis, exploit debugging.
 - `frida` — runtime analysis, hooking.
-- `angr` — symbolic execution, path exploration, automated constraint solving for input recovery.
+- `angr` — symbolic execution, path exploration, automated constraint solving
+  for input recovery.
 - AFL++, LibFuzzer — fuzzing (see `offensive-tools/fuzzing/`).
 
 **Common pitfalls:**
@@ -337,13 +404,15 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 - Ignoring mitigations → exploit harder than expected.
 - Not verifying exploitability → crash ≠ vulnerability.
 - Claiming impact without proving reachability from a realistic input path.
-- Missing config-dependent branches → the vulnerable path may be disabled in the default run.
+- Missing config-dependent branches → the vulnerable path may be disabled in the
+  default run.
 
 ---
 
 ### 7b. Memory-corruption exploitation capability
 
-**Goal**: Transform a validated memory-corruption primitive into reproducible control and impact evidence.
+**Goal**: Transform a validated memory-corruption primitive into reproducible
+control and impact evidence.
 
 **Operator flow:**
 
@@ -364,28 +433,42 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 
 **Key tricks:**
 
-- Separate exploitability from severity: first prove control, then prove business impact.
-- Prefer architecture-appropriate calling convention and stack alignment checks before blaming payload quality.
-- Keep a strict chain ledger: each stage must depend only on prior validated primitives.
-- Model the primitive's *repeatability* by reading every branch of any state guard (`is_set`, `initialized`, `done`, `idx == fav`). The `else`/already-set branch frequently still performs the gated read/write/free (a live refresh), so a primitive that looks one-shot is actually a repeatable arbitrary read/write loop. Confirm which branch runs on the second invocation before declaring a leak path dead.
+- Separate exploitability from severity: first prove control, then prove
+  business impact.
+- Prefer architecture-appropriate calling convention and stack alignment checks
+  before blaming payload quality.
+- Keep a strict chain ledger: each stage must depend only on prior validated
+  primitives.
+- Model the primitive's *repeatability* by reading every branch of any state
+  guard (`is_set`, `initialized`, `done`, `idx == fav`). The `else`/already-set
+  branch frequently still performs the gated read/write/free (a live refresh),
+  so a primitive that looks one-shot is actually a repeatable arbitrary
+  read/write loop. Confirm which branch runs on the second invocation before
+  declaring a leak path dead.
 - Use reversible, low-noise proof actions; avoid destructive state mutation.
 
 **Tool citations:**
 
-- `gdb`+`pwndbg`/`gef`, `x64dbg`, `windbg` — register/stack/heap control validation.
+- `gdb`+`pwndbg`/`gef`, `x64dbg`, `windbg` — register/stack/heap control
+  validation.
 - `checksec`, module header inspection — mitigation inventory.
 - `angr` — path and constraint assistance for difficult trigger gating.
-- `radare2`, `ghidra`, `binaryninja` — gadget/function reachability and semantic verification.
+- `radare2`, `ghidra`, `binaryninja` — gadget/function reachability and semantic
+  verification.
 
 **Common pitfalls:**
 
 - Jumping directly to payload engineering without proving a stable primitive.
-- Using non-deterministic environments, then misclassifying flaky behavior as bypass failure.
+- Using non-deterministic environments, then misclassifying flaky behavior as
+  bypass failure.
 - Ignoring modern control-flow protections (CFG/CET) when selecting chain style.
-- Reporting “execution achieved” without documenting required assumptions and reliability.
-- Declaring a flag-guarded primitive one-shot from the first-call branch alone, without reading the already-set branch that may re-run the operation.
+- Reporting “execution achieved” without documenting required assumptions and
+  reliability.
+- Declaring a flag-guarded primitive one-shot from the first-call branch alone,
+  without reading the already-set branch that may re-run the operation.
 
-→ Full chain patterns and triage checklists: `references/binary-exploitation-capability.md`.
+→ Full chain patterns and triage checklists:
+`references/binary-exploitation-capability.md`.
 → FSOP (fake FILE vtable exploit): §14. one_gadget selection: §15.
 
 ---
@@ -414,7 +497,8 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 - Secrets often: XORed with single byte, or AES with embedded key.
 - C2 config: may be JSON/XML in resources, or encrypted blob.
 - API keys/tokens: search for common patterns (`Bearer`, `api_key`, `secret`).
-- Use `radare2` to search for crypto constants: `/R opcode` for ROP, but for crypto search bytes.
+- Use `radare2` to search for crypto constants: `/R opcode` for ROP, but for
+  crypto search bytes.
 
 **Tool citations:**
 
@@ -433,7 +517,8 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 
 ### 9. JavaScript / browser extension reversing
 
-**Goal**: Understand web application logic, browser extensions, or obfuscated JS payloads.
+**Goal**: Understand web application logic, browser extensions, or obfuscated JS
+payloads.
 
 **Operator flow:**
 
@@ -458,16 +543,21 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 
 **Key tricks:**
 
-- Webpack bundles expose `__webpack_require__` — iterate module map to enumerate all modules.
-- Chrome extension background workers: debug via `chrome://extensions` → inspect background page.
-- Eval-hidden payloads: override `eval` at load time to log all executed strings.
-- API key extraction: search for `Authorization`, `api_key`, `Bearer`, `X-Api-Key`.
+- Webpack bundles expose `__webpack_require__` — iterate module map to enumerate
+  all modules.
+- Chrome extension background workers: debug via `chrome://extensions` → inspect
+  background page.
+- Eval-hidden payloads: override `eval` at load time to log all executed
+  strings.
+- API key extraction: search for `Authorization`, `api_key`, `Bearer`,
+  `X-Api-Key`.
 
 **Tool citations:**
 
 - Browser DevTools — primary debugger and network inspector.
 - `frida` — inject into Electron/Node.js apps using the browser engine.
-- `mitmproxy` (`offensive-tools/network/mitmproxy/`) — intercept and replay browser-initiated requests.
+- `mitmproxy` (`offensive-tools/network/mitmproxy/`) — intercept and replay
+  browser-initiated requests.
 - `radare2` / `ghidra` — if JS engine (V8) is compiled into a native binary.
 
 ---
@@ -504,13 +594,16 @@ Formal tool skills: `offensive-tools/rev/radare2/`, `offensive-tools/rev/gdb/`, 
 
 ## Operator checklist (per objective)
 
-Each objective workflow in §1–9 plus §7b contains a full step-by-step flow. Quick gate:
+Each objective workflow in §1–9 plus §7b contains a full step-by-step flow.
+Quick gate:
 
 - Triage complete before deep static analysis.
 - Objective defined before tool selection.
 - Isolated environment for dynamic analysis.
-- Static findings validated dynamically; dynamic assumptions confirmed statically.
-- Reproducible notes (hashes, tool versions, environment) captured for reporting.
+- Static findings validated dynamically; dynamic assumptions confirmed
+  statically.
+- Reproducible notes (hashes, tool versions, environment) captured for
+  reporting.
 
 ## Common pitfalls (all objectives)
 
@@ -542,27 +635,61 @@ Each objective workflow in §1–9 plus §7b contains a full step-by-step flow. 
 
 **Core sequence:**
 
-- [references/triage.md](references/triage.md) — start here for the first 5–10 minutes: format detection, entropy, imports, language/runtime fingerprints, and next-step decisioning.
-- [references/re-workflow.md](references/re-workflow.md) — core methodology after triage: static, dynamic, reconstruction, Ghidra workflow, crypto-pattern spotting, and reporting.
+- [references/triage.md](references/triage.md) — start here for the first 5–10
+  minutes: format detection, entropy, imports, language/runtime fingerprints,
+  and next-step decisioning.
+- [references/re-workflow.md](references/re-workflow.md) — core methodology
+  after triage: static, dynamic, reconstruction, Ghidra workflow, crypto-pattern
+  spotting, and reporting.
 
 **Format supplements:**
 
-- [references/pe-rev.md](references/pe-rev.md) — PE-only pivots: RVA/raw mapping, data directories, TLS/CRT pre-entry paths, IAT/EAT/delay imports, resources/overlay/Authenticode, unpacking, and mitigation handoff.
-- [references/elf-rev.md](references/elf-rev.md) — ELF-only pivots: program headers, dynamic entries, PLT/GOT/relocations, RELRO/ASLR, symbol versioning, IFUNC/constructors, loader instrumentation, and packer/runtime surfaces.
-- [references/dotnet-rev.md](references/dotnet-rev.md) — managed-assembly workflow: deobfuscation order, resource/config extraction, stage loading, and managed/native handoff.
-- [references/firmware-rev.md](references/firmware-rev.md) — firmware container workflow: recursive extraction, filesystem/control-plane mapping, startup review, and emulation handoff.
+- [references/pe-rev.md](references/pe-rev.md) — PE-only pivots: RVA/raw
+  mapping, data directories, TLS/CRT pre-entry paths, IAT/EAT/delay imports,
+  resources/overlay/Authenticode, unpacking, and mitigation handoff.
+- [references/elf-rev.md](references/elf-rev.md) — ELF-only pivots: program
+  headers, dynamic entries, PLT/GOT/relocations, RELRO/ASLR, symbol versioning,
+  IFUNC/constructors, loader instrumentation, and packer/runtime surfaces.
+- [references/dotnet-rev.md](references/dotnet-rev.md) — managed-assembly
+  workflow: deobfuscation order, resource/config extraction, stage loading, and
+  managed/native handoff.
+- [references/firmware-rev.md](references/firmware-rev.md) — firmware container
+  workflow: recursive extraction, filesystem/control-plane mapping, startup
+  review, and emulation handoff.
 
 **Problem-specific deep dives:**
 
-- [references/anti-analysis.md](references/anti-analysis.md) — Linux/Windows anti-debug, anti-VM, anti-DBI, code integrity, anti-disassembly, MBA, Heaven's Gate Linux, and bypass strategies.
-- [references/custom-vm.md](references/custom-vm.md) — custom VM reversing, nanomites, self-modifying code, metamorphic decrypt loops, lattice/linear-algebra solving, side-channel attacks, and emulation frameworks.
-- [references/ransomware-re.md](references/ransomware-re.md) — ransomware crypto workflow: hybrid model, Windows CryptoAPI/CNG/OpenSSL identification, implementation flaw checklist, encrypted-file analysis, public-key extraction, and YARA skeleton.
-- [references/languages.md](references/languages.md) — language/runtime pivots for Go, Rust (crate fingerprinting), Python bytecode (PyInstaller/PyArmor), Nim, VBS/WSH, Unity IL2CPP, and HarmonyOS HAP.
-- [references/binary-diffing.md](references/binary-diffing.md) — binary diff workflow (radiff2, Ghidra VT, BinDiff), FLIRT signature generation, Ghidra FID for stripped library symbol recovery.
-- [references/binary-exploitation-capability.md](references/binary-exploitation-capability.md) — memory-corruption exploitation workflow: primitive validation, mitigation-aware strategy selection, and reproducible proof chain.
-- [references/rootkit-and-bootkit-re.md](references/rootkit-and-bootkit-re.md) — Windows/Linux kernel-mode RE, driver/module triage, bootkit workflow, hook/callback analysis, and boot-chain evidence.
-- [references/nim-rev.md](references/nim-rev.md) — Nim binary recognition, symbol recovery, GC/memory layout, decompilation patterns, stripped binary workflow.
-- [references/node-v8-snapshots.md](references/node-v8-snapshots.md) — Node.js pkg/SEA/nexe extraction, V8 startup snapshot recovery, JS deobfuscation.
-- [references/in-memory-loading.md](references/in-memory-loading.md) — Linux fileless loading via memfd_create + dlopen: detection, runtime dump, layer separation.
+- [references/anti-analysis.md](references/anti-analysis.md) — Linux/Windows
+  anti-debug, anti-VM, anti-DBI, code integrity, anti-disassembly, MBA, Heaven's
+  Gate Linux, and bypass strategies.
+- [references/custom-vm.md](references/custom-vm.md) — custom VM reversing,
+  nanomites, self-modifying code, metamorphic decrypt loops,
+  lattice/linear-algebra solving, side-channel attacks, and emulation
+  frameworks.
+- [references/ransomware-re.md](references/ransomware-re.md) — ransomware crypto
+  workflow: hybrid model, Windows CryptoAPI/CNG/OpenSSL identification,
+  implementation flaw checklist, encrypted-file analysis, public-key extraction,
+  and YARA skeleton.
+- [references/languages.md](references/languages.md) — language/runtime pivots
+  for Go, Rust (crate fingerprinting), Python bytecode (PyInstaller/PyArmor),
+  Nim, VBS/WSH, Unity IL2CPP, and HarmonyOS HAP.
+- [references/binary-diffing.md](references/binary-diffing.md) — binary diff
+  workflow (radiff2, Ghidra VT, BinDiff), FLIRT signature generation, Ghidra FID
+  for stripped library symbol recovery.
+- [references/binary-exploitation-capability.md](references/binary-exploitation-capability.md)
+  — memory-corruption exploitation workflow: primitive validation,
+  mitigation-aware strategy selection, and reproducible proof chain.
+- [references/rootkit-and-bootkit-re.md](references/rootkit-and-bootkit-re.md) —
+  Windows/Linux kernel-mode RE, driver/module triage, bootkit workflow,
+  hook/callback analysis, and boot-chain evidence.
+- [references/nim-rev.md](references/nim-rev.md) — Nim binary recognition,
+  symbol recovery, GC/memory layout, decompilation patterns, stripped binary
+  workflow.
+- [references/node-v8-snapshots.md](references/node-v8-snapshots.md) — Node.js
+  pkg/SEA/nexe extraction, V8 startup snapshot recovery, JS deobfuscation.
+- [references/in-memory-loading.md](references/in-memory-loading.md) — Linux
+  fileless loading via memfd_create + dlopen: detection, runtime dump, layer
+  separation.
 
-- `offensive-tools/forensic/capa/` — capability-based binary classification (TTP/family detection).
+- `offensive-tools/forensic/capa/` — capability-based binary classification
+  (TTP/family detection).

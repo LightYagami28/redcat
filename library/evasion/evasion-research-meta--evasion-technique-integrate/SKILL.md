@@ -12,8 +12,10 @@ metadata:
 
 ## ⛔ 深入参考
 
-- 172 条免杀技术库 → [references/evasion-techniques-db.json](references/evasion-techniques-db.json)
-- 整合模式与代码示例 → [references/integration-patterns.md](references/integration-patterns.md)
+- 172 条免杀技术库 →
+  [references/evasion-techniques-db.json](references/evasion-techniques-db.json)
+- 整合模式与代码示例 →
+  [references/integration-patterns.md](references/integration-patterns.md)
 
 ---
 

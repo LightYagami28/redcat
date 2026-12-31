@@ -14,11 +14,15 @@ description: Smart contract security audit — 10 DeFi bug classes (accounting d
 > ZKsync lesson: $322M TVL + OZ audit + 750K LOC + 5 sessions = 0 findings. Large well-audited bridges are extremely hard.
 
 1. **TVL < $500K** → max payout capped too low for effort
-2. **2+ top-tier audits** (Halborn, ToB, Cyfrin, OpenZeppelin) on simple protocol → bugs already found
+2. **2+ top-tier audits** (Halborn, ToB, Cyfrin, OpenZeppelin) on simple
+   protocol → bugs already found
 3. **Protocol < 500 lines, single A→B→C flow** → minimal attack surface
-4. **Formula**: `max_realistic_payout = min(10% × TVL, program_cap)` — if < $10K, skip
+4. **Formula**: `max_realistic_payout = min(10% × TVL, program_cap)` — if <
+   $10K, skip
 
-**Soft kill:** OZ/ToB/Cyfrin audit on current version + codebase > 500K LOC → expect 40+ hours for maybe 1 finding. Only proceed if bounty floor > $50K AND you have protocol-specific expertise.
+**Soft kill:** OZ/ToB/Cyfrin audit on current version + codebase > 500K LOC →
+expect 40+ hours for maybe 1 finding. Only proceed if bounty floor > $50K AND
+you have protocol-specific expertise.
 
 **Target scoring (go if >= 6/10):**
 
@@ -46,7 +50,8 @@ This single rule explains 19% of all Critical findings.
 
 ### What It Is
 
-Two state variables supposed to stay in sync. One code path updates A but forgets B. Later code reads both and makes decisions based on stale B.
+Two state variables supposed to stay in sync. One code path updates A but
+forgets B. Later code reads both and makes decisions based on stale B.
 
 ```
 Real Value = A - B
@@ -389,7 +394,8 @@ grep -rn "function deposit\|function mint\|function withdraw\|function redeem" c
 - **Single-function**: attacker re-enters same function before state updated
 - **Cross-function**: re-enters a sibling function with stale state
 - **Cross-contract**: re-enters via a callback to another protocol
-- **Read-only**: re-enters a view function that returns stale data used by attacker
+- **Read-only**: re-enters a view function that returns stale data used by
+  attacker
 
 ### Root Cause Pattern
 

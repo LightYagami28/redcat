@@ -8,7 +8,8 @@
 
  Pct-encoded = "%" HEXDIG HEXDIG
 
-Hex case (A-F vs a-f) equivalent. URIs differing only in hex case are equivalent.
+Hex case (A-F vs a-f) equivalent. URIs differing only in hex case are
+equivalent.
 
 ### 2.2. Reserved Characters
 
@@ -16,7 +17,8 @@ Hex case (A-F vs a-f) equivalent. URIs differing only in hex case are equivalent
  Gen-delims = ":" / "/" / "?" / "#" / "[" / "]" / "@"
  Sub-delims = "!" / "$" / "&" / "'" / "(" / ")" / "*" / "+" / "," / ";" / "="
 
-URIs differing by replacement of reserved char w/ pct-encoded octet are **not equivalent**.
+URIs differing by replacement of reserved char w/ pct-encoded octet are **not
+equivalent**.
 
 ### 2.3. Unreserved Characters
 
@@ -53,7 +55,8 @@ Preceded by `//`, terminated by `/`, `?`, `#`, or end.
 
  Userinfo = *( unreserved / pct-encoded / sub-delims / ":" )
 
-`user:password` format deprecated. Userinfo craftable to look like trusted domain (Section 7.6).
+`user:password` format deprecated. Userinfo craftable to look like trusted
+domain (Section 7.6).
 
 #### 3.2.2. Host
 
@@ -75,7 +78,8 @@ Omit port + `:` if empty or scheme default.
  Segment = *pchar
  Pchar = unreserved / pct-encoded / sub-delims / ":" / "@"
 
-Dot-segments (`.` and `..`) for relative reference — removed during resolution (Section 5.2).
+Dot-segments (`.` and `..`) for relative reference — removed during resolution
+(Section 5.2).
 
 ### 3.4. Query
 
@@ -89,7 +93,8 @@ Separated from rest of URI before dereference; processed solely by user agent.
 
 ### 4.2. Relative Reference
 
-Starting w/ 2 slashes = **network-path reference**. Single slash = **absolute-path**. No slash = **relative-path**.
+Starting w/ 2 slashes = **network-path reference**. Single slash =
+**absolute-path**. No slash = **relative-path**.
 
 ## 5.2. Relative Resolution
 
@@ -111,7 +116,8 @@ Input: /a/b/c/./../../g
 Result: /a/g
 ```
 
-`..` cannot change authority. Excess `..` removed: `"../../../../g" = "http://a/g"`.
+`..` cannot change authority. Excess `..` removed: `"../../../../g" =
+"http://a/g"`.
 
 ## 6. Normalization and Comparison
 
@@ -123,11 +129,14 @@ Result: /a/g
 
 ### 7.2. Malicious Construction
 
-Apps must prevent dereference of URI w/ TCP port in well-known range unless protocol compatible. URI w/ pct-encoded octets matching delimiters (e.g., CR/LF) must not decode before transmission.
+Apps must prevent dereference of URI w/ TCP port in well-known range unless
+protocol compatible. URI w/ pct-encoded octets matching delimiters (e.g., CR/LF)
+must not decode before transmission.
 
 ### 7.3. Back-End Transcoding
 
-Split URI into components before decoding. Security checks after decoding. `%00` may need rejection.
+Split URI into components before decoding. Security checks after decoding. `%00`
+may need rejection.
 
 ### 7.4. Rare IP Address Formats
 
@@ -142,7 +151,8 @@ Convert to numeric form for filtering.
 
 ### 7.5. Sensitive Information
 
-Don't put credentials in URI — stored in clear-text bookmarks, logged by intermediaries.
+Don't put credentials in URI — stored in clear-text bookmarks, logged by
+intermediaries.
 
 ### 7.6. Semantic Attacks
 

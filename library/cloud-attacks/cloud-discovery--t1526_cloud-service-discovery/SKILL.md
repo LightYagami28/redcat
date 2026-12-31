@@ -37,17 +37,36 @@ severity_boost: {}
 
 # T1526 Cloud Service Discovery
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## High-Level Description
 
-An adversary may attempt to enumerate the cloud services running on a system after gaining access. These methods can differ from platform-as-a-service (PaaS), to infrastructure-as-a-service (IaaS), or software-as-a-service (SaaS). Many services exist throughout the various cloud providers and can include Continuous Integration and Continuous Delivery (CI/CD), Lambda Functions, Entra ID, etc. They may also include security services, such as AWS GuardDuty and Microsoft Defender for Cloud, and logging services, such as AWS CloudTrail and Google Cloud Audit Logs.
+An adversary may attempt to enumerate the cloud services running on a system
+after gaining access. These methods can differ from platform-as-a-service
+(PaaS), to infrastructure-as-a-service (IaaS), or software-as-a-service (SaaS).
+Many services exist throughout the various cloud providers and can include
+Continuous Integration and Continuous Delivery (CI/CD), Lambda Functions, Entra
+ID, etc. They may also include security services, such as AWS GuardDuty and
+Microsoft Defender for Cloud, and logging services, such as AWS CloudTrail and
+Google Cloud Audit Logs.
 
-Adversaries may attempt to discover information about the services enabled throughout the environment. Azure tools and APIs, such as the Microsoft Graph API and Azure Resource Manager API, can enumerate resources and services, including applications, management groups, resources and policy definitions, and their relationships that are accessible by an identity.
+Adversaries may attempt to discover information about the services enabled
+throughout the environment. Azure tools and APIs, such as the Microsoft Graph
+API and Azure Resource Manager API, can enumerate resources and services,
+including applications, management groups, resources and policy definitions, and
+their relationships that are accessible by an identity.
 
-For example, Stormspotter is an open source tool for enumerating and constructing a graph for Azure resources and services, and Pacu is an open source AWS exploitation framework that supports several methods for discovering cloud services.
+For example, Stormspotter is an open source tool for enumerating and
+constructing a graph for Azure resources and services, and Pacu is an open
+source AWS exploitation framework that supports several methods for discovering
+cloud services.
 
-Adversaries may use the information gained to shape follow-on behaviors, such as targeting data or credentials from enumerated services or evading identified defenses through Disable or Modify Tools or Disable or Modify Cloud Logs.
+Adversaries may use the information gained to shape follow-on behaviors, such as
+targeting data or credentials from enumerated services or evading identified
+defenses through Disable or Modify Tools or Disable or Modify Cloud Logs.
 
 ## Kill Chain Phase
 
@@ -57,7 +76,8 @@ Adversaries may use the information gained to shape follow-on behaviors, such as
 
 ## What to Check
 
-- [ ] Identify if Cloud Service Discovery technique is applicable to target environment
+- [ ] Identify if Cloud Service Discovery technique is applicable to target
+  environment
 - [ ] Check IaaS systems for indicators of Cloud Service Discovery
 - [ ] Check Identity Provider systems for indicators of Cloud Service Discovery
 - [ ] Check Office Suite systems for indicators of Cloud Service Discovery
@@ -67,11 +87,16 @@ Adversaries may use the information gained to shape follow-on behaviors, such as
 
 ### Manual Testing
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Cloud Service Discovery by examining the target platforms (IaaS, Identity Provider, Office Suite).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Cloud Service Discovery by examining the target platforms
+   (IaaS, Identity Provider, Office Suite).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1526 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1526 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 > **Note**: No Atomic Red Team tests available for this technique. See [Atomic Red Team GitHub](https://github.com/redcanaryco/atomic-red-team) for updates.
 
@@ -97,9 +122,12 @@ No specific mitigations documented for this technique.
 
 ## References
 
-- [Azure AD Graph API](https://docs.microsoft.com/en-us/previous-versions/azure/ad/graph/howto/azure-ad-graph-api-operations-overview)
-- [Azure - Resource Manager API](https://docs.microsoft.com/en-us/rest/api/resources/)
+- [Azure AD Graph
+  API](https://docs.microsoft.com/en-us/previous-versions/azure/ad/graph/howto/azure-ad-graph-api-operations-overview)
+- [Azure - Resource Manager
+  API](https://docs.microsoft.com/en-us/rest/api/resources/)
 - [Azure - Stormspotter](https://github.com/Azure/Stormspotter)
 - [GitHub Pacu](https://github.com/RhinoSecurityLabs/pacu)
-- [Atomic Red Team - T1526](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1526)
+- [Atomic Red Team -
+  T1526](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1526)
 - [MITRE ATT&CK - T1526](https://attack.mitre.org/techniques/T1526)

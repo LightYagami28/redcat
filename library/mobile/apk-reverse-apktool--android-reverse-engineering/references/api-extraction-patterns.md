@@ -1,10 +1,12 @@
 # API Extraction Patterns
 
-Patterns and grep commands for finding HTTP API calls in decompiled Android source code.
+Patterns and grep commands for finding HTTP API calls in decompiled Android
+source code.
 
 ## Retrofit
 
-Retrofit is the most common HTTP client in Android apps. API endpoints are declared as annotated interface methods.
+Retrofit is the most common HTTP client in Android apps. API endpoints are
+declared as annotated interface methods.
 
 ### Annotations to search for
 
@@ -35,7 +37,8 @@ public interface ApiService {
 }
 ```
 
-When documenting, capture: HTTP method, path, path parameters, query parameters, request body type, response type, and any static headers.
+When documenting, capture: HTTP method, path, path parameters, query parameters,
+request body type, response type, and any static headers.
 
 ## OkHttp
 
@@ -61,11 +64,13 @@ grep -rn '\.execute()\|\.enqueue(' sources/
 grep -rn 'StringRequest\|JsonObjectRequest\|JsonArrayRequest\|Volley\.newRequestQueue\|RequestQueue' sources/
 ```
 
-Volley requests typically pass the URL as a constructor argument and override `getHeaders()` or `getParams()` for custom headers/parameters.
+Volley requests typically pass the URL as a constructor argument and override
+`getHeaders()` or `getParams()` for custom headers/parameters.
 
 ## Kotlin Coroutines & Flow
 
-Modern Android apps use Kotlin coroutines for async network calls. Retrofit interfaces return `suspend` functions, and repositories expose `Flow`.
+Modern Android apps use Kotlin coroutines for async network calls. Retrofit
+interfaces return `suspend` functions, and repositories expose `Flow`.
 
 ### Coroutines
 
@@ -166,7 +171,8 @@ grep -rn 'Transformations\.map\|Transformations\.switchMap' sources/
 
 ## GraphQL
 
-Apps using GraphQL (often via Apollo) define queries and mutations instead of REST endpoints.
+Apps using GraphQL (often via Apollo) define queries and mutations instead of
+REST endpoints.
 
 ```bash
 # Apollo Client
@@ -222,7 +228,8 @@ grep -rn 'HttpURLConnection\|HttpsURLConnection\|openConnection\|setRequestMetho
 grep -rn 'loadUrl\|evaluateJavascript\|addJavascriptInterface\|WebViewClient\|shouldOverrideUrlLoading' sources/
 ```
 
-WebView-based apps may load API endpoints via JavaScript bridges. Look for `@JavascriptInterface` annotated methods.
+WebView-based apps may load API endpoints via JavaScript bridges. Look for
+`@JavascriptInterface` annotated methods.
 
 ## Hardcoded URLs and Secrets
 
@@ -314,10 +321,13 @@ For each discovered API endpoint, document it using this template:
 ## Search Strategy
 
 1. Start with **base URL constants** — find where the API root is configured
-2. Search for **Retrofit interfaces** — they give the clearest picture of all endpoints
+2. Search for **Retrofit interfaces** — they give the clearest picture of all
+   endpoints
 3. Check **interceptors** — they reveal auth schemes and common headers
-4. Search for **hardcoded URLs** — catch any one-off API calls outside the main client
+4. Search for **hardcoded URLs** — catch any one-off API calls outside the main
+   client
 5. Look for **WebView URLs** — some apps use hybrid web/native approaches
 6. Search for **GraphQL operations** — catch apps using Apollo or similar
 7. Check **WebSocket connections** — find real-time communication endpoints
-8. Run **security patterns** — identify cert pinning, disabled security, and exposed secrets
+8. Run **security patterns** — identify cert pinning, disabled security, and
+   exposed secrets

@@ -51,7 +51,8 @@ for i in range(len(ct)):
     ; encoded payload follows immediately
 ```
 
-Stub size: 29 bytes. Poly-morph the stub before use to avoid byte-level detection.
+Stub size: 29 bytes. Poly-morph the stub before use to avoid byte-level
+detection.
 
 ---
 
@@ -130,13 +131,19 @@ SHR R11, 1          ; R11 still 0x539 (dead, overwritten before use)
 ### CALL-POP preservation rule
 
 Morph **must not** insert instructions between a CALL and its matching POP.
-The rewriter tracks `CALL .next; .next: POP reg` anchor pairs via relocation table.
+The rewriter tracks `CALL .next; .next: POP reg` anchor pairs via relocation
+table.
 
-Anchor detection algorithm: scan for `E8 xx xx xx xx` (CALL rel32, forward) whose target
-byte is `58..5F` (POP reg8) or `REX 58..5F`. Everything from the CALL's return address
-(byte immediately after the CALL opcode) to end of shellcode is the **anchored zone** —
-junk insertion and size-changing transforms are suppressed there. Size-preserving
-transforms (direction-bit swap, XOR↔SUB zeroing) are still applied in the anchored zone.
+Anchor detection algorithm: scan for `E8 xx xx xx xx` (CALL rel32, forward)
+whose target
+byte is `58..5F` (POP reg8) or `REX 58..5F`. Everything from the CALL's return
+address
+(byte immediately after the CALL opcode) to end of shellcode is the **anchored
+zone** —
+junk insertion and size-changing transforms are suppressed there.
+Size-preserving
+transforms (direction-bit swap, XOR↔SUB zeroing) are still applied in the
+anchored zone.
 
 ---
 
@@ -146,7 +153,8 @@ transforms (direction-bit swap, XOR↔SUB zeroing) are still applied in the anch
 
 Targets: `MOV reg, imm64` (10 bytes, REX.W) and `MOV reg, imm32` (5 bytes).
 
-Strategy — work **backwards** from target value, undo random ADD/SUB/XOR operations,
+Strategy — work **backwards** from target value, undo random ADD/SUB/XOR
+operations,
 then emit the resulting chain forward:
 
 ```
@@ -159,14 +167,19 @@ morphed:   PUSHFQ
            POPFQ
 ```
 
-**Why PUSHFQ/POPFQ**: `MOV reg, imm` does NOT modify flags. `ADD`/`SUB`/`XOR` do.
-Without the save/restore wrapper, code that depends on flags set before the original MOV
+**Why PUSHFQ/POPFQ**: `MOV reg, imm` does NOT modify flags. `ADD`/`SUB`/`XOR`
+do.
+Without the save/restore wrapper, code that depends on flags set before the
+original MOV
 could observe changed flags after. PUSHFQ/POPFQ preserves the EFLAGS contract.
 
-Constraint: all random values are sign-extended imm32 (32-bit random → sign-extend to 64)
-so every step encodes as `REX.W + 81 /r imm32` (7 bytes) without needing a 10-byte imm64.
+Constraint: all random values are sign-extended imm32 (32-bit random →
+sign-extend to 64)
+so every step encodes as `REX.W + 81 /r imm32` (7 bytes) without needing a
+10-byte imm64.
 
-Chain length: 3–5 ops for imm64; 2–4 ops for imm32. Chosen uniformly at random per call.
+Chain length: 3–5 ops for imm64; 2–4 ops for imm32. Chosen uniformly at random
+per call.
 
 ---
 
@@ -178,18 +191,22 @@ Chain length: 3–5 ops for imm64; 2–4 ops for imm32. Chosen uniformly at rand
 | `SUB r, r` (mod=11 self-SUB) | `XOR r, r` \| `SUB r, r` | same |
 | `NOP` (0x90) | multi-byte NOP (2/3/4-byte) | no flag effect |
 
-**INC/DEC are NOT swapped with ADD/SUB 1** — `INC`/`DEC` do NOT modify CF, but `ADD`/`SUB`
+**INC/DEC are NOT swapped with ADD/SUB 1** — `INC`/`DEC` do NOT modify CF, but
+`ADD`/`SUB`
 DO. Code like `INC ECX; ADC EAX, 0` relies on CF being unchanged across `INC`.
 
-**`MOV r, 0` is NOT emitted as a zeroing equivalent** — `MOV` does not set flags;
+**`MOV r, 0` is NOT emitted as a zeroing equivalent** — `MOV` does not set
+flags;
 code may rely on ZF/CF being set by the original `XOR r,r` or `SUB r,r`.
 
 ---
 
 #### C. Direction-Bit Swap — `morphDirSwap()`
 
-x86 encodes many register-register ALU ops in two ways: direction bit selects which
-operand is destination. Toggling it + swapping `reg`↔`r/m` in ModRM + swapping `REX.R`↔`REX.B`
+x86 encodes many register-register ALU ops in two ways: direction bit selects
+which
+operand is destination. Toggling it + swapping `reg`↔`r/m` in ModRM + swapping
+`REX.R`↔`REX.B`
 produces a **different byte sequence** for the same instruction.
 
 Pairs (both directions):
@@ -201,7 +218,8 @@ MOV(89↔8B)
 ```
 
 Only applied to `mod=11` (register-register) encodings; size-preserving.
-`TEST (85)`: commutative — swap `reg`↔`r/m` in ModRM (`reg` field is read-only in TEST).
+`TEST (85)`: commutative — swap `reg`↔`r/m` in ModRM (`reg` field is read-only
+in TEST).
 
 ---
 
@@ -219,9 +237,12 @@ Only applied to `mod=11` (register-register) encodings; size-preserving.
 | 7 | `0F 1F 80 00 00 00 00` |
 | 9 | `66 0F 1F 84 00 00 00 00 00` |
 
-**Why only NOPs**: In x86-64, ANY 32-bit register write (e.g. `XCHG r32,r32`, `LEA r32,[r32]`,
-`MOV r32,r32`) zero-extends to 64 bits and **corrupts the upper 32 bits** of the register.
-So-called "safe junk" dummy instructions that clobber registers are NOT safe in 64-bit mode.
+**Why only NOPs**: In x86-64, ANY 32-bit register write (e.g. `XCHG r32,r32`,
+`LEA r32,[r32]`,
+`MOV r32,r32`) zero-extends to 64 bits and **corrupts the upper 32 bits** of the
+register.
+So-called "safe junk" dummy instructions that clobber registers are NOT safe in
+64-bit mode.
 
 Junk is suppressed at: (a) `CALL $+0` return-address targets, (b) anchored zone.
 
@@ -229,7 +250,8 @@ Junk is suppressed at: (a) `CALL $+0` return-address targets, (b) anchored zone.
 
 #### E. Jump Widening + Stabilization
 
-When junk insertion shifts a short-jump target, the displacement may overflow rel8 (-128..+127).
+When junk insertion shifts a short-jump target, the displacement may overflow
+rel8 (-128..+127).
 The engine widens automatically:
 
 - `JMP short (EB xx)` → `JMP near (E9 xx xx xx xx)` (2 bytes → 5 bytes)
@@ -250,8 +272,10 @@ The final output wraps the morphed core:
 ```
 
 - JMP skips the dead zone entirely — the zone is never executed
-- Dead bytes are Intel multi-byte NOPs + `PUSH reg; POP reg` pairs and `MOV r,r` variants
-- Epilog dead trailer appended after last instruction — never reached, changes trailing hash
+- Dead bytes are Intel multi-byte NOPs + `PUSH reg; POP reg` pairs and `MOV r,r`
+  variants
+- Epilog dead trailer appended after last instruction — never reached, changes
+  trailing hash
 
 --- — Mixed Boolean Arithmetic
 
@@ -317,31 +341,39 @@ Taxonomy of metamorphic transforms beyond what ADE Morph currently implements.
 ### 5.1 Register Renaming
 
 Replace all uses of a register with an unused register throughout a function.
-Changes opcode bytes (e.g. `inc eax` vs `inc ebx` differ), defeating byte-level patterns.
+Changes opcode bytes (e.g. `inc eax` vs `inc ebx` differ), defeating byte-level
+patterns.
 
-Constraints: (a) no spill at call boundaries (ABI registers must match); (b) must trace
-liveness across basic blocks to ensure the substituted register is free for the whole region;
-(c) in 64-bit mode, any 32-bit write clears upper 32 bits — renaming within same-width class only.
+Constraints: (a) no spill at call boundaries (ABI registers must match); (b)
+must trace
+liveness across basic blocks to ensure the substituted register is free for the
+whole region;
+(c) in 64-bit mode, any 32-bit write clears upper 32 bits — renaming within
+same-width class only.
 
 ---
 
 ### 5.2 Code Transposition (Instruction Reordering)
 
-Reorder independent instructions within a basic block. Requires dependency analysis:
+Reorder independent instructions within a basic block. Requires dependency
+analysis:
 
 - Build a def-use DAG for the block
 - Any topological sort of the DAG is a valid reordering
 - Conditional jumps and memory stores must anchor the order at block boundaries
 
-SGN (Shikata Ga Nai) uses this on the **decoder stub** itself: the stub is represented as
-a dependency graph so initialization sub-steps that have no ordering constraint are shuffled
+SGN (Shikata Ga Nai) uses this on the **decoder stub** itself: the stub is
+represented as
+a dependency graph so initialization sub-steps that have no ordering constraint
+are shuffled
 per build — producing a unique byte sequence without changing decoder semantics.
 
 ---
 
 ### 5.3 Opaque Predicates
 
-Insert dead branches whose condition is always true or always false but is hard for a static
+Insert dead branches whose condition is always true or always false but is hard
+for a static
 analyzer to resolve:
 
 ```nasm
@@ -361,7 +393,8 @@ Used to insert unreachable code blocks that look real to pattern scanners.
 
 ### 5.4 Memory-Operand Immediate Extraction (breakdev technique)
 
-For instructions like `CMP [mem+SIB], imm32`, extract the immediate into a temp register
+For instructions like `CMP [mem+SIB], imm32`, extract the immediate into a temp
+register
 via arithmetic chain, then use the register-form of the instruction:
 
 ```nasm
@@ -383,21 +416,28 @@ Requires a scratch register that can be saved/restored around the site.
 
 ### 5.5 SMT-Based Equivalence ([m]allotROPism)
 
-Feed instruction semantics to an SMT solver (e.g. Z3). The solver generates all sequences
-that produce the same output state. Produces more diverse substitutions than a static table
+Feed instruction semantics to an SMT solver (e.g. Z3). The solver generates all
+sequences
+that produce the same output state. Produces more diverse substitutions than a
+static table
 but requires offline pre-computation per target ISA subset.
 
-Limitation: solver must be protected from stack-relative addresses (RSP-based values are
-non-constant across instances — any solution containing a hardcoded RSP value is invalid).
+Limitation: solver must be protected from stack-relative addresses (RSP-based
+values are
+non-constant across instances — any solution containing a hardcoded RSP value is
+invalid).
 
 ---
 
 ### 5.6 MetaPHOR-Style Substitution Table
 
 Static table of ~94 semantically equivalent instruction sequences.
-Engine walks instructions sequentially, matches against table rules, random-picks a variant.
-Conditions must be checked before substitution (example: `INC → ADD 1` only valid if CF
-is not depended upon by a downstream consumer — requires simple liveness analysis).
+Engine walks instructions sequentially, matches against table rules,
+random-picks a variant.
+Conditions must be checked before substitution (example: `INC → ADD 1` only
+valid if CF
+is not depended upon by a downstream consumer — requires simple liveness
+analysis).
 
 Common table entries for x86-64:
 

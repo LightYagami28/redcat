@@ -56,25 +56,35 @@ mitre_f3:
 ---
 # Recovering from Ransomware Attack
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
-- After ransomware has encrypted production systems and the decision has been made to recover from backups
-- When building or validating a ransomware recovery runbook before an actual incident
-- After receiving a decryption key (paid ransom or law enforcement provided) and needing to safely decrypt
+- After ransomware has encrypted production systems and the decision has been
+  made to recover from backups
+- When building or validating a ransomware recovery runbook before an actual
+  incident
+- After receiving a decryption key (paid ransom or law enforcement provided) and
+  needing to safely decrypt
 - When partial recovery is needed alongside decryption of remaining systems
 - Conducting a recovery drill to validate RTO commitments
 
-**Do not use** before completing containment and forensic scoping. Premature recovery without understanding the attacker's access and persistence mechanisms risks re-infection.
+**Do not use** before completing containment and forensic scoping. Premature
+recovery without understanding the attacker's access and persistence mechanisms
+risks re-infection.
 
 ## Prerequisites
 
-- Incident declared and containment phase completed (all attacker access severed)
+- Incident declared and containment phase completed (all attacker access
+  severed)
 - Forensic evidence preserved (disk images, memory dumps, network captures)
 - Backup integrity verified (immutable/air-gapped copies confirmed clean)
 - Clean build media available (OS installation media, golden images)
-- Recovery environment prepared (clean network segment isolated from compromised infrastructure)
+- Recovery environment prepared (clean network segment isolated from compromised
+  infrastructure)
 - Recovery priority list documented (Tier 1/2/3 systems in dependency order)
 
 ## Workflow
@@ -284,22 +294,29 @@ Throughout: SOC monitoring on high alert
 
 ## Tools & Systems
 
-- **Veeam Instant Recovery**: Boots VMs directly from backup with near-zero RTO, then live-migrates to production
-- **Microsoft DSRM**: AD-specific recovery mode for restoring domain controllers from backup
-- **DSInternals PowerShell Module**: Validates AD database integrity and identifies compromised credentials post-recovery
-- **Rubrik Instant Recovery**: Mounts backup as live VM in seconds for rapid recovery validation
+- **Veeam Instant Recovery**: Boots VMs directly from backup with near-zero RTO,
+  then live-migrates to production
+- **Microsoft DSRM**: AD-specific recovery mode for restoring domain controllers
+  from backup
+- **DSInternals PowerShell Module**: Validates AD database integrity and
+  identifies compromised credentials post-recovery
+- **Rubrik Instant Recovery**: Mounts backup as live VM in seconds for rapid
+  recovery validation
 - **ClamAV**: Open-source antivirus for scanning backup files before restoration
 
 ## Common Scenarios
 
 ### Scenario: Manufacturing Company Full Recovery After LockBit Attack
 
-**Context**: A manufacturer with 300 servers has 80% of infrastructure encrypted by LockBit. Immutable backups from 48 hours ago are verified clean. Production lines are down, costing $500K/day.
+**Context**: A manufacturer with 300 servers has 80% of infrastructure encrypted
+by LockBit. Immutable backups from 48 hours ago are verified clean. Production
+lines are down, costing $500K/day.
 
 **Approach**:
 
 1. Establish recovery VLAN (10.99.0.0/24) isolated from compromised network
-2. Restore 2 domain controllers from immutable backup using Veeam Instant Recovery (2 hours)
+2. Restore 2 domain controllers from immutable backup using Veeam Instant
+   Recovery (2 hours)
 3. Reset krbtgt password twice with 12-hour gap, reset all admin passwords
 4. Validate AD with dcdiag, scan for Golden Ticket indicators with DSInternals
 5. Restore ERP database (SAP) and verify data consistency (4 hours)
@@ -310,10 +327,14 @@ Throughout: SOC monitoring on high alert
 
 **Pitfalls**:
 
-- Rushing to reconnect systems without validating absence of persistence mechanisms, causing re-infection
-- Restoring from the most recent backup without verifying it predates the compromise (attacker may have poisoned recent backups)
-- Not resetting the krbtgt password twice, allowing attackers to maintain Golden Ticket access
-- Restoring systems in the wrong order (application servers before their database dependencies)
+- Rushing to reconnect systems without validating absence of persistence
+  mechanisms, causing re-infection
+- Restoring from the most recent backup without verifying it predates the
+  compromise (attacker may have poisoned recent backups)
+- Not resetting the krbtgt password twice, allowing attackers to maintain Golden
+  Ticket access
+- Restoring systems in the wrong order (application servers before their
+  database dependencies)
 
 ## Output Format
 

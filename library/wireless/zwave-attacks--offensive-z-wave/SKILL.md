@@ -5,9 +5,15 @@ description: "Z-Wave attack methodology — sniffing with Z-Force / EZ-Wave / RT
 
 # Z-Wave Attacks
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Z-Wave runs in the 800/900 MHz ISM band (US: 908 MHz, EU: 868 MHz). Older networks used the S0 security scheme with a fixed-derivation network key — long-known to be flawed. S2 (mandatory for Z-Wave Plus v2 since 2017) uses ECDH commissioning and is significantly stronger.
+Z-Wave runs in the 800/900 MHz ISM band (US: 908 MHz, EU: 868 MHz). Older
+networks used the S0 security scheme with a fixed-derivation network key —
+long-known to be flawed. S2 (mandatory for Z-Wave Plus v2 since 2017) uses ECDH
+commissioning and is significantly stronger.
 
 ## Quick Workflow
 
@@ -39,11 +45,14 @@ ezwave-sniff -f 908.4MHz -o capture.pcap
 wireshark capture.pcap
 ```
 
-Look for the inclusion phase (controller adding new device) — that's where the network key is exchanged.
+Look for the inclusion phase (controller adding new device) — that's where the
+network key is exchanged.
 
 ## S0 Security Flaw
 
-S0 derives the network key from a fixed all-zero PSK during the inclusion of the first device. That fixed material is well-known — any S0 network you sniff during inclusion can be decrypted offline.
+S0 derives the network key from a fixed all-zero PSK during the inclusion of the
+first device. That fixed material is well-known — any S0 network you sniff
+during inclusion can be decrypted offline.
 
 ```text
 S0 commissioning:
@@ -76,7 +85,8 @@ S2 attack surface is mostly implementation:
 
 ## Replay / Injection on Unauthenticated Nodes
 
-Many low-end Z-Wave devices (older sensors, basic switches) don't enforce S0 or S2 — they accept commands in cleartext.
+Many low-end Z-Wave devices (older sensors, basic switches) don't enforce S0 or
+S2 — they accept commands in cleartext.
 
 ```python
 # scapy-zwave (community fork) for crafted frames
@@ -85,7 +95,8 @@ frame = ZWave(home_id=0x12345678)/ZWaveBasic(set_value=0xff)
 sendp(frame, iface='ezwave0')
 ```
 
-This unlocks doors / switches lights / unarms sensors when the target lacks authentication.
+This unlocks doors / switches lights / unarms sensors when the target lacks
+authentication.
 
 ## Key Brute-Force
 
@@ -102,13 +113,17 @@ Hit rate on production is low; useful only for default-config IoT lab gear.
 
 ## Hub Pivots
 
-Z-Wave devices are typically controlled by a hub (SmartThings, Hubitat, Vera, Home Assistant, Z-Wave JS UI). The hub is a Linux device with the Z-Wave PSK in plaintext storage:
+Z-Wave devices are typically controlled by a hub (SmartThings, Hubitat, Vera,
+Home Assistant, Z-Wave JS UI). The hub is a Linux device with the Z-Wave PSK in
+plaintext storage:
 
-- SmartThings Hub: previously cloud-only credentials; modern v3 stores network key locally
+- SmartThings Hub: previously cloud-only credentials; modern v3 stores network
+  key locally
 - Home Assistant: `~/.homeassistant/zwave_js.json` typically contains keys
 - Hubitat: web UI with default password on older versions
 
-Compromise the hub → walk away with the Z-Wave PSK + every paired device's command authority. See `offensive-iot` for hub firmware extraction.
+Compromise the hub → walk away with the Z-Wave PSK + every paired device's
+command authority. See `offensive-iot` for hub firmware extraction.
 
 ## Engagement Cheatsheet
 
@@ -148,4 +163,5 @@ wireshark cap.pcap   # filter zwave
 - EZ-Wave: github.com/cureHsu/EZ-Wave (HackRF-based)
 - "Z-Force and the Z-Wave Sniffer" — original research
 - Silicon Labs Z-Wave 700-series spec
-- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>
+- Source:
+  <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

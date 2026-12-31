@@ -21,7 +21,8 @@ View the prioritized attack surface for a target.
 
 ## Prerequisites
 
-Run `/recon target.com` first. If no recon data exists, you'll be prompted to run recon.
+Run `/recon target.com` first. If no recon data exists, you'll be prompted to
+run recon.
 
 ## Output
 

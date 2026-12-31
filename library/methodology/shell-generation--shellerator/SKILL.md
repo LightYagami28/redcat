@@ -48,7 +48,9 @@ shellerator -l
 
 ## Supported Languages (examples)
 
-`bash` · `sh` · `python` · `python3` · `perl` · `php` · `ruby` · `powershell` · `netcat` · `java` · `groovy` · `golang` · `lua` · `nodejs` · `socat` · `awk` (actual set depends on upstream data catalog)
+`bash` · `sh` · `python` · `python3` · `perl` · `php` · `ruby` · `powershell` ·
+`netcat` · `java` · `groovy` · `golang` · `lua` · `nodejs` · `socat` · `awk`
+(actual set depends on upstream data catalog)
 
 ## Common Workflows
 

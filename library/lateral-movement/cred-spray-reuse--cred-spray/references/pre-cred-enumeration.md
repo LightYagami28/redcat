@@ -6,7 +6,8 @@
 
 ## Kerbrute 用户枚举
 
-Kerberos 协议对"用户存在"与"用户不存在"返回不同错误码 (`KDC_ERR_PREAUTH_REQUIRED` vs `KDC_ERR_C_PRINCIPAL_UNKNOWN`)，可据此判断账户是否存在。
+Kerberos 协议对"用户存在"与"用户不存在"返回不同错误码 (`KDC_ERR_PREAUTH_REQUIRED` vs
+`KDC_ERR_C_PRINCIPAL_UNKNOWN`)，可据此判断账户是否存在。
 
 ### 基本用法
 
@@ -41,7 +42,8 @@ kerbrute userenum --dc <DC_IP> -d <DOMAIN> users.txt 2>&1 \
 
 ### IPC$ 与 SAMR 协议
 
-Windows 允许通过匿名连接到 `IPC$` (Inter-Process Communication) 共享，再经 SAMR (Security Account Manager Remote) 协议查询域信息。
+Windows 允许通过匿名连接到 `IPC$` (Inter-Process Communication) 共享，再经 SAMR (Security
+Account Manager Remote) 协议查询域信息。
 
 ```bash
 # 测试 Null Session
@@ -260,4 +262,5 @@ kerbrute passwordspray --dc <DC_IP> -d <DOMAIN> valid_users.txt '<PASSWORD>' --d
 | SIEM 告警 | 容易触发 (多个 4625) | 不易触发 |
 | 网络特征 | TCP 445 | TCP/UDP 88 |
 
-**最佳实践**: 优先使用 Kerbrute 进行用户枚举和密码喷洒，仅在需要丰富枚举信息 (共享、策略、描述字段) 时使用 NetExec Null Session。
+**最佳实践**: 优先使用 Kerbrute 进行用户枚举和密码喷洒，仅在需要丰富枚举信息 (共享、策略、描述字段) 时使用 NetExec Null
+Session。

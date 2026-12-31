@@ -37,5 +37,6 @@ When evaluating overprivileged identities:
 ## MFA Bypass Indicators
 
 - User has MFA device enrolled but session created without MFA token
-- AssumeRole from a user principal without MFA condition in the role trust policy
+- AssumeRole from a user principal without MFA condition in the role trust
+  policy
 - Authentication from known VPN/proxy IP combined with no MFA

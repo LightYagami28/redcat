@@ -15,8 +15,10 @@ metadata:
 
 ## ⛔ 深入参考
 
-- Windows Event Log 详细 ID 映射与清除 → [references/windows-eventlog.md](references/windows-eventlog.md)
-- Linux audit/syslog 绕过技术 → [references/linux-log-evasion.md](references/linux-log-evasion.md)
+- Windows Event Log 详细 ID 映射与清除 →
+  [references/windows-eventlog.md](references/windows-eventlog.md)
+- Linux audit/syslog 绕过技术 →
+  [references/linux-log-evasion.md](references/linux-log-evasion.md)
 
 ---
 

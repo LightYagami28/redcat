@@ -2,9 +2,11 @@
 
 ## Phase 1: Pipeline Inventory
 
-1. List all CI/CD pipeline files (.github/workflows/*.yml, .gitlab-ci.yml, Jenkinsfile)
+1. List all CI/CD pipeline files (.github/workflows/*.yml, .gitlab-ci.yml,
+   Jenkinsfile)
 2. Identify all stages, jobs, and steps
-3. List all environment variables defined in pipeline files and CI platform settings
+3. List all environment variables defined in pipeline files and CI platform
+   settings
 
 ## Phase 2: Secrets Scan
 

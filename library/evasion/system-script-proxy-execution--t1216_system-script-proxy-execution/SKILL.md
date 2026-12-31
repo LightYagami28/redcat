@@ -36,7 +36,12 @@ severity_boost:
 
 ## High-Level Description
 
-Adversaries may use trusted scripts, often signed with certificates, to proxy the execution of malicious files. Several Microsoft signed scripts that have been downloaded from Microsoft or are default on Windows installations can be used to proxy execution of other files. This behavior may be abused by adversaries to execute malicious files that could bypass application control and signature validation on systems.
+Adversaries may use trusted scripts, often signed with certificates, to proxy
+the execution of malicious files. Several Microsoft signed scripts that have
+been downloaded from Microsoft or are default on Windows installations can be
+used to proxy execution of other files. This behavior may be abused by
+adversaries to execute malicious files that could bypass application control and
+signature validation on systems.
 
 ## Kill Chain Phase
 
@@ -46,7 +51,8 @@ Adversaries may use trusted scripts, often signed with certificates, to proxy th
 
 ## What to Check
 
-- [ ] Identify if System Script Proxy Execution technique is applicable to target environment
+- [ ] Identify if System Script Proxy Execution technique is applicable to
+  target environment
 - [ ] Check Windows systems for indicators of System Script Proxy Execution
 - [ ] Verify mitigations are bypassed or absent (1 known mitigations)
 - [ ] Assess detection coverage (1 detection strategies)
@@ -55,11 +61,14 @@ Adversaries may use trusted scripts, often signed with certificates, to proxy th
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: SyncAppvPublishingServer Signed Script PowerShell Command Execution
 
-Executes the signed SyncAppvPublishingServer script with options to execute an arbitrary PowerShell command.
+Executes the signed SyncAppvPublishingServer script with options to execute an
+arbitrary PowerShell command.
 Upon execution, calc.exe will be launched.
 
 **Supported Platforms:** windows
@@ -70,7 +79,8 @@ C:\windows\system32\SyncAppvPublishingServer.vbs "\n;#{command_to_execute}"
 
 ### Atomic Test 2: manage-bde.wsf Signed Script Command Execution
 
-Executes the signed manage-bde.wsf script with options to execute an arbitrary command.
+Executes the signed manage-bde.wsf script with options to execute an arbitrary
+command.
 
 **Supported Platforms:** windows
 
@@ -83,17 +93,25 @@ cscript %windir%\System32\manage-bde.wsf
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to System Script Proxy Execution by examining the target platforms (Windows).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to System Script Proxy Execution by examining the target
+   platforms (Windows).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1216 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1216 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1038 Execution Prevention
 
-Certain signed scripts that can be used to execute other programs may not be necessary within a given environment. Use application control configured to block execution of these scripts if they are not required for a given system or network to prevent potential misuse by adversaries.
+Certain signed scripts that can be used to execute other programs may not be
+necessary within a given environment. Use application control configured to
+block execution of these scripts if they are not required for a given system or
+network to prevent potential misuse by adversaries.
 
 ## Detection
 
@@ -113,7 +131,9 @@ Certain signed scripts that can be used to execute other programs may not be nec
 
 ## References
 
-- [GitHub Ultimate AppLocker Bypass List](https://github.com/api0cradle/UltimateAppLockerByPassList)
+- [GitHub Ultimate AppLocker Bypass
+  List](https://github.com/api0cradle/UltimateAppLockerByPassList)
 - [LOLBAS Project](https://github.com/LOLBAS-Project/LOLBAS#criteria)
-- [Atomic Red Team - T1216](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1216)
+- [Atomic Red Team -
+  T1216](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1216)
 - [MITRE ATT&CK - T1216](https://attack.mitre.org/techniques/T1216)

@@ -1,6 +1,8 @@
 # API Extraction Patterns
 
-Patterns and grep commands for finding HTTP API calls in iOS applications. These patterns work on class-dump output, extracted strings, and any source code found in the app bundle.
+Patterns and grep commands for finding HTTP API calls in iOS applications. These
+patterns work on class-dump output, extracted strings, and any source code found
+in the app bundle.
 
 ## URLSession / NSURLSession
 
@@ -393,11 +395,15 @@ For each discovered API endpoint, document it using this template:
 
 ## Search Strategy
 
-1. Start with **strings extraction** — find URLs, API keys, and base URLs in the binary
-2. Search **class-dump headers** — find network service classes and their method signatures
-3. Check **linked frameworks** (`otool -L`) — identify Alamofire, AFNetworking, Moya, Apollo, etc.
+1. Start with **strings extraction** — find URLs, API keys, and base URLs in the
+   binary
+2. Search **class-dump headers** — find network service classes and their method
+   signatures
+3. Check **linked frameworks** (`otool -L`) — identify Alamofire, AFNetworking,
+   Moya, Apollo, etc.
 4. Search for **URLSession usage** — catch any direct Foundation networking
 5. Look for **WKWebView URLs** — some apps use hybrid web/native approaches
 6. Search for **GraphQL operations** — catch apps using Apollo
 7. Check **WebSocket connections** — find real-time communication endpoints
-8. Run **security patterns** — identify ATS config, cert pinning, exposed secrets, jailbreak detection
+8. Run **security patterns** — identify ATS config, cert pinning, exposed
+   secrets, jailbreak detection

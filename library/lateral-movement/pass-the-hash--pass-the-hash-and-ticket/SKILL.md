@@ -20,14 +20,21 @@ license: Apache-2.0
 
 # Pass the Hash (PtH) and Pass the Ticket (PtT)
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## When to Use
 
-- After successfully dumping credentials (SAM, LSASS) on a breached Windows workstation.
-- When attempting to move laterally to a Domain Controller or high-value server without plaintext credentials.
-- During Red Team engagements utilizing compromised NTLM hashes or Kerberos TGT/TGS tickets.
-- When building automated lateral movement chains in tools like Cobalt Strike or Empire.
+- After successfully dumping credentials (SAM, LSASS) on a breached Windows
+  workstation.
+- When attempting to move laterally to a Domain Controller or high-value server
+  without plaintext credentials.
+- During Red Team engagements utilizing compromised NTLM hashes or Kerberos
+  TGT/TGS tickets.
+- When building automated lateral movement chains in tools like Cobalt Strike or
+  Empire.
 
 ## Prerequisites
 
@@ -129,10 +136,17 @@ impacket-wmiexec -k -no-pass dc01.corp.local
 
 ## 🔵 Blue Team Detection & Defense
 
-- **KB2871997 / LSA Protection**: Enable LSA protection (RunAsPPL) to stop Mimikatz from dumping hashes and tickets from LSASS memory.
-- **Disable NTLM**: If the network supports it, disable NTLM entirely forcing the network to on Kerberos, mitigating classic Pass the Hash.
-- **Privileged Access Workstations (PAW)**: Domain Admins should only log in to highly secured PAWs. If an Admin logs into a standard compromised workstation, their Hashes/Tickets are left in memory for attackers to steal. Tiered Administration models prevent this.
-- **Event Logging**: Monitor Windows Event Alerts. PtH often triggers Event ID 4624 (Logon Type 9 - `NewCredentials`). PtT triggers anomalous Kerberos Ticket requests (Event ID 4769).
+- **KB2871997 / LSA Protection**: Enable LSA protection (RunAsPPL) to stop
+  Mimikatz from dumping hashes and tickets from LSASS memory.
+- **Disable NTLM**: If the network supports it, disable NTLM entirely forcing
+  the network to on Kerberos, mitigating classic Pass the Hash.
+- **Privileged Access Workstations (PAW)**: Domain Admins should only log in to
+  highly secured PAWs. If an Admin logs into a standard compromised workstation,
+  their Hashes/Tickets are left in memory for attackers to steal. Tiered
+  Administration models prevent this.
+- **Event Logging**: Monitor Windows Event Alerts. PtH often triggers Event ID
+  4624 (Logon Type 9 - `NewCredentials`). PtT triggers anomalous Kerberos Ticket
+  requests (Event ID 4769).
 
 ## Key Concepts
 
@@ -180,7 +194,9 @@ OPSEC Status: Moderate. WMIexec creates Event ID 4624 Logon Type 3, but bypasses
 
 ## References
 
-- MITRE ATT&CK: [Pass the Hash (T1550.002)](https://attack.mitre.org/techniques/T1550/002/)
-- MITRE ATT&CK: [Pass the Ticket (T1550.003)](https://attack.mitre.org/techniques/T1550/003/)
+- MITRE ATT&CK: [Pass the Hash
+  (T1550.002)](https://attack.mitre.org/techniques/T1550/002/)
+- MITRE ATT&CK: [Pass the Ticket
+  (T1550.003)](https://attack.mitre.org/techniques/T1550/003/)
 - SpecterOps: [Rubeus Documentation](https://github.com/GhostPack/Rubeus)
 - SecureAuth: [Impacket Documentation](https://github.com/fortra/impacket)

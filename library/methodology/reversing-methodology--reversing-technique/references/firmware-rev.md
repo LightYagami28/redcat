@@ -1,6 +1,9 @@
 # Firmware Reverse Engineering Supplement
 
-Load this after `triage.md` when the target is a firmware image, extracted update package, or embedded device filesystem. It focuses on container extraction, filesystem pivots, service startup, web/admin surfaces, and emulation handoff.
+Load this after `triage.md` when the target is a firmware image, extracted
+update package, or embedded device filesystem. It focuses on container
+extraction, filesystem pivots, service startup, web/admin surfaces, and
+emulation handoff.
 
 ## Firmware-first workflow
 
@@ -8,14 +11,18 @@ Load this after `triage.md` when the target is a firmware image, extracted updat
 container scan -> recursive extraction -> filesystem mapping -> startup/persistence review -> embedded binary pivots -> emulation only if needed
 ```
 
-The goal is to spend time where firmware hides value: configs, init scripts, web handlers, keys, and architecture-specific helpers.
+The goal is to spend time where firmware hides value: configs, init scripts, web
+handlers, keys, and architecture-specific helpers.
 
 ## High-value triage questions
 
 1. **Is it a full image, update package, or single partition?**
-2. **What filesystem types are inside?** SquashFS, CramFS, UBIFS, JFFS2, vendor custom.
-3. **Where does boot/startup logic live?** init scripts, rc files, service definitions, watchdogs.
-4. **What is user-facing?** web UI, RPC daemon, CLI utilities, mobile companion protocol.
+2. **What filesystem types are inside?** SquashFS, CramFS, UBIFS, JFFS2, vendor
+   custom.
+3. **Where does boot/startup logic live?** init scripts, rc files, service
+   definitions, watchdogs.
+4. **What is user-facing?** web UI, RPC daemon, CLI utilities, mobile companion
+   protocol.
 
 ## Analysis order that saves time
 
@@ -25,7 +32,8 @@ The goal is to spend time where firmware hides value: configs, init scripts, web
 binwalk -eM firmware.bin -C ./extracted/
 ```
 
-After extraction, map the tree into roles instead of reading everything linearly:
+After extraction, map the tree into roles instead of reading everything
+linearly:
 
 - **startup**: `/etc/init*`, `/etc/rc*`, init scripts, service files
 - **config**: `/etc/config`, `.conf`, `.json`, NVRAM defaults
@@ -74,7 +82,8 @@ Emulation is most useful after you identify:
 - required libraries and helper binaries
 - network services that should listen or call out
 
-Blind emulation first usually turns into yak shaving with serial consoles. Cute yak, wrong day.
+Blind emulation first usually turns into yak shaving with serial consoles. Cute
+yak, wrong day.
 
 ## Firmware-specific checklists
 
@@ -100,8 +109,12 @@ Blind emulation first usually turns into yak shaving with serial consoles. Cute 
 
 ## Common pitfalls
 
-- **Reversing binaries before configs**: firmware logic is often driven by config and init scripts.
-- **Ignoring startup order**: the backdoor daemon may be obvious once boot flow is mapped.
-- **Treating the UI as separate**: web handlers are often thin wrappers over privileged binaries.
+- **Reversing binaries before configs**: firmware logic is often driven by
+  config and init scripts.
+- **Ignoring startup order**: the backdoor daemon may be obvious once boot flow
+  is mapped.
+- **Treating the UI as separate**: web handlers are often thin wrappers over
+  privileged binaries.
 - **Emulating too early**: missing NVRAM, device nodes, or libs will waste time.
-- **Missing update verification**: vendor trust logic is often a higher-value target than the main UI.
+- **Missing update verification**: vendor trust logic is often a higher-value
+  target than the main UI.

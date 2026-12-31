@@ -34,13 +34,22 @@ severity_boost: {}
 
 # T1010 Application Window Discovery
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## High-Level Description
 
-Adversaries may attempt to get a listing of open application windows. Window listings could convey information about how the system is used. For example, information about application windows could be used identify potential data to collect as well as identifying security tooling (Security Software Discovery) to evade.
+Adversaries may attempt to get a listing of open application windows. Window
+listings could convey information about how the system is used. For example,
+information about application windows could be used identify potential data to
+collect as well as identifying security tooling (Security Software Discovery) to
+evade.
 
-Adversaries typically abuse system features for this type of enumeration. For example, they may gather information through native system features such as Command and Scripting Interpreter commands and Native API functions.
+Adversaries typically abuse system features for this type of enumeration. For
+example, they may gather information through native system features such as
+Command and Scripting Interpreter commands and Native API functions.
 
 ## Kill Chain Phase
 
@@ -50,7 +59,8 @@ Adversaries typically abuse system features for this type of enumeration. For ex
 
 ## What to Check
 
-- [ ] Identify if Application Window Discovery technique is applicable to target environment
+- [ ] Identify if Application Window Discovery technique is applicable to target
+  environment
 - [ ] Check Linux systems for indicators of Application Window Discovery
 - [ ] Check Windows systems for indicators of Application Window Discovery
 - [ ] Check macOS systems for indicators of Application Window Discovery
@@ -60,13 +70,18 @@ Adversaries typically abuse system features for this type of enumeration. For ex
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: List Process Main Windows - C# .NET
 
-Compiles and executes C# code to list main window titles associated with each process.
+Compiles and executes C# code to list main window titles associated with each
+process.
 
-Upon successful execution, powershell will download the .cs from the Atomic Red Team repo, and cmd.exe will compile and execute T1010.exe. Upon T1010.exe execution, expected output will be via stdout.
+Upon successful execution, powershell will download the .cs from the Atomic Red
+Team repo, and cmd.exe will compile and execute T1010.exe. Upon T1010.exe
+execution, expected output will be via stdout.
 
 **Supported Platforms:** windows
 
@@ -83,11 +98,16 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe -out:#{output_file_name} "
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Application Window Discovery by examining the target platforms (Linux, Windows, macOS).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Application Window Discovery by examining the target platforms
+   (Linux, Windows, macOS).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1010 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1010 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -111,7 +131,10 @@ No specific mitigations documented for this technique.
 
 ## References
 
-- [ESET Grandoreiro April 2020](https://www.welivesecurity.com/2020/04/28/grandoreiro-how-engorged-can-exe-get/)
-- [Prevailion DarkWatchman 2021](https://web.archive.org/web/20220629230035/https://www.prevailion.com/darkwatchman-new-fileless-techniques/)
-- [Atomic Red Team - T1010](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1010)
+- [ESET Grandoreiro April
+  2020](https://www.welivesecurity.com/2020/04/28/grandoreiro-how-engorged-can-exe-get/)
+- [Prevailion DarkWatchman
+  2021](https://web.archive.org/web/20220629230035/https://www.prevailion.com/darkwatchman-new-fileless-techniques/)
+- [Atomic Red Team -
+  T1010](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1010)
 - [MITRE ATT&CK - T1010](https://attack.mitre.org/techniques/T1010)

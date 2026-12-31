@@ -1,34 +1,46 @@
 # Local Credential Harvesting (LSASS / SAM / DPAPI)
 
-ATT&CK: T1003.001 (LSASS Memory), T1003.002 (Security Account Manager), T1003.004 (LSA Secrets),
-T1003.005 (Cached Domain Credentials), T1555.003 (Credentials from Web Browsers),
-T1555.004 (Windows Credential Manager / DPAPI). CWE-522 (Insufficiently Protected Credentials),
+ATT&CK: T1003.001 (LSASS Memory), T1003.002 (Security Account Manager),
+T1003.004 (LSA Secrets),
+T1003.005 (Cached Domain Credentials), T1555.003 (Credentials from Web
+Browsers),
+T1555.004 (Windows Credential Manager / DPAPI). CWE-522 (Insufficiently
+Protected Credentials),
 CWE-256 (Plaintext Storage of a Password).
 
 ## Theory / Mechanism
 
-After SYSTEM/admin, harvest local secrets to fuel lateral movement: cleartext passwords / NTLM /
-Kerberos keys in **LSASS** memory; password hashes in the **SAM** hive (+ `SYSTEM` for the boot key);
-LSA secrets / cached domain creds; and **DPAPI**-protected vault entries, browser logins and WiFi
-keys. Each method exposes a *different* detection surface — choose by what the EDR watches and whether
+After SYSTEM/admin, harvest local secrets to fuel lateral movement: cleartext
+passwords / NTLM /
+Kerberos keys in **LSASS** memory; password hashes in the **SAM** hive (+
+`SYSTEM` for the boot key);
+LSA secrets / cached domain creds; and **DPAPI**-protected vault entries,
+browser logins and WiFi
+keys. Each method exposes a *different* detection surface — choose by what the
+EDR watches and whether
 LSASS is protected (`RunAsPPL`).
 
 ## Modern 2024-2026 currency (verified)
 
-- **comsvcs.dll MiniDump (LOLBin)**: `rundll32 comsvcs.dll, MiniDump <pid> <path> full` — both binaries
+- **comsvcs.dll MiniDump (LOLBin)**: `rundll32 comsvcs.dll, MiniDump <pid>
+  <path> full` — both binaries
   are MS-signed, but it is a high-fidelity alert (Splunk/AMSI flag the cmdline). The PATH arg cannot be
   quoted → no spaces (use a short path / no-space directory).
-- **PssCaptureSnapshot (stealthier)**: snapshot LSASS with `PssCaptureSnapshot` (needs a handle via
+- **PssCaptureSnapshot (stealthier)**: snapshot LSASS with `PssCaptureSnapshot`
+  (needs a handle via
   `OpenProcess`/handle-dup with `PROCESS_DUP_HANDLE`) then `MiniDumpWriteDump` over the *snapshot*, not
   the live process — avoids the direct-read race and some EDR heuristics. Elastic ships a 2025 rule for
   two successive accesses to two LSASS instances by one process.
-- **Direct-syscall / handle-dup tooling**: `nanodump` (BOF) builds the minidump in memory with
+- **Direct-syscall / handle-dup tooling**: `nanodump` (BOF) builds the minidump
+  in memory with
   configurable syscalls + handle duplication, can write an invalid signature to defeat scanners, and
   exfil without touching disk. `Dumpert`/`SysWhispers` bypass userland API hooks.
-- **PPL / RunAsPPL**: if `RunAsPPL=1`, userland dumps fail; bypass via BYOVD (EDRSandblast strips PPL),
+- **PPL / RunAsPPL**: if `RunAsPPL=1`, userland dumps fail; bypass via BYOVD
+  (EDRSandblast strips PPL),
   `PPLFault`/`GodFault` (driverless), or mimikatz `!+` / `!processprotect`.
 - **VSS shadow copy** for SAM/SYSTEM/NTDS without locking live hives.
-- `pypykatz` (pure-Python, off-host) parses minidumps without running mimikatz on the target.
+- `pypykatz` (pure-Python, off-host) parses minidumps without running mimikatz
+  on the target.
 
 ## Complete working commands
 
@@ -105,8 +117,10 @@ mimikatz # lsadump::cache          :: MSCACHEv2 (mscash2) — hashcat -m 2100
 cmdkey /list                       :: enumerate stored Windows credentials (no plaintext)
 ```
 
-The PssCaptureSnapshot → MiniDumpWriteDump path (handle-dup, snapshot, dump from the clone) is the
-stealthier LSASS acquisition — use nanodump's snapshot mode or an equivalent loader; parse off-host.
+The PssCaptureSnapshot → MiniDumpWriteDump path (handle-dup, snapshot, dump from
+the clone) is the
+stealthier LSASS acquisition — use nanodump's snapshot mode or an equivalent
+loader; parse off-host.
 
 ## Detection
 
@@ -138,25 +152,35 @@ detection:
 level: high
 ```
 
-IOCs: handle to `lsass.exe` with `PROCESS_VM_READ`/`PROCESS_DUP_HANDLE`; `comsvcs`+`MiniDump`
-cmdline; `.dmp` files (esp. literal `lsass.dmp`); `reg save HKLM\SAM`; `vssadmin create shadow`;
-reads of `\Microsoft\Protect\*` masterkeys and `\Credentials\*` blobs; 4672 SeDebug then LSASS access.
+IOCs: handle to `lsass.exe` with `PROCESS_VM_READ`/`PROCESS_DUP_HANDLE`;
+`comsvcs`+`MiniDump`
+cmdline; `.dmp` files (esp. literal `lsass.dmp`); `reg save HKLM\SAM`; `vssadmin
+create shadow`;
+reads of `\Microsoft\Protect\*` masterkeys and `\Credentials\*` blobs; 4672
+SeDebug then LSASS access.
 
 ## OPSEC
 
-- Avoid the literal name `lsass.dmp` and avoid running mimikatz on-target — **dump on-host, parse
+- Avoid the literal name `lsass.dmp` and avoid running mimikatz on-target —
+  **dump on-host, parse
   off-host** (pypykatz). Prefer snapshot/handle-dup over `OpenProcess(lsass, VM_READ)` which is the
   most-watched access pattern.
-- `RunAsPPL=1`? userland dumps fail — pivot to BYOVD/`GodFault` (kernel-byovd.md) before dumping.
-- VSS: **delete the shadow copy** and the exported hives after copying. comsvcs MiniDump is a near-
+- `RunAsPPL=1`? userland dumps fail — pivot to BYOVD/`GodFault`
+  (kernel-byovd.md) before dumping.
+- VSS: **delete the shadow copy** and the exported hives after copying. comsvcs
+  MiniDump is a near-
   certain alert on modern EDR — only use when nothing stealthier is available.
-- DPAPI: decrypt off-host with the masterkey or the domain backup key; touch only the target user's
+- DPAPI: decrypt off-host with the masterkey or the domain backup key; touch
+  only the target user's
   blobs to minimize file-access telemetry. Clean up all dump/hive artifacts on exit.
 
 ## References
 
-- Deep Instinct — "LSASS Memory Dumps are Stealthier than Ever"; Elastic — PssCaptureSnapshot
+- Deep Instinct — "LSASS Memory Dumps are Stealthier than Ever"; Elastic —
+  PssCaptureSnapshot
   detection rules (2025 update)
-- Splunk Security Content — "Dump LSASS via comsvcs DLL"; SOC Investigation — LSASS dumping vs logs
-- helpsystems/fortra & S3cur3Th1sSh1t — nanodump; skelsec/pypykatz; gentilkiwi/mimikatz (dpapi/lsadump)
+- Splunk Security Content — "Dump LSASS via comsvcs DLL"; SOC Investigation —
+  LSASS dumping vs logs
+- helpsystems/fortra & S3cur3Th1sSh1t — nanodump; skelsec/pypykatz;
+  gentilkiwi/mimikatz (dpapi/lsadump)
 - yo-yo-yo-jbo/dumping_lsass — survey of LSASS dump methods

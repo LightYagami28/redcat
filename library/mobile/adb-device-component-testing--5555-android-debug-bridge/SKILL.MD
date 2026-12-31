@@ -7,7 +7,8 @@ description: Android Debug Bridge (ADB) pentesting and exploitation. Use this sk
 
 Google how to solve the problem before giving up.
 
-A comprehensive guide for security testing Android devices via ADB, covering connection, enumeration, exploitation, and post-exploitation techniques.
+A comprehensive guide for security testing Android devices via ADB, covering
+connection, enumeration, exploitation, and post-exploitation techniques.
 
 ## When to Use This Skill
 
@@ -36,7 +37,8 @@ adb root || true               # Works on eng/userdebug/insecure builds, many em
 
 ### Classic TCP Mode (Port 5555)
 
-The historical default for ADB over TCP. Common on engineering builds, emulators, IoT devices, and misconfigured production devices.
+The historical default for ADB over TCP. Common on engineering builds,
+emulators, IoT devices, and misconfigured production devices.
 
 ```bash
 adb connect <ip>:5555
@@ -45,7 +47,8 @@ adb connect <ip>               # 5555 is default
 
 ### Wireless Debugging (Android 11+)
 
-Modern Android uses TLS-protected wireless debugging with device-side pairing and mDNS discovery. Ports are dynamic.
+Modern Android uses TLS-protected wireless debugging with device-side pairing
+and mDNS discovery. Ports are dynamic.
 
 ```bash
 # On the device: Developer options -> Wireless debugging -> Pair device with pairing code
@@ -61,7 +64,8 @@ adb connect <device_ip>:<conn_port>
 - `_adb-tls-connect._tcp` - paired connect service
 - `_adb._tcp` - legacy/plain ADB
 
-If mDNS is filtered, classic USB-assisted enabling may still work on some builds: `adb tcpip 5555` then `adb connect <ip>:5555` (until reboot).
+If mDNS is filtered, classic USB-assisted enabling may still work on some
+builds: `adb tcpip 5555` then `adb connect <ip>:5555` (until reboot).
 
 ## Initial Enumeration
 
@@ -74,15 +78,20 @@ id; getenforce; getprop ro.build.type ro.product.model ro.build.fingerprint
 Key properties to check:
 
 - `ro.debuggable` - Is the device in debug mode?
-- `ro.build.type` - user, userdebug, or eng (eng/userdebug often have weaker security)
+- `ro.build.type` - user, userdebug, or eng (eng/userdebug often have weaker
+  security)
 - `ro.adb.secure` - Does ADB require authentication?
 - `ro.secure` - General security level
 - `service.adb.tcp.port` - Current ADB TCP port
 
 ### Authentication Considerations
 
-- If the device enforces ADB authentication (`ro.adb.secure=1`), you'll need to be pre-authorized (USB RSA auth) or use Android 11+ Wireless debugging pairing (requires a one-time code displayed on the device).
-- Some vendor images, engineering/userdebug builds, emulators, TVs, STBs, and development kits expose adbd without auth or with adbd running as root. In those cases, you'll typically land directly in a shell or root shell.
+- If the device enforces ADB authentication (`ro.adb.secure=1`), you'll need to
+  be pre-authorized (USB RSA auth) or use Android 11+ Wireless debugging pairing
+  (requires a one-time code displayed on the device).
+- Some vendor images, engineering/userdebug builds, emulators, TVs, STBs, and
+  development kits expose adbd without auth or with adbd running as root. In
+  those cases, you'll typically land directly in a shell or root shell.
 
 ## Data Enumeration and Extraction
 
@@ -134,7 +143,9 @@ adb shell am broadcast -a <action>               # Send broadcast
 
 ## Port Forwarding and Pivoting
 
-ADB can forward local ports to device ports and vice versa, even without root. This is useful to access services bound locally on the device or to expose attacker services to the device.
+ADB can forward local ports to device ports and vice versa, even without root.
+This is useful to access services bound locally on the device or to expose
+attacker services to the device.
 
 ### Forward Host to Device
 
@@ -173,8 +184,10 @@ Defenders should assume any reachable adbd (TCP) is critical risk:
 
 - Disable ADB and Wireless debugging when not needed
 - Revoke USB debugging authorizations in Developer options
-- Ensure network policy blocks inbound TCP/5555 and mDNS-based ADB discovery on untrusted segments
-- Monitor for mDNS records `_adb._tcp`, `_adb-tls-connect._tcp`, `_adb-tls-pairing._tcp` on corporate networks
+- Ensure network policy blocks inbound TCP/5555 and mDNS-based ADB discovery on
+  untrusted segments
+- Monitor for mDNS records `_adb._tcp`, `_adb-tls-connect._tcp`,
+  `_adb-tls-pairing._tcp` on corporate networks
 - Alert on unexpected 5555 listeners
 
 ### Disable ADB on Devices Under Your Control
@@ -204,5 +217,7 @@ port:5555 product:"Android Debug Bridge"
 
 ## References
 
-- [Android Developers – Android Debug Bridge (adb)](https://developer.android.com/studio/command-line/adb)
-- [AOSP – ADB over Wi‑Fi, pairing and mDNS service names](https://android.googlesource.com/platform/packages/modules/adb/+/refs/tags/android-vts-15.0_r2/docs/dev/adb_wifi.md)
+- [Android Developers – Android Debug Bridge
+  (adb)](https://developer.android.com/studio/command-line/adb)
+- [AOSP – ADB over Wi‑Fi, pairing and mDNS service
+  names](https://android.googlesource.com/platform/packages/modules/adb/+/refs/tags/android-vts-15.0_r2/docs/dev/adb_wifi.md)

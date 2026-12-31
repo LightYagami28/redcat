@@ -22,8 +22,10 @@ tail -80 /tmp/sqlmap_output.log
 
 ## 深入参考
 
-- tamper 脚本速查表 → [references/tamper-reference.md](references/tamper-reference.md)
-- 高级用法详细命令（OS Shell/文件读写/二次注入/性能调优） → [references/advanced-usage.md](references/advanced-usage.md)
+- tamper 脚本速查表 →
+  [references/tamper-reference.md](references/tamper-reference.md)
+- 高级用法详细命令（OS Shell/文件读写/二次注入/性能调优） →
+  [references/advanced-usage.md](references/advanced-usage.md)
 
 ---
 

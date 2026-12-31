@@ -88,7 +88,8 @@ AI 必须以下列结构输出 Checklist（不许省略，不许总结）：
 
 1. **未做 CHECK-1 到 CHECK-4 的完整复述**，直接调用任何 MCP 工具
 2. **跳过 reverse-agent 案例库速查**，对库里已有的站点重新从零分析
-3. **最终方案使用 Playwright/Camoufox 过反爬挑战获取 cookie**（反例：浏览器过 RS 412 拿 NfBCSins2OywS 然后硬编码）
+3. **最终方案使用 Playwright/Camoufox 过反爬挑战获取 cookie**（反例：浏览器过 RS 412 拿 NfBCSins2OywS
+   然后硬编码）
 4. **关键业务 cookie 从浏览器抓包硬编码到最终代码里**（反例：抖音 __ac_signature 手抓写入 headers.json）
 
 跳过 Checklist 本身就是违反红线 1。
@@ -120,7 +121,8 @@ AI 必须以下列结构输出 Checklist（不许省略，不许总结）：
 
 ## HttpOnly Cookie 抓取（v1.1 新增 — gap-2）
 
-JS 上下文（`document.cookie` / `evaluate_script`）**永远**拿不到 HttpOnly cookie。但 99% 的站点把核心登录 cookie 设成 HttpOnly：
+JS 上下文（`document.cookie` / `evaluate_script`）**永远**拿不到 HttpOnly cookie。但 99%
+的站点把核心登录 cookie 设成 HttpOnly：
 
 | 站点 | HttpOnly cookie |
 | --- | --- |
@@ -132,7 +134,8 @@ JS 上下文（`document.cookie` / `evaluate_script`）**永远**拿不到 HttpO
 **唯一可靠的抓法**：
 
 1. 触发任意一个**成功的 200 请求**（即 step 2 里的 `/user/me` 那一次）
-2. 从 chrome-devtools MCP / js-reverse MCP 的 `get_network_request(reqid)` 抠 Request Headers → cookie 字段
+2. 从 chrome-devtools MCP / js-reverse MCP 的 `get_network_request(reqid)` 抠
+   Request Headers → cookie 字段
 3. **整段** Cookie string 都存下来（包括看上去无用的 ets / acw_tc / loadts —— 这些可能是签名摘要的输入）
 
 存档时按 schema 分类：
@@ -177,7 +180,8 @@ JS 上下文（`document.cookie` / `evaluate_script`）**永远**拿不到 HttpO
 > - Cursor / Cline 用下划线 → `mcp__reverse_skill__signatures_list`
 > - 看会话最初的 system message 里 `mcp__*` 列表确认。文档示例统一用下划线只是为了可读，**实际调用要按 host 实测**。
 
-本 skill 设计为协调三个 MCP server 协作。每个 server **能不能用、装没装** 由用户的宿主配置决定 —— 你按当前 host 暴露的 `mcp__*__*` 工具实际情况来调。
+本 skill 设计为协调三个 MCP server 协作。每个 server **能不能用、装没装** 由用户的宿主配置决定 —— 你按当前 host 暴露的
+`mcp__*__*` 工具实际情况来调。
 
 ### reverse-agent（本 skill 主体，必装）
 
@@ -217,7 +221,8 @@ JS 上下文（`document.cookie` / `evaluate_script`）**永远**拿不到 HttpO
 | **`camoufox_tool_atlas`** | **列 camoufox 的 36 工具全表（8 组：browser_control / interact_probe / script_analysis / hooking / network / storage / jsvmp_env_patch / engine_trace）** |
 | **`mcp_stack_recommendation`** | **按目标 URL + antibot_signals 推荐 MCP 套餐（tier 1-4：reverse-skill 单飞 / +chrome-devtools / +js-reverse / +camoufox-reverse）** |
 
-启动方式：`python /abs/path/reverse-engineering-skill/mcp/server.py`（host 配置见 config-examples/）
+启动方式：`python /abs/path/reverse-engineering-skill/mcp/server.py`（host 配置见
+config-examples/）
 
 ### js-reverse-mcp（可选，Chrome 调试器）
 
@@ -369,14 +374,16 @@ JS 上下文（`document.cookie` / `evaluate_script`）**永远**拿不到 HttpO
 
 **工具路径**：
 
-- ✅ `camoufox.instrumentation(action='install', mode='ast')` + `camoufox.hook_jsvmp_interpreter(mode='transparent')`
+- ✅ `camoufox.instrumentation(action='install', mode='ast')` +
+  `camoufox.hook_jsvmp_interpreter(mode='transparent')`
 - ❌ 禁用 `camoufox.hook_jsvmp_interpreter(mode='proxy')`（会破坏签名）
 
 **首选最终方案**：`sdenv` 纯 Node.js 补环境
 
 ### 行为型反爬（参数签名 + 拦截器）
 
-**识别**：HTTP 200 正常加载；加载 `webmssdk` / `byted_acrawler`；签名参数 X-Bogus / X-Gnarly / a_bogus / X-S
+**识别**：HTTP 200 正常加载；加载 `webmssdk` / `byted_acrawler`；签名参数 X-Bogus / X-Gnarly /
+a_bogus / X-S
 
 **典型平台**：TikTok / 抖音 / 字节系 Web 端
 
@@ -416,14 +423,19 @@ JS 上下文（`document.cookie` / `evaluate_script`）**永远**拿不到 HttpO
 
 ### 路径 A：算法追踪（四板斧）
 
-1. **Hook 出入口**：`inject_hook_preset("xhr", persistent=True)` + `inject_hook_preset("crypto")` → 关联 I/O 推签名公式
-2. **插桩解释器**：`search_code(keyword='switch')` 定位 dispatch；`hook_jsvmp_interpreter(mode='proxy', trackProps=True)`
+1. **Hook 出入口**：`inject_hook_preset("xhr", persistent=True)` +
+   `inject_hook_preset("crypto")` → 关联 I/O 推签名公式
+2. **插桩解释器**：`search_code(keyword='switch')` 定位
+   dispatch；`hook_jsvmp_interpreter(mode='proxy', trackProps=True)`
 3. **日志分析**：`instrumentation(action='log')` + 反向追踪法（从签名值反搜首次出现位置）
-4. **源码级插桩**：`instrumentation(action='install', mode='ast', tag='vmp1')` → reload → `log(tag_filter='vmp1', type_filter='tap_get')` 拿环境属性 top 30，`type_filter='tap_method'` 拿方法 top 30
+4. **源码级插桩**：`instrumentation(action='install', mode='ast', tag='vmp1')` →
+   reload → `log(tag_filter='vmp1', type_filter='tap_get')` 拿环境属性 top
+   30，`type_filter='tap_method'` 拿方法 top 30
 
 ### 路径 B：环境伪装（六步法）
 
-1. Camoufox 中分批 `evaluate_js` 采集真实环境（navigator / screen+window / document+performance+toString / DOM+Canvas+WebGL+Audio）
+1. Camoufox 中分批 `evaluate_js` 采集真实环境（navigator / screen+window /
+   document+performance+toString / DOM+Canvas+WebGL+Audio）
 2. jsdom 中运行**完全相同**的采集代码
 3. 逐项 diff，按检测影响分级（致命/高危/中危）
 4. 编写 `patchEnvironment()` 全量修复，核心：
@@ -435,7 +447,8 @@ JS 上下文（`document.cookie` / `evaluate_script`）**永远**拿不到 HttpO
 
 #### 路径 B 加速：camoufox-reverse 引擎层属性追踪（如装）
 
-如果用户装了 [camoufox-reverse 定制版](https://github.com/WhiteNightShadow/camoufox-reverse)（C++ 引擎层 patch）：
+如果用户装了 [camoufox-reverse
+定制版](https://github.com/WhiteNightShadow/camoufox-reverse)（C++ 引擎层 patch）：
 
 ```
 launch_browser(enable_trace=True) → navigate(url)
@@ -453,10 +466,12 @@ launch_browser(enable_trace=True) → navigate(url)
 
 1. **任务理解**：明确分析目标（哪些参数、目标数据）+ 接口分析（URL/Method/Headers/Params/Body/签名特征）
 2. **浏览器搭建**：
-   - 优先用 camoufox-reverse-mcp 的 `launch_browser(headless=false, enable_trace=true)`
+   - 优先用 camoufox-reverse-mcp 的 `launch_browser(headless=false,
+     enable_trace=true)`
    - 没有 camoufox-reverse-mcp 就用 js-reverse-mcp 的 `new_page(url=...)`
    - 都没有 → 让用户提供本地 .js 文件，走 reverse-agent 的 `analyze.text` 静态分析
-3. **Cookie 写入**（如有）：拆分格式 → `cookies(action='set', cookies_list=[...])` → `reload()` → `evaluate_js("document.cookie")` 验证
+3. **Cookie 写入**（如有）：拆分格式 → `cookies(action='set', cookies_list=[...])` →
+   `reload()` → `evaluate_js("document.cookie")` 验证
 4. **项目目录**：以目标网站命名建立 `config/ utils/ main.{js,py} README.md`
 
 ### Phase 1：目标侦察
@@ -606,57 +621,98 @@ Hook 验证:
 
 ## 经验法则（22 条，每次都用）
 
-1. **反爬类型识别是 Phase 0 的 Phase 0**：不加 hook 先 navigate，看 redirect_chain + initial_status + 加载 JS，按三分法判断。先判类型再选工具
+1. **反爬类型识别是 Phase 0 的 Phase 0**：不加 hook 先 navigate，看 redirect_chain +
+   initial_status + 加载 JS，按三分法判断。先判类型再选工具
 2. **协议优先 = 最终代码不依赖浏览器**：无 X11 Docker 里跑 24 小时能否稳定，能就合规
 3. **案例库命中优先**：reverse-agent 案例库直接复用，不要从零分析
-4. **Hook 必须在 SDK 加载前安装**：`instrumentation(action='reload')` 让 Hook 先于 SDK 生效；否则 SDK 保存的是 Hook 前的引用
-5. **JSVMP 寄存器数是分叉判断依据**：`u[xxx]: x(offset, t, this, arguments, 0, N)` 中的 N 是函数指纹
+4. **Hook 必须在 SDK 加载前安装**：`instrumentation(action='reload')` 让 Hook 先于 SDK 生效；否则
+   SDK 保存的是 Hook 前的引用
+5. **JSVMP 寄存器数是分叉判断依据**：`u[xxx]: x(offset, t, this, arguments, 0, N)` 中的 N
+   是函数指纹
 6. **环境补丁前必须确认签名函数入口**：否则可能补大量环境后发现入口错了
 7. **case 中的"可验证事实清单"是经验资产**：列出最小可验证事实，下次同站升级时逐条核对找出"哪些变了"
 8. **verify_signer_offline 是协议代码的 unit test**：N 个真实样本离线验证，字符级定位首偏差点；每次改完代码先跑一次
 9. **想放弃时先回查案例库与 common-pitfalls**：绝大多数"想放弃"的场景是踩了已知反模式或漏读了相似 case
-10. **命中案例后必须精读踩坑记录并内化为约束**：案例的核心价值是踩坑记录和站点风格，不是代码。Phase 1-5 仍然正常走，但 Phase 4 编码时每个实现决策必须回查
+10. **命中案例后必须精读踩坑记录并内化为约束**：案例的核心价值是踩坑记录和站点风格，不是代码。Phase 1-5 仍然正常走，但 Phase 4
+    编码时每个实现决策必须回查
 11. **JSVMP 先选路径再动手**：识别到 JSVMP 后先判断走路径 A 还是路径 B，不要默认走三板斧
 12. **JSVMP 中 String.fromCharCode 是高频信号**：VM 解释器大量使用字符编码构造字符串
 13. **签名不一致时逐环节对比**：原始输入 → 拼接字符串 → 时间戳 → 随机串 → 中间摘要 → 最终密文，找第一个偏差点
-14. **Python execjs 复用 context**：编译一次 `ctx = execjs.compile(js_code)` 后多次 `ctx.call()`
+14. **Python execjs 复用 context**：编译一次 `ctx = execjs.compile(js_code)` 后多次
+    `ctx.call()`
 15. **Hook 必须持久化 + 防覆盖**：`persistent=True` + `non_overridable=True` 防页面 JS 覆盖
-16. **search_code 大文件指定 url**：JSVMP 200KB+，必须 `search_code(keyword, script_url=url)`
+16. **search_code 大文件指定 url**：JSVMP 200KB+，必须 `search_code(keyword,
+    script_url=url)`
 17. **compare_env 是补环境起点**：先采集浏览器基准 → 再 evaluate_js 分批细粒度 → 与 jsdom 逐项 diff
 18. **JSVMP 环境伪装优先于算法追踪**：JSVMP 是签名黑箱且可在 jsdom 中加载执行 → 优先路径 B，比追字节码快 10 倍
-19. **Function.prototype.toString 是 jsdom 第一杀手**：jsdom 所有 DOM 方法的 toString() 暴露真实 JS，必须 WeakSet + 实例级覆写 + 源码正则三层防御
-20. **环境对比要分批采集**：单次 evaluate_js 太长会报错，分 4-5 批（navigator / screen+window / document+performance+toString / DOM+Canvas+WebGL+Audio）
+19. **Function.prototype.toString 是 jsdom 第一杀手**：jsdom 所有 DOM 方法的 toString()
+    暴露真实 JS，必须 WeakSet + 实例级覆写 + 源码正则三层防御
+20. **环境对比要分批采集**：单次 evaluate_js 太长会报错，分 4-5 批（navigator / screen+window /
+    document+performance+toString / DOM+Canvas+WebGL+Audio）
 21. **jsdom 补丁必须在 JSVMP 加载前完成**：XHR Hook 安装顺序决定能否截获最终 URL
-22. **evaluate_js 必须 IIFE 包装 + 显式 return 对象**：`(() => { ...; return {key: value}; })()`。顶层 var/let/const 报 "expected expression"；返回 undefined/不可序列化报 "JSON.parse: unexpected character"
+22. **evaluate_js 必须 IIFE 包装 + 显式 return 对象**：`(() => { ...; return {key:
+    value}; })()`。顶层 var/let/const 报 "expected expression"；返回 undefined/不可序列化报
+    "JSON.parse: unexpected character"
 
 ### v1.1 新增（实战 gap 回填）
 
- 1. **轴拦截器不劫持原生 fetch / XHR**：站点用 axios 时签名拦截器装在 instance 上，**不**劫持 `window.fetch` / `XMLHttpRequest.prototype`。直接 `fetch()` 缺签名头 → 500。要 hook 真实业务请求：(a) 全局劫持 XHR.prototype.send 看 setRequestHeader，或 (b) 找到那个 axios 实例 + interceptors.request.use
- 2. **找到全局 sign 函数 ≠ 找到生产签名**：必须比对实际 Network 抓包的 `x-s`/`x-bogus` 前缀和长度。前缀对不上 → 站点在灰度多套签名（小红书 sign_new(XYW_) vs sign_old(XYS_)），要找的是**生产那一套**
- 3. **签名跟实时 cookie 绑定**：完整重放（相同 path/body + 真实 headers）应该 60 秒内重发**两次**测稳定。第二次失败 → 签名跟 `acw_tc`/`websectiga` 等单次 Set-Cookie 强绑定，Python 还原时必须每次重签
- 4. **Phase 1 装 hook 前先扫 window 找配置对象**：很多站点把 `signIncludesUrl` / 域名映射 / 拦截规则放在 `window.*config*` / `window.anti_*` / `window.__*intercept*__` 类全局上。一行 `Object.keys(window).filter(k=>/config|sign|intercept|hijack/i.test(k))` 能省 30 分钟摸接口
- 5. **登录态判定只看 `code==0` 回包**：UI 元素 / localStorage / cookie 名字都可能误导。触发一次 `/user/me` 类接口，看 response.code 是真相
- 6. **HttpOnly cookie 只能从 Network 面板抠**：`document.cookie` 不暴露 `web_session`/`sessionid`/`SESSDATA`。任意 200 请求的 Request Headers 里有完整 Cookie 字符串
+ 1. **轴拦截器不劫持原生 fetch / XHR**：站点用 axios 时签名拦截器装在 instance 上，**不**劫持
+    `window.fetch` / `XMLHttpRequest.prototype`。直接 `fetch()` 缺签名头 → 500。要 hook
+    真实业务请求：(a) 全局劫持 XHR.prototype.send 看 setRequestHeader，或 (b) 找到那个 axios 实例 +
+    interceptors.request.use
+ 2. **找到全局 sign 函数 ≠ 找到生产签名**：必须比对实际 Network 抓包的 `x-s`/`x-bogus` 前缀和长度。前缀对不上 →
+    站点在灰度多套签名（小红书 sign_new(XYW_) vs sign_old(XYS_)），要找的是**生产那一套**
+ 3. **签名跟实时 cookie 绑定**：完整重放（相同 path/body + 真实 headers）应该 60 秒内重发**两次**测稳定。第二次失败
+    → 签名跟 `acw_tc`/`websectiga` 等单次 Set-Cookie 强绑定，Python 还原时必须每次重签
+ 4. **Phase 1 装 hook 前先扫 window 找配置对象**：很多站点把 `signIncludesUrl` / 域名映射 / 拦截规则放在
+    `window.*config*` / `window.anti_*` / `window.__*intercept*__` 类全局上。一行
+    `Object.keys(window).filter(k=>/config|sign|intercept|hijack/i.test(k))` 能省
+    30 分钟摸接口
+ 5. **登录态判定只看 `code==0` 回包**：UI 元素 / localStorage / cookie 名字都可能误导。触发一次
+    `/user/me` 类接口，看 response.code 是真相
+ 6. **HttpOnly cookie 只能从 Network 面板抠**：`document.cookie` 不暴露
+    `web_session`/`sessionid`/`SESSDATA`。任意 200 请求的 Request Headers 里有完整 Cookie
+    字符串
 
 ### v1.2 新增（小红书案例 gap 回填）
 
- 1. **localStorage 跟 cookie 一样重要，持久化时一起 dump**：很多站点（小红书 / 抖音）签名输入混着 cookie + localStorage 关键 key（`b1` 设备指纹 / `dsllt` 时间戳 / `p1` ABTest），单 dump cookie 会漏。Phase 0 cookie 持久化时**同时**调 `Object.keys(localStorage)` 筛选 ≤500 字节的 key 全存到 `config/storage.json`
- 2. **异步加载的 chunk 函数要尽早 hook**：x-rap-param 这类签名常在 `async/xxxx.js` 里（按需加载），如果 hook 晚于 chunk import → 抓不到首次调用。Phase 1 装 hook 前**先看一遍** `Network → JS` panel 找 `async/*.js` 命名的请求，必要时 `set_breakpoint_on_text` 拦在 chunk 加载点
- 3. **接口"成功"≠返回真实数据**：大绿书重放完整 x-s + x-s-common 返回 `500 jarvis-gateway create invoker failed` 不是后端宕机，是网关签名校验前置 reject。看到这种格式的 500 → 想到签名/cookie 链路问题，而不是后端 bug
- 4. **签名字段映射要分"动态性"**：把每个 ef/P 字段标 "静/半静/动" 三档（参考案例 cases/_template.md），下次站点升级排查 diff 时直接照表对，5 分钟定位变更项
- 5. **decoy 函数 + 真实函数共存是常态**：站点灰度新签名时**两套同时挂在 window 上**，前缀不同（`XYW_` vs `XYS_`）。比对"window 函数返回"和"axios 拦截器实际发的 header"，前缀对不上 → 你找的是 decoy
+ 1. **localStorage 跟 cookie 一样重要，持久化时一起 dump**：很多站点（小红书 / 抖音）签名输入混着 cookie +
+    localStorage 关键 key（`b1` 设备指纹 / `dsllt` 时间戳 / `p1` ABTest），单 dump cookie
+    会漏。Phase 0 cookie 持久化时**同时**调 `Object.keys(localStorage)` 筛选 ≤500 字节的 key
+    全存到 `config/storage.json`
+ 2. **异步加载的 chunk 函数要尽早 hook**：x-rap-param 这类签名常在 `async/xxxx.js` 里（按需加载），如果
+    hook 晚于 chunk import → 抓不到首次调用。Phase 1 装 hook 前**先看一遍** `Network → JS` panel
+    找 `async/*.js` 命名的请求，必要时 `set_breakpoint_on_text` 拦在 chunk 加载点
+ 3. **接口"成功"≠返回真实数据**：大绿书重放完整 x-s + x-s-common 返回 `500 jarvis-gateway create
+    invoker failed` 不是后端宕机，是网关签名校验前置 reject。看到这种格式的 500 → 想到签名/cookie 链路问题，而不是后端
+    bug
+ 4. **签名字段映射要分"动态性"**：把每个 ef/P 字段标 "静/半静/动" 三档（参考案例 cases/_template.md），下次站点升级排查
+    diff 时直接照表对，5 分钟定位变更项
+ 5. **decoy 函数 + 真实函数共存是常态**：站点灰度新签名时**两套同时挂在 window 上**，前缀不同（`XYW_` vs
+    `XYS_`）。比对"window 函数返回"和"axios 拦截器实际发的 header"，前缀对不上 → 你找的是 decoy
 
  6. **Phase 4 工作流：补环境必经 → 纯算法选做 → 浏览器 oracle 违规**
-    - **顺序**：探测拿到样本 → **Step 1** 抠 sign 函数 + 它的闭包依赖 → **Step 2** 写最小 stub（navigator / document / localStorage / sessionStorage / window）→ **Step 3** Node `vm.runInContext` 跑通，输出与浏览器抓包 **byte-for-byte 一致** → **Step 4** PyExecJS / py_mini_racer 包到 Python 端到端 → **Step 5** 拿 Step 2/3 的"环境到底读了什么"日志，尝试逐步纯算翻译
+    - **顺序**：探测拿到样本 → **Step 1** 抠 sign 函数 + 它的闭包依赖 → **Step 2** 写最小
+      stub（navigator / document / localStorage / sessionStorage / window）→
+      **Step 3** Node `vm.runInContext` 跑通，输出与浏览器抓包 **byte-for-byte 一致** →
+      **Step 4** PyExecJS / py_mini_racer 包到 Python 端到端 → **Step 5** 拿 Step 2/3
+      的"环境到底读了什么"日志，尝试逐步纯算翻译
     - **补环境是基础**：必经站。不会补环境就不算把这个签名"拿下"，因为站点更新算法时你没有可执行的 baseline 去 diff
-    - **纯算法是奖励**：能纯算最好（性能高、零依赖、Docker 24h 跑得稳），但**纯不动不丢人** —— JSVMP / 控制流平坦化 / 算法跟 DOM 真实属性绑定的情况，停在 PyExecJS 也是合规终点
-    - **浏览器 oracle 是探测脚手架**：Phase 0-3 用 chrome-devtools / camoufox 调 `window.signFn()` 拿真实样本 OK；写进 Phase 4 最终代码 = 违反红线 3
+    - **纯算法是奖励**：能纯算最好（性能高、零依赖、Docker 24h 跑得稳），但**纯不动不丢人** —— JSVMP / 控制流平坦化 /
+      算法跟 DOM 真实属性绑定的情况，停在 PyExecJS 也是合规终点
+    - **浏览器 oracle 是探测脚手架**：Phase 0-3 用 chrome-devtools / camoufox 调
+      `window.signFn()` 拿真实样本 OK；写进 Phase 4 最终代码 = 违反红线 3
 
 ### v1.5 新增（xhs Phase 4 Step 1 实战 gap 回填）
 
- 1. **placeholder-first 开发模式 = 桥架构跑通 + 算法占位** —— Phase 4 启动时不要等 Step 1 抠完 sign 再写 Python 桥。先写一个 `placeholder` signer（返回 `XYS_PLACEHOLDER_<ts>_<hint>` 这种带输入摘要的假值），让 stub.js + utils/sign.py + verify.py + main.py 整条流水线**先跑通**，再回头攻 Step 1。理由：
-    - 流水线 bug 跟算法 bug 必须解耦才能定位（PyExecJS 顶层 `this` 是 undefined / JSON 序列化 separator / GBK 编码 / content-length 错位 这些都不是算法问题）
-    - verify.py 在 placeholder 期会全 0 fail 但 first_divergence 仍能区分样本，证明 sample input 喂对了
+ 1. **placeholder-first 开发模式 = 桥架构跑通 + 算法占位** —— Phase 4 启动时不要等 Step 1 抠完 sign
+    再写 Python 桥。先写一个 `placeholder` signer（返回 `XYS_PLACEHOLDER_<ts>_<hint>`
+    这种带输入摘要的假值），让 stub.js + utils/sign.py + verify.py + main.py
+    整条流水线**先跑通**，再回头攻 Step 1。理由：
+    - 流水线 bug 跟算法 bug 必须解耦才能定位（PyExecJS 顶层 `this` 是 undefined / JSON 序列化
+      separator / GBK 编码 / content-length 错位 这些都不是算法问题）
+    - verify.py 在 placeholder 期会全 0 fail 但 first_divergence 仍能区分样本，证明 sample
+      input 喂对了
     - 别人接手时 `python verify.py` 0 报错 = 桥路 OK，剩下就是单点替换 sign-source.js
 
  2. **RAP / JSVMP hijacker 接管的精确度**：不要默认 "RAP 把 XHR 全包了"。逐函数探针：
@@ -672,15 +728,26 @@ Hook 验证:
 
     Hook setRequestHeader 抓不到请求时, 不是 Hook 装晚了, 而是 RAP 走 send 整体替换不调 setRequestHeader。改 hook send / 直接 patch trampoline 入口。
 
- 3. **multi-trampoline 共存 = 多套签名兼容**：复杂站点常有 2-3 套 trampoline 同时挂 window（`_sabo_*` vs `_ace_*` vs `_0x*`），分别产不同前缀（`XYS_` vs `XYW_`），且**只有其中一套是生产用的**。Step 1 攻路径选型：
-    - **先按字节码体积排难度**: `_0x*` 静态混淆 < `_ace_*` 小 trampoline < `_sabo_*` 大字节码 VM (10x 难度)
-    - **小的优先抠**: 即使可能是 decoy, 也先 babel AST 反混淆小的, 拿到原型 → 直接 fetch 调试接口看后端接不接受 XYW_ 输入。如果接受 = 绕过 Sanji = 一天工作量变两小时
-    - **大的留到最后**: 字节码 VM (e.g. xhs Sanji 360KB) 只在小的都不通时才上, 用 chrome-devtools 在 dispatcher 处断点 dump 字节码 + handler 表, 写小型 JS VM 反推
+ 3. **multi-trampoline 共存 = 多套签名兼容**：复杂站点常有 2-3 套 trampoline 同时挂
+    window（`_sabo_*` vs `_ace_*` vs `_0x*`），分别产不同前缀（`XYS_` vs
+    `XYW_`），且**只有其中一套是生产用的**。Step 1 攻路径选型：
+    - **先按字节码体积排难度**: `_0x*` 静态混淆 < `_ace_*` 小 trampoline < `_sabo_*` 大字节码 VM
+      (10x 难度)
+    - **小的优先抠**: 即使可能是 decoy, 也先 babel AST 反混淆小的, 拿到原型 → 直接 fetch 调试接口看后端接不接受
+      XYW_ 输入。如果接受 = 绕过 Sanji = 一天工作量变两小时
+    - **大的留到最后**: 字节码 VM (e.g. xhs Sanji 360KB) 只在小的都不通时才上, 用 chrome-devtools 在
+      dispatcher 处断点 dump 字节码 + handler 表, 写小型 JS VM 反推
 
  4. **dump webpack chunk 三规矩**：
-    - **不用 save_script_source / get_script_source** (js-reverse-mcp 跟 chrome-devtools-mcp 抢 user-data-dir, 同时挂会 launchPersistentContext failed)。改用 chrome-devtools-mcp 的 `evaluate_script` + `fetch(chunkUrl)` 一次性把所有 chunk 拉全, 或者直接 `curl` 走 CDN
-    - **chunk URL 是带 hash 的 immutable**: `library-axios.1c2d8386.js`, 站点重 build 会换 hash。重 dump 时先去浏览器 Network 抓最新 hash, 再批量下
-    - **检查 sourceMappingURL**: chunk 末尾常有 `//# sourceMappingURL=<COS bucket URL>.map`, 90% 是 private bucket (403), 但极个别站会忘关公网 ACL → 直接拿到原始未压缩源码, 跳过整个 AST 反混淆。值得花 30 秒试一下
+    - **不用 save_script_source / get_script_source** (js-reverse-mcp 跟
+      chrome-devtools-mcp 抢 user-data-dir, 同时挂会 launchPersistentContext
+      failed)。改用 chrome-devtools-mcp 的 `evaluate_script` + `fetch(chunkUrl)`
+      一次性把所有 chunk 拉全, 或者直接 `curl` 走 CDN
+    - **chunk URL 是带 hash 的 immutable**: `library-axios.1c2d8386.js`, 站点重 build
+      会换 hash。重 dump 时先去浏览器 Network 抓最新 hash, 再批量下
+    - **检查 sourceMappingURL**: chunk 末尾常有 `//# sourceMappingURL=<COS bucket
+      URL>.map`, 90% 是 private bucket (403), 但极个别站会忘关公网 ACL → 直接拿到原始未压缩源码, 跳过整个
+      AST 反混淆。值得花 30 秒试一下
 
 ---
 
@@ -755,7 +822,8 @@ Hook 验证:
          → 真挺不动就停在 PyExecJS, 整个 chunk + stub 打包跑, 合规出口
 ```
 
-**红线复述（v1.5 补）**: Step 1 哪一档攻通了, 后面就用哪一档的输出装进 sign-source.js, 不要"为了纯算"硬翻字节码 — Rule 34 已经明确停在 PyExecJS 是合规的。
+**红线复述（v1.5 补）**: Step 1 哪一档攻通了, 后面就用哪一档的输出装进 sign-source.js, 不要"为了纯算"硬翻字节码 —
+Rule 34 已经明确停在 PyExecJS 是合规的。
 
 ### 一句话决策树
 
@@ -782,9 +850,12 @@ verify 5/5 ✅ → 进 Step 6: algo_translate_hint
 
 ### 红线复述
 
-- **Rule 9**：stub.js 必须是 env_patch_minimize 输出的最小集 + 手工补 5 个明知必须的字段，**不要**复制 jsdom 全套
-- **Rule 21**：补环境必须在 signer 加载前完成 —— scaffold 生成的 runner.js 已经把 stub 准备好再 `vm.runInContext(SIGN_SRC)`
-- **Rule 34**：纯算翻译失败不丢人；翻译时往 sign 函数里塞 `if (env.navigator.userAgent.includes('Headless'))` 类检测是违反红线 3 的浏览器残留
+- **Rule 9**：stub.js 必须是 env_patch_minimize 输出的最小集 + 手工补 5 个明知必须的字段，**不要**复制
+  jsdom 全套
+- **Rule 21**：补环境必须在 signer 加载前完成 —— scaffold 生成的 runner.js 已经把 stub 准备好再
+  `vm.runInContext(SIGN_SRC)`
+- **Rule 34**：纯算翻译失败不丢人；翻译时往 sign 函数里塞 `if
+  (env.navigator.userAgent.includes('Headless'))` 类检测是违反红线 3 的浏览器残留
 
 ---
 
@@ -809,7 +880,8 @@ claude mcp add js-reverse npx js-reverse-mcp
 }
 ```
 
-强反爬站点（CF Turnstile / DataDome / FingerprintJS）加 `--cloak`：先 `npx cloakbrowser install` 一次性下载 ~200MB 二进制，再配 `"args": ["js-reverse-mcp", "--cloak"]`。
+强反爬站点（CF Turnstile / DataDome / FingerprintJS）加 `--cloak`：先 `npx cloakbrowser
+install` 一次性下载 ~200MB 二进制，再配 `"args": ["js-reverse-mcp", "--cloak"]`。
 
 ### 装 camoufox-reverse-mcp（需要 JSVMP 分析 / 环境伪装时）
 
@@ -839,7 +911,8 @@ pip install camoufox-reverse-mcp
 }
 ```
 
-可选定制版浏览器（C++ 引擎层属性追踪）：<https://github.com/WhiteNightShadow/camoufox-reverse/releases>
+可选定制版浏览器（C++
+引擎层属性追踪）：<https://github.com/WhiteNightShadow/camoufox-reverse/releases>
 
 ### 三家同时挂
 
@@ -853,7 +926,8 @@ pip install camoufox-reverse-mcp
 }
 ```
 
-用 `reverse mcp install-config <host>` 拿到 reverse-agent 部分的配置片段（claude-desktop / claude-code / cursor / cline）；其它两家按上面手贴。
+用 `reverse mcp install-config <host>` 拿到 reverse-agent 部分的配置片段（claude-desktop /
+claude-code / cursor / cline）；其它两家按上面手贴。
 
 ---
 

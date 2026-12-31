@@ -1,10 +1,12 @@
 # ADAPT
 
-Generate ideas by asking what can be copied, borrowed, or adapted from other contexts.
+Generate ideas by asking what can be copied, borrowed, or adapted from other
+contexts.
 
 ## Instructions
 
-Look for successful patterns, approaches, or solutions from other industries, products, time periods, or contexts that could be adapted here.
+Look for successful patterns, approaches, or solutions from other industries,
+products, time periods, or contexts that could be adapted here.
 
 ### Output Format
 

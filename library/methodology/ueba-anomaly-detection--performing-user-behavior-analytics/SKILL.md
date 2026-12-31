@@ -34,22 +34,29 @@ mitre_attack:
 ---
 # Performing User Behavior Analytics
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
 Use this skill when:
 
-- SOC teams need to detect compromised accounts through abnormal authentication patterns
-- Insider threat programs require behavioral monitoring beyond rule-based detection
+- SOC teams need to detect compromised accounts through abnormal authentication
+  patterns
+- Insider threat programs require behavioral monitoring beyond rule-based
+  detection
 - Impossible travel or geographic anomalies indicate credential compromise
 - Privileged account monitoring requires baseline deviation detection
 
-**Do not use** as the sole basis for disciplinary action — UEBA findings are indicators requiring investigation, not proof of malicious intent.
+**Do not use** as the sole basis for disciplinary action — UEBA findings are
+indicators requiring investigation, not proof of malicious intent.
 
 ## Prerequisites
 
-- SIEM with 30+ days of authentication and access log history for baseline creation
+- SIEM with 30+ days of authentication and access log history for baseline
+  creation
 - VPN, O365, and Active Directory authentication logs normalized to CIM
 - GeoIP database (MaxMind GeoLite2) for location-based anomaly detection
 - Identity enrichment data (department, role, manager, typical work hours)
@@ -82,7 +89,8 @@ earliest=-30d latest=-1d
 
 ### Step 2: Detect Impossible Travel
 
-Identify logins from geographically distant locations within impossible timeframes:
+Identify logins from geographically distant locations within impossible
+timeframes:
 
 ```spl
 index=auth sourcetype IN ("o365:management:activity", "vpn_logs")
@@ -228,18 +236,27 @@ Aggregate all UEBA signals into a composite risk score:
 
 ## Tools & Systems
 
-- **Splunk UBA**: Dedicated User Behavior Analytics module integrating with Splunk ES for ML-driven anomaly detection
-- **Microsoft Sentinel UEBA**: Built-in UEBA capability in Azure Sentinel with entity pages and investigation graphs
-- **Exabeam Advanced Analytics**: Standalone UEBA platform with session stitching and automatic timeline creation
-- **Securonix**: Cloud-native SIEM/UEBA with pre-built behavioral models for insider threat detection
+- **Splunk UBA**: Dedicated User Behavior Analytics module integrating with
+  Splunk ES for ML-driven anomaly detection
+- **Microsoft Sentinel UEBA**: Built-in UEBA capability in Azure Sentinel with
+  entity pages and investigation graphs
+- **Exabeam Advanced Analytics**: Standalone UEBA platform with session
+  stitching and automatic timeline creation
+- **Securonix**: Cloud-native SIEM/UEBA with pre-built behavioral models for
+  insider threat detection
 
 ## Common Scenarios
 
-- **Compromised Account**: Impossible travel + off-hours login + unusual app access = likely credential compromise
-- **Insider Data Theft**: Employee accessing 10x normal file volume in notice period before departure
-- **Privilege Escalation Abuse**: Admin account used from unusual location accessing systems outside normal scope
-- **Shared Account Detection**: Service account logging in from multiple geographies simultaneously
-- **Dormant Account Reactivation**: Account with no activity for 90+ days suddenly performing privileged operations
+- **Compromised Account**: Impossible travel + off-hours login + unusual app
+  access = likely credential compromise
+- **Insider Data Theft**: Employee accessing 10x normal file volume in notice
+  period before departure
+- **Privilege Escalation Abuse**: Admin account used from unusual location
+  accessing systems outside normal scope
+- **Shared Account Detection**: Service account logging in from multiple
+  geographies simultaneously
+- **Dormant Account Reactivation**: Account with no activity for 90+ days
+  suddenly performing privileged operations
 
 ## Output Format
 

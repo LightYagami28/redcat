@@ -2,7 +2,8 @@
 
 ## Purpose
 
-Build a coherent narrative by correlating scan data, protocol logs, and packet evidence.
+Build a coherent narrative by correlating scan data, protocol logs, and packet
+evidence.
 
 ## 1) Normalize first
 
@@ -12,9 +13,11 @@ Build a coherent narrative by correlating scan data, protocol logs, and packet e
 
 ## 2) Correlation primitives
 
-- Endpoint tuple: source IP, source port, destination IP, destination port, protocol.
+- Endpoint tuple: source IP, source port, destination IP, destination port,
+  protocol.
 - Session key: sensor UID/flow key where available.
-- Protocol context: DNS query-answer pair, HTTP request-response pair, TLS handshake context.
+- Protocol context: DNS query-answer pair, HTTP request-response pair, TLS
+  handshake context.
 
 ## 3) Recommended correlation sequence
 
@@ -28,12 +31,15 @@ Build a coherent narrative by correlating scan data, protocol logs, and packet e
 
 - DNS query → resolved IPs → outbound TLS/HTTP sessions.
 - Suspicious cert/SNI fingerprint → peer set with same handshake traits.
-- High-volume transfer session → corresponding host/service exposure and timeline.
+- High-volume transfer session → corresponding host/service exposure and
+  timeline.
 
 ## 5) Contradiction handling
 
-- If scan says closed but logs show connection, mark timing mismatch and re-check collection windows.
-- If metadata suggests anomaly but packet evidence is missing, downgrade confidence and request additional collection.
+- If scan says closed but logs show connection, mark timing mismatch and
+  re-check collection windows.
+- If metadata suggests anomaly but packet evidence is missing, downgrade
+  confidence and request additional collection.
 - Keep alternative hypotheses visible until disproven.
 
 ## 6) Output format

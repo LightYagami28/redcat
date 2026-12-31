@@ -1,6 +1,8 @@
 # Scanning
 
-Scan a project directory for vulnerable dependencies. Generates an SBOM, extracts PURLs, and queries the VulnCheck API (or local offline indices) for known CVEs.
+Scan a project directory for vulnerable dependencies. Generates an SBOM,
+extracts PURLs, and queries the VulnCheck API (or local offline indices) for
+known CVEs.
 
 ## Quick reference
 
@@ -39,7 +41,8 @@ vulncheck scan . --offline --offline-meta --json           # air-gapped (see off
 {"schema_version": 1, "sbom_only": true, "sbom_output_file": "sbom.json"}
 ```
 
-Both stdout streams are pure JSON — the taskin progress TUI is auto-suppressed in JSON mode. No `jq` cleanup needed.
+Both stdout streams are pure JSON — the taskin progress TUI is auto-suppressed
+in JSON mode. No `jq` cleanup needed.
 
 ## Flags worth knowing
 
@@ -57,8 +60,10 @@ Both stdout streams are pure JSON — the taskin progress TUI is auto-suppressed
 | `--warn-on-index` | Warn instead of failing when a required offline index isn't cached. |
 | `--disable-ui` | Alias for `--no-interactive` (kept for backwards compatibility). |
 
-For the full flag list run `vulncheck scan --help` or `vulncheck commands | jq '.root.subcommands[] | select(.name=="scan") | .flags'`.
+For the full flag list run `vulncheck scan --help` or `vulncheck commands | jq
+'.root.subcommands[] | select(.name=="scan") | .flags'`.
 
 ## Cancellation
 
-`Ctrl-C` (or `SIGTERM`) cancels an in-flight scan cleanly. Partial output files are removed. Exit code is `130`.
+`Ctrl-C` (or `SIGTERM`) cancels an in-flight scan cleanly. Partial output files
+are removed. Exit code is `130`.

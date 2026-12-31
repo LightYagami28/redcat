@@ -23,7 +23,10 @@ triggers:
 
 # Cloud & Infrastructure OSINT
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > Sub-skill of `offensive-osint`. Load `osint-methodology` for pipeline and triage context.
 > Authorized targets only.
@@ -32,25 +35,35 @@ triggers:
 
 ## BEHAVIORAL CONTRACT
 
-**When triggered:** Cloud-native service fingerprinting, Kubernetes/container exposure, CI/CD platform exposure, TLS deep audit, or container registry leak hunting is needed.
+**When triggered:** Cloud-native service fingerprinting, Kubernetes/container
+exposure, CI/CD platform exposure, TLS deep audit, or container registry leak
+hunting is needed.
 
 **Execute:**
 
-1. For each discovered subdomain/IP, match against cloud-native URL patterns (§1). Classify provider and service type.
+1. For each discovered subdomain/IP, match against cloud-native URL patterns
+   (§1). Classify provider and service type.
 2. Check public-vs-auth-required on each cloud function endpoint (HEAD/GET).
-3. For K8s/container exposure: probe ports from §2 table (Docker 2375/2376, kubelet 10250, etcd 2379, K8s API 6443/8443). Anonymous access = CRITICAL.
+3. For K8s/container exposure: probe ports from §2 table (Docker 2375/2376,
+   kubelet 10250, etcd 2379, K8s API 6443/8443). Anonymous access = CRITICAL.
 4. Check CI/CD platforms (§3) for unauthenticated access.
 5. Run TLS deep audit (§4) on every HTTPS endpoint in scope.
 6. Check public container registries (§2) for target-owned images.
 7. For each finding, emit per `osint-methodology` §3 schema.
 
-**Output:** Infrastructure findings with provider, service type, auth posture, severity. All per `osint-methodology` §3 schema.
+**Output:** Infrastructure findings with provider, service type, auth posture,
+severity. All per `osint-methodology` §3 schema.
 
-**Severity rules:** Inline per section tables. Docker API unencrypted = CRITICAL. Open kubelet = CRITICAL. Open etcd = CRITICAL. K8s API anonymous = HIGH. TLS 1.0/1.1 = MEDIUM.
+**Severity rules:** Inline per section tables. Docker API unencrypted =
+CRITICAL. Open kubelet = CRITICAL. Open etcd = CRITICAL. K8s API anonymous =
+HIGH. TLS 1.0/1.1 = MEDIUM.
 
-**Gating rules:** Active port probing is HIGH detectability — confirm authorization. Container image pulls generate logs — note detectability.
+**Gating rules:** Active port probing is HIGH detectability — confirm
+authorization. Container image pulls generate logs — note detectability.
 
-**Chain to:** Feed discovered cloud endpoints to `web-surface` for HTTP checks. Feed K8s findings to `analysis-and-reporting` for attack-path hints. For ASN/BGP lookups, use `recon-asset-discovery`.
+**Chain to:** Feed discovered cloud endpoints to `web-surface` for HTTP checks.
+Feed K8s findings to `analysis-and-reporting` for attack-path hints. For ASN/BGP
+lookups, use `recon-asset-discovery`.
 
 ---
 
@@ -82,8 +95,10 @@ triggers:
 
 - Confirm public vs auth-required (HEAD / GET).
 - Check CORS posture.
-- Lambda Function URLs / Cloud Run / Cloud Functions: anonymous invocation = HIGH finding.
-- Static + functions hybrids (Vercel/Netlify): function paths usually `/api/*`; enumerate via JS extraction.
+- Lambda Function URLs / Cloud Run / Cloud Functions: anonymous invocation =
+  HIGH finding.
+- Static + functions hybrids (Vercel/Netlify): function paths usually `/api/*`;
+  enumerate via JS extraction.
 
 ---
 
@@ -213,9 +228,14 @@ shodan search "http.favicon.hash:<hash>" --fields ip_str,port,org
 Follow the shared run-contract instructions in `../_shared/run-contract.md`.
 
 - Contract skill identifier: `cloud-and-infra`.
-- Consume `skill_request` version 1 and produce `skill_result` version 1 when participating in an Outrider run.
-- Use evidence IDs for all claims; do not cite unregistered local paths as claim evidence.
+- Consume `skill_request` version 1 and produce `skill_result` version 1 when
+  participating in an Outrider run.
+- Use evidence IDs for all claims; do not cite unregistered local paths as claim
+  evidence.
 - Discoveries are observations and do not expand scope or approval.
-- Do not claim final finding validation; use `finding_candidate` only when a human-reviewed candidate should be handed off.
-- Do not directly edit `manifest.json`, `scope.yaml`, `run.jsonl`, `evidence.jsonl`, or `approvals.jsonl`.
-- Use policy-gated MCP with the explicit `run_dir`; the Python control layer and MCP boundary must reevaluate current controls.
+- Do not claim final finding validation; use `finding_candidate` only when a
+  human-reviewed candidate should be handed off.
+- Do not directly edit `manifest.json`, `scope.yaml`, `run.jsonl`,
+  `evidence.jsonl`, or `approvals.jsonl`.
+- Use policy-gated MCP with the explicit `run_dir`; the Python control layer and
+  MCP boundary must reevaluate current controls.

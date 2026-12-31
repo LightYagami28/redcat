@@ -5,7 +5,8 @@
 ### Directory/File Discovery
 
 - **Small (Quick scans)**: `Discovery/Web-Content/common.txt` (~4.6k entries)
-- **Medium**: `Discovery/Web-Content/directory-list-2.3-medium.txt` (~220k entries)
+- **Medium**: `Discovery/Web-Content/directory-list-2.3-medium.txt` (~220k
+  entries)
 - **Large**: `Discovery/Web-Content/directory-list-2.3-big.txt` (~1.2M entries)
 - **Raft Collections**:
   - `Discovery/Web-Content/raft-large-directories.txt`
@@ -84,7 +85,8 @@
 
 ### Backup/Interesting
 
-`.bak .backup .old .save .tmp .swp .git .env .config .conf .log .sql .db .sqlite`
+`.bak .backup .old .save .tmp .swp .git .env .config .conf .log .sql .db
+.sqlite`
 
 ## Common Response Sizes to Filter
 
@@ -95,7 +97,8 @@ These are typical "not found" or default response sizes (use with `-fs`):
 - **Default pages**: IIS default is often ~1433 bytes
 - **Empty responses**: 0 bytes
 
-**Tip**: Always run a test request first to identify the baseline response size, then use `-ac` to auto-calibrate!
+**Tip**: Always run a test request first to identify the baseline response size,
+then use `-ac` to auto-calibrate!
 
 ## Useful Number Ranges for IDOR Testing
 

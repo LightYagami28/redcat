@@ -1,16 +1,21 @@
 # Dynamic Analysis Reference
 
-GDB, x64dbg, strace, and other dynamic analysis workflows. Load this reference when the user explicitly requests dynamic analysis in an isolated lab environment.
+GDB, x64dbg, strace, and other dynamic analysis workflows. Load this reference
+when the user explicitly requests dynamic analysis in an isolated lab
+environment.
 
 ## Prerequisites
 
-- **Isolated lab only** — disposable VM with no real credentials, not connected to production networks
+- **Isolated lab only** — disposable VM with no real credentials, not connected
+  to production networks
 - Snapshot the VM before analysis — restore after each run
-- Use network simulation (fakenet-ng, inetsim) to capture traffic without real connectivity
+- Use network simulation (fakenet-ng, inetsim) to capture traffic without real
+  connectivity
 
 ## GDB — Linux / WSL
 
-GDB is the primary dynamic analysis tool for ELF binaries on Linux and WSL. Enhanced with `pwndbg` or `gef` for malware analysis.
+GDB is the primary dynamic analysis tool for ELF binaries on Linux and WSL.
+Enhanced with `pwndbg` or `gef` for malware analysis.
 
 ### Setup
 
@@ -115,12 +120,14 @@ gdb.execute("run")
 
 ## x64dbg — Windows
 
-x64dbg is the primary Windows debugger for malware analysis. See the `x64dbg` skill for detailed command reference.
+x64dbg is the primary Windows debugger for malware analysis. See the `x64dbg`
+skill for detailed command reference.
 
 ### Malware analysis strategy
 
 1. **Initial breakpoints** — set before running:
-   - `bp VirtualAlloc` / `bp VirtualAllocEx` — memory allocation (unpacking, injection)
+   - `bp VirtualAlloc` / `bp VirtualAllocEx` — memory allocation (unpacking,
+     injection)
    - `bp VirtualProtect` — permission changes (RWX = shellcode about to execute)
    - `bp CreateRemoteThread` / `bp NtCreateThreadEx` — injection
    - `bp WriteProcessMemory` — injection data write
@@ -128,7 +135,8 @@ x64dbg is the primary Windows debugger for malware analysis. See the `x64dbg` sk
    - `bp CryptDecrypt` / `bp BCryptDecrypt` — decryption
 
 2. **Unpack workflow:**
-   - Run with breakpoint on `VirtualProtect` (looking for PAGE_EXECUTE_READWRITE)
+   - Run with breakpoint on `VirtualProtect` (looking for
+     PAGE_EXECUTE_READWRITE)
    - When hit: check the buffer being changed — this is likely the unpacked code
    - Step through until the "tail jump" (indirect JMP/CALL to unpacked code)
    - At OEP: dump process with Scylla → fix imports → save clean sample
@@ -139,8 +147,10 @@ x64dbg is the primary Windows debugger for malware analysis. See the `x64dbg` sk
    - Follow in dump to see full C2 configuration
 
 4. **Anti-debug bypass:**
-   - Install ScyllaHide plugin (patches common anti-debug techniques automatically)
-   - Or manually: patch `PEB.BeingDebugged` to 0, handle `NtQueryInformationProcess`
+   - Install ScyllaHide plugin (patches common anti-debug techniques
+     automatically)
+   - Or manually: patch `PEB.BeingDebugged` to 0, handle
+     `NtQueryInformationProcess`
 
 ## strace / ltrace — Linux
 

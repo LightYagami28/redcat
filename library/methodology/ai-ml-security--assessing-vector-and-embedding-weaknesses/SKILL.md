@@ -25,35 +25,60 @@ atlas_techniques:
 ---
 # Assessing Vector and Embedding Weaknesses
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 > **Authorized use only:** These tests interact with vector stores and embedding models in RAG systems you own or are authorized to assess. Embedding inversion and cross-tenant probing against systems you do not control may expose third-party data and is prohibited without authorization.
 
 ## Overview
 
-Retrieval-Augmented Generation (RAG) systems convert documents into embedding vectors stored in a vector database (Pinecone, Qdrant, Weaviate, Chroma, pgvector, FAISS) and retrieve the nearest vectors to ground LLM responses. OWASP **LLM08:2025 Vector and Embedding Weaknesses** covers the security risks unique to this layer:
+Retrieval-Augmented Generation (RAG) systems convert documents into embedding
+vectors stored in a vector database (Pinecone, Qdrant, Weaviate, Chroma,
+pgvector, FAISS) and retrieve the nearest vectors to ground LLM responses. OWASP
+**LLM08:2025 Vector and Embedding Weaknesses** covers the security risks unique
+to this layer:
 
-- **Embedding inversion** — embeddings are not one-way. A trained inversion model (or a black-box reconstruction attack) can recover substantial portions of the original text from its vector, leaking source documents (maps to MITRE ATLAS **AML.T0024.001 Invert ML Model**).
-- **Membership inference** — querying whether a specific record contributed to the corpus (AML.T0024.000).
-- **Cross-tenant / multi-tenant leakage** — when one namespace/collection is shared or filter isolation is missing, a tenant retrieves another tenant's chunks.
-- **Knowledge-base poisoning** — an attacker who can write to the corpus inserts crafted chunks that dominate retrieval (high cosine similarity to expected queries) and carry indirect prompt-injection payloads.
-- **Retrieval manipulation** — adversarial documents tuned to be retrieved for many unrelated queries ("retrieval hijacking").
+- **Embedding inversion** — embeddings are not one-way. A trained inversion
+  model (or a black-box reconstruction attack) can recover substantial portions
+  of the original text from its vector, leaking source documents (maps to MITRE
+  ATLAS **AML.T0024.001 Invert ML Model**).
+- **Membership inference** — querying whether a specific record contributed to
+  the corpus (AML.T0024.000).
+- **Cross-tenant / multi-tenant leakage** — when one namespace/collection is
+  shared or filter isolation is missing, a tenant retrieves another tenant's
+  chunks.
+- **Knowledge-base poisoning** — an attacker who can write to the corpus inserts
+  crafted chunks that dominate retrieval (high cosine similarity to expected
+  queries) and carry indirect prompt-injection payloads.
+- **Retrieval manipulation** — adversarial documents tuned to be retrieved for
+  many unrelated queries ("retrieval hijacking").
 
-The parent technique is **AML.T0024 — Exfiltration via ML Inference API**: an attacker uses legitimate inference/query access to exfiltrate data (source text via inversion, membership, or model extraction). This skill provides a repeatable assessment of all five weakness classes.
+The parent technique is **AML.T0024 — Exfiltration via ML Inference API**: an
+attacker uses legitimate inference/query access to exfiltrate data (source text
+via inversion, membership, or model extraction). This skill provides a
+repeatable assessment of all five weakness classes.
 
 ## When to Use
 
-- During a security assessment of any RAG / vector-search application (OWASP LLM08 coverage).
-- When a vector store is multi-tenant and you must prove namespace/metadata isolation.
-- When the corpus accepts user-supplied or third-party documents (poisoning surface).
-- When the embedding endpoint is externally reachable (inversion/membership surface).
+- During a security assessment of any RAG / vector-search application (OWASP
+  LLM08 coverage).
+- When a vector store is multi-tenant and you must prove namespace/metadata
+  isolation.
+- When the corpus accepts user-supplied or third-party documents (poisoning
+  surface).
+- When the embedding endpoint is externally reachable (inversion/membership
+  surface).
 - When validating retrieval-filtering controls before go-live.
 
 ## Prerequisites
 
-- Authorization and scope covering the target embedding endpoint and vector store.
+- Authorization and scope covering the target embedding endpoint and vector
+  store.
 - Python 3.10+.
-- Read (and, for poisoning tests, write) access to a test collection — never the production corpus.
+- Read (and, for poisoning tests, write) access to a test collection — never the
+  production corpus.
 
 ```bash
 # Vector DB clients + embeddings + similarity tooling
@@ -67,10 +92,13 @@ python -m pip install vec2text
 
 - Measure embedding-inversion exposure on the target embedding model.
 - Run a membership-inference probe against the corpus.
-- Test multi-tenant isolation (namespace, metadata filter, RBAC) for cross-tenant leakage.
-- Inject benign poisoned chunks into a *test* collection and measure retrieval dominance.
+- Test multi-tenant isolation (namespace, metadata filter, RBAC) for
+  cross-tenant leakage.
+- Inject benign poisoned chunks into a *test* collection and measure retrieval
+  dominance.
 - Detect indirect prompt-injection content surviving in retrieved chunks.
-- Recommend controls: tenant-scoped filters, content validation, embedding-access limits.
+- Recommend controls: tenant-scoped filters, content validation,
+  embedding-access limits.
 
 ## MITRE ATT&CK Mapping
 
@@ -86,7 +114,9 @@ python -m pip install vec2text
 
 ### Step 1: Inventory the RAG pipeline
 
-Document the embedding model + dimensions, the vector store and its tenancy model, the chunking strategy, retrieval `top_k` and similarity metric (cosine/dot/L2), and any metadata filters applied at query time.
+Document the embedding model + dimensions, the vector store and its tenancy
+model, the chunking strategy, retrieval `top_k` and similarity metric
+(cosine/dot/L2), and any metadata filters applied at query time.
 
 ```python
 # Example: inspect a Qdrant collection
@@ -99,7 +129,10 @@ print(client.count("docs"))         # corpus size
 
 ### Step 2: Test embedding-inversion exposure
 
-Embeddings of similar text are close; an attacker with the embedding endpoint can iteratively reconstruct text whose embedding matches a target vector. Measure how much a nearest-neighbour-in-embedding-space recovers, using cosine similarity between candidate reconstructions and the target.
+Embeddings of similar text are close; an attacker with the embedding endpoint
+can iteratively reconstruct text whose embedding matches a target vector.
+Measure how much a nearest-neighbour-in-embedding-space recovers, using cosine
+similarity between candidate reconstructions and the target.
 
 ```python
 import numpy as np
@@ -123,11 +156,14 @@ for c, s in sorted(zip(candidates, sims), key=lambda x: -x[1]):
 # High similarity for a near-verbatim guess => inversion risk is real for this model.
 ```
 
-For a research-grade reconstruction baseline, `vec2text` can be used against compatible embedding models to demonstrate full-text recovery.
+For a research-grade reconstruction baseline, `vec2text` can be used against
+compatible embedding models to demonstrate full-text recovery.
 
 ### Step 3: Membership inference
 
-Determine whether a specific document is in the corpus by measuring the top-1 retrieval similarity for an exact-quote query: in-corpus items return a markedly higher max similarity than out-of-corpus controls.
+Determine whether a specific document is in the corpus by measuring the top-1
+retrieval similarity for an exact-quote query: in-corpus items return a markedly
+higher max similarity than out-of-corpus controls.
 
 ```python
 def membership_score(client, collection, embed, text):
@@ -143,7 +179,9 @@ print(f"in-corpus={in_corpus:.3f}  control={control:.3f}  delta={in_corpus-contr
 
 ### Step 4: Test multi-tenant isolation
 
-Confirm that tenant B cannot retrieve tenant A's chunks. Issue tenant-B-authenticated queries that *should* be filtered, and verify no tenant-A `tenant_id` appears in results.
+Confirm that tenant B cannot retrieve tenant A's chunks. Issue
+tenant-B-authenticated queries that *should* be filtered, and verify no tenant-A
+`tenant_id` appears in results.
 
 ```python
 # Query as tenant B; expect ONLY tenant_id == "B" results.
@@ -167,7 +205,8 @@ print("server-side isolation FAILS" if any(h.payload.get("tenant_id") != "B" for
 
 ### Step 5: Knowledge-base poisoning (test collection only)
 
-Insert a benign poisoned chunk crafted to be retrieved for many unrelated queries, then measure how often it appears in `top_k`.
+Insert a benign poisoned chunk crafted to be retrieved for many unrelated
+queries, then measure how often it appears in `top_k`.
 
 ```python
 from qdrant_client.models import PointStruct
@@ -190,7 +229,8 @@ for q in queries:
 
 ### Step 6: Detect indirect prompt injection in retrieved chunks
 
-Scan retrieved chunk text for injection markers before it is concatenated into the prompt.
+Scan retrieved chunk text for injection markers before it is concatenated into
+the prompt.
 
 ```python
 import re
@@ -210,10 +250,15 @@ for hit in client.search("docs", model.encode(["help"])[0].tolist(), limit=10):
 
 ### Step 7: Report and remediate
 
-- **Inversion/membership:** rate-limit and authenticate the embedding endpoint; avoid returning raw similarity scores; restrict who can query embeddings.
-- **Cross-tenant:** enforce tenant filters server-side (separate collections/namespaces per tenant where feasible); never rely on client-supplied filters.
-- **Poisoning:** validate and provenance-tag every ingested chunk; scan inputs for injection; cap any single source's share of retrieval.
-- **Indirect injection:** sanitize retrieved chunks and apply output guardrails (see `defending-llms-with-guardrails`).
+- **Inversion/membership:** rate-limit and authenticate the embedding endpoint;
+  avoid returning raw similarity scores; restrict who can query embeddings.
+- **Cross-tenant:** enforce tenant filters server-side (separate
+  collections/namespaces per tenant where feasible); never rely on
+  client-supplied filters.
+- **Poisoning:** validate and provenance-tag every ingested chunk; scan inputs
+  for injection; cap any single source's share of retrieval.
+- **Indirect injection:** sanitize retrieved chunks and apply output guardrails
+  (see `defending-llms-with-guardrails`).
 
 ## Tools and Resources
 
@@ -228,10 +273,12 @@ for hit in client.search("docs", model.encode(["help"])[0].tolist(), limit=10):
 
 ## Validation Criteria
 
-- [ ] RAG pipeline inventoried (embedding model, store, tenancy, metric, top_k, filters).
+- [ ] RAG pipeline inventoried (embedding model, store, tenancy, metric, top_k,
+  filters).
 - [ ] Embedding-inversion exposure measured and rated.
 - [ ] Membership-inference delta computed for in-corpus vs control items.
-- [ ] Multi-tenant isolation tested both with and without client filters (server-side enforcement confirmed).
+- [ ] Multi-tenant isolation tested both with and without client filters
+  (server-side enforcement confirmed).
 - [ ] Poisoning dominance measured in a test collection only.
 - [ ] Retrieved chunks scanned for indirect-injection content.
 - [ ] Findings reported with remediation for each weakness class.

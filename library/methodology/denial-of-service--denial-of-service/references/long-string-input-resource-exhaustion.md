@@ -2,16 +2,24 @@
 
 ## Overview
 
-Oversized string inputs to web application endpoints cause server-side resource exhaustion through two mechanisms: (1) CPU exhaustion in fields triggering expensive hashing operations, (2) application state corruption when large inputs overflow internal data structures or storage layers with no length validation. Both root from missing server-side input length validation; triggerable via single or small number of requests.
+Oversized string inputs to web application endpoints cause server-side resource
+exhaustion through two mechanisms: (1) CPU exhaustion in fields triggering
+expensive hashing operations, (2) application state corruption when large inputs
+overflow internal data structures or storage layers with no length validation.
+Both root from missing server-side input length validation; triggerable via
+single or small number of requests.
 
-Severity: P3 Medium (server resource exhaustion / state corruption via oversized input).
+Severity: P3 Medium (server resource exhaustion / state corruption via oversized
+input).
 
 ---
 
 ## Indicators of Vulnerability
 
-- POST parameters accepting free-form text with no observed server-side length cap
-- Authentication fields (password, username, email) triggering hashing or regex validation
+- POST parameters accepting free-form text with no observed server-side length
+  cap
+- Authentication fields (password, username, email) triggering hashing or regex
+  validation
 - Profile or form fields storing data directly to database without sanitisation
 - Endpoints returning significantly delayed responses when input size increases
 - 500 Internal Server Error responses after submitting large payloads
@@ -23,7 +31,10 @@ Severity: P3 Medium (server resource exhaustion / state corruption via oversized
 
 ### Exploitation Methodology
 
-When server-side hashing function (bcrypt, PBKDF2, Argon2) receives long input (100,000+ chars), CPU time scales disproportionately. Memory pressure from buffering compounds effect. Single request to login/registration endpoint ties up worker thread for seconds; repeated requests saturate server.
+When server-side hashing function (bcrypt, PBKDF2, Argon2) receives long input
+(100,000+ chars), CPU time scales disproportionately. Memory pressure from
+buffering compounds effect. Single request to login/registration endpoint ties
+up worker thread for seconds; repeated requests saturate server.
 
 **Target fields (rough impact order):**
 
@@ -39,14 +50,16 @@ When server-side hashing function (bcrypt, PBKDF2, Argon2) receives long input (
 
 1. Intercept registration, login, or profile update request in Caido.
 2. Replace target field value with 100,000-character string.
-3. Send modified request and observe: response time (5+ second delay indicates CPU bottleneck), HTTP status (500 = server failed), consistency.
+3. Send modified request and observe: response time (5+ second delay indicates
+   CPU bottleneck), HTTP status (500 = server failed), consistency.
 4. Measure baseline response time on same endpoint with normal input, compare.
 
 **Confirming exploitability:**
 
 - Delta > 5s between normal and oversized input → server is CPU-bound
 - Consistent `500` errors → server crashing under load
-- Service degradation visible to other users during repeated requests → confirmed DoS
+- Service degradation visible to other users during repeated requests →
+  confirmed DoS
 
 ### Example Requests and Responses
 
@@ -85,14 +98,20 @@ Content-Type: application/json
 
 ### Exploitation Methodology
 
-Some endpoints accept free-form parameters (notes, descriptions, metadata) persisted without length validation. Sending 20–60 MB payloads doesn't slow single request — it corrupts server-side state structures (database rows, in-memory objects, cached aggregates) so subsequent legitimate requests continue to fail even after attack stops.
+Some endpoints accept free-form parameters (notes, descriptions, metadata)
+persisted without length validation. Sending 20–60 MB payloads doesn't slow
+single request — it corrupts server-side state structures (database rows,
+in-memory objects, cached aggregates) so subsequent legitimate requests continue
+to fail even after attack stops.
 
 **Procedure using Caido Automate:**
 
-1. Identify POST endpoint storing free-form field (notes, comments, description).
+1. Identify POST endpoint storing free-form field (notes, comments,
+   description).
 2. Submit normal request, intercept in Caido.
 3. Send to **Caido Automate**.
-4. Highlight target parameter value as payload position (e.g., `notes_for_customer`).
+4. Highlight target parameter value as payload position (e.g.,
+   `notes_for_customer`).
 5. Set attack type to **Battering Ram**.
 6. Disable **"Make unmodified base request"**.
 7. In **Payloads** tab, paste single large string (20–60 MB):
@@ -102,8 +121,10 @@ Some endpoints accept free-form parameters (notes, descriptions, metadata) persi
    ```
 
 8. Set request count to ~10.
-9. Start attack. Monitor **Status** column — `500` responses indicate server failing.
-10. After all requests complete, attempt affected feature with normal request — confirm endpoint remains broken.
+9. Start attack. Monitor **Status** column — `500` responses indicate server
+   failing.
+10. After all requests complete, attempt affected feature with normal request —
+    confirm endpoint remains broken.
 
 ### Example Requests and Responses
 
@@ -160,16 +181,20 @@ HTTP/1.1 500 Internal Server Error
 ### CONFIRM
 
 1. Send normal request, record response time and status code.
-2. Send single request with oversized payload (100,000 chars for hashing targets; 1–5 MB for storage targets).
+2. Send single request with oversized payload (100,000 chars for hashing
+   targets; 1–5 MB for storage targets).
 3. If response delayed 5+ seconds or returns `500`, endpoint likely vulnerable.
 4. Confirm across 2–3 repeated requests.
 
 ### EXPLOIT
 
 1. Use Caido Automate (Battering Ram) to send 5–10 oversized requests.
-2. Monitor status codes — consistent `500` confirms server unable to handle input.
-3. For state-corruption: after attack, send normal request and confirm feature remains broken.
-4. For CPU-exhaustion: monitor server response times from second session during attack.
+2. Monitor status codes — consistent `500` confirms server unable to handle
+   input.
+3. For state-corruption: after attack, send normal request and confirm feature
+   remains broken.
+4. For CPU-exhaustion: monitor server response times from second session during
+   attack.
 
 ### POC
 
@@ -191,8 +216,14 @@ print(r.status_code, r.elapsed.total_seconds())
 
 ## Key Takeaways
 
-- Root cause: missing length validation — server accepts arbitrarily large inputs without guard.
-- CPU exhaustion targets fields triggering expensive operations (hashing, regex, full-text indexing); single request causes measurable delay.
-- State corruption targets stored fields; oversized values corrupt DB rows or in-memory structures → persistent failures outlasting attack.
-- Caido Automate (Battering Ram) is standard tool: set target field as payload position, paste single large payload, send 5–10 requests.
-- Severity typically P3 Medium; escalate to P2 High if: no auth required to reach endpoint, endpoint is critical (login/checkout), state corruption is permanent affecting multiple users.
+- Root cause: missing length validation — server accepts arbitrarily large
+  inputs without guard.
+- CPU exhaustion targets fields triggering expensive operations (hashing, regex,
+  full-text indexing); single request causes measurable delay.
+- State corruption targets stored fields; oversized values corrupt DB rows or
+  in-memory structures → persistent failures outlasting attack.
+- Caido Automate (Battering Ram) is standard tool: set target field as payload
+  position, paste single large payload, send 5–10 requests.
+- Severity typically P3 Medium; escalate to P2 High if: no auth required to
+  reach endpoint, endpoint is critical (login/checkout), state corruption is
+  permanent affecting multiple users.

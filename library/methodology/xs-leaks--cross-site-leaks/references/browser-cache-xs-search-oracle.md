@@ -2,24 +2,37 @@
 
 ## Overview
 
-Apps loading different resources (images, scripts) based on search results → cached by browser → cross-origin attacker page probes via `<img onload/onerror>` whether URL is cached. Boolean oracle: results-present image cached = match; not cached = no match. Character-by-character extraction of private data (emails, contacts, notes). Mitigated by Chrome Cache Partitioning (double-keyed caching).
+Apps loading different resources (images, scripts) based on search results →
+cached by browser → cross-origin attacker page probes via `<img onload/onerror>`
+whether URL is cached. Boolean oracle: results-present image cached = match; not
+cached = no match. Character-by-character extraction of private data (emails,
+contacts, notes). Mitigated by Chrome Cache Partitioning (double-keyed caching).
 
 ## Indicators of Vulnerability
 
 - Target loads distinct image/resource URLs based on search result state
 - Conditional resource URLs predictable or enumerable
 - Browser cache shared across origins (pre-Chrome Cache Partitioning)
-- Endpoint accepts query params filtering private user data (`q=`, `search=`, `contact=`)
+- Endpoint accepts query params filtering private user data (`q=`, `search=`,
+  `contact=`)
 - No user interaction beyond authenticated session + visiting attacker page
 
 ## Exploitation Methodology
 
-1. **ID conditional resource loading** — inspect network requests with/without matching results; find resource URL loading only when results exist (or only when no results).
-2. **Confirm URL predictability** — verify conditional resource URL is static or predictable.
-3. **Warm cache** — load target search endpoint in cross-origin iframe: `<iframe src="https://target.example.com/search?q=<candidate>">`. If results exist, conditional resource cached.
-4. **Probe cache** — `probeCache` function with `<img onload/onerror>`. `onload` = cached (match); `onerror` = not cached (no match).
-5. **Enumerate char-by-char** — probe `q=a`, `q=b`, ... `q=z`; extend confirmed prefixes. Use exact-match delimiters (`"`) to reduce false positives.
-6. **Repeat across endpoints** — each search endpoint over different data types independently exploitable.
+1. **ID conditional resource loading** — inspect network requests with/without
+   matching results; find resource URL loading only when results exist (or only
+   when no results).
+2. **Confirm URL predictability** — verify conditional resource URL is static or
+   predictable.
+3. **Warm cache** — load target search endpoint in cross-origin iframe: `<iframe
+   src="https://target.example.com/search?q=<candidate>">`. If results exist,
+   conditional resource cached.
+4. **Probe cache** — `probeCache` function with `<img onload/onerror>`. `onload`
+   = cached (match); `onerror` = not cached (no match).
+5. **Enumerate char-by-char** — probe `q=a`, `q=b`, ... `q=z`; extend confirmed
+   prefixes. Use exact-match delimiters (`"`) to reduce false positives.
+6. **Repeat across endpoints** — each search endpoint over different data types
+   independently exploitable.
 
 ## Example Requests and Responses
 
@@ -128,9 +141,11 @@ xsSearch('').then(result => console.log('Extracted value:', result));
 
 ### CONFIRM
 
-1. Navigate to `https://target.example.com/search?q=knownterm` as authenticated user.
+1. Navigate to `https://target.example.com/search?q=knownterm` as authenticated
+   user.
 2. In DevTools Network, confirm `RESULTS_IMAGE` fetched.
-3. In fresh tab (same session), run `probeCache(RESULTS_IMAGE)` from console → returns `true`.
+3. In fresh tab (same session), run `probeCache(RESULTS_IMAGE)` from console →
+   returns `true`.
 4. Clear cache → returns `false`.
 5. Query non-matching term → different resource or no resource loaded.
 
@@ -139,7 +154,8 @@ xsSearch('').then(result => console.log('Extracted value:', result));
 1. Host attacker page on separate origin.
 2. Victim authenticated to target, opens attacker page.
 3. Observe console as characters confirmed iteratively.
-4. For contact "alice.smith": `a` → `al` → `ali` → `alice` → `alice.s` → ... confirms value without cross-origin DOM access.
+4. For contact "alice.smith": `a` → `al` → `ali` → `alice` → `alice.s` → ...
+   confirms value without cross-origin DOM access.
 
 ### POC — Minimum viable
 
@@ -154,8 +170,14 @@ probeCache('https://target.example.com/static/results-found.png')
 
 ## Key Takeaways
 
-- Conditional resource loading = root cause: any endpoint loading distinct URLs based on filtered user data is potentially exploitable.
-- No cross-origin DOM access needed — `img onload/onerror` is intended image loading behavior.
-- Chrome Cache Partitioning (double-keyed: `(top-level site, frame site, URL)`) mitigates — older browsers and non-Chrome remain at risk.
-- Multiple search endpoints compound impact — each over different data types exploitable independently.
-- Remediation: `Vary: Sec-Fetch-Site` at CDN level; avoid loading distinguishably different resources based on sensitive user state; prefer CSS visibility toggling over conditional resource fetching.
+- Conditional resource loading = root cause: any endpoint loading distinct URLs
+  based on filtered user data is potentially exploitable.
+- No cross-origin DOM access needed — `img onload/onerror` is intended image
+  loading behavior.
+- Chrome Cache Partitioning (double-keyed: `(top-level site, frame site, URL)`)
+  mitigates — older browsers and non-Chrome remain at risk.
+- Multiple search endpoints compound impact — each over different data types
+  exploitable independently.
+- Remediation: `Vary: Sec-Fetch-Site` at CDN level; avoid loading
+  distinguishably different resources based on sensitive user state; prefer CSS
+  visibility toggling over conditional resource fetching.

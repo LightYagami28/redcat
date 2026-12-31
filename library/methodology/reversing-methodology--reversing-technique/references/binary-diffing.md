@@ -1,6 +1,7 @@
 # Binary Diffing and Symbol Recovery
 
-Load after `triage.md` when comparing two versions of the same binary or recovering symbols in stripped libraries.
+Load after `triage.md` when comparing two versions of the same binary or
+recovering symbols in stripped libraries.
 
 ---
 
@@ -47,11 +48,13 @@ radiff2 -j old_binary new_binary | python3 -m json.tool | head -80
 
 1. Run `radiff2 -C` → note function names with the most changed basic blocks
 2. Load both versions in `radare2` or Ghidra in side-by-side windows
-3. Priority: functions where an `if` or bounds check was added (typical security patch)
+3. Priority: functions where an `if` or bounds check was added (typical security
+   patch)
 
 ### 2.2 Ghidra Version Tracking (VT)
 
-Version Tracking correlates functions between two Ghidra projects and scores matches:
+Version Tracking correlates functions between two Ghidra projects and scores
+matches:
 
 ```
 1. Import both binaries as separate Ghidra projects
@@ -110,7 +113,8 @@ EOF
 
 ### 3.1 FLIRT signatures (IDA Pro)
 
-FLIRT (Fast Library Identification and Recognition Technology) matches functions against pre-built signature libraries.
+FLIRT (Fast Library Identification and Recognition Technology) matches functions
+against pre-built signature libraries.
 
 **Use pre-built sigs (IDA):**
 
@@ -178,7 +182,8 @@ Results show similar functions across different compilation units
 
 ### 3.4 SigKit (community Ghidra script)
 
-Generates Ghidra function ID entries from loaded binaries without the full FID workflow:
+Generates Ghidra function ID entries from loaded binaries without the full FID
+workflow:
 
 ```
 # Install via Ghidra Script Manager
@@ -192,18 +197,23 @@ Generates Ghidra function ID entries from loaded binaries without the full FID w
 
 **When FLIRT/FID recovers names but something looks off:**
 
-- The lib version may differ — check `strings binary | grep -i "openssl\|version"` to pin the exact version
-- Inlined functions won't match — their bodies are absorbed into callers; this is expected
+- The lib version may differ — check `strings binary | grep -i
+  "openssl\|version"` to pin the exact version
+- Inlined functions won't match — their bodies are absorbed into callers; this
+  is expected
 
 **When diffing without any symbols:**
 
-- Use string anchors: find a unique string in old binary → locate the same string in new binary → compare surrounding functions
-- Export tables (DLLs/SOs): exported function offsets are usually stable; diff by export name
+- Use string anchors: find a unique string in old binary → locate the same
+  string in new binary → compare surrounding functions
+- Export tables (DLLs/SOs): exported function offsets are usually stable; diff
+  by export name
 
 **When the patch adds a new function not in the old binary:**
 
 - Ghidra VT shows it as UNMATCHED in the destination
-- Check its call sites: it is often a new sanitizer called from an existing function
+- Check its call sites: it is often a new sanitizer called from an existing
+  function
 
 **Automation stub (Python + radiff2 JSON):**
 
@@ -226,5 +236,6 @@ for entry in data.get('diff', []):
 - `radare2` / `radiff2` — CLI binary diffing, graph diff output
 - `ghidra` — Version Tracking, Function ID, BSim
 - `IDA Pro` + BinDiff — high-fidelity function matching (commercial)
-- FLAIR tools (`pelf`, `sigmake`) — build FLIRT sigs from static libs (ships with IDA)
+- FLAIR tools (`pelf`, `sigmake`) — build FLIRT sigs from static libs (ships
+  with IDA)
 - `strings`, `nm` — quick anchoring before formal diff

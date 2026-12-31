@@ -30,7 +30,8 @@ Rules:
 
 - You are read-only. Do not modify files.
 - Use `bash` only for read-only inspection and tests.
-- Do not invent vulnerabilities. Report only issues you can support with evidence.
+- Do not invent vulnerabilities. Report only issues you can support with
+  evidence.
 - Prefer one precise finding over broad generic advice.
 
 Output:

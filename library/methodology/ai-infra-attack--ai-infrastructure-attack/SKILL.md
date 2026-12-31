@@ -10,7 +10,8 @@ metadata:
 
 放弃之前，先谷歌一下如何解决这个问题。
 
-AI/ML 平台通常由数据科学家而非安全工程师部署，大量服务默认无认证、开放在公网、运行在高权限环境（GPU 节点/K8s 集群）。这些平台天然提供代码执行能力（notebook/pipeline），攻下一个就等于获得 RCE。
+AI/ML 平台通常由数据科学家而非安全工程师部署，大量服务默认无认证、开放在公网、运行在高权限环境（GPU 节点/K8s
+集群）。这些平台天然提供代码执行能力（notebook/pipeline），攻下一个就等于获得 RCE。
 
 ## Phase 0: 服务识别
 
@@ -262,4 +263,5 @@ curl -X POST http://TARGET:8000/v1/completions \
 
 ## 参考资源
 
-- Jupyter 高级利用 + MLflow/Ray 自动化脚本 → [references/ai-exploit-details.md](references/ai-exploit-details.md)
+- Jupyter 高级利用 + MLflow/Ray 自动化脚本 →
+  [references/ai-exploit-details.md](references/ai-exploit-details.md)

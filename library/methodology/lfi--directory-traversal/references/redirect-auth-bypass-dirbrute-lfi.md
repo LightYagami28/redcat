@@ -2,9 +2,13 @@
 
 ## Overview
 
-Apps enforcing auth entirely via HTTP redirects (301/302) at root/common paths leave sub-paths unprotected. Directory brute forcing (filtering redirects) reveals paths escaping redirect-based auth wall → if exposed paths include `?file=` endpoints → escalates to unauth LFI.
+Apps enforcing auth entirely via HTTP redirects (301/302) at root/common paths
+leave sub-paths unprotected. Directory brute forcing (filtering redirects)
+reveals paths escaping redirect-based auth wall → if exposed paths include
+`?file=` endpoints → escalates to unauth LFI.
 
-**P2 chain:** auth bypass alone may be low; LFI escalation = arbitrary file read without creds.
+**P2 chain:** auth bypass alone may be low; LFI escalation = arbitrary file read
+without creds.
 
 ---
 
@@ -13,7 +17,8 @@ Apps enforcing auth entirely via HTTP redirects (301/302) at root/common paths l
 - Root of (sub)domain redirects to login/access-error
 - Sub-paths not uniformly covered — some return 200
 - App hosts debug, framework info, or status dashboards without auth
-- Exposed endpoint accepts `file=`, `path=`, `template=` reflecting file contents
+- Exposed endpoint accepts `file=`, `path=`, `template=` reflecting file
+  contents
 
 ---
 
@@ -28,7 +33,8 @@ ffuf -w ./wordlist.txt -u https://target.example.com/FUZZ \
   -fc 301,302,307,400,401,402,403,404,410,429,500,501,502,503,504
 ```
 
-Critical: brute force **without following redirects**. Most scanners follow by default → miss accessible paths.
+Critical: brute force **without following redirects**. Most scanners follow by
+default → miss accessible paths.
 
 ### Step 2: Discover debug or internal dashboard
 
@@ -77,16 +83,22 @@ DB_PASSWORD=...
 
 1. Confirm root redirects unauth visitors (capture 302)
 2. Show brute-force-discovered path returns 200 with no auth headers/cookies
-3. Demonstrate `?file=` reading `/proc/self/environ` — highlight creds, tokens, internal hostnames
-4. Load-balanced: multiple requests show varying hostname/env → proves LFI hits live production nodes
+3. Demonstrate `?file=` reading `/proc/self/environ` — highlight creds, tokens,
+   internal hostnames
+4. Load-balanced: multiple requests show varying hostname/env → proves LFI hits
+   live production nodes
 
 ---
 
 ## Key Takeaways
 
-- **Redirect-based auth ≠ path-complete auth.** Sub-paths unguarded. Always brute force before following redirects.
+- **Redirect-based auth ≠ path-complete auth.** Sub-paths unguarded. Always
+  brute force before following redirects.
 - **`-fc 301,302` = key ffuf filter** for this pattern.
-- **Low + low = high.** Auth bypass + LFI on debug endpoint = critical. Always escalate.
-- **Debug dashboards = common escalation.** Framework info pages, health-check endpoints frequently in production with file-serving.
-- **`/proc/self/environ` = highest-value LFI target** — service accounts, API keys, internal endpoint URLs.
+- **Low + low = high.** Auth bypass + LFI on debug endpoint = critical. Always
+  escalate.
+- **Debug dashboards = common escalation.** Framework info pages, health-check
+  endpoints frequently in production with file-serving.
+- **`/proc/self/environ` = highest-value LFI target** — service accounts, API
+  keys, internal endpoint URLs.
 - Wordlists: SecLists `raft-large-directories.txt`, `jhaddix/all.txt`.

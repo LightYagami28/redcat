@@ -1,6 +1,7 @@
 # YARA Rule Templates
 
-Generic YARA rule templates for common malware patterns. Use as starting points for case-specific rules.
+Generic YARA rule templates for common malware patterns. Use as starting points
+for case-specific rules.
 
 ## Rule writing guidelines
 

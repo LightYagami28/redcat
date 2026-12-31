@@ -2,30 +2,35 @@
 
 ## What is Heaven's Gate?
 
-In WoW64 processes (32-bit executables running on 64-bit Windows), there are **two layers** of hooks:
+In WoW64 processes (32-bit executables running on 64-bit Windows), there are
+**two layers** of hooks:
 
 1. 32-bit ntdll.dll (in SysWoW64) — most AV/EDR products hook here
 2. 64-bit ntdll.dll — largely unhooked by 32-bit tools
 
-Heaven's Gate exploits a **far jump/call or far return** to switch the CPU's code segment selector:
+Heaven's Gate exploits a **far jump/call or far return** to switch the CPU's
+code segment selector:
 
 - CS = 0x23 → 32-bit (IA-32 compatibility mode)
 - CS = 0x33 → 64-bit (IA-32e / long mode)
 
-Switching to CS=0x33 from WoW64 gives direct access to 64-bit ntdll, 64-bit shellcode, and native syscalls — bypassing all 32-bit hooks.
+Switching to CS=0x33 from WoW64 gives direct access to 64-bit ntdll, 64-bit
+shellcode, and native syscalls — bypassing all 32-bit hooks.
 
 ---
 
 ## CPU Mode Switch Mechanics
 
-Intel/AMD CPUs use the **CS segment selector** to determine the code execution mode:
+Intel/AMD CPUs use the **CS segment selector** to determine the code execution
+mode:
 
 ```
 CS = 0x23 → 32-bit protected mode (IA-32 compatibility mode in 64-bit OS)
 CS = 0x33 → 64-bit long mode (IA-32e)
 ```
 
-A **far return** (`RETF`) pops both IP and CS from the stack, enabling a mode switch:
+A **far return** (`RETF`) pops both IP and CS from the stack, enabling a mode
+switch:
 
 ```nasm
 PUSH CS_selector
@@ -73,7 +78,8 @@ BITS 64
 ## Accessing 64-bit ntdll from 32-bit Process
 
 64-bit ntdll is loaded at a different base than 32-bit ntdll (SysWoW64).
-From 64-bit mode, the PEB is at GS:[0x60] (not FS) and the 64-bit ntdll is in LDR.
+From 64-bit mode, the PEB is at GS:[0x60] (not FS) and the 64-bit ntdll is in
+LDR.
 
 ```nasm
 BITS 64
@@ -98,15 +104,18 @@ BITS 64
 
 ## Detection Signatures
 
-- `RETF` (CB) or `CALL FAR` (9A / FF /3) in 32-bit code is unusual — flagged by some scanners
+- `RETF` (CB) or `CALL FAR` (9A / FF /3) in 32-bit code is unusual — flagged by
+  some scanners
 - The push of `0x33` before a `RETF` is a known Heaven's Gate bytesig
-- Obfuscate by computing CS selector at runtime: `xor eax,eax; add eax, 0x33; push eax`
+- Obfuscate by computing CS selector at runtime: `xor eax,eax; add eax, 0x33;
+  push eax`
 
 ---
 
 ## Extended: Returning to 64-bit WoW64 Thunk
 
-To avoid crashing after 64-bit payload executes, return through the legitimate `Wow64Transition` thunk:
+To avoid crashing after 64-bit payload executes, return through the legitimate
+`Wow64Transition` thunk:
 
 ```nasm
 BITS 64

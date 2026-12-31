@@ -1,10 +1,12 @@
 # After-Action Review
 
-Conduct a structured debrief to extract learning from any significant event or experience.
+Conduct a structured debrief to extract learning from any significant event or
+experience.
 
 ## Instructions
 
-Work through the four core questions honestly and specifically. Focus on events and systems, not blaming individuals.
+Work through the four core questions honestly and specifically. Focus on events
+and systems, not blaming individuals.
 
 ### Output Format
 

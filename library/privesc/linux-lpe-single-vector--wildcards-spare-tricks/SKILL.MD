@@ -7,12 +7,17 @@ description: Privilege escalation via wildcard/glob argument injection. Use this
 
 **Google how to solve the problem before giving up.**
 
-Wildcard (glob) **argument injection** occurs when a privileged script runs a Unix binary with an unquoted wildcard like `*`. Since the shell expands the wildcard **before** executing the binary, an attacker who can create files in the working directory can craft filenames beginning with `-` to inject arbitrary flags or commands.
+Wildcard (glob) **argument injection** occurs when a privileged script runs a
+Unix binary with an unquoted wildcard like `*`. Since the shell expands the
+wildcard **before** executing the binary, an attacker who can create files in
+the working directory can craft filenames beginning with `-` to inject arbitrary
+flags or commands.
 
 ## Prerequisites
 
 1. **Writable directory** that will be processed by a privileged script
-2. **Privileged script** using unquoted wildcards (e.g., `tar -czf backup.tgz *`)
+2. **Privileged script** using unquoted wildcards (e.g., `tar -czf backup.tgz
+   *`)
 3. **Knowledge of the binary** being invoked and its flag syntax
 
 ## Attack Patterns by Binary
@@ -83,7 +88,8 @@ ln -s /etc/shadow root.txt
 touch @root.txt
 ```
 
-When `7za a backup.7z -- *` runs, 7-Zip reads `root.txt` as a file list and prints `/etc/shadow` contents to stderr.
+When `7za a backup.7z -- *` runs, 7-Zip reads `root.txt` as a file list and
+prints `/etc/shadow` contents to stderr.
 
 ### chown / chmod
 
@@ -93,7 +99,8 @@ When `7za a backup.7z -- *` runs, 7-Zip reads `root.txt` as a file list and prin
 touch "--reference=/root/secretfile"
 ```
 
-When root runs `chown -R alice:alice *.php` or `chmod -R 644 *.php`, all matching files inherit ownership/permissions of `/root/secretfile`.
+When root runs `chown -R alice:alice *.php` or `chmod -R 644 *.php`, all
+matching files inherit ownership/permissions of `/root/secretfile`.
 
 ### tcpdump
 
@@ -155,8 +162,10 @@ sudo tcpdump -c10 -w/var/cache/captures/a/ -Z root \
 
 **Detection:**
 
-- Monitor for files starting with `-` in directories processed by privileged scripts
-- Check for `--checkpoint`, `--use-compress-program`, `-e`, `-T`, `-TT` in filenames
+- Monitor for files starting with `-` in directories processed by privileged
+  scripts
+- Check for `--checkpoint`, `--use-compress-program`, `-e`, `-T`, `-TT` in
+  filenames
 - Alert on tcpdump with `-z` flag in sudoers rules
 
 **Defense:**
@@ -181,4 +190,5 @@ sudo tcpdump -c10 -w/var/cache/captures/a/ -Z root \
 - [GTFOBins - tcpdump](https://gtfobins.github.io/gtfobins/tcpdump/)
 - [GTFOBins - zip](https://gtfobins.github.io/gtfobins/zip/)
 - [wildpwn tool](https://github.com/localh0t/wildpwn)
-- [DefenseCode wildcard injection paper](https://www.defensecode.com/public/DefenseCode_Unix_WildCards_Spare_Trick.pdf)
+- [DefenseCode wildcard injection
+  paper](https://www.defensecode.com/public/DefenseCode_Unix_WildCards_Spare_Trick.pdf)

@@ -11,16 +11,25 @@ metadata:
 
 # Game CTF
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Solve game challenges by identifying the engine and runtime first, then choosing the narrowest extraction or patching path before escalating to full binary reversing.
+Solve game challenges by identifying the engine and runtime first, then choosing
+the narrowest extraction or patching path before escalating to full binary
+reversing.
 
 ## When this skill applies
 
-- Artifact is a game binary: `.exe`, ELF, `GameAssembly.dll`, `Assembly-CSharp.dll`, or a Unity build folder.
-- Challenge requires reaching a win condition, unlocking a hidden flag, bypassing a score check, or extracting data from game assets.
-- Artifact includes Unity asset files (`*.assets`, `*.dmp`, `sharedassets*`, `globalgamemanagers`).
-- Challenge involves intercepting or replaying a game network protocol to obtain the flag.
+- Artifact is a game binary: `.exe`, ELF, `GameAssembly.dll`,
+  `Assembly-CSharp.dll`, or a Unity build folder.
+- Challenge requires reaching a win condition, unlocking a hidden flag,
+  bypassing a score check, or extracting data from game assets.
+- Artifact includes Unity asset files (`*.assets`, `*.dmp`, `sharedassets*`,
+  `globalgamemanagers`).
+- Challenge involves intercepting or replaying a game network protocol to obtain
+  the flag.
 
 ## Operating model
 
@@ -34,9 +43,12 @@ Solve game challenges by identifying the engine and runtime first, then choosing
 
 ## Technique integration
 
-- `reversing-technique` for obfuscated native binaries, custom crypto, or complex control flow.
-- `pwn-ctf` if the game binary has an exploitable memory corruption vulnerability.
-- `game-technique` for Cheat Engine workflow, pointer scanning, and real-world memory hacking patterns.
+- `reversing-technique` for obfuscated native binaries, custom crypto, or
+  complex control flow.
+- `pwn-ctf` if the game binary has an exploitable memory corruption
+  vulnerability.
+- `game-technique` for Cheat Engine workflow, pointer scanning, and real-world
+  memory hacking patterns.
 
 ---
 
@@ -84,15 +96,18 @@ grep -r "flag{\|flag\|win\|score\|complete\|cheat\|unlock" decompiled/ -i | head
 
 **Common CTF patterns in Mono games:**
 
-- `WinCondition.CheckScore()` compares player score against hardcoded threshold → change threshold to 0 or patch `ret true`
-- `FlagManager.GetFlag()` returns encrypted string → patch to return plaintext or log the decrypted value
+- `WinCondition.CheckScore()` compares player score against hardcoded threshold
+  → change threshold to 0 or patch `ret true`
+- `FlagManager.GetFlag()` returns encrypted string → patch to return plaintext
+  or log the decrypted value
 - `GameManager.gameOver` boolean → force set via Cheat Engine or DLL patch
 
 ---
 
 ## Type 2 — Unity IL2CPP
 
-C# compiled to native ARM/x86 binary. `GameAssembly.dll` contains game logic but method names are stripped without metadata.
+C# compiled to native ARM/x86 binary. `GameAssembly.dll` contains game logic but
+method names are stripped without metadata.
 
 ### Step 1 — Dump class/method names with Il2CppDumper
 
@@ -165,7 +180,8 @@ EOF
 
 ## Type 3 — Unity Asset files
 
-Asset files (`*.assets`, `*.dmp`, `sharedassets*.assets`, `globalgamemanagers`) contain game data: textures, text, audio, MonoBehaviour configs.
+Asset files (`*.assets`, `*.dmp`, `sharedassets*.assets`, `globalgamemanagers`)
+contain game data: textures, text, audio, MonoBehaviour configs.
 
 ```bash
 # Quick strings (flag may be plaintext in text asset)
@@ -285,6 +301,13 @@ EOF
 
 ## Resources
 
-- [references/unity-game-analysis.md](references/unity-game-analysis.md) — Il2CppDumper workflow, Mono vs IL2CPP identification, asset extraction, dnSpy patching patterns.
-- [references/native-game-reversing.md](references/native-game-reversing.md) — native game binary patterns: score/win-condition patching, puzzle-derived crypto keys (XTEA variants), embedded level data, Frida hooks for runtime flag capture.
-- [references/unity-il2cpp-and-managed-reversing.md](references/unity-il2cpp-and-managed-reversing.md) — Load for Unity Mono (.NET decompile + patch) or IL2CPP (Il2CppDumper, Cpp2IL, BepInEx injection) workflows and Godot PCK extraction.
+- [references/unity-game-analysis.md](references/unity-game-analysis.md) —
+  Il2CppDumper workflow, Mono vs IL2CPP identification, asset extraction, dnSpy
+  patching patterns.
+- [references/native-game-reversing.md](references/native-game-reversing.md) —
+  native game binary patterns: score/win-condition patching, puzzle-derived
+  crypto keys (XTEA variants), embedded level data, Frida hooks for runtime flag
+  capture.
+- [references/unity-il2cpp-and-managed-reversing.md](references/unity-il2cpp-and-managed-reversing.md)
+  — Load for Unity Mono (.NET decompile + patch) or IL2CPP (Il2CppDumper,
+  Cpp2IL, BepInEx injection) workflows and Godot PCK extraction.

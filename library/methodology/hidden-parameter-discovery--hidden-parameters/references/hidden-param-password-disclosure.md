@@ -2,14 +2,18 @@
 
 **Bounty:** $10,000
 
-API endpoint exposed hidden/undocumented parameter causing server to return sensitive user data incl. passwords. Not in API docs — discoverable only through HTTP history analysis.
+API endpoint exposed hidden/undocumented parameter causing server to return
+sensitive user data incl. passwords. Not in API docs — discoverable only through
+HTTP history analysis.
 
 ## Discovery Method
 
 1. Enumerate all param names across app's HTTP history in Caido
 2. Build custom wordlist from collected param names
-3. Caido Automate w/ cluster bomb / pitchfork across HTTP method, API endpoint path components, param names + values
-4. Response size/content differences → param causing server to return password data
+3. Caido Automate w/ cluster bomb / pitchfork across HTTP method, API endpoint
+   path components, param names + values
+4. Response size/content differences → param causing server to return password
+   data
 
 **Intruder positions:**
 
@@ -22,8 +26,10 @@ authorization: Bearer {token}
 ## Key Technique
 
 - App-specific param wordlists from Caido history outperform generic wordlists
-- Fixed-schema endpoints may accept undocumented params altering response content
-- Test each param against every available endpoint — cross-endpoint param leakage common
+- Fixed-schema endpoints may accept undocumented params altering response
+  content
+- Test each param against every available endpoint — cross-endpoint param
+  leakage common
 
 ## Tools
 

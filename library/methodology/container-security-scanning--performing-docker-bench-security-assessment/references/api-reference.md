@@ -2,7 +2,8 @@
 
 ## Libraries Used
 
-- **subprocess**: Run docker-bench-security container and docker inspect commands
+- **subprocess**: Run docker-bench-security container and docker inspect
+  commands
 - **json**: Parse docker inspect JSON output
 
 ## CLI Interface
@@ -16,7 +17,8 @@ python agent.py containers   # Check running container configurations
 
 ### `run_docker_bench()`
 
-Runs the docker/docker-bench-security container with host access for CIS benchmark checks.
+Runs the docker/docker-bench-security container with host access for CIS
+benchmark checks.
 
 ### `parse_bench_output(output)`
 
@@ -39,4 +41,5 @@ Inspects all running containers for CIS Docker Benchmark violations.
 
 ## Dependencies
 
-Docker must be installed and accessible. No Python packages required beyond stdlib.
+Docker must be installed and accessible. No Python packages required beyond
+stdlib.

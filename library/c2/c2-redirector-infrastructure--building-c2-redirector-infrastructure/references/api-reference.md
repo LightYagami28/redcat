@@ -60,6 +60,8 @@ certbot renew --dry-run
 
 ## External References
 
-- mod_rewrite flags ([P], [R], [L]): <https://httpd.apache.org/docs/current/rewrite/flags.html>
-- nginx proxy module: <https://nginx.org/en/docs/http/ngx_http_proxy_module.html>
+- mod_rewrite flags ([P], [R], [L]):
+  <https://httpd.apache.org/docs/current/rewrite/flags.html>
+- nginx proxy module:
+  <https://nginx.org/en/docs/http/ngx_http_proxy_module.html>
 - cs2modrewrite: <https://github.com/threatexpress/cs2modrewrite>

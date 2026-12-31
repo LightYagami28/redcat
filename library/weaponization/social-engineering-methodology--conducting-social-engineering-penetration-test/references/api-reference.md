@@ -40,5 +40,6 @@
 ## External References
 
 - [GoPhish API Documentation](https://docs.getgophish.com/api-documentation/)
-- [SANS Social Engineering Framework](https://www.social-engineer.org/framework/)
+- [SANS Social Engineering
+  Framework](https://www.social-engineer.org/framework/)
 - [MITRE ATT&CK Phishing T1566](https://attack.mitre.org/techniques/T1566/)

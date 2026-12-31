@@ -7,13 +7,15 @@ description: "Two-factor / MFA / OTP bypass methodology: direct post-2FA endpoin
 
 > **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.**
 
-Second factor is only as strong as **where** it is enforced. Most bypasses skip the check, reuse a code, or mint a full session via reset/OAuth without MFA.
+Second factor is only as strong as **where** it is enforced. Most bypasses skip
+the check, reuse a code, or mint a full session via reset/OAuth without MFA.
 
 ## Quick Workflow
 
 1. Map login → 2FA challenge → post-2FA landing (and mobile/API twins)
 2. Try direct access to post-2FA URLs; spoof `Referer` from the 2FA page
-3. Test OTP: reuse, cross-account, leak in response, race, brute (+ rate-limit skill)
+3. Test OTP: reuse, cross-account, leak in response, race, brute (+ rate-limit
+   skill)
 4. Test reset / OAuth / magic-link paths that issue sessions without 2FA
 5. Test disable-2FA CSRF/clickjacking, backup codes, remember-me device tokens
 
@@ -37,8 +39,10 @@ Second factor is only as strong as **where** it is enforced. Most bypasses skip 
 - **Cross-account**: generate OTP on your account; submit on victim flow
 - **Leaked OTP**: check JSON/HTML/SMS-gateway debug in responses
 - **Email verify link** as post-auth entry (skips 2FA cookie binding)
-- **Backup codes**: IDOR/list on enable; CORS/XSS to exfil immediately after enroll
-- **Construction errors**: OTP derived from attacker-known inputs (timestamp + shared secret in JS, etc.)
+- **Backup codes**: IDOR/list on enable; CORS/XSS to exfil immediately after
+  enroll
+- **Construction errors**: OTP derived from attacker-known inputs (timestamp +
+  shared secret in JS, etc.)
 
 ```http
 POST /api/2fa/verify
@@ -50,7 +54,8 @@ POST /api/2fa/verify
 
 ## Brute force & races
 
-- No / weak rate limit → Intruder/Turbo on 6-digit space (respect engagement rules)
+- No / weak rate limit → Intruder/Turbo on 6-digit space (respect engagement
+  rules)
 - Resend OTP **resets** attempt counter
 - Client-only throttles → replay from another IP / remove JS checks
 - Internal actions (change email) lack limits while login is limited
@@ -66,7 +71,8 @@ POST /api/2fa/verify
 
 - Password reset logs user in **without** 2FA; or reset **disables** 2FA
 - Same reset link multi-use
-- Compromise Google/IdP session → OAuth login bypasses app MFA (`offensive-oauth`)
+- Compromise Google/IdP session → OAuth login bypasses app MFA
+  (`offensive-oauth`)
 - ROPC / password grant returns API token skipping 2FA
 - Remember-me: predictable cookie; `X-Forwarded-For` IP binding bypass
 
@@ -81,7 +87,8 @@ POST /api/2fa/verify
 
 ## Info disclosure
 
-Phone/email partials on 2FA page aiding social engineering; verbose OTP error oracles (`invalid` vs `expired`).
+Phone/email partials on 2FA page aiding social engineering; verbose OTP error
+oracles (`invalid` vs `expired`).
 
 ---
 
@@ -108,5 +115,7 @@ Phone/email partials on 2FA page aiding social engineering; verbose OTP error or
 
 ## Key References
 
-- HackTricks: [2FA/MFA/OTP Bypass](https://book.hacktricks.wiki/en/pentesting-web/2fa-bypass.html)
-- Related: `offensive-account-takeover`, `offensive-rate-limit-bypass`, `offensive-oauth`, `offensive-csrf`, `offensive-auth-bypass`
+- HackTricks: [2FA/MFA/OTP
+  Bypass](https://book.hacktricks.wiki/en/pentesting-web/2fa-bypass.html)
+- Related: `offensive-account-takeover`, `offensive-rate-limit-bypass`,
+  `offensive-oauth`, `offensive-csrf`, `offensive-auth-bypass`

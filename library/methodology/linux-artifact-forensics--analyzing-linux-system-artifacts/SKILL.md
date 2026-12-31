@@ -30,7 +30,10 @@ mitre_attack:
 
 # Analyzing Linux System Artifacts
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
@@ -298,16 +301,28 @@ diff /mnt/evidence/etc/pam.d/ /cases/baseline/pam.d/ 2>/dev/null \
 ## Common Scenarios
 
 **Scenario 1: SSH Brute Force Followed by Compromise**
-Analyze auth.log for failed SSH attempts followed by success, identify the attacking IP, check .bash_history for post-compromise commands, examine authorized_keys for added backdoor keys, check crontab for persistence, review network connections.
+Analyze auth.log for failed SSH attempts followed by success, identify the
+attacking IP, check .bash_history for post-compromise commands, examine
+authorized_keys for added backdoor keys, check crontab for persistence, review
+network connections.
 
 **Scenario 2: Web Server Compromise via Application Vulnerability**
-Examine web server access and error logs for exploitation attempts, check /tmp and /dev/shm for webshells, analyze the web server user's activity (www-data), check for privilege escalation via SUID binaries or kernel exploits, review outbound connections.
+Examine web server access and error logs for exploitation attempts, check /tmp
+and /dev/shm for webshells, analyze the web server user's activity (www-data),
+check for privilege escalation via SUID binaries or kernel exploits, review
+outbound connections.
 
 **Scenario 3: Insider Threat on Database Server**
-Analyze the suspect user's bash_history for database dump commands, check for large tar/zip files in home directory or /tmp, examine scp/rsync commands for data transfer, review cron jobs for automated exfiltration, check USB device logs.
+Analyze the suspect user's bash_history for database dump commands, check for
+large tar/zip files in home directory or /tmp, examine scp/rsync commands for
+data transfer, review cron jobs for automated exfiltration, check USB device
+logs.
 
 **Scenario 4: Crypto-Miner on Cloud Instance**
-Check for high-CPU processes in /proc (live) or systemd service files, examine crontab entries for miner restart scripts, check /tmp for mining binaries, analyze network connections for mining pool communications, review authorized_keys for attacker access.
+Check for high-CPU processes in /proc (live) or systemd service files, examine
+crontab entries for miner restart scripts, check /tmp for mining binaries,
+analyze network connections for mining pool communications, review
+authorized_keys for attacker access.
 
 ## Output Format
 

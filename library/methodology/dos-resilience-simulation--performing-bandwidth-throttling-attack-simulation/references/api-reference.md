@@ -32,7 +32,8 @@
 
 ## Key Libraries
 
-- **scapy** (`pip install scapy`): Packet crafting for bandwidth flood generation
+- **scapy** (`pip install scapy`): Packet crafting for bandwidth flood
+  generation
 - **iperf3**: Bandwidth measurement tool (system binary)
 - **subprocess** (stdlib): Execute tc and iperf3 commands
 
@@ -57,5 +58,6 @@
 
 - [Scapy Documentation](https://scapy.readthedocs.io/)
 - [Linux tc Manual](https://man7.org/linux/man-pages/man8/tc.8.html)
-- [netem Network Emulator](https://man7.org/linux/man-pages/man8/tc-netem.8.html)
+- [netem Network
+  Emulator](https://man7.org/linux/man-pages/man8/tc-netem.8.html)
 - [iperf3 Documentation](https://iperf.fr/iperf-doc.php)

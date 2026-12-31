@@ -54,5 +54,6 @@ path_traversal = r"\.\./\.\./|/etc/passwd"
 ### References
 
 - OWASP API Security Top 10: <https://owasp.org/API-Security/>
-- AWS API Gateway logging: <https://docs.aws.amazon.com/apigateway/latest/developerguide/>
+- AWS API Gateway logging:
+  <https://docs.aws.amazon.com/apigateway/latest/developerguide/>
 - pandas: <https://pandas.pydata.org/docs/>

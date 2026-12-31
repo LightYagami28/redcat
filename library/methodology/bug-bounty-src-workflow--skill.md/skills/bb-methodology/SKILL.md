@@ -5,7 +5,9 @@ description: Use at the START of any bug bounty hunting session, when switching 
 
 # Bug Bounty Methodology: Workflow + Mindset
 
-Master orchestrator for hunting sessions. Combines the 5-phase non-linear workflow with the critical thinking framework that separates top 1% hunters from the rest.
+Master orchestrator for hunting sessions. Combines the 5-phase non-linear
+workflow with the critical thinking framework that separates top 1% hunters from
+the rest.
 
 ---
 
@@ -13,7 +15,8 @@ Master orchestrator for hunting sessions. Combines the 5-phase non-linear workfl
 
 ### Core Principle
 
-Hunting is not "find a bug" -- it is "prove an attack scenario." Think like an attacker with a specific goal, not a scanner looking for patterns.
+Hunting is not "find a bug" -- it is "prove an attack scenario." Think like an
+attacker with a specific goal, not a scanner looking for patterns.
 
 ### Daily Discipline: Define, Select, Execute
 
@@ -68,35 +71,50 @@ Before touching any tool:
 
 #### 3. Tactical Thinking (pattern detection)
 
-- **Naming anomaly**: `userId` everywhere but suddenly `user_id` -> different dev, weaker security
-- **Error diff**: Same 403 but different JSON structure -> different backend systems
-- **200 but wrong body length/content**: `200 OK` with tiny response or "just a moment" text → WAF soft block, not a real response. Run `bypass_403.sh` to confirm and get baseline diff.
+- **Naming anomaly**: `userId` everywhere but suddenly `user_id` -> different
+  dev, weaker security
+- **Error diff**: Same 403 but different JSON structure -> different backend
+  systems
+- **200 but wrong body length/content**: `200 OK` with tiny response or "just a
+  moment" text → WAF soft block, not a real response. Run `bypass_403.sh` to
+  confirm and get baseline diff.
 - **Environment diff**: Prod vs Dev/Staging -> debug headers, CSP disabled
 - **Version diff**: JS file before/after update -> new endpoints, removed params
 - **Supply chain**: Check framework/library versions for known CVEs
-- **Third-party integration**: Stripe/Auth0/Intercom -> webhook signature missing?
+- **Third-party integration**: Stripe/Auth0/Intercom -> webhook signature
+  missing?
 
 #### 4. Strategic Thinking (big picture)
 
 - **Asymmetry**: Defender must patch ALL holes. You only need ONE.
-- **Intuition engineering**: Log why something "feels wrong." Verify later. Update mental DB.
-- **Unknown management**: Can't understand something? Add to "investigate later" list. Just-in-Time Learning.
+- **Intuition engineering**: Log why something "feels wrong." Verify later.
+  Update mental DB.
+- **Unknown management**: Can't understand something? Add to "investigate later"
+  list. Just-in-Time Learning.
 
 #### 5. AI-Assisted Thinking (model as a second analyst)
 
-Use AI to expand hypotheses, not to declare verdicts. The model is a fast adversarial planner; the browser, proxy, and live requests are the proof layer.
+Use AI to expand hypotheses, not to declare verdicts. The model is a fast
+adversarial planner; the browser, proxy, and live requests are the proof layer.
 
-- **Decompose the feature**: ask for actors, assets, entry points, state transitions, and trust boundaries.
-- **Generate sibling paths**: versioned endpoints, mobile routes, legacy APIs, alternate roles, and admin-only variants.
-- **Build a role matrix**: anonymous, user A, user B, stale session, fresh session, admin, service account.
-- **Ask for dev shortcuts**: "Where would a tired developer skip a check or reuse a helper?"
+- **Decompose the feature**: ask for actors, assets, entry points, state
+  transitions, and trust boundaries.
+- **Generate sibling paths**: versioned endpoints, mobile routes, legacy APIs,
+  alternate roles, and admin-only variants.
+- **Build a role matrix**: anonymous, user A, user B, stale session, fresh
+  session, admin, service account.
+- **Ask for dev shortcuts**: "Where would a tired developer skip a check or
+  reuse a helper?"
 - **Ask for chains**: "If this bug is real, what bug B and C sit next to it?"
-- **Turn ideas into requests**: every AI suggestion must become a single reproducible HTTP experiment.
-- **Kill weak signals fast**: if AI cannot point to a concrete request, response diff, or cross-account delta, the idea stays as a hypothesis.
+- **Turn ideas into requests**: every AI suggestion must become a single
+  reproducible HTTP experiment.
+- **Kill weak signals fast**: if AI cannot point to a concrete request, response
+  diff, or cross-account delta, the idea stays as a hypothesis.
 
 High-signal prompts:
 
-- "Given this endpoint and feature, list the 10 most likely trust-boundary mistakes."
+- "Given this endpoint and feature, list the 10 most likely trust-boundary
+  mistakes."
 - "What sibling endpoints, methods, or roles should I test next?"
 - "Which bug class would a rushed implementation likely miss here?"
 - "What does the smallest proof request look like?"
@@ -116,13 +134,16 @@ High-signal prompts:
 
 ### Two Approach Routes
 
-- **Route A (Feature-based)**: "This feature is complex" -> deep-dive its input handling -> find vuln
-- **Route B (Vuln-based)**: "I want IDOR" -> find endpoints with sequential IDs -> test access control
+- **Route A (Feature-based)**: "This feature is complex" -> deep-dive its input
+  handling -> find vuln
+- **Route B (Vuln-based)**: "I want IDOR" -> find endpoints with sequential IDs
+  -> test access control
 
 ### Anti-Patterns (Stop Doing These)
 
 - **Program hopping**: Stick with one target minimum 2 weeks / 30 hours
-- **Tool-only hunting**: Automation finds duplicates. Manual testing finds unique bugs.
+- **Tool-only hunting**: Automation finds duplicates. Manual testing finds
+  unique bugs.
 - **Rabbit hole**: Max 45 min per parameter. Set a timer. If stuck, sleep on it.
 - **No goal**: "Just looking around" = wasted time. Always Define first.
 
@@ -150,7 +171,8 @@ High-signal prompts:
 +-------------------------------------------------+
 ```
 
-**THIS IS NOT LINEAR.** Move freely between phases. When stuck, return to a previous phase.
+**THIS IS NOT LINEAR.** Move freely between phases. When stuck, return to a
+previous phase.
 
 ### Phase 0: SESSION START (Every Time)
 
@@ -211,7 +233,8 @@ Google Dorks -> JS file download -> Hidden param discovery -> API mapping
 
 - [ ] Map all endpoints (Burp/Caido sitemap + JS analysis)
 - [ ] Identify auth model (cookie, JWT, OAuth, SAML?)
-- [ ] Find business-critical flows (payment, registration, password reset, data export)
+- [ ] Find business-critical flows (payment, registration, password reset, data
+  export)
 - [ ] Download and analyze JS files for hidden routes, secrets, logic
 - [ ] Identify roles and permissions (user, admin, API keys)
 - [ ] Note "weird" behaviors (anomalies in naming, errors, timing)
@@ -256,7 +279,8 @@ What input are you testing?
 
 **Error vs Blind decision:**
 
-1. Try Error-based first (send `'`, `"`, `{{7*7}}`, `${7*7}`) -- watch for 500 errors, stack traces
+1. Try Error-based first (send `'`, `"`, `{{7*7}}`, `${7*7}`) -- watch for 500
+   errors, stack traces
 2. No error? Time-based (`SLEEP(10)`, `; sleep 10;`) -- watch response time
 3. No time diff? OOB (`curl attacker.com`, interactsh) -- watch for DNS callback
 4. Still nothing? Boolean (`AND 1=1` vs `AND 1=0`) -- watch content-length diff

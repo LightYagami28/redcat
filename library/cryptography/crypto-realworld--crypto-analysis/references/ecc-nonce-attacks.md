@@ -1,10 +1,14 @@
 # ECDSA / DSA Nonce & Curve Attacks
 
-Recover ECDSA/DSA private keys from nonce reuse, nonce bias, or implementation flaws, and
-break ECDH via invalid-curve points. This is the highest-yield real-world crypto attack
-class: signatures are public, recovery is offline, and the key is total compromise.
+Recover ECDSA/DSA private keys from nonce reuse, nonce bias, or implementation
+flaws, and
+break ECDH via invalid-curve points. This is the highest-yield real-world crypto
+attack
+class: signatures are public, recovery is offline, and the key is total
+compromise.
 ATT&CK: T1552.004 (Private Keys), T1606.001 (Forge Web Credentials: SAML/token).
-CWE-323 (Reusing a Nonce/Key Pair), CWE-1241 (Use of Predictable Algorithm in RNG),
+CWE-323 (Reusing a Nonce/Key Pair), CWE-1241 (Use of Predictable Algorithm in
+RNG),
 CWE-347 (Improper Verification of Cryptographic Signature).
 
 ---
@@ -20,17 +24,22 @@ s = k^-1 · (H(m) + r·d)  mod n
 
 Two facts make this fragile:
 
-1. **Nonce reuse → instant key recovery.** Same `k` on two messages gives equal `r`:
+1. **Nonce reuse → instant key recovery.** Same `k` on two messages gives equal
+   `r`:
    `s1·k = H1 + r·d`, `s2·k = H2 + r·d` ⇒
    `k = (H1 − H2)/(s1 − s2) mod n`, then `d = (s1·k − H1)·r^-1 mod n`.
 
-2. **Nonce bias → lattice recovery (Hidden Number Problem).** If even a few top/bottom
+2. **Nonce bias → lattice recovery (Hidden Number Problem).** If even a few
+   top/bottom
    bits of each `k` are constant/leaked, each signature is a noisy linear equation in `d`.
    Stack ~`n/leak` of them into a lattice and run **LLL/BKZ**; the short vector contains `d`.
 
-Invalid-curve / small-subgroup attacks target ECDH: if a peer multiplies your "public
-point" by its private scalar without checking the point is on the right curve, you send
-points of small order on a weak curve, read residues mod small primes, and CRT-reconstruct
+Invalid-curve / small-subgroup attacks target ECDH: if a peer multiplies your
+"public
+point" by its private scalar without checking the point is on the right curve,
+you send
+points of small order on a weak curve, read residues mod small primes, and
+CRT-reconstruct
 the private scalar.
 
 ---
@@ -45,15 +54,19 @@ the private scalar.
 | Blockchain biased nonces | (ongoing) | "Biased Nonce Sense" — lattice attacks recover keys from weak-RNG Bitcoin/Ethereum signatures still found in chain data. |
 
 Sources: CVE-2024-31497 (PuTTY advisory; sentinelone DB); Minerva —
-minerva.crocs.fi.muni.cz, eprint.iacr.org/2020/728; CVE-2022-21449 (Madden, "Psychic
-Signatures"); Howgrave-Graham–Smart / Nguyen–Shparlinski HNP; bitlogik/lattice-attack.
+minerva.crocs.fi.muni.cz, eprint.iacr.org/2020/728; CVE-2022-21449 (Madden,
+"Psychic
+Signatures"); Howgrave-Graham–Smart / Nguyen–Shparlinski HNP;
+bitlogik/lattice-attack.
 
 ---
 
 ## 3. Complete working code
 
-`scripts/ecdsa_lattice.py` implements (a) nonce-reuse recovery, (b) HNP lattice recovery
-with a pure-Python LLL fallback (no Sage required) and an automatic Sage/fpylll upgrade
+`scripts/ecdsa_lattice.py` implements (a) nonce-reuse recovery, (b) HNP lattice
+recovery
+with a pure-Python LLL fallback (no Sage required) and an automatic Sage/fpylll
+upgrade
 path, and (c) the psychic-signature `(0,0)` check. Core math:
 
 ```python
@@ -85,7 +98,8 @@ def build_hnp_lattice(sigs, n, msb_known):
     return M, B
 ```
 
-`ecdsa_lattice.py` ships a self-contained rational LLL so it runs with stock Python; for
+`ecdsa_lattice.py` ships a self-contained rational LLL so it runs with stock
+Python; for
 large corpora it auto-detects `fpylll`/SageMath and switches to BKZ.
 
 ### Workflow
@@ -126,24 +140,31 @@ detection:
 level: critical
 ```
 
-- **Reuse:** any two signatures from one key with identical `r` — trivially detectable in
+- **Reuse:** any two signatures from one key with identical `r` — trivially
+  detectable in
   TLS/SSH/Git/blockchain corpora; flag in the report immediately.
-- **Bias:** statistical — collect the signer's nonces' MSB distribution; deviation from
+- **Bias:** statistical — collect the signer's nonces' MSB distribution;
+  deviation from
   uniform indicates a biased RNG. The recovery itself is offline (no target telemetry).
-- **Psychic sig:** any inbound ECDSA signature decoding to `r=0` or `s=0` MUST be rejected;
+- **Psychic sig:** any inbound ECDSA signature decoding to `r=0` or `s=0` MUST
+  be rejected;
   alert on `(0,0)` and on the literal token `...MAYCAQACAQA`.
 
 ---
 
 ## 5. OPSEC
 
-- Signature collection is passive (public Git, TLS handshakes, chain explorers, SSH logs);
+- Signature collection is passive (public Git, TLS handshakes, chain explorers,
+  SSH logs);
   recovery runs offline — **no footprint on the target** once you hold the sigs.
-- The PuTTY attack works on *already-captured historical* signatures: collection can pre-date
+- The PuTTY attack works on *already-captured historical* signatures: collection
+  can pre-date
   the engagement window — note this in scoping.
-- Invalid-curve attacks against ECDH **are** interactive (you send crafted points) and will
+- Invalid-curve attacks against ECDH **are** interactive (you send crafted
+  points) and will
   appear as malformed-handshake errors; rate-limit and only against authorized endpoints.
-- Recovered keys are crown jewels: vault, encrypt, and recommend immediate rotation +
+- Recovered keys are crown jewels: vault, encrypt, and recommend immediate
+  rotation +
   upgrade to RFC 6979 deterministic nonces (and a non-vulnerable implementation).
 
 ---
@@ -152,7 +173,9 @@ level: critical
 
 - PuTTY P-521 bias: CVE-2024-31497; PuTTY 0.81 release notes
 - Minerva: <https://minerva.crocs.fi.muni.cz/> ; eprint.iacr.org/2020/728
-- Psychic Signatures: CVE-2022-21449; Neil Madden, "CVE-2022-21449: Psychic Signatures in Java"
-- "Biased Nonce Sense: Lattice Attacks Against Weak ECDSA Signatures in Cryptocurrencies"
+- Psychic Signatures: CVE-2022-21449; Neil Madden, "CVE-2022-21449: Psychic
+  Signatures in Java"
+- "Biased Nonce Sense: Lattice Attacks Against Weak ECDSA Signatures in
+  Cryptocurrencies"
 - bitlogik/lattice-attack — <https://github.com/bitlogik/lattice-attack>
 - Hidden Number Problem: Boneh–Venkatesan; Nguyen–Shparlinski (2002)

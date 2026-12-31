@@ -5,10 +5,14 @@ description: "[recon] Fetch every URL the Wayback Machine recorded for a domain 
 
 # waybackurls — Wayback Machine URL dump
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 `waybackurls` (tomnomnom, Go). Pulls all URLs the Internet Archive's Wayback
-Machine has for a host. Single-source and minimal by design; run it together with
+Machine has for a host. Single-source and minimal by design; run it together
+with
 `gau` (which adds Common Crawl/OTX/URLScan) for fuller coverage.
 
 ## When to reach for it
@@ -39,6 +43,7 @@ waybackurls target.example.com | grep '?' | sort -u > wayback-params.txt
 
 ## Scope & rate caveats
 
-- Historical only — URLs may be dead or out of scope now. Re-probe with httpx and
+- Historical only — URLs may be dead or out of scope now. Re-probe with httpx
+  and
   re-validate against the Rules of Engagement before targeting.
 - Passive on the target; the Wayback API itself rate-limits large hosts.

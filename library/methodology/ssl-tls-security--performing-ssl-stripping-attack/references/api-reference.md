@@ -2,7 +2,9 @@
 
 ## Overview
 
-Automates SSL stripping vulnerability assessment by checking HSTS headers, preload list status, redirect chains, mixed content, and security headers using curl subprocess calls.
+Automates SSL stripping vulnerability assessment by checking HSTS headers,
+preload list status, redirect chains, mixed content, and security headers using
+curl subprocess calls.
 
 ## Dependencies
 
@@ -24,7 +26,8 @@ Automates SSL stripping vulnerability assessment by checking HSTS headers, prelo
 
 Fetches response headers and parses Strict-Transport-Security values.
 
-- **Returns**: `dict` with `hsts_present`, `max_age`, `include_subdomains`, `preload`
+- **Returns**: `dict` with `hsts_present`, `max_age`, `include_subdomains`,
+  `preload`
 
 ### `check_hsts_preload(domain)`
 
@@ -46,7 +49,8 @@ Scans page HTML for HTTP resource references on HTTPS pages.
 
 ### `check_security_headers(url)`
 
-Checks for CSP, X-Content-Type-Options, X-Frame-Options, and Upgrade-Insecure-Requests.
+Checks for CSP, X-Content-Type-Options, X-Frame-Options, and
+Upgrade-Insecure-Requests.
 
 - **Returns**: `dict[str, bool]` - header name to presence mapping
 
@@ -55,7 +59,8 @@ Checks for CSP, X-Content-Type-Options, X-Frame-Options, and Upgrade-Insecure-Re
 Full assessment pipeline for a list of target domains.
 
 - **Parameters**: `targets` (list[str]) - domain names
-- **Returns**: `list[dict]` - per-target assessment results with `ssl_strip_risk`
+- **Returns**: `list[dict]` - per-target assessment results with
+  `ssl_strip_risk`
 
 ## Risk Levels
 

@@ -2,7 +2,9 @@
 
 ## Overview
 
-Extracts indicators of compromise from text/files using regex patterns, enriches them via VirusTotal and MalwareBazaar APIs, assigns confidence scores, and exports as a STIX 2.1 bundle.
+Extracts indicators of compromise from text/files using regex patterns, enriches
+them via VirusTotal and MalwareBazaar APIs, assigns confidence scores, and
+exports as a STIX 2.1 bundle.
 
 ## Dependencies
 
@@ -22,7 +24,8 @@ python agent.py --input-text "C2 at 185.220.101.42 hash a1b2c3..." --output iocs
 
 ### `extract_iocs_from_text(text)`
 
-Extracts IPv4 addresses, domains, SHA-256/MD5 hashes, and URLs using regex patterns.
+Extracts IPv4 addresses, domains, SHA-256/MD5 hashes, and URLs using regex
+patterns.
 
 ### `extract_iocs_from_file(file_path)`
 
@@ -42,7 +45,8 @@ Checks domain reputation via AbuseIPDB API (abuse confidence, report count).
 
 ### `score_ioc(ioc_type, enrichment_data)`
 
-Assigns confidence score (0-100) based on enrichment results and detection counts.
+Assigns confidence score (0-100) based on enrichment results and detection
+counts.
 
 ### `export_stix_bundle(iocs_with_scores, output_path)`
 

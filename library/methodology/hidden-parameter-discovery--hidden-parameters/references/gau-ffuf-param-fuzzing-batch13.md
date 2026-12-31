@@ -1,6 +1,7 @@
 # Hidden Parameter Discovery via waymore + FFUF
 
-**Source:** medium.com/@calfcrusher — "Fuzzing Websites to Find Hidden Parameters"
+**Source:** medium.com/@calfcrusher — "Fuzzing Websites to Find Hidden
+Parameters"
 
 ## Methodology
 
@@ -33,11 +34,14 @@ cat live_urls.txt | grep ".php" | cut -f1 -d"?" | sed 's:/*$::' | sort -u > php_
 ffuf -w /path/to/params-wordlist.txt -u "TARGET_URL?FUZZ=test" -mc 200 -of csv -o results.csv
 ```
 
-Use SecLists `Fuzzing/LFI/LFI-Jhaddix.txt` or `Discovery/Web-Content/burp-parameter-names.txt`. Filter by response size changes or status codes differing from baseline.
+Use SecLists `Fuzzing/LFI/LFI-Jhaddix.txt` or
+`Discovery/Web-Content/burp-parameter-names.txt`. Filter by response size
+changes or status codes differing from baseline.
 
 ## Tips
 
-- POST body: `-d "FUZZ=test" -H "Content-Type: application/x-www-form-urlencoded"`
+- POST body: `-d "FUZZ=test" -H "Content-Type:
+  application/x-www-form-urlencoded"`
 - Intelligent discovery: `arjun -u URL -oJ output.json`
 - Check JS files for hardcoded param names
 - Historical Wayback params may still be active but undocumented

@@ -2,7 +2,9 @@
 ---
 
 name: nist-csf-2
-description: NIST Cybersecurity Framework 2.0, version 2.0, published February 2024. Used for every finding's framework_refs. Version drift (e.g., 1.1 PR.AC-* artefacts) is a citation-verifier quarantine reason
+description: NIST Cybersecurity Framework 2.0, version 2.0, published February
+2024. Used for every finding's framework_refs. Version drift (e.g., 1.1 PR.AC-*
+artefacts) is a citation-verifier quarantine reason
 ---
 
 # NIST Cybersecurity Framework 2.0
@@ -13,7 +15,10 @@ description: NIST Cybersecurity Framework 2.0, version 2.0, published February 2
 
 ## Controls cited by our detectors
 
-Union of docs/BENCHMARK.md mappings and `framework_refs=[...]` blocks emitted in [`lib/fwrr/detectors/*.py`](https://github.com/ipunithgowda/firewall-review/blob/main/lib/fwrr/detectors/*.py). The citation-verifier compares finding payloads against this list — any control NOT here is held for QA review.
+Union of docs/BENCHMARK.md mappings and `framework_refs=[...]` blocks emitted in
+[`lib/fwrr/detectors/*.py`](https://github.com/ipunithgowda/firewall-review/blob/main/lib/fwrr/detectors/*.py).
+The citation-verifier compares finding payloads against this list — any control
+NOT here is held for QA review.
 
 | Control | Title | Cited by detectors |
 | --- | --- | --- |
@@ -31,7 +36,8 @@ Union of docs/BENCHMARK.md mappings and `framework_refs=[...]` blocks emitted in
 
 `{"framework": "NIST_CSF_2.0", "control_id": "<ID>", "version": "2.0"}`
 
-Example: `{"framework": "NIST_CSF_2.0", "control_id": "PR.AA-05", "version": "2.0"}`
+Example: `{"framework": "NIST_CSF_2.0", "control_id": "PR.AA-05", "version":
+"2.0"}`
 
 ## Citation-verifier behaviour
 
@@ -41,7 +47,16 @@ Example: `{"framework": "NIST_CSF_2.0", "control_id": "PR.AA-05", "version": "2.
 
 ## Pitfalls (CSF 2.0-specific)
 
-- **`PR.AC-*` is RETIRED in CSF 2.0.** The Access Control category was restructured in 2.0; legacy `PR.AC-*` IDs map to the new `PR.AA-*` family (Authentication & Access). Any detector or persona that still emits `PR.AC-*` will quarantine — fix at source, do not silently rewrite to `PR.AA-*` in the report.
-- **`GV.*` is new in 2.0.** The Govern function did not exist in 1.1. Reports generated against pre-2024 baselines will not have `GV.PO-01`-style citations; do not back-port.
-- **Subcategory IDs were renumbered**, not renamed. `PR.IP-*` (1.1) does not equal `PR.PS-*` (2.0); `PR.DS-*` survived but its subcategory numbers shifted. Always verify against the published 2.0 SP 800-* mapping, not muscle memory.
-- **`DE.AE-03` exists in both 1.1 and 2.0** but with different scope. Pinned-version check protects against accidental cross-version citation.
+- **`PR.AC-*` is RETIRED in CSF 2.0.** The Access Control category was
+  restructured in 2.0; legacy `PR.AC-*` IDs map to the new `PR.AA-*` family
+  (Authentication & Access). Any detector or persona that still emits `PR.AC-*`
+  will quarantine — fix at source, do not silently rewrite to `PR.AA-*` in the
+  report.
+- **`GV.*` is new in 2.0.** The Govern function did not exist in 1.1. Reports
+  generated against pre-2024 baselines will not have `GV.PO-01`-style citations;
+  do not back-port.
+- **Subcategory IDs were renumbered**, not renamed. `PR.IP-*` (1.1) does not
+  equal `PR.PS-*` (2.0); `PR.DS-*` survived but its subcategory numbers shifted.
+  Always verify against the published 2.0 SP 800-* mapping, not muscle memory.
+- **`DE.AE-03` exists in both 1.1 and 2.0** but with different scope.
+  Pinned-version check protects against accidental cross-version citation.

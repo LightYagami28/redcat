@@ -2,15 +2,23 @@
 
 ## Overview
 
-Android apps registering deeplink URI schemes and loading URL parameters into WebView without scheme validation are vulnerable to JavaScript execution (`javascript:`), open redirect, and local file disclosure (`file:///`). Attack surface enumerable by extracting route definition files from APK — React Native apps embed route JSON manifest listing every registered deeplink path and accepted parameters. Any deeplink invocable from web page requires no app-level permissions.
+Android apps registering deeplink URI schemes and loading URL parameters into
+WebView without scheme validation are vulnerable to JavaScript execution
+(`javascript:`), open redirect, and local file disclosure (`file:///`). Attack
+surface enumerable by extracting route definition files from APK — React Native
+apps embed route JSON manifest listing every registered deeplink path and
+accepted parameters. Any deeplink invocable from web page requires no app-level
+permissions.
 
 ## Indicators
 
 - App uses custom URI scheme registered in `AndroidManifest.xml`
-- APK contains route definition file (e.g., `assets/react_native_routes.json`) listing deeplink paths and parameter types
+- APK contains route definition file (e.g., `assets/react_native_routes.json`)
+  listing deeplink paths and parameter types
 - Routes include params typed as `STRING` or `URL` passed to WebView `loadUrl()`
 - WebView doesn't filter `javascript:`, `file:`, or `data:` URI schemes
-- Deeplinks exposed to web browsing contexts (intent filter includes `BROWSABLE` category)
+- Deeplinks exposed to web browsing contexts (intent filter includes `BROWSABLE`
+  category)
 
 ## Exploitation
 
@@ -115,8 +123,16 @@ adb shell am start -a "android.intent.action.VIEW" \
 
 ## Key Takeaways
 
-- React Native embeds machine-readable route manifest in APK — full deeplink attack surface enumerable without dynamic instrumentation.
-- Where to look: `assets/react_native_routes.json`, `AndroidManifest.xml` intent filters, WebView screens accepting URL params: `url`, `uri`, `targetURI`, `redirectUrl`, `adPreviewUrl`.
-- Severity tier: JS execution in privileged WebView (with `addJavascriptInterface`) = P2. Open redirect alone = P4. LFI via `file:///` = P2–P3.
-- Web-triggerable = no prerequisites: deeplinks with `BROWSABLE` category invoked from any web page.
-- Also test `data:text/html` URIs and WebView configs with `setAllowFileAccessFromFileURLs(true)` or `setAllowUniversalAccessFromFileURLs(true)`.
+- React Native embeds machine-readable route manifest in APK — full deeplink
+  attack surface enumerable without dynamic instrumentation.
+- Where to look: `assets/react_native_routes.json`, `AndroidManifest.xml` intent
+  filters, WebView screens accepting URL params: `url`, `uri`, `targetURI`,
+  `redirectUrl`, `adPreviewUrl`.
+- Severity tier: JS execution in privileged WebView (with
+  `addJavascriptInterface`) = P2. Open redirect alone = P4. LFI via `file:///` =
+  P2–P3.
+- Web-triggerable = no prerequisites: deeplinks with `BROWSABLE` category
+  invoked from any web page.
+- Also test `data:text/html` URIs and WebView configs with
+  `setAllowFileAccessFromFileURLs(true)` or
+  `setAllowUniversalAccessFromFileURLs(true)`.

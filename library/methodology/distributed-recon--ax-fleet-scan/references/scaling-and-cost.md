@@ -14,7 +14,8 @@ Sources:
 
 ### Horizontal = "One-to-Many" — split the *target list*
 
-Take a target list (e.g. `myrootdomains.txt`), split it across instances, and run the
+Take a target list (e.g. `myrootdomains.txt`), split it across instances, and
+run the
 *whole* tool/wordlist against each shard. Scans many hosts fast.
 
 ```bash
@@ -25,8 +26,10 @@ ax scan myrootdomains.txt -m puredns-bruteforce \
 
 ### Vertical (per scan) = "Many-to-One" — split the *wordlist*
 
-Take a wordlist (e.g. `bitquark-subdomains-top100000.txt`), split it across instances,
-and point the whole fleet at ONE target. Concentrates the fleet on a single host.
+Take a wordlist (e.g. `bitquark-subdomains-top100000.txt`), split it across
+instances,
+and point the whole fleet at ONE target. Concentrates the fleet on a single
+host.
 
 ```bash
 ax scan bitquark-subdomains-top100000.txt -m puredns-single -o myresults
@@ -43,11 +46,14 @@ axiom-scan bitquark-subdomains-top100000.txt -m puredns-single tesla.com -o myre
 projected_cost_usd = instances × hourly_rate_per_instance × runtime_hours
 ```
 
-- **`ax ls` shows `$/M` = price per MONTH per instance** (and a fleet total). Convert to
+- **`ax ls` shows `$/M` = price per MONTH per instance** (and a fleet total).
+  Convert to
   the hourly rate the guard wants:  `hourly = $/M ÷ 730`.
-- Ephemeral instances bill **while running**. Powering off may still incur disk cost —
+- Ephemeral instances bill **while running**. Powering off may still incur disk
+  cost —
   the only reliable way to stop the meter is `ax rm`.
-- Faster ≠ cheaper-per-host. Doubling the fleet ~halves wall-clock but keeps total
+- Faster ≠ cheaper-per-host. Doubling the fleet ~halves wall-clock but keeps
+  total
   compute-hours roughly constant — until idle/teardown overhead. So scale out for
   *speed*, not to save money, and always tear down promptly.
 
@@ -67,7 +73,8 @@ Always trust the live `$/M` from `ax ls` over this table.
 
 ## Staying under $50 per scan
 
-The binding constraint is the cost formula, not the instance count — a 20-box fleet of
+The binding constraint is the cost formula, not the instance count — a 20-box
+fleet of
 small droplets for 6h is only ~$2. Examples (all well under $50):
 
 | Instances | $/hr each | Hours | Projected |
@@ -77,15 +84,19 @@ small droplets for 6h is only ~$2. Examples (all well under $50):
 | 25 | 0.06 | 6 | $9.00 |
 | 10 | 0.0416 | 12 | $4.99 |
 
-What actually blows a budget: a fat-fingered `-i 500`, an expensive `--size`, or a
-fleet left running for days. The guard (`scripts/ax-budget-guard.sh`) and a disciplined
+What actually blows a budget: a fat-fingered `-i 500`, an expensive `--size`, or
+a
+fleet left running for days. The guard (`scripts/ax-budget-guard.sh`) and a
+disciplined
 teardown stop all three.
 
 ## Fleet size vs scope — the ratio that matters
 
 `ax scan` splits the **input file** across the fleet, so useful shards =
-`min(instances, line_count)`. **Instances beyond the target count sit idle** burning the
-provider's per-hour minimum. There is **no single fleet:scope ratio** — it is tool-class
+`min(instances, line_count)`. **Instances beyond the target count sit idle**
+burning the
+provider's per-hour minimum. There is **no single fleet:scope ratio** — it is
+tool-class
 dependent, gated by per-host runtime against the fixed spin-up cost.
 
 | Tool class | Per-host cost | Recommended instances |
@@ -97,9 +108,12 @@ dependent, gated by per-host runtime against the fixed spin-up cost.
 
 ### Spin-up amortization rule
 
-Spinning up a fleet has a **fixed ~5–6 min provisioning floor** (boot + tool init),
-independent of scan size. **Do not deploy a fleet whose *serialized* scan time is below
-~2× spin-up (~12 min)** — under that, a single `ax init` box is cheaper and simpler than a
+Spinning up a fleet has a **fixed ~5–6 min provisioning floor** (boot + tool
+init),
+independent of scan size. **Do not deploy a fleet whose *serialized* scan time
+is below
+~2× spin-up (~12 min)** — under that, a single `ax init` box is cheaper and
+simpler than a
 fleet. Fan out only to beat the clock on genuinely long jobs.
 
 > **Measured (2-host httpx+ffuf, 2× `s-1vcpu-1gb`, syd1):** 495 s total = **343 s spin-up

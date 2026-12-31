@@ -1,8 +1,12 @@
 # Attack Coverage Matrix
 
-Authoritative inventory of attack classes, sub-techniques, and the skill / scenario file that covers each. Single source of truth for "what is covered." Update on every skill PR.
+Authoritative inventory of attack classes, sub-techniques, and the skill /
+scenario file that covers each. Single source of truth for "what is covered."
+Update on every skill PR.
 
-Format: each row is one applicable technique. `Status` is `covered` (scenario file exists), `referenced` (covered in a `*-patterns.md` or principles file but not yet a scenario), or `gap` (missing — file an issue).
+Format: each row is one applicable technique. `Status` is `covered` (scenario
+file exists), `referenced` (covered in a `*-patterns.md` or principles file but
+not yet a scenario), or `gap` (missing — file an issue).
 
 ## Web — Injection (`skills/injection/`)
 
@@ -147,27 +151,49 @@ Format: each row is one applicable technique. `Status` is `covered` (scenario fi
 
 ### Active Directory (`skills/system/reference/scenarios/ad/`)
 
-Kerberoast • AS-REP roast • PKINIT • Shadow Credentials • ADCS ESC1 / ESC4 / ESC6 / ESC7 / ESC16 • gMSA • RBCD • Unconstrained / Constrained Delegation • Silver / Golden ticket • DCSync • LDAP simple-bind capture • Certipy LDAP-shell fallback • NTLM relay • Kerberos-only domain • Pre-Windows-2000 access • ACL abuse chains • WSUS MITM • DNS record poisoning • RODC exploitation • LAPS readers • Protected Users bypass • Cross-forest trust • ADFS Golden SAML • Pass-the-hash • Pass-the-ticket (impacket) — **31 scenarios, all covered**.
+Kerberoast • AS-REP roast • PKINIT • Shadow Credentials • ADCS ESC1 / ESC4 /
+ESC6 / ESC7 / ESC16 • gMSA • RBCD • Unconstrained / Constrained Delegation •
+Silver / Golden ticket • DCSync • LDAP simple-bind capture • Certipy LDAP-shell
+fallback • NTLM relay • Kerberos-only domain • Pre-Windows-2000 access • ACL
+abuse chains • WSUS MITM • DNS record poisoning • RODC exploitation • LAPS
+readers • Protected Users bypass • Cross-forest trust • ADFS Golden SAML •
+Pass-the-hash • Pass-the-ticket (impacket) — **31 scenarios, all covered**.
 
 ### Linux privesc (`skills/system/reference/scenarios/linux-privesc/`)
 
-binfmt-misc SUID laundering • info-zip symlink follow • cap_dac_override • sudo-symlink • pycache poisoning • Docker escape • LXD privesc • SUID binary exploitation • snap-confine race • polkit race • PwnKit • Baron Samedit • Credential files hunt • udisks2 polkit • SSH CA forgery • SSH ControlMaster hijack • AppArmor hat bypass • rbash escape • WCF SOAP localhost • buffer overflow — **20 scenarios, all covered**.
+binfmt-misc SUID laundering • info-zip symlink follow • cap_dac_override •
+sudo-symlink • pycache poisoning • Docker escape • LXD privesc • SUID binary
+exploitation • snap-confine race • polkit race • PwnKit • Baron Samedit •
+Credential files hunt • udisks2 polkit • SSH CA forgery • SSH ControlMaster
+hijack • AppArmor hat bypass • rbash escape • WCF SOAP localhost • buffer
+overflow — **20 scenarios, all covered**.
 
 ### Windows privesc (`skills/system/reference/scenarios/windows-privesc/`)
 
-SeBackupPrivilege • Server Operators ImagePath • AutoAdminLogon • PSReadLine history • Service RequiredPrivileges • Potatoes sanity check • Multi-user flag sweep • IIS log credentials • Memory dump creds • DPAPI browser creds • Writable service binary race • Scheduled task ZIP poll • PrintNightmare • MSI repair TOCTOU • WCF named pipe • File transfer SSH PTY • Forgotten backup ZIP • DLL hijacking • Kernel EOP • Unquoted service path — **20 scenarios, all covered**.
+SeBackupPrivilege • Server Operators ImagePath • AutoAdminLogon • PSReadLine
+history • Service RequiredPrivileges • Potatoes sanity check • Multi-user flag
+sweep • IIS log credentials • Memory dump creds • DPAPI browser creds • Writable
+service binary race • Scheduled task ZIP poll • PrintNightmare • MSI repair
+TOCTOU • WCF named pipe • File transfer SSH PTY • Forgotten backup ZIP • DLL
+hijacking • Kernel EOP • Unquoted service path — **20 scenarios, all covered**.
 
 ### MSSQL (`skills/system/reference/scenarios/mssql/`)
 
-xp_cmdshell • xp_dirtree NTLM coercion • Linked-server chain • ERRORLOG secrets — **4 scenarios, all covered**.
+xp_cmdshell • xp_dirtree NTLM coercion • Linked-server chain • ERRORLOG secrets
+— **4 scenarios, all covered**.
 
 ### Cloud / Containers (`skills/cloud-containers/reference/scenarios/`)
 
-AWS recon + IAM privesc, MinIO, serverless+SaaS • Azure recon+storage • GCP recon+IAM • Docker escape • Kubernetes RBAC — **7 scenarios, covered**. Sub-techniques inside (S3 bucket enum, Lambda perms, Cosmos DB, GKE workload identity, etc.) are referenced inside the scenarios.
+AWS recon + IAM privesc, MinIO, serverless+SaaS • Azure recon+storage • GCP
+recon+IAM • Docker escape • Kubernetes RBAC — **7 scenarios, covered**.
+Sub-techniques inside (S3 bucket enum, Lambda perms, Cosmos DB, GKE workload
+identity, etc.) are referenced inside the scenarios.
 
 ### Network infrastructure (`skills/infrastructure/`)
 
-Port scanning • DNS attacks • SMB/NetBIOS • IPv6 • VLAN hopping • MITM • Sniffing • DoS — **referenced** in `reference/*.md`. **Gap:** no `scenarios/` directory yet; W4 follow-up to split.
+Port scanning • DNS attacks • SMB/NetBIOS • IPv6 • VLAN hopping • MITM •
+Sniffing • DoS — **referenced** in `reference/*.md`. **Gap:** no `scenarios/`
+directory yet; W4 follow-up to split.
 
 ## Specialized
 
@@ -188,14 +214,19 @@ Port scanning • DNS attacks • SMB/NetBIOS • IPv6 • VLAN hopping • MITM
 
 ## Gap-fill priorities
 
-Skills with content in `reference/` but missing scenarios — file follow-ups in this order:
+Skills with content in `reference/` but missing scenarios — file follow-ups in
+this order:
 
 1. Mobile security (Android smali / Frida / IL2CPP, iOS Objection / jailbreak)
-2. Blockchain (Solidity reentrancy / overflow / delegatecall / signature-replay / front-running / flash-loan)
+2. Blockchain (Solidity reentrancy / overflow / delegatecall / signature-replay
+   / front-running / flash-loan)
 3. OSINT (git-history, secrets, dorks, wayback, job-postings)
-4. Source code scanning (OWASP-Top-10 sinks, dependency-CVE scan, secret patterns)
+4. Source code scanning (OWASP-Top-10 sinks, dependency-CVE scan, secret
+   patterns)
 5. Firewall review (one scenario per detector — 17 total)
 
 ## Per-attack file structure
 
-Each `reference/` directory contains: `*-principles.md` (decision tree, ≤150), `INDEX.md` (TOC), `*-patterns.md` (≤200), `scenarios/<category>/<technique>.md` (≤400, self-contained), `*-resources.md` (link list).
+Each `reference/` directory contains: `*-principles.md` (decision tree, ≤150),
+`INDEX.md` (TOC), `*-patterns.md` (≤200), `scenarios/<category>/<technique>.md`
+(≤400, self-contained), `*-resources.md` (link list).

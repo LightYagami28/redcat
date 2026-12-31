@@ -7,7 +7,8 @@ description: Use this skill whenever you need to enumerate, read, or exploit LAP
 
 > Google how to solve the problem before giving up.
 
-A comprehensive guide for enumerating and exploiting Microsoft's Local Administrator Password Solution (LAPS) in Active Directory environments.
+A comprehensive guide for enumerating and exploiting Microsoft's Local
+Administrator Password Solution (LAPS) in Active Directory environments.
 
 ## What is LAPS?
 
@@ -92,7 +93,8 @@ Get-DomainObject -Identity wkstn-2 -Properties ms-Mcs-AdmPwd |
 
 ## 3. LAPSToolkit Enumeration
 
-The [LAPSToolkit](https://github.com/leoloobeek/LAPSToolkit) provides advanced enumeration:
+The [LAPSToolkit](https://github.com/leoloobeek/LAPSToolkit) provides advanced
+enumeration:
 
 ### Find Delegated Groups
 ```powershell
@@ -203,7 +205,8 @@ Set-DomainObject -Identity wkstn-2 -Set @{"ms-mcs-admpwdexpirationtime"="2326099
 
 ## References
 
-- [Introduction to Microsoft LAPS](https://4sysops.com/archives/introduction-to-microsoft-laps-local-administrator-password-solution/)
+- [Introduction to Microsoft
+  LAPS](https://4sysops.com/archives/introduction-to-microsoft-laps-local-administrator-password-solution/)
 - [LAPSToolkit GitHub](https://github.com/leoloobeek/LAPSToolkit)
 - [LAPS Source Code](https://github.com/GreyCorbel/admpwd)
 - [GPRegistryPolicyParser](https://github.com/PowerShell/GPRegistryPolicyParser)

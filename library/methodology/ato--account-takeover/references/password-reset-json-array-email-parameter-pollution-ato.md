@@ -2,18 +2,22 @@
 
 ## Overview
 
-Reset endpoint accepts `"email"` string. Change to array `["victim@gmail.com","attacker@gmail.com"]` → server sends identical reset link to both → attacker resets victim's password.
+Reset endpoint accepts `"email"` string. Change to array
+`["victim@gmail.com","attacker@gmail.com"]` → server sends identical reset link
+to both → attacker resets victim's password.
 
 ---
 
 ## How It Works
 
-1. Forgot-password endpoint accepts: `{"email":"victim@gmail.com","token":"..."}`
+1. Forgot-password endpoint accepts:
+   `{"email":"victim@gmail.com","token":"..."}`
 2. Changing to array: `{"email":["victim@gmail.com","attacker@gmail.com"]}`
 3. Server processes both emails, sends identical reset link to both
 4. Attacker receives same link, resets password
 
-HTTP Parameter Pollution applied to JSON bodies — exploits lack of strict type checking.
+HTTP Parameter Pollution applied to JSON bodies — exploits lack of strict type
+checking.
 
 ---
 
@@ -76,6 +80,8 @@ Reset link arrives in both inboxes. Attacker resets victim's password.
 
 - Works when server iterates email value without strict type checking
 - Some frameworks auto-handle array inputs from JSON (common issue)
-- Reset token must be identical for both recipients — if separate tokens per email, attack fails
-- Mitigations: enforce string type on email param, validate single email format, generate unique tokens per recipient
+- Reset token must be identical for both recipients — if separate tokens per
+  email, attack fails
+- Mitigations: enforce string type on email param, validate single email format,
+  generate unique tokens per recipient
 - Bounty awarded: $3,000

@@ -9,7 +9,9 @@ Google how to solve the problem before giving up.
 
 ## Overview
 
-RDPexec enables command execution on remote Windows systems by establishing an RDP (Remote Desktop Protocol) connection and running commands through the remote desktop session.
+RDPexec enables command execution on remote Windows systems by establishing an
+RDP (Remote Desktop Protocol) connection and running commands through the remote
+desktop session.
 
 ## When to Use This Skill
 
@@ -30,7 +32,9 @@ Before using this skill, ensure:
 
 ## Security Warning
 
-⚠️ **Authorization Required**: Only use RDPexec on systems you own or have explicit written authorization to test. Unauthorized access to computer systems is illegal and violates computer crime laws.
+⚠️ **Authorization Required**: Only use RDPexec on systems you own or have
+explicit written authorization to test. Unauthorized access to computer systems
+is illegal and violates computer crime laws.
 
 ## Methods
 
@@ -52,7 +56,8 @@ xfreerdp /v:target-ip /u:username /p:password
 
 ### Method 2: Automated RDP Scripts
 
-For repeated tasks, use the bundled scripts in `scripts/` to automate RDP connections and command execution.
+For repeated tasks, use the bundled scripts in `scripts/` to automate RDP
+connections and command execution.
 
 ### Method 3: PowerShell Remoting via RDP
 
@@ -67,11 +72,15 @@ Get-NetTCPConnection -LocalPort 3389
 
 ## Common Use Cases
 
-- **System Administration**: Deploy configurations, manage services, update software
-- **Security Assessments**: Authorized penetration testing, vulnerability validation
-- **Troubleshooting**: Diagnose remote system issues, check logs, verify connectivity
+- **System Administration**: Deploy configurations, manage services, update
+  software
+- **Security Assessments**: Authorized penetration testing, vulnerability
+  validation
+- **Troubleshooting**: Diagnose remote system issues, check logs, verify
+  connectivity
 - **Software Deployment**: Install or update applications on remote systems
-- **Configuration Management**: Apply security policies, modify registry settings
+- **Configuration Management**: Apply security policies, modify registry
+  settings
 
 ## Best Practices
 
@@ -104,7 +113,8 @@ Get-NetTCPConnection -LocalPort 3389
 
 ### Example 1: Basic Remote Command Execution
 
-**Input:** "I need to check running services on a remote Windows server at 192.168.1.100"
+**Input:** "I need to check running services on a remote Windows server at
+192.168.1.100"
 
 **Output:**
 ```powershell
@@ -143,4 +153,5 @@ This skill includes helper scripts in the `scripts/` directory:
 - `rdp-check.sh` - Bash script to verify RDP connectivity
 - `rdp-security-audit.ps1` - PowerShell script for RDP security assessment
 
-Use these scripts to streamline common RDP tasks. Read the script documentation for usage details.
+Use these scripts to streamline common RDP tasks. Read the script documentation
+for usage details.

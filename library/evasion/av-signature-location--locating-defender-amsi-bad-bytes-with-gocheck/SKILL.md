@@ -81,7 +81,8 @@ fix only that span and re-scan.
 
 ## Workflow inside Net-Runner
 
-1. **Generate / build** the payload — see `infra:building-evasive-loaders-with-boaz`
+1. **Generate / build** the payload — see
+   `infra:building-evasive-loaders-with-boaz`
    if you need shellcode or a multi-stage loader to start from.
 2. **Locate** the signature with `gocheck`.
 3. **Mutate** only the flagged bytes — re-encode, NOP-out the gadget, swap

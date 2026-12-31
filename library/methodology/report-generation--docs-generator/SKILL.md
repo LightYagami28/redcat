@@ -17,7 +17,8 @@ description: |
 3. `NEXT`：缺工具时调用 bootstrap，不要猜路径
 4. `ACT`：进入"工作流"第一步并执行，不要停在确认状态
 
-For writing style, tone, and voice guidance, use `Skill(ce:writer)` with **The Engineer** persona.
+For writing style, tone, and voice guidance, use `Skill(ce:writer)` with **The
+Engineer** persona.
 
 ## 安全/逆向任务文档输出
 
@@ -55,7 +56,8 @@ For writing style, tone, and voice guidance, use `Skill(ce:writer)` with **The E
 - 关键发现必须有证据支撑
 - 复现步骤必须让第三方能独立重现
 - 敏感信息（真实 token、密码、内部 URL）用占位符替代
-- **MUST** 包含 Evidence → Finding → Path 链（见 `../ops/evidence-finding-path.md` 与模板 §0）
+- **MUST** 包含 Evidence → Finding → Path 链（见 `../ops/evidence-finding-path.md`
+  与模板 §0）
 - **SHOULD** 引用 case `scope.md` / `timeline.md`（`../scripts/case-init.ps1`）
 
 ### 图表集成
@@ -130,11 +132,13 @@ Every concept needs a concrete example.
 
 ## Templates
 
-For README, API endpoint, and file organization templates, see [references/templates.md](references/templates.md).
+For README, API endpoint, and file organization templates, see
+[references/templates.md](references/templates.md).
 
 ## Related Skills
 
-- `Skill(ce:writer)` - Writing style, tone, and voice (load The Engineer persona)
+- `Skill(ce:writer)` - Writing style, tone, and voice (load The Engineer
+  persona)
 - `Skill(ce:visualizing-with-mermaid)` - Architecture and flow diagrams
 
 ---

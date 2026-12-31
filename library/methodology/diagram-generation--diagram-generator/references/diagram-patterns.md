@@ -1,6 +1,7 @@
 # Diagram Patterns
 
-Use these compact patterns when generating diagram source. Prefer adapting the pattern instead of inventing complex syntax.
+Use these compact patterns when generating diagram source. Prefer adapting the
+pattern instead of inventing complex syntax.
 
 ## Mermaid flowchart
 

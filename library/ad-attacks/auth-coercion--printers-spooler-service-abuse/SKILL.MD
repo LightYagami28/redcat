@@ -7,11 +7,14 @@ description: Guide for NTLM authentication coercion attacks in Active Directory 
 
 > Google how to solve the problem before giving up.
 
-This skill provides methodology for forcing Windows systems to authenticate to attacker-controlled hosts, enabling NTLM hash capture and relay attacks in Active Directory environments.
+This skill provides methodology for forcing Windows systems to authenticate to
+attacker-controlled hosts, enabling NTLM hash capture and relay attacks in
+Active Directory environments.
 
 ## ⚠️ Authorization Required
 
-**Only use these techniques on systems you own or have explicit written authorization to test.** Unauthorized use is illegal and unethical.
+**Only use these techniques on systems you own or have explicit written
+authorization to test.** Unauthorized use is illegal and unethical.
 
 ## When to Use This Skill
 
@@ -19,12 +22,14 @@ Use this skill when:
 - You need to capture NTLM hashes from Windows systems
 - You want to perform NTLM relay attacks
 - You're testing Active Directory security controls
-- You need to coerce authentication from specific targets (DCs, servers, workstations)
+- You need to coerce authentication from specific targets (DCs, servers,
+  workstations)
 - You're assessing Print Spooler, RPC, or Exchange vulnerabilities
 
 ## Core Concept
 
-NTLM authentication coercion tricks Windows into initiating an authentication request to a host you control. When the target authenticates, you can:
+NTLM authentication coercion tricks Windows into initiating an authentication
+request to a host you control. When the target authenticates, you can:
 1. **Capture the NTLM hash** (for offline cracking)
 2. **Relay the authentication** to another service (for privilege escalation)
 3. **Extract tickets** (if unconstrained delegation is configured)
@@ -101,9 +106,12 @@ If you've compromised a host with unconstrained delegation:
 **Most effective for Tier 0 assets (DCs, RODCs, Citrix)**
 
 - **Interface:** MS-EVEN over \\PIPE\\even
-- **Call:** `ElfrOpenBELW(UNCServerName, BackupFileName, MajorVersion, MinorVersion, LogHandle)`
-- **Effect:** Target attempts to open backup log path and authenticates to attacker UNC
-- **Use case:** Coerce DCs to emit NetNTLM, relay to AD CS endpoints (ESC8/ESC11)
+- **Call:** `ElfrOpenBELW(UNCServerName, BackupFileName, MajorVersion,
+  MinorVersion, LogHandle)`
+- **Effect:** Target attempts to open backup log path and authenticates to
+  attacker UNC
+- **Use case:** Coerce DCs to emit NetNTLM, relay to AD CS endpoints
+  (ESC8/ESC11)
 
 ---
 
@@ -111,7 +119,9 @@ If you've compromised a host with unconstrained delegation:
 
 ### Overview
 
-Exchange Server's `PushSubscription` feature allows any domain user with a mailbox to force the Exchange server to authenticate to any client-provided host over HTTP.
+Exchange Server's `PushSubscription` feature allows any domain user with a
+mailbox to force the Exchange server to authenticate to any client-provided host
+over HTTP.
 
 ### Impact
 
@@ -227,7 +237,8 @@ john --format=ntlmv1 ntlm_hashes.txt
 
 1. **Start with MS-EVEN** - Most reliable for DCs and Tier 0
 2. **Use multiple methods** - Different systems have different services enabled
-3. **Check for unconstrained delegation** - Can extract TGTs from coerced authentications
+3. **Check for unconstrained delegation** - Can extract TGTs from coerced
+   authentications
 4. **Combine with AD CS** - Relay to ESC8/ESC11 for certificate enrollment
 5. **Document findings** - Track which methods work on which systems
 
@@ -244,6 +255,9 @@ john --format=ntlmv1 ntlm_hashes.txt
 
 ## References
 
-- [Unit 42 – Authentication Coercion Keeps Evolving](https://unit42.paloaltonetworks.com/authentication-coercion/)
-- [Microsoft – MS-EVEN Protocol](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-even/55b13664-f739-4e4e-bd8d-04eeda59d09f)
-- [p0dalirius – windows-coerced-authentication-methods](https://github.com/p0dalirius/windows-coerced-authentication-methods)
+- [Unit 42 – Authentication Coercion Keeps
+  Evolving](https://unit42.paloaltonetworks.com/authentication-coercion/)
+- [Microsoft – MS-EVEN
+  Protocol](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-even/55b13664-f739-4e4e-bd8d-04eeda59d09f)
+- [p0dalirius –
+  windows-coerced-authentication-methods](https://github.com/p0dalirius/windows-coerced-authentication-methods)

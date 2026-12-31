@@ -1,6 +1,8 @@
 # Knowledge — Learning from Disclosed Reports
 
-The highest-ROI pre-hunt activity is reading what other hackers already found and got paid for. This reference teaches the agent how to search for, extract patterns from, and apply lessons from disclosed bug bounty reports.
+The highest-ROI pre-hunt activity is reading what other hackers already found
+and got paid for. This reference teaches the agent how to search for, extract
+patterns from, and apply lessons from disclosed bug bounty reports.
 
 ---
 
@@ -13,7 +15,8 @@ Disclosed reports are a cheat code. They tell you:
 - Exactly how much the program paid
 - What the fix looks like (via commit diffs)
 
-A hunter who reads 10 disclosed reports before hunting finds 3-5x more bugs than one who starts blind.
+A hunter who reads 10 disclosed reports before hunting finds 3-5x more bugs than
+one who starts blind.
 
 ---
 
@@ -67,7 +70,8 @@ curl -s "https://hackerone.com/graphql" \
 https://bugcrowd.com/PROGRAM_NAME/crowdstream
 ```
 
-Public disclosures appear in the program's Crowdstream. Filter by severity and date.
+Public disclosures appear in the program's Crowdstream. Filter by severity and
+date.
 
 ### 4. Intigriti Public Reports
 
@@ -75,7 +79,8 @@ Public disclosures appear in the program's Crowdstream. Filter by severity and d
 https://www.intigriti.com/programs
 ```
 
-Some programs publish anonymized findings. Check the program page for a "disclosed reports" section.
+Some programs publish anonymized findings. Check the program page for a
+"disclosed reports" section.
 
 ### 5. Google Dorks for Writeups
 
@@ -93,7 +98,8 @@ github.com "PROGRAM_NAME" "vulnerability" "fix"
 https://solodit.cyfrin.io
 ```
 
-50,000+ searchable audit findings. Search by protocol name, vulnerability class, or code pattern.
+50,000+ searchable audit findings. Search by protocol name, vulnerability class,
+or code pattern.
 
 ---
 
@@ -117,7 +123,8 @@ This is the single most effective way to use disclosed reports:
 5. Test every match
 ```
 
-This works because developers across different companies make the SAME mistakes with the SAME frameworks.
+This works because developers across different companies make the SAME mistakes
+with the SAME frameworks.
 
 ---
 
@@ -145,11 +152,14 @@ Look for the SAME operation implemented TWO different ways:
 
 ### Pattern 3: The "Else Branch" Bug
 
-Proxy/gateway code that handles the "main path" correctly but has a dangerous fallthrough:
+Proxy/gateway code that handles the "main path" correctly but has a dangerous
+fallthrough:
 
 - "If the token is valid, proceed. Else... just pass the request through?"
-- "If the role is admin, grant access. Else... grant basic access instead of denying?"
-- "If the file extension is in the allowlist, serve it. Else... serve it anyway with a different content-type?"
+- "If the role is admin, grant access. Else... grant basic access instead of
+  denying?"
+- "If the file extension is in the allowlist, serve it. Else... serve it anyway
+  with a different content-type?"
 
 ### Pattern 4: Import/Export = SSRF
 
@@ -336,9 +346,12 @@ echo "  → Key anti-pattern to grep for: _____"
 
 ### During the Hunt
 
-1. When you find a lead, compare against disclosed reports: "has this endpoint pattern been reported before?"
-2. When you find a bug, check: "is there a sibling endpoint with the same anti-pattern?"
-3. The "What Changed" method: for every fix you find, grep the codebase for the vulnerable pattern
+1. When you find a lead, compare against disclosed reports: "has this endpoint
+   pattern been reported before?"
+2. When you find a bug, check: "is there a sibling endpoint with the same
+   anti-pattern?"
+3. The "What Changed" method: for every fix you find, grep the codebase for the
+   vulnerable pattern
 
 ### When Writing the Report
 
@@ -360,9 +373,12 @@ Report data ages. Prioritize fresh reports:
 
 ## Ethical Note
 
-Disclosed reports are PUBLIC information. Using them to learn patterns is legitimate research. However:
+Disclosed reports are PUBLIC information. Using them to learn patterns is
+legitimate research. However:
 
 - Do NOT copy-paste someone else's PoC and submit it
-- Do NOT re-test the exact same endpoint that was already fixed (wastes triager time)
+- Do NOT re-test the exact same endpoint that was already fixed (wastes triager
+  time)
 - DO use the PATTERN to find DIFFERENT vulnerable endpoints
-- DO cite disclosed reports when relevant ("similar to report #123456, the same anti-pattern exists in...")
+- DO cite disclosed reports when relevant ("similar to report #123456, the same
+  anti-pattern exists in...")

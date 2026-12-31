@@ -14,11 +14,13 @@ req.host.eq:"TARGET" AND resp.raw.cont:"Access-Control-Allow-Credentials: true"
 
 ### Variance Analysis
 
-For each path with CORS headers, compare `Access-Control-Allow-Origin` (ACAO) values across requests:
+For each path with CORS headers, compare `Access-Control-Allow-Origin` (ACAO)
+values across requests:
 
 **Safe patterns:**
 
-- All responses: `ACAO: *` (but check `Allow-Credentials: true` — invalid with `*`)
+- All responses: `ACAO: *` (but check `Allow-Credentials: true` — invalid with
+  `*`)
 - All responses: same fixed origin `ACAO: https://app.target.com`
 - No ACAO header at all
 
@@ -27,7 +29,8 @@ For each path with CORS headers, compare `Access-Control-Allow-Origin` (ACAO) va
 - ACAO changes between requests → origin reflection
 - ACAO includes `null` → null origin attack possible
 - ACAO matches request `Origin` exactly → reflection without validation
-- ACAO with `Allow-Credentials: true` and reflected origin → full CORS misconfiguration
+- ACAO with `Allow-Credentials: true` and reflected origin → full CORS
+  misconfiguration
 
 ### Origin Reflection Detection
 

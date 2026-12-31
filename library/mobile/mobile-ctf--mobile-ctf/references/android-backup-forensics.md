@@ -118,7 +118,9 @@ for root, _, files in os.walk('extracted/'):
 
 ### Image inspection
 
-**Critical pattern (Cat/Easy Leaks style):** The flag may be physically printed on a document that the device owner photographed. Not steganography — just look at the image content.
+**Critical pattern (Cat/Easy Leaks style):** The flag may be physically printed
+on a document that the device owner photographed. Not steganography — just look
+at the image content.
 
 ```bash
 # List all images by size (largest first = most likely interesting)

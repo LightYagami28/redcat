@@ -1,6 +1,7 @@
 # Bug Bounty Hunter — OpenCode Guide
 
-This repo is a professional bug bounty hunting framework for OpenCode, covering HackerOne, Bugcrowd, Intigriti, and Immunefi.
+This repo is a professional bug bounty hunting framework for OpenCode, covering
+HackerOne, Bugcrowd, Intigriti, and Immunefi.
 
 ## Installation
 
@@ -114,7 +115,9 @@ opencode
 
 ## MCP Integration
 
-OpenCode MCP servers are configured under the `mcp` key in your `opencode.json` (project-level, lives at the repo root) or the global config at `~/.config/opencode/config.json`.
+OpenCode MCP servers are configured under the `mcp` key in your `opencode.json`
+(project-level, lives at the repo root) or the global config at
+`~/.config/opencode/config.json`.
 
 > **Format note:** OpenCode uses `mcp` (not `mcpServers`), `command` is a single array merging the executable and its arguments, and environment variables go under `environment` (not `env`). Use `{env:VAR_NAME}` to reference shell environment variables.
 
@@ -218,9 +221,11 @@ Same as Claude Code version. See main README.md for:
 
 ### MCP servers not connecting
 
-1. Check `opencode.json` (or `~/.config/opencode/config.json`) syntax — ensure `mcp` key uses `command` array + `environment` (not `args`/`env`)
+1. Check `opencode.json` (or `~/.config/opencode/config.json`) syntax — ensure
+   `mcp` key uses `command` array + `environment` (not `args`/`env`)
 2. Verify Java is in your PATH: `java --version`
-3. Test the proxy jar manually: `java -jar /path/to/mcp-proxy-all.jar --sse-url http://127.0.0.1:9876`
+3. Test the proxy jar manually: `java -jar /path/to/mcp-proxy-all.jar --sse-url
+   http://127.0.0.1:9876`
 4. List servers and auth status: `opencode mcp list`
 
 ## Contributing

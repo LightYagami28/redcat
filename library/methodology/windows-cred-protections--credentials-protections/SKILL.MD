@@ -7,7 +7,9 @@ description: Check and analyze Windows credential protection mechanisms includin
 
 **Google how to solve the problem before giving up.**
 
-This skill helps you assess and understand Windows credential protection mechanisms. Use it to audit security configurations, troubleshoot credential dumping failures, or harden Windows systems against credential theft.
+This skill helps you assess and understand Windows credential protection
+mechanisms. Use it to audit security configurations, troubleshoot credential
+dumping failures, or harden Windows systems against credential theft.
 
 ## Quick Reference
 
@@ -21,7 +23,8 @@ This skill helps you assess and understand Windows credential protection mechani
 
 ## WDigest Protection
 
-WDigest stores passwords in **plain text** in LSASS memory when enabled. This is a critical security risk.
+WDigest stores passwords in **plain text** in LSASS memory when enabled. This is
+a critical security risk.
 
 ### Check WDigest Status
 
@@ -48,7 +51,8 @@ sekurlsa::wdigest
 
 ## LSA Protection (PP & PPL)
 
-Protected Process (PP) and Protected Process Light (PPL) prevent unauthorized access to LSASS.
+Protected Process (PP) and Protected Process Light (PPL) prevent unauthorized
+access to LSASS.
 
 ### Check LSA PPL Status
 
@@ -71,9 +75,12 @@ reg query HKLM\SYSTEM\CurrentControlSet\Control\LSA /v RunAsPPL
 
 ### PPL Bypass Options
 
-1. **Signed kernel driver** (e.g., Mimikatz + mimidrv.sys) - removes protection flag
-2. **BYOVD** (Bring Your Own Vulnerable Driver) - PPLKiller, gdrv-loader, kdmapper
-3. **Handle duplication** - steal LSASS handle from AV process (`pypykatz live lsa --method handledup`)
+1. **Signed kernel driver** (e.g., Mimikatz + mimidrv.sys) - removes protection
+   flag
+2. **BYOVD** (Bring Your Own Vulnerable Driver) - PPLKiller, gdrv-loader,
+   kdmapper
+3. **Handle duplication** - steal LSASS handle from AV process (`pypykatz live
+   lsa --method handledup`)
 4. **Privileged process abuse** - load code into signed process (PPLdump)
 
 ### Create PPL Process (API)
@@ -91,11 +98,13 @@ UpdateProcThreadAttribute(si.lpAttributeList, 0,
 CreateProcessW(..., EXTENDED_STARTUPINFO_PRESENT, ...);
 ```
 
-**Note**: The child image must be signed for the requested signer class, or creation fails with `ERROR_INVALID_IMAGE_HASH (577)`.
+**Note**: The child image must be signed for the requested signer class, or
+creation fails with `ERROR_INVALID_IMAGE_HASH (577)`.
 
 ## Credential Guard
 
-Credential Guard uses Virtualization Based Security (VBS) to isolate credentials in a secure memory space.
+Credential Guard uses Virtualization Based Security (VBS) to isolate credentials
+in a secure memory space.
 
 ### Check Credential Guard Status
 
@@ -109,7 +118,8 @@ reg query HKLM\System\CurrentControlSet\Control\LSA /v LsaCfgFlags
 
 ### Key Facts
 
-- Available only on **Windows 10 Enterprise/Education** and **Windows 11 Enterprise/Education 22H2+**
+- Available only on **Windows 10 Enterprise/Education** and **Windows 11
+  Enterprise/Education 22H2+**
 - Requires **virtualization support** in BIOS/UEFI
 - Isolates LSA in a **Virtual Secure Mode (VSM)** trustlet
 - Prevents **pass-the-hash** attacks
@@ -155,7 +165,8 @@ lsadump::cache
 
 ## Protected Users Group
 
-Membership in the **Protected Users** AD group provides enhanced credential protection.
+Membership in the **Protected Users** AD group provides enhanced credential
+protection.
 
 ### Protections Applied
 
@@ -192,7 +203,8 @@ Membership in the **Protected Users** AD group provides enhanced credential prot
 
 **Cause**: WDigest is disabled (UseLogonCredential = 0)
 
-**Solution**: Enable WDigest (not recommended for security) or use other extraction methods
+**Solution**: Enable WDigest (not recommended for security) or use other
+extraction methods
 
 ### Credential Guard Blocks Extraction
 
@@ -212,7 +224,10 @@ Membership in the **Protected Users** AD group provides enhanced credential prot
 ## References
 
 - [LSASS RunAsPPL - itm4n](https://itm4n.github.io/lsass-runasppl/)
-- [Credential Guard - Microsoft Docs](https://docs.microsoft.com/en-us/windows/security/identity-protection/credential-guard/credential-guard-manage)
-- [Protected Users Group - Microsoft Docs](https://docs.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group)
+- [Credential Guard - Microsoft
+  Docs](https://docs.microsoft.com/en-us/windows/security/identity-protection/credential-guard/credential-guard-manage)
+- [Protected Users Group - Microsoft
+  Docs](https://docs.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group)
 - [CreateProcessAsPPL - GitHub](https://github.com/2x7EQ13/CreateProcessAsPPL)
-- [Restricted Admin Mode - Blog](https://blog.ahasayen.com/restricted-admin-mode-for-rdp/)
+- [Restricted Admin Mode -
+  Blog](https://blog.ahasayen.com/restricted-admin-mode-for-rdp/)

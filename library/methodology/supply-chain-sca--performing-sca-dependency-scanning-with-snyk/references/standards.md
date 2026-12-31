@@ -55,8 +55,10 @@
 
 ## Executive Order 14028 (US Federal)
 
-- Section 4(e): Agencies shall employ automated tools for continuous monitoring of vulnerabilities in software
-- SBOM requirement: All software suppliers must provide SBOMs listing all components including open-source
+- Section 4(e): Agencies shall employ automated tools for continuous monitoring
+  of vulnerabilities in software
+- SBOM requirement: All software suppliers must provide SBOMs listing all
+  components including open-source
 - Aligns with Snyk's SBOM generation and continuous monitoring capabilities
 
 ## License Compliance Framework

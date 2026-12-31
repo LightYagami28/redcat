@@ -1,10 +1,16 @@
 # Preserved source: games-and-vms-4.md
 
-This reference is a debrandized preservation copy of imported CTF-skill material. It keeps technical techniques, code patterns, workflows, and decision cues while removing challenge, platform, and competition branding. Treat it as a domain knowledge bank loaded after the concise SKILL.md routing guidance.
+This reference is a debrandized preservation copy of imported CTF-skill
+material. It keeps technical techniques, code patterns, workflows, and decision
+cues while removing challenge, platform, and competition branding. Treat it as a
+domain knowledge bank loaded after the concise SKILL.md routing guidance.
 
 # CTF Misc - Games, VMs & Constraint Solving (Part 4)
 
-Additional constraint-solving and multi-layer artifact patterns. For earlier parts, see [games-and-vms.md](games-and-vms.md), [games-and-vms-2.md](games-and-vms-2.md), and [games-and-vms-3.md](games-and-vms-3.md).
+Additional constraint-solving and multi-layer artifact patterns. For earlier
+parts, see [games-and-vms.md](games-and-vms.md),
+[games-and-vms-2.md](games-and-vms-2.md), and
+[games-and-vms-3.md](games-and-vms-3.md).
 
 ## Table of Contents
 
@@ -24,7 +30,11 @@ Additional constraint-solving and multi-layer artifact patterns. For earlier par
 
 ## XSLT as Turing-Complete VM for Binary Search
 
-**Pattern:** Challenge only executes XSLT templates. `<xsl:choose>`, `<xsl:call-template>` with recursion, and `<xsl:variable>` form a full Turing-complete runtime with a stack. Encode a binary-search oracle: `<drinks>` elements hold the stack, `<plate>` elements are instructions, `<course>` blocks act as labels.
+**Pattern:** Challenge only executes XSLT templates. `<xsl:choose>`,
+`<xsl:call-template>` with recursion, and `<xsl:variable>` form a full
+Turing-complete runtime with a stack. Encode a binary-search oracle: `<drinks>`
+elements hold the stack, `<plate>` elements are instructions, `<course>` blocks
+act as labels.
 
 ```xml
 <xsl:template name="step">
@@ -42,26 +52,35 @@ Additional constraint-solving and multi-layer artifact patterns. For earlier par
 </xsl:template>
 ```
 
-**Key insight:** Any "pure template" language with named recursion and conditionals is a VM. Build a primitive (binary search, bit extraction, state accumulator) out of its native constructs before trying to escape the sandbox.
+**Key insight:** Any "pure template" language with named recursion and
+conditionals is a VM. Build a primitive (binary search, bit extraction, state
+accumulator) out of its native constructs before trying to escape the sandbox.
 
 -
 
 ## JavaScript MAX_SAFE_INTEGER Successor Equality
 
-**Pattern:** Challenge asserts `x !== x + 1`. For `x = Number.MAX_SAFE_INTEGER + 1 === 9007199254740992`, IEEE 754 rounding makes `x + 1 === x` true, so the assertion passes and the check is bypassed.
+**Pattern:** Challenge asserts `x !== x + 1`. For `x = Number.MAX_SAFE_INTEGER +
+1 === 9007199254740992`, IEEE 754 rounding makes `x + 1 === x` true, so the
+assertion passes and the check is bypassed.
 
 ```js
 let x = 9007199254740992; // 2^53
 console.log(x === x + 1); // true
 ```
 
-**Key insight:** Any numeric invariant that compares `n` to `n + 1` fails at the float boundary. Test with `2^53`, `Infinity`, `NaN`, and `-0 === 0` combinations when a JS check looks like it's making assumptions about arithmetic.
+**Key insight:** Any numeric invariant that compares `n` to `n + 1` fails at the
+float boundary. Test with `2^53`, `Infinity`, `NaN`, and `-0 === 0` combinations
+when a JS check looks like it's making assumptions about arithmetic.
 
 -
 
 ## Binary Search Oracle in Comparison-Only DSL
 
-**Pattern:** Challenge DSL only exposes comparisons against a secret value. Convert it into a full oracle by subtracting decreasing powers of two (`2^30, 2^29,..., 2^0`) from an initial guess, adding whenever the comparison reports "less than" and subtracting when "greater than".
+**Pattern:** Challenge DSL only exposes comparisons against a secret value.
+Convert it into a full oracle by subtracting decreasing powers of two (`2^30,
+2^29,..., 2^0`) from an initial guess, adding whenever the comparison reports
+"less than" and subtracting when "greater than".
 
 ```python
 guess = 0
@@ -71,13 +90,18 @@ for shift in range(30, -1, -1):
         guess -= 1 << shift
 ```
 
-**Key insight:** Any boolean comparator gives you binary search in `O(log N)` queries. The same trick collapses any comparison-based leak — regex match, timing channel, HTTP status code — into the full value.
+**Key insight:** Any boolean comparator gives you binary search in `O(log N)`
+queries. The same trick collapses any comparison-based leak — regex match,
+timing channel, HTTP status code — into the full value.
 
 -
 
 ## Blind SQLi via Script-Engine Timeout Error
 
-**Pattern:** Server evaluates `eval` of a user-supplied snippet with a tight timeout. Wrap the payload in `if charAt(FLAG, pos) == '?' then pause(10000) end` — correct characters hang until the timeout triggers an error; wrong characters return instantly. Treat the timeout as a truthy bit.
+**Pattern:** Server evaluates `eval` of a user-supplied snippet with a tight
+timeout. Wrap the payload in `if charAt(FLAG, pos) == '?' then pause(10000) end`
+— correct characters hang until the timeout triggers an error; wrong characters
+return instantly. Treat the timeout as a truthy bit.
 
 ```lua
 - blind timing oracle in Lua eval sandbox
@@ -87,13 +111,18 @@ for c in printable do
 end
 ```
 
-**Key insight:** Script-eval services with timeouts are stateful oracles: any long-running expression leaks a boolean via the wall-clock difference between timeout and instant return.
+**Key insight:** Script-eval services with timeouts are stateful oracles: any
+long-running expression leaks a boolean via the wall-clock difference between
+timeout and instant return.
 
 -
 
 ## OEIS Sequence Lookup Automation for Recurrence Puzzles
 
-**Pattern:** Server asks for the next term in a mathematical sequence. Automate the lookup: query <https://oeis.org/search?q=1,1,2,5,14>, parse the first result with pyquery, extract the `Next term`, send it back. Wrap around a MD5 captcha brute force for PoW-protected services.
+**Pattern:** Server asks for the next term in a mathematical sequence. Automate
+the lookup: query <https://oeis.org/search?q=1,1,2,5,14>, parse the first result
+with pyquery, extract the `Next term`, send it back. Wrap around a MD5 captcha
+brute force for PoW-protected services.
 
 ```python
 import requests
@@ -103,13 +132,19 @@ doc = pq(r.text)
 next_term = doc('pre').eq(1).text().split(',')[len(seq)]
 ```
 
-**Key insight:** Any integer-sequence puzzle is solved in one HTTP request via OEIS. The hard part is the wrapper (captcha, PoW, socket framing) — automate that once and the math stops being the bottleneck.
+**Key insight:** Any integer-sequence puzzle is solved in one HTTP request via
+OEIS. The hard part is the wrapper (captcha, PoW, socket framing) — automate
+that once and the math stops being the bottleneck.
 
 -
 
 ## QR Code Reassembly from Format-String Structural Constraints
 
-**Pattern:** Challenge ships shredded 1-pixel columns of a QR code. Instead of brute-forcing `21!` permutations, anchor on QR invariants: the three finder patterns, the timing pattern between them, the fixed dark module, and the 15-bit format string at column 8 has only 32 valid values (EC level × mask pattern). Filter slices by structural constraints, then permute only the remaining few.
+**Pattern:** Challenge ships shredded 1-pixel columns of a QR code. Instead of
+brute-forcing `21!` permutations, anchor on QR invariants: the three finder
+patterns, the timing pattern between them, the fixed dark module, and the 15-bit
+format string at column 8 has only 32 valid values (EC level × mask pattern).
+Filter slices by structural constraints, then permute only the remaining few.
 
 ```python
 wanted_formats = load_32_valid_qr_formats()
@@ -121,13 +156,18 @@ for perm in itertools.permutations(candidate_cols):
         return perm
 ```
 
-**Key insight:** Format-specific constraints collapse permutation spaces. QR Version 1 has only 32 possible format strings; anchor on them to prune before brute-forcing.
+**Key insight:** Format-specific constraints collapse permutation spaces. QR
+Version 1 has only 32 possible format strings; anchor on them to prune before
+brute-forcing.
 
 -
 
 ## Matrix Exponentiation for Fibonacci-Like Recurrence
 
-**Pattern:** Challenge asks for the `N`-th term of a recurrence `a_{n+1} = f(a_n, a_{n-1})` with `N` up to `10^12`. Naive iteration is impossible. Write the update as a 2×2 matrix product `[a_{n+1}; a_n] = M * [a_n; a_{n-1}]` and compute `M^N` in `O(log N)` with binary exponentiation.
+**Pattern:** Challenge asks for the `N`-th term of a recurrence `a_{n+1} =
+f(a_n, a_{n-1})` with `N` up to `10^12`. Naive iteration is impossible. Write
+the update as a 2×2 matrix product `[a_{n+1}; a_n] = M * [a_n; a_{n-1}]` and
+compute `M^N` in `O(log N)` with binary exponentiation.
 
 ```python
 MOD = 10**9 + 7
@@ -142,13 +182,19 @@ def matpow(M, n):
     return R
 ```
 
-**Key insight:** Any linear recurrence over a ring is reducible to matrix exponentiation. Use it whenever the challenge exposes a giant `N` for a classical-looking sequence — Fibonacci, Tribonacci, Lucas, linear Pisano, RNG counters.
+**Key insight:** Any linear recurrence over a ring is reducible to matrix
+exponentiation. Use it whenever the challenge exposes a giant `N` for a
+classical-looking sequence — Fibonacci, Tribonacci, Lucas, linear Pisano, RNG
+counters.
 
 -
 
 ## Tribonacci Recurrence for Frog Jump Counting
 
-**Pattern:** A proof-of-work handshake asks how many ways a frog can reach step `N` if it can jump 1, 2, or 3 steps. That is `f(N) = f(N-1) + f(N-2) + f(N-3)` — the Tribonacci sequence. Precompute modulo the server's modulus; for large `N`, combine with matrix exponentiation above.
+**Pattern:** A proof-of-work handshake asks how many ways a frog can reach step
+`N` if it can jump 1, 2, or 3 steps. That is `f(N) = f(N-1) + f(N-2) + f(N-3)` —
+the Tribonacci sequence. Precompute modulo the server's modulus; for large `N`,
+combine with matrix exponentiation above.
 
 ```python
 def tribonacci(N, MOD=13371337):
@@ -158,13 +204,18 @@ def tribonacci(N, MOD=13371337):
     return c
 ```
 
-**Key insight:** "Number of ways to climb N stairs with step sizes {1..k}" is always a linear recurrence. Memoize up to the server's max `N`, cache across requests, and keep the tribonacci identity in mind when the challenge text mentions "frog".
+**Key insight:** "Number of ways to climb N stairs with step sizes {1..k}" is
+always a linear recurrence. Memoize up to the server's max `N`, cache across
+requests, and keep the tribonacci identity in mind when the challenge text
+mentions "frog".
 
 -
 
 ## Selenium + Tesseract for Dynamic Font CAPTCHA
 
-**Pattern:** A CAPTCHA generates math expressions with a random glyph font and rerenders every 5 seconds. Full-window screenshots via Selenium feed Tesseract OCR; clean up Tesseract's common confusions (`x`→`*`, `{`→`(`) before `eval()`.
+**Pattern:** A CAPTCHA generates math expressions with a random glyph font and
+rerenders every 5 seconds. Full-window screenshots via Selenium feed Tesseract
+OCR; clean up Tesseract's common confusions (`x`→`*`, `{`→`(`) before `eval()`.
 
 ```python
 from selenium import webdriver
@@ -179,13 +230,18 @@ d.execute_script(f"document.getElementsByName('answer')[0].value={eval(expr)}")
 d.find_element(By.TAG_NAME, 'form').submit()
 ```
 
-**Key insight:** Dynamic CAPTCHAs are often too short-lived for manual solves but trivial for a 1-second Selenium + Tesseract loop. When OCR alone fails, pair it with a cmap reference library.
+**Key insight:** Dynamic CAPTCHAs are often too short-lived for manual solves
+but trivial for a 1-second Selenium + Tesseract loop. When OCR alone fails, pair
+it with a cmap reference library.
 
 -
 
 ## Brainfuck Decodes Piet Image URL — Multi-Layer Polyglot
 
-**Pattern:** Recognise the three most common esolangs stacked together: Brainfuck source outputs a YouTube URL, the video's thumbnail border is a Piet program whose execution prints the flag. Use `bf` → `yt-dlp` → strip border pixels → `npiet` pipeline.
+**Pattern:** Recognise the three most common esolangs stacked together:
+Brainfuck source outputs a YouTube URL, the video's thumbnail border is a Piet
+program whose execution prints the flag. Use `bf` → `yt-dlp` → strip border
+pixels → `npiet` pipeline.
 
 ```bash
 bf puzzle.bf                            # prints youtube.com/watch?v=XXXX
@@ -194,19 +250,27 @@ python crop_border.py thumb.jpg > piet.png
 npiet piet.png                          # prints the flag
 ```
 
-**Key insight:** Multi-layer esolangs are recognisable by eye: Brainfuck is `+-<>.,[]`, Piet is colored block grids, Whitespace is invisible. If a challenge description mentions multiple "weird" formats, pipeline the decoders in order.
+**Key insight:** Multi-layer esolangs are recognisable by eye: Brainfuck is
+`+-<>.,[]`, Piet is colored block grids, Whitespace is invisible. If a challenge
+description mentions multiple "weird" formats, pipeline the decoders in order.
 
 -
 
 ## Bytebeat Synth Code Recognition for Hidden Audio
 
-**Pattern:** A short C-like one-liner is bytebeat — a generative music format where `t` is a monotonic sample counter. Paste into an online interpreter (<https://greggman.com/downloads/examples/html5bytebeat/html5bytebeat.html> or <https://dollchan.net/bytebeat/>) to hear it; the resulting tune is a recognizable song whose title is the flag.
+**Pattern:** A short C-like one-liner is bytebeat — a generative music format
+where `t` is a monotonic sample counter. Paste into an online interpreter
+(<https://greggman.com/downloads/examples/html5bytebeat/html5bytebeat.html> or
+<https://dollchan.net/bytebeat/>) to hear it; the resulting tune is a
+recognizable song whose title is the flag.
 
 ```c
 /* Bytebeat example: output byte = low 8 bits of this expression */
 (t * ((t >> 12 | t >> 8) & 63 & t >> 4))
 ```
 
-**Key insight:** Recognise bytebeat by (a) a `t` variable, (b) bitshifts mixed with modulo, (c) output of size 8-bit unsigned integer. `%`, `|`, `&`, `^`, `>>`, `<<` on `t` are the bytebeat signature. No decoding needed — just play it.
+**Key insight:** Recognise bytebeat by (a) a `t` variable, (b) bitshifts mixed
+with modulo, (c) output of size 8-bit unsigned integer. `%`, `|`, `&`, `^`,
+`>>`, `<<` on `t` are the bytebeat signature. No decoding needed — just play it.
 
 ---

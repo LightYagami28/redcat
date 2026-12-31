@@ -1,8 +1,12 @@
 # Caido MCP Integration
 
-Connect Claude Bug Bounty to [Caido](https://caido.io) — the lightweight web security auditing toolkit — via the community [`caido-mcp-server`](https://github.com/c0tton-fluff/caido-mcp-server).
+Connect Claude Bug Bounty to [Caido](https://caido.io) — the lightweight web
+security auditing toolkit — via the community
+[`caido-mcp-server`](https://github.com/c0tton-fluff/caido-mcp-server).
 
-Caido is a Burp Suite alternative built in Rust. If you already use Caido as your daily proxy, this integration gives the hunting agent live visibility into your traffic the same way the Burp MCP client does.
+Caido is a Burp Suite alternative built in Rust. If you already use Caido as
+your daily proxy, this integration gives the hunting agent live visibility into
+your traffic the same way the Burp MCP client does.
 
 ## What You Get
 
@@ -10,12 +14,15 @@ With Caido MCP connected, the tool can:
 
 - **Read proxy history** — every request/response captured by Caido
 - **Send requests via Replay** — get status, headers, body returned inline
-- **Send requests in parallel** — up to 50 per batch (BAC sweeps, parameter fuzzing, endpoint sweeps)
+- **Send requests in parallel** — up to 50 per batch (BAC sweeps, parameter
+  fuzzing, endpoint sweeps)
 - **Access fuzzing sessions, results, and payloads**
 - **Search/filter traffic** — by host, method, status, content type
 - **Read project state** — projects, scopes, sitemaps
 
-The MCP server auto-redacts `Authorization`, `Cookie`, `Set-Cookie`, and API-key headers from anything it returns to the model, so credentials don't leak into the LLM context.
+The MCP server auto-redacts `Authorization`, `Cookie`, `Set-Cookie`, and API-key
+headers from anything it returns to the model, so credentials don't leak into
+the LLM context.
 
 ## Setup (5 minutes)
 
@@ -25,7 +32,8 @@ The MCP server auto-redacts `Authorization`, `Cookie`, `Set-Cookie`, and API-key
 curl -fsSL https://raw.githubusercontent.com/c0tton-fluff/caido-mcp-server/main/install.sh | bash
 ```
 
-Or build from source — see the [project README](https://github.com/c0tton-fluff/caido-mcp-server).
+Or build from source — see the [project
+README](https://github.com/c0tton-fluff/caido-mcp-server).
 
 ### Step 2: Generate a Personal Access Token in Caido
 
@@ -46,7 +54,9 @@ Add to your `~/.zshrc` or `~/.bashrc` for persistence.
 
 ### Step 4: Add to Claude Code settings
 
-Copy the `caido` entry from `config.json` in this directory into your `~/.claude/settings.json` under `mcpServers`. If you have no other MCP servers configured:
+Copy the `caido` entry from `config.json` in this directory into your
+`~/.claude/settings.json` under `mcpServers`. If you have no other MCP servers
+configured:
 
 ```bash
 cp config.json ~/.claude/settings.json
@@ -60,11 +70,14 @@ Start Caido, then in Claude Code:
 /hunt target.com
 ```
 
-If Caido MCP is connected, the agent will pull from your proxy history and reference traffic you've already captured.
+If Caido MCP is connected, the agent will pull from your proxy history and
+reference traffic you've already captured.
 
 ## Burp + Caido side-by-side
 
-You can run both MCP servers at the same time. The hunting agent will use whichever has traffic for the current target. Most users pick one — leave the other entry out of `mcpServers` to avoid duplicate tool surfaces.
+You can run both MCP servers at the same time. The hunting agent will use
+whichever has traffic for the current target. Most users pick one — leave the
+other entry out of `mcpServers` to avoid duplicate tool surfaces.
 
 ## Without Caido
 

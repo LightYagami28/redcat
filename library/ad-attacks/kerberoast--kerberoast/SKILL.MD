@@ -7,7 +7,10 @@ description: Kerberoasting attack methodology for Active Directory penetration t
 
 > Google how to solve the problem before giving up.
 
-Kerberoasting targets TGS tickets for services running under user accounts (accounts with SPN set). These tickets are encrypted with keys derived from the service account's password and can be cracked offline without triggering lockouts or DC telemetry.
+Kerberoasting targets TGS tickets for services running under user accounts
+(accounts with SPN set). These tickets are encrypted with keys derived from the
+service account's password and can be cracked offline without triggering
+lockouts or DC telemetry.
 
 ## When to Use This Skill
 
@@ -20,9 +23,12 @@ Kerberoasting targets TGS tickets for services running under user accounts (acco
 
 ## Key Concepts
 
-- **Any authenticated domain user** can request TGS tickets - no special privileges needed
-- **RC4-HMAC (etype 23)** hashes start with `$krb5tgs$23$*` - ~4.18 billion guesses/s on RTX 5090
-- **AES128 (etype 17)** hashes start with `$krb5tgs$17$*` - ~6.8 million guesses/s
+- **Any authenticated domain user** can request TGS tickets - no special
+  privileges needed
+- **RC4-HMAC (etype 23)** hashes start with `$krb5tgs$23$*` - ~4.18 billion
+  guesses/s on RTX 5090
+- **AES128 (etype 17)** hashes start with `$krb5tgs$17$*` - ~6.8 million
+  guesses/s
 - **AES256 (etype 18)** hashes start with `$krb5tgs$18$*` - similar to AES128
 - **Avoid spray-and-pray** - enumerate and target interesting principals first
 
@@ -94,7 +100,8 @@ Get-DomainUser * -SPN | Get-DomainSPNTicket -Format Hashcat | Export-Csv .\kerbe
 
 ### 3. Targeted Kerberoast (GenericWrite/GenericAll)
 
-When you control a user object, you can add a temporary SPN to make it roastable:
+When you control a user object, you can add a temporary SPN to make it
+roastable:
 
 **Windows:**
 ```powershell
@@ -148,7 +155,8 @@ Rubeus.exe kerberoast /outfile:kerberoastables.txt /domain:domain.local /dc:dc.d
 
 ## Detection Awareness
 
-Kerberoasting generates **Event ID 4769** (Kerberos service ticket requested). Detection filters:
+Kerberoasting generates **Event ID 4769** (Kerberos service ticket requested).
+Detection filters:
 
 - Exclude service name `krbtgt` and names ending with `$` (computer accounts)
 - Exclude requests from machine accounts (`*$$@*`)
@@ -170,8 +178,10 @@ Get-WinEvent -FilterHashtable @{Logname='Security'; ID=4769} -MaxEvents 1000 |
 
 ## Mitigation / Hardening
 
-- Use **gMSA/dMSA** or machine accounts for services (120+ char random passwords)
-- Enforce AES on service accounts: `msDS-SupportedEncryptionTypes` = 24 (decimal) / 0x18 (hex)
+- Use **gMSA/dMSA** or machine accounts for services (120+ char random
+  passwords)
+- Enforce AES on service accounts: `msDS-SupportedEncryptionTypes` = 24
+  (decimal) / 0x18 (hex)
 - Disable RC4 in environment where possible
 - Remove unnecessary SPNs from user accounts
 - Use long, random service account passwords (25+ chars)
@@ -188,9 +198,13 @@ rdate -n <DC_IP>
 
 ## References
 
-- [Matthew Green - Kerberoasting Analysis](https://blog.cryptographyengineering.com/2025/09/10/kerberoasting/)
-- [SpecterOps - Rubeus Roasting](https://docs.specterops.io/ghostpack/rubeus/roasting)
-- [Microsoft Security Blog - Kerberoast Mitigation](https://www.microsoft.com/en-us/security/blog/2024/10/11/microsofts-guidance-to-help-mitigate-kerberoasting/)
-- [Ired.team - T1208 Kerberoasting](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/t1208-kerberoasting)
+- [Matthew Green - Kerberoasting
+  Analysis](https://blog.cryptographyengineering.com/2025/09/10/kerberoasting/)
+- [SpecterOps - Rubeus
+  Roasting](https://docs.specterops.io/ghostpack/rubeus/roasting)
+- [Microsoft Security Blog - Kerberoast
+  Mitigation](https://www.microsoft.com/en-us/security/blog/2024/10/11/microsofts-guidance-to-help-mitigate-kerberoasting/)
+- [Ired.team - T1208
+  Kerberoasting](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/t1208-kerberoasting)
 - [targetedKerberoast](https://github.com/ShutdownRepo/targetedKerberoast)
 - [kerberoast tools](https://github.com/nidem/kerberoast)

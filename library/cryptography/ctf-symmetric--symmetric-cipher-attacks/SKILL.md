@@ -12,9 +12,12 @@ description: >-
 
 ## 0. RELATED ROUTING
 
-- [rsa-attack-techniques](../rsa-attack-techniques/SKILL.md) when symmetric key is protected by RSA
-- [hash-attack-techniques](../hash-attack-techniques/SKILL.md) when HMAC or hash-based authentication is involved
-- [lattice-crypto-attacks](../lattice-crypto-attacks/SKILL.md) for LCG/LFSR state recovery via lattice methods
+- [rsa-attack-techniques](../rsa-attack-techniques/SKILL.md) when symmetric key
+  is protected by RSA
+- [hash-attack-techniques](../hash-attack-techniques/SKILL.md) when HMAC or
+  hash-based authentication is involved
+- [lattice-crypto-attacks](../lattice-crypto-attacks/SKILL.md) for LCG/LFSR
+  state recovery via lattice methods
 
 ### Advanced Reference
 
@@ -44,7 +47,8 @@ Also load [BLOCK_CIPHER_ATTACKS.md](./BLOCK_CIPHER_ATTACKS.md) when you need:
 
 CBC decryption: `P_i = D_K(C_i) ⊕ C_{i-1}`
 
-If the server reveals whether padding is valid (PKCS#7), we can decrypt any block by manipulating the previous ciphertext block.
+If the server reveals whether padding is valid (PKCS#7), we can decrypt any
+block by manipulating the previous ciphertext block.
 
 ### 1.2 Attack Steps
 
@@ -126,7 +130,8 @@ padbuster http://target/decrypt?ct= CIPHERTEXT_HEX 16 -encoding 0 -plaintext "ad
 
 ### 2.1 Concept
 
-Flipping bit at position j in C_{i-1} flips the same bit at position j in P_i (and corrupts all of P_{i-1}).
+Flipping bit at position j in C_{i-1} flips the same bit at position j in P_i
+(and corrupts all of P_{i-1}).
 
 ```
 Original:  P_i[j] = D_K(C_i)[j] ⊕ C_{i-1}[j]

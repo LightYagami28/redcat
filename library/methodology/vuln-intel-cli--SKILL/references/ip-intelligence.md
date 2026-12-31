@@ -11,7 +11,8 @@ vulncheck pdns "vulncheck-c2" --json          # protective DNS records for a tag
 
 ## Batch input
 
-Both `tag` and `pdns` accept multiple names via stdin or `--from-file`. Batch requires `--json`.
+Both `tag` and `pdns` accept multiple names via stdin or `--from-file`. Batch
+requires `--json`.
 
 ```bash
 cat tags.txt | vulncheck tag --json
@@ -21,11 +22,13 @@ cat lists.txt | vulncheck pdns --json
 vulncheck pdns --from-file lists.txt --json
 ```
 
-Batch response is the stable `[{input, data, error}, …]` envelope in input order.
+Batch response is the stable `[{input, data, error}, …]` envelope in input
+order.
 
 ## Rich filtering — query the index directly
 
-For CIDR, ASN, country, hostname, and other filters, query the `ipintel-*` indices:
+For CIDR, ASN, country, hostname, and other filters, query the `ipintel-*`
+indices:
 
 ```bash
 vulncheck index list ipintel-30d --json --limit 10

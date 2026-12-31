@@ -10,16 +10,26 @@ metadata:
 
 # Pinggy
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Public reverse tunnels to localhost using SSH remote forwarding or the Pinggy CLI. Use for authorized dev/test ingress, webhook capture, controlled lab callbacks, and temporary remote access without router port forwarding.
+Public reverse tunnels to localhost using SSH remote forwarding or the Pinggy
+CLI. Use for authorized dev/test ingress, webhook capture, controlled lab
+callbacks, and temporary remote access without router port forwarding.
 
 ## Scope Guard
 
-- Confirm the exposed service, audience, time window, and authorization before creating a public URL or port.
-- Default to short-lived tunnels, strong app-layer auth, and IP allowlists for anything sensitive.
-- Do not expose admin consoles, databases, model servers, MCP tools, or shells to the internet without explicit access controls and owner approval.
-- Prefer `tls` for end-to-end encrypted HTTPS services when Pinggy must not inspect HTTP content; HTTP tunnels terminate at Pinggy to provide debugger and header features.
+- Confirm the exposed service, audience, time window, and authorization before
+  creating a public URL or port.
+- Default to short-lived tunnels, strong app-layer auth, and IP allowlists for
+  anything sensitive.
+- Do not expose admin consoles, databases, model servers, MCP tools, or shells
+  to the internet without explicit access controls and owner approval.
+- Prefer `tls` for end-to-end encrypted HTTPS services when Pinggy must not
+  inspect HTTP content; HTTP tunnels terminate at Pinggy to provide debugger and
+  header features.
 
 ## Choose the Mode
 
@@ -75,7 +85,8 @@ Useful SSH flags:
 | `-T` | Disable rich terminal UI for scripts. |
 | `-N` | Disables remote command execution; avoid when using debugger/header/auth features. |
 
-Username keywords are joined with `+`: `TOKEN+tcp+force@a.pinggy.io`, `qr@a.pinggy.io`, `TOKEN+tls@pro.pinggy.io`.
+Username keywords are joined with `+`: `TOKEN+tcp+force@a.pinggy.io`,
+`qr@a.pinggy.io`, `TOKEN+tls@pro.pinggy.io`.
 
 | Keyword | Effect |
 | --- | --- |
@@ -127,11 +138,15 @@ ssh -p 443 -R0:localhost:8080 -L4300:localhost:4300 a.pinggy.io
 # API examples: GET /urls, GET /ipwhitelist
 ```
 
-Use it to inspect requests/responses, replay modified HTTP requests, verify webhook payloads, and compare proxy headers before involving Burp, ZAP, mitmproxy, or app logs. Do not use HTTP debugger mode for secrets that Pinggy should not see; choose `tls` instead.
+Use it to inspect requests/responses, replay modified HTTP requests, verify
+webhook payloads, and compare proxy headers before involving Burp, ZAP,
+mitmproxy, or app logs. Do not use HTTP debugger mode for secrets that Pinggy
+should not see; choose `tls` instead.
 
 ## Multi-Forwarding and Domains
 
-Pro tokens can route multiple services through one session, especially with wildcard custom domains.
+Pro tokens can route multiple services through one session, especially with
+wildcard custom domains.
 
 ```bash
 ssh -p 443 \
@@ -142,7 +157,10 @@ ssh -p 443 \
   TOKEN@pro.pinggy.io
 ```
 
-Listen address syntax: `[schema//]hostname[/port][@name]`. Schemas include `http`, `tcp`, `tls`, `tlstcp`, and `udp`. Custom domains use CNAME where possible; apex/root domains use relay setup. Relay-based custom domains do not support UDP, so use persistent subdomains/ports for UDP.
+Listen address syntax: `[schema//]hostname[/port][@name]`. Schemas include
+`http`, `tcp`, `tls`, `tlstcp`, and `udp`. Custom domains use CNAME where
+possible; apex/root domains use relay setup. Relay-based custom domains do not
+support UDP, so use persistent subdomains/ports for UDP.
 
 ## Offensive Lab Synergies
 
@@ -159,7 +177,9 @@ Use Pinggy as the public ingress layer; pair it with specialist tools locally.
 | UDP service tests | CLI/Docker UDP tunnel | WireGuard lab, game servers, VoIP/game protocol tooling |
 | Reverse proxy routing | Wildcard domain + multi-forwarding | Traefik, nginx, Kubernetes port-forward, Docker Compose |
 
-When an operation needs SOCKS pivoting through a compromised host, prefer chisel. Use Pinggy when a public SaaS ingress endpoint is acceptable and fast setup matters more than stealth or routing.
+When an operation needs SOCKS pivoting through a compromised host, prefer
+chisel. Use Pinggy when a public SaaS ingress endpoint is acceptable and fast
+setup matters more than stealth or routing.
 
 ## CLI, SDK, Docker, and APIs
 
@@ -178,10 +198,14 @@ pinggy start --all
 pinggy start --all --remote-management <API_KEY>
 ```
 
-- CLI has auto-reconnect, JSON-style saved configuration, file-server mode, logging, and remote management.
-- Node.js SDK: use `@pinggy/pinggy`, `pinggy.forward({ forwarding: "localhost:5000" })`, then read `tunnel.urls()`.
-- Python SDK: install `pinggy`, then `pinggy.start_tunnel(forwardto="localhost:8000")`.
-- Pro API can list active tunnels and query session history with `Authorization: Bearer <API_KEY>`.
+- CLI has auto-reconnect, JSON-style saved configuration, file-server mode,
+  logging, and remote management.
+- Node.js SDK: use `@pinggy/pinggy`, `pinggy.forward({ forwarding:
+  "localhost:5000" })`, then read `tunnel.urls()`.
+- Python SDK: install `pinggy`, then
+  `pinggy.start_tunnel(forwardto="localhost:8000")`.
+- Pro API can list active tunnels and query session history with `Authorization:
+  Bearer <API_KEY>`.
 
 ## Egress-Constrained Clients
 
@@ -195,7 +219,8 @@ ssh -p443 -R0:localhost:4000 -o ProxyCommand="openssl s_client -quiet -connect %
 ssh -p7878 -R0:localhost:4000 -o ProxyCommand="ncat --ssl %h %p" a.pinggy.io
 ```
 
-Use these only when policy allows outbound proxy/TLS tunneling. On Windows, PuTTY proxy settings or installed OpenSSL/ncat can fill the same role.
+Use these only when policy allows outbound proxy/TLS tunneling. On Windows,
+PuTTY proxy settings or installed OpenSSL/ncat can fill the same role.
 
 ## Troubleshooting
 

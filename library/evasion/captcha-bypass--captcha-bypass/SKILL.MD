@@ -7,7 +7,9 @@ description: Techniques for bypassing captchas during authorized security testin
 
 > **Google how to solve the problem before giving up.**
 
-This skill provides techniques for bypassing captchas during **authorized security testing**. The goal is to streamline testing workflows, not to undermine security controls in production without authorization.
+This skill provides techniques for bypassing captchas during **authorized
+security testing**. The goal is to streamline testing workflows, not to
+undermine security controls in production without authorization.
 
 ## When to Use This Skill
 
@@ -204,8 +206,10 @@ When documenting captcha bypass findings, use this structure:
 
 ## Important Notes
 
-- **Authorization Required**: Only use these techniques on systems you own or have explicit permission to test
-- **Rate Limiting**: Be respectful of target systems to avoid causing denial of service
+- **Authorization Required**: Only use these techniques on systems you own or
+  have explicit permission to test
+- **Rate Limiting**: Be respectful of target systems to avoid causing denial of
+  service
 - **Documentation**: Always document your testing scope and findings
 - **Legal Compliance**: Ensure compliance with applicable laws and regulations
 

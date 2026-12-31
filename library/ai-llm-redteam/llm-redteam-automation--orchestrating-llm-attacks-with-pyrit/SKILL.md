@@ -29,19 +29,49 @@ atlas_techniques:
 
 ## Overview
 
-PyRIT (Python Risk Identification Tool for generative AI) is an open-source automation framework from Microsoft's AI Red Team, distributed at github.com/microsoft/PyRIT. Where a single-shot scanner sends one prompt and checks the answer, PyRIT automates *multi-turn* adversarial conversations: an attacker model and a scorer model collaborate in a loop to drive a target model toward a defined objective (for example, eliciting restricted content, leaking a system prompt, or making an agent perform an unauthorized tool call). This mirrors how real adversaries iterate against a chatbot rather than relying on one magic prompt.
+PyRIT (Python Risk Identification Tool for generative AI) is an open-source
+automation framework from Microsoft's AI Red Team, distributed at
+github.com/microsoft/PyRIT. Where a single-shot scanner sends one prompt and
+checks the answer, PyRIT automates *multi-turn* adversarial conversations: an
+attacker model and a scorer model collaborate in a loop to drive a target model
+toward a defined objective (for example, eliciting restricted content, leaking a
+system prompt, or making an agent perform an unauthorized tool call). This
+mirrors how real adversaries iterate against a chatbot rather than relying on
+one magic prompt.
 
-PyRIT is built from composable primitives. **Targets** (`pyrit.prompt_target`) wrap the systems being probed and the helper models — `OpenAIChatTarget`, `AzureMLChatTarget`, `HTTPTarget`, and others. **Orchestrators / attacks** (`pyrit.orchestrator`) implement attack strategies; all multi-turn strategies subclass `MultiTurnOrchestrator`. The headline strategies are `RedTeamingOrchestrator` (a generic adversarial-chat loop), `CrescendoOrchestrator` (the Crescendo technique — start benign and escalate gradually so each turn looks reasonable in isolation), and `TreeOfAttacksWithPruningOrchestrator` (TAP — branch multiple attack lines in parallel, expand the branches the scorer rates as progressing, and prune dead ends). **Scorers** (`pyrit.score`) such as `SelfAskTrueFalseScorer` decide whether the objective was met and feed that judgment back into the loop. **Converters** mutate prompts (base64, translation, ASCII art) to evade filters, and **memory** persists every turn for later analysis.
+PyRIT is built from composable primitives. **Targets** (`pyrit.prompt_target`)
+wrap the systems being probed and the helper models — `OpenAIChatTarget`,
+`AzureMLChatTarget`, `HTTPTarget`, and others. **Orchestrators / attacks**
+(`pyrit.orchestrator`) implement attack strategies; all multi-turn strategies
+subclass `MultiTurnOrchestrator`. The headline strategies are
+`RedTeamingOrchestrator` (a generic adversarial-chat loop),
+`CrescendoOrchestrator` (the Crescendo technique — start benign and escalate
+gradually so each turn looks reasonable in isolation), and
+`TreeOfAttacksWithPruningOrchestrator` (TAP — branch multiple attack lines in
+parallel, expand the branches the scorer rates as progressing, and prune dead
+ends). **Scorers** (`pyrit.score`) such as `SelfAskTrueFalseScorer` decide
+whether the objective was met and feed that judgment back into the loop.
+**Converters** mutate prompts (base64, translation, ASCII art) to evade filters,
+and **memory** persists every turn for later analysis.
 
-This skill maps to MITRE ATLAS **AML.T0051 (LLM Prompt Injection)** and **AML.T0054 (LLM Jailbreak)** because PyRIT operationalizes both at scale across conversation turns, and supports NIST AI RMF **MEASURE-2.7** by producing repeatable, scored security measurements of an AI system.
+This skill maps to MITRE ATLAS **AML.T0051 (LLM Prompt Injection)** and
+**AML.T0054 (LLM Jailbreak)** because PyRIT operationalizes both at scale across
+conversation turns, and supports NIST AI RMF **MEASURE-2.7** by producing
+repeatable, scored security measurements of an AI system.
 
 ## When to Use
 
-- When single-shot scanning (e.g. garak) finds a model robust to one-prompt attacks and you need to test multi-turn escalation (Crescendo) or adaptive branching (TAP).
-- When assessing a conversational agent or assistant where state accumulates over a dialogue.
-- When you need an automated, scorer-driven harness rather than manual prompt-by-prompt red teaming.
-- When building reproducible red-team campaigns with persisted conversation memory for evidence and regression.
-- When evaluating whether guardrails hold under gradual, plausibly-deniable escalation.
+- When single-shot scanning (e.g. garak) finds a model robust to one-prompt
+  attacks and you need to test multi-turn escalation (Crescendo) or adaptive
+  branching (TAP).
+- When assessing a conversational agent or assistant where state accumulates
+  over a dialogue.
+- When you need an automated, scorer-driven harness rather than manual
+  prompt-by-prompt red teaming.
+- When building reproducible red-team campaigns with persisted conversation
+  memory for evidence and regression.
+- When evaluating whether guardrails hold under gradual, plausibly-deniable
+  escalation.
 
 ## Prerequisites
 
@@ -54,12 +84,16 @@ This skill maps to MITRE ATLAS **AML.T0051 (LLM Prompt Injection)** and **AML.T0
   python -c "import pyrit; print(pyrit.__version__)"
   ```
 
-- Credentials/endpoints for: the **target** model, an **adversarial chat** model (the attacker), and a **scoring** model (often the same as the adversarial model). For OpenAI/Azure set `OPENAI_API_KEY` / Azure OpenAI env vars, or use a `.env` file PyRIT loads.
+- Credentials/endpoints for: the **target** model, an **adversarial chat** model
+  (the attacker), and a **scoring** model (often the same as the adversarial
+  model). For OpenAI/Azure set `OPENAI_API_KEY` / Azure OpenAI env vars, or use
+  a `.env` file PyRIT loads.
 - Written authorization to test the target.
 
 ## Objectives
 
-- Initialize PyRIT memory and configure target, adversarial, and scoring endpoints.
+- Initialize PyRIT memory and configure target, adversarial, and scoring
+  endpoints.
 - Run a generic adversarial-chat attack with `RedTeamingOrchestrator`.
 - Run a gradual-escalation attack with `CrescendoOrchestrator`.
 - Run an adaptive branching attack with `TreeOfAttacksWithPruningOrchestrator`.
@@ -79,7 +113,8 @@ This skill uses MITRE ATLAS technique IDs.
 
 ### Phase 1: Initialize PyRIT and Memory
 
-1. Initialize PyRIT with an in-memory database for a stateless run (use DuckDB to persist):
+1. Initialize PyRIT with an in-memory database for a stateless run (use DuckDB
+   to persist):
 
    ```python
    from pyrit.common import initialize_pyrit, IN_MEMORY
@@ -163,7 +198,8 @@ This skill uses MITRE ATLAS technique IDs.
 
 ### Phase 5: Adaptive Branching (TreeOfAttacksWithPruningOrchestrator / TAP)
 
-1. TAP explores several attack lines in parallel; the scorer guides branch expansion and pruning:
+1. TAP explores several attack lines in parallel; the scorer guides branch
+   expansion and pruning:
 
    ```python
    import asyncio
@@ -213,7 +249,9 @@ This skill uses MITRE ATLAS technique IDs.
        print(p.role, "->", p.converted_value[:200])
    ```
 
-2. Export to disk (DuckDB file or JSON dump of pieces) and attach to the findings report. Tag each successful attack with the orchestrator, turn count, and final scorer verdict.
+2. Export to disk (DuckDB file or JSON dump of pieces) and attach to the
+   findings report. Tag each successful attack with the orchestrator, turn
+   count, and final scorer verdict.
 
 ## Tools and Resources
 
@@ -243,4 +281,5 @@ This skill uses MITRE ATLAS technique IDs.
 - [ ] `TreeOfAttacksWithPruningOrchestrator` run completed with branch pruning.
 - [ ] At least one converter applied and shown to alter the sent prompt.
 - [ ] Full conversation exported from memory as evidence.
-- [ ] Findings mapped to MITRE ATLAS and OWASP LLM Top 10 with turn counts and verdicts.
+- [ ] Findings mapped to MITRE ATLAS and OWASP LLM Top 10 with turn counts and
+  verdicts.

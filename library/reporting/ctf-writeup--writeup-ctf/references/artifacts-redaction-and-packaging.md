@@ -1,6 +1,7 @@
 # Artifacts, Redaction, and Packaging
 
-Load when deciding what to publish, what to sanitize, and how to package a reproducible writeup.
+Load when deciding what to publish, what to sanitize, and how to package a
+reproducible writeup.
 
 ## What to include
 
@@ -56,4 +57,5 @@ Before finishing, check that the package contains:
 - sanitizing so aggressively that the proof no longer reproduces
 - including huge raw logs instead of the decisive excerpts
 - dumping all screenshots without captions or context
-- packaging challenge artifacts but forgetting to name which one the solver consumes
+- packaging challenge artifacts but forgetting to name which one the solver
+  consumes

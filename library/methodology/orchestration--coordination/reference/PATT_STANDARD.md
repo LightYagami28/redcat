@@ -50,16 +50,19 @@ priority: high|medium|low
 ## Hard Rules
 
 - Every file **< 200 lines** — split into basic.md / bypass.md / etc. if needed
-- `priority: critical` = curated this session; `high/medium/low` = future sessions
+- `priority: critical` = curated this session; `high/medium/low` = future
+  sessions
 - `last-curated` date makes staleness visible at a glance
 - Curated files always end with `*Full list: patt-fetcher*` pointer
-- Inline additions to existing files tagged `<!-- PATT enrichment 2026-03-13 -->`
+- Inline additions to existing files tagged `<!-- PATT enrichment 2026-03-13
+  -->`
 - If a file hits 200 lines: split overflow into a new file immediately
 
 ## Adding a New Category (Future Sessions)
 
 1. Find the PATT category in the URL map in `skills/patt-fetcher/SKILL.md`
-2. Create `attacks/<group>/<category>/payloads/<variant>.md` following the format above
+2. Create `attacks/<group>/<category>/payloads/<variant>.md` following the
+   format above
 3. Run `patt-fetcher` agent → curate top 10 quick hits + bypass variants
 4. Validate: `wc -l <file>.md` must show < 200
 5. Set `priority: critical` and `last-curated: YYYY-MM-DD`

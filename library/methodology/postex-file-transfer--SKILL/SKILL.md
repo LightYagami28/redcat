@@ -10,11 +10,13 @@ metadata:
 
 **放弃之前，先谷歌一下如何解决这个问题。**
 
-拿到目标权限后，下一步通常是投递工具（fscan、frp、chisel、linpeas、winPEAS、mimikatz 等）到目标上执行。这个环节看似简单，实际上方法选择直接影响成功率和隐蔽性。
+拿到目标权限后，下一步通常是投递工具（fscan、frp、chisel、linpeas、winPEAS、mimikatz
+等）到目标上执行。这个环节看似简单，实际上方法选择直接影响成功率和隐蔽性。
 
 ## 投递物仓库 (Arsenal)
 
-预编译好的多平台二进制存放在 `/pentest/arsenal/` 目录（可通过 config.yaml 的 `arsenal_dir` 字段自定义路径），按工具名分子目录，每个子目录包含 linux_amd64、linux_arm64、windows_amd64 三个平台的编译版本：
+预编译好的多平台二进制存放在 `/pentest/arsenal/` 目录（可通过 config.yaml 的 `arsenal_dir`
+字段自定义路径），按工具名分子目录，每个子目录包含 linux_amd64、linux_arm64、windows_amd64 三个平台的编译版本：
 
 ```bash
 ls /pentest/arsenal/
@@ -49,7 +51,8 @@ python3 -m http.server 8888 --directory /pentest/arsenal/fscan/
 | 隐蔽性 | 流量模式异常（大量数据过单一隧道） | 更像正常内网通信 |
 | 风险 | 无工具落地风险 | 工具二进制可能被 AV 检出 |
 
-**结论：内网扫描/爆破类工具（fscan、nmap、masscan）几乎总是应该传到目标上执行。** 只有轻量级的单次请求（curl 一下、查个 DNS）才适合通过隧道在本地完成。
+**结论：内网扫描/爆破类工具（fscan、nmap、masscan）几乎总是应该传到目标上执行。** 只有轻量级的单次请求（curl 一下、查个
+DNS）才适合通过隧道在本地完成。
 
 Linux 下 AV 检测风险通常很低（大多数 Linux 服务器没有 EDR），所以投递风险可以忽略。Windows 下需要更谨慎，见下文杀软应对章节。
 

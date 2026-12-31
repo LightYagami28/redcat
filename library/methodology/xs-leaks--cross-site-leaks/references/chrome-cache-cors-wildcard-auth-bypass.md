@@ -2,17 +2,23 @@
 
 Severity: P3 (reading authenticated cached API responses unauthenticated)
 Vulnerability Class: XS-Leak — Browser cache side-channel + CORS wildcard misuse
-Chromium issue: <https://bugs.chromium.org/p/chromium/issues/detail?id=988319> (classified as server-side bug, won't fix)
+Chromium issue: <https://bugs.chromium.org/p/chromium/issues/detail?id=988319>
+(classified as server-side bug, won't fix)
 
 ## Overview
 
-Endpoint sets `Access-Control-Allow-Origin: *` on authenticated responses without `Vary: Cookie` → browser cache doesn't partition by auth state. Attacker page issues credentialless fetch → browser serves authenticated response from cache → `ACAO: *` permits cross-origin read of full body. CORS credential restriction bypassed via shared cache.
+Endpoint sets `Access-Control-Allow-Origin: *` on authenticated responses
+without `Vary: Cookie` → browser cache doesn't partition by auth state. Attacker
+page issues credentialless fetch → browser serves authenticated response from
+cache → `ACAO: *` permits cross-origin read of full body. CORS credential
+restriction bypassed via shared cache.
 
 ---
 
 ## Indicators of Vulnerability
 
-- Endpoint returns `Access-Control-Allow-Origin: *` on user-specific or authenticated data
+- Endpoint returns `Access-Control-Allow-Origin: *` on user-specific or
+  authenticated data
 - Response missing `Vary: Cookie` (or `Vary: Authorization`)
 - Response cacheable (no `Cache-Control: no-store` or `private`)
 - Same browser instance used by authenticated victim and attacker page
@@ -38,13 +44,15 @@ curl -s -I -H "Cookie: session=VALID_SESSION" https://target.example.com/api/me
 ### Normal CORS Restriction
 
 - `ACAO: *` + `ACAC: false` blocks credentialed cross-origin XHR reads
-- `fetch(url, {credentials: "include"})` blocked when `ACAO: *` (wildcard + credentials = mutually exclusive)
+- `fetch(url, {credentials: "include"})` blocked when `ACAO: *` (wildcard +
+  credentials = mutually exclusive)
 
 ### Cache Bypass Attack Flow
 
 1. Victim visits target normally → browser caches authenticated response.
 2. Attacker page fetches same URL with `credentials: "omit"` — no cookies sent.
-3. Browser serves cached authenticated response (no `Vary: Cookie` → same cache entry).
+3. Browser serves cached authenticated response (no `Vary: Cookie` → same cache
+   entry).
 4. `ACAO: *` permits attacker JS to read full body.
 
 ### Preconditions
@@ -143,9 +151,15 @@ testCacheBypass("https://target.example.com/api/account/profile");
 
 ## Key Takeaways
 
-- `ACAO: *` incompatible with authenticated endpoints unless responses non-cacheable or use `Vary: Cookie`.
-- Root fix: add `Vary: Cookie` to any endpoint using wildcard CORS with auth-state-dependent data.
-- Alternative: replace `ACAO: *` with explicit origin allowlist + `ACAC: true` for authenticated endpoints.
-- `Cache-Control: no-store` or `private` also prevents attack but may affect performance.
-- Browser vendors classify as server-side misconfiguration — remediation falls on application.
-- Audit: all API endpoints with `ACAO: *` on authenticated responses; verify `Vary: Cookie` present; automated scanners may miss this combination.
+- `ACAO: *` incompatible with authenticated endpoints unless responses
+  non-cacheable or use `Vary: Cookie`.
+- Root fix: add `Vary: Cookie` to any endpoint using wildcard CORS with
+  auth-state-dependent data.
+- Alternative: replace `ACAO: *` with explicit origin allowlist + `ACAC: true`
+  for authenticated endpoints.
+- `Cache-Control: no-store` or `private` also prevents attack but may affect
+  performance.
+- Browser vendors classify as server-side misconfiguration — remediation falls
+  on application.
+- Audit: all API endpoints with `ACAO: *` on authenticated responses; verify
+  `Vary: Cookie` present; automated scanners may miss this combination.

@@ -25,7 +25,10 @@ severity_boost:
 
 # SA-11(6) Attack Surface Reviews
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > **Enhancement of:** SA-11
 
@@ -34,7 +37,14 @@ severity_boost:
 **Family:** System and Services Acquisition (SA)
 **Framework:** NIST SP 800-53 Rev 5
 
-Attack surfaces of systems and system components are exposed areas that make those systems more vulnerable to attacks. Attack surfaces include any accessible areas where weaknesses or deficiencies in the hardware, software, and firmware components provide opportunities for adversaries to exploit vulnerabilities. Attack surface reviews ensure that developers analyze the design and implementation changes to systems and mitigate attack vectors generated as a result of the changes. The correction of identified flaws includes deprecation of unsafe functions.
+Attack surfaces of systems and system components are exposed areas that make
+those systems more vulnerable to attacks. Attack surfaces include any accessible
+areas where weaknesses or deficiencies in the hardware, software, and firmware
+components provide opportunities for adversaries to exploit vulnerabilities.
+Attack surface reviews ensure that developers analyze the design and
+implementation changes to systems and mitigate attack vectors generated as a
+result of the changes. The correction of identified flaws includes deprecation
+of unsafe functions.
 
 ## What to Check
 
@@ -47,7 +57,9 @@ Attack surfaces of systems and system components are exposed areas that make tho
 
 ### Step 1: Review Documentation
 
-Examine the System Security Plan (SSP) and related artifacts for SA-11(6) implementation details. Verify the organization has documented how this control is satisfied.
+Examine the System Security Plan (SSP) and related artifacts for SA-11(6)
+implementation details. Verify the organization has documented how this control
+is satisfied.
 
 ### Step 2: Validate Implementation
 
@@ -61,7 +73,8 @@ grep -r "account.management\|access.control" /etc/security/ 2>/dev/null
 
 ### Step 3: Test Operating Effectiveness
 
-Verify the control is actively functioning, not just documented. Check logs, configurations, and operational evidence.
+Verify the control is actively functioning, not just documented. Check logs,
+configurations, and operational evidence.
 
 ## Tools
 
@@ -73,11 +86,19 @@ Verify the control is actively functioning, not just documented. Check logs, con
 
 ### Control Statement
 
-Require the developer of the system, system component, or system service to perform attack surface reviews.
+Require the developer of the system, system component, or system service to
+perform attack surface reviews.
 
 ### Implementation Guidance
 
-Attack surfaces of systems and system components are exposed areas that make those systems more vulnerable to attacks. Attack surfaces include any accessible areas where weaknesses or deficiencies in the hardware, software, and firmware components provide opportunities for adversaries to exploit vulnerabilities. Attack surface reviews ensure that developers analyze the design and implementation changes to systems and mitigate attack vectors generated as a result of the changes. The correction of identified flaws includes deprecation of unsafe functions.
+Attack surfaces of systems and system components are exposed areas that make
+those systems more vulnerable to attacks. Attack surfaces include any accessible
+areas where weaknesses or deficiencies in the hardware, software, and firmware
+components provide opportunities for adversaries to exploit vulnerabilities.
+Attack surface reviews ensure that developers analyze the design and
+implementation changes to systems and mitigate attack vectors generated as a
+result of the changes. The correction of identified flaws includes deprecation
+of unsafe functions.
 
 ## Risk Assessment
 
@@ -94,9 +115,12 @@ Attack surfaces of systems and system components are exposed areas that make tho
 
 ## References
 
-- [NIST SP 800-53 Rev 5 - SA-11(6)](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home?element=sa-11.6)
-- [NIST SP 800-53A Rev 5 (Assessment Procedures)](https://csrc.nist.gov/pubs/sp/800/53/a/r5/final)
-- [NIST SP 800-53 Rev 5 Full Catalog](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)
+- [NIST SP 800-53 Rev 5 -
+  SA-11(6)](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home?element=sa-11.6)
+- [NIST SP 800-53A Rev 5 (Assessment
+  Procedures)](https://csrc.nist.gov/pubs/sp/800/53/a/r5/final)
+- [NIST SP 800-53 Rev 5 Full
+  Catalog](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)
 
 ## Checklist
 

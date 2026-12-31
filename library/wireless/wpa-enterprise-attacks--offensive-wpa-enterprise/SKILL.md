@@ -5,9 +5,14 @@ description: "WPA/WPA2/WPA3-Enterprise (802.1X / EAP) attack methodology — EAP
 
 # WPA-Enterprise (802.1X / EAP) Attacks
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Enterprise Wi-Fi delegates authentication to a RADIUS server — usually backed by AD. The PSK doesn't exist. Instead, you attack the supplicant's trust in the server certificate, the inner EAP method's crypto, or the cert-issuance path.
+Enterprise Wi-Fi delegates authentication to a RADIUS server — usually backed by
+AD. The PSK doesn't exist. Instead, you attack the supplicant's trust in the
+server certificate, the inner EAP method's crypto, or the cert-issuance path.
 
 ## Quick Workflow
 
@@ -15,7 +20,8 @@ Enterprise Wi-Fi delegates authentication to a RADIUS server — usually backed 
 2. If MSCHAPv2-based (PEAP, TTLS): rogue RADIUS to capture challenge-response
 3. If EAP-TLS: target the cert-issuance / cert-storage path (out of band)
 4. Crack captured MSCHAPv2 offline → AD username + password
-5. Pivot into the domain (see `offensive-active-directory` and `offensive-network`)
+5. Pivot into the domain (see `offensive-active-directory` and
+   `offensive-network`)
 
 ---
 
@@ -72,16 +78,20 @@ asleap -C 1122334455667788 -R aabbccdd... -W rockyou.txt
 hashcat -m 5500 hash.txt rockyou.txt -r OneRuleToRuleThemAll.rule
 ```
 
-The captured response is equivalent to NetNTLMv1 — feed it to a rainbow-table service (`crack.sh`) for guaranteed crack at moderate cost.
+The captured response is equivalent to NetNTLMv1 — feed it to a rainbow-table
+service (`crack.sh`) for guaranteed crack at moderate cost.
 
 ## Why Evil-Twin Works
 
-The MSCHAPv2 inner exchange is encrypted in a TLS tunnel between the supplicant and the (real or fake) RADIUS server. If the supplicant doesn't validate:
+The MSCHAPv2 inner exchange is encrypted in a TLS tunnel between the supplicant
+and the (real or fake) RADIUS server. If the supplicant doesn't validate:
 
 - The CA chain on the RADIUS server certificate (most BYOD configurations)
-- The CN / SAN of the RADIUS server certificate (often unenforced even with CA validation)
+- The CN / SAN of the RADIUS server certificate (often unenforced even with CA
+  validation)
 
-Then a self-signed cert is accepted, the tunnel is established with the attacker, and MSCHAPv2 happens inside.
+Then a self-signed cert is accepted, the tunnel is established with the
+attacker, and MSCHAPv2 happens inside.
 
 **Mitigation defenders should use:**
 
@@ -111,11 +121,15 @@ If `ServerNames` is missing or wildcard'd, evil-twin will succeed.
 
 ### iOS / macOS / Android (BYOD)
 
-Manual entry → users typically click "Trust" on the certificate prompt the first time, including for the evil twin. After that the supplicant trusts the attacker cert by hash. Many BYOD networks rely on this acceptance without controlling the trust anchor.
+Manual entry → users typically click "Trust" on the certificate prompt the first
+time, including for the evil twin. After that the supplicant trusts the attacker
+cert by hash. Many BYOD networks rely on this acceptance without controlling the
+trust anchor.
 
 ## EAP-TLS Targets
 
-EAP-TLS uses client certificates instead of passwords — there's nothing to crack from the wire. Attack vectors:
+EAP-TLS uses client certificates instead of passwords — there's nothing to crack
+from the wire. Attack vectors:
 
 ### Cert Theft from User Profile
 
@@ -142,11 +156,14 @@ sscep enroll -c ca.crt -k client.key -r request.csr \
 
 ### AD CS Auto-Enrollment with Permissive ACL
 
-Domain users with `Enroll` permission on a Client Authentication template can mint their own certs. See `offensive-active-directory` for ESC1-class attacks.
+Domain users with `Enroll` permission on a Client Authentication template can
+mint their own certs. See `offensive-active-directory` for ESC1-class attacks.
 
 ## EAP-GTC
 
-If GTC is offered (rare, often Cisco environments), the inner exchange is **plain text**. A successful evil-twin captures the password directly with no offline cracking needed. eaphammer captures GTC the same way as MSCHAPv2.
+If GTC is offered (rare, often Cisco environments), the inner exchange is
+**plain text**. A successful evil-twin captures the password directly with no
+offline cracking needed. eaphammer captures GTC the same way as MSCHAPv2.
 
 ## Post-Crack Pivot
 
@@ -163,7 +180,8 @@ nxc smb 10.0.0.0/24 -u jdoe -p 'Password123!' -d corp.local
 bloodhound-python -d corp.local -u jdoe -p 'Password123!' -ns dc.corp.local -c All
 ```
 
-Hand off to the AD attack chain (`offensive-active-directory`, `offensive-network`).
+Hand off to the AD attack chain (`offensive-active-directory`,
+`offensive-network`).
 
 ## Detection Considerations
 
@@ -174,7 +192,10 @@ Hand off to the AD attack chain (`offensive-active-directory`, `offensive-networ
 | Cert mismatch failures | Modern Windows endpoints log to Event Viewer (Wi-Fi 11005) |
 | Captured user complaint | Users may report a "weird Wi-Fi prompt" — most don't |
 
-To minimize: match the legitimate AP's BSSID exactly (spoofed MAC), use a CA-signed cert that mimics the real RADIUS CN if you can obtain one, time the attack during known disruption windows (lunch / start of day) to blend with reconnections.
+To minimize: match the legitimate AP's BSSID exactly (spoofed MAC), use a
+CA-signed cert that mimics the real RADIUS CN if you can obtain one, time the
+attack during known disruption windows (lunch / start of day) to blend with
+reconnections.
 
 ## Engagement Cheatsheet
 
@@ -207,4 +228,5 @@ nxc smb <dc> -u <user> -p <pass> -d <domain>
 - asleap: willhackforsushi.com/asleap
 - crack.sh — NetNTLMv1 (MSCHAPv2) rainbow service
 - RFC 3748 (EAP), RFC 5216 (EAP-TLS), RFC 7170 (EAP-TEAP)
-- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>
+- Source:
+  <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

@@ -7,13 +7,15 @@ description: How to crack hashes, perform length extension attacks, and break we
 
 > **Google how to solve the problem before giving up.**
 
-A skill for cracking hashes, performing length extension attacks, and breaking weak password hashing in CTF challenges.
+A skill for cracking hashes, performing length extension attacks, and breaking
+weak password hashing in CTF challenges.
 
 ## Common CTF Patterns
 
 Watch for these telltale signs:
 
-- **"Signature" is actually `hash(secret || message)`** → length extension attack possible
+- **"Signature" is actually `hash(secret || message)`** → length extension
+  attack possible
 - **Unsalted password hashes** → trivial cracking via lookup tables
 - **Confusing hash with MAC** → hash provides no authentication guarantee
 - **Fast hashes (MD5/SHA1/SHA256) for passwords** → vulnerable to brute force
@@ -49,7 +51,9 @@ without knowing the secret.
 
 ### Important: HMAC is NOT affected
 
-Length extension attacks do NOT work on HMAC (e.g., HMAC-SHA256). HMAC is specifically designed to prevent this attack. If you see `HMAC-SHA256` or similar, this technique won't work.
+Length extension attacks do NOT work on HMAC (e.g., HMAC-SHA256). HMAC is
+specifically designed to prevent this attack. If you see `HMAC-SHA256` or
+similar, this technique won't work.
 
 ### Tools
 
@@ -67,7 +71,8 @@ hashpump -h sha256 -s <original_sig> -m "<original_message>" -a "<appended_data>
 
 ### Workflow
 
-1. **Confirm the vulnerability**: Check if the signature is `HASH(secret || message)` not `HMAC(secret, message)`
+1. **Confirm the vulnerability**: Check if the signature is `HASH(secret ||
+   message)` not `HMAC(secret, message)`
 2. **Identify the hash**: Use `hashid` or pattern matching
 3. **Estimate secret length**: Try common lengths (1-64 bytes) or brute-force
 4. **Run the tool**: Use hash_extender or hashpump

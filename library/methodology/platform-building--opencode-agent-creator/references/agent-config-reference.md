@@ -1,6 +1,9 @@
 # OpenCode Agent Config Reference
 
-Complete field reference for OpenCode agents. Agents are defined either as Markdown files (frontmatter + body) or as JSON under the `agent` key of `opencode.json`. Both are merged; keep identical settings consistent across the two.
+Complete field reference for OpenCode agents. Agents are defined either as
+Markdown files (frontmatter + body) or as JSON under the `agent` key of
+`opencode.json`. Both are merged; keep identical settings consistent across the
+two.
 
 ## Contents
 
@@ -18,14 +21,18 @@ Complete field reference for OpenCode agents. Agents are defined either as Markd
 
 ## Locations
 
-- Global Markdown: `~/.config/opencode/agents/<name>.md` (the filename is the agent name).
+- Global Markdown: `~/.config/opencode/agents/<name>.md` (the filename is the
+  agent name).
 - Project Markdown: `.opencode/agents/<name>.md`.
 - JSON: `opencode.json` → `"agent": { "<name>": { ... } }`.
-- Singular `agent/` directory is also accepted for backwards compatibility (the `opencode agent create --path` default still writes `.opencode/agent`); prefer plural `agents/`.
+- Singular `agent/` directory is also accepted for backwards compatibility (the
+  `opencode agent create --path` default still writes `.opencode/agent`); prefer
+  plural `agents/`.
 
 ## Built-in agents
 
-OpenCode ships these — extend or route to them rather than cloning. Names are case-insensitive in config.
+OpenCode ships these — extend or route to them rather than cloning. Names are
+case-insensitive in config.
 
 | Agent | Mode | Role |
 | --- | --- | --- |
@@ -55,7 +62,8 @@ permission:
 You are <role>. <system prompt body>.
 ```
 
-The Markdown file name becomes the agent name; there is **no `name` field** in frontmatter.
+The Markdown file name becomes the agent name; there is **no `name` field** in
+frontmatter.
 
 ## Field reference
 
@@ -76,7 +84,10 @@ The Markdown file name becomes the agent name; there is **no `name` field** in f
 
 ## Permissions
 
-`permission` controls what the agent may do. Each key takes a shorthand action (`allow` \| `ask` \| `deny`); some keys also accept a `{ pattern: action }` object for fine-grained control. Agent permissions are merged with global config; **agent rules take precedence**.
+`permission` controls what the agent may do. Each key takes a shorthand action
+(`allow` \| `ask` \| `deny`); some keys also accept a `{ pattern: action }`
+object for fine-grained control. Agent permissions are merged with global
+config; **agent rules take precedence**.
 
 Current permission keys:
 
@@ -100,14 +111,18 @@ Current permission keys:
 
 ### `permission.task` — the dispatch whitelist
 
-Globs matched against subagent names; **last matching rule wins**, so put `*` first:
+Globs matched against subagent names; **last matching rule wins**, so put `*`
+first:
 
 ```json
 { "agent": { "supervisor": { "mode": "primary",
   "permission": { "task": { "*": "deny", "team-*": "allow", "reviewer": "ask" } } } } }
 ```
 
-`deny` removes the subagent from the Task tool description entirely (the model won't try to call it). Set `task: deny` on every subagent to keep delegation hierarchical (no native recursion-depth guard — issue #18100; subagent peer-delegation is also unreliable — issue #7296).
+`deny` removes the subagent from the Task tool description entirely (the model
+won't try to call it). Set `task: deny` on every subagent to keep delegation
+hierarchical (no native recursion-depth guard — issue #18100; subagent
+peer-delegation is also unreliable — issue #7296).
 
 ### bash command patterns
 
@@ -136,14 +151,19 @@ permission:
 
 ## Variable substitution (config only)
 
-- `{env:VAR}` — substitutes an environment variable (empty string if unset). Resolved at startup, **before plugins load**.
-- `{file:~/.secrets/key}` — substitutes file contents (relative to config dir, or absolute `/`/`~`).
+- `{env:VAR}` — substitutes an environment variable (empty string if unset).
+  Resolved at startup, **before plugins load**.
+- `{file:~/.secrets/key}` — substitutes file contents (relative to config dir,
+  or absolute `/`/`~`).
 
 Use these for API keys and tokens; never hardcode secrets in the config.
 
 ## Model variants
 
-Some providers expose variants (e.g. Anthropic `high`/`max`; OpenAI `minimal`/`low`/`medium`/`high`/`xhigh`). Select with `provider/model-id` plus the variant the provider documents, or define custom variants under `provider.<id>.models.<model>.variants`.
+Some providers expose variants (e.g. Anthropic `high`/`max`; OpenAI
+`minimal`/`low`/`medium`/`high`/`xhigh`). Select with `provider/model-id` plus
+the variant the provider documents, or define custom variants under
+`provider.<id>.models.<model>.variants`.
 
 ## CLI: create / list
 
@@ -160,15 +180,26 @@ opencode agent create \
   --model anthropic/claude-sonnet-4-6
 ```
 
-`--permissions` (alias `--tools`) accepts a comma list from: `bash, read, edit, glob, grep, webfetch, task, todowrite, websearch, lsp, skill`. Everything omitted is denied — a quick way to build a least-privilege agent.
+`--permissions` (alias `--tools`) accepts a comma list from: `bash, read, edit,
+glob, grep, webfetch, task, todowrite, websearch, lsp, skill`. Everything
+omitted is denied — a quick way to build a least-privilege agent.
 
 ## Session navigation (parent/child)
 
-When a primary dispatches subagents, each runs in a child session. Navigate between them with the keybinds (defaults): `session_child_first` (Leader+Down), `session_child_cycle` (Right), `session_child_cycle_reverse` (Left), `session_parent` (Up). Useful when smoke-testing a team to watch what each dispatched subagent actually did.
+When a primary dispatches subagents, each runs in a child session. Navigate
+between them with the keybinds (defaults): `session_child_first` (Leader+Down),
+`session_child_cycle` (Right), `session_child_cycle_reverse` (Left),
+`session_parent` (Up). Useful when smoke-testing a team to watch what each
+dispatched subagent actually did.
 
 ## Gotchas
 
-- Subagents start with a **fresh, isolated context** — they see only the dispatch prompt, not the conversation, files, or skills the primary loaded.
+- Subagents start with a **fresh, isolated context** — they see only the
+  dispatch prompt, not the conversation, files, or skills the primary loaded.
 - Changing frontmatter requires an OpenCode **restart** to take effect.
-- A documentation/registry JSON you keep beside the agents is **not** read by OpenCode unless it is the actual `opencode.json`; keep it in sync manually or treat it as notes only.
-- The legacy `tools: { write: false, bash: false }` map still works (`true`≈allow, `false`≈deny, wildcards like `"mymcp_*": false`) but prefer `permission` for new configs.
+- A documentation/registry JSON you keep beside the agents is **not** read by
+  OpenCode unless it is the actual `opencode.json`; keep it in sync manually or
+  treat it as notes only.
+- The legacy `tools: { write: false, bash: false }` map still works
+  (`true`≈allow, `false`≈deny, wildcards like `"mymcp_*": false`) but prefer
+  `permission` for new configs.

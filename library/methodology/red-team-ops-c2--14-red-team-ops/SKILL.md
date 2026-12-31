@@ -8,11 +8,17 @@ tags: [cybersecurity, red-team, c2, lateral-movement, persistence, pentest, enga
 
 # Red Team Operations & Engagement Planning
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Purpose
 
-Enable Claude to assist authorized red team operators with engagement planning, C2 infrastructure design, attack methodology guidance, lateral movement strategy, OPSEC planning, and comprehensive reporting. Every workflow requires confirmed written authorization.
+Enable Claude to assist authorized red team operators with engagement planning,
+C2 infrastructure design, attack methodology guidance, lateral movement
+strategy, OPSEC planning, and comprehensive reporting. Every workflow requires
+confirmed written authorization.
 
 > **CRITICAL — AUTHORIZATION GATE**: Red team assistance requires explicit authorization confirmation before proceeding. Claude will ask for authorization context and will not assist with active attack planning without it.
 >
@@ -425,7 +431,8 @@ python scripts/engagement_planner.py --scope scope.json --output plan.md
 - [BloodHound Documentation](https://bloodhound.readthedocs.io/)
 - [Red Team Field Manual (RTFM)](https://leanpub.com/rtfm-red-team-field-manual)
 - [PTES Technical Guidelines](http://www.pentest-standard.org/)
-- [Cobalt Strike Documentation](https://hstechdocs.helpsystems.com/manuals/cobaltstrike/)
+- [Cobalt Strike
+  Documentation](https://hstechdocs.helpsystems.com/manuals/cobaltstrike/)
 
 ---
 
@@ -435,10 +442,20 @@ python scripts/engagement_planner.py --scope scope.json --output plan.md
 
 **Current offensive tradecraft (for authorized engagements):**
 
-- **AD/ADCS abuse** — BloodHound Community Edition for path-finding; AD CS escalation (ESC1–ESC14 family) and Kerberos relay/coercion (PetitPotam-style) where in scope.
-- **EDR evasion** — assume modern EDR/XDR; plan for in-memory execution, BYOVD considerations, and call-stack/telemetry-aware tradecraft — while always providing detection artifacts for the blue team debrief.
-- **Identity & cloud red teaming** — device-code and consent phishing, token theft/replay, OAuth app abuse, and pivoting from on-prem to Entra ID / cloud control planes.
-- **C2 resilience** — domain fronting alternatives, redirectors, malleable profiles, and C2 over legitimate SaaS; rotate infrastructure per OPSEC plan.
-- **Purple-team output** — map every action to ATT&CK and pair it with the detection opportunity so the engagement improves defense (hand off to Skills 12/15).
+- **AD/ADCS abuse** — BloodHound Community Edition for path-finding; AD CS
+  escalation (ESC1–ESC14 family) and Kerberos relay/coercion (PetitPotam-style)
+  where in scope.
+- **EDR evasion** — assume modern EDR/XDR; plan for in-memory execution, BYOVD
+  considerations, and call-stack/telemetry-aware tradecraft — while always
+  providing detection artifacts for the blue team debrief.
+- **Identity & cloud red teaming** — device-code and consent phishing, token
+  theft/replay, OAuth app abuse, and pivoting from on-prem to Entra ID / cloud
+  control planes.
+- **C2 resilience** — domain fronting alternatives, redirectors, malleable
+  profiles, and C2 over legitimate SaaS; rotate infrastructure per OPSEC plan.
+- **Purple-team output** — map every action to ATT&CK and pair it with the
+  detection opportunity so the engagement improves defense (hand off to Skills
+  12/15).
 
-**Precision rule:** maintain an attack log (timestamp, host, technique, ATT&CK ID, expected telemetry) for the debrief and report.
+**Precision rule:** maintain an attack log (timestamp, host, technique, ATT&CK
+ID, expected telemetry) for the debrief and report.

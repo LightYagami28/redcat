@@ -32,11 +32,14 @@ Parse `Content-Security-Policy` into directives. Flags:
 | `data:` in `script-src` | Medium |
 | No `frame-ancestors` | Medium (clickjacking) |
 
-Strengths: `upgrade-insecure-requests`, `report-uri`/`report-to`, `default-src 'self'`, nonce/hash usage, `frame-ancestors 'none'`.
+Strengths: `upgrade-insecure-requests`, `report-uri`/`report-to`, `default-src
+'self'`, nonce/hash usage, `frame-ancestors 'none'`.
 
-Extract host allow-list from CSP (`https://([^\s;'\"]+)`) → feed into third-party detection.
+Extract host allow-list from CSP (`https://([^\s;'\"]+)`) → feed into
+third-party detection.
 
-Security level: Strong (no issues + 3+ strengths) / Moderate (≤1 issue) / Weak (>1 issue).
+Security level: Strong (no issues + 3+ strengths) / Moderate (≤1 issue) / Weak
+(>1 issue).
 
 ## Email Security (DNS)
 
@@ -56,35 +59,51 @@ Security level: Strong (no issues + 3+ strengths) / Moderate (≤1 issue) / Weak
 /humans.txt
 ```
 
-`security.txt` fields: `Contact:`, `Encryption:`, `Policy:`, `Hiring:`, `Expires:`. Presence is a positive signal; expired = degraded.
+`security.txt` fields: `Contact:`, `Encryption:`, `Policy:`, `Hiring:`,
+`Expires:`. Presence is a positive signal; expired = degraded.
 
 ## Third-Party Service Catalogue
 
-Detection signals: (a) `<script src=...>` host, (b) JS global, (c) CSP allow-list domain, (d) DNS TXT verification, (e) job-posting mention (lowest confidence).
+Detection signals: (a) `<script src=...>` host, (b) JS global, (c) CSP
+allow-list domain, (d) DNS TXT verification, (e) job-posting mention (lowest
+confidence).
 
 ### Payments
 
-Stripe (`js.stripe.com`, `Stripe`, `api.stripe.com` CSP), PayPal, Square (`squareup.com`), Braintree (`braintreegateway.com`), Adyen, Klarna, Affirm, Plaid (`plaid.com` — banking).
+Stripe (`js.stripe.com`, `Stripe`, `api.stripe.com` CSP), PayPal, Square
+(`squareup.com`), Braintree (`braintreegateway.com`), Adyen, Klarna, Affirm,
+Plaid (`plaid.com` — banking).
 
 ### Analytics & Tracking
 
-Google Analytics (`gtag`, `ga`, `dataLayer`, `google-analytics.com`, `googletagmanager.com`), Segment (`cdn.segment.com`, `analytics`), Mixpanel (`cdn.mxpnl.com`), Amplitude (`cdn.amplitude.com`), Heap (`heap-analytics.com`), Hotjar (`static.hotjar.com`, `hj`), FullStory (`fullstory.com`, `FS`), Pendo (`pendo.io`), PostHog (`posthog.com`).
+Google Analytics (`gtag`, `ga`, `dataLayer`, `google-analytics.com`,
+`googletagmanager.com`), Segment (`cdn.segment.com`, `analytics`), Mixpanel
+(`cdn.mxpnl.com`), Amplitude (`cdn.amplitude.com`), Heap (`heap-analytics.com`),
+Hotjar (`static.hotjar.com`, `hj`), FullStory (`fullstory.com`, `FS`), Pendo
+(`pendo.io`), PostHog (`posthog.com`).
 
 ### Customer Support / Chat
 
-Intercom (`intercom.io`, `Intercom`), Zendesk (`zendesk.com`), Freshdesk, Drift (`drift.com`), HubSpot Chat (`hs-scripts`), Crisp (`crisp.chat`), Tawk.to, LiveChat.
+Intercom (`intercom.io`, `Intercom`), Zendesk (`zendesk.com`), Freshdesk, Drift
+(`drift.com`), HubSpot Chat (`hs-scripts`), Crisp (`crisp.chat`), Tawk.to,
+LiveChat.
 
 ### Authentication / Identity
 
-Auth0 (`auth0.com`), Okta (`okta.com`), Firebase Auth (`firebase.google.com/auth`), Clerk (`clerk.dev`), AWS Cognito (`cognito-idp.<region>.amazonaws.com`), Azure AD / Entra ID (`login.microsoftonline.com`).
+Auth0 (`auth0.com`), Okta (`okta.com`), Firebase Auth
+(`firebase.google.com/auth`), Clerk (`clerk.dev`), AWS Cognito
+(`cognito-idp.<region>.amazonaws.com`), Azure AD / Entra ID
+(`login.microsoftonline.com`).
 
 ### CRM & Marketing
 
-Salesforce, HubSpot (`hs-scripts`, `hubspot.com`), Marketo (`munchkin.js`), Mailchimp, SendGrid (TXT), Pardot, Pipedrive.
+Salesforce, HubSpot (`hs-scripts`, `hubspot.com`), Marketo (`munchkin.js`),
+Mailchimp, SendGrid (TXT), Pardot, Pipedrive.
 
 ### Error & Performance Monitoring
 
-Sentry (`sentry.io`, browser SDK), Datadog RUM (`datadoghq.com`), New Relic (`NREUM` global, `newrelic.com`), Bugsnag, LogRocket, Rollbar.
+Sentry (`sentry.io`, browser SDK), Datadog RUM (`datadoghq.com`), New Relic
+(`NREUM` global, `newrelic.com`), Bugsnag, LogRocket, Rollbar.
 
 ### A/B Testing & Feature Flags
 
@@ -92,11 +111,13 @@ Optimizely, LaunchDarkly, VWO, Google Optimize, Split.io, Statsig.
 
 ### Media / Image / Video CDN
 
-Cloudinary (`cloudinary.com`), imgix (`imgix.net`), Vimeo / `player.vimeo.com`, YouTube embeds, Wistia.
+Cloudinary (`cloudinary.com`), imgix (`imgix.net`), Vimeo / `player.vimeo.com`,
+YouTube embeds, Wistia.
 
 ### Social SDK / Communication
 
-Slack widget, Discord widgets, Twitter/X (`platform.twitter.com`), Facebook SDK (`connect.facebook.net`), LinkedIn tracking.
+Slack widget, Discord widgets, Twitter/X (`platform.twitter.com`), Facebook SDK
+(`connect.facebook.net`), LinkedIn tracking.
 
 ## Confidence by Signal Type
 
@@ -110,8 +131,13 @@ Slack widget, Discord widgets, Twitter/X (`platform.twitter.com`), Facebook SDK 
 
 ## CSP-Domain → Service Quick Map
 
-`*.stripe.com` Stripe · `*.google-analytics.com` / `*.googletagmanager.com` GA / GTM · `*.facebook.com` Meta · `*.intercom.io` Intercom · `*.zendesk.com` Zendesk · `*.sentry.io` Sentry · `*.datadog*.com` Datadog · `*.newrelic.com` New Relic · `*.auth0.com` Auth0 · `*.optimizely.com` Optimizely · `*.cloudflare.com` Cloudflare assets.
+`*.stripe.com` Stripe · `*.google-analytics.com` / `*.googletagmanager.com` GA /
+GTM · `*.facebook.com` Meta · `*.intercom.io` Intercom · `*.zendesk.com` Zendesk
+· `*.sentry.io` Sentry · `*.datadog*.com` Datadog · `*.newrelic.com` New Relic ·
+`*.auth0.com` Auth0 · `*.optimizely.com` Optimizely · `*.cloudflare.com`
+Cloudflare assets.
 
 ## Recommendations Output
 
-For each missing/weak header or insecure CSP directive, emit `{priority, item, current, recommended}` so reports can list remediation steps next to detection.
+For each missing/weak header or insecure CSP directive, emit `{priority, item,
+current, recommended}` so reports can list remediation steps next to detection.

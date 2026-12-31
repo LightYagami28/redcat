@@ -19,7 +19,8 @@ python agent.py conversations --pcap capture.pcap
 
 ### `analyze_pcap_scapy(pcap_file)` — Protocol and IP statistics
 
-Returns: protocol distribution, top source/dest IPs, top destination ports, DNS queries.
+Returns: protocol distribution, top source/dest IPs, top destination ports, DNS
+queries.
 
 ### `extract_http_requests(pcap_file)` — HTTP request extraction via tshark
 
@@ -27,7 +28,8 @@ Extracts: source/dest IP, method, host, URI, user agent from HTTP requests.
 
 ### `detect_suspicious_traffic(pcap_file)` — Anomaly detection
 
-Detects: port scanning (>=20 SYN to same target), DNS exfiltration (queries >60 chars),
+Detects: port scanning (>=20 SYN to same target), DNS exfiltration (queries >60
+chars),
 suspicious ports (4444, 31337, 6667, etc.).
 
 ### `conversation_analysis(pcap_file)` — TCP conversation summary

@@ -104,14 +104,18 @@ START: Select Initial Access Vector
 
 ## Operational Security (OPSEC) Checklist
 
-1. **Infrastructure Separation**: Separate attack infrastructure from assessment infrastructure
+1. **Infrastructure Separation**: Separate attack infrastructure from assessment
+   infrastructure
 2. **Redirectors**: Use HTTPS redirectors between C2 and targets
 3. **Domain Aging**: Register domains 30+ days before engagement
-4. **Categorization**: Categorize phishing domains before use (Bluecoat, Fortiguard)
-5. **Payload Testing**: Test payloads against VirusTotal alternatives (antiscan.me)
+4. **Categorization**: Categorize phishing domains before use (Bluecoat,
+   Fortiguard)
+5. **Payload Testing**: Test payloads against VirusTotal alternatives
+   (antiscan.me)
 6. **Log Rotation**: Rotate and encrypt operational logs
 7. **Clean-up**: Remove all implants and artifacts post-engagement
-8. **Communication**: Use encrypted channels for team coordination (Signal, Keybase)
+8. **Communication**: Use encrypted channels for team coordination (Signal,
+   Keybase)
 
 ## TTPs Execution Checklist
 

@@ -2,9 +2,13 @@
 
 ## Overview
 
-Grafana `GetPluginMarkdown` API (`/api/plugins/:pluginId/markdown/:name`) vulnerable in 8.3.1 and earlier. `:name` gets `.md` appended, joined to plugin dir via Go's `filepath.Join` without sanitization. HTTP router decodes `%2f` → `/` before `filepath.Join` → traversal survives.
+Grafana `GetPluginMarkdown` API (`/api/plugins/:pluginId/markdown/:name`)
+vulnerable in 8.3.1 and earlier. `:name` gets `.md` appended, joined to plugin
+dir via Go's `filepath.Join` without sanitization. HTTP router decodes `%2f` →
+`/` before `filepath.Join` → traversal survives.
 
-Any auth user with `VIEWER`+ reads arbitrary `.md` files. Constrained to `.md` only (extension always appended) → **P3**.
+Any auth user with `VIEWER`+ reads arbitrary `.md` files. Constrained to `.md`
+only (extension always appended) → **P3**.
 
 ---
 
@@ -34,7 +38,8 @@ func (hs *HTTPServer) pluginMarkdown(ctx context.Context, pluginId string, name 
 }
 ```
 
-`filepath.Join` cleans literal `..` only — when router decodes `%2f` first, traversal survives as real `/`.
+`filepath.Join` cleans literal `..` only — when router decodes `%2f` first,
+traversal survives as real `/`.
 
 ---
 
@@ -63,7 +68,8 @@ Note: only `.md` files returned — extension always appended server-side.
 Success: raw `.md` contents in body, `200 OK`. Non-`.md` → `404`.
 
 - Sensitive file disclosure — docs with creds, provisioning, internal notes
-- Privilege boundary bypass — VIEWER reads files accessible only to server process
+- Privilege boundary bypass — VIEWER reads files accessible only to server
+  process
 - Low-noise — request looks like legitimate plugin doc fetch
 
 ```bash
@@ -74,8 +80,11 @@ docker run -d -p 3000:3000 grafana/grafana-oss:8.3.1
 
 ## Key Takeaways
 
-- **`%2f` bypasses Go `filepath.Join`** — cleans literal `..` only; router decodes `%2f` first → traversal survives
-- **Extension enforcement = partial control, not security** — `.md` constrains type but sensitive content in `.md` still disclosable
+- **`%2f` bypasses Go `filepath.Join`** — cleans literal `..` only; router
+  decodes `%2f` first → traversal survives
+- **Extension enforcement = partial control, not security** — `.md` constrains
+  type but sensitive content in `.md` still disclosable
 - **Case-folding broadens surface** — uppercase + lowercase fallback
 - **Least-privilege auth insufficient** — any valid session exploits
-- **Fix:** validate resolved absolute path begins with `plugin.PluginDir` after `filepath.Join`
+- **Fix:** validate resolved absolute path begins with `plugin.PluginDir` after
+  `filepath.Join`

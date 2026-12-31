@@ -8,7 +8,8 @@ Detailed code patterns for AxScript (.axs) UI, commands, events, and data flow.
 
 ### Agent .axs lifecycle
 
-Agent `.axs` files must define two functions and register menus/events at top level:
+Agent `.axs` files must define two functions and register menus/events at top
+level:
 
 ```javascript
 // REQUIRED: Define CLI commands. Called by framework with the listener type string.
@@ -131,7 +132,10 @@ function data_handler(data) {
 ServiceUI();
 ```
 
-**Key data flow**: `ax.service_command()` is fire-and-forget. Go plugin's `Call()` processes the request, pushes results back via `TsServiceSendDataClient()` → arrives at `data_handler(data)` as JSON. All communication is asynchronous.
+**Key data flow**: `ax.service_command()` is fire-and-forget. Go plugin's
+`Call()` processes the request, pushes results back via
+`TsServiceSendDataClient()` → arrives at `data_handler(data)` as JSON. All
+communication is asynchronous.
 
 ---
 
@@ -139,7 +143,8 @@ ServiceUI();
 
 ### GroupBox + Panel (standard section pattern)
 
-Every form section uses this pattern — **always `groupbox.setPanel(panel)`**, never `setLayout` directly on groupbox:
+Every form section uses this pattern — **always `groupbox.setPanel(panel)`**,
+never `setLayout` directly on groupbox:
 
 ```javascript
 let grid = form.create_gridlayout();
@@ -338,24 +343,36 @@ event.on_interval(handler, seconds);
 - `ax.execute_command(id, cmdline)` — issue command to agent
 - `ax.execute_command_hook(id, cmdline, hook)` — execute with PostHook
 - `ax.execute_command_handler(id, cmdline, handler)` — execute with Handler
-- `ax.execute_alias(id, displayCmdline, actualCmd, message)` — show one command, run another
-- `ax.execute_alias_hook(id, displayCmdline, actualCmd, message, hook)` — alias with PostHook
-- `ax.execute_alias_handler(id, displayCmdline, actualCmd, message, handler)` — alias with Handler
+- `ax.execute_alias(id, displayCmdline, actualCmd, message)` — show one command,
+  run another
+- `ax.execute_alias_hook(id, displayCmdline, actualCmd, message, hook)` — alias
+  with PostHook
+- `ax.execute_alias_handler(id, displayCmdline, actualCmd, message, handler)` —
+  alias with Handler
 - `ax.execute_browser(id, cmd)` — browser command
-- `ax.service_command(svcName, function, data)` — send command to Go service plugin
+- `ax.service_command(svcName, function, data)` — send command to Go service
+  plugin
 - `ax.agents()` / `ax.ids()` / `ax.agent_info(id, prop)` — session data
-- `ax.credentials()` / `ax.credentials_add(...)` / `ax.credentials_add_list(arr)` — credential management
-- `ax.targets()` / `ax.targets_add(...)` / `ax.targets_add_list(arr)` — target management
-- `ax.bof_pack(types, args)` — BOF argument packing (`b`=bytes, `h`=short, `i`=int, `z`=cstr, `Z`=wstr, `B`=binary)
+- `ax.credentials()` / `ax.credentials_add(...)` /
+  `ax.credentials_add_list(arr)` — credential management
+- `ax.targets()` / `ax.targets_add(...)` / `ax.targets_add_list(arr)` — target
+  management
+- `ax.bof_pack(types, args)` — BOF argument packing (`b`=bytes, `h`=short,
+  `i`=int, `z`=cstr, `Z`=wstr, `B`=binary)
 - `ax.console_message(id, msg, type, text)` — output to console
-- `ax.open_browser_files(id)` / `ax.open_browser_process(id)` / `ax.open_remote_shell(id)` / `ax.open_remote_terminal(id)` — UI actions
-- `ax.show_message(title, msg)` / `ax.prompt_save_file(name)` / `ax.prompt_confirm(title, msg)` — dialogs
-- `ax.file_read(path)` / `ax.file_write_text(path, text)` / `ax.file_write_binary(path, b64)` — file I/O
+- `ax.open_browser_files(id)` / `ax.open_browser_process(id)` /
+  `ax.open_remote_shell(id)` / `ax.open_remote_terminal(id)` — UI actions
+- `ax.show_message(title, msg)` / `ax.prompt_save_file(name)` /
+  `ax.prompt_confirm(title, msg)` — dialogs
+- `ax.file_read(path)` / `ax.file_write_text(path, text)` /
+  `ax.file_write_binary(path, b64)` — file I/O
 - `ax.random_string(len, set)` / `ax.hash(algo, len, data)` — utilities
 - `ax.encode_data(algo, data, key)` / `ax.decode_data(algo, b64, key)` — codec
 - `ax.convert_to_code(lang, b64data, varName)` — shellcode formatter
-- `ax.validate_command(id, cmd)` — returns `{valid, message, is_pre_hook, has_output, has_post_hook, parsed}`
-- `ax.agent_set_impersonate(id, impersonate, elevated)` / `ax.copy_to_clipboard(text)` — session helpers
+- `ax.validate_command(id, cmd)` — returns `{valid, message, is_pre_hook,
+  has_output, has_post_hook, parsed}`
+- `ax.agent_set_impersonate(id, impersonate, elevated)` /
+  `ax.copy_to_clipboard(text)` — session helpers
 - `ax.log(msg)` / `ax.log_error(msg)` — logging
 - `ax.get_project()` / `ax.ticks()` — project info + timing
 

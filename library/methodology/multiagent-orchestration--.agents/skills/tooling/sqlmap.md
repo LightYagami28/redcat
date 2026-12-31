@@ -29,11 +29,13 @@ High-signal flags:
 - `--tamper <scripts>` WAF/input-filter evasion
 - `--random-agent` randomize user-agent
 - `--ignore-proxy` bypass configured proxy
-- `--dbs`, `-D <db> --tables`, `-D <db> -T <table> --columns`, `-D <db> -T <table> -C <cols> --dump`
+- `--dbs`, `-D <db> --tables`, `-D <db> -T <table> --columns`, `-D <db> -T
+  <table> -C <cols> --dump`
 - `--flush-session` clear cached scan state
 
 Agent-safe baseline for automation:
-`sqlmap -u "https://target.tld/item?id=1" -p id --batch --level 2 --risk 1 --threads 5 --timeout 10 --retries 1 --random-agent`
+`sqlmap -u "https://target.tld/item?id=1" -p id --batch --level 2 --risk 1
+--threads 5 --timeout 10 --retries 1 --random-agent`
 
 Common patterns:
 
@@ -59,15 +61,18 @@ Critical correctness rules:
 
 Usage rules:
 
-- Keep authenticated context (`--cookie`/`--headers`) aligned with manual validation state.
+- Keep authenticated context (`--cookie`/`--headers`) aligned with manual
+  validation state.
 - Prefer narrow extraction (`-D/-T/-C`) over broad dump-first behavior.
 - Do not use `-h`/`--help` during normal execution unless absolutely necessary.
 
 Failure recovery:
 
 - If results conflict with manual testing, rerun with `--flush-session`.
-- If blocked by filtering/WAF, reduce `--threads` and test targeted `--tamper` chains.
-- If initial detection misses likely injection, increment `--level`/`--risk` gradually.
+- If blocked by filtering/WAF, reduce `--threads` and test targeted `--tamper`
+  chains.
+- If initial detection misses likely injection, increment `--level`/`--risk`
+  gradually.
 
 If uncertain, query web_search with:
 `site:github.com/sqlmapproject/sqlmap/wiki/usage sqlmap <flag>`

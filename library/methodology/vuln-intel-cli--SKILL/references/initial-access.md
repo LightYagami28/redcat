@@ -1,6 +1,7 @@
 # Initial Access Intelligence
 
-Detection rules, exploit coverage, and artifacts for CVEs with active exploitation.
+Detection rules, exploit coverage, and artifacts for CVEs with active
+exploitation.
 
 ## Detection Rules
 
@@ -40,7 +41,8 @@ echo -e "snort\nsuricata" | vulncheck rule --json
 
 ## Querying the Initial Access Index
 
-The `initial-access` index contains exploit code, PoCs, detection artifacts, and metadata for CVEs with known exploitation:
+The `initial-access` index contains exploit code, PoCs, detection artifacts, and
+metadata for CVEs with known exploitation:
 
 ```bash
 vulncheck index list initial-access --json --limit 10

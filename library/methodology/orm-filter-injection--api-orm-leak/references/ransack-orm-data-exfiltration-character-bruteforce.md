@@ -2,15 +2,24 @@
 
 ## Overview
 
-Ransack (Rails) default config pre-4.0.0 exposes conditional query params → char-by-char extraction of arbitrary attributes on associated DB objects. When app passes unrestricted input to `Model.ransack(params[:q])`, attackers traverse associations via `*_start`, `*_cont`, `*_matches` to extract reset tokens, password hashes, API keys. Complexity: `M*N` — 32-char hex ≤512 requests. Fixed in Ransack 4.0.0 (explicit allowlists).
+Ransack (Rails) default config pre-4.0.0 exposes conditional query params →
+char-by-char extraction of arbitrary attributes on associated DB objects. When
+app passes unrestricted input to `Model.ransack(params[:q])`, attackers traverse
+associations via `*_start`, `*_cont`, `*_matches` to extract reset tokens,
+password hashes, API keys. Complexity: `M*N` — 32-char hex ≤512 requests. Fixed
+in Ransack 4.0.0 (explicit allowlists).
 
 ## Indicators of Vulnerability
 
-- URL params: `?q[field_eq]=value`, `?q[field_cont]=value`, `?q[field_start]=value`
+- URL params: `?q[field_eq]=value`, `?q[field_cont]=value`,
+  `?q[field_start]=value`
 - HTML form inputs: `name="q[title_cont]"`, `name="q[name_eq]"`
-- Search results change with conditional matchers (`_gt`, `_lt`, `_eq`, `_start`)
-- Invalid association chains silently ignored (normal unfiltered results, no errors)
-- Ransack < 4.0.0 with no explicit `ransackable_attributes`/`ransackable_associations`
+- Search results change with conditional matchers (`_gt`, `_lt`, `_eq`,
+  `_start`)
+- Invalid association chains silently ignored (normal unfiltered results, no
+  errors)
+- Ransack < 4.0.0 with no explicit
+  `ransackable_attributes`/`ransackable_associations`
 
 ## Exploitation
 
@@ -44,7 +53,9 @@ GET /api/v1/posts?q[user_email_start]=a HTTP/1.1
 GET /api/v1/posts?q[author_name_start]=a HTTP/1.1
 ```
 
-High-value attributes: `password_digest`, `encrypted_password`, `reset_password_token`, `confirmation_token`, `api_key`, `auth_token`, `session_token`, `otp_secret`, `email`, `phone`
+High-value attributes: `password_digest`, `encrypted_password`,
+`reset_password_token`, `confirmation_token`, `api_key`, `auth_token`,
+`session_token`, `otp_secret`, `email`, `phone`
 
 ### 4. Extract Char-by-Char
 
@@ -151,8 +162,12 @@ end
 
 ## Key Takeaways
 
-- Ransack < 4.0.0 exposes all attributes/association chains by default — most devs never restrict
-- Test `?q[attribute_start]=` — probe chains by comparing valid vs invalid chain responses
-- P3 (boolean-blind extraction) → P1 if reset tokens/auth creds extractable for ATO
+- Ransack < 4.0.0 exposes all attributes/association chains by default — most
+  devs never restrict
+- Test `?q[attribute_start]=` — probe chains by comparing valid vs invalid chain
+  responses
+- P3 (boolean-blind extraction) → P1 if reset tokens/auth creds extractable for
+  ATO
 - Low complexity: `M*N` — 32-char hex ≤512 requests
-- Fix: `ransackable_attributes`/`ransackable_associations` = empty arrays in base model; Ransack 4.0.0+ enforces by default
+- Fix: `ransackable_attributes`/`ransackable_associations` = empty arrays in
+  base model; Ransack 4.0.0+ enforces by default

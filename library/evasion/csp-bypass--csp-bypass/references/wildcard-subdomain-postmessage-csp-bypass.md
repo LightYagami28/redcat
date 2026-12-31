@@ -2,14 +2,23 @@
 
 ## Overview
 
-CSP whitelists 3rd-party domains using wildcards (`*.analytics-vendor.com`) → every subdomain = valid script source. Chain: broad wildcard `script-src` (analytics/ad SDKs) + `postMessage` handler storing `event.origin` w/o validation → constructs dynamic script URL from attacker-controlled origin. Attacker hosting JS on any whitelisted wildcard subdomain (takeover, XSS, file upload) → CSP bypassed.
+CSP whitelists 3rd-party domains using wildcards (`*.analytics-vendor.com`) →
+every subdomain = valid script source. Chain: broad wildcard `script-src`
+(analytics/ad SDKs) + `postMessage` handler storing `event.origin` w/o
+validation → constructs dynamic script URL from attacker-controlled origin.
+Attacker hosting JS on any whitelisted wildcard subdomain (takeover, XSS, file
+upload) → CSP bypassed.
 
 ## Indicators of Vulnerability
 
-- CSP `script-src` contains wildcards: `*.third-party.com`, `*.analytics-vendor.net`
-- JS on target registers `message` listener trusting `event.origin` w/o allowlist validation
-- `postMessage` handler uses received origin to construct URL dynamically loaded as script
-- Wildcards belong to 3rd-party analytics/advertising — subdomains not target-controlled
+- CSP `script-src` contains wildcards: `*.third-party.com`,
+  `*.analytics-vendor.net`
+- JS on target registers `message` listener trusting `event.origin` w/o
+  allowlist validation
+- `postMessage` handler uses received origin to construct URL dynamically loaded
+  as script
+- Wildcards belong to 3rd-party analytics/advertising — subdomains not
+  target-controlled
 - Subdomains susceptible to takeover (dangling CNAME, unclaimed cloud)
 
 ## Exploitation Methodology
@@ -126,7 +135,10 @@ console.log("Executing in:", location.origin);
 
 ## Key Takeaways
 
-- Wildcard `script-src` trusts all current + future subdomains, incl attacker-claimed.
-- Chain: subdomain takeover/XSS provides hosting; unvalidated `postMessage` origin = trigger; wildcard permits load.
+- Wildcard `script-src` trusts all current + future subdomains, incl
+  attacker-claimed.
+- Chain: subdomain takeover/XSS provides hosting; unvalidated `postMessage`
+  origin = trigger; wildcard permits load.
 - Severity: P2.
-- Remediation: avoid wildcard entries; validate `event.origin` against strict allowlist; use `strict-dynamic` w/ nonces.
+- Remediation: avoid wildcard entries; validate `event.origin` against strict
+  allowlist; use `strict-dynamic` w/ nonces.

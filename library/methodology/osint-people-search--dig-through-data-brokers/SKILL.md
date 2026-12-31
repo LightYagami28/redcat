@@ -5,12 +5,16 @@ description: Use people-search aggregators and primary public records to find ad
 
 # Dig through data brokers
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 People-search sites resell a blend of public records, marketing data, and
 self-reported data. They are fast, cheap lead generators and terrible evidence.
 The one rule that matters: **a broker record is a lead, never a fact.** Confirm
-every field you intend to use against the primary source the broker got it from —
+every field you intend to use against the primary source the broker got it from
+—
 and if you cannot identify that primary source, do not use the field.
 
 ## What these services actually are
@@ -23,25 +27,30 @@ Three input streams, blended and sold:
 - **Marketing and commercial data** — warranty cards, loyalty programmes,
   subscriptions, credit-header data, online forms, ad exchanges. Never verified,
   often inferred, frequently household-level rather than person-level.
-- **Self-reported and scraped** — profiles, résumés, forum posts, and whatever the
+- **Self-reported and scraped** — profiles, résumés, forum posts, and whatever
+  the
   broker's own users typed in.
 
 They also buy from each other, constantly. That is the most important structural
 fact about the category: one wrong record propagates across every brand, and
-cross-checking five brokers gives you five copies of one error wearing five hats.
+cross-checking five brokers gives you five copies of one error wearing five
+hats.
 Apparent corroboration across brokers is worth close to nothing.
 
 ## Why the data is wrong
 
-- **Address history is append-only in practice.** Brokers add addresses and rarely
+- **Address history is append-only in practice.** Brokers add addresses and
+  rarely
   retire them, so a "current address" is often several moves old.
 - **Household merging.** Two people at one address, or two people with the same
   name in one metro area, get fused into one profile. Same-name relatives —
   father and son, cousins named for the same grandparent — merge constantly.
-- **Relatives are inferred, not recorded.** "Relatives" and "associates" lists are
+- **Relatives are inferred, not recorded.** "Relatives" and "associates" lists
+  are
   usually address-co-occurrence: former roommates, landlords, and the previous
   occupant show up as family.
-- **Age is derived.** Often from a birth year in a credit header or a voter file,
+- **Age is derived.** Often from a birth year in a credit header or a voter
+  file,
   and often off by a year or displayed as a band.
 - **Phone data ages fastest.** Number portability and prepaid churn mean carrier
   and line-type attributions decay quickly — see `whose-number-is-this`.
@@ -66,19 +75,23 @@ intend to publish or rely on, go to the primary record.
 
 ## Method
 
-1. **Anchor first.** Do not run a bare name. Carry the disambiguating anchor from
+1. **Anchor first.** Do not run a bare name. Carry the disambiguating anchor
+   from
    `find-anyone` into every search, and treat any result that fails the anchor
    test as a different person.
 2. **Search a small number of brokers deliberately**, not all of them. Pick ones
    with different upstream sources rather than different brands.
 3. **Extract selectors, not conclusions.** You want candidate addresses, phones,
    emails, middle names, age bands, and associated names. Each is a lead to test.
-4. **Confirm each against a primary source.** Address → property or court record.
+4. **Confirm each against a primary source.** Address → property or court
+   record.
    Age → voter file, licensing record, or a document with a date of birth. Employment
    → the employer or a register. Relatives → an obituary or civil-registration index.
-5. **Record which fields you confirmed and which you dropped.** A broker field that
+5. **Record which fields you confirmed and which you dropped.** A broker field
+   that
    survived confirmation is now cited to the primary source, not to the broker.
-6. **Pivot the confirmed selectors** into the technique skills in the table below.
+6. **Pivot the confirmed selectors** into the technique skills in the table
+   below.
 
 Primary-source catalogue by jurisdiction and record type, with access and legal
 notes: [reference/source-catalogue.md](reference/source-catalogue.md).
@@ -86,7 +99,8 @@ notes: [reference/source-catalogue.md](reference/source-catalogue.md).
 ## The free-tier bait pattern
 
 The business model is a teaser. Expect: a result page confirming a match exists
-with characters masked; counts ("8 phone numbers, 12 addresses") designed to imply
+with characters masked; counts ("8 phone numbers, 12 addresses") designed to
+imply
 depth; padding with public data the broker did not pay for; a progress animation
 implying live searching that is actually a checkout funnel; a "report" that
 arrives as an auto-renewing subscription with an awkward cancellation path; and
@@ -122,30 +136,38 @@ some states restrict voter-file use to electoral purposes.
 
 ## GDPR and the UK/EU position
 
-The US-style people-search market barely exists in Europe, and what does exists on
-much thinner data. Durable reasons: aggregating and publishing personal data needs
+The US-style people-search market barely exists in Europe, and what does exists
+on
+much thinner data. Durable reasons: aggregating and publishing personal data
+needs
 a lawful basis, and "we bought it" is not one; transparency obligations require
 telling the data subject you hold their data, which is fatal to a scraped
 aggregation business; special-category data is stricter again; and subjects have
 access, rectification, erasure, and objection rights that are cheap to exercise
-and expensive to service. Electoral registers, land registries, and court records
+and expensive to service. Electoral registers, land registries, and court
+records
 are correspondingly more restricted than their US equivalents.
 
-If you are in scope of GDPR, *your* case file is processing too. You need a lawful
+If you are in scope of GDPR, *your* case file is processing too. You need a
+lawful
 basis, a retention limit, and a defensible answer if the subject asks what you
-hold. Legitimate interests is available but requires a documented balancing test.
+hold. Legitimate interests is available but requires a documented balancing
+test.
 
 ## Self-defense: audit and remove your own exposure
 
 The most valuable use of this skill for most people. Run yourself through the
 major brokers, record every profile URL, then work each opt-out. What to know:
 
-- Opt-outs are per-broker, deliberately tedious, and usually require finding your
+- Opt-outs are per-broker, deliberately tedious, and usually require finding
+  your
   own profile URL first. Some require email confirmation; some require identity
   documents, which is its own risk.
-- Removals lapse. Brokers re-ingest from upstream, so a removed profile reappears
+- Removals lapse. Brokers re-ingest from upstream, so a removed profile
+  reappears
   after a refresh cycle. It is recurring maintenance, not a one-time job.
-- Paid removal services automate the tedium across many brokers; they cannot reach
+- Paid removal services automate the tedium across many brokers; they cannot
+  reach
   brokers with no opt-out, and they do not touch the public records underneath.
 - Jurisdiction helps. California created a broker registration requirement and a
   statutory deletion mechanism intended to let a resident request deletion across
@@ -169,7 +191,8 @@ Assume every search you run is logged, sold, and potentially visible.
 - Searching your own name from your own account creates the strongest possible
   association between you and your identifiers.
 
-Use `investigate-without-getting-made` before touching any of this on a sensitive
+Use `investigate-without-getting-made` before touching any of this on a
+sensitive
 matter. Minimum: a separate browser profile, no account reuse, and never the
 case's real contact details in a signup form.
 
@@ -218,7 +241,8 @@ Skip trace on a judgment debtor: name plus a last-known city.
    current — the broker showed it as current.
 4. Dead end: a "relative" with a distinctive surname turns out, via the obituary
    of the actual relative, to be a prior occupant of address 2. Dropped.
-5. Address 1 has no property record. The utility of the broker here was narrowing
+5. Address 1 has no property record. The utility of the broker here was
+   narrowing
    four addresses to one with a real document behind it; everything else was noise.
 6. Confirmed selectors — one prior address, one middle initial from the deed —
    go to the court file for the current service address.
@@ -239,13 +263,18 @@ Skip trace on a judgment debtor: name plus a last-known city.
 
 ## Legal and ToS notes
 
-Scraping these sites breaches their terms and most deploy active anti-automation;
-the business tiers exist precisely to sell you the API instead. Bulk collection of
+Scraping these sites breaches their terms and most deploy active
+anti-automation;
+the business tiers exist precisely to sell you the API instead. Bulk collection
+of
 personal data has its own exposure under computer-misuse and data-protection law
-depending on where you and the data sit. Do not use non-FCRA data for FCRA-covered
+depending on where you and the data sit. Do not use non-FCRA data for
+FCRA-covered
 decisions. Do not use broker data to locate a person who has taken steps to be
 unlocatable unless you have a documented lawful basis — a court order, a
-skip-trace mandate, an active investigation — and read [../../ETHICS.md](../../ETHICS.md)
+skip-trace mandate, an active investigation — and read
+[../../ETHICS.md](../../ETHICS.md)
 before you start. This category is the raw material of doxxing and stalking, and
-the same lookup is legitimate or criminal depending entirely on the objective you
+the same lookup is legitimate or criminal depending entirely on the objective
+you
 wrote down at the start.

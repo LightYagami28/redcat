@@ -1,10 +1,13 @@
 # Symmetric Cipher & AEAD Misuse
 
-Block-cipher mode failures and authenticated-encryption misuse: ECB pattern leakage, CBC
+Block-cipher mode failures and authenticated-encryption misuse: ECB pattern
+leakage, CBC
 padding oracles, CTR/GCM nonce reuse (the "forbidden attack"), and the AEAD
 key-commitment gap (invisible salamanders / partitioning oracles).
-ATT&CK: T1040 (Network Sniffing), T1606 (Forge Credentials). CWE-327 (Broken/Risky
-Algorithm), CWE-323 (Nonce Reuse), CWE-347 (Improper Signature/Tag Verification),
+ATT&CK: T1040 (Network Sniffing), T1606 (Forge Credentials). CWE-327
+(Broken/Risky
+Algorithm), CWE-323 (Nonce Reuse), CWE-347 (Improper Signature/Tag
+Verification),
 CWE-209 (Information Exposure Through Error Message).
 
 ---
@@ -22,24 +25,29 @@ CWE-209 (Information Exposure Through Error Message).
 
 ## 2. Modern 2024-2026 variants (verified)
 
-- **Key-commitment is the modern frontier.** Soatok (2024) and the NIST 3rd Block-Cipher
+- **Key-commitment is the modern frontier.** Soatok (2024) and the NIST 3rd
+  Block-Cipher
   Modes workshop (2023) re-emphasized that *every* polynomial-MAC AEAD (GCM, GCM-SIV,
   CCM, EAX, SIV, Poly1305 constructions) is non-committing by default.
-- **Partitioning Oracle Attacks** (Len–Grubbs–Ristenpart, USENIX Security 2021) weaponize
+- **Partitioning Oracle Attacks** (Len–Grubbs–Ristenpart, USENIX Security 2021)
+  weaponize
   this: the **Multi-Collide-GCM** algorithm builds one ciphertext valid under a *set* of
   keys via polynomial interpolation, turning a "valid/invalid" oracle into a binary search
   over a password dictionary. It broke an early **OPAQUE** PAKE design and recovered
   **Shadowsocks** proxy passwords; original sims show ~20% password recovery in 18 MitM
   impersonations.
-- Follow-on: Menda–Len–Grubbs–Ristenpart (2023) "Context Discovery and Commitment
+- Follow-on: Menda–Len–Grubbs–Ristenpart (2023) "Context Discovery and
+  Commitment
   Attacks: How to Break CCM, EAX, SIV, and More"; 2024 work targets **TLS session
   tickets** as a partitioning-oracle surface.
-- Mitigations now shipping: **`age`** file encryption and the **HPKE** internet-draft added
+- Mitigations now shipping: **`age`** file encryption and the **HPKE**
+  internet-draft added
   key-committing constructions; the fix is a committing AEAD (e.g., AES-GCM + key-commitment
   tag, or use of `AES-GCM-SIV` only with a commitment wrapper).
 
 Sources: soatok.blog/2024/09/10 "Invisible Salamanders Are Not What You Think";
-usenix.org/system/files/sec21-len.pdf (Partitioning Oracle Attacks); NIST CSRC "Practical
+usenix.org/system/files/sec21-len.pdf (Partitioning Oracle Attacks); NIST CSRC
+"Practical
 Challenges with AES-GCM"; Menda et al. (2023) commitment attacks.
 
 ---
@@ -48,7 +56,8 @@ Challenges with AES-GCM"; Menda et al. (2023) commitment attacks.
 
 Two scripts back this cluster:
 `scripts/padding_oracle.py` (CBC byte-by-byte decrypt + encrypt) and
-`scripts/gcm_nonce_reuse.py` (forbidden-attack GHASH-key recovery + tag forgery + a
+`scripts/gcm_nonce_reuse.py` (forbidden-attack GHASH-key recovery + tag forgery
++ a
 key-commitment / multi-collide demonstration). Core forbidden-attack math:
 
 ```python
@@ -64,8 +73,10 @@ def recover_H_candidates(c1, t1, c2, t2):
     return _poly_roots_gf2_128(diff)   # roots = H candidates (forge tags with each)
 ```
 
-The script includes a complete GF(2^128) implementation (carry-less multiply, modular
-reduction by the GCM polynomial `x^128 + x^7 + x^2 + x + 1`) and a root-finder, so it runs
+The script includes a complete GF(2^128) implementation (carry-less multiply,
+modular
+reduction by the GCM polynomial `x^128 + x^7 + x^2 + x + 1`) and a root-finder,
+so it runs
 standalone. CBC oracle driver (live HTTP):
 
 ```bash
@@ -102,12 +113,15 @@ detection:
 level: high
 ```
 
-- **Padding oracle:** ~256×blocks×messages requests to one decrypt endpoint, alternating
+- **Padding oracle:** ~256×blocks×messages requests to one decrypt endpoint,
+  alternating
   4xx/2xx — classic burst signature; Sigma on the rate is reliable.
-- **Nonce reuse / GCM:** offline once two ciphertexts are captured; defensive detection is
+- **Nonce reuse / GCM:** offline once two ciphertexts are captured; defensive
+  detection is
   a code/crypto audit flagging reused IVs or random nonces with a 96-bit space under high
   volume. Log and alert on duplicate `(key_id, nonce)` pairs if the app records them.
-- **Partitioning oracle:** repeated decrypt attempts with attacker-crafted multi-key blobs;
+- **Partitioning oracle:** repeated decrypt attempts with attacker-crafted
+  multi-key blobs;
   monitor for unusually large/odd ciphertexts and high failed-auth volume on PAKE/ticket
   endpoints.
 
@@ -115,21 +129,29 @@ level: high
 
 ## 5. OPSEC
 
-- CBC padding-oracle attacks are **extremely loud** (tens of thousands of requests) — set a
+- CBC padding-oracle attacks are **extremely loud** (tens of thousands of
+  requests) — set a
   query budget, randomize timing, and confirm scope; abort if the endpoint rate-limits.
-- GCM forbidden-attack and key-commitment exploitation are **offline** after capturing the
+- GCM forbidden-attack and key-commitment exploitation are **offline** after
+  capturing the
   ciphertext(s)/tag(s) — no target noise during the math.
-- Multi-collide / partitioning-oracle attacks against live PAKE/Shadowsocks endpoints are
+- Multi-collide / partitioning-oracle attacks against live PAKE/Shadowsocks
+  endpoints are
   interactive (MitM impersonations) and detectable; only against authorized targets.
-- Cleanup: padding-oracle traffic is in web logs you cannot scrub — document the window.
+- Cleanup: padding-oracle traffic is in web logs you cannot scrub — document the
+  window.
 
 ---
 
 ## 6. References
 
-- "Invisible Salamanders Are Not What You Think" — <https://soatok.blog/2024/09/10/invisible-salamanders-are-not-what-you-think/>
-- Len, Grubbs, Ristenpart, "Partitioning Oracle Attacks", USENIX Security 2021 — <https://www.usenix.org/system/files/sec21-len.pdf>
-- Menda, Len, Grubbs, Ristenpart (2023), "Context Discovery and Commitment Attacks…"
+- "Invisible Salamanders Are Not What You Think" —
+  <https://soatok.blog/2024/09/10/invisible-salamanders-are-not-what-you-think/>
+- Len, Grubbs, Ristenpart, "Partitioning Oracle Attacks", USENIX Security 2021 —
+  <https://www.usenix.org/system/files/sec21-len.pdf>
+- Menda, Len, Grubbs, Ristenpart (2023), "Context Discovery and Commitment
+  Attacks…"
 - NIST CSRC, "Practical Challenges with AES-GCM"
-- Joux, "Authentication Failures in NIST version of GCM" (forbidden attack, 2006)
+- Joux, "Authentication Failures in NIST version of GCM" (forbidden attack,
+  2006)
 - Vaudenay (2002), CBC padding oracle

@@ -2,7 +2,9 @@
 
 ## Overview
 
-API returns full DB documents exposing password hashes, verification tokens, reset tokens. Combined w/ cross-account features (team invitations), over-exposed fields on one user become exploitable against others.
+API returns full DB documents exposing password hashes, verification tokens,
+reset tokens. Combined w/ cross-account features (team invitations),
+over-exposed fields on one user become exploitable against others.
 
 ---
 
@@ -10,7 +12,8 @@ API returns full DB documents exposing password hashes, verification tokens, res
 
 ### Root Cause
 
-No DTO/serialization filter → entire DB document returned. Includes bcrypt hashes, verification tokens, reset tokens.
+No DTO/serialization filter → entire DB document returned. Includes bcrypt
+hashes, verification tokens, reset tokens.
 
 ### Discovery
 
@@ -46,20 +49,26 @@ Fields to look for:
 
 1. Create account, call all user-related API endpoints
 2. Inspect full JSON response — look for internal fields not in UI
-3. Trigger password reset for own account; re-call user API for dynamically-added token fields
-4. If team/workspace feature exists, check if member data includes sensitive fields
+3. Trigger password reset for own account; re-call user API for
+   dynamically-added token fields
+4. If team/workspace feature exists, check if member data includes sensitive
+   fields
 
 ---
 
 ## Pattern 2: Cross-Account Token Leak via Team Invitation
 
-Team invitations require no confirmation. Once target added to attacker's team, team endpoint returns all members' full documents including `passwordResetToken`.
+Team invitations require no confirmation. Once target added to attacker's team,
+team endpoint returns all members' full documents including
+`passwordResetToken`.
 
 ### Full Attack Chain
 
-**Step 1:** Trigger password reset for target (public forgot-password — no auth required).
+**Step 1:** Trigger password reset for target (public forgot-password — no auth
+required).
 **Step 2:** Create team under attacker's account.
-**Step 3:** Invite target by email. No confirmation — immediately added as member.
+**Step 3:** Invite target by email. No confirmation — immediately added as
+member.
 **Step 4:** Call team data endpoint:
 
 ```json
@@ -76,21 +85,24 @@ Team invitations require no confirmation. Once target added to attacker's team, 
 }
 ```
 
-**Step 5:** Craft reset URL: `https://app.target.example.com/verify/<passwordResetToken>`
+**Step 5:** Craft reset URL:
+`https://app.target.example.com/verify/<passwordResetToken>`
 **Step 6:** Set new password, authenticate as victim.
 
 ### Optional Escalation — Lock Out Victim
 
 1. Change compromised account's email to attacker-controlled address
 2. Call `/api/user` — response contains new `emailVerificationToken`
-3. Verify new email: `https://app.target.example.com/verify/<emailVerificationToken>`
+3. Verify new email:
+   `https://app.target.example.com/verify/<emailVerificationToken>`
 4. Original owner cannot recover account via email
 
 ---
 
 ## Pattern 3: Registration IDOR Leaking Auth Token + Client-Side Password Confirmation Bypass
 
-Email-existence check returns existing account's `auth_token` and `contact_id` in JSON redirect URL.
+Email-existence check returns existing account's `auth_token` and `contact_id`
+in JSON redirect URL.
 
 ### Steps
 
@@ -105,7 +117,8 @@ Email-existence check returns existing account's `auth_token` and `contact_id` i
 ```
 
 **Step 4:** Open auth URL in incognito to authenticate as victim.
-**Step 5:** Profile modification via direct API call (UI requires password confirmation; API does not):
+**Step 5:** Profile modification via direct API call (UI requires password
+confirmation; API does not):
 
 ```http
 POST /api/account/update HTTP/1.1
@@ -145,30 +158,39 @@ POST /candidate/create
 
 ## Notes
 
-- Patterns 1 and 2: returning entire database document with no DTO common in early-stage apps using MongoDB with direct document serialization
-- bcrypt hash alone = significant finding: enables offline brute-force with no server-side rate limiting
-- Team invitation requiring no confirmation = critical enabler for cross-account exploitation
-- Registration-flow IDOR often overlooked — endpoint's primary function (email existence check) appears benign
-- Sensitive action broken access control frequently enforced only in UI layer — direct API calls bypass entirely
+- Patterns 1 and 2: returning entire database document with no DTO common in
+  early-stage apps using MongoDB with direct document serialization
+- bcrypt hash alone = significant finding: enables offline brute-force with no
+  server-side rate limiting
+- Team invitation requiring no confirmation = critical enabler for cross-account
+  exploitation
+- Registration-flow IDOR often overlooked — endpoint's primary function (email
+  existence check) appears benign
+- Sensitive action broken access control frequently enforced only in UI layer —
+  direct API calls bypass entirely
 
 ---
 
 ## Pattern 4: IDOR on Secondary Email → ATO
 
-IDOR allows attacker to modify another user's secondary email. Secondary email accepted as login credential.
+IDOR allows attacker to modify another user's secondary email. Secondary email
+accepted as login credential.
 
 1. Identify profile update endpoint accepting secondary email param
 2. Test ownership enforcement — change `user_id` to another user's ID
 3. If update accepted, set secondary email to attacker-controlled address
 4. Log in using secondary email as credential
 
-**Triage note:** Secondary email fields frequently overlooked. Always test whether secondary email used as primary login credential, receives password reset tokens, or surfaces in SSO identity matching.
+**Triage note:** Secondary email fields frequently overlooked. Always test
+whether secondary email used as primary login credential, receives password
+reset tokens, or surfaces in SSO identity matching.
 
 ---
 
 ## Pattern 5: Self-Service Portal IDOR
 
-Self-service portals (telecom, utility, SaaS) authenticating via phone/account number but accepting identifier as client-supplied param.
+Self-service portals (telecom, utility, SaaS) authenticating via phone/account
+number but accepting identifier as client-supplied param.
 
 ```
 Step 1: Authenticate as account A (own phone/account)
@@ -180,14 +202,20 @@ Step 6: Test write operations: OTP trigger, PIN reset, address change
 Step 7: Test session token reuse across accounts
 ```
 
-Telecom portals high-value: OTP-only auth with no secondary factor; recovery via knowledge-based answers; PII exposed; SIM swap/number porting operations → downstream attacks (SIM swap → 2FA bypass on banking apps).
+Telecom portals high-value: OTP-only auth with no secondary factor; recovery via
+knowledge-based answers; PII exposed; SIM swap/number porting operations →
+downstream attacks (SIM swap → 2FA bypass on banking apps).
 
 ---
 
 ## Remediation
 
 - Apply DTO pattern — only serialize fields explicitly intended for frontend
-- Never include password hashes, verification tokens, or reset tokens in API responses
-- Require explicit acceptance for team invitations before granting membership and before including in team data responses
-- Enforce password confirmation server-side on sensitive changes — never client-side only
-- Validate registration-flow endpoints never expose credentials belonging to other accounts
+- Never include password hashes, verification tokens, or reset tokens in API
+  responses
+- Require explicit acceptance for team invitations before granting membership
+  and before including in team data responses
+- Enforce password confirmation server-side on sensitive changes — never
+  client-side only
+- Validate registration-flow endpoints never expose credentials belonging to
+  other accounts

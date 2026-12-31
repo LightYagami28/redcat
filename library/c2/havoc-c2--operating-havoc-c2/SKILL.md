@@ -28,15 +28,33 @@ mitre_attack:
 
 ## Overview
 
-Havoc is an open-source, modern command-and-control framework created by `@C5pider` (<https://github.com/HavocFramework/Havoc>). Its primary implant, the **Demon**, is written in C and assembly and was designed from the ground up for evasion: it supports indirect syscalls (Hell's Gate / Halo's Gate), return-address and stack spoofing, and sleep obfuscation techniques (Ekko / FOLIAGE) that encrypt the agent in memory while it sleeps. The **team server** is the backend that starts listeners, queues tasks, manages agent check-ins, and brokers operator connections over an encrypted WebSocket. Operators connect with the Havoc **client**, a Qt GUI.
+Havoc is an open-source, modern command-and-control framework created by
+`@C5pider` (<https://github.com/HavocFramework/Havoc>). Its primary implant, the
+**Demon**, is written in C and assembly and was designed from the ground up for
+evasion: it supports indirect syscalls (Hell's Gate / Halo's Gate),
+return-address and stack spoofing, and sleep obfuscation techniques (Ekko /
+FOLIAGE) that encrypt the agent in memory while it sleeps. The **team server**
+is the backend that starts listeners, queues tasks, manages agent check-ins, and
+brokers operator connections over an encrypted WebSocket. Operators connect with
+the Havoc **client**, a Qt GUI.
 
-Havoc's behavior is driven by a **Yaotl profile** — a configuration language forked from HashiCorp's HCL — which defines the team server, operators, listeners, and Demon defaults. Because Havoc has been observed in real intrusions and is favored for its evasion features, exercising it during authorized engagements is valuable for emulating advanced adversary tradecraft and for testing whether EDR and network sensors detect its HTTP(S) C2 and in-memory techniques. This skill covers building Havoc, writing a profile, launching the team server, generating Demon agents, and running post-exploitation and lateral movement.
+Havoc's behavior is driven by a **Yaotl profile** — a configuration language
+forked from HashiCorp's HCL — which defines the team server, operators,
+listeners, and Demon defaults. Because Havoc has been observed in real
+intrusions and is favored for its evasion features, exercising it during
+authorized engagements is valuable for emulating advanced adversary tradecraft
+and for testing whether EDR and network sensors detect its HTTP(S) C2 and
+in-memory techniques. This skill covers building Havoc, writing a profile,
+launching the team server, generating Demon agents, and running
+post-exploitation and lateral movement.
 
 ## When to Use
 
 - When an authorized red-team engagement calls for an evasive, GUI-driven C2
-- When emulating an adversary that uses Havoc/Demon (per threat intelligence) in a purple-team exercise
-- When validating EDR detection of indirect syscalls, sleep obfuscation, and stack spoofing
+- When emulating an adversary that uses Havoc/Demon (per threat intelligence) in
+  a purple-team exercise
+- When validating EDR detection of indirect syscalls, sleep obfuscation, and
+  stack spoofing
 - When demonstrating post-exploitation impact and lateral movement for a report
 
 ## Prerequisites
@@ -97,7 +115,8 @@ Related techniques exercised by the workflow:
 
 ### Step 1: Write a Yaotl profile
 
-Create `profiles/engagement.yaotl` defining the team server, an operator, and an HTTP listener. Yaotl is HCL-style:
+Create `profiles/engagement.yaotl` defining the team server, an operator, and an
+HTTP listener. Yaotl is HCL-style:
 
 ```hcl
 Teamserver {
@@ -154,17 +173,22 @@ Run the team server with your profile (privileged ports may require sudo):
 
 ### Step 3: Connect with the client
 
-Launch the Qt client and connect to the team server using the operator credentials from the profile:
+Launch the Qt client and connect to the team server using the operator
+credentials from the profile:
 
 ```bash
 ./havoc client
 ```
 
-In the connect dialog: enter the team server host, port `40056`, operator name `operator1`, and the profile password. The Demon panel and listener views appear once connected.
+In the connect dialog: enter the team server host, port `40056`, operator name
+`operator1`, and the profile password. The Demon panel and listener views appear
+once connected.
 
 ### Step 4: Create / verify a listener
 
-The HTTP listener defined in the profile loads automatically. To add another at runtime use **Listeners → Add** in the GUI and configure: Name, Hosts (callback domains/IPs), HostBind, PortBind, PortConn, and whether it is Secure (HTTPS).
+The HTTP listener defined in the profile loads automatically. To add another at
+runtime use **Listeners → Add** in the GUI and configure: Name, Hosts (callback
+domains/IPs), HostBind, PortBind, PortConn, and whether it is Secure (HTTPS).
 
 ### Step 5: Generate a Demon agent
 
@@ -179,11 +203,14 @@ In the GUI go to **Attack → Payload** and configure the Demon build:
 - **Stack Spoofing / Proxy Loading:** Enabled
 - **Sleep Jmp Gadget:** as available
 
-Click **Generate** to produce the payload. Deliver it to the target through your authorized initial-access method.
+Click **Generate** to produce the payload. Deliver it to the target through your
+authorized initial-access method.
 
 ### Step 6: Interact with the Demon
 
-When a Demon checks in it appears in the session table. Right-click → **Interact** (or double-click) to open the console. Core post-exploitation commands:
+When a Demon checks in it appears in the session table. Right-click →
+**Interact** (or double-click) to open the console. Core post-exploitation
+commands:
 
 ```
 # Situational awareness
@@ -205,7 +232,8 @@ upload /opt/tools/tool.exe C:\Windows\Temp\tool.exe
 
 ### Step 7: In-memory execution (.NET and BOFs)
 
-The Demon supports in-memory execution of .NET assemblies and Beacon Object Files, avoiding disk writes:
+The Demon supports in-memory execution of .NET assemblies and Beacon Object
+Files, avoiding disk writes:
 
 ```
 # Execute a .NET assembly in-memory (e.g., Seatbelt, Rubeus)
@@ -243,7 +271,8 @@ rm C:\Windows\Temp\tool.exe
 exit
 ```
 
-Stop the team server (`Ctrl-C`) and revoke operator credentials at engagement end.
+Stop the team server (`Ctrl-C`) and revoke operator credentials at engagement
+end.
 
 ## Tools and Resources
 
@@ -264,7 +293,8 @@ Stop the team server (`Ctrl-C`) and revoke operator credentials at engagement en
 | HTTP(S) C2 | Blend with web traffic | Beaconing periodicity, JA3/TLS fingerprint, malleable headers |
 
 - Tune `Sleep` and `Jitter` high to reduce beacon regularity.
-- Front HTTP(S) listeners with nginx/Apache redirectors; never expose the team server IP.
+- Front HTTP(S) listeners with nginx/Apache redirectors; never expose the team
+  server IP.
 - Prefer in-memory `dotnet inline-execute` / BOFs over spawning child processes.
 
 ## Validation Criteria

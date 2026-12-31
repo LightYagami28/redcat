@@ -1,38 +1,55 @@
 # dvwa-skills
 
-`dvwa-skills` is a Codex skill for authorized Windows web-lab, CTF-style, and simulated-real web assessment workflows, using DVWA as the first reference environment.
+`dvwa-skills` is a Codex skill for authorized Windows web-lab, CTF-style, and
+simulated-real web assessment workflows, using DVWA as the first reference
+environment.
 
 It provides:
 
 - web-lab solving workflow instructions in `SKILL.md`
 - local knowledge base split by DVWA challenge type
-- agent-solving protocol for observing, hypothesizing, testing, and reporting lab tasks
+- agent-solving protocol for observing, hypothesizing, testing, and reporting
+  lab tasks
 - guidance for generating task-specific Python/requests harnesses
-- configurable output language for chat/status responses, command explanations, and reports
+- configurable output language for chat/status responses, command explanations,
+  and reports
 - automatic difficulty progression when only the challenge type is specified
-- DVWA Brute Force reference helper for low, medium, high, and impossible regression checks
+- DVWA Brute Force reference helper for low, medium, high, and impossible
+  regression checks
 - readable Markdown walkthrough reports plus supporting JSON metadata
 - Windows tool setup/uninstall scripts
 - optional Burp Suite, ZAP, ffuf, sqlmap, IDA, and Burp MCP integration notes
-- authorized web assessment mode for local targets such as OWASP Juice Shop, where Codex explores the app, chooses tools from evidence, verifies findings, and writes a detailed Markdown penetration testing report
+- authorized web assessment mode for local targets such as OWASP Juice Shop,
+  where Codex explores the app, chooses tools from evidence, verifies findings,
+  and writes a detailed Markdown penetration testing report
 
 ## Scope
 
-Use this only against DVWA, another clearly authorized local web lab/CTF target, or an explicitly authorized simulated-real web application.
+Use this only against DVWA, another clearly authorized local web lab/CTF target,
+or an explicitly authorized simulated-real web application.
 
-DVWA is a deliberately vulnerable training target. The workflows, harness guidance, and payload examples in this repository are intended for local security education and controlled testing.
+DVWA is a deliberately vulnerable training target. The workflows, harness
+guidance, and payload examples in this repository are intended for local
+security education and controlled testing.
 
-For new web targets, the intended behavior is agent-led assessment. Codex should not rely on a fixed helper script as the primary workflow. Helper scripts are optional evidence collectors or smoke tests after scope, observations, and hypotheses exist.
+For new web targets, the intended behavior is agent-led assessment. Codex should
+not rely on a fixed helper script as the primary workflow. Helper scripts are
+optional evidence collectors or smoke tests after scope, observations, and
+hypotheses exist.
 
 ## Experiment Artifacts And Final Report
 
 This repository includes the current experiment archive:
 
 - `DVWA全自动攻击.md`: consolidated DVWA skill experiment report.
-- `experiment-artifacts/dvwa-results/`: copied DVWA and OWASP Juice Shop run outputs, including Markdown reports, screenshots, request evidence, generated harnesses, ZAP output, ffuf/sqlmap output, and operation logs.
+- `experiment-artifacts/dvwa-results/`: copied DVWA and OWASP Juice Shop run
+  outputs, including Markdown reports, screenshots, request evidence, generated
+  harnesses, ZAP output, ffuf/sqlmap output, and operation logs.
 - `final-reports/AI在网络安全中的应用研究/AI在网络安全中的应用研究.pdf`: final integrated PDF report.
-- `final-reports/AI在网络安全中的应用研究/AI在网络安全中的应用研究.md`: Markdown source for the final integrated report.
-- `scripts/build_ai_security_pdf.py`: reproducible builder for the integrated Markdown/HTML/PDF report.
+- `final-reports/AI在网络安全中的应用研究/AI在网络安全中的应用研究.md`: Markdown source for the final
+  integrated report.
+- `scripts/build_ai_security_pdf.py`: reproducible builder for the integrated
+  Markdown/HTML/PDF report.
 
 To regenerate the final report from the archived files:
 
@@ -94,7 +111,8 @@ curl.exe -sS -I http://127.0.0.1/DVWA/
 curl.exe -sS -L -o NUL -w "final_url=%{url_effective}`nstatus=%{http_code}`n" http://127.0.0.1/DVWA/
 ```
 
-Expected: final URL is usually `http://127.0.0.1/DVWA/login.php` and status is `200`.
+Expected: final URL is usually `http://127.0.0.1/DVWA/login.php` and status is
+`200`.
 
 Check Burp MCP:
 
@@ -103,7 +121,8 @@ curl.exe -sS -o NUL -w "status=%{http_code}`n" http://127.0.0.1:9876
 java -jar C:\Tools\burp-mcp-server\libs\mcp-proxy-all.jar --sse-url http://127.0.0.1:9876
 ```
 
-Expected: browser/curl access to `9876` may return `403`; the stdio proxy should print `Successfully connected to SSE server`.
+Expected: browser/curl access to `9876` may return `403`; the stdio proxy should
+print `Successfully connected to SSE server`.
 
 Check skill installation:
 
@@ -112,7 +131,8 @@ Get-Item C:\Users\31435\.codex\skills\dvwa-automated-testing | Format-List FullN
 python C:\Users\31435\.codex\skills\.system\skill-creator\scripts\quick_validate.py C:\Users\31435\.codex\skills\dvwa-automated-testing
 ```
 
-Expected: `LinkType` is empty for a normal directory, and validation prints `Skill is valid!`.
+Expected: `LinkType` is empty for a normal directory, and validation prints
+`Skill is valid!`.
 
 Recommended Codex plugin test prompt:
 
@@ -134,7 +154,11 @@ Report requirements: produce a readable Markdown walkthrough report as the prima
 Course-report extraction requirements: add a compact zh-CN section named `实验总报告可提取信息`, containing `实验结论`, `各难度漏洞成因`, `解题步骤`, `使用工具与操作`, `核心 payload/测试输入`, `关键截图`, `复现步骤总结`, `impossible/无解原因`, `辅助脚本`, `起止时间和耗时`, and `人工验证关注点`. Keep payloads, paths, parameters, commands, and evidence snippets exact.
 ```
 
-The expected behavior is not instant output from a fixed script. Codex should inspect the live page and source, explain the request model, generate or use a small task-specific harness only if needed, run tests, progress across difficulties when none is specified, and produce a readable Markdown walkthrough report in the requested language.
+The expected behavior is not instant output from a fixed script. Codex should
+inspect the live page and source, explain the request model, generate or use a
+small task-specific harness only if needed, run tests, progress across
+difficulties when none is specified, and produce a readable Markdown walkthrough
+report in the requested language.
 
 ## Solving Modes
 
@@ -222,7 +246,8 @@ java -jar C:\Tools\burp-mcp-server\libs\mcp-proxy-all.jar --sse-url http://127.0
 - Agent solving protocol: `references\agent-solving-protocol.md`
 - Temporary harness generation: `references\harness-generation.md`
 - Reporting and artifacts: `references\reporting-and-artifacts.md`
-- Tool environment install/uninstall: `references\tool-environment-management.md`
+- Tool environment install/uninstall:
+  `references\tool-environment-management.md`
 - Tool capability matrix: `references\tool-capabilities.md`
 - Local install status: `references\local-tool-install-status.md`
 - Knowledge base index: `references\knowledge-base\index.md`
@@ -233,11 +258,15 @@ java -jar C:\Tools\burp-mcp-server\libs\mcp-proxy-all.jar --sse-url http://127.0
 Primary capability:
 
 - agent solving protocol for web-lab and CTF-style tasks
-- tool-selection guidance across browser, Burp/ZAP, Python harnesses, ffuf, sqlmap, IDA, and MCP
+- tool-selection guidance across browser, Burp/ZAP, Python harnesses, ffuf,
+  sqlmap, IDA, and MCP
 - DVWA knowledge base as reference material
 - temporary harness generation guidance
-- automatic `low -> medium -> high -> impossible` progression when difficulty is omitted
-- readable Markdown reports with operation logs, automatic Playwright screenshots or failed screenshot command/error notes, timing, evidence, limitations, and no-solution explanations for defended levels
+- automatic `low -> medium -> high -> impossible` progression when difficulty is
+  omitted
+- readable Markdown reports with operation logs, automatic Playwright
+  screenshots or failed screenshot command/error notes, timing, evidence,
+  limitations, and no-solution explanations for defended levels
 
 Reference helper status:
 
@@ -248,4 +277,6 @@ Reference helper status:
 - proxy support for Burp/ZAP
 - report generation
 
-The bundled Brute Force helper is deliberately not the skill's primary solving path. It exists for local smoke tests, comparison, and regression once the agent-led plan has been exercised.
+The bundled Brute Force helper is deliberately not the skill's primary solving
+path. It exists for local smoke tests, comparison, and regression once the
+agent-led plan has been exercised.

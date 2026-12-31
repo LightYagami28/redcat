@@ -12,24 +12,36 @@
 
 Before writing a line of code, answer these questions:
 
-1. **What is the one thing this tool does?** If the answer has "and" in it, split the tool.
-2. **What input does it accept?** IP, hostname, URL, file path, API response? Define the input schema first.
-3. **What output does it produce?** Who or what consumes it — a human, a pipeline, a database?
-4. **What side effects does it have?** Does it send packets, make API calls, write files, modify state? List them explicitly.
-5. **What permissions does it require?** Root for raw sockets? API key? Write access to a directory?
+1. **What is the one thing this tool does?** If the answer has "and" in it,
+   split the tool.
+2. **What input does it accept?** IP, hostname, URL, file path, API response?
+   Define the input schema first.
+3. **What output does it produce?** Who or what consumes it — a human, a
+   pipeline, a database?
+4. **What side effects does it have?** Does it send packets, make API calls,
+   write files, modify state? List them explicitly.
+5. **What permissions does it require?** Root for raw sockets? API key? Write
+   access to a directory?
 
-Document the answers in a comment block at the top of the main file. This is the tool's contract.
+Document the answers in a comment block at the top of the main file. This is the
+tool's contract.
 
 ## Library selection process
 
 Selection criteria in order:
 
-1. Does the stdlib cover it? (`socket`, `http.client`, `ssl`, `subprocess`, `hashlib`, `hmac`, `json`) — prefer stdlib to avoid dependency problems.
-2. Is there a maintained, well-documented library with a clear license? Check `pypi.org` and the library's GitHub for last commit date and open issues.
-3. Does the library's scope match the need? A library that does 80% of what you need and requires workarounds for the rest is often worse than a simpler one.
-4. What is the install size and dependency tree? A tool that pulls in 20 transitive dependencies for one function is fragile.
+1. Does the stdlib cover it? (`socket`, `http.client`, `ssl`, `subprocess`,
+   `hashlib`, `hmac`, `json`) — prefer stdlib to avoid dependency problems.
+2. Is there a maintained, well-documented library with a clear license? Check
+   `pypi.org` and the library's GitHub for last commit date and open issues.
+3. Does the library's scope match the need? A library that does 80% of what you
+   need and requires workarounds for the rest is often worse than a simpler one.
+4. What is the install size and dependency tree? A tool that pulls in 20
+   transitive dependencies for one function is fragile.
 
-For security tools, prefer libraries that are explicit about their behavior at the network level. `scapy` tells you exactly what packets it sends. A high-level scanner library may not.
+For security tools, prefer libraries that are explicit about their behavior at
+the network level. `scapy` tells you exactly what packets it sends. A high-level
+scanner library may not.
 
 Common library choices by domain:
 
@@ -91,7 +103,8 @@ def scan(targets: list[str], config: dict) -> Iterator[Finding]:
                           evidence=str(e), confidence="lead")
 ```
 
-Using `Iterator[Finding]` rather than `list[Finding]` means large scans can stream results to the reporter without holding everything in memory.
+Using `Iterator[Finding]` rather than `list[Finding]` means large scans can
+stream results to the reporter without holding everything in memory.
 
 ## Extending with external data sources
 
@@ -119,9 +132,12 @@ class EnrichmentClient:
             return {"error": str(e)}
 ```
 
-Use `@lru_cache` when the same indicator may be queried multiple times in a run. Use a persistent cache (SQLite, shelve) across runs to avoid re-querying the same indicator within a short window.
+Use `@lru_cache` when the same indicator may be queried multiple times in a run.
+Use a persistent cache (SQLite, shelve) across runs to avoid re-querying the
+same indicator within a short window.
 
-Always make enrichment optional. The tool should produce useful output even when enrichment APIs are unavailable or rate-limited.
+Always make enrichment optional. The tool should produce useful output even when
+enrichment APIs are unavailable or rate-limited.
 
 ## Packaging and distribution
 
@@ -138,11 +154,15 @@ requirements.txt       ← pinned versions for reproducibility
 README.md
 ```
 
-Pin dependency versions in `requirements.txt` for offensive tools — a surprise upstream update during an engagement is a stability risk.
+Pin dependency versions in `requirements.txt` for offensive tools — a surprise
+upstream update during an engagement is a stability risk.
 
-Provide a `--version` flag that prints the tool version and the library versions of key dependencies. This matters for engagement documentation and reproducing results.
+Provide a `--version` flag that prints the tool version and the library versions
+of key dependencies. This matters for engagement documentation and reproducing
+results.
 
-For tools that need root (raw sockets, packet injection), document it clearly and provide a check at startup:
+For tools that need root (raw sockets, packet injection), document it clearly
+and provide a check at startup:
 
 ```python
 import os, sys

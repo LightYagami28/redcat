@@ -23,8 +23,10 @@ All must be substituted — zero survivors in output:
 
 Protocols live in `protocols/<name>/` and can override plugin templates:
 
-1. `types.go.tmpl` + `constants.go.tmpl` → merged into `pl_utils.go` (repackaged as `main`)
-2. `crypto.go.tmpl` → injected into `src_<name>/crypto/crypto.go` (repackaged as `crypto`)
+1. `types.go.tmpl` + `constants.go.tmpl` → merged into `pl_utils.go` (repackaged
+   as `main`)
+2. `crypto.go.tmpl` → injected into `src_<name>/crypto/crypto.go` (repackaged as
+   `crypto`)
 3. `pl_main.go.tmpl` → **replaces** base `pl_main.go` entirely
 4. `pl_transport.go.tmpl` → replaces listener transport
 5. `pl_internal.go.tmpl` → replaces internal listener handler
@@ -54,10 +56,12 @@ targets:
 
 ## Evasion Gate
 
-Generated with `-Evasion` flag. Scaffolds `evasion/` directory with a `Gate` interface (5 methods). Markers in templates:
+Generated with `-Evasion` flag. Scaffolds `evasion/` directory with a `Gate`
+interface (5 methods). Markers in templates:
 
 - Go: `// __EVASION_IMPORT__`, `// __EVASION_FIELD__`, `// __EVASION_INIT__`
 - C++: `// __EVASION_INCLUDE__`, `// __EVASION_MEMBER__`, `// __EVASION_CTOR__`
-- Rust: `// __EVASION_MOD__`, `# __EVASION_FEATURES__` (must stay inside `[features]` in Cargo.toml)
+- Rust: `// __EVASION_MOD__`, `# __EVASION_FEATURES__` (must stay inside
+  `[features]` in Cargo.toml)
 
 Without `-Evasion`: all markers are stripped, no `evasion/` directory.

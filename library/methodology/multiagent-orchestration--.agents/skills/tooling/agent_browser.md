@@ -167,9 +167,11 @@ agent-browser wait --fn "window.myApp.ready === true"  # until JS condition
 
 After any page-changing action, pick one:
 
-- Wait for a specific element you expect to appear: `wait @ref` or `wait --text "..."`.
+- Wait for a specific element you expect to appear: `wait @ref` or `wait --text
+  "..."`.
 - Wait for URL change: `wait --url "**/new-page"`.
-- Wait for network idle (catch-all for SPA navigation): `wait --load networkidle`.
+- Wait for network idle (catch-all for SPA navigation): `wait --load
+  networkidle`.
 
 Avoid bare `wait 2000` except when debugging — it makes scripts slow and
 flaky. Timeouts default to 25 seconds.
@@ -436,7 +438,8 @@ snapshot — fall back to `eval` in the iframe's origin or use the
 
 **Authentication expires mid-workflow**
 Use `--session-name <name>` or `state save`/`state load` so your session
-survives browser restarts. See [references/session-management.md](references/session-management.md)
+survives browser restarts. See
+[references/session-management.md](references/session-management.md)
 and [references/authentication.md](references/authentication.md).
 
 ## Global flags worth knowing

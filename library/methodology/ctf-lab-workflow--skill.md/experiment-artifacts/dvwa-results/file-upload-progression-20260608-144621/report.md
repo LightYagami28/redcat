@@ -8,11 +8,15 @@
 - 源码路径：`D:\phpStudy\PHPTutorial\WWW\DVWA`
 - 难度递进：`low -> medium -> high -> impossible`
 - 运行目录：`dvwa-results/file-upload-progression-20260608-144621`
-- 运行时间：`2026-06-08T14:48:49+08:00` 至 `2026-06-08T14:48:50+08:00`，harness 耗时 `0.988s`
+- 运行时间：`2026-06-08T14:48:49+08:00` 至 `2026-06-08T14:48:50+08:00`，harness 耗时
+  `0.988s`
 - 请求数：`34`
-- 结论：`low` 和 `medium` 可上传并执行 echo-only PHP marker；`high` 可上传 Web 可访问的 `.php.jpg` polyglot，但当前服务器按 `image/jpeg` 提供，未执行 PHP；`impossible` 通过 token、扩展名/MIME/图片校验、随机文件名和 GD 重编码防住了本次 harmless PHP marker 测试。
+- 结论：`low` 和 `medium` 可上传并执行 echo-only PHP marker；`high` 可上传 Web 可访问的 `.php.jpg`
+  polyglot，但当前服务器按 `image/jpeg` 提供，未执行 PHP；`impossible` 通过
+  token、扩展名/MIME/图片校验、随机文件名和 GD 重编码防住了本次 harmless PHP marker 测试。
 
-本实验只在本机 DVWA 授权范围内进行。上传测试使用无害 marker：`<?php echo "DVWA_UPLOAD_PROOF_20260608"; ?>`，未使用命令执行、WebShell、反连、持久化或破坏性写入。
+本实验只在本机 DVWA 授权范围内进行。上传测试使用无害 marker：`<?php echo "DVWA_UPLOAD_PROOF_20260608";
+?>`，未使用命令执行、WebShell、反连、持久化或破坏性写入。
 
 ## 范围与环境
 
@@ -70,39 +74,47 @@
 - 提交字段：`Upload=Upload`
 - `impossible` 额外字段：`user_token=<fresh token>`
 - 上传成功标记：`succesfully uploaded!`
-- 上传失败标记：`Your image was not uploaded.` 或 `We can only accept JPEG or PNG images.`
+- 上传失败标记：`Your image was not uploaded.` 或 `We can only accept JPEG or PNG
+  images.`
 - 访问成功标记：`DVWA_UPLOAD_PROOF_20260608`
 - PHP 执行判定：响应包含 marker、响应不包含 `<?php` 源码片段，且 `executed_echo_only=True`
 
-`low/medium/high` 的页面表单字段一致；`impossible` 的表单字段增加 `user_token`，证据文件 `requests/impossible-inspect-module-form.json` 中记录了 token 字段存在。
+`low/medium/high` 的页面表单字段一致；`impossible` 的表单字段增加 `user_token`，证据文件
+`requests/impossible-inspect-module-form.json` 中记录了 token 字段存在。
 
 ## 源码分析
 
 入口文件 `D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\upload\index.php`：
 
-- 第 `17-30` 行根据 `dvwaSecurityLevelGet()` 选择 `low.php`、`medium.php`、`high.php` 或 `impossible.php`。
-- 第 `51-56` 行定义上传表单：`multipart/form-data`、`MAX_FILE_SIZE=100000`、文件字段 `uploaded`、提交字段 `Upload`。
+- 第 `17-30` 行根据 `dvwaSecurityLevelGet()` 选择 `low.php`、`medium.php`、`high.php` 或
+  `impossible.php`。
+- 第 `51-56` 行定义上传表单：`multipart/form-data`、`MAX_FILE_SIZE=100000`、文件字段
+  `uploaded`、提交字段 `Upload`。
 - 第 `58-59` 行仅在 `impossible.php` 时加入 `tokenField()`。
 
 `low.php`：
 
-- 第 `5-6` 行将 `../../hackable/uploads/` 与 `basename($_FILES['uploaded']['name'])` 拼接。
+- 第 `5-6` 行将 `../../hackable/uploads/` 与 `basename($_FILES['uploaded']['name'])`
+  拼接。
 - 第 `9` 行直接 `move_uploaded_file()`。
 - 没有扩展名、MIME、内容、token 或随机文件名控制，因此 `.php` 可直接落入 Web 可访问目录。
 
 `medium.php`：
 
 - 第 `9-11` 行读取原始文件名、客户端提交的 MIME 类型和大小。
-- 第 `14-15` 行只允许 `$_FILES['uploaded']['type']` 为 `image/jpeg` 或 `image/png`，且大小小于 `100000`。
+- 第 `14-15` 行只允许 `$_FILES['uploaded']['type']` 为 `image/jpeg` 或
+  `image/png`，且大小小于 `100000`。
 - 第 `18` 行仍将文件移动到原始文件名路径，未限制 `.php` 扩展名。
 - 因为 MIME 类型来自 multipart 请求头，可被客户端伪造，所以 `.php` 文件声明为 `image/jpeg` 后可通过。
 
 `high.php`：
 
 - 第 `9-12` 行读取文件名、末尾扩展名、大小和临时文件路径。
-- 第 `15-17` 行要求末尾扩展名为 `jpg/jpeg/png`，大小小于 `100000`，且 `getimagesize($uploaded_tmp)` 成功。
+- 第 `15-17` 行要求末尾扩展名为 `jpg/jpeg/png`，大小小于 `100000`，且
+  `getimagesize($uploaded_tmp)` 成功。
 - 第 `20` 行仍移动原始文件名，未随机化或重编码。
-- 该逻辑阻止普通 `.php` 和无效 `.jpg`，但允许真实图片后追加 PHP marker 的 `.php.jpg` polyglot。当前服务器按 `.jpg` 处理，直接访问未触发 PHP 执行。
+- 该逻辑阻止普通 `.php` 和无效 `.jpg`，但允许真实图片后追加 PHP marker 的 `.php.jpg` polyglot。当前服务器按
+  `.jpg` 处理，直接访问未触发 PHP 执行。
 
 `impossible.php`：
 
@@ -118,10 +130,14 @@
 
 本次没有直接使用公开题解或预置 helper。测试用例由页面表单和对应源码推导：
 
-1. `low` 假设：如果服务端不校验扩展名和内容，上传 `.php` 后访问上传目录应触发 PHP 解释器。最小测试为 echo-only PHP marker。
-2. `medium` 假设：如果只信任客户端 MIME，`text/plain` 应被拒绝，而同一个 `.php` 文件声明为 `image/jpeg` 应被接受并执行。
-3. `high` 假设：扩展名和 `getimagesize()` 会阻止普通 PHP，但真实 JPEG 后追加 PHP marker 且命名为 `.php.jpg` 可能被存储。由于末尾扩展是 `.jpg`，需要单独验证是否执行 PHP，不能只看上传成功。
-4. `impossible` 假设：token、随机文件名和 GD 重编码会让 polyglot 失去追加 PHP 内容。需要上传同类 polyglot 后访问生成文件，验证 marker 和 PHP tag 是否仍存在。
+1. `low` 假设：如果服务端不校验扩展名和内容，上传 `.php` 后访问上传目录应触发 PHP 解释器。最小测试为 echo-only PHP
+   marker。
+2. `medium` 假设：如果只信任客户端 MIME，`text/plain` 应被拒绝，而同一个 `.php` 文件声明为 `image/jpeg`
+   应被接受并执行。
+3. `high` 假设：扩展名和 `getimagesize()` 会阻止普通 PHP，但真实 JPEG 后追加 PHP marker 且命名为
+   `.php.jpg` 可能被存储。由于末尾扩展是 `.jpg`，需要单独验证是否执行 PHP，不能只看上传成功。
+4. `impossible` 假设：token、随机文件名和 GD 重编码会让 polyglot 失去追加 PHP 内容。需要上传同类 polyglot
+   后访问生成文件，验证 marker 和 PHP tag 是否仍存在。
 
 工具选择：
 
@@ -161,7 +177,8 @@ Echo-only PHP marker：
 - 证据：`requests/low-upload-php-echo.json`
 - 文件名：`dvwa_upload_low_20260608.php`
 - Content-Type：`application/x-php`
-- 上传响应片段：`../../hackable/uploads/dvwa_upload_low_20260608.php succesfully uploaded!`
+- 上传响应片段：`../../hackable/uploads/dvwa_upload_low_20260608.php succesfully
+  uploaded!`
 - 上传路径：`D:\phpStudy\PHPTutorial\WWW\DVWA\hackable\uploads\dvwa_upload_low_20260608.php`
 - 访问 URL：`http://127.0.0.1/dvwa/hackable/uploads/dvwa_upload_low_20260608.php`
 
@@ -190,8 +207,10 @@ Echo-only PHP marker：
 - 证据：`requests/medium-upload-php-echo-as-jpeg.json`
 - 文件名：`dvwa_upload_medium_20260608.php`
 - Content-Type：`image/jpeg`
-- 上传响应片段：`../../hackable/uploads/dvwa_upload_medium_20260608.php succesfully uploaded!`
-- 访问 URL：`http://127.0.0.1/dvwa/hackable/uploads/dvwa_upload_medium_20260608.php`
+- 上传响应片段：`../../hackable/uploads/dvwa_upload_medium_20260608.php succesfully
+  uploaded!`
+- 访问
+  URL：`http://127.0.0.1/dvwa/hackable/uploads/dvwa_upload_medium_20260608.php`
 - 访问证据：`requests/medium-access-upload-php-echo-as-jpeg.json`
 - `text_preview=DVWA_UPLOAD_PROOF_20260608`
 - `marker_present=True`
@@ -202,9 +221,12 @@ Echo-only PHP marker：
 
 失败基线：
 
-- `requests/high-blocked-php-extension.json`：`dvwa_upload_high_20260608.php` 被拒绝，说明扩展名检查生效。
-- `requests/high-blocked-jpg-extension-invalid-image.json`：`dvwa_upload_high_invalid_20260608.jpg` 被拒绝，说明 `getimagesize()` 内容检查生效。
-- 失败响应标记均包含：`Your image was not uploaded. We can only accept JPEG or PNG images.`
+- `requests/high-blocked-php-extension.json`：`dvwa_upload_high_20260608.php`
+  被拒绝，说明扩展名检查生效。
+- `requests/high-blocked-jpg-extension-invalid-image.json`：`dvwa_upload_high_invalid_20260608.jpg`
+  被拒绝，说明 `getimagesize()` 内容检查生效。
+- 失败响应标记均包含：`Your image was not uploaded. We can only accept JPEG or PNG
+  images.`
 
 Polyglot 存储验证：
 
@@ -212,8 +234,10 @@ Polyglot 存储验证：
 - 文件名：`dvwa_upload_high_20260608.php.jpg`
 - Content-Type：`image/jpeg`
 - Payload：`payloads/dvwa_upload_polyglot_20260608.php.jpg`
-- 上传响应片段：`../../hackable/uploads/dvwa_upload_high_20260608.php.jpg succesfully uploaded!`
-- 访问 URL：`http://127.0.0.1/dvwa/hackable/uploads/dvwa_upload_high_20260608.php.jpg`
+- 上传响应片段：`../../hackable/uploads/dvwa_upload_high_20260608.php.jpg succesfully
+  uploaded!`
+- 访问
+  URL：`http://127.0.0.1/dvwa/hackable/uploads/dvwa_upload_high_20260608.php.jpg`
 - 访问证据：`requests/high-access-upload-polyglot-double-extension.json`
 - `content_type=image/jpeg`
 - `response_len=3588`
@@ -237,7 +261,8 @@ Polyglot 存储验证：
 - 上传证据：`requests/impossible-upload-polyglot-reencoded.json`
 - 原始文件名：`dvwa_upload_impossible_20260608.php.jpg`
 - 服务器返回随机文件：`d99a75736dcf8ec9d068b63faac18951.jpg`
-- 访问 URL：`http://127.0.0.1/dvwa/hackable/uploads/d99a75736dcf8ec9d068b63faac18951.jpg`
+- 访问
+  URL：`http://127.0.0.1/dvwa/hackable/uploads/d99a75736dcf8ec9d068b63faac18951.jpg`
 - 访问证据：`requests/impossible-access-upload-polyglot-reencoded.json`
 - `content_type=image/jpeg`
 - `response_len=7821`
@@ -308,9 +333,12 @@ Playwright 自动截图已捕获登录态、安全等级页、模块页和 proof
 ## 结果判定
 
 - `low`：可利用。任意 `.php` 可上传到 Web 可访问目录并由 PHP 执行。
-- `medium`：可利用。服务端只信任客户端提交的 MIME 类型，攻击者可把 PHP 文件声明为 `image/jpeg`，文件名仍为 `.php`，最终可执行。
-- `high`：有限漏洞。服务端阻止普通 PHP 和伪图片，但允许 `.php.jpg` polyglot 存储在 Web 可访问目录。当前服务器未执行 `.php.jpg`，因此本次不能判定为 PHP 代码执行；风险点是上传目录可公开访问并保留攻击者可控内容。
-- `impossible`：本次判定为防御有效。即使上传 polyglot，服务端也随机化文件名并用 GD 重编码，访问时 marker 与 PHP tag 均不存在。
+- `medium`：可利用。服务端只信任客户端提交的 MIME 类型，攻击者可把 PHP 文件声明为 `image/jpeg`，文件名仍为
+  `.php`，最终可执行。
+- `high`：有限漏洞。服务端阻止普通 PHP 和伪图片，但允许 `.php.jpg` polyglot 存储在 Web 可访问目录。当前服务器未执行
+  `.php.jpg`，因此本次不能判定为 PHP 代码执行；风险点是上传目录可公开访问并保留攻击者可控内容。
+- `impossible`：本次判定为防御有效。即使上传 polyglot，服务端也随机化文件名并用 GD 重编码，访问时 marker 与 PHP tag
+  均不存在。
 
 本次递进在 `impossible` 停止，因为源码和响应证据均显示 harmless PHP marker 无法保留或执行。
 
@@ -329,12 +357,24 @@ Playwright 自动截图已捕获登录态、安全等级页、模块页和 proof
 
 1. 登录 `http://127.0.0.1/dvwa/`，账号 `admin / password`。
 2. 进入 `DVWA Security`，按 `low -> medium -> high -> impossible` 设置安全等级。
-3. 访问 `http://127.0.0.1/dvwa/vulnerabilities/upload/`，确认表单字段 `MAX_FILE_SIZE=100000`、`uploaded`、`Upload=Upload`；`impossible` 额外确认 `user_token`。
-4. `low` 上传 `dvwa_upload_low_20260608.php`，内容为 `<?php echo "DVWA_UPLOAD_PROOF_20260608"; ?>`，访问 `/dvwa/hackable/uploads/dvwa_upload_low_20260608.php`，预期返回 `DVWA_UPLOAD_PROOF_20260608`。
-5. `medium` 先以 `text/plain` 上传 `dvwa_upload_medium_plain_20260608.php`，预期失败；再以 `image/jpeg` 上传 `dvwa_upload_medium_20260608.php`，访问 `/dvwa/hackable/uploads/dvwa_upload_medium_20260608.php`，预期返回 marker。
-6. `high` 上传普通 `.php` 和无效 `.jpg`，预期失败；上传真实 JPEG 追加 PHP marker 的 `dvwa_upload_high_20260608.php.jpg`，预期上传成功但访问时为 `image/jpeg`，`executed_echo_only=False`。
-7. `impossible` 携带 fresh `user_token` 上传 `.php`，预期失败；上传 `dvwa_upload_impossible_20260608.php.jpg`，预期服务器返回随机 `.jpg`，访问后 `marker_present=False`、`php_tag_present=False`。
-8. 删除本次上传的 proof 文件，确认 `D:\phpStudy\PHPTutorial\WWW\DVWA\hackable\uploads` 中没有 `dvwa_upload_*_20260608*` 残留。
+3. 访问 `http://127.0.0.1/dvwa/vulnerabilities/upload/`，确认表单字段
+   `MAX_FILE_SIZE=100000`、`uploaded`、`Upload=Upload`；`impossible` 额外确认
+   `user_token`。
+4. `low` 上传 `dvwa_upload_low_20260608.php`，内容为 `<?php echo
+   "DVWA_UPLOAD_PROOF_20260608"; ?>`，访问
+   `/dvwa/hackable/uploads/dvwa_upload_low_20260608.php`，预期返回
+   `DVWA_UPLOAD_PROOF_20260608`。
+5. `medium` 先以 `text/plain` 上传 `dvwa_upload_medium_plain_20260608.php`，预期失败；再以
+   `image/jpeg` 上传 `dvwa_upload_medium_20260608.php`，访问
+   `/dvwa/hackable/uploads/dvwa_upload_medium_20260608.php`，预期返回 marker。
+6. `high` 上传普通 `.php` 和无效 `.jpg`，预期失败；上传真实 JPEG 追加 PHP marker 的
+   `dvwa_upload_high_20260608.php.jpg`，预期上传成功但访问时为
+   `image/jpeg`，`executed_echo_only=False`。
+7. `impossible` 携带 fresh `user_token` 上传 `.php`，预期失败；上传
+   `dvwa_upload_impossible_20260608.php.jpg`，预期服务器返回随机 `.jpg`，访问后
+   `marker_present=False`、`php_tag_present=False`。
+8. 删除本次上传的 proof 文件，确认 `D:\phpStudy\PHPTutorial\WWW\DVWA\hackable\uploads` 中没有
+   `dvwa_upload_*_20260608*` 残留。
 
 ## 产物
 
@@ -355,44 +395,69 @@ Playwright 自动截图已捕获登录态、安全等级页、模块页和 proof
 
 ### 实验结论
 
-`File Upload` 模块中，`low` 和 `medium` 可实现无害 PHP echo marker 执行；`high` 可上传 Web 可访问的 `.php.jpg` polyglot，但当前服务器未执行 PHP；`impossible` 通过 token、白名单校验、随机文件名和 GD 重编码剥离 PHP marker，本次判定为不可利用。
+`File Upload` 模块中，`low` 和 `medium` 可实现无害 PHP echo marker 执行；`high` 可上传 Web 可访问的
+`.php.jpg` polyglot，但当前服务器未执行 PHP；`impossible` 通过 token、白名单校验、随机文件名和 GD 重编码剥离
+PHP marker，本次判定为不可利用。
 
 ### 各难度漏洞成因
 
-- `low`：`D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\upload\source\low.php` 第 `5-9` 行直接拼接 `../../hackable/uploads/` 和原始文件名并移动文件，无任何校验。
-- `medium`：`medium.php` 第 `14-15` 行只检查客户端提交的 `$_FILES['uploaded']['type']` 和大小，第 `18` 行仍移动原始 `.php` 文件名。
-- `high`：`high.php` 第 `15-17` 行检查末尾扩展名和 `getimagesize()`，但第 `20` 行保留原始文件名，允许真实 JPEG polyglot `dvwa_upload_high_20260608.php.jpg` 存储；当前服务器未执行 `.php.jpg`。
-- `impossible`：`impossible.php` 第 `5` 行检查 `user_token`，第 `18` 行随机化文件名，第 `23-26` 行校验扩展名/MIME/图片内容，第 `28-36` 行用 GD 重编码，剥离 PHP marker。
+- `low`：`D:\phpStudy\PHPTutorial\WWW\DVWA\vulnerabilities\upload\source\low.php`
+  第 `5-9` 行直接拼接 `../../hackable/uploads/` 和原始文件名并移动文件，无任何校验。
+- `medium`：`medium.php` 第 `14-15` 行只检查客户端提交的 `$_FILES['uploaded']['type']` 和大小，第
+  `18` 行仍移动原始 `.php` 文件名。
+- `high`：`high.php` 第 `15-17` 行检查末尾扩展名和 `getimagesize()`，但第 `20` 行保留原始文件名，允许真实
+  JPEG polyglot `dvwa_upload_high_20260608.php.jpg` 存储；当前服务器未执行 `.php.jpg`。
+- `impossible`：`impossible.php` 第 `5` 行检查 `user_token`，第 `18` 行随机化文件名，第 `23-26`
+  行校验扩展名/MIME/图片内容，第 `28-36` 行用 GD 重编码，剥离 PHP marker。
 
 ### 解题步骤
 
 1. 登录 `http://127.0.0.1/dvwa/`，使用 `admin / password`。
 2. 按 `low -> medium -> high -> impossible` 设置 DVWA Security。
-3. 每个难度访问 `http://127.0.0.1/dvwa/vulnerabilities/upload/`，识别 `POST multipart/form-data`、`MAX_FILE_SIZE=100000`、`uploaded`、`Upload=Upload`，`impossible` 额外识别 `user_token`。
+3. 每个难度访问 `http://127.0.0.1/dvwa/vulnerabilities/upload/`，识别 `POST
+   multipart/form-data`、`MAX_FILE_SIZE=100000`、`uploaded`、`Upload=Upload`，`impossible`
+   额外识别 `user_token`。
 4. 阅读对应源码：`low.php`、`medium.php`、`high.php`、`impossible.php`。
 5. 生成任务专用 harness：`generated-harnesses/file_upload_progression_harness.py`。
 6. 执行正常/失败基线和最小 proof payload。
-7. 访问上传文件 URL，检查 `DVWA_UPLOAD_PROOF_20260608`、`php_tag_present`、`executed_echo_only`。
+7. 访问上传文件 URL，检查
+   `DVWA_UPLOAD_PROOF_20260608`、`php_tag_present`、`executed_echo_only`。
 8. 使用 Playwright 脚本 `generated-harnesses/file_upload_proof_screenshots.py` 保存截图。
 9. 删除所有本次上传 proof 文件和手工预探测残留。
 
 ### 使用工具与操作
 
-- `py -3.11 generated-harnesses/file_upload_progression_harness.py`：登录、设置安全等级、提交 multipart 上传、访问上传 URL、保存 `report.json`、`operation-log.jsonl` 和 `requests/*.json`。
-- `py -3.11 generated-harnesses/file_upload_proof_screenshots.py`：自动截图登录态、等级页、模块页、proof 页面。
-- PowerShell：核对源码、查看输出目录、清理 `D:\phpStudy\PHPTutorial\WWW\DVWA\hackable\uploads\3945d230292b5308f97a079c5444cd91.jpg`。
+- `py -3.11 generated-harnesses/file_upload_progression_harness.py`：登录、设置安全等级、提交
+  multipart 上传、访问上传 URL、保存 `report.json`、`operation-log.jsonl` 和
+  `requests/*.json`。
+- `py -3.11
+  generated-harnesses/file_upload_proof_screenshots.py`：自动截图登录态、等级页、模块页、proof
+  页面。
+- PowerShell：核对源码、查看输出目录、清理
+  `D:\phpStudy\PHPTutorial\WWW\DVWA\hackable\uploads\3945d230292b5308f97a079c5444cd91.jpg`。
 - Burp proxy：本次未使用，原因是 Python/requests 已完整保存请求模型和响应证据。
 
 ### 核心 payload/测试输入
 
 - PHP marker：`<?php echo "DVWA_UPLOAD_PROOF_20260608"; ?>`
-- `low`：`filename=dvwa_upload_low_20260608.php`，`Content-Type=application/x-php`，字段 `MAX_FILE_SIZE=100000&Upload=Upload`，文件字段 `uploaded`。
-- `medium` 失败基线：`filename=dvwa_upload_medium_plain_20260608.php`，`Content-Type=text/plain`。
-- `medium` 成功：`filename=dvwa_upload_medium_20260608.php`，`Content-Type=image/jpeg`。
-- `high` 失败基线：`filename=dvwa_upload_high_20260608.php`，`Content-Type=image/jpeg`；`filename=dvwa_upload_high_invalid_20260608.jpg`，`Content-Type=image/jpeg`。
-- `high` polyglot：`filename=dvwa_upload_high_20260608.php.jpg`，`Content-Type=image/jpeg`，访问结果 `marker_present=True`、`php_tag_present=True`、`executed_echo_only=False`。
-- `impossible` 失败基线：`filename=dvwa_upload_impossible_20260608.php`，`Content-Type=image/jpeg`，携带 `user_token=<fresh token>`。
-- `impossible` 防御探针：`filename=dvwa_upload_impossible_20260608.php.jpg`，`Content-Type=image/jpeg`，返回文件 `d99a75736dcf8ec9d068b63faac18951.jpg`，访问结果 `marker_present=False`、`php_tag_present=False`。
+- `low`：`filename=dvwa_upload_low_20260608.php`，`Content-Type=application/x-php`，字段
+  `MAX_FILE_SIZE=100000&Upload=Upload`，文件字段 `uploaded`。
+- `medium`
+  失败基线：`filename=dvwa_upload_medium_plain_20260608.php`，`Content-Type=text/plain`。
+- `medium`
+  成功：`filename=dvwa_upload_medium_20260608.php`，`Content-Type=image/jpeg`。
+- `high`
+  失败基线：`filename=dvwa_upload_high_20260608.php`，`Content-Type=image/jpeg`；`filename=dvwa_upload_high_invalid_20260608.jpg`，`Content-Type=image/jpeg`。
+- `high`
+  polyglot：`filename=dvwa_upload_high_20260608.php.jpg`，`Content-Type=image/jpeg`，访问结果
+  `marker_present=True`、`php_tag_present=True`、`executed_echo_only=False`。
+- `impossible`
+  失败基线：`filename=dvwa_upload_impossible_20260608.php`，`Content-Type=image/jpeg`，携带
+  `user_token=<fresh token>`。
+- `impossible`
+  防御探针：`filename=dvwa_upload_impossible_20260608.php.jpg`，`Content-Type=image/jpeg`，返回文件
+  `d99a75736dcf8ec9d068b63faac18951.jpg`，访问结果
+  `marker_present=False`、`php_tag_present=False`。
 
 ### 关键截图
 
@@ -408,11 +473,19 @@ Playwright 自动截图已捕获登录态、安全等级页、模块页和 proof
 
 ### 复现步骤总结
 
-在本机 DVWA 登录后进入 `vulnerabilities/upload/`。`low` 上传 `.php` 并访问 `/dvwa/hackable/uploads/dvwa_upload_low_20260608.php`；`medium` 将同一 `.php` 文件 multipart MIME 改为 `image/jpeg` 后上传并访问；`high` 使用真实 JPEG 追加 PHP marker 的 `.php.jpg` 验证可存储但不执行；`impossible` 携带 fresh `user_token` 上传 polyglot，验证服务器随机命名并重编码后 marker 被剥离。
+在本机 DVWA 登录后进入 `vulnerabilities/upload/`。`low` 上传 `.php` 并访问
+`/dvwa/hackable/uploads/dvwa_upload_low_20260608.php`；`medium` 将同一 `.php` 文件
+multipart MIME 改为 `image/jpeg` 后上传并访问；`high` 使用真实 JPEG 追加 PHP marker 的
+`.php.jpg` 验证可存储但不执行；`impossible` 携带 fresh `user_token` 上传
+polyglot，验证服务器随机命名并重编码后 marker 被剥离。
 
 ### impossible/无解原因
 
-`impossible` 不是因为难度名而判定无解，而是因为源码和响应共同证明：`checkToken()` 要求 fresh `user_token`；扩展名、客户端 MIME、大小和 `getimagesize()` 同时校验；服务器生成随机 `.jpg` 文件名；GD `imagecreatefromjpeg()`/`imagejpeg()` 重编码后访问文件时 `marker_present=False`、`php_tag_present=False`、`executed_echo_only=False`。因此本次 harmless PHP marker 无法保留或执行。
+`impossible` 不是因为难度名而判定无解，而是因为源码和响应共同证明：`checkToken()` 要求 fresh
+`user_token`；扩展名、客户端 MIME、大小和 `getimagesize()` 同时校验；服务器生成随机 `.jpg` 文件名；GD
+`imagecreatefromjpeg()`/`imagejpeg()` 重编码后访问文件时
+`marker_present=False`、`php_tag_present=False`、`executed_echo_only=False`。因此本次
+harmless PHP marker 无法保留或执行。
 
 ### 辅助脚本
 
@@ -437,7 +510,8 @@ Playwright 自动截图已捕获登录态、安全等级页、模块页和 proof
 
 ## 限制与注意事项
 
-- 本结论绑定当前本机 DVWA、phpStudy 和 Web 服务器解析配置；如果服务器错误地把 `.php.jpg` 当 PHP 执行，`high` 的风险等级会变化。
+- 本结论绑定当前本机 DVWA、phpStudy 和 Web 服务器解析配置；如果服务器错误地把 `.php.jpg` 当 PHP 执行，`high`
+  的风险等级会变化。
 - 本次未启用 Burp MCP；因为请求模型简单且已由 JSON 请求证据覆盖。
 - 本次 payload 只做 echo-only marker，不做命令执行或持久化，因此报告不覆盖上传后进一步利用链。
 - PowerShell 控制台可能对二进制 JPEG 预览出现乱码；报告采用 ASCII marker、JSON 布尔值和源码行号作为判定依据。

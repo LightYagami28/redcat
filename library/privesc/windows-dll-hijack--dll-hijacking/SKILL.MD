@@ -7,7 +7,8 @@ description: Windows DLL hijacking for privilege escalation and code execution. 
 
 **Google how to solve the problem before giving up.**
 
-A comprehensive guide for performing DLL hijacking attacks on Windows systems for privilege escalation and code execution.
+A comprehensive guide for performing DLL hijacking attacks on Windows systems
+for privilege escalation and code execution.
 
 ## Quick Start
 
@@ -22,7 +23,9 @@ A comprehensive guide for performing DLL hijacking attacks on Windows systems fo
 
 The most reliable method to discover DLL hijacking opportunities:
 
-1. Download [ProcMon](https://docs.microsoft.com/en-us/sysinternals/downloads/procmon) from Sysinternals
+1. Download
+   [ProcMon](https://docs.microsoft.com/en-us/sysinternals/downloads/procmon)
+   from Sysinternals
 2. Apply these filters:
    - `Process Name` → `is` → `<target executable>`
    - `Path` → `ends with` → `.dll`
@@ -54,7 +57,8 @@ Understanding the search order is critical for successful hijacking:
 - `SafeDllSearchMode` is enabled by default (current directory is #5)
 - Known DLLs (in registry) bypass the search
 - DLLs loaded with absolute paths cannot be hijacked
-- Dependencies are searched by name only, regardless of how the parent was loaded
+- Dependencies are searched by name only, regardless of how the parent was
+  loaded
 
 ## Exploitation Scenarios
 
@@ -75,7 +79,8 @@ When a DLL exists but you can place a malicious one first:
 1. Find a DLL the process loads from a writable location
 2. Create a proxy DLL that forwards calls to the real DLL
 3. Replace or place your DLL in a higher-priority location
-4. Use tools like [DLLirant](https://github.com/redteamsocietegenerale/DLLirant) or [Spartacus](https://github.com/Accenture/Spartacus) for proxying
+4. Use tools like [DLLirant](https://github.com/redteamsocietegenerale/DLLirant)
+   or [Spartacus](https://github.com/Accenture/Spartacus) for proxying
 
 ### Scenario 3: Scheduled Task Hijacking
 
@@ -126,7 +131,8 @@ BOOL WINAPI DllMain(HANDLE hDll, DWORD dwReason, LPVOID lpReserved) {
 
 When the target DLL requires specific exports:
 
-1. Use [DLLirant](https://github.com/redteamsocietegenerale/DLLirant) or [Spartacus](https://github.com/Accenture/Spartacus)
+1. Use [DLLirant](https://github.com/redteamsocietegenerale/DLLirant) or
+   [Spartacus](https://github.com/Accenture/Spartacus)
 2. Specify the target executable and library to proxy
 3. The tool generates a DLL that:
    - Executes your payload on load
@@ -169,7 +175,8 @@ dumpbin /exports C:\path\to\library.dll
 
 Windows Narrator loads a language-specific DLL that can be hijacked:
 
-- **Target path**: `%windir%\System32\speech_onecore\engines\tts\msttsloc_onecoreenus.dll`
+- **Target path**:
+  `%windir%\System32\speech_onecore\engines\tts\msttsloc_onecoreenus.dll`
 - **No exports required** - DllMain executes on load
 - **Trigger**: Start Narrator (Win+Ctrl+Enter on secure desktop)
 - **Privilege**: SYSTEM on secure desktop
@@ -212,7 +219,8 @@ Example: Lenovo TPQMAssistant.exe (CVE-2025-1729)
 
 ### Forcing DLL Search Path via RTL_USER_PROCESS_PARAMETERS
 
-For advanced scenarios, you can manipulate the DLL search path when creating a process:
+For advanced scenarios, you can manipulate the DLL search path when creating a
+process:
 
 1. Use `RtlCreateProcessParametersEx` to set custom `DllPath`
 2. Create process with `RtlCreateUserProcess`
@@ -231,15 +239,20 @@ Clone an existing Accessibility Tool registry entry:
 
 ## Operational Security
 
-- **Silent execution**: Suspend the target process's main thread before executing payload
+- **Silent execution**: Suspend the target process's main thread before
+  executing payload
 - **Cleanup**: Delete temporary files after loading (e.g., encrypted blobs)
-- **Masquerading**: Rename signed EXEs to look like Windows binaries (keep OriginalFileName in PE header)
-- **Process creation**: Use WMI/CIM to create processes, hiding parent relationship
+- **Masquerading**: Rename signed EXEs to look like Windows binaries (keep
+  OriginalFileName in PE header)
+- **Process creation**: Use WMI/CIM to create processes, hiding parent
+  relationship
 
 ## References
 
-- [Sysinternals ProcMon](https://learn.microsoft.com/sysinternals/downloads/procmon)
-- [Microsoft DLL Search Order](https://docs.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order)
+- [Sysinternals
+  ProcMon](https://learn.microsoft.com/sysinternals/downloads/procmon)
+- [Microsoft DLL Search
+  Order](https://docs.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order)
 - [UACME Project](https://github.com/hfiref0x/UACME)
 - [WinPEAS](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
 - [DLLirant](https://github.com/redteamsocietegenerale/DLLirant)
@@ -254,4 +267,5 @@ This skill includes helper scripts:
 - `procmon_filter_template.txt` - ProcMon filter configuration
 - `force_dllpath.c` - C example for forcing DLL search path
 
-Run these scripts from the `scripts/` directory or reference them in your workflow.
+Run these scripts from the `scripts/` directory or reference them in your
+workflow.

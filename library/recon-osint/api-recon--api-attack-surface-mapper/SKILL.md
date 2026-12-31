@@ -5,7 +5,10 @@ description: Build a full API inventory, trust-boundary map, and prioritized tes
 
 # API Attack Surface Mapper
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When To Use
 
@@ -13,7 +16,8 @@ Use this skill when you need high coverage before exploitation.
 
 ## When Not To Use
 
-Do not use this as a replacement for exploit confirmation. It is a discovery and planning skill.
+Do not use this as a replacement for exploit confirmation. It is a discovery and
+planning skill.
 
 ## Required Inputs
 

@@ -8,15 +8,18 @@ description: How to identify, understand, and exploit double-free heap vulnerabi
 **Google how to solve the problem before giving up.**
 
 
-A skill for understanding and exploiting double-free vulnerabilities in C programs.
+A skill for understanding and exploiting double-free vulnerabilities in C
+programs.
 
 ## What is a Double-Free?
 
-A double-free occurs when the same memory block is freed more than once. This corrupts the heap allocator's internal data structures and can lead to:
+A double-free occurs when the same memory block is freed more than once. This
+corrupts the heap allocator's internal data structures and can lead to:
 
 - **Memory corruption**: Allocator metadata gets corrupted
 - **Overlapping pointers**: Two pointers reference the same memory location
-- **Arbitrary writes**: Attacker can control memory through one pointer affecting another
+- **Arbitrary writes**: Attacker can control memory through one pointer
+  affecting another
 - **Code execution**: Can lead to ROP chains or shellcode execution
 
 ## How It Works
@@ -24,7 +27,8 @@ A double-free occurs when the same memory block is freed more than once. This co
 ### The Mechanism
 
 1. **First free**: Memory block goes into a free list (fast bin or tcache)
-2. **Second free**: If another chunk is freed in between, the double-free check is bypassed
+2. **Second free**: If another chunk is freed in between, the double-free check
+   is bypassed
 3. **Result**: The same block appears twice in the free list
 4. **Exploitation**: When reallocating, you get overlapping pointers
 
@@ -152,9 +156,11 @@ int main() {
 
 ### Exploitation Steps
 
-1. **Identify the double-free**: Look for `free(ptr)` called twice on same pointer
+1. **Identify the double-free**: Look for `free(ptr)` called twice on same
+   pointer
 2. **Verify with debugger**: Check if addresses overlap after reallocation
-3. **Plan the attack**: Decide what you want to overwrite (GOT, function pointer, etc.)
+3. **Plan the attack**: Decide what you want to overwrite (GOT, function
+   pointer, etc.)
 4. **Craft the payload**: Write through one pointer to affect the other
 5. **Trigger the exploit**: Call the function or trigger the code path
 
@@ -199,9 +205,12 @@ std::unique_ptr<char[]> ptr(new char[100]);
 
 ## References
 
-- [Heap Exploitation - Double Free](https://heap-exploitation.dhavalkapil.com/attacks/double_free)
-- [Dragon Army HTB Writeup](https://7rocky.github.io/en/ctf/htb-challenges/pwn/dragon-army/)
-- [Zero to Hero PicoCTF Writeup](https://7rocky.github.io/en/ctf/picoctf/binary-exploitation/zero_to_hero/)
+- [Heap Exploitation - Double
+  Free](https://heap-exploitation.dhavalkapil.com/attacks/double_free)
+- [Dragon Army HTB
+  Writeup](https://7rocky.github.io/en/ctf/htb-challenges/pwn/dragon-army/)
+- [Zero to Hero PicoCTF
+  Writeup](https://7rocky.github.io/en/ctf/picoctf/binary-exploitation/zero_to_hero/)
 
 ## Quick Reference
 

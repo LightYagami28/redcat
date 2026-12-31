@@ -52,10 +52,15 @@ severity_boost:
 
 ## High-Level Description
 
-Adversaries may clear system logs to hide evidence of an intrusion. macOS and Linux both keep track of system or user-initiated actions via system logs. The majority of native system logging is stored under the <code>/var/log/</code> directory. Subfolders in this directory categorize logs by their related functions, such as:
+Adversaries may clear system logs to hide evidence of an intrusion. macOS and
+Linux both keep track of system or user-initiated actions via system logs. The
+majority of native system logging is stored under the <code>/var/log/</code>
+directory. Subfolders in this directory categorize logs by their related
+functions, such as:
 
 - <code>/var/log/messages:</code>: General and system-related messages
-- <code>/var/log/secure</code> or <code>/var/log/auth.log</code>: Authentication logs
+- <code>/var/log/secure</code> or <code>/var/log/auth.log</code>: Authentication
+  logs
 - <code>/var/log/utmp</code> or <code>/var/log/wtmp</code>: Login records
 - <code>/var/log/kern.log</code>: Kernel logs
 - <code>/var/log/cron.log</code>: Crond logs
@@ -70,7 +75,8 @@ Adversaries may clear system logs to hide evidence of an intrusion. macOS and Li
 
 ## What to Check
 
-- [ ] Identify if Clear Linux or Mac System Logs technique is applicable to target environment
+- [ ] Identify if Clear Linux or Mac System Logs technique is applicable to
+  target environment
 - [ ] Check Linux systems for indicators of Clear Linux or Mac System Logs
 - [ ] Check macOS systems for indicators of Clear Linux or Mac System Logs
 - [ ] Verify mitigations are bypassed or absent (3 known mitigations)
@@ -80,7 +86,9 @@ Adversaries may clear system logs to hide evidence of an intrusion. macOS and Li
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: rm -rf
 
@@ -112,7 +120,8 @@ rm -rf /var/log/security
 
 ### Atomic Test 3: Delete log files using built-in log utility
 
-This test deletes main log datastore, inflight log data, time-to-live data(TTL), fault and error content
+This test deletes main log datastore, inflight log data, time-to-live data(TTL),
+fault and error content
 
 **Supported Platforms:** macos
 **Elevation Required:** Yes
@@ -124,7 +133,8 @@ sudo log erase --ttl #Deletes only time-to-live log content
 
 ### Atomic Test 4: Truncate system log files via truncate utility
 
-This test truncates the system log files using the truncate utility with (-s 0) parameter which sets file size to zero, thus emptying the file content
+This test truncates the system log files using the truncate utility with (-s 0)
+parameter which sets file size to zero, thus emptying the file content
 
 **Supported Platforms:** macos
 **Elevation Required:** Yes
@@ -139,7 +149,9 @@ sudo truncate -s 0 #{system_log_path} #size parameter shorthand
 
 ### Atomic Test 5: Truncate system log files via truncate utility (freebsd)
 
-This test truncates the system log files using the truncate utility with (-s 0 or --size=0) parameter which sets file size to zero, thus emptying the file content
+This test truncates the system log files using the truncate utility with (-s 0
+or --size=0) parameter which sets file size to zero, thus emptying the file
+content
 
 **Supported Platforms:** linux
 **Elevation Required:** Yes
@@ -153,25 +165,36 @@ truncate --size=0 /var/log/security #size parameter
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Clear Linux or Mac System Logs by examining the target platforms (Linux, macOS).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Clear Linux or Mac System Logs by examining the target
+   platforms (Linux, macOS).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1070.002 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1070.002 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1029 Remote Data Storage
 
-Automatically forward events to a log server or data repository to prevent conditions in which the adversary can locate and manipulate data on the local system. When possible, minimize time delay on event reporting to avoid prolonged storage on the local system.
+Automatically forward events to a log server or data repository to prevent
+conditions in which the adversary can locate and manipulate data on the local
+system. When possible, minimize time delay on event reporting to avoid prolonged
+storage on the local system.
 
 ### M1022 Restrict File and Directory Permissions
 
-Protect generated event files that are stored locally with proper permissions and authentication and limit opportunities for adversaries to increase privileges by preventing Privilege Escalation opportunities.
+Protect generated event files that are stored locally with proper permissions
+and authentication and limit opportunities for adversaries to increase
+privileges by preventing Privilege Escalation opportunities.
 
 ### M1041 Encrypt Sensitive Information
 
-Obfuscate/encrypt event files locally and in transit to avoid giving feedback to an adversary.
+Obfuscate/encrypt event files locally and in transit to avoid giving feedback to
+an adversary.
 
 ## Detection
 
@@ -191,6 +214,8 @@ Obfuscate/encrypt event files locally and in transit to avoid giving feedback to
 
 ## References
 
-- [Linux Logs](https://www.eurovps.com/blog/important-linux-log-files-you-must-be-monitoring/)
-- [Atomic Red Team - T1070.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1070.002)
+- [Linux
+  Logs](https://www.eurovps.com/blog/important-linux-log-files-you-must-be-monitoring/)
+- [Atomic Red Team -
+  T1070.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1070.002)
 - [MITRE ATT&CK - T1070.002](https://attack.mitre.org/techniques/T1070/002)

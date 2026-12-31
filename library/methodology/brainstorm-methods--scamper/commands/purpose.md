@@ -1,10 +1,12 @@
 # PUT TO OTHER USES
 
-Generate ideas by asking what else this could be used for beyond its current purpose.
+Generate ideas by asking what else this could be used for beyond its current
+purpose.
 
 ## Instructions
 
-Consider alternative applications, different markets, new contexts, and unconventional uses. What problems could this solve that it wasn't designed for?
+Consider alternative applications, different markets, new contexts, and
+unconventional uses. What problems could this solve that it wasn't designed for?
 
 ### Output Format
 

@@ -4,13 +4,18 @@ description: Provisions a GKE cluster on Google Cloud for Kubernetes security te
 ---
 
 1. Run **Prerequisites** — verify all tools and auth before touching GCP.
-2. Run **Setup** in order: enable API → pick version → (optional) choose misconfigurations → create cluster → fetch credentials.
-3. Run **Verify** after the cluster is up; stop on any failure and surface the output.
+2. Run **Setup** in order: enable API → pick version → (optional) choose
+   misconfigurations → create cluster → fetch credentials.
+3. Run **Verify** after the cluster is up; stop on any failure and surface the
+   output.
 4. Use **Teardown** when the user wants to delete the cluster.
 
 ## Prerequisites
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ### Required tools
 
@@ -22,7 +27,9 @@ description: Provisions a GKE cluster on Google Cloud for Kubernetes security te
 
 ### Auth
 
-Run both commands — `gcloud auth login` is for CLI access, `application-default login` is for SDK/API calls. Skipping either one causes auth errors during cluster creation or credential fetch.
+Run both commands — `gcloud auth login` is for CLI access, `application-default
+login` is for SDK/API calls. Skipping either one causes auth errors during
+cluster creation or credential fetch.
 
 ```
 gcloud auth login
@@ -31,13 +38,17 @@ gcloud auth application-default login
 
 ### Project requirements
 
-- Billing must be enabled on the GCP project. If billing is disabled, `gcloud services enable` will fail with a billing error.
+- Billing must be enabled on the GCP project. If billing is disabled, `gcloud
+  services enable` will fail with a billing error.
 - Confirm the active project: `gcloud config get-value project`
-- If the wrong project is shown, set it explicitly: `gcloud config set project $PROJECT_ID`
+- If the wrong project is shown, set it explicitly: `gcloud config set project
+  $PROJECT_ID`
 
 ### Environment variables
 
-All commands in this skill depend on these three variables. Export them in the same shell session you will run the commands in — they do not persist across sessions.
+All commands in this skill depend on these three variables. Export them in the
+same shell session you will run the commands in — they do not persist across
+sessions.
 
 ```
 export PROJECT_ID=<your-project-id>
@@ -51,7 +62,8 @@ export CLUSTER_NAME=k8s-security-lab
 
 ### 1. Enable required APIs
 
-The GKE API must be enabled before any cluster command will work. This only needs to be done once per project.
+The GKE API must be enabled before any cluster command will work. This only
+needs to be done once per project.
 
 ```
 gcloud services enable container.googleapis.com \
@@ -62,7 +74,9 @@ Verify: `gcloud services list --enabled --project=$PROJECT_ID | grep container`
 
 ### 2. Pick a Kubernetes version
 
-Using an explicit version prevents GKE from silently picking one that may not support all flags used in step 4. Always pick from the list below — do not guess or use a version not shown, as it will fail.
+Using an explicit version prevents GKE from silently picking one that may not
+support all flags used in step 4. Always pick from the list below — do not guess
+or use a version not shown, as it will fail.
 
 ```
 gcloud container get-server-config \
@@ -79,7 +93,10 @@ export CLUSTER_VERSION=<version-from-list>
 
 ### 3. Misconfiguration options (optional, for security testing)
 
-Ask the user whether they want to intentionally misconfigure the cluster. If yes, append the relevant flags to the create command in step 4. These flags weaken security posture deliberately — only use them in isolated lab environments.
+Ask the user whether they want to intentionally misconfigure the cluster. If
+yes, append the relevant flags to the create command in step 4. These flags
+weaken security posture deliberately — only use them in isolated lab
+environments.
 
 | Flag | Risk introduced |
 | --- | --- |
@@ -91,7 +108,8 @@ Ask the user whether they want to intentionally misconfigure the cluster. If yes
 
 ### 4. Create the cluster
 
-Single-node cluster with 4 vCPU / 8 GB RAM. GKE streams Kubernetes audit logs to Cloud Logging automatically. This step takes 5–10 minutes.
+Single-node cluster with 4 vCPU / 8 GB RAM. GKE streams Kubernetes audit logs to
+Cloud Logging automatically. This step takes 5–10 minutes.
 
 > **Note:** `--enable-cloud-logging` and `--enable-cloud-monitoring` are removed in GKE 1.35+. Use `--logging` and `--monitoring` instead. Using the old flags will cause an immediate error.
 
@@ -118,7 +136,9 @@ On success, confirm these fields in the output table:
 
 ### 5. Fetch credentials
 
-This writes a kubeconfig entry so `kubectl` can reach the cluster. Run this even if kubeconfig was already generated during cluster creation — it ensures the auth plugin is correctly configured.
+This writes a kubeconfig entry so `kubectl` can reach the cluster. Run this even
+if kubeconfig was already generated during cluster creation — it ensures the
+auth plugin is correctly configured.
 
 ```
 gcloud container clusters get-credentials $CLUSTER_NAME \
@@ -126,7 +146,8 @@ gcloud container clusters get-credentials $CLUSTER_NAME \
   --project=$PROJECT_ID
 ```
 
-Verify: `kubectl config current-context` — should show `gke_<project>_<zone>_<cluster>`
+Verify: `kubectl config current-context` — should show
+`gke_<project>_<zone>_<cluster>`
 
 ---
 
@@ -163,7 +184,8 @@ gcloud logging read \
   --format=json
 ```
 
-If no entries appear, generate traffic (`kubectl get ns`), wait ~30 seconds, then re-check.
+If no entries appear, generate traffic (`kubectl get ns`), wait ~30 seconds,
+then re-check.
 
 ---
 
@@ -217,4 +239,5 @@ kubectl config unset users.gke_${PROJECT_ID}_${ZONE}_${CLUSTER_NAME}
 
 Verify no stale entry remains: `kubectl config get-contexts`
 
-Use when the user says "remove the cluster", "delete the cluster", or wants a clean slate.
+Use when the user says "remove the cluster", "delete the cluster", or wants a
+clean slate.

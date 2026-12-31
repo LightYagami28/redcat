@@ -1,6 +1,7 @@
 # Pipeline Security Scan
 
-Scan CI/CD pipeline configurations for secrets, missing security stages, unsigned artifacts, and insecure third-party action usage.
+Scan CI/CD pipeline configurations for secrets, missing security stages,
+unsigned artifacts, and insecure third-party action usage.
 
 ## When to use
 
@@ -18,7 +19,8 @@ python scripts/pipeline-security-scan_tool.py --output json
 
 ## Skill Level: L4
 
-Hardcoded secrets findings escalated to secrets-exposure. Artifact signing gaps escalated to build-integrity.
+Hardcoded secrets findings escalated to secrets-exposure. Artifact signing gaps
+escalated to build-integrity.
 
 ## Supported Pipelines
 

@@ -22,7 +22,8 @@
 6. Start my own thing part-time first
 7. Join StartupX part-time as advisor while employed
 
-**Best expansion**: Option 5 (sabbatical to test) and Option 7 (advisor first) turn an irreversible decision into a reversible experiment.
+**Best expansion**: Option 5 (sabbatical to test) and Option 7 (advisor first)
+turn an irreversible decision into a reversible experiment.
 
 ---
 
@@ -36,11 +37,13 @@
 | "I'll love startup life" | Have I worked at a startup before? No |
 | "My BigCorp skills transfer" | Talk to startup people—do they agree? |
 
-**Ooch**: Can I take 2 weeks vacation and work with StartupX? Spend 1 day/week as advisor for 2 months?
+**Ooch**: Can I take 2 weeks vacation and work with StartupX? Spend 1 day/week
+as advisor for 2 months?
 
 **Base rate**: 90% of startups fail. Even funded ones. Am I prepared for that?
 
-**Disconfirming evidence sought**: Asked 3 former startup employees about the hard parts. Two said they returned to corporate after burnout.
+**Disconfirming evidence sought**: Asked 3 former startup employees about the
+hard parts. Two said they returned to corporate after burnout.
 
 ---
 
@@ -55,7 +58,8 @@
 | 10 years | Either succeeded wildly OR have a great story | Likely promoted but might regret not trying |
 
 **What would I tell my best friend?**
-"Try it, but test it first. Don't quit your job before you've spent real time there."
+"Try it, but test it first. Don't quit your job before you've spent real time
+there."
 
 **Core priorities**: Learning, autonomy, financial security
 
@@ -85,9 +89,11 @@
 
 ### Decision
 
-**Choice**: Ask StartupX if I can advise part-time for 3 months while keeping my job. If that goes well and I still want to jump, then resign.
+**Choice**: Ask StartupX if I can advise part-time for 3 months while keeping my
+job. If that goes well and I still want to jump, then resign.
 
-**Why**: Turns irreversible decision into reversible experiment. Tests the assumptions. Creates graceful exit path.
+**Why**: Turns irreversible decision into reversible experiment. Tests the
+assumptions. Creates graceful exit path.
 
 ---
 
@@ -122,7 +128,8 @@
 | Conference = good launch venue | What's historically worked for us? |
 | Customers want this feature | Do we have beta feedback? |
 
-**Ooch**: Soft launch to 50 customers this week. If no critical bugs and positive feedback, proceed.
+**Ooch**: Soft launch to 50 customers this week. If no critical bugs and
+positive feedback, proceed.
 
 ---
 
@@ -134,7 +141,8 @@
 - 10 months: Will we remember if it was conference or 2 weeks later? No.
 - 10 years: Completely irrelevant
 
-**Insight**: The timing pressure is mostly self-imposed. The feature quality matters more than the date.
+**Insight**: The timing pressure is mostly self-imposed. The feature quality
+matters more than the date.
 
 ---
 
@@ -157,7 +165,8 @@
 
 ### Decision
 
-Soft launch immediately to 50 beta users. If metrics are green by conference, announce. If not, announce roadmap instead of launch.
+Soft launch immediately to 50 beta users. If metrics are green by conference,
+announce. If not, announce roadmap instead of launch.
 
 ---
 
@@ -196,7 +205,8 @@ Soft launch immediately to 50 beta users. If metrics are green by conference, an
 ### A: Attain Distance
 
 **What would we tell a friend?**
-"If you have to stretch your budget for every hire, something is wrong with either your budget or your sourcing."
+"If you have to stretch your budget for every hire, something is wrong with
+either your budget or your sourcing."
 
 **10/10/10**:
 
@@ -208,7 +218,8 @@ Soft launch immediately to 50 beta users. If metrics are green by conference, an
 
 **Premortem**: They're not as productive as expected, and we're over budget
 
-**Tripwire**: 90-day performance check. If not meeting expectations, have the conversation early.
+**Tripwire**: 90-day performance check. If not meeting expectations, have the
+conversation early.
 
 **Fallback**: If it doesn't work, we know quickly and can course-correct.
 
@@ -216,7 +227,8 @@ Soft launch immediately to 50 beta users. If metrics are green by conference, an
 
 ### Decision
 
-Offer at our budget cap with enhanced equity and sign-on bonus. If they decline, wish them well and continue search. Don't let one candidate create desperation.
+Offer at our budget cap with enhanced equity and sign-on bonus. If they decline,
+wish them well and continue search. Don't let one candidate create desperation.
 
 ---
 

@@ -17,24 +17,37 @@ related_skills:
 
 # Stealth Browser Launch
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Launch a patched Chromium binary with C++ source-level fingerprint modifications that bypass anti-bot detection. The binary spoofs canvas, WebGL, audio, GPU, screen, WebRTC, network timing, and automation signals at the binary level — not via JavaScript injection or config patches that break with Chrome updates. Passes Cloudflare Turnstile, reCAPTCHA v3 (0.9 score), FingerprintJS, BrowserScan, and 30+ detection sites.
+Launch a patched Chromium binary with C++ source-level fingerprint modifications
+that bypass anti-bot detection. The binary spoofs canvas, WebGL, audio, GPU,
+screen, WebRTC, network timing, and automation signals at the binary level — not
+via JavaScript injection or config patches that break with Chrome updates.
+Passes Cloudflare Turnstile, reCAPTCHA v3 (0.9 score), FingerprintJS,
+BrowserScan, and 30+ detection sites.
 
 ## When to Use
 
 - Target blocks curl/httpx/nuclei with Cloudflare, Akamai, DataDome, or Kasada.
-- Need full browser JavaScript execution for form submission, login, or XSS testing.
+- Need full browser JavaScript execution for form submission, login, or XSS
+  testing.
 - Target returns 403 on all unauthenticated requests even with proper headers.
 - Need to access reCAPTCHA-protected endpoints without solving CAPTCHAs.
-- Running automated recon behind residential proxies — stealth browser prevents IP+UA correlation.
+- Running automated recon behind residential proxies — stealth browser prevents
+  IP+UA correlation.
 
 ## Prerequisites
 
 - `terminal` with python3 and pip.
-- `playwright` installed: `pip install playwright && playwright install-deps chromium`.
-- Residential proxy (datacenter IPs are reputation-blocked regardless of browser fingerprint).
-- Optional: `cloakbrowser[geoip]` for automatic timezone/locale resolution from proxy exit IP.
+- `playwright` installed: `pip install playwright && playwright install-deps
+  chromium`.
+- Residential proxy (datacenter IPs are reputation-blocked regardless of browser
+  fingerprint).
+- Optional: `cloakbrowser[geoip]` for automatic timezone/locale resolution from
+  proxy exit IP.
 
 ## Quick Start
 
@@ -54,7 +67,8 @@ browser.close()
 
 ### Phase 1 — Basic Stealth Launch
 
-The binary auto-generates a random fingerprint seed per launch. No flags needed for basic stealth:
+The binary auto-generates a random fingerprint seed per launch. No flags needed
+for basic stealth:
 
 ```python
 from cloakbrowser import launch
@@ -74,7 +88,8 @@ browser.close()
 
 ### Phase 2 — Persistent Identity
 
-Use a fixed fingerprint seed when revisiting the same target to appear as a returning visitor:
+Use a fixed fingerprint seed when revisiting the same target to appear as a
+returning visitor:
 
 ```python
 browser = launch(
@@ -86,7 +101,8 @@ browser = launch(
 
 ### Phase 3 — Headed Mode for Maximum Stealth
 
-Some sites detect headless even with C++ patches. Run headed with a virtual display:
+Some sites detect headless even with C++ patches. Run headed with a virtual
+display:
 
 ```bash
 # Start virtual display
@@ -126,7 +142,8 @@ browser = launch(stealth_args=False, args=[
 
 ### Phase 5 — Persistent Profile
 
-Maintain cookies and localStorage across sessions to bypass "first-visit" challenges:
+Maintain cookies and localStorage across sessions to bypass "first-visit"
+challenges:
 
 ```python
 from cloakbrowser import launch_persistent_context
@@ -214,24 +231,39 @@ browser = launch(args=["--fingerprint-fonts-dir=/home/user/.local/share/fonts/wi
 
 ## Pitfalls
 
-- **Datacenter IPs get blocked regardless of browser fingerprint.** Always use residential proxies.
-- **`page.wait_for_timeout()` leaks CDP traffic that reCAPTCHA detects.** Use `time.sleep()` instead.
-- **Puppeteer sends more CDP traffic than Playwright.** Use Playwright for reCAPTCHA-heavy targets.
-- **Missing fonts cause canvas hash mismatches on Kasada/Akamai.** Install the font packages listed in Phase 7.
-- **`--fingerprint-noise=false` can cause ML-based detection on FingerprintJS.** Only disable noise when specifically blocked by it.
-- **Headless mode can be detected even with C++ patches.** Use headed mode (`headless=False`) for maximum stealth on aggressive sites.
-- **Binary auto-updates are cached ~24h.** Pin with `browser_version=` if you need reproducibility.
+- **Datacenter IPs get blocked regardless of browser fingerprint.** Always use
+  residential proxies.
+- **`page.wait_for_timeout()` leaks CDP traffic that reCAPTCHA detects.** Use
+  `time.sleep()` instead.
+- **Puppeteer sends more CDP traffic than Playwright.** Use Playwright for
+  reCAPTCHA-heavy targets.
+- **Missing fonts cause canvas hash mismatches on Kasada/Akamai.** Install the
+  font packages listed in Phase 7.
+- **`--fingerprint-noise=false` can cause ML-based detection on FingerprintJS.**
+  Only disable noise when specifically blocked by it.
+- **Headless mode can be detected even with C++ patches.** Use headed mode
+  (`headless=False`) for maximum stealth on aggressive sites.
+- **Binary auto-updates are cached ~24h.** Pin with `browser_version=` if you
+  need reproducibility.
 
 ## Verification
 
 1. Test against `https://browserscan.net` — all 4 bot checks should show NORMAL.
-2. Test against `https://demo.fingerprint.com/playground` — should not show "nodriver" or "bot" detection.
-3. Test against reCAPTCHA v3: `https://antcpt.com/eng/information/demo-form/recaptcha-3-test-score.html` — score should be ≥ 0.7.
-4. Test against `https://deviceandbrowserinfo.com` — `isBot` should be false with 0 true flags.
-5. Verify `navigator.webdriver` is `false` with `page.evaluate("navigator.webdriver")`.
+2. Test against `https://demo.fingerprint.com/playground` — should not show
+   "nodriver" or "bot" detection.
+3. Test against reCAPTCHA v3:
+   `https://antcpt.com/eng/information/demo-form/recaptcha-3-test-score.html` —
+   score should be ≥ 0.7.
+4. Test against `https://deviceandbrowserinfo.com` — `isBot` should be false
+   with 0 true flags.
+5. Verify `navigator.webdriver` is `false` with
+   `page.evaluate("navigator.webdriver")`.
 
 ## Related Skills
 
-- **`humanize-automation`** — Human-like mouse/keyboard/scroll for behavioral bypass.
-- **`tls-fingerprint-impersonation`** — TLS/JA4 fingerprint spoofing at the HTTP client level.
-- **`http2-header-impersonation`** — Browser-specific HTTP/2 pseudo-header ordering and SETTINGS frames.
+- **`humanize-automation`** — Human-like mouse/keyboard/scroll for behavioral
+  bypass.
+- **`tls-fingerprint-impersonation`** — TLS/JA4 fingerprint spoofing at the HTTP
+  client level.
+- **`http2-header-impersonation`** — Browser-specific HTTP/2 pseudo-header
+  ordering and SETTINGS frames.

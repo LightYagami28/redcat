@@ -1,6 +1,7 @@
 # Update Workflow
 
-**Trigger:** "security updates", "sec updates", "/secupdates", "what's new in security"
+**Trigger:** "security updates", "sec updates", "/secupdates", "what's new in
+security"
 
 ## Process
 

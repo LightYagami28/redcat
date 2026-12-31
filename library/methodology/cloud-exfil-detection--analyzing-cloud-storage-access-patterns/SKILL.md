@@ -37,11 +37,15 @@ mitre_attack:
 
 # Analyzing Cloud Storage Access Patterns
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
-- When investigating security incidents that require analyzing cloud storage access patterns
+- When investigating security incidents that require analyzing cloud storage
+  access patterns
 - When building detection rules or threat hunting queries for this domain
 - When SOC analysts need structured procedures for this analysis type
 - When validating security monitoring coverage for related attack techniques
@@ -57,7 +61,8 @@ mitre_attack:
 
 1. Install dependencies: `pip install boto3 requests`
 2. Query CloudTrail for S3 Data Events using AWS CLI or boto3.
-3. Build access baselines: hourly request volume, per-user object counts, source IP history.
+3. Build access baselines: hourly request volume, per-user object counts, source
+   IP history.
 4. Detect anomalies:
    - After-hours access (outside 8am-6pm local time)
    - Bulk downloads: >100 GetObject calls from single principal in 1 hour

@@ -29,11 +29,15 @@ mitre_attack:
 
 # Analyzing Network Flow Data with Netflow
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
-- When investigating security incidents that require analyzing network flow data with netflow
+- When investigating security incidents that require analyzing network flow data
+  with netflow
 - When building detection rules or threat hunting queries for this domain
 - When SOC analysts need structured procedures for this analysis type
 - When validating security monitoring coverage for related attack techniques
@@ -48,7 +52,8 @@ mitre_attack:
 ## Instructions
 
 1. Install dependencies: `pip install netflow`
-2. Collect NetFlow/IPFIX data from routers or use the built-in collector: `python -m netflow.collector -p 9995`
+2. Collect NetFlow/IPFIX data from routers or use the built-in collector:
+   `python -m netflow.collector -p 9995`
 3. Parse captured flow data using `netflow.parse_packet()`.
 4. Analyze flows for:
    - Port scanning: single source to many destinations on same port

@@ -34,11 +34,15 @@ mitre_attack:
 
 # Analyzing API Gateway Access Logs
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## When to Use
 
-- When investigating security incidents that require analyzing api gateway access logs
+- When investigating security incidents that require analyzing api gateway
+  access logs
 - When building detection rules or threat hunting queries for this domain
 - When SOC analysts need structured procedures for this analysis type
 - When validating security monitoring coverage for related attack techniques
@@ -52,7 +56,8 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 
 ## Instructions
 
-Parse API gateway access logs to identify attack patterns including broken object
+Parse API gateway access logs to identify attack patterns including broken
+object
 level authorization (BOLA), excessive data exposure, and injection attempts.
 
 ```python

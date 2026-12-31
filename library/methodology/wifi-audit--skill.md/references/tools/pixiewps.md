@@ -1,6 +1,7 @@
 # pixiewps — Pixie Dust Standalone
 
-Alternativa cuando reaver -K no funciona. Requiere valores obtenidos manualmente.
+Alternativa cuando reaver -K no funciona. Requiere valores obtenidos
+manualmente.
 
 ```bash
 # Instalar

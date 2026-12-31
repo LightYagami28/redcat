@@ -3,7 +3,8 @@
 ## Indicators
 
 - Endpoint accepts `Content-Type: text/plain` → 200 OK
-- No CSRF token in body or custom header (`X-CSRF-Token`, `X-XSRF-Token`, `X-Requested-With`)
+- No CSRF token in body or custom header (`X-CSRF-Token`, `X-XSRF-Token`,
+  `X-Requested-With`)
 - Cookie-based session (no enforced Bearer/Authorization at application layer)
 - `SameSite` absent, `None`, or `Lax` without additional controls
 - `Origin`/`Referer` not validated on state-changing requests
@@ -24,7 +25,9 @@ HTML forms support three `enctype` values:
 | `multipart/form-data` | MIME parts | No |
 | `text/plain` | Raw `name=value` | No |
 
-Browser constructs body as `<name>=<value>` — literal `=` between field's `name` and `value`. Place JSON prefix in `name`, suffix in `value`; `=` lands in dummy field server ignores.
+Browser constructs body as `<name>=<value>` — literal `=` between field's `name`
+and `value`. Place JSON prefix in `name`, suffix in `value`; `=` lands in dummy
+field server ignores.
 
 **Body construction:**
 
@@ -99,7 +102,8 @@ make_csrf_form(
 
 - `Strict` — blocks; attack fails.
 - `Lax` (explicit) — blocks POST from cross-site; attack fails.
-- Chrome default Lax — 2-minute Lax+POST exception; new sessions may be exploitable.
+- Chrome default Lax — 2-minute Lax+POST exception; new sessions may be
+  exploitable.
 - `None` or absent — attack succeeds.
 
 ---
@@ -159,13 +163,16 @@ mutation DeleteItem($id: ID!) { deleteItem(id: $id) { success } }
 mutation Transfer($amount: Float!, $to: String!) { transfer(amount: $amount, to: $to) { transactionId } }
 ```
 
-**Common GraphQL paths:** `/graphql`, `/api/graphql`, `/v1/graphql`, `/query`, `/gql`
+**Common GraphQL paths:** `/graphql`, `/api/graphql`, `/v1/graphql`, `/query`,
+`/gql`
 
 ---
 
 ## Variant 3: REST API CSRF via Cached Basic Auth
 
-Browser auto-attaches `Authorization` header to HTML form POST when Basic Auth credentials cached — same as page navigations. Write-only attack (CORS blocks reads) sufficient for password reset, user creation, role escalation, backdoor.
+Browser auto-attaches `Authorization` header to HTML form POST when Basic Auth
+credentials cached — same as page navigations. Write-only attack (CORS blocks
+reads) sufficient for password reset, user creation, role escalation, backdoor.
 
 ```html
 <form action="https://admin.target.example.com:8443/api/v2/cli/admin/call"
@@ -177,7 +184,8 @@ Browser auto-attaches `Authorization` header to HTML form POST when Basic Auth c
 </form>
 ```
 
-Sent: `{"params":["--set-admin-password","-passwd","=NewPass123!@#"]}` — `=` prefix accepted in password string.
+Sent: `{"params":["--set-admin-password","-passwd","=NewPass123!@#"]}` — `=`
+prefix accepted in password string.
 
 **Additional chains:**
 
@@ -197,7 +205,8 @@ Sent: `{"params":["--set-admin-password","-passwd","=NewPass123!@#"]}` — `=` p
 
 ## Variant 4: CSRF to ATO via Phone Number Change
 
-CSRF changes phone/email → attacker triggers password reset → OTP to attacker → full ATO.
+CSRF changes phone/email → attacker triggers password reset → OTP to attacker →
+full ATO.
 
 ```html
 <form method="POST"
@@ -220,7 +229,8 @@ Victim visits evil page → cross-origin POST changes phone
 
 ## Variant 5: Alternate-Endpoint CSRF Bypass (Shared Session)
 
-Primary endpoint has CSRF token → sibling endpoint shares session state but lacks protection. Common patterns:
+Primary endpoint has CSRF token → sibling endpoint shares session state but
+lacks protection. Common patterns:
 
 - Different feature team / API version / mobile endpoint sharing session
 - Request-forwarding endpoint injecting auth headers = universal bypass vector
@@ -230,22 +240,27 @@ Primary endpoint has CSRF token → sibling endpoint shares session state but la
 1. Map all endpoints touching same data resource
 2. Check older API versions (v1 vs v2)
 3. Check mobile paths sharing web session
-4. Look for `url`, `redirect`, `target`, `endpoint` params that forward with auth headers
+4. Look for `url`, `redirect`, `target`, `endpoint` params that forward with
+   auth headers
 5. Search JS bundles: `grep -r "job_id\|download\|export" <js_bundle_dir>`
 
 ---
 
 ## Variant 6: OAuth State Not Session-Bound
 
-State generated for attacker browser → send targeted auth URL to victim → victim authorizes → state accepted globally → victim identity linked to attacker account.
+State generated for attacker browser → send targeted auth URL to victim → victim
+authorizes → state accepted globally → victim identity linked to attacker
+account.
 
-**Detect:** Start OAuth in browser A, extract state, complete in browser B (incognito). Completes → not session-bound.
+**Detect:** Start OAuth in browser A, extract state, complete in browser B
+(incognito). Completes → not session-bound.
 
 **Chain with login CSRF:**
 
 1. CSRF: force victim to log into attacker's account
 2. CSRF: trigger OAuth email confirmation under attacker's session
-3. Victim's external identity confirmed on attacker's account → attacker logs in as victim via OAuth
+3. Victim's external identity confirmed on attacker's account → attacker logs in
+   as victim via OAuth
 
 ---
 
@@ -271,8 +286,15 @@ fetch("https://target.example.com/api/v1/account/info", { credentials: "include"
 
 ## Key Takeaways
 
-- `enctype="text/plain"` bypasses assumption that JSON APIs are CSRF-safe — server accepting `text/plain` as equivalent to `application/json` is vulnerable.
-- Dummy key `"ignore_me":"=value"` universally absorbs browser-inserted `=` separator; server must tolerate unknown JSON keys.
-- Cached Basic Auth credentials auto-attached to HTML form POSTs — write-only CSRF against REST APIs without cookie sessions.
-- GraphQL mutations cookie-authenticated without per-request tokens = direct vulnerability.
-- CSRF protection must be consistent across all session-sharing endpoints — alternate paths, old API versions, mobile endpoints, forwarding endpoints all bypass when only primary endpoints hardened.
+- `enctype="text/plain"` bypasses assumption that JSON APIs are CSRF-safe —
+  server accepting `text/plain` as equivalent to `application/json` is
+  vulnerable.
+- Dummy key `"ignore_me":"=value"` universally absorbs browser-inserted `=`
+  separator; server must tolerate unknown JSON keys.
+- Cached Basic Auth credentials auto-attached to HTML form POSTs — write-only
+  CSRF against REST APIs without cookie sessions.
+- GraphQL mutations cookie-authenticated without per-request tokens = direct
+  vulnerability.
+- CSRF protection must be consistent across all session-sharing endpoints —
+  alternate paths, old API versions, mobile endpoints, forwarding endpoints all
+  bypass when only primary endpoints hardened.

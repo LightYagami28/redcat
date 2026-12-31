@@ -2,14 +2,22 @@
 
 ## Overview
 
-Cookie bombing is client-side DoS where attacker causes victim's browser to accumulate oversized cookies on target domain, causing server to reject all subsequent requests with 400 Bad Request. Requires server endpoint that reflects query parameter value directly into `Set-Cookie`. When cookie `Domain` scope is root domain (`.target.example.com`), attack cascades to all subdomains, making entire application inaccessible until victim manually clears cookies.
+Cookie bombing is client-side DoS where attacker causes victim's browser to
+accumulate oversized cookies on target domain, causing server to reject all
+subsequent requests with 400 Bad Request. Requires server endpoint that reflects
+query parameter value directly into `Set-Cookie`. When cookie `Domain` scope is
+root domain (`.target.example.com`), attack cascades to all subdomains, making
+entire application inaccessible until victim manually clears cookies.
 
 ## Indicators of Vulnerability
 
 - GET/POST parameter value appears verbatim in `Set-Cookie` response header
-- Cookie `Domain` attribute is root domain (`.target.example.com`), not specific subdomain
-- No server-side validation or length cap on parameter before writing to cookie value
-- Parameter undocumented or not visible in UI (discoverable via param brute-forcing)
+- Cookie `Domain` attribute is root domain (`.target.example.com`), not specific
+  subdomain
+- No server-side validation or length cap on parameter before writing to cookie
+  value
+- Parameter undocumented or not visible in UI (discoverable via param
+  brute-forcing)
 - Server returns 400 when `Cookie` request header exceeds its size limit
 
 ## Exploitation Methodology
@@ -161,9 +169,17 @@ curl -b /tmp/bomb_cookies.txt -si "https://admin.target.example.com/" | head -5
 
 ## Key Takeaways
 
-- Cookie bombing exploitable whenever server reflects user-controlled param into `Set-Cookie` without length validation. Caido ParamFinder is primary discovery tool.
-- `Domain=.target.example.com` (leading dot = wildcard) makes attack domain-wide — every subdomain impacted.
-- Browsers enforce ~4 KB per-cookie and ~50–80 per-domain limits; saturating either pushes `Cookie` header beyond server limits (~8–16 KB).
-- Persistent for victim's browser session — standard page refresh doesn't help; must manually clear cookies.
-- Deliverable remotely via crafted link or page — effective for targeted lockout of specific accounts.
-- Mitigation: cap parameter length before writing to `Set-Cookie`; reject inbound requests with `Cookie` header above configured limit; avoid using GET params to control persistent cookie state.
+- Cookie bombing exploitable whenever server reflects user-controlled param into
+  `Set-Cookie` without length validation. Caido ParamFinder is primary discovery
+  tool.
+- `Domain=.target.example.com` (leading dot = wildcard) makes attack domain-wide
+  — every subdomain impacted.
+- Browsers enforce ~4 KB per-cookie and ~50–80 per-domain limits; saturating
+  either pushes `Cookie` header beyond server limits (~8–16 KB).
+- Persistent for victim's browser session — standard page refresh doesn't help;
+  must manually clear cookies.
+- Deliverable remotely via crafted link or page — effective for targeted lockout
+  of specific accounts.
+- Mitigation: cap parameter length before writing to `Set-Cookie`; reject
+  inbound requests with `Cookie` header above configured limit; avoid using GET
+  params to control persistent cookie state.

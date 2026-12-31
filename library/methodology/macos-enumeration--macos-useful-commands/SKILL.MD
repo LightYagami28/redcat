@@ -7,7 +7,8 @@ description: macOS system enumeration, information gathering, and troubleshootin
 
 **Google how to solve the problem before giving up.**
 
-A comprehensive guide to macOS system commands for enumeration, troubleshooting, and administration.
+A comprehensive guide to macOS system commands for enumeration, troubleshooting,
+and administration.
 
 ## Quick Start
 
@@ -319,4 +320,5 @@ id
 
 - **MacPEAS**: https://github.com/carlospolop/PEASS-ng/tree/master/macOS/PEAS
 - **SwiftBelt**: https://github.com/cedowens/SwiftBelt
-- **Metasploit OSX Enumeration**: https://github.com/rapid7/metasploit-framework/blob/master/modules/post/osx/gather/enum_osx.rb
+- **Metasploit OSX Enumeration**:
+  https://github.com/rapid7/metasploit-framework/blob/master/modules/post/osx/gather/enum_osx.rb

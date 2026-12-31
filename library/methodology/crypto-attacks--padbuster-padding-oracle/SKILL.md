@@ -10,13 +10,15 @@ metadata:
 
 **放弃之前，先谷歌一下如何解决这个问题。**
 
-PadBuster 是 Padding Oracle 攻击的自动化工具。核心能力：**自动解密 CBC 密文** + **伪造任意明文的合法密文** + **支持多种编码**。
+PadBuster 是 Padding Oracle 攻击的自动化工具。核心能力：**自动解密 CBC 密文** + **伪造任意明文的合法密文** +
+**支持多种编码**。
 
 项目地址：<https://github.com/AonCyberLabs/PadBuster>
 
 ## 漏洞原理
 
-Padding Oracle 漏洞出现在使用 CBC 模式块加密（AES-CBC/DES-CBC）的应用中，当应用对 padding 错误和其他错误返回不同响应时，攻击者可逐字节还原明文或构造任意密文。
+Padding Oracle 漏洞出现在使用 CBC 模式块加密（AES-CBC/DES-CBC）的应用中，当应用对 padding
+错误和其他错误返回不同响应时，攻击者可逐字节还原明文或构造任意密文。
 
 ## Phase 1: 解密模式
 

@@ -2,7 +2,12 @@
 
 ## Overview
 
-Modern web apps use API responses to control client-side rendering — which features to show, which menus to display, which actions to enable. Tampering with these responses via proxy match & replace reveals hidden features. Each discovered feature represents new attack surface: undocumented API endpoints, admin functionality, premium features, unreleased capabilities with potentially weaker security hardening.
+Modern web apps use API responses to control client-side rendering — which
+features to show, which menus to display, which actions to enable. Tampering
+with these responses via proxy match & replace reveals hidden features. Each
+discovered feature represents new attack surface: undocumented API endpoints,
+admin functionality, premium features, unreleased capabilities with potentially
+weaker security hardening.
 
 ## Methodology
 
@@ -10,7 +15,8 @@ Modern web apps use API responses to control client-side rendering — which fea
 
 Before enabling any match & replace rules:
 
-1. Browse entire application; document all visible pages, menus, buttons, API endpoints
+1. Browse entire application; document all visible pages, menus, buttons, API
+   endpoints
 2. Save representative API responses, particularly:
 
 - User profile/settings endpoints (role, permissions, feature flags)
@@ -117,7 +123,8 @@ GET /api/config HTTP/1.1
 }
 ```
 
-Flip each to `true` — reveals UI and endpoints. Unreleased features (`newUI`) often less tested and may contain vulnerabilities.
+Flip each to `true` — reveals UI and endpoints. Unreleased features (`newUI`)
+often less tested and may contain vulnerabilities.
 
 ### Role-Gated UI Components
 
@@ -129,7 +136,8 @@ Flip each to `true` — reveals UI and endpoints. Unreleased features (`newUI`) 
 <div *ngIf="isAdmin">Admin Controls</div>
 ```
 
-Tampering role/flag causes these components to render, revealing API dependencies.
+Tampering role/flag causes these components to render, revealing API
+dependencies.
 
 ### A/B Test Flags
 
@@ -143,7 +151,8 @@ Tampering role/flag causes these components to render, revealing API dependencie
 }
 ```
 
-Changing `"control"` to `"treatment"` reveals treatment variant with potentially different, less hardened API endpoints.
+Changing `"control"` to `"treatment"` reveals treatment variant with potentially
+different, less hardened API endpoints.
 
 ### Beta Feature Toggles
 
@@ -168,14 +177,22 @@ For each discovered endpoint, test:
 
 1. **Authorization** — Does endpoint check actual role/permissions server-side?
 2. **Authentication** — Does endpoint require any authentication?
-3. **Input validation** — Do new endpoints have same validation rigor as established ones?
+3. **Input validation** — Do new endpoints have same validation rigor as
+   established ones?
 4. **Rate limiting** — Are new/beta endpoints rate-limited?
-5. **Data exposure** — Do admin endpoints expose sensitive data to regular users?
+5. **Data exposure** — Do admin endpoints expose sensitive data to regular
+   users?
 
 ## Key Takeaways
 
-- Hidden features not truly hidden — client-side code to render them is shipped to every user; only API response data controls visibility
-- Configuration and user profile endpoints are highest-yield tampering targets — they control most UI state
-- Unreleased and beta features are most valuable discoveries — often weaker security controls
-- Discovery phase (finding new endpoints via UI changes) is separate from exploitation phase (testing those endpoints for actual authorization flaws)
-- Always document complete chain: which field tampered → which UI element appeared → which API endpoint called → whether server-side authorization exists
+- Hidden features not truly hidden — client-side code to render them is shipped
+  to every user; only API response data controls visibility
+- Configuration and user profile endpoints are highest-yield tampering targets —
+  they control most UI state
+- Unreleased and beta features are most valuable discoveries — often weaker
+  security controls
+- Discovery phase (finding new endpoints via UI changes) is separate from
+  exploitation phase (testing those endpoints for actual authorization flaws)
+- Always document complete chain: which field tampered → which UI element
+  appeared → which API endpoint called → whether server-side authorization
+  exists

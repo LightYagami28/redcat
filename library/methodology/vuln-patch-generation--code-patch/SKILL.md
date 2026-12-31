@@ -5,11 +5,15 @@ description: "Automated vulnerability patch generation methodology. Given vulner
 
 # Code Patch Methodology
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Overview
 
-This methodology produces secure patches for vulnerable code found during white-box code review. Every fix must be:
+This methodology produces secure patches for vulnerable code found during
+white-box code review. Every fix must be:
 
 1. **Minimal** — change only the vulnerable lines, nothing else
 2. **Correct** — eliminates the vulnerability without breaking functionality
@@ -296,7 +300,12 @@ Low. Parameterized query is the standard ORM pattern; behavior identical for leg
 
 ## Related Skills
 
-- `code-review` — the upstream audit that locates the vulnerable sink and vuln class this skill then patches.
-- `/patch` command — the slash entry point that drives this methodology (`/patch [file:line] [--lang py|js|java|go|rb|php|rs]`).
-- `hunt-sqli`, `hunt-xss`, `hunt-ssrf`, `hunt-rce`, `hunt-idor`, `hunt-deserialization` — class-specific exploitation skills; confirm impact there before patching to avoid over- or under-fixing.
-- `report-writing` — pair the patch with a finding report so the fix and its before/after diff land in the submission.
+- `code-review` — the upstream audit that locates the vulnerable sink and vuln
+  class this skill then patches.
+- `/patch` command — the slash entry point that drives this methodology (`/patch
+  [file:line] [--lang py|js|java|go|rb|php|rs]`).
+- `hunt-sqli`, `hunt-xss`, `hunt-ssrf`, `hunt-rce`, `hunt-idor`,
+  `hunt-deserialization` — class-specific exploitation skills; confirm impact
+  there before patching to avoid over- or under-fixing.
+- `report-writing` — pair the patch with a finding report so the fix and its
+  before/after diff land in the submission.

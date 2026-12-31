@@ -1,6 +1,7 @@
 # Sensitive Data Tracking Reference
 
-Track and document all credentials, tokens, API keys, and sensitive data discovered during HackerOne testing.
+Track and document all credentials, tokens, API keys, and sensitive data
+discovered during HackerOne testing.
 
 ## Data Categories
 
@@ -43,7 +44,9 @@ Each engagement produces a `sensitive_data_metadata.json`:
 }
 ```
 
-Each item in a category array contains: `type`, `location`, `finding_id`, `discovered_date`, `data` (redacted), `evidence` (file refs), `impact_assessment` (severity, scope), `remediation`, `status`.
+Each item in a category array contains: `type`, `location`, `finding_id`,
+`discovered_date`, `data` (redacted), `evidence` (file refs),
+`impact_assessment` (severity, scope), `remediation`, `status`.
 
 ## Detection Patterns
 
@@ -111,7 +114,8 @@ PII_PATTERNS = {
 | Phone/Email | `[REDACTED]` |
 | Database hosts | `[REDACTED]` |
 
-**Safe to show**: Key ID/fingerprint, last 4 chars, key type/algorithm, scope/permissions, account type.
+**Safe to show**: Key ID/fingerprint, last 4 chars, key type/algorithm,
+scope/permissions, account type.
 
 ## Tracker API
 
@@ -134,6 +138,9 @@ tracker.export_summary()  # -> sensitive_data_report.md + sensitive_data_metadat
 
 ## Compliance Notes
 
-- **GDPR**: Document all personal data accessed. Notify supervisory authority within 72 hours if high risk. Notify affected individuals.
-- **CCPA**: Document California resident data accessed. Provide right to access/delete. File breach notification if applicable.
-- **General**: Minimize PII in reports. Secure all data during testing. Follow responsible disclosure practices.
+- **GDPR**: Document all personal data accessed. Notify supervisory authority
+  within 72 hours if high risk. Notify affected individuals.
+- **CCPA**: Document California resident data accessed. Provide right to
+  access/delete. File breach notification if applicable.
+- **General**: Minimize PII in reports. Secure all data during testing. Follow
+  responsible disclosure practices.

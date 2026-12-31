@@ -45,17 +45,35 @@ severity_boost:
 
 # T1056.002 GUI Input Capture
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > **Sub-technique of:** T1056
 
 ## High-Level Description
 
-Adversaries may mimic common operating system GUI components to prompt users for credentials with a seemingly legitimate prompt. When programs are executed that need additional privileges than are present in the current user context, it is common for the operating system to prompt the user for proper credentials to authorize the elevated privileges for the task (ex: Bypass User Account Control).
+Adversaries may mimic common operating system GUI components to prompt users for
+credentials with a seemingly legitimate prompt. When programs are executed that
+need additional privileges than are present in the current user context, it is
+common for the operating system to prompt the user for proper credentials to
+authorize the elevated privileges for the task (ex: Bypass User Account
+Control).
 
-Adversaries may mimic this functionality to prompt users for credentials with a seemingly legitimate prompt for a number of reasons that mimic normal usage, such as a fake installer requiring additional access or a fake malware removal suite. This type of prompt can be used to collect credentials via various languages such as AppleScript and PowerShell. On Linux systems adversaries may launch dialog boxes prompting users for credentials from malicious shell scripts or the command line (i.e. Unix Shell).
+Adversaries may mimic this functionality to prompt users for credentials with a
+seemingly legitimate prompt for a number of reasons that mimic normal usage,
+such as a fake installer requiring additional access or a fake malware removal
+suite. This type of prompt can be used to collect credentials via various
+languages such as AppleScript and PowerShell. On Linux systems adversaries may
+launch dialog boxes prompting users for credentials from malicious shell scripts
+or the command line (i.e. Unix Shell).
 
-Adversaries may also mimic common software authentication requests, such as those from browsers or email clients. This may also be paired with user activity monitoring (i.e., Browser Information Discovery and/or Application Window Discovery) to spoof prompts when users are naturally accessing sensitive sites/data.
+Adversaries may also mimic common software authentication requests, such as
+those from browsers or email clients. This may also be paired with user activity
+monitoring (i.e., Browser Information Discovery and/or Application Window
+Discovery) to spoof prompts when users are naturally accessing sensitive
+sites/data.
 
 ## Kill Chain Phase
 
@@ -66,7 +84,8 @@ Adversaries may also mimic common software authentication requests, such as thos
 
 ## What to Check
 
-- [ ] Identify if GUI Input Capture technique is applicable to target environment
+- [ ] Identify if GUI Input Capture technique is applicable to target
+  environment
 - [ ] Check macOS systems for indicators of GUI Input Capture
 - [ ] Check Windows systems for indicators of GUI Input Capture
 - [ ] Check Linux systems for indicators of GUI Input Capture
@@ -77,12 +96,15 @@ Adversaries may also mimic common software authentication requests, such as thos
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: AppleScript - Prompt User for Password
 
 Prompt User for Password (Local Phishing)
-Reference: <http://fuzzynop.blogspot.com/2014/10/osascript-for-local-phishing.html>
+Reference:
+<http://fuzzynop.blogspot.com/2014/10/osascript-for-local-phishing.html>
 
 **Supported Platforms:** macos
 
@@ -92,7 +114,8 @@ osascript -e 'tell app "System Preferences" to activate' -e 'tell app "System Pr
 
 ### Atomic Test 2: PowerShell - Prompt User for Password
 
-Prompt User for Password (Local Phishing) as seen in Stitch RAT. Upon execution, a window will appear for the user to enter their credentials.
+Prompt User for Password (Local Phishing) as seen in Stitch RAT. Upon execution,
+a window will appear for the user to enter their credentials.
 
 Reference: <https://github.com/nathanlopez/Stitch/blob/master/PyLib/askpass.py>
 
@@ -107,7 +130,8 @@ write-warning $cred.GetNetworkCredential().Password
 
 ### Atomic Test 3: AppleScript - Spoofing a credential prompt using osascript
 
-Prompt user for password without requiring permissions to send Apple events to System Settings.
+Prompt user for password without requiring permissions to send Apple events to
+System Settings.
 <https://embracethered.com/blog/posts/2021/spoofing-credential-dialogs/>
 
 **Supported Platforms:** macos
@@ -121,17 +145,24 @@ echo $PWD_SPOOF
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to GUI Input Capture by examining the target platforms (macOS, Windows, Linux).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to GUI Input Capture by examining the target platforms (macOS,
+   Windows, Linux).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1056.002 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1056.002 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1017 User Training
 
-Use user training as a way to bring awareness and raise suspicion for potentially malicious events and dialog boxes (ex: Office documents prompting for credentials).
+Use user training as a way to bring awareness and raise suspicion for
+potentially malicious events and dialog boxes (ex: Office documents prompting
+for credentials).
 
 ## Detection
 
@@ -151,10 +182,16 @@ Use user training as a way to bring awareness and raise suspicion for potentiall
 
 ## References
 
-- [LogRhythm Do You Trust Oct 2014](https://logrhythm.com/blog/do-you-trust-your-computer/)
-- [Spoofing credential dialogs](https://embracethered.com/blog/posts/2021/spoofing-credential-dialogs/)
-- [OSX Keydnap malware](https://www.welivesecurity.com/2016/07/06/new-osxkeydnap-malware-hungry-credentials/)
-- [Enigma Phishing for Credentials Jan 2015](https://enigma0x3.net/2015/01/21/phishing-for-credentials-if-you-want-it-just-ask/)
-- [OSX Malware Exploits MacKeeper](https://baesystemsai.blogspot.com/2015/06/new-mac-os-malware-exploits-mackeeper.html)
-- [Atomic Red Team - T1056.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1056.002)
+- [LogRhythm Do You Trust Oct
+  2014](https://logrhythm.com/blog/do-you-trust-your-computer/)
+- [Spoofing credential
+  dialogs](https://embracethered.com/blog/posts/2021/spoofing-credential-dialogs/)
+- [OSX Keydnap
+  malware](https://www.welivesecurity.com/2016/07/06/new-osxkeydnap-malware-hungry-credentials/)
+- [Enigma Phishing for Credentials Jan
+  2015](https://enigma0x3.net/2015/01/21/phishing-for-credentials-if-you-want-it-just-ask/)
+- [OSX Malware Exploits
+  MacKeeper](https://baesystemsai.blogspot.com/2015/06/new-mac-os-malware-exploits-mackeeper.html)
+- [Atomic Red Team -
+  T1056.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1056.002)
 - [MITRE ATT&CK - T1056.002](https://attack.mitre.org/techniques/T1056/002)

@@ -7,7 +7,8 @@ description: Hunt directory traversal and archive traversal (ZipSlip/TarSlip) fr
 
 ## Find sinks
 
-- `open(user_path)`, `send_file(user_path)`, file download endpoints, archive extraction APIs.
+- `open(user_path)`, `send_file(user_path)`, file download endpoints, archive
+  extraction APIs.
 
 ## Probe payload classes
 
@@ -23,4 +24,5 @@ description: Hunt directory traversal and archive traversal (ZipSlip/TarSlip) fr
 
 ## Validation
 
-Confirm unauthorized file read/write outside allowed directory with positive and negative controls.
+Confirm unauthorized file read/write outside allowed directory with positive and
+negative controls.

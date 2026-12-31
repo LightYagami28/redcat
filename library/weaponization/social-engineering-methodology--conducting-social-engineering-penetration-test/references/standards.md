@@ -2,8 +2,10 @@
 
 ## Frameworks
 
-- PTES Social Engineering Section: <http://www.pentest-standard.org/index.php/Social_Engineering>
-- NIST SP 800-50: Building an Information Technology Security Awareness and Training Program
+- PTES Social Engineering Section:
+  <http://www.pentest-standard.org/index.php/Social_Engineering>
+- NIST SP 800-50: Building an Information Technology Security Awareness and
+  Training Program
 - SANS Security Awareness Maturity Model
 - MITRE ATT&CK Initial Access: <https://attack.mitre.org/tactics/TA0001/>
 

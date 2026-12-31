@@ -12,11 +12,15 @@
 - Forms found: `0`
 - ZAP alerts: `39`
 
-This run is a low-risk authorized assessment. It performs same-origin crawling, browser screenshots, request/form inventory, security-header review, and optional ZAP spider/passive alert collection. It does not run destructive payloads, web shells, password spraying, or ZAP active scan.
+This run is a low-risk authorized assessment. It performs same-origin crawling,
+browser screenshots, request/form inventory, security-header review, and
+optional ZAP spider/passive alert collection. It does not run destructive
+payloads, web shells, password spraying, or ZAP active scan.
 
 ## Scope And Authorization
 
-- The operator supplied `--authorized` for this local or explicitly authorized target.
+- The operator supplied `--authorized` for this local or explicitly authorized
+  target.
 - Requests were constrained to the target origin.
 - Active exploitation and destructive tests were not performed by this helper.
 
@@ -26,7 +30,8 @@ This run is a low-risk authorized assessment. It performs same-origin crawling, 
 - Status: `200`
 - Server: `None`
 - Content-Type: `text/html; charset=UTF-8`
-- Missing security headers: `content-security-policy, referrer-policy, permissions-policy, strict-transport-security`
+- Missing security headers: `content-security-policy, referrer-policy,
+  permissions-policy, strict-transport-security`
 
 Security headers observed:
 
@@ -151,7 +156,8 @@ Security headers observed:
 - Confidence: `Medium`
 - URL: `http://127.0.0.1:3000/chunk-PX7UKXVL.js`
 - Evidence: `Access-Control-Allow-Origin: *`
-- Description: Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.
+- Description: Web browser data loading may be possible, due to a Cross Origin
+  Resource Sharing (CORS) misconfiguration on the web server.
 
 ### Content Security Policy (CSP) Header Not Set
 
@@ -159,7 +165,13 @@ Security headers observed:
 - Confidence: `High`
 - URL: `http://127.0.0.1:3000/sitemap.xml`
 - Evidence: ``
-- Description: Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page — covered types are JavaScript, CSS, HTML frames, fo
+- Description: Content Security Policy (CSP) is an added layer of security that
+  helps to detect and mitigate certain types of attacks, including Cross Site
+  Scripting (XSS) and data injection attacks. These attacks are used for
+  everything from data theft to site defacement or distribution of malware. CSP
+  provides a set of standard HTTP headers that allow website owners to declare
+  approved sources of content that browsers should be allowed to load on that
+  page — covered types are JavaScript, CSS, HTML frames, fo
 
 ### Content Security Policy (CSP) Header Not Set
 
@@ -167,7 +179,13 @@ Security headers observed:
 - Confidence: `High`
 - URL: `http://127.0.0.1:3000/`
 - Evidence: ``
-- Description: Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page — covered types are JavaScript, CSS, HTML frames, fo
+- Description: Content Security Policy (CSP) is an added layer of security that
+  helps to detect and mitigate certain types of attacks, including Cross Site
+  Scripting (XSS) and data injection attacks. These attacks are used for
+  everything from data theft to site defacement or distribution of malware. CSP
+  provides a set of standard HTTP headers that allow website owners to declare
+  approved sources of content that browsers should be allowed to load on that
+  page — covered types are JavaScript, CSS, HTML frames, fo
 
 ### Cross-Domain Misconfiguration
 
@@ -175,7 +193,8 @@ Security headers observed:
 - Confidence: `Medium`
 - URL: `http://127.0.0.1:3000/chunk-EMJTEAHL.js`
 - Evidence: `Access-Control-Allow-Origin: *`
-- Description: Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.
+- Description: Web browser data loading may be possible, due to a Cross Origin
+  Resource Sharing (CORS) misconfiguration on the web server.
 
 ### Cross-Domain Misconfiguration
 
@@ -183,7 +202,8 @@ Security headers observed:
 - Confidence: `Medium`
 - URL: `http://127.0.0.1:3000/assets/public/favicon_js.ico`
 - Evidence: `Access-Control-Allow-Origin: *`
-- Description: Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.
+- Description: Web browser data loading may be possible, due to a Cross Origin
+  Resource Sharing (CORS) misconfiguration on the web server.
 
 ### Cross-Domain Misconfiguration
 
@@ -191,7 +211,8 @@ Security headers observed:
 - Confidence: `Medium`
 - URL: `http://127.0.0.1:3000/chunk-B3RFAYKZ.js`
 - Evidence: `Access-Control-Allow-Origin: *`
-- Description: Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.
+- Description: Web browser data loading may be possible, due to a Cross Origin
+  Resource Sharing (CORS) misconfiguration on the web server.
 
 ### Cross-Domain Misconfiguration
 
@@ -199,7 +220,8 @@ Security headers observed:
 - Confidence: `Medium`
 - URL: `http://127.0.0.1:3000/chunk-Y3BEW76R.js`
 - Evidence: `Access-Control-Allow-Origin: *`
-- Description: Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.
+- Description: Web browser data loading may be possible, due to a Cross Origin
+  Resource Sharing (CORS) misconfiguration on the web server.
 
 ### Cross-Domain Misconfiguration
 
@@ -207,7 +229,8 @@ Security headers observed:
 - Confidence: `Medium`
 - URL: `http://127.0.0.1:3000/polyfills.js`
 - Evidence: `Access-Control-Allow-Origin: *`
-- Description: Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.
+- Description: Web browser data loading may be possible, due to a Cross Origin
+  Resource Sharing (CORS) misconfiguration on the web server.
 
 ### Cross-Domain Misconfiguration
 
@@ -215,7 +238,8 @@ Security headers observed:
 - Confidence: `Medium`
 - URL: `http://127.0.0.1:3000/chunk-KI34UYIE.js`
 - Evidence: `Access-Control-Allow-Origin: *`
-- Description: Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.
+- Description: Web browser data loading may be possible, due to a Cross Origin
+  Resource Sharing (CORS) misconfiguration on the web server.
 
 ### Cross-Domain Misconfiguration
 
@@ -223,7 +247,8 @@ Security headers observed:
 - Confidence: `Medium`
 - URL: `http://127.0.0.1:3000/chunk-UNFVUBM2.js`
 - Evidence: `Access-Control-Allow-Origin: *`
-- Description: Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.
+- Description: Web browser data loading may be possible, due to a Cross Origin
+  Resource Sharing (CORS) misconfiguration on the web server.
 
 ### Cross-Domain Misconfiguration
 
@@ -231,7 +256,8 @@ Security headers observed:
 - Confidence: `Medium`
 - URL: `http://127.0.0.1:3000/chunk-R7LX7FKI.js`
 - Evidence: `Access-Control-Allow-Origin: *`
-- Description: Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.
+- Description: Web browser data loading may be possible, due to a Cross Origin
+  Resource Sharing (CORS) misconfiguration on the web server.
 
 ### Cross-Domain Misconfiguration
 
@@ -239,7 +265,8 @@ Security headers observed:
 - Confidence: `Medium`
 - URL: `http://127.0.0.1:3000/scripts.js`
 - Evidence: `Access-Control-Allow-Origin: *`
-- Description: Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.
+- Description: Web browser data loading may be possible, due to a Cross Origin
+  Resource Sharing (CORS) misconfiguration on the web server.
 
 ### Cross-Domain Misconfiguration
 
@@ -247,7 +274,8 @@ Security headers observed:
 - Confidence: `Medium`
 - URL: `http://127.0.0.1:3000/robots.txt`
 - Evidence: `Access-Control-Allow-Origin: *`
-- Description: Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.
+- Description: Web browser data loading may be possible, due to a Cross Origin
+  Resource Sharing (CORS) misconfiguration on the web server.
 
 ### Cross-Domain Misconfiguration
 
@@ -255,7 +283,8 @@ Security headers observed:
 - Confidence: `Medium`
 - URL: `http://127.0.0.1:3000/chunk-KD3CNUZG.js`
 - Evidence: `Access-Control-Allow-Origin: *`
-- Description: Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.
+- Description: Web browser data loading may be possible, due to a Cross Origin
+  Resource Sharing (CORS) misconfiguration on the web server.
 
 ### Cross-Domain Misconfiguration
 
@@ -263,7 +292,8 @@ Security headers observed:
 - Confidence: `Medium`
 - URL: `http://127.0.0.1:3000/chunk-7U6P4YGV.js`
 - Evidence: `Access-Control-Allow-Origin: *`
-- Description: Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.
+- Description: Web browser data loading may be possible, due to a Cross Origin
+  Resource Sharing (CORS) misconfiguration on the web server.
 
 ### Cross-Domain Misconfiguration
 
@@ -271,7 +301,8 @@ Security headers observed:
 - Confidence: `Medium`
 - URL: `http://127.0.0.1:3000/styles.css`
 - Evidence: `Access-Control-Allow-Origin: *`
-- Description: Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.
+- Description: Web browser data loading may be possible, due to a Cross Origin
+  Resource Sharing (CORS) misconfiguration on the web server.
 
 ### Cross-Domain Misconfiguration
 
@@ -279,7 +310,8 @@ Security headers observed:
 - Confidence: `Medium`
 - URL: `http://127.0.0.1:3000/chunk-6RWMKLEX.js`
 - Evidence: `Access-Control-Allow-Origin: *`
-- Description: Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.
+- Description: Web browser data loading may be possible, due to a Cross Origin
+  Resource Sharing (CORS) misconfiguration on the web server.
 
 ### Cross-Domain Misconfiguration
 
@@ -287,7 +319,8 @@ Security headers observed:
 - Confidence: `Medium`
 - URL: `http://127.0.0.1:3000/sitemap.xml`
 - Evidence: `Access-Control-Allow-Origin: *`
-- Description: Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.
+- Description: Web browser data loading may be possible, due to a Cross Origin
+  Resource Sharing (CORS) misconfiguration on the web server.
 
 ### Cross-Domain Misconfiguration
 
@@ -295,7 +328,8 @@ Security headers observed:
 - Confidence: `Medium`
 - URL: `http://127.0.0.1:3000/`
 - Evidence: `Access-Control-Allow-Origin: *`
-- Description: Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.
+- Description: Web browser data loading may be possible, due to a Cross Origin
+  Resource Sharing (CORS) misconfiguration on the web server.
 
 ### Modern Web Application
 
@@ -307,7 +341,9 @@ Security headers observed:
       window.cookieconsent.initialise({
         "palette": {
           "popup": { "background": "var(--theme-primary)", "text": "var(--them`
-- Description: The application appears to be a modern web application. If you need to explore it automatically then the Ajax Spider may well be more effective than the standard one.
+- Description: The application appears to be a modern web application. If you
+  need to explore it automatically then the Ajax Spider may well be more
+  effective than the standard one.
 
 ### Modern Web Application
 
@@ -319,7 +355,9 @@ Security headers observed:
       window.cookieconsent.initialise({
         "palette": {
           "popup": { "background": "var(--theme-primary)", "text": "var(--them`
-- Description: The application appears to be a modern web application. If you need to explore it automatically then the Ajax Spider may well be more effective than the standard one.
+- Description: The application appears to be a modern web application. If you
+  need to explore it automatically then the Ajax Spider may well be more
+  effective than the standard one.
 
 ### Timestamp Disclosure - Unix
 
@@ -395,16 +433,20 @@ Security headers observed:
 
 ## Findings Triage
 
-- `Confirmed`: none from this helper alone; confirmation requires targeted reproduction.
-- `Likely/Possible`: ZAP passive alerts and missing headers should be reviewed and verified.
+- `Confirmed`: none from this helper alone; confirmation requires targeted
+  reproduction.
+- `Likely/Possible`: ZAP passive alerts and missing headers should be reviewed
+  and verified.
 - `Informational`: crawl inventory, forms, scripts, and screenshots.
 
 ## Recommended Next Steps
 
 1. Review the form/API inventory and choose specific vulnerability hypotheses.
 2. Confirm each ZAP passive alert manually or with a targeted harness.
-3. Enable safe active tests only after explicit authorization and rate limits are set.
-4. Add authenticated browser state if the application has login-only functionality.
+3. Enable safe active tests only after explicit authorization and rate limits
+   are set.
+4. Add authenticated browser state if the application has login-only
+   functionality.
 
 ## Artifacts
 
@@ -415,6 +457,9 @@ Security headers observed:
 ## Limitations
 
 - This helper is not a full penetration test by itself.
-- It does not bypass authentication, solve CAPTCHA/MFA, or infer business-logic vulnerabilities.
-- It does not run ZAP active scan, password attacks, destructive file upload tests, command execution, or persistence.
-- Single-page applications may require deeper scripted navigation for complete coverage.
+- It does not bypass authentication, solve CAPTCHA/MFA, or infer business-logic
+  vulnerabilities.
+- It does not run ZAP active scan, password attacks, destructive file upload
+  tests, command execution, or persistence.
+- Single-page applications may require deeper scripted navigation for complete
+  coverage.

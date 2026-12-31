@@ -52,15 +52,26 @@ severity_boost:
 
 # T1070.009 Clear Persistence
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 > **Sub-technique of:** T1070
 
 ## High-Level Description
 
-Adversaries may clear artifacts associated with previously established persistence on a host system to remove evidence of their activity. This may involve various actions, such as removing services, deleting executables, Modify Registry, Plist File Modification, or other methods of cleanup to prevent defenders from collecting evidence of their persistent presence. Adversaries may also delete accounts previously created to maintain persistence (i.e. Create Account).
+Adversaries may clear artifacts associated with previously established
+persistence on a host system to remove evidence of their activity. This may
+involve various actions, such as removing services, deleting executables, Modify
+Registry, Plist File Modification, or other methods of cleanup to prevent
+defenders from collecting evidence of their persistent presence. Adversaries may
+also delete accounts previously created to maintain persistence (i.e. Create
+Account).
 
-In some instances, artifacts of persistence may also be removed once an adversary’s persistence is executed in order to prevent errors with the new instance of the malware.
+In some instances, artifacts of persistence may also be removed once an
+adversary’s persistence is executed in order to prevent errors with the new
+instance of the malware.
 
 ## Kill Chain Phase
 
@@ -70,7 +81,8 @@ In some instances, artifacts of persistence may also be removed once an adversar
 
 ## What to Check
 
-- [ ] Identify if Clear Persistence technique is applicable to target environment
+- [ ] Identify if Clear Persistence technique is applicable to target
+  environment
 - [ ] Check ESXi systems for indicators of Clear Persistence
 - [ ] Check Linux systems for indicators of Clear Persistence
 - [ ] Check Windows systems for indicators of Clear Persistence
@@ -81,11 +93,16 @@ In some instances, artifacts of persistence may also be removed once an adversar
 
 ### Manual Testing
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Clear Persistence by examining the target platforms (ESXi, Linux, Windows).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Clear Persistence by examining the target platforms (ESXi,
+   Linux, Windows).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1070.009 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1070.009 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 > **Note**: No Atomic Red Team tests available for this technique. See [Atomic Red Team GitHub](https://github.com/redcanaryco/atomic-red-team) for updates.
 
@@ -93,11 +110,16 @@ In some instances, artifacts of persistence may also be removed once an adversar
 
 ### M1022 Restrict File and Directory Permissions
 
-Protect generated event files that are stored locally with proper permissions and authentication and limit opportunities for adversaries to increase privileges by preventing Privilege Escalation opportunities.
+Protect generated event files that are stored locally with proper permissions
+and authentication and limit opportunities for adversaries to increase
+privileges by preventing Privilege Escalation opportunities.
 
 ### M1029 Remote Data Storage
 
-Automatically forward events to a log server or data repository to prevent conditions in which the adversary can locate and manipulate data on the local system. When possible, minimize time delay on event reporting to avoid prolonged storage on the local system.
+Automatically forward events to a log server or data repository to prevent
+conditions in which the adversary can locate and manipulate data on the local
+system. When possible, minimize time delay on event reporting to avoid prolonged
+storage on the local system.
 
 ## Detection
 
@@ -117,8 +139,12 @@ Automatically forward events to a log server or data repository to prevent condi
 
 ## References
 
-- [Cylance Dust Storm](https://s7d2.scene7.com/is/content/cylance/prod/cylance-web/en-us/resources/knowledge-center/resource-library/reports/Op_Dust_Storm_Report.pdf)
-- [Talos - Cisco Attack 2022](https://blog.talosintelligence.com/recent-cyber-attack/)
-- [NCC Group Team9 June 2020](https://research.nccgroup.com/2020/06/02/in-depth-analysis-of-the-new-team9-malware-family/)
-- [Atomic Red Team - T1070.009](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1070.009)
+- [Cylance Dust
+  Storm](https://s7d2.scene7.com/is/content/cylance/prod/cylance-web/en-us/resources/knowledge-center/resource-library/reports/Op_Dust_Storm_Report.pdf)
+- [Talos - Cisco Attack
+  2022](https://blog.talosintelligence.com/recent-cyber-attack/)
+- [NCC Group Team9 June
+  2020](https://research.nccgroup.com/2020/06/02/in-depth-analysis-of-the-new-team9-malware-family/)
+- [Atomic Red Team -
+  T1070.009](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1070.009)
 - [MITRE ATT&CK - T1070.009](https://attack.mitre.org/techniques/T1070/009)

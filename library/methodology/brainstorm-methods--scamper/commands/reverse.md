@@ -1,10 +1,12 @@
 # REVERSE / REARRANGE
 
-Generate ideas by asking what can be flipped, reversed, reordered, or rearranged.
+Generate ideas by asking what can be flipped, reversed, reordered, or
+rearranged.
 
 ## Instructions
 
-Challenge the current sequence, direction, or arrangement. Consider opposites, inversions, and new orderings.
+Challenge the current sequence, direction, or arrangement. Consider opposites,
+inversions, and new orderings.
 
 ### Output Format
 

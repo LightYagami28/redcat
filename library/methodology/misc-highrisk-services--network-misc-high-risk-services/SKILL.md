@@ -15,7 +15,10 @@ review_status: peer_reviewed
 
 # Miscellaneous High-Risk Network Services
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Philosophy
 
@@ -68,7 +71,8 @@ nmap -sV -p 3632 --script distcc-cve2004-2687 <target>
 nc -vz <target> 3632
 ```
 
-If a script reports vulnerability, capture output and gate any command execution.
+If a script reports vulnerability, capture output and gate any command
+execution.
 Use only benign commands such as `id`/`hostname` if approved.
 
 ## Phase 4 — X11
@@ -149,11 +153,13 @@ file reads, command execution, or interactive sessions unless approved.
 
 Use this skill for quick odd-port triage. Then route:
 
-- AJP-backed web file disclosure → web file inclusion/upload skill plus hard gate.
+- AJP-backed web file disclosure → web file inclusion/upload skill plus hard
+  gate.
 - distcc command execution → hard gate before benign command proof.
 - X11/VNC interaction → remote-admin skill and privacy approval before viewing.
 - SVN/Git exposure → DevOps/admin console skill for repository handling.
-- R-services or legacy trust → password/lateral movement skills only if approved.
+- R-services or legacy trust → password/lateral movement skills only if
+  approved.
 
 ## Phase 11 — Source notes for future maintainers
 
@@ -176,9 +182,11 @@ frequent in real engagements, split it into a dedicated skill later.
 
 1. **Running `searchsploit` output blindly.** Public exploit matches are leads,
    not authorization.
-2. **Treating X11 as harmless.** Metadata checks can become privacy violations if
+2. **Treating X11 as harmless.** Metadata checks can become privacy violations
+   if
    you capture screens or keystrokes.
-3. **Pulling repository contents.** Listing proves exposure; checkout needs gate.
+3. **Pulling repository contents.** Listing proves exposure; checkout needs
+   gate.
 4. **Ignoring legacy trust boundaries.** R-services may depend on source IP and
    host trust; do not spoof or pivot without approval.
 5. **Overlooking zone exposure.** A service may be acceptable internally but a
@@ -193,7 +201,8 @@ production until hard-gated.
 
 ## Detection Note (Blue Team)
 
-Watch for AJP probes, distcc vulnerability scripts, X11 display queries, R-service
+Watch for AJP probes, distcc vulnerability scripts, X11 display queries,
+R-service
 lookups, SVN listing, HP/Check Point management access, odd-port scans, and
 `searchsploit`-style PoC signatures. Baseline which legacy services should exist
 and alert on exposure outside their intended subnets.

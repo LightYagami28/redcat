@@ -33,7 +33,8 @@ Transfer-Encoding: chunked
 G
 ```
 
-**Detection**: If backend times out, it's waiting for the "G" chunk → CL.TE confirmed.
+**Detection**: If backend times out, it's waiting for the "G" chunk → CL.TE
+confirmed.
 
 ### TE.CL (Transfer-Encoding wins front-end, Content-Length wins back-end)
 
@@ -155,7 +156,8 @@ Burp: POST / HTTP/1.1 (use single connection)
 **Timing check**:
 
 - Response in < 1s: back-end ignored Transfer-Encoding → CL.CL (not vulnerable)
-- Response in 5-7s: back-end waiting for next chunk (the "G") → **CL.TE VULNERABLE**
+- Response in 5-7s: back-end waiting for next chunk (the "G") → **CL.TE
+  VULNERABLE**
 - Immediate error: front-end rejected chunked encoding
 
 ### Step 3: Send TE.CL probe

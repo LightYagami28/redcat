@@ -2,12 +2,16 @@
 
 ## Overview
 
-Zip Slip = archive files (ZIP, TAR, JAR, WAR, H5P) contain `../` or `..\` filenames. App extracts server-side without verifying output path stays in destination → arbitrary file write → webshell RCE → P1.
+Zip Slip = archive files (ZIP, TAR, JAR, WAR, H5P) contain `../` or `..\`
+filenames. App extracts server-side without verifying output path stays in
+destination → arbitrary file write → webshell RCE → P1.
 
 Two failure modes:
 
-1. **Windows backslash bypass** — sanitization checks only forward-slash; misses `..\` sequences.
-2. **Path.clean() misconception** — `Path::clean()` normalizes separators only, doesn't validate destination.
+1. **Windows backslash bypass** — sanitization checks only forward-slash; misses
+   `..\` sequences.
+2. **Path.clean() misconception** — `Path::clean()` normalizes separators only,
+   doesn't validate destination.
 
 ---
 
@@ -40,7 +44,8 @@ if (preg_match('/(^[\._]|\/[\._])/', $fileName) !== 0) {
 
 `..\..\webroot\malicious.php` passes.
 
-Present in Drupal H5P module ≤2.0.0-alpha2 (fixed 7.x-1.51 / 2.0.0-alpha3, KIS-2022-06).
+Present in Drupal H5P module ≤2.0.0-alpha2 (fixed 7.x-1.51 / 2.0.0-alpha3,
+KIS-2022-06).
 
 **Craft malicious ZIP:**
 
@@ -95,7 +100,8 @@ tar.addfile(info, io.BytesIO(content))
 tar.close()
 ```
 
-Upload via Joomla admin (Extension installer, template upload, media manager) or third-party component that calls `Archive::extract()`.
+Upload via Joomla admin (Extension installer, template upload, media manager) or
+third-party component that calls `Archive::extract()`.
 
 ```bash
 curl "https://target.com/webshell.php?cmd=id"
@@ -114,8 +120,12 @@ curl "https://target.com/webshell.php?cmd=id"
 
 ## Key Takeaways
 
-- **`Path::clean()` is not security control.** Normalizes separators only. Use `realpath()` + compare against allowed base.
+- **`Path::clean()` is not security control.** Normalizes separators only. Use
+  `realpath()` + compare against allowed base.
 - **Forward-slash-only regex fails on Windows.** Sanitize both `/` and `\`.
 - **Tar > Zip risk for this class.** Tar stores full paths verbatim.
-- **Privilege requirement not mitigating for third-party.** Joomla core CVE-2022-23793 needs admin; third-party extensions calling `Archive::extract()` with user input may be unauth.
-- **Correct fix:** `realpath()` after construction + assert prefix is extraction dir before write.
+- **Privilege requirement not mitigating for third-party.** Joomla core
+  CVE-2022-23793 needs admin; third-party extensions calling
+  `Archive::extract()` with user input may be unauth.
+- **Correct fix:** `realpath()` after construction + assert prefix is extraction
+  dir before write.

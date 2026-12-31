@@ -5,21 +5,30 @@ disable-model-invocation: false
 ---
 Active hunting on: $ARGUMENTS
 
-ALL agents dispatched by this command MUST use `model: "inherit"` in the Agent tool call.
+ALL agents dispatched by this command MUST use `model: "inherit"` in the Agent
+tool call.
 
 Read `rules/hunting.md` AND `rules/mistakes.md` FIRST. Both are always active.
 
 - `rules/hunting.md` — 29 hunting rules (Rule 0 → Rule 28)
-- `rules/mistakes.md` — "Top 10 Most Common Mistakes" + category rules from real engagements. Agents repeat these without the reminder (hallucinated file paths, curl vs browser, theoretical impact, CVSS mismatch, etc.).
-- `rules/waf-bypass-protocol.md` — 7-level bypass ladder. If any probe returns a WAF block (403/429/challenge page), this file is mandatory reading before concluding dead end. "WAF blocks the payload" is NEVER a valid stop reason by itself — that's exactly the scenario this file exists for.
-- `rules/payloads.md` — ready-to-use payloads organized by vuln class, with bypass variants for common WAFs (CF, Akamai, AWS WAF, F5, Imperva).
+- `rules/mistakes.md` — "Top 10 Most Common Mistakes" + category rules from real
+  engagements. Agents repeat these without the reminder (hallucinated file
+  paths, curl vs browser, theoretical impact, CVSS mismatch, etc.).
+- `rules/waf-bypass-protocol.md` — 7-level bypass ladder. If any probe returns a
+  WAF block (403/429/challenge page), this file is mandatory reading before
+  concluding dead end. "WAF blocks the payload" is NEVER a valid stop reason by
+  itself — that's exactly the scenario this file exists for.
+- `rules/payloads.md` — ready-to-use payloads organized by vuln class, with
+  bypass variants for common WAFs (CF, Akamai, AWS WAF, F5, Imperva).
 
 ## Phase 1: Read Before Touching (mandatory)
 
 1. Read scope.yaml — confirm target is in scope
-2. Read brain: `uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py brief <target>` — what's tested, what's exhausted
+2. Read brain: `uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py brief
+   <target>` — what's tested, what's exhausted
 3. Read hacktivity.md — what has been reported and paid for this program
-4. `uv run python3 $CLAUDE_PROJECT_DIR/tools/scope_check.py <target>` — hard validation
+4. `uv run python3 $CLAUDE_PROJECT_DIR/tools/scope_check.py <target>` — hard
+   validation
 
 ## Phase 1.5: Policy Enforcement (MANDATORY)
 
@@ -69,7 +78,8 @@ combines stack signals + hacktivity ROI + brain exhaustion penalties.
 
 ## Phase 2.9: Writeup Intelligence (MANDATORY — do this BEFORE Phase 3)
 
-Before testing ANY vuln class, search for prior art using the writeup-search MCP:
+Before testing ANY vuln class, search for prior art using the writeup-search
+MCP:
 
 ```
 search_techniques "<vuln class>" — get known bypass techniques
@@ -77,12 +87,15 @@ search_writeups "<target tech stack> <vuln class>" — get relevant writeups
 search_payloads "<vuln class>" — get ready-to-use payloads
 ```
 
-If the writeup-search MCP is not available, read `rules/payloads.md` as fallback.
+If the writeup-search MCP is not available, read `rules/payloads.md` as
+fallback.
 
-This is NOT optional — prior art saves hours and reveals techniques you wouldn't think of.
+This is NOT optional — prior art saves hours and reveals techniques you wouldn't
+think of.
 Skip this step = guaranteed duplicate or missed opportunity.
 
-Include the writeup intelligence results in every hunter agent prompt you dispatch.
+Include the writeup intelligence results in every hunter agent prompt you
+dispatch.
 If a hunter signals a different vuln class mid-hunt:
 
 1. Call `search_techniques` + `search_payloads` for the new class
@@ -126,7 +139,9 @@ uv run python3 $CLAUDE_PROJECT_DIR/tools/intel_engine.py record-outcome \
 
 ### Chain-anchor preamble (MANDATORY for feeder classes)
 
-For these vuln classes — **standalone is on the never-submit list or sells low** — extract the per-class anchors from `rules/chain-table.md` "Per-Class Chain Anchors" and prepend them to the hunter dispatch prompt:
+For these vuln classes — **standalone is on the never-submit list or sells low**
+— extract the per-class anchors from `rules/chain-table.md` "Per-Class Chain
+Anchors" and prepend them to the hunter dispatch prompt:
 
 ```
 open-redirect, cors-hunter, info-disclosure, csrf-hunter, subdomain-takeover,
@@ -155,12 +170,15 @@ Single-bug reports on feeder classes burn validity ratio. The chain is the
 report.
 ```
 
-This forces every feeder hunter to think about chains before write-up. Hunters who skip this and file standalone feeder findings get bounced by validator.
+This forces every feeder hunter to think about chains before write-up. Hunters
+who skip this and file standalone feeder findings get bounced by validator.
 
 ### WAF preamble (include when any probe in Phase 2 showed a WAF signal)
 
-If `curl -sI` in Phase 2 returned `cf-ray`, `server: cloudflare`, `x-sucuri`, `x-akamai`,
-`x-datadome`, `server: awselb`, or any probe returned 403/429 with a WAF challenge page,
+If `curl -sI` in Phase 2 returned `cf-ray`, `server: cloudflare`, `x-sucuri`,
+`x-akamai`,
+`x-datadome`, `server: awselb`, or any probe returned 403/429 with a WAF
+challenge page,
 every hunter dispatch MUST include this preamble verbatim:
 
 ```
@@ -179,20 +197,34 @@ record. Do NOT produce a verdict of "not vulnerable — WAF blocks attempts".
 
 ## Phase 3: Active Testing
 
-If `--vuln-class` specified, jump directly to that section. Otherwise, test in this order based on tech stack.
+If `--vuln-class` specified, jump directly to that section. Otherwise, test in
+this order based on tech stack.
 
 ### Phase 3.1: Exhaustive Depth Protocol (mandatory)
 
 Before declaring any endpoint "exhausted" for a vuln class, enforce every item:
 
-1. Build a test matrix: `method × content-type × auth-state × encoding × parser-trick`. Seed with `uv run python3 $CLAUDE_PROJECT_DIR/tools/intel_engine.py matrix <class>`.
-2. Run baseline controls (one known-benign + one known-malicious) to calibrate response deltas before bypass attempts.
-3. Execute at least **25 attempts per endpoint / vuln-class** unless blocked by scope / policy / WAF with level-by-level evidence.
-4. Include at least **8 combination tests**. Cross dimensions (encoding + method override, HPP + JSON↔form drift, parser-confusion + alt content-type) AND stack encodings within a single payload (`html-entity+url` → `%26lt%3Bscript%26gt%3B`, `double-url` → `%253Cscript%253E`, `unicode-escape+url`). WAFs typically decode once; targets decode twice.
-5. Record **structural response deltas**: status, length, body marker, cache/header changes, timing. A 200 is not proof of success; a 403 is not proof of block.
-6. Persist exhaustion to brain with what matrix cells were covered and what remains: `uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py record <target> recon "coverage-<class>" "<cells tested / skipped / remaining>"`.
+1. Build a test matrix: `method × content-type × auth-state × encoding ×
+   parser-trick`. Seed with `uv run python3
+   $CLAUDE_PROJECT_DIR/tools/intel_engine.py matrix <class>`.
+2. Run baseline controls (one known-benign + one known-malicious) to calibrate
+   response deltas before bypass attempts.
+3. Execute at least **25 attempts per endpoint / vuln-class** unless blocked by
+   scope / policy / WAF with level-by-level evidence.
+4. Include at least **8 combination tests**. Cross dimensions (encoding + method
+   override, HPP + JSON↔form drift, parser-confusion + alt content-type) AND
+   stack encodings within a single payload (`html-entity+url` →
+   `%26lt%3Bscript%26gt%3B`, `double-url` → `%253Cscript%253E`,
+   `unicode-escape+url`). WAFs typically decode once; targets decode twice.
+5. Record **structural response deltas**: status, length, body marker,
+   cache/header changes, timing. A 200 is not proof of success; a 403 is not
+   proof of block.
+6. Persist exhaustion to brain with what matrix cells were covered and what
+   remains: `uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py record <target>
+   recon "coverage-<class>" "<cells tested / skipped / remaining>"`.
 
-This protocol is enforced by autopilot's Depth Engine and by Rule 24 in `rules/hunting.md`.
+This protocol is enforced by autopilot's Depth Engine and by Rule 24 in
+`rules/hunting.md`.
 
 ### IDOR Testing (highest ROI)
 
@@ -276,8 +308,11 @@ seq 1 20 | xargs -P 20 -I {} curl -s "https://$TARGET/api/apply-coupon" \
 ### Brain Update After Each Hunter
 
 After each hunter agent completes:
-`uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py record <target> <status> "<technique>" "<details>"`
-`uv run python3 $CLAUDE_PROJECT_DIR/tools/intel_engine.py record-outcome --vuln-class "<class>" --result <confirmed|killed|downgraded|partial> --attempts <N> --elapsed-minutes <M>`
+`uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py record <target> <status>
+"<technique>" "<details>"`
+`uv run python3 $CLAUDE_PROJECT_DIR/tools/intel_engine.py record-outcome
+--vuln-class "<class>" --result <confirmed|killed|downgraded|partial> --attempts
+<N> --elapsed-minutes <M>`
 
 ### Chain-Pressure Check (after every hunter)
 
@@ -307,22 +342,30 @@ When you confirm bug A, immediately check the chain table. Run /chain to find B.
 
 For each endpoint tested, record to brain:
 
-- If finding: `uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py record <target> confirmed "<description>" "<details>"`
-- If dead end: `uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py record <target> exhausted "<what failed>" "<why>"`
+- If finding: `uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py record <target>
+  confirmed "<description>" "<details>"`
+- If dead end: `uv run python3 $CLAUDE_PROJECT_DIR/tools/brain.py record
+  <target> exhausted "<what failed>" "<why>"`
 
 ## Stop Signals (move on immediately)
 
-- WAF returns 403 AND you have already worked through all 7 levels of `rules/waf-bypass-protocol.md` (≥3 payloads per level, ≥20 minutes spent) → record WAF profile in brain and rotate. Three payloads and a shrug is NOT a stop signal — that's where the protocol starts.
-- 20+ payload variations from across multiple bypass levels, identical response → move on
+- WAF returns 403 AND you have already worked through all 7 levels of
+  `rules/waf-bypass-protocol.md` (≥3 payloads per level, ≥20 minutes spent) →
+  record WAF profile in brain and rotate. Three payloads and a shrug is NOT a
+  stop signal — that's where the protocol starts.
+- 20+ payload variations from across multiple bypass levels, identical response
+  → move on
 - Finding needs 5+ simultaneous preconditions → not exploitable
-- 30+ min on same endpoint with no progress (after exhausting bypass ladder) → rotate
+- 30+ min on same endpoint with no progress (after exhausting bypass ladder) →
+  rotate
 - 20 min total with no leads → /surface to reprioritize
 
 **Never-valid stop signals** (do not accept these in any hunter verdict):
 
 - "WAF blocks the payload" without level-by-level evidence
 - "`curl -sI` returns 403" without confirming the app layer was actually reached
-- "static marketing site" without checking JS bundles, forms, `/api/*`, `/wp-json/*`, embedded widgets
+- "static marketing site" without checking JS bundles, forms, `/api/*`,
+  `/wp-json/*`, embedded widgets
 
 ### XSS Testing (use with --vuln-class xss)
 
@@ -350,7 +393,8 @@ done < /tmp/xss-params.txt
 
 #### WAF Bypass
 
-When the WAF blocks your first 3-5 payloads, **do not conclude "not vulnerable"**.
+When the WAF blocks your first 3-5 payloads, **do not conclude "not
+vulnerable"**.
 Open `rules/waf-bypass-protocol.md` and walk the 7-level ladder end to end. The
 samples below are starter payloads only — each belongs to one level of the
 protocol; keep iterating within that level before giving up.
@@ -421,15 +465,22 @@ When you discover additional impact that extends an already-submitted report:
 
 Run `/hunt` as a proof-driven loop, not a payload dump.
 
-1. Define the target capability before testing: read another user's data, change another tenant's state, steal a token, execute code, reach internal network, or bypass a paid/admin workflow.
+1. Define the target capability before testing: read another user's data, change
+   another tenant's state, steal a token, execute code, reach internal network,
+   or bypass a paid/admin workflow.
 2. Use a 90-minute loop for each serious endpoint:
    - 10 min: stack fingerprint and route family mapping
    - 15 min: baseline controls with two accounts or two roles
-   - 25 min: variant matrix across method, content type, auth state, encoding, parser, and sequence
+   - 25 min: variant matrix across method, content type, auth state, encoding,
+     parser, and sequence
    - 15 min: sibling endpoint replay and API version drift
    - 10 min: chain-anchor probes
    - 10 min: validation and evidence capture
    - 5 min: brain update with exact blockers
-3. Kill shallow wins. A single status-code difference, reflected string, exposed version, or public config is a lead until it proves capability.
-4. When a payload partially works, stop broad scanning and go deep: minimize the request, identify the parser boundary, then replay the primitive across siblings.
-5. Every session ends with a ledger: confirmed, partial, exhausted, chain-pending, duplicate-risk, and next command.
+3. Kill shallow wins. A single status-code difference, reflected string, exposed
+   version, or public config is a lead until it proves capability.
+4. When a payload partially works, stop broad scanning and go deep: minimize the
+   request, identify the parser boundary, then replay the primitive across
+   siblings.
+5. Every session ends with a ledger: confirmed, partial, exhausted,
+   chain-pending, duplicate-risk, and next command.

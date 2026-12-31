@@ -6,17 +6,29 @@ tags: [worker]
 
 # Local Privilege Escalation
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Elevate from low-priv user to SYSTEM/root via DLL hijack, MSI repair abuse, junction/symlink, kernel exploit, sudo/SUID misconfig, ADCS cert abuse, container escape, more.
+Elevate from low-priv user to SYSTEM/root via DLL hijack, MSI repair abuse,
+junction/symlink, kernel exploit, sudo/SUID misconfig, ADCS cert abuse,
+container escape, more.
 
 ## Reconnaissance & Detection
 
-- **Windows**: Process Monitor (filter: `User=SYSTEM`, `Result=NAME NOT FOUND`, `Path ends with .dll`) for missing DLL loads; `wmic product get name,identifyingnumber` for MSI; `icacls` for writable install dirs
-- **Linux/macOS**: `find / -perm -4000 2>/dev/null` for SUID; `sudo -l`; `getcap -r /`; `uname -r` against CVE ranges
-- **Kernel surface**: check `/proc/sys/kernel/unprivileged_bpf_disabled`, `io_uring_disabled`
-- **Active Directory**: pre-created computer accounts (`UserAccountControl=4128`), ADCS templates with Client Authentication EKU, SYSVOL GPO File Preferences
-- **Containers/cloud**: Docker overlay2 exposure; writable pseudo-filesystems; `readOnlyRootFilesystem` config
+- **Windows**: Process Monitor (filter: `User=SYSTEM`, `Result=NAME NOT FOUND`,
+  `Path ends with .dll`) for missing DLL loads; `wmic product get
+  name,identifyingnumber` for MSI; `icacls` for writable install dirs
+- **Linux/macOS**: `find / -perm -4000 2>/dev/null` for SUID; `sudo -l`; `getcap
+  -r /`; `uname -r` against CVE ranges
+- **Kernel surface**: check `/proc/sys/kernel/unprivileged_bpf_disabled`,
+  `io_uring_disabled`
+- **Active Directory**: pre-created computer accounts
+  (`UserAccountControl=4128`), ADCS templates with Client Authentication EKU,
+  SYSVOL GPO File Preferences
+- **Containers/cloud**: Docker overlay2 exposure; writable pseudo-filesystems;
+  `readOnlyRootFilesystem` config
 
 ## Exploitation Decision Tree
 
@@ -60,12 +72,22 @@ Elevate from low-priv user to SYSTEM/root via DLL hijack, MSI repair abuse, junc
 
 ## Methodology
 
-1. **Establish privilege context**: `whoami /priv` / `id` / `sudo -l`. Identify target privilege level.
-2. **Enum attack surface**: use Recon checks above and [lpe-techniques-overview.md](references/lpe-techniques-overview.md) / [lpe-technique-patterns.md](references/lpe-technique-patterns.md).
-3. **Pick technique from Decision Tree**: prefer reliable, lower-complexity (MSI repair, sudo misconfig, DLL hijack) before kernel exploits.
-4. **Verify preconditions**: run indicator checks from chosen reference before exploit.
-5. **Exploit and prove impact**: capture `whoami` before/after. Document exact commands and privilege transition.
-6. **Chain and escalate**: SYSTEM/root → lateral via [windows-token-manipulation-ad-without-lsass.md](references/windows-token-manipulation-ad-without-lsass.md) or [active-directory-lpe.md](references/active-directory-lpe.md). Container root → [container-lpe-hardening-bypass.md](references/container-lpe-hardening-bypass.md).
+1. **Establish privilege context**: `whoami /priv` / `id` / `sudo -l`. Identify
+   target privilege level.
+2. **Enum attack surface**: use Recon checks above and
+   [lpe-techniques-overview.md](references/lpe-techniques-overview.md) /
+   [lpe-technique-patterns.md](references/lpe-technique-patterns.md).
+3. **Pick technique from Decision Tree**: prefer reliable, lower-complexity (MSI
+   repair, sudo misconfig, DLL hijack) before kernel exploits.
+4. **Verify preconditions**: run indicator checks from chosen reference before
+   exploit.
+5. **Exploit and prove impact**: capture `whoami` before/after. Document exact
+   commands and privilege transition.
+6. **Chain and escalate**: SYSTEM/root → lateral via
+   [windows-token-manipulation-ad-without-lsass.md](references/windows-token-manipulation-ad-without-lsass.md)
+   or [active-directory-lpe.md](references/active-directory-lpe.md). Container
+   root →
+   [container-lpe-hardening-bypass.md](references/container-lpe-hardening-bypass.md).
 
 > **Adapt to context.** Methodology is a starting framework, not rigid checklist. Use target-specific knowledge — architecture, framework, observed behaviour, prior findings — to re-prioritise, skip steps, or modify techniques. If documented techniques yield nothing, reason about target: stack, observed behaviours, untested variations. Generate and test hypotheses before concluding.
 

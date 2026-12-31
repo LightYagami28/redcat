@@ -2,7 +2,10 @@
 
 ## Overview
 
-Adobe ColdFusion 2018 Update 15 and earlier, 2021 Update 5 and earlier — CVE-2023-26360. `_cfclient` param triggers deserialization where `classname` field in `_metadata` constructs file path relative to ColdFusion install dir. Inject `../` → read arbitrary files unauth.
+Adobe ColdFusion 2018 Update 15 and earlier, 2021 Update 5 and earlier —
+CVE-2023-26360. `_cfclient` param triggers deserialization where `classname`
+field in `_metadata` constructs file path relative to ColdFusion install dir.
+Inject `../` → read arbitrary files unauth.
 
 **Severity:** P1 — unauth LFI → admin cred disclosure → RCE via scheduled task.
 
@@ -25,12 +28,15 @@ Patched (2018 Update 16+, 2021 Update 6+) not vulnerable.
 ## Exploitation Methodology
 
 1. Fingerprint ColdFusion using indicators
-2. Locate CFC endpoint — CKEditor `iedit.cfc` most common; any CFC accepting `_cfclient=true`
+2. Locate CFC endpoint — CKEditor `iedit.cfc` most common; any CFC accepting
+   `_cfclient=true`
 3. POST with `_cfclient=true` + `_variables` containing traversal `classname`
 4. Read `password.properties` (admin hash), pivot to datasource, mail, seed
-5. Escalate to RCE — admin hash → auth admin panel → create scheduled task writing webshell
+5. Escalate to RCE — admin hash → auth admin panel → create scheduled task
+   writing webshell
 
-**Key trigger:** `_cfclient=true` activates deserialization with `classname` file resolution.
+**Key trigger:** `_cfclient=true` activates deserialization with `classname`
+file resolution.
 **Traversal format:** Forward slashes (`/`) even on Windows.
 
 ---
@@ -95,5 +101,6 @@ Adjust depth (`../../`) per CFC location.
 - **DB cred theft** — `neo-datasource.xml` exposes connection strings
 - **Full server compromise via scheduled task RCE**
 - `_cfclient=true` = key trigger; forward slashes in traversal even on Windows
-- CISA KEV catalog (CVE-2023-26360) — actively exploited since at least March 2023
+- CISA KEV catalog (CVE-2023-26360) — actively exploited since at least March
+  2023
 - Verify patch: 2018 Update 16+, 2021 Update 6+ not vulnerable (Adobe APSB23-25)

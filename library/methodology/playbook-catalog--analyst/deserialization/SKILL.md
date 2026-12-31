@@ -41,7 +41,8 @@ semgrep --config p/insecure-transport --config p/python /workspace/src -o /works
 - `ObjectInputStream.readObject`
 - `XMLDecoder.readObject`
 - `Jackson ObjectMapper` with default typing + polymorphic types
-- `SnakeYAML` `Yaml.load()` (before 2.0) — RCE via `!!javax.script.ScriptEngineManager`
+- `SnakeYAML` `Yaml.load()` (before 2.0) — RCE via
+  `!!javax.script.ScriptEngineManager`
 - `XStream` without whitelist
 - `Hessian`, `Kryo` with registration disabled
 

@@ -4,7 +4,8 @@ description: Password spray with hard guards — typed-hostname confirmation, lo
 
 # /spray
 
-Live credential spray against an authentication endpoint. **The most dangerous tool in this plugin.** Read the guards section before using.
+Live credential spray against an authentication endpoint. **The most dangerous
+tool in this plugin.** Read the guards section before using.
 
 ## Modes
 
@@ -47,10 +48,16 @@ Live credential spray against an authentication endpoint. **The most dangerous t
 
 ## Hard guards (cannot be bypassed)
 
-1. **Typed-hostname confirmation** — Pre-flight prints the target hostname and requires you to type it back. Prevents spraying the wrong target.
-2. **Lockout warning** — Calculates per-user failed-attempt count from your `--passes` size and warns if it exceeds typical lockout thresholds.
-3. **Audit log** — Every attempt is appended to `recon/<host>/spray/attempts-<timestamp>.jsonl`. Format: `{ts, round, user, pwd_sha256_prefix, status_code, looks_like_success, duration_ms}`. **Passwords are never logged in plaintext** — only their SHA-256 prefix.
-4. **Spray order** — `pass[i] × all_users` per round (NOT brute-per-user). Each account sees at most 1 failed attempt per round.
+1. **Typed-hostname confirmation** — Pre-flight prints the target hostname and
+   requires you to type it back. Prevents spraying the wrong target.
+2. **Lockout warning** — Calculates per-user failed-attempt count from your
+   `--passes` size and warns if it exceeds typical lockout thresholds.
+3. **Audit log** — Every attempt is appended to
+   `recon/<host>/spray/attempts-<timestamp>.jsonl`. Format: `{ts, round, user,
+   pwd_sha256_prefix, status_code, looks_like_success, duration_ms}`.
+   **Passwords are never logged in plaintext** — only their SHA-256 prefix.
+4. **Spray order** — `pass[i] × all_users` per round (NOT brute-per-user). Each
+   account sees at most 1 failed attempt per round.
 
 ## Spray order example (3 users × 3 passwords)
 
@@ -70,7 +77,9 @@ If `--continue-on-hit` is NOT set, spray stops at the first valid credentials.
 | `--jitter <sec>` | 60 | Random ±jitter added to each delay |
 | `--aggressive` | off | Sets delay=60, jitter=10 (fast spray — use only when you have explicit permission and rate-limit allowance) |
 
-For Microsoft 365 / Azure AD smart lockout: defaults are designed to stay well under the 10-min sliding window threshold. **Do not use `--aggressive` against O365** unless you've cleared it with the program.
+For Microsoft 365 / Azure AD smart lockout: defaults are designed to stay well
+under the 10-min sliding window threshold. **Do not use `--aggressive` against
+O365** unless you've cleared it with the program.
 
 ## Success detection (http-form mode)
 
@@ -78,10 +87,12 @@ The script checks these in order:
 
 1. `--success-regex` matches response body → success
 2. `--fail-regex` set + body does NOT match → success
-3. HTTP redirect (3xx) to a path that is NOT the login page → success (heuristic)
+3. HTTP redirect (3xx) to a path that is NOT the login page → success
+   (heuristic)
 4. None of the above → not success
 
-If you get false positives, supply `--fail-regex` (e.g. `--fail-regex "Invalid|incorrect|wrong password"`) to anchor detection.
+If you get false positives, supply `--fail-regex` (e.g. `--fail-regex
+"Invalid|incorrect|wrong password"`) to anchor detection.
 
 ## Success detection (oauth mode)
 
@@ -116,7 +127,10 @@ Type 'yes' to proceed (anything else aborts): _
 
 ## Skipping confirmations
 
-`--i-understand` skips both prompts. **Only use after a clean dry-run and explicit program sign-off.** The flag's name is a deliberate friction point — you should be able to truthfully say "yes I understand the risks of spraying this target right now" before adding it.
+`--i-understand` skips both prompts. **Only use after a clean dry-run and
+explicit program sign-off.** The flag's name is a deliberate friction point —
+you should be able to truthfully say "yes I understand the risks of spraying
+this target right now" before adding it.
 
 ## Audit log format
 
@@ -137,7 +151,8 @@ Type 'yes' to proceed (anything else aborts): _
 ## Dependencies
 
 - Built-in modes (http-form, oauth): pure Python 3.9+ stdlib
-- TREVOR modes (o365, okta): `trevorspray` from `./install_tools.sh --with-credential-attack`
+- TREVOR modes (o365, okta): `trevorspray` from `./install_tools.sh
+  --with-credential-attack`
 - `tools/scope_checker.py` for typed-confirmation logic (Python 3.9 compat)
 
 ## Underlying tool

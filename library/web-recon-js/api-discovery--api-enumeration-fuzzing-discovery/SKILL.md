@@ -22,14 +22,21 @@ license: Apache-2.0
 
 # API Enumeration & Discovery
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
-- When initiating a web application pentest or bug bounty. You must find the APIs powering the frontend React/Vue apps.
-- When searching for "Shadow APIs" (old `v1/` endpoints developers forgot to turn off).
-- When seeking undocumented parameters (e.g., hidden `?admin=true` queries) on known endpoints.
-- When trying to locate API documentation exposed accidentally (Swagger/OpenAPI).
+- When initiating a web application pentest or bug bounty. You must find the
+  APIs powering the frontend React/Vue apps.
+- When searching for "Shadow APIs" (old `v1/` endpoints developers forgot to
+  turn off).
+- When seeking undocumented parameters (e.g., hidden `?admin=true` queries) on
+  known endpoints.
+- When trying to locate API documentation exposed accidentally
+  (Swagger/OpenAPI).
 
 ## Prerequisites
 
@@ -126,9 +133,15 @@ flowchart TD
 
 ## 🔵 Blue Team Detection & Defense
 
-- **API Gateways**: Route all API traffic through centralized API Gateways (e.g., AWS API Gateway, Kong) enforcing strict rate limiting (defending against Kiterunner/FFUF brute-forcing).
-- **Disable Swagger in Production**: Explicitly configure CI/CD pipelines to strip `/docs` and `swagger.json` generation endpoints from production environment builds.
-- **Decommission Shadow APIs**: Ruthlessly mandate end-of-life dates for `v1/` and `v2/` APIs. Leaving heavily deprecated APIs accessible exposes systems to legacy logic flaws.
+- **API Gateways**: Route all API traffic through centralized API Gateways
+  (e.g., AWS API Gateway, Kong) enforcing strict rate limiting (defending
+  against Kiterunner/FFUF brute-forcing).
+- **Disable Swagger in Production**: Explicitly configure CI/CD pipelines to
+  strip `/docs` and `swagger.json` generation endpoints from production
+  environment builds.
+- **Decommission Shadow APIs**: Ruthlessly mandate end-of-life dates for `v1/`
+  and `v2/` APIs. Leaving heavily deprecated APIs accessible exposes systems to
+  legacy logic flaws.
 
 ## Key Concepts
 
@@ -173,8 +186,10 @@ While not a direct exploit, this represents critical Information Disclosure that
 | **1Password (Bugcrowd)** | $1M max | $1M (highest Bugcrowd ever) | 2024 |
 | **Samsung** | $1M max | $1M (critical mobile flaws) | 2025 |
 
-**Key Takeaway**: Google alone paid $17.1M in 2025 — a 40% increase YoY. Microsoft paid $16.6M.
-The industry is paying more, not less. Average critical bounty on HackerOne: $3,700 (2023).
+**Key Takeaway**: Google alone paid $17.1M in 2025 — a 40% increase YoY.
+Microsoft paid $16.6M.
+The industry is paying more, not less. Average critical bounty on HackerOne:
+$3,700 (2023).
 
 ## 📚 Shared Resources
 >
@@ -186,6 +201,8 @@ The industry is paying more, not less. Average critical bounty on HackerOne: $3,
 
 ## References
 
-- OWASP: [API Security Top 10 - API9: Improper Inventory Management](https://owasp.org/API-Security/editions/2023/en/0x11-i9-improper-inventory-management/)
-- Kiterunner: [Contextual API Discovery](https://github.com/assetnote/kiterunner)
+- OWASP: [API Security Top 10 - API9: Improper Inventory
+  Management](https://owasp.org/API-Security/editions/2023/en/0x11-i9-improper-inventory-management/)
+- Kiterunner: [Contextual API
+  Discovery](https://github.com/assetnote/kiterunner)
 - Arjun: [HTTP Parameter Discovery Suite](https://github.com/s0md3v/Arjun)

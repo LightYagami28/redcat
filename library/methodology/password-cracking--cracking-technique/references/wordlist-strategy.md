@@ -4,7 +4,9 @@ Objective-driven wordlist construction and selection for hash cracking.
 
 ## Core Principle
 
-Do not rely on generic pre-made wordlists by name. Build or select wordlists based on the **target context**: who are the users, what language/culture/domain do they operate in, what patterns are visible from OSINT or policy?
+Do not rely on generic pre-made wordlists by name. Build or select wordlists
+based on the **target context**: who are the users, what language/culture/domain
+do they operate in, what patterns are visible from OSINT or policy?
 
 ## Wordlist Selection by Target Context
 
@@ -22,12 +24,17 @@ Do not rely on generic pre-made wordlists by name. Build or select wordlists bas
 
 Gather raw material from target context before building any wordlist:
 
-- **LinkedIn / social profiles**: full names, surnames, job titles, departments, connections
+- **LinkedIn / social profiles**: full names, surnames, job titles, departments,
+  connections
 - **Target website**: product names, slogans, technical vocabulary, team names
-- **Public documents**: presentations, PDFs, announcements — extract domain language
-- **Cultural/religious context**: if users share a background, include relevant vocabulary
-- **Date patterns**: company founding year, notable events, common birth year ranges (1970–2005)
-- **Breach metadata**: if a prior leak exists for the same org, extract known passwords as seeds
+- **Public documents**: presentations, PDFs, announcements — extract domain
+  language
+- **Cultural/religious context**: if users share a background, include relevant
+  vocabulary
+- **Date patterns**: company founding year, notable events, common birth year
+  ranges (1970–2005)
+- **Breach metadata**: if a prior leak exists for the same org, extract known
+  passwords as seeds
 
 ### Step 2: Website Scraping with cewl
 
@@ -95,7 +102,8 @@ sp64.bin hcstat2 --pw-min=8 > markov-candidates.txt
 
 ## Wordlist Combinations (Combinator Attack)
 
-When passwords follow a `word1 + word2` pattern (e.g., name + date, company + year):
+When passwords follow a `word1 + word2` pattern (e.g., name + date, company +
+year):
 
 ```bash
 # Combine two wordlists (all pairs)
@@ -134,12 +142,14 @@ hashcat -m 0 hashes.txt wordlist.txt -r combined.rule
 
 ## Common Pitfalls
 
-- **Using undifferentiated generic lists first** → slow feedback, misses target-specific patterns
+- **Using undifferentiated generic lists first** → slow feedback, misses
+  target-specific patterns
 - **Ignoring policy** → missing complex passwords (special chars)
 - **No deduplication** → wasted work on duplicates
 - **Wrong encoding** → hashcat fails on binary data
 - **Not monitoring** → letting sessions run too long on dead ends
-- **Skipping OSINT** → the most effective wordlist material comes from the target itself
+- **Skipping OSINT** → the most effective wordlist material comes from the
+  target itself
 
 ## Tool References
 

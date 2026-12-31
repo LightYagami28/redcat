@@ -20,9 +20,12 @@ async def test_fetch():
 ## Determinism checklist
 
 - Mock `asyncio.sleep()` and time-based operations to avoid real delays.
-- Avoid relying on task scheduling order; use explicit synchronization (Event, Condition).
-- Use `pytest.mark.asyncio(loop_scope="function")` to isolate event loop per test.
-- Avoid `pytest-asyncio` auto mode if multiple tests share the same loop (use function scope).
+- Avoid relying on task scheduling order; use explicit synchronization (Event,
+  Condition).
+- Use `pytest.mark.asyncio(loop_scope="function")` to isolate event loop per
+  test.
+- Avoid `pytest-asyncio` auto mode if multiple tests share the same loop (use
+  function scope).
 
 ## Testing cancellation
 
@@ -40,8 +43,10 @@ async def test_cancellation_cleanup():
 ## Anti-patterns
 
 - **Real network calls in unit tests**: Use mocks (`unittest.mock.AsyncMock`).
-- **Relying on `asyncio.sleep()` timing**: Sleep times are not guaranteed; use Event or mock time.
-- **Mixed sync/async fixtures**: Avoid pytest fixtures that are async but don't explicitly mark scope.
+- **Relying on `asyncio.sleep()` timing**: Sleep times are not guaranteed; use
+  Event or mock time.
+- **Mixed sync/async fixtures**: Avoid pytest fixtures that are async but don't
+  explicitly mark scope.
 
 ## References
 

@@ -1,6 +1,7 @@
 # Backend Detection Patterns
 
-Consolidated from `backend_inferencer`, `http_fingerprinting`, `api_portal_discovery`.
+Consolidated from `backend_inferencer`, `http_fingerprinting`,
+`api_portal_discovery`.
 
 ## Core Probe
 
@@ -10,7 +11,10 @@ curl -s "$URL/<random-uuid>"   # 404 body for error-page fingerprinting
 curl -s "$URL/robots.txt"
 ```
 
-Headers to capture: `Server`, `X-Powered-By`, `X-AspNet-Version`, `X-AspNetMvc-Version`, `X-Generator`, `X-Drupal-Cache`, `X-Drupal-Dynamic-Cache`, `X-Varnish`, `X-Cache`, `CF-RAY`, `X-Amz-Cf-Id`, `X-Vercel-Id`, `X-Netlify-*`, `Via`.
+Headers to capture: `Server`, `X-Powered-By`, `X-AspNet-Version`,
+`X-AspNetMvc-Version`, `X-Generator`, `X-Drupal-Cache`,
+`X-Drupal-Dynamic-Cache`, `X-Varnish`, `X-Cache`, `CF-RAY`, `X-Amz-Cf-Id`,
+`X-Vercel-Id`, `X-Netlify-*`, `Via`.
 
 ## Server Header
 
@@ -98,7 +102,9 @@ Headers to capture: `Server`, `X-Powered-By`, `X-AspNet-Version`, `X-AspNetMvc-V
 
 ### Subdomains to probe
 
-`api`, `developer`, `developers`, `dev`, `docs`, `documentation`, `api-docs`, `apidocs`, `api-portal`, `portal`, `integrate`, `sandbox`, `public-api`, `open`, `openapi`, `swagger`, `rest`, `graphql`, `gql`, `v1`, `v2`, `v3`.
+`api`, `developer`, `developers`, `dev`, `docs`, `documentation`, `api-docs`,
+`apidocs`, `api-portal`, `portal`, `integrate`, `sandbox`, `public-api`, `open`,
+`openapi`, `swagger`, `rest`, `graphql`, `gql`, `v1`, `v2`, `v3`.
 
 ### OpenAPI / Swagger paths
 
@@ -109,21 +115,25 @@ Headers to capture: `Server`, `X-Powered-By`, `X-AspNet-Version`, `X-AspNetMvc-V
 /.well-known/openapi.json
 ```
 
-Validation: response is JSON with `openapi:` or `swagger:` key + `info`, `paths`.
+Validation: response is JSON with `openapi:` or `swagger:` key + `info`,
+`paths`.
 
 ### GraphQL detection
 
-POST introspection to `/graphql`, `/gql`, `/api/graphql`, `/v1/graphql`, `/query`:
+POST introspection to `/graphql`, `/gql`, `/api/graphql`, `/v1/graphql`,
+`/query`:
 
 ```graphql
 { __schema { types { name } } }
 ```
 
-GraphQL responses contain `data.__schema.types`. Note whether introspection is enabled (security finding if production).
+GraphQL responses contain `data.__schema.types`. Note whether introspection is
+enabled (security finding if production).
 
 ### robots.txt parsing
 
-Extract `Disallow:`, `Allow:`, `Sitemap:`. Flag entries matching `^/(api|v\d+|internal|admin)/`.
+Extract `Disallow:`, `Allow:`, `Sitemap:`. Flag entries matching
+`^/(api|v\d+|internal|admin)/`.
 
 ## API → Tech Inferences
 
@@ -137,7 +147,8 @@ Extract `Disallow:`, `Allow:`, `Sitemap:`. Flag entries matching `^/(api|v\d+|in
 
 ## Confidence Notes
 
-- High: explicit version-bearing header (`Server: nginx/1.24.0`, `X-Powered-By: PHP/8.2.0`)
+- High: explicit version-bearing header (`Server: nginx/1.24.0`, `X-Powered-By:
+  PHP/8.2.0`)
 - Medium: framework-only header, cookie-name fingerprint, CMS path
 - Low: error-page heuristic alone, single ambiguous cookie
 

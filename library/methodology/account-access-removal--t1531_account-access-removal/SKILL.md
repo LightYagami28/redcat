@@ -46,15 +46,31 @@ severity_boost: {}
 
 # T1531 Account Access Removal
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## High-Level Description
 
-Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users. Accounts may be deleted, locked, or manipulated (ex: changed credentials, revoked permissions for SaaS platforms such as Sharepoint) to remove access to accounts. Adversaries may also subsequently log off and/or perform a System Shutdown/Reboot to set malicious changes into place.
+Adversaries may interrupt availability of system and network resources by
+inhibiting access to accounts utilized by legitimate users. Accounts may be
+deleted, locked, or manipulated (ex: changed credentials, revoked permissions
+for SaaS platforms such as Sharepoint) to remove access to accounts. Adversaries
+may also subsequently log off and/or perform a System Shutdown/Reboot to set
+malicious changes into place.
 
-In Windows, Net utility, <code>Set-LocalUser</code> and <code>Set-ADAccountPassword</code> PowerShell cmdlets may be used by adversaries to modify user accounts. Accounts could also be disabled by Group Policy. In Linux, the <code>passwd</code> utility may be used to change passwords. On ESXi servers, accounts can be removed or modified via esxcli (`system account set`, `system account remove`).
+In Windows, Net utility, <code>Set-LocalUser</code> and
+<code>Set-ADAccountPassword</code> PowerShell cmdlets may be used by adversaries
+to modify user accounts. Accounts could also be disabled by Group Policy. In
+Linux, the <code>passwd</code> utility may be used to change passwords. On ESXi
+servers, accounts can be removed or modified via esxcli (`system account set`,
+`system account remove`).
 
-Adversaries who use ransomware or similar attacks may first perform this and other Impact behaviors, such as Data Destruction and Defacement, in order to impede incident response/recovery before completing the Data Encrypted for Impact objective.
+Adversaries who use ransomware or similar attacks may first perform this and
+other Impact behaviors, such as Data Destruction and Defacement, in order to
+impede incident response/recovery before completing the Data Encrypted for
+Impact objective.
 
 ## Kill Chain Phase
 
@@ -64,7 +80,8 @@ Adversaries who use ransomware or similar attacks may first perform this and oth
 
 ## What to Check
 
-- [ ] Identify if Account Access Removal technique is applicable to target environment
+- [ ] Identify if Account Access Removal technique is applicable to target
+  environment
 - [ ] Check Linux systems for indicators of Account Access Removal
 - [ ] Check macOS systems for indicators of Account Access Removal
 - [ ] Check Windows systems for indicators of Account Access Removal
@@ -74,11 +91,14 @@ Adversaries who use ransomware or similar attacks may first perform this and oth
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Change User Password - Windows
 
-Changes the user password to hinder access attempts. Seen in use by LockerGoga. Upon execution, log into the user account "AtomicAdministrator" with
+Changes the user password to hinder access attempts. Seen in use by LockerGoga.
+Upon execution, log into the user account "AtomicAdministrator" with
 the password "HuHuHUHoHo283283".
 
 **Supported Platforms:** windows
@@ -91,7 +111,8 @@ net.exe user #{user_account} #{new_password}
 
 ### Atomic Test 2: Delete User - Windows
 
-Deletes a user account to prevent access. Upon execution, run the command "net user" to verify that the new "AtomicUser" account was deleted.
+Deletes a user account to prevent access. Upon execution, run the command "net
+user" to verify that the new "AtomicUser" account was deleted.
 
 **Supported Platforms:** windows
 **Elevation Required:** Yes
@@ -123,7 +144,8 @@ if((Get-ADUser #{remove_user} -Properties memberof).memberof -like "CN=Domain Ad
 
 ### Atomic Test 4: Change User Password via passwd
 
-This test changes the user password to hinder access to the account using passwd utility.
+This test changes the user password to hinder access to the account using passwd
+utility.
 
 **Supported Platforms:** macos, linux
 **Elevation Required:** Yes
@@ -147,11 +169,16 @@ dscl . -delete /Users/#{user_account} #enter admin password
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Account Access Removal by examining the target platforms (Linux, macOS, Windows).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Account Access Removal by examining the target platforms
+   (Linux, macOS, Windows).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1531 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1531 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -175,8 +202,12 @@ No specific mitigations documented for this technique.
 
 ## References
 
-- [CarbonBlack LockerGoga 2019](https://www.carbonblack.com/2019/03/22/tau-threat-intelligence-notification-lockergoga-ransomware/)
-- [Unit42 LockerGoga 2019](https://unit42.paloaltonetworks.com/born-this-way-origins-of-lockergoga/)
-- [Obsidian Security SaaS Ransomware June 2023](https://web.archive.org/web/20230608061141/https://www.obsidiansecurity.com/blog/saas-ransomware-observed-sharepoint-microsoft-365/)
-- [Atomic Red Team - T1531](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1531)
+- [CarbonBlack LockerGoga
+  2019](https://www.carbonblack.com/2019/03/22/tau-threat-intelligence-notification-lockergoga-ransomware/)
+- [Unit42 LockerGoga
+  2019](https://unit42.paloaltonetworks.com/born-this-way-origins-of-lockergoga/)
+- [Obsidian Security SaaS Ransomware June
+  2023](https://web.archive.org/web/20230608061141/https://www.obsidiansecurity.com/blog/saas-ransomware-observed-sharepoint-microsoft-365/)
+- [Atomic Red Team -
+  T1531](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1531)
 - [MITRE ATT&CK - T1531](https://attack.mitre.org/techniques/T1531)

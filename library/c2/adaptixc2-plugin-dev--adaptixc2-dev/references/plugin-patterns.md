@@ -78,26 +78,33 @@ func (p *Plugin) Call(operator string, function string, args string) {
 
 ### Important: service name routing
 
-The name in `ax.service_command(...)` (axscript) and `TsServiceSendDataClient/TsServiceSendDataAll` (plugin) must match `config.yaml → service_name` exactly. Mismatches cause silent routing failures.
+The name in `ax.service_command(...)` (axscript) and
+`TsServiceSendDataClient/TsServiceSendDataAll` (plugin) must match `config.yaml
+→ service_name` exactly. Mismatches cause silent routing failures.
 
 ---
 
 ## Adding a New Command (End-to-End)
 
-1. **ax_config.axs**: `let cmd = ax.create_command("mycmd", "desc", "mycmd arg1")` + add to group
+1. **ax_config.axs**: `let cmd = ax.create_command("mycmd", "desc", "mycmd
+   arg1")` + add to group
 2. **pl_utils.go**: Add `COMMAND_MYCMD` constant + request/response structs
-3. **pl_main.go CreateCommand**: Add `case "mycmd":` — marshal args into wire struct
-4. **pl_main.go ProcessData**: Add `case COMMAND_MYCMD:` — unmarshal response, call Ts methods
+3. **pl_main.go CreateCommand**: Add `case "mycmd":` — marshal args into wire
+   struct
+4. **pl_main.go ProcessData**: Add `case COMMAND_MYCMD:` — unmarshal response,
+   call Ts methods
 5. **Implant**: Add handler in implant `tasks.go` / `tasks.cpp` / `tasks.rs`
 6. Validate: `go vet`, check placeholder leaks
 
 ## Adding a New Protocol
 
 1. Run `.\generator.ps1 -Mode protocol` → creates `protocols/<name>/`
-2. Implement `crypto.go.tmpl` (encrypt/decrypt), `constants.go.tmpl`, `types.go.tmpl`
+2. Implement `crypto.go.tmpl` (encrypt/decrypt), `constants.go.tmpl`,
+   `types.go.tmpl`
 3. Update `meta.yaml`
 4. Add `pl_main.go.tmpl` / `pl_transport.go.tmpl` overrides if needed
-5. Add implant overlays in `implant/` if needed (Go root, C++ in `cpp/`, Rust in `rust/`)
+5. Add implant overlays in `implant/` if needed (Go root, C++ in `cpp/`, Rust in
+   `rust/`)
 6. Generate agent + listener with `-Protocol <name>`, validate with `go vet`
 
 ## Wrapper Service (Post-Build Pipeline)
@@ -113,6 +120,8 @@ The name in `ax.service_command(...)` (axscript) and `TsServiceSendDataClient/Ts
 
 - Go: `go build` with cross-compilation env vars
 - C++: `make` with MinGW/Clang toolchain
-- Rust: `cargo build` with target flags, optional LLVM obfuscation via linker-plugin-lto
+- Rust: `cargo build` with target flags, optional LLVM obfuscation via
+  linker-plugin-lto
 
-Rust LLVM obfuscation requires: `-C link-arg=-fuse-ld=lld` and `-C link-arg=-Wl,-mllvm,<flag>` routing.
+Rust LLVM obfuscation requires: `-C link-arg=-fuse-ld=lld` and `-C
+link-arg=-Wl,-mllvm,<flag>` routing.

@@ -1,15 +1,21 @@
 # Enumeration & Privilege Triage
 
-ATT&CK: T1082 (System Information Discovery), T1518 (Software Discovery), T1134.001 (Token
-Impersonation/Theft), T1057 (Process Discovery). CWE-1188 (Insecure Default Initialization),
+ATT&CK: T1082 (System Information Discovery), T1518 (Software Discovery),
+T1134.001 (Token
+Impersonation/Theft), T1057 (Process Discovery). CWE-1188 (Insecure Default
+Initialization),
 CWE-269 (Improper Privilege Management).
 
 ## Theory / Mechanism
 
-Windows local privesc is ~80% misconfiguration hunting. The single most important input is the
-**current token**: privileges (`whoami /priv`), group membership/integrity level, and account type.
-That tuple selects the entire downstream strategy — there is no point fuzzing services when you
-already hold `SeImpersonatePrivilege`, and no point trying a Potato when you only hold `SeBackup`.
+Windows local privesc is ~80% misconfiguration hunting. The single most
+important input is the
+**current token**: privileges (`whoami /priv`), group membership/integrity
+level, and account type.
+That tuple selects the entire downstream strategy — there is no point fuzzing
+services when you
+already hold `SeImpersonatePrivilege`, and no point trying a Potato when you
+only hold `SeBackup`.
 
 ### Decision tree (apply first, before any tool)
 
@@ -50,16 +56,20 @@ whoami /priv  +  whoami /groups  +  integrity level
 
 ## Modern 2024-2026 currency (verified)
 
-- **Stripped-token service accounts.** Local Service / Network Service shells frequently show a
+- **Stripped-token service accounts.** Local Service / Network Service shells
+  frequently show a
   *filtered* token missing `SeImpersonatePrivilege`. `FullPowers` (itm4n) re-acquires the account's
   default privilege set by spawning a child as the account with full powers — then run a Potato.
-- **AV reality.** `winPEAS.exe` (x64) is flagged by virtually all AV/EDR. Prefer `PrivescCheck.ps1`
+- **AV reality.** `winPEAS.exe` (x64) is flagged by virtually all AV/EDR. Prefer
+  `PrivescCheck.ps1`
   (itm4n, in-memory, no disk binary), the obfuscated winPEAS `.bat`, or build `Seatbelt` yourself —
   do not trust prebuilt offensive binaries downloaded from random repos.
-- **Win11 24H2 hardening.** `NtQuerySystemInformation` info classes used to leak kernel addresses
+- **Win11 24H2 hardening.** `NtQuerySystemInformation` info classes used to leak
+  kernel addresses
   now require `SeDebugPrivilege` on 24H2 — this broke the CLFS CVE-2025-29824 exploit path on 24H2
   (see kernel-byovd.md), and changes what local kernel-EoP exploits will work by build.
-- Tools: `PrivescCheck` (Invoke-PrivescCheck), `Seatbelt` (-group=all), `SharpUp audit`,
+- Tools: `PrivescCheck` (Invoke-PrivescCheck), `Seatbelt` (-group=all), `SharpUp
+  audit`,
   `winPEAS` (.bat/.exe), `PowerUp` (Invoke-AllChecks), `FullPowers`, `accesschk.exe`.
 
 ## Complete working commands
@@ -127,8 +137,10 @@ wmic qfe get HotFixID,InstalledOn | sort
 systeminfo | findstr /B /C:"OS Name" /C:"OS Version"
 ```
 
-`scripts/win_privesc_triage.ps1` automates the decision tree above: it reads token privileges,
-groups, integrity, classifies the privilege set, and prints the recommended next reference + tool.
+`scripts/win_privesc_triage.ps1` automates the decision tree above: it reads
+token privileges,
+groups, integrity, classifies the privilege set, and prints the recommended next
+reference + tool.
 
 ## Detection
 
@@ -154,21 +166,28 @@ detection:
 level: high
 ```
 
-IOCs: known hacktool hashes (winPEAS/Seatbelt/SharpUp); bursts of `reg query`/`accesschk`/`sc query`
-from one user; recursive `findstr cpassword`; reads of `Unattend.xml`/`Winlogon\DefaultPassword`.
+IOCs: known hacktool hashes (winPEAS/Seatbelt/SharpUp); bursts of `reg
+query`/`accesschk`/`sc query`
+from one user; recursive `findstr cpassword`; reads of
+`Unattend.xml`/`Winlogon\DefaultPassword`.
 
 ## OPSEC
 
-- The triage itself is loud if you run signed-and-flagged binaries. Prefer in-memory PowerShell
+- The triage itself is loud if you run signed-and-flagged binaries. Prefer
+  in-memory PowerShell
   (`PrivescCheck`) or obfuscated `.bat`. Stage on disk only under a plausible path (`C:\Windows\Tasks`).
-- Don't run every tool — they overlap heavily and multiply EDR hits. One enumerator + targeted manual
+- Don't run every tool — they overlap heavily and multiply EDR hits. One
+  enumerator + targeted manual
   checks is quieter. Read the token first; it usually collapses the search space immediately.
-- `reg query ... /f password /s` is a high-fidelity alert — scope it to specific hives, not all of HKLM.
+- `reg query ... /f password /s` is a high-fidelity alert — scope it to specific
+  hives, not all of HKLM.
 - Remove output files (`pc_*.html`, `sb.txt`) and any uploaded tooling on exit.
 
 ## References
 
 - itm4n — PrivescCheck and FullPowers (github.com/itm4n)
 - carlospolop — PEASS-ng / winPEAS; GhostPack — Seatbelt, SharpUp, PowerUp
-- swisskyrepo — InternalAllTheThings / PayloadsAllTheThings, Windows Privilege Escalation (2025)
-- Microsoft Security Blog — Win11 24H2 NtQuerySystemInformation hardening (Apr 2025)
+- swisskyrepo — InternalAllTheThings / PayloadsAllTheThings, Windows Privilege
+  Escalation (2025)
+- Microsoft Security Blog — Win11 24H2 NtQuerySystemInformation hardening (Apr
+  2025)

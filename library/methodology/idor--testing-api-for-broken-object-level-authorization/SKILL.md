@@ -28,22 +28,33 @@ nist_csf:
 ---
 # Testing API for Broken Object Level Authorization
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
-- Assessing REST or GraphQL APIs that use object identifiers in URL paths, query parameters, or request bodies
-- Performing OWASP API Security Top 10 assessments where API1:2023 (BOLA) must be tested
-- Testing multi-tenant SaaS applications where users from different tenants should not access each other's data
-- Validating that API endpoints enforce per-object authorization checks beyond just authentication
-- Evaluating APIs after new endpoints are added to ensure authorization middleware is applied consistently
+- Assessing REST or GraphQL APIs that use object identifiers in URL paths, query
+  parameters, or request bodies
+- Performing OWASP API Security Top 10 assessments where API1:2023 (BOLA) must
+  be tested
+- Testing multi-tenant SaaS applications where users from different tenants
+  should not access each other's data
+- Validating that API endpoints enforce per-object authorization checks beyond
+  just authentication
+- Evaluating APIs after new endpoints are added to ensure authorization
+  middleware is applied consistently
 
-**Do not use** without written authorization from the API owner. BOLA testing involves accessing or attempting to access other users' data, which requires explicit permission.
+**Do not use** without written authorization from the API owner. BOLA testing
+involves accessing or attempting to access other users' data, which requires
+explicit permission.
 
 ## Prerequisites
 
 - Written authorization specifying the target API endpoints and scope of testing
-- At least two test accounts with different privilege levels and distinct data sets
+- At least two test accounts with different privilege levels and distinct data
+  sets
 - Burp Suite Professional or OWASP ZAP configured as an intercepting proxy
 - Authentication tokens (JWT, session cookies, API keys) for each test account
 - API documentation (OpenAPI/Swagger spec) or access to enumerate endpoints
@@ -78,10 +89,14 @@ for path, methods in spec.get('paths', {}).items():
 
 **From Burp Suite Traffic:**
 
-1. Browse the application as User A, exercising all features that involve data creation and retrieval
-2. In Burp, go to Target > Site Map and filter for API paths (e.g., `/api/v1/`, `/graphql`)
-3. Look for patterns: `/api/v1/users/{id}`, `/api/v1/orders/{order_id}`, `/api/v1/documents/{doc_uuid}`
-4. Note the object ID format: sequential integers (predictable), UUIDs (less predictable), or encoded values
+1. Browse the application as User A, exercising all features that involve data
+   creation and retrieval
+2. In Burp, go to Target > Site Map and filter for API paths (e.g., `/api/v1/`,
+   `/graphql`)
+3. Look for patterns: `/api/v1/users/{id}`, `/api/v1/orders/{order_id}`,
+   `/api/v1/documents/{doc_uuid}`
+4. Note the object ID format: sequential integers (predictable), UUIDs (less
+   predictable), or encoded values
 
 **Classify Object ID Types:**
 
@@ -256,10 +271,12 @@ Configure Autorize for automated detection:
    - Include: `.*\/api\/.*` (only API paths)
    - Exclude: `.*\.(js|css|png|jpg)$` (skip static assets)
 4. Set the enforcement detector:
-   - Add conditions where response length or status code differs between User A and User B
+   - Add conditions where response length or status code differs between User A
+     and User B
    - Mark as "enforced" if User A gets 403/401 for User B's resources
    - Mark as "bypassed" if User A gets 200 with User B's data
-5. Browse the application as User A; Autorize automatically replays each request with User B's token
+5. Browse the application as User A; Autorize automatically replays each request
+   with User B's token
 6. Review the Autorize results table:
    - Green = Authorization enforced (secure)
    - Red = Authorization bypassed (BOLA vulnerability)
@@ -320,36 +337,57 @@ query {
 
 ## Tools & Systems
 
-- **Burp Suite Professional**: Intercepting proxy for capturing and manipulating API requests with Autorize extension for automated BOLA testing
-- **OWASP ZAP**: Open-source alternative with Access Control Testing add-on for authorization boundary testing
-- **Autorize**: Burp extension that automatically detects authorization enforcement by replaying requests with different user contexts
-- **Postman**: API testing platform for crafting and replaying requests with different authentication tokens across collections
-- **ffuf**: Web fuzzer that can enumerate object IDs at scale: `ffuf -u https://api.example.com/orders/FUZZ -w ids.txt -H "Authorization: Bearer token"`
+- **Burp Suite Professional**: Intercepting proxy for capturing and manipulating
+  API requests with Autorize extension for automated BOLA testing
+- **OWASP ZAP**: Open-source alternative with Access Control Testing add-on for
+  authorization boundary testing
+- **Autorize**: Burp extension that automatically detects authorization
+  enforcement by replaying requests with different user contexts
+- **Postman**: API testing platform for crafting and replaying requests with
+  different authentication tokens across collections
+- **ffuf**: Web fuzzer that can enumerate object IDs at scale: `ffuf -u
+  https://api.example.com/orders/FUZZ -w ids.txt -H "Authorization: Bearer
+  token"`
 
 ## Common Scenarios
 
 ### Scenario: E-Commerce API BOLA Assessment
 
-**Context**: An e-commerce platform exposes a REST API for its mobile app. The API uses sequential integer IDs for orders, users, and addresses. Two test accounts are provided: a regular customer (User A, ID 1001) and another customer (User B, ID 1002).
+**Context**: An e-commerce platform exposes a REST API for its mobile app. The
+API uses sequential integer IDs for orders, users, and addresses. Two test
+accounts are provided: a regular customer (User A, ID 1001) and another customer
+(User B, ID 1002).
 
 **Approach**:
 
-1. Map all endpoints from the Swagger spec at `/api/docs`: identify 47 endpoints, 23 of which take object IDs
-2. Capture User A's requests for their own resources: profile, orders, addresses, payment methods, wishlist
-3. Replace User A's object IDs with User B's IDs systematically across all 23 endpoints
-4. Find that `GET /api/v1/orders/{id}` returns any order regardless of ownership (BOLA on read)
-5. Find that `PATCH /api/v1/addresses/{id}` allows modifying any user's address (BOLA on write)
-6. Find that `GET /api/v1/users/{id}/payment-methods` leaks payment card last-four digits for any user
-7. Test batch endpoint `POST /api/v1/orders/export` - accepts array of order IDs and exports all without ownership check
-8. Verify that `DELETE /api/v1/orders/{id}` correctly returns 403 for non-owned orders (authorization enforced)
+1. Map all endpoints from the Swagger spec at `/api/docs`: identify 47
+   endpoints, 23 of which take object IDs
+2. Capture User A's requests for their own resources: profile, orders,
+   addresses, payment methods, wishlist
+3. Replace User A's object IDs with User B's IDs systematically across all 23
+   endpoints
+4. Find that `GET /api/v1/orders/{id}` returns any order regardless of ownership
+   (BOLA on read)
+5. Find that `PATCH /api/v1/addresses/{id}` allows modifying any user's address
+   (BOLA on write)
+6. Find that `GET /api/v1/users/{id}/payment-methods` leaks payment card
+   last-four digits for any user
+7. Test batch endpoint `POST /api/v1/orders/export` - accepts array of order IDs
+   and exports all without ownership check
+8. Verify that `DELETE /api/v1/orders/{id}` correctly returns 403 for non-owned
+   orders (authorization enforced)
 
 **Pitfalls**:
 
-- Only testing GET requests and missing BOLA in PUT/PATCH/DELETE methods that allow data modification or destruction
-- Assuming UUIDs prevent BOLA - UUIDs are less predictable but can be leaked in API responses, logs, or URL parameters
-- Not testing nested resource paths where authorization may be checked on the parent but not the child resource
+- Only testing GET requests and missing BOLA in PUT/PATCH/DELETE methods that
+  allow data modification or destruction
+- Assuming UUIDs prevent BOLA - UUIDs are less predictable but can be leaked in
+  API responses, logs, or URL parameters
+- Not testing nested resource paths where authorization may be checked on the
+  parent but not the child resource
 - Missing BOLA in bulk/batch endpoints that accept arrays of object IDs
-- Not considering that different API versions (v1 vs v2) may have different authorization implementations
+- Not considering that different API versions (v1 vs v2) may have different
+  authorization implementations
 
 ## Output Format
 

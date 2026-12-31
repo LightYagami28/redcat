@@ -47,10 +47,14 @@ Invoke-PrivescCheck -Extended -Report privesc_report -Format HTML
 
 ## OPSEC Notes
 
-- Pure PowerShell can blend better than dropping an EXE, but it is still detectable.
-- Avoid repeated in-memory downloads from the same URL if the environment is monitored.
-- Prefer local copy execution after first delivery if repeated testing is needed.
-- Validate exploitability manually; readable output does not equal writable path.
+- Pure PowerShell can blend better than dropping an EXE, but it is still
+  detectable.
+- Avoid repeated in-memory downloads from the same URL if the environment is
+  monitored.
+- Prefer local copy execution after first delivery if repeated testing is
+  needed.
+- Validate exploitability manually; readable output does not equal writable
+  path.
 
 ## Pairing Strategy
 

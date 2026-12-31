@@ -34,13 +34,21 @@ severity_boost: {}
 
 # T1123 Audio Capture
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## High-Level Description
 
-An adversary can leverage a computer's peripheral devices (e.g., microphones and webcams) or applications (e.g., voice and video call services) to capture audio recordings for the purpose of listening into sensitive conversations to gather information.
+An adversary can leverage a computer's peripheral devices (e.g., microphones and
+webcams) or applications (e.g., voice and video call services) to capture audio
+recordings for the purpose of listening into sensitive conversations to gather
+information.
 
-Malware or scripts may be used to interact with the devices through an available API provided by the operating system or an application to capture audio. Audio files may be written to disk and exfiltrated later.
+Malware or scripts may be used to interact with the devices through an available
+API provided by the operating system or an application to capture audio. Audio
+files may be written to disk and exfiltrated later.
 
 ## Kill Chain Phase
 
@@ -60,11 +68,14 @@ Malware or scripts may be used to interact with the devices through an available
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: using device audio capture commandlet
 
-Uses AudioDeviceCmdlets to set the default recording device and simulate audio capture.
+Uses AudioDeviceCmdlets to set the default recording device and simulate audio
+capture.
 Module repo: [AudioDeviceCmdlets](https://github.com/frgnca/AudioDeviceCmdlets)
 
 **Supported Platforms:** windows
@@ -92,12 +103,14 @@ reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\C
 
 ### Atomic Test 3: using Quicktime Player
 
-Use AppleScript to get Quicktime Player to record an audio file from the default microphone.
+Use AppleScript to get Quicktime Player to record an audio file from the default
+microphone.
 
 Should create a non-empty m4a file with sound from the microphone.
 
 - requires Automation permissions but no additional microphone permissions
-- saves file in /tmp by default. Other locations likely to require more permissions.
+- saves file in /tmp by default. Other locations likely to require more
+  permissions.
 
 **Supported Platforms:** macos
 
@@ -109,11 +122,16 @@ sh #{filename} #{audiofile} #{duration}
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Audio Capture by examining the target platforms (Linux, macOS, Windows).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Audio Capture by examining the target platforms (Linux, macOS,
+   Windows).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1123 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1123 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -137,6 +155,8 @@ No specific mitigations documented for this technique.
 
 ## References
 
-- [ESET Attor Oct 2019](https://www.welivesecurity.com/wp-content/uploads/2019/10/ESET_Attor.pdf)
-- [Atomic Red Team - T1123](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1123)
+- [ESET Attor Oct
+  2019](https://www.welivesecurity.com/wp-content/uploads/2019/10/ESET_Attor.pdf)
+- [Atomic Red Team -
+  T1123](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1123)
 - [MITRE ATT&CK - T1123](https://attack.mitre.org/techniques/T1123)

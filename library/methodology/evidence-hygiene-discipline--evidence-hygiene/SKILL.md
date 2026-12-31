@@ -10,17 +10,23 @@ tags: [evidence, hygiene, reporting, redteam]
 
 # EVIDENCE HYGIENE — PoC Capture & Redaction Discipline
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > Use this skill BEFORE capturing any screenshot, exporting any HAR, or attaching any evidence to a bug-bounty submission. It catches the most common evidence-hygiene mistakes that cause cookies to leak, PII to be shared without consent, or screenshots to be unsuitable for triage.
 
-The core principle: **Bug-bounty evidence is meant to convince a triager. Anything beyond that — live cookies, real-user PII, internal trace IDs that aren't useful — should not be in the evidence.**
+The core principle: **Bug-bounty evidence is meant to convince a triager.
+Anything beyond that — live cookies, real-user PII, internal trace IDs that
+aren't useful — should not be in the evidence.**
 
 ---
 
 ## 1. Two Categories of Sensitive Data
 
-Every PoC artifact (screenshot, HAR, raw HTTP request, terminal transcript) potentially contains data that needs different treatment.
+Every PoC artifact (screenshot, HAR, raw HTTP request, terminal transcript)
+potentially contains data that needs different treatment.
 
 | Category | Examples | Treatment |
 | --- | --- | --- |
@@ -37,7 +43,8 @@ Every PoC artifact (screenshot, HAR, raw HTTP request, terminal transcript) pote
 
 The session cookie value is the highest-value secret in any PoC. Mask:
 
-- The session cookie (`authn`, `session`, `sid`, `__Secure-id`, etc. — name varies per target)
+- The session cookie (`authn`, `session`, `sid`, `__Secure-id`, etc. — name
+  varies per target)
 - `csrf-token` if it's bound to your session
 - `Authorization` headers (Bearer tokens, JWT)
 - `Cookie` request header values for any session-bearing cookie
@@ -45,24 +52,35 @@ The session cookie value is the highest-value secret in any PoC. Mask:
 
 ### 2.2 What's safe to leave visible
 
-- Cloudflare cookies (`__cf_bm`, `_cfuvid`) — these are bot-management, not session-bearing
+- Cloudflare cookies (`__cf_bm`, `_cfuvid`) — these are bot-management, not
+  session-bearing
 - Analytics cookies (`ajs_anonymous_id`, `_ga`)
 - Trace correlation IDs (`x-datadog-trace-id`, `x-request-id`)
 - Server / framework headers (`Server: cloudflare`, `X-Frame-Options`)
-- Your test account email/UID (per Bugcrowdninja alias section in `bugcrowd-reporting`)
+- Your test account email/UID (per Bugcrowdninja alias section in
+  `bugcrowd-reporting`)
 
 ### 2.3 Redaction methods (ranked by practicality)
 
-**Method A — Don't capture the cookies in the first place** (preferred when possible)
+**Method A — Don't capture the cookies in the first place** (preferred when
+possible)
 
-- For DevTools Console PoCs: use `credentials: 'include'` so the browser sends cookies automatically. Console output won't echo the cookie. Screenshot the Console output, never the Network tab Headers panel.
-- For Burp Repeater PoCs: drag the bottom request/response panel divider DOWN to hide the request body before screenshotting. Capture only the Results table for Intruder runs.
+- For DevTools Console PoCs: use `credentials: 'include'` so the browser sends
+  cookies automatically. Console output won't echo the cookie. Screenshot the
+  Console output, never the Network tab Headers panel.
+- For Burp Repeater PoCs: drag the bottom request/response panel divider DOWN to
+  hide the request body before screenshotting. Capture only the Results table
+  for Intruder runs.
 
-**Method B — Black-bar in image editor** (when capture inevitably includes cookies)
+**Method B — Black-bar in image editor** (when capture inevitably includes
+cookies)
 
-- macOS: Open screenshot in Preview → Tools → Annotate → Rectangle → set fill color to black → drag rectangle over the cookie value → save
-- Windows: Use Snip & Sketch's annotationtools or any image editor (Paint.NET, etc.)
-- Burp itself: in Burp's Proxy → Match and Replace, you can pre-emptively redact cookie values to placeholder strings before screenshotting
+- macOS: Open screenshot in Preview → Tools → Annotate → Rectangle → set fill
+  color to black → drag rectangle over the cookie value → save
+- Windows: Use Snip & Sketch's annotationtools or any image editor (Paint.NET,
+  etc.)
+- Burp itself: in Burp's Proxy → Match and Replace, you can pre-emptively redact
+  cookie values to placeholder strings before screenshotting
 
 **Method C — Find/replace in raw text** (for HAR files, terminal transcripts)
 
@@ -93,7 +111,9 @@ After capturing:
 
 ## 3. PII Black-Bar Protocol
 
-When a PoC necessarily exposes another user's data (e.g., demonstrating IDOR by showing the victim's email in an attacker-session response), redact the actual PII even in private attachments.
+When a PoC necessarily exposes another user's data (e.g., demonstrating IDOR by
+showing the victim's email in an attacker-session response), redact the actual
+PII even in private attachments.
 
 ### 3.1 What to mask (other-user data)
 
@@ -128,7 +148,8 @@ When a PoC necessarily exposes another user's data (e.g., demonstrating IDOR by 
 {"data":{"contact":{"first_name":"<REDACTED — real first name>","last_name":"<REDACTED — real last name>","email":"<REDACTED>@example.com","phone":"<REDACTED>"}}}
 ```
 
-In screenshot form, black-bar each value with a rectangle annotation labeled "REAL PII REDACTED" if there's space.
+In screenshot form, black-bar each value with a rectangle annotation labeled
+"REAL PII REDACTED" if there's space.
 
 ### 3.4 In the report body
 
@@ -140,21 +161,26 @@ Reference the redaction explicitly:
 The screenshot below demonstrates the IDOR. The attacker session (uid 12345678) successfully retrieves the victim's profile data (uid 99887766). **Real PII fields in the response are masked with black rectangles to limit unauthorized exposure of victim data, per responsible-disclosure hygiene.** The unredacted response is available privately on request.
 ```
 
-This signals the triager that you're disciplined and gives them a clear path to the unredacted version if they need it for verification.
+This signals the triager that you're disciplined and gives them a clear path to
+the unredacted version if they need it for verification.
 
 ---
 
 ## 4. HAR File Sanitization
 
-HAR (HTTP Archive) files are JSON dumps of network traffic with full request/response bodies and headers. They include cookies, auth tokens, and any PII that was in transit.
+HAR (HTTP Archive) files are JSON dumps of network traffic with full
+request/response bodies and headers. They include cookies, auth tokens, and any
+PII that was in transit.
 
 ### 4.1 Generate the HAR
 
-Chrome DevTools → Network tab → right-click anywhere in the request list → "Save all as HAR with content"
+Chrome DevTools → Network tab → right-click anywhere in the request list → "Save
+all as HAR with content"
 
 ### 4.2 Sanitize before attaching
 
-Use `jq` to strip sensitive headers. Save this as a shell function or one-liner you can re-use:
+Use `jq` to strip sensitive headers. Save this as a shell function or one-liner
+you can re-use:
 
 ```bash
 sanitize_har() {
@@ -192,11 +218,13 @@ sanitize_har /path/to/exported.har
 grep -i 'authn\|"cookie"\|authorization' /path/to/exported.sanitized.har | head -20
 ```
 
-If you see your real cookie value in the output, the sanitization missed something — fix the jq filter for that specific field name.
+If you see your real cookie value in the output, the sanitization missed
+something — fix the jq filter for that specific field name.
 
 ### 4.4 Remove other-user PII (if applicable)
 
-If the HAR captured cross-account data (e.g., during an IDOR demo), additionally strip the response body fields that contain victim PII. Add to the jq filter:
+If the HAR captured cross-account data (e.g., during an IDOR demo), additionally
+strip the response body fields that contain victim PII. Add to the jq filter:
 
 ```jq
 (.response.content.text |= (
@@ -214,25 +242,37 @@ Customize the gsub patterns to your specific captured data.
 
 ### 5.1 Repeater (single request demo)
 
-1. In the Repeater request panel, the Cookie header is on its own line — drag the panel divider DOWN to hide everything below the request line / target line
-2. Or: temporarily delete the Cookie header text from the Repeater pane (it doesn't affect the original captured request) before screenshotting, then restore
-3. Capture only the response panel (right side) showing the JSON / HTML response that demonstrates the bug
+1. In the Repeater request panel, the Cookie header is on its own line — drag
+   the panel divider DOWN to hide everything below the request line / target
+   line
+2. Or: temporarily delete the Cookie header text from the Repeater pane (it
+   doesn't affect the original captured request) before screenshotting, then
+   restore
+3. Capture only the response panel (right side) showing the JSON / HTML response
+   that demonstrates the bug
 
 ### 5.2 Intruder Results table (rate-limit / brute-force demos)
 
-The Results window is the strongest evidence for rate-limit findings. To capture cleanly:
+The Results window is the strongest evidence for rate-limit findings. To capture
+cleanly:
 
-1. After the attack finishes, drag the horizontal divider between the Results table and the Request/Response panels DOWN, until only the Results table is visible
-2. Screenshot only the columns: `Request#`, `Payload`, `Status code`, `Response received`, `Length`
+1. After the attack finishes, drag the horizontal divider between the Results
+   table and the Request/Response panels DOWN, until only the Results table is
+   visible
+2. Screenshot only the columns: `Request#`, `Payload`, `Status code`, `Response
+   received`, `Length`
 3. Don't include the Request / Response sub-panels — they contain the cookie
 
 ### 5.3 Proxy HTTP history (capture demo)
 
-Almost never the right screenshot — it shows entire request/response pairs with cookies. Use Repeater for demos instead.
+Almost never the right screenshot — it shows entire request/response pairs with
+cookies. Use Repeater for demos instead.
 
 ### 5.4 Scanner findings (if applicable)
 
-The Scanner tab's Issues panel is generally safe to screenshot — it shows finding summaries without the underlying request bodies. Click into a specific finding before screenshotting only if you've redacted its evidence first.
+The Scanner tab's Issues panel is generally safe to screenshot — it shows
+finding summaries without the underlying request bodies. Click into a specific
+finding before screenshotting only if you've redacted its evidence first.
 
 ---
 
@@ -251,18 +291,23 @@ fetch('/api/endpoint', {
 
 Why this is clean:
 
-- `credentials: 'include'` means the browser sends cookies. Your code never references them. They never appear in screenshots.
-- `console.log("LABEL:", ...)` produces a labeled output line you can search for in the screenshot
-- `JSON.stringify(j)` formats the response on a single line — easier to crop tightly
+- `credentials: 'include'` means the browser sends cookies. Your code never
+  references them. They never appear in screenshots.
+- `console.log("LABEL:", ...)` produces a labeled output line you can search for
+  in the screenshot
+- `JSON.stringify(j)` formats the response on a single line — easier to crop
+  tightly
 
 ### 6.2 Multi-step PoCs (clear console between calls)
 
-For a 4-step PoC (verify before / change / verify after / revert), clear the console between calls so each screenshot only shows ONE call and ONE response:
+For a 4-step PoC (verify before / change / verify after / revert), clear the
+console between calls so each screenshot only shows ONE call and ONE response:
 
 - Mac: `Cmd+K`
 - Windows / Linux: `Ctrl+L`
 
-Take the screenshot immediately after the response prints — don't wait for unrelated framework warnings to appear.
+Take the screenshot immediately after the response prints — don't wait for
+unrelated framework warnings to appear.
 
 ### 6.3 Long responses (truncate for screenshot)
 
@@ -280,7 +325,10 @@ fetch('/api/endpoint', { /* ... */ })
 
 ### 6.4 Allow-pasting reminder
 
-Chrome blocks paste into DevTools Console as anti-self-XSS protection. Type `allow pasting` (literal phrase) once at the start of each session. Do this BEFORE you take any "running PoC" screenshot — otherwise the warning text appears in the screenshot.
+Chrome blocks paste into DevTools Console as anti-self-XSS protection. Type
+`allow pasting` (literal phrase) once at the start of each session. Do this
+BEFORE you take any "running PoC" screenshot — otherwise the warning text
+appears in the screenshot.
 
 ---
 
@@ -288,13 +336,19 @@ Chrome blocks paste into DevTools Console as anti-self-XSS protection. Type `all
 
 ### 7.1 The 5-step PoC pattern (for state-change findings)
 
-For findings like "password change without step-up," the canonical 5-screenshot pattern is:
+For findings like "password change without step-up," the canonical 5-screenshot
+pattern is:
 
-1. **Pre-state verification** — `verify_password("current") → true`. Proves you knew the starting state.
-2. **The bug itself** — `update_password(...)` succeeds without step-up. THE most important screenshot.
-3. **Post-state verification (negative)** — `verify_password("old") → false`. Proves the change took effect.
-4. **Post-state verification (positive)** — `verify_password("new") → true`. Proves the new credential is active.
-5. **Out-of-band side effects** — inbox screenshot showing whether a notification email arrived. Proves whether passive defense exists.
+1. **Pre-state verification** — `verify_password("current") → true`. Proves you
+   knew the starting state.
+2. **The bug itself** — `update_password(...)` succeeds without step-up. THE
+   most important screenshot.
+3. **Post-state verification (negative)** — `verify_password("old") → false`.
+   Proves the change took effect.
+4. **Post-state verification (positive)** — `verify_password("new") → true`.
+   Proves the new credential is active.
+5. **Out-of-band side effects** — inbox screenshot showing whether a
+   notification email arrived. Proves whether passive defense exists.
 
 ### 7.2 Filename conventions
 
@@ -323,14 +377,18 @@ In the report body, reference each by filename:
 
 ### 7.3 Capture timing
 
-- Take all screenshots in one sitting, not across multiple sessions. Mid-session inconsistencies (different browser sizes, different cookie values) are confusing for the triager.
-- Don't reload pages between screenshots if avoidable. Reloads regenerate cookies and may invalidate prior captures.
+- Take all screenshots in one sitting, not across multiple sessions. Mid-session
+  inconsistencies (different browser sizes, different cookie values) are
+  confusing for the triager.
+- Don't reload pages between screenshots if avoidable. Reloads regenerate
+  cookies and may invalidate prior captures.
 
 ---
 
 ## Public-Facing Output Sanitization (OPSEC)
 
-When publishing ANY output to public channels (GitHub README, blog posts, reports, shared dashboards):
+When publishing ANY output to public channels (GitHub README, blog posts,
+reports, shared dashboards):
 
 ### Rules — NEVER include
 
@@ -345,7 +403,8 @@ When publishing ANY output to public channels (GitHub README, blog posts, report
 - Replace company names with a sector or neutral target label.
 - Replace counts with ranges: `several users` instead of `11 users`
 - Describe reusable patterns without engagement identifiers.
-- Use agnostic tables: `| Critical | 8 | MySQL exposed, PHPInfo + exec |` not naming specific targets
+- Use agnostic tables: `| Critical | 8 | MySQL exposed, PHPInfo + exec |` not
+  naming specific targets
 
 ### Checklist before public push
 
@@ -379,32 +438,60 @@ After clicking Submit on the bug-bounty platform:
 
 ### 8.2 Save the unredacted artifacts privately
 
-Keep your unredacted HARs / screenshots in a local folder accessible only to you. The triager may ask for the unredacted version during verification. **Never share unredacted artifacts via email — use the platform's private attachment system on the existing submission thread.**
+Keep your unredacted HARs / screenshots in a local folder accessible only to
+you. The triager may ask for the unredacted version during verification. **Never
+share unredacted artifacts via email — use the platform's private attachment
+system on the existing submission thread.**
 
 ### 8.3 Don't post about the finding publicly
 
-Most platforms' confidentiality applies to BOTH unresolved and resolved issues. Don't tweet, blog, or discuss the finding in any forum until the program explicitly says you can.
+Most platforms' confidentiality applies to BOTH unresolved and resolved issues.
+Don't tweet, blog, or discuss the finding in any forum until the program
+explicitly says you can.
 
 ### 8.4 Audit your local artifacts
 
-Quarterly, sweep your `~/security-research/` and `~/Downloads/` for stale HARs / screenshots from old engagements. Either move them to a properly-encrypted archive or delete them. Bug-bounty engagement artifacts are sensitive — they accumulate fast and become a liability.
+Quarterly, sweep your `~/security-research/` and `~/Downloads/` for stale HARs /
+screenshots from old engagements. Either move them to a properly-encrypted
+archive or delete them. Bug-bounty engagement artifacts are sensitive — they
+accumulate fast and become a liability.
 
 ---
 
 ## Pitfalls
 
-- **Capturing cookies in screenshots** — the #1 evidence-hygiene mistake. Always collapse the Network tab Headers panel, hide the Burp Request panel, and never screenshot "Copy as cURL" output.
-- **Leaving victim PII unredacted** — IDOR PoCs that show real names, emails, and phone numbers violate responsible disclosure. Black-bar all other-user PII even in private platform attachments.
-- **HAR files with live cookies** — exported HARs contain full cookie values unless sanitized with jq. Always run the sanitize_har function before attaching.
-- **Console.log echoing cookies** — DevTools Console PoCs must use `credentials: 'include'`, never hardcode cookie values in fetch calls.
-- **Forgetting "allow pasting"** — Chrome blocks paste into Console by default. Type `allow pasting` before any PoC to prevent the warning text from appearing in screenshots.
-- **Not clearing Console between steps** — multi-step PoCs with overlapping console output confuse triagers. Clear Console (Cmd+K / Ctrl+L) between each call.
-- **Screenshotting Proxy HTTP history** — shows entire request/response with cookies. Use Repeater instead and hide the request panel.
-- **Post-submission cookie not rotated** — cookies visible in submitted screenshots are dead only after logout/login rotation. Rotate immediately after submission.
-- **Inconsistent screenshot dimensions** — different browser sizes across PoC steps look sloppy. Take all screenshots in one sitting with consistent window size.
-- **Not saving unredacted originals** — triagers may request the unredacted version. Keep originals in a local encrypted folder; never share via email.
-- **Public output with real domains** — any README/blog/report with "target.example.com — vuln detail" exposes the client. Use sector labels and pattern-based descriptions.
-- **Stale artifacts accumulating** — HARs and screenshots from old engagements pile up. Quarterly audit: archive or delete stale evidence files.
+- **Capturing cookies in screenshots** — the #1 evidence-hygiene mistake. Always
+  collapse the Network tab Headers panel, hide the Burp Request panel, and never
+  screenshot "Copy as cURL" output.
+- **Leaving victim PII unredacted** — IDOR PoCs that show real names, emails,
+  and phone numbers violate responsible disclosure. Black-bar all other-user PII
+  even in private platform attachments.
+- **HAR files with live cookies** — exported HARs contain full cookie values
+  unless sanitized with jq. Always run the sanitize_har function before
+  attaching.
+- **Console.log echoing cookies** — DevTools Console PoCs must use `credentials:
+  'include'`, never hardcode cookie values in fetch calls.
+- **Forgetting "allow pasting"** — Chrome blocks paste into Console by default.
+  Type `allow pasting` before any PoC to prevent the warning text from appearing
+  in screenshots.
+- **Not clearing Console between steps** — multi-step PoCs with overlapping
+  console output confuse triagers. Clear Console (Cmd+K / Ctrl+L) between each
+  call.
+- **Screenshotting Proxy HTTP history** — shows entire request/response with
+  cookies. Use Repeater instead and hide the request panel.
+- **Post-submission cookie not rotated** — cookies visible in submitted
+  screenshots are dead only after logout/login rotation. Rotate immediately
+  after submission.
+- **Inconsistent screenshot dimensions** — different browser sizes across PoC
+  steps look sloppy. Take all screenshots in one sitting with consistent window
+  size.
+- **Not saving unredacted originals** — triagers may request the unredacted
+  version. Keep originals in a local encrypted folder; never share via email.
+- **Public output with real domains** — any README/blog/report with
+  "target.example.com — vuln detail" exposes the client. Use sector labels and
+  pattern-based descriptions.
+- **Stale artifacts accumulating** — HARs and screenshots from old engagements
+  pile up. Quarterly audit: archive or delete stale evidence files.
 
 ---
 
@@ -464,20 +551,37 @@ All 5 tests verify the critical evidence-hygiene safeguards are present.
 
 ## Notes on usage
 
-This skill is meant to be loaded together with `report-writing` and (for Bugcrowd) `bugcrowd-reporting` when preparing a submission. It does NOT cover:
+This skill is meant to be loaded together with `report-writing` and (for
+Bugcrowd) `bugcrowd-reporting` when preparing a submission. It does NOT cover:
 
-- **What** to capture (that's `triage-validation` and `report-writing`'s job — they tell you what evidence is required for the report to be accepted)
-- **How** to demonstrate exploitation (that's `security-arsenal`'s job — payloads to send)
+- **What** to capture (that's `triage-validation` and `report-writing`'s job —
+  they tell you what evidence is required for the report to be accepted)
+- **How** to demonstrate exploitation (that's `security-arsenal`'s job —
+  payloads to send)
 - **Where** to find the assets (that's `offensive-osint`'s job — recon)
 
-This skill covers ONLY the redaction / sanitization / hygiene layer that sits between "I have evidence" and "I'm attaching it to the platform."
+This skill covers ONLY the redaction / sanitization / hygiene layer that sits
+between "I have evidence" and "I'm attaching it to the platform."
 
 ---
 
 ## Related Skills & Chains
 
-- **`report-writing`** — When evidence is redacted and ready for the report body. Workflow primitive: after redaction passes the pre-screenshot checklist, hand off to `report-writing` for the platform-specific report template (H1 / Bugcrowd / Intigriti / Immunefi).
-- **`bugcrowd-reporting`** — When the redacted evidence is destined for Bugcrowd specifically. Workflow primitive: redacted screenshots + sanitized HARs become attachments referenced in `bugcrowd-reporting`'s VRT-mapped submission body.
-- **`triage-validation`** — When deciding which evidence is required at all. Workflow primitive: `triage-validation` says "you need a 5-screenshot PoC for password-change-without-step-up"; this skill says "here's how to capture and redact those 5 screenshots cleanly."
-- **`security-arsenal`** — When the payload that produced the evidence is being documented. Workflow primitive: the payload (from `security-arsenal`) goes in the report verbatim; its output / response (handled by this skill) gets cookie / PII redacted before screenshotting.
-- **`bb-methodology`** — When Phase 5 (Validate & Report) needs evidence captured. Workflow primitive: Phase 5's evidence-capture step routes through this skill before the report is drafted.
+- **`report-writing`** — When evidence is redacted and ready for the report
+  body. Workflow primitive: after redaction passes the pre-screenshot checklist,
+  hand off to `report-writing` for the platform-specific report template (H1 /
+  Bugcrowd / Intigriti / Immunefi).
+- **`bugcrowd-reporting`** — When the redacted evidence is destined for Bugcrowd
+  specifically. Workflow primitive: redacted screenshots + sanitized HARs become
+  attachments referenced in `bugcrowd-reporting`'s VRT-mapped submission body.
+- **`triage-validation`** — When deciding which evidence is required at all.
+  Workflow primitive: `triage-validation` says "you need a 5-screenshot PoC for
+  password-change-without-step-up"; this skill says "here's how to capture and
+  redact those 5 screenshots cleanly."
+- **`security-arsenal`** — When the payload that produced the evidence is being
+  documented. Workflow primitive: the payload (from `security-arsenal`) goes in
+  the report verbatim; its output / response (handled by this skill) gets cookie
+  / PII redacted before screenshotting.
+- **`bb-methodology`** — When Phase 5 (Validate & Report) needs evidence
+  captured. Workflow primitive: Phase 5's evidence-capture step routes through
+  this skill before the report is drafted.

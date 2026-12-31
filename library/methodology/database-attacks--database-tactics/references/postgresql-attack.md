@@ -100,8 +100,10 @@ SELECT usename, passwd FROM pg_shadow;
 
 ## 6. NTLM Hash 窃取（Windows PostgreSQL）
 
-在 Windows 环境下，利用 COPY FROM PROGRAM 或 lo_import 触发 UNC 路径访问，配合 Responder 捕获 NTLM Hash。
+在 Windows 环境下，利用 COPY FROM PROGRAM 或 lo_import 触发 UNC 路径访问，配合 Responder 捕获 NTLM
+Hash。
 
 ## 7. COPY FROM PROGRAM 补充说明
 
-PostgreSQL 9.3+ 的 `COPY FROM PROGRAM` 可能被视为"功能"而非漏洞。但如果 pg_hba.conf 允许远程连接且使用弱密码，这等于直接 RCE。
+PostgreSQL 9.3+ 的 `COPY FROM PROGRAM` 可能被视为"功能"而非漏洞。但如果 pg_hba.conf
+允许远程连接且使用弱密码，这等于直接 RCE。

@@ -112,7 +112,8 @@ playwright.config.tsのみが出力される。
 
 ## CSRF Test Types
 
-CSRFテストは3タイプに対応: csrf-token-missing, csrf-protection-disabled, samesite-cookie-missing
+CSRFテストは3タイプに対応: csrf-token-missing, csrf-protection-disabled,
+samesite-cookie-missing
 
 | Type | Description | Test Strategy |
 | ------ | ------------- | --------------- |
@@ -127,7 +128,8 @@ playwright.config.tsのみが出力される。
 
 ## Auth Test Types
 
-認証テストは4タイプに対応: unauthenticated-access, privilege-escalation, session-fixation, idor
+認証テストは4タイプに対応: unauthenticated-access, privilege-escalation, session-fixation,
+idor
 
 | Type | Description | Test Strategy |
 | ------ | ------------- | --------------- |

@@ -19,12 +19,14 @@ References:
 
 Two common toolchains:
 
-- Clang: `-fprofile-instr-generate -fcoverage-mapping` + `llvm-profdata` + `llvm-cov`
+- Clang: `-fprofile-instr-generate -fcoverage-mapping` + `llvm-profdata` +
+  `llvm-cov`
 - GCC: `--coverage` + lcov/genhtml
 
 Prefer target-level flags in CMake.
 
-Collect coverage from stable, deterministic runs only; flaky tests distort signal.
+Collect coverage from stable, deterministic runs only; flaky tests distort
+signal.
 
 ## Suggested cadence
 

@@ -1,13 +1,21 @@
 # DPAPI Credential Extraction for Password Manager Vault Decryption
 
-Password managers w/ Windows Hello biometric unlock may store vault's derived key in DPAPI credential storage. Two paths: (1) Domain admin — retrieve DPAPI-protected creds via SMB, obtain domain DPAPI backup key from DC via Impacket, decrypt offline; (2) Local user — any process running as logged-in user calls `CredEnumerateW` to retrieve biometric key directly w/ no PIN/fingerprint prompt. Both bypass vault master password entirely.
+Password managers w/ Windows Hello biometric unlock may store vault's derived
+key in DPAPI credential storage. Two paths: (1) Domain admin — retrieve
+DPAPI-protected creds via SMB, obtain domain DPAPI backup key from DC via
+Impacket, decrypt offline; (2) Local user — any process running as logged-in
+user calls `CredEnumerateW` to retrieve biometric key directly w/ no
+PIN/fingerprint prompt. Both bypass vault master password entirely.
 
 ## Indicators
 
 - Password manager desktop app has Windows Hello biometric unlock enabled
-- App stores derived/biometric key via `CredWriteW` into Credential Manager (`cmdkey /list` or `%AppData%\Microsoft\Credentials\`)
-- DPAPI credential target matches `<AppName>_biometric/<user-uuid>_masterkey_biometric`
-- Vault stored locally as encrypted file (`data.json` etc.) in `%AppData%\<AppName>\`
+- App stores derived/biometric key via `CredWriteW` into Credential Manager
+  (`cmdkey /list` or `%AppData%\Microsoft\Credentials\`)
+- DPAPI credential target matches
+  `<AppName>_biometric/<user-uuid>_masterkey_biometric`
+- Vault stored locally as encrypted file (`data.json` etc.) in
+  `%AppData%\<AppName>\`
 - Domain DPAPI backup key accessible to domain admins via DC
 
 ---
@@ -65,7 +73,8 @@ for _, cred := range creds {
 // Outputs biometric key directly
 ```
 
-`CredEnumerateW` by design returns all user credentials w/o additional auth. Vulnerability: app stores high-value secret here w/o additional protection.
+`CredEnumerateW` by design returns all user credentials w/o additional auth.
+Vulnerability: app stores high-value secret here w/o additional protection.
 
 ---
 
@@ -90,9 +99,17 @@ dir "C:\Users\*\AppData\Roaming\Microsoft\Credentials\"
 
 ## Key Takeaways
 
-- `CredEnumerateW` requires no Windows Hello auth — any user-context code reads credentials stored via `CredWriteW`, including password manager biometric keys
-- DPAPI domain backup key enables offline decryption of any DPAPI-protected secret from any domain-joined workstation — domain admins extract vault keys silently w/o touching target
-- Vault data file + biometric key = full offline decryption; vault data typically stored locally w/o extra encryption
-- Mitigated implementations use `KeyCredentialManager` API instead of `CredWriteW` → invokes Windows Hello for each decryption op, preventing extraction w/o user interaction
-- Org credentials require RSA private key → org keys → credentials, but same biometric key initiates full chain
-- Tools: Impacket `dpapi.py`, Go `wincred`, Mimikatz `dpapi::cred`, custom vault decryption script
+- `CredEnumerateW` requires no Windows Hello auth — any user-context code reads
+  credentials stored via `CredWriteW`, including password manager biometric keys
+- DPAPI domain backup key enables offline decryption of any DPAPI-protected
+  secret from any domain-joined workstation — domain admins extract vault keys
+  silently w/o touching target
+- Vault data file + biometric key = full offline decryption; vault data
+  typically stored locally w/o extra encryption
+- Mitigated implementations use `KeyCredentialManager` API instead of
+  `CredWriteW` → invokes Windows Hello for each decryption op, preventing
+  extraction w/o user interaction
+- Org credentials require RSA private key → org keys → credentials, but same
+  biometric key initiates full chain
+- Tools: Impacket `dpapi.py`, Go `wincred`, Mimikatz `dpapi::cred`, custom vault
+  decryption script

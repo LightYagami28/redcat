@@ -2,7 +2,8 @@
 
 ## LinkedIn
 
-**Extract:** headline, positions (title, company, duration, description), education, summary, skills, location, pronouns, follower/connection count.
+**Extract:** headline, positions (title, company, duration, description),
+education, summary, skills, location, pronouns, follower/connection count.
 
 **Finding profiles - URL patterns to try:**
 
@@ -25,7 +26,8 @@
 
 ## Instagram
 
-**Extract:** bio, follower/following ratio, post count/frequency, captions, hashtags, engagement, highlights count.
+**Extract:** bio, follower/following ratio, post count/frequency, captions,
+hashtags, engagement, highlights count.
 
 **Engagement rate:** (avg likes + comments) / followers * 100
 >
@@ -40,7 +42,8 @@
 
 ## Facebook
 
-**Extract (via Bright Data only):** name, bio/intro, follower count, location, workplace, education, linked Instagram, website, recent public posts.
+**Extract (via Bright Data only):** name, bio/intro, follower count, location,
+workplace, education, linked Instagram, website, recent public posts.
 
 **URL patterns:**
 
@@ -62,7 +65,8 @@
 
 ## YouTube
 
-**Extract:** channel name, handle, subscriber count, video count, upload frequency, about/description, top videos by views, playlist structure.
+**Extract:** channel name, handle, subscriber count, video count, upload
+frequency, about/description, top videos by views, playlist structure.
 
 **Finding channels:**
 
@@ -80,7 +84,8 @@
 - Collaborations = social graph in their niche
 
 **Transcript extraction = HIGHEST PRIORITY.**
-See `references/content-extraction.md`. 3-5 transcripts minimum when channel found.
+See `references/content-extraction.md`. 3-5 transcripts minimum when channel
+found.
 
 ## Podcasts / Audio
 
@@ -92,12 +97,15 @@ See `references/content-extraction.md`. 3-5 transcripts minimum when channel fou
 **Key signals:**
 
 - Personal questions from host → origin story, failures, mentors
-- Cross-reference claims in podcast vs LinkedIn (people exaggerate on podcasts too, but differently)
-- Guest on niche podcasts = real expertise; guest on general podcasts = self-promotion
+- Cross-reference claims in podcast vs LinkedIn (people exaggerate on podcasts
+  too, but differently)
+- Guest on niche podcasts = real expertise; guest on general podcasts =
+  self-promotion
 
 ## TikTok
 
-**Extract:** username, bio, follower/following count, total likes, video count, top videos by views, hashtags used, engagement rate.
+**Extract:** username, bio, follower/following count, total likes, video count,
+top videos by views, hashtags used, engagement rate.
 
 **Finding accounts:**
 
@@ -128,7 +136,8 @@ See `references/content-extraction.md`. 3-5 transcripts minimum when channel fou
 
 ## Google Maps / Business Listings
 
-**Extract:** business name, address, phone, website, hours, reviews, rating, owner responses.
+**Extract:** business name, address, phone, website, hours, reviews, rating,
+owner responses.
 
 **OSINT value:**
 

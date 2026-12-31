@@ -36,7 +36,8 @@ pi install git:github.com/user/repo@v1.0.0
 pi install npm:@scope/package@1.0.0
 ```
 
-Project installs use `pi install -l` and write `.pi/settings.json`. Project-local resources load after the project is trusted.
+Project installs use `pi install -l` and write `.pi/settings.json`.
+Project-local resources load after the project is trusted.
 
 ## Package Layout
 
@@ -69,7 +70,8 @@ my-pi-package/
     └── theme.json
 ```
 
-If no `pi` manifest exists, Pi auto-discovers conventional `extensions/`, `skills/`, `prompts/`, and `themes/` directories.
+If no `pi` manifest exists, Pi auto-discovers conventional `extensions/`,
+`skills/`, `prompts/`, and `themes/` directories.
 
 ## Manifest
 
@@ -94,7 +96,8 @@ Explicit manifest:
 
 Paths are relative to package root. Arrays may use globs and exclusions.
 
-Use `pi.image` or `pi.video` metadata only when preparing a package-gallery presentation.
+Use `pi.image` or `pi.video` metadata only when preparing a package-gallery
+presentation.
 
 ## Dependencies
 
@@ -116,7 +119,9 @@ Runtime packages your extension imports belong in `dependencies`.
 
 Development-only test/typecheck packages belong in `devDependencies`.
 
-For git/npm installs, Pi runs npm install for packages with `package.json`. Make postinstall scripts deterministic and safe; avoid surprise network work beyond normal package installation.
+For git/npm installs, Pi runs npm install for packages with `package.json`. Make
+postinstall scripts deterministic and safe; avoid surprise network work beyond
+normal package installation.
 
 If the extension shells out to an external binary:
 
@@ -186,11 +191,13 @@ For packages:
 2. Confirm settings entry is correct.
 3. Start Pi from a clean shell.
 4. Confirm dependencies resolve without dev dependencies.
-5. Test project-local install with `pi install -l ./package-dir` if teams will share it.
+5. Test project-local install with `pi install -l ./package-dir` if teams will
+   share it.
 
 ## Release Checklist
 
-- `package.json` `name`, `version`, `description`, `license`, `repository`, `keywords`, `files`, and `pi` manifest are correct.
+- `package.json` `name`, `version`, `description`, `license`, `repository`,
+  `keywords`, `files`, and `pi` manifest are correct.
 - Public package includes `pi-package` keyword.
 - Current imports use `@earendil-works/*` unless maintaining older code.
 - Runtime imports are in `dependencies` or Pi peer dependencies.

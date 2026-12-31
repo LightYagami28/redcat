@@ -7,7 +7,8 @@ description: macOS security analysis and credential extraction. Use this skill w
 
 **Google how to solve the problem before giving up.**
 
-A comprehensive skill for analyzing macOS security artifacts, extracting credentials, and gathering forensic information from macOS systems.
+A comprehensive skill for analyzing macOS security artifacts, extracting
+credentials, and gathering forensic information from macOS systems.
 
 ## When to Use This Skill
 
@@ -25,13 +26,15 @@ Use this skill when you need to:
 - macOS system access (local or remote)
 - Appropriate privileges (often root/sudo required)
 - Understanding of macOS security architecture
-- Tools: `plutil`, `security`, `sqlite3`, `dscl`, `vmmap`, `gcore` (on vulnerable builds)
+- Tools: `plutil`, `security`, `sqlite3`, `dscl`, `vmmap`, `gcore` (on
+  vulnerable builds)
 
 ## Password Extraction
 
 ### Shadow Passwords
 
-Shadow passwords are stored in plist files in `/var/db/dslocal/nodes/Default/users/`.
+Shadow passwords are stored in plist files in
+`/var/db/dslocal/nodes/Default/users/`.
 
 **Dump all user information:**
 ```bash
@@ -66,7 +69,8 @@ sudo dscl . -read /Users/$(whoami) ShadowHashData
 
 ### /etc/master.passwd
 
-This file is only used in single-user mode. It's rarely accessible on running systems.
+This file is only used in single-user mode. It's rarely accessible on running
+systems.
 
 ## Keychain Extraction
 
@@ -91,9 +95,11 @@ security dump-keychain -d
 
 ### Keychaindump Tool
 
-**Note:** Keychaindump doesn't work on macOS Big Sur and later due to security changes.
+**Note:** Keychaindump doesn't work on macOS Big Sur and later due to security
+changes.
 
-Keychaindump targets the `securityd` daemon to extract the master key from memory:
+Keychaindump targets the `securityd` daemon to extract the master key from
+memory:
 
 ```bash
 # Find securityd PID
@@ -143,7 +149,9 @@ hashcat -m 23100 --keep-guessing hashes.txt dictionary.txt
 **Vulnerable:** macOS 15.0–15.2 (Sequoia)
 **Fixed:** macOS 15.3+
 
-The `/usr/bin/gcore` binary shipped with `com.apple.system-task-ports.read` entitlement, allowing any local admin to dump any process memory even with SIP/TCC enforced.
+The `/usr/bin/gcore` binary shipped with `com.apple.system-task-ports.read`
+entitlement, allowing any local admin to dump any process memory even with
+SIP/TCC enforced.
 
 **Exploitation:**
 ```bash
@@ -166,15 +174,19 @@ with open('/tmp/securityd.' + sys.argv[1], 'rb') as f:
 PY $(pgrep securityd)
 ```
 
-Feed the extracted hex key to Chainbreaker with `--key <hex>` to decrypt the login keychain.
+Feed the extracted hex key to Chainbreaker with `--key <hex>` to decrypt the
+login keychain.
 
 ### kcpassword (Automatic Login)
 
-If automatic login is enabled, the password is stored in `/etc/kcpassword` XORed with a known key.
+If automatic login is enabled, the password is stored in `/etc/kcpassword` XORed
+with a known key.
 
 **XOR Key:** `0x7D 0x89 0x52 0x23 0xD2 0xBC 0xDD 0xEA 0xA3 0xB9 0x1F`
 
-Use scripts like [this one](https://gist.github.com/opshope/32f65875d45215c3677d) to extract the password.
+Use scripts like [this
+one](https://gist.github.com/opshope/32f65875d45215c3677d) to extract the
+password.
 
 ## User Database Analysis
 
@@ -201,7 +213,8 @@ sqlite3 $HOME/Suggestions/snippets.db 'select * from emailSnippets'
 
 **Location:** `$(getconf DARWIN_USER_DIR)/com.apple.notificationcenter/db2/db`
 
-**CVE-2024-44292/44293/40838/54504:** macOS 14.7–15.1 stored banner content without proper redaction. Fixed in 15.2.
+**CVE-2024-44292/44293/40838/54504:** macOS 14.7–15.1 stored banner content
+without proper redaction. Fixed in 15.2.
 
 ```bash
 cd $(getconf DARWIN_USER_DIR)/com.apple.notificationcenter/
@@ -210,11 +223,13 @@ cd $(getconf DARWIN_USER_DIR)/com.apple.notificationcenter/
 strings $(getconf DARWIN_USER_DIR)/com.apple.notificationcenter/db2/db | grep -i -A4 slack
 ```
 
-**Important:** On affected builds, the database is world-readable. Copy it before updating to preserve artifacts.
+**Important:** On affected builds, the database is world-readable. Copy it
+before updating to preserve artifacts.
 
 ### Notes Database
 
-**Location:** `~/Library/Group Containers/group.com.apple.notes/NoteStore.sqlite`
+**Location:** `~/Library/Group
+Containers/group.com.apple.notes/NoteStore.sqlite`
 
 ```bash
 # List tables
@@ -243,13 +258,15 @@ defaults write <domain> <key> <value>
 defaults delete <domain> <key>
 ```
 
-The `/usr/sbin/cfprefsd` daemon handles preference modifications via XPC services.
+The `/usr/sbin/cfprefsd` daemon handles preference modifications via XPC
+services.
 
 ## OpenDirectory Permissions
 
 **File:** `/System/Library/OpenDirectory/permissions.plist`
 
-This SIP-protected file contains permissions for accessing sensitive attributes like `ShadowHashData`, `HeimdalSRPKey`, and `KerberosKeys` by UUID.
+This SIP-protected file contains permissions for accessing sensitive attributes
+like `ShadowHashData`, `HeimdalSRPKey`, and `KerberosKeys` by UUID.
 
 ## Notification Systems
 
@@ -300,20 +317,28 @@ sudo sqlite3 /Library/Application\ Support/ApplePushService/aps.db
 
 - **CFUserNotification:** Pop-up messages on screen
 - **Bulletin Board:** iOS-style banners (stored in Notification Center)
-- **NSUserNotificationCenter:** macOS notification database at `/var/folders/<user temp>/0/com.apple.notificationcenter/db2/db`
+- **NSUserNotificationCenter:** macOS notification database at
+  `/var/folders/<user temp>/0/com.apple.notificationcenter/db2/db`
 
 ## Security Considerations
 
-1. **SIP (System Integrity Protection):** Many operations require SIP to be disabled or specific entitlements
-2. **TCC (Transparency, Consent, and Control):** May block access to certain files even with root
-3. **Keychain Locking:** If users lock their keychain after each use, memory-based extraction becomes ineffective
-4. **Version Compatibility:** Many tools don't work on newer macOS versions (Big Sur+)
-5. **Forensic Soundness:** Always copy artifacts before modifying or updating the system
+1. **SIP (System Integrity Protection):** Many operations require SIP to be
+   disabled or specific entitlements
+2. **TCC (Transparency, Consent, and Control):** May block access to certain
+   files even with root
+3. **Keychain Locking:** If users lock their keychain after each use,
+   memory-based extraction becomes ineffective
+4. **Version Compatibility:** Many tools don't work on newer macOS versions (Big
+   Sur+)
+5. **Forensic Soundness:** Always copy artifacts before modifying or updating
+   the system
 
 ## References
 
-- [CVE-2025-24204: macOS gcore entitlement vulnerability](https://www.helpnetsecurity.com/2025/09/04/macos-gcore-vulnerability-cve-2025-24204/)
-- [CVE-2024-44292 et al.: Notification Center SQLite disclosure](https://www.rapid7.com/db/vulnerabilities/apple-osx-notificationcenter-cve-2024-44292/)
+- [CVE-2025-24204: macOS gcore entitlement
+  vulnerability](https://www.helpnetsecurity.com/2025/09/04/macos-gcore-vulnerability-cve-2025-24204/)
+- [CVE-2024-44292 et al.: Notification Center SQLite
+  disclosure](https://www.rapid7.com/db/vulnerabilities/apple-osx-notificationcenter-cve-2024-44292/)
 - [Chainbreaker](https://github.com/n0fate/chainbreaker)
 - [Keychaindump](https://github.com/juuso/keychaindump)
 - [DaveGrohl (hashcat converter)](https://github.com/octomagon/davegrohl.git)

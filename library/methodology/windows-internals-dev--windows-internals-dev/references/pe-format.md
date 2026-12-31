@@ -1,8 +1,11 @@
 # PE / COFF Format Reference
 
-The Portable Executable (PE) format is the Windows executable container. Every `.exe`, `.dll`, `.sys`, `.efi`, and in-memory loaded module is PE. COFF object files (`.obj`, BOFs) are a subset.
+The Portable Executable (PE) format is the Windows executable container. Every
+`.exe`, `.dll`, `.sys`, `.efi`, and in-memory loaded module is PE. COFF object
+files (`.obj`, BOFs) are a subset.
 
-Authoritative source: [Microsoft PE Format documentation](https://learn.microsoft.com/en-us/windows/win32/debug/pe-format).
+Authoritative source: [Microsoft PE Format
+documentation](https://learn.microsoft.com/en-us/windows/win32/debug/pe-format).
 
 ---
 
@@ -25,7 +28,9 @@ When the kernel loader maps a PE into memory:
 
 - Each section's `VirtualAddress` is the RVA where the section begins
 - Memory addresses inside the image = `DllBase + RVA`
-- `RawDataAddress` (file offset) and `VirtualAddress` (memory RVA) differ because section alignment differs in file vs memory (`FileAlignment` typically 0x200, `SectionAlignment` typically 0x1000)
+- `RawDataAddress` (file offset) and `VirtualAddress` (memory RVA) differ
+  because section alignment differs in file vs memory (`FileAlignment` typically
+  0x200, `SectionAlignment` typically 0x1000)
 
 ---
 
@@ -42,7 +47,8 @@ typedef struct _IMAGE_DOS_HEADER {
 } IMAGE_DOS_HEADER;      // sizeof = 64
 ```
 
-Validate: `e_magic == 0x5A4D`, `e_lfanew > 0`, `e_lfanew + sizeof(IMAGE_NT_HEADERS) <= image_size`.
+Validate: `e_magic == 0x5A4D`, `e_lfanew > 0`, `e_lfanew +
+sizeof(IMAGE_NT_HEADERS) <= image_size`.
 
 ---
 
@@ -82,7 +88,9 @@ typedef struct _IMAGE_NT_HEADERS64 {
 | 0x88 | NumberOfRvaAndSizes | Usually 16 |
 | 0x8C | DataDirectory[16] | **Array of {RVA, Size} entries** |
 
-The DataDirectory array begins at OptionalHeader + 0x70. Offset 0x88 in this table above refers to OptionalHeader + 0x88 which is `DataDirectory[0].VirtualAddress` (Export Directory RVA). Easier mental model:
+The DataDirectory array begins at OptionalHeader + 0x70. Offset 0x88 in this
+table above refers to OptionalHeader + 0x88 which is
+`DataDirectory[0].VirtualAddress` (Export Directory RVA). Easier mental model:
 
 | Index | Directory | Purpose |
 | ------- | ----------- | --------- |
@@ -120,7 +128,8 @@ The DataDirectory array begins at OptionalHeader + 0x70. Offset 0x88 in this tab
 
 ## Sections
 
-Each `IMAGE_SECTION_HEADER` is 40 bytes; the array follows `IMAGE_NT_HEADERS` directly in file.
+Each `IMAGE_SECTION_HEADER` is 40 bytes; the array follows `IMAGE_NT_HEADERS`
+directly in file.
 
 ```c
 typedef struct _IMAGE_SECTION_HEADER {
@@ -156,7 +165,8 @@ typedef struct _IMAGE_SECTION_HEADER {
 **Typical page protections at load time**:
 
 - `.text` (code) → PAGE_EXECUTE_READ (RX, **not** RWX)
-- `.rdata` (const data, IAT, exports) → PAGE_READONLY (R) — **except** IAT which becomes PAGE_READWRITE during loader resolution then RX/R
+- `.rdata` (const data, IAT, exports) → PAGE_READONLY (R) — **except** IAT which
+  becomes PAGE_READWRITE during loader resolution then RX/R
 - `.data` → PAGE_READWRITE (RW)
 - `.pdata` → PAGE_READONLY
 
@@ -200,17 +210,23 @@ typedef struct _IMAGE_EXPORT_DIRECTORY {
 
 ### Name → function resolution
 
-1. Iterate `AddressOfNames[i]` for `i` in `0..NumberOfNames`. Each is an RVA to a null-terminated ASCII string.
+1. Iterate `AddressOfNames[i]` for `i` in `0..NumberOfNames`. Each is an RVA to
+   a null-terminated ASCII string.
 2. Match (or hash-match) against target name.
 3. On match, read `AddressOfNameOrdinals[i]` — a 16-bit index into EAT.
-4. Read `AddressOfFunctions[ordinal]` — this is the function's RVA, or a forwarder marker (see below).
+4. Read `AddressOfFunctions[ordinal]` — this is the function's RVA, or a
+   forwarder marker (see below).
 5. Function address = `DllBase + function_RVA`.
 
-**Subtle**: NumberOfFunctions >= NumberOfNames. Some exports are by ordinal only (no name). If you need ordinal-only exports, index `AddressOfFunctions` directly by `(ordinal - Base)`.
+**Subtle**: NumberOfFunctions >= NumberOfNames. Some exports are by ordinal only
+(no name). If you need ordinal-only exports, index `AddressOfFunctions` directly
+by `(ordinal - Base)`.
 
 ### Forwarded exports
 
-If a function's `AddressOfFunctions[i]` RVA falls **within** the export directory's `[RVA, RVA+Size)` range, it is not a function but a forwarder string — a null-terminated ASCII `"dll.function"` or `"dll.#ordinal"`.
+If a function's `AddressOfFunctions[i]` RVA falls **within** the export
+directory's `[RVA, RVA+Size)` range, it is not a function but a forwarder string
+— a null-terminated ASCII `"dll.function"` or `"dll.#ordinal"`.
 
 ```c
 DWORD exp_dir_rva  = nt->OptionalHeader.DataDirectory[0].VirtualAddress;
@@ -227,7 +243,8 @@ if (fn_rva >= exp_dir_rva && fn_rva < exp_dir_rva + exp_dir_size) {
 }
 ```
 
-Forwarders chain (sometimes 2–3 levels) — implement as a loop with a max iteration count (say 8) to avoid infinite cycles in malformed images.
+Forwarders chain (sometimes 2–3 levels) — implement as a loop with a max
+iteration count (say 8) to avoid infinite cycles in malformed images.
 
 ---
 
@@ -247,26 +264,34 @@ typedef struct _IMAGE_IMPORT_DESCRIPTOR {
 } IMAGE_IMPORT_DESCRIPTOR;
 ```
 
-Both `OriginalFirstThunk` (INT) and `FirstThunk` (IAT) point to parallel arrays of `IMAGE_THUNK_DATA` entries. Each entry is a `ULONGLONG` on x64.
+Both `OriginalFirstThunk` (INT) and `FirstThunk` (IAT) point to parallel arrays
+of `IMAGE_THUNK_DATA` entries. Each entry is a `ULONGLONG` on x64.
 
 ### IMAGE_THUNK_DATA semantics
 
 - **High bit set** (`0x8000000000000000`): low 31 bits = ordinal number
-- **High bit clear**: RVA to `IMAGE_IMPORT_BY_NAME` structure: `{ WORD Hint; CHAR Name[]; }`
+- **High bit clear**: RVA to `IMAGE_IMPORT_BY_NAME` structure: `{ WORD Hint;
+  CHAR Name[]; }`
 
-Loader walks INT, resolves each name/ordinal, overwrites the parallel IAT slot with the resolved function address. After loader init, reading an IAT slot returns a function pointer.
+Loader walks INT, resolves each name/ordinal, overwrites the parallel IAT slot
+with the resolved function address. After loader init, reading an IAT slot
+returns a function pointer.
 
 **Offensive relevance**:
 
 - Hooking imports = patching IAT slots. Unhooking = restoring original IAT.
-- Reflective loading skips IAT population by design — must implement import resolution manually.
-- Delay-load imports (DataDirectory[13]) resolve lazily on first call via `__delayLoadHelper2`.
+- Reflective loading skips IAT population by design — must implement import
+  resolution manually.
+- Delay-load imports (DataDirectory[13]) resolve lazily on first call via
+  `__delayLoadHelper2`.
 
 ---
 
 ## Relocations (DataDirectory[5])
 
-When a DLL loads at an address other than its preferred `ImageBase`, all absolute addresses in code and data must be patched. The `.reloc` section describes which bytes need patching.
+When a DLL loads at an address other than its preferred `ImageBase`, all
+absolute addresses in code and data must be patched. The `.reloc` section
+describes which bytes need patching.
 
 ### IMAGE_BASE_RELOCATION (block header)
 
@@ -336,7 +361,8 @@ typedef struct _IMAGE_TLS_DIRECTORY64 {
 } IMAGE_TLS_DIRECTORY64;
 ```
 
-**Note**: these are VAs (absolute), not RVAs. They get relocated. In your own PE builder, emit them as DIR64 relocations pointing to your callback array.
+**Note**: these are VAs (absolute), not RVAs. They get relocated. In your own PE
+builder, emit them as DIR64 relocations pointing to your callback array.
 
 ### Callback signature
 
@@ -350,7 +376,8 @@ VOID NTAPI TlsCallback(PVOID DllHandle, DWORD Reason, PVOID Reserved);
 
 At **process init**, for a statically-linked .exe:
 
-1. All TLS callbacks of all statically-imported DLLs fire with DLL_PROCESS_ATTACH
+1. All TLS callbacks of all statically-imported DLLs fire with
+   DLL_PROCESS_ATTACH
 2. Main exe's TLS callbacks fire
 3. CRT init runs
 4. Main exe entry point runs
@@ -361,11 +388,13 @@ At **process init**, for a statically-linked .exe:
 2. DllMain fires
 3. For each **subsequent** thread created: callbacks fire with DLL_THREAD_ATTACH
 
-**Existing threads do not get DLL_THREAD_ATTACH.** This is a common source of "my TLS callback only fires for new threads" confusion.
+**Existing threads do not get DLL_THREAD_ATTACH.** This is a common source of
+"my TLS callback only fires for new threads" confusion.
 
 ### Malware relevance
 
-TLS callbacks run before the entry point and before most debuggers break. Classic anti-analysis:
+TLS callbacks run before the entry point and before most debuggers break.
+Classic anti-analysis:
 
 - Place `IsDebuggerPresent` check in first TLS callback
 - Place unpacking stub in TLS callback
@@ -399,16 +428,22 @@ PIMAGE_TLS_CALLBACK p_tls_cb = on_tls_event;
 
 ## .pdata / .xdata — Exception and Unwind Data (DataDirectory[3])
 
-x64 calling convention is **table-based**: there is no frame pointer by default. Unwinding for exceptions (and for offensive call-stack spoofing) relies on a per-function descriptor in `.pdata`.
+x64 calling convention is **table-based**: there is no frame pointer by default.
+Unwinding for exceptions (and for offensive call-stack spoofing) relies on a
+per-function descriptor in `.pdata`.
 
 See `references/exception-unwind.md` for full coverage. Summary here:
 
 - `.pdata` is an array of `RUNTIME_FUNCTION` entries, sorted by `BeginAddress`
-- Each `RUNTIME_FUNCTION` = `{BeginAddress, EndAddress, UnwindInfoAddress}` — all RVAs
+- Each `RUNTIME_FUNCTION` = `{BeginAddress, EndAddress, UnwindInfoAddress}` —
+  all RVAs
 - `UnwindInfoAddress` points into `.xdata` to an `UNWIND_INFO` structure
-- `UNWIND_INFO` describes how to reverse the prologue: how much RSP was allocated, which callee-saved registers were pushed, where the frame pointer was established
+- `UNWIND_INFO` describes how to reverse the prologue: how much RSP was
+  allocated, which callee-saved registers were pushed, where the frame pointer
+  was established
 
-The entire gadget discovery pipeline for DESYNC stack spoofing operates on `.pdata` scans.
+The entire gadget discovery pipeline for DESYNC stack spoofing operates on
+`.pdata` scans.
 
 ---
 
@@ -419,7 +454,8 @@ A COFF `.obj` file is a **subset** of PE:
 - No `IMAGE_DOS_HEADER`
 - No `IMAGE_NT_HEADERS` — file starts directly with `IMAGE_FILE_HEADER`
 - No IAT / import table — unresolved symbols are marked in the symbol table
-- Sections are present but **have file-relative relocations** (each section has its own reloc array)
+- Sections are present but **have file-relative relocations** (each section has
+  its own reloc array)
 - Symbol table and string table present (PE typically has them stripped)
 
 ### COFF-specific structures
@@ -471,12 +507,16 @@ struct COFF_SYMBOL {
 1. Parse file header, section headers, symbol table, string table
 2. Allocate RW memory for each section (combine section + alignment padding)
 3. For each relocation:
-   - Look up symbol → either internal (same COFF, add section base) or external (resolve via `__imp_DLL$Func` naming convention)
+   - Look up symbol → either internal (same COFF, add section base) or external
+     (resolve via `__imp_DLL$Func` naming convention)
    - Apply patch based on relocation type
-4. Flip section page protection: `.text` → RX, data sections → R/RW as appropriate
+4. Flip section page protection: `.text` → RX, data sections → R/RW as
+   appropriate
 5. Call `go()` entry point
 
-External symbol naming for BOFs follows the Cobalt Strike convention: `__imp_DLL$Function` where DLL is the module (e.g., `KERNEL32`) and Function is the export name. Loader parses this, resolves via PEB walk, patches as ADDR64.
+External symbol naming for BOFs follows the Cobalt Strike convention:
+`__imp_DLL$Function` where DLL is the module (e.g., `KERNEL32`) and Function is
+the export name. Loader parses this, resolves via PEB walk, patches as ADDR64.
 
 ---
 
@@ -485,7 +525,8 @@ External symbol naming for BOFs follows the Cobalt Strike convention: `__imp_DLL
 When parsing a user-supplied PE (sideloading, ad-hoc mapping), validate:
 
 - [ ] `dos->e_magic == 0x5A4D`
-- [ ] `dos->e_lfanew > 0 && dos->e_lfanew < image_size - sizeof(IMAGE_NT_HEADERS)`
+- [ ] `dos->e_lfanew > 0 && dos->e_lfanew < image_size -
+  sizeof(IMAGE_NT_HEADERS)`
 - [ ] `nt->Signature == 0x00004550`
 - [ ] `nt->FileHeader.Machine` matches expected arch
 - [ ] `nt->OptionalHeader.Magic == 0x20B` (PE32+) or `0x10B` (PE32)
@@ -494,7 +535,8 @@ When parsing a user-supplied PE (sideloading, ad-hoc mapping), validate:
 - [ ] For each section: `VirtualAddress + VirtualSize <= SizeOfImage`
 - [ ] For each DataDirectory entry used: `VirtualAddress + Size <= SizeOfImage`
 
-Skipping any of these on attacker-controlled PE is a heap overflow waiting to happen.
+Skipping any of these on attacker-controlled PE is a heap overflow waiting to
+happen.
 
 ---
 
@@ -502,7 +544,8 @@ Skipping any of these on attacker-controlled PE is a heap overflow waiting to ha
 
 - Allocate `SizeOfImage` bytes with `NtAllocateVirtualMemory`
 - Copy headers: first `SizeOfHeaders` bytes from file → base
-- For each section: copy `SizeOfRawData` bytes from file offset `PointerToRawData` to memory offset `VirtualAddress`
+- For each section: copy `SizeOfRawData` bytes from file offset
+  `PointerToRawData` to memory offset `VirtualAddress`
 - Zero-fill sections with `VirtualSize > SizeOfRawData` (`.bss`)
 - Apply relocations (if `ImageBase` differs from actual)
 - Resolve imports: walk IMAGE_IMPORT_DESCRIPTOR, populate IAT
@@ -510,4 +553,6 @@ Skipping any of these on attacker-controlled PE is a heap overflow waiting to ha
 - Call TLS callbacks if `IMAGE_TLS_DIRECTORY` present
 - Call DllMain with DLL_PROCESS_ATTACH
 
-Reflective loaders that skip any of these fail on DLLs that depend on them (TLS-heavy DLLs, anything that registers SEH handlers on .pdata, anything using __declspec(dllexport) with IAT-bound exports, etc.).
+Reflective loaders that skip any of these fail on DLLs that depend on them
+(TLS-heavy DLLs, anything that registers SEH handlers on .pdata, anything using
+__declspec(dllexport) with IAT-bound exports, etc.).

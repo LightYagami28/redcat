@@ -31,15 +31,22 @@ scripts:
 
 # Linux Privilege Escalation
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Activate
 
-- Gained an initial unprivileged shell on a Linux host and need root or a higher-privileged account
-- Post-exploitation lateral/vertical movement on Linux servers, workstations, CI runners, or appliances
+- Gained an initial unprivileged shell on a Linux host and need root or a
+  higher-privileged account
+- Post-exploitation lateral/vertical movement on Linux servers, workstations, CI
+  runners, or appliances
 - Container / Kubernetes pod foothold that needs to escape to the host node
-- Triaging a host for misconfig-based LPE (SUID, sudo, capabilities, writable units/cron) before reaching for kernel 0-day
-- CTF / lab challenges requiring privilege escalation with a defensible, detection-aware methodology
+- Triaging a host for misconfig-based LPE (SUID, sudo, capabilities, writable
+  units/cron) before reaching for kernel 0-day
+- CTF / lab challenges requiring privilege escalation with a defensible,
+  detection-aware methodology
 
 ## Technique Map
 
@@ -111,12 +118,27 @@ id; cp /bin/bash /tmp/.b && chmod 4755 /tmp/.b   # only if authorized
 | Container escape (runc) | `/proc/self/fd/*` cwd, host paths from container, runc exec anomalies | Falco `Container escape`/`Mount launched in container`; CrowdStrike CWP | escapes are heavily monitored in CWP — confirm scope before running |
 | cron/PATH/writable unit | new file in `/etc/cron*`, `systemctl daemon-reload`, PATH-prepended bin | auditd watch on `/etc/cron*`,`/etc/systemd/*`; Sigma cron tamper | revert file mtimes / remove dropped scripts post-exploit |
 
-Detailed Sigma rules, auditd rule snippets and IOC lists live inside each reference file's **Detection** subsection.
+Detailed Sigma rules, auditd rule snippets and IOC lists live inside each
+reference file's **Detection** subsection.
 
 ## Deep Dives
 
-- `references/enumeration-tooling.md` — LinPEAS/pspy/LES2/unix-privesc-check, the `linpriv_enum.py` methodology, quick-win checklists, and low-noise enumeration for EDR-monitored hosts.
-- `references/suid-sudo-capabilities.md` — SUID/SGID + GTFOBins, sudo misconfig escapes, sudo CVE-2025-32462 (host) and CVE-2025-32463 (chroot/NSS), Linux capabilities (`cap_setuid`/`cap_dac_read_search`/`cap_sys_admin`), and LD_PRELOAD/LD_LIBRARY_PATH sudo hijacking.
-- `references/kernel-exploits.md` — nf_tables CVE-2024-1086 (and 2026 nftables UAFs), io_uring CVE-2024-0582 / CVE-2025-21836, Dirty Pipe CVE-2022-0847, GameOver(lay) CVE-2023-2640, plus a kernel-CVE selection methodology and ROP/`commit_creds` primer.
-- `references/service-misconfig-lpe.md` — udisks/libblockdev CVE-2025-6018/6019 chain, Looney Tunables CVE-2023-4911, PwnKit CVE-2021-4034, polkit/D-Bus abuse, cron/systemd/PATH hijacking, writable `/etc/passwd`, and NFS `no_root_squash`.
-- `references/container-namespace-escape.md` — runc Leaky Vessels CVE-2024-21626, Docker socket / privileged-container / `--pid=host` / `CAP_SYS_PTRACE` escapes, cgroup-v1 `release_agent`, user namespaces, and Kubernetes service-account-token → pod escape.
+- `references/enumeration-tooling.md` — LinPEAS/pspy/LES2/unix-privesc-check,
+  the `linpriv_enum.py` methodology, quick-win checklists, and low-noise
+  enumeration for EDR-monitored hosts.
+- `references/suid-sudo-capabilities.md` — SUID/SGID + GTFOBins, sudo misconfig
+  escapes, sudo CVE-2025-32462 (host) and CVE-2025-32463 (chroot/NSS), Linux
+  capabilities (`cap_setuid`/`cap_dac_read_search`/`cap_sys_admin`), and
+  LD_PRELOAD/LD_LIBRARY_PATH sudo hijacking.
+- `references/kernel-exploits.md` — nf_tables CVE-2024-1086 (and 2026 nftables
+  UAFs), io_uring CVE-2024-0582 / CVE-2025-21836, Dirty Pipe CVE-2022-0847,
+  GameOver(lay) CVE-2023-2640, plus a kernel-CVE selection methodology and
+  ROP/`commit_creds` primer.
+- `references/service-misconfig-lpe.md` — udisks/libblockdev CVE-2025-6018/6019
+  chain, Looney Tunables CVE-2023-4911, PwnKit CVE-2021-4034, polkit/D-Bus
+  abuse, cron/systemd/PATH hijacking, writable `/etc/passwd`, and NFS
+  `no_root_squash`.
+- `references/container-namespace-escape.md` — runc Leaky Vessels
+  CVE-2024-21626, Docker socket / privileged-container / `--pid=host` /
+  `CAP_SYS_PTRACE` escapes, cgroup-v1 `release_agent`, user namespaces, and
+  Kubernetes service-account-token → pod escape.

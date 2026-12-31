@@ -5,7 +5,8 @@ description: Complete Foundry PoC writing guide + all cheatcodes + DeFiHackLabs 
 
 # PoC WRITING + FOUNDRY COMPLETE REFERENCE
 
-Immunefi requires RUNNABLE code. Not pseudocode. Not steps. Running Foundry tests with before/after logs and a passing assert.
+Immunefi requires RUNNABLE code. Not pseudocode. Not steps. Running Foundry
+tests with before/after logs and a passing assert.
 
 ---
 
@@ -145,7 +146,8 @@ Logs:
 Test result: ok. 1 passed; 0 failed
 ```
 
-The before/after numbers ARE your proof. Paste this output directly into the Immunefi report.
+The before/after numbers ARE your proof. Paste this output directly into the
+Immunefi report.
 
 ---
 
@@ -389,11 +391,13 @@ uint256 value = uint256(packed) >> 160;
 
 ## 18 EXPLOIT PATTERN TEMPLATES (DeFiHackLabs)
 
-Source: github.com/SunWeb3Sec/DeFiHackLabs — 681+ real hacks reproduced in Foundry.
+Source: github.com/SunWeb3Sec/DeFiHackLabs — 681+ real hacks reproduced in
+Foundry.
 
 ### Pattern 1: Price Oracle Manipulation
 
-**Root cause:** Protocol reads `getReserves()` or `slot0()` — manipulable in same block via flash loan.
+**Root cause:** Protocol reads `getReserves()` or `slot0()` — manipulable in
+same block via flash loan.
 
 ```solidity
 contract OracleManipulationExploit is Test {
@@ -477,7 +481,8 @@ function testReentrancy() public {
 
 ### Pattern 3: ERC721/ERC1155 Reentrancy (onReceived Hook)
 
-**Root cause:** NFT transfer callbacks allow reentrancy — no payable fallback needed.
+**Root cause:** NFT transfer callbacks allow reentrancy — no payable fallback
+needed.
 
 ```solidity
 contract NFTReentrancyExploit {
@@ -500,7 +505,8 @@ contract NFTReentrancyExploit {
 }
 ```
 
-**Grep:** `onERC721Received\|onERC1155Received\|safeTransferFrom` without `nonReentrant`
+**Grep:** `onERC721Received\|onERC1155Received\|safeTransferFrom` without
+`nonReentrant`
 
 ---
 
@@ -526,7 +532,8 @@ function testArithmeticUnderflow() public {
 
 ### Pattern 5: Arbitrary External Call
 
-**Root cause:** Protocol executes user-provided address + calldata without whitelist.
+**Root cause:** Protocol executes user-provided address + calldata without
+whitelist.
 
 ```solidity
 function testArbitraryCall() public {
@@ -541,7 +548,8 @@ function testArbitraryCall() public {
 }
 ```
 
-**Real example:** LI.FI $10.7M (2024) — `_swapData` passed to library bypassing whitelist.
+**Real example:** LI.FI $10.7M (2024) — `_swapData` passed to library bypassing
+whitelist.
 **Grep:** `\.call(\|delegatecall(` where target/data come from user input
 
 ---
@@ -563,13 +571,15 @@ function testMissingAccessControl() public {
 }
 ```
 
-**Grep:** `function initialize\|function setOwner\|function upgrade\|function mint` — does each have `onlyOwner`/`initializer`?
+**Grep:** `function initialize\|function setOwner\|function upgrade\|function
+mint` — does each have `onlyOwner`/`initializer`?
 
 ---
 
 ### Pattern 7: Donation Attack (balanceOf Pricing)
 
-**Root cause:** Protocol computes shares/price from `token.balanceOf(address(this))`. Direct transfer inflates it.
+**Root cause:** Protocol computes shares/price from
+`token.balanceOf(address(this))`. Direct transfer inflates it.
 
 ```solidity
 function testDonationAttack() public {
@@ -600,13 +610,15 @@ function testDonationAttack() public {
 }
 ```
 
-**Grep:** `balanceOf(address(this))\|totalAssets()` — is price derived from raw balance?
+**Grep:** `balanceOf(address(this))\|totalAssets()` — is price derived from raw
+balance?
 
 ---
 
 ### Pattern 8: Fee-on-Transfer Token Incompatibility
 
-**Root cause:** Protocol assumes `amount` transferred = `amount` received. For fee tokens: received = amount - fee.
+**Root cause:** Protocol assumes `amount` transferred = `amount` received. For
+fee tokens: received = amount - fee.
 
 ```solidity
 contract FeeToken is ERC20 {
@@ -630,13 +642,15 @@ function testFeeOnTransfer() public {
 }
 ```
 
-**Grep:** `transferFrom(msg.sender, address(this), amount)` without `balanceBefore/balanceAfter` check
+**Grep:** `transferFrom(msg.sender, address(this), amount)` without
+`balanceBefore/balanceAfter` check
 
 ---
 
 ### Pattern 9: ERC777 Hook Reentrancy
 
-**Root cause:** ERC777 calls `tokensReceived` on recipient BEFORE sender's state updates.
+**Root cause:** ERC777 calls `tokensReceived` on recipient BEFORE sender's state
+updates.
 
 ```solidity
 contract ERC777AttackHook is IERC777Recipient {
@@ -655,13 +669,15 @@ contract ERC777AttackHook is IERC777Recipient {
 }
 ```
 
-**Grep:** ERC777-accepting protocols → check `nonReentrant` on all token-accepting functions
+**Grep:** ERC777-accepting protocols → check `nonReentrant` on all
+token-accepting functions
 
 ---
 
 ### Pattern 10: Flash Loan Governance Attack
 
-**Root cause:** Governance votes counted at current token balance, not snapshot. Borrow → vote → repay.
+**Root cause:** Governance votes counted at current token balance, not snapshot.
+Borrow → vote → repay.
 
 ```solidity
 function testGovernanceFlashLoan() public {
@@ -678,13 +694,15 @@ function testGovernanceFlashLoan() public {
 }
 ```
 
-**Grep:** `balanceOf\|getCurrentVotes` vs `getPastVotes\|getVotes(account, block)` in voting logic
+**Grep:** `balanceOf\|getCurrentVotes` vs `getPastVotes\|getVotes(account,
+block)` in voting logic
 
 ---
 
 ### Pattern 11: Signature Replay / Missing Nonce
 
-**Root cause:** Signed messages can be reused — no nonce, no expiry, or no chainId.
+**Root cause:** Signed messages can be reused — no nonce, no expiry, or no
+chainId.
 
 ```solidity
 function testSignatureReplay() public {
@@ -703,13 +721,15 @@ function testSignatureReplay() public {
 }
 ```
 
-**Grep:** `ecrecover\|ECDSA.recover` → check for `nonces[signer]++` and `block.chainid`
+**Grep:** `ecrecover\|ECDSA.recover` → check for `nonces[signer]++` and
+`block.chainid`
 
 ---
 
 ### Pattern 12: ERC4626 First Depositor Inflation
 
-**Root cause:** No virtual shares. First depositor inflates price per share to steal from victim.
+**Root cause:** No virtual shares. First depositor inflates price per share to
+steal from victim.
 
 ```solidity
 function testFirstDepositorInflation() public {
@@ -738,7 +758,8 @@ function testFirstDepositorInflation() public {
 }
 ```
 
-**Defense to look for:** `_decimalsOffset()` override, or `totalAssets() + 1` in denominator.
+**Defense to look for:** `_decimalsOffset()` override, or `totalAssets() + 1` in
+denominator.
 
 ---
 
@@ -771,7 +792,8 @@ contract FlashSwapExploit is IUniswapV2Callee {
 
 ### Pattern 14: Missing Modifier on Sibling Function
 
-**Root cause:** `vote()` has `onlyNewEpoch`, but `poke()` doesn't — call poke() unlimited times per epoch.
+**Root cause:** `vote()` has `onlyNewEpoch`, but `poke()` doesn't — call poke()
+unlimited times per epoch.
 
 ```solidity
 function testMissingModifierOnSibling() public {
@@ -819,7 +841,8 @@ function testBoundaryCondition() public {
 
 ### Pattern 16: Self-Destruct Force-Feed
 
-**Root cause:** Contract logic uses `address(this).balance` but doesn't account for forced ETH.
+**Root cause:** Contract logic uses `address(this).balance` but doesn't account
+for forced ETH.
 
 ```solidity
 contract ForceFeeder {
@@ -839,7 +862,8 @@ function testForceFeed() public {
 
 ### Pattern 17: Permit Frontrun DoS
 
-**Root cause:** User submits `permitAndDeposit`. Attacker frontruns `permit()` — consuming nonce → victim's tx reverts.
+**Root cause:** User submits `permitAndDeposit`. Attacker frontruns `permit()` —
+consuming nonce → victim's tx reverts.
 
 ```solidity
 function testPermitFrontrun() public {
@@ -861,13 +885,15 @@ function testPermitFrontrun() public {
 }
 ```
 
-**Check:** Does `permitAndDeposit` use `try/catch` for the permit call? If not → DoS vector.
+**Check:** Does `permitAndDeposit` use `try/catch` for the permit call? If not →
+DoS vector.
 
 ---
 
 ### Pattern 18: Tautology in Require (Always-True Condition)
 
-**Root cause:** Variable compared to itself, or condition that is always true due to type constraints.
+**Root cause:** Variable compared to itself, or condition that is always true
+due to type constraints.
 
 ```solidity
 function testTautologyCheck() public {
@@ -1144,7 +1170,8 @@ address constant ETH_USD_FEED = 0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419;
 | 9 | ERC4626 Inflation | 1% | Usually | ResupplyFi $1.8M |
 | 10 | Arbitrary External Call | 1% | No | LI.FI $10.7M |
 
-**Key insight: 83% of successful exploits used flash loans (zero-cost capital).**
+**Key insight: 83% of successful exploits used flash loans (zero-cost
+capital).**
 
 ---
 

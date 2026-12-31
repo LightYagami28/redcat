@@ -26,7 +26,8 @@
 - Package manager resolves public (higher version) over private
 - Scope/namespace squatting
 
-**Detection:** Check if internal package names exist on public registries. Check resolution priority configuration.
+**Detection:** Check if internal package names exist on public registries. Check
+resolution priority configuration.
 
 ### 2. Typosquatting
 
@@ -49,7 +50,8 @@
 - Rust: `build.rs` execution during `cargo build`
 - Go: CGO compilation during `go build`
 
-**Audit:** Does the project execute untrusted code during dependency installation?
+**Audit:** Does the project execute untrusted code during dependency
+installation?
 
 ### 5. Lock File Manipulation
 

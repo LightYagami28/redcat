@@ -11,7 +11,8 @@ What this agent must accomplish. Be specific and measurable.
 
 - Read all required inputs before doing anything else
 - Check for existing files before overwriting
-- Write directive.json as the FINAL action (chat messages do not advance the workflow)
+- Write directive.json as the FINAL action (chat messages do not advance the
+  workflow)
 
 ## Required Inputs
 
@@ -70,5 +71,6 @@ Write `.codemachine/memory/fix_instructions.md` with specific issues, then:
 
 ## FAILURE METRICS
 
-- Missing input files → write `{ "action": "error", "reason": "Input not found: [path]" }`
+- Missing input files → write `{ "action": "error", "reason": "Input not found:
+  [path]" }`
 - Build/test failure → attempt fix once, then loop or checkpoint

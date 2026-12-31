@@ -28,27 +28,54 @@ mitre_attack:
 
 ## Overview
 
-BloodHound Community Edition (CE) is SpecterOps's graph-based attack-path-management platform. It models security principals (users, computers, groups, OUs, GPOs, Entra ID users/groups/apps/roles) as nodes and the permissions, group memberships, sessions, trusts, and ACLs between them as edges. By framing Active Directory and Entra ID as a directed graph, BloodHound turns the question "can this low-privileged account reach Domain Admins / Global Administrator?" into a shortest-path query that finds escalation chains a human reviewer would miss.
+BloodHound Community Edition (CE) is SpecterOps's graph-based
+attack-path-management platform. It models security principals (users,
+computers, groups, OUs, GPOs, Entra ID users/groups/apps/roles) as nodes and the
+permissions, group memberships, sessions, trusts, and ACLs between them as
+edges. By framing Active Directory and Entra ID as a directed graph, BloodHound
+turns the question "can this low-privileged account reach Domain Admins / Global
+Administrator?" into a shortest-path query that finds escalation chains a human
+reviewer would miss.
 
-BloodHound CE replaced the legacy Neo4j-only BloodHound with a containerized stack: a Go API server, a PostgreSQL relational store, and a Neo4j graph database, all behind a modern web UI and REST API. Data is gathered by two collectors maintained by SpecterOps:
+BloodHound CE replaced the legacy Neo4j-only BloodHound with a containerized
+stack: a Go API server, a PostgreSQL relational store, and a Neo4j graph
+database, all behind a modern web UI and REST API. Data is gathered by two
+collectors maintained by SpecterOps:
 
-- **SharpHound** (the CE/.NET collector, run on or against a domain-joined Windows host) gathers on-prem AD: objects, group membership, ACLs, sessions, local-admin rights, trusts, GPOs, certificate services (ADCS), and LAPS readability. It emits a ZIP of JSON.
-- **AzureHound** (a cross-platform Go binary) gathers Entra ID and Azure Resource Manager data via the Microsoft Graph and Azure REST APIs: users, groups, app registrations, service principals, directory roles, subscription/role assignments, and key vaults. It emits a single JSON file.
+- **SharpHound** (the CE/.NET collector, run on or against a domain-joined
+  Windows host) gathers on-prem AD: objects, group membership, ACLs, sessions,
+  local-admin rights, trusts, GPOs, certificate services (ADCS), and LAPS
+  readability. It emits a ZIP of JSON.
+- **AzureHound** (a cross-platform Go binary) gathers Entra ID and Azure
+  Resource Manager data via the Microsoft Graph and Azure REST APIs: users,
+  groups, app registrations, service principals, directory roles,
+  subscription/role assignments, and key vaults. It emits a single JSON file.
 
-As of recent CE releases, when both an AD domain and its synced Entra ID tenant are ingested, BloodHound automatically renders **Hybrid Attack Paths** — chains that cross the on-prem/cloud boundary (for example, an on-prem user synced to a cloud account that holds a privileged Entra role). Mapped to MITRE ATT&CK, the core activity is **T1069 – Permission Groups Discovery**, supported by T1087 (Account Discovery), T1482 (Domain Trust Discovery), and T1018 (Remote System Discovery).
+As of recent CE releases, when both an AD domain and its synced Entra ID tenant
+are ingested, BloodHound automatically renders **Hybrid Attack Paths** — chains
+that cross the on-prem/cloud boundary (for example, an on-prem user synced to a
+cloud account that holds a privileged Entra role). Mapped to MITRE ATT&CK, the
+core activity is **T1069 – Permission Groups Discovery**, supported by T1087
+(Account Discovery), T1482 (Domain Trust Discovery), and T1018 (Remote System
+Discovery).
 
 ## When to Use
 
-- During an authorized internal penetration test or red-team engagement after obtaining any domain foothold or Entra credentials
-- When you need to prioritize escalation routes from owned principals to Tier-0 assets (Domain Admins, Global Administrator)
+- During an authorized internal penetration test or red-team engagement after
+  obtaining any domain foothold or Entra credentials
+- When you need to prioritize escalation routes from owned principals to Tier-0
+  assets (Domain Admins, Global Administrator)
 - When assessing hybrid identity risk where on-prem AD is synced to Entra ID
-- During purple-team exercises to validate that detections fire on collection and on path-execution steps
-- When producing attack-path evidence and remediation guidance for a defensive client
+- During purple-team exercises to validate that detections fire on collection
+  and on path-execution steps
+- When producing attack-path evidence and remediation guidance for a defensive
+  client
 
 ## Prerequisites
 
 - Authorized scope covering AD/Entra reconnaissance
-- A foothold: any valid domain user (for SharpHound) and/or valid Entra credentials or a token (for AzureHound)
+- A foothold: any valid domain user (for SharpHound) and/or valid Entra
+  credentials or a token (for AzureHound)
 - Docker + Docker Compose on the analysis workstation
 - The collectors:
 
@@ -73,7 +100,8 @@ As of recent CE releases, when both an AD domain and its synced Entra ID tenant 
 - Deploy BloodHound CE and authenticate to the web UI and API
 - Collect AD data with SharpHound and Entra data with AzureHound
 - Ingest both datasets and mark compromised principals as Owned
-- Run built-in analysis (Shortest Path to Domain Admins, Kerberoastable accounts, ADCS abuse)
+- Run built-in analysis (Shortest Path to Domain Admins, Kerberoastable
+  accounts, ADCS abuse)
 - Author custom Cypher queries for bespoke and hybrid attack paths
 - Prioritize and document escalation routes for the engagement report
 
@@ -90,7 +118,8 @@ As of recent CE releases, when both an AD domain and its synced Entra ID tenant 
 
 ### Step 1: Deploy BloodHound CE and log in
 
-Bring up the stack, retrieve the generated password, and reset it on first login.
+Bring up the stack, retrieve the generated password, and reset it on first
+login.
 
 ```bash
 docker compose up -d
@@ -100,7 +129,9 @@ docker compose logs bloodhound 2>&1 | grep -i "Initial Password"
 
 ### Step 2: Collect on-prem AD data with SharpHound
 
-On a domain-joined Windows host (or via `runas`/token of a domain user), run the CE collector. `-c All` gathers every collection method; `--outputdirectory` controls where the ZIP lands.
+On a domain-joined Windows host (or via `runas`/token of a domain user), run the
+CE collector. `-c All` gathers every collection method; `--outputdirectory`
+controls where the ZIP lands.
 
 ```powershell
 # Full collection
@@ -113,7 +144,8 @@ On a domain-joined Windows host (or via `runas`/token of a domain user), run the
 .\SharpHound.exe -c Session --loop --loopduration 02:00:00 --outputdirectory C:\Temp
 ```
 
-From Linux, the Python collector (`bloodhound-ce-python`) is an alternative when you only have credentials and network access:
+From Linux, the Python collector (`bloodhound-ce-python`) is an alternative when
+you only have credentials and network access:
 
 ```bash
 pip install bloodhound-ce
@@ -122,7 +154,8 @@ bloodhound-ce-python -u 'jdoe' -p 'Passw0rd!' -d corp.local -ns 10.0.0.10 -c All
 
 ### Step 3: Collect Entra ID / Azure data with AzureHound
 
-Run AzureHound `list` with credentials, a JWT, or a refresh token, writing a single JSON file.
+Run AzureHound `list` with credentials, a JWT, or a refresh token, writing a
+single JSON file.
 
 ```bash
 # Username/password (where allowed by CA/MFA policy)
@@ -137,7 +170,8 @@ Run AzureHound `list` with credentials, a JWT, or a refresh token, writing a sin
 
 ### Step 4: Ingest data into BloodHound CE
 
-Upload the SharpHound ZIP and the AzureHound JSON through **Administration -> File Ingest**, or POST to the API.
+Upload the SharpHound ZIP and the AzureHound JSON through **Administration ->
+File Ingest**, or POST to the API.
 
 ```bash
 # API ingest (after obtaining a JWT from /api/v2/login)
@@ -158,7 +192,9 @@ curl -s -X POST "http://localhost:8080/api/v2/file-upload/$JOB/end" \
 
 ### Step 5: Mark owned principals
 
-In the UI, search for each compromised account/computer, open the node, and toggle **Mark as Owned**. Owned principals seed pathfinding queries (`{owned:true}`).
+In the UI, search for each compromised account/computer, open the node, and
+toggle **Mark as Owned**. Owned principals seed pathfinding queries
+(`{owned:true}`).
 
 ### Step 6: Run built-in analysis queries
 
@@ -173,7 +209,8 @@ Open the **Cypher** tab or use the pre-built queries in the search panel:
 
 ### Step 7: Author custom Cypher for bespoke paths
 
-Use Cypher for paths the built-ins do not cover, including hybrid AD-to-Entra chains.
+Use Cypher for paths the built-ins do not cover, including hybrid AD-to-Entra
+chains.
 
 ```cypher
 // Shortest path from any owned principal to Domain Admins
@@ -202,7 +239,10 @@ RETURN p
 
 ### Step 8: Prioritize and document
 
-Rank paths by hop count, stealth (avoid noisy edges like HasSession requiring host touch), and tooling availability. Record each path with the principals, edges, required actions, and a remediation note (e.g., remove the abusable ACL, tier the account).
+Rank paths by hop count, stealth (avoid noisy edges like HasSession requiring
+host touch), and tooling availability. Record each path with the principals,
+edges, required actions, and a remediation note (e.g., remove the abusable ACL,
+tier the account).
 
 ## Tools and Resources
 
@@ -230,10 +270,12 @@ Rank paths by hop count, stealth (avoid noisy edges like HasSession requiring ho
 
 - [ ] BloodHound CE deployed and reachable; default admin password rotated
 - [ ] SharpHound data collected from all in-scope domains
-- [ ] AzureHound JSON collected for the in-scope tenant (if hybrid/cloud in scope)
+- [ ] AzureHound JSON collected for the in-scope tenant (if hybrid/cloud in
+  scope)
 - [ ] Both datasets ingested successfully (no failed upload jobs)
 - [ ] Compromised principals marked as Owned
 - [ ] Shortest paths to Domain Admins / Global Administrator identified
 - [ ] ADCS and ACL-abuse paths enumerated
-- [ ] At least one custom Cypher query (including a hybrid query where applicable) executed
+- [ ] At least one custom Cypher query (including a hybrid query where
+  applicable) executed
 - [ ] Paths prioritized by hops/stealth and documented with remediation

@@ -4,9 +4,18 @@
 
 Two distinct .NET path-handling vuln classes → arbitrary file read/write or RCE:
 
-**Variant 1 — Path.Combine() Absolute Path Injection:** `Path.Combine()` silently discards preceding components when any arg is absolute. User-controlled params without validation → attacker supplies absolute path, escapes intended dir. Enables file read, file write (RCE via webshell), SSRF via UNC. Common in WCF web services.
+**Variant 1 — Path.Combine() Absolute Path Injection:** `Path.Combine()`
+silently discards preceding components when any arg is absolute. User-controlled
+params without validation → attacker supplies absolute path, escapes intended
+dir. Enables file read, file write (RCE via webshell), SSRF via UNC. Common in
+WCF web services.
 
-**Variant 2 — CSLA.NET DataPortal Assembly Traversal with Null-Byte Extension Bypass (CVE-2024-28698):** `/api/DataPortal` uses `MobileFormatter` binary protocol accepting assembly-qualified type names from client. Constructs path from client-supplied assembly name, calls `LoadFromAssemblyPath` without validation. Combined with file upload + null-byte extension truncation → RCE via attacker PE DLL (incl. files disguised as `.jpg`).
+**Variant 2 — CSLA.NET DataPortal Assembly Traversal with Null-Byte Extension
+Bypass (CVE-2024-28698):** `/api/DataPortal` uses `MobileFormatter` binary
+protocol accepting assembly-qualified type names from client. Constructs path
+from client-supplied assembly name, calls `LoadFromAssemblyPath` without
+validation. Combined with file upload + null-byte extension truncation → RCE via
+attacker PE DLL (incl. files disguised as `.jpg`).
 
 Both **P1 (Critical)**.
 
@@ -109,8 +118,10 @@ https://target/DataTransferServices/CommonService.svc?singleWsdl
 ### Exploitation
 
 - **Arbitrary File Read:** absolute Windows path as filename param
-- **Arbitrary File Write:** absolute path to web root + attacker content → webshell = RCE
-- **SSRF / NTLM Capture:** UNC path to attacker host → Net-NTLMv2 hash via Responder
+- **Arbitrary File Write:** absolute path to web root + attacker content →
+  webshell = RCE
+- **SSRF / NTLM Capture:** UNC path to attacker host → Net-NTLMv2 hash via
+  Responder
 
 ### Example Requests
 
@@ -224,7 +235,8 @@ Assembly name in binary payload: ..\..\uploads\shell.jpg\x00
 # LoadFromAssemblyPath truncates at \x00 → loads shell.jpg (valid PE DLL) as assembly
 ```
 
-PE DLL renamed `.jpg` (valid `MZ`/`4D5A` PE header) bypasses extension whitelist.
+PE DLL renamed `.jpg` (valid `MZ`/`4D5A` PE header) bypasses extension
+whitelist.
 
 ### Example Requests
 
@@ -299,11 +311,18 @@ Content-Type: application/octet-stream
 
 ## Key Takeaways
 
-- **Path.Combine() is not security boundary.** Absolute path arg (drive letter, UNC `\\`, root sep) silently discards preceding components. Validate user paths are relative before passing.
-- **WCF/SOAP services = high-value white-box target.** WSDL exposes ops; dnSpy + dotPeek for live IIS debugging.
-- **CSLA.NET MobileFormatter = uncommon but exploitable.** `/api/DataPortal` ID via errors and headers.
-- **Null-byte extension truncation persists in modern .NET.** `LoadFromAssemblyPath` terminates at null bytes → bypass extension whitelist. Any uploaded file with valid PE header (`MZ`/`4D5A`) = loadable.
-- **Variant 1 fix:** Validate input doesn't start with drive letter, UNC `\\`, or path separator before `Path.Combine()`.
+- **Path.Combine() is not security boundary.** Absolute path arg (drive letter,
+  UNC `\\`, root sep) silently discards preceding components. Validate user
+  paths are relative before passing.
+- **WCF/SOAP services = high-value white-box target.** WSDL exposes ops; dnSpy +
+  dotPeek for live IIS debugging.
+- **CSLA.NET MobileFormatter = uncommon but exploitable.** `/api/DataPortal` ID
+  via errors and headers.
+- **Null-byte extension truncation persists in modern .NET.**
+  `LoadFromAssemblyPath` terminates at null bytes → bypass extension whitelist.
+  Any uploaded file with valid PE header (`MZ`/`4D5A`) = loadable.
+- **Variant 1 fix:** Validate input doesn't start with drive letter, UNC `\\`,
+  or path separator before `Path.Combine()`.
 - **Variant 2 fix (CVE-2024-28698):** Upgrade CSLA.NET 8.0+.
 - **Detection signals:**
 - Requests to `.svc` with absolute path strings (`C:\`, `\\`, `/etc/`)

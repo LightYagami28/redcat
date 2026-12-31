@@ -20,7 +20,8 @@ Parse markdown table under `## API Endpoint → Field Inventory` heading:
 
 Extract from each row:
 
-- **Method + Path**: Split Endpoint column on first space (`PUT /api/v1/profile` → method=`PUT`, path=`/api/v1/profile`)
+- **Method + Path**: Split Endpoint column on first space (`PUT /api/v1/profile`
+  → method=`PUT`, path=`/api/v1/profile`)
 - **Fields**: Split Fields column by comma+space to get param names
 - **UI Pages**: Which pages trigger this endpoint
 
@@ -28,7 +29,8 @@ Extract from each row:
 
 Parse `## Client-Side Auth Patterns` section:
 
-- **Route guard patterns**: `checks user.role in localStorage` — indicates client-side gating
+- **Route guard patterns**: `checks user.role in localStorage` — indicates
+  client-side gating
 - **API auth**: `Bearer token from localStorage key auth_token` — auth mechanism
 - **Role field values**: `"user", "admin", "moderator"` — known roles
 
@@ -56,7 +58,8 @@ High-value BFLA candidates — UI hides them but server may not enforce.
 
 ## Querying Jxscout Directly
 
-When application-model.md is insufficient or doesn't exist, query jxscout match data directly.
+When application-model.md is insufficient or doesn't exist, query jxscout match
+data directly.
 
 > **Authoritative reference:** `jxscout-static-analysis` skill (`${CLAUDE_PLUGIN_ROOT}/skills/jxscout-static-analysis/SKILL.md`) documents complete jxscout CLI interface, all match kinds, and analysis methodology. Load for full command reference.
 
@@ -141,4 +144,5 @@ npx -y tsx ${CLAUDE_PLUGIN_ROOT}/skills/caido-mode/caido-client.ts search 'req.h
 npx -y tsx ${CLAUDE_PLUGIN_ROOT}/skills/caido-mode/caido-client.ts search 'req.host.eq:"TARGET" AND req.path.cont:"/api/"' --limit 500
 ```
 
-For efficiency, query all Caido traffic once and compare in-memory rather than querying per endpoint.
+For efficiency, query all Caido traffic once and compare in-memory rather than
+querying per endpoint.

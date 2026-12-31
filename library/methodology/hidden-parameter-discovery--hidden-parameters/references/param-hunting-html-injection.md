@@ -2,7 +2,8 @@
 
 **Source:** infosecwriteups.com — Dec 2022
 
-Error params reflected in URL but WAF-protected from XSS. HTML injection via tag balancing (`</div>`) succeeded → iframe injection (clickjacking/phishing).
+Error params reflected in URL but WAF-protected from XSS. HTML injection via tag
+balancing (`</div>`) succeeded → iframe injection (clickjacking/phishing).
 
 ## Discovery Methodology
 
@@ -27,7 +28,8 @@ Error params reflected in URL but WAF-protected from XSS. HTML injection via tag
 
 ## Key Technique: Hidden Parameter Discovery
 
-Params appearing only in specific flows can be manually injected into related endpoints:
+Params appearing only in specific flows can be manually injected into related
+endpoints:
 
 1. Copy param names from one endpoint (login error: `?error=`)
 2. Inject into related endpoints (password reset, registration)

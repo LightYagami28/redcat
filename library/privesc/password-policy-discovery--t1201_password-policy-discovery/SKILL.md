@@ -49,25 +49,44 @@ severity_boost: {}
 
 # T1201 Password Policy Discovery
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## High-Level Description
 
-Adversaries may attempt to access detailed information about the password policy used within an enterprise network or cloud environment. Password policies are a way to enforce complex passwords that are difficult to guess or crack through Brute Force. This information may help the adversary to create a list of common passwords and launch dictionary and/or brute force attacks which adheres to the policy (e.g. if the minimum password length should be 8, then not trying passwords such as 'pass123'; not checking for more than 3-4 passwords per account if the lockout is set to 6 as to not lock out accounts).
+Adversaries may attempt to access detailed information about the password policy
+used within an enterprise network or cloud environment. Password policies are a
+way to enforce complex passwords that are difficult to guess or crack through
+Brute Force. This information may help the adversary to create a list of common
+passwords and launch dictionary and/or brute force attacks which adheres to the
+policy (e.g. if the minimum password length should be 8, then not trying
+passwords such as 'pass123'; not checking for more than 3-4 passwords per
+account if the lockout is set to 6 as to not lock out accounts).
 
-Password policies can be set and discovered on Windows, Linux, and macOS systems via various command shell utilities such as <code>net accounts (/domain)</code>, <code>Get-ADDefaultDomainPasswordPolicy</code>, <code>chage -l <username></code>, <code>cat /etc/pam.d/common-password</code>, and <code>pwpolicy getaccountpolicies</code> . Adversaries may also leverage a Network Device CLI on network devices to discover password policy information (e.g. <code>show aaa</code>, <code>show aaa common-criteria policy all</code>).
+Password policies can be set and discovered on Windows, Linux, and macOS systems
+via various command shell utilities such as <code>net accounts (/domain)</code>,
+<code>Get-ADDefaultDomainPasswordPolicy</code>, <code>chage -l
+<username></code>, <code>cat /etc/pam.d/common-password</code>, and
+<code>pwpolicy getaccountpolicies</code> . Adversaries may also leverage a
+Network Device CLI on network devices to discover password policy information
+(e.g. <code>show aaa</code>, <code>show aaa common-criteria policy all</code>).
 
-Password policies can be discovered in cloud environments using available APIs such as <code>GetAccountPasswordPolicy</code> in AWS .
+Password policies can be discovered in cloud environments using available APIs
+such as <code>GetAccountPasswordPolicy</code> in AWS .
 
 ## Kill Chain Phase
 
 - Discovery (TA0007)
 
-**Platforms:** Windows, Linux, macOS, IaaS, Network Devices, Identity Provider, SaaS, Office Suite
+**Platforms:** Windows, Linux, macOS, IaaS, Network Devices, Identity Provider,
+SaaS, Office Suite
 
 ## What to Check
 
-- [ ] Identify if Password Policy Discovery technique is applicable to target environment
+- [ ] Identify if Password Policy Discovery technique is applicable to target
+  environment
 - [ ] Check Windows systems for indicators of Password Policy Discovery
 - [ ] Check Linux systems for indicators of Password Policy Discovery
 - [ ] Check macOS systems for indicators of Password Policy Discovery
@@ -78,7 +97,9 @@ Password policies can be discovered in cloud environments using available APIs s
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Examine password complexity policy - Ubuntu
 
@@ -143,17 +164,26 @@ cat /etc/login.defs
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Password Policy Discovery by examining the target platforms (Windows, Linux, macOS).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Password Policy Discovery by examining the target platforms
+   (Windows, Linux, macOS).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1201 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1201 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1027 Password Policies
 
-Ensure only valid password filters are registered. Filter DLLs must be present in Windows installation directory (<code>C:\Windows\System32\</code> by default) of a domain controller and/or local computer with a corresponding entry in <code>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Lsa\Notification Packages</code>.
+Ensure only valid password filters are registered. Filter DLLs must be present
+in Windows installation directory (<code>C:\Windows\System32\</code> by default)
+of a domain controller and/or local computer with a corresponding entry in
+<code>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Lsa\Notification
+Packages</code>.
 
 ## Detection
 
@@ -173,9 +203,13 @@ Ensure only valid password filters are registered. Filter DLLs must be present i
 
 ## References
 
-- [AWS GetPasswordPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetAccountPasswordPolicy.html)
-- [Jamf User Password Policies](https://www.jamf.com/jamf-nation/discussions/18574/user-password-policies-on-non-ad-machines)
-- [Superuser Linux Password Policies](https://superuser.com/questions/150675/how-to-display-password-policy-information-for-a-user-ubuntu)
+- [AWS
+  GetPasswordPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetAccountPasswordPolicy.html)
+- [Jamf User Password
+  Policies](https://www.jamf.com/jamf-nation/discussions/18574/user-password-policies-on-non-ad-machines)
+- [Superuser Linux Password
+  Policies](https://superuser.com/questions/150675/how-to-display-password-policy-information-for-a-user-ubuntu)
 - [US-CERT-TA18-106A](https://www.us-cert.gov/ncas/alerts/TA18-106A)
-- [Atomic Red Team - T1201](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1201)
+- [Atomic Red Team -
+  T1201](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1201)
 - [MITRE ATT&CK - T1201](https://attack.mitre.org/techniques/T1201)

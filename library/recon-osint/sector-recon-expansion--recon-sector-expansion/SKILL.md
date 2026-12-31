@@ -10,11 +10,17 @@ tags: [recon, sector, expansion, redteam]
 
 # RECON-SECTOR-EXPANSION — Batch Discovery Across Untapped Sectors
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## When to Use
 
-Use within authorized engagements to **expand coverage into fresh sectors** — not dig deeper into a single known target, but find and test 20+ new company domains across 5-10 different sectors. Target list must be from authorized scope. Batch expansion is for scoped programs, not indiscriminate scraping.
+Use within authorized engagements to **expand coverage into fresh sectors** —
+not dig deeper into a single known target, but find and test 20+ new company
+domains across 5-10 different sectors. Target list must be from authorized
+scope. Batch expansion is for scoped programs, not indiscriminate scraping.
 
 **Signals:**
 
@@ -50,11 +56,15 @@ done
 
 ### Phase 2a — Source 1: crt.sh Certificate Transparency (Preferred for Local Business Sectors)
 
-For **local service sectors** (roofing, landscaping, plumbing, pool services, HVAC) where no national chains exist, **crt.sh is the primary discovery source**. These businesses often have descriptive domain names like `[name][SECTOR_EXAMPLE]` or `[city][SECTOR_EXAMPLE]`.
+For **local service sectors** (roofing, landscaping, plumbing, pool services,
+HVAC) where no national chains exist, **crt.sh is the primary discovery
+source**. These businesses often have descriptive domain names like
+`[name][SECTOR_EXAMPLE]` or `[city][SECTOR_EXAMPLE]`.
 
 #### crt.sh Query Pattern
 
-Use simple sector keywords with the HTML output mode (JSON API returns 502/503 on broad queries):
+Use simple sector keywords with the HTML output mode (JSON API returns 502/503
+on broad queries):
 
 ```bash
 QUERY="roofing"
@@ -130,10 +140,12 @@ SECTOR_KEYWORDS = {
 
 #### Noise Subdomain Filtering
 
-When using grep on crt.sh HTML output, you'll get entries from large hosting providers. Exclude:
+When using grep on crt.sh HTML output, you'll get entries from large hosting
+providers. Exclude:
 
 - `autodiscover.*`, `vpn.*`, `api.*`, `mail.*`, `remote.*` — infrastructure
-- `.*\.hvacrightnow\.com`, `.*\.hvacbrain\.com` — SaaS platforms (not actual targets)
+- `.*\.hvacrightnow\.com`, `.*\.hvacbrain\.com` — SaaS platforms (not actual
+  targets)
 - `.*\.theroofingprofessor\.com`, `.*\.bakerroofing\.com` — large org subdomains
 - `.*\.singaporepools\.com`, `.*\.devsingaporepools\.com` — non-US
 
@@ -141,7 +153,9 @@ Piping through `grep -v` with exclusion patterns before dedup saves time.
 
 ### Phase 2b — Source 2: Google / Manual (Preferred for National Chains)
 
-For sectors dominated by **national/regional chains** (dental, gyms, bakeries, auto body), use Google searches because chain domain names rarely contain sector keywords:
+For sectors dominated by **national/regional chains** (dental, gyms, bakeries,
+auto body), use Google searches because chain domain names rarely contain sector
+keywords:
 
 | Sector | How to Find Candidates | Example Chains |
 | -------- | ---------------------- | ---------------- |
@@ -158,7 +172,8 @@ For sectors dominated by **national/regional chains** (dental, gyms, bakeries, a
 
 ### Phase 3 — Batch Alive-Check (Curl Probe)
 
-Once you have 50-60 candidate domains, filter against already-tested domains, then quick-check HTTP:
+Once you have 50-60 candidate domains, filter against already-tested domains,
+then quick-check HTTP:
 
 ```bash
 # Filter against known targets
@@ -178,7 +193,8 @@ echo "Alive: $(wc -l < /tmp/alive_domains.txt) / $(wc -l < /tmp/fresh_candidates
 
 ### Phase 4 — Full Testing Pipeline
 
-Then run the full 6-step pipeline on alive domains. The most efficient approach at scale (20+ targets) is a Python batch script:
+Then run the full 6-step pipeline on alive domains. The most efficient approach
+at scale (20+ targets) is a Python batch script:
 
 ```python
 #!/usr/bin/env python3
@@ -284,7 +300,8 @@ Review findings for these high-signal patterns:
 
 ## Sector-Specific Chains Domain List
 
-Curated list of US national/regional chain domains (verified alive as of 2026-06):
+Curated list of US national/regional chain domains (verified alive as of
+2026-06):
 
 ### Dental
 
@@ -389,29 +406,44 @@ gelinc.com  rvroofrepairflorida.com  spartanroofingbc.com
 
 ## Pitfalls
 
-1. **Don't rely on a single key file for "tested" domains.** `all_targets.txt` and `all_massive.txt` may differ. Merge both and deduplicate with `sort -u`.
+1. **Don't rely on a single key file for "tested" domains.** `all_targets.txt`
+   and `all_massive.txt` may differ. Merge both and deduplicate with `sort -u`.
 
-2. **CloudFlare blocks WP REST API for some sites.** If you get HTTP 403 on `/wp-json/wp/v2/users`, try `/?rest_route=/wp/v2/users` or check page source for `/wp-content/` markers.
+2. **CloudFlare blocks WP REST API for some sites.** If you get HTTP 403 on
+   `/wp-json/wp/v2/users`, try `/?rest_route=/wp/v2/users` or check page source
+   for `/wp-content/` markers.
 
-3. **XMLRPC may return 200 but block system.listMethods.** CloudFlare and other WAFs block the method-listing XML body but leave the endpoint open for `system.multicall`. Test separately.
+3. **XMLRPC may return 200 but block system.listMethods.** CloudFlare and other
+   WAFs block the method-listing XML body but leave the endpoint open for
+   `system.multicall`. Test separately.
 
-4. **Some 301/302 sites may still have CORS.** Redirect responses can carry CORS headers (brighthorizons.com had wildcard CORS on its 301 response). Test the redirect target URL if the landing page differs.
+4. **Some 301/302 sites may still have CORS.** Redirect responses can carry CORS
+   headers (brighthorizons.com had wildcard CORS on its 301 response). Test the
+   redirect target URL if the landing page differs.
 
 5. **BusyBox grep limitation.** Minimal environments may provide BusyBox,
    which lacks `grep -P`. Use `grep -oE` with extended patterns. BusyBox `find`
    also lacks `-printf`; use `-exec echo {} \;` or shell loops instead.
 
-6. **crt.sh rate limiting.** Returns HTTP 502/503 when hammered. Spread queries **3 seconds apart** and if you get repeated errors, wait 15-30s. The JSON API (`&output=json`) is especially unreliable for broad queries — use HTML output mode (`&excluded=expired&dedup=Y`) instead.
+6. **crt.sh rate limiting.** Returns HTTP 502/503 when hammered. Spread queries
+   **3 seconds apart** and if you get repeated errors, wait 15-30s. The JSON API
+   (`&output=json`) is especially unreliable for broad queries — use HTML output
+   mode (`&excluded=expired&dedup=Y`) instead.
 
-7. **Port scan timing.** `nmap --top-ports 20 -T4` takes ~3-5s per target. Parallelize across 5-7 targets in background.
+7. **Port scan timing.** `nmap --top-ports 20 -T4` takes ~3-5s per target.
+   Parallelize across 5-7 targets in background.
 
-8. **CORS on non-WordPress sites.** Generic static sites on CloudFront or S3 may also reflect CORS. Always test on both `/` and any known API endpoint.
+8. **CORS on non-WordPress sites.** Generic static sites on CloudFront or S3 may
+   also reflect CORS. Always test on both `/` and any known API endpoint.
 
-9. **Python JSON parsing edge case.** The WP REST API user endpoint may return an object instead of a list for protected endpoints (HTTP 401 vs 200 response codes). Always check `isinstance(users, list)`.
+9. **Python JSON parsing edge case.** The WP REST API user endpoint may return
+   an object instead of a list for protected endpoints (HTTP 401 vs 200 response
+   codes). Always check `isinstance(users, list)`.
 
 ## Verification
 
-1. **Sector domain generation** — confirm sector keywords produce candidate domains:
+1. **Sector domain generation** — confirm sector keywords produce candidate
+   domains:
 
    ```bash
    echo 'roofing landscaping pestcontrol' | tr ' ' '
@@ -430,5 +462,7 @@ All tests verify sector expansion readiness.
 
 ## Related Skills
 
-- `web2-recon` — The per-target technical testing pipeline (httpx, WP enum, CORS, XMLRPC, port scan, JS analysis)
-- `recon-sector` — Unified parameterized sector recon with 25 sectors in `sectors.yaml`
+- `web2-recon` — The per-target technical testing pipeline (httpx, WP enum,
+  CORS, XMLRPC, port scan, JS analysis)
+- `recon-sector` — Unified parameterized sector recon with 25 sectors in
+  `sectors.yaml`

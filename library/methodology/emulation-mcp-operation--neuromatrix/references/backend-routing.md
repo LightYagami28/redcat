@@ -1,6 +1,7 @@
 # NeuroMatrix Backend Routing
 
-Use this reference when selecting an emulation lane or triaging a backend failure.
+Use this reference when selecting an emulation lane or triaging a backend
+failure.
 
 ## Contents
 
@@ -37,18 +38,23 @@ Typical flow:
 
 1. `create_session(backend="unicorn", arch=...)`
 2. `load_binary(..., base_address=..., data/path=...)`
-3. discover `disassemble`, `read_memory`, `write_memory`, `set_breakpoint`, `step`, `continue`, `run_until`, trace/coverage/patch tools through the catalog
+3. discover `disassemble`, `read_memory`, `write_memory`, `set_breakpoint`,
+   `step`, `continue`, `run_until`, trace/coverage/patch tools through the
+   catalog
 4. capture register/memory/trace evidence
 
-Escalate if the target needs syscalls, files, dynamic loaders, interrupts, or peripherals.
+Escalate if the target needs syscalls, files, dynamic loaders, interrupts, or
+peripherals.
 
 ## Qiling
 
 Use for OS-layer executable emulation:
 
-- Linux/Windows/macOS/FreeBSD/QNX/DOS/UEFI style target binaries when rootfs/assets exist
+- Linux/Windows/macOS/FreeBSD/QNX/DOS/UEFI style target binaries when
+  rootfs/assets exist
 - syscall/API hooks, filesystem mapping, registry/config fakes, hotpatching
-- UEFI target/API lane: `.efi` application/driver behavior, not full firmware-platform boot
+- UEFI target/API lane: `.efi` application/driver behavior, not full
+  firmware-platform boot
 - long-running userland services that publish session-scoped endpoints
 
 Typical flow:
@@ -57,13 +63,16 @@ Typical flow:
 2. `create_session(backend="qiling", arch=..., os_name=..., rootfs=...)`
 3. `get_tool("qiling_run_os_binary")`
 4. `run_tool("qiling_run_os_binary", {...}, detach=true)` for non-trivial runs
-5. add `qiling_hook_syscall`, `qiling_hook_api`, or scripted hooks only when needed and trusted
+5. add `qiling_hook_syscall`, `qiling_hook_api`, or scripted hooks only when
+   needed and trusted
 
-Escalate to QEMU/Renode if kernel, driver, interrupt, board, device, or full firmware behavior is the question.
+Escalate to QEMU/Renode if kernel, driver, interrupt, board, device, or full
+firmware behavior is the question.
 
 ## QEMU
 
-Use for Linux user/system execution, full-system firmware, kernels, disks, QMP/GDB, and Hexagon DSP.
+Use for Linux user/system execution, full-system firmware, kernels, disks,
+QMP/GDB, and Hexagon DSP.
 
 Main lanes:
 
@@ -71,16 +80,23 @@ Main lanes:
 - `qemu_system_start`: generic full-system VM
 - `qemu_linux_start`: caller-supplied kernel/initrd/DTB/rootfs study
 - `qemu_firmware_start`: OVMF/SeaBIOS/AAVMF firmware boot
-- `qemu_drive_add`: attach artifact/workspace disks with explicit format/interface
+- `qemu_drive_add`: attach artifact/workspace disks with explicit
+  format/interface
 - `qemu_serial_add`: UART-style channels
 - `qemu_port_forward`: localhost-bound guest service exposure
 - `qemu_gdbserver_start`, QMP tools, monitor tools
 
-Kernel rule: NeuroMatrix does not bundle a default kernel. Upload the exact kernel/initrd/DTB/config/symbol/rootfs artifacts for the task and preserve their artifact IDs in the evidence.
+Kernel rule: NeuroMatrix does not bundle a default kernel. Upload the exact
+kernel/initrd/DTB/config/symbol/rootfs artifacts for the task and preserve their
+artifact IDs in the evidence.
 
-Firmware rule: OVMF/SeaBIOS/AAVMF assets may be bundled, but boot payloads still come from the caller. Secure Boot/TPM/ESP support is evidence for those configured flows, not broad platform parity.
+Firmware rule: OVMF/SeaBIOS/AAVMF assets may be bundled, but boot payloads still
+come from the caller. Secure Boot/TPM/ESP support is evidence for those
+configured flows, not broad platform parity.
 
-Hexagon rule: Hexagon is a QEMU/LLVM lane, not Qiling. Use caller-supplied Hexagon ELF/DSP artifacts and capture QEMU execution or LLVM disassembly evidence.
+Hexagon rule: Hexagon is a QEMU/LLVM lane, not Qiling. Use caller-supplied
+Hexagon ELF/DSP artifacts and capture QEMU execution or LLVM disassembly
+evidence.
 
 ## Renode
 
@@ -89,15 +105,20 @@ Use for MCU/RTOS/SoC board behavior when peripheral modeling matters.
 Main lanes:
 
 - `renode_status`, `renode_list_profiles`, `renode_configure_profile`
-- `renode_start` with discovered profile, `.repl`, `.resc`, or artifact-backed custom profile
+- `renode_start` with discovered profile, `.repl`, `.resc`, or artifact-backed
+  custom profile
 - `renode_list_peripherals` before choosing endpoint/peripheral operations
 - `renode_load_elf` for artifact-backed ELF loading
 - `renode_uart_endpoint`, `renode_start_gdbserver`, `renode_peripheral_endpoint`
-- `renode_read_memory`, `renode_write_memory`, `renode_read_registers`, `renode_step`, `renode_continue`
+- `renode_read_memory`, `renode_write_memory`, `renode_read_registers`,
+  `renode_step`, `renode_continue`
 
-Profile discovery is only an inventory. Runtime proof requires firmware load/CPU step/UART/GDB/peripheral observation or a controlled expected failure.
+Profile discovery is only an inventory. Runtime proof requires firmware load/CPU
+step/UART/GDB/peripheral observation or a controlled expected failure.
 
-For unsupported boards, an agent may create a minimal `.repl`/`.resc` in the workspace or upload one as an artifact. Label unmodeled peripherals and do not claim full board parity.
+For unsupported boards, an agent may create a minimal `.repl`/`.resc` in the
+workspace or upload one as an artifact. Label unmodeled peripherals and do not
+claim full board parity.
 
 ## Common pivots
 

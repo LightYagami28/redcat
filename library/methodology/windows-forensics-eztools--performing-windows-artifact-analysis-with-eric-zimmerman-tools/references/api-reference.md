@@ -47,5 +47,6 @@
 ## References
 
 - Eric Zimmerman Tools: <https://ericzimmerman.github.io/>
-- SANS Windows Forensic Analysis Poster: <https://www.sans.org/posters/windows-forensic-analysis/>
+- SANS Windows Forensic Analysis Poster:
+  <https://www.sans.org/posters/windows-forensic-analysis/>
 - EZ Tools GitHub: <https://github.com/EricZimmerman>

@@ -1,14 +1,21 @@
 # Named Pipe Null Dereference to LPE via Crash Handler Symlink Race
 
-Endpoint security products + privileged agents use named pipes for IPC. Null pointer deref via malformed IPC crashes SYSTEM process. Crash handler writes permissive DACL to predictable path in user-writable dir → std user places symlink before crash handler runs → DACL write redirected to arb file → DLL hijack → SYSTEM code exec.
+Endpoint security products + privileged agents use named pipes for IPC. Null
+pointer deref via malformed IPC crashes SYSTEM process. Crash handler writes
+permissive DACL to predictable path in user-writable dir → std user places
+symlink before crash handler runs → DACL write redirected to arb file → DLL
+hijack → SYSTEM code exec.
 
-Chains 3 primitives: named pipe crash trigger, privileged DACL write redirection, DLL hijack.
+Chains 3 primitives: named pipe crash trigger, privileged DACL write
+redirection, DLL hijack.
 
 ## Indicators
 
-1. SYSTEM process uses named pipe w/o input validation — std user connects, sends malformed data, crashes priv process
+1. SYSTEM process uses named pipe w/o input validation — std user connects,
+   sends malformed data, crashes priv process
 2. Crash handler writes to user-writable dir (`C:\ProgramData\<vendor>\...`)
-3. Crash handler sets permissive DACLs (Everyone: R/W) on output files at user-influenced paths
+3. Crash handler sets permissive DACLs (Everyone: R/W) on output files at
+   user-influenced paths
 4. Predictable output filenames (process name, PID, timestamp)
 
 ## Exploitation
@@ -29,9 +36,11 @@ Get-Process | ForEach-Object {
 
 Using IO Ninja or custom pipe server:
 
-1. Create named pipe server on target product's pipe name (SYSTEM service connects to it for IPC)
+1. Create named pipe server on target product's pipe name (SYSTEM service
+   connects to it for IPC)
 2. Open product's GUI component → triggers client connection from SYSTEM process
-3. Echo back first 16 bytes received, repeated multiple times (or send truncated/zeroed input)
+3. Echo back first 16 bytes received, repeated multiple times (or send
+   truncated/zeroed input)
 4. Observe SYSTEM-level service crash w/ null pointer deref
 
 ```powershell
@@ -102,16 +111,26 @@ Event ID 1000: Faulting application <service.exe>, exception code 0xc0000005
 
 ## Validation
 
-**CONFIRM:** Non-exploited crash → `icacls` confirms crash handler writes permissive perms to predictable filename in user-writable dir. ProcMon confirms `SetSecurityFile` called on path by SYSTEM.
+**CONFIRM:** Non-exploited crash → `icacls` confirms crash handler writes
+permissive perms to predictable filename in user-writable dir. ProcMon confirms
+`SetSecurityFile` called on path by SYSTEM.
 
-**EXPLOIT:** Place symlink targeting `PrintConfig.dll`. Crash again. `icacls PrintConfig.dll` → Everyone:(F).
+**EXPLOIT:** Place symlink targeting `PrintConfig.dll`. Crash again. `icacls
+PrintConfig.dll` → Everyone:(F).
 
-**POC:** Overwrite `PrintConfig.dll` w/ malicious DLL writing `whoami /all` to `C:\Windows\Temp\poc.txt` on load. Trigger print job. Read `poc.txt` → `NT AUTHORITY\SYSTEM`.
+**POC:** Overwrite `PrintConfig.dll` w/ malicious DLL writing `whoami /all` to
+`C:\Windows\Temp\poc.txt` on load. Trigger print job. Read `poc.txt` → `NT
+AUTHORITY\SYSTEM`.
 
 ## Key Takeaways
 
-- Custom crash handlers in security software = rich attack surface — check where they write, DACLs they set, whether they run as SYSTEM
-- Any priv file write/delete to user-writable dir w/ predictable filenames = exploitable via symlinks
-- Named pipe IPC w/o input validation = low-priv crash trigger for priv process (dangerous when pipe client = SYSTEM)
-- `C:\Windows\System32\spool\Drivers\x64\3\PrintConfig.dll` = reliable SYSTEM DLL hijack target — loaded on demand by spooler, triggerable by any user
-- Null deref alone = local DoS; real impact = chaining w/ crash handler's priv file ops; assess crash trigger + crash handler behavior independently
+- Custom crash handlers in security software = rich attack surface — check where
+  they write, DACLs they set, whether they run as SYSTEM
+- Any priv file write/delete to user-writable dir w/ predictable filenames =
+  exploitable via symlinks
+- Named pipe IPC w/o input validation = low-priv crash trigger for priv process
+  (dangerous when pipe client = SYSTEM)
+- `C:\Windows\System32\spool\Drivers\x64\3\PrintConfig.dll` = reliable SYSTEM
+  DLL hijack target — loaded on demand by spooler, triggerable by any user
+- Null deref alone = local DoS; real impact = chaining w/ crash handler's priv
+  file ops; assess crash trigger + crash handler behavior independently

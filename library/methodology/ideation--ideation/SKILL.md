@@ -5,9 +5,13 @@ description: Divergent ideation via Verbalized Sampling + extended thinking (1.6
 
 ## 🚨 MANDATORY: Voice Notification (REQUIRED BEFORE ANY ACTION)
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-**You MUST send this notification BEFORE doing anything else when this skill is invoked.**
+**You MUST send this notification BEFORE doing anything else when this skill is
+invoked.**
 
 1. **Send voice notification**:
 
@@ -28,7 +32,9 @@ description: Divergent ideation via Verbalized Sampling + extended thinking (1.6
 
 # Ideation Skill
 
-Enhance AI creativity using deep thinking + Verbalized Sampling. Combines research-backed techniques (Zhang et al., 2024) for 1.6-2.1x diversity increase and extended thinking for quality.
+Enhance AI creativity using deep thinking + Verbalized Sampling. Combines
+research-backed techniques (Zhang et al., 2024) for 1.6-2.1x diversity increase
+and extended thinking for quality.
 
 ---
 
@@ -55,11 +61,14 @@ Running the **WorkflowName** workflow in the **Ideation** skill to ACTION...
 
 ## Quick Reference
 
-**Core technique:** Generate 5 diverse options (p<0.10 each) internally, output single best response.
+**Core technique:** Generate 5 diverse options (p<0.10 each) internally, output
+single best response.
 
-**Default approach:** For most creative requests, apply StandardDivergence workflow.
+**Default approach:** For most creative requests, apply StandardDivergence
+workflow.
 
-**For artistic/narrative creativity:** Apply workflow directly (no delegation needed).
+**For artistic/narrative creativity:** Apply workflow directly (no delegation
+needed).
 
 **For technical creativity:** Use TechnicalDivergence workflow.
 
@@ -83,9 +92,11 @@ Running the **WorkflowName** workflow in the **Ideation** skill to ACTION...
 **Works well with:**
 
 - **PentestCouncil** - Fan out divergent attack vectors when a hunt plateaus
-- **Fundamentals** - Challenge the assumptions behind a generated idea before committing
+- **Fundamentals** - Challenge the assumptions behind a generated idea before
+  committing
 - **Empirical** - Turn the strongest divergent idea into a testable hypothesis
-- **critical-thinking** - Stress-test a creative approach against the application model
+- **critical-thinking** - Stress-test a creative approach against the
+  application model
 
 ---
 
@@ -120,4 +131,5 @@ User: "deep thinking this architecture problem"
 
 ---
 
-**Research-backed creative enhancement: 1.6-2.1x diversity, 25.7% quality improvement.**
+**Research-backed creative enhancement: 1.6-2.1x diversity, 25.7% quality
+improvement.**

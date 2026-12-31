@@ -2,7 +2,11 @@
 
 ## What is ORM Leak?
 
-ORM Leak: apps pass user-controlled input to ORM filters without restricting queryable fields. Attackers abuse ORM operators (`__startswith`, `__contains`, `__regex`) and relational lookups to extract sensitive data (passwords, reset tokens, API keys) char-by-char. P1 when extracting credentials/auth tokens (auth bypass equivalent).
+ORM Leak: apps pass user-controlled input to ORM filters without restricting
+queryable fields. Attackers abuse ORM operators (`__startswith`, `__contains`,
+`__regex`) and relational lookups to extract sensitive data (passwords, reset
+tokens, API keys) char-by-char. P1 when extracting credentials/auth tokens (auth
+bypass equivalent).
 
 ## Attack Surface
 
@@ -95,8 +99,13 @@ GET /posts?q[creator_recoveries_key_start]=0
 
 ## Key Takeaways
 
-- ORM Leak: frameworks translate user input into DB queries without restricting queryable fields
-- Any endpoint accepting filter/search/query params, especially DRF, Prisma, Rails+Ransack
-- P1 when password hashes/reset tokens/API keys extractable; P3 if only non-sensitive fields
-- Two techniques: time-based (ReDOS) and boolean-based — boolean faster, requires observable diffs
-- Relational traversal amplifies impact — single endpoint exposes fields across entire data model
+- ORM Leak: frameworks translate user input into DB queries without restricting
+  queryable fields
+- Any endpoint accepting filter/search/query params, especially DRF, Prisma,
+  Rails+Ransack
+- P1 when password hashes/reset tokens/API keys extractable; P3 if only
+  non-sensitive fields
+- Two techniques: time-based (ReDOS) and boolean-based — boolean faster,
+  requires observable diffs
+- Relational traversal amplifies impact — single endpoint exposes fields across
+  entire data model

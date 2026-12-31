@@ -7,11 +7,15 @@ when-to-use: "Use when: proving runtime behavior — x64dbg/WinDbg breakpoints, 
 
 # Dynamic Debug
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## 1. x64dbg (native user-mode, Windows)
 
-Attach: `File → Attach/Open`. Keys: `F9 run · F8 step over · F7 step into · F4 run to cursor · F2 bp · Ctrl+F9 run to return · Alt+F9 run to user code`.
+Attach: `File → Attach/Open`. Keys: `F9 run · F8 step over · F7 step into · F4
+run to cursor · F2 bp · Ctrl+F9 run to return · Alt+F9 run to user code`.
 
 ### Breakpoints
 
@@ -22,11 +26,13 @@ Attach: `File → Attach/Open`. Keys: `F9 run · F8 step over · F7 step into ·
 | Memory (page guard) | catch who writes region X | `bpm addr, w` |
 | Conditional | stop on condition | `bp addr, "eax==0"` |
 
-**Catch "who writes to X":** hardware/memory BP write on X → stops at the exact writing instruction → Call Stack to trace the deciding function.
+**Catch "who writes to X":** hardware/memory BP write on X → stops at the exact
+writing instruction → Call Stack to trace the deciding function.
 
 ### Tracing & scripting
 
-- **Run trace**: per-step log with registers, filtered, stop on expression — walk obfuscation without manual stepping
+- **Run trace**: per-step log with registers, filtered, stop on expression —
+  walk obfuscation without manual stepping
 - Script `.txt`:
 
 ```
@@ -39,7 +45,9 @@ run
 
 ### Dump + fix IAT after unpack
 
-Scylla → IAT Autosearch → Get Imports → fix invalid entries → Dump → Fix Dump. Plugins: **ScyllaHide** (patches user-mode anti-debug), **x64dbgpy** (Python scripting).
+Scylla → IAT Autosearch → Get Imports → fix invalid entries → Dump → Fix Dump.
+Plugins: **ScyllaHide** (patches user-mode anti-debug), **x64dbgpy** (Python
+scripting).
 
 ## 2. WinDbg (kernel + user + .NET + TTD)
 
@@ -56,9 +64,11 @@ eb/ed addr val             edit memory
 k                          call stack
 ```
 
-**.NET (SOS):** `!clrstack` · `!dumpheap -type X` · `!bpmd module method` · `!name2ee module type`
+**.NET (SOS):** `!clrstack` · `!dumpheap -type X` · `!bpmd module method` ·
+`!name2ee module type`
 
-**Time Travel Debugging (TTD):** record execution → step backward `g-` · query `!tt "Start" "End"` — catch one-shot branches without re-running.
+**Time Travel Debugging (TTD):** record execution → step backward `g-` · query
+`!tt "Start" "End"` — catch one-shot branches without re-running.
 
 ## 3. Anti-debug — detect & bypass
 

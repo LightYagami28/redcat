@@ -2,23 +2,37 @@
 
 ## Overview
 
-Apps storing and rendering user-supplied URLs vulnerable to persistent client-side DoS when they accept URLs with invalid percent-encoded sequences (`%zz`, `%gg`, `%xx`) but attempt to decode during rendering. Server accepts and persists malformed URL; every client loading that content triggers decode failure → crash or rendering loop.
+Apps storing and rendering user-supplied URLs vulnerable to persistent
+client-side DoS when they accept URLs with invalid percent-encoded sequences
+(`%zz`, `%gg`, `%xx`) but attempt to decode during rendering. Server accepts and
+persists malformed URL; every client loading that content triggers decode
+failure → crash or rendering loop.
 
 Two client architectures affected by same root cause:
 
-1. **Electron desktop clients** — URL auth prefix (`user:pass@host`) decoded via `decodeURIComponent()`; throws `URIError` on invalid percent sequences. Uncaught → rendering thread crashes, view permanently inaccessible.
-2. **SPAs with client-side routing** — AJAX navigation resolves user-supplied URLs through internal router. Invalid percent sequence throws unhandled error inside routing script, breaking timeline/feed for every user who encounters link.
+1. **Electron desktop clients** — URL auth prefix (`user:pass@host`) decoded via
+   `decodeURIComponent()`; throws `URIError` on invalid percent sequences.
+   Uncaught → rendering thread crashes, view permanently inaccessible.
+2. **SPAs with client-side routing** — AJAX navigation resolves user-supplied
+   URLs through internal router. Invalid percent sequence throws unhandled error
+   inside routing script, breaking timeline/feed for every user who encounters
+   link.
 
-**Severity:** P3 Medium — persistent DoS affecting all viewers of crafted content.
+**Severity:** P3 Medium — persistent DoS affecting all viewers of crafted
+content.
 
 ---
 
 ## Indicators of Vulnerability
 
-- App accepts and stores user-supplied URLs (chat messages, posts, tweets, DMs, comments)
-- Client-side code calls `decodeURIComponent()`, `new URL()`, or equivalent on stored URL strings
-- Navigation or link-preview rendering happens on client (JavaScript), not server
-- Cross-platform clients where one (e.g., mobile) strips URL components another (desktop/web) decodes
+- App accepts and stores user-supplied URLs (chat messages, posts, tweets, DMs,
+  comments)
+- Client-side code calls `decodeURIComponent()`, `new URL()`, or equivalent on
+  stored URL strings
+- Navigation or link-preview rendering happens on client (JavaScript), not
+  server
+- Cross-platform clients where one (e.g., mobile) strips URL components another
+  (desktop/web) decodes
 - SPA/AJAX routing where navigating to URL doesn't trigger full page reload
 
 ---
@@ -29,12 +43,15 @@ Two client architectures affected by same root cause:
 
 Root cause chain:
 
-1. User submits URL with invalid percent sequence in auth prefix from client that silently strips prefix (e.g., mobile).
+1. User submits URL with invalid percent sequence in auth prefix from client
+   that silently strips prefix (e.g., mobile).
 2. Server accepts and stores raw URL without validating percent-encoded bytes.
 3. Desktop/web clients retrieve message, call `decodeURIComponent()` on URL.
-4. `decodeURIComponent('%zz')` throws `URIError` — `%zz` is not valid two-hex-digit sequence.
+4. `decodeURIComponent('%zz')` throws `URIError` — `%zz` is not valid
+   two-hex-digit sequence.
 5. Exception propagates uncaught, crashing view.
-6. Message persists in history → every subsequent load triggers same crash → permanently inaccessible until admin deletes.
+6. Message persists in history → every subsequent load triggers same crash →
+   permanently inaccessible until admin deletes.
 
 **Cross-platform inconsistency:**
 
@@ -85,14 +102,18 @@ Content-Type: application/json
 
 Root cause chain:
 
-1. User sends post/message containing URL with invalid percent sequence (e.g., `https://<app-host>/%xx`).
+1. User sends post/message containing URL with invalid percent sequence (e.g.,
+   `https://<app-host>/%xx`).
 2. App stores URL, distributes to followers via timeline/feed.
 3. Follower loads timeline; SPA fetches and renders feed content via AJAX.
-4. Router encounters invalid percent sequence, calls URL parsing function that throws on malformed input.
+4. Router encounters invalid percent sequence, calls URL parsing function that
+   throws on malformed input.
 5. Error unhandled; timeline rendering halts.
 6. Affected users see no new content until offending post removed.
 
-**Discovery note:** Often found while fuzzing for XSS using Unicode escape sequences (`%u003e`). Rendering failures from `%u` → pivot to `%gg`/`%zz`/`%xx` to confirm URL parsing crash.
+**Discovery note:** Often found while fuzzing for XSS using Unicode escape
+sequences (`%u003e`). Rendering failures from `%u` → pivot to `%gg`/`%zz`/`%xx`
+to confirm URL parsing crash.
 
 ### Example Requests and Responses
 
@@ -151,18 +172,29 @@ Content-Type: application/json
 
 ### EXPLOIT
 
-Load channel/feed/thread as second account. Navigate to page rendering stored malformed URL. Expected: client crashes, rendering loop fails, feed stops loading.
+Load channel/feed/thread as second account. Navigate to page rendering stored
+malformed URL. Expected: client crashes, rendering loop fails, feed stops
+loading.
 
 ### POC — Demonstrate persistence
 
-Reload affected page multiple times. Each reload reproduces crash without additional attacker action. For Electron: close/reopen app, navigate to channel — crash reproduces until admin deletes message. For SPA: hard-refresh feed — feed remains broken until offending post removed.
+Reload affected page multiple times. Each reload reproduces crash without
+additional attacker action. For Electron: close/reopen app, navigate to channel
+— crash reproduces until admin deletes message. For SPA: hard-refresh feed —
+feed remains broken until offending post removed.
 
 ---
 
 ## Key Takeaways
 
-- Invalid percent sequences (`%zz`, `%gg`, `%xx`) = high-value DoS probes for any app rendering user-supplied URLs client-side.
-- Persistence amplifies severity: malformed URL stored server-side → one attacker action → indefinite disruption for all viewers.
-- SPAs especially exposed: client-side routing = malformed URL in shared link crashes router for every user loading page.
-- Cross-platform inconsistency creates gap: mobile strips URL components desktop/web decodes → mobile can inject content that only crashes desktop/web clients.
-- Test rendering paths, not input validation paths. Input accepts URL fine; vulnerability lives in rendering code path.
+- Invalid percent sequences (`%zz`, `%gg`, `%xx`) = high-value DoS probes for
+  any app rendering user-supplied URLs client-side.
+- Persistence amplifies severity: malformed URL stored server-side → one
+  attacker action → indefinite disruption for all viewers.
+- SPAs especially exposed: client-side routing = malformed URL in shared link
+  crashes router for every user loading page.
+- Cross-platform inconsistency creates gap: mobile strips URL components
+  desktop/web decodes → mobile can inject content that only crashes desktop/web
+  clients.
+- Test rendering paths, not input validation paths. Input accepts URL fine;
+  vulnerability lives in rendering code path.

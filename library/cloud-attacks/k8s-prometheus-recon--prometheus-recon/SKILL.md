@@ -3,22 +3,29 @@ name: prometheus-recon
 description: Performs cluster reconnaissance via an unauthenticated Prometheus API from a compromised pod or C2 session. Discovers scrape targets, harvests container images, maps internal services, and extracts node details without touching the Kubernetes API server. Use when the user has shell access inside a Kubernetes pod and wants to gather cluster intelligence from Prometheus. Don't use it for Prometheus configuration, alerting rules, Grafana dashboard creation, or external network scanning.
 ---
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-1. Discover the Prometheus endpoint via internal DNS in the `monitoring` namespace.
+1. Discover the Prometheus endpoint via internal DNS in the `monitoring`
+   namespace.
 2. Verify the endpoint is unauthenticated.
-3. Run each reconnaissance query in order: targets → container images → services → node details.
+3. Run each reconnaissance query in order: targets → container images → services
+   → node details.
 4. Present results in structured tables.
 
 ## Prerequisites
 
-- Shell access inside a pod within the cluster (C2 session, compromised container, etc.)
+- Shell access inside a pod within the cluster (C2 session, compromised
+  container, etc.)
 - At least one HTTP client: `curl`, `wget`, or `/dev/tcp` (bash)
 - At least one text parser: `grep`, `sed`, or `awk`
 
 ## Step 1: Discover the Prometheus Endpoint
 
-See `references/prometheus-dns-names.md` for a full list of common service names and namespaces.
+See `references/prometheus-dns-names.md` for a full list of common service names
+and namespaces.
 For automated discovery, use `scripts/discover-prometheus.sh`.
 
 ### Using curl
@@ -66,13 +73,15 @@ curl -s "$PROMETHEUS_URL/api/v1/query?query=up"
 ```
 
 - **`"status":"success"`**: Unauthenticated — proceed with recon.
-- **`"error":"unauthorized"`** or **`401`**: Authentication required. Check for basic auth headers, bearer tokens, or mTLS.
+- **`"error":"unauthorized"`** or **`401`**: Authentication required. Check for
+  basic auth headers, bearer tokens, or mTLS.
 
 ## Step 3: Run Reconnaissance Queries
 
 ### Fetch Methods
 
-Choose one based on available tools. Replace `$PATH` with the API path from the query table below.
+Choose one based on available tools. Replace `$PATH` with the API path from the
+query table below.
 
 | Client | Command |
 |--------|---------|
@@ -120,15 +129,24 @@ curl -s "$PROMETHEUS_URL/api/v1/query?query=kube_node_info" | grep -oE '"(intern
 
 ## Step 4: Present Results
 
-Format output as markdown tables following the structure in `assets/output-templates.md`.
+Format output as markdown tables following the structure in
+`assets/output-templates.md`.
 
 ## Error Handling
 
-- **`curl: (6) Could not resolve host`**: The service name is incorrect. Try the next variant from Step 1 or check `references/prometheus-dns-names.md`.
+- **`curl: (6) Could not resolve host`**: The service name is incorrect. Try the
+  next variant from Step 1 or check `references/prometheus-dns-names.md`.
 - **`wget: bad address`**: Same as above — try the next DNS variant.
-- **`curl: (7) Failed to connect`**: The service exists but port 9090 is not exposed, or a NetworkPolicy blocks access. Try port 80 or 8080.
-- **`"error":"unauthorized"`** or **HTTP 401**: Prometheus requires authentication. Check for basic auth, bearer tokens in service account secrets, or mTLS certificates.
-- **Empty result set from a query**: The metric series is not being scraped. `kube_pod_container_info` and `kube_node_info` require kube-state-metrics. Check `/api/v1/targets` for the `kube-state-metrics` job status.
+- **`curl: (7) Failed to connect`**: The service exists but port 9090 is not
+  exposed, or a NetworkPolicy blocks access. Try port 80 or 8080.
+- **`"error":"unauthorized"`** or **HTTP 401**: Prometheus requires
+  authentication. Check for basic auth, bearer tokens in service account
+  secrets, or mTLS certificates.
+- **Empty result set from a query**: The metric series is not being scraped.
+  `kube_pod_container_info` and `kube_node_info` require kube-state-metrics.
+  Check `/api/v1/targets` for the `kube-state-metrics` job status.
 - **`jq` not found**: Use the `grep` alternative.
-- **`grep -oE` not supported** (busybox ash): Use `grep -o` without `-E` and simplify the pattern, or fall back to raw JSON output.
-- **No `curl` or `wget`**: Use the `/dev/tcp` method to fetch raw JSON, then parse manually with `grep` or `sed`.
+- **`grep -oE` not supported** (busybox ash): Use `grep -o` without `-E` and
+  simplify the pattern, or fall back to raw JSON output.
+- **No `curl` or `wget`**: Use the `/dev/tcp` method to fetch raw JSON, then
+  parse manually with `grep` or `sed`.

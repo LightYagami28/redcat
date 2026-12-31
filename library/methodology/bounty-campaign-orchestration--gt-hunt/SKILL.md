@@ -6,15 +6,25 @@ tags: [worker]
 
 # Orchestrated Bug Bounty — Campaign Coordination
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Skill manages end-to-end lifecycle of bug bounty campaign. Coordinates target selection, per-cluster testing, finding aggregation, cross-session persistence. Defers phase/dispatch orchestration to the hunt-director and state persistence to the hunt-manager — this skill is campaign-lifecycle + prioritization guidance, not a second source of truth for the phase model.
+Skill manages end-to-end lifecycle of bug bounty campaign. Coordinates target
+selection, per-cluster testing, finding aggregation, cross-session persistence.
+Defers phase/dispatch orchestration to the hunt-director and state persistence
+to the hunt-manager — this skill is campaign-lifecycle + prioritization
+guidance, not a second source of truth for the phase model.
 
 ---
 
 ## Record Topology — one fact, one home
 
-Don't pile everything into the ledger. Each fact has one home; stores link by join key (Finding ID, host, dossier path). Canonical spec: `.claude/agents/hunt-director/docs/state-management-templates.md` (`## Record Topology`) + `target-dossier-template.md`.
+Don't pile everything into the ledger. Each fact has one home; stores link by
+join key (Finding ID, host, dossier path). Canonical spec:
+`.claude/agents/hunt-director/docs/state-management-templates.md` (`## Record
+Topology`) + `target-dossier-template.md`.
 
 | Fact | Home |
 | --- | --- |
@@ -25,7 +35,8 @@ Don't pile everything into the ledger. Each fact has one home; stores link by jo
 | Blocked / FP / WAF lessons | `lessons/<category>/` |
 | Target ranking / dispatch queue | director ranks EV-clusters into `state/intel-ranking.json`; pending work = ledger `## Pending Dispatches` |
 
-The ledger has NO Asset Inventory, NO Tested Endpoints, NO Coverage Map, and NO Next Steps section.
+The ledger has NO Asset Inventory, NO Tested Endpoints, NO Coverage Map, and NO
+Next Steps section.
 
 ---
 
@@ -35,10 +46,14 @@ The ledger has NO Asset Inventory, NO Tested Endpoints, NO Coverage Map, and NO 
 
 Before starting campaign, gather and validate:
 
-1. **Program scope** — Download and parse bug bounty program page for in-scope assets, out-of-scope exclusions, rules of engagement
-2. **Bounty table** — Map severity levels to payout ranges; drives all prioritization decisions
-3. **Program activity** — Check for recently disclosed reports (public disclosures indicate what has been found and what program values)
-4. **Existing ledger** — Check for hunt-manager from prior campaign on same target
+1. **Program scope** — Download and parse bug bounty program page for in-scope
+   assets, out-of-scope exclusions, rules of engagement
+2. **Bounty table** — Map severity levels to payout ranges; drives all
+   prioritization decisions
+3. **Program activity** — Check for recently disclosed reports (public
+   disclosures indicate what has been found and what program values)
+4. **Existing ledger** — Check for hunt-manager from prior campaign on same
+   target
 5. **Tool readiness** — Verify Caido running and configured for target scope
 
 ### Surface Mapping Signals
@@ -76,7 +91,8 @@ Before starting campaign, gather and validate:
 
 1. Create or locate hunt-manager for this target (use hunt-manager skill)
 2. Record program scope, bounty table, rules of engagement in ledger
-3. Define campaign objectives: target bounty amount, time budget, vuln class focus
+3. Define campaign objectives: target bounty amount, time budget, vuln class
+   focus
 4. Allocate time budget across phases:
    - Recon and surface mapping: 15-20%
    - EV-cluster ranking and lock: 5%
@@ -86,50 +102,74 @@ Before starting campaign, gather and validate:
 
 ### Step 2: Surface Mapping
 
-1. **Subdomain enum** — Passive sources (cert transparency, DNS datasets, web archives) and active brute-force if rules permit
-2. **Port scanning** — Identify non-standard services on discovered hosts (if allowed by program rules)
-3. **Tech fingerprinting** — Identify frameworks, languages, CDNs, WAFs on each discovered host
-4. **Content discovery** — Directory brute-force on primary targets for hidden endpoints, admin panels, API paths
-5. **JS analysis** — Collect JS bundles from web targets for source analysis (use sec-analyze skill for DOM XSS)
-6. Record all discovered assets in the target dossier §1–§5 (`dossiers/<cluster-slug>/dossier.md`; slug via `scripts/lib/target_path.py`) — not the ledger
+1. **Subdomain enum** — Passive sources (cert transparency, DNS datasets, web
+   archives) and active brute-force if rules permit
+2. **Port scanning** — Identify non-standard services on discovered hosts (if
+   allowed by program rules)
+3. **Tech fingerprinting** — Identify frameworks, languages, CDNs, WAFs on each
+   discovered host
+4. **Content discovery** — Directory brute-force on primary targets for hidden
+   endpoints, admin panels, API paths
+5. **JS analysis** — Collect JS bundles from web targets for source analysis
+   (use sec-analyze skill for DOM XSS)
+6. Record all discovered assets in the target dossier §1–§5
+   (`dossiers/<cluster-slug>/dossier.md`; slug via `scripts/lib/target_path.py`)
+   — not the ledger
 
 ### Step 3: EV-Cluster Ranking
 
-Score each cluster using the prioritization model (see [references/target-prioritization.md](references/target-prioritization.md)):
+Score each cluster using the prioritization model (see
+[references/target-prioritization.md](references/target-prioritization.md)):
 
 1. Calculate tech risk score for each cluster
-2. Calculate functionality risk score based on features (auth, payments, file handling, admin panels)
-3. Calculate exposure score (public endpoints score higher than authenticated-only)
+2. Calculate functionality risk score based on features (auth, payments, file
+   handling, admin panels)
+3. Calculate exposure score (public endpoints score higher than
+   authenticated-only)
 4. Calculate bounty alignment score (what program pays most for)
 5. Rank EV-clusters by composite score
-6. Record the ranking in `state/intel-ranking.json` and lock the top cluster; queue the rest as `## Pending Dispatches` in the ledger (the director owns ranking + lock)
+6. Record the ranking in `state/intel-ranking.json` and lock the top cluster;
+   queue the rest as `## Pending Dispatches` in the ledger (the director owns
+   ranking + lock)
 
 ### Step 4: Locked-Cluster Testing
 
-The director locks the top-ranked EV-cluster and drives it end-to-end (Phase 0–7). Within the locked cluster, dispatch specialist skills by vuln-class priority — high-value classes first, then broaden. Phase/dispatch orchestration is the hunt-director's; defer to it.
+The director locks the top-ranked EV-cluster and drives it end-to-end (Phase
+0–7). Within the locked cluster, dispatch specialist skills by vuln-class
+priority — high-value classes first, then broaden. Phase/dispatch orchestration
+is the hunt-director's; defer to it.
 
 **Tier 1 — high-value classes first:**
 
 1. Test auth endpoints: default creds, brute force, token weaknesses
-2. Test access control: IDOR on API endpoints, horizontal and vertical privilege escalation
-3. Test injection: SQL injection on search/filter/sort params, command injection on diagnostic features
+2. Test access control: IDOR on API endpoints, horizontal and vertical privilege
+   escalation
+3. Test injection: SQL injection on search/filter/sort params, command injection
+   on diagnostic features
 4. Test file handling: upload bypass, path traversal on download/export features
 
 **Tier 2 — business logic and client-side:**
 
-1. Test business logic: payment manipulation, feature limit bypass, race conditions on transactions
-2. Test client-side: DOM XSS (dispatch sec-analyze), postMessage vulns, CORS misconfig
+1. Test business logic: payment manipulation, feature limit bypass, race
+   conditions on transactions
+2. Test client-side: DOM XSS (dispatch sec-analyze), postMessage vulns, CORS
+   misconfig
 3. Test caching and proxies: cache deception, cache poisoning, request smuggling
-4. Test GraphQL / API-specific: introspection, batching attacks, nested query DoS, authz on mutations
+4. Test GraphQL / API-specific: introspection, batching attacks, nested query
+   DoS, authz on mutations
 
 **Tier 3 — chains and advanced:**
 
-1. Chain analysis: review all findings (`findings/<state>/`) and lessons (`lessons/<category>/`) for chain potential (dispatch exploit-chaining)
-2. Supply chain: check JS bundles for internal package names, test for dependency confusion
+1. Chain analysis: review all findings (`findings/<state>/`) and lessons
+   (`lessons/<category>/`) for chain potential (dispatch exploit-chaining)
+2. Supply chain: check JS bundles for internal package names, test for
+   dependency confusion
 3. Infrastructure: test for cloud misconfigs (S3, Firebase), subdomain takeover
-4. Revisit blocked-path lessons with new techniques discovered during earlier tiers
+4. Revisit blocked-path lessons with new techniques discovered during earlier
+   tiers
 
-When the locked cluster is exhausted, the director collapses to the next-ranked cluster in `state/intel-ranking.json`.
+When the locked cluster is exhausted, the director collapses to the next-ranked
+cluster in `state/intel-ranking.json`.
 
 ### Step 5: Finding Escalation
 
@@ -146,8 +186,10 @@ For each finding to be reported:
 
 1. Write report following program's preferred format
 2. Title: describe end-to-end impact (not technique)
-3. Include: executive summary, step-by-step reproduction, Caido request/response evidence, impact statement
-4. For chained findings: include chain diagram and explain why combined severity exceeds individual severities
+3. Include: executive summary, step-by-step reproduction, Caido request/response
+   evidence, impact statement
+4. For chained findings: include chain diagram and explain why combined severity
+   exceeds individual severities
 5. Submit and record submission in ledger
 
 ### Step 7: Campaign Review
@@ -185,13 +227,24 @@ At end of campaign:
 
 ## Rules
 
-1. **Ledger before testing.** Every campaign must have active hunt-manager before any testing begins. No ledger, no testing.
-2. **Prioritize by bounty ROI.** Time finite. Always work on target and technique combination with highest expected payout per hour of effort.
-3. **Dispatch specialists.** Don't perform deep vuln-class testing directly. Dispatch appropriate specialist skill (sql-injection, xss-injection, etc.) with full context from ledger.
-4. **Record everything — in its home.** One fact, one home: surface → dossier §1–§5, coverage → `coverage_matrix.py`, evidence → `findings/<state>/FINDING-*.md`, blocked/FP/WAF → `lessons/<category>/`, chronology + verdicts → ledger. If it's not in its store, it didn't happen.
-5. **Chain before reporting.** Before submitting any P3 or P4 finding, check if can be chained to higher severity. 15-minute chain analysis can multiply payout.
-6. **Respect time budgets.** If phase consuming more than allocated time without results, pivot. Don't grind.
-7. **End sessions cleanly.** Always execute session handoff protocol before ending. Next session's effectiveness depends on quality of handoff.
+1. **Ledger before testing.** Every campaign must have active hunt-manager
+   before any testing begins. No ledger, no testing.
+2. **Prioritize by bounty ROI.** Time finite. Always work on target and
+   technique combination with highest expected payout per hour of effort.
+3. **Dispatch specialists.** Don't perform deep vuln-class testing directly.
+   Dispatch appropriate specialist skill (sql-injection, xss-injection, etc.)
+   with full context from ledger.
+4. **Record everything — in its home.** One fact, one home: surface → dossier
+   §1–§5, coverage → `coverage_matrix.py`, evidence →
+   `findings/<state>/FINDING-*.md`, blocked/FP/WAF → `lessons/<category>/`,
+   chronology + verdicts → ledger. If it's not in its store, it didn't happen.
+5. **Chain before reporting.** Before submitting any P3 or P4 finding, check if
+   can be chained to higher severity. 15-minute chain analysis can multiply
+   payout.
+6. **Respect time budgets.** If phase consuming more than allocated time without
+   results, pivot. Don't grind.
+7. **End sessions cleanly.** Always execute session handoff protocol before
+   ending. Next session's effectiveness depends on quality of handoff.
 
 ---
 

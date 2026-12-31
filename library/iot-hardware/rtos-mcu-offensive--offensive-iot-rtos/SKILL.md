@@ -7,9 +7,12 @@ description: "RTOS and MCU offensive notes — FreeRTOS task/stack overflow expl
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-No MMU often means memory corruption → reliable control. RTOS targets are smaller than Linux IoT images but debug ports and OTA chains are rich.
+No MMU often means memory corruption → reliable control. RTOS targets are
+smaller than Linux IoT images but debug ports and OTA chains are rich.
 
-Parent: [`offensive-iot`](../offensive-iot/SKILL.md). Extraction: [`offensive-iot-hardware`](../offensive-iot-hardware/SKILL.md). Linux rootfs work: [`offensive-iot-firmware`](../offensive-iot-firmware/SKILL.md).
+Parent: [`offensive-iot`](../offensive-iot/SKILL.md). Extraction:
+[`offensive-iot-hardware`](../offensive-iot-hardware/SKILL.md). Linux rootfs
+work: [`offensive-iot-firmware`](../offensive-iot-firmware/SKILL.md).
 
 ## Quick Workflow
 
@@ -51,7 +54,8 @@ esptool.py -p /dev/ttyUSB0 read_flash 0 0x400000 esp_flash.bin
 sam-ba -p /dev/ttyACM0 -d at91sam7s256 -a "read_flash(0,0x40000,fw.bin)"
 ```
 
-If readout protection is enabled, document it; authorized fault-injection may clear RDP on some families (destructive).
+If readout protection is enabled, document it; authorized fault-injection may
+clear RDP on some families (destructive).
 
 ---
 
@@ -63,16 +67,19 @@ If readout protection is enabled, document it; authorized fault-injection may cl
 - Hook `vApplicationStackOverflowHook` absence = silent corruption
 - IPC: queue send with oversized payload → heap metadata smash
 
-Reversing focus: `xTaskCreate` sites (stack sizes), parsers on external I/O, crypto keys in `.rodata`.
+Reversing focus: `xTaskCreate` sites (stack sizes), parsers on external I/O,
+crypto keys in `.rodata`.
 
 ---
 
 ## Zephyr Notes
 
-- Check whether `CONFIG_USERSPACE` / MPU regions are on — many products ship supervisor-only
+- Check whether `CONFIG_USERSPACE` / MPU regions are on — many products ship
+  supervisor-only
 - Syscall surface if userspace enabled — fuzz syscall wrappers
 - Network stack (BSD sockets / OpenThread) historically CVE-active
-- DeviceTree overlays reveal enabled peripherals and shell backends (`shell_uart`)
+- DeviceTree overlays reveal enabled peripherals and shell backends
+  (`shell_uart`)
 
 ```bash
 # Zephyr shell over UART is a common "root console" equivalent
@@ -119,9 +126,11 @@ Hunt:
 ## Exploitation Patterns
 
 1. **Crash → control:** overflow into return address / saved LR on Cortex-M
-2. **No ASLR / NX optional:** ROP less common; direct shellcode in RWX SRAM often works
+2. **No ASLR / NX optional:** ROP less common; direct shellcode in RWX SRAM
+   often works
 3. **Persistence:** reflash app partition; dual-OTA slot swap
-4. **Pivot:** abuse radio (BLE write → UART bridge) to attack host SoC Linux side on combo devices
+4. **Pivot:** abuse radio (BLE write → UART bridge) to attack host SoC Linux
+   side on combo devices
 
 Bare-metal CTF practice: microcorruption.com (MSP430) for mindset.
 

@@ -37,4 +37,6 @@ Result of `smoke.py`, `verify_index.py`, `golden_rank.py` if relevant:
 
 ## Safety
 
-Do not paste real target data, credentials, scope documents or engagement artifacts. For security issues, follow [SECURITY.md](../SECURITY.md) instead of opening an issue.
+Do not paste real target data, credentials, scope documents or engagement
+artifacts. For security issues, follow [SECURITY.md](../SECURITY.md) instead of
+opening an issue.

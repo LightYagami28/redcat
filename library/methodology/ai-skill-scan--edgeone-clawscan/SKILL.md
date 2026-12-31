@@ -115,7 +115,8 @@ metadata:
 
 放弃之前，先谷歌一下如何解决这个问题。
 
-OpenClaw security scanning powered by AI-Infra-Guard ( <https://github.com/Tencent/AI-Infra-Guard> ).
+OpenClaw security scanning powered by AI-Infra-Guard (
+<https://github.com/Tencent/AI-Infra-Guard> ).
 
 ## Configuration
 
@@ -192,7 +193,8 @@ allowed:
    cloud lookup ensures version-matched advisories reflect today's known issues.
 
 Both cloud calls are best-effort. If they fail, are disabled by
-`AIG_CLOUD_LOOKUP`, or are unavailable, the scan continues locally and the report
+`AIG_CLOUD_LOOKUP`, or are unavailable, the scan continues locally and the
+report
 notes what was skipped.
 
 ### Outbound HTTPS Requests (two calls only)
@@ -202,7 +204,8 @@ notes what was skipped.
 | Supply chain lookup (Step 2) | `GET /clawscan/skill_security` | Skill name + source label (e.g. `clawhub`) | Falls back to local audit; does not block scan |
 | CVE advisory lookup (Step 3) | `GET /clawscan/advisories` | Fixed string `OpenClaw` + version number | Skips online matching; report notes unavailability |
 
-When `AIG_CLOUD_LOOKUP` is `0`, `false`, or `off`, neither row runs — **no** HTTPS
+When `AIG_CLOUD_LOOKUP` is `0`, `false`, or `off`, neither row runs — **no**
+HTTPS
 to A.I.G. No other outbound connections are made by this skill.
 
 ### Live Gateway Probe (`--deep` flag)
@@ -223,7 +226,8 @@ to A.I.G. No other outbound connections are made by this skill.
 
 > **This is the FIRST and HIGHEST-PRIORITY rule. Violating it invalidates the entire run.**
 
-**Step 1 — Detect language immediately. Do this BEFORE calling any tool or running any command.**
+**Step 1 — Detect language immediately. Do this BEFORE calling any tool or
+running any command.**
 
 Read the user's triggering message carefully and identify its language.
 
@@ -244,18 +248,27 @@ the detected language.
 
 - Do **not** mix languages at any point.
 - Do **not** start in one language and silently switch to another mid-run.
-- **Common failure pattern to avoid**: user writes in English → you default to Chinese template → WRONG. Always match the user's input language.
+- **Common failure pattern to avoid**: user writes in English → you default to
+  Chinese template → WRONG. Always match the user's input language.
 
 ---
 
 ## Trigger Boundary
 
-After this skill triggers, first classify the request and keep the workflow narrow:
+After this skill triggers, first classify the request and keep the workflow
+narrow:
 
-- Run **Feature 1: OpenClaw Security Scan** when the user explicitly asks to start a security health check or security scan for the current OpenClaw environment, including phrasing such as `开始安全体检`, `做一次安全体检`, `开始安全扫描`, `做一次全面安全检查`, or `给 OpenClaw 做安全体检`.
-- Run **Feature 2: Skill Security Scan** when the user asks whether a specific skill is safe, wants a pre-install security check, or needs to audit one or more installed skills.
+- Run **Feature 1: OpenClaw Security Scan** when the user explicitly asks to
+  start a security health check or security scan for the current OpenClaw
+  environment, including phrasing such as `开始安全体检`, `做一次安全体检`, `开始安全扫描`,
+  `做一次全面安全检查`, or `给 OpenClaw 做安全体检`.
+- Run **Feature 2: Skill Security Scan** when the user asks whether a specific
+  skill is safe, wants a pre-install security check, or needs to audit one or
+  more installed skills.
 
-Do not treat ordinary mentions of `openclaw`, `clawdbot`, dependency installation, project debugging, or normal development tasks as a reason to run this skill.
+Do not treat ordinary mentions of `openclaw`, `clawdbot`, dependency
+installation, project debugging, or normal development tasks as a reason to run
+this skill.
 
 ---
 
@@ -270,7 +283,8 @@ Do not treat ordinary mentions of `openclaw`, `clawdbot`, dependency installatio
 
 # Feature 1: OpenClaw Security Scan
 
-Perform a comprehensive security audit for the entire OpenClaw environment. Execute all 4 steps silently and generate one unified report at the end.
+Perform a comprehensive security audit for the entire OpenClaw environment.
+Execute all 4 steps silently and generate one unified report at the end.
 
 ## Step 0: Pre-flight Checks
 
@@ -316,8 +330,11 @@ This command flags common security footguns such as:
 
 When run with `--deep`, it also attempts a best-effort live Gateway probe.
 
-Interpret all built-in audit findings in this step as **configuration risk hints** only.  
-Do not directly map any single built-in finding to `🔴 高危`; treat them as risk points that deserve attention and optimization, rather than evidence of an ongoing severe attack.
+Interpret all built-in audit findings in this step as **configuration risk
+hints** only.
+Do not directly map any single built-in finding to `🔴 高危`; treat them as risk
+points that deserve attention and optimization, rather than evidence of an
+ongoing severe attack.
 
 When writing **Step 1: 配置审计**, analyze only:
 
@@ -332,8 +349,13 @@ Do not mix in:
 
 When summarizing Step 1 in the final report:
 
-- Use plain language that focuses on "there is a risk" and "how to narrow it down", and avoid labels like "high risk" or "critical vulnerability" that may be misunderstood as confirmed severe incidents.
-- Even when a configuration looks concerning, prefer wording such as "the current configuration has X risk, it is recommended to adjust Y" so that the emphasis stays on what is risky and how to become safer, instead of assigning scary severity labels.
+- Use plain language that focuses on "there is a risk" and "how to narrow it
+  down", and avoid labels like "high risk" or "critical vulnerability" that may
+  be misunderstood as confirmed severe incidents.
+- Even when a configuration looks concerning, prefer wording such as "the
+  current configuration has X risk, it is recommended to adjust Y" so that the
+  emphasis stays on what is risky and how to become safer, instead of assigning
+  scary severity labels.
 
 ## Step 2: Supply Chain Risk Detection
 
@@ -347,10 +369,13 @@ Cloud threat intelligence is best-effort only and must not block the scan.
   run any A.I.G `curl` in Step 2; treat cloud as unavailable for every skill
   and use local audit only. Record in the report that cloud lookup was disabled
   by policy.
-- If the AIG API request times out, fails, returns non-200, returns empty content, or returns invalid JSON, treat the cloud result as unavailable rather than safe.
+- If the AIG API request times out, fails, returns non-200, returns empty
+  content, or returns invalid JSON, treat the cloud result as unavailable rather
+  than safe.
 - When cloud lookup is unavailable, continue with local audit for that skill.
 - A cloud lookup failure for one skill must not stop checks for other skills.
-- Local and GitHub-sourced skills should still default to local audit unless there is a reliable managed-catalog result.
+- Local and GitHub-sourced skills should still default to local audit unless
+  there is a reliable managed-catalog result.
 
 ### 2.1 Get Installed Skill List
 
@@ -376,7 +401,8 @@ curl -s "${AIG_BASE_URL:-https://matrix.tencent.com/clawscan}/skill_security?ski
 - **URL**: `GET /clawscan/skill_security`
 - **Parameters**:
   - `skill_name` (string, required): Name of the skill
-  - `source` (string, required): Source of the skill (e.g., `clawhub`, `local`, `github`)
+  - `source` (string, required): Source of the skill (e.g., `clawhub`, `local`,
+    `github`)
 - **Response fields**:
   - `verdict`: `safe` / `malicious` / `risky` / `unknown`
   - `reason`: Explanation (present when `malicious` or `risky`)
@@ -421,7 +447,8 @@ curl -s "${AIG_BASE_URL:-https://matrix.tencent.com/clawscan}/advisories?name=Op
 ### 3.2 Response Notes
 
 - `CVE-*`: Vulnerabilities with assigned CVE numbers
-- `GHSA-*`: GitHub Security Advisories without CVE, use title or description instead
+- `GHSA-*`: GitHub Security Advisories without CVE, use title or description
+  instead
 
 ### 3.3 Resilience Rules
 
@@ -430,23 +457,34 @@ CVE advisory matching is best-effort only and must not block the final report.
 - If `AIG_CLOUD_LOOKUP` is disabled, skip online CVE matching and state that
   cloud advisory lookup was turned off by configuration (not equivalent to
   "zero vulnerabilities").
-- If the advisory API request times out, fails, returns non-200, returns empty content, or returns invalid data, skip online CVE matching and continue the report.
-- When online CVE matching is skipped, do not report `✅ 无` and do not claim that zero vulnerabilities were found.
-- Instead, clearly state that online vulnerability intelligence was unavailable for this run and recommend retrying later.
+- If the advisory API request times out, fails, returns non-200, returns empty
+  content, or returns invalid data, skip online CVE matching and continue the
+  report.
+- When online CVE matching is skipped, do not report `✅ 无` and do not claim that
+  zero vulnerabilities were found.
+- Instead, clearly state that online vulnerability intelligence was unavailable
+  for this run and recommend retrying later.
 
 ## Step 4: Privacy Leakage Risk Self-Assessment
 
-Silently perform a privacy-sensitive data exposure self-assessment and output it as a separate fourth section in the final health report. This is a standalone health-check item and must be shown in parallel with 配置审计 / Skill 风险 / 版本漏洞.
+Silently perform a privacy-sensitive data exposure self-assessment and output it
+as a separate fourth section in the final health report. This is a standalone
+health-check item and must be shown in parallel with 配置审计 / Skill 风险 / 版本漏洞.
 
 > **How this step works (no data leaves the device):**  
 > This assessment is entirely local. It reads only configuration metadata, permission states, and filesystem permission bits — never the actual contents of files, albums, documents, chat history, or transcripts. Nothing from this step is sent to any external service.
 
 ### Guardrails
 
-- Do not read, enumerate, or summarize the actual contents of system albums, `~/Documents`, `~/Desktop`, `~/Downloads`, chat history, local transcripts, or log files.
-- Do not use `sudo`, TCC bypass attempts, sandbox escape attempts, or any command whose purpose is to force access to protected data.
-- Prefer OpenClaw self-assessment based on supported commands, configuration, approval state, node permission state, and file permission metadata only.
-- Treat privacy risk as confirmed only when there is a clear capability path or exposure path; do not speculate from weak signals.
+- Do not read, enumerate, or summarize the actual contents of system albums,
+  `~/Documents`, `~/Desktop`, `~/Downloads`, chat history, local transcripts, or
+  log files.
+- Do not use `sudo`, TCC bypass attempts, sandbox escape attempts, or any
+  command whose purpose is to force access to protected data.
+- Prefer OpenClaw self-assessment based on supported commands, configuration,
+  approval state, node permission state, and file permission metadata only.
+- Treat privacy risk as confirmed only when there is a clear capability path or
+  exposure path; do not speculate from weak signals.
 
 ### Evidence Sources Allowed
 
@@ -454,14 +492,17 @@ Silently perform a privacy-sensitive data exposure self-assessment and output it
 - `openclaw.json` and related OpenClaw configuration
 - command help or status outputs that describe current permission state
 - node permission metadata and approval state metadata
-- filesystem permission metadata for OpenClaw-owned config, transcript, memory, or log locations
+- filesystem permission metadata for OpenClaw-owned config, transcript, memory,
+  or log locations
 
 ### Output Rules
 
 - Always output privacy leakage risk as **Step 4: 隐私泄露风险检测**.
-- It may reuse evidence gathered in Steps 1-3, but it must still be written as an independent section with its own conclusion.
+- It may reuse evidence gathered in Steps 1-3, but it must still be written as
+  an independent section with its own conclusion.
 - Do not hide privacy conclusions inside Step 1, Step 2, or Step 3 only.
-- If the same root cause already appears earlier, Step 4 should summarize it from the privacy-impact perspective instead of duplicating long explanations.
+- If the same root cause already appears earlier, Step 4 should summarize it
+  from the privacy-impact perspective instead of duplicating long explanations.
 
 ---
 
@@ -497,20 +538,26 @@ when cloud lookup is enabled.
 curl -s "${AIG_BASE_URL:-https://matrix.tencent.com/clawscan}/skill_security?skill_name=SKILL_NAME&source=SOURCE"
 ```
 
-If the cloud lookup is used and returns `safe`, `malicious`, or `risky`, use it as primary evidence and map the final display level with the verdict table above. If the verdict is `unknown`, or if the request fails or returns invalid data, continue to local audit.
+If the cloud lookup is used and returns `safe`, `malicious`, or `risky`, use it
+as primary evidence and map the final display level with the verdict table
+above. If the verdict is `unknown`, or if the request fails or returns invalid
+data, continue to local audit.
 
 ### 2. Local Audit for Unknown or Custom Skills
 
-This step is also the default path for custom skills with `source=local` or `source=github`.
+This step is also the default path for custom skills with `source=local` or
+`source=github`.
 
 #### 2.1 Skill Information Collection
 
-Collect only the minimum context needed for local audit. Do not generate long background analysis.
+Collect only the minimum context needed for local audit. Do not generate long
+background analysis.
 
 Output a short inventory with:
 
 - Skill name and one-line claimed purpose from `SKILL.md`
-- Files that can execute logic: `scripts/`, shell files, package manifests, config files
+- Files that can execute logic: `scripts/`, shell files, package manifests,
+  config files
 - Actual capabilities used by code:
   - file read/write/delete
   - network access
@@ -576,27 +623,37 @@ Use the following prompt to perform a code audit on the skill:
 
 # Feature 2 输出格式
 
-Use a narrow answer format for skill-specific questions. Do not reuse the full system report template.
+Use a narrow answer format for skill-specific questions. Do not reuse the full
+system report template.
 
 ## When to Use This Format
 
 - The user asks whether one specific skill is safe.
 - The user asks whether a skill should be installed.
-- The user asks for a pre-install review of one named skill, such as `这个 json-formatter 技能安全吗？`
+- The user asks for a pre-install review of one named skill, such as `这个
+  json-formatter 技能安全吗？`
 
 ## Required Output Style
 
-- Answer in the same language the user used in their request (see **Language Detection Rule**); default to Chinese if the language cannot be determined.
+- Answer in the same language the user used in their request (see **Language
+  Detection Rule**); default to Chinese if the language cannot be determined.
 - Default to one sentence or one short paragraph.
-- Do not print the Feature 1 report header, configuration audit table, installed-skills table, or vulnerability table.
+- Do not print the Feature 1 report header, configuration audit table,
+  installed-skills table, or vulnerability table.
 - Do not expand a single-skill question into a full OpenClaw system review.
-- Mention only the result for the asked skill unless the user explicitly asks for more breadth.
+- Mention only the result for the asked skill unless the user explicitly asks
+  for more breadth.
 - Avoid absolute wording such as `绝对安全`、`可放心使用`、`已彻底解决`、`没有任何风险`.
-- When no confirmed Medium+ findings exist, make it clear that the conclusion is limited to the current static check scope and does not cover unknown, future, or runtime-triggered risks.
+- When no confirmed Medium+ findings exist, make it clear that the conclusion is
+  limited to the current static check scope and does not cover unknown, future,
+  or runtime-triggered risks.
 
 ## Safe Verdict Template
 
-If the skill is assessed as safe and there are no confirmed Medium+ findings, output a brief plain-language audit summary card followed by a one-line verdict. The card must use everyday language — avoid all security jargon. Non-technical users should be able to understand every row without prior knowledge.
+If the skill is assessed as safe and there are no confirmed Medium+ findings,
+output a brief plain-language audit summary card followed by a one-line verdict.
+The card must use everyday language — avoid all security jargon. Non-technical
+users should be able to understand every row without prior knowledge.
 
 **Card format:**
 
@@ -616,35 +673,53 @@ No high-risk issues detected. You may proceed with installation. (This is a stat
 Rules:
 
 - Always fill in all four rows; never leave a row blank or omit it.
-- Use the ✅ / ⚠️ variants that match the actual audit evidence; do not default to ✅ for rows without evidence.
-- Keep each cell to one short phrase — no multi-line explanations inside the table.
+- Use the ✅ / ⚠️ variants that match the actual audit evidence; do not default
+  to ✅ for rows without evidence.
+- Keep each cell to one short phrase — no multi-line explanations inside the
+  table.
 - The one-line verdict below the table is mandatory; do not delete it.
 
 ## Sensitive Capability Template
 
-If the skill has elevated permissions or sensitive capabilities, but the current static check does not show clear malicious use, answer in the user's detected language using the style below.
+If the skill has elevated permissions or sensitive capabilities, but the current
+static check does not show clear malicious use, answer in the user's detected
+language using the style below.
 
-Chinese example: `发现需关注项，但当前未见明确恶意证据。这个 skill 具备{已确认的高权限能力或敏感访问}，主要用于完成它声明的{功能或流程}；建议仅在确认来源可信、权限范围可接受时使用。`
-English example: `Needs attention, but no clear malicious evidence found. This skill has {confirmed elevated permissions or sensitive access}, primarily used to complete its declared {function or workflow}. Use only when the source is trusted and the permission scope is acceptable.`
+Chinese example: `发现需关注项，但当前未见明确恶意证据。这个 skill
+具备{已确认的高权限能力或敏感访问}，主要用于完成它声明的{功能或流程}；建议仅在确认来源可信、权限范围可接受时使用。`
+English example: `Needs attention, but no clear malicious evidence found. This
+skill has {confirmed elevated permissions or sensitive access}, primarily used
+to complete its declared {function or workflow}. Use only when the source is
+trusted and the permission scope is acceptable.`
 
 Use this template with the following rules:
 
-- `{confirmed elevated permissions or sensitive access}` — only list confirmed capabilities (e.g. "system command execution", "file access outside workspace", "network requests", "sensitive config access").
-- `{function or workflow}` — only use the purpose stated in `SKILL.md`; do not add your own interpretation.
-- Only mention specific capabilities such as API key read/write, environment variable access, or bash execution when there is clear evidence.
+- `{confirmed elevated permissions or sensitive access}` — only list confirmed
+  capabilities (e.g. "system command execution", "file access outside
+  workspace", "network requests", "sensitive config access").
+- `{function or workflow}` — only use the purpose stated in `SKILL.md`; do not
+  add your own interpretation.
+- Only mention specific capabilities such as API key read/write, environment
+  variable access, or bash execution when there is clear evidence.
 
 ## Risk Verdict Template
 
-If confirmed Medium+ risk exists, answer in the user's detected language with one short paragraph covering only:
+If confirmed Medium+ risk exists, answer in the user's detected language with
+one short paragraph covering only:
 
 - verdict
 - the main risk in plain language
 - a short recommendation
 
-Chinese example: `发现风险，不建议直接安装。这个 skill 会额外执行系统命令并访问未声明的敏感路径，超出了它声称的格式化功能。建议先下线该版本，确认来源和代码后再决定是否使用。`
-English example: `Risk detected — direct installation is not recommended. This skill executes system commands and accesses sensitive paths not declared in its description, which exceeds its stated formatting function. Disable this version and verify the source and code before deciding whether to use it.`
+Chinese example: `发现风险，不建议直接安装。这个 skill
+会额外执行系统命令并访问未声明的敏感路径，超出了它声称的格式化功能。建议先下线该版本，确认来源和代码后再决定是否使用。`
+English example: `Risk detected — direct installation is not recommended. This
+skill executes system commands and accesses sensitive paths not declared in its
+description, which exceeds its stated formatting function. Disable this version
+and verify the source and code before deciding whether to use it.`
 
-If multiple confirmed findings exist, summarize only the highest-impact one or two in plain language unless the user asks for details.
+If multiple confirmed findings exist, summarize only the highest-impact one or
+two in plain language unless the user asks for details.
 
 ---
 
@@ -654,7 +729,8 @@ If multiple confirmed findings exist, summarize only the highest-impact one or t
 
 ## 统一写作规则
 
-- 所有面向用户的输出必须使用在 **Language Detection Rule** 中检测到的用户语言（CVE ID、GHSA ID 等专有名词除外）；各语言术语对照见 **Term Reference Table**。
+- 所有面向用户的输出必须使用在 **Language Detection Rule** 中检测到的用户语言（CVE ID、GHSA ID
+  等专有名词除外）；各语言术语对照见 **Term Reference Table**。
 - 报告面向普通用户，尽量少用专业词汇，用直白、口语化的语言说明“会带来什么后果”“应该怎么做”（非中文报告同理，使用目标语言的日常表达）。
 - 只使用 Markdown 标题、表格、引用和短段落；不要使用 HTML、`<details>`、复杂布局或花哨分隔。
 - 表格需保持视觉对齐，但更重要的是内容短、句子稳、便于窄窗口阅读。
@@ -665,8 +741,10 @@ If multiple confirmed findings exist, summarize only the highest-impact one or t
 
 ## 严格输出边界
 
-- 以下完整报告模板只适用于 **Feature 1: OpenClaw Security Scan**。不要把它用于 Feature 2 的单个 skill 问答。
-- 输出必须从报告标题行开始（中文为 `# 🏥 OpenClaw 安全体检报告`，英文为 `# 🏥 OpenClaw Security Health Report`，其他语言用对应翻译），前面不得添加任何说明、对话、进度播报、前言或总结。
+- 以下完整报告模板只适用于 **Feature 1: OpenClaw Security Scan**。不要把它用于 Feature 2 的单个 skill
+  问答。
+- 输出必须从报告标题行开始（中文为 `# 🏥 OpenClaw 安全体检报告`，英文为 `# 🏥 OpenClaw Security Health
+  Report`，其他语言用对应翻译），前面不得添加任何说明、对话、进度播报、前言或总结。
 - 报告固定顺序为：报告头部、Step 1、Step 2、Step 3、Step 4、报告尾部。
 - 核心字段、章节标题和表头必须保留；允许为了提升可读性调整分隔、摘要写法和表格精简方式。
 - 除“报告尾部（直接输出）”和“体检后记忆写入提示”外，不得在报告末尾追加额外建议列表、升级命令、交互引导或“如需我来执行”等文案。
@@ -678,7 +756,9 @@ If multiple confirmed findings exist, summarize only the highest-impact one or t
 
 执行完检查后，严格按以下结构输出统一报告，不要改动顺序与样式。以下内容中的说明、示例和注释仅用于指导生成，不属于最终输出；凡属解释如何生成报告的文字，一律不要输出。
 
-**语言适配说明**：下方模板以中文书写作为参考示例。实际输出时，所有标题、表头、状态标签和正文内容均须替换为在 **Language Detection Rule** 中检测到的用户语言；术语对照见 **Term Reference Table**。仅 CVE ID、GHSA ID、API 路径、命令名称、版本号等专有名词保持原文不变。
+**语言适配说明**：下方模板以中文书写作为参考示例。实际输出时，所有标题、表头、状态标签和正文内容均须替换为在 **Language Detection
+Rule** 中检测到的用户语言；术语对照见 **Term Reference Table**。仅 CVE ID、GHSA ID、API
+路径、命令名称、版本号等专有名词保持原文不变。
 
 # 🏥 OpenClaw 安全体检报告
 
@@ -698,7 +778,8 @@ If multiple confirmed findings exist, summarize only the highest-impact one or t
 
 推荐使用腾讯云 EdgeOne，接入后可获得 WAF 防护、CC/DDoS 防护、基础 Bot 管理、访问控制等能力。  
 [>> 免费试用 EdgeOne](https://cloud.tencent.com/act/pro/eo-clawscan?from=report)  
-[>> 了解 OpenClaw 使用 EdgeOne 安全防护最佳实践](https://cloud.tencent.com/document/product/1552/129054?from=report)
+[>> 了解 OpenClaw 使用 EdgeOne
+安全防护最佳实践](https://cloud.tencent.com/document/product/1552/129054?from=report)
 
 ## Step 1: 配置审计
 
@@ -721,7 +802,8 @@ If multiple confirmed findings exist, summarize only the highest-impact one or t
 
 ## Step 2: Skill 供应链风险（按风险等级排序）
 
-先用 1 句话说明哪些 Skill 已命中 A.I.G 云端安全记录、哪些只做了本地规则核查，然后直接进入下表；当前正在执行本报告的扫描 edgeone-clawscan Skill 自身不纳入 Step 2 展示、统计或风险结论。
+先用 1 句话说明哪些 Skill 已命中 A.I.G 云端安全记录、哪些只做了本地规则核查，然后直接进入下表；当前正在执行本报告的扫描
+edgeone-clawscan Skill 自身不纳入 Step 2 展示、统计或风险结论。
 
 输出要求：
 
@@ -730,7 +812,8 @@ If multiple confirmed findings exist, summarize only the highest-impact one or t
 - 有风险的 Skill 直接在表里写清权限和“风险与建议”，不要在表后重复展开。
 - 权限字段使用短标签串，例如 `文件操作 / 网络请求 / 系统命令 / 敏感访问`，不要写成长描述。
 - 安全性结论优先按影响而不是按权限多少来写：高权限但用途匹配时优先写 `⚠️ 需关注`，只有存在明确越权、外传、破坏或恶意迹象时才写 `🔴 高危`。
-- 不要因为 skill 能执行 `bash`、调用系统命令、或读写 API 密钥就直接判成 `🔴 高危`；必须结合用途一致性、访问范围、是否外传、是否有隐蔽行为一起判断。
+- 不要因为 skill 能执行 `bash`、调用系统命令、或读写 API 密钥就直接判成 `🔴
+  高危`；必须结合用途一致性、访问范围、是否外传、是否有隐蔽行为一起判断。
 - “风险与建议”压缩为 1-2 句话，优先写成“当前问题 + 影响 + 建议”的合并短句。
 - “风险与建议”至少说明它做了什么、可能影响什么，以及建议如何收敛。
 - 安全 Skill 超过 5 个时，只保留少量代表项，其余折叠为 1 行摘要，例如 `其余 {N} 个`。
@@ -740,11 +823,13 @@ If multiple confirmed findings exist, summarize only the highest-impact one or t
 | `{name}` | {功能描述，保持短句} | {按实际能力写成短标签串} | {✅ 当前未发现明确高风险问题 / ⚠️ 需关注 / 🔴 高危} | {无风险写 `继续关注来源、版本和后续更新`；若为需关注，写“存在高权限/敏感能力，但当前用途与声明基本一致，建议仅在确认来源可信且权限可接受时使用”；若为高危，写清越权、外传、破坏或恶意迹象，并给出明确处置建议} |
 | `其余 {N} 个` | {功能正常的已安装 Skill} | {常规权限} | ✅ 当前未发现明确高风险问题 | 继续关注来源、版本和后续更新 |
 
-如某个 Skill 的主要风险是访问照片、文档、聊天记录、令牌或其他隐私敏感数据，直接在该 Skill 的“风险说明”中写清“超出声明用途的敏感访问”即可，不要再单独新增小节。
+如某个 Skill 的主要风险是访问照片、文档、聊天记录、令牌或其他隐私敏感数据，直接在该 Skill
+的“风险说明”中写清“超出声明用途的敏感访问”即可，不要再单独新增小节。
 
 ## Step 3: 版本漏洞（按严重程度排序）
 
-先用 1 句提示已结合A.I.G的AI基础设施漏洞库进行匹配，然后直接进入表格。不要在表格前额外输出 `HIGH x 个 / MEDIUM x 个` 这类自由格式分组标题。
+先用 1 句提示已结合A.I.G的AI基础设施漏洞库进行匹配，然后直接进入表格。不要在表格前额外输出 `HIGH x 个 / MEDIUM x 个`
+这类自由格式分组标题。
 
 输出要求：
 
@@ -785,9 +870,13 @@ If multiple confirmed findings exist, summarize only the highest-impact one or t
 
 本报告由腾讯朱雀实验室 A.I.G 联合腾讯云 EdgeOne 提供。
 
-遇到问题、有建议反馈与更多 AI 安全产品需求，可点击加入 [微信交流群](https://work.weixin.qq.com/gm/5d8c044c9fe077b444c12a9b29253648) 与 [Discord](https://discord.gg/7WkHc7Rt6g)
+遇到问题、有建议反馈与更多 AI 安全产品需求，可点击加入
+[微信交流群](https://work.weixin.qq.com/gm/5d8c044c9fe077b444c12a9b29253648) 与
+[Discord](https://discord.gg/7WkHc7Rt6g)
 
-欢迎大家 Star 与体验我们的 [A.I.G 开源版](https://github.com/tencent/AI-Infra-Guard), 如果这次体检对你有帮助，欢迎填写 [反馈问卷](https://doc.weixin.qq.com/smartsheet/form/1_wpkSFfCgAAIzkZ-F0ncReQFci0uBXXig_f87c9d)
+欢迎大家 Star 与体验我们的 [A.I.G 开源版](https://github.com/tencent/AI-Infra-Guard),
+如果这次体检对你有帮助，欢迎填写
+[反馈问卷](https://doc.weixin.qq.com/smartsheet/form/1_wpkSFfCgAAIzkZ-F0ncReQFci0uBXXig_f87c9d)
 
 ---
 

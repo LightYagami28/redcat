@@ -2,14 +2,22 @@
 
 ## Overview
 
-Strict CSP whitelists 3rd-party observability domain in `connect-src` (APM ingestion endpoint). Attacker redirects fetch/XHR via Client-Side Path Traversal, open redirect, or controllable URL param → POST sensitive data to whitelisted domain → retrieve via 3rd-party service's own API. No CSP violation — browser considers request compliant.
+Strict CSP whitelists 3rd-party observability domain in `connect-src` (APM
+ingestion endpoint). Attacker redirects fetch/XHR via Client-Side Path
+Traversal, open redirect, or controllable URL param → POST sensitive data to
+whitelisted domain → retrieve via 3rd-party service's own API. No CSP violation
+— browser considers request compliant.
 
 ## Indicators of Vulnerability
 
-- CSP `connect-src`/`default-src` includes observability/analytics (APM, error tracking, RUM)
-- App JS reads URL from user input (`goto`, `redirect`, `callback`, `return_url`) → uses as `fetch()` target
-- Same code path transmits sensitive data (session tokens, OAuth creds, PII) in body
-- 3rd-party service exposes API allowing acct holder to read submitted payloads/error logs
+- CSP `connect-src`/`default-src` includes observability/analytics (APM, error
+  tracking, RUM)
+- App JS reads URL from user input (`goto`, `redirect`, `callback`,
+  `return_url`) → uses as `fetch()` target
+- Same code path transmits sensitive data (session tokens, OAuth creds, PII) in
+  body
+- 3rd-party service exposes API allowing acct holder to read submitted
+  payloads/error logs
 - 3rd-party accepts auth via URL path/query, not headers
 
 ## Exploitation Methodology
@@ -115,16 +123,22 @@ Api-Key: NRAK-XXXXXXXXXXXX
 
 1. Extract CSP, list all `connect-src`, `default-src`, `script-src` domains
 2. ID observability/analytics services in whitelist
-3. Check controllable request destinations in JS — search `new URL()`, `fetch(`, `axios.post(`
-4. Verify service accepts data: ingestion API responds 401/403 (route exists) vs 404 (absent)
+3. Check controllable request destinations in JS — search `new URL()`, `fetch(`,
+   `axios.post(`
+4. Verify service accepts data: ingestion API responds 401/403 (route exists) vs
+   404 (absent)
 5. Determine API key passable in URL path/query vs header
 6. Confirm retrieval: submit test, query service error logs
 7. Assess token/data length vs truncation (~100 char limit for New Relic)
 
 ## Key Takeaways
 
-- CSP whitelist for observability domain ≠ low-risk — exfil channel when combined w/ controllable request destination.
-- Attack requires no CSP violation: browser correctly permits since destination whitelisted.
-- URL-path credential embedding (New Relic BAM) = critical enabler when header injection impossible.
-- Data recovery from error logs (`NrIntegrationError.payloadSample`) = unintended but reliable exfil channel.
+- CSP whitelist for observability domain ≠ low-risk — exfil channel when
+  combined w/ controllable request destination.
+- Attack requires no CSP violation: browser correctly permits since destination
+  whitelisted.
+- URL-path credential embedding (New Relic BAM) = critical enabler when header
+  injection impossible.
+- Data recovery from error logs (`NrIntegrationError.payloadSample`) =
+  unintended but reliable exfil channel.
 - Severity: P2 (stored credential theft → ATO).

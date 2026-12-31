@@ -5,9 +5,13 @@ description: GitHub workflow automation — branching, committing, pushing, pull
 
 # GitHub Workflow
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Automate the full GitHub development lifecycle: branches, commits, pushes, PRs, issues, and code review.
+Automate the full GitHub development lifecycle: branches, commits, pushes, PRs,
+issues, and code review.
 
 ## Quick Start
 
@@ -28,7 +32,8 @@ git checkout -b <type>/<name>
 ```
 
 - Always branch from up-to-date `main`
-- Use conventional naming: `feature/add-jwt-testing`, `bugfix/fix-port-detection`
+- Use conventional naming: `feature/add-jwt-testing`,
+  `bugfix/fix-port-detection`
 
 ### 2. Committing
 
@@ -106,9 +111,12 @@ gh pr review <number> --comment --body "feedback"
 
 ## Reference
 
-- [commit-conventions.md](reference/commit-conventions.md) — Commit message format and examples
-- [pr-workflow.md](reference/pr-workflow.md) — PR creation, review, and merge workflow
-- [branch-strategy.md](reference/branch-strategy.md) — Branching model and naming conventions
+- [commit-conventions.md](reference/commit-conventions.md) — Commit message
+  format and examples
+- [pr-workflow.md](reference/pr-workflow.md) — PR creation, review, and merge
+  workflow
+- [branch-strategy.md](reference/branch-strategy.md) — Branching model and
+  naming conventions
 
 ## Critical Rules
 

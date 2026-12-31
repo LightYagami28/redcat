@@ -3,7 +3,9 @@
 Source: <https://rashahacks.com/how-i-pwned-10-admin-panels-and-rewarded-8000/>
 Bounty: $5,000 + additional per panel
 
-API config endpoint (`/api/v1/config`) returned credentials, accessible historically via Wayback Machine even though live returns 404. Archived credentials → admin panel → 10+ linked admin panels via SSO.
+API config endpoint (`/api/v1/config`) returned credentials, accessible
+historically via Wayback Machine even though live returns 404. Archived
+credentials → admin panel → 10+ linked admin panels via SSO.
 
 ## Technique: Mining Wayback Machine
 
@@ -75,4 +77,6 @@ secretfinder -i https://target.com/main.js
 
 ## Impact
 
-Leaked API credentials from archived endpoint → admin panel → lateral movement to 10 linked panels via SSO → full administrative access across entire app suite.
+Leaked API credentials from archived endpoint → admin panel → lateral movement
+to 10 linked panels via SSO → full administrative access across entire app
+suite.

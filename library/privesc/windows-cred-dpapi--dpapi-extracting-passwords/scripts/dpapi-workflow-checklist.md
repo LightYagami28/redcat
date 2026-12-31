@@ -2,7 +2,8 @@
 
 ## Pre-Extraction Assessment
 
-- [ ] **Authorization**: Confirm you have explicit authorization to test this system
+- [ ] **Authorization**: Confirm you have explicit authorization to test this
+  system
 - [ ] **Access Level**: Determine your current privilege level
   - [ ] Domain Admin
   - [ ] Local Admin

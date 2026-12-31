@@ -5,9 +5,13 @@ description: Network flow extractor that analyzes pcap/pcapng files to identify 
 
 # NetFlows - Network Flow Extractor with DNS Resolution
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-You are helping the user extract and analyze network flows from packet capture files using the netflows tool.
+You are helping the user extract and analyze network flows from packet capture
+files using the netflows tool.
 
 ## Tool Overview
 
@@ -19,15 +23,18 @@ NetFlows analyzes pcap/pcapng files to:
 - Filter flows by source IP address
 - Generate a summary of all network destinations contacted
 
-This is particularly useful for IoT device analysis to understand what external services a device communicates with.
+This is particularly useful for IoT device analysis to understand what external
+services a device communicates with.
 
 ## Instructions
 
-When the user asks to analyze network flows, extract destinations, or identify what hosts a device talks to:
+When the user asks to analyze network flows, extract destinations, or identify
+what hosts a device talks to:
 
 1. **Gather requirements**:
    - Get the pcap/pcapng file path(s)
-   - Ask if they want to filter by a specific source IP (e.g., the IoT device's IP)
+   - Ask if they want to filter by a specific source IP (e.g., the IoT device's
+     IP)
    - Determine preferred output format
 
 2. **Execute the analysis**:
@@ -132,7 +139,8 @@ netflows capture.pcap --format json | jq '.data[].flow_summary'
 
 ## Use Cases
 
-1. **IoT Device Profiling**: Identify all cloud services and endpoints an IoT device communicates with
+1. **IoT Device Profiling**: Identify all cloud services and endpoints an IoT
+   device communicates with
 2. **Network Forensics**: Enumerate destinations contacted during an incident
 3. **Privacy Analysis**: Discover telemetry and tracking endpoints
 4. **Firewall Rule Creation**: Generate allowlist/blocklist of endpoints
@@ -140,7 +148,8 @@ netflows capture.pcap --format json | jq '.data[].flow_summary'
 
 ## Important Notes
 
-- The tool resolves hostnames using DNS responses found within the same pcap file
+- The tool resolves hostnames using DNS responses found within the same pcap
+  file
 - IPs without corresponding DNS lookups in the capture will show as "unresolved"
 - Supports both pcap and pcapng formats
 - Does not require elevated privileges (unlike live capture tools)

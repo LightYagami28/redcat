@@ -24,7 +24,8 @@
    - **若一致**：继续执行步骤 4
 4. **P2 兜底判断**：
    - **若 P0+P1 > 0**：忽略 P2，使用待追踪路由列表中的 P0+P1 路由，继续执行步骤 5
-   - **若 P0+P1 = 0**：从 `high_risk_routes.md` 的「P2 - 需鉴权」章节读取全部 P2 路由作为待追踪路由，继续执行步骤 5。在 `trace_batch_plan.md` 中标注审计模式为「P2 兜底模式」
+   - **若 P0+P1 = 0**：从 `high_risk_routes.md` 的「P2 - 需鉴权」章节读取全部 P2
+     路由作为待追踪路由，继续执行步骤 5。在 `trace_batch_plan.md` 中标注审计模式为「P2 兜底模式」
 5. **路由数量判断**：基于实际待追踪路由总数（P0+P1 或 P2），按以下规则处理：
 
    **情况 A：路由总数 <= 1500 条** — 直接进入步骤 6 分批，无需筛选
@@ -55,7 +56,8 @@ c. **层级内优先挑选规则**（按优先级从高到低）：
 - 参数数量多的路由优先（功能点多，攻击面大）
 - 路由名称含敏感关键词优先：`upload`、`file`、`import`、`export`、`exec`、`eval`、`config`、`admin`、`query`、`search`、`download`、`parse`、`xml`、`sql`、`cmd`、`shell`、`process`
 - POST/PUT/DELETE 方法优先于 GET
-- 有文件/数据库操作特征参数优先（参数名含 `file`、`path`、`dir`、`name`、`url`、`sql`、`query`、`cmd`、`xml`、`data`）
+- 有文件/数据库操作特征参数优先（参数名含
+  `file`、`path`、`dir`、`name`、`url`、`sql`、`query`、`cmd`、`xml`、`data`）
 
 ## 输出 `trace_batch_plan.md` 模板
 

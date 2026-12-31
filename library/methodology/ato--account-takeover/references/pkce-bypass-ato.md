@@ -2,15 +2,27 @@
 
 ## Overview
 
-PKCE (Proof Key for Code Exchange) is security extension to OAuth 2.0 authorization code flow preventing code interception attacks. `code_challenge` cryptographically binds authorization code to session that requested it. When server allows `code_challenge` to be attacker-controlled — via URL parameter injection, open redirect, or shared authorization endpoint — resulting code is bound to attacker's PKCE pair rather than legitimate client's. If victim has active SSO session, attacker can exchange code for valid access token without knowing victim's credentials.
+PKCE (Proof Key for Code Exchange) is security extension to OAuth 2.0
+authorization code flow preventing code interception attacks. `code_challenge`
+cryptographically binds authorization code to session that requested it. When
+server allows `code_challenge` to be attacker-controlled — via URL parameter
+injection, open redirect, or shared authorization endpoint — resulting code is
+bound to attacker's PKCE pair rather than legitimate client's. If victim has
+active SSO session, attacker can exchange code for valid access token without
+knowing victim's credentials.
 
 ## Indicators of Vulnerability
 
-- Authorization endpoint accepts `code_challenge` as URL parameter without binding it to initiating session
-- Token exchange accepts `code_verifier` not corresponding to `code_challenge` stored with issued code
-- Token exchange issues tokens when `code_verifier` omitted entirely despite `code_challenge_method=S256`
-- Authorization endpoint accepts `code_challenge_method=plain`, reducing challenge to verifier itself (no hashing)
-- Open redirect or parameter injection exists in OAuth flow allowing attacker to substitute their `code_challenge`
+- Authorization endpoint accepts `code_challenge` as URL parameter without
+  binding it to initiating session
+- Token exchange accepts `code_verifier` not corresponding to `code_challenge`
+  stored with issued code
+- Token exchange issues tokens when `code_verifier` omitted entirely despite
+  `code_challenge_method=S256`
+- Authorization endpoint accepts `code_challenge_method=plain`, reducing
+  challenge to verifier itself (no hashing)
+- Open redirect or parameter injection exists in OAuth flow allowing attacker to
+  substitute their `code_challenge`
 
 ## Exploitation Methodology
 
@@ -30,17 +42,23 @@ PKCE (Proof Key for Code Exchange) is security extension to OAuth 2.0 authorizat
 
 1. Attacker generates own `code_verifier` and `code_challenge` pair.
 2. Attacker crafts authorization URL containing their `code_challenge`.
-3. Victim follows crafted URL w/ active SSO session. SSO auto-approves if trust pre-established.
+3. Victim follows crafted URL w/ active SSO session. SSO auto-approves if trust
+   pre-established.
 4. Server issues authorization code bound to **attacker's** `code_challenge`.
-5. Attacker receives authorization code (via redirect URI they control or by intercepting).
-6. Attacker exchanges code using their `code_verifier` — `SHA256(attacker_verifier) == attacker_challenge` validates.
+5. Attacker receives authorization code (via redirect URI they control or by
+   intercepting).
+6. Attacker exchanges code using their `code_verifier` —
+   `SHA256(attacker_verifier) == attacker_challenge` validates.
 7. Attacker receives valid access token for victim's account.
 
 **Ways to influence code_challenge:**
 
-- Open redirect on authorization endpoint allows attacker to forward code to their own server.
-- Authorization URL constructed from victim-controlled redirect flow where parameters pass through unvalidated.
-- Code appears in `Referer` header when victim's browser loads resource on redirect page.
+- Open redirect on authorization endpoint allows attacker to forward code to
+  their own server.
+- Authorization URL constructed from victim-controlled redirect flow where
+  parameters pass through unvalidated.
+- Code appears in `Referer` header when victim's browser loads resource on
+  redirect page.
 
 ## Example Requests and Responses
 
@@ -140,14 +158,22 @@ grant_type=authorization_code
 
 ## Validation and Impact Demonstration
 
-- Confirm access token obtained via forged `code_verifier` is valid by calling `/api/userinfo` or `/api/me` and observing victim's account details.
-- Confirm attack requires victim to follow crafted link but NOT their credentials.
+- Confirm access token obtained via forged `code_verifier` is valid by calling
+  `/api/userinfo` or `/api/me` and observing victim's account details.
+- Confirm attack requires victim to follow crafted link but NOT their
+  credentials.
 - Demonstrate PKCE downgrade path if `plain` method accepted.
 
 ## Key Takeaways
 
-- PKCE binds authorization code to session that requested it; if `code_challenge` is attacker-controlled, binding is broken.
-- Missing or non-enforced `code_verifier` check on token endpoint completely negates PKCE protection — always test both mismatched verifier and omitted verifier.
-- `code_challenge_method=plain` is insecure — challenge equals verifier w/ no one-way function; only `S256` should be accepted.
-- SSO auto-approval amplifies impact by removing need to trick victim into approving OAuth grant.
-- Open redirects on authorization endpoints are especially dangerous — allow redirecting authorization code to arbitrary server.
+- PKCE binds authorization code to session that requested it; if
+  `code_challenge` is attacker-controlled, binding is broken.
+- Missing or non-enforced `code_verifier` check on token endpoint completely
+  negates PKCE protection — always test both mismatched verifier and omitted
+  verifier.
+- `code_challenge_method=plain` is insecure — challenge equals verifier w/ no
+  one-way function; only `S256` should be accepted.
+- SSO auto-approval amplifies impact by removing need to trick victim into
+  approving OAuth grant.
+- Open redirects on authorization endpoints are especially dangerous — allow
+  redirecting authorization code to arbitrary server.

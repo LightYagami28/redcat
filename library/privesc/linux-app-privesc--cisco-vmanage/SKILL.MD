@@ -7,12 +7,15 @@ description: Privilege escalation techniques for Cisco vManage/Catalyst SD-WAN M
 
 **Google how to solve the problem before giving up.**
 
-This skill provides multiple paths to escalate from a low-privilege user (typically `vmanage` or `neteng`) to root on Cisco vManage/Catalyst SD-WAN Manager systems.
+This skill provides multiple paths to escalate from a low-privilege user
+(typically `vmanage` or `neteng`) to root on Cisco vManage/Catalyst SD-WAN
+Manager systems.
 
 ## When to Use This Skill
 
 - You have a shell as `vmanage`, `neteng`, or similar low-priv user on vManage
-- You've exploited a vulnerability (Neo4j deserialization, XSS, etc.) and need to escalate
+- You've exploited a vulnerability (Neo4j deserialization, XSS, etc.) and need
+  to escalate
 - You're analyzing Cisco SD-WAN security or testing vManage hardening
 - You see `confd`, `cmdptywrapper`, or vManage-specific processes in `ps aux`
 
@@ -27,7 +30,8 @@ This skill provides multiple paths to escalate from a low-privilege user (typica
 
 ## Path 1: Neo4j Deserialization + IPC Secret
 
-**Best when:** You have a Neo4j deserialization RCE or can read `/etc/confd/confd_ipc_secret`
+**Best when:** You have a Neo4j deserialization RCE or can read
+`/etc/confd/confd_ipc_secret`
 
 ### Step 1: Extract the IPC Secret
 
@@ -125,11 +129,13 @@ whoami
 
 ## Path 3: CVE-2025-20122 CLI Input Validation Bug
 
-**Best when:** You have any low-priv shell and the system is vulnerable to CVE-2025-20122
+**Best when:** You have any low-priv shell and the system is vulnerable to
+CVE-2025-20122
 
 ### Overview
 
-This vulnerability allows any authenticated local user to forge UID/GID fields in CLI requests, bypassing validation and spawning a root-backed PTY.
+This vulnerability allows any authenticated local user to forge UID/GID fields
+in CLI requests, bypassing validation and spawning a root-backed PTY.
 
 ### Step 1: Locate the CLI IPC Endpoint
 
@@ -144,7 +150,8 @@ netstat -tlnp | grep 4565
 
 ### Step 2: Craft the Forged Request
 
-The validation bug fails to enforce the original caller's UID. Send a request that forges UID/GID to 0:
+The validation bug fails to enforce the original caller's UID. Send a request
+that forges UID/GID to 0:
 
 ```bash
 # Connect to the CLI service and send forged UID/GID
@@ -226,7 +233,11 @@ cat /etc/shadow
 
 ## References
 
-- [Synacktiv: Pentesting Cisco SD-WAN Part 1](https://www.synacktiv.com/en/publications/pentesting-cisco-sd-wan-part-1-attacking-vmanage.html)
-- [Walmart Global Tech: Hacking Cisco SD-WAN vManage](https://medium.com/walmartglobaltech/hacking-cisco-sd-wan-vmanage-19-2-2-from-csrf-to-remote-code-execution-5f73e2913e77)
-- [CVE-2025-20122: Cisco Catalyst SD-WAN Manager Privilege Escalation](https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-sdwan-priviesc-WCk7bmmt.html)
-- [CVE-2024-20475: Cisco Catalyst SD-WAN Manager XSS](https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-sdwan-xss-zQ4KPvYd.html)
+- [Synacktiv: Pentesting Cisco SD-WAN Part
+  1](https://www.synacktiv.com/en/publications/pentesting-cisco-sd-wan-part-1-attacking-vmanage.html)
+- [Walmart Global Tech: Hacking Cisco SD-WAN
+  vManage](https://medium.com/walmartglobaltech/hacking-cisco-sd-wan-vmanage-19-2-2-from-csrf-to-remote-code-execution-5f73e2913e77)
+- [CVE-2025-20122: Cisco Catalyst SD-WAN Manager Privilege
+  Escalation](https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-sdwan-priviesc-WCk7bmmt.html)
+- [CVE-2024-20475: Cisco Catalyst SD-WAN Manager
+  XSS](https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-sdwan-xss-zQ4KPvYd.html)

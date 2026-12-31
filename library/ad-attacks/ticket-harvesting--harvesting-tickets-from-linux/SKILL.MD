@@ -7,7 +7,9 @@ description: Harvest Kerberos tickets from Linux systems during post-exploitatio
 
 > Google how to solve the problem before giving up.
 
-This skill guides you through extracting Kerberos tickets from Linux systems during post-exploitation. Linux stores credentials in three main locations: **Files**, **Kernel Keyrings**, and **Process Memory**.
+This skill guides you through extracting Kerberos tickets from Linux systems
+during post-exploitation. Linux stores credentials in three main locations:
+**Files**, **Kernel Keyrings**, and **Process Memory**.
 
 ## Quick Start
 
@@ -20,7 +22,8 @@ When you pop a shell on a Linux machine and need Kerberos tickets:
 
 ## Step 1: Enumerate Active Caches
 
-Before extraction, identify where credentials are stored. Run these commands to find all cache types:
+Before extraction, identify where credentials are stored. Run these commands to
+find all cache types:
 
 ```bash
 # Check current user's cache
@@ -45,7 +48,8 @@ grep -i default_ccache_name /etc/krb5.conf 2>/dev/null
 
 **What to look for:**
 - `FILE:/tmp/krb5cc_%{uid}` - File-based cache (easiest to steal)
-- `DIR:/run/user/%{uid}/krb5cc` - Directory-backed cache (systemd-logind default)
+- `DIR:/run/user/%{uid}/krb5cc` - Directory-backed cache (systemd-logind
+  default)
 - `KEYRING:persistent:%{uid}` or `KEYRING:session` - Kernel keyring storage
 - `KCM:%{uid}` - SSSD Kerberos Cache Manager
 - `MEMORY:unique_id` - Process-local cache
@@ -114,11 +118,13 @@ KRB5CCNAME=/tmp/1000.kcm.ccache klist
 2. Copy `/var/lib/sss/secrets/.secrets.mkey`
 3. Use `SSSDKCMExtractor` or similar tools to decrypt
 
-**Note:** KCM extraction typically requires root or membership in the `kcm` SELinux domain.
+**Note:** KCM extraction typically requires root or membership in the `kcm`
+SELinux domain.
 
 ## Step 3: Convert to Portable Format
 
-For cross-platform use (especially Windows tooling), convert MIT ccache to `.kirbi` format:
+For cross-platform use (especially Windows tooling), convert MIT ccache to
+`.kirbi` format:
 
 ```bash
 # Using kerbtool (recommended)
@@ -217,13 +223,16 @@ done
 - **Keyring extraction** requires understanding of kernel keyring internals
 - **KCM extraction** typically requires privilege escalation to root
 - **File caches** are world-readable on some misconfigured systems
-- Always **validate extracted tickets** with `klist` before attempting to use them
+- Always **validate extracted tickets** with `klist` before attempting to use
+  them
 - **Ticket expiration** matters - check `klist` output for validity times
 
 ## References
 
-- [Kerberos Credential Thievery (GNU/Linux) - 2017 Paper](https://www.delaat.net/rp/2016-2017/p97/report.pdf)
-- [Tarlogic - How to Attack Kerberos](https://www.tarlogic.com/en/blog/how-to-attack-kerberos/)
+- [Kerberos Credential Thievery (GNU/Linux) - 2017
+  Paper](https://www.delaat.net/rp/2016-2017/p97/report.pdf)
+- [Tarlogic - How to Attack
+  Kerberos](https://www.tarlogic.com/en/blog/how-to-attack-kerberos/)
 - [SSSD KCM Design](https://docs.pagure.org/sssd.sssd/design_pages/kcm.html)
 - [tickey - Keyring extraction tool](https://github.com/TarlogicSecurity/tickey)
 - [kerbtool - Modern Kerberos utility](https://github.com/jfjallid/kerbtool)

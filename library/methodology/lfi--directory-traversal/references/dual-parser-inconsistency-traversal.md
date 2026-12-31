@@ -4,7 +4,9 @@ CVEs: CVE-2024-0402, CVE-2023-38633
 
 ## Overview
 
-Dual parser inconsistency: two parsers for same input — one for validation, one for execution. Different interpretations → payload passes security check but causes unintended behavior.
+Dual parser inconsistency: two parsers for same input — one for validation, one
+for execution. Different interpretations → payload passes security check but
+causes unintended behavior.
 
 | | Variant 1 | Variant 2 |
 | --- | --- | --- |
@@ -19,7 +21,8 @@ Dual parser inconsistency: two parsers for same input — one for validation, on
 
 ## Indicators of Vulnerability
 
-- App accepts user-supplied structured docs (YAML, SVG, XML) with external refs/file paths
+- App accepts user-supplied structured docs (YAML, SVG, XML) with external
+  refs/file paths
 - Validation + processing in different languages/libraries
 - File extraction uses `filepath.Clean` without prefix check
 - Server-side SVG via librsvg (libvips, Sharp/Node, GdkPixbuf, Inkscape)
@@ -32,10 +35,12 @@ Dual parser inconsistency: two parsers for same input — one for validation, on
 
 **Attack Chain:**
 
-1. YAML `!binary` tag: Ruby decodes to binary blob (not `parent`), Go reads as literal `parent`
+1. YAML `!binary` tag: Ruby decodes to binary blob (not `parent`), Go reads as
+   literal `parent`
 2. Ruby `parent` filter doesn't trigger → validation passes
 3. Go processes smuggled `parent` → fetches tar.gz from attacker OCI registry
-4. Registry library extracts tar.gz with `filepath.Clean` no prefix check → `../` traversal
+4. Registry library extracts tar.gz with `filepath.Clean` no prefix check →
+   `../` traversal
 5. Arbitrary file write
 
 **YAML `!binary` differential:**
@@ -45,7 +50,8 @@ test: non-binary
 !binary dGVzdA==: binary
 ```
 
-- **Ruby (Psych):** Decodes `!binary dGVzdA==` to binary string, distinct key from `test`
+- **Ruby (Psych):** Decodes `!binary dGVzdA==` to binary string, distinct key
+  from `test`
 - **Go (yaml.v3):** Drops `!binary` tag, treats key as literal `dGVzdA==`
 
 Encoding `parent` (base64 = `cGFyZW50`):
@@ -55,8 +61,10 @@ whatever: is here
 !binary cGFyZW50: hehehe injected
 ```
 
-- **Ruby:** `{"whatever"=>"is here", "\xA5\xAA\xDE\x9E"=>"hehehe injected"}` — no `parent`, passes
-- **Go:** `{parent: "hehehe injected", whatever: "is here"}` — `parent` triggers fetch
+- **Ruby:** `{"whatever"=>"is here", "\xA5\xAA\xDE\x9E"=>"hehehe injected"}` —
+  no `parent`, passes
+- **Go:** `{parent: "hehehe injected", whatever: "is here"}` — `parent` triggers
+  fetch
 
 **Ruby validation bypassed:**
 
@@ -88,7 +96,8 @@ Attacker OCI registry serves tar.gz with `../` entries → arbitrary file writes
 
 **Notes:**
 
-- `!!binary` (global) vs `!binary` (local) differs across YAML parsers — test both
+- `!!binary` (global) vs `!binary` (local) differs across YAML parsers — test
+  both
 - `filepath.Clean` safe for absolute paths, NOT relative traversal
 - CVE-2023-49569 in go-git = alt exploitation for devfile `uri` parent
 - Fixed in platform's January 2024 release
@@ -97,7 +106,8 @@ Attacker OCI registry serves tar.gz with `../` entries → arbitrary file writes
 
 ## Variant 2: URL Scheme Parser Differential (CVE-2023-38633)
 
-Affected: **librsvg**, downstream **libvips**, **Sharp** (Node), **GdkPixbuf**, **Inkscape**.
+Affected: **librsvg**, downstream **libvips**, **Sharp** (Node), **GdkPixbuf**,
+**Inkscape**.
 
 Librsvg validates external URL refs in SVGs:
 
@@ -107,7 +117,9 @@ Librsvg validates external URL refs in SVGs:
 
 **Parser mismatch:**
 
-- **Validation (Rust `url`):** Parses `file:///foo/bar/.?../../../etc/passwd` as path=`/foo/bar/.`, query=`../../../etc/passwd`. Query ignored for path validation.
+- **Validation (Rust `url`):** Parses `file:///foo/bar/.?../../../etc/passwd` as
+  path=`/foo/bar/.`, query=`../../../etc/passwd`. Query ignored for path
+  validation.
 - **Loading (GLib `GFile::for_uri`):** Treats `?` as path, resolves `../`.
 
 **Bypass payload:**
@@ -169,9 +181,14 @@ rsvg-convert poc.svg -o - | strings | grep root
 
 ## Key Takeaways
 
-1. **Validation and execution must use same parser.** Audit pipelines validating with one library, consuming with another.
-2. **`filepath.Clean` doesn't prevent relative traversal** — only normalizes absolute. Always follow with `strings.HasPrefix(cleaned, allowedBase)`.
-3. **YAML tag behavior parser-specific** — `!binary` (local) and `!!binary` (global) vary across Ruby Psych, Go yaml.v3, Python PyYAML.
-4. **`file://` query-string handling implementation-defined** — spec ambiguous. User input passed to multiple libraries = suspect.
+1. **Validation and execution must use same parser.** Audit pipelines validating
+   with one library, consuming with another.
+2. **`filepath.Clean` doesn't prevent relative traversal** — only normalizes
+   absolute. Always follow with `strings.HasPrefix(cleaned, allowedBase)`.
+3. **YAML tag behavior parser-specific** — `!binary` (local) and `!!binary`
+   (global) vary across Ruby Psych, Go yaml.v3, Python PyYAML.
+4. **`file://` query-string handling implementation-defined** — spec ambiguous.
+   User input passed to multiple libraries = suspect.
 5. **SAST suppressions warrant scrutiny** — `// nosec G304` may hide real vuln.
-6. **Severity P1** — V1 = file write → RCE. V2 = file read → cred theft. Both bypass explicit security controls.
+6. **Severity P1** — V1 = file write → RCE. V2 = file read → cred theft. Both
+   bypass explicit security controls.

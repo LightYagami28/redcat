@@ -21,16 +21,24 @@ review_status: peer_reviewed
 
 ## Philosophy
 
-Active Directory work is an evidence-routing problem. Your first job is not to "get DA"; it is to identify the domain, validate protocol posture, map objects and privilege relationships, then route into the right specialist workflow.
+Active Directory work is an evidence-routing problem. Your first job is not to
+"get DA"; it is to identify the domain, validate protocol posture, map objects
+and privilege relationships, then route into the right specialist workflow.
 
 Default posture:
 
-1. **Authorized internal assessments only.** Confirm RoE, testing window, source IP/VPN, and credential handling.
-2. **Enumerate before exploiting.** DNS, Kerberos, LDAP, SMB, GPO, trusts, and groups usually reveal the shortest path.
-3. **Non-destructive by default.** Read-only LDAP/SYSVOL/SMB enumeration first. No spraying, poisoning, relay, ticket extraction, DCSync, or persistence here.
-4. **Evidence beats volume.** Save command, timestamp, source host, target DC, bind identity, and minimal output proving the condition.
+1. **Authorized internal assessments only.** Confirm RoE, testing window, source
+   IP/VPN, and credential handling.
+2. **Enumerate before exploiting.** DNS, Kerberos, LDAP, SMB, GPO, trusts, and
+   groups usually reveal the shortest path.
+3. **Non-destructive by default.** Read-only LDAP/SYSVOL/SMB enumeration first.
+   No spraying, poisoning, relay, ticket extraction, DCSync, or persistence
+   here.
+4. **Evidence beats volume.** Save command, timestamp, source host, target DC,
+   bind identity, and minimal output proving the condition.
 
-This skill owns domain entry, safe enumeration, and routing. Deep exploitation lives in sibling `ad-*` skills.
+This skill owns domain entry, safe enumeration, and routing. Deep exploitation
+lives in sibling `ad-*` skills.
 
 ---
 
@@ -50,15 +58,18 @@ EOF
 Evidence rules:
 
 - Save raw output, then derive notes/CSVs; never overwrite originals.
-- Redact passwords, hashes, tickets, private keys, LAPS values, and recovery keys.
-- Mark findings as **unauthenticated**, **low-priv authenticated**, or **privileged**.
+- Redact passwords, hashes, tickets, private keys, LAPS values, and recovery
+  keys.
+- Mark findings as **unauthenticated**, **low-priv authenticated**, or
+  **privileged**.
 - If a tool prints a secret, stop, secure the artifact, and escalate handling.
 
 ---
 
 ## Phase 1 — Find DCs and Naming Context
 
-DC signals: DNS(53), Kerberos(88/464), RPC(135), LDAP(389/636), SMB(445), GC(3268/3269), WinRM(5985/5986), ADWS(9389).
+DC signals: DNS(53), Kerberos(88/464), RPC(135), LDAP(389/636), SMB(445),
+GC(3268/3269), WinRM(5985/5986), ADWS(9389).
 
 ```bash
 nmap -sV -sC -n -Pn -p53,88,135,139,389,445,464,593,636,3268,3269,5985,5986,9389 \
@@ -74,13 +85,15 @@ ldapsearch -x -H ldap://<DC_IP>:389 -s base -b '' \
   | tee ad-enum/ldap/rootdse.txt
 ```
 
-Capture: domain FQDN, NetBIOS name, forest root, DC hostnames/IPs, sites, and base DN (`DC=corp,DC=local`).
+Capture: domain FQDN, NetBIOS name, forest root, DC hostnames/IPs, sites, and
+base DN (`DC=corp,DC=local`).
 
 ---
 
 ## Phase 2 — DNS and Kerberos Hygiene
 
-Kerberos needs correct names and time. Use FQDNs; IP literals commonly fall back to NTLM.
+Kerberos needs correct names and time. Use FQDNs; IP literals commonly fall back
+to NTLM.
 
 ```bash
 cat /etc/resolv.conf
@@ -97,7 +110,8 @@ for ns in $(dig @<DNS_SERVER> <domain.local> NS +short); do
 done
 ```
 
-Red flags: AXFR allowed, stale host records, exposed AD-integrated DNS write paths, and inconsistent DC/DNS naming.
+Red flags: AXFR allowed, stale host records, exposed AD-integrated DNS write
+paths, and inconsistent DC/DNS naming.
 
 ---
 
@@ -124,13 +138,17 @@ netexec smb <DC_FQDN> -u '' -p '' --shares | tee ad-enum/smb/null_shares.txt
 netexec smb <DC_FQDN> -u 'guest' -p '' --shares | tee ad-enum/smb/guest_shares.txt
 ```
 
-If user validation is explicitly in scope, use low-rate Kerberos validation only (`kerbrute userenum` or Nmap `krb5-enum-users`) against a client-approved list. Stop if anonymous LDAP/SMB returns users, groups, shares, or policy; preserve it and write it up. Do not pivot into spraying or relay here.
+If user validation is explicitly in scope, use low-rate Kerberos validation only
+(`kerbrute userenum` or Nmap `krb5-enum-users`) against a client-approved list.
+Stop if anonymous LDAP/SMB returns users, groups, shares, or policy; preserve it
+and write it up. Do not pivot into spraying or relay here.
 
 ---
 
 ## Phase 4 — Protocol Security Posture Checks
 
-These checks decide whether later relay/coercion paths are viable; they are not exploitation.
+These checks decide whether later relay/coercion paths are viable; they are not
+exploitation.
 
 ```bash
 # SMB signing posture; signing:False on members is relay-relevant
@@ -147,7 +165,8 @@ openssl s_client -connect <DC_FQDN>:636 -showcerts </dev/null 2>/dev/null \
 
 Routing signals:
 
-- SMB signing disabled or LDAP signing/channel binding weak → `ad-ntlm-relay-coercion`.
+- SMB signing disabled or LDAP signing/channel binding weak →
+  `ad-ntlm-relay-coercion`.
 - SPN-bearing user accounts / legacy RC4 → `ad-kerberoasting`.
 - Enterprise CA or certificate templates → `adcs-abuse`.
 
@@ -155,7 +174,8 @@ Routing signals:
 
 ## Phase 5 — Authenticated LDAP Baseline
 
-With approved low-privileged credentials, enumerate read-only. Prefer LDAPS or Kerberos/GSSAPI where available.
+With approved low-privileged credentials, enumerate read-only. Prefer LDAPS or
+Kerberos/GSSAPI where available.
 
 ```bash
 ldapdomaindump <DC_FQDN> -u '<DOMAIN>\\<user>' -p '<password>' \
@@ -183,7 +203,9 @@ Get-DomainGroup -Properties samaccountname,member,admincount
 Get-DomainComputer -Properties dnshostname,operatingsystem,lastlogontimestamp,useraccountcontrol,serviceprincipalname
 ```
 
-Capture: password/lockout policy, machine-account quota, functional level, DC OS versions, stale accounts, sensitive descriptions/comments, high-value groups, and service accounts.
+Capture: password/lockout policy, machine-account quota, functional level, DC OS
+versions, stale accounts, sensitive descriptions/comments, high-value groups,
+and service accounts.
 
 ---
 
@@ -212,15 +234,18 @@ Get-DomainComputer -Unconstrained -Properties dnshostname,useraccountcontrol
 
 Interpretation:
 
-- `adminCount=1` means protected admin lineage; verify current membership before claiming privilege.
+- `adminCount=1` means protected admin lineage; verify current membership before
+  claiming privilege.
 - SPN-bearing users are roast candidates, but this skill stops at discovery.
-- Stale enabled users/computers may be hygiene findings or path inputs, not automatic compromise.
+- Stale enabled users/computers may be hygiene findings or path inputs, not
+  automatic compromise.
 
 ---
 
 ## Phase 7 — Shares, SYSVOL, GPOs, LAPS, and Trusts
 
-Enumerate read permissions; do not plant files, coerce auth, modify LDAP, or edit GPOs.
+Enumerate read permissions; do not plant files, coerce auth, modify LDAP, or
+edit GPOs.
 
 ```bash
 netexec smb <CIDR_OR_HOSTS_FILE> -u '<user>' -p '<password>' --shares \
@@ -242,13 +267,15 @@ Get-DomainTrust; Get-ForestTrust; Get-DomainForeignUser; Get-DomainForeignGroupM
   % { Get-DomainGroupMember $_ -Recurse }
 ```
 
-If you can read LAPS password attributes, treat the value as a secret. Evidence can be delegated read rights plus one redacted proof value.
+If you can read LAPS password attributes, treat the value as a secret. Evidence
+can be delegated read rights plus one redacted proof value.
 
 ---
 
 ## Phase 8 — Graph Collection and Routing
 
-Use graph collection when broader relationship mapping is allowed. Keep initial collection low-noise; validate paths manually.
+Use graph collection when broader relationship mapping is allowed. Keep initial
+collection low-noise; validate paths manually.
 
 ```powershell
 SharpHound.exe --CollectionMethods Group,LocalAdmin,Session,Trusts,ACL --LDAP
@@ -291,27 +318,50 @@ rusthound-ce -d <domain.local> -u <user> -p '<password>' -c Group,Trusts,ACL,Loc
 
 ## Pitfalls
 
-1. **Using IPs for Kerberos changes the protocol.** Kerberos expects SPNs/FQDNs; IP literals often trigger NTLM.
-2. **Skipping time sync breaks valid credentials.** Five minutes of skew can look like bad creds.
-3. **Treating `adminCount=1` as current admin.** It can be historical; confirm recursive membership and enabled state.
-4. **Dumping everything into the report.** AD output is sensitive noise. Report the smallest proof.
-5. **Confusing discovery with authorization to exploit.** SPNs, weak LDAP signing, or replication rights are routing signals, not permission to roast, relay, or DCSync.
-6. **Ignoring SYSVOL because access is normal.** Normal domain-user reads can reveal scripts, GPO remnants, deployment paths, and privilege assignments.
-7. **Over-trusting graph edges.** Stale sessions, filtered admin tokens, deny logon rights, firewall rules, and disabled accounts break paths.
-8. **Missing trusts and foreign principals.** A local-domain finding can become forest-impacting through nested foreign membership.
+1. **Using IPs for Kerberos changes the protocol.** Kerberos expects SPNs/FQDNs;
+   IP literals often trigger NTLM.
+2. **Skipping time sync breaks valid credentials.** Five minutes of skew can
+   look like bad creds.
+3. **Treating `adminCount=1` as current admin.** It can be historical; confirm
+   recursive membership and enabled state.
+4. **Dumping everything into the report.** AD output is sensitive noise. Report
+   the smallest proof.
+5. **Confusing discovery with authorization to exploit.** SPNs, weak LDAP
+   signing, or replication rights are routing signals, not permission to roast,
+   relay, or DCSync.
+6. **Ignoring SYSVOL because access is normal.** Normal domain-user reads can
+   reveal scripts, GPO remnants, deployment paths, and privilege assignments.
+7. **Over-trusting graph edges.** Stale sessions, filtered admin tokens, deny
+   logon rights, firewall rules, and disabled accounts break paths.
+8. **Missing trusts and foreign principals.** A local-domain finding can become
+   forest-impacting through nested foreign membership.
 
 ---
 
 ## OPSEC Notes
 
-- **Noise:** LDAP reads and SMB listings are visible. Full SharpHound `All`, recursive share crawling, and subnet-wide NetExec are much louder.
-- **Rate:** throttle user validation and wide subnet checks; never run password spraying from this skill.
-- **Credential handling:** avoid shell history; prefer prompt-based tools, environment variables with cleanup, or a protected vault workflow.
-- **No poisoning/relay by default:** Responder, mitm6, coercion, ntlmrelayx, ticket dumping, and DCSync are separate higher-risk workflows.
-- **Production safety:** do not write to shares, alter LDAP attributes, create computer accounts, reset passwords, or modify GPOs during methodology enumeration.
+- **Noise:** LDAP reads and SMB listings are visible. Full SharpHound `All`,
+  recursive share crawling, and subnet-wide NetExec are much louder.
+- **Rate:** throttle user validation and wide subnet checks; never run password
+  spraying from this skill.
+- **Credential handling:** avoid shell history; prefer prompt-based tools,
+  environment variables with cleanup, or a protected vault workflow.
+- **No poisoning/relay by default:** Responder, mitm6, coercion, ntlmrelayx,
+  ticket dumping, and DCSync are separate higher-risk workflows.
+- **Production safety:** do not write to shares, alter LDAP attributes, create
+  computer accounts, reset passwords, or modify GPOs during methodology
+  enumeration.
 
 ---
 
 ## Detection Note (Blue Team)
 
-Defenders see LDAP search bursts from non-admin workstations, SMB tree-connects to many hosts, Kerberos AS-REQ user validation patterns, DNS SRV/AXFR attempts, and BloodHound-like queries for ACLs, sessions, local admins, trusts, and group membership. Strong detections correlate one source querying many object classes (`user`, `group`, `computer`, `groupPolicyContainer`) plus SMB share enumeration and DC RootDSE reads. Useful telemetry includes DC Security logs, Directory Service LDAP diagnostics (2889 unsigned binds), LDAPS CBT events (3074/3075), DNS logs, Zeek/NetFlow, and PowerShell/script-block telemetry for PowerView/SharpHound patterns.
+Defenders see LDAP search bursts from non-admin workstations, SMB tree-connects
+to many hosts, Kerberos AS-REQ user validation patterns, DNS SRV/AXFR attempts,
+and BloodHound-like queries for ACLs, sessions, local admins, trusts, and group
+membership. Strong detections correlate one source querying many object classes
+(`user`, `group`, `computer`, `groupPolicyContainer`) plus SMB share enumeration
+and DC RootDSE reads. Useful telemetry includes DC Security logs, Directory
+Service LDAP diagnostics (2889 unsigned binds), LDAPS CBT events (3074/3075),
+DNS logs, Zeek/NetFlow, and PowerShell/script-block telemetry for
+PowerView/SharpHound patterns.

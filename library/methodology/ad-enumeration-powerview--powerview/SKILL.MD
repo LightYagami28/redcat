@@ -7,7 +7,8 @@ description: Active Directory enumeration using PowerView/SharpView. Use this sk
 
 Google how to solve the problem before giving up.
 
-A comprehensive guide for enumerating Active Directory environments using PowerView and SharpView tools.
+A comprehensive guide for enumerating Active Directory environments using
+PowerView and SharpView tools.
 
 ## Quick Reference
 
@@ -363,7 +364,8 @@ Add-NetGroupUser -Username username -GroupName 'Domain Admins' -Domain my.domain
 ## Common Attack Vectors
 
 ### ASREPRoast
-Users with pre-authentication not required can have their passwords cracked offline.
+Users with pre-authentication not required can have their passwords cracked
+offline.
 ```powershell
 Get-NetUser -PreauthNotRequired
 ```
@@ -396,12 +398,17 @@ Get-DomainGPOUserLocalGroupMapping -LocalGroup Administrators
 
 ## Safety Notes
 
-- **Authorization Required**: Only use these tools on systems you own or have explicit permission to test.
-- **Noisy Operations**: Commands like `Find-LocalAdminAccess` are very noisy and will trigger alerts.
-- **Privilege Requirements**: Many commands require domain user or admin privileges.
-- **Legal Compliance**: Ensure compliance with all applicable laws and regulations.
+- **Authorization Required**: Only use these tools on systems you own or have
+  explicit permission to test.
+- **Noisy Operations**: Commands like `Find-LocalAdminAccess` are very noisy and
+  will trigger alerts.
+- **Privilege Requirements**: Many commands require domain user or admin
+  privileges.
+- **Legal Compliance**: Ensure compliance with all applicable laws and
+  regulations.
 
 ## Resources
 
-- PowerView: https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1
+- PowerView:
+  https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1
 - SharpView: https://github.com/tevora-threat/SharpView

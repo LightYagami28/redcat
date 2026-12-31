@@ -23,7 +23,10 @@ license: Apache-2.0
 
 # Web Application Recon & Enumeration
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## When to Use
 
@@ -142,24 +145,35 @@ nuclei -l live_hosts.txt -t default-logins/ -o default_creds.txt
 
 > Never get rate-limited or blocked before you find the bug.
 
-- **Request Timing**: Add 200-500ms jitter between automated requests — never burst
+- **Request Timing**: Add 200-500ms jitter between automated requests — never
+  burst
 - **User-Agent Rotation**: Use realistic browser UA strings, not tool defaults
-- **IP Rotation**: Use residential proxies for long engagements, not datacenter IPs
-- **Session Preservation**: Test in authenticated context to avoid WAF triggers on unauthenticated rapid probing
-- **Avoid Scanner Signatures**: Strip nuclei/ffuf/sqlmap markers from requests; triagers check for low-effort automation
-- **Incremental Fuzzing**: Start with 50 requests/minute, increase only after confirming no rate limiting
+- **IP Rotation**: Use residential proxies for long engagements, not datacenter
+  IPs
+- **Session Preservation**: Test in authenticated context to avoid WAF triggers
+  on unauthenticated rapid probing
+- **Avoid Scanner Signatures**: Strip nuclei/ffuf/sqlmap markers from requests;
+  triagers check for low-effort automation
+- **Incremental Fuzzing**: Start with 50 requests/minute, increase only after
+  confirming no rate limiting
 
 ### 🌐 Modern Recon Pipeline (8-Phase Cycle — 2026 Standard)
 
 > **Source**: Jason Haddix, NahamSec, and InsiderPHD (Katie Paxton-Fear) methodologies
 
 **Phase 1 — ASN Discovery**: `bgp.he.net` → Find all owned IP ranges via ASN
-**Phase 2 — Apex Domain Discovery**: `tenantdomains.sh` → Microsoft tenant correlation
-**Phase 3 — Acquisition Intel**: Traxon/Pitchbook → Find M&A targets = fresh attack surface
-**Phase 4 — Cloud SSL Recon**: Caduceus/Gungnir → Scan AWS/GCP/Azure IPs for SSL metadata
-**Phase 5 — Port Scanning**: ASNmap → Nabu → Nmap cascade for service enumeration
-**Phase 6 — Passive Shodan Dorking**: Karma → Pre-identified vulns without sending packets
-**Phase 7 — Subdomain Aggregation**: SubFinder + Beebot + Chaos + Amass (parallel, with API keys)
+**Phase 2 — Apex Domain Discovery**: `tenantdomains.sh` → Microsoft tenant
+correlation
+**Phase 3 — Acquisition Intel**: Traxon/Pitchbook → Find M&A targets = fresh
+attack surface
+**Phase 4 — Cloud SSL Recon**: Caduceus/Gungnir → Scan AWS/GCP/Azure IPs for SSL
+metadata
+**Phase 5 — Port Scanning**: ASNmap → Nabu → Nmap cascade for service
+enumeration
+**Phase 6 — Passive Shodan Dorking**: Karma → Pre-identified vulns without
+sending packets
+**Phase 7 — Subdomain Aggregation**: SubFinder + Beebot + Chaos + Amass
+(parallel, with API keys)
 **Phase 8 — "The One-Liner"**:
 
 ```bash
@@ -169,14 +183,16 @@ cat apexes.txt | subfinder | httpx -sc -title -cl -web-server -asn -l 15 \
 
 **Premium Intel Sources (Top 1% Use These):**
 
-- GitHub CFOR (Cross-Fork Object References) — Find developer personal repos with leaked secrets
+- GitHub CFOR (Cross-Fork Object References) — Find developer personal repos
+  with leaked secrets
 - Cisco Umbrella passive DNS — 10-20% more subdomains than public sources
 - CT Log monitoring via Gungnir — Real-time new certificate alerts
 - Shodan InternetDB API — Instant port+banner data without scanning
 
 ## 🔵 Blue Team Detection
 
-- **Asset inventory**: Maintain a current inventory of all subdomains and services
+- **Asset inventory**: Maintain a current inventory of all subdomains and
+  services
 - **Rate limiting**: Detect and block rapid enumeration attempts
 - **Honeypot subdomains**: Create decoy subdomains and alert on access
 - **DNS monitoring**: Alert on subdomain enumeration patterns
@@ -209,8 +225,10 @@ JavaScript Secrets: 3 API keys found in JS files
 | **1Password (Bugcrowd)** | $1M max | $1M (highest Bugcrowd ever) | 2024 |
 | **Samsung** | $1M max | $1M (critical mobile flaws) | 2025 |
 
-**Key Takeaway**: Google alone paid $17.1M in 2025 — a 40% increase YoY. Microsoft paid $16.6M.
-The industry is paying more, not less. Average critical bounty on HackerOne: $3,700 (2023).
+**Key Takeaway**: Google alone paid $17.1M in 2025 — a 40% increase YoY.
+Microsoft paid $16.6M.
+The industry is paying more, not less. Average critical bounty on HackerOne:
+$3,700 (2023).
 
 ## 📚 Shared Resources
 >
@@ -222,5 +240,7 @@ The industry is paying more, not less. Average critical bounty on HackerOne: $3,
 
 ## References
 
-- OWASP: [Web Security Testing Guide — Information Gathering](https://owasp.org/www-project-web-security-testing-guide/)
-- Bug Bounty Methodology: [Nahamsec Recon Guide](https://github.com/nahamsec/Resources-for-Beginner-Bug-Bounty-Hunters)
+- OWASP: [Web Security Testing Guide — Information
+  Gathering](https://owasp.org/www-project-web-security-testing-guide/)
+- Bug Bounty Methodology: [Nahamsec Recon
+  Guide](https://github.com/nahamsec/Resources-for-Beginner-Bug-Bounty-Hunters)

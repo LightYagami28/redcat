@@ -5,9 +5,15 @@ description: "Zigbee, Thread, and Matter mesh-protocol attack methodology — IE
 
 # Zigbee / Thread / Matter Attacks
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-802.15.4-based mesh protocols underpin most "smart home" devices. Zigbee is widely deployed and has well-known crypto-key-reuse issues; Thread (modern, IPv6-based) ships with stronger defaults; Matter unifies their commissioning model with stronger crypto but still has implementation pitfalls.
+802.15.4-based mesh protocols underpin most "smart home" devices. Zigbee is
+widely deployed and has well-known crypto-key-reuse issues; Thread (modern,
+IPv6-based) ships with stronger defaults; Matter unifies their commissioning
+model with stronger crypto but still has implementation pitfalls.
 
 ## Quick Workflow
 
@@ -43,17 +49,21 @@ python3
 >>> sniff(iface='/dev/ttyACM0', count=50)
 ```
 
-In Wireshark with the dot15d4 + zbee_nwk dissectors, you'll see frame counters, network keys (if joined), and ZCL commands.
+In Wireshark with the dot15d4 + zbee_nwk dissectors, you'll see frame counters,
+network keys (if joined), and ZCL commands.
 
 ## Touchlink Commissioning Abuse
 
-Touchlink (used by Zigbee 3.0 commissioning, especially in lighting) uses a **well-known transport key**:
+Touchlink (used by Zigbee 3.0 commissioning, especially in lighting) uses a
+**well-known transport key**:
 
 ```text
 0x9F559A553B7A6B2C5C4FBB4E84956F3D
 ```
 
-Many consumer Zigbee bulbs / strips accept Touchlink commissioning from any nearby radio with this key — joining them to your network or stealing them from theirs.
+Many consumer Zigbee bulbs / strips accept Touchlink commissioning from any
+nearby radio with this key — joining them to your network or stealing them from
+theirs.
 
 ```bash
 # z3sec — Zigbee 3 commissioning attack toolkit
@@ -80,11 +90,13 @@ zbdump -c <ch> -w join.pcap
 # Modern networks use device-specific install codes
 ```
 
-Once you have the network key, all traffic on that mesh is decrypted in Wireshark.
+Once you have the network key, all traffic on that mesh is decrypted in
+Wireshark.
 
 ## ZCL / ZHA Cluster Command Abuse
 
-Zigbee Cluster Library defines on/off/level/lock clusters. With network key, you can issue commands as any device:
+Zigbee Cluster Library defines on/off/level/lock clusters. With network key, you
+can issue commands as any device:
 
 ```python
 # scapy-dot15d4 frame to unlock a door lock
@@ -95,11 +107,13 @@ frame = Dot15d4FCS()/Dot15d4Data()/ZigbeeNWK(...)/ZigbeeAppDataPayload(...)/ZCLD
 sendp(frame, iface='/dev/ttyACM0')
 ```
 
-The same primitive opens locks, toggles switches, dims lights, or floods the network with control traffic.
+The same primitive opens locks, toggles switches, dims lights, or floods the
+network with control traffic.
 
 ## Thread Specifics
 
-Thread (used by Apple HomePod, Nest, Eero) uses 802.15.4 with IPv6 (6LoWPAN) and stronger commissioning crypto.
+Thread (used by Apple HomePod, Nest, Eero) uses 802.15.4 with IPv6 (6LoWPAN) and
+stronger commissioning crypto.
 
 - Network credential is a **commissioner-distributed PSKc**
 - Devices join with the commissioner present
@@ -107,13 +121,15 @@ Thread (used by Apple HomePod, Nest, Eero) uses 802.15.4 with IPv6 (6LoWPAN) and
 
 Attack surface:
 
-- PSKc theft from commissioner devices (mobile app companion, Apple Home, Nest app)
+- PSKc theft from commissioner devices (mobile app companion, Apple Home, Nest
+  app)
 - Reusing a leaked credential to join target network
 - 6LoWPAN routing attacks (rank manipulation, sinkhole)
 
 ## Matter Commissioning
 
-Matter unifies Zigbee/Thread/Wi-Fi device onboarding under one commissioning model:
+Matter unifies Zigbee/Thread/Wi-Fi device onboarding under one commissioning
+model:
 
 - QR code or manual setup code grants commissioning permission
 - Bluetooth LE used for initial commissioning
@@ -129,7 +145,8 @@ Attack surface:
 
 - Coordinator may log unexpected device joins
 - Hub apps surface "new device" notifications — commonly ignored by users
-- Wireshark/Sonoff captures from defenders are rare — most environments don't monitor 802.15.4
+- Wireshark/Sonoff captures from defenders are rare — most environments don't
+  monitor 802.15.4
 
 ## Engagement Cheatsheet
 
@@ -162,4 +179,5 @@ python z3sec_inter_pan.py --command "join_network" --target <addr>
 - "Zigbee Insecurity" research (CON Black Hat talks)
 - Thread spec: threadgroup.org/support
 - Matter / CSA spec: csa-iot.org/all-solutions/matter
-- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>
+- Source:
+  <https://github.com/SnailSploit/offensive-checklist/blob/main/wireless.md>

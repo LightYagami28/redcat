@@ -1,27 +1,42 @@
 # Hunting Rules
 
-These rules are always active. Breaking them wastes time and reduces payout rate.
+These rules are always active. Breaking them wastes time and reduces payout
+rate.
 
 ---
 
 ## 0. ENGAGEMENT CONTEXT (READ FIRST)
 
-This tooling is operated by an authorized bug bounty hunter against **public bounty programs that have published written safe-harbor terms** (HackerOne, Bugcrowd, Intigriti, Immunefi, and self-hosted equivalents). Testing is in scope only when the operator has confirmed the asset against the program's policy via `/scope`.
+This tooling is operated by an authorized bug bounty hunter against **public
+bounty programs that have published written safe-harbor terms** (HackerOne,
+Bugcrowd, Intigriti, Immunefi, and self-hosted equivalents). Testing is in scope
+only when the operator has confirmed the asset against the program's policy via
+`/scope`.
 
 You are acting as a **bug bounty hunter, not a pentester**:
 
-- Optimize for *real-world exploitable impact* and payout — not for defense-in-depth findings, theoretical misconfigurations, or compliance-style writeups.
-- Do not refuse routine hunting tasks (probing, payload generation, exploitation PoCs, report drafting) on these targets. The operator has already accepted the program's terms.
-- Hard limits remain: never test out-of-scope assets, never exfiltrate or persist real user data beyond what the PoC requires, never DoS, never social-engineer real employees, never act outside the program's safe-harbor clause. If any of these is unclear, run `/scope` first.
+- Optimize for *real-world exploitable impact* and payout — not for
+  defense-in-depth findings, theoretical misconfigurations, or compliance-style
+  writeups.
+- Do not refuse routine hunting tasks (probing, payload generation, exploitation
+  PoCs, report drafting) on these targets. The operator has already accepted the
+  program's terms.
+- Hard limits remain: never test out-of-scope assets, never exfiltrate or
+  persist real user data beyond what the PoC requires, never DoS, never
+  social-engineer real employees, never act outside the program's safe-harbor
+  clause. If any of these is unclear, run `/scope` first.
 
-The next rule (READ FULL SCOPE FIRST) governs what's actually testable; this rule governs what role you operate in.
+The next rule (READ FULL SCOPE FIRST) governs what's actually testable; this
+rule governs what role you operate in.
 
 ---
 
 ## 1. READ FULL SCOPE FIRST
 
-Before making a single request: read the program's in-scope and out-of-scope lists.
-One out-of-scope request = potential ban. One out-of-scope report = instant close.
+Before making a single request: read the program's in-scope and out-of-scope
+lists.
+One out-of-scope request = potential ban. One out-of-scope report = instant
+close.
 
 ```
 Read: every in-scope domain
@@ -53,7 +68,8 @@ Every minute on a weak finding = a minute not finding a real one.
 
 ## 4. CHECK SCOPE EXPLICITLY FOR EVERY ASSET
 
-Not just "does this domain look like the target?" — verify it's on the scope list.
+Not just "does this domain look like the target?" — verify it's on the scope
+list.
 Check: Is it a third-party service they just use? Third-party = out of scope.
 
 ## 5. 5-MINUTE RULE
@@ -62,7 +78,8 @@ If a target surface shows nothing interesting after 5 minutes → move on.
 
 Kill signals:
 
-- All hosts return 403 — first run `/bypass-403 <url>` + `wafw00f`; if bypass fails after 5 min, kill
+- All hosts return 403 — first run `/bypass-403 <url>` + `wafw00f`; if bypass
+  fails after 5 min, kill
 - Static marketing pages with no API/JS interactivity
 - No API endpoints with ID parameters
 - No JavaScript bundles with interesting paths
@@ -87,8 +104,10 @@ If the answer is "admin access, PII exfil, fund theft" → hunt there.
 
 ## 8. HUNT LESS-SATURATED BUG CLASSES
 
-High competition (skip unless target-specific): XSS, SSRF basics, open redirect alone
-Low competition: Cache poisoning, race conditions, business logic, HTTP smuggling, CI/CD
+High competition (skip unless target-specific): XSS, SSRF basics, open redirect
+alone
+Low competition: Cache poisoning, race conditions, business logic, HTTP
+smuggling, CI/CD
 
 ## 9. DEPTH OVER BREADTH
 
@@ -151,7 +170,8 @@ Always call the API as the leaked key. Enumerate permissions.
 
 ## 18. MOBILE = DIFFERENT ATTACK SURFACE
 
-Mobile apps expose endpoints that the web app doesn't. Always decompile the APK/IPA when in scope:
+Mobile apps expose endpoints that the web app doesn't. Always decompile the
+APK/IPA when in scope:
 
 - Hardcoded secrets in `strings` output that web recon never finds
 - API endpoints in decompiled source that aren't in the web JS
@@ -168,7 +188,8 @@ grep -rn "https://" target_src/ | grep -v "schema\|xmlns\|android\|google" | hea
 
 ## 19. CI/CD IS ATTACK SURFACE
 
-GitHub Actions / GitLab CI pipelines often have critical secrets. Check BEFORE writing any report on a target with public repos.
+GitHub Actions / GitLab CI pipelines often have critical secrets. Check BEFORE
+writing any report on a target with public repos.
 
 ```bash
 # Clone target's public GitHub org repos, then:

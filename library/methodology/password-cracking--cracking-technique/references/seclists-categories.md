@@ -2,7 +2,8 @@
 
 ## Purpose
 
-Use curated wordlist categories intentionally instead of throwing generic lists at every cracking or authentication problem.
+Use curated wordlist categories intentionally instead of throwing generic lists
+at every cracking or authentication problem.
 
 ## Category map
 
@@ -28,20 +29,23 @@ Use curated wordlist categories intentionally instead of throwing generic lists 
 ### Breach/hash dump
 
 1. Run a quick common-password signal pass.
-2. Cluster recovered passwords by language, season, suffix, keyboard pattern, and policy shape.
+2. Cluster recovered passwords by language, season, suffix, keyboard pattern,
+   and policy shape.
 3. Generate masks/rules from observed clusters.
 4. Expand into larger leaked corpora only when marginal yield remains useful.
 
 ### Credential recovery with known user context
 
-1. Build candidates from username, email, department, hostnames, project names, local language, and dates.
+1. Build candidates from username, email, department, hostnames, project names,
+   local language, and dates.
 2. Add common substitutions and suffixes.
 3. Use masks for policy-shaped guesses.
 4. Stop when yield is flat and report coverage limits.
 
 ## Online spraying caution
 
-SecLists password categories are often too aggressive for online authentication. Before any live test:
+SecLists password categories are often too aggressive for online authentication.
+Before any live test:
 
 - Confirm lockout threshold and reset window.
 - Use one or very few candidates per window.
@@ -62,4 +66,5 @@ SecLists password categories are often too aggressive for online authentication.
 - Mixing web payload lists into password candidates.
 - Ignoring local language and organization-specific naming.
 - Launching online attempts from offline cracking assumptions.
-- Reporting recovered count without explaining which policy weakness caused recovery.
+- Reporting recovered count without explaining which policy weakness caused
+  recovery.

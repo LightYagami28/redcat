@@ -4,16 +4,31 @@ CVE: CVE-2020-14125
 
 ## Overview
 
-TEE applications on MediaTek Beanpod TEE are vulnerable to three-stage attack chain: trusted app downgrade (missing version fields in `.ta` file format), heap overflow in command handlers, and arbitrary memory read via missing `TEEC_Operation` parameter type checking. When payment framework trusted app (e.g., Tencent Soter) is reachable from unprivileged Android code via unprotected system service proxy, attacker can extract RSA private keys (ATTK/ASK/AuthKey) used to sign payment transactions, fully compromising payment integrity.
+TEE applications on MediaTek Beanpod TEE are vulnerable to three-stage attack
+chain: trusted app downgrade (missing version fields in `.ta` file format), heap
+overflow in command handlers, and arbitrary memory read via missing
+`TEEC_Operation` parameter type checking. When payment framework trusted app
+(e.g., Tencent Soter) is reachable from unprivileged Android code via
+unprotected system service proxy, attacker can extract RSA private keys
+(ATTK/ASK/AuthKey) used to sign payment transactions, fully compromising payment
+integrity.
 
 ## Indicators of Vulnerability
 
-- Device uses MediaTek chip with Beanpod TEE; stores trusted apps as `.ta` files under `/vendor/thh/ta/` using UUID filenames (e.g. `d78d338b1ac349e09f65f4efe179739d.ta`)
-- `.ta` file format has no version control field — TEE loads any validly-signed `.ta` regardless of version
-- System app exports service (e.g. `SoterService`) proxying `TEEC_InvokeCommand` to payment trusted app with no Android permission protecting service binding
+- Device uses MediaTek chip with Beanpod TEE; stores trusted apps as `.ta` files
+  under `/vendor/thh/ta/` using UUID filenames (e.g.
+  `d78d338b1ac349e09f65f4efe179739d.ta`)
+- `.ta` file format has no version control field — TEE loads any validly-signed
+  `.ta` regardless of version
+- System app exports service (e.g. `SoterService`) proxying `TEEC_InvokeCommand`
+  to payment trusted app with no Android permission protecting service binding
 - No ASLR within trusted app memory space — heap layout is deterministic
-- Payment trusted app's `EXPORT_ASK_KEY` handler (command `0x1005`) loads ATTK private key into heap then frees without zeroing — key remains at predictable address
-- Older trusted app versions do not validate `TEEC_Operation` parameter types: `TEEC_VALUE` (integer) passed where `TEEC_MEMREF` (buffer pointer) expected causes integer to be treated as virtual address → arbitrary read
+- Payment trusted app's `EXPORT_ASK_KEY` handler (command `0x1005`) loads ATTK
+  private key into heap then frees without zeroing — key remains at predictable
+  address
+- Older trusted app versions do not validate `TEEC_Operation` parameter types:
+  `TEEC_VALUE` (integer) passed where `TEEC_MEMREF` (buffer pointer) expected
+  causes integer to be treated as virtual address → arbitrary read
 
 ## Exploitation Methodology
 
@@ -31,9 +46,12 @@ TEE applications on MediaTek Beanpod TEE are vulnerable to three-stage attack ch
    adb pull /vendor/thh/ta/d78d338b1ac349e09f65f4efe179739d.ta ./soter_current.ta
    ```
 
-2. **Obtain vulnerable older firmware image** and extract older `.ta` binary where `soter` trusted app lacks `TEEC_Operation` type checking. `.ta` carries valid vendor signature, so TEE accepts it.
+2. **Obtain vulnerable older firmware image** and extract older `.ta` binary
+   where `soter` trusted app lacks `TEEC_Operation` type checking. `.ta` carries
+   valid vendor signature, so TEE accepts it.
 
-3. **Downgrade trusted app** by replacing current `.ta` on device with older version:
+3. **Downgrade trusted app** by replacing current `.ta` on device with older
+   version:
 
    ```bash
    # Push the older (vulnerable) trusted app — TEE accepts it because the signature is valid
@@ -41,7 +59,8 @@ TEE applications on MediaTek Beanpod TEE are vulnerable to three-stage attack ch
    adb push soter_vulnerable.ta /vendor/thh/ta/d78d338b1ac349e09f65f4efe179739d.ta
    ```
 
-4. **Verify unprotected service proxy is accessible** from unprivileged application:
+4. **Verify unprotected service proxy is accessible** from unprivileged
+   application:
 
    ```java
    // Attempt to bind SoterService from a zero-permission test APK.
@@ -54,7 +73,9 @@ TEE applications on MediaTek Beanpod TEE are vulnerable to three-stage attack ch
    context.bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE);
    ```
 
-5. **Trigger ATTK private key loading into heap memory** by sending `EXPORT_ASK_KEY` command (`0x1005`) via `TEEC_InvokeCommand`. Trusted app loads ATTK RSA private key, then frees allocation without zeroing:
+5. **Trigger ATTK private key loading into heap memory** by sending
+   `EXPORT_ASK_KEY` command (`0x1005`) via `TEEC_InvokeCommand`. Trusted app
+   loads ATTK RSA private key, then frees allocation without zeroing:
 
    ```java
    // Command 0x1005 = EXPORT_ASK_KEY
@@ -63,7 +84,10 @@ TEE applications on MediaTek Beanpod TEE are vulnerable to three-stage attack ch
    invokeTeecCommand(0x1005, prepareExportAskParams());
    ```
 
-6. **Read freed key material using arbitrary read primitive.** `HAS_AUTH_KEY` command (`0x100b`) expects buffer reference in second `TEEC_Operation` parameter. In vulnerable `.ta`, passing `TEEC_VALUE` integer instead causes integer to be treated as memory address:
+6. **Read freed key material using arbitrary read primitive.** `HAS_AUTH_KEY`
+   command (`0x100b`) expects buffer reference in second `TEEC_Operation`
+   parameter. In vulnerable `.ta`, passing `TEEC_VALUE` integer instead causes
+   integer to be treated as memory address:
 
    ```java
    // Exploit the missing type-check: pass target address as a TEEC_VALUE
@@ -81,7 +105,8 @@ TEE applications on MediaTek Beanpod TEE are vulnerable to three-stage attack ch
 
  Alternatively, use `GENERATE_AUTH_KEY` (`0x1008`) combined with `HAS_AUTH_KEY` to trigger read path without generating log output.
 
-1. **Verify extracted key material.** RSA private key returned is in MatrixSSL raw format (not PEM): contains private exponent `d` and modulus `N` directly:
+1. **Verify extracted key material.** RSA private key returned is in MatrixSSL
+   raw format (not PEM): contains private exponent `d` and modulus `N` directly:
 
    ```python
    # The extracted blob is a MatrixSSL-format RSA key: raw (d, N) integers
@@ -91,7 +116,10 @@ TEE applications on MediaTek Beanpod TEE are vulnerable to three-stage attack ch
    # for verification. Exact offsets depend on the trusted app version.
    ```
 
-2. **Test heap overflow in `initSigh` handler (command `0x100C`)** independently. Supplying AuthKey alias and challenge whose concatenated length exceeds `0x198` bytes overwrites heap memory after session buffer — usable for arbitrary code execution within trusted app:
+2. **Test heap overflow in `initSigh` handler (command `0x100C`)**
+   independently. Supplying AuthKey alias and challenge whose concatenated
+   length exceeds `0x198` bytes overwrites heap memory after session buffer —
+   usable for arbitrary code execution within trusted app:
 
    ```java
    // initSigh = command 0x100C
@@ -206,9 +234,27 @@ byte[] attk = invokeTeecCommand(0x100b, buildArbReadOp(0x38c140));
 
 ## Key Takeaways
 
-- TEE trusted app file formats may lack version fields; TEE loaders validate only cryptographic signature — not freshness. Makes downgrade to any historically-signed version trivially possible, reintroducing patched vulnerabilities at will.
-- Identify system services proxying `TEEC_InvokeCommand` to payment/auth trusted app without requiring Android permission for binding — these are unprivileged ingress points. Enumerate `/vendor/thh/ta/` for `.ta` files and cross-reference with historical firmware images.
-- **Type confusion in `TEEC_Operation` parameters is recurring pattern:** Trusted apps processing multiple command IDs through shared dispatch often forget per-command parameter type validation. Passing `TEEC_VALUE` where `TEEC_MEMREF` expected is classic form; always fuzz parameter type fields when black-box testing TEE interfaces.
-- **No ASLR in TEE trusted apps significantly reduces exploit difficulty:** Heap addresses are deterministic; arbitrary read primitives immediately yield usable key material without separate leak step.
-- **Realistic severity: P1.** Full private key extraction from TEE payment framework enables signing arbitrary auth or payment assertions, defeating all device-binding and biometric protections depending on compromised key hierarchy (ATTK → ASK → AuthKey).
-- Generalizes to any TEE where: (a) `.ta` format lacks monotonic version counter enforced by TEE loader, (b) command handlers share dispatch loop without per-command type enforcement on `TEEC_Operation` slots, and (c) system service proxies TEE calls without Android permission gating.
+- TEE trusted app file formats may lack version fields; TEE loaders validate
+  only cryptographic signature — not freshness. Makes downgrade to any
+  historically-signed version trivially possible, reintroducing patched
+  vulnerabilities at will.
+- Identify system services proxying `TEEC_InvokeCommand` to payment/auth trusted
+  app without requiring Android permission for binding — these are unprivileged
+  ingress points. Enumerate `/vendor/thh/ta/` for `.ta` files and
+  cross-reference with historical firmware images.
+- **Type confusion in `TEEC_Operation` parameters is recurring pattern:**
+  Trusted apps processing multiple command IDs through shared dispatch often
+  forget per-command parameter type validation. Passing `TEEC_VALUE` where
+  `TEEC_MEMREF` expected is classic form; always fuzz parameter type fields when
+  black-box testing TEE interfaces.
+- **No ASLR in TEE trusted apps significantly reduces exploit difficulty:** Heap
+  addresses are deterministic; arbitrary read primitives immediately yield
+  usable key material without separate leak step.
+- **Realistic severity: P1.** Full private key extraction from TEE payment
+  framework enables signing arbitrary auth or payment assertions, defeating all
+  device-binding and biometric protections depending on compromised key
+  hierarchy (ATTK → ASK → AuthKey).
+- Generalizes to any TEE where: (a) `.ta` format lacks monotonic version counter
+  enforced by TEE loader, (b) command handlers share dispatch loop without
+  per-command type enforcement on `TEEC_Operation` slots, and (c) system service
+  proxies TEE calls without Android permission gating.

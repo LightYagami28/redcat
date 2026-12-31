@@ -2,27 +2,42 @@
 
 ## Overview
 
-Wildcard-scoped auth cookie sent to any subdomain, including claimed via dangling CNAME. Victim's browser sends cookie on loading any resource from attacker-controlled subdomain — no XSS on main domain. Exfiltrated token exchanged for privileged session via token exchange API. Passive — no click required.
+Wildcard-scoped auth cookie sent to any subdomain, including claimed via
+dangling CNAME. Victim's browser sends cookie on loading any resource from
+attacker-controlled subdomain — no XSS on main domain. Exfiltrated token
+exchanged for privileged session via token exchange API. Passive — no click
+required.
 
-Demonstrated in Microsoft Teams attack: dangling CNAME + wildcard `authtoken` → exchange for `skypetoken` → full API access.
+Demonstrated in Microsoft Teams attack: dangling CNAME + wildcard `authtoken` →
+exchange for `skypetoken` → full API access.
 
 ## Indicators of Vulnerability
 
-- Auth cookies scoped to wildcard domain (`Domain=*.target.example.com` or `.target.example.com`)
-- Subdomains with dangling CNAME pointing to unclaimed cloud resources (Azure, AWS, GitHub Pages, Heroku)
-- Auth tokens sent on sub-resource requests (images, scripts, fonts) to subdomains
-- Internal token exchange API accepting lower-privilege token, issuing higher-privilege session token
-- Chat/messaging features rendering images from subdomains without sanitizing source URL
+- Auth cookies scoped to wildcard domain (`Domain=*.target.example.com` or
+  `.target.example.com`)
+- Subdomains with dangling CNAME pointing to unclaimed cloud resources (Azure,
+  AWS, GitHub Pages, Heroku)
+- Auth tokens sent on sub-resource requests (images, scripts, fonts) to
+  subdomains
+- Internal token exchange API accepting lower-privilege token, issuing
+  higher-privilege session token
+- Chat/messaging features rendering images from subdomains without sanitizing
+  source URL
 
 ## Exploitation Methodology
 
 1. **Enumerate subdomains** — passive + active enumeration.
 2. **Identify dangling CNAMEs** — NXDOMAIN on CNAME target = unclaimed resource.
-3. **Claim cloud resource** — Register/claim unclaimed cloud resource (Azure blob, S3 bucket, GitHub Pages repo) to control subdomain.
-4. **Obtain TLS certificate** — Cookie likely `Secure` — use Let's Encrypt or cloud provider cert.
-5. **Craft exfiltration payload** — Embed resource request pointing to attacker-controlled subdomain in location victim renders.
-6. **Receive cookie** — Victim's browser sends wildcard-scoped auth cookie to attacker subdomain.
-7. **Exchange for session token** — POST exfiltrated token to token exchange endpoint.
+3. **Claim cloud resource** — Register/claim unclaimed cloud resource (Azure
+   blob, S3 bucket, GitHub Pages repo) to control subdomain.
+4. **Obtain TLS certificate** — Cookie likely `Secure` — use Let's Encrypt or
+   cloud provider cert.
+5. **Craft exfiltration payload** — Embed resource request pointing to
+   attacker-controlled subdomain in location victim renders.
+6. **Receive cookie** — Victim's browser sends wildcard-scoped auth cookie to
+   attacker subdomain.
+7. **Exchange for session token** — POST exfiltrated token to token exchange
+   endpoint.
 8. **ATO** — Use session token to call protected APIs.
 
 ## Example Requests and Responses
@@ -101,24 +116,31 @@ Authentication: skypetoken=<session_token>
 ## Validation and Impact Demonstration
 
 - Confirm subdomain control by hosting known file, verifying HTTPS service.
-- Demonstrate cookie receipt: log `Cookie` header on attacker subdomain when victim loads embedded resource.
+- Demonstrate cookie receipt: log `Cookie` header on attacker subdomain when
+  victim loads embedded resource.
 - Confirm token exchange: successful response with victim's authtoken.
 - Show API access with obtained session token — victim-owned data in response.
-- Show worm potential: if attack embedded in group chat, all members rendering it affected simultaneously.
+- Show worm potential: if attack embedded in group chat, all members rendering
+  it affected simultaneously.
 
 ## Testing Checklist
 
-- [ ] Enumerate all subdomains: `bbot -t target.example.com -p subdomain-enum --output-modules subdomains`
+- [ ] Enumerate all subdomains: `bbot -t target.example.com -p subdomain-enum
+  --output-modules subdomains`
 - [ ] Check each for dangling CNAME (NXDOMAIN on CNAME target)
 - [ ] Inspect `Set-Cookie` for wildcard domain scope
 - [ ] Confirm auth tokens sent in cookies on image/resource loads to subdomains
 - [ ] Test token exchange via POST to auth API
-- [ ] Assess whether app renders attacker-controlled URLs in chat/email/notifications
+- [ ] Assess whether app renders attacker-controlled URLs in
+  chat/email/notifications
 
 ## Key Takeaways
 
-- Wildcard-scoped auth cookies dangerous: any subdomain — including attacker-claimed — automatically receives them on any resource request.
+- Wildcard-scoped auth cookies dangerous: any subdomain — including
+  attacker-claimed — automatically receives them on any resource request.
 - Subdomain takeover via dangling CNAME doesn't require XSS on main domain.
-- `Secure` cookie attribute doesn't prevent exfiltration via claimed subdomain with valid TLS cert.
+- `Secure` cookie attribute doesn't prevent exfiltration via claimed subdomain
+  with valid TLS cert.
 - Token exchange APIs amplify cookie theft impact significantly.
-- Resource-only triggers (images, scripts) allow passive exploitation — victim only needs to render content.
+- Resource-only triggers (images, scripts) allow passive exploitation — victim
+  only needs to render content.

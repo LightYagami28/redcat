@@ -1,10 +1,14 @@
 # CSRF with Sequential Numeric ID Enumeration
 
-When CSRF-vulnerable endpoint requires user-specific numeric parameter and ID space is sequential and bounded, JavaScript running in victim's browser can brute-force entire range. Defeats "CSRF token not needed because ID is unpredictable" assumption when ID space is small enough to enumerate.
+When CSRF-vulnerable endpoint requires user-specific numeric parameter and ID
+space is sequential and bounded, JavaScript running in victim's browser can
+brute-force entire range. Defeats "CSRF token not needed because ID is
+unpredictable" assumption when ID space is small enough to enumerate.
 
 Variants:
 
-1. **XHR loop brute-force** — fire N parallel requests across sequential ID space
+1. **XHR loop brute-force** — fire N parallel requests across sequential ID
+   space
 2. **Form loop** — dynamically create and submit multiple forms
 3. **Mass destruction** — enumerate all IDs to delete all resources
 
@@ -22,7 +26,8 @@ Cookie: [victim cookies]
 {}
 ```
 
-No CSRF token in headers or body. `X-Requested-With` header set but not enforced server-side.
+No CSRF token in headers or body. `X-Requested-With` header set but not enforced
+server-side.
 
 ---
 
@@ -82,7 +87,9 @@ for (let id = 10000; id <= 99999; id++) {
 }
 ```
 
-Use `fetch()` with `credentials: 'include'` instead if endpoint accepts cross-origin requests. Form-based variant is less reliable due to browser throttling.
+Use `fetch()` with `credentials: 'include'` instead if endpoint accepts
+cross-origin requests. Form-based variant is less reliable due to browser
+throttling.
 
 ---
 
@@ -129,7 +136,11 @@ Platform-wide destructive impact beyond single victim's resources.
 
 ## Notes
 
-- `Content-Type: application/json` with `Blob` encoding avoids CORS preflight in some configurations
-- Range can be estimated by creating test account and observing ID assignment pattern
-- Modern browsers with strict SameSite=Lax cookies may block this unless request is triggered from top-level navigation
-- Inconsistent CSRF protection to look for: DELETE endpoints missing tokens while POST endpoints have them
+- `Content-Type: application/json` with `Blob` encoding avoids CORS preflight in
+  some configurations
+- Range can be estimated by creating test account and observing ID assignment
+  pattern
+- Modern browsers with strict SameSite=Lax cookies may block this unless request
+  is triggered from top-level navigation
+- Inconsistent CSRF protection to look for: DELETE endpoints missing tokens
+  while POST endpoints have them

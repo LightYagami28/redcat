@@ -1,12 +1,15 @@
 # Ransomware Encryption Routine Analysis
 
-Methodology for identifying cryptographic algorithms, locating key material, assessing implementation flaws, and extracting actionable intelligence from ransomware samples.
+Methodology for identifying cryptographic algorithms, locating key material,
+assessing implementation flaws, and extracting actionable intelligence from
+ransomware samples.
 
 ---
 
 ## Category 1: Hybrid Encryption Model
 
-Modern ransomware universally applies hybrid encryption. Understanding the model tells you what to look for before touching a disassembler.
+Modern ransomware universally applies hybrid encryption. Understanding the model
+tells you what to look for before touching a disassembler.
 
 ```text
 1. Random AES key + IV generated per file (or per session)
@@ -84,7 +87,8 @@ DeleteFileW                       (optionally delete originals)
 
 ## Category 3: Cryptographic Constant Search
 
-Before opening the decompiler, scan the binary for constants that reveal the algorithm:
+Before opening the decompiler, scan the binary for constants that reveal the
+algorithm:
 
 ```python
 import re
@@ -116,7 +120,8 @@ for pattern, label in CRYPTO_MARKERS.items():
 
 ## Category 4: Implementation Flaw Checklist
 
-These weaknesses can enable decryption without the attacker's private key. Check each during analysis.
+These weaknesses can enable decryption without the attacker's private key. Check
+each during analysis.
 
 | Flaw | How to detect | Exploitation potential |
 | --- | --- | --- |
@@ -136,7 +141,8 @@ These weaknesses can enable decryption without the attacker's private key. Check
 
 ### 5.1 Appended key material detection
 
-Ransomware typically appends the RSA-encrypted per-file key at the end. Detect it via entropy:
+Ransomware typically appends the RSA-encrypted per-file key at the end. Detect
+it via entropy:
 
 ```python
 import math
@@ -183,7 +189,8 @@ if not preserved:
 
 ## Category 6: Public Key Extraction
 
-The attacker's embedded public key is an infrastructure pivot — it may link to other campaigns.
+The attacker's embedded public key is an infrastructure pivot — it may link to
+other campaigns.
 
 ```python
 import re, base64
@@ -245,8 +252,16 @@ rule Ransomware_HybridCrypto {
 
 ## Common Pitfalls
 
-1. **Mistaking per-session for per-file keying** — if the key generation call is outside the file loop, one key decrypts all files; this is a critical flaw.
-2. **Ignoring the mode of operation** — AES-CBC with a static IV is trivially detectable; AES-CTR with IV reuse allows XOR ciphertext pairs; always trace `BCryptSetProperty` for chaining mode.
-3. **Not checking `GetTickCount` / `time()` as PRNG seed** — some families still do this; cross-reference CryptGenRandom / rand() callers.
-4. **Skipping the note dropper** — the ransom note creation function often writes a hardcoded string; it can reveal the campaign ID, Tor URL, and victim ID format.
-5. **Focusing only on Windows APIs** — cross-platform samples (Go, Rust) may use bundled OpenSSL or `ring`/`aes` crates; check for ChaCha20 sigma constant and AES S-box in static data.
+1. **Mistaking per-session for per-file keying** — if the key generation call is
+   outside the file loop, one key decrypts all files; this is a critical flaw.
+2. **Ignoring the mode of operation** — AES-CBC with a static IV is trivially
+   detectable; AES-CTR with IV reuse allows XOR ciphertext pairs; always trace
+   `BCryptSetProperty` for chaining mode.
+3. **Not checking `GetTickCount` / `time()` as PRNG seed** — some families still
+   do this; cross-reference CryptGenRandom / rand() callers.
+4. **Skipping the note dropper** — the ransom note creation function often
+   writes a hardcoded string; it can reveal the campaign ID, Tor URL, and victim
+   ID format.
+5. **Focusing only on Windows APIs** — cross-platform samples (Go, Rust) may use
+   bundled OpenSSL or `ring`/`aes` crates; check for ChaCha20 sigma constant and
+   AES S-box in static data.

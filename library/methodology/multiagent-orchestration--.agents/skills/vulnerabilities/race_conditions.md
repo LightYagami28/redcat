@@ -5,7 +5,9 @@ description: Race condition testing for TOCTOU bugs, double-spend, and concurren
 
 # Race Conditions
 
-Concurrency bugs enable duplicate state changes, quota bypass, financial abuse, and privilege errors. Treat every read–modify–write and multi-step workflow as adversarially concurrent.
+Concurrency bugs enable duplicate state changes, quota bypass, financial abuse,
+and privilege errors. Treat every read–modify–write and multi-step workflow as
+adversarially concurrent.
 
 ## Attack Surface
 
@@ -31,39 +33,51 @@ Concurrency bugs enable duplicate state changes, quota bypass, financial abuse, 
 - Coupons/discounts: single-use codes, stacking checks, per-user limits
 - Quotas/limits: API usage, inventory reservations, seat counts, vote limits
 - Auth flows: password reset/OTP consumption, session minting, device trust
-- File/object storage: multi-part finalize, version writes, share-link generation
-- Background jobs: export/import create/finalize endpoints; job cancellation/approve
+- File/object storage: multi-part finalize, version writes, share-link
+  generation
+- Background jobs: export/import create/finalize endpoints; job
+  cancellation/approve
 - GraphQL mutations and batch operations; WebSocket actions
 
 ## Reconnaissance
 
 ### Identify Race Windows
 
-- Look for explicit sequences: "check balance then deduct", "verify coupon then apply", "check inventory then purchase"
-- Watch for optimistic concurrency markers: ETag/If-Match, version fields, updatedAt checks
-- Examine idempotency-key support: scope (path vs principal), TTL, and persistence (cache vs DB)
-- Map cross-service steps: when is state written vs published, what retries/compensations exist
+- Look for explicit sequences: "check balance then deduct", "verify coupon then
+  apply", "check inventory then purchase"
+- Watch for optimistic concurrency markers: ETag/If-Match, version fields,
+  updatedAt checks
+- Examine idempotency-key support: scope (path vs principal), TTL, and
+  persistence (cache vs DB)
+- Map cross-service steps: when is state written vs published, what
+  retries/compensations exist
 
 ### Signals
 
 - Sequential request fails but parallel succeeds
 - Duplicate rows, negative counters, over-issuance, or inconsistent aggregates
 - Distinct response shapes/timings for simultaneous vs sequential requests
-- Audit logs out of order; multiple 2xx for the same intent; missing or duplicate correlation IDs
+- Audit logs out of order; multiple 2xx for the same intent; missing or
+  duplicate correlation IDs
 
 ## Key Vulnerabilities
 
 ### Request Synchronization
 
-- HTTP/2 multiplexing for tight concurrency; send many requests on warmed connections
-- Last-byte synchronization: hold requests open and release final byte simultaneously
+- HTTP/2 multiplexing for tight concurrency; send many requests on warmed
+  connections
+- Last-byte synchronization: hold requests open and release final byte
+  simultaneously
 - Connection warming: pre-establish sessions, cookies, and TLS to remove jitter
 
 ### Idempotency and Dedup Bypass
 
-- Reuse the same idempotency key across different principals/paths if scope is inadequate
-- Hit the endpoint before the idempotency store is written (cache-before-commit windows)
-- App-level dedup drops only the response while side effects (emails/credits) still occur
+- Reuse the same idempotency key across different principals/paths if scope is
+  inadequate
+- Hit the endpoint before the idempotency store is written (cache-before-commit
+  windows)
+- App-level dedup drops only the response while side effects (emails/credits)
+  still occur
 
 ### Atomicity Gaps
 
@@ -73,24 +87,32 @@ Concurrency bugs enable duplicate state changes, quota bypass, financial abuse, 
 
 ### Cross-Service Races
 
-- Saga/compensation timing gaps: execute compensation without preventing the original success path
-- Eventual consistency windows: act in Service B before Service A's write is visible
-- Retry storms: duplicate side effects due to at-least-once delivery without idempotent consumers
+- Saga/compensation timing gaps: execute compensation without preventing the
+  original success path
+- Eventual consistency windows: act in Service B before Service A's write is
+  visible
+- Retry storms: duplicate side effects due to at-least-once delivery without
+  idempotent consumers
 
 ### Rate Limits and Quotas
 
 - Per-IP or per-connection enforcement: bypass with multiple IPs/sessions
-- Counter updates not atomic or sharded inconsistently; send bursts before counters propagate
+- Counter updates not atomic or sharded inconsistently; send bursts before
+  counters propagate
 
 ### Optimistic Concurrency Evasion
 
-- Omit If-Match/ETag where optional; supply stale versions if server ignores them
-- Version fields accepted but not validated across all code paths (e.g., GraphQL vs REST)
+- Omit If-Match/ETag where optional; supply stale versions if server ignores
+  them
+- Version fields accepted but not validated across all code paths (e.g., GraphQL
+  vs REST)
 
 ### Database Isolation
 
-- Exploit READ COMMITTED/REPEATABLE READ anomalies: phantoms, non-serializable sequences
-- Upsert races: use unique indexes with proper ON CONFLICT/UPSERT or exploit naive existence checks
+- Exploit READ COMMITTED/REPEATABLE READ anomalies: phantoms, non-serializable
+  sequences
+- Upsert races: use unique indexes with proper ON CONFLICT/UPSERT or exploit
+  naive existence checks
 - Lock granularity issues: row vs table; application locks held only in-process
 
 ### Distributed Locks
@@ -100,9 +122,12 @@ Concurrency bugs enable duplicate state changes, quota bypass, financial abuse, 
 
 ## Bypass Techniques
 
-- Distribute across IPs, sessions, and user accounts to evade per-entity throttles
-- Switch methods/content-types/endpoints that trigger the same state change via different code paths
-- Intentionally trigger timeouts to provoke retries that cause duplicate side effects
+- Distribute across IPs, sessions, and user accounts to evade per-entity
+  throttles
+- Switch methods/content-types/endpoints that trigger the same state change via
+  different code paths
+- Intentionally trigger timeouts to provoke retries that cause duplicate side
+  effects
 - Degrade the target (large payloads, slow endpoints) to widen race windows
 
 ## Special Contexts
@@ -120,12 +145,14 @@ Concurrency bugs enable duplicate state changes, quota bypass, financial abuse, 
 
 ### Files and Storage
 
-- Parallel finalize/complete on multi-part uploads can create duplicate or corrupted objects
+- Parallel finalize/complete on multi-part uploads can create duplicate or
+  corrupted objects
 - Re-use pre-signed URLs concurrently
 
 ### Auth Flows
 
-- Concurrent consumption of one-time tokens (reset codes, magic links) to mint multiple sessions
+- Concurrent consumption of one-time tokens (reset codes, magic links) to mint
+  multiple sessions
 - Verify consume is atomic
 
 ## Chaining Attacks
@@ -133,29 +160,36 @@ Concurrency bugs enable duplicate state changes, quota bypass, financial abuse, 
 - Race + Business logic: violate invariants (double-refund, limit slicing)
 - Race + IDOR: modify or read others' resources before ownership checks complete
 - Race + CSRF: trigger parallel actions from a victim to amplify effects
-- Race + Caching: stale caches re-serve privileged states after concurrent changes
+- Race + Caching: stale caches re-serve privileged states after concurrent
+  changes
 
 ## Testing Methodology
 
-1. **Model invariants** - Conservation of value, uniqueness, maximums for each workflow
+1. **Model invariants** - Conservation of value, uniqueness, maximums for each
+   workflow
 2. **Identify reads/writes** - Where they occur (service, DB, cache)
 3. **Baseline** - Single requests to establish expected behavior
-4. **Concurrent requests** - Issue parallel requests with identical inputs; observe deltas
-5. **Scale and synchronize** - Ramp up parallelism, use HTTP/2, align timing (last-byte sync)
+4. **Concurrent requests** - Issue parallel requests with identical inputs;
+   observe deltas
+5. **Scale and synchronize** - Ramp up parallelism, use HTTP/2, align timing
+   (last-byte sync)
 6. **Cross-channel** - Test across web, API, GraphQL, WebSocket
 7. **Confirm durability** - Verify state changes persist and are reproducible
 
 ## Validation
 
 1. Single request denied; N concurrent requests succeed where only 1 should
-2. Durable state change proven (ledger entries, inventory counts, role/flag changes)
-3. Reproducible under controlled synchronization (HTTP/2, last-byte sync) across multiple runs
+2. Durable state change proven (ledger entries, inventory counts, role/flag
+   changes)
+3. Reproducible under controlled synchronization (HTTP/2, last-byte sync) across
+   multiple runs
 4. Evidence across channels (e.g., REST and GraphQL) if applicable
 5. Include before/after state and exact request set used
 
 ## False Positives
 
-- Truly idempotent operations with enforced ETag/version checks or unique constraints
+- Truly idempotent operations with enforced ETag/version checks or unique
+  constraints
 - Serializable transactions or correct advisory locks/queues
 - Visual-only glitches without durable state change
 - Rate limits that reject excess with atomic counters
@@ -182,4 +216,6 @@ Concurrency bugs enable duplicate state changes, quota bypass, financial abuse, 
 
 ## Summary
 
-Concurrency safety is a property of every path that mutates state. If any path lacks atomicity, proper isolation, or idempotency, parallel requests will eventually break invariants.
+Concurrency safety is a property of every path that mutates state. If any path
+lacks atomicity, proper isolation, or idempotency, parallel requests will
+eventually break invariants.

@@ -7,7 +7,8 @@ description: Parse, analyze, and convert X.509 certificates and TLS-related file
 
 > **Google how to solve the problem before giving up.**
 
-A skill for working with X.509 certificates, parsing certificate data, converting between formats, and identifying common security issues.
+A skill for working with X.509 certificates, parsing certificate data,
+converting between formats, and identifying common security issues.
 
 ## When to use this skill
 
@@ -134,7 +135,8 @@ Check if a certificate has been logged in CT logs:
 
 **You should**:
 1. Parse the certificate with `openssl x509 -in cert.pem -noout -text`
-2. Extract and explain the key fields (Subject, Issuer, SAN, Validity, Key Usage)
+2. Extract and explain the key fields (Subject, Issuer, SAN, Validity, Key
+   Usage)
 3. Check for any security concerns (weak algorithms, expired, self-signed)
 4. Suggest next steps based on the findings
 
@@ -153,7 +155,10 @@ Check if a certificate has been logged in CT logs:
 
 ## Common pitfalls
 
-1. **File format confusion**: If a command fails, try specifying `-inform DER` or `-inform PEM` explicitly
+1. **File format confusion**: If a command fails, try specifying `-inform DER`
+   or `-inform PEM` explicitly
 2. **PKCS#12 passwords**: You'll be prompted for the import password
-3. **Private key protection**: Never share private keys; use `-nodes` only when you need the unencrypted key
-4. **Chain order**: When building chains, order matters (leaf cert first, then intermediates, then root)
+3. **Private key protection**: Never share private keys; use `-nodes` only when
+   you need the unencrypted key
+4. **Chain order**: When building chains, order matters (leaf cert first, then
+   intermediates, then root)

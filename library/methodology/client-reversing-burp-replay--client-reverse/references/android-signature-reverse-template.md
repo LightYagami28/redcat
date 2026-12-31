@@ -1,6 +1,7 @@
 # Android Signature Reverse Template
 
-Use this template for Android sign, token, encrypt, decrypt, JNI, interceptor, and replay tasks.
+Use this template for Android sign, token, encrypt, decrypt, JNI, interceptor,
+and replay tasks.
 
 ## Template
 

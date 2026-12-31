@@ -1,6 +1,8 @@
 # Syscalls Reference
 
-Complete coverage of Windows syscall mechanics: ABI, SSN resolution strategies (Hell's / Halo's / Tartarus / Recycled / HWSyscall), direct vs indirect dispatch, stub layout, multi-arg variants, and WoW64 considerations.
+Complete coverage of Windows syscall mechanics: ABI, SSN resolution strategies
+(Hell's / Halo's / Tartarus / Recycled / HWSyscall), direct vs indirect
+dispatch, stub layout, multi-arg variants, and WoW64 considerations.
 
 ---
 
@@ -24,18 +26,22 @@ ret
 
 **User → Kernel**:
 
-- `rax` = System Service Number (SSN) — dense index 0..N into `nt!KiServiceTable`
-- `r10` = arg 1 (was rcx in user convention; kernel reads r10 because syscall clobbers rcx)
+- `rax` = System Service Number (SSN) — dense index 0..N into
+  `nt!KiServiceTable`
+- `r10` = arg 1 (was rcx in user convention; kernel reads r10 because syscall
+  clobbers rcx)
 - `rdx` = arg 2
 - `r8`  = arg 3
 - `r9`  = arg 4
-- Args 5+ on stack, at `[rsp + 0x28]` onwards (after 32-byte shadow space + 8-byte return addr slot)
+- Args 5+ on stack, at `[rsp + 0x28]` onwards (after 32-byte shadow space +
+  8-byte return addr slot)
 - `r11` = saved RFLAGS (syscall instruction semantics)
 
 **Kernel → User return**:
 
 - `rax` = NTSTATUS
-- All other registers preserved per Win64 calling convention (except possibly `r11`, which `sysret` restores)
+- All other registers preserved per Win64 calling convention (except possibly
+  `r11`, which `sysret` restores)
 
 ### Minimal syscall stub (what ntdll!NtAllocateVirtualMemory looks like)
 
@@ -54,7 +60,9 @@ do_wow64_path:
     ret                            ; C3
 ```
 
-**The SSN is always the 32-bit immediate at byte offset 4** of the stub (for a non-hooked ntdll on supported Windows builds). This is the Hell's Gate invariant.
+**The SSN is always the 32-bit immediate at byte offset 4** of the stub (for a
+non-hooked ntdll on supported Windows builds). This is the Hell's Gate
+invariant.
 
 ---
 
@@ -74,13 +82,16 @@ ret
 - Return in `x0`
 - `svc #0` instruction traps to EL1; kernel dispatches via arm64 service table
 
-No `mov r10, rcx`-equivalent trick is needed — ARM64 calling convention already puts args in x0..x7. No `wow64` check gate (ARM64EC has its own emulation bridge).
+No `mov r10, rcx`-equivalent trick is needed — ARM64 calling convention already
+puts args in x0..x7. No `wow64` check gate (ARM64EC has its own emulation
+bridge).
 
 ---
 
 ## SSN resolution strategies
 
-The SSN is not stable across Windows builds. Patch Tuesday routinely shuffles them. Every modern implant resolves at runtime.
+The SSN is not stable across Windows builds. Patch Tuesday routinely shuffles
+them. Every modern implant resolves at runtime.
 
 > **See also**: the dedicated [`indirect-syscall`](../../indirect-syscall-dev/SKILL.md) skill covers the **implementation** side of each strategy (complete C/Rust/Go trampolines, SSN-table init with obfuscated hashes, gadget caching, 6+ arg variants). This section is the **reference** for how each strategy works; go to `indirect-syscall` when actually writing dispatcher code.
 
@@ -109,26 +120,35 @@ if (stub[0] == 0x4C && stub[1] == 0x8B && stub[2] == 0xD1 &&  // mov r10, rcx
 
 ### Strategy 2 — Halo's Gate
 
-**Fallback** when the stub starts with `jmp` or `call` (EDR hook). Walk neighboring stubs ±N and reconstruct SSN by arithmetic.
+**Fallback** when the stub starts with `jmp` or `call` (EDR hook). Walk
+neighboring stubs ±N and reconstruct SSN by arithmetic.
 
-Invariant: SSNs are **assigned by sorted RVA order** of the Zw* exports. `NtAllocateVirtualMemory` and its neighbors differ by exactly 1 in SSN. So if your target is hooked but its neighbor 0x20 bytes away (next stub) is clean, read the neighbor's SSN and subtract/add 1.
+Invariant: SSNs are **assigned by sorted RVA order** of the Zw* exports.
+`NtAllocateVirtualMemory` and its neighbors differ by exactly 1 in SSN. So if
+your target is hooked but its neighbor 0x20 bytes away (next stub) is clean,
+read the neighbor's SSN and subtract/add 1.
 
 Procedure:
 
 1. If `stub[0] == 0xE9` (JMP) or `stub[0] == 0xE8` (CALL) → hooked
-2. Walk forward: `stub + 0x20` is the next function (stubs are uniform length in unhooked ntdll). Check if its Hell's Gate byte pattern is clean. If yes → `ssn = neighbor_ssn - 1`.
+2. Walk forward: `stub + 0x20` is the next function (stubs are uniform length in
+   unhooked ntdll). Check if its Hell's Gate byte pattern is clean. If yes →
+   `ssn = neighbor_ssn - 1`.
 3. Walk backward: `stub - 0x20`. If clean → `ssn = neighbor_ssn + 1`.
 4. Continue ±N steps until a clean stub found.
 
 ### Strategy 3 — Tartarus Gate
 
-Extends Halo's to handle EDRs that hook **deeper** in the stub (e.g., overwriting byte 3 with 0xE9 jmp after the `mov r10, rcx` bytes remain intact). Detects hook by checking byte at various offsets, not just offset 0.
+Extends Halo's to handle EDRs that hook **deeper** in the stub (e.g.,
+overwriting byte 3 with 0xE9 jmp after the `mov r10, rcx` bytes remain intact).
+Detects hook by checking byte at various offsets, not just offset 0.
 
 ### Strategy 4 — Recycled Gate (DWhisper / recycled)
 
 **Does not read SSNs from stubs at all**. Instead:
 
-1. Walk ntdll export table, filter all `Zw*` exports (mirror of `Nt*` in userland).
+1. Walk ntdll export table, filter all `Zw*` exports (mirror of `Nt*` in
+   userland).
 2. Collect `(name, RVA)` tuples.
 3. Sort by RVA ascending.
 4. The index in the sorted array **is** the SSN.
@@ -143,24 +163,35 @@ Zw exports sorted by RVA:
  ...
 ```
 
-This works because the kernel's SSDT (`nt!KiServiceTable`) is populated in the same order the `Zw*` exports are laid out at ntdll link time. The ordering is a link-layout artifact, **not** a guaranteed alphabetical sort — it happens to correlate with alphabetical order of internal names on most builds, but the invariant you rely on is *sorted-by-RVA matches SSN*, not *alphabetical-by-name matches SSN*.
+This works because the kernel's SSDT (`nt!KiServiceTable`) is populated in the
+same order the `Zw*` exports are laid out at ntdll link time. The ordering is a
+link-layout artifact, **not** a guaranteed alphabetical sort — it happens to
+correlate with alphabetical order of internal names on most builds, but the
+invariant you rely on is *sorted-by-RVA matches SSN*, not *alphabetical-by-name
+matches SSN*.
 
-**Advantage**: completely immune to stub hooks. Never reads stub bytes. The name→SSN table can be built once at process init.
+**Advantage**: completely immune to stub hooks. Never reads stub bytes. The
+name→SSN table can be built once at process init.
 
 **Tradeoff**: no single-function resolution; must enumerate all Zw exports.
 
 ### Strategy 5 — HWSyscall / hardware breakpoints
 
-Use hardware debug registers (DR0–DR3) to set an execution breakpoint on the `syscall` instruction inside the legitimate ntdll stub. Call the Nt function normally; when execution hits the breakpoint, your VEH handler:
+Use hardware debug registers (DR0–DR3) to set an execution breakpoint on the
+`syscall` instruction inside the legitimate ntdll stub. Call the Nt function
+normally; when execution hits the breakpoint, your VEH handler:
 
 1. Reads current SSN from RAX (`ExceptionRecord->ContextRecord->Rax`)
 2. Modifies context to jump past hooks
 3. Optionally modifies any register / returns alternative SSN
 4. Resumes
 
-Advantage: the syscall actually executes from ntdll — call stack looks native. EDRs that only hook prologue bytes are bypassed; they never see the modified behavior.
+Advantage: the syscall actually executes from ntdll — call stack looks native.
+EDRs that only hook prologue bytes are bypassed; they never see the modified
+behavior.
 
-Drawback: DR0–DR3 are **per-thread**, visible in `NtGetContextThread`, and ETW-TI fires on DR modifications starting in recent Windows 11 builds.
+Drawback: DR0–DR3 are **per-thread**, visible in `NtGetContextThread`, and
+ETW-TI fires on DR modifications starting in recent Windows 11 builds.
 
 ---
 
@@ -188,11 +219,14 @@ Return address → your_module.text+XXX
 RIP           → your_module.text+YYY (the `syscall` instruction)
 ```
 
-**Detection signal**: the `syscall` instruction executes from a non-ntdll module. `call stack` examination (at `KiSystemCall64` or via ETW-TI call-stack capture) shows a userland frame outside ntdll. This is a high-fidelity IOC.
+**Detection signal**: the `syscall` instruction executes from a non-ntdll
+module. `call stack` examination (at `KiSystemCall64` or via ETW-TI call-stack
+capture) shows a userland frame outside ntdll. This is a high-fidelity IOC.
 
 ### Indirect syscall
 
-Find a `syscall; ret` byte sequence (`0F 05 C3`) inside ntdll and `call` it, passing the SSN in `rax`.
+Find a `syscall; ret` byte sequence (`0F 05 C3`) inside ntdll and `call` it,
+passing the SSN in `rax`.
 
 ```asm
 ; SSN in eax, r11 = address of `0F 05 C3` gadget inside ntdll
@@ -203,7 +237,12 @@ MyIndirectSyscall:
     ret
 ```
 
-Where is `0F 05 C3`? Inside every unhooked `Nt*` stub, at **offset `0x12` (18 decimal)** from the stub start — after `mov r10, rcx` (3) + `mov eax, imm32` (5) + `test byte [0x7FFE0308], 1` (8) + `jne short` (2) = 18 bytes of prologue. In a non-hooked ntdll every Nt stub ends with these three bytes; pick any one that validates (stub may be hooked → pattern at +0x12 no longer matches, try next export).
+Where is `0F 05 C3`? Inside every unhooked `Nt*` stub, at **offset `0x12` (18
+decimal)** from the stub start — after `mov r10, rcx` (3) + `mov eax, imm32` (5)
++ `test byte [0x7FFE0308], 1` (8) + `jne short` (2) = 18 bytes of prologue. In a
+non-hooked ntdll every Nt stub ends with these three bytes; pick any one that
+validates (stub may be hooked → pattern at +0x12 no longer matches, try next
+export).
 
 Call stack at the moment of the syscall (stub-relative offsets):
 
@@ -212,15 +251,20 @@ Return address in RCX (clobbered by syscall) → ntdll!Nt*Stub + 0x14  (the ret 
 RIP at trap                                  → ntdll!Nt*Stub + 0x12  (the syscall instruction)
 ```
 
-**Detection signal reduced**: stack now looks like a legitimate ntdll syscall — but a careful examiner sees the return address below that points into your module's code. ETW-TI kernel-side call stack still captures this.
+**Detection signal reduced**: stack now looks like a legitimate ntdll syscall —
+but a careful examiner sees the return address below that points into your
+module's code. ETW-TI kernel-side call stack still captures this.
 
 ### Desync / spoofed-stack syscall
 
 See `references/exception-unwind.md` §Call-stack Spoofing. Summary:
 
-1. Resolve gadgets: `jmp [rbx]`, `add rsp, X; ret`, a function with `UWOP_SET_FPREG` (terminator frame), a function with `UWOP_PUSH_NONVOL(rbp)` (second frame), a syscall;ret gadget
+1. Resolve gadgets: `jmp [rbx]`, `add rsp, X; ret`, a function with
+   `UWOP_SET_FPREG` (terminator frame), a function with `UWOP_PUSH_NONVOL(rbp)`
+   (second frame), a syscall;ret gadget
 2. Compute each function's frame size from UNWIND_INFO
-3. Build ROP chain on real RSP that satisfies the unwinder: frame sizes match, return addresses point into real library `.text`
+3. Build ROP chain on real RSP that satisfies the unwinder: frame sizes match,
+   return addresses point into real library `.text`
 4. `jmp` into the chain
 
 Call stack captured during syscall:
@@ -233,7 +277,8 @@ legit_function_C + offset    ← optionally more chain frames
 ntdll!RtlUserThreadStart     ← original thread start
 ```
 
-The unwinder validates each frame's PC against `.pdata` and walks happily. The scanner cannot tell this is fake without deep instrumentation.
+The unwinder validates each frame's PC against `.pdata` and walks happily. The
+scanner cannot tell this is fake without deep instrumentation.
 
 ---
 
@@ -256,11 +301,16 @@ for (size_t i = 0; i + 3 < size; i++) {
 
 ### Export-bound scan (more precise)
 
-The syscall;ret sequence exists inside the body of every `Nt*` export, at `stub_addr + 18`. Enumerate exports, add 18 to each Zw address, confirm bytes. Validates you are inside a legitimate function body, not a random byte match.
+The syscall;ret sequence exists inside the body of every `Nt*` export, at
+`stub_addr + 18`. Enumerate exports, add 18 to each Zw address, confirm bytes.
+Validates you are inside a legitimate function body, not a random byte match.
 
 ### Hook-aware scan
 
-If EDR hooks overwrite byte 4 (the SSN) but not the tail (syscall;ret at offset 18), your gadget still works — you resolve the SSN via Recycled Gate (from clean export order) and use the hooked stub's own syscall;ret as the gadget. The EDR's JMP hook is bypassed entirely because you never execute the hooked bytes.
+If EDR hooks overwrite byte 4 (the SSN) but not the tail (syscall;ret at offset
+18), your gadget still works — you resolve the SSN via Recycled Gate (from clean
+export order) and use the hooked stub's own syscall;ret as the gadget. The EDR's
+JMP hook is bypassed entirely because you never execute the hooked bytes.
 
 ---
 
@@ -273,7 +323,9 @@ Nt* functions with 5+ arguments pass the extras on stack. ABI:
 - Arg 6: `[rsp + 0x30]`
 - etc.
 
-Shadow space (32 bytes from rsp+0x00 to rsp+0x20) is reserved but **not** populated — kernel writes scratch there. Slot at `[rsp + 0x20]` is the return address slot.
+Shadow space (32 bytes from rsp+0x00 to rsp+0x20) is reserved but **not**
+populated — kernel writes scratch there. Slot at `[rsp + 0x20]` is the return
+address slot.
 
 ### Example: NtCreateThreadEx (11 arguments)
 
@@ -287,7 +339,8 @@ NtCreateThreadEx_stub:
     ret
 ```
 
-Caller side (in Rust/C/Go), allocate stack for 11 args as if calling any other function:
+Caller side (in Rust/C/Go), allocate stack for 11 args as if calling any other
+function:
 
 ```c
 // Pseudo-C
@@ -306,17 +359,25 @@ NTSTATUS s = (*NtCreateThreadEx_wrap)(
 );
 ```
 
-The wrap function is a thin ASM stub that moves r10 and jumps into the syscall. Each syscall with a different arity needs its own wrap (or one variadic wrap with a max arg count).
+The wrap function is a thin ASM stub that moves r10 and jumps into the syscall.
+Each syscall with a different arity needs its own wrap (or one variadic wrap
+with a max arg count).
 
 ---
 
 ## WoW64 considerations
 
-A 32-bit (WoW64) process runs under a 64-bit kernel. The direct `syscall` instruction from 32-bit code does **not** reach the 64-bit kernel — it would be interpreted as legacy 32-bit `sysenter` semantics.
+A 32-bit (WoW64) process runs under a 64-bit kernel. The direct `syscall`
+instruction from 32-bit code does **not** reach the 64-bit kernel — it would be
+interpreted as legacy 32-bit `sysenter` semantics.
 
-The WoW64 process transitions to 64-bit mode via `wow64cpu!CpupReturnFromSimulatedCode`, which switches CS segment, performs the syscall, then switches back.
+The WoW64 process transitions to 64-bit mode via
+`wow64cpu!CpupReturnFromSimulatedCode`, which switches CS segment, performs the
+syscall, then switches back.
 
-**Offensive technique — Heaven's Gate**: manually perform the CS switch with a far jmp / retf to code segment 0x33, execute 64-bit code, return via far jmp back to 0x23. Allows 32-bit malware to issue 64-bit syscalls directly.
+**Offensive technique — Heaven's Gate**: manually perform the CS switch with a
+far jmp / retf to code segment 0x33, execute 64-bit code, return via far jmp
+back to 0x23. Allows 32-bit malware to issue 64-bit syscalls directly.
 
 ```asm
 ; x86 code, inside a WoW64 process
@@ -335,13 +396,15 @@ sixty_four_land:
     db 0xCB                    ; far ret with REX.W
 ```
 
-This is an old technique, heavily signatured. Modern sandboxes / EDRs detect the CS=0x33 transition.
+This is an old technique, heavily signatured. Modern sandboxes / EDRs detect the
+CS=0x33 transition.
 
 ---
 
 ## ETW-TI syscall surveillance
 
-Kernel-mode ETW-TI ("Microsoft-Windows-Threat-Intelligence" provider) emits events for specific syscalls regardless of how they are invoked:
+Kernel-mode ETW-TI ("Microsoft-Windows-Threat-Intelligence" provider) emits
+events for specific syscalls regardless of how they are invoked:
 
 | Event | Triggering syscall |
 | --- | --- |
@@ -355,11 +418,19 @@ Kernel-mode ETW-TI ("Microsoft-Windows-Threat-Intelligence" provider) emits even
 | `EtwTiLogQueueApcThread` | `NtQueueApcThread*` |
 | `EtwTiLogSetSecurityDescriptor` | various |
 
-**Key point**: ETW-TI fires from the syscall handler in the kernel, **after** your userland indirect/desync dispatch has reached the kernel. Bypass requires either kernel code (patching `nt!EtwTiLog*` functions) or using syscalls that don't trigger ETW-TI at all.
+**Key point**: ETW-TI fires from the syscall handler in the kernel, **after**
+your userland indirect/desync dispatch has reached the kernel. Bypass requires
+either kernel code (patching `nt!EtwTiLog*` functions) or using syscalls that
+don't trigger ETW-TI at all.
 
-Patching `EtwTiLog*` functions in kernel memory requires kernel execution (BYOVD, signed driver, or elevation). `PPROVIDER_ENABLE_INFO` field inside `ETW_REG_ENTRY` / `ETW_GUID_ENTRY` can be overwritten via kernel WRITE primitive to disable the provider for your process.
+Patching `EtwTiLog*` functions in kernel memory requires kernel execution
+(BYOVD, signed driver, or elevation). `PPROVIDER_ENABLE_INFO` field inside
+`ETW_REG_ENTRY` / `ETW_GUID_ENTRY` can be overwritten via kernel WRITE primitive
+to disable the provider for your process.
 
-Reading values of `ETW_TI_PROVIDER_ENABLE_INFO` and matching with `nt!EtwThreatIntProvRegHandle` (exported? no — needs symbol / pattern search) → project EDRSandblast demonstrates this.
+Reading values of `ETW_TI_PROVIDER_ENABLE_INFO` and matching with
+`nt!EtwThreatIntProvRegHandle` (exported? no — needs symbol / pattern search) →
+project EDRSandblast demonstrates this.
 
 ---
 
@@ -375,28 +446,34 @@ Reading values of `ETW_TI_PROVIDER_ENABLE_INFO` and matching with `nt!EtwThreatI
 
 - `NtCreateUserProcess` (modern process creation), `NtCreateProcessEx` (legacy)
 - `NtOpenProcess`, `NtTerminateProcess`, `NtQueryInformationProcess`
-- `NtCreateThreadEx`, `NtOpenThread`, `NtSuspendThread`, `NtResumeThread`, `NtTerminateThread`
+- `NtCreateThreadEx`, `NtOpenThread`, `NtSuspendThread`, `NtResumeThread`,
+  `NtTerminateThread`
 - `NtGetContextThread`, `NtSetContextThread`
 - `NtQueueApcThread`, `NtQueueApcThreadEx`, `NtQueueApcThreadEx2`
 
 ### Sections / mapping
 
-- `NtCreateSection`, `NtOpenSection`, `NtMapViewOfSection`, `NtMapViewOfSectionEx`, `NtUnmapViewOfSection`
+- `NtCreateSection`, `NtOpenSection`, `NtMapViewOfSection`,
+  `NtMapViewOfSectionEx`, `NtUnmapViewOfSection`
 
 ### File / registry
 
 - `NtCreateFile`, `NtOpenFile`, `NtReadFile`, `NtWriteFile`
-- `NtOpenKey`, `NtQueryValueKey`, `NtSetValueKey`, `NtEnumerateKey`, `NtEnumerateValueKey`
+- `NtOpenKey`, `NtQueryValueKey`, `NtSetValueKey`, `NtEnumerateKey`,
+  `NtEnumerateValueKey`
 
 ### Token / security
 
-- `NtOpenProcessToken`, `NtOpenThreadToken`, `NtDuplicateToken`, `NtSetInformationThread`
+- `NtOpenProcessToken`, `NtOpenThreadToken`, `NtDuplicateToken`,
+  `NtSetInformationThread`
 - `NtQueryInformationToken`, `NtAdjustPrivilegesToken`
 
 ### System information
 
-- `NtQuerySystemInformation` (SystemProcessInformation → enumerate all processes/threads)
-- `NtQueryInformationProcess` (ProcessBasicInformation, ProcessImageFileName, etc.)
+- `NtQuerySystemInformation` (SystemProcessInformation → enumerate all
+  processes/threads)
+- `NtQueryInformationProcess` (ProcessBasicInformation, ProcessImageFileName,
+  etc.)
 
 ### Synchronization / waiting
 
@@ -420,7 +497,10 @@ SSNs drift — these are examples for orientation only. Always resolve at runtim
 | NtQueueApcThread | 0x45 | 0x45 |
 | NtDelayExecution | 0x34 | 0x34 |
 
-The lesson: commonly-used SSNs tend to be stable across several consecutive builds because the alphabetical ordering of kernel functions is stable, but any insertion of a new Nt function alphabetically before yours shifts it by 1. Resolve at runtime.
+The lesson: commonly-used SSNs tend to be stable across several consecutive
+builds because the alphabetical ordering of kernel functions is stable, but any
+insertion of a new Nt function alphabetically before yours shifts it by 1.
+Resolve at runtime.
 
 ---
 

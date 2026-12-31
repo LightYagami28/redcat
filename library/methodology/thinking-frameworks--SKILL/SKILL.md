@@ -5,21 +5,36 @@ description: Use when stuck between two architecture or API requirements that se
 
 # TRIZ Thinking
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Overview
 
-TRIZ is a systematic method for resolving **architecture and API design contradictions** — situations where two requirements seem mutually exclusive. When you're about to accept a trade-off because "you can't have both," TRIZ says: name the contradiction precisely, then try to **separate** the conflicting states in time, space, or condition so you get both — no compromise.
+TRIZ is a systematic method for resolving **architecture and API design
+contradictions** — situations where two requirements seem mutually exclusive.
+When you're about to accept a trade-off because "you can't have both," TRIZ
+says: name the contradiction precisely, then try to **separate** the conflicting
+states in time, space, or condition so you get both — no compromise.
 
-The separation moves are the primary procedure. The 40 Inventive Principles are a reference library, not a required checklist. The skill is scoped to technical design contradictions (architecture, API, system parameters); it is NOT for non-technical problems, ordinary prioritization, or contradictions that dissolve under measurement.
+The separation moves are the primary procedure. The 40 Inventive Principles are
+a reference library, not a required checklist. The skill is scoped to technical
+design contradictions (architecture, API, system parameters); it is NOT for
+non-technical problems, ordinary prioritization, or contradictions that dissolve
+under measurement.
 
-**Core Principle:** Great design doesn't compromise — it separates. Find the dimension where the conflicting states can coexist.
+**Core Principle:** Great design doesn't compromise — it separates. Find the
+dimension where the conflicting states can coexist.
 
 ## When to Use
 
-- An architecture or API design decision is stuck between two requirements that seem mutually exclusive (fast vs accurate, stable vs evolving, large cache vs fast invalidation)
+- An architecture or API design decision is stuck between two requirements that
+  seem mutually exclusive (fast vs accurate, stable vs evolving, large cache vs
+  fast invalidation)
 - You're about to accept a trade-off because "you can't have both"
-- The same weakness shows up in every solution you've considered — the contradiction is structural
+- The same weakness shows up in every solution you've considered — the
+  contradiction is structural
 
 Decision flow:
 
@@ -33,20 +48,35 @@ Two requirements seem mutually exclusive?
 
 ## When NOT to Use
 
-- **Ordinary trade-offs with a correct answer.** If one option is simply better given your constraints (cheaper, simpler, well-understood), just pick it — don't manufacture a contradiction.
-- **The "contradiction" dissolves under measurement.** If you can cheaply test which side actually matters, do that instead of inventing a separation.
-- **Non-technical or people problems.** Separation principles target system parameters, not organizational dynamics or interpersonal conflicts.
-- **The contradiction is already well-solved by standard patterns.** If there's an established pattern (cache-aside, CQRS, feature flags), apply the pattern directly.
+- **Ordinary trade-offs with a correct answer.** If one option is simply better
+  given your constraints (cheaper, simpler, well-understood), just pick it —
+  don't manufacture a contradiction.
+- **The "contradiction" dissolves under measurement.** If you can cheaply test
+  which side actually matters, do that instead of inventing a separation.
+- **Non-technical or people problems.** Separation principles target system
+  parameters, not organizational dynamics or interpersonal conflicts.
+- **The contradiction is already well-solved by standard patterns.** If there's
+  an established pattern (cache-aside, CQRS, feature flags), apply the pattern
+  directly.
 
 ## Trigger Card
 
-When stuck between two architecture or API requirements that seem mutually exclusive:
+When stuck between two architecture or API requirements that seem mutually
+exclusive:
 
-1. **Name the contradiction precisely** — "We need [PARAMETER A] to be [STATE 1] for [BENEFIT 1] BUT also [STATE 2] for [BENEFIT 2]." If you can't write it in this form, it's not a TRIZ problem.
-2. **Try separation** — can you satisfy state 1 at one TIME and state 2 at another? In different SPACES (components, layers)? Under different CONDITIONS (context, load, user)?
-3. **Test the simplest separation first** — separate in time (feature flags, scheduled behavior) before space (separate services) before condition.
+1. **Name the contradiction precisely** — "We need [PARAMETER A] to be [STATE 1]
+   for [BENEFIT 1] BUT also [STATE 2] for [BENEFIT 2]." If you can't write it in
+   this form, it's not a TRIZ problem.
+2. **Try separation** — can you satisfy state 1 at one TIME and state 2 at
+   another? In different SPACES (components, layers)? Under different CONDITIONS
+   (context, load, user)?
+3. **Test the simplest separation first** — separate in time (feature flags,
+   scheduled behavior) before space (separate services) before condition.
 
-If one option is simply better given your constraints, just pick it. If you can cheaply test which side actually matters, test instead of designing a separation. For standard patterns (cache-aside, CQRS, feature flags), apply the pattern directly.
+If one option is simply better given your constraints, just pick it. If you can
+cheaply test which side actually matters, test instead of designing a
+separation. For standard patterns (cache-aside, CQRS, feature flags), apply the
+pattern directly.
 
 ## Procedure
 
@@ -63,7 +93,8 @@ Example:
  BUT also EVOLVING to support new features"
 ```
 
-If you can't write the contradiction in this form, it's not a TRIZ problem — use another skill.
+If you can't write the contradiction in this form, it's not a TRIZ problem — use
+another skill.
 
 ### Step 2: Envision the Ideal Final Result (IFR)
 
@@ -75,11 +106,13 @@ without version negotiation overhead,
 while maintaining a single codebase."
 ```
 
-IFR questions: What if the problem solved itself? What if the harmful element became useful? What's the result with zero cost?
+IFR questions: What if the problem solved itself? What if the harmful element
+became useful? What's the result with zero cost?
 
 ### Step 3: Try Separation Moves (Primary Procedure)
 
-For each separation dimension, ask: "Can the conflicting states exist at different [times/places/conditions/scales]?"
+For each separation dimension, ask: "Can the conflicting states exist at
+different [times/places/conditions/scales]?"
 
 #### Separation in Time
 
@@ -119,7 +152,8 @@ Separation in Scale: Stable interface (API contract), evolving implementation �
 
 ### Step 4: If Separation Fails, Scan the Principles (Reference)
 
-When no separation dimension resolves the contradiction, scan the software-adapted inventive principles for inspiration:
+When no separation dimension resolves the contradiction, scan the
+software-adapted inventive principles for inspiration:
 
 | Principle | Software Pattern |
 | ----------- | ----------------- |
@@ -131,7 +165,8 @@ When no separation dimension resolves the contradiction, scan the software-adapt
 | Dynamization (#15) | Feature flags, runtime configuration, adaptive thresholds |
 | Another Dimension (#17) | Add metadata layer, versioning, event sourcing |
 
-The full 40 principles are reference material; scan only the most applicable ones.
+The full 40 principles are reference material; scan only the most applicable
+ones.
 
 ### Step 5: Resource Analysis
 
@@ -148,18 +183,24 @@ Solution: Encode session in existing auth flow — no new service
 
 ### Step 6: Synthesize and Decide
 
-Combine the separation move with resource reuse into a concrete design decision. Document the contradiction, the separation dimension used, and the resolution.
+Combine the separation move with resource reuse into a concrete design decision.
+Document the contradiction, the separation dimension used, and the resolution.
 
 ## Output Contract
 
 A completed TRIZ analysis produces:
 
-1. **Contradiction Statement** — in the precise template form (Parameter A must be State 1 for Benefit 1 BUT State 2 for Benefit 2)
+1. **Contradiction Statement** — in the precise template form (Parameter A must
+   be State 1 for Benefit 1 BUT State 2 for Benefit 2)
 2. **Ideal Final Result** — what the self-solving outcome looks like
-3. **Separation Attempts** — which dimensions were tried (time, space, condition, scale) and the result
-4. **Principles Scanned** (if separation failed) — which inventive principles were considered
-5. **Resources Used** — what existing capabilities were leveraged before adding new ones
-6. **Resolution** — the concrete design decision that resolves the contradiction without compromise
+3. **Separation Attempts** — which dimensions were tried (time, space,
+   condition, scale) and the result
+4. **Principles Scanned** (if separation failed) — which inventive principles
+   were considered
+5. **Resources Used** — what existing capabilities were leveraged before adding
+   new ones
+6. **Resolution** — the concrete design decision that resolves the contradiction
+   without compromise
 
 ## Anti-Patterns
 

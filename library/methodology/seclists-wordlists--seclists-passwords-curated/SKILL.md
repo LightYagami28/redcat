@@ -9,9 +9,11 @@ description: Top password lists for authorized security testing: common password
 
 ## Description
 
-Top password lists for authorized security testing: common passwords, darkweb leaks, worst passwords. Curated essentials (<10MB).
+Top password lists for authorized security testing: common passwords, darkweb
+leaks, worst passwords. Curated essentials (<10MB).
 
-**Source:** [SecLists/Passwords](https://github.com/danielmiessler/SecLists/tree/master/Passwords)
+**Source:**
+[SecLists/Passwords](https://github.com/danielmiessler/SecLists/tree/master/Passwords)
 **Repository:** <https://github.com/danielmiessler/SecLists>
 **License:** MIT
 
@@ -25,7 +27,8 @@ Use this skill when you need:
 - Brute force testing (authorized)
 - Authentication testing
 
-**⚠️ IMPORTANT:** Only use for authorized security testing, bug bounty programs, CTF competitions, or educational purposes.
+**⚠️ IMPORTANT:** Only use for authorized security testing, bug bounty programs,
+CTF competitions, or educational purposes.
 
 ## Key Files in This Skill
 
@@ -82,7 +85,8 @@ This is a curated subset of SecLists. For the complete collection:
 
 - **Full repository:** <https://github.com/danielmiessler/SecLists>
 - **Size:** 4.5 GB with 6,000+ files
-- **All categories:** Passwords, Usernames, Discovery, Fuzzing, Payloads, Web-Shells, Pattern-Matching, AI, Miscellaneous
+- **All categories:** Passwords, Usernames, Discovery, Fuzzing, Payloads,
+  Web-Shells, Pattern-Matching, AI, Miscellaneous
 
 ---
 

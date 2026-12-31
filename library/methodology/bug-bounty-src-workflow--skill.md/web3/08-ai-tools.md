@@ -128,7 +128,8 @@ Shannon + manual = 4 hours → coverage that takes 2 days manually.
 **WARNINGS:**
 
 - NEVER run on production without explicit written authorization
-- Check program rules: many prohibit automated scanning → instant rejection + ban
+- Check program rules: many prohibit automated scanning → instant rejection +
+  ban
 - Only worth it for targets with max bounty ≥ $5K (costs ~$50)
 - Always verify findings manually before submitting — LLMs can hallucinate
 
@@ -138,13 +139,15 @@ Shannon + manual = 4 hours → coverage that takes 2 days manually.
 
 **Source:** github.com/SanMuzZzZz/LuaN1aoAgent
 **Score:** 90.4% on XBOW Benchmark (beats commercial XBOW at 85%)
-**Architecture:** Causal Graph + Plan-on-Graph (PoG) | P-E-R (Planner-Executor-Reflector)
+**Architecture:** Causal Graph + Plan-on-Graph (PoG) | P-E-R
+(Planner-Executor-Reflector)
 **Cost:** $0.09 median per exploit
 
 ### What Makes LuaN1ao Different
 
 - **Causal Graph:** Every action requires evidence → no hallucinated attacks
-- **Plan-on-Graph:** DAG that rewrites itself mid-test → parallel independent paths
+- **Plan-on-Graph:** DAG that rewrites itself mid-test → parallel independent
+  paths
 - **Reflector:** L1-L4 failure attribution → learns from failures mid-run
 
 ### Evidence Chain Example
@@ -213,7 +216,8 @@ python agent.py \
 ## TOOL 3: CAI FRAMEWORK — OFFENSIVE SECURITY AGENT
 
 **Source:** github.com/aliasrobotics/cai
-**Score:** Top-1 in HTB "Human vs AI" CTF | 3,600× faster than humans in CTF benchmarks
+**Score:** Top-1 in HTB "Human vs AI" CTF | 3,600× faster than humans in CTF
+benchmarks
 **Used at:** HackerOne, Mercado Libre, Ecoforest, MiR Industrial
 
 ### Setup
@@ -337,15 +341,19 @@ python main.py --contract src/Vault.sol --output json > findings.json
 
 ## TOOL 5: HUNTING AI-GENERATED CONTRACTS
 
-**Source:** SolAgent paper (arxiv.org/abs/2601.23009) — AI writes 64% pass@1 vs 25% vanilla Solidity
+**Source:** SolAgent paper (arxiv.org/abs/2601.23009) — AI writes 64% pass@1 vs
+25% vanilla Solidity
 
 ### Why AI-Written Code Is Vulnerable
 
-AI code generators (SolAgent, Copilot, Cursor) pass basic tests but consistently miss:
+AI code generators (SolAgent, Copilot, Cursor) pass basic tests but consistently
+miss:
 
-1. **Cross-function reentrancy** — CEI in function A, shared state with function B
+1. **Cross-function reentrancy** — CEI in function A, shared state with function
+   B
 2. **Off-by-one at boundaries** — tests cover normal range, not boundary+1
-3. **Missing state on error path** — happy path updates state, revert path doesn't
+3. **Missing state on error path** — happy path updates state, revert path
+   doesn't
 4. **Sibling function access control** — one function has guard, sibling doesn't
 5. **Constructor role grants missing** — role defined but never assigned
 

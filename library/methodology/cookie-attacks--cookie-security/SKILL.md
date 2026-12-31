@@ -6,25 +6,50 @@ tags: [worker]
 
 # Cookie Security Testing
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Cookie-based attacks exploit browser cookie handling mechanics to manipulate session state, bypass CSRF protections, or force auth flows through attacker-controlled paths. Leverage gap between how developers expect cookies to behave and how browsers resolve cookie precedence, enforce storage limits, apply SameSite restrictions. Successful exploitation enables session fixation, CSRF token manipulation, auth bypass, persistent denial of service.
+Cookie-based attacks exploit browser cookie handling mechanics to manipulate
+session state, bypass CSRF protections, or force auth flows through
+attacker-controlled paths. Leverage gap between how developers expect cookies to
+behave and how browsers resolve cookie precedence, enforce storage limits, apply
+SameSite restrictions. Successful exploitation enables session fixation, CSRF
+token manipulation, auth bypass, persistent denial of service.
 
 ## Reconnaissance & Detection
 
-- Enumerate all cookies set by app using Caido HTTP history — note `Domain`, `Path`, `SameSite`, `Secure`, `HttpOnly`, `__Host-`/`__Secure-` prefixes for each
-- Identify subdomain attack surface: DNS enumeration for subdomains of target domain, check for XSS on any subdomain, check for dangling CNAME records (subdomain takeover)
-- Test cookie precedence: set cookie with same name from different path or subdomain, observe which value server receives
-- Count cookies per domain in browser DevTools Application tab — note proximity to browser limits (typically 180 cookies, 4KB per cookie)
-- Check for reflected cookie parameters: use Caido ParamFinder to identify query parameters that set `Set-Cookie` headers (cookie bombing surface)
-- Inspect `SameSite` attribute on session and CSRF cookies — `None` (fully cross-site), `Lax` (bypass candidates), `Strict` (limited attack surface)
-- Search JS source for `document.cookie` writes, cookie manipulation libraries (`js-cookie`, `cookie`), feature flag cookies
-- Check if session cookies use `__Host-` prefix (immune to subdomain tossing) or bare names (vulnerable)
-- Classify each cookie by purpose (session / auth / csrf / functional / analytics / marketing) via `cookie.is` lookup — analytics/marketing cookies = low-value targets and often OOS; session/auth/csrf = primary surface. Cookie fingerprint also infers framework + third-party stack. See [cookie-purpose-classification.md](references/cookie-purpose-classification.md).
+- Enumerate all cookies set by app using Caido HTTP history — note `Domain`,
+  `Path`, `SameSite`, `Secure`, `HttpOnly`, `__Host-`/`__Secure-` prefixes for
+  each
+- Identify subdomain attack surface: DNS enumeration for subdomains of target
+  domain, check for XSS on any subdomain, check for dangling CNAME records
+  (subdomain takeover)
+- Test cookie precedence: set cookie with same name from different path or
+  subdomain, observe which value server receives
+- Count cookies per domain in browser DevTools Application tab — note proximity
+  to browser limits (typically 180 cookies, 4KB per cookie)
+- Check for reflected cookie parameters: use Caido ParamFinder to identify query
+  parameters that set `Set-Cookie` headers (cookie bombing surface)
+- Inspect `SameSite` attribute on session and CSRF cookies — `None` (fully
+  cross-site), `Lax` (bypass candidates), `Strict` (limited attack surface)
+- Search JS source for `document.cookie` writes, cookie manipulation libraries
+  (`js-cookie`, `cookie`), feature flag cookies
+- Check if session cookies use `__Host-` prefix (immune to subdomain tossing) or
+  bare names (vulnerable)
+- Classify each cookie by purpose (session / auth / csrf / functional /
+  analytics / marketing) via `cookie.is` lookup — analytics/marketing cookies =
+  low-value targets and often OOS; session/auth/csrf = primary surface. Cookie
+  fingerprint also infers framework + third-party stack. See
+  [cookie-purpose-classification.md](references/cookie-purpose-classification.md).
 
 ## Caido HTTPQL Presets
 
-Pre-imported preset aliases surface this skill's attack surface, detection signals, and exploitability markers in Caido HTTP history. See [references/caido-httpql-presets.md](references/caido-httpql-presets.md) for alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
+Pre-imported preset aliases surface this skill's attack surface, detection
+signals, and exploitability markers in Caido HTTP history. See
+[references/caido-httpql-presets.md](references/caido-httpql-presets.md) for
+alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
 
 ## Exploitation Decision Tree
 
@@ -44,14 +69,32 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 
 ## Methodology
 
-1. **Map cookie landscape** — Capture baseline cookies from app. Document each cookie name, value pattern, Domain, Path, SameSite, Secure, HttpOnly, prefix attributes. Identify which cookies control session state, CSRF protection, feature flags.
-2. **Assess subdomain surface** — Enumerate subdomains via DNS brute-force, certificate transparency logs, historical records. Test each for XSS or takeover potential. Any controllable subdomain enables cookie tossing against parent domain.
-3. **Test cookie tossing** — From controllable subdomain (or XSS context), set cookie with same name as target session/CSRF cookie scoped to parent domain. Verify server receives attacker's cookie value instead of legitimate one.
-4. **Test cookie jar overflow** — Reflected cookie parameter exists → generate requests setting many large cookies. Verify legitimate session cookies evicted and app becomes inaccessible (400 Bad Request or lost session).
-5. **Test path scoping** — Cookies scoped to specific paths → embed path in iframe from same origin and attempt to read cookies via `document.cookie`. Verify path is not a security boundary.
-6. **Test SameSite bypasses** — For each SameSite=Lax cookie, attempt: Lax+POST 2-minute window, method override parameters, redirect chains, popup-based navigation. SameSite=None → confirm Secure flag set (browsers reject None without Secure).
-7. **Chain and escalate** — Combine cookie tossing with CSRF (fixate CSRF token, then forge request), or combine cookie jar overflow with session fixation (evict session, force re-auth through attacker path). Document full chain.
-8. **Document findings** — Record cookie name, attributes, attack technique, PoC, impact. Include screenshots of cookie state before and after attack.
+1. **Map cookie landscape** — Capture baseline cookies from app. Document each
+   cookie name, value pattern, Domain, Path, SameSite, Secure, HttpOnly, prefix
+   attributes. Identify which cookies control session state, CSRF protection,
+   feature flags.
+2. **Assess subdomain surface** — Enumerate subdomains via DNS brute-force,
+   certificate transparency logs, historical records. Test each for XSS or
+   takeover potential. Any controllable subdomain enables cookie tossing against
+   parent domain.
+3. **Test cookie tossing** — From controllable subdomain (or XSS context), set
+   cookie with same name as target session/CSRF cookie scoped to parent domain.
+   Verify server receives attacker's cookie value instead of legitimate one.
+4. **Test cookie jar overflow** — Reflected cookie parameter exists → generate
+   requests setting many large cookies. Verify legitimate session cookies
+   evicted and app becomes inaccessible (400 Bad Request or lost session).
+5. **Test path scoping** — Cookies scoped to specific paths → embed path in
+   iframe from same origin and attempt to read cookies via `document.cookie`.
+   Verify path is not a security boundary.
+6. **Test SameSite bypasses** — For each SameSite=Lax cookie, attempt: Lax+POST
+   2-minute window, method override parameters, redirect chains, popup-based
+   navigation. SameSite=None → confirm Secure flag set (browsers reject None
+   without Secure).
+7. **Chain and escalate** — Combine cookie tossing with CSRF (fixate CSRF token,
+   then forge request), or combine cookie jar overflow with session fixation
+   (evict session, force re-auth through attacker path). Document full chain.
+8. **Document findings** — Record cookie name, attributes, attack technique,
+   PoC, impact. Include screenshots of cookie state before and after attack.
 
 > **Adapt to context.** Methodology = starting framework, not rigid checklist. Target-specific knowledge (architecture, framework, observed behaviour, prior findings) overrides — re-prioritise, skip, or modify techniques. If documented techniques and references yield no results, step back and reason about target: specific tech stack, unusual behaviours observed, untested attack variations applicable to this vuln class. Generate and test those hypotheses before concluding.
 

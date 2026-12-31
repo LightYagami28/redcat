@@ -2,7 +2,8 @@
 
 ## NTLM Relay: Coercion Methods
 
-Relay attacks require forcing a victim machine to authenticate to your listener. Multiple coercion primitives exist:
+Relay attacks require forcing a victim machine to authenticate to your listener.
+Multiple coercion primitives exist:
 
 ### PrinterBug (MS-RPRN SpoolerService)
 
@@ -132,7 +133,9 @@ proxychains smbclient.py DOMAIN/relayed_user@TARGET
 
 ### S4U2Self (User-to-Self)
 
-Service A requests a service ticket to itself on behalf of UserX, even if UserX never authenticates via Kerberos. Requires `TrustedToAuthForDelegation` flag (Protocol Transition).
+Service A requests a service ticket to itself on behalf of UserX, even if UserX
+never authenticates via Kerberos. Requires `TrustedToAuthForDelegation` flag
+(Protocol Transition).
 
 ```
 Flow:
@@ -143,7 +146,9 @@ KDC → Service A: TGS (UserX→ServiceA), with PAC
 
 ### S4U2Proxy (User-to-Proxy)
 
-Service A uses the S4U2Self ticket to request a TGS for UserX to Service B. Requires constrained delegation config pointing to Service B (or RBCD on Service B).
+Service A uses the S4U2Self ticket to request a TGS for UserX to Service B.
+Requires constrained delegation config pointing to Service B (or RBCD on Service
+B).
 
 ```
 Flow:
@@ -202,7 +207,8 @@ getST.py DOMAIN/SVC_ACCOUNT -spn cifs/ALLOWED_TARGET -impersonate administrator 
 
 ## Unconstrained Delegation Abuse
 
-Machine with unconstrained delegation caches any TGT of users authenticating to it. Capture those TGTs via coercion.
+Machine with unconstrained delegation caches any TGT of users authenticating to
+it. Capture those TGTs via coercion.
 
 ```bash
 # Step 1: Find unconstrained delegation machines
@@ -229,7 +235,8 @@ secretsdump.py -k -no-pass DOMAIN/DC$@DC_IP
 
 **DCSync generates:**
 
-- Event 4662 (Object operation) on DC: "Control Access Right" with GUID `{1131f6aa-...}` (DS-Replication-Get-Changes)
+- Event 4662 (Object operation) on DC: "Control Access Right" with GUID
+  `{1131f6aa-...}` (DS-Replication-Get-Changes)
 - Source IP of attacker visible
 - Monitoring via Microsoft Sentinel, Splunk, SIEM
 
@@ -253,7 +260,8 @@ ntdsutil "ac i ntds" "ifm" "create full C:\ntds_snapshot" quit quit
 
 ## Kerberos Time Sync Requirement
 
-Kerberos tolerates max 5-minute clock skew. If clocks diverge, KDC returns `KRB_AP_ERR_SKEW`.
+Kerberos tolerates max 5-minute clock skew. If clocks diverge, KDC returns
+`KRB_AP_ERR_SKEW`.
 
 ```bash
 # Check skew (Linux)

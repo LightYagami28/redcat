@@ -20,7 +20,8 @@ python agent.py persistence
 
 ### `detect_wmiexec_artifacts_evtx(evtx_file)` — Detect WMIExec in event logs
 
-Searches for: Sysmon EID 1 with wmiprvse.exe parent, EID 4624 type 3 logons, EID 7045 service installs.
+Searches for: Sysmon EID 1 with wmiprvse.exe parent, EID 4624 type 3 logons, EID
+7045 service installs.
 
 ### `run_wmiexec_impacket(target, domain, username, command)` — Execute remote command
 
@@ -28,7 +29,8 @@ Uses Impacket wmiexec for authorized penetration testing.
 
 ### `detect_wmi_network_traffic(pcap_file)` — PCAP analysis for WMI
 
-Uses tshark to filter DCOM UUID 4d9f4ab8-7d1c-11cf-861e-0020af6e7c57 and port 135.
+Uses tshark to filter DCOM UUID 4d9f4ab8-7d1c-11cf-861e-0020af6e7c57 and port
+135.
 
 ### `check_wmi_persistence()` — Local WMI subscription audit
 

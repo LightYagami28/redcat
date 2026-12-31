@@ -2,9 +2,14 @@
 
 ## Overview
 
-Rails Ransack exposes powerful filter predicates by default → char-by-char extraction of attributes on associated DB models (password reset tokens, API keys, hashed passwords). Pre-4.0.0 without explicit restriction, attacker traverses associations and exfiltrates column values via boolean inference. P3 (data access); escalates to P1 if yields ATO via token extraction.
+Rails Ransack exposes powerful filter predicates by default → char-by-char
+extraction of attributes on associated DB models (password reset tokens, API
+keys, hashed passwords). Pre-4.0.0 without explicit restriction, attacker
+traverses associations and exfiltrates column values via boolean inference. P3
+(data access); escalates to P1 if yields ATO via token extraction.
 
-**Fixed in Ransack 4.0.0**: requires explicit allowlists via `ransackable_attributes`.
+**Fixed in Ransack 4.0.0**: requires explicit allowlists via
+`ransackable_attributes`.
 
 ## Indicators of Vulnerability
 
@@ -86,7 +91,8 @@ GET /api/v1/users?q[payment_profiles_card_number_start]=4111 HTTP/1.1
 
 ## Validation
 
-**CONFIRM:** `GET /api/v1/users?q[id_eq]=1` → filtered response confirms Ransack active.
+**CONFIRM:** `GET /api/v1/users?q[id_eq]=1` → filtered response confirms Ransack
+active.
 
 **EXPLOIT — ATO:**
 
@@ -121,8 +127,12 @@ end
 
 ## Key Takeaways
 
-- Ransack < 4.0.0 defaults to all attributes/associations searchable — most devs never restrict
-- Test: `q[]` syntax on Rails search endpoints; check `Gemfile.lock` for Ransack version
-- P3 (data exfil) → P1 if password reset tokens / admin creds extractable for ATO
+- Ransack < 4.0.0 defaults to all attributes/associations searchable — most devs
+  never restrict
+- Test: `q[]` syntax on Rails search endpoints; check `Gemfile.lock` for Ransack
+  version
+- P3 (data exfil) → P1 if password reset tokens / admin creds extractable for
+  ATO
 - Boolean extraction across ORMs: Hasura `_like`, Sequelize `$like`
-- Detection: high-volume sequential requests to search endpoints with incrementing prefixes
+- Detection: high-volume sequential requests to search endpoints with
+  incrementing prefixes

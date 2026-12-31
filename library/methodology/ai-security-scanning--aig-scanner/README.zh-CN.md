@@ -2,7 +2,9 @@
 
 [English](./README.md)
 
-通过 OpenClaw 对话直接调用 [A.I.G (AI-Infra-Guard)](https://github.com/Tencent/AI-Infra-Guard/) 的全部扫描能力，无需打开 A.I.G Web UI。
+通过 OpenClaw 对话直接调用 [A.I.G
+(AI-Infra-Guard)](https://github.com/Tencent/AI-Infra-Guard/) 的全部扫描能力，无需打开 A.I.G
+Web UI。
 
 > **前提**：已部署 A.I.G 服务（本机或远程均可）。
 

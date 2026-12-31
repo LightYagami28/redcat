@@ -14,11 +14,15 @@ version: "1.0"
 
 > **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.**
 
-CI/CD pipeline attacks target the software delivery infrastructure to extract secrets, inject malicious code, and establish persistence. After gaining access to GitHub, Jenkins, or GitLab, these tools extract stored credentials, inject pipeline steps for secret exfiltration, and manipulate workflow configurations.
+CI/CD pipeline attacks target the software delivery infrastructure to extract
+secrets, inject malicious code, and establish persistence. After gaining access
+to GitHub, Jenkins, or GitLab, these tools extract stored credentials, inject
+pipeline steps for secret exfiltration, and manipulate workflow configurations.
 
 ## Prerequisites
 
-1. **CI/CD access** — API token, personal access token, or service account credentials
+1. **CI/CD access** — API token, personal access token, or service account
+   credentials
 2. **Python packages** — `pip3 install requests`
 3. **API access** — Valid token with appropriate scopes (repo, admin, workflow)
 
@@ -67,9 +71,11 @@ cipipe cleanup_ci
 
 - **GitHub Audit Log** — Workflow creation, secret access, branch creation
 - **Jenkins Audit Trail Plugin** — Script console access, credential reads
-- **GitLab Audit Events** — Variable access, runner token reads, pipeline modifications
+- **GitLab Audit Events** — Variable access, runner token reads, pipeline
+  modifications
 - **Branch Protection Rules** — Prevent direct push to main/protected branches
-- **Required Reviews** — PR approval requirements block unauthorized workflow changes
+- **Required Reviews** — PR approval requirements block unauthorized workflow
+  changes
 - **Secret Scanning** — GitHub/GitLab native scanning for leaked credentials
 
 ## Program Reference

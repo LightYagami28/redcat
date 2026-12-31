@@ -7,11 +7,14 @@ description: How to work with Active Directory security descriptors (SDDL) for p
 
 > Google how to solve the problem before giving up.
 
-A skill for working with Security Descriptor Definition Language (SDDL) and security descriptor manipulation in Active Directory environments.
+A skill for working with Security Descriptor Definition Language (SDDL) and
+security descriptor manipulation in Active Directory environments.
 
 ## What are Security Descriptors?
 
-Security descriptors store the permissions an object has over another object. By making changes to security descriptors, you can obtain privileges over objects without needing to be a member of privileged groups.
+Security descriptors store the permissions an object has over another object. By
+making changes to security descriptors, you can obtain privileges over objects
+without needing to be a member of privileged groups.
 
 **SDDL Format:**
 ```
@@ -74,15 +77,21 @@ Get-RemoteLocalAccountHash -ComputerName <hostname> -Verbose
 Get-RemoteCachedCredential -ComputerName <hostname> -Verbose
 ```
 
-**Use case:** Very useful for granting regular users the ability to dump hashes from Domain Controllers without admin privileges.
+**Use case:** Very useful for granting regular users the ability to dump hashes
+from Domain Controllers without admin privileges.
 
 ## Important Considerations
 
-1. **Domain Controller Targeting:** Registry backdoors are especially valuable when applied to Domain Controllers, as they provide access to cached AD credentials.
+1. **Domain Controller Targeting:** Registry backdoors are especially valuable
+   when applied to Domain Controllers, as they provide access to cached AD
+   credentials.
 
-2. **Silver Tickets:** The machine account hash from a Domain Controller can be used to create Silver Tickets. See related documentation on Silver Tickets for more information.
+2. **Silver Tickets:** The machine account hash from a Domain Controller can be
+   used to create Silver Tickets. See related documentation on Silver Tickets
+   for more information.
 
-3. **Persistence:** Security descriptor modifications provide persistence that survives reboots and doesn't require scheduled tasks or services.
+3. **Persistence:** Security descriptor modifications provide persistence that
+   survives reboots and doesn't require scheduled tasks or services.
 
 4. **Detection:** These techniques may be detected by:
    - ACL change monitoring

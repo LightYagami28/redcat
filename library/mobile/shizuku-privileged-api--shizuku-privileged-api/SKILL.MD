@@ -7,7 +7,12 @@ description: Use this skill for Android security testing, privilege escalation a
 
 Google how to solve the problem before giving up.
 
-This skill enables Android security testing using Shizuku, an open-source service that spawns a privileged Java process using `app_process` and exposes selected Android system APIs over Binder. The process runs with the same `shell` UID capabilities that ADB uses, allowing actions that normally require `WRITE_SECURE_SETTINGS`, `INSTALL_PACKAGES`, file I/O inside `/data`, etc. — **without rooting the device**.
+This skill enables Android security testing using Shizuku, an open-source
+service that spawns a privileged Java process using `app_process` and exposes
+selected Android system APIs over Binder. The process runs with the same `shell`
+UID capabilities that ADB uses, allowing actions that normally require
+`WRITE_SECURE_SETTINGS`, `INSTALL_PACKAGES`, file I/O inside `/data`, etc. —
+**without rooting the device**.
 
 ## When to Use This Skill
 
@@ -22,7 +27,8 @@ Use this skill when you need to:
 
 ## Starting the Shizuku Service
 
-Shizuku can be started in three ways. Choose the method that matches your access level:
+Shizuku can be started in three ways. Choose the method that matches your access
+level:
 
 ### Method 1: Wireless ADB (Android 11+)
 
@@ -61,11 +67,13 @@ su -c sh /data/adb/shizuku/start.sh
 adb shell dumpsys activity service moe.shizuku.privileged.api | head
 ```
 
-A successful start returns `Running services (1)` with the PID of the privileged process.
+A successful start returns `Running services (1)` with the PID of the privileged
+process.
 
 ## Using Rish for Elevated Shell Access
 
-The Shizuku settings screen exposes **"Use Shizuku in terminal apps"**. Enable it to download *rish* (`/data/local/tmp/rish`).
+The Shizuku settings screen exposes **"Use Shizuku in terminal apps"**. Enable
+it to download *rish* (`/data/local/tmp/rish`).
 
 ### Installing Rish in Termux
 
@@ -96,7 +104,8 @@ ps -A | grep com.facebook.katana
 
 ### Socket and Network Analysis
 
-Enumerate listening sockets and map them to packages (useful for detecting vulnerabilities like CVE-2019-6447):
+Enumerate listening sockets and map them to packages (useful for detecting
+vulnerabilities like CVE-2019-6447):
 
 ```bash
 netstat -tuln
@@ -148,22 +157,29 @@ settings put global adb_enabled 1
 
 ### Detection Vectors
 
-1. **ADB Debugging Required**: Shizuku needs Developer Options → USB/Wireless debugging enabled. Organizations can block this via MDM or `settings put global development_settings_enabled 0`.
+1. **ADB Debugging Required**: Shizuku needs Developer Options → USB/Wireless
+   debugging enabled. Organizations can block this via MDM or `settings put
+   global development_settings_enabled 0`.
 
-2. **Service Registration**: The service registers as `moe.shizuku.privileged.api`. Detection:
+2. **Service Registration**: The service registers as
+   `moe.shizuku.privileged.api`. Detection:
    ```bash
    adb shell service list | grep shizuku
    ```
 
-3. **Capability Limits**: Shizuku is limited to `shell` user capabilities — it is **not root**. Sensitive APIs requiring `system` or `root` remain inaccessible.
+3. **Capability Limits**: Shizuku is limited to `shell` user capabilities — it
+   is **not root**. Sensitive APIs requiring `system` or `root` remain
+   inaccessible.
 
-4. **Session Persistence**: Sessions do **not survive reboot** unless the device is rooted and Shizuku is configured as a startup daemon.
+4. **Session Persistence**: Sessions do **not survive reboot** unless the device
+   is rooted and Shizuku is configured as a startup daemon.
 
 ### Mitigation Strategies
 
 - Disable USB/Wireless debugging on production devices
 - Monitor for Binder services exposing `moe.shizuku.privileged.api`
-- Use SELinux policies (Android enterprise) to block the AIDL interface from unmanaged applications
+- Use SELinux policies (Android enterprise) to block the AIDL interface from
+  unmanaged applications
 
 ## Application Integration
 
@@ -180,18 +196,23 @@ IBinder binder = ShizukuProvider.getBinder();
 IPackageManager pm = IPackageManager.Stub.asInterface(binder);
 ```
 
-From this point, the app can invoke any method the `shell` user may call, such as:
+From this point, the app can invoke any method the `shell` user may call, such
+as:
 
 ```java
 pm.installPackage(new Uri("file:///sdcard/app.apk"), null, 0, null);
 Settings.Global.putInt(resolver, Settings.Global.ADB_ENABLED, 1);
 ```
 
-A curated list of 170+ Shizuku-enabled apps is maintained at [awesome-shizuku](https://github.com/timschneeb/awesome-shizuku).
+A curated list of 170+ Shizuku-enabled apps is maintained at
+[awesome-shizuku](https://github.com/timschneeb/awesome-shizuku).
 
 ## References
 
 - [Shizuku Official Documentation](https://shizuku.rikka.app/)
-- [awesome-shizuku – list of supported apps](https://github.com/timschneeb/awesome-shizuku)
-- [rish shell documentation](https://github.com/RikkaApps/Shizuku/blob/master/RISH.md)
-- [Mobile Hacker Blog – Shizuku: Unlocking Advanced Android Capabilities Without Root](https://www.mobile-hacker.com/2025/07/14/shizuku-unlocking-advanced-android-capabilities-without-root/)
+- [awesome-shizuku – list of supported
+  apps](https://github.com/timschneeb/awesome-shizuku)
+- [rish shell
+  documentation](https://github.com/RikkaApps/Shizuku/blob/master/RISH.md)
+- [Mobile Hacker Blog – Shizuku: Unlocking Advanced Android Capabilities Without
+  Root](https://www.mobile-hacker.com/2025/07/14/shizuku-unlocking-advanced-android-capabilities-without-root/)

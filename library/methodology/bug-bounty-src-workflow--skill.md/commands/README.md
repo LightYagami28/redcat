@@ -14,7 +14,8 @@
 
 ## Recon & Enumeration
 
-`/surface` `/scope-aggregate` `/cloud-recon` `/param-discover` `/secrets-hunt` `/takeover` `/scan-cves` `/bypass-403`
+`/surface` `/scope-aggregate` `/cloud-recon` `/param-discover` `/secrets-hunt`
+`/takeover` `/scan-cves` `/bypass-403`
 
 ## Smart Contract
 
@@ -26,4 +27,5 @@
 
 ## Session & Utility
 
-`/pickup` `/intel` `/chain` `/scope` `/triage` `/remember` `/memory-gc` `/arsenal`
+`/pickup` `/intel` `/chain` `/scope` `/triage` `/remember` `/memory-gc`
+`/arsenal`

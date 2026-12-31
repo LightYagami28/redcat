@@ -2,15 +2,25 @@
 
 ## Problem
 
-Bug bounty programs pay for technology-specific vulnerabilities, not OWASP checklist items. When hunt encounters FusionAuth, Salesforce Aura, GraphQL Yoga, or any unfamiliar technology, specialists default to generic testing. This produces diminishing returns because:
+Bug bounty programs pay for technology-specific vulnerabilities, not OWASP
+checklist items. When hunt encounters FusionAuth, Salesforce Aura, GraphQL Yoga,
+or any unfamiliar technology, specialists default to generic testing. This
+produces diminishing returns because:
 
-1. **Generic tests miss technology-specific attack surface.** FusionAuth has specific admin API at `/api/system-configuration` that generic crawling won't find. Salesforce Aura has `aura.token=undefined` pattern enabling unauthenticated access.
-2. **Single blog post is insufficient.** Full attack surface requires: RFC edge cases vendor mishandled, default-insecure configurations, CVEs patched in prior versions, disclosed reports from other bounty hunters, architectural trust boundaries visible in source code.
+1. **Generic tests miss technology-specific attack surface.** FusionAuth has
+   specific admin API at `/api/system-configuration` that generic crawling won't
+   find. Salesforce Aura has `aura.token=undefined` pattern enabling
+   unauthenticated access.
+2. **Single blog post is insufficient.** Full attack surface requires: RFC edge
+   cases vendor mishandled, default-insecure configurations, CVEs patched in
+   prior versions, disclosed reports from other bounty hunters, architectural
+   trust boundaries visible in source code.
 3. **Specialists can't research and test simultaneously.**
 
 ## Solution
 
-Parallel research across 5 intelligence source types, synthesized into structured technical briefing:
+Parallel research across 5 intelligence source types, synthesized into
+structured technical briefing:
 
 ```
                     ┌─── Exploit Intelligence (CVEs, PoCs, nuclei templates)
@@ -45,12 +55,17 @@ Technology ────────►├─── Vendor Documentation (archite
 
 If multiple lanes flag same attack vector, confidence is high:
 
-- Exploit Intelligence says "CVE-2023-1234 in FusionAuth admin API" + Prior Disclosures says "3 H1 reports about FusionAuth admin API BFLA" → **Proven attack vector. Test it first.**
-- RFC researcher says "OAuth spec requires state parameter" + Vendor docs say "state parameter is optional in configuration" → **Spec violation by design. Test if state validation is enforced.**
+- Exploit Intelligence says "CVE-2023-1234 in FusionAuth admin API" + Prior
+  Disclosures says "3 H1 reports about FusionAuth admin API BFLA" → **Proven
+  attack vector. Test it first.**
+- RFC researcher says "OAuth spec requires state parameter" + Vendor docs say
+  "state parameter is optional in configuration" → **Spec violation by design.
+  Test if state validation is enforced.**
 
 ## When Findings Diverge
 
-If only one lane flags something, it may be novel — elevate single-lane findings with credible sources.
+If only one lane flags something, it may be novel — elevate single-lane findings
+with credible sources.
 
 ## Output Lifecycle
 

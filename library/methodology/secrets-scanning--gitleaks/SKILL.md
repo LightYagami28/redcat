@@ -31,9 +31,12 @@ commits.
 
 - `gitleaks dir <path>` (working tree) / `gitleaks git <repo>` (history).
   (Older syntax: `detect --source`.)
-- `--report-format json --report-path out.json` structured output (also `sarif`).
-- `--log-opts "--all"` scan all refs (history mode); `--no-git` treat as plain files.
-- `-c gitleaks.toml` custom rules/allowlist; `--redact` redact secrets in output.
+- `--report-format json --report-path out.json` structured output (also
+  `sarif`).
+- `--log-opts "--all"` scan all refs (history mode); `--no-git` treat as plain
+  files.
+- `-c gitleaks.toml` custom rules/allowlist; `--redact` redact secrets in
+  output.
 - `--exit-code 0` to keep the pipeline going when leaks are found.
 
 ## Safe invocation
@@ -52,7 +55,8 @@ gitleaks dir /path/to/repo --report-format json \
 ## Evidence to capture
 
 - Per-leak: rule id, file, line, commit, author, and the **redacted** match.
-- Map to CWE-798 (hardcoded credentials); cross-check trufflehog for live-verified hits.
+- Map to CWE-798 (hardcoded credentials); cross-check trufflehog for
+  live-verified hits.
 
 ## Scope & rate caveats
 

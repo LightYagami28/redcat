@@ -7,33 +7,51 @@ description: Risk-based prioritisation of confirmed attack paths. Combines explo
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-Consume the attack-path graph + the client-supplied business-tier map and emit a single ranked list of paths the org should remediate first. Mounted onto cloud-agent task #7.
+Consume the attack-path graph + the client-supplied business-tier map and emit a
+single ranked list of paths the org should remediate first. Mounted onto
+cloud-agent task #7.
 
 ## Trigger
 
-Cron daily after `attack-path-stitcher` (task #6) completes. Also event-fires when a new `validated/*.json` is written with `nvd.score >= 9.0`.
+Cron daily after `attack-path-stitcher` (task #6) completes. Also event-fires
+when a new `validated/*.json` is written with `nvd.score >= 9.0`.
 
 ## Workflow
 
 1. **Load inputs.**
-   - `artifacts/attack-paths.json` — graph from task #6. Split into `confirmed_paths` (RFP-grade) and `inferred_paths` (topology/supply-chain).
-   - `business-tier-map.csv` — client-supplied asset → tier. Search order: `{OUTPUT_DIR}/business-tier-map.csv` → `projects/rfp-3.3/schemas/business-tier-map.csv`.
+   - `artifacts/attack-paths.json` — graph from task #6. Split into
+     `confirmed_paths` (RFP-grade) and `inferred_paths` (topology/supply-chain).
+   - `business-tier-map.csv` — client-supplied asset → tier. Search order:
+     `{OUTPUT_DIR}/business-tier-map.csv` →
+     `projects/rfp-3.3/schemas/business-tier-map.csv`.
 2. **Score each `confirmed_paths` entry.**
-   - `feasibility` = product of every edge's `feasibility` along the path. For confirmed paths this is always 1.0.
+   - `feasibility` = product of every edge's `feasibility` along the path. For
+     confirmed paths this is always 1.0.
    - `technical_severity` = `max_cvss_along_path / 10`.
-   - `business_impact` = tier weight of the *destination* (crown_jewel = 1.0 by definition).
+   - `business_impact` = tier weight of the *destination* (crown_jewel = 1.0 by
+     definition).
    - `entry_exposure` = 1.0 if entry node is `external: true`, else 0.5.
-   - **Final score** = `feasibility × technical_severity × business_impact × entry_exposure`.
-3. **Score each single-asset validated finding** that does not sit on a confirmed path. Same formula; `feasibility = 1.0`, `business_impact` = asset's own tier weight, hop count = 1.
-4. **Score each `inferred_paths` entry**, but cap their bucket placement at `theoretical` regardless of numeric score. Inferred paths NEVER reach `immediate` / `short_term` / `medium_term` — RFP §3.3 requires "confirmed", and inferred paths are evidence-deficient by construction.
-5. **Sort descending.** Stable tie-break order: max CVSS desc → hop count asc → finding age desc (newer first).
+   - **Final score** = `feasibility × technical_severity × business_impact ×
+     entry_exposure`.
+3. **Score each single-asset validated finding** that does not sit on a
+   confirmed path. Same formula; `feasibility = 1.0`, `business_impact` =
+   asset's own tier weight, hop count = 1.
+4. **Score each `inferred_paths` entry**, but cap their bucket placement at
+   `theoretical` regardless of numeric score. Inferred paths NEVER reach
+   `immediate` / `short_term` / `medium_term` — RFP §3.3 requires "confirmed",
+   and inferred paths are evidence-deficient by construction.
+5. **Sort descending.** Stable tie-break order: max CVSS desc → hop count asc →
+   finding age desc (newer first).
 6. **Bucket into roadmap tiers.**
    - `immediate` (0-7 days): confirmed AND score ≥ 0.6
    - `short_term` (7-30 days): confirmed AND 0.3 ≤ score < 0.6
    - `medium_term` (30-90 days): confirmed AND 0.1 ≤ score < 0.3
    - `monitor`: confirmed AND score < 0.1
-   - `theoretical` (track-only): any path with `path_class != "confirmed"`. Surfaced in board reports but excluded from the remediation SLA roadmap.
-7. **Write outputs** to `artifacts/attack-paths-ranked.json` + `attack-paths-ranked.md`. Each row carries `path_class` so downstream consumers can filter.
+   - `theoretical` (track-only): any path with `path_class != "confirmed"`.
+     Surfaced in board reports but excluded from the remediation SLA roadmap.
+7. **Write outputs** to `artifacts/attack-paths-ranked.json` +
+   `attack-paths-ranked.md`. Each row carries `path_class` so downstream
+   consumers can filter.
 
 ## Tier weights
 
@@ -45,7 +63,9 @@ Cron daily after `attack-path-stitcher` (task #6) completes. Also event-fires wh
 | `dev` | 0.20 |
 | `unknown` | 0.30 |
 
-The `unknown` weight is deliberately above `support` to bias toward investigating un-mapped assets — they often turn out to be high-tier once discovered.
+The `unknown` weight is deliberately above `support` to bias toward
+investigating un-mapped assets — they often turn out to be high-tier once
+discovered.
 
 ## Output
 
@@ -97,27 +117,47 @@ The `unknown` weight is deliberately above `support` to bias toward investigatin
 
 ## Remediation focus
 
-For each ranked path, pick a single `remediation_focus` asset — the one whose patch breaks the chain at the lowest cost:
+For each ranked path, pick a single `remediation_focus` asset — the one whose
+patch breaks the chain at the lowest cost:
 
-- **If any edge has feasibility < 1.0** → focus on that edge's *source* asset. The weakest pivot is the attacker's cheapest hop; hardening it eliminates the easiest entry.
-- **If every edge is feasibility 1.0** (fully confirmed chain) → focus on the path's **entry asset** (`hops[0]`). Patching the externally-reachable foothold breaks every downstream hop and is the cheapest patch surface operationally.
+- **If any edge has feasibility < 1.0** → focus on that edge's *source* asset.
+  The weakest pivot is the attacker's cheapest hop; hardening it eliminates the
+  easiest entry.
+- **If every edge is feasibility 1.0** (fully confirmed chain) → focus on the
+  path's **entry asset** (`hops[0]`). Patching the externally-reachable foothold
+  breaks every downstream hop and is the cheapest patch surface operationally.
 
-This rule yields a single deterministic asset id per path. The previous "edge contribution formula" was deprecated — on uniformly-confirmed chains every edge has identical contribution, which gives no useful signal.
+This rule yields a single deterministic asset id per path. The previous "edge
+contribution formula" was deprecated — on uniformly-confirmed chains every edge
+has identical contribution, which gives no useful signal.
 
 ## Rules
 
-1. **Always derive from `attack-paths.json`.** Do not re-derive feasibility / CVSS — those are already validated by upstream tasks.
-2. **`business-tier-map.csv` is authoritative.** If an asset is missing from the map, use `unknown` tier weight + flag `unmapped_assets[]` at the top of the JSON output.
-3. **Stable rank for stable input.** Re-running on identical input must produce byte-identical output.
-4. **No new findings.** Prioritisation never creates findings; it only re-orders.
-5. **Bucket thresholds are config.** The 0.6/0.3/0.1 cuts can be overridden via `--thresholds` argument when running on a client with different remediation cadences. Default values match the Transilience report's "Immediate / Short-term / Medium-term" labels.
+1. **Always derive from `attack-paths.json`.** Do not re-derive feasibility /
+   CVSS — those are already validated by upstream tasks.
+2. **`business-tier-map.csv` is authoritative.** If an asset is missing from the
+   map, use `unknown` tier weight + flag `unmapped_assets[]` at the top of the
+   JSON output.
+3. **Stable rank for stable input.** Re-running on identical input must produce
+   byte-identical output.
+4. **No new findings.** Prioritisation never creates findings; it only
+   re-orders.
+5. **Bucket thresholds are config.** The 0.6/0.3/0.1 cuts can be overridden via
+   `--thresholds` argument when running on a client with different remediation
+   cadences. Default values match the Transilience report's "Immediate /
+   Short-term / Medium-term" labels.
 
 ## Implementation
 
-The scoring is implemented deterministically by `tools/risk-prioritise.py` (not delegated to an LLM agent), to satisfy Rule 3 (stable rank for stable input). The tool reads `artifacts/attack-paths.json` and writes the two output files. Override the tier weights or bucket thresholds with `--tier-weights` / `--thresholds` JSON arguments — recorded in the output for audit.
+The scoring is implemented deterministically by `tools/risk-prioritise.py` (not
+delegated to an LLM agent), to satisfy Rule 3 (stable rank for stable input).
+The tool reads `artifacts/attack-paths.json` and writes the two output files.
+Override the tier weights or bucket thresholds with `--tier-weights` /
+`--thresholds` JSON arguments — recorded in the output for audit.
 
 ## References
 
 - `reference/scoring-formula.md` — worked example + edge-case behaviour.
-- `projects/rfp-3.3/schemas/business-tier-map.csv` — input schema and example rows.
+- `projects/rfp-3.3/schemas/business-tier-map.csv` — input schema and example
+  rows.
 - `tools/risk-prioritise.py` — deterministic implementation.

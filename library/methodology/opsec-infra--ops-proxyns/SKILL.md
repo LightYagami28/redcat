@@ -10,7 +10,10 @@ tags: [ops, proxyns, redteam, infrastructure]
 
 # OPS-PROXYNS — Kernel-Level Proxy / OPSEC Protection
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Why proxy-ns Over proxychains
 
@@ -23,7 +26,9 @@ tags: [ops, proxyns, redteam, infrastructure]
 | IPv6 leak | Common | Blocked |
 | All traffic types | TCP only | TCP+UDP+DNS+ICMP |
 
-proxy-ns uses Linux **network namespaces** to route ALL traffic from a process through a Tor proxy. The application has no way to detect or bypass it — it sees only the Tor exit node's IP.
+proxy-ns uses Linux **network namespaces** to route ALL traffic from a process
+through a Tor proxy. The application has no way to detect or bypass it — it sees
+only the Tor exit node's IP.
 
 ---
 
@@ -298,8 +303,13 @@ All tests verify proxy readiness.
 
 ## Pitfalls
 
-- **Proxy not rotating** — if the same IP is used for all requests, rate limiting and IP bans are inevitable. Verify rotation is actually working.
-- **Proxy logs containing credentials** — HTTP proxies log full request URLs. Ensure proxy logs are sanitized before sharing.
-- **DNS leaks through proxy** — some proxy configurations leak DNS. Test with `dnsleaktest.com`-equivalent before running sensitive operations.
-- **Proxy chain latency** — multi-hop proxy chains add latency that breaks timing-based attacks. Test throughput before running time-sensitive probes.
-- **SOCKS vs HTTP proxy confusion** — SOCKS5 proxies tunnel TCP; HTTP proxies only tunnel HTTP. Use the right proxy for the protocol.
+- **Proxy not rotating** — if the same IP is used for all requests, rate
+  limiting and IP bans are inevitable. Verify rotation is actually working.
+- **Proxy logs containing credentials** — HTTP proxies log full request URLs.
+  Ensure proxy logs are sanitized before sharing.
+- **DNS leaks through proxy** — some proxy configurations leak DNS. Test with
+  `dnsleaktest.com`-equivalent before running sensitive operations.
+- **Proxy chain latency** — multi-hop proxy chains add latency that breaks
+  timing-based attacks. Test throughput before running time-sensitive probes.
+- **SOCKS vs HTTP proxy confusion** — SOCKS5 proxies tunnel TCP; HTTP proxies
+  only tunnel HTTP. Use the right proxy for the protocol.

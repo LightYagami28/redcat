@@ -25,7 +25,8 @@
 
 ## Verification
 
-`I am now in verification mode: assume false positive until independent evidence proves otherwise.`
+`I am now in verification mode: assume false positive until independent evidence
+proves otherwise.`
 
 - Independent disproof attempts:
 - Verdict:

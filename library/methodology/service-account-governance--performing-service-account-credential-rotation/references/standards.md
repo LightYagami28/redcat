@@ -10,7 +10,8 @@
 
 ### PCI DSS v4.0
 
-- 8.3.9: Passwords/passphrases for application and system accounts changed periodically (at least every 90 days)
+- 8.3.9: Passwords/passphrases for application and system accounts changed
+  periodically (at least every 90 days)
 - 8.6.1: Interactive use of system and application accounts managed
 - 8.6.3: Passwords for application and system accounts protected against misuse
 

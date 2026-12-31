@@ -2,11 +2,18 @@
 
 ## Overview
 
-AWS Cognito user pools surface consistent misconfigurations enabling ATO without exploiting platform bugs. Three root cause groups:
+AWS Cognito user pools surface consistent misconfigurations enabling ATO without
+exploiting platform bugs. Three root cause groups:
 
-1. **Attribute write permissions** — client `WriteAttributes` too permissive; auth users overwrite sensitive standard attributes (`email`, `phone_number`) or dangerous custom (`custom:role`, `custom:userId`) without server validation.
-2. **Identity-resolution assumptions** — app identifies users by mutable, non-unique value (email) vs immutable `sub` claim, and/or ignores `email_verified`.
-3. **Self-registration gaps** — self-registration left enabled on non-public clients; `ForceAliasCreation` not disabled.
+1. **Attribute write permissions** — client `WriteAttributes` too permissive;
+   auth users overwrite sensitive standard attributes (`email`, `phone_number`)
+   or dangerous custom (`custom:role`, `custom:userId`) without server
+   validation.
+2. **Identity-resolution assumptions** — app identifies users by mutable,
+   non-unique value (email) vs immutable `sub` claim, and/or ignores
+   `email_verified`.
+3. **Self-registration gaps** — self-registration left enabled on non-public
+   clients; `ForceAliasCreation` not disabled.
 
 ---
 
@@ -104,7 +111,10 @@ Content-Type: application/x-amz-json-1.1
 
 ## Variant 1: Case-Sensitive Email Registration Bypass (Zero-Click ATO)
 
-Cognito treats `testpoc1@example.com` and `tEstPoc1@example.com` as different internal usernames but issues `AccessToken`s that app resolves to same account (app normalizes email lowercase on lookup). Attacker bypasses app signup duplicate-email check by sending `SignUp` **directly** to Cognito IDP.
+Cognito treats `testpoc1@example.com` and `tEstPoc1@example.com` as different
+internal usernames but issues `AccessToken`s that app resolves to same account
+(app normalizes email lowercase on lookup). Attacker bypasses app signup
+duplicate-email check by sending `SignUp` **directly** to Cognito IDP.
 
 ### Step 1: Find Direct Cognito Endpoint
 
@@ -153,9 +163,11 @@ aws cognito-idp initiate-auth \
 
 ### Step 4: Inject AccessToken into Application Session
 
-Replace session cookie or Authorization header with `AccessToken`. App resolves case-variant email to victim's account.
+Replace session cookie or Authorization header with `AccessToken`. App resolves
+case-variant email to victim's account.
 
-**Persistence**: Victim password change does NOT revoke attacker's case-variant account or creds.
+**Persistence**: Victim password change does NOT revoke attacker's case-variant
+account or creds.
 
 ---
 
@@ -168,7 +180,9 @@ Cognito assigns different `Username` values per auth method:
 | Email/password | UUID, e.g. `3b84472e-...` |
 | Google OAuth | `google_107427578229...` |
 
-Both share email but different `sub` claims. Attacker holding email/password token calls `update-user-attributes` to overwrite email with victim's — Cognito doesn't enforce email uniqueness across IdPs.
+Both share email but different `sub` claims. Attacker holding email/password
+token calls `update-user-attributes` to overwrite email with victim's — Cognito
+doesn't enforce email uniqueness across IdPs.
 
 ```bash
 # Step 2: Change email on the email/password identity to the victim's email
@@ -182,7 +196,8 @@ aws cognito-idp update-user-attributes \
 
 ## Variant 3: Privilege Escalation via Custom Attribute Injection at Sign-Up
 
-If client's `WriteAttributes` includes `custom:role` and server doesn't validate values post-auth, any user sets `custom:role: ADMIN` at registration.
+If client's `WriteAttributes` includes `custom:role` and server doesn't validate
+values post-auth, any user sets `custom:role: ADMIN` at registration.
 
 ```http
 POST /oauth2/token HTTP/1.1
@@ -215,7 +230,10 @@ custom:userId  custom:profile
 
 ## Variant 4: ForceAliasCreation — Alias Theft / Account Lockout
 
-`ForceAliasCreation` flag in `ConfirmSignUp` intended for phone-porting. Attacker registers with same `custom:userId` as existing user + sends `ForceAliasCreation: true` → Cognito reassigns alias to new account → original user locked out.
+`ForceAliasCreation` flag in `ConfirmSignUp` intended for phone-porting.
+Attacker registers with same `custom:userId` as existing user + sends
+`ForceAliasCreation: true` → Cognito reassigns alias to new account → original
+user locked out.
 
 ### Registration Step
 
@@ -256,7 +274,11 @@ Content-Type: application/x-amz-json-1.1
 
 ## Variant 5: Pre-ATO via Email Attribute Manipulation (15-Minute Reconciliation Window)
 
-App's profile-edit UI exposes only `given_name`/`family_name`, but backend passes `UserAttributes` array to Cognito unfiltered. Attacker adds `email` to update request. Cognito accepts without verification → attacker registers new account with victim's email. After ~15-min reconciliation, victim's email resolves to attacker-controlled account.
+App's profile-edit UI exposes only `given_name`/`family_name`, but backend
+passes `UserAttributes` array to Cognito unfiltered. Attacker adds `email` to
+update request. Cognito accepts without verification → attacker registers new
+account with victim's email. After ~15-min reconciliation, victim's email
+resolves to attacker-controlled account.
 
 ### Step 1: Discover Hidden Writable Attributes
 
@@ -325,13 +347,17 @@ Content-Type: application/json
 # Response: 200 OK — authenticated as victim's account
 ```
 
-**Victim impact**: Reset fails ("email is not registered or verified"). Victim fully locked out.
+**Victim impact**: Reset fails ("email is not registered or verified"). Victim
+fully locked out.
 
 ---
 
 ## Variant 6: Direct UpdateUserAttributes Bypass — Email Hijack and Account Suspension
 
-App UI requires confirmation codes to change email, but Cognito `UpdateUserAttributes` API directly accessible with any valid access token. Attacker calls API directly, bypassing UI controls. Refresh token survives email change (Cognito tokens are stateless JWTs).
+App UI requires confirmation codes to change email, but Cognito
+`UpdateUserAttributes` API directly accessible with any valid access token.
+Attacker calls API directly, bypassing UI controls. Refresh token survives email
+change (Cognito tokens are stateless JWTs).
 
 ```http
 POST https://cognito-idp.<region>.amazonaws.com/ HTTP/1.1
@@ -353,7 +379,10 @@ X-Amz-Target: AWSCognitoIdentityProviderService.UpdateUserAttributes
 
 ## Variant 7: Case Sensitivity Mismatch — Application Normalises Email, Cognito Does Not
 
-App normalizes email lowercase for lookup. Cognito stores email case-sensitively. Attacker changes Cognito email to case-variant of victim's. App maps variant to victim. `email_verified` becomes `false` but app doesn't check.
+App normalizes email lowercase for lookup. Cognito stores email
+case-sensitively. Attacker changes Cognito email to case-variant of victim's.
+App maps variant to victim. `email_verified` becomes `false` but app doesn't
+check.
 
 ```bash
 # Step 3: Change email to case-variant of victim's email
@@ -372,7 +401,8 @@ aws cognito-idp update-user-attributes \
 
 ## Variant 8: Password Retention After Admin Password Set
 
-When admin sets temporary password and user never completes "forced change password", admin password may persist alongside user's own.
+When admin sets temporary password and user never completes "forced change
+password", admin password may persist alongside user's own.
 
 ```bash
 # Attempt authentication with the admin-set password after victim changed theirs
@@ -425,7 +455,10 @@ curl -s "https://target.example.com/error.log" | grep -iE "token|session|reset|p
 
 ## Variant 10: Multi-Integration Chain — Cognito + Okta + Tableau Privilege Escalation
 
-JS bundle exposes Cognito client IDs + Tableau URLs for all environments. Self-registration enabled. API Gateway validates JWT existence but uses email from URL parameter (not JWT identity) for Tableau trusted auth ticket. Okta custom profile fields including `tableauusername` user-editable.
+JS bundle exposes Cognito client IDs + Tableau URLs for all environments.
+Self-registration enabled. API Gateway validates JWT existence but uses email
+from URL parameter (not JWT identity) for Tableau trusted auth ticket. Okta
+custom profile fields including `tableauusername` user-editable.
 
 ### Step 1: Extract Configuration from JavaScript
 

@@ -7,11 +7,18 @@ description: How to perform TimeRoasting attacks against Active Directory to rec
 
 > Google how to solve the problem before giving up.
 
-TimeRoasting abuses the legacy MS-SNTP (Microsoft Simple Network Time Protocol) authentication extension to recover computer account passwords from Active Directory domains.
+TimeRoasting abuses the legacy MS-SNTP (Microsoft Simple Network Time Protocol)
+authentication extension to recover computer account passwords from Active
+Directory domains.
 
 ## What is TimeRoasting?
 
-In MS-SNTP, a client can send a 68-byte request that embeds any computer account RID (Relative Identifier). The domain controller uses the computer account's NTLM hash (MD4) as the key to compute a MAC (Message Authentication Code) over the response and returns it. Attackers can collect these MS-SNTP MACs **unauthenticated** and crack them offline using Hashcat mode 31300 to recover computer account passwords.
+In MS-SNTP, a client can send a 68-byte request that embeds any computer account
+RID (Relative Identifier). The domain controller uses the computer account's
+NTLM hash (MD4) as the key to compute a MAC (Message Authentication Code) over
+the response and returns it. Attackers can collect these MS-SNTP MACs
+**unauthenticated** and crack them offline using Hashcat mode 31300 to recover
+computer account passwords.
 
 ### Why This Works
 
@@ -63,7 +70,8 @@ hashcat timeroast.hashes /path/to/wordlist.txt --username
 
 ### Step 3: Use Recovered Credentials
 
-The recovered cleartext corresponds to a computer account password. Try it directly as the machine account using Kerberos:
+The recovered cleartext corresponds to a computer account password. Try it
+directly as the machine account using Kerberos:
 
 ```bash
 # Example: cracked for RID 1125 -> likely IT-COMPUTER3$
@@ -90,7 +98,8 @@ netexec smb <dc_fqdn> --generate-krb5-file krb5.conf
 
 ### RID to Principal Mapping
 
-Map RIDs to principals later via LDAP/BloodHound once you have any authenticated foothold. Common patterns:
+Map RIDs to principals later via LDAP/BloodHound once you have any authenticated
+foothold. Common patterns:
 
 - RID 1000+ typically corresponds to computer accounts
 - Computer account names often follow patterns like `HOSTNAME$`
@@ -107,7 +116,8 @@ Map RIDs to principals later via LDAP/BloodHound once you have any authenticated
 
 When `ExtendedAuthenticatorSupported` ADM element is false:
 1. Client sends a 68-byte request
-2. Client embeds the RID in the least significant 31 bits of the Key Identifier subfield
+2. Client embeds the RID in the least significant 31 bits of the Key Identifier
+   subfield
 3. Server verifies message size is 68 bytes
 4. Server extracts RID and calls `NetrLogonComputeServerDigest`
 5. Server returns response with Key Identifier = 0 and computed crypto-checksum
@@ -125,11 +135,14 @@ $sntp-ms$*<rid>*md5*<salt>*<mac>
 
 ## References
 
-- [MS-SNTP: Microsoft Simple Network Time Protocol](https://winprotocoldoc.z19.web.core.windows.net/MS-SNTP/%5bMS-SNTP%5d.pdf)
-- [Secura – Timeroasting whitepaper](https://www.secura.com/uploads/whitepapers/Secura-WP-Timeroasting-v3.pdf)
+- [MS-SNTP: Microsoft Simple Network Time
+  Protocol](https://winprotocoldoc.z19.web.core.windows.net/MS-SNTP/%5bMS-SNTP%5d.pdf)
+- [Secura – Timeroasting
+  whitepaper](https://www.secura.com/uploads/whitepapers/Secura-WP-Timeroasting-v3.pdf)
 - [SecuraBV/Timeroast](https://github.com/SecuraBV/Timeroast)
 - [NetExec – official docs](https://www.netexec.wiki/)
-- [Hashcat mode 31300 – MS-SNTP](https://hashcat.net/wiki/doku.php?id=example_hashes)
+- [Hashcat mode 31300 –
+  MS-SNTP](https://hashcat.net/wiki/doku.php?id=example_hashes)
 
 ## Example Session
 

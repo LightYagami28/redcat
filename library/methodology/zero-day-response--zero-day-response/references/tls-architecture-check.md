@@ -1,6 +1,8 @@
 # TLS Architecture Pre-Check
 
-Before asserting any attack path involving session token theft or credential harvesting via the compromised perimeter device, first validate the TLS architecture of the traffic path.
+Before asserting any attack path involving session token theft or credential
+harvesting via the compromised perimeter device, first validate the TLS
+architecture of the traffic path.
 
 | Question | If YES | If NO |
 | --- | --- | --- |
@@ -10,15 +12,21 @@ Before asserting any attack path involving session token theft or credential har
 
 ## Okta Session Token Theft — Specific Analysis
 
-Okta enforces HTTPS with HSTS. Okta session tokens are not accessible at a compromised firewall unless SSL inspection is active on Okta traffic.
+Okta enforces HTTPS with HSTS. Okta session tokens are not accessible at a
+compromised firewall unless SSL inspection is active on Okta traffic.
 
 Valid theft vectors at the firewall (without SSL inspection):
 
-- DNS hijacking: redirect Okta DNS resolution to attacker-controlled server (requires attacker controls DNS resolver or DNS cache on a reachable device)
-- ARP/routing manipulation to redirect Okta-bound traffic through attacker-controlled host
+- DNS hijacking: redirect Okta DNS resolution to attacker-controlled server
+  (requires attacker controls DNS resolver or DNS cache on a reachable device)
+- ARP/routing manipulation to redirect Okta-bound traffic through
+  attacker-controlled host
 
 Invalid theft vector at the firewall (without SSL inspection):
 
-- "Firewall reads Okta session tokens from HTTPS egress" — tokens are encrypted; this assertion must not be made unless SSL inspection is confirmed.
+- "Firewall reads Okta session tokens from HTTPS egress" — tokens are encrypted;
+  this assertion must not be made unless SSL inspection is confirmed.
 
-Assess SSL inspection status as a prerequisite before including Okta credential theft in the attack path. Mark as `TLS_ARCHITECTURE_UNVERIFIED` if SSL inspection status is unknown.
+Assess SSL inspection status as a prerequisite before including Okta credential
+theft in the attack path. Mark as `TLS_ARCHITECTURE_UNVERIFIED` if SSL
+inspection status is unknown.

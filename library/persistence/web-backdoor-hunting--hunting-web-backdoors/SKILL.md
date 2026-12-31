@@ -6,7 +6,10 @@ verified: 2026-07-27
 
 # Hunting Web Backdoors
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 This is not a vulnerability audit. You are looking for code an attacker
 **already planted** — a webshell, a one-line eval backdoor, a fake plugin, a
@@ -24,7 +27,8 @@ work is the discrimination.
 - A web server is suspected or confirmed compromised and you need every shell
 - Cleaning a hacked WordPress, Magento, Joomla, or custom PHP site
 - Vetting a downloaded plugin, theme, or codebase before deploying it
-- A file contains `eval`, `assert`, or `system` on decoded or request-derived input
+- A file contains `eval`, `assert`, or `system` on decoded or request-derived
+  input
 - Triaging a web root full of unfamiliar PHP for planted malice
 
 ## When NOT to Use

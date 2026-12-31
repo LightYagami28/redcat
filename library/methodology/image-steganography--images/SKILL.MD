@@ -7,7 +7,8 @@ description: Analyze images for hidden data using steganography techniques. Use 
 
 **Google how to solve the problem before giving up.**
 
-A systematic approach to finding hidden data in image files, optimized for CTF challenges and forensic analysis.
+A systematic approach to finding hidden data in image files, optimized for CTF
+challenges and forensic analysis.
 
 ## Quick Triage Workflow
 

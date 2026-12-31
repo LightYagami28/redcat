@@ -57,7 +57,8 @@ for _, tt := range tests {
 }
 ```
 
-Tip: any shared global (env vars, temp dirs, time, net ports) can break parallelism.
+Tip: any shared global (env vars, temp dirs, time, net ports) can break
+parallelism.
 
 ## Determinism checklist
 

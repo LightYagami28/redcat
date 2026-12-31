@@ -16,7 +16,8 @@ assignees: shuvonsec
 
 ## Why is it a false positive?
 
-<!-- What made this come back N/A? CSP blocked it? Own data only? DNS-only SSRF? -->
+<!-- What made this come back N/A? CSP blocked it? Own data only? DNS-only SSRF?
+-->
 
 ## Program / Context
 
@@ -24,4 +25,5 @@ assignees: shuvonsec
 
 ## Kill Signal
 
-<!-- What observable signal should we add to the kill-signal table to prevent this in future? -->
+<!-- What observable signal should we add to the kill-signal table to prevent
+this in future? -->

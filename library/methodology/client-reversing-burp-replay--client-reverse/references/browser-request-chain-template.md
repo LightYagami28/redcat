@@ -1,6 +1,7 @@
 # Browser Request Chain Template
 
-Use this template for browser-side sign, token, anti-bot, worker, wasm, cookie-hop, and replay tasks.
+Use this template for browser-side sign, token, anti-bot, worker, wasm,
+cookie-hop, and replay tasks.
 
 ## Template
 

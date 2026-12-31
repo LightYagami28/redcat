@@ -2,26 +2,40 @@
 
 ## Overview
 
-Session invalidation enforced only at request/response layer. Persistent connections (WebSocket, long-polling, SSE) continue receiving pushed data after invalidation — server only checks session on new requests, not push channel.
+Session invalidation enforced only at request/response layer. Persistent
+connections (WebSocket, long-polling, SSE) continue receiving pushed data after
+invalidation — server only checks session on new requests, not push channel.
 
-Exploit: establish authenticated connection → trigger invalidation → keep open → receive data indefinitely.
+Exploit: establish authenticated connection → trigger invalidation → keep open →
+receive data indefinitely.
 
 ## Indicators of Vulnerability
 
-- App uses WebSockets, long-polling, SSE, or custom binary protocol for real-time updates
-- Session invalidation signalled to client via message (e.g., `session_expired`) rather than enforced server-side on push channel
-- Server revokes access only when client actively makes new RPC/HTTP request, not when passively receiving pushed data
-- Official/reference client immediately closes connection on receiving invalidation signal — masking underlying server-side gap
-- Custom/instrumented clients that ignore invalidation signal can continue receiving pushed data
+- App uses WebSockets, long-polling, SSE, or custom binary protocol for
+  real-time updates
+- Session invalidation signalled to client via message (e.g., `session_expired`)
+  rather than enforced server-side on push channel
+- Server revokes access only when client actively makes new RPC/HTTP request,
+  not when passively receiving pushed data
+- Official/reference client immediately closes connection on receiving
+  invalidation signal — masking underlying server-side gap
+- Custom/instrumented clients that ignore invalidation signal can continue
+  receiving pushed data
 
 ## Exploitation Methodology
 
-1. **Establish authenticated persistent connection** — Connect via WebSocket/long-poll/SSE using valid credentials. Confirm real-time updates arriving.
-2. **Subscribe to target data channels** — Join channels, rooms, subscriptions, feeds of interest.
-3. **Trigger session invalidation** — Explicit logout, password change, credential rotation, admin session revocation, account deletion.
-4. **Ignore invalidation signal** — When server sends invalidation message, do not close connection. Suppress built-in handler in custom client.
+1. **Establish authenticated persistent connection** — Connect via
+   WebSocket/long-poll/SSE using valid credentials. Confirm real-time updates
+   arriving.
+2. **Subscribe to target data channels** — Join channels, rooms, subscriptions,
+   feeds of interest.
+3. **Trigger session invalidation** — Explicit logout, password change,
+   credential rotation, admin session revocation, account deletion.
+4. **Ignore invalidation signal** — When server sends invalidation message, do
+   not close connection. Suppress built-in handler in custom client.
 5. **Continue receiving pushed data** — Passively collect updates.
-6. **Document data received** — Log message content, sender IDs, timestamps, channel metadata.
+6. **Document data received** — Log message content, sender IDs, timestamps,
+   channel metadata.
 
 ## Example Requests and Responses
 
@@ -117,20 +131,35 @@ Vulnerable:
 
 ## Validation
 
-- After triggering session invalidation, confirm revocation by attempting new authenticated request → 401.
-- On original persistent connection (no new requests), confirm pushed updates continue with full data content.
+- After triggering session invalidation, confirm revocation by attempting new
+  authenticated request → 401.
+- On original persistent connection (no new requests), confirm pushed updates
+  continue with full data content.
 - Log received messages with content, sender IDs, timestamps, channel metadata.
-- Show which data types affected (group messages, notifications, feeds) to characterize blast radius.
+- Show which data types affected (group messages, notifications, feeds) to
+  characterize blast radius.
 
 ## Key Takeaways
 
-- Session invalidation relying solely on client making new request is incomplete — server-side push channels must also terminate when session invalidated.
-- Sending invalidation signal ≠ enforcing invalidation server-side: attacker-controlled client ignores any signal.
-- Official client behaviour (closing obediently on signal) masks this bug class — requires testing with custom/instrumented clients bypassing built-in handlers.
-- When auditing WebSocket/long-poll/SSE/streaming: verify session termination enforced on server's push channel, not only on new request handlers.
-- Fix must be server-side: stop pushing data to connections associated with invalidated sessions regardless of client behaviour.
-- New streaming features added without inheriting existing session enforcement logic from core framework are high-risk.
+- Session invalidation relying solely on client making new request is incomplete
+  — server-side push channels must also terminate when session invalidated.
+- Sending invalidation signal ≠ enforcing invalidation server-side:
+  attacker-controlled client ignores any signal.
+- Official client behaviour (closing obediently on signal) masks this bug class
+  — requires testing with custom/instrumented clients bypassing built-in
+  handlers.
+- When auditing WebSocket/long-poll/SSE/streaming: verify session termination
+  enforced on server's push channel, not only on new request handlers.
+- Fix must be server-side: stop pushing data to connections associated with
+  invalidated sessions regardless of client behaviour.
+- New streaming features added without inheriting existing session enforcement
+  logic from core framework are high-risk.
 
 ## Real-World Example
 
-Telegram's MTProto: after `auth.logOut`, server continued pushing `UpdateNewChannelMessage` on existing TCP connection if client ignored `updatesTooLong` signal. Official Telegram clients always close on `updatesTooLong` — masked vulnerability. Custom client via Telethon could suppress handler and receive live channel/supergroup messages indefinitely after logout. Fixed server-side.
+Telegram's MTProto: after `auth.logOut`, server continued pushing
+`UpdateNewChannelMessage` on existing TCP connection if client ignored
+`updatesTooLong` signal. Official Telegram clients always close on
+`updatesTooLong` — masked vulnerability. Custom client via Telethon could
+suppress handler and receive live channel/supergroup messages indefinitely after
+logout. Fixed server-side.

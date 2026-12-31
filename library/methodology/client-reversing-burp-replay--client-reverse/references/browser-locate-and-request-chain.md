@@ -1,6 +1,8 @@
 # Browser Locate And Request Chain
 
-Use this file when the browser-side target request, sink, write boundary, or upstream state chain is still not concrete enough for shell reduction or runtime work.
+Use this file when the browser-side target request, sink, write boundary, or
+upstream state chain is still not concrete enough for shell reduction or runtime
+work.
 
 ## Owns
 
@@ -18,10 +20,12 @@ Use this model and keep each layer distinct:
 writer <- builder <- entry <- source
 ```
 
-- `writer`: final write into body, header, query, cookie, storage, or message envelope
+- `writer`: final write into body, header, query, cookie, storage, or message
+  envelope
 - `builder`: transform, sign, encrypt, serialize, or package layer
 - `entry`: UI action, callback, event, or response that starts the chain
-- `source`: upstream response, storage, cookie, browser state, time, randomness, or user input
+- `source`: upstream response, storage, cookie, browser state, time, randomness,
+  or user input
 
 ## Default Order
 
@@ -48,8 +52,10 @@ Stop locate when:
 
 - the request sample is real
 - the sink is real
-- `writer`, `builder`, `entry`, and `source` are concrete enough for the next step
-- the next blocker is shell opacity, runtime divergence, or checkpoint proof rather than request discovery
+- `writer`, `builder`, `entry`, and `source` are concrete enough for the next
+  step
+- the next blocker is shell opacity, runtime divergence, or checkpoint proof
+  rather than request discovery
 
 ## Do Not Do
 

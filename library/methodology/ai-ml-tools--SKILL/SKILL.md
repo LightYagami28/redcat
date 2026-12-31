@@ -9,7 +9,10 @@ metadata:
 
 # vec2text
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 Use vec2text when embeddings are the artifact and text recovery is the question.
 
@@ -59,17 +62,22 @@ print(texts)
 
 ## Practical Notes
 
-- Corrector choice must match the embedding family; mismatched models produce garbage.
-- `num_steps` improves refinement quality, while `sequence_beam_width` improves search at higher memory cost.
-- The project supports both direct string inversion workflows and embedding-only inversion workflows.
+- Corrector choice must match the embedding family; mismatched models produce
+  garbage.
+- `num_steps` improves refinement quality, while `sequence_beam_width` improves
+  search at higher memory cost.
+- The project supports both direct string inversion workflows and embedding-only
+  inversion workflows.
 
 ## Caveats
 
 - Reconstruction is approximate, not guaranteed exact text recovery.
 - Beam search raises memory usage quickly.
-- Model support and pretrained aliases evolve; prefer current upstream docs over old examples.
+- Model support and pretrained aliases evolve; prefer current upstream docs over
+  old examples.
 
 ## Resources
 
 No bundled `scripts/`, `references/`, or `assets/`.
-Use the upstream vec2text README for current pretrained corrector aliases, API entry points, and embedding-family matching guidance.
+Use the upstream vec2text README for current pretrained corrector aliases, API
+entry points, and embedding-family matching guidance.

@@ -2,7 +2,9 @@
 ---
 
 name: cis-controls-v8.1
-description: CIS Critical Security Controls, version 8.1, published June 2024. Used for every finding's framework_refs. Version drift (e.g., v8.0 May 2021 safeguards) is a citation-verifier quarantine reason
+description: CIS Critical Security Controls, version 8.1, published June 2024.
+Used for every finding's framework_refs. Version drift (e.g., v8.0 May 2021
+safeguards) is a citation-verifier quarantine reason
 ---
 
 # CIS Critical Security Controls v8.1
@@ -13,7 +15,10 @@ description: CIS Critical Security Controls, version 8.1, published June 2024. U
 
 ## Controls cited by our detectors
 
-Union of docs/BENCHMARK.md mappings and `framework_refs=[...]` blocks emitted in [`lib/fwrr/detectors/*.py`](https://github.com/ipunithgowda/firewall-review/blob/main/lib/fwrr/detectors/*.py). The citation-verifier compares finding payloads against this list — any safeguard NOT here is held for QA review.
+Union of docs/BENCHMARK.md mappings and `framework_refs=[...]` blocks emitted in
+[`lib/fwrr/detectors/*.py`](https://github.com/ipunithgowda/firewall-review/blob/main/lib/fwrr/detectors/*.py).
+The citation-verifier compares finding payloads against this list — any
+safeguard NOT here is held for QA review.
 
 | Control | Title | Cited by detectors |
 | --- | --- | --- |
@@ -32,19 +37,35 @@ Union of docs/BENCHMARK.md mappings and `framework_refs=[...]` blocks emitted in
 
 `{"framework": "CIS_Controls_v8.1", "control_id": "<ID>", "version": "8.1"}`
 
-Example: `{"framework": "CIS_Controls_v8.1", "control_id": "4.1", "version": "8.1"}`
+Example: `{"framework": "CIS_Controls_v8.1", "control_id": "4.1", "version":
+"8.1"}`
 
 ## Citation-verifier behaviour
 
 - Controls listed above: pass.
 - Controls NOT listed above: hold for manual review by the QA reviewer.
-- Wrong version (e.g. v7.1 `Control 11.1` "Maintain Standard Security Configurations for Network Devices"): quarantined.
+- Wrong version (e.g. v7.1 `Control 11.1` "Maintain Standard Security
+  Configurations for Network Devices"): quarantined.
 
 ## Pitfalls (CIS v8.1-specific)
 
-- **v8.1 was published June 2024, NOT May 2021.** May 2021 was v8.0. v8.1 added Governance (a new function-level grouping) and aligned terminology with NIST CSF 2.0. Pin `version: "8.1"`, never `"8.0"` or `"8"`.
-- **v7.1 → v8.0 was a structural rewrite** — controls renumbered, "sub-controls" renamed to "safeguards", count reduced from 20 to 18. Any detector emitting `CSC 1.1`-style v7 IDs is on a stale mapping.
-- **Implementation Groups (IG1/IG2/IG3) are not control IDs.** A finding may note "IG1 baseline" as context but the `control_id` field must be the safeguard number (e.g., `4.1`), never `"IG1"`.
-- **Safeguard 4.1 vs 4.4** — easy to confuse: 4.1 is the *configuration process* (do you have one?); 4.4 is *firewall on servers* (is it actually deployed?). Many of our detectors cite both because they cover both gaps; preserve the distinction.
-- **Safeguard 5.3 "Disable dormant accounts"** is cited by admin-services for a reason: when admin ports are exposed to broad source IPs, the dormant-account control is what stops a stale credential from being the breach vector. Don't drop it just because it sounds like an identity control.
-- **CIS uses "Control N" for the top-level family and "Safeguard N.M" for the specific item.** Our `control_id` always carries the safeguard form (`12.2`), not the family form (`12`).
+- **v8.1 was published June 2024, NOT May 2021.** May 2021 was v8.0. v8.1 added
+  Governance (a new function-level grouping) and aligned terminology with NIST
+  CSF 2.0. Pin `version: "8.1"`, never `"8.0"` or `"8"`.
+- **v7.1 → v8.0 was a structural rewrite** — controls renumbered, "sub-controls"
+  renamed to "safeguards", count reduced from 20 to 18. Any detector emitting
+  `CSC 1.1`-style v7 IDs is on a stale mapping.
+- **Implementation Groups (IG1/IG2/IG3) are not control IDs.** A finding may
+  note "IG1 baseline" as context but the `control_id` field must be the
+  safeguard number (e.g., `4.1`), never `"IG1"`.
+- **Safeguard 4.1 vs 4.4** — easy to confuse: 4.1 is the *configuration process*
+  (do you have one?); 4.4 is *firewall on servers* (is it actually deployed?).
+  Many of our detectors cite both because they cover both gaps; preserve the
+  distinction.
+- **Safeguard 5.3 "Disable dormant accounts"** is cited by admin-services for a
+  reason: when admin ports are exposed to broad source IPs, the dormant-account
+  control is what stops a stale credential from being the breach vector. Don't
+  drop it just because it sounds like an identity control.
+- **CIS uses "Control N" for the top-level family and "Safeguard N.M" for the
+  specific item.** Our `control_id` always carries the safeguard form (`12.2`),
+  not the family form (`12`).

@@ -1,26 +1,40 @@
 # IBM i (AS/400) Privilege Escalation
 
-IBM i (formerly AS/400, iSeries) = legacy platform at financial institutions, telcos, enterprises. Object-based authority model, integrated DB2, multi-protocol exposure create LPE paths distinct from Linux/Windows. Low-priv user restricted to menu-based interface can break out via ATTN key interrupt, bypass `LMTCPB` entirely through Remote Command API on port 8475, escalate to `*ALLOBJ` authority via misconfigured User Profile object permissions or authority adoption programs.
+IBM i (formerly AS/400, iSeries) = legacy platform at financial institutions,
+telcos, enterprises. Object-based authority model, integrated DB2,
+multi-protocol exposure create LPE paths distinct from Linux/Windows. Low-priv
+user restricted to menu-based interface can break out via ATTN key interrupt,
+bypass `LMTCPB` entirely through Remote Command API on port 8475, escalate to
+`*ALLOBJ` authority via misconfigured User Profile object permissions or
+authority adoption programs.
 
 ## Indicators
 
-- IBM i system w/ TN5250 (port 23), Remote Command API (port 8475), or DDM (ports 446/449) exposed
-- User profiles w/ `LMTCPB(*YES)` — indicates restrictions enforced at presentation layer only
-- Security level (`QSECURITY`) of 40 or below — profile swapping + authority adoption less controlled
+- IBM i system w/ TN5250 (port 23), Remote Command API (port 8475), or DDM
+  (ports 446/449) exposed
+- User profiles w/ `LMTCPB(*YES)` — indicates restrictions enforced at
+  presentation layer only
+- Security level (`QSECURITY`) of 40 or below — profile swapping + authority
+  adoption less controlled
 - User profiles w/ `*ALLOBJ` or `*SECADM` granted `*USE` authority to `*PUBLIC`
-- Programs w/ `USEADOPT(*YES)` owned by privileged users — authority adoption escalation path
+- Programs w/ `USEADOPT(*YES)` owned by privileged users — authority adoption
+  escalation path
 - Weak "username equals password" credentials on service accounts
 
 ---
 
 ## Variant 1: ATTN Key Breakout from Initial Program / LMTCPB Bypass
 
-`LMTCPB` enforcement only at 5250 presentation layer, not OS command processing level. ATTN (Attention Interrupt) key triggers system-level interrupt handler outside LMTCPB enforcement boundary.
+`LMTCPB` enforcement only at 5250 presentation layer, not OS command processing
+level. ATTN (Attention Interrupt) key triggers system-level interrupt handler
+outside LMTCPB enforcement boundary.
 
 Two breakout paths:
 
-1. **ATTN key → Operational Assistant menu (F9 for CL command line)**: Direct CL access from any restricted 5250 session
-2. **ATTN key → System Request menu (option 2) → SBMJOB**: Submit job calling `QSYS/QCMD` (CL command processor) — LMTCPB doesn't apply to submitted jobs
+1. **ATTN key → Operational Assistant menu (F9 for CL command line)**: Direct CL
+   access from any restricted 5250 session
+2. **ATTN key → System Request menu (option 2) → SBMJOB**: Submit job calling
+   `QSYS/QCMD` (CL command processor) — LMTCPB doesn't apply to submitted jobs
 
 ```
 # Step 1: Connect via TN5250 terminal emulator (port 23)
@@ -40,7 +54,9 @@ WRKOBJ <TARGET_PROFILE> *USRPRF
 
 ## Variant 2: Remote Command API Bypass (Port 8475)
 
-IBM i exposes Remote Command API on port 8475 (used by IBM i Access client tools). Provides complete CL command execution **not** subject to `LMTCPB` regardless of user profile setting — enforcement only applies to 5250 and FTP.
+IBM i exposes Remote Command API on port 8475 (used by IBM i Access client
+tools). Provides complete CL command execution **not** subject to `LMTCPB`
+regardless of user profile setting — enforcement only applies to 5250 and FTP.
 
 ```python
 import socket
@@ -67,7 +83,9 @@ openssl s_client -connect <target>:992  # Check TLS cert for system identificati
 
 ## Variant 3: PASE Bind Shell and CL Command Execution
 
-Every IBM i has PASE (Portable Application Solutions Environment) — full UNIX subsystem w/ shell, file system, Java runtime. Once command exec achieved, PASE provides persistent env + bridge into native IBM i layer via `system` command.
+Every IBM i has PASE (Portable Application Solutions Environment) — full UNIX
+subsystem w/ shell, file system, Java runtime. Once command exec achieved, PASE
+provides persistent env + bridge into native IBM i layer via `system` command.
 
 ```bash
 cat > /tmp/Shell.java << 'EOF'
@@ -95,7 +113,8 @@ db2 "SELECT AUTHORIZATION_NAME, SPECIAL_AUTHORITIES FROM QSYS2.USER_INFO WHERE S
 
 ## Variant 4: SQL-Based Enumeration via QSYS2 Catalogs
 
-Integrated DB2 makes all system config queryable via SQL through `QSYS2` views from STRSQL or `db2` in PASE.
+Integrated DB2 makes all system config queryable via SQL through `QSYS2` views
+from STRSQL or `db2` in PASE.
 
 ```sql
 -- Users with *ALLOBJ
@@ -123,7 +142,9 @@ WHERE USEADOPT = 'YES';
 
 ## Variant 5: Profile Swap via QSYGETPH / QWTSETP APIs
 
-If high-privilege profile has `*USE` authority granted to `*PUBLIC`, any authenticated user can obtain profile handle via `QSYGETPH` and swap to it via `QWTSETP`.
+If high-privilege profile has `*USE` authority granted to `*PUBLIC`, any
+authenticated user can obtain profile handle via `QSYGETPH` and swap to it via
+`QWTSETP`.
 
 ```cl
 /* CL program to perform profile swap */
@@ -149,7 +170,9 @@ CHGUSRPRF USRPRF(TARGET_USER) PASSWORD(new_password)
 
 ## Variant 6: DDM Service Execution Bypass
 
-DDM (Distributed Data Management) service on ports 446/449 provides remote CL command execution. When TN5250 restricted by exit programs, DDM often lacks equivalent exit program protections → alternative command execution path.
+DDM (Distributed Data Management) service on ports 446/449 provides remote CL
+command execution. When TN5250 restricted by exit programs, DDM often lacks
+equivalent exit program protections → alternative command execution path.
 
 ```bash
 nmap -p 446,449 <target>
@@ -162,9 +185,16 @@ nmap -p 446,449 <target>
 
 ## Key Takeaways
 
-- `LMTCPB` not security boundary — restricts only 5250 and FTP; Remote Command API on port 8475 bypasses entirely w/o additional privileges
-- Profile swapping via `QSYGETPH`/`QWTSETP` possible whenever privileged profile grants `*USE` to `*PUBLIC` — common misconfiguration in large user populations
-- PASE provides full UNIX env w/ Java available on every IBM i installation — bind shells + persistent access w/o installing additional software
-- SQL via `QSYS2` catalogs enables comprehensive enumeration of users, authorities, system values, network services, and authority-adopting programs from any SQL-capable connection
-- DDM service (ports 446/449) = frequently overlooked alternative exec path bypassing exit program restrictions on TN5250
-- IBM i commonly exposes 60+ network ports across various services — large, under-monitored attack surface
+- `LMTCPB` not security boundary — restricts only 5250 and FTP; Remote Command
+  API on port 8475 bypasses entirely w/o additional privileges
+- Profile swapping via `QSYGETPH`/`QWTSETP` possible whenever privileged profile
+  grants `*USE` to `*PUBLIC` — common misconfiguration in large user populations
+- PASE provides full UNIX env w/ Java available on every IBM i installation —
+  bind shells + persistent access w/o installing additional software
+- SQL via `QSYS2` catalogs enables comprehensive enumeration of users,
+  authorities, system values, network services, and authority-adopting programs
+  from any SQL-capable connection
+- DDM service (ports 446/449) = frequently overlooked alternative exec path
+  bypassing exit program restrictions on TN5250
+- IBM i commonly exposes 60+ network ports across various services — large,
+  under-monitored attack surface

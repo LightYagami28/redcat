@@ -6,7 +6,10 @@ verified: 2026-07-28
 
 # Auditing Code for Vulnerabilities
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 Finding real bugs in source code is a different job from running a scanner. A
 scanner matches patterns; an auditor builds a model of what the code is
@@ -23,9 +26,12 @@ breaks. This skill is the methodology for the second job.
 
 ## When NOT to Use
 
-- **Black-box testing of a running app** — use `testing-web-applications` or `testing-apis`
-- **A PHP codebase specifically** (type juggling, unserialize/phar POP chains, php:// wrappers) — this methodology plus `auditing-php-applications`
-- **Hunting a planted webshell or backdoor** rather than a vulnerability — use `hunting-web-backdoors`
+- **Black-box testing of a running app** — use `testing-web-applications` or
+  `testing-apis`
+- **A PHP codebase specifically** (type juggling, unserialize/phar POP chains,
+  php:// wrappers) — this methodology plus `auditing-php-applications`
+- **Hunting a planted webshell or backdoor** rather than a vulnerability — use
+  `hunting-web-backdoors`
 - **Binary-only targets** — use `analyzing-binaries`
 - **Dependency and build-pipeline risk** — use `auditing-supply-chain`
 - **Cryptographic construction review** — use `reviewing-cryptography`
@@ -267,5 +273,6 @@ achieve is the most damaging artifact you can produce.
 
 - `references/bug-class-checklist.md` — per-language hunting checklists
 - `reporting-security-findings` — severity scoring and write-up format
-- OWASP Application Security Verification Standard (ASVS) for requirement-driven review
+- OWASP Application Security Verification Standard (ASVS) for requirement-driven
+  review
 - CWE Top 25 and the CWE hierarchy for classification

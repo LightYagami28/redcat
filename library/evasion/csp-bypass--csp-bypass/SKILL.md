@@ -8,22 +8,37 @@ tags: [worker]
 
 > **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.**
 
-CSP bypass techniques for turning HTML or JS injection into full script execution when strict CSP blocks inline or external scripts. Even with hardened `script-src`, misconfigs in whitelisted domains, directive construction, framework gadgets, browser quirks create exploitable paths.
+CSP bypass techniques for turning HTML or JS injection into full script
+execution when strict CSP blocks inline or external scripts. Even with hardened
+`script-src`, misconfigs in whitelisted domains, directive construction,
+framework gadgets, browser quirks create exploitable paths.
 
 ## Reconnaissance & Detection
 
-- Capture `Content-Security-Policy` and `Content-Security-Policy-Report-Only` headers (`Report-Only` does not block — still exploitable as test target)
-- Check for CSP in `<meta http-equiv="Content-Security-Policy">` tags in `<head>` (injectable; cannot set `frame-ancestors`)
-- Parse `script-src` (or `default-src` if absent); list whitelisted domains, nonces, hashes, keywords (`'unsafe-inline'`, `'unsafe-eval'`, `'strict-dynamic'`)
-- Use **cspbypass.com** — paste full CSP to auto-match known JSONP and gadget endpoints from renniepak dataset
-- Use **CSP Evaluator** (`csp-evaluator.withgoogle.com`) to flag structural weaknesses
-- Look for user-controlled params reflected in `report-uri` directive values — semicolon injection surface
-- Check whether `object-src` is present; absence defaults to `*` (allows `<object>`/`<embed>` from any origin)
-- Verify if nonces are static/predictable or `element.nonce` readable from inline scripts
+- Capture `Content-Security-Policy` and `Content-Security-Policy-Report-Only`
+  headers (`Report-Only` does not block — still exploitable as test target)
+- Check for CSP in `<meta http-equiv="Content-Security-Policy">` tags in
+  `<head>` (injectable; cannot set `frame-ancestors`)
+- Parse `script-src` (or `default-src` if absent); list whitelisted domains,
+  nonces, hashes, keywords (`'unsafe-inline'`, `'unsafe-eval'`,
+  `'strict-dynamic'`)
+- Use **cspbypass.com** — paste full CSP to auto-match known JSONP and gadget
+  endpoints from renniepak dataset
+- Use **CSP Evaluator** (`csp-evaluator.withgoogle.com`) to flag structural
+  weaknesses
+- Look for user-controlled params reflected in `report-uri` directive values —
+  semicolon injection surface
+- Check whether `object-src` is present; absence defaults to `*` (allows
+  `<object>`/`<embed>` from any origin)
+- Verify if nonces are static/predictable or `element.nonce` readable from
+  inline scripts
 
 ## Caido HTTPQL Presets
 
-Pre-imported preset aliases surface this skill's attack surface, detection signals, and exploitability markers in Caido HTTP history. See [references/caido-httpql-presets.md](references/caido-httpql-presets.md) for alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
+Pre-imported preset aliases surface this skill's attack surface, detection
+signals, and exploitability markers in Caido HTTP history. See
+[references/caido-httpql-presets.md](references/caido-httpql-presets.md) for
+alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
 
 ## Exploitation Decision Tree
 
@@ -53,13 +68,27 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 
 ## Methodology
 
-1. **Extract and parse CSP**: Capture headers and meta tags; identify `script-src`, `object-src`, `connect-src`, `report-uri` directive values; note keywords and whitelisted domains
-2. **Check trivial bypasses first**: `'unsafe-inline'` present → inline scripts execute; `data:` in `script-src` → `<script src="data:,alert(1)">"`; `object-src` missing → `<object data="...">` injection
-3. **Match whitelisted domains to gadgets**: Run CSP through cspbypass.com; cross-reference [csp-bypass-gadget-reference-catalog.md](references/csp-bypass-gadget-reference-catalog.md); prioritize JSONP (widest coverage) then AngularJS gadgets
-4. **Test policy structure**: Check if `report-uri` reflects params (inject `;script-src-elem *`); check if CSP in `<meta>` tag (inject override tag); check for CRLF injection on same origin
-5. **Exploit nonce or directive weaknesses**: If nonce-based CSP, test DOM-based nonce theft (`element.nonce`) and MathML namespace leak; if `strict-dynamic` absent, check nonce + allowlist bypass via Angular carriers
-6. **Demonstrate impact**: Progress from `alert(document.domain)` → cookie exfiltration → authenticated action (CSRF token extraction + email change) to prove P2/P1 severity
-7. **Document PoC**: Record full CSP header, browser version, injection payload, bypass technique used, JS executed in victim context
+1. **Extract and parse CSP**: Capture headers and meta tags; identify
+   `script-src`, `object-src`, `connect-src`, `report-uri` directive values;
+   note keywords and whitelisted domains
+2. **Check trivial bypasses first**: `'unsafe-inline'` present → inline scripts
+   execute; `data:` in `script-src` → `<script src="data:,alert(1)">"`;
+   `object-src` missing → `<object data="...">` injection
+3. **Match whitelisted domains to gadgets**: Run CSP through cspbypass.com;
+   cross-reference
+   [csp-bypass-gadget-reference-catalog.md](references/csp-bypass-gadget-reference-catalog.md);
+   prioritize JSONP (widest coverage) then AngularJS gadgets
+4. **Test policy structure**: Check if `report-uri` reflects params (inject
+   `;script-src-elem *`); check if CSP in `<meta>` tag (inject override tag);
+   check for CRLF injection on same origin
+5. **Exploit nonce or directive weaknesses**: If nonce-based CSP, test DOM-based
+   nonce theft (`element.nonce`) and MathML namespace leak; if `strict-dynamic`
+   absent, check nonce + allowlist bypass via Angular carriers
+6. **Demonstrate impact**: Progress from `alert(document.domain)` → cookie
+   exfiltration → authenticated action (CSRF token extraction + email change) to
+   prove P2/P1 severity
+7. **Document PoC**: Record full CSP header, browser version, injection payload,
+   bypass technique used, JS executed in victim context
 
 > **Adapt to context.** Methodology is preferred starting framework, not rigid checklist. With target-specific knowledge — architecture, framework, observed behaviour, prior findings — re-prioritise, skip irrelevant steps, modify techniques. If documented techniques yield no results, step back and reason: target's tech stack, observed unusual behaviours, untested attack variations for this vuln class. Generate and test those hypotheses before concluding.
 
@@ -134,4 +163,5 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 
 ## Cross-References
 
-- [`poc-testing`](../poc-testing/SKILL.md) — host importable JS for `script-src 'unsafe-inline'` bypass, JSONP gadget, nonce-stealing page.
+- [`poc-testing`](../poc-testing/SKILL.md) — host importable JS for `script-src
+  'unsafe-inline'` bypass, JSONP gadget, nonce-stealing page.

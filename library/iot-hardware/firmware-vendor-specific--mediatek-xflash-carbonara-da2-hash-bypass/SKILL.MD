@@ -9,7 +9,9 @@ description: MediaTek XFlash Carbonara DA2 hash bypass exploit for firmware anal
 
 ## What This Skill Does
 
-This skill helps security researchers understand, detect, and safely test for the Carbonara vulnerability in MediaTek XFlash Download Agents. It covers the exploit mechanics, detection methods, and hardening recommendations.
+This skill helps security researchers understand, detect, and safely test for
+the Carbonara vulnerability in MediaTek XFlash Download Agents. It covers the
+exploit mechanics, detection methods, and hardening recommendations.
 
 ## When to Use This Skill
 
@@ -26,23 +28,34 @@ This skill helps security researchers understand, detect, and safely test for th
 BootROM/Preloader → DA1 (signed) → DA2 (USB, integrity-checked) → Payload
 ```
 
-- **DA1**: Signed/loaded by BootROM. When Download Agent Authorization (DAA) is enabled, only signed DA1 runs.
-- **DA2**: Sent over USB. DA1 receives size, load address, and SHA-256, then hashes received DA2 and compares to expected hash stored in RAM.
-- **Weakness**: Unpatched loaders don't sanitize DA2 load address/size, keeping the expected hash writable in memory.
+- **DA1**: Signed/loaded by BootROM. When Download Agent Authorization (DAA) is
+  enabled, only signed DA1 runs.
+- **DA2**: Sent over USB. DA1 receives size, load address, and SHA-256, then
+  hashes received DA2 and compares to expected hash stored in RAM.
+- **Weakness**: Unpatched loaders don't sanitize DA2 load address/size, keeping
+  the expected hash writable in memory.
 
 ## Carbonara Exploit Flow
 
 ### The "Two BOOT_TO" Trick
 
-1. **First `BOOT_TO`**: Enter DA1→DA2 staging flow. DA1 allocates memory, prepares DRAM, and exposes the expected-hash buffer in RAM.
+1. **First `BOOT_TO`**: Enter DA1→DA2 staging flow. DA1 allocates memory,
+   prepares DRAM, and exposes the expected-hash buffer in RAM.
 
-2. **Hash-slot overwrite**: Send a payload that scans DA1 memory for the stored DA2-expected hash and overwrites it with SHA-256 of the attacker-modified DA2. This leverages user-controlled load address to write where the hash resides.
+2. **Hash-slot overwrite**: Send a payload that scans DA1 memory for the stored
+   DA2-expected hash and overwrites it with SHA-256 of the attacker-modified
+   DA2. This leverages user-controlled load address to write where the hash
+   resides.
 
-3. **Second `BOOT_TO` + digest**: Trigger another `BOOT_TO` with patched DA2 metadata and send the raw 32-byte digest matching the modified DA2. DA1 recomputes SHA-256, compares against the patched expected hash, and jumps into attacker code.
+3. **Second `BOOT_TO` + digest**: Trigger another `BOOT_TO` with patched DA2
+   metadata and send the raw 32-byte digest matching the modified DA2. DA1
+   recomputes SHA-256, compares against the patched expected hash, and jumps
+   into attacker code.
 
 ### Why This Works
 
-Because load address/size are attacker-controlled, the same primitive can write anywhere in memory (not just the hash buffer), enabling:
+Because load address/size are attacker-controlled, the same primitive can write
+anywhere in memory (not just the hash buffer), enabling:
 - Early-boot implants
 - Secure-boot bypass helpers
 - Malicious rootkits
@@ -71,7 +84,8 @@ Because load address/size are attacker-controlled, the same primitive can write 
 # Old DAs expose writable hash slots and remain exploitable
 ```
 
-**V5 vs V6**: Some V6 (XML) loaders still accept user-supplied addresses; newer V6 binaries usually enforce fixed address and are immune unless downgraded.
+**V5 vs V6**: Some V6 (XML) loaders still accept user-supplied addresses; newer
+V6 binaries usually enforce fixed address and are immune unless downgraded.
 
 ## Minimal PoC Pattern (mtkclient-style)
 
@@ -98,7 +112,8 @@ if self.xsend(self.Cmd.BOOT_TO):
 
 ## Post-Carbonara: heapb8 Vulnerability
 
-MediaTek patched Carbonara, but a newer vulnerability **heapb8** targets the DA2 USB file download handler on patched V6 loaders:
+MediaTek patched Carbonara, but a newer vulnerability **heapb8** targets the DA2
+USB file download handler on patched V6 loaders:
 
 - Gives code execution even when `boot_to` is hardened
 - Abuses heap overflow during chunked file transfers
@@ -126,7 +141,8 @@ Devices are mitigated when:
 2. **Validate BOOT_TO parameters**: bounds checking + authenticity of DA2
 3. **Hardcode DA2 load address** to prevent arbitrary writes
 4. **Keep hash immutable** in memory
-5. **Close only the hash patch without bounding the load** still leaves arbitrary write risk
+5. **Close only the hash patch without bounding the load** still leaves
+   arbitrary write risk
 
 ## Research Workflow
 
@@ -161,14 +177,19 @@ mtkclient --info
 
 ## References
 
-- [Carbonara: The MediaTek exploit nobody served](https://shomy.is-a.dev/blog/article/serving-carbonara)
-- [Carbonara exploit documentation](https://shomy.is-a.dev/penumbra/Mediatek/Exploits/Carbonara)
-- [Penumbra Carbonara source code](https://github.com/shomykohai/penumbra/blob/main/core/src/exploit/carbonara.rs)
-- [heapb8: exploiting patched V6 Download Agents](https://blog.r0rt1z2.com/posts/exploiting-mediatek-datwo/)
+- [Carbonara: The MediaTek exploit nobody
+  served](https://shomy.is-a.dev/blog/article/serving-carbonara)
+- [Carbonara exploit
+  documentation](https://shomy.is-a.dev/penumbra/Mediatek/Exploits/Carbonara)
+- [Penumbra Carbonara source
+  code](https://github.com/shomykohai/penumbra/blob/main/core/src/exploit/carbonara.rs)
+- [heapb8: exploiting patched V6 Download
+  Agents](https://blog.r0rt1z2.com/posts/exploiting-mediatek-datwo/)
 
 ## Important Notes
 
 - **Legal**: Only test on devices you own or have explicit authorization to test
 - **Safety**: Pre-OS exploits can brick devices; proceed with caution
 - **Disclosure**: Follow responsible disclosure practices for vulnerabilities
-- **Updates**: MediaTek regularly patches these vulnerabilities; check for latest DA versions
+- **Updates**: MediaTek regularly patches these vulnerabilities; check for
+  latest DA versions

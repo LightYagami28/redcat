@@ -6,9 +6,12 @@
 
 ## Overview
 
-When IIS first serves ASPX, compiles to DLL, stores in per-app cache `C:\Windows\Microsoft.NET\Framework64\v4.0.30319\Temporary ASP.NET Files\`. Manipulating cache files (vs web root):
+When IIS first serves ASPX, compiles to DLL, stores in per-app cache
+`C:\Windows\Microsoft.NET\Framework64\v4.0.30319\Temporary ASP.NET Files\`.
+Manipulating cache files (vs web root):
 
-1. Plant stealthy backdoor DLL — executes when legitimate ASPX URL hit (no web root mods)
+1. Plant stealthy backdoor DLL — executes when legitimate ASPX URL hit (no web
+   root mods)
 2. Code exec when web root write-protected (write directly to cache)
 3. Escape AppPool isolation in shared hosting → other apps
 4. Bypass URL-based WAF/filter via 4-byte cache key collisions (CVE-2020-1476)
@@ -17,7 +20,8 @@ No web root files touched. Most scanners/FIM ignore cache dir.
 
 ## Indicators of Vulnerability
 
-- IIS + ASP.NET (Framework v2/v4; check `X-Powered-By`, `X-AspNet-Version`, `.aspx` extensions)
+- IIS + ASP.NET (Framework v2/v4; check `X-Powered-By`, `X-AspNet-Version`,
+  `.aspx` extensions)
 - Arbitrary file write to any path — web root write **not** required
 - Shared hosting: multiple sites in separate AppPools on same OS
 - `Temporary ASP.NET Files\` world-writable to `BUILTIN\IIS_IUSERS` (IIS design)
@@ -81,7 +85,8 @@ Cache writable by `IIS_IUSERS` regardless of web root ACLs.
 
 ### Step 5 — Cross-AppPool Lateral Movement in Shared Hosting (Vector 3)
 
-ApplicationPoolIdentity accounts implicitly in `BUILTIN\IIS_IUSERS` → any AppPool can write to any other AppPool's cache.
+ApplicationPoolIdentity accounts implicitly in `BUILTIN\IIS_IUSERS` → any
+AppPool can write to any other AppPool's cache.
 
 ```powershell
 Get-ChildItem "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\Temporary ASP.NET Files\" -Recurse -Filter "*.compiled" |
@@ -94,7 +99,8 @@ Copy-Item .\App_Web_backdoor.dll `
 
 ### Step 6 — URL Filter Bypass via Cache Key Collision (Vector 4 / CVE-2020-1476)
 
-ASP.NET cache uses **4-byte hash** of virtual path → birthday collisions trivial:
+ASP.NET cache uses **4-byte hash** of virtual path → birthday collisions
+trivial:
 
 ```
 /admin/index.aspx       → cache key: 0xA583524842   (blocked by WAF)
@@ -159,8 +165,12 @@ DLL:            App_Web_about.dll
 
 ## Key Takeaways
 
-- `Temporary ASP.NET Files` world-writable to `IIS_IUSERS` by design — shared-cache attack surface in multi-tenant
-- Backdoors survive web root deployments unless `aspnet_compiler -f` or IIS reset with cache flush
+- `Temporary ASP.NET Files` world-writable to `IIS_IUSERS` by design —
+  shared-cache attack surface in multi-tenant
+- Backdoors survive web root deployments unless `aspnet_compiler -f` or IIS
+  reset with cache flush
 - 4-byte virtual-path hash = structural weakness enabling collision-based bypass
-- Post-exploitation: enumerate `Temporary ASP.NET Files` for `.compiled` XML — provides exact assembly name + type
-- Detection: monitor cache dir for `.dll` writes not preceded by web root `.aspx` change; alert on `.compiled` mods not from `w3wp.exe`/`csc.exe`
+- Post-exploitation: enumerate `Temporary ASP.NET Files` for `.compiled` XML —
+  provides exact assembly name + type
+- Detection: monitor cache dir for `.dll` writes not preceded by web root
+  `.aspx` change; alert on `.compiled` mods not from `w3wp.exe`/`csc.exe`

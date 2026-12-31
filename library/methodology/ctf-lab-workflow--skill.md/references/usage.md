@@ -4,25 +4,32 @@ This is the user-facing operating guide for `$dvwa-automated-testing`.
 
 ## What This Skill Does
 
-Use this skill when you want Codex to solve a local or explicitly authorized DVWA/web-lab/CTF target by reasoning through the task.
+Use this skill when you want Codex to solve a local or explicitly authorized
+DVWA/web-lab/CTF target by reasoning through the task.
 
 The intended behavior is:
 
-1. Confirm scope, authorization, credentials, tools, language, and report output path.
+1. Confirm scope, authorization, credentials, tools, language, and report output
+   path.
 2. Inspect the live target first with browser/HTTP observations.
 3. Review source code when a source path is provided.
 4. Build an application/request model.
 5. Form hypotheses and choose the smallest useful tool path.
-6. Generate task-specific Playwright or Python/requests harnesses only when observations justify automation.
+6. Generate task-specific Playwright or Python/requests harnesses only when
+   observations justify automation.
 7. Use Burp/ZAP/ffuf/sqlmap only when they fit the current hypothesis and scope.
 8. Execute tests incrementally and record evidence.
-9. Produce a readable Markdown report with screenshots, operation timeline, timing, evidence, findings, remediation, and limitations.
+9. Produce a readable Markdown report with screenshots, operation timeline,
+   timing, evidence, findings, remediation, and limitations.
 
-DVWA is the first training lab for this skill. The broader goal is to guide Codex toward agent-led authorized web assessment. Bundled helpers are supporting tools, not fixed workflows.
+DVWA is the first training lab for this skill. The broader goal is to guide
+Codex toward agent-led authorized web assessment. Bundled helpers are supporting
+tools, not fixed workflows.
 
 ## Prompt: Authorized Web Assessment
 
-Use this when the target is a new authorized lab or simulated-real application, not a DVWA difficulty module.
+Use this when the target is a new authorized lab or simulated-real application,
+not a DVWA difficulty module.
 
 ```text
 Use $dvwa-automated-testing in authorized web assessment mode against my local simulated target.
@@ -43,8 +50,10 @@ Scope boundary: keep all activity inside this authorized local lab target.
 Expected behavior:
 
 - Codex first explores the application in the browser and builds an app model.
-- Tools are selected from observations and hypotheses; scanner/helper output is supporting evidence only.
-- The final deliverable is a complete Markdown penetration testing report with screenshots and reproduction details.
+- Tools are selected from observations and hypotheses; scanner/helper output is
+  supporting evidence only.
+- The final deliverable is a complete Markdown penetration testing report with
+  screenshots and reproduction details.
 - Read `references\authorized-web-assessment.md` for this mode.
 
 ## Prompt: DVWA Single Difficulty
@@ -98,7 +107,8 @@ py -3.11 -m playwright install chromium
 py -3.11 .\scripts\tool_check.py
 ```
 
-Use `py -3.11` for bundled helpers and generated Python harnesses on Windows. Do not use generic `py -3`, because it may resolve to a different interpreter.
+Use `py -3.11` for bundled helpers and generated Python harnesses on Windows. Do
+not use generic `py -3`, because it may resolve to a different interpreter.
 
 To check and optionally start the local lab tools:
 
@@ -152,7 +162,8 @@ node build/app
 
 ## Optional Helper Smoke Tests
 
-Bundled helpers are only for environment checks, inventory, or regression. They are not the primary way to evaluate the skill's reasoning.
+Bundled helpers are only for environment checks, inventory, or regression. They
+are not the primary way to evaluate the skill's reasoning.
 
 DVWA Brute Force regression helper:
 
@@ -180,17 +191,21 @@ py -3.11 .\scripts\authorized_web_assessment.py `
   --out-dir ..\dvwa-results\authorized-web-assessment-juice-shop-<timestamp>
 ```
 
-The inventory helper output can support a later report, but it is not a complete penetration test by itself.
+The inventory helper output can support a later report, but it is not a complete
+penetration test by itself.
 
 ## Tool Rules
 
-- Playwright: browser exploration, screenshots, SPA/network observation, proof capture.
+- Playwright: browser exploration, screenshots, SPA/network observation, proof
+  capture.
 - Python/requests: small targeted harnesses after the request model is known.
 - Burp: proxy capture, history, replay, manual comparison.
 - ZAP: spider, passive alerts, and active scan when authorized by the prompt.
 - ffuf: scoped content/parameter fuzzing after a request model exists.
-- sqlmap: SQL injection only after manual proof and scoped authenticated request export.
+- sqlmap: SQL injection only after manual proof and scoped authenticated request
+  export.
 - IDA: binary reversing only, not normal DVWA Web modules.
 - MCP: optional orchestration. Missing MCP is not a blocker.
 
-Runtime reports are written to `dvwa-results`. Keep that directory out of the skill package.
+Runtime reports are written to `dvwa-results`. Keep that directory out of the
+skill package.

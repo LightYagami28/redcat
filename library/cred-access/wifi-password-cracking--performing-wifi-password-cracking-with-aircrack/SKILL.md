@@ -34,21 +34,31 @@ mitre_attack:
 
 ## When to Use
 
-- Assessing the strength of WPA/WPA2/WPA3 passphrases during authorized wireless penetration tests
-- Testing whether wireless networks are using weak or default passwords that can be cracked offline
-- Capturing and analyzing 4-way handshakes to evaluate wireless authentication security
-- Demonstrating the risks of WEP, weak WPA2 passphrases, and PMKID-based attacks to stakeholders
-- Validating that enterprise wireless networks use 802.1X/EAP instead of pre-shared keys
+- Assessing the strength of WPA/WPA2/WPA3 passphrases during authorized wireless
+  penetration tests
+- Testing whether wireless networks are using weak or default passwords that can
+  be cracked offline
+- Capturing and analyzing 4-way handshakes to evaluate wireless authentication
+  security
+- Demonstrating the risks of WEP, weak WPA2 passphrases, and PMKID-based attacks
+  to stakeholders
+- Validating that enterprise wireless networks use 802.1X/EAP instead of
+  pre-shared keys
 
-**Do not use** against wireless networks without explicit written authorization, for disrupting wireless communications, or for capturing handshakes of networks you do not have permission to test.
+**Do not use** against wireless networks without explicit written authorization,
+for disrupting wireless communications, or for capturing handshakes of networks
+you do not have permission to test.
 
 ## Prerequisites
 
 - Written authorization specifying in-scope SSIDs and wireless networks
-- Wireless adapter with monitor mode and packet injection support (Alfa AWUS036ACH, Alfa AWUS036ACM, or similar)
+- Wireless adapter with monitor mode and packet injection support (Alfa
+  AWUS036ACH, Alfa AWUS036ACM, or similar)
 - Kali Linux with aircrack-ng suite, hashcat, and hcxtools installed
-- Password wordlists (rockyou.txt, SecLists, or custom organization-specific lists)
-- GPU-capable system for hashcat acceleration (optional but recommended for large wordlists)
+- Password wordlists (rockyou.txt, SecLists, or custom organization-specific
+  lists)
+- GPU-capable system for hashcat acceleration (optional but recommended for
+  large wordlists)
 
 ## Workflow
 
@@ -221,34 +231,53 @@ sha256sum handshake_capture-01.cap > evidence_hashes.txt
 
 ## Tools & Systems
 
-- **aircrack-ng suite**: Comprehensive wireless security toolkit including airodump-ng (capture), aireplay-ng (injection), and aircrack-ng (cracking)
-- **hashcat**: GPU-accelerated password cracker supporting WPA/WPA2 handshakes (mode 22000) with dictionary, rule, and mask attacks
-- **hcxtools**: Tools for capturing PMKID and converting wireless captures to hashcat-compatible formats
-- **hcxdumptool**: Capture tool specifically designed for PMKID extraction without requiring client deauthentication
-- **cowpatty**: WPA/WPA2 cracking tool with precomputed hash table support for faster dictionary attacks
+- **aircrack-ng suite**: Comprehensive wireless security toolkit including
+  airodump-ng (capture), aireplay-ng (injection), and aircrack-ng (cracking)
+- **hashcat**: GPU-accelerated password cracker supporting WPA/WPA2 handshakes
+  (mode 22000) with dictionary, rule, and mask attacks
+- **hcxtools**: Tools for capturing PMKID and converting wireless captures to
+  hashcat-compatible formats
+- **hcxdumptool**: Capture tool specifically designed for PMKID extraction
+  without requiring client deauthentication
+- **cowpatty**: WPA/WPA2 cracking tool with precomputed hash table support for
+  faster dictionary attacks
 
 ## Common Scenarios
 
 ### Scenario: Wireless Penetration Test for a Corporate Office
 
-**Context**: A financial services company wants to assess the security of their wireless networks. They have three SSIDs: Corp-WiFi (WPA2-Enterprise for employees), Guest-WiFi (WPA2-PSK for visitors), and IoT-WiFi (WPA2-PSK for IoT devices). The assessment is authorized to test all three networks.
+**Context**: A financial services company wants to assess the security of their
+wireless networks. They have three SSIDs: Corp-WiFi (WPA2-Enterprise for
+employees), Guest-WiFi (WPA2-PSK for visitors), and IoT-WiFi (WPA2-PSK for IoT
+devices). The assessment is authorized to test all three networks.
 
 **Approach**:
 
-1. Scan for all three SSIDs and identify their BSSIDs, channels, and encryption types
-2. Verify that Corp-WiFi uses 802.1X/EAP by examining beacon frames -- confirmed, no PSK to crack
-3. Capture the 4-way handshake for Guest-WiFi by deauthenticating a connected device and capturing the reconnection
-4. Run hashcat with rockyou.txt against the Guest-WiFi handshake -- password "Welcome2024!" cracked in 47 seconds
-5. Capture PMKID from IoT-WiFi access point (no client deauth needed) and crack with hashcat -- password "iot12345" found in 12 seconds
-6. Demonstrate that Guest-WiFi and IoT-WiFi passwords are weak and easily crackable
-7. Recommend migrating Guest-WiFi to a captive portal with per-session passwords and strengthening IoT-WiFi to a 20+ character passphrase
+1. Scan for all three SSIDs and identify their BSSIDs, channels, and encryption
+   types
+2. Verify that Corp-WiFi uses 802.1X/EAP by examining beacon frames --
+   confirmed, no PSK to crack
+3. Capture the 4-way handshake for Guest-WiFi by deauthenticating a connected
+   device and capturing the reconnection
+4. Run hashcat with rockyou.txt against the Guest-WiFi handshake -- password
+   "Welcome2024!" cracked in 47 seconds
+5. Capture PMKID from IoT-WiFi access point (no client deauth needed) and crack
+   with hashcat -- password "iot12345" found in 12 seconds
+6. Demonstrate that Guest-WiFi and IoT-WiFi passwords are weak and easily
+   crackable
+7. Recommend migrating Guest-WiFi to a captive portal with per-session passwords
+   and strengthening IoT-WiFi to a 20+ character passphrase
 
 **Pitfalls**:
 
-- Sending excessive deauth frames that disrupt legitimate wireless users beyond the test scope
-- Not using a wireless adapter that supports the target network's frequency band (2.4 GHz vs 5 GHz)
-- Attempting to crack WPA3-SAE networks with traditional handshake capture (SAE is resistant to offline attacks)
-- Running GPU cracking on shared systems without monitoring temperature and power consumption
+- Sending excessive deauth frames that disrupt legitimate wireless users beyond
+  the test scope
+- Not using a wireless adapter that supports the target network's frequency band
+  (2.4 GHz vs 5 GHz)
+- Attempting to crack WPA3-SAE networks with traditional handshake capture (SAE
+  is resistant to offline attacks)
+- Running GPU cracking on shared systems without monitoring temperature and
+  power consumption
 
 ## Output Format
 

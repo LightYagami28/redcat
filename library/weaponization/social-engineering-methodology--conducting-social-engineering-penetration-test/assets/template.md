@@ -12,7 +12,8 @@
 
 ## Executive Summary
 
-[Overview of social engineering resilience, key success rates, highest risk groups]
+[Overview of social engineering resilience, key success rates, highest risk
+groups]
 
 ## Campaign Results
 

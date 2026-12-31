@@ -12,7 +12,10 @@ description: MCP server integrating Slither + Aderyn + SWC patterns into Claude 
 
 ## WHAT IT IS
 
-An MCP server that gives Claude Code direct access to Slither, Aderyn, Slang AST, SWC pattern matching, and a gas optimizer — all in one unified pipeline with auto-deduplication. Instead of context-switching between tools, you ask Claude to audit a contract and get a merged, severity-sorted report.
+An MCP server that gives Claude Code direct access to Slither, Aderyn, Slang
+AST, SWC pattern matching, and a gas optimizer — all in one unified pipeline
+with auto-deduplication. Instead of context-switching between tools, you ask
+Claude to audit a contract and get a merged, severity-sorted report.
 
 **Stack:**
 
@@ -165,11 +168,16 @@ explain_finding(
 )
 ```
 
-Returns: root cause → impact → step-by-step exploit → vulnerable code → secure code → Foundry PoC template → remediation → references.
+Returns: root cause → impact → step-by-step exploit → vulnerable code → secure
+code → Foundry PoC template → remediation → references.
 
-**Use this mid-hunt** when you find a suspicious pattern and want the full exploit scenario before writing a PoC.
+**Use this mid-hunt** when you find a suspicious pattern and want the full
+exploit scenario before writing a PoC.
 
-**Supported keywords:** `reentrancy`, `overflow`, `flash loan`, `oracle`, `replay`, `nonce`, `encodepacked`, `precision loss`, `permit`, `access control`, `merkle`, `airdrop`, `erc-7702`, `paymaster`, `erc-4337`, `delegatecall`, `tx.origin`, `zero address`, `timestamp`
+**Supported keywords:** `reentrancy`, `overflow`, `flash loan`, `oracle`,
+`replay`, `nonce`, `encodepacked`, `precision loss`, `permit`, `access control`,
+`merkle`, `airdrop`, `erc-7702`, `paymaster`, `erc-4337`, `delegatecall`,
+`tx.origin`, `zero address`, `timestamp`
 
 ### `generate_invariants` — Auto-Generate Foundry Invariant Tests
 
@@ -180,7 +188,8 @@ generate_invariants(
 )
 ```
 
-Returns ready-to-paste `invariant_*()` functions + handler contract + `forge test --invariant` run commands.
+Returns ready-to-paste `invariant_*()` functions + handler contract + `forge
+test --invariant` run commands.
 
 **Protocol-specific invariants generated:**
 
@@ -204,7 +213,8 @@ diff_audit(
 )
 ```
 
-Returns: functions added/removed/modified, new vulns introduced, issues resolved. Use on upgrade PRs.
+Returns: functions added/removed/modified, new vulns introduced, issues
+resolved. Use on upgrade PRs.
 
 ### `audit_project` — Whole Directory
 
@@ -215,7 +225,8 @@ audit_project(
 )
 ```
 
-Aggregated findings across all .sol files + per-contract breakdown + project-level risk score.
+Aggregated findings across all .sol files + per-contract breakdown +
+project-level risk score.
 
 ### `optimize_gas` — Gas Analysis
 
@@ -223,7 +234,8 @@ Aggregated findings across all .sol files + per-contract breakdown + project-lev
 optimize_gas("contracts/Protocol.sol", includeInformational: true)
 ```
 
-Returns: storage packing opportunities, loop optimizations, calldata vs memory, visibility suggestions, estimated savings per change.
+Returns: storage packing opportunities, loop optimizations, calldata vs memory,
+visibility suggestions, estimated savings per change.
 
 ### `run_tests` — Forge Integration
 
@@ -239,7 +251,8 @@ Returns: pass/fail/skip counts, coverage %, gas report, execution time.
 generate_report(findings, contractInfo, format: "markdown", projectName: "Protocol")
 ```
 
-Formats into: executive summary + risk level + findings table + remediation guidance.
+Formats into: executive summary + risk level + findings table + remediation
+guidance.
 
 ---
 
@@ -270,7 +283,8 @@ analyze_contract("contracts/Vault.sol", analyzers: ["slither", "aderyn"], detect
 
 ## CI/CD — GITHUB ACTIONS WORKFLOW
 
-Drop this in `.github/workflows/audit.yml` to block PRs with Critical/High findings:
+Drop this in `.github/workflows/audit.yml` to block PRs with Critical/High
+findings:
 
 ```yaml
 name: Smart Contract Audit

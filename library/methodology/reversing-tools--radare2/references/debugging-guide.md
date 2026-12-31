@@ -122,7 +122,8 @@ r2 -d malware
 
 ## ESIL Emulation
 
-ESIL (Evaluable Strings Intermediate Language) — CPU-agnostic emulation without running the binary.
+ESIL (Evaluable Strings Intermediate Language) — CPU-agnostic emulation without
+running the binary.
 
 ### Basic ESIL emulation
 

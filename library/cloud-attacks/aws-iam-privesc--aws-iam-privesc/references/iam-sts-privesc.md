@@ -41,7 +41,8 @@ aws iam set-default-policy-version --policy-arn <policy_arn> --version-id v2
 
 ### iam:AttachUserPolicy / AttachGroupPolicy / AttachRolePolicy — 附加托管策略
 
-**所需权限**：`iam:AttachUserPolicy` 或 `iam:AttachGroupPolicy` 或 `iam:AttachRolePolicy`
+**所需权限**：`iam:AttachUserPolicy` 或 `iam:AttachGroupPolicy` 或
+`iam:AttachRolePolicy`
 
 ```bash
 # 附加 Admin 策略到用户
@@ -179,7 +180,8 @@ aws iam update-open-id-connect-provider-thumbprint \
 
 ### iam:CreateVirtualMFADevice + iam:EnableMFADevice — MFA 接管
 
-**所需权限**：`iam:CreateVirtualMFADevice`、`iam:EnableMFADevice`（可能需要 `iam:DeactivateMFADevice`）
+**所需权限**：`iam:CreateVirtualMFADevice`、`iam:EnableMFADevice`（可能需要
+`iam:DeactivateMFADevice`）
 
 为目标用户注册攻击者控制的 MFA 设备，然后请求 MFA 认证的会话令牌。
 
@@ -229,7 +231,8 @@ aws sts assume-role --role-arn <role_arn> --role-session-name privesc
 
 ### sts:AssumeRoleWithWebIdentity — Web 身份提权
 
-在 EKS 环境中，ServiceAccount Token 存储于 `/var/run/secrets/eks.amazonaws.com/serviceaccount/token`。
+在 EKS 环境中，ServiceAccount Token 存储于
+`/var/run/secrets/eks.amazonaws.com/serviceaccount/token`。
 
 ```bash
 aws sts assume-role-with-web-identity \
@@ -254,7 +257,8 @@ aws_signing_helper credential-process \
 
 ### 管理账户 → 子账户
 
-拿下 Organizations 管理账户后，可直接在任何成员账户中创建角色或使用 `OrganizationAccountAccessRole`（默认存在于所有通过 Organizations 创建的账户中）。
+拿下 Organizations 管理账户后，可直接在任何成员账户中创建角色或使用
+`OrganizationAccountAccessRole`（默认存在于所有通过 Organizations 创建的账户中）。
 
 ## IAM Identity Center (SSO) 提权
 

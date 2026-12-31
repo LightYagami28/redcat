@@ -10,7 +10,10 @@ tags: [js, secrets, API-key, jwt, source-map, recon]
 
 # JS Bundle & Source Map Analysis -- Secret Extraction
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
@@ -52,7 +55,8 @@ curl --max-time 30 --connect-timeout 10 -sI "https://target.com/static/js/main.1
 # https://source-map-visualization.netlify.app
 ```
 
-**Real-world case**: Enterprise Angular SPA admin, 2 JS bundles (250KB each) exposed:
+**Real-world case**: Enterprise Angular SPA admin, 2 JS bundles (250KB each)
+exposed:
 
 - Internal API URL (apiv3.empresa.com.br)
 - Firebase API key (AIzaSy...2GXA)
@@ -61,7 +65,9 @@ curl --max-time 30 --connect-timeout 10 -sI "https://target.com/static/js/main.1
 
 ## Port-Specific URL Analysis
 
-Modern deployments often serve the main SPA on port 443 and admin/API on separate ports (8080, 8081, 8084). **Always check JS bundles on ALL discovered ports:**
+Modern deployments often serve the main SPA on port 443 and admin/API on
+separate ports (8080, 8081, 8084). **Always check JS bundles on ALL discovered
+ports:**
 
 ```bash
 # Check source maps on every open port
@@ -77,7 +83,8 @@ authorized application independently.
 
 ## Admin Portal JS Analysis Pattern
 
-When you find an admin portal on a separate port, the JS bundle often contains different secrets than the main site:
+When you find an admin portal on a separate port, the JS bundle often contains
+different secrets than the main site:
 
 ```python
 base = "https://target.com:8080"  # Admin portal
@@ -93,7 +100,8 @@ routes = re.findall(r'[\"\'](/[a-zA-Z0-9_/.-]*(?:admin|chat|bot|message|user|aut
 
 ## Source Map Content Analysis (1,200+ Files)
 
-When source maps are available, analyze the `sourcesContent` array for hardcoded secrets:
+When source maps are available, analyze the `sourcesContent` array for hardcoded
+secrets:
 
 ```python
 import json, re
@@ -170,7 +178,8 @@ for js_url in js_urls:
 
 ## Backend URL Discovery
 
-JS bundles frequently leak production backend URLs, enabling direct API attacks bypassing CDN/WAF:
+JS bundles frequently leak production backend URLs, enabling direct API attacks
+bypassing CDN/WAF:
 
 ```bash
 # Platform-specific backend URL patterns
@@ -207,7 +216,8 @@ curl --max-time 30 --connect-timeout 10 -s "https://PROJECT.supabase.co/rest/v1/
 
 ### Phase 5 — Source Map Exploitation
 
-Recover full pre-compiled source code when `.js.map` files are left in production:
+Recover full pre-compiled source code when `.js.map` files are left in
+production:
 
 ```bash
 # Find .map files via Wayback Machine
@@ -252,7 +262,8 @@ cat all_urls.txt | subjs | tee js_files_full.txt
 
 ### Phase 7 — Per-File AI-Assisted Code Review
 
-JS bundles are source code — even minified. A disciplined per-file (per-chunk) review finds what autonomous agents miss:
+JS bundles are source code — even minified. A disciplined per-file (per-chunk)
+review finds what autonomous agents miss:
 
 ```bash
 # 1. Download all JS chunks
@@ -283,4 +294,6 @@ grep -c "===" ai_review_findings.txt  # files reviewed
 grep -c ":" ai_review_findings.txt     # candidate findings
 ```
 
-Key insight: autonomous agents told "find bugs" in a whole codebase burn budget and miss things. A guaranteed per-file pass with fixed output structure produces repeatable hits. Each finding still needs manual PoC verification.
+Key insight: autonomous agents told "find bugs" in a whole codebase burn budget
+and miss things. A guaranteed per-file pass with fixed output structure produces
+repeatable hits. Each finding still needs manual PoC verification.

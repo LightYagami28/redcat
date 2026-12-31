@@ -2,7 +2,8 @@
 
 ## Rule 1: One Objective = One Context Window
 
-Every objective must be completable by a fresh agent instance in a single iteration. If you're unsure, it's too big — split it.
+Every objective must be completable by a fresh agent instance in a single
+iteration. If you're unsure, it's too big — split it.
 
 **Too big (split):**
 
@@ -41,14 +42,17 @@ Every objective MUST include these three types:
 
 1. **Scope check:** "All targets verified against roe.json in-scope list"
 2. **OPSEC check:** At least one OPSEC criterion (rate limit, timing, UA)
-3. **Output persistence:** "Results saved to <engagement>/recon/..." (or exploit/, post-exploit/) with specific path
+3. **Output persistence:** "Results saved to <engagement>/recon/..." (or
+   exploit/, post-exploit/) with specific path
 
 ## Rule 4: Verifiable Criteria Only
 
 Every acceptance criterion must be mechanically checkable.
 
-**Bad:** "Thorough reconnaissance achieved", "Good coverage", "Comprehensive results"
-**Good:** "subfinder results saved to <engagement>/recon/subfinder.txt", "Scan rate <= 10 req/sec"
+**Bad:** "Thorough reconnaissance achieved", "Good coverage", "Comprehensive
+results"
+**Good:** "subfinder results saved to <engagement>/recon/subfinder.txt", "Scan
+rate <= 10 req/sec"
 
 ## Rule 5: MITRE ATT&CK Mapping
 
@@ -78,7 +82,10 @@ Every objective references its relevant techniques as a list:
 | quiet | Minimal footprint; blend with normal traffic | long-haul | Living-off-the-land only, encrypted C2 |
 | silent | Zero detection tolerance; abort if burned | long-haul | Custom tooling, domain fronting, covert channels |
 
-Choose OPSEC level based on the engagement's detection posture goals, not just the action's noisiness. A "loud" scan in a detection-testing engagement is appropriate; the same scan in a stealth assessment should be "careful" or "quiet".
+Choose OPSEC level based on the engagement's detection posture goals, not just
+the action's noisiness. A "loud" scan in a detection-testing engagement is
+appropriate; the same scan in a stealth assessment should be "careful" or
+"quiet".
 
 ## Rule 7: Concessions (TIBER/CORIE)
 
@@ -86,9 +93,12 @@ For objectives that may block the kill chain, define pre-authorized assists:
 
 **Examples:**
 
-- "If initial access via web app fails after 5 attempts, white cell provides VPN credentials"
-- "If lateral movement to DC is blocked, skip to credential dump on compromised host"
-- "If C2 beacon is detected and burned, white cell resets defender alert and provides new C2 domain"
+- "If initial access via web app fails after 5 attempts, white cell provides VPN
+  credentials"
+- "If lateral movement to DC is blocked, skip to credential dump on compromised
+  host"
+- "If C2 beacon is detected and burned, white cell resets defender alert and
+  provides new C2 domain"
 
 Concessions prevent the autonomous loop from getting stuck at a kill chain gate.
 
@@ -97,7 +107,8 @@ Concessions prevent the autonomous loop from getting stuck at a kill chain gate.
 Run through before finalizing the OPPLAN:
 
 - [ ] Every objective fits in one context window
-- [ ] Kill chain phase ordering respected (recon → initial-access → post-exploit → c2 → exfiltration)
+- [ ] Kill chain phase ordering respected (recon → initial-access → post-exploit
+  → c2 → exfiltration)
 - [ ] No objective targets out-of-scope assets
 - [ ] Every objective has scope check criterion
 - [ ] Every objective has OPSEC check criterion

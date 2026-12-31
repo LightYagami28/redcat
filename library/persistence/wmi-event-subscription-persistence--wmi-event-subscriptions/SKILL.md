@@ -24,16 +24,28 @@ license: Apache-2.0
 
 # WMI Event Subscriptions (Persistence)
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## When to Use
 
-- When you have elevated access (Local Admin or SYSTEM) on a Windows target and need persistence that survives reboots while evading standard Autoruns and Scheduled Task enumeration.
-- When standard persistence mechanisms (Registry Run keys, Scheduled Tasks) are closely monitored by EDR and you need to live deeper in the OS.
-- To execute "fileless" payloads stored entirely within the WMI repository (`C:\Windows\System32\wbem\Repository\OBJECTS.DATA`), outside the traditional filesystem.
-- To attach payloads to conditional triggers — for example, launching a keylogger only when the user opens `keepass.exe` or `chrome.exe`.
+- When you have elevated access (Local Admin or SYSTEM) on a Windows target and
+  need persistence that survives reboots while evading standard Autoruns and
+  Scheduled Task enumeration.
+- When standard persistence mechanisms (Registry Run keys, Scheduled Tasks) are
+  closely monitored by EDR and you need to live deeper in the OS.
+- To execute "fileless" payloads stored entirely within the WMI repository
+  (`C:\Windows\System32\wbem\Repository\OBJECTS.DATA`), outside the traditional
+  filesystem.
+- To attach payloads to conditional triggers — for example, launching a
+  keylogger only when the user opens `keepass.exe` or `chrome.exe`.
 
-**When NOT to use**: For initial access payload delivery, use `phishing-payload-generation`. For registry-based persistence, use standard Run key techniques. For service-based persistence that's simpler but noisier, use Scheduled Tasks.
+**When NOT to use**: For initial access payload delivery, use
+`phishing-payload-generation`. For registry-based persistence, use standard Run
+key techniques. For service-based persistence that's simpler but noisier, use
+Scheduled Tasks.
 
 ## Prerequisites
 
@@ -229,19 +241,34 @@ flowchart TD
 
 ### Detection Methods
 
-- **Sysmon Event ID 19 (WmiEventFilter activity detected)**: Captures creation of new WMI Event Filters. Alert on any new `__EventFilter` in `root\subscription`.
-- **Sysmon Event ID 20 (WmiEventConsumer activity detected)**: Captures creation of Event Consumers. Alert specifically on `CommandLineEventConsumer` and `ActiveScriptEventConsumer` types.
-- **Sysmon Event ID 21 (WmiEventConsumerToFilter activity detected)**: Captures the binding creation. This is the final activation step.
-- **PowerShell Script Block Logging (Event ID 4104)**: When the `CommandLineEventConsumer` executes its payload, PowerShell deobfuscates the Base64 content. This is captured in Script Block Logs regardless of AMSI status.
-- **WMI Repository Parsing**: Tools like `Get-WMIObject` or PyWMIPersistenceFinder can enumerate all active subscriptions across endpoints.
-- **Sysinternals Autoruns**: The "WMI" tab in `Autoruns64.exe` natively displays all WMI Event Consumers that execute shell commands.
+- **Sysmon Event ID 19 (WmiEventFilter activity detected)**: Captures creation
+  of new WMI Event Filters. Alert on any new `__EventFilter` in
+  `root\subscription`.
+- **Sysmon Event ID 20 (WmiEventConsumer activity detected)**: Captures creation
+  of Event Consumers. Alert specifically on `CommandLineEventConsumer` and
+  `ActiveScriptEventConsumer` types.
+- **Sysmon Event ID 21 (WmiEventConsumerToFilter activity detected)**: Captures
+  the binding creation. This is the final activation step.
+- **PowerShell Script Block Logging (Event ID 4104)**: When the
+  `CommandLineEventConsumer` executes its payload, PowerShell deobfuscates the
+  Base64 content. This is captured in Script Block Logs regardless of AMSI
+  status.
+- **WMI Repository Parsing**: Tools like `Get-WMIObject` or
+  PyWMIPersistenceFinder can enumerate all active subscriptions across
+  endpoints.
+- **Sysinternals Autoruns**: The "WMI" tab in `Autoruns64.exe` natively displays
+  all WMI Event Consumers that execute shell commands.
 
 ### Prevention
 
-- **Restrict WMI Access**: Use GPO to limit who can create permanent WMI subscriptions. Apply the principle of least privilege.
-- **AppLocker/WDAC**: Restrict PowerShell to ConstrainedLanguage mode for non-privileged users, preventing `Set-WmiInstance` abuse.
-- **Sysmon Deployment**: Deploy Sysmon with a configuration that specifically monitors Event IDs 19, 20, 21 for any `root\subscription` namespace changes.
-- **Regular Auditing**: Periodically enumerate `root\subscription` for unexpected Filters, Consumers, and Bindings.
+- **Restrict WMI Access**: Use GPO to limit who can create permanent WMI
+  subscriptions. Apply the principle of least privilege.
+- **AppLocker/WDAC**: Restrict PowerShell to ConstrainedLanguage mode for
+  non-privileged users, preventing `Set-WmiInstance` abuse.
+- **Sysmon Deployment**: Deploy Sysmon with a configuration that specifically
+  monitors Event IDs 19, 20, 21 for any `root\subscription` namespace changes.
+- **Regular Auditing**: Periodically enumerate `root\subscription` for
+  unexpected Filters, Consumers, and Bindings.
 
 ## Key Concepts
 
@@ -301,7 +328,11 @@ Cleanup Status: All three components removed after operation concluded
 
 ## References
 
-- MITRE ATT&CK: [Event Triggered Execution: WMI Event Subscription](https://attack.mitre.org/techniques/T1546/003/)
-- SpecterOps: [Threat Hunting with WMI Event Subscriptions](https://posts.specterops.io/threat-hunting-with-wmi-event-subscriptions-10cd27546a36)
-- FireEye/Mandiant: [WMI: Offense, Defense, and Forensics](https://www.mandiant.com/resources/blog/windows-management-instrumentation-wmi-offense-defense-and-forensics)
-- Microsoft: [WMI Event Subscription Reference](https://docs.microsoft.com/en-us/windows/win32/wmisdk/monitoring-events)
+- MITRE ATT&CK: [Event Triggered Execution: WMI Event
+  Subscription](https://attack.mitre.org/techniques/T1546/003/)
+- SpecterOps: [Threat Hunting with WMI Event
+  Subscriptions](https://posts.specterops.io/threat-hunting-with-wmi-event-subscriptions-10cd27546a36)
+- FireEye/Mandiant: [WMI: Offense, Defense, and
+  Forensics](https://www.mandiant.com/resources/blog/windows-management-instrumentation-wmi-offense-defense-and-forensics)
+- Microsoft: [WMI Event Subscription
+  Reference](https://docs.microsoft.com/en-us/windows/win32/wmisdk/monitoring-events)

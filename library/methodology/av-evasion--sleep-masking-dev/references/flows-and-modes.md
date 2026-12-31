@@ -19,7 +19,8 @@ Never skip explicit success/failure checks between phases.
 ### Timer-queue callback pipeline
 
 - Best for: explicit multi-step sequencing.
-- Typical primitives: timer queue creation, callback scheduling, context payload.
+- Typical primitives: timer queue creation, callback scheduling, context
+  payload.
 - Common failure: race windows between queued callbacks and thread scheduling.
 
 ### APC/context pipeline
@@ -46,4 +47,5 @@ Never skip explicit success/failure checks between phases.
 - Memory bouncing (backup/free/realloc/restore).
 - Selective thread suspension with exclusion list.
 
-Choose extensions only if they improve your measured detection/reliability profile.
+Choose extensions only if they improve your measured detection/reliability
+profile.

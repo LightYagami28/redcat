@@ -1,6 +1,7 @@
 # Role Matrix
 
-Single normative grid for every agent role. When a behavior is unclear, this table is authoritative — not the prose elsewhere.
+Single normative grid for every agent role. When a behavior is unclear, this
+table is authoritative — not the prose elsewhere.
 
 | Role | Spawned by | When | Context received | Context withheld | Files written | Files forbidden | Exit criterion |
 | ------ | ----------- | ------ | ------------------ | ------------------ | --------------- | ----------------- | ---------------- |
@@ -15,16 +16,31 @@ Single normative grid for every agent role. When a behavior is unclear, this tab
 
 ## Why context separation matters
 
-Validators must not see the coordinator's theory — that defeats independent validation, and they stay blind **every cure round** (re-spawned fresh, re-reading disk). The cure executor is handed ONLY the named `failed_checks`/`missing_evidence` and must **not re-theorize** — it closes exactly those gaps, so the re-validation's independence is preserved. The skeptic must not see the chain — that defeats anti-confirmation-bias. Explore executors get full chain because they need to know what's already tried; exploit executors additionally get scenarios because they need step-by-step recipes.
+Validators must not see the coordinator's theory — that defeats independent
+validation, and they stay blind **every cure round** (re-spawned fresh,
+re-reading disk). The cure executor is handed ONLY the named
+`failed_checks`/`missing_evidence` and must **not re-theorize** — it closes
+exactly those gaps, so the re-validation's independence is preserved. The
+skeptic must not see the chain — that defeats anti-confirmation-bias. Explore
+executors get full chain because they need to know what's already tried; exploit
+executors additionally get scenarios because they need step-by-step recipes.
 
-If a role's context contract is broken (e.g., a validator reads attack-chain.md), the validator's verdict is no longer trustworthy. Treat the contract as a hard boundary.
+If a role's context contract is broken (e.g., a validator reads
+attack-chain.md), the validator's verdict is no longer trustworthy. Treat the
+contract as a hard boundary.
 
 ## Mounting skill files per role
 
-Coordinator picks 1-2 from `skills/INDEX.md` matching the attack class. Pass those file paths in the spawn prompt as `SKILL_FILES`. Don't pass `SKILL.md` files generically — pass the specific reference file (`skills/injection/reference/sql-injection-quickstart.md` not `skills/injection/SKILL.md`).
+Coordinator picks 1-2 from `skills/INDEX.md` matching the attack class. Pass
+those file paths in the spawn prompt as `SKILL_FILES`. Don't pass `SKILL.md`
+files generically — pass the specific reference file
+(`skills/injection/reference/sql-injection-quickstart.md` not
+`skills/injection/SKILL.md`).
 
-For exploit executors only: also include the relevant `scenarios/*.md` if the technique has a documented scenario.
+For exploit executors only: also include the relevant `scenarios/*.md` if the
+technique has a documented scenario.
 
 ## Spawn templates
 
-See `reference/spawning-recipes.md` for copy-paste-ready spawn patterns per role.
+See `reference/spawning-recipes.md` for copy-paste-ready spawn patterns per
+role.

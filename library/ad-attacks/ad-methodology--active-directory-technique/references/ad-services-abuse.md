@@ -4,14 +4,20 @@
 
 ## ADIDNS Record Injection
 
-AD-integrated DNS stores zone data as `dnsNode` objects in LDAP. By default, **Authenticated Users** have CreateChild rights on the zone container — any domain user can add new DNS records.
+AD-integrated DNS stores zone data as `dnsNode` objects in LDAP. By default,
+**Authenticated Users** have CreateChild rights on the zone container — any
+domain user can add new DNS records.
 
 ### When to use
 
-- Target hostname does not yet exist in the zone (no pre-existing record to overwrite).
-- Need to redirect traffic for internal services (WSUS, SCCM, ADFS, internal HTTPS apps).
-- LLMNR/NBT-NS poisoning is not viable (disabled, out of subnet, or unicast-only target).
-- Machine account creation blocked (MAQ=0) — ADIDNS writes do NOT require a machine account.
+- Target hostname does not yet exist in the zone (no pre-existing record to
+  overwrite).
+- Need to redirect traffic for internal services (WSUS, SCCM, ADFS, internal
+  HTTPS apps).
+- LLMNR/NBT-NS poisoning is not viable (disabled, out of subnet, or unicast-only
+  target).
+- Machine account creation blocked (MAQ=0) — ADIDNS writes do NOT require a
+  machine account.
 
 ### Enumeration
 
@@ -90,17 +96,24 @@ print(c.result)  # 'success' or error
 
 ### Constraints
 
-- **Cannot overwrite existing records** with LDAP add — returns `entryAlreadyExists`. Use `MODIFY_REPLACE` only if you own the node or have write rights.
+- **Cannot overwrite existing records** with LDAP add — returns
+  `entryAlreadyExists`. Use `MODIFY_REPLACE` only if you own the node or have
+  write rights.
 - **Zone replication** is near-instant for AD-integrated zones on the same DC.
-- **Secure dynamic updates** (default): Authenticated Users can create new records but not modify records owned by others.
-- **DNS scavenging**: if TimeStamp is 0, record is static and never aged out. Non-zero timestamps may be scavenged.
-- **No machine account needed**: this is a pure Authenticated User primitive. MAQ=0 does not affect DNS writes.
+- **Secure dynamic updates** (default): Authenticated Users can create new
+  records but not modify records owned by others.
+- **DNS scavenging**: if TimeStamp is 0, record is static and never aged out.
+  Non-zero timestamps may be scavenged.
+- **No machine account needed**: this is a pure Authenticated User primitive.
+  MAQ=0 does not affect DNS writes.
 
 ---
 
 ## Rogue WSUS Server Attack
 
-When Windows hosts fetch updates from a WSUS server via Group Policy, a rogue WSUS endpoint can serve arbitrary executables that run as **NT AUTHORITY\SYSTEM**.
+When Windows hosts fetch updates from a WSUS server via Group Policy, a rogue
+WSUS endpoint can serve arbitrary executables that run as **NT
+AUTHORITY\SYSTEM**.
 
 ### Prerequisites
 
@@ -130,7 +143,8 @@ When Windows hosts fetch updates from a WSUS server via Group Policy, a rogue WS
 | pywsus | Works | **Fails silently** | Advertises update under wrong product category; client reports "0 updates detected" |
 | wsuks | Works | Works | Minimal sync-updates.xml without prerequisite categories |
 
-**Always verify** via `C:\Windows\SoftwareDistribution\ReportingEvents.log` for `[AGENT_DETECTION_FINISHED]` entries.
+**Always verify** via `C:\Windows\SoftwareDistribution\ReportingEvents.log` for
+`[AGENT_DETECTION_FINISHED]` entries.
 
 ### wsuks execution
 
@@ -205,15 +219,22 @@ type C:\Windows\SoftwareDistribution\ReportingEvents.log | findstr /i "install"
 
 ### Key constraints
 
-- **Payload must be Authenticode-signed** by a trusted publisher. Use Microsoft-signed tools (PsExec, bginfo, etc.) with command-line arguments for the actual payload.
-- **HTTPS WSUS** requires TLS cert signed by a CA the client trusts (enterprise CA via ADCS).
+- **Payload must be Authenticode-signed** by a trusted publisher. Use
+  Microsoft-signed tools (PsExec, bginfo, etc.) with command-line arguments for
+  the actual payload.
+- **HTTPS WSUS** requires TLS cert signed by a CA the client trusts (enterprise
+  CA via ADCS).
 - **HTTP-only WSUS** (rare, port 8530 only): no TLS cert needed, simpler setup.
-- After payload execution, re-authenticate to pick up new group memberships (WinRM sessions cache tokens at connect time).
+- After payload execution, re-authenticate to pick up new group memberships
+  (WinRM sessions cache tokens at connect time).
 
 ---
 
 ## Related references
 
-- [certificate-abuse.md §TLS Service Impersonation](certificate-abuse.md) — acquiring Server Auth certs for WSUS/SCCM/ADFS impersonation
-- [ad-acl-abuse.md §GenericWrite on gMSA](ad-acl-abuse.md) — granting yourself gMSA password read via ACL manipulation
-- [ntlm-relay.md](ntlm-relay.md) — alternative coercion/relay paths when DNS poisoning is not viable
+- [certificate-abuse.md §TLS Service Impersonation](certificate-abuse.md) —
+  acquiring Server Auth certs for WSUS/SCCM/ADFS impersonation
+- [ad-acl-abuse.md §GenericWrite on gMSA](ad-acl-abuse.md) — granting yourself
+  gMSA password read via ACL manipulation
+- [ntlm-relay.md](ntlm-relay.md) — alternative coercion/relay paths when DNS
+  poisoning is not viable

@@ -4,9 +4,12 @@
 
 ### PRT 概述
 
-Primary Refresh Token（PRT）是 Azure AD 设备认证中的核心凭据，类似于 Kerberos TGT。PRT 在用户登录 Azure AD Joined 设备时签发，可用于请求几乎任何 Entra ID 集成资源的 Access Token。每个 PRT 附带一个 Session Key（Proof-of-Possession Key），用于签名请求证明持有者身份。
+Primary Refresh Token（PRT）是 Azure AD 设备认证中的核心凭据，类似于 Kerberos TGT。PRT 在用户登录 Azure
+AD Joined 设备时签发，可用于请求几乎任何 Entra ID 集成资源的 Access Token。每个 PRT 附带一个 Session
+Key（Proof-of-Possession Key），用于签名请求证明持有者身份。
 
-**存储位置**：PRT 和 Session Key 缓存在 LSASS 的 CloudAP 插件中。有 TPM 的设备将 Session Key 绑定到 TPM 硬件；无 TPM 设备以 DPAPI 加密方式存储在软件中。
+**存储位置**：PRT 和 Session Key 缓存在 LSASS 的 CloudAP 插件中。有 TPM 的设备将 Session Key 绑定到
+TPM 硬件；无 TPM 设备以 DPAPI 加密方式存储在软件中。
 
 **生命周期**：PRT 有效期约 14 天，活跃使用期间持续续期。
 
@@ -40,7 +43,8 @@ dpapi::cloudapkd /context:<ContextHex> /derivedkey:<DerivedKeyHex> /prt:<PRT>
 # 输出带 "Signature with key" 的签名 JWT
 ```
 
-将生成的 JWT 设为浏览器 Cookie `x-ms-RefreshTokenCredential`，访问 `login.microsoftonline.com` 即可绕过 MFA 直接认证。
+将生成的 JWT 设为浏览器 Cookie `x-ms-RefreshTokenCredential`，访问
+`login.microsoftonline.com` 即可绕过 MFA 直接认证。
 
 ### 结合 AADInternals 使用
 
@@ -100,7 +104,8 @@ $result.AccessToken
 
 ### PRT 钓鱼（Phishing PRTs）
 
-利用 OAuth Device Code 流程配合 Microsoft Authentication Broker 客户端 ID（`29d9ed98-a469-4536-ade2-f981bc1d605e`）获取可升级为 PRT 的 Refresh Token：
+利用 OAuth Device Code 流程配合 Microsoft Authentication Broker 客户端
+ID（`29d9ed98-a469-4536-ade2-f981bc1d605e`）获取可升级为 PRT 的 Refresh Token：
 
 ```bash
 # 1. 发起 Device Code 认证
@@ -121,7 +126,8 @@ curl -s -X POST "https://login.microsoftonline.com/organizations/oauth2/v2.0/dev
 
 ### 原理
 
-在支持 NegoEx 认证的 Azure AD Joined 机器之间，可使用 Entra ID CA 签发的 P2P 证书进行跨机器认证。攻击者利用已提取的 PRT 信息向 Entra ID 请求目标用户的证书，然后使用该证书远程访问其他机器。
+在支持 NegoEx 认证的 Azure AD Joined 机器之间，可使用 Entra ID CA 签发的 P2P 证书进行跨机器认证。攻击者利用已提取的
+PRT 信息向 Entra ID 请求目标用户的证书，然后使用该证书远程访问其他机器。
 
 ### 前置条件
 
@@ -148,7 +154,8 @@ Main.py --usercert <user_cert.pfx> --certpass <certpass> --remoteip <target_ip>
 
 ### 原理
 
-Azure 认证 Cookie 存储在浏览器中，代表已完成认证（包括 MFA）的会话。提取并重放这些 Cookie 可绕过所有认证要求直接访问 Azure 资源。
+Azure 认证 Cookie 存储在浏览器中，代表已完成认证（包括 MFA）的会话。提取并重放这些 Cookie 可绕过所有认证要求直接访问 Azure
+资源。
 
 ### 关键 Cookie
 
@@ -176,7 +183,9 @@ mimikatz.exe privilege::debug log "dpapi::chrome /in:%localappdata%\google\chrom
 
 ### 原理
 
-Seamless SSO 在本地 AD 中创建 `AZUREADSSOACC$` 计算机账户，其密码以明文发送给 Entra ID。域内机器的浏览器自动将 Kerberos 票据发送到 `https://autologon.microsoftazuread-sso.com` 实现无缝登录。**该账户密码永不更换**。
+Seamless SSO 在本地 AD 中创建 `AZUREADSSOACC$` 计算机账户，其密码以明文发送给 Entra ID。域内机器的浏览器自动将
+Kerberos 票据发送到 `https://autologon.microsoftazuread-sso.com`
+实现无缝登录。**该账户密码永不更换**。
 
 ### 攻击方式一：SeamlessPass 一键利用
 
@@ -224,7 +233,9 @@ python3 getST.py -dc-ip <DC_IP> -spn HTTP/autologon.microsoftazuread-sso.com \
 
 ### 使用银票配合浏览器
 
-Firefox 配置：`about:config` 中设置 `network.negotiate-auth.trusted-uris` 为 `https://aadg.windows.net.nsatc.net,https://autologon.microsoftazuread-sso.com`，启用 Windows SSO 后访问 `login.microsoftonline.com`，输入用户名后按 TAB/Enter 即自动认证。
+Firefox 配置：`about:config` 中设置 `network.negotiate-auth.trusted-uris` 为
+`https://aadg.windows.net.nsatc.net,https://autologon.microsoftazuread-sso.com`，启用
+Windows SSO 后访问 `login.microsoftonline.com`，输入用户名后按 TAB/Enter 即自动认证。
 
 **注意**：银票不绕过 MFA。
 
@@ -234,7 +245,9 @@ Firefox 配置：`about:config` 中设置 `network.negotiate-auth.trusted-uris` 
 
 ### 原理
 
-Cloud Kerberos Trust 在 AD 中创建 `AzureADKerberos$` RODC 账户和 `krbtgt_AzureAD` 账户。Entra ID 持有这些账户的密钥，可为 AD 用户签发 Partial TGT。默认情况下，Domain Admins 等高权限组在 RODC deny 策略中被阻止。
+Cloud Kerberos Trust 在 AD 中创建 `AzureADKerberos$` RODC 账户和 `krbtgt_AzureAD`
+账户。Entra ID 持有这些账户的密钥，可为 AD 用户签发 Partial TGT。默认情况下，Domain Admins 等高权限组在 RODC
+deny 策略中被阻止。
 
 ### 完整攻击链（Cloud→AD Domain Admin）
 
@@ -276,12 +289,14 @@ secretsdump.py 'DOMAIN/<TargetSAM>$@<DC_IP>' -hashes :<NTLM_hash>
 
 ### 原理
 
-旧版 Exchange Hybrid 设计中，本地 Exchange 与 Exchange Online 共享同一 Entra 应用身份。攻击者从本地 Exchange 服务器提取 Hybrid 证书私钥后，可通过 OAuth client-credentials 流程获取 First-party Token。
+旧版 Exchange Hybrid 设计中，本地 Exchange 与 Exchange Online 共享同一 Entra 应用身份。攻击者从本地
+Exchange 服务器提取 Hybrid 证书私钥后，可通过 OAuth client-credentials 流程获取 First-party Token。
 
 ### 攻击路径
 
 - **Federation 配置篡改**：Exchange Token 历史上有权限修改域/联合设置，包括 Token Signing 证书列表
-- **ACS Actor Token 模拟**：使用 `trustedfordelegation=true` 的 Actor Token 嵌入目标用户身份，实现对 Exchange Online 和 SharePoint/OneDrive 的用户模拟（约 24 小时有效）
+- **ACS Actor Token 模拟**：使用 `trustedfordelegation=true` 的 Actor Token
+  嵌入目标用户身份，实现对 Exchange Online 和 SharePoint/OneDrive 的用户模拟（约 24 小时有效）
 
 ### 当前状态
 

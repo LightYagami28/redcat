@@ -17,7 +17,8 @@ Bug hunters welcome. Every improvement here makes real hunts more effective.
 1. **Check open issues** — your idea may already be in progress
 2. **One feature per PR** — keeps review fast and clean
 3. **Test your changes** — run `pytest tests/` before opening the PR
-4. **No theoretical bugs** — if it's a scanner addition, it must have a real PoC or real-world precedent
+4. **No theoretical bugs** — if it's a scanner addition, it must have a real PoC
+   or real-world precedent
 
 ## Workflow
 
@@ -53,9 +54,12 @@ chore: maintenance (deps, CI, cleanup)
 
 - [ ] Tests pass (`pytest tests/`)
 - [ ] No hardcoded targets, API keys, or real domain names in code
-- [ ] Scanner additions use `[CONFIRMED]` / `[POSSIBLE]` / `[INFORMATIONAL]` confidence states
+- [ ] Scanner additions use `[CONFIRMED]` / `[POSSIBLE]` / `[INFORMATIONAL]`
+  confidence states
 - [ ] Methodology changes are backed by a real finding or public write-up
 
 ## Questions?
 
-Open a [GitHub Discussion](https://github.com/shuvonsec/claude-bug-bounty/discussions) or reach out at [shuvonsec@gmail.com](mailto:shuvonsec@gmail.com).
+Open a [GitHub
+Discussion](https://github.com/shuvonsec/claude-bug-bounty/discussions) or reach
+out at [shuvonsec@gmail.com](mailto:shuvonsec@gmail.com).

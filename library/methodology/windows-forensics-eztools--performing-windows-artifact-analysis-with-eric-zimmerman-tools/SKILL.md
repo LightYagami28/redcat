@@ -37,15 +37,28 @@ mitre_attack:
 
 # Performing Windows Artifact Analysis with Eric Zimmerman Tools
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Overview
 
-Eric Zimmerman's EZ Tools suite is a collection of open-source forensic utilities that have become the global standard for Windows digital forensics investigations. Originally developed by a former FBI agent and current SANS instructor, these tools parse and analyze critical Windows artifacts including the Master File Table ($MFT), registry hives, prefetch files, event logs, shortcut (LNK) files, and jump lists. The suite integrates with KAPE (Kroll Artifact Parser and Extractor) for automated artifact collection and processing, producing structured CSV output that can be ingested into Timeline Explorer for visual analysis. EZ Tools are widely used by law enforcement, corporate incident responders, and forensic consultants worldwide.
+Eric Zimmerman's EZ Tools suite is a collection of open-source forensic
+utilities that have become the global standard for Windows digital forensics
+investigations. Originally developed by a former FBI agent and current SANS
+instructor, these tools parse and analyze critical Windows artifacts including
+the Master File Table ($MFT), registry hives, prefetch files, event logs,
+shortcut (LNK) files, and jump lists. The suite integrates with KAPE (Kroll
+Artifact Parser and Extractor) for automated artifact collection and processing,
+producing structured CSV output that can be ingested into Timeline Explorer for
+visual analysis. EZ Tools are widely used by law enforcement, corporate incident
+responders, and forensic consultants worldwide.
 
 ## When to Use
 
-- When conducting security assessments that involve performing windows artifact analysis with eric zimmerman tools
+- When conducting security assessments that involve performing windows artifact
+  analysis with eric zimmerman tools
 - When following incident response procedures for related security events
 - When performing scheduled security testing or auditing activities
 - When validating security controls through hands-on testing
@@ -63,7 +76,10 @@ Eric Zimmerman's EZ Tools suite is a collection of open-source forensic utilitie
 
 ### KAPE (Kroll Artifact Parser and Extractor)
 
-KAPE is the primary orchestration tool that automates artifact collection (Targets) and processing (Modules). It uses configuration files (.tkape and .mkape) to define what artifacts to collect and which EZ Tools to run against them.
+KAPE is the primary orchestration tool that automates artifact collection
+(Targets) and processing (Modules). It uses configuration files (.tkape and
+.mkape) to define what artifacts to collect and which EZ Tools to run against
+them.
 
 **Installation and Setup:**
 
@@ -94,7 +110,8 @@ kape.exe --tsource C: --tdest D:\LiveTriage\Collection --target KapeTriage --mde
 
 ### MFTECmd - Master File Table Parser
 
-MFTECmd parses the NTFS $MFT, $J (USN Journal), $Boot, $SDS, and $LogFile into human-readable CSV format.
+MFTECmd parses the NTFS $MFT, $J (USN Journal), $Boot, $SDS, and $LogFile into
+human-readable CSV format.
 
 ```powershell
 # Parse the $MFT file
@@ -127,7 +144,8 @@ MFTECmd.exe -f "C:\Cases\Evidence\$SDS" --csv C:\Cases\Output --csvf SDS_output.
 
 ### PECmd - Prefetch File Parser
 
-PECmd parses Windows Prefetch files (.pf) to provide evidence of program execution, including run counts and timestamps.
+PECmd parses Windows Prefetch files (.pf) to provide evidence of program
+execution, including run counts and timestamps.
 
 ```powershell
 # Parse all prefetch files from a directory
@@ -142,7 +160,8 @@ PECmd.exe -d "C:\Cases\Evidence\Windows\Prefetch" -k "powershell,cmd,wscript,csc
 
 ### RECmd - Registry Explorer Command Line
 
-RECmd processes Windows registry hives using batch files that define which keys and values to extract.
+RECmd processes Windows registry hives using batch files that define which keys
+and values to extract.
 
 ```powershell
 # Process all registry hives with the default batch file
@@ -157,7 +176,8 @@ RECmd.exe -f "C:\Cases\Evidence\Registry\SYSTEM" --bn C:\Tools\KAPE\Modules\bin\
 
 ### EvtxECmd - Windows Event Log Parser
 
-EvtxECmd parses Windows Event Log (.evtx) files into structured CSV format with customizable event ID maps.
+EvtxECmd parses Windows Event Log (.evtx) files into structured CSV format with
+customizable event ID maps.
 
 ```powershell
 # Parse all event logs from a directory
@@ -195,7 +215,8 @@ SBECmd.exe --live --csv C:\Cases\Output --csvf LiveShellbags_output.csv
 
 ### Timeline Explorer - Visual Analysis
 
-Timeline Explorer is the GUI tool for analyzing CSV output from all EZ Tools. It supports filtering, sorting, column grouping, and conditional formatting.
+Timeline Explorer is the GUI tool for analyzing CSV output from all EZ Tools. It
+supports filtering, sorting, column grouping, and conditional formatting.
 
 ```powershell
 # Launch Timeline Explorer and open CSV output

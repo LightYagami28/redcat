@@ -7,7 +7,9 @@ description: Windows Notepad Markdown protocol handler abuse research and defens
 
 **Google how to solve the problem before giving up.**
 
-This skill helps security researchers and defenders understand, test, and defend against protocol handler abuse vulnerabilities in Windows applications that render Markdown/HTML content.
+This skill helps security researchers and defenders understand, test, and defend
+against protocol handler abuse vulnerabilities in Windows applications that
+render Markdown/HTML content.
 
 ## What this skill covers
 
@@ -38,21 +40,25 @@ Modern Windows applications that render Markdown/HTML often:
 3. Lack strict scheme allowlisting
 4. Allow any registered protocol handler to execute
 
-This leads to code execution in the current user context when a victim clicks a malicious link.
+This leads to code execution in the current user context when a victim clicks a
+malicious link.
 
 ### Notepad-specific behavior
 
-- Notepad chooses Markdown mode **only for `.md` extensions** via fixed string comparison
+- Notepad chooses Markdown mode **only for `.md` extensions** via fixed string
+  comparison
 - Supported link syntaxes:
   - Standard: `[text](target)`
   - Autolink: `<target>` (rendered as `[target](target)`)
 - Link clicks are processed with weak filtering before calling `ShellExecuteExW`
-- `ShellExecuteExW` dispatches to **any configured protocol handler**, not just HTTP(S)
+- `ShellExecuteExW` dispatches to **any configured protocol handler**, not just
+  HTTP(S)
 
 ### Payload considerations
 
 - `\\` sequences in links are **normalized to `\`** before `ShellExecuteExW`
-- `.md` files are **not associated with Notepad by default** - victim must open in Notepad
+- `.md` files are **not associated with Notepad by default** - victim must open
+  in Notepad
 - Dangerous schemes include:
   - `file://` - launch local/UNC payloads
   - `ms-appinstaller://` - trigger App Installer flows
@@ -94,7 +100,8 @@ Monitor transfers of `.md` files over common document delivery ports:
 
 ### Content inspection
 
-Parse Markdown links (standard and autolink) and look for **case-insensitive** dangerous schemes:
+Parse Markdown links (standard and autolink) and look for **case-insensitive**
+dangerous schemes:
 
 - `file:`
 - `ms-appinstaller:`
@@ -133,7 +140,8 @@ python scripts/generate-detection-rules.py --format sigma --output detection-rul
 
 ## References
 
-- [CVE-2026-20841: Arbitrary Code Execution in the Windows Notepad](https://www.thezdi.com/blog/2026/2/19/cve-2026-20841-arbitrary-code-execution-in-the-windows-notepad)
+- [CVE-2026-20841: Arbitrary Code Execution in the Windows
+  Notepad](https://www.thezdi.com/blog/2026/2/19/cve-2026-20841-arbitrary-code-execution-in-the-windows-notepad)
 - [CVE-2026-20841 PoC](https://github.com/BTtea/CVE-2026-20841-PoC)
 
 ## Important notes

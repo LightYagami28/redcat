@@ -18,7 +18,10 @@
 
 ### 1.1 Engagement Overview
 
-[Organization Name] engaged [Red Team Company] to conduct a full-scope red team assessment from [start date] to [end date]. The engagement simulated the tactics, techniques, and procedures (TTPs) of [Threat Actor], targeting [objectives].
+[Organization Name] engaged [Red Team Company] to conduct a full-scope red team
+assessment from [start date] to [end date]. The engagement simulated the
+tactics, techniques, and procedures (TTPs) of [Threat Actor], targeting
+[objectives].
 
 ### 1.2 Key Findings Summary
 
@@ -33,7 +36,9 @@
 
 **[CRITICAL / HIGH / MEDIUM / LOW]**
 
-The red team achieved [X of Y] defined objectives, with [Z]% of activities detected by the security operations center. Critical gaps were identified in [area 1], [area 2], and [area 3].
+The red team achieved [X of Y] defined objectives, with [Z]% of activities
+detected by the security operations center. Critical gaps were identified in
+[area 1], [area 2], and [area 3].
 
 ### 1.4 Metrics at a Glance
 

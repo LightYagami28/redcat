@@ -33,38 +33,60 @@ triggers:
 
 # Identity Fabric — Concrete Endpoints
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > Sub-skill of `offensive-osint`. For pipeline and triage context load `osint-methodology`.
 > Authorized targets only.
 
 ## BEHAVIORAL CONTRACT
 
-**When triggered:** SSO/IdP fingerprinting, tenant discovery, auth architecture mapping, Microsoft 365 enumeration, Okta/Entra/ADFS probing, OIDC discovery, LinkedIn employee enumeration, or device-code phishing feasibility assessment is needed.
+**When triggered:** SSO/IdP fingerprinting, tenant discovery, auth architecture
+mapping, Microsoft 365 enumeration, Okta/Entra/ADFS probing, OIDC discovery,
+LinkedIn employee enumeration, or device-code phishing feasibility assessment is
+needed.
 
 **Execute:**
 
-1. Probe OIDC discovery endpoints (§1.1-1.5) on every alive subdomain and known SSO prefixes (auth._, login._, sso._, idp._, iam._, identity._, accounts._, oauth._). Probe `/.well-known/openid-configuration` on every alive subdomain regardless of prefix.
+1. Probe OIDC discovery endpoints (§1.1-1.5) on every alive subdomain and known
+   SSO prefixes (auth._, login._, sso._, idp._, iam._, identity._, accounts._,
+   oauth._). Probe `/.well-known/openid-configuration` on every alive subdomain
+   regardless of prefix.
 2. Extract tenant GUIDs from OIDC metadata issuer fields.
 3. Run getuserrealm.srf to classify Managed vs Federated (§1.1).
-4. If deep mode authorized, run GetCredentialType user-enum capped at 20 attempts (§1.1). Medium detectability.
+4. If deep mode authorized, run GetCredentialType user-enum capped at 20
+   attempts (§1.1). Medium detectability.
 5. Probe M365 deep surfaces: SharePoint, OneDrive, Teams federation (§1.8).
 6. Check device-code phishing feasibility (§1.8).
-7. Extract AWS account IDs, OAuth client_ids, and scopes from JSON/HTML/JS (§1.7).
-8. For LinkedIn employee enum: use Google dorking (§2.1), prioritize by role tier (§2.2), derive candidate emails (§2.3), output per §2.4 schema.
-9. Feed discovered tenants to `people-breach-intel` for SSO_EXPOSURE correlation.
+7. Extract AWS account IDs, OAuth client_ids, and scopes from JSON/HTML/JS
+   (§1.7).
+8. For LinkedIn employee enum: use Google dorking (§2.1), prioritize by role
+   tier (§2.2), derive candidate emails (§2.3), output per §2.4 schema.
+9. Feed discovered tenants to `people-breach-intel` for SSO_EXPOSURE
+   correlation.
 
-**Output:** Per-tenant and per-person findings. Tenant = asset type `sso_tenant` with GUID. Person = asset type `person` with derived emails at TENTATIVE confidence.
+**Output:** Per-tenant and per-person findings. Tenant = asset type `sso_tenant`
+with GUID. Person = asset type `person` with derived emails at TENTATIVE
+confidence.
 
-**Severity rules:** SharePoint anonymous share = HIGH. Device-code phishing feasible = MEDIUM. GetCredentialType user-enum success = INFO (asset only, not a vulnerability).
+**Severity rules:** SharePoint anonymous share = HIGH. Device-code phishing
+feasible = MEDIUM. GetCredentialType user-enum success = INFO (asset only, not a
+vulnerability).
 
-**Gating rules:** GetCredentialType and Okta authn are medium-detectability; cap at 20 per tenant. LinkedIn enum: throttle to <20 profile views/day per persona. For sock-puppet discipline, see `osint-methodology` §6.1.
+**Gating rules:** GetCredentialType and Okta authn are medium-detectability; cap
+at 20 per tenant. LinkedIn enum: throttle to <20 profile views/day per persona.
+For sock-puppet discipline, see `osint-methodology` §6.1.
 
-**Chain to:** Feed tenant list to `people-breach-intel` for SSO_EXPOSURE correlation. Load `osint-methodology` §12 for breach × identity correlation logic. Feed derived emails to `secrets-and-dorks` for breach lookups.
+**Chain to:** Feed tenant list to `people-breach-intel` for SSO_EXPOSURE
+correlation. Load `osint-methodology` §12 for breach × identity correlation
+logic. Feed derived emails to `secrets-and-dorks` for breach lookups.
 
 ## 1. Identity Fabric — Concrete Endpoints
 
-Methodology lives in the companion `osint-methodology` skill §11. This is the URL/payload reference.
+Methodology lives in the companion `osint-methodology` skill §11. This is the
+URL/payload reference.
 
 ### 1.1 Microsoft Entra (Azure AD)
 
@@ -88,7 +110,9 @@ Detectability: low.
 GET https://login.microsoftonline.com/getuserrealm.srf?login=<probe-user>@<domain>
 ```
 
-Response: JSON with `NameSpaceType` field (`Managed` / `Federated` / `Unknown`). Federated also includes `FederationBrandName` and `AuthURL` (the upstream IdP URL). Detectability: low.
+Response: JSON with `NameSpaceType` field (`Managed` / `Federated` / `Unknown`).
+Federated also includes `FederationBrandName` and `AuthURL` (the upstream IdP
+URL). Detectability: low.
 
 **Autodiscover v2:**
 
@@ -97,11 +121,15 @@ POST https://autodiscover-s.outlook.com/autodiscover/metadata/json/1
 Body: {"Email": "<probe-user>@<domain>"}
 ```
 
-Returns the protocol endpoint for the user; presence indicates tenant membership. Detectability: low.
+Returns the protocol endpoint for the user; presence indicates tenant
+membership. Detectability: low.
 
 **Autodiscover IP correlation (passive M365 confirmation):**
 
-Resolve `autodiscover.<domain>` and check if it lands in Microsoft Exchange Online IP space. This works even when MX is wrapped by Mimecast/Proofpoint/Barracuda inbound filtering, where MX alone doesn't reveal the underlying mail platform.
+Resolve `autodiscover.<domain>` and check if it lands in Microsoft Exchange
+Online IP space. This works even when MX is wrapped by
+Mimecast/Proofpoint/Barracuda inbound filtering, where MX alone doesn't reveal
+the underlying mail platform.
 
 ```bash
 dig +short A autodiscover.target.example
@@ -111,9 +139,13 @@ dig +short A autodiscover.target.example
 Resolve-DnsName "autodiscover.$D" -Type A | Select Name,IPAddress
 ```
 
-Microsoft Exchange Online IPs (truncated common ranges): `40.96.0.0/13`, `52.96.0.0/14`, `13.107.6.152/31`, `13.107.18.10/31`, `40.99.0.0/16`, `40.104.0.0/15`, `52.98.0.0/15`. Full list: [Office 365 URLs and IP address ranges](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges).
+Microsoft Exchange Online IPs (truncated common ranges): `40.96.0.0/13`,
+`52.96.0.0/14`, `13.107.6.152/31`, `13.107.18.10/31`, `40.99.0.0/16`,
+`40.104.0.0/15`, `52.98.0.0/15`. Full list: [Office 365 URLs and IP address
+ranges](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges).
 
-If `autodiscover.<domain>` lands in that space → `M365_CONFIRMED` even when nothing else does. Detectability: low (passive DNS).
+If `autodiscover.<domain>` lands in that space → `M365_CONFIRMED` even when
+nothing else does. Detectability: low (passive DNS).
 
 **GetCredentialType — user-enum (deep mode only):**
 
@@ -137,11 +169,15 @@ Body:
 }
 ```
 
-Response field `IfExistsResult` indicates user existence: `0` = exists, `1` = doesn't exist, `5` = exists in federated tenant. Detectability: medium (logged in tenant audit). Cap at 20 attempts per tenant.
+Response field `IfExistsResult` indicates user existence: `0` = exists, `1` =
+doesn't exist, `5` = exists in federated tenant. Detectability: medium (logged
+in tenant audit). Cap at 20 attempts per tenant.
 
 ### 1.2 Okta
 
-**Org slug derivation:** start with stems from discovered subdomains and root-domain stem. Probe `<slug>.okta.com` and `<slug>.oktapreview.com`. Slug regex:
+**Org slug derivation:** start with stems from discovered subdomains and
+root-domain stem. Probe `<slug>.okta.com` and `<slug>.oktapreview.com`. Slug
+regex:
 
 ```regex
 [a-z0-9][a-z0-9-]{1,40}\.okta(?:preview)?\.com
@@ -163,8 +199,10 @@ Body: {"username": "<email>", "password": "invalid_password_for_enum"}
 
 Response distinguishes user existence:
 
-- `400` with `errorCode: E0000004` → user doesn't exist (or generic password error in some configs).
-- `401` with `status: PASSWORD_WARN` / `LOCKED_OUT` / `MFA_REQUIRED` → user exists.
+- `400` with `errorCode: E0000004` → user doesn't exist (or generic password
+  error in some configs).
+- `401` with `status: PASSWORD_WARN` / `LOCKED_OUT` / `MFA_REQUIRED` → user
+  exists.
 
 Detectability: medium (audit-log per attempt). Cap at 20 attempts per tenant.
 
@@ -176,7 +214,8 @@ Detectability: medium (audit-log per attempt). Cap at 20 attempts per tenant.
 GET https://{domain}/adfs/idpinitiatedsignon.aspx
 ```
 
-A `200 OK` with a `urn:com:microsoft:ADFS:` reference in HTML indicates ADFS. Version-string greppable in HTML resource references.
+A `200 OK` with a `urn:com:microsoft:ADFS:` reference in HTML indicates ADFS.
+Version-string greppable in HTML resource references.
 
 **Mex endpoint (deep mode):**
 
@@ -184,7 +223,8 @@ A `200 OK` with a `urn:com:microsoft:ADFS:` reference in HTML indicates ADFS. Ve
 GET https://{domain}/adfs/Services/Trust/mex
 ```
 
-Returns SOAP federation metadata including endpoint URLs, signing certs, and supported claim types.
+Returns SOAP federation metadata including endpoint URLs, signing certs, and
+supported claim types.
 
 ### 1.4 Google Workspace
 
@@ -194,11 +234,15 @@ Returns SOAP federation metadata including endpoint URLs, signing certs, and sup
 GET https://{domain}/.well-known/openid-configuration
 ```
 
-Google-Workspace-hosted-domain customers expose discovery endpoints with characteristic `issuer` URI (`<https://accounts.google.com`>) and JWKS URI. MX records pointing to `aspmx.l.google.com` are a corroborating signal.
+Google-Workspace-hosted-domain customers expose discovery endpoints with
+characteristic `issuer` URI (`<https://accounts.google.com`>) and JWKS URI. MX
+records pointing to `aspmx.l.google.com` are a corroborating signal.
 
 ### 1.5 Generic OIDC (Keycloak / Auth0 / Ping / OneLogin / Duo)
 
-**Discovery:** probe `/.well-known/openid-configuration` on every alive subdomain. The `issuer` and `authorization_endpoint` field URLs fingerprint the product:
+**Discovery:** probe `/.well-known/openid-configuration` on every alive
+subdomain. The `issuer` and `authorization_endpoint` field URLs fingerprint the
+product:
 
 | Product  | URL pattern in `issuer`                                   |
 | -------- | --------------------------------------------------------- |
@@ -220,7 +264,10 @@ Google-Workspace-hosted-domain customers expose discovery endpoints with charact
 /auth/saml2/metadata
 ```
 
-**Parsing guidance:** Reachable SAML metadata XML reveals EntityID, signing certs (cert-reuse pivot), SingleSignOnService URL, NameIDFormat. Mark as MISCONFIG (LOW severity unless metadata leaks internal hostnames or non-public certs, then MEDIUM).
+**Parsing guidance:** Reachable SAML metadata XML reveals EntityID, signing
+certs (cert-reuse pivot), SingleSignOnService URL, NameIDFormat. Mark as
+MISCONFIG (LOW severity unless metadata leaks internal hostnames or non-public
+certs, then MEDIUM).
 
 ### 1.7 AWS account-ID extraction
 
@@ -230,7 +277,8 @@ Google-Workspace-hosted-domain customers expose discovery endpoints with charact
 HEAD https://<known-bucket>.s3.amazonaws.com/
 ```
 
-Response includes `x-amz-bucket-region`. Cross-reference with bucket name entropy and known patterns to scope the account.
+Response includes `x-amz-bucket-region`. Cross-reference with bucket name
+entropy and known patterns to scope the account.
 
 **ARN regex (in any JSON / HTML / JS response):**
 
@@ -285,12 +333,17 @@ for sub in "" "-my" "-admin"; do
 done
 ```
 
-**Reading the result correctly:** `HTTP 200` from these probes means **the tenant exists** (Microsoft serves a generic redirect-to-auth page) — it does **NOT** mean anonymous access is granted to the tenant's content. Distinguish:
+**Reading the result correctly:** `HTTP 200` from these probes means **the
+tenant exists** (Microsoft serves a generic redirect-to-auth page) — it does
+**NOT** mean anonymous access is granted to the tenant's content. Distinguish:
 
 - 200 → tenant provisioned (INFO).
-- 200 + redirect to a custom anonymous-share URL (`/sites/<x>/Lists/<y>/AllItems.aspx?guestaccesstoken=...`) discovered via dorks → HIGH (data exposure).
+- 200 + redirect to a custom anonymous-share URL
+  (`/sites/<x>/Lists/<y>/AllItems.aspx?guestaccesstoken=...`) discovered via
+  dorks → HIGH (data exposure).
 - 401/403 → tenant exists but auth required (INFO).
-- 404 / NXDOMAIN → tenant not provisioned at this stem (or vanity-named — check known stems from cert transparency).
+- 404 / NXDOMAIN → tenant not provisioned at this stem (or vanity-named — check
+  known stems from cert transparency).
 
 PowerShell:
 
@@ -323,14 +376,16 @@ curl -sk -m 10 "https://app.target.example/main.js" | \
   grep -oE 'clientId["'\''[:=]+ ?["'\'']?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
 ```
 
-**Device-code phishing target check** (look for `device_authorization_endpoint` in OIDC metadata):
+**Device-code phishing target check** (look for `device_authorization_endpoint`
+in OIDC metadata):
 
 ```bash
 curl -sk -m 10 "https://login.microsoftonline.com/${TARGET_DOMAIN}/v2.0/.well-known/openid-configuration" | \
   jq '.device_authorization_endpoint'
 ```
 
-If non-null and tenant doesn't restrict device-code: MEDIUM finding (device-code phishing feasible).
+If non-null and tenant doesn't restrict device-code: MEDIUM finding (device-code
+phishing feasible).
 
 **Power Platform / Dynamics URLs to check:**
 
@@ -347,7 +402,10 @@ If non-null and tenant doesn't restrict device-code: MEDIUM finding (device-code
 
 ### 1.9 GraphQL Field-Suggestion Enumeration (when introspection disabled)
 
-When the standard introspection query (`web-surface` §2) returns `"errors":[{"message":"GraphQL introspection is disabled"}]`, fall back to field-suggestion enumeration. Apollo and most GraphQL libraries enable "did you mean" suggestions by default.
+When the standard introspection query (`web-surface` §2) returns
+`"errors":[{"message":"GraphQL introspection is disabled"}]`, fall back to
+field-suggestion enumeration. Apollo and most GraphQL libraries enable "did you
+mean" suggestions by default.
 
 **Detection probe:**
 
@@ -358,7 +416,8 @@ curl -sk -m 10 -X POST "$T/graphql" \
 # If "introspection disabled" → proceed.
 ```
 
-**Field-suggestion probe** (intentionally typo a field name to trigger suggestions):
+**Field-suggestion probe** (intentionally typo a field name to trigger
+suggestions):
 
 ```bash
 curl -sk -m 10 -X POST "$T/graphql" \
@@ -367,13 +426,20 @@ curl -sk -m 10 -X POST "$T/graphql" \
 # Expected: "Cannot query field \"usre\" on type \"Query\". Did you mean \"user\", \"users\", \"userById\"?"
 ```
 
-Iterate over a candidate-field wordlist (use SecLists `Discovery/Web-Content/graphql.txt` or `clairvoyance` library's seed list). Each suggestion reveals real field names. Continue until no new suggestions emerge.
+Iterate over a candidate-field wordlist (use SecLists
+`Discovery/Web-Content/graphql.txt` or `clairvoyance` library's seed list). Each
+suggestion reveals real field names. Continue until no new suggestions emerge.
 
 **Tooling:**
 
-- **Clairvoyance** — automated field-suggestion enumerator. `clairvoyance -w wordlist.txt -o schema.json <https://target.example/graphql`>. (Install: see `docs/reference/tooling-install.md`)
-- **GraphQL-Cop** — auditor that probes for introspection, batching, depth-limit, suggestion config. (Install: see `docs/reference/tooling-install.md`)
-- **InQL** (Burp extension) — Burp Suite extension for GraphQL endpoint analysis.
+- **Clairvoyance** — automated field-suggestion enumerator. `clairvoyance -w
+  wordlist.txt -o schema.json <https://target.example/graphql`>. (Install: see
+  `docs/reference/tooling-install.md`)
+- **GraphQL-Cop** — auditor that probes for introspection, batching,
+  depth-limit, suggestion config. (Install: see
+  `docs/reference/tooling-install.md`)
+- **InQL** (Burp extension) — Burp Suite extension for GraphQL endpoint
+  analysis.
 - **GraphQL Voyager** — visualize once schema is reconstructed.
 
 **Other GraphQL-when-introspection-disabled techniques:**
@@ -406,7 +472,8 @@ Iterate over a candidate-field wordlist (use SecLists `Discovery/Web-Content/gra
   > {"id":"1","type":"start","payload":{"query":"subscription { __schema { types { name } } }"}}
   ```
 
-- **Batched query bypass** (some servers process all queries in batch even if first fails):
+- **Batched query bypass** (some servers process all queries in batch even if
+  first fails):
 
   ```json
   [
@@ -417,22 +484,29 @@ Iterate over a candidate-field wordlist (use SecLists `Discovery/Web-Content/gra
 
 **Severity:**
 
-- Field-suggestion enumeration succeeds (50+ fields recoverable) → MEDIUM `MISCONFIG`.
+- Field-suggestion enumeration succeeds (50+ fields recoverable) → MEDIUM
+  `MISCONFIG`.
 - Alias batching not rate-limited → MEDIUM (rate-limit-bypass surface).
-- Subscription endpoint exposed without auth → MEDIUM (often used for real-time data exfil).
+- Subscription endpoint exposed without auth → MEDIUM (often used for real-time
+  data exfil).
 
 ---
 
 ## 2. LinkedIn Employee Enumeration
 
-LinkedIn is the highest-signal source for employee enumeration during external red-team work. Use it for: target list generation, role prioritization, email-pattern derivation, pretext development.
+LinkedIn is the highest-signal source for employee enumeration during external
+red-team work. Use it for: target list generation, role prioritization,
+email-pattern derivation, pretext development.
 
 ### 2.1 Search techniques
 
 **Free LinkedIn (no Sales Navigator):**
 
-- People-search by company: `<https://www.linkedin.com/search/results/people/?currentCompany=["<company-id>>"]`. Get company-id from the company's LinkedIn URL or profile JSON.
-- Bypass connection-degree filter: search shows 1st/2nd-degree only by default; use Google dorking instead.
+- People-search by company:
+  `<https://www.linkedin.com/search/results/people/?currentCompany=["<company-id>>"]`.
+  Get company-id from the company's LinkedIn URL or profile JSON.
+- Bypass connection-degree filter: search shows 1st/2nd-degree only by default;
+  use Google dorking instead.
 
 **Google dork for LinkedIn employee enum:**
 
@@ -443,22 +517,27 @@ site:linkedin.com/in "<company name>" "<location>" # location filter
 site:linkedin.com/in "<company name>" -inurl:/posts
 ```
 
-**Bing/DuckDuckGo equivalents** — sometimes return different result sets; cross-engine union.
+**Bing/DuckDuckGo equivalents** — sometimes return different result sets;
+cross-engine union.
 
 **LinkedIn Sales Navigator (paid):**
 
-- Most efficient if available. Lead lists by company × role × seniority. Export CSV.
+- Most efficient if available. Lead lists by company × role × seniority. Export
+  CSV.
 
 **Tools:**
 
-- **LinkedInDumper** / **Linkook** — open-source enum tools (verify currency; they break frequently).
-- **PhantomBuster** / **Apollo.io** / **RocketReach** / **Hunter.io Email Finder** — paid SaaS that does the enum + email derivation in one workflow.
+- **LinkedInDumper** / **Linkook** — open-source enum tools (verify currency;
+  they break frequently).
+- **PhantomBuster** / **Apollo.io** / **RocketReach** / **Hunter.io Email
+  Finder** — paid SaaS that does the enum + email derivation in one workflow.
 
 ### 2.2 Role inference for prioritization
 
 For each enumerated employee, capture:
 
-- **Name** (canonical form: First Last; remove suffixes like "PMP", "PhD" for email-pattern matching).
+- **Name** (canonical form: First Last; remove suffixes like "PMP", "PhD" for
+  email-pattern matching).
 - **Job title** (raw + normalized to a role tier).
 - **Tenure** (years at company; longer = more access typically).
 - **Location** (city / region; informs phishing time-of-day).
@@ -477,7 +556,8 @@ For each enumerated employee, capture:
 
 ### 2.3 Email-pattern derivation from confirmed names
 
-For each captured name, derive candidate emails using `people-breach-intel` §2 templates. Cross-reference against:
+For each captured name, derive candidate emails using `people-breach-intel` §2
+templates. Cross-reference against:
 
 - Hunter.io `domain-search` to confirm pattern.
 - Breach corpus (HudsonRock + HIBP + DeHashed + IntelX) to find matches.
@@ -514,9 +594,14 @@ Person:
 Follow the shared run-contract instructions in `../_shared/run-contract.md`.
 
 - Contract skill identifier: `identity-fabric`.
-- Consume `skill_request` version 1 and produce `skill_result` version 1 when participating in an Outrider run.
-- Use evidence IDs for all claims; do not cite unregistered local paths as claim evidence.
+- Consume `skill_request` version 1 and produce `skill_result` version 1 when
+  participating in an Outrider run.
+- Use evidence IDs for all claims; do not cite unregistered local paths as claim
+  evidence.
 - Discoveries are observations and do not expand scope or approval.
-- Do not claim final finding validation; use `finding_candidate` only when a human-reviewed candidate should be handed off.
-- Do not directly edit `manifest.json`, `scope.yaml`, `run.jsonl`, `evidence.jsonl`, or `approvals.jsonl`.
-- Use policy-gated MCP with the explicit `run_dir`; the Python control layer and MCP boundary must reevaluate current controls.
+- Do not claim final finding validation; use `finding_candidate` only when a
+  human-reviewed candidate should be handed off.
+- Do not directly edit `manifest.json`, `scope.yaml`, `run.jsonl`,
+  `evidence.jsonl`, or `approvals.jsonl`.
+- Use policy-gated MCP with the explicit `run_dir`; the Python control layer and
+  MCP boundary must reevaluate current controls.

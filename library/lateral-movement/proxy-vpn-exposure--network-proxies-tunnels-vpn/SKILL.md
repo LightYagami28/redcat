@@ -15,19 +15,32 @@ review_status: peer_reviewed
 ---
 # Network Proxies, Tunnels, and VPN Exposure Testing
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 ## Philosophy
 
-Proxies and VPNs are control-plane services. A misconfigured proxy can expose internal reachability, leak egress paths, or become an unauthorized pivot; a weak VPN can expose remote-access posture or legacy crypto. Prove exposure with client-approved destinations, not by borrowing the client's network to scan the Internet.
+Proxies and VPNs are control-plane services. A misconfigured proxy can expose
+internal reachability, leak egress paths, or become an unauthorized pivot; a
+weak VPN can expose remote-access posture or legacy crypto. Prove exposure with
+client-approved destinations, not by borrowing the client's network to scan the
+Internet.
 
 Default posture:
 
-1. **Authorized internal assessments only.** Confirm scope, testing window, source IP, allowed destinations, and credential rules.
-2. **Classify before use.** Identify HTTP proxy, CONNECT tunnel, SOCKS, PAC/WPAD, IPsec/IKE, PPTP, SSL VPN, or normal web service.
-3. **Validate open proxy safely.** Test only with an approved echo endpoint or client-owned target.
-4. **Prove restrictions.** Document methods, CONNECT ports, destination ACLs, auth requirements, and logging headers with minimal requests.
-5. **Gate all pivoting.** Any scan or tool traffic through a proxy, VPN, or tunnel requires explicit RoE naming endpoint, destination ranges, and rate limits.
+1. **Authorized internal assessments only.** Confirm scope, testing window,
+   source IP, allowed destinations, and credential rules.
+2. **Classify before use.** Identify HTTP proxy, CONNECT tunnel, SOCKS,
+   PAC/WPAD, IPsec/IKE, PPTP, SSL VPN, or normal web service.
+3. **Validate open proxy safely.** Test only with an approved echo endpoint or
+   client-owned target.
+4. **Prove restrictions.** Document methods, CONNECT ports, destination ACLs,
+   auth requirements, and logging headers with minimal requests.
+5. **Gate all pivoting.** Any scan or tool traffic through a proxy, VPN, or
+   tunnel requires explicit RoE naming endpoint, destination ranges, and rate
+   limits.
 
 ---
 
@@ -48,11 +61,16 @@ EOF
 
 Evidence rules:
 
-- Save raw Nmap, curl, openssl, ike-scan, proxy, and VPN posture outputs unchanged.
-- Record command, timestamp, source interface/IP, proxy/VPN endpoint, destination tested, and tool version.
-- Redact proxy credentials, VPN group secrets, PSKs, bearer tokens, cookies, and internal URLs with secrets.
-- Use one benign proof: client-owned echo headers, one approved internal banner, or explicit deny response.
-- If the proxy reaches sensitive internal systems, stop and write a pivot gate request before continuing.
+- Save raw Nmap, curl, openssl, ike-scan, proxy, and VPN posture outputs
+  unchanged.
+- Record command, timestamp, source interface/IP, proxy/VPN endpoint,
+  destination tested, and tool version.
+- Redact proxy credentials, VPN group secrets, PSKs, bearer tokens, cookies, and
+  internal URLs with secrets.
+- Use one benign proof: client-owned echo headers, one approved internal banner,
+  or explicit deny response.
+- If the proxy reaches sensitive internal systems, stop and write a pivot gate
+  request before continuing.
 
 ---
 
@@ -76,18 +94,25 @@ nmap -sV -n -Pn -p 1723 --script pptp-version \
 
 Candidate signals:
 
-- `http-proxy`, `Squid`, `Via:`, `X-Cache`, `Proxy-Authenticate`, or `407 Proxy Authentication Required`.
-- CONNECT responses: `200 Connection established`, `403 Forbidden`, `405 Method Not Allowed`, `501 Not Implemented`.
-- SOCKS response bytes or ports 1080/1081/9050; HTTP requests to SOCKS often fail with binary/no banner.
-- IPsec/IKE: UDP/500 or 4500, ISAKMP/IKE output, Vendor IDs, transform proposal responses.
-- PPTP: TCP/1723 and GRE protocol 47 exposure; legacy posture even when authentication is strong.
-- WPAD/PAC: DNS `wpad.<domain>`, DHCP option 252, `/wpad.dat`, or PAC files pointing clients at internal proxies.
+- `http-proxy`, `Squid`, `Via:`, `X-Cache`, `Proxy-Authenticate`, or `407 Proxy
+  Authentication Required`.
+- CONNECT responses: `200 Connection established`, `403 Forbidden`, `405 Method
+  Not Allowed`, `501 Not Implemented`.
+- SOCKS response bytes or ports 1080/1081/9050; HTTP requests to SOCKS often
+  fail with binary/no banner.
+- IPsec/IKE: UDP/500 or 4500, ISAKMP/IKE output, Vendor IDs, transform proposal
+  responses.
+- PPTP: TCP/1723 and GRE protocol 47 exposure; legacy posture even when
+  authentication is strong.
+- WPAD/PAC: DNS `wpad.<domain>`, DHCP option 252, `/wpad.dat`, or PAC files
+  pointing clients at internal proxies.
 
 ---
 
 ## Phase 2 — HTTP Proxy and Squid Fingerprinting
 
-Use harmless HTTP requests first. A proxy can be present even when `/` looks like a normal web page.
+Use harmless HTTP requests first. A proxy can be present even when `/` looks
+like a normal web page.
 
 ```bash
 PROXY=http://<PROXY_HOST>:<PORT>
@@ -103,13 +128,16 @@ curl -sSI --max-time 8 --proxy "$PROXY" "$APPROVED_URL" \
   | tee proxy-vpn/http/<PROXY_HOST>_<PORT>_headers.txt
 ```
 
-Record auth state, product/version confidence, proxy-added headers (`Via`, `X-Forwarded-For`, `Forwarded`, `X-Cache`, Squid templates), and destination ACL behavior for approved external/internal hosts.
+Record auth state, product/version confidence, proxy-added headers (`Via`,
+`X-Forwarded-For`, `Forwarded`, `X-Cache`, Squid templates), and destination ACL
+behavior for approved external/internal hosts.
 
 ---
 
 ## Phase 3 — Safe Open-Proxy Validation and Egress Checks
 
-Open-proxy proof must use an approved echo URL or explicitly approved collector infrastructure.
+Open-proxy proof must use an approved echo URL or explicitly approved collector
+infrastructure.
 
 ```bash
 PROXY=http://<PROXY_HOST>:<PORT>
@@ -131,16 +159,21 @@ unset PROXY_PASS
 
 Finding thresholds:
 
-- **Open proxy:** unauthenticated proxying to an approved destination succeeds from an unintended source.
-- **Over-broad egress:** proxy allows destinations/ports outside documented business ACLs.
-- **Identity leak:** proxy forwards client IPs, usernames, hostnames, or internal domains unexpectedly.
-- **Weak auth:** Basic over plaintext, shared static credentials, no MFA on management, or default creds in provided config.
+- **Open proxy:** unauthenticated proxying to an approved destination succeeds
+  from an unintended source.
+- **Over-broad egress:** proxy allows destinations/ports outside documented
+  business ACLs.
+- **Identity leak:** proxy forwards client IPs, usernames, hostnames, or
+  internal domains unexpectedly.
+- **Weak auth:** Basic over plaintext, shared static credentials, no MFA on
+  management, or default creds in provided config.
 
 ---
 
 ## Phase 4 — CONNECT Method and Port Restrictions
 
-CONNECT checks can create tunnels to sensitive services. Use explicit allow/deny probes only to approved hosts and ports.
+CONNECT checks can create tunnels to sensitive services. Use explicit allow/deny
+probes only to approved hosts and ports.
 
 ```bash
 PROXY_HOST=<PROXY_HOST>
@@ -159,16 +192,20 @@ openssl s_client -proxy "$PROXY_HOST:$PORT" -connect "$APPROVED_TLS_HOST:$APPROV
 
 Interpretation:
 
-- `200 Connection established` proves a tunnel; do not send arbitrary application traffic afterward unless approved.
+- `200 Connection established` proves a tunnel; do not send arbitrary
+  application traffic afterward unless approved.
 - `407` means authentication required; test only with provided credentials.
-- `403/405/501` may be safe posture or destination-specific ACL; include requested destination in evidence.
-- CONNECT to `127.0.0.1`, metadata IPs, internal RFC1918 ranges, SMTP, or admin ports is a high-risk pivot test requiring explicit approval.
+- `403/405/501` may be safe posture or destination-specific ACL; include
+  requested destination in evidence.
+- CONNECT to `127.0.0.1`, metadata IPs, internal RFC1918 ranges, SMTP, or admin
+  ports is a high-risk pivot test requiring explicit approval.
 
 ---
 
 ## Phase 5 — SOCKS, Proxychains, and Pivot Gate
 
-SOCKS is a generic TCP pivot primitive. Treat validation as pivot testing even if unauthenticated.
+SOCKS is a generic TCP pivot primitive. Treat validation as pivot testing even
+if unauthenticated.
 
 ```bash
 SOCKS=socks5h://<SOCKS_HOST>:<PORT>
@@ -204,16 +241,23 @@ Approval: <name/time/ticket>
 
 Hard boundaries:
 
-- Do not run `proxychains nmap -p-`, masscan, vulnerability scanners, package managers, or browsers through the proxy without written pivot authorization.
-- If nmap through a proxy is approved, use TCP connect (`-sT`), a tiny destination set, no NSE by default, and a rate limit.
-- Prefer one approved host:port proof over range scanning. Document DNS behavior (`socks5h`/`proxy_dns`).
-- After approval, prove internal reachability with one `curl`/`nc` host:port or a tiny `nmap -sT -Pn -n -p <APPROVED_PORTS>` run; report it as a proxy ACL issue unless a follow-on service vulnerability is separately validated.
+- Do not run `proxychains nmap -p-`, masscan, vulnerability scanners, package
+  managers, or browsers through the proxy without written pivot authorization.
+- If nmap through a proxy is approved, use TCP connect (`-sT`), a tiny
+  destination set, no NSE by default, and a rate limit.
+- Prefer one approved host:port proof over range scanning. Document DNS behavior
+  (`socks5h`/`proxy_dns`).
+- After approval, prove internal reachability with one `curl`/`nc` host:port or
+  a tiny `nmap -sT -Pn -n -p <APPROVED_PORTS>` run; report it as a proxy ACL
+  issue unless a follow-on service vulnerability is separately validated.
 
 ---
 
 ## Phase 6 — WPAD and PAC Exposure
 
-WPAD findings bridge proxy exposure, credential leakage, and MitM risk. This skill inventories posture; credential capture/relay requires separate authorization.
+WPAD findings bridge proxy exposure, credential leakage, and MitM risk. This
+skill inventories posture; credential capture/relay requires separate
+authorization.
 
 ```bash
 DOMAIN=<domain.local>
@@ -225,13 +269,18 @@ curl -sk --max-time 8 http://wpad."$DOMAIN"/wpad.dat | tee proxy-vpn/wpad/wpad_d
 # DHCP option 252 testing only from approved segments: dhclient -d -v <iface>
 ```
 
-Review PAC files for proxy hosts/ports, fallback direct access, broad `isInNet()` internal routing, hardcoded credentials, internal hostnames, sensitive domains sent to untrusted proxies, and lack of HTTPS/integrity for PAC distribution.
+Review PAC files for proxy hosts/ports, fallback direct access, broad
+`isInNet()` internal routing, hardcoded credentials, internal hostnames,
+sensitive domains sent to untrusted proxies, and lack of HTTPS/integrity for PAC
+distribution.
 
 ---
 
 ## Phase 7 — VPN Posture: IPsec/IKE, PPTP, and Remote-Access Gateways
 
-VPN testing splits into posture enumeration and authentication. Authentication, PSK cracking, XAuth brute force, and tunnel establishment require explicit approval and provided credentials.
+VPN testing splits into posture enumeration and authentication. Authentication,
+PSK cracking, XAuth brute force, and tunnel establishment require explicit
+approval and provided credentials.
 
 ```bash
 # IPsec/IKE exposure and transform/vendor posture
@@ -247,11 +296,16 @@ nmap -sV -n -Pn -p 1723 --script pptp-version \
 
 Posture checklist:
 
-- IPsec/IKE version, main vs aggressive mode, Vendor IDs, NAT-T on 4500/udp, weak transforms (DES/3DES, MD5/SHA1-only, DH group 1/2/5).
-- Aggressive mode with PSK can expose a crackable handshake when group ID is known; capture/cracking is credential attack requiring approval.
-- PPTP is legacy and commonly weak due to MS-CHAPv2/MPPE design and GRE dependency; report exposure if policy forbids it.
-- SSL VPN portals often look like web apps; route UI testing to `web-methodology` or product-specific skills.
-- A successful VPN login is a gate: do not enumerate routes, DNS, or services until post-login testing is approved.
+- IPsec/IKE version, main vs aggressive mode, Vendor IDs, NAT-T on 4500/udp,
+  weak transforms (DES/3DES, MD5/SHA1-only, DH group 1/2/5).
+- Aggressive mode with PSK can expose a crackable handshake when group ID is
+  known; capture/cracking is credential attack requiring approval.
+- PPTP is legacy and commonly weak due to MS-CHAPv2/MPPE design and GRE
+  dependency; report exposure if policy forbids it.
+- SSL VPN portals often look like web apps; route UI testing to
+  `web-methodology` or product-specific skills.
+- A successful VPN login is a gate: do not enumerate routes, DNS, or services
+  until post-login testing is approved.
 
 ---
 
@@ -272,8 +326,10 @@ find proxy-vpn -type f \( -name '*.txt' -o -name '*.nmap' -o -name '*.xml' -o -n
 Finding quality bar:
 
 - Include exact tested destination for every proxy/CONNECT/egress claim.
-- Separate **reachable proxy**, **open proxy**, **over-broad CONNECT**, **internal pivot path**, and **VPN weak posture**.
-- Do not claim Internet abuse potential unless RoE allowed a safe egress proof and evidence shows it.
+- Separate **reachable proxy**, **open proxy**, **over-broad CONNECT**,
+  **internal pivot path**, and **VPN weak posture**.
+- Do not claim Internet abuse potential unless RoE allowed a safe egress proof
+  and evidence shows it.
 
 ---
 
@@ -292,29 +348,56 @@ Finding quality bar:
 
 ## Pitfalls
 
-1. **Using someone else's proxy as your Internet hop.** Even one unrelated website request can create unauthorized third-party traffic from client infrastructure.
-2. **Calling any 3128/8080 service Squid.** Validate with proxy semantics, headers, and error pages.
-3. **Testing CONNECT to sensitive targets.** Metadata IPs, localhost, SMTP, databases, and admin ports are pivot tests.
-4. **Editing global proxychains config.** Use engagement-local config so later commands do not route through the client proxy accidentally.
-5. **Running SYN/UDP scans through SOCKS/HTTP proxies.** Most proxy pivots support TCP connect only; nmap results can mislead.
-6. **Confusing VPN exposure with permission to log in.** VPN authentication, tunnel setup, PSK cracking, and route enumeration require explicit approval.
-7. **Overlooking DNS behavior.** Client-side vs proxy-side DNS changes what is reachable and may leak internal names.
-8. **Reporting open proxy without controlled egress proof.** A 407, 403, or error template is not an open proxy.
-9. **Treating WPAD as only DNS.** PAC content, DHCP option 252, fallback direct behavior, and distribution integrity matter.
+1. **Using someone else's proxy as your Internet hop.** Even one unrelated
+   website request can create unauthorized third-party traffic from client
+   infrastructure.
+2. **Calling any 3128/8080 service Squid.** Validate with proxy semantics,
+   headers, and error pages.
+3. **Testing CONNECT to sensitive targets.** Metadata IPs, localhost, SMTP,
+   databases, and admin ports are pivot tests.
+4. **Editing global proxychains config.** Use engagement-local config so later
+   commands do not route through the client proxy accidentally.
+5. **Running SYN/UDP scans through SOCKS/HTTP proxies.** Most proxy pivots
+   support TCP connect only; nmap results can mislead.
+6. **Confusing VPN exposure with permission to log in.** VPN authentication,
+   tunnel setup, PSK cracking, and route enumeration require explicit approval.
+7. **Overlooking DNS behavior.** Client-side vs proxy-side DNS changes what is
+   reachable and may leak internal names.
+8. **Reporting open proxy without controlled egress proof.** A 407, 403, or
+   error template is not an open proxy.
+9. **Treating WPAD as only DNS.** PAC content, DHCP option 252, fallback direct
+   behavior, and distribution integrity matter.
 
 ---
 
 ## OPSEC Notes
 
-- **Noise:** Proxy tests create access-log entries with source IP, full URLs, CONNECT destinations, usernames, user agents, and denial reasons.
-- **Attribution:** Successful proxy traffic appears to originate from the proxy/VPN gateway; avoid destinations not named in scope.
-- **Credentials:** Proxy-Authorization, NTLM, VPN PSKs, XAuth passwords, and PAC files may contain secrets; mask them.
-- **Rate:** Tunnels amplify scanning risk. Use one-host proofs and low-rate approved TCP-connect scans only after a pivot gate.
-- **Data minimization:** Stop if proxied access reveals admin panels, mail, cloud metadata, dashboards, or customer data.
-- **Tool hygiene:** Clear `http_proxy`, `https_proxy`, `all_proxy`, and proxychains settings after testing.
+- **Noise:** Proxy tests create access-log entries with source IP, full URLs,
+  CONNECT destinations, usernames, user agents, and denial reasons.
+- **Attribution:** Successful proxy traffic appears to originate from the
+  proxy/VPN gateway; avoid destinations not named in scope.
+- **Credentials:** Proxy-Authorization, NTLM, VPN PSKs, XAuth passwords, and PAC
+  files may contain secrets; mask them.
+- **Rate:** Tunnels amplify scanning risk. Use one-host proofs and low-rate
+  approved TCP-connect scans only after a pivot gate.
+- **Data minimization:** Stop if proxied access reveals admin panels, mail,
+  cloud metadata, dashboards, or customer data.
+- **Tool hygiene:** Clear `http_proxy`, `https_proxy`, `all_proxy`, and
+  proxychains settings after testing.
 
 ---
 
 ## Detection Note (Blue Team)
 
-Defenders see this workflow in proxy and VPN logs: unauthenticated HTTP proxy attempts, `curl` user agents, `CONNECT host:port` probes, 407/403 bursts, full absolute URLs, PAC/WPAD retrievals, and SOCKS connections to unusual internal hosts. VPN posture checks appear as IKE_SA_INIT or Main Mode probes on UDP/500 and UDP/4500, `ike-scan` transform proposals, vendor-ID/backoff fingerprinting, and PPTP control-channel probes on TCP/1723. High-fidelity detections correlate a new source testing proxy ports, then issuing CONNECT or proxied requests to internal destinations, or an external tester enumerating IKE transforms without completing authentication. Useful telemetry includes Squid/Blue Coat/Zscaler/proxy logs, firewall egress logs, DNS logs for WPAD, DHCP option 252 changes, VPN gateway IKE logs, NetFlow, Zeek, and SIEM rules for proxy traffic to RFC1918, link-local, localhost, SMTP, database, and management ports.
+Defenders see this workflow in proxy and VPN logs: unauthenticated HTTP proxy
+attempts, `curl` user agents, `CONNECT host:port` probes, 407/403 bursts, full
+absolute URLs, PAC/WPAD retrievals, and SOCKS connections to unusual internal
+hosts. VPN posture checks appear as IKE_SA_INIT or Main Mode probes on UDP/500
+and UDP/4500, `ike-scan` transform proposals, vendor-ID/backoff fingerprinting,
+and PPTP control-channel probes on TCP/1723. High-fidelity detections correlate
+a new source testing proxy ports, then issuing CONNECT or proxied requests to
+internal destinations, or an external tester enumerating IKE transforms without
+completing authentication. Useful telemetry includes Squid/Blue
+Coat/Zscaler/proxy logs, firewall egress logs, DNS logs for WPAD, DHCP option
+252 changes, VPN gateway IKE logs, NetFlow, Zeek, and SIEM rules for proxy
+traffic to RFC1918, link-local, localhost, SMTP, database, and management ports.

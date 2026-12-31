@@ -1,6 +1,8 @@
 # Cloudflare Turnstile
 
-Turnstile is Cloudflare's drop-in reCAPTCHA replacement. Lives as a widget on a normal page — distinct from the Cloudflare **Challenge** interstitial (separate reference).
+Turnstile is Cloudflare's drop-in reCAPTCHA replacement. Lives as a widget on a
+normal page — distinct from the Cloudflare **Challenge** interstitial (separate
+reference).
 
 ## Detection
 
@@ -17,11 +19,14 @@ const action  = el?.dataset.action || null;       // optional
 const cdata   = el?.dataset.cdata  || null;       // optional, target-bound nonce
 ```
 
-Iframe variant: `iframe[src*="challenges.cloudflare.com/turnstile"]`. Sitekey in the iframe URL path.
+Iframe variant: `iframe[src*="challenges.cloudflare.com/turnstile"]`. Sitekey in
+the iframe URL path.
 
 ## Solver Invocation
 
-`--user-agent` defaults to canonical Chrome 124 UA from `ccurl/profiles/base.curl:11`. Submit leg MUST use the same UA — UA mismatch invalidates the token server-side.
+`--user-agent` defaults to canonical Chrome 124 UA from
+`ccurl/profiles/base.curl:11`. Submit leg MUST use the same UA — UA mismatch
+invalidates the token server-side.
 
 ```bash
 openhunt captcha solve turnstile \
@@ -31,7 +36,9 @@ openhunt captcha solve turnstile \
   [--page-data "$CDATA"]
 ```
 
-`--page-action` + `--page-data` only required if the widget renders with `data-action` / `data-cdata`. Both bind the token to a specific user session — omit them and the target will reject the token with `invalid-token`.
+`--page-action` + `--page-data` only required if the widget renders with
+`data-action` / `data-cdata`. Both bind the token to a specific user session —
+omit them and the target will reject the token with `invalid-token`.
 
 ## Token Injection
 
@@ -59,6 +66,10 @@ ccurl api POST "https://target.com/api/signup" --body-file "$CCURL_BODY_DIR/sign
 
 ## Edge Cases
 
-- **`data-cdata` (customer-data)** is a target-side nonce — capture it fresh per session. Stale `cdata` → server rejects token.
-- **Multiple Turnstile widgets** on one page: distinguish by widget id from `turnstile.render.widgets`. Solve each independently.
-- **`always_invisible`** mode: no widget visible, page calls `turnstile.execute()` on submit. Token flows the same way — inject after solve, then click submit.
+- **`data-cdata` (customer-data)** is a target-side nonce — capture it fresh per
+  session. Stale `cdata` → server rejects token.
+- **Multiple Turnstile widgets** on one page: distinguish by widget id from
+  `turnstile.render.widgets`. Solve each independently.
+- **`always_invisible`** mode: no widget visible, page calls
+  `turnstile.execute()` on submit. Token flows the same way — inject after
+  solve, then click submit.

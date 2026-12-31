@@ -33,15 +33,20 @@ mitre_attack:
 
 ## When to Use
 
-- During authorized web application security assessments as a standard configuration review
-- When evaluating browser-level protections against XSS, clickjacking, and data leakage
-- For compliance assessments requiring security header implementation (PCI DSS, SOC 2)
-- When performing initial reconnaissance to identify easy-win security improvements
+- During authorized web application security assessments as a standard
+  configuration review
+- When evaluating browser-level protections against XSS, clickjacking, and data
+  leakage
+- For compliance assessments requiring security header implementation (PCI DSS,
+  SOC 2)
+- When performing initial reconnaissance to identify easy-win security
+  improvements
 - During CI/CD pipeline security gate checks for new deployments
 
 ## Prerequisites
 
-- **Authorization**: Written scope for the target application (header review is low-risk)
+- **Authorization**: Written scope for the target application (header review is
+  low-risk)
 - **curl**: For fetching response headers from target endpoints
 - **SecurityHeaders.com**: Online scanner for quick header assessment
 - **Mozilla Observatory**: Mozilla's web security testing tool
@@ -273,19 +278,28 @@ echo "Scan with Mozilla Observatory: https://observatory.mozilla.org/analyze/tar
 
 ### Scenario 1: Complete Header Absence
 
-A legacy application returns no security headers at all. No HSTS, CSP, X-Frame-Options, or cookie security flags. Every page is vulnerable to clickjacking, XSS has no browser-level mitigation, and cookies are sent over HTTP.
+A legacy application returns no security headers at all. No HSTS, CSP,
+X-Frame-Options, or cookie security flags. Every page is vulnerable to
+clickjacking, XSS has no browser-level mitigation, and cookies are sent over
+HTTP.
 
 ### Scenario 2: Weak CSP with unsafe-inline
 
-The CSP header includes `script-src 'self' 'unsafe-inline'`. While it restricts external script loading, the `unsafe-inline` directive allows any inline script to execute, rendering the CSP ineffective against XSS.
+The CSP header includes `script-src 'self' 'unsafe-inline'`. While it restricts
+external script loading, the `unsafe-inline` directive allows any inline script
+to execute, rendering the CSP ineffective against XSS.
 
 ### Scenario 3: Session Cookie Without Secure Flag
 
-The session cookie is set without the `Secure` flag. On mixed HTTP/HTTPS sites, the session token can be intercepted by a network attacker via a plain HTTP request.
+The session cookie is set without the `Secure` flag. On mixed HTTP/HTTPS sites,
+the session token can be intercepted by a network attacker via a plain HTTP
+request.
 
 ### Scenario 4: Missing HSTS Enabling SSL Stripping
 
-No HSTS header is present. An attacker on the network can perform an SSL stripping attack, downgrading the victim's HTTPS connection to HTTP and intercepting all traffic.
+No HSTS header is present. An attacker on the network can perform an SSL
+stripping attack, downgrading the victim's HTTPS connection to HTTP and
+intercepting all traffic.
 
 ## Output Format
 

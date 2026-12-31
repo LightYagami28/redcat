@@ -10,7 +10,10 @@ metadata:
 
 # Androguard
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 Scriptable Android static analysis for APK, DEX, XML, and resources.
 
@@ -23,7 +26,8 @@ Use Androguard when you need:
 - manifest, permission, certificate, or resource inspection without a GUI
 - basic code and string analysis before deeper reversing
 
-Use `jadx` for human-readable code browsing. Use Androguard when you want **automation and structured output**.
+Use `jadx` for human-readable code browsing. Use Androguard when you want
+**automation and structured output**.
 
 ## Installation
 
@@ -31,7 +35,8 @@ Use `jadx` for human-readable code browsing. Use Androguard when you want **auto
 pip install androguard
 ```
 
-Official project notes that 4.x is the actively developed line and differs significantly from the older 3.3.5 branch.
+Official project notes that 4.x is the actively developed line and differs
+significantly from the older 3.3.5 branch.
 
 ## Canonical Python Workflow
 
@@ -82,11 +87,13 @@ Useful for spotting:
 
 ### Certificate and signing clues
 
-Use Androguard when you need to script certificate extraction or compare multiple APKs for shared signing material.
+Use Androguard when you need to script certificate extraction or compare
+multiple APKs for shared signing material.
 
 ### Strings and code analysis
 
-Use the `analysis` object when you need to inspect methods, classes, or search strings programmatically instead of manually hunting in a GUI.
+Use the `analysis` object when you need to inspect methods, classes, or search
+strings programmatically instead of manually hunting in a GUI.
 
 ## Practical Workflow
 
@@ -97,17 +104,21 @@ Use the `analysis` object when you need to inspect methods, classes, or search s
 
 ## Practical Notes
 
-- Upstream docs explicitly note ongoing documentation refresh; prefer current GitHub pages and examples over old blog posts.
-- The project supports APK, DEX, ODEX, binary XML, resources, disassembly, and a basic decompiler.
+- Upstream docs explicitly note ongoing documentation refresh; prefer current
+  GitHub pages and examples over old blog posts.
+- The project supports APK, DEX, ODEX, binary XML, resources, disassembly, and a
+  basic decompiler.
 - Use it when you need batchable analysis or a Python-native pipeline.
 
 ## Caveats
 
 - Documentation is in transition; APIs may differ from older tutorials.
 - Decompiled output is not as convenient as `jadx` for large manual reviews.
-- Use it for structured extraction first, not as the only source of truth for complicated control flow.
+- Use it for structured extraction first, not as the only source of truth for
+  complicated control flow.
 
 ## Resources
 
 No bundled `scripts/`, `references/`, or `assets/`.
-Use upstream examples and current GitHub Pages docs for version-specific API details.
+Use upstream examples and current GitHub Pages docs for version-specific API
+details.

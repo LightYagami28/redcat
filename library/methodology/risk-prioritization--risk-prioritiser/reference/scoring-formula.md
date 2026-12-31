@@ -26,7 +26,10 @@ All four terms ∈ [0, 1], so `score ∈ [0, 1]`.
 - `entry_exposure` = 1.0 (web01 is external)
 - **score = 1.0 × 0.98 × 1.0 × 1.0 = 0.98** → `immediate`
 
-`remediation_focus`: every edge has feasibility 1.0 (fully confirmed chain), so per the SKILL.md rule the focus is the **entry asset** = `web01`. Patching the externally-reachable foothold breaks every downstream hop and is the cheapest patch surface operationally.
+`remediation_focus`: every edge has feasibility 1.0 (fully confirmed chain), so
+per the SKILL.md rule the focus is the **entry asset** = `web01`. Patching the
+externally-reachable foothold breaks every downstream hop and is the cheapest
+patch surface operationally.
 
 ## Worked Example B — Plausible-but-unproven chain
 
@@ -43,7 +46,8 @@ All four terms ∈ [0, 1], so `score ∈ [0, 1]`.
 - `entry_exposure` = 1.0 (partner_portal external)
 - **score = 0.5 × 0.75 × 0.7 × 1.0 = 0.2625** → `medium_term`
 
-The trust-zone hop is plausible (zone implies reach) but no PoC confirms a real pivot. The score acknowledges the risk without overweighting it.
+The trust-zone hop is plausible (zone implies reach) but no PoC confirms a real
+pivot. The score acknowledges the risk without overweighting it.
 
 ## Worked Example C — Single high-severity finding on a non-jewel asset
 
@@ -56,22 +60,38 @@ The trust-zone hop is plausible (zone implies reach) but no PoC confirms a real 
 - `entry_exposure` = 1.0
 - **score = 1.0 × 0.9 × 0.4 × 1.0 = 0.36** → `short_term`
 
-CVSS 9.0 alone might suggest "immediate" — the business-impact term correctly lowers it because the asset isn't critical to the business. The chain-aware Example A (CVSS 9.8 ending at a crown-jewel) outranks this isolated RCE, as it should.
+CVSS 9.0 alone might suggest "immediate" — the business-impact term correctly
+lowers it because the asset isn't critical to the business. The chain-aware
+Example A (CVSS 9.8 ending at a crown-jewel) outranks this isolated RCE, as it
+should.
 
 ## Edge cases
 
-- **Path of length 1** (just an asset with a confirmed finding) — treated as `kind: finding`, scored as Example C.
-- **All edges feasibility 0.25** (theoretical chain) — score may compute as 0.25, but `path_class != "confirmed"` so the row is placed in `theoretical` regardless. Theoretical chains never enter the remediation SLA roadmap (`immediate` / `short_term` / `medium_term`); they appear in board reports for visibility only. This is required for RFP §3.3 compliance ("confirmed attack paths").
-- **CVSS 0 / no NVD score** — set `technical_severity = 0.5` (assume medium) and flag `cvss_missing: true` in the output row.
-- **Missing tier in business-tier-map.csv** — use `unknown` weight (0.3) and emit the asset id under `unmapped_assets` at the top of the output.
-- **Zero feasibility edge** — drop the edge from path consideration entirely (it shouldn't exist; if it does, treat as no-edge).
+- **Path of length 1** (just an asset with a confirmed finding) — treated as
+  `kind: finding`, scored as Example C.
+- **All edges feasibility 0.25** (theoretical chain) — score may compute as
+  0.25, but `path_class != "confirmed"` so the row is placed in `theoretical`
+  regardless. Theoretical chains never enter the remediation SLA roadmap
+  (`immediate` / `short_term` / `medium_term`); they appear in board reports for
+  visibility only. This is required for RFP §3.3 compliance ("confirmed attack
+  paths").
+- **CVSS 0 / no NVD score** — set `technical_severity = 0.5` (assume medium) and
+  flag `cvss_missing: true` in the output row.
+- **Missing tier in business-tier-map.csv** — use `unknown` weight (0.3) and
+  emit the asset id under `unmapped_assets` at the top of the output.
+- **Zero feasibility edge** — drop the edge from path consideration entirely (it
+  shouldn't exist; if it does, treat as no-edge).
 
 ## Why these weights
 
 The defaults were chosen so that:
 
-1. A theoretical crown-jewel chain (Example B without proven hops) ranks below a confirmed high-CVSS finding on a revenue asset.
+1. A theoretical crown-jewel chain (Example B without proven hops) ranks below a
+   confirmed high-CVSS finding on a revenue asset.
 2. A confirmed crown-jewel chain (Example A) is always in `immediate`.
-3. A confirmed RCE on a `dev` tier asset (e.g., a staging environment) ranks in `medium_term` — present but not blocking.
+3. A confirmed RCE on a `dev` tier asset (e.g., a staging environment) ranks in
+   `medium_term` — present but not blocking.
 
-The weights are configurable per client via `--tier-weights '{"revenue": 0.85, ...}'` if their business model differs (e.g., a SaaS where "support" infrastructure actually carries revenue traffic).
+The weights are configurable per client via `--tier-weights '{"revenue": 0.85,
+...}'` if their business model differs (e.g., a SaaS where "support"
+infrastructure actually carries revenue traffic).

@@ -17,11 +17,13 @@ Inspect the external tool inventory used by this plugin.
 
 `tools/external_arsenal.sh` knows about ~50 tools across:
 
-- **Recon** — subfinder, amass, assetfinder, bbot, theHarvester, dnsrecon, massdns, puredns, shuffledns, knockpy
+- **Recon** — subfinder, amass, assetfinder, bbot, theHarvester, dnsrecon,
+  massdns, puredns, shuffledns, knockpy
 - **Probing** — httpx, dnsx, naabu, smap, aquatone, eyewitness
 - **Crawling** — katana, gau, waybackurls, waymore, hakrawler, gospider, cariddi
 - **Fuzzing** — ffuf, feroxbuster, gobuster, arjun, x8
-- **Scanning** — nuclei, dalfox, xsstrike, ghauri, sqlmap, fuxploider, log4j-scan, linkfinder
+- **Scanning** — nuclei, dalfox, xsstrike, ghauri, sqlmap, fuxploider,
+  log4j-scan, linkfinder
 - **Secrets** — trufflehog, noseyparker, gitleaks, shhgit, git-hound
 - **Cloud** — s3scanner, cloud_enum, cloudfail, scoutsuite
 - **Takeover** — dnsreaper, subjack

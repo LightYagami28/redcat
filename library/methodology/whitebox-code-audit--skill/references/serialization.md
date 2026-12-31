@@ -9,9 +9,13 @@
 
 ## Core Risk
 
-Deserialization of untrusted data is one of the most reliably exploitable vulnerability classes. It frequently leads to Remote Code Execution (RCE).
+Deserialization of untrusted data is one of the most reliably exploitable
+vulnerability classes. It frequently leads to Remote Code Execution (RCE).
 
-**Fundamental problem:** Deserializers reconstruct objects from data. If the data is attacker-controlled, the attacker controls which objects are created and what state they hold. Combined with "gadget" classes that perform dangerous operations during construction/destruction, this yields code execution.
+**Fundamental problem:** Deserializers reconstruct objects from data. If the
+data is attacker-controlled, the attacker controls which objects are created and
+what state they hold. Combined with "gadget" classes that perform dangerous
+operations during construction/destruction, this yields code execution.
 
 ---
 
@@ -31,9 +35,12 @@ Deserialization of untrusted data is one of the most reliably exploitable vulner
 - `Hessian2Input.readObject()`
 
 **Gadget chains (ysoserial):**
-CommonsCollections1-7, CommonsBeanutils1, Spring1-2, ROME, C3P0, Hibernate1-2, JBossInterceptors1, Jdk7u21, URLDNS
+CommonsCollections1-7, CommonsBeanutils1, Spring1-2, ROME, C3P0, Hibernate1-2,
+JBossInterceptors1, Jdk7u21, URLDNS
 
-**Detection:** Search for `readObject`, `readUnshared`, `fromXML`, `load()` on YAML, `parseObject` on JSON with type info. Check classpath for gadget libraries.
+**Detection:** Search for `readObject`, `readUnshared`, `fromXML`, `load()` on
+YAML, `parseObject` on JSON with type info. Check classpath for gadget
+libraries.
 
 ### .NET
 
@@ -49,7 +56,8 @@ CommonsCollections1-7, CommonsBeanutils1, Spring1-2, ROME, C3P0, Hibernate1-2, J
 - `DataContractSerializer` with known types from untrusted source
 
 **Gadget chains (ysoserial.net):**
-TypeConfuseDelegate, PSObject, ObjectDataProvider, WindowsIdentity, ActivitySurrogateSelector, TextFormattingRunProperties
+TypeConfuseDelegate, PSObject, ObjectDataProvider, WindowsIdentity,
+ActivitySurrogateSelector, TextFormattingRunProperties
 
 ### Python
 
@@ -62,7 +70,8 @@ TypeConfuseDelegate, PSObject, ObjectDataProvider, WindowsIdentity, ActivitySurr
 - `jsonpickle.decode()`
 - `dill.loads()`
 
-**Note:** Python pickle exploitation is straightforward — `__reduce__` method enables arbitrary code execution with minimal effort.
+**Note:** Python pickle exploitation is straightforward — `__reduce__` method
+enables arbitrary code execution with minimal effort.
 
 ### Ruby
 

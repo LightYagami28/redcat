@@ -2,34 +2,57 @@
 
 ## Overview
 
-ECDSA-signed JWTs (using algorithms `ES256`, `ES384`, or `ES512`) are vulnerable to two distinct classes of attack that are unrelated to brute-forcing secrets. First is Java platform bug (CVE-2022-21449) that caused all-zero ECDSA signatures to pass verification on Java 15–18, allowing full token forgery without any key material. Second is implementation flaw where random nonce `k` used during signing is reused across multiple signatures — mathematically allowing complete private key recovery from two JWTs.
+ECDSA-signed JWTs (using algorithms `ES256`, `ES384`, or `ES512`) are vulnerable
+to two distinct classes of attack that are unrelated to brute-forcing secrets.
+First is Java platform bug (CVE-2022-21449) that caused all-zero ECDSA
+signatures to pass verification on Java 15–18, allowing full token forgery
+without any key material. Second is implementation flaw where random nonce `k`
+used during signing is reused across multiple signatures — mathematically
+allowing complete private key recovery from two JWTs.
 
-Both attacks target ECDSA-specific properties than HMAC or RSA, and both allow attacker to forge JWTs for arbitrary identities.
+Both attacks target ECDSA-specific properties than HMAC or RSA, and both allow
+attacker to forge JWTs for arbitrary identities.
 
 ## Indicators of Vulnerability
 
-- JWT header contains `"alg": "ES256"`, `"ES384"`, or `"ES512"` (ECDSA algorithms)
-- Target application runs on Java 15.x, 16.x, 17.0–17.0.2, or 18.0.0 (for CVE-2022-21449)
-- Two or more JWTs from different sessions have identical `r` values (first 32 bytes of base64url-decoded signature for ES256) — indicates nonce reuse
-- application uses custom or non-standard ECDSA signing implementation than well-tested library (e.g., OpenSSL, Bouncy Castle)
+- JWT header contains `"alg": "ES256"`, `"ES384"`, or `"ES512"` (ECDSA
+  algorithms)
+- Target application runs on Java 15.x, 16.x, 17.0–17.0.2, or 18.0.0 (for
+  CVE-2022-21449)
+- Two or more JWTs from different sessions have identical `r` values (first 32
+  bytes of base64url-decoded signature for ES256) — indicates nonce reuse
+- application uses custom or non-standard ECDSA signing implementation than
+  well-tested library (e.g., OpenSSL, Bouncy Castle)
 - `java -version` output shows vulnerable version range
 
 ## Variant 1: Blank/Null ECDSA Signature (Java 15-18 CVE-2022-21449)
 
 ### Exploitation Methodology
 
-Java's ECDSA verification in `sun.security.ec.ECDSAOperations` class failed to check that `r` and `s` components of signature were non-zero before performing modular arithmetic. For ECDSA on curve secp256r1, signature of `(r=0, s=0)` causes division by zero in verification equation, which trivially passes check. This means any JWT with all-zero signature is accepted as valid on affected Java versions, regardless of signing key.
+Java's ECDSA verification in `sun.security.ec.ECDSAOperations` class failed to
+check that `r` and `s` components of signature were non-zero before performing
+modular arithmetic. For ECDSA on curve secp256r1, signature of `(r=0, s=0)`
+causes division by zero in verification equation, which trivially passes check.
+This means any JWT with all-zero signature is accepted as valid on affected Java
+versions, regardless of signing key.
 
-Called "Psychic Signatures" — analogous to blank piece of paper that passes any identity check. CVSS 7.5 per Oracle's rating; independently rated 10.0 by others. Fixed in April 2022 Critical Patch Update (Java 17.0.3+, 18.0.1+, 19+; Java 15 and 16 were unsupported and received no patch).
+Called "Psychic Signatures" — analogous to blank piece of paper that passes any
+identity check. CVSS 7.5 per Oracle's rating; independently rated 10.0 by
+others. Fixed in April 2022 Critical Patch Update (Java 17.0.3+, 18.0.1+, 19+;
+Java 15 and 16 were unsupported and received no patch).
 
 Steps:
 
 1. Confirm target server runs on vulnerable Java version.
-2. Construct JWT with desired claims (e.g., `"sub": "admin"`, `"role": "admin"`).
-3. Replace signature segment with base64url encoding of 64 zero bytes (for ES256 / P-256).
-4. Submit forged JWT — it will pass ECDSA verification on affected Java versions.
+2. Construct JWT with desired claims (e.g., `"sub": "admin"`, `"role":
+   "admin"`).
+3. Replace signature segment with base64url encoding of 64 zero bytes (for ES256
+   / P-256).
+4. Submit forged JWT — it will pass ECDSA verification on affected Java
+   versions.
 
-Bouncy Castle's independent ECDSA implementation is NOT affected — it has zero-check in place.
+Bouncy Castle's independent ECDSA implementation is NOT affected — it has
+zero-check in place.
 
 ### Example Requests and Responses
 
@@ -100,14 +123,23 @@ curl -H "Authorization: Bearer <forged_jwt>" https://target.example.com/api/admi
 
 ### Exploitation Methodology
 
-ECDSA signing requires unique random nonce `k` for every signature. Each signature produces two values `(r, s)`, where `r` is function of `k` — meaning two signatures produced with same `k` will have identical `r` values. Given two such signatures `(r, s1)` and `(r, s2)` over different messages (JWT header+payload strings), private key can be algebraically recovered.
+ECDSA signing requires unique random nonce `k` for every signature. Each
+signature produces two values `(r, s)`, where `r` is function of `k` — meaning
+two signatures produced with same `k` will have identical `r` values. Given two
+such signatures `(r, s1)` and `(r, s2)` over different messages (JWT
+header+payload strings), private key can be algebraically recovered.
 
-This is not flaw in ECDSA itself — it is flawed implementation that fails to generate fresh cryptographically random nonce per signature. Well-tested libraries (OpenSSL, Bouncy Castle) use proper random nonces. Custom implementations or systems that share state across processes may reuse nonces.
+This is not flaw in ECDSA itself — it is flawed implementation that fails to
+generate fresh cryptographically random nonce per signature. Well-tested
+libraries (OpenSSL, Bouncy Castle) use proper random nonces. Custom
+implementations or systems that share state across processes may reuse nonces.
 
 Steps:
 
-1. Collect two or more JWTs from application (e.g., from separate sessions or sequential logins).
-2. Base64url-decode each JWT's signature (third segment) and compare first 32 bytes (`r` value for ES256). Identical `r` values confirm nonce reuse.
+1. Collect two or more JWTs from application (e.g., from separate sessions or
+   sequential logins).
+2. Base64url-decode each JWT's signature (third segment) and compare first 32
+   bytes (`r` value for ES256). Identical `r` values confirm nonce reuse.
 3. Use `ecdsa-key-recovery` library to recover public key, then private key.
 4. Sign forged JWT with recovered private key to impersonate any user.
 
@@ -232,16 +264,32 @@ print('NONCE REUSE:', sig1[:32] == sig2[:32])
 
 ## Validation and Impact Demonstration
 
-- For CVE-2022-21449: confirm forged token with all-zero signature returns `200 OK` from protected endpoint; confirm same token returns `401` after server is patched to Java 17.0.3+ or 18.0.1+.
-- For nonce reuse: confirm recovered private key produces valid signatures by signing known JWT and verifying it against server's public key (if obtainable from JWKS endpoint).
-- Demonstrate account takeover by forging JWT for specific user identity (e.g., `"sub": "admin"`) and accessing privileged resources.
-- Confirm impact scope: ECDSA nonce reuse breaks confidentiality of signing key permanently — even after discovery, all previously issued tokens must be considered compromised.
+- For CVE-2022-21449: confirm forged token with all-zero signature returns `200
+  OK` from protected endpoint; confirm same token returns `401` after server is
+  patched to Java 17.0.3+ or 18.0.1+.
+- For nonce reuse: confirm recovered private key produces valid signatures by
+  signing known JWT and verifying it against server's public key (if obtainable
+  from JWKS endpoint).
+- Demonstrate account takeover by forging JWT for specific user identity (e.g.,
+  `"sub": "admin"`) and accessing privileged resources.
+- Confirm impact scope: ECDSA nonce reuse breaks confidentiality of signing key
+  permanently — even after discovery, all previously issued tokens must be
+  considered compromised.
 
 ## Key Takeaways
 
-- CVE-2022-21449 affected Java 15–18 (fixed April 2022): all-zero ECDSA signature bypassed verification due to missing non-zero check in `sun.security.ec.ECDSAOperations`. Bouncy Castle was not affected.
-- ECDSA nonce reuse is classical cryptographic attack — only two signatures with same `r` value are needed to recover private key using `ecdsa-key-recovery` library.
-- `r` value is first 32 bytes of base64url-decoded signature segment for ES256 (P-256 curve).
-- ES256 = ECDSA with NIST P-256 curve and SHA-256; ES384 = P-384; ES512 = P-521. Nonce reuse attack applies to all ECDSA variants.
-- Nonce reuse is NOT flaw in ECDSA algorithm — it is always implementation bug. OpenSSL and other well-tested libraries generate proper random nonces.
-- Mitigations: upgrade Java past affected range; use well-tested JWT library than custom ECDSA implementations; prefer algorithms with deterministic nonce generation (RFC 6979) where available.
+- CVE-2022-21449 affected Java 15–18 (fixed April 2022): all-zero ECDSA
+  signature bypassed verification due to missing non-zero check in
+  `sun.security.ec.ECDSAOperations`. Bouncy Castle was not affected.
+- ECDSA nonce reuse is classical cryptographic attack — only two signatures with
+  same `r` value are needed to recover private key using `ecdsa-key-recovery`
+  library.
+- `r` value is first 32 bytes of base64url-decoded signature segment for ES256
+  (P-256 curve).
+- ES256 = ECDSA with NIST P-256 curve and SHA-256; ES384 = P-384; ES512 = P-521.
+  Nonce reuse attack applies to all ECDSA variants.
+- Nonce reuse is NOT flaw in ECDSA algorithm — it is always implementation bug.
+  OpenSSL and other well-tested libraries generate proper random nonces.
+- Mitigations: upgrade Java past affected range; use well-tested JWT library
+  than custom ECDSA implementations; prefer algorithms with deterministic nonce
+  generation (RFC 6979) where available.

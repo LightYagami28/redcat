@@ -6,13 +6,18 @@ user-invocable: true
 
 # Red Team Analysis
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Conduct an adversarial analysis to find weaknesses, vulnerabilities, and failure modes in a plan, system, or strategy.
+Conduct an adversarial analysis to find weaknesses, vulnerabilities, and failure
+modes in a plan, system, or strategy.
 
 ## Instructions
 
-Think like an attacker. Your job is to break this, find the gaps, and expose what could go wrong. Be thorough and creative in your attacks.
+Think like an attacker. Your job is to break this, find the gaps, and expose
+what could go wrong. Be thorough and creative in your attacks.
 
 ### Output Format
 

@@ -6,7 +6,8 @@ Techniques and methodology that go beyond basic recon and single-bug hunting.
 
 ## 1. A->B Bug Signal Method (Full Version)
 
-When you confirm bug A, these related bugs are statistically likely nearby. Never stop at a single finding -- always cluster hunt.
+When you confirm bug A, these related bugs are statistically likely nearby.
+Never stop at a single finding -- always cluster hunt.
 
 ### Known A->B->C Chains
 
@@ -26,23 +27,37 @@ When you confirm bug A, these related bugs are statistically likely nearby. Neve
 ### The 6-Step Cluster Hunt Protocol
 
 1. **CONFIRM A** -- Reproduce, get solid PoC with screenshots/curl commands
-2. **MAP SIBLINGS** -- Find all related endpoints/functions (same controller, same service, same auth middleware)
-3. **TEST SIBLINGS** -- Apply same attack pattern to each sibling. If `/api/v2/users/123` has IDOR, test `/api/v2/orders/123`, `/api/v2/invoices/123`, etc.
-4. **CHAIN UP** -- Can A + B give you higher impact? Open redirect alone = Informative. Open redirect + OAuth code interception = ATO = Critical.
-5. **QUANTIFY** -- How many users/records affected? "All 50,000 users" hits harder than "some users."
-6. **REPORT** -- Write A and the chain separately (more bounties). The standalone finding is one report; the chain is a second report with higher severity.
+2. **MAP SIBLINGS** -- Find all related endpoints/functions (same controller,
+   same service, same auth middleware)
+3. **TEST SIBLINGS** -- Apply same attack pattern to each sibling. If
+   `/api/v2/users/123` has IDOR, test `/api/v2/orders/123`,
+   `/api/v2/invoices/123`, etc.
+4. **CHAIN UP** -- Can A + B give you higher impact? Open redirect alone =
+   Informative. Open redirect + OAuth code interception = ATO = Critical.
+5. **QUANTIFY** -- How many users/records affected? "All 50,000 users" hits
+   harder than "some users."
+6. **REPORT** -- Write A and the chain separately (more bounties). The
+   standalone finding is one report; the chain is a second report with higher
+   severity.
 
 ### Real Examples
 
-**Coinbase Chain**: S3 bucket listing -> enumerate JS bundles -> grep for OAuth client_secret -> found PKCE not enforced -> full OAuth code theft chain = 3 separate reports (Low + Medium + High)
+**Coinbase Chain**: S3 bucket listing -> enumerate JS bundles -> grep for OAuth
+client_secret -> found PKCE not enforced -> full OAuth code theft chain = 3
+separate reports (Low + Medium + High)
 
-**Vienna Chain**: Chatbot XSS -> chatbot IDOR -> user data exposed = 2 separate P2 reports
+**Vienna Chain**: Chatbot XSS -> chatbot IDOR -> user data exposed = 2 separate
+P2 reports
 
-**Worldcoin Chain**: GraphQL passthrough -> unauthorized queries -> timing-based HMAC bypass = 2 separate reports
+**Worldcoin Chain**: GraphQL passthrough -> unauthorized queries -> timing-based
+HMAC bypass = 2 separate reports
 
 ### Why This Works
 
-Most developers copy-paste patterns within a service. If one endpoint has a missing auth check, the neighboring endpoints written in the same sprint likely have the same gap. Bug density is not uniform -- it clusters around specific modules, specific developers, and specific time periods.
+Most developers copy-paste patterns within a service. If one endpoint has a
+missing auth check, the neighboring endpoints written in the same sprint likely
+have the same gap. Bug density is not uniform -- it clusters around specific
+modules, specific developers, and specific time periods.
 
 ---
 
@@ -71,7 +86,8 @@ curl -s https://target.com/dashboard | grep -o '__NEXT_DATA__.*</script>' | pyth
 curl "https://target.com/api/../../admin/internal-endpoint"
 ```
 
-**Priority checks**: `__NEXT_DATA__` on every authenticated page, `/_next/image` SSRF, middleware bypass on admin routes.
+**Priority checks**: `__NEXT_DATA__` on every authenticated page, `/_next/image`
+SSRF, middleware bypass on admin routes.
 
 ### Laravel
 
@@ -1045,11 +1061,15 @@ curl "https://target.com/page%23fragment"  # URL-encoded #
 When you find a bug, ask these questions to maximize its severity:
 
 1. **Can I chain it?** (XSS alone = Medium; XSS + CSRF + ATO chain = Critical)
-2. **How many users are affected?** ("All users" vs "only users who click a link")
+2. **How many users are affected?** ("All users" vs "only users who click a
+   link")
 3. **What data is at risk?** (Profile names = Low; financial data / PII = High)
-4. **Is it automatable?** (Manual exploitation = lower; scriptable mass exploitation = higher)
-5. **Does it bypass a security control?** (The control's importance determines severity)
-6. **What is the business impact?** (Revenue loss, regulatory violation, reputational damage)
+4. **Is it automatable?** (Manual exploitation = lower; scriptable mass
+   exploitation = higher)
+5. **Does it bypass a security control?** (The control's importance determines
+   severity)
+6. **What is the business impact?** (Revenue loss, regulatory violation,
+   reputational damage)
 
 ### CVSS Quick Scoring Mental Model
 

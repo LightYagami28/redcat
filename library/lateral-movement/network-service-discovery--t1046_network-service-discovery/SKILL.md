@@ -43,15 +43,30 @@ severity_boost: {}
 
 # T1046 Network Service Discovery
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## High-Level Description
 
-Adversaries may attempt to get a listing of services running on remote hosts and local network infrastructure devices, including those that may be vulnerable to remote software exploitation. Common methods to acquire this information include port, vulnerability, and/or wordlist scans using tools that are brought onto a system.
+Adversaries may attempt to get a listing of services running on remote hosts and
+local network infrastructure devices, including those that may be vulnerable to
+remote software exploitation. Common methods to acquire this information include
+port, vulnerability, and/or wordlist scans using tools that are brought onto a
+system.
 
-Within cloud environments, adversaries may attempt to discover services running on other cloud hosts. Additionally, if the cloud environment is connected to a on-premises environment, adversaries may be able to identify services running on non-cloud systems as well.
+Within cloud environments, adversaries may attempt to discover services running
+on other cloud hosts. Additionally, if the cloud environment is connected to a
+on-premises environment, adversaries may be able to identify services running on
+non-cloud systems as well.
 
-Within macOS environments, adversaries may use the native Bonjour application to discover services running on other macOS hosts within a network. The Bonjour mDNSResponder daemon automatically registers and advertises a host’s registered services on the network. For example, adversaries can use a mDNS query (such as <code>dns-sd -B \_ssh.\_tcp .</code>) to find other systems broadcasting the ssh service.
+Within macOS environments, adversaries may use the native Bonjour application to
+discover services running on other macOS hosts within a network. The Bonjour
+mDNSResponder daemon automatically registers and advertises a host’s registered
+services on the network. For example, adversaries can use a mDNS query (such as
+<code>dns-sd -B \_ssh.\_tcp .</code>) to find other systems broadcasting the ssh
+service.
 
 ## Kill Chain Phase
 
@@ -61,7 +76,8 @@ Within macOS environments, adversaries may use the native Bonjour application to
 
 ## What to Check
 
-- [ ] Identify if Network Service Discovery technique is applicable to target environment
+- [ ] Identify if Network Service Discovery technique is applicable to target
+  environment
 - [ ] Check Containers systems for indicators of Network Service Discovery
 - [ ] Check IaaS systems for indicators of Network Service Discovery
 - [ ] Check Linux systems for indicators of Network Service Discovery
@@ -72,13 +88,17 @@ Within macOS environments, adversaries may use the native Bonjour application to
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Port Scan
 
 Scan ports to check for listening ports.
 
-Upon successful execution, sh will perform a network connection against a single host (192.168.1.1) and determine what ports are open in the range of 1-65535. Results will be via stdout.
+Upon successful execution, sh will perform a network connection against a single
+host (192.168.1.1) and determine what ports are open in the range of 1-65535.
+Results will be via stdout.
 
 **Supported Platforms:** linux, macos
 
@@ -89,7 +109,9 @@ for port in {1..65535}; do (2>/dev/null echo >/dev/tcp/#{host}/$port) && echo po
 ### Atomic Test 2: Port Scan Nmap
 
 Scan ports to check for listening ports with Nmap.
-Upon successful execution, sh will utilize nmap, telnet, and nc to contact a single or range of addresses on port 80 to determine if listening. Results will be via stdout.
+Upon successful execution, sh will utilize nmap, telnet, and nc to contact a
+single or range of addresses on port 80 to determine if listening. Results will
+be via stdout.
 
 **Supported Platforms:** linux, macos
 **Elevation Required:** Yes
@@ -150,25 +172,33 @@ spoolvulnscan -noninteractive -consoleoutput
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Network Service Discovery by examining the target platforms (Containers, IaaS, Linux).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Network Service Discovery by examining the target platforms
+   (Containers, IaaS, Linux).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1046 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1046 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1042 Disable or Remove Feature or Program
 
-Ensure that unnecessary ports and services are closed to prevent risk of discovery and potential exploitation.
+Ensure that unnecessary ports and services are closed to prevent risk of
+discovery and potential exploitation.
 
 ### M1031 Network Intrusion Prevention
 
-Use network intrusion detection/prevention systems to detect and prevent remote service scans.
+Use network intrusion detection/prevention systems to detect and prevent remote
+service scans.
 
 ### M1030 Network Segmentation
 
-Ensure proper network segmentation is followed to protect critical servers and devices.
+Ensure proper network segmentation is followed to protect critical servers and
+devices.
 
 ## Detection
 
@@ -188,8 +218,12 @@ Ensure proper network segmentation is followed to protect critical servers and d
 
 ## References
 
-- [apple doco bonjour description](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/NetServices/Introduction.html)
-- [CISA AR21-126A FIVEHANDS May 2021](https://us-cert.cisa.gov/ncas/analysis-reports/ar21-126a)
-- [macOS APT Activity Bradley](https://themittenmac.com/what-does-apt-activity-look-like-on-macos/)
-- [Atomic Red Team - T1046](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1046)
+- [apple doco bonjour
+  description](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/NetServices/Introduction.html)
+- [CISA AR21-126A FIVEHANDS May
+  2021](https://us-cert.cisa.gov/ncas/analysis-reports/ar21-126a)
+- [macOS APT Activity
+  Bradley](https://themittenmac.com/what-does-apt-activity-look-like-on-macos/)
+- [Atomic Red Team -
+  T1046](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1046)
 - [MITRE ATT&CK - T1046](https://attack.mitre.org/techniques/T1046)

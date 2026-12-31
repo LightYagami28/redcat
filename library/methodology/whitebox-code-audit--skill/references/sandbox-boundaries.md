@@ -20,7 +20,8 @@
 
 ## Core Concept
 
-A sandbox restricts what a process/component can do. Sandbox vulnerabilities allow escaping these restrictions.
+A sandbox restricts what a process/component can do. Sandbox vulnerabilities
+allow escaping these restrictions.
 
 **Every sandbox has:**
 

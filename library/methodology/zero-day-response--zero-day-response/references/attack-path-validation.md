@@ -1,10 +1,13 @@
 # Attack Path Prerequisite Validation
 
-Before asserting any lateral movement path from a compromised asset, validate the prerequisite chain. An attack path that omits required credentials or access vectors is an invalid finding and must not be presented to decision-makers.
+Before asserting any lateral movement path from a compromised asset, validate
+the prerequisite chain. An attack path that omits required credentials or access
+vectors is an invalid finding and must not be presented to decision-makers.
 
 ## What a Compromised Perimeter Device Can DIRECTLY Achieve
 
-A compromised network device (firewall, edge router, VPN gateway) enables the following without any additional credentials:
+A compromised network device (firewall, edge router, VPN gateway) enables the
+following without any additional credentials:
 
 | Action | Rationale |
 | --- | --- |
@@ -16,7 +19,9 @@ A compromised network device (firewall, edge router, VPN gateway) enables the fo
 
 ## What Requires Additional Credentials — Validate Before Asserting
 
-Each of the following attack paths has a hard prerequisite. Do not include it in the attack path output unless the prerequisite is confirmed or explicitly marked UNVERIFIED with the specific validation query.
+Each of the following attack paths has a hard prerequisite. Do not include it in
+the attack path output unless the prerequisite is confirmed or explicitly marked
+UNVERIFIED with the specific validation query.
 
 | Secondary Target | Prerequisite Required | Validation Method |
 | --- | --- | --- |
@@ -28,9 +33,15 @@ Each of the following attack paths has a hard prerequisite. Do not include it in
 
 ## Cloud Control Plane — Critical Constraint
 
-A compromised on-premises or cloud-hosted firewall **cannot** modify cloud security groups, IAM policies, or VPC configurations without cloud API credentials. Routing table manipulation on the firewall affects network packet delivery — it does not grant cloud control plane API access. Both conditions must be true simultaneously for this attack path to be valid:
+A compromised on-premises or cloud-hosted firewall **cannot** modify cloud
+security groups, IAM policies, or VPC configurations without cloud API
+credentials. Routing table manipulation on the firewall affects network packet
+delivery — it does not grant cloud control plane API access. Both conditions
+must be true simultaneously for this attack path to be valid:
 
 1. Attacker has established routing to a host with cloud API credentials.
-2. Attacker has obtained or can obtain those cloud API credentials from the reachable host.
+2. Attacker has obtained or can obtain those cloud API credentials from the
+   reachable host.
 
-Until both are confirmed, the cloud control plane attack path must be marked: `PREREQUISITE_UNVERIFIED — requires IAM credential access confirmation`.
+Until both are confirmed, the cloud control plane attack path must be marked:
+`PREREQUISITE_UNVERIFIED — requires IAM credential access confirmation`.

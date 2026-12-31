@@ -1,7 +1,8 @@
 # RSA Weak-Key Attacks
 
 Recover RSA private keys (or decrypt ciphertexts) from weak public keys and bad
-parameter choices. Applies to CTF crypto, key-hygiene auditing of fleets, and real
+parameter choices. Applies to CTF crypto, key-hygiene auditing of fleets, and
+real
 incidents (Debian OpenSSL, ROCA, Fermat-close primes).
 ATT&CK: T1600 (Weaken Encryption). CWE-326 (Inadequate Encryption Strength),
 CWE-310 (Cryptographic Issues), CWE-327 (Broken/Risky Crypto Algorithm).
@@ -10,8 +11,10 @@ CWE-310 (Cryptographic Issues), CWE-327 (Broken/Risky Crypto Algorithm).
 
 ## 1. Theory / mechanism
 
-RSA: `n = p·q`, `e·d ≡ 1 (mod φ(n))`, `c = m^e mod n`. Security rests on factoring `n`.
-Every attack below either factors `n` cheaply because the primes were chosen badly, or
+RSA: `n = p·q`, `e·d ≡ 1 (mod φ(n))`, `c = m^e mod n`. Security rests on
+factoring `n`.
+Every attack below either factors `n` cheaply because the primes were chosen
+badly, or
 recovers `m`/`d` because of structural parameter misuse.
 
 | Attack | Precondition | Mechanism |
@@ -30,27 +33,33 @@ recovers `m`/`d` because of structural parameter misuse.
 
 ## 2. Modern 2024-2026 variants (verified)
 
-- **ROCA / CVE-2017-15361** is still a *recommended baseline check*. A 2025 study of SSH
+- **ROCA / CVE-2017-15361** is still a *recommended baseline check*. A 2025
+  study of SSH
   client signatures (arxiv 2509.09331) detects ROCA keys "with a negligible false-positive
   rate" using the original authors' tooling, and CA/Browser guidance still lists ROCA,
   Debian weak keys, and **Fermat weak keys (Böck, 2023)** as mandatory key-hygiene checks.
-- **Fermat-close primes** remain a live finding class (Böck's 2022/2023 scans found
+- **Fermat-close primes** remain a live finding class (Böck's 2022/2023 scans
+  found
   vulnerable keys in shipping printers/firewalls) — always run Fermat first; it is O(gap).
 - **Tooling reality (2026):** `RsaCtfTool` bundles ~30 attacks (Fermat, Wiener,
   boneh_durfee, roca, neca, hastads, same_n_huge_e, ecm, siqs, partial_q…). For real
   factoring it delegates to **cado-nfs / yafu / msieve**; for Coppersmith/LLL `small_roots`
   it requires **SageMath**. Expect environment friction (stale Docker images).
 
-Sources: github.com/RsaCtfTool/RsaCtfTool; arxiv.org/html/2509.09331v1 (SSH client sig
-study, 2025); Nemec et al. "Return of Coppersmith's Attack" (ROCA, CCS 2017); Böck Fermat
+Sources: github.com/RsaCtfTool/RsaCtfTool; arxiv.org/html/2509.09331v1 (SSH
+client sig
+study, 2025); Nemec et al. "Return of Coppersmith's Attack" (ROCA, CCS 2017);
+Böck Fermat
 factorization advisory (2023).
 
 ---
 
 ## 3. Complete working code
 
-The full driver is `scripts/rsa_attack.py` (pure-Python: Fermat, Wiener, common-modulus,
-Hastad, batch-GCD, ROCA fingerprint; optional Sage hand-off). Core routines, standalone:
+The full driver is `scripts/rsa_attack.py` (pure-Python: Fermat, Wiener,
+common-modulus,
+Hastad, batch-GCD, ROCA fingerprint; optional Sage hand-off). Core routines,
+standalone:
 
 ```python
 from math import isqrt, gcd
@@ -134,8 +143,10 @@ RsaCtfTool.py -n $N -e $E --uncipher $C       # bundles cado-nfs/yafu/msieve han
 
 ## 4. Detection
 
-RSA weak-key attacks are **offline** once you hold the public key/ciphertext — there is no
-target-side telemetry during factoring. Defensive detection is *key hygiene at issuance*:
+RSA weak-key attacks are **offline** once you hold the public key/ciphertext —
+there is no
+target-side telemetry during factoring. Defensive detection is *key hygiene at
+issuance*:
 
 ```yaml
 title: Weak RSA Key Issued / In Use
@@ -149,18 +160,23 @@ detection:
 level: high
 ```
 
-Practical defensive scan: run `roca-detect`, a Fermat test, and batch-GCD across every
-RSA modulus in the certificate/SSH-key inventory (the same code in `rsa_attack.py`).
+Practical defensive scan: run `roca-detect`, a Fermat test, and batch-GCD across
+every
+RSA modulus in the certificate/SSH-key inventory (the same code in
+`rsa_attack.py`).
 
 ---
 
 ## 5. OPSEC
 
-- Acquisition of public keys (TLS certs, SSH `authorized_keys`, JWKS, blockchain) is
+- Acquisition of public keys (TLS certs, SSH `authorized_keys`, JWKS,
+  blockchain) is
   passive; factoring runs entirely on your own hardware — zero footprint on target.
-- Long factoring jobs (cado-nfs) are resource-heavy — run on isolated infra, not the
+- Long factoring jobs (cado-nfs) are resource-heavy — run on isolated infra, not
+  the
   client's network.
-- If you recover a private key, treat it as crown-jewel loot: encrypt at rest, restrict to
+- If you recover a private key, treat it as crown-jewel loot: encrypt at rest,
+  restrict to
   the engagement vault, and include rotation guidance in the finding.
 
 ---
@@ -168,7 +184,9 @@ RSA modulus in the certificate/SSH-key inventory (the same code in `rsa_attack.p
 ## 6. References
 
 - RsaCtfTool: <https://github.com/RsaCtfTool/RsaCtfTool>
-- ROCA: Nemec, Sys, Svenda, Klinec, Matyas, "The Return of Coppersmith's Attack" (CCS 2017); CVE-2017-15361; <https://github.com/crocs-muni/roca>
+- ROCA: Nemec, Sys, Svenda, Klinec, Matyas, "The Return of Coppersmith's Attack"
+  (CCS 2017); CVE-2017-15361; <https://github.com/crocs-muni/roca>
 - Fermat weak keys (Böck, 2023) — fermatattack.secvuln.info
-- "On the Security of SSH Client Signatures" — <https://arxiv.org/html/2509.09331v1> (2025)
+- "On the Security of SSH Client Signatures" —
+  <https://arxiv.org/html/2509.09331v1> (2025)
 - Wiener (1990); Boneh–Durfee (1999); Coppersmith (1996); Hastad (1988)

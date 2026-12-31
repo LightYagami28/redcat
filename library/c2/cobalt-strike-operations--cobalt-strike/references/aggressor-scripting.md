@@ -1,6 +1,7 @@
 # Aggressor Script 开发指南
 
-Aggressor Script 是 Cobalt Strike 3.0+ 内置的脚本语言，基于 Sleep 脚本引擎解析。用于自定义菜单、自动化任务、事件响应、插件开发。脚本文件后缀为 `.cna`。
+Aggressor Script 是 Cobalt Strike 3.0+ 内置的脚本语言，基于 Sleep
+脚本引擎解析。用于自定义菜单、自动化任务、事件响应、插件开发。脚本文件后缀为 `.cna`。
 
 ---
 
@@ -656,5 +657,6 @@ on ready {
 ## 参考资源
 
 - CS 插件编写官方文档：<https://www.cobaltstrike.com/help-scripting>
-- Aggressor Script 官方事件列表：<https://www.cobaltstrike.com/aggressor-script/events.html>
+- Aggressor Script
+  官方事件列表：<https://www.cobaltstrike.com/aggressor-script/events.html>
 - Sleep 语法文档：<http://sleep.dashnine.org/manual/index.html>

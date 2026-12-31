@@ -2,11 +2,16 @@
 
 ## Overview
 
-Apps serving static assets via backend route (`/assets/onboarding/`) vulnerable to LFI when server resolves URL-encoded traversal. Append `..%2f` → escape directory → read arbitrary files. Effective against Python servers (`__init__.py` predictable). Applies to any platform decoding percent-encoding before path resolution.
+Apps serving static assets via backend route (`/assets/onboarding/`) vulnerable
+to LFI when server resolves URL-encoded traversal. Append `..%2f` → escape
+directory → read arbitrary files. Effective against Python servers
+(`__init__.py` predictable). Applies to any platform decoding percent-encoding
+before path resolution.
 
 ## Indicators of Vulnerability
 
-- Static routes concatenating user path with base dir (`/assets/<filename>`, `/static/<path>`, `/media/<resource>`)
+- Static routes concatenating user path with base dir (`/assets/<filename>`,
+  `/static/<path>`, `/media/<resource>`)
 - Server returns file contents for traversal — esp. `%2f` instead of literal `/`
 - App lacks path normalization before disk access
 - WAF checks raw (pre-decode) URL only → encoded variants pass
@@ -16,7 +21,8 @@ Apps serving static assets via backend route (`/assets/onboarding/`) vulnerable 
 
 1. ID static asset route: `/assets/`, `/static/`, `/media/`, `/files/`
 2. Confirm baseline 200 OK.
-3. Determine depth — count base path components → estimate `../` steps. Overshoot safe (OS stops at `/`).
+3. Determine depth — count base path components → estimate `../` steps.
+   Overshoot safe (OS stops at `/`).
 4. Inject URL-encoded traversal:
 
    ```http
@@ -188,8 +194,13 @@ done
 
 ## Key Takeaways
 
-- Server decodes `%2f`/`%5c` after validation/WAF → traversal effective at file access. Fix: canonicalize first, then validate.
-- Routes accepting user-controlled filename returning content: static endpoints, downloads, doc previews, template loaders, log viewers.
-- Severity: P3 standalone. P1 if exposes creds (DB passwords, cloud keys, private keys).
-- Variants: IIS double-decode (`%252f`), Java overlong UTF-8 (`%c0%af`), Windows backslash (`%5c`), Unicode (`%ef%bc%8f`), filter-strip (`....//`).
-- Python: source adjacent to web root. `__init__.py`, `app.py`, `wsgi.py`, `requirements.txt` predictable.
+- Server decodes `%2f`/`%5c` after validation/WAF → traversal effective at file
+  access. Fix: canonicalize first, then validate.
+- Routes accepting user-controlled filename returning content: static endpoints,
+  downloads, doc previews, template loaders, log viewers.
+- Severity: P3 standalone. P1 if exposes creds (DB passwords, cloud keys,
+  private keys).
+- Variants: IIS double-decode (`%252f`), Java overlong UTF-8 (`%c0%af`), Windows
+  backslash (`%5c`), Unicode (`%ef%bc%8f`), filter-strip (`....//`).
+- Python: source adjacent to web root. `__init__.py`, `app.py`, `wsgi.py`,
+  `requirements.txt` predictable.

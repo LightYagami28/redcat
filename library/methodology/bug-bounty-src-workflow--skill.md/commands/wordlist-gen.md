@@ -4,7 +4,8 @@ description: Generate a company-specific password wordlist for spray attacks. Cr
 
 # /wordlist-gen
 
-Generate a company-specific password wordlist by crawling the target website and applying hashcat mutation rules.
+Generate a company-specific password wordlist by crawling the target website and
+applying hashcat mutation rules.
 
 ## Usage
 
@@ -18,11 +19,14 @@ Generate a company-specific password wordlist by crawling the target website and
 
 ## Pipeline
 
-1. **cewler** crawls `https://<target>` (depth 2 by default, lowercase, polite rate limit) → `from-website.txt`
+1. **cewler** crawls `https://<target>` (depth 2 by default, lowercase, polite
+   rate limit) → `from-website.txt`
 2. Awk dedup + filter → `cleaned.txt`
-   - **strict** (default): start with letter, alphanum only, max 14 chars, drops 10+ char mixed tokens (kills API key examples, CSS colors, URL slugs)
+   - **strict** (default): start with letter, alphanum only, max 14 chars, drops
+     10+ char mixed tokens (kills API key examples, CSS colors, URL slugs)
    - **loose**: only length + printable filter (cewler raw)
-3. **hashcat --stdout -r <rules>** applies password mutations (l33t, case, year suffix, exclamation, digit append) → `ranked.txt`
+3. **hashcat --stdout -r <rules>** applies password mutations (l33t, case, year
+   suffix, exclamation, digit append) → `ranked.txt`
 
 ## Modes
 
@@ -62,20 +66,29 @@ absurdist2025    Absurdist        ABSURDIST        absurdistabsurdist
 
 ## Why this beats generic wordlists
 
-Password sprays with `rockyou.txt` fail fast — every WAF/lockout-detector knows those passwords. Company-specific wordlists succeed because employees pick passwords from their own world: product names, office cities, internal project codes, founder surnames. cewler harvests exactly those terms from the public website.
+Password sprays with `rockyou.txt` fail fast — every WAF/lockout-detector knows
+those passwords. Company-specific wordlists succeed because employees pick
+passwords from their own world: product names, office cities, internal project
+codes, founder surnames. cewler harvests exactly those terms from the public
+website.
 
 ## Dependencies
 
 Install once: `./install_tools.sh --with-credential-attack`
 
-The script checks for `cewler` and `hashcat` and exits with a helpful hint if missing.
+The script checks for `cewler` and `hashcat` and exits with a helpful hint if
+missing.
 
 ## What this does NOT do
 
-- **No HIBP filtering** — PR #4 will add `tools/breach_checker.py` to rank by leak prevalence.
-- **No OSINT input** — PR #3 will feed employee names, birthdays, and project codes via pydictor.
-- **No spray execution** — PR #5 will add `/spray` (with mandatory scope check and lockout warning).
+- **No HIBP filtering** — PR #4 will add `tools/breach_checker.py` to rank by
+  leak prevalence.
+- **No OSINT input** — PR #3 will feed employee names, birthdays, and project
+  codes via pydictor.
+- **No spray execution** — PR #5 will add `/spray` (with mandatory scope check
+  and lockout warning).
 
 ## Underlying tool
 
-`tools/wordlist_engine.sh <target> [flags]` — call directly if you prefer a non-slash interface.
+`tools/wordlist_engine.sh <target> [flags]` — call directly if you prefer a
+non-slash interface.

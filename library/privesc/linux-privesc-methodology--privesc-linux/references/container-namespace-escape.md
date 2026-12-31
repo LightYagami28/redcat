@@ -1,20 +1,30 @@
 # Container & Namespace Escape
 
-Privilege escalation in 2024-2026 increasingly means escaping a container/pod to the host node.
-This cluster covers detecting containerization, the runc Leaky Vessels escape, the high-impact
-configuration escapes (Docker socket, privileged, `--pid=host`, `CAP_SYS_PTRACE`, cgroup
-`release_agent`), user namespaces, and Kubernetes service-account-token → pod escape.
+Privilege escalation in 2024-2026 increasingly means escaping a container/pod to
+the host node.
+This cluster covers detecting containerization, the runc Leaky Vessels escape,
+the high-impact
+configuration escapes (Docker socket, privileged, `--pid=host`,
+`CAP_SYS_PTRACE`, cgroup
+`release_agent`), user namespaces, and Kubernetes service-account-token → pod
+escape.
 
 ## Theory / mechanism
 
-A container is a process with restricted namespaces (mnt/net/pid/user/uts/ipc), a reduced capability
-set, a seccomp filter, and (maybe) AppArmor/SELinux + cgroup limits. An escape is any path that lets a
-container process touch the host kernel/filesystem with higher effective privilege than intended:
+A container is a process with restricted namespaces (mnt/net/pid/user/uts/ipc),
+a reduced capability
+set, a seccomp filter, and (maybe) AppArmor/SELinux + cgroup limits. An escape
+is any path that lets a
+container process touch the host kernel/filesystem with higher effective
+privilege than intended:
 
-- **Excess capability/config** — `--privileged`, `CAP_SYS_ADMIN`, `CAP_SYS_PTRACE`, mounted
+- **Excess capability/config** — `--privileged`, `CAP_SYS_ADMIN`,
+  `CAP_SYS_PTRACE`, mounted
   `docker.sock`, `--pid=host`, host volume mounts. These are misconfigurations, not bugs.
-- **Runtime bug** — runc/BuildKit/containerd flaws (Leaky Vessels) that leak host references.
-- **Kernel bug reachable from the container** — e.g. CVE-2024-1086 via an unprivileged userns inside
+- **Runtime bug** — runc/BuildKit/containerd flaws (Leaky Vessels) that leak
+  host references.
+- **Kernel bug reachable from the container** — e.g. CVE-2024-1086 via an
+  unprivileged userns inside
   the container (`switch_task_namespaces` then breaks out).
 
 ```bash
@@ -26,20 +36,27 @@ mount | grep -E 'overlay|cgroup'; cat /proc/mounts | grep docker.sock
 env | grep -i KUBERNETES; ls /var/run/secrets/kubernetes.io 2>/dev/null
 ```
 
-`scripts/container_escape_check.sh` automates all of the above plus the runc-version check and ranks
+`scripts/container_escape_check.sh` automates all of the above plus the
+runc-version check and ranks
 the available escape vectors.
 
 ## runc Leaky Vessels — CVE-2024-21626 (VERIFIED, CVSS 8.6)
 
-Disclosed Jan 2024 by Snyk (Rory McNamara). runc leaks an internal file descriptor pointing at a
-**host** directory before `pivot_root` (CWE-668). By setting the container's working directory to
-`/proc/self/fd/<n>` (the leaked fd, typically 7-9), the container process lands in a host directory →
-escape. Affects **all runc ≤ 1.1.11** (Docker, containerd, Kubernetes, etc.). Fixed in runc 1.1.12.
+Disclosed Jan 2024 by Snyk (Rory McNamara). runc leaks an internal file
+descriptor pointing at a
+**host** directory before `pivot_root` (CWE-668). By setting the container's
+working directory to
+`/proc/self/fd/<n>` (the leaked fd, typically 7-9), the container process lands
+in a host directory →
+escape. Affects **all runc ≤ 1.1.11** (Docker, containerd, Kubernetes, etc.).
+Fixed in runc 1.1.12.
 
 Two delivery vectors:
 
-1. **Malicious image** — `WORKDIR /proc/self/fd/8` (or similar) in a Dockerfile; victim runs the image.
-2. **`runc exec`** — set `process.cwd` to `/proc/self/fd/<n>` on a running container.
+1. **Malicious image** — `WORKDIR /proc/self/fd/8` (or similar) in a Dockerfile;
+   victim runs the image.
+2. **`runc exec`** — set `process.cwd` to `/proc/self/fd/<n>` on a running
+   container.
 
 ```bash
 # Check runc version on the host/node (from inside, if you can reach it, or post-escape)
@@ -59,10 +76,13 @@ EOF
 runc exec --cwd /proc/self/fd/7 <container-id> /bin/sh -c 'cat /../../../etc/shadow'
 ```
 
-A robust public PoC (`strikoder/cve-2024-21626-runc-1.1.11-escape`) sets `process.cwd` to
-`/proc/self/fd/7` and writes to the host. Post-escape, drop a host crontab/SSH key for persistence per ROE.
+A robust public PoC (`strikoder/cve-2024-21626-runc-1.1.11-escape`) sets
+`process.cwd` to
+`/proc/self/fd/7` and writes to the host. Post-escape, drop a host crontab/SSH
+key for persistence per ROE.
 
-Mitigations: runc ≥ 1.1.12 / BuildKit ≥ 0.12.5; SELinux targeted enforcing (RHEL/OpenShift) blocks it;
+Mitigations: runc ≥ 1.1.12 / BuildKit ≥ 0.12.5; SELinux targeted enforcing
+(RHEL/OpenShift) blocks it;
 seccomp restricting `/proc` access; rootless/gVisor/Kata for stronger isolation.
 
 ## Configuration escapes (no bug required)
@@ -118,8 +138,10 @@ ls -la /proc/sysrq-trigger 2>/dev/null && echo "writable sysrq -> can crash/rebo
 
 ## User namespaces (escalation primitive)
 
-Unprivileged user namespaces grant "root" *inside* the namespace and `CAP_*` over namespaced
-resources — the precondition for CVE-2024-1086, GameOver(lay), and several nftables LPEs.
+Unprivileged user namespaces grant "root" *inside* the namespace and `CAP_*`
+over namespaced
+resources — the precondition for CVE-2024-1086, GameOver(lay), and several
+nftables LPEs.
 
 ```bash
 cat /proc/sys/kernel/unprivileged_userns_clone 2>/dev/null   # 1 = available to unprivileged users
@@ -197,23 +219,30 @@ curl -sk https://127.0.0.1:10250/pods       # kubelet read; /run/<ns>/<pod>/<ctr
 
 **IOCs / EDR (CWP — CrowdStrike/SentinelOne/Aqua/Sysdig):**
 
-- A container process with `cwd` under `/proc/self/fd/` or accessing host paths (`../../../etc/shadow`).
-- `mount`, `nsenter -t 1`, `chroot /host`, `losetup`, or `docker`/`curl --unix-socket docker.sock`
+- A container process with `cwd` under `/proc/self/fd/` or accessing host paths
+  (`../../../etc/shadow`).
+- `mount`, `nsenter -t 1`, `chroot /host`, `losetup`, or `docker`/`curl
+  --unix-socket docker.sock`
   executed *inside* a container.
-- Writes to `*/release_agent`, `notify_on_release`, or a cgroup `cgroup.procs` from a container.
-- New privileged/`hostPID`/`hostPath:/` pod created by a SA that doesn't normally create pods;
+- Writes to `*/release_agent`, `notify_on_release`, or a cgroup `cgroup.procs`
+  from a container.
+- New privileged/`hostPID`/`hostPath:/` pod created by a SA that doesn't
+  normally create pods;
   `kubectl auth can-i --list` from a pod; kubelet (10250) access from a workload pod.
 - runc version ≤ 1.1.11 on the node (vuln state).
 
 ## OPSEC
 
-- **Touches:** Falco/CWP are *purpose-built* for these patterns — escapes are among the most-monitored
+- **Touches:** Falco/CWP are *purpose-built* for these patterns — escapes are
+  among the most-monitored
   actions in container estates. Host crontab/SSH-key drops, new K8s pods, loop devices, and
   `release_agent`/`/cmd` files are durable IOCs. `nsenter`/`chroot` show up plainly in process telemetry.
-- **Cleanup:** remove host persistence you dropped (crontab line, SSH key, `/cmd`, `/out`); `umount`
+- **Cleanup:** remove host persistence you dropped (crontab line, SSH key,
+  `/cmd`, `/out`); `umount`
   any host mounts and `losetup -d` loop devices; `kubectl delete pod esc`; unmount cgroup; shred
   staged images. Don't leave `/host` mounts attached.
-- **Evasion:** confirm scope before running — escapes frequently page the SOC. Prefer the quietest
+- **Evasion:** confirm scope before running — escapes frequently page the SOC.
+  Prefer the quietest
   viable vector (reading one host file via a leaked fd vs. spawning `chroot /host bash`); avoid
   `--privileged docker run` if a single host-file read proves impact; reuse the container's own tooling
   (busybox `mount`) rather than uploading binaries. If using the kernel route (CVE-2024-1086 via
@@ -221,9 +250,13 @@ curl -sk https://127.0.0.1:10250/pods       # kubelet read; /run/<ns>/<pod>/<ctr
 
 ## References
 
-- Snyk, **Leaky Vessels (CVE-2024-21626 et al.)** — <https://labs.snyk.io/resources/leaky-vessels-docker-runc-container-breakout-vulnerabilities/>
-- Wiz, Leaky Vessels analysis — <https://www.wiz.io/blog/leaky-vessels-container-escape-vulnerabilities>
+- Snyk, **Leaky Vessels (CVE-2024-21626 et al.)** —
+  <https://labs.snyk.io/resources/leaky-vessels-docker-runc-container-breakout-vulnerabilities/>
+- Wiz, Leaky Vessels analysis —
+  <https://www.wiz.io/blog/leaky-vessels-container-escape-vulnerabilities>
 - NVD CVE-2024-21626 — <https://nvd.nist.gov/vuln/detail/cve-2024-21626>
-- strikoder, runc 1.1.11 escape PoC — <https://github.com/strikoder/cve-2024-21626-runc-1.1.11-escape>
-- HackTricks, *Docker / Kubernetes breakout* — <https://book.hacktricks.xyz/linux-hardening/privilege-escalation/docker-security>
+- strikoder, runc 1.1.11 escape PoC —
+  <https://github.com/strikoder/cve-2024-21626-runc-1.1.11-escape>
+- HackTricks, *Docker / Kubernetes breakout* —
+  <https://book.hacktricks.xyz/linux-hardening/privilege-escalation/docker-security>
 - Falco rules — <https://github.com/falcosecurity/rules>

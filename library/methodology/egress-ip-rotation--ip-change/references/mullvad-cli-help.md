@@ -1,8 +1,11 @@
 # Mullvad CLI help reference
 
-Fallback authority when `openhunt ip <CC>` misbehaves (no-op, hang, stale relay, "command not found", wrong country honored). `openhunt ip` is a thin wrapper over `mullvad`; drop to raw `mullvad` to change exit IP directly.
+Fallback authority when `openhunt ip <CC>` misbehaves (no-op, hang, stale relay,
+"command not found", wrong country honored). `openhunt ip` is a thin wrapper
+over `mullvad`; drop to raw `mullvad` to change exit IP directly.
 
-Captured from `mullvad-cli 2026.2`. Re-capture with `mullvad <cmd> --help` if version drifts.
+Captured from `mullvad-cli 2026.2`. Re-capture with `mullvad <cmd> --help` if
+version drifts.
 
 ## openhunt ip → mullvad mapping
 
@@ -106,7 +109,8 @@ Arguments:
   [HOSTNAME]  host name, e.g. "se-got-wg-101"
 ```
 
-City + hostname codes come from `mullvad relay list`. Hostname `-wg-` = WireGuard, `-ovpn-` = OpenVPN.
+City + hostname codes come from `mullvad relay list`. Hostname `-wg-` =
+WireGuard, `-ovpn-` = OpenVPN.
 
 ## status (`mullvad status --help`)
 
@@ -120,7 +124,8 @@ Commands:
   -d, --debug    Debug output (use when connect hangs)
 ```
 
-State values: `disconnected`, `connecting`, `connected`, `disconnecting`, `error`.
+State values: `disconnected`, `connecting`, `connected`, `disconnecting`,
+`error`.
 
 ## account (`mullvad account --help`)
 
@@ -134,7 +139,8 @@ revoke-device  Revoke a device
 redeem         Redeem a voucher
 ```
 
-Preflight: `mullvad account get | grep -q '^Expires at:'`. Absent line = no account logged in → connect fails.
+Preflight: `mullvad account get | grep -q '^Expires at:'`. Absent line = no
+account logged in → connect fails.
 
 ## lockdown-mode (`mullvad lockdown-mode --help`)
 
@@ -143,7 +149,8 @@ get   Display current lockdown mode setting
 set   Change the lockdown mode setting (on|off)
 ```
 
-Operator-set. `on` = block ALL traffic when VPN drops. `openhunt ip` / fallback do NOT toggle.
+Operator-set. `on` = block ALL traffic when VPN drops. `openhunt ip` / fallback
+do NOT toggle.
 
 ## Fallback failure ladder
 
@@ -157,4 +164,5 @@ Operator-set. `on` = block ALL traffic when VPN drops. `openhunt ip` / fallback 
 | account inactive | `mullvad account get` | `mullvad account login <number>` / top up |
 | new exit ALSO WAF-blocked | re-probe target | `mullvad reconnect --wait` or different country |
 
-See [mullvad-techniques](mullvad-techniques.md) for advanced ops (multihop, bridge, DNS, split-tunnel, custom relay lists, settings export).
+See [mullvad-techniques](mullvad-techniques.md) for advanced ops (multihop,
+bridge, DNS, split-tunnel, custom relay lists, settings export).

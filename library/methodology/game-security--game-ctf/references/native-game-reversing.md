@@ -1,6 +1,7 @@
 # Native Game Binary Reversing
 
-Patterns for reversing native (non-Unity-Mono) game binaries: SDL, OpenGL, custom engines, C/C++ games.
+Patterns for reversing native (non-Unity-Mono) game binaries: SDL, OpenGL,
+custom engines, C/C++ games.
 
 ---
 
@@ -39,7 +40,10 @@ Ghidra / r2:
 
 ### Pattern 2 — Game state as crypto key (puzzle-derived key pattern)
 
-The flag is encrypted. The decryption key is derived from the solved game state (e.g., final positions of puzzle pieces). This forces the player to actually solve the puzzle — or reverse-engineer both the crypto AND the expected solved state.
+The flag is encrypted. The decryption key is derived from the solved game state
+(e.g., final positions of puzzle pieces). This forces the player to actually
+solve the puzzle — or reverse-engineer both the crypto AND the expected solved
+state.
 
 **Detection:**
 
@@ -53,12 +57,14 @@ r2 -A game.exe
 
 **Analysis workflow:**
 
-1. Find win-condition function (via string xref to flag display or "congratulations").
+1. Find win-condition function (via string xref to flag display or
+   "congratulations").
 2. Trace backwards: what inputs does it take? Often: array of final positions.
 3. Identify crypto function called with those inputs as key material.
 4. Reverse the crypto: find algorithm, key schedule, number of rounds.
 5. Option A: solve puzzle legitimately → extract key from memory → decrypt.
-6. Option B: fully reverse key derivation + crypto → compute flag offline without running game.
+6. Option B: fully reverse key derivation + crypto → compute flag offline
+   without running game.
 
 **Common crypto in GamePwn:**
 
@@ -89,7 +95,10 @@ def xtea_decrypt(v, key, n_rounds=32):
 # Game stores: box0.y, box0.x, box1.x, box2.x → key[0..3]
 ```
 
-**Key insight**: Always verify the crypto implementation against standard algorithms. Modified variants (wrong key index schedule, cross-dependencies between v0/v1 updates) are common in GamePwn and will produce wrong output if you assume standard implementation.
+**Key insight**: Always verify the crypto implementation against standard
+algorithms. Modified variants (wrong key index schedule, cross-dependencies
+between v0/v1 updates) are common in GamePwn and will produce wrong output if
+you assume standard implementation.
 
 ### Pattern 3 — Level data in binary
 
@@ -108,11 +117,18 @@ r2 -A game.exe
 
 ### Pattern 4 — Flag rendered from a static data table
 
-Some games never store the flag as text: a static array in `.rodata`/`.data` drives the render/update loop to **draw** the flag, so it only appears on screen. Reconstruct it offline instead of playing:
+Some games never store the flag as text: a static array in `.rodata`/`.data`
+drives the render/update loop to **draw** the flag, so it only appears on
+screen. Reconstruct it offline instead of playing:
 
-- Find the entity/update function that walks an array (a `rep movsq` copy of N qwords, or an indexed loop over a fixed table); the array address resolves into a read-only section.
-- Interpret the table by its consumer: pairs of doubles/floats are usually `(x, y)` points; a sentinel value (for example `(0,0)`) separates strokes/letters; an offset register advanced per group spaces them out.
-- Dump the bytes at that address (`r2`: `pxq N @ addr`, or read the file offset) and **plot** the points as a polyline. The trajectory spells the flag.
+- Find the entity/update function that walks an array (a `rep movsq` copy of N
+  qwords, or an indexed loop over a fixed table); the array address resolves
+  into a read-only section.
+- Interpret the table by its consumer: pairs of doubles/floats are usually `(x,
+  y)` points; a sentinel value (for example `(0,0)`) separates strokes/letters;
+  an offset register advanced per group spaces them out.
+- Dump the bytes at that address (`r2`: `pxq N @ addr`, or read the file offset)
+  and **plot** the points as a polyline. The trajectory spells the flag.
 
 ```python
 import struct
@@ -125,10 +141,15 @@ pts  = list(zip(vals[0::2], vals[1::2]))       # (x,y) pairs; split letters on (
 
 ### Custom asset containers
 
-Engines ship a bespoke pack (`*.dmp`, `*.pak`, `assets.bin`). Recover the format from the loader, not by guessing:
+Engines ship a bespoke pack (`*.dmp`, `*.pak`, `assets.bin`). Recover the format
+from the loader, not by guessing:
 
-- Read the load function: it usually loops reading a 4-byte chunk **type**, then per-type fields (`fread` calls reveal the layout). Map each type to player state, a tile/map grid (`w`,`h`, then `w*h*C` bytes), or a texture (fixed-size name, `w`, `h`, then `w*h*4` RGBA).
-- Re-implement the parser in Python and dump textures as PNG; the flag is often one texture, a wall/sprite atlas, or the rendered map.
+- Read the load function: it usually loops reading a 4-byte chunk **type**, then
+  per-type fields (`fread` calls reveal the layout). Map each type to player
+  state, a tile/map grid (`w`,`h`, then `w*h*C` bytes), or a texture (fixed-size
+  name, `w`, `h`, then `w*h*4` RGBA).
+- Re-implement the parser in Python and dump textures as PNG; the flag is often
+  one texture, a wall/sprite atlas, or the rendered map.
 
 ---
 
@@ -173,7 +194,8 @@ SDL and SFML games follow a standard event loop:
 poll_events() → update_state() → render() → check_win()
 ```
 
-Look for the `check_win` equivalent by tracing from the render loop. In SFML, function names often survive in the binary as vtable entries or debug strings.
+Look for the `check_win` equivalent by tracing from the render loop. In SFML,
+function names often survive in the binary as vtable entries or debug strings.
 
 ---
 

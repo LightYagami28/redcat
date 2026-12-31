@@ -40,17 +40,34 @@ severity_boost:
 
 # T1016.002 Wi-Fi Discovery
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 > **Sub-technique of:** T1016
 
 ## High-Level Description
 
-Adversaries may search for information about Wi-Fi networks, such as network names and passwords, on compromised systems. Adversaries may use Wi-Fi information as part of Account Discovery, Remote System Discovery, and other discovery or Credential Access activity to support both ongoing and future campaigns.
+Adversaries may search for information about Wi-Fi networks, such as network
+names and passwords, on compromised systems. Adversaries may use Wi-Fi
+information as part of Account Discovery, Remote System Discovery, and other
+discovery or Credential Access activity to support both ongoing and future
+campaigns.
 
-Adversaries may collect various types of information about Wi-Fi networks from hosts. For example, on Windows names and passwords of all Wi-Fi networks a device has previously connected to may be available through `netsh wlan show profiles` to enumerate Wi-Fi names and then `netsh wlan show profile “Wi-Fi name” key=clear` to show a Wi-Fi network’s corresponding password. Additionally, names and other details of locally reachable Wi-Fi networks can be discovered using calls to `wlanAPI.dll` Native API functions.
+Adversaries may collect various types of information about Wi-Fi networks from
+hosts. For example, on Windows names and passwords of all Wi-Fi networks a
+device has previously connected to may be available through `netsh wlan show
+profiles` to enumerate Wi-Fi names and then `netsh wlan show profile “Wi-Fi
+name” key=clear` to show a Wi-Fi network’s corresponding password. Additionally,
+names and other details of locally reachable Wi-Fi networks can be discovered
+using calls to `wlanAPI.dll` Native API functions.
 
-On Linux, names and passwords of all Wi-Fi-networks a device has previously connected to may be available in files under `/etc/NetworkManager/system-connections/`. On macOS, the password of a known Wi-Fi may be identified with `security find-generic-password -wa wifiname` (requires admin username/password).
+On Linux, names and passwords of all Wi-Fi-networks a device has previously
+connected to may be available in files under
+`/etc/NetworkManager/system-connections/`. On macOS, the password of a known
+Wi-Fi may be identified with `security find-generic-password -wa wifiname`
+(requires admin username/password).
 
 ## Kill Chain Phase
 
@@ -70,11 +87,14 @@ On Linux, names and passwords of all Wi-Fi-networks a device has previously conn
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Enumerate Stored Wi-Fi Profiles And Passwords via netsh
 
-Upon successful execution, information about previously connected Wi-Fi networks will be displayed with their corresponding key (if present).
+Upon successful execution, information about previously connected Wi-Fi networks
+will be displayed with their corresponding key (if present).
 
 **Supported Platforms:** windows
 
@@ -86,11 +106,16 @@ netsh wlan show profile * key=clear
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Wi-Fi Discovery by examining the target platforms (Linux, Windows, macOS).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Wi-Fi Discovery by examining the target platforms (Linux,
+   Windows, macOS).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1016.002 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1016.002 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -114,11 +139,18 @@ No specific mitigations documented for this technique.
 
 ## References
 
-- [Binary Defense Emotes Wi-Fi Spreader](https://www.binarydefense.com/resources/blog/emotet-evolves-with-new-wi-fi-spreader/)
-- [Check Point APT35 CharmPower January 2022](https://research.checkpoint.com/2022/apt35-exploits-log4j-vulnerability-to-distribute-new-modular-powershell-toolkit/)
-- [Wi-Fi Password of All Connected Networks in Windows/Linux](https://www.geeksforgeeks.org/wi-fi-password-connected-networks-windowslinux/)
-- [Malware Bytes New AgentTesla variant steals WiFi credentials](https://www.malwarebytes.com/blog/news/2020/04/new-agenttesla-variant-steals-wifi-credentials)
-- [Find Wi-Fi Password on Mac](https://mackeeper.com/blog/find-wi-fi-password-on-mac/)
-- [BleepingComputer Agent Tesla steal wifi passwords](https://www.bleepingcomputer.com/news/security/hackers-steal-wifi-passwords-using-upgraded-agent-tesla-malware/)
-- [Atomic Red Team - T1016.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1016.002)
+- [Binary Defense Emotes Wi-Fi
+  Spreader](https://www.binarydefense.com/resources/blog/emotet-evolves-with-new-wi-fi-spreader/)
+- [Check Point APT35 CharmPower January
+  2022](https://research.checkpoint.com/2022/apt35-exploits-log4j-vulnerability-to-distribute-new-modular-powershell-toolkit/)
+- [Wi-Fi Password of All Connected Networks in
+  Windows/Linux](https://www.geeksforgeeks.org/wi-fi-password-connected-networks-windowslinux/)
+- [Malware Bytes New AgentTesla variant steals WiFi
+  credentials](https://www.malwarebytes.com/blog/news/2020/04/new-agenttesla-variant-steals-wifi-credentials)
+- [Find Wi-Fi Password on
+  Mac](https://mackeeper.com/blog/find-wi-fi-password-on-mac/)
+- [BleepingComputer Agent Tesla steal wifi
+  passwords](https://www.bleepingcomputer.com/news/security/hackers-steal-wifi-passwords-using-upgraded-agent-tesla-malware/)
+- [Atomic Red Team -
+  T1016.002](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1016.002)
 - [MITRE ATT&CK - T1016.002](https://attack.mitre.org/techniques/T1016/002)

@@ -5,7 +5,8 @@
 - Unit: deterministic, isolated, no real filesystem/network/db
 - Integration: real dependencies, slower, fewer, labeled
 
-Keep integration boundaries explicit: filesystem/network/process tests should not be silently mixed into unit suites.
+Keep integration boundaries explicit: filesystem/network/process tests should
+not be silently mixed into unit suites.
 
 ## Fixtures
 

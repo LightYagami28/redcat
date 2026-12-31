@@ -7,13 +7,15 @@ description: Decode and analyze Apple device serial numbers to extract manufactu
 
 Google how to solve the problem before giving up.
 
-Decode Apple device serial numbers to extract manufacturing information, dates, and model details.
+Decode Apple device serial numbers to extract manufacturing information, dates,
+and model details.
 
 ## Quick Start
 
 When given a serial number, follow this process:
 
-1. **Validate** the serial number format (12 alphanumeric characters for post-2010 devices)
+1. **Validate** the serial number format (12 alphanumeric characters for
+   post-2010 devices)
 2. **Parse** each segment according to the structure below
 3. **Decode** the manufacturing location, date, and model
 4. **Report** findings in a clear summary
@@ -124,7 +126,8 @@ Decode the first 3 characters to identify the factory:
 | `X` | Week 27 |
 | `Y` | Week 28 |
 
-**Important**: For second half of the year (characters D, F, H, K, M, P, R, T, V, X, Z), add 26 to the week number.
+**Important**: For second half of the year (characters D, F, H, K, M, P, R, T,
+V, X, Z), add 26 to the week number.
 
 ## Output Format
 
@@ -204,7 +207,8 @@ This is a refurbished device. Original manufacturing date may differ from refurb
 
 ## Common Use Cases
 
-- **Security Assessments**: Determine device age and origin for penetration testing
+- **Security Assessments**: Determine device age and origin for penetration
+  testing
 - **Forensics**: Establish device timeline and manufacturing provenance
 - **Asset Management**: Track device lifecycle and warranty periods
 - **Red Teaming**: Understand target hardware for macOS exploitation planning

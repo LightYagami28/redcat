@@ -2,27 +2,36 @@
 
 ## Overview
 
-Token-account binding absent or inconsistent → any valid token resets a different account. Root cause: target account derived from attacker-controlled data, not validated token.
+Token-account binding absent or inconsistent → any valid token resets a
+different account. Root cause: target account derived from attacker-controlled
+data, not validated token.
 
 Seven patterns:
 
 1. **Email param swap** — attacker's token + victim's email in POST body
-2. **Security question IDOR** — multi-step flow trusts client-supplied identity at final step
-3. **Email-state-based reset (no token)** — change requires only "pending reset" state
-4. **Removing token field bypasses validation** — API treats `resetToken` as optional
+2. **Security question IDOR** — multi-step flow trusts client-supplied identity
+   at final step
+3. **Email-state-based reset (no token)** — change requires only "pending reset"
+   state
+4. **Removing token field bypasses validation** — API treats `resetToken` as
+   optional
 5. **Token cross-account swap** — blocked account's token in live account's flow
-6. **Token non-expiry + re-send HPP** — token in mutable URL param; modifying `email` triggers new link, bypasses 2FA
+6. **Token non-expiry + re-send HPP** — token in mutable URL param; modifying
+   `email` triggers new link, bypasses 2FA
 7. **IDOR on reset URL** — incremental user ID in URL overridable
 
 ---
 
 ## Indicators of Vulnerability
 
-- email, username, or user ID appears as writable param in password-change POST body or reset URL
+- email, username, or user ID appears as writable param in password-change POST
+  body or reset URL
 - Multi-step reset flow re-submits identity params at each step
 - Sequential user ID in API path (e.g., `/api/members/1234/profile`)
-- Reset URL embeds target email as query param (`?email=user@example.com&token=...`)
-- Removing field from JSON body produces different response than setting to empty/invalid
+- Reset URL embeds target email as query param
+  (`?email=user@example.com&token=...`)
+- Removing field from JSON body produces different response than setting to
+  empty/invalid
 - Same error code (`400`) for "wrong token" and "already used token"
 - App issues reset tokens for locked/blocked accounts
 
@@ -47,7 +56,8 @@ Content-Type: application/json
 
 ### Variant 2: Security Question IDOR
 
-Server validates questions against attacker's account but applies reset to identity in final POST.
+Server validates questions against attacker's account but applies reset to
+identity in final POST.
 
 ```http
 POST /reset-password HTTP/1.1
@@ -74,14 +84,16 @@ loginId=victim_user&email=victim@example.com&securityAnswer1=answer1&securityAns
 
 ### Variant 3: Email-State-Based Reset
 
-Two-request flow where step 1 verifies token and step 2 performs change as separate request requiring only `email` + "reset pending" state.
+Two-request flow where step 1 verifies token and step 2 performs change as
+separate request requiring only `email` + "reset pending" state.
 
 ```
 1. GET  /verify/<UNIQUE-HASH>   → marks email "reset pending"
 2. POST /change-password         → accepts email + new password; checks only pending state
 ```
 
-**Key signal:** Victim's email at step 2 returns `400` (not `403`). Same `400` for already-used token reveals shared state variable.
+**Key signal:** Victim's email at step 2 returns `400` (not `403`). Same `400`
+for already-used token reveals shared state variable.
 
 **Exploitation:**
 
@@ -102,7 +114,8 @@ Content-Type: application/json
 
 ### Variant 4: Removing Token Field Bypasses Validation
 
-`resetToken` validated only when present. Omitting skips validation. Combined with sequential user ID → unauthenticated mass ATO.
+`resetToken` validated only when present. Omitting skips validation. Combined
+with sequential user ID → unauthenticated mass ATO.
 
 ```
 PATCH /api/members/{numeric_id}/profile
@@ -140,12 +153,14 @@ Content-Type: application/json
 
 ### Variant 5: Token Cross-Account Swap (Lockout Bypass)
 
-Token validated for HMAC/expiry but not verified to belong to the current reset session's account.
+Token validated for HMAC/expiry but not verified to belong to the current reset
+session's account.
 
 1. Trigger N failed logins → account locked
 2. Request reset for **blocked** account — server issues token, sends email
 3. Copy token from blocked account's email
-4. In separate session, initiate reset for **different, non-blocked** account you control
+4. In separate session, initiate reset for **different, non-blocked** account
+   you control
 5. Intercept password-change request, replace token with blocked account's token
 6. Server resets **blocked** account's password
 
@@ -198,9 +213,13 @@ email=victim@example.com&email=attacker@evil.com&token=VALID_TOKEN
 
 ### Variant 7: Enumeration Oracle via Verbose Reset Error — No Rate Limiting
 
-Distinct error messages for "identifier not found" vs. "found but ineligible" create enumeration oracle. For eligible accounts, brute-force secondary field (mother's maiden name, DOB) to trigger reset.
+Distinct error messages for "identifier not found" vs. "found but ineligible"
+create enumeration oracle. For eligible accounts, brute-force secondary field
+(mother's maiden name, DOB) to trigger reset.
 
-**ASP.NET-specific:** WebForms carry stateful hidden fields (`__VIEWSTATE`, `__VIEWSTATEGENERATOR`, `__EVENTVALIDATION`) — harvest from GET response before POST.
+**ASP.NET-specific:** WebForms carry stateful hidden fields (`__VIEWSTATE`,
+`__VIEWSTATEGENERATOR`, `__EVENTVALIDATION`) — harvest from GET response before
+POST.
 
 ---
 
@@ -227,18 +246,28 @@ curl -c victim_cookies.txt -X POST "https://target.example.com/login" \
 
 ## Key Takeaways
 
-- **Token must be sole source of identity.** Never accept user-supplied email/username/ID in password-change request as authoritative account selector.
-- **Binding must cover all steps.** Identity confirmed at step N stored server-side, re-used at N+1. Re-accepting client-supplied identity at each step defeats verification.
-- **Required fields enforced structurally.** Absent field must reject request — not skip validation.
-- **Tokens single-use and account-bound.** Opaque, short-lived, single-use, bound server-side to exactly one account.
-- **Account status checked at consumption.** Issuing tokens to locked accounts without re-checking at password-change enables lockout bypass.
-- **Test by removing fields, not corrupting them.** Absent-field bypass only found by deleting key from JSON body.
+- **Token must be sole source of identity.** Never accept user-supplied
+  email/username/ID in password-change request as authoritative account
+  selector.
+- **Binding must cover all steps.** Identity confirmed at step N stored
+  server-side, re-used at N+1. Re-accepting client-supplied identity at each
+  step defeats verification.
+- **Required fields enforced structurally.** Absent field must reject request —
+  not skip validation.
+- **Tokens single-use and account-bound.** Opaque, short-lived, single-use,
+  bound server-side to exactly one account.
+- **Account status checked at consumption.** Issuing tokens to locked accounts
+  without re-checking at password-change enables lockout bypass.
+- **Test by removing fields, not corrupting them.** Absent-field bypass only
+  found by deleting key from JSON body.
 
 ---
 
 ## Variant 7 (IDOR on Reset URL): Full ATO
 
-Reset URL contains numeric user ID: `https://target.com/reset-password/0-57-<token>`. Intercept POST, change `id=57` to victim's ID. Server changes victim's password using attacker's token.
+Reset URL contains numeric user ID:
+`https://target.com/reset-password/0-57-<token>`. Intercept POST, change `id=57`
+to victim's ID. Server changes victim's password using attacker's token.
 
 ```
 POST /api/reset-password

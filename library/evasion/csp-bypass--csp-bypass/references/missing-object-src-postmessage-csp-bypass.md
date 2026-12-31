@@ -2,7 +2,10 @@
 
 ## Overview
 
-CSP restricts `script-src` but omits `object-src` → `<object>`/`<embed>` load from any origin. Attacker w/ any XSS foothold uses `<object>`/`<embed>` to load externally-hosted HTML, communicates back via `postMessage` to exec arbitrary JS in target origin. Removes payload size constraints.
+CSP restricts `script-src` but omits `object-src` → `<object>`/`<embed>` load
+from any origin. Attacker w/ any XSS foothold uses `<object>`/`<embed>` to load
+externally-hosted HTML, communicates back via `postMessage` to exec arbitrary JS
+in target origin. Removes payload size constraints.
 
 ## Indicators of Vulnerability
 
@@ -40,7 +43,8 @@ CSP restricts `script-src` but omits `object-src` → `<object>`/`<embed>` load 
    </script>
    ```
 
-4. **Deliver full payload** via `postMessage`. `eval()` in target window executes in target origin.
+4. **Deliver full payload** via `postMessage`. `eval()` in target window
+   executes in target origin.
 
 5. **If encoding constraints**, base64-encode setup:
 
@@ -103,8 +107,10 @@ print('object-src present:', has_object_src)
 
 ## Key Takeaways
 
-- `object-src` separate from `script-src`; devs tightening `script-src` overlook `object-src`.
-- `postMessage` relay: `<object>` loads attacker content in separate origin, relays arbitrary-size payload to target window's `onmessage`.
+- `object-src` separate from `script-src`; devs tightening `script-src` overlook
+  `object-src`.
+- `postMessage` relay: `<object>` loads attacker content in separate origin,
+  relays arbitrary-size payload to target window's `onmessage`.
 - Severity: P2 combined w/ existing XSS; standalone (no XSS) = informational.
 
 **Remediation:** `Content-Security-Policy: object-src 'none'; ...`

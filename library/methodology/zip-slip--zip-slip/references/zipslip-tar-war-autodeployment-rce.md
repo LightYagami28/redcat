@@ -2,7 +2,12 @@
 
 ## Overview
 
-JFrog Artifactory <= 7.12.10 contains Zip Slip in Bower package extraction handler. When "External Dependency Rewrite" enabled on Bower Virtual Repository, `BowerExternalDependenciesHandler.extractBowerPackage()` processes `.tar.gz` without validating path traversal sequences. Authenticated user w/ deploy permissions uploads malicious Bower package that writes WAR to Tomcat's `webapps/` directory → auto-deployed as new web app → unauthenticated RCE.
+JFrog Artifactory <= 7.12.10 contains Zip Slip in Bower package extraction
+handler. When "External Dependency Rewrite" enabled on Bower Virtual Repository,
+`BowerExternalDependenciesHandler.extractBowerPackage()` processes `.tar.gz`
+without validating path traversal sequences. Authenticated user w/ deploy
+permissions uploads malicious Bower package that writes WAR to Tomcat's
+`webapps/` directory → auto-deployed as new web app → unauthenticated RCE.
 
 ## Indicators of Vulnerability
 
@@ -10,7 +15,8 @@ JFrog Artifactory <= 7.12.10 contains Zip Slip in Bower package extraction handl
 - Bower Virtual Repository w/ "Enable Dependency Rewrite" on
 - Authenticated user w/ deploy/write permissions (admin NOT required)
 - Artifactory on Tomcat w/ `webapps` auto-deployment enabled (default)
-- On JFrog Cloud: port 8081 not externally accessible but reachable via SSRF through Generic Remote Repository
+- On JFrog Cloud: port 8081 not externally accessible but reachable via SSRF
+  through Generic Remote Repository
 
 ## Exploitation Methodology
 
@@ -152,8 +158,15 @@ curl http://target.example.com:8081/rce/
 
 ## Key Takeaways
 
-- **Root cause**: `copyEntryToFile()` passes `entry.getName()` directly to `File` constructor w/o sanitizing `../` — classic Zip Slip recurring across Python `tarfile`, Java `ZipInputStream`, etc.
-- **Privilege requirement low**: Any authenticated user w/ deploy permissions — not admin — can exploit.
-- **Feature-gated but common**: "External Dependency Rewrite" used for mirroring external Bower deps in air-gapped environments.
-- **Cloud SSRF chaining**: When Tomcat port 8081 blocked externally, Artifactory's Generic Remote Repository = SSRF primitive to reach deployed payload.
-- **Severity**: P1 — authenticated RCE; low-privilege account → OS-level code execution.
+- **Root cause**: `copyEntryToFile()` passes `entry.getName()` directly to
+  `File` constructor w/o sanitizing `../` — classic Zip Slip recurring across
+  Python `tarfile`, Java `ZipInputStream`, etc.
+- **Privilege requirement low**: Any authenticated user w/ deploy permissions —
+  not admin — can exploit.
+- **Feature-gated but common**: "External Dependency Rewrite" used for mirroring
+  external Bower deps in air-gapped environments.
+- **Cloud SSRF chaining**: When Tomcat port 8081 blocked externally,
+  Artifactory's Generic Remote Repository = SSRF primitive to reach deployed
+  payload.
+- **Severity**: P1 — authenticated RCE; low-privilege account → OS-level code
+  execution.

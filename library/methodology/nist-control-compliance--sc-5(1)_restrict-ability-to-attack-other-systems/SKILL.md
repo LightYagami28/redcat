@@ -28,7 +28,10 @@ severity_boost: {}
 
 # SC-5(1) Restrict Ability to Attack Other Systems
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 > **Enhancement of:** SC-5
 
@@ -37,11 +40,22 @@ severity_boost: {}
 **Family:** System and Communications Protection (SC)
 **Framework:** NIST SP 800-53 Rev 5
 
-Restricting the ability of individuals to launch denial-of-service attacks requires the mechanisms commonly used for such attacks to be unavailable. Individuals of concern include hostile insiders or external adversaries who have breached or compromised the system and are using it to launch a denial-of-service attack. Organizations can restrict the ability of individuals to connect and transmit arbitrary information on the transport medium (i.e., wired networks, wireless networks, spoofed Internet protocol packets). Organizations can also limit the ability of individuals to use excessive system resources. Protection against individuals having the ability to launch denial-of-service attacks may be implemented on specific systems or boundary devices that prohibit egress to potential target systems.
+Restricting the ability of individuals to launch denial-of-service attacks
+requires the mechanisms commonly used for such attacks to be unavailable.
+Individuals of concern include hostile insiders or external adversaries who have
+breached or compromised the system and are using it to launch a
+denial-of-service attack. Organizations can restrict the ability of individuals
+to connect and transmit arbitrary information on the transport medium (i.e.,
+wired networks, wireless networks, spoofed Internet protocol packets).
+Organizations can also limit the ability of individuals to use excessive system
+resources. Protection against individuals having the ability to launch
+denial-of-service attacks may be implemented on specific systems or boundary
+devices that prohibit egress to potential target systems.
 
 ## What to Check
 
-- [ ] Verify SC-5(1) Restrict Ability to Attack Other Systems is documented in SSP
+- [ ] Verify SC-5(1) Restrict Ability to Attack Other Systems is documented in
+  SSP
 - [ ] Confirm control is operating effectively
 - [ ] Review evidence of continuous monitoring for SC-5(1)
 - [ ] Verify enhancement builds upon base control SC-5
@@ -50,7 +64,9 @@ Restricting the ability of individuals to launch denial-of-service attacks requi
 
 ### Step 1: Review Documentation
 
-Examine the System Security Plan (SSP) and related artifacts for SC-5(1) implementation details. Verify the organization has documented how this control is satisfied.
+Examine the System Security Plan (SSP) and related artifacts for SC-5(1)
+implementation details. Verify the organization has documented how this control
+is satisfied.
 
 ### Step 2: Validate Implementation
 
@@ -64,7 +80,8 @@ grep -r "account.management\|access.control" /etc/security/ 2>/dev/null
 
 ### Step 3: Test Operating Effectiveness
 
-Verify the control is actively functioning, not just documented. Check logs, configurations, and operational evidence.
+Verify the control is actively functioning, not just documented. Check logs,
+configurations, and operational evidence.
 
 ## Tools
 
@@ -77,11 +94,22 @@ Verify the control is actively functioning, not just documented. Check logs, con
 
 ### Control Statement
 
-Restrict the ability of individuals to launch the following denial-of-service attacks against other systems: [organization-defined].
+Restrict the ability of individuals to launch the following denial-of-service
+attacks against other systems: [organization-defined].
 
 ### Implementation Guidance
 
-Restricting the ability of individuals to launch denial-of-service attacks requires the mechanisms commonly used for such attacks to be unavailable. Individuals of concern include hostile insiders or external adversaries who have breached or compromised the system and are using it to launch a denial-of-service attack. Organizations can restrict the ability of individuals to connect and transmit arbitrary information on the transport medium (i.e., wired networks, wireless networks, spoofed Internet protocol packets). Organizations can also limit the ability of individuals to use excessive system resources. Protection against individuals having the ability to launch denial-of-service attacks may be implemented on specific systems or boundary devices that prohibit egress to potential target systems.
+Restricting the ability of individuals to launch denial-of-service attacks
+requires the mechanisms commonly used for such attacks to be unavailable.
+Individuals of concern include hostile insiders or external adversaries who have
+breached or compromised the system and are using it to launch a
+denial-of-service attack. Organizations can restrict the ability of individuals
+to connect and transmit arbitrary information on the transport medium (i.e.,
+wired networks, wireless networks, spoofed Internet protocol packets).
+Organizations can also limit the ability of individuals to use excessive system
+resources. Protection against individuals having the ability to launch
+denial-of-service attacks may be implemented on specific systems or boundary
+devices that prohibit egress to potential target systems.
 
 ## Risk Assessment
 
@@ -98,9 +126,12 @@ Restricting the ability of individuals to launch denial-of-service attacks requi
 
 ## References
 
-- [NIST SP 800-53 Rev 5 - SC-5(1)](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home?element=sc-5.1)
-- [NIST SP 800-53A Rev 5 (Assessment Procedures)](https://csrc.nist.gov/pubs/sp/800/53/a/r5/final)
-- [NIST SP 800-53 Rev 5 Full Catalog](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)
+- [NIST SP 800-53 Rev 5 -
+  SC-5(1)](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home?element=sc-5.1)
+- [NIST SP 800-53A Rev 5 (Assessment
+  Procedures)](https://csrc.nist.gov/pubs/sp/800/53/a/r5/final)
+- [NIST SP 800-53 Rev 5 Full
+  Catalog](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)
 
 ## Checklist
 

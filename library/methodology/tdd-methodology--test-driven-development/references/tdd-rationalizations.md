@@ -1,6 +1,7 @@
 # TDD Rationalizations
 
-Use this when speed, confidence, or sunk cost makes test-first discipline feel optional.
+Use this when speed, confidence, or sunk cost makes test-first discipline feel
+optional.
 
 | Shortcut | Reality |
 | --- | --- |
@@ -18,11 +19,15 @@ Use this when speed, confidence, or sunk cost makes test-first discipline feel o
 - pure configuration with a separate validation command,
 - emergency hotfix where the operator explicitly accepts risk.
 
-Even then, record the verification debt and add a reproducer or test before broadening the claim.
+Even then, record the verification debt and add a reproducer or test before
+broadening the claim.
 
 ## Offensive-development adaptations
 
-- Exploit primitives: write a harness that proves the primitive or preserves the crash/leak input.
+- Exploit primitives: write a harness that proves the primitive or preserves the
+  crash/leak input.
 - Fuzzing: minimize and pin the crashing sample before claiming a bug class.
-- Payload/loader work: assert ABI, artifact format, and cleanup behavior with the smallest local harness.
-- Network tools: use captured transcripts or local protocol fakes before live replay.
+- Payload/loader work: assert ABI, artifact format, and cleanup behavior with
+  the smallest local harness.
+- Network tools: use captured transcripts or local protocol fakes before live
+  replay.

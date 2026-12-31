@@ -1,6 +1,9 @@
 # Fernflower / Vineflower CLI Reference
 
-Fernflower is the JetBrains analytical Java decompiler. [Vineflower](https://github.com/Vineflower/vineflower) is the actively maintained community fork with better output quality and published releases. They share the same CLI interface.
+Fernflower is the JetBrains analytical Java decompiler.
+[Vineflower](https://github.com/Vineflower/vineflower) is the actively
+maintained community fork with better output quality and published releases.
+They share the same CLI interface.
 
 ## When to Use Fernflower vs jadx
 
@@ -23,11 +26,13 @@ java -jar fernflower.jar [options] <source>... <destination>
 - `<source>` — JAR file, class file, or directory containing class files
 - `<destination>` — output directory
 
-For a JAR input, Fernflower produces a JAR in the destination containing `.java` source files. Extract it with `unzip` to browse the sources.
+For a JAR input, Fernflower produces a JAR in the destination containing `.java`
+source files. Extract it with `unzip` to browse the sources.
 
 ## Key Options
 
-Options use the format `-<key>=<value>`. Boolean options: `1` = enabled, `0` = disabled.
+Options use the format `-<key>=<value>`. Boolean options: `1` = enabled, `0` =
+disabled.
 
 | Option | Default | Description |
 | --- | --- | --- |
@@ -100,9 +105,11 @@ The `decompile.sh --engine fernflower` script automates these steps.
 
 ## Output Format
 
-- **JAR input** → Produces `<destination>/<input-name>.jar` containing `.java` files
+- **JAR input** → Produces `<destination>/<input-name>.jar` containing `.java`
+  files
 - **Class file input** → Produces `.java` files directly in the destination
-- **No resource decoding** — Fernflower only produces Java source, never XML/resources
+- **No resource decoding** — Fernflower only produces Java source, never
+  XML/resources
 
 ## Fernflower vs Vineflower
 

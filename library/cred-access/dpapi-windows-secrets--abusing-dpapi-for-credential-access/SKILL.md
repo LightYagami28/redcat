@@ -28,29 +28,56 @@ mitre_attack:
 
 ## Overview
 
-The Windows Data Protection API (DPAPI) is the operating system's built-in symmetric-encryption service that applications use to protect secrets at rest: saved RDP and Windows Credential Manager credentials, web and Wi-Fi credentials in the Credential Vault, browser saved logins and cookies (Chrome/Edge), KeePass keys, certificate private keys, and Scheduled Task passwords. DPAPI derives a per-user (or per-machine) **master key** from the user's password (or the machine account secret), and that master key encrypts individual "DPAPI blobs." The encrypted master keys live under `%APPDATA%\Microsoft\Protect\<SID>\` (user) and `%WINDIR%\System32\Microsoft\Protect\` (machine).
+The Windows Data Protection API (DPAPI) is the operating system's built-in
+symmetric-encryption service that applications use to protect secrets at rest:
+saved RDP and Windows Credential Manager credentials, web and Wi-Fi credentials
+in the Credential Vault, browser saved logins and cookies (Chrome/Edge), KeePass
+keys, certificate private keys, and Scheduled Task passwords. DPAPI derives a
+per-user (or per-machine) **master key** from the user's password (or the
+machine account secret), and that master key encrypts individual "DPAPI blobs."
+The encrypted master keys live under `%APPDATA%\Microsoft\Protect\<SID>\` (user)
+and `%WINDIR%\System32\Microsoft\Protect\` (machine).
 
-Red teamers abuse DPAPI to recover plaintext secrets after gaining a foothold, mapping to MITRE ATT&CK **T1555.004 (Credentials from Password Stores: Windows Credential Manager)**. There are three primary decryption paths:
+Red teamers abuse DPAPI to recover plaintext secrets after gaining a foothold,
+mapping to MITRE ATT&CK **T1555.004 (Credentials from Password Stores: Windows
+Credential Manager)**. There are three primary decryption paths:
 
-1. **Online / context-based** — running as the target user, DPAPI APIs (`CryptUnprotectData`) transparently decrypt the user's blobs. SharpDPAPI's `/unprotect` flag uses this.
-2. **Offline with the user password or NTLM hash** — decrypt the user's master keys with `/password:` or `/ntlm:`, then decrypt the blobs offline (great for triaged files pulled from a host).
-3. **Domain-wide with the DPAPI backup key** — Domain Admins can extract the domain's RSA DPAPI backup key (`.pvk`) once, then decrypt *any* domain user's master keys forever, online or offline, with `/pvk:`.
+1. **Online / context-based** — running as the target user, DPAPI APIs
+   (`CryptUnprotectData`) transparently decrypt the user's blobs. SharpDPAPI's
+   `/unprotect` flag uses this.
+2. **Offline with the user password or NTLM hash** — decrypt the user's master
+   keys with `/password:` or `/ntlm:`, then decrypt the blobs offline (great for
+   triaged files pulled from a host).
+3. **Domain-wide with the DPAPI backup key** — Domain Admins can extract the
+   domain's RSA DPAPI backup key (`.pvk`) once, then decrypt *any* domain user's
+   master keys forever, online or offline, with `/pvk:`.
 
-The canonical tooling is **SharpDPAPI** (GhostPack, a C# port of Mimikatz DPAPI functionality) for Windows, **SharpChrome** for browser secrets, and **Mimikatz** (`dpapi::*`) as the original implementation. On Linux, Impacket's `dpapi.py` and `donpapi` perform remote/offline triage.
+The canonical tooling is **SharpDPAPI** (GhostPack, a C# port of Mimikatz DPAPI
+functionality) for Windows, **SharpChrome** for browser secrets, and
+**Mimikatz** (`dpapi::*`) as the original implementation. On Linux, Impacket's
+`dpapi.py` and `donpapi` perform remote/offline triage.
 
 ## When to Use
 
-- After compromising a Windows host where the user has saved RDP, browser, or vault credentials worth harvesting for lateral movement.
-- When you hold a user's password or NTLM hash and want to decrypt their DPAPI-protected secrets offline.
-- When you have Domain Admin and want to obtain the domain DPAPI backup key to decrypt any user's protected data across the estate.
-- When triaging exfiltrated `Credentials`, `Vault`, or `Protect` directories from disk images.
-- During purple-team exercises to validate detection of DPAPI master-key access and LSASS/Protect-folder reads.
+- After compromising a Windows host where the user has saved RDP, browser, or
+  vault credentials worth harvesting for lateral movement.
+- When you hold a user's password or NTLM hash and want to decrypt their
+  DPAPI-protected secrets offline.
+- When you have Domain Admin and want to obtain the domain DPAPI backup key to
+  decrypt any user's protected data across the estate.
+- When triaging exfiltrated `Credentials`, `Vault`, or `Protect` directories
+  from disk images.
+- During purple-team exercises to validate detection of DPAPI master-key access
+  and LSASS/Protect-folder reads.
 
 ## Prerequisites
 
-- An authorized foothold (interactive session, beacon, or remote admin) on the target Windows host.
-- Knowledge of the target user's SID, and one of: the user's session, password, NTLM hash, or Domain Admin rights for the backup key.
-- Tooling (compile from source or use release binaries; obtain only from official upstreams):
+- An authorized foothold (interactive session, beacon, or remote admin) on the
+  target Windows host.
+- Knowledge of the target user's SID, and one of: the user's session, password,
+  NTLM hash, or Domain Admin rights for the backup key.
+- Tooling (compile from source or use release binaries; obtain only from
+  official upstreams):
 
 ```bash
 # SharpDPAPI / SharpChrome (GhostPack) — build with Visual Studio / msbuild
@@ -68,8 +95,10 @@ pipx install donpapi             # https://github.com/login-securite/DonPAPI
 
 ## Objectives
 
-- Triage a host for DPAPI-protected credential, vault, RDP, and certificate blobs.
-- Decrypt user master keys online (`/unprotect`), with a password/hash, or with the domain backup key.
+- Triage a host for DPAPI-protected credential, vault, RDP, and certificate
+  blobs.
+- Decrypt user master keys online (`/unprotect`), with a password/hash, or with
+  the domain backup key.
 - Recover plaintext Credential Manager and Vault secrets.
 - Extract browser saved logins and cookies with SharpChrome.
 - Obtain and reuse the domain DPAPI backup key for estate-wide decryption.
@@ -86,7 +115,9 @@ pipx install donpapi             # https://github.com/login-securite/DonPAPI
 
 ### 1. Triage the host for DPAPI blobs
 
-Run the SharpDPAPI `triage` command in the user's context to automatically enumerate and (where possible) decrypt credentials, vaults, RDG/RDP, and certificates:
+Run the SharpDPAPI `triage` command in the user's context to automatically
+enumerate and (where possible) decrypt credentials, vaults, RDG/RDP, and
+certificates:
 
 ```powershell
 # Online triage in the current user's context (uses CryptUnprotectData)
@@ -98,7 +129,8 @@ SharpDPAPI.exe machinetriage
 
 ### 2. Decrypt user master keys offline (password or NTLM hash)
 
-If you hold the user's password or hash, decrypt their master keys to a `{GUID}:SHA1` mapping you can reuse against individual blobs:
+If you hold the user's password or hash, decrypt their master keys to a
+`{GUID}:SHA1` mapping you can reuse against individual blobs:
 
 ```powershell
 # Decrypt all of the current/specified user's master keys with the password
@@ -112,7 +144,8 @@ SharpDPAPI.exe masterkeys /ntlm:cc36cf7a8514893efccd332446158b1a
 
 ### 3. Recover Credential Manager and Vault secrets
 
-Use the decrypted master-key mapping (or `/pvk:`) to decrypt the stored credentials and vault entries:
+Use the decrypted master-key mapping (or `/pvk:`) to decrypt the stored
+credentials and vault entries:
 
 ```powershell
 # Decrypt Credential Manager blobs with a GUID:SHA1 mapping
@@ -140,7 +173,8 @@ SharpDPAPI.exe certificates /unprotect /showall
 
 ### 5. Extract browser credentials with SharpChrome
 
-SharpChrome decrypts Chrome/Edge logins and cookies. Modern Chromium uses an App-Bound "state key" that SharpChrome resolves via DPAPI:
+SharpChrome decrypts Chrome/Edge logins and cookies. Modern Chromium uses an
+App-Bound "state key" that SharpChrome resolves via DPAPI:
 
 ```powershell
 # Decrypt saved logins for the current user
@@ -155,7 +189,8 @@ SharpChrome.exe statekeys /unprotect
 
 ### 6. Obtain the domain DPAPI backup key (Domain Admin)
 
-With Domain Admin, retrieve the domain's RSA DPAPI backup private key once. This key decrypts every domain user's master keys indefinitely:
+With Domain Admin, retrieve the domain's RSA DPAPI backup private key once. This
+key decrypts every domain user's master keys indefinitely:
 
 ```powershell
 # Pull and save the domain backup key as a .pvk via the MS-BKRP RPC interface
@@ -196,16 +231,23 @@ donpapi collect -u alice -p 'Password123!' -d corp.local --target 10.0.0.0/24
 
 ## Detection and OPSEC Notes
 
-- Master-key access and reads of `\Microsoft\Protect\` and `\Microsoft\Credentials\` are detectable; `backupkey` triggers an MS-BKRP RPC call to the DC.
-- The `/unprotect` (online) path is the stealthiest single-host option but only works as the live user.
-- Defenders should monitor for Sysmon process access to LSASS and abnormal access to Protect/Credentials folders (DE.CM-01).
+- Master-key access and reads of `\Microsoft\Protect\` and
+  `\Microsoft\Credentials\` are detectable; `backupkey` triggers an MS-BKRP RPC
+  call to the DC.
+- The `/unprotect` (online) path is the stealthiest single-host option but only
+  works as the live user.
+- Defenders should monitor for Sysmon process access to LSASS and abnormal
+  access to Protect/Credentials folders (DE.CM-01).
 
 ## Validation Criteria
 
 - [ ] Host triaged with `SharpDPAPI triage` / `machinetriage`.
-- [ ] User master keys decrypted via `/unprotect`, `/password:`, `/ntlm:`, or `/pvk:`.
+- [ ] User master keys decrypted via `/unprotect`, `/password:`, `/ntlm:`, or
+  `/pvk:`.
 - [ ] Credential Manager and Vault secrets recovered.
 - [ ] RDP / KeePass / certificate secrets extracted where present.
 - [ ] Browser logins/cookies decrypted with SharpChrome.
-- [ ] Domain DPAPI backup key retrieved with Domain Admin (if in scope) and reused offline.
-- [ ] All recovered secrets documented with source host/user and ROE adherence confirmed.
+- [ ] Domain DPAPI backup key retrieved with Domain Admin (if in scope) and
+  reused offline.
+- [ ] All recovered secrets documented with source host/user and ROE adherence
+  confirmed.

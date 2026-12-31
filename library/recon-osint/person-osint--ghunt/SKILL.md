@@ -10,9 +10,13 @@ metadata:
 
 # GHunt
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Google account OSINT — profile, services, location artifacts, linked apps from Gmail address.
+Google account OSINT — profile, services, location artifacts, linked apps from
+Gmail address.
 
 ## Quick Start
 
@@ -141,7 +145,8 @@ print("Services:", [s for s, active in data.get("services", {}).items() if activ
 
 ## OPSEC Notes
 
-- GHunt uses your Google account's cookies — the target may see view events in some products
+- GHunt uses your Google account's cookies — the target may see view events in
+  some products
 - Use a dedicated throwaway Google account
 - Rotate cookies regularly (session cookies expire)
 - Maps reviews and Play reviews are publicly scraped — no notification to target

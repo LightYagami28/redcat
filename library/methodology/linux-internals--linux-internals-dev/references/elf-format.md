@@ -1,14 +1,18 @@
 # ELF internals for programmatic work
 
-Load when parsing or manipulating ELF headers, relocations, or program headers programmatically.
+Load when parsing or manipulating ELF headers, relocations, or program headers
+programmatically.
 
-An ELF object can be relocatable, executable, shared object, or core dump. Runtime execution behavior is primarily controlled by the ELF header and **program header table**.
+An ELF object can be relocatable, executable, shared object, or core dump.
+Runtime execution behavior is primarily controlled by the ELF header and
+**program header table**.
 
 - `e_ident` defines class, endianness, ABI, and magic
 - `e_phoff`, `e_phnum` locate load-relevant segments
 - `e_shoff`, `e_shnum` describe sections for tooling and link-time metadata
 
-Practical rule: loaders use program headers to map memory. Many runtime-relevant binaries can run with stripped section headers.
+Practical rule: loaders use program headers to map memory. Many runtime-relevant
+binaries can run with stripped section headers.
 
 ## Program headers: runtime truth
 
@@ -66,7 +70,8 @@ Search-order reality on modern Linux loaders:
 4. `/etc/ld.so.cache`
 5. default library directories
 
-`DT_RUNPATH` differs from legacy `DT_RPATH` by not applying recursively to transitive children.
+`DT_RUNPATH` differs from legacy `DT_RPATH` by not applying recursively to
+transitive children.
 
 ## Relocations and symbol binding
 
@@ -78,11 +83,13 @@ Relocations patch references once final load addresses are known.
 Runtime-sensitive areas:
 
 - GOT and PLT entries for external function and data references
-- non-writable segment relocations can trigger stronger scrutiny and may require text relocation allowances
+- non-writable segment relocations can trigger stronger scrutiny and may require
+  text relocation allowances
 
 ## Notes and build identity
 
-`SHT_NOTE` and `PT_NOTE` can hold values used by debuggers, core analyzers, and distribution tooling.
+`SHT_NOTE` and `PT_NOTE` can hold values used by debuggers, core analyzers, and
+distribution tooling.
 
 Notable note payloads:
 
@@ -92,15 +99,20 @@ Notable note payloads:
 
 ## Practical offensive and defensive implications
 
-- Hooking and evasion workflows that depend on symbol resolution should reason about dynamic tags and loader path controls, not just static imports
-- Loader anomalies often come from search-path state, secure-exec stripping, or missing expected `DT_NEEDED` chains
-- Forwarded or versioned symbol behavior can change function resolution outcomes between systems with different linker and libc stacks
+- Hooking and evasion workflows that depend on symbol resolution should reason
+  about dynamic tags and loader path controls, not just static imports
+- Loader anomalies often come from search-path state, secure-exec stripping, or
+  missing expected `DT_NEEDED` chains
+- Forwarded or versioned symbol behavior can change function resolution outcomes
+  between systems with different linker and libc stacks
 
 ## Version-sensitive cautions
 
 - Dynamic linker behavior varies with glibc version and distro patches
-- hwcaps path preference can alter selected shared object even when soname is unchanged
-- hardened environments may suppress preload and path variables in secure execution contexts
+- hwcaps path preference can alter selected shared object even when soname is
+  unchanged
+- hardened environments may suppress preload and path variables in secure
+  execution contexts
 
 ## Fast troubleshooting checklist
 

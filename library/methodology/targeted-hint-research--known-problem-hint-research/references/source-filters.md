@@ -1,6 +1,8 @@
 # Targeted Source Filters
 
-Use this reference after the problem fingerprint exists and the next question is **where** a decisive hint is likely to live. Pick one or two lanes; do not sweep every site.
+Use this reference after the problem fingerprint exists and the next question is
+**where** a decisive hint is likely to live. Pick one or two lanes; do not sweep
+every site.
 
 ## Query shape
 
@@ -10,11 +12,14 @@ Build source-filtered queries from:
 site:{source} {exact anomaly} {version|parameter|error|primitive} {source-type term}
 ```
 
-Good source-type terms: `paper`, `implementation`, `issue`, `commit`, `patch`, `spec`, `standard`, `discussion`, `writeup`, `proof`, `bounds`, `PoC`, `regression`, `workaround`.
+Good source-type terms: `paper`, `implementation`, `issue`, `commit`, `patch`,
+`spec`, `standard`, `discussion`, `writeup`, `proof`, `bounds`, `PoC`,
+`regression`, `workaround`.
 
 ## Research papers and preprints
 
-Use when the missing hint is likely a theorem, construction, measurement result, attack name, or bound.
+Use when the missing hint is likely a theorem, construction, measurement result,
+attack name, or bound.
 
 ```text
 site:arxiv.org {attack or anomaly} {primitive or subsystem}
@@ -26,11 +31,13 @@ site:dl.acm.org {system or bug class} {exact phrase}
 site:ieeexplore.ieee.org {protocol or implementation} {exact phrase}
 ```
 
-If a publisher page is thin or paywalled, search the exact paper title plus `pdf`, `arxiv`, `author`, or `github`.
+If a publisher page is thin or paywalled, search the exact paper title plus
+`pdf`, `arxiv`, `author`, or `github`.
 
 ## Standards and specifications
 
-Use when behavior depends on a protocol rule, file format, parser edge case, or normative requirement.
+Use when behavior depends on a protocol rule, file format, parser edge case, or
+normative requirement.
 
 ```text
 site:rfc-editor.org {protocol} {exact keyword}
@@ -40,11 +47,13 @@ site:csrc.nist.gov {algorithm or standard} {mode or parameter}
 site:oasis-open.org {standard name} {field or behavior}
 ```
 
-Fetch the final spec first, then one-hop to errata, drafts, or implementation notes only if the mismatch remains unclear.
+Fetch the final spec first, then one-hop to errata, drafts, or implementation
+notes only if the mismatch remains unclear.
 
 ## Source code, commits, and implementation discussions
 
-Use when the hint is probably in a fix, reviewer comment, issue, or compatibility workaround.
+Use when the hint is probably in a fix, reviewer comment, issue, or
+compatibility workaround.
 
 ```text
 site:github.com {exact error} {library or symbol}
@@ -57,11 +66,13 @@ site:mail.openjdk.org {class or JVM behavior} {exact phrase}
 site:oss-security.openwall.com {CVE or bug class} {project}
 ```
 
-When using GitHub native search, prefer focused scopes such as `repo:owner/name`, `in:issues`, `in:comments`, `in:commits`, or `path:`.
+When using GitHub native search, prefer focused scopes such as
+`repo:owner/name`, `in:issues`, `in:comments`, `in:commits`, or `path:`.
 
 ## Issue trackers and advisories
 
-Use when the problem has a version, CVE, regression, patch level, or vendor behavior clue.
+Use when the problem has a version, CVE, regression, patch level, or vendor
+behavior clue.
 
 ```text
 site:nvd.nist.gov {CVE or product} {version}
@@ -73,11 +84,13 @@ site:bugs.chromium.org {exact error or component}
 site:issues.apache.org {project} {exact phrase}
 ```
 
-Prioritize sources that include affected versions, fixing commits, tests, or minimal reproducer details.
+Prioritize sources that include affected versions, fixing commits, tests, or
+minimal reproducer details.
 
 ## Exploit and PoC sources
 
-Use when the version and affected component are already known and the next hint is likely a public PoC, module, template, or exploit note.
+Use when the version and affected component are already known and the next hint
+is likely a public PoC, module, template, or exploit note.
 
 ```text
 site:exploit-db.com {CVE or product version}
@@ -88,11 +101,13 @@ site:gist.github.com {CVE or exact bug phrase}
 site:github.com/projectdiscovery/nuclei-templates {CVE or product}
 ```
 
-Load `references/exploit-hint-recipes.md` for the full version/changelog/diff/PoC workflow.
+Load `references/exploit-hint-recipes.md` for the full
+version/changelog/diff/PoC workflow.
 
 ## Security research blogs and technical articles
 
-Use when papers are too abstract and you need a practical reproduction, debugging note, or exploit constraint explanation.
+Use when papers are too abstract and you need a practical reproduction,
+debugging note, or exploit constraint explanation.
 
 ```text
 site:googleprojectzero.blogspot.com {bug class or product} {exact clue}
@@ -103,11 +118,13 @@ site:zerodayinitiative.com/blog {product or bug class} {root cause}
 site:msrc.microsoft.com/blog {CVE or product} {root cause}
 ```
 
-Prefer posts with code, traces, diagrams, patch links, or explicit environmental constraints.
+Prefer posts with code, traces, diagrams, patch links, or explicit environmental
+constraints.
 
 ## Q&A and public discussions
 
-Use when the clue is a confusing equation, API behavior, compiler/runtime error, or edge case others may have debugged.
+Use when the clue is a confusing equation, API behavior, compiler/runtime error,
+or edge case others may have debugged.
 
 ```text
 site:crypto.stackexchange.com {parameter relation} {primitive}
@@ -118,11 +135,13 @@ site:stackoverflow.com {exact error} {library or version}
 site:news.ycombinator.com {paper title or bug phrase}
 ```
 
-Treat discussions as leads. Trust answers more when they cite specs, papers, commits, or reproducible code.
+Treat discussions as leads. Trust answers more when they cite specs, papers,
+commits, or reproducible code.
 
 ## Public solution notes and writeups
 
-Use when the problem resembles a known lab, puzzle, benchmark, or reproducible bug pattern and you need the transferable trick.
+Use when the problem resembles a known lab, puzzle, benchmark, or reproducible
+bug pattern and you need the transferable trick.
 
 ```text
 site:github.io {attack or bug phrase} {exact clue}

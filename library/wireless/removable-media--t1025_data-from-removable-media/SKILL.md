@@ -34,11 +34,18 @@ severity_boost: {}
 
 # T1025 Data from Removable Media
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## High-Level Description
 
-Adversaries may search connected removable media on computers they have compromised to find files of interest. Sensitive data can be collected from any removable media (optical disk drive, USB memory, etc.) connected to the compromised system prior to Exfiltration. Interactive command shells may be in use, and common functionality within cmd may be used to gather information.
+Adversaries may search connected removable media on computers they have
+compromised to find files of interest. Sensitive data can be collected from any
+removable media (optical disk drive, USB memory, etc.) connected to the
+compromised system prior to Exfiltration. Interactive command shells may be in
+use, and common functionality within cmd may be used to gather information.
 
 Some adversaries may also use Automated Collection on removable media.
 
@@ -50,7 +57,8 @@ Some adversaries may also use Automated Collection on removable media.
 
 ## What to Check
 
-- [ ] Identify if Data from Removable Media technique is applicable to target environment
+- [ ] Identify if Data from Removable Media technique is applicable to target
+  environment
 - [ ] Check Linux systems for indicators of Data from Removable Media
 - [ ] Check macOS systems for indicators of Data from Removable Media
 - [ ] Check Windows systems for indicators of Data from Removable Media
@@ -61,14 +69,21 @@ Some adversaries may also use Automated Collection on removable media.
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Identify Documents on USB and Removable Media via PowerShell
 
-This test simulates an attack where PowerShell is used to detect connected USB or other removable storage devices and gather a list of specific document files
-(e.g., .docx, .xls, .txt, .pdf). The command works by first identifying removable drives on the system and then recursively searching through each one for files
-matching the targeted extensions. If no removable drives are present, the script will return a message stating that no media is detected. This behavior mimics
-how adversaries might scan for sensitive documents on removable devices for exfiltration or analysis.
+This test simulates an attack where PowerShell is used to detect connected USB
+or other removable storage devices and gather a list of specific document files
+(e.g., .docx, .xls, .txt, .pdf). The command works by first identifying
+removable drives on the system and then recursively searching through each one
+for files
+matching the targeted extensions. If no removable drives are present, the script
+will return a message stating that no media is detected. This behavior mimics
+how adversaries might scan for sensitive documents on removable devices for
+exfiltration or analysis.
 
 **Supported Platforms:** windows
 
@@ -80,17 +95,23 @@ powershell.exe -c "Get-Volume | Where-Object {$_.DriveType -eq 'Removable'} | Fo
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Data from Removable Media by examining the target platforms (Linux, macOS, Windows).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Data from Removable Media by examining the target platforms
+   (Linux, macOS, Windows).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1025 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1025 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
 ### M1057 Data Loss Prevention
 
-Data loss prevention can restrict access to sensitive data and detect sensitive data that is unencrypted.
+Data loss prevention can restrict access to sensitive data and detect sensitive
+data that is unencrypted.
 
 ## Detection
 
@@ -110,5 +131,6 @@ Data loss prevention can restrict access to sensitive data and detect sensitive 
 
 ## References
 
-- [Atomic Red Team - T1025](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1025)
+- [Atomic Red Team -
+  T1025](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1025)
 - [MITRE ATT&CK - T1025](https://attack.mitre.org/techniques/T1025)

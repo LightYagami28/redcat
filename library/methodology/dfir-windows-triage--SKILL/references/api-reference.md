@@ -1,6 +1,8 @@
 # KAPE Command Reference
 
-KAPE has two execution phases: **Target** (collection) and **Module** (processing). Switches use `--` prefix. `kape.exe` is the CLI; `gkape.exe` is the GUI.
+KAPE has two execution phases: **Target** (collection) and **Module**
+(processing). Switches use `--` prefix. `kape.exe` is the CLI; `gkape.exe` is
+the GUI.
 
 ## Target (collection) switches
 
@@ -55,7 +57,8 @@ kape.exe --tsource C: --target KapeTriage --tdest E:\out\tdest --mdest E:\out\md
 
 ## Batch mode
 
-Place a `_kape.cli` file beside `kape.exe`. Each non-comment line is one full argument set; run `kape.exe` with no args to execute all lines.
+Place a `_kape.cli` file beside `kape.exe`. Each non-comment line is one full
+argument set; run `kape.exe` with no args to execute all lines.
 Variables: `%d` = KAPE directory, `%m` = machine name.
 
 ```

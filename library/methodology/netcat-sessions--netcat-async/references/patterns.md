@@ -26,4 +26,5 @@
 ## Notes
 
 - This tool is TCP-focused (like default `nc` mode).
-- `io.log` escapes CR/LF as `\\r` and `\\n` for readable transport-level tracing.
+- `io.log` escapes CR/LF as `\\r` and `\\n` for readable transport-level
+  tracing.

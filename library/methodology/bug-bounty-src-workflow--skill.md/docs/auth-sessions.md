@@ -1,6 +1,7 @@
 # Auth-aware hunting
 
-Most paying bugs (IDOR, BOLA, privilege escalation, auth bypass, mass-assignment,
+Most paying bugs (IDOR, BOLA, privilege escalation, auth bypass,
+mass-assignment,
 SSRF behind a login) only exist *behind* a session. The default recon and vuln
 pipeline runs anonymous, so those classes are invisible until you log in. This
 doc explains how to plumb a session into the entire pipeline once and have
@@ -167,10 +168,12 @@ which endpoints behaved differently per identity.
 ## Safety
 
 - Auth values never appear in `repr()`, `str()`, logs, or hunt-memory.
-- CR/LF in any header value is rejected (would be header-injection in our own requests).
+- CR/LF in any header value is rejected (would be header-injection in our own
+  requests).
 - The session_id is a hash — losing the audit log doesn't leak the credential.
 - `.private/` is gitignored. So is `.env`.
-- Set `--auth-from-env` only on machines you trust; env vars are visible to other
+- Set `--auth-from-env` only on machines you trust; env vars are visible to
+  other
   processes running as the same user.
 
 ## Adding auth to a custom script

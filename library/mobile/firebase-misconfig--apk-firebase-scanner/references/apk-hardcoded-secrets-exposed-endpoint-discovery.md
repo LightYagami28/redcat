@@ -2,16 +2,22 @@
 
 ## Overview
 
-Android APKs routinely embed plaintext credentials, internal IPs, API endpoints, cloud DB URLs in source code. Decompiling with jadx/apktool/MobSF exposes these — enabling access to third-party service accounts, internal infrastructure, unauthenticated APIs. Obfuscation doesn't help: string literals survive ProGuard/R8.
+Android APKs routinely embed plaintext credentials, internal IPs, API endpoints,
+cloud DB URLs in source code. Decompiling with jadx/apktool/MobSF exposes these
+— enabling access to third-party service accounts, internal infrastructure,
+unauthenticated APIs. Obfuscation doesn't help: string literals survive
+ProGuard/R8.
 
 ## Indicators
 
-- Constants files (`Constant.java`, `Global.java`, `Config.java`, `BuildConfig.java`) in decompiled source
+- Constants files (`Constant.java`, `Global.java`, `Config.java`,
+  `BuildConfig.java`) in decompiled source
 - MobSF "Hardcoded Sensitive Information" section flags
 - Non-HTTPS endpoints (`http://`) in decompiled code
 - RFC 1918 or public IP literals in production app source
 - Firebase/cloud DB URLs in source or `google-services.json`
-- Third-party service names (`twilio`, `nexmo`, `stripe`, `aws`) adjacent to string literals
+- Third-party service names (`twilio`, `nexmo`, `stripe`, `aws`) adjacent to
+  string literals
 
 ---
 
@@ -67,13 +73,15 @@ Android APKs routinely embed plaintext credentials, internal IPs, API endpoints,
      -d "to=+15555550100&from=EXTRACTED_SENDER&body=test"
    ```
 
-**Severity: P1 Critical** — full API access including customer PII download, billing abuse, impersonation.
+**Severity: P1 Critical** — full API access including customer PII download,
+billing abuse, impersonation.
 
 ---
 
 ## Variant 2: Hardcoded Internal Server IPs → RCE
 
-Development/staging IPs in production APKs expose internal services running unauthenticated admin tooling.
+Development/staging IPs in production APKs expose internal services running
+unauthenticated admin tooling.
 
 ### Exploitation Methodology
 
@@ -116,7 +124,8 @@ Development/staging IPs in production APKs expose internal services running unau
    curl -s https://api.target.example.com/tools/cron/html/cron.html
    ```
 
-**Severity: P1 Critical** — arbitrary OS command execution on internal or production servers.
+**Severity: P1 Critical** — arbitrary OS command execution on internal or
+production servers.
 
 ---
 
@@ -170,14 +179,20 @@ Development/staging IPs in production APKs expose internal services running unau
    jq 'keys' firebase_dump.json  # list top-level collections
    ```
 
-**Severity:** P1 Critical (write-enabled or PII-containing); P3 Medium (read-only, non-sensitive).
+**Severity:** P1 Critical (write-enabled or PII-containing); P3 Medium
+(read-only, non-sensitive).
 
 ---
 
 ## Key Takeaways
 
-- Published APK = public information; anyone can decompile and extract string literals
-- Highest-yield locations: `Constant.java`, `Config.java`, `BuildConfig.java`, `strings.xml`, `assets/`, `google-services.json`
-- Escalation chain: hardcoded URL → internal service → unauthenticated admin path → RCE → cross-reference to production
-- Firebase check: `<project-id>.firebaseio.com/.json` — `shallow=true` reveals structure without full download
-- ProGuard/R8 renames classes but cannot encrypt string literals — creds survive obfuscation
+- Published APK = public information; anyone can decompile and extract string
+  literals
+- Highest-yield locations: `Constant.java`, `Config.java`, `BuildConfig.java`,
+  `strings.xml`, `assets/`, `google-services.json`
+- Escalation chain: hardcoded URL → internal service → unauthenticated admin
+  path → RCE → cross-reference to production
+- Firebase check: `<project-id>.firebaseio.com/.json` — `shallow=true` reveals
+  structure without full download
+- ProGuard/R8 renames classes but cannot encrypt string literals — creds survive
+  obfuscation

@@ -1,6 +1,8 @@
 # Crypto Hint Research Recipes
 
-Use these only after local analysis has classified the cryptographic primitive and collected concrete evidence. Each query should include one specific anomaly plus one source-type term.
+Use these only after local analysis has classified the cryptographic primitive
+and collected concrete evidence. Each query should include one specific anomaly
+plus one source-type term.
 
 ## Query construction pattern
 
@@ -10,9 +12,11 @@ Build each query from:
 {primitive} {specific anomaly} {attack family or suspected theorem} {source type}
 ```
 
-Source-type terms: `paper`, `eprint`, `implementation`, `writeup`, `blog`, `discussion`, `github`, `sage`, `proof`, `bounds`.
+Source-type terms: `paper`, `eprint`, `implementation`, `writeup`, `blog`,
+`discussion`, `github`, `sage`, `proof`, `bounds`.
 
-Prefer 3 to 5 narrow queries. If all fail, refine the fingerprint rather than widening to the whole category.
+Prefer 3 to 5 narrow queries. If all fail, refine the fingerprint rather than
+widening to the whole category.
 
 ## Source filters
 
@@ -26,7 +30,8 @@ site:github.com {attack name} sage implementation
 site:github.io {attack name} writeup {primitive}
 ```
 
-For Jina Search, encode the query and optionally use supported site parameters when useful:
+For Jina Search, encode the query and optionally use supported site parameters
+when useful:
 
 ```text
 https://s.jina.ai/{url-encoded-query}

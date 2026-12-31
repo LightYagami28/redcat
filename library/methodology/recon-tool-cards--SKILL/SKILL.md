@@ -8,11 +8,16 @@ allowed-tools: ["Bash", "Read", "Glob", "Grep"]
 
 # WhatWeb Scan — Technology Fingerprinting
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Identify web technologies, CMS platforms, frameworks, and server software using WhatWeb.
+Identify web technologies, CMS platforms, frameworks, and server software using
+WhatWeb.
 
-**Decision Loop**: Out-of-Loop at level 1 (passive), In-the-Loop at level 3-4 (aggressive)
+**Decision Loop**: Out-of-Loop at level 1 (passive), In-the-Loop at level 3-4
+(aggressive)
 
 ## Safety
 
@@ -108,6 +113,7 @@ whatweb -a 1 --log-json=/tmp/whatweb-batch.json -i /tmp/whatweb-targets.txt
 
 ## Error Handling
 
-- If whatweb not found: "WhatWeb is not installed. Install with: `sudo apt install whatweb`"
+- If whatweb not found: "WhatWeb is not installed. Install with: `sudo apt
+  install whatweb`"
 - If connection refused: "Cannot connect to target. Verify the URL."
 - If redirect: "Target redirects to <new-url>. Follow redirect? [y/N]"

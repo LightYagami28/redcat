@@ -4,7 +4,8 @@ Apply targeted modifications to C2 source code to evade detection.
 
 ## Core Principle
 
-**Rule-Driven Modification**: Only modify patterns found in detection rules or proactive string analysis. Do NOT make random changes.
+**Rule-Driven Modification**: Only modify patterns found in detection rules or
+proactive string analysis. Do NOT make random changes.
 
 ## Priority Framework
 

@@ -2,7 +2,10 @@
 
 ## Overview
 
-Invite lifecycle attack surface: token generation, delivery, acceptance, post-acceptance state. Root causes: tokens leaked in API responses, acceptance not binding token to invited email, no expiry/single-use, lifecycle not tied to inviter's access.
+Invite lifecycle attack surface: token generation, delivery, acceptance,
+post-acceptance state. Root causes: tokens leaked in API responses, acceptance
+not binding token to invited email, no expiry/single-use, lifecycle not tied to
+inviter's access.
 
 ## Indicators
 
@@ -37,7 +40,8 @@ Invite lifecycle attack surface: token generation, delivery, acceptance, post-ac
 
 ## Variant 2: Token-Email Binding Failure
 
-Acceptance endpoint accepts email as POST param, doesn't validate it matches invited email.
+Acceptance endpoint accepts email as POST param, doesn't validate it matches
+invited email.
 
 ```
 POST /activate-invited-user
@@ -60,7 +64,8 @@ http://target.example.com/team/org/?invite_token=67fbhv7595bchfbf
 
 ### 3.2 Token Leakage via Referer Header
 
-Token in URL leaks via `Referer` when victim clicks outbound link on acceptance page.
+Token in URL leaks via `Referer` when victim clicks outbound link on acceptance
+page.
 
 ### 3.3 Token Not Bound to Email
 
@@ -77,7 +82,8 @@ GET /team/targetorg/?invite_token=67fbhv7595bchfbf
 
 ### 3.5 Token Algorithm Prediction
 
-Request multiple invitations, decode from base64/hex, look for patterns (timestamps, sequential IDs). Check JS source for client-side token generation.
+Request multiple invitations, decode from base64/hex, look for patterns
+(timestamps, sequential IDs). Check JS source for client-side token generation.
 
 ### 3.6 Cross-Account Token Acceptance
 
@@ -117,7 +123,8 @@ Content-Type: application/json
 
 - Pending invites remain valid after inviter removed
 - Accepted members retain privileges after inviter removed
-- Test cascading revocation: if A invites admin B and B invites C, does removing A affect B and C?
+- Test cascading revocation: if A invites admin B and B invites C, does removing
+  A affect B and C?
 
 | Signal | Meaning |
 | -------- | --------- |
@@ -129,7 +136,8 @@ Content-Type: application/json
 
 ## Variant 5: Email Change Without Password Re-auth (UI vs API Inconsistency)
 
-Profile UI requires current password before email change, but admin panel API accepts email updates without re-auth.
+Profile UI requires current password before email change, but admin panel API
+accepts email updates without re-auth.
 
 ```
 POST /admin/agency-user.php HTTP/1.1
@@ -139,7 +147,8 @@ Content-Type: application/x-www-form-urlencoded
 submit=1&login=admin&token=<csrf_token>&userid=1&email_address=attacker@example.com&agencyid=1
 ```
 
-Chain: change victim admin's email → password reset → reset link to attacker email → full admin access.
+Chain: change victim admin's email → password reset → reset link to attacker
+email → full admin access.
 
 ---
 
@@ -148,15 +157,21 @@ Chain: change victim admin's email → password reset → reset link to attacker
 1. **Token leakage:** Token appears in invite creation API response.
 2. **Email binding:** Different email alongside token accepted (200 vs 400/403).
 3. **Session binding:** Accepting invite with different session works.
-4. **Persistence:** After removing inviter, pending invites still listed/accepted.
+4. **Persistence:** After removing inviter, pending invites still
+   listed/accepted.
 5. **UI vs API:** Remove `current_password` param → email change succeeds.
 
 ---
 
 ## Key Takeaways
 
-- Invitation tokens generated server-side, delivered exclusively via email — never in API responses.
-- Acceptance endpoints must validate submitting user's email matches invite recipient; tokens bound to identity.
+- Invitation tokens generated server-side, delivered exclusively via email —
+  never in API responses.
+- Acceptance endpoints must validate submitting user's email matches invite
+  recipient; tokens bound to identity.
 - Invitation lifecycle must be coupled to inviting user's access status.
-- All email-change operations must enforce same re-auth requirement server-side regardless of endpoint.
-- Seven token attack vectors (HTTP interception, Referer leakage, reuse, predictable generation, org substitution, cross-account replay, role escalation) tested systematically.
+- All email-change operations must enforce same re-auth requirement server-side
+  regardless of endpoint.
+- Seven token attack vectors (HTTP interception, Referer leakage, reuse,
+  predictable generation, org substitution, cross-account replay, role
+  escalation) tested systematically.

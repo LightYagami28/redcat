@@ -22,7 +22,10 @@ metadata:
 
 ## Purpose
 
-Track how skills perform in practice. A skill that works in theory may miss steps, use outdated payloads, or fire on the wrong triggers in real-world conditions. This skill captures that gap by recording execution outcomes to a per-skill log file.
+Track how skills perform in practice. A skill that works in theory may miss
+steps, use outdated payloads, or fire on the wrong triggers in real-world
+conditions. This skill captures that gap by recording execution outcomes to a
+per-skill log file.
 
 ## Trigger Conditions
 
@@ -33,19 +36,24 @@ Activate this skill when the user says any of:
 - "skill failed" / "that didn't work" / "this didn't work"
 - "log the outcome"
 - "record this run"
-- After any skill completes and the user describes a result (success, partial, fail)
+- After any skill completes and the user describes a result (success, partial,
+  fail)
 
 ## Methodology
 
-1. **Identify which skill was just used** — ask if unclear. The skill name must match a directory name under `skills/`.
-2. **Determine the outcome** — `success` (goal achieved), `partial` (some steps worked, some didn't), or `fail` (skill produced no useful result).
+1. **Identify which skill was just used** — ask if unclear. The skill name must
+   match a directory name under `skills/`.
+2. **Determine the outcome** — `success` (goal achieved), `partial` (some steps
+   worked, some didn't), or `fail` (skill produced no useful result).
 3. **Collect details**:
    - Date (today's date)
    - Task description (what was the user trying to do?)
    - What specifically worked (payloads, steps, tools that produced results)
-   - What specifically failed (steps that produced no result, wrong output, or errors)
+   - What specifically failed (steps that produced no result, wrong output, or
+     errors)
    - Any error messages or unexpected responses verbatim
-4. **Write the entry** — append to `observations/<skill-name>/runs.md`. Create the file and directory if they don't exist.
+4. **Write the entry** — append to `observations/<skill-name>/runs.md`. Create
+   the file and directory if they don't exist.
 5. **Confirm** — show the user the appended entry.
 
 ## Entry Format
@@ -69,7 +77,8 @@ notes: |
 
 ## Example Interaction
 
-User: "log this run — bola-idor worked, I found a sequential integer ID on /api/orders and was able to read other users' orders using my own session token"
+User: "log this run — bola-idor worked, I found a sequential integer ID on
+/api/orders and was able to read other users' orders using my own session token"
 
 Response: Creates or appends to `observations/bola-idor/runs.md`:
 
@@ -94,4 +103,5 @@ notes: |
 
 ## Fix Patterns
 
-This is a meta-skill — it has no fix patterns. It generates data that other skills (especially `/amend-skill`) consume.
+This is a meta-skill — it has no fix patterns. It generates data that other
+skills (especially `/amend-skill`) consume.

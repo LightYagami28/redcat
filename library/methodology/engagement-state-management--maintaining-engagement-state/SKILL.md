@@ -6,7 +6,10 @@ verified: 2026-07-27
 
 # Maintaining Engagement State
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 An engagement lasts weeks. A session does not. The gap between those two facts
 is where work gets repeated, findings lose their evidence, credentials become

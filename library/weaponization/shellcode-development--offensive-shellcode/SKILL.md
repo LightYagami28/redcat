@@ -5,7 +5,10 @@ description: "Shellcode development reference for offensive security engagements
 
 ## Shellcode Development Workflow
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 1. Define concept and target platform (x86/x64, Windows/Linux/macOS)
 2. Write assembly using position-independent techniques
@@ -78,7 +81,8 @@ r @r8           # check register
 - Safe memory allocation and injection
 - Ends its duties after injecting
 
-**Recommended languages:** Zig (small, no runtime), Rust (secure), Nim, Go (watch for runtime signatures)
+**Recommended languages:** Zig (small, no runtime), Rust (secure), Nim, Go
+(watch for runtime signatures)
 
 ### Allocation Phase
 
@@ -103,7 +107,8 @@ Avoid `RWX` allocations — use two-step:
 
 ### Execute Phase
 
-Most scrutinized step — EDR checks thread start address against image-backed memory:
+Most scrutinized step — EDR checks thread start address against image-backed
+memory:
 
 | Technique | Notes |
 | ----------- | ------- |
@@ -134,9 +139,12 @@ Most scrutinized step — EDR checks thread start address against image-backed m
 
 - [ScareCrow](https://github.com/optiv/ScareCrow)
 - [NimPackt-v1](https://github.com/chvancooten/NimPackt-v1)
-- [NullGate](https://github.com/specterops/NullGate) — indirect syscalls + junk-write sequencing
-- [DripLoader](https://github.com/xuanxuan0/DripLoader) — chunked RW writes + direct syscalls + JMP trampoline
-- [ProtectMyTooling](https://github.com/mgeeky/ProtectMyTooling) — chain multiple protections
+- [NullGate](https://github.com/specterops/NullGate) — indirect syscalls +
+  junk-write sequencing
+- [DripLoader](https://github.com/xuanxuan0/DripLoader) — chunked RW writes +
+  direct syscalls + JMP trampoline
+- [ProtectMyTooling](https://github.com/mgeeky/ProtectMyTooling) — chain
+  multiple protections
 - Direct-syscall helpers: SysWhispers3, FreshyCalls (now baseline requirements)
 
 ---
@@ -157,7 +165,8 @@ Most scrutinized step — EDR checks thread start address against image-backed m
 - Backdoor only the loader DLL (e.g., `ffmpeg.dll` in `teams.exe`)
 - Main executable signature remains valid; only the DLL signature breaks
 
-**Protection:** Compress with LZMA; encrypt with XOR32, RC4, or AES before storing.
+**Protection:** Compress with LZMA; encrypt with XOR32, RC4, or AES before
+storing.
 
 > **Windows 11 24H2 note:** AMSI heap scanning is active. Allocate with `PAGE_NOACCESS`, decrypt in place, then switch to `PAGE_EXECUTE_READ` to avoid live-heap scans.
 
@@ -181,13 +190,15 @@ Remote injection is more detectable:
 - EDR call-stack back-tracing (`NtOpenProcess` invocation source)
 - More scrutinized steps: OpenProcess → Allocate → Write → Execute
 
-**Defender bypass tools** ([DefenderBypass](https://github.com/hackmosphere/DefenderBypass)):
+**Defender bypass tools**
+([DefenderBypass](https://github.com/hackmosphere/DefenderBypass)):
 
 - `myEncoder3.py` — XOR-encrypt binary shellcode
 - `InjectBasic.cpp` — basic C++ injector
 - `InjectCryptXOR.cpp` — XOR decrypt + inject
 - `InjectSyscall-LocalProcess.cpp` — direct syscalls, no suspicious IAT entries
-- `InjectSyscall-RemoteProcess.cpp` — remote process injection via direct syscalls
+- `InjectSyscall-RemoteProcess.cpp` — remote process injection via direct
+  syscalls
 
 ---
 
@@ -196,7 +207,8 @@ Remote injection is more detectable:
 ### Windows on ARM64 (WoA)
 
 - Syscalls use `SVC 0` with ARM64 table in `ntdll!KiServiceTableArm64`
-- Pointer Authentication (PAC) signs LR — avoid stack pivots or re-sign with `PACIASP`
+- Pointer Authentication (PAC) signs LR — avoid stack pivots or re-sign with
+  `PACIASP`
 
 ### Linux 6.9+ (eBPF Arena)
 
@@ -206,8 +218,10 @@ Remote injection is more detectable:
 ### macOS (Signed System Volume)
 
 - macOS 12+ seals the system partition; unsigned payloads cannot reside there
-- Userspace: launch agents, dylib hijacks in `/Library/Apple/System/Library/Dyld/`
-- Kernel persistence: create sealed snapshot, mount RW, inject, resign with `kmutil`, bless
+- Userspace: launch agents, dylib hijacks in
+  `/Library/Apple/System/Library/Dyld/`
+- Kernel persistence: create sealed snapshot, mount RW, inject, resign with
+  `kmutil`, bless
 
 ---
 
@@ -220,13 +234,15 @@ Remote injection is more detectable:
 3. Write shellcode in chunks in randomized order
 4. Re-protect to `RX`
 5. Overwrite prologue of `ntdll!RtlpWow64CtxFromAmd64` with JMP trampoline
-6. All calls via direct syscalls: `NtAllocateVirtualMemory`, `NtWriteVirtualMemory`, `NtCreateThreadEx`
+6. All calls via direct syscalls: `NtAllocateVirtualMemory`,
+   `NtWriteVirtualMemory`, `NtCreateThreadEx`
 
 ---
 
 ## Full x64 Reverse Shell Shellcode (Windows)
 
-Complete Python/Keystone example implementing PEB walk → `GetProcAddress` → `LoadLibraryA` → Winsock connect → `CreateProcessA(cmd.exe)`:
+Complete Python/Keystone example implementing PEB walk → `GetProcAddress` →
+`LoadLibraryA` → Winsock connect → `CreateProcessA(cmd.exe)`:
 
 ```python
 import ctypes, struct

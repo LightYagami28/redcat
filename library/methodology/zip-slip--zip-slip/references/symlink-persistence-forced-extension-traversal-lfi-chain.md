@@ -2,18 +2,29 @@
 
 ## Overview
 
-Platforms importing project archives (tar.gz, zip) may fail mid-import but leave temporary files — including symlinks — on disk at path disclosed in error response. When separate file-serving API appends fixed extension to user-controlled input and reads resulting path, two weaknesses chain: symlink named to match forced extension + URL-encoded traversal via template API = arbitrary local file read. Requires authenticated access to both features; yields P2-class impact (credential/secret disclosure).
+Platforms importing project archives (tar.gz, zip) may fail mid-import but leave
+temporary files — including symlinks — on disk at path disclosed in error
+response. When separate file-serving API appends fixed extension to
+user-controlled input and reads resulting path, two weaknesses chain: symlink
+named to match forced extension + URL-encoded traversal via template API =
+arbitrary local file read. Requires authenticated access to both features;
+yields P2-class impact (credential/secret disclosure).
 
 ---
 
 ## Indicators of Vulnerability
 
-- Template/file-serving endpoint appending hard-coded extension to `:name` param (e.g., `/api/v4/templates/gitignores/:name` appending `.gitignore`)
-- Endpoint accepts URL-encoded dot/slash sequences (`%2e`, `%2f`) without normalizing before building filesystem path
-- Project/repository import feature processing tarballs or zips containing symlinks
-- Import failure messages include full temporary directory path where extraction was staged
+- Template/file-serving endpoint appending hard-coded extension to `:name` param
+  (e.g., `/api/v4/templates/gitignores/:name` appending `.gitignore`)
+- Endpoint accepts URL-encoded dot/slash sequences (`%2e`, `%2f`) without
+  normalizing before building filesystem path
+- Project/repository import feature processing tarballs or zips containing
+  symlinks
+- Import failure messages include full temporary directory path where extraction
+  was staged
 - Temporary import directories not cleaned up after failed import
-- Rails-style route format parsing requiring file extension on traversal path (bypassable w/ `.a` or dummy suffix)
+- Rails-style route format parsing requiring file extension on traversal path
+  (bypassable w/ `.a` or dummy suffix)
 
 ---
 
@@ -101,8 +112,10 @@ HTTP/1.1 200 OK
 
 ## Validation and Impact Demonstration
 
-- CONFIRM: Test endpoint accepts URL-encoded sequences by traversing to known harmless file.
-- EXPLOIT: Execute steps 1–5. Confirm response contains content from targeted system file.
+- CONFIRM: Test endpoint accepts URL-encoded sequences by traversing to known
+  harmless file.
+- EXPLOIT: Execute steps 1–5. Confirm response contains content from targeted
+  system file.
 - POC — escalate to sensitive files:
 
 ```bash
@@ -112,13 +125,22 @@ ln -sf /home/git/.ssh/id_rsa project/uploads/link.gitignore  # SSH private key
 ln -sf /proc/1/environ project/uploads/link.gitignore        # cloud creds
 ```
 
-**Impact:** P2 (SSRF/LFI tier). Elevates to P1 if readable file enables RCE (writable deploy key, secret enabling code execution).
+**Impact:** P2 (SSRF/LFI tier). Elevates to P1 if readable file enables RCE
+(writable deploy key, secret enabling code execution).
 
 ---
 
 ## Key Takeaways
 
-- Import features extracting archives w/o atomic cleanup leave attacker-controlled filesystem objects on failed import. Template APIs concatenating user input w/ hard-coded extension create constrained traversal primitive — limited alone, exploitable w/ matching file on disk.
-- Chain depends on recovering full temp path from error response. If platform sanitizes error messages, exploit is blind (UUID guessing not feasible).
-- **Rails format suffix trick (`.a`):** Routes parse last dotted segment as response format. `%2ea` satisfies router while leaving resolved filename unchanged — generalizes to any framework performing format extraction before path resolution.
-- P2 baseline; elevates to P1 if recovered secret (Rails `secret_key_base`, DB password, SSH private key) directly enables RCE or full ATO.
+- Import features extracting archives w/o atomic cleanup leave
+  attacker-controlled filesystem objects on failed import. Template APIs
+  concatenating user input w/ hard-coded extension create constrained traversal
+  primitive — limited alone, exploitable w/ matching file on disk.
+- Chain depends on recovering full temp path from error response. If platform
+  sanitizes error messages, exploit is blind (UUID guessing not feasible).
+- **Rails format suffix trick (`.a`):** Routes parse last dotted segment as
+  response format. `%2ea` satisfies router while leaving resolved filename
+  unchanged — generalizes to any framework performing format extraction before
+  path resolution.
+- P2 baseline; elevates to P1 if recovered secret (Rails `secret_key_base`, DB
+  password, SSH private key) directly enables RCE or full ATO.

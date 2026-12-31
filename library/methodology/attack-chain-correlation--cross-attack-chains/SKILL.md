@@ -17,7 +17,10 @@ related_skills:
 
 # Cross-Attack Chains
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 An attack chain is a sequence of verified security behaviors in which each step
 provides a prerequisite for the next. Several findings on the same target do

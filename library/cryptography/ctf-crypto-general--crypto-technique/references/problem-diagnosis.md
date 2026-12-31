@@ -1,18 +1,25 @@
 # Problem Diagnosis — Crypto Technique Reference
 
-Before attempting any attack, extract and understand the cryptographic artifacts. This reference guides you through reading problems, dumping parameters, and identifying weakness signals.
+Before attempting any attack, extract and understand the cryptographic
+artifacts. This reference guides you through reading problems, dumping
+parameters, and identifying weakness signals.
 
 ## Section 1: Source Code Review Checklist
 
-If you have access to the implementation (Python, C, Go, Java), systematically check:
+If you have access to the implementation (Python, C, Go, Java), systematically
+check:
 
 ### A) Key Generation
 
-- **Entry point**: look for functions like `generate_key()`, `keygen()`, or initialization code.
-- **Random source**: is it `random` (weak), `secrets` (OK), or `os.urandom()` (good)?
+- **Entry point**: look for functions like `generate_key()`, `keygen()`, or
+  initialization code.
+- **Random source**: is it `random` (weak), `secrets` (OK), or `os.urandom()`
+  (good)?
 - **Seed**: if seeded, is the seed predictable (timestamp, PID, known constant)?
-- **Prime generation**: are the primes distinct? Are they checked to be prime (Miller-Rabin)?
-- **Key reuse**: are keys generated once and reused across multiple ciphertexts/signatures?
+- **Prime generation**: are the primes distinct? Are they checked to be prime
+  (Miller-Rabin)?
+- **Key reuse**: are keys generated once and reused across multiple
+  ciphertexts/signatures?
 
 **Red flags:**
 
@@ -33,7 +40,8 @@ If you have access to the implementation (Python, C, Go, Java), systematically c
 **ECC:**
 
 - What curve? Secp256k1, P-256, Curve25519, or custom?
-- Custom curves: are `a`, `b`, `p` params defined inline? → High risk of singular or weak curves.
+- Custom curves: are `a`, `b`, `p` params defined inline? → High risk of
+  singular or weak curves.
 - What is the order of the base point? Is it prime? Smooth?
 - Is there a cofactor? If > 1, small-subgroup attack possible.
 
@@ -43,7 +51,8 @@ If you have access to the implementation (Python, C, Go, Java), systematically c
 - **ECB**: always vulnerable to pattern leakage.
 - **CBC**: predictable or reused IV? → Bit-flipping attacks.
 - **CTR/Stream**: is the nonce reused? → XOR keystream and recover plaintext.
-- **Key derivation**: PBKDF2, scrypt, Argon2, or weak hash (MD5, SHA1 stretched)?
+- **Key derivation**: PBKDF2, scrypt, Argon2, or weak hash (MD5, SHA1
+  stretched)?
 - **Salt**: is salt present and random? Or hardcoded?
 
 **Red flags:**
@@ -57,21 +66,28 @@ If you have access to the implementation (Python, C, Go, Java), systematically c
 
 - **RSA padding**: PKCS#1 v1.5, OAEP, or none?
 - **AES padding**: PKCS#7 or custom?
-- **Validation**: does the code check padding *before* decryption? → Padding oracle possible.
-- **Signature verification**: does it validate length, zero bytes, or use constant-time comparison?
+- **Validation**: does the code check padding *before* decryption? → Padding
+  oracle possible.
+- **Signature verification**: does it validate length, zero bytes, or use
+  constant-time comparison?
 
 **Red flags:**
 
 - Custom padding schemes.
-- Returning error messages that distinguish "invalid padding" from "valid but garbled."
-- Non-constant-time comparison (`==` in Python instead of `hmac.compare_digest()`).
+- Returning error messages that distinguish "invalid padding" from "valid but
+  garbled."
+- Non-constant-time comparison (`==` in Python instead of
+  `hmac.compare_digest()`).
 
 ### E) Randomness and Nonce
 
 - **Nonce/IV generation**: is it random or deterministic?
-- **Nonce reuse**: can the same nonce be used twice with different messages? → XOR-based attacks.
-- **Counter mode**: is the counter initialized randomly or from 0? → Nonce collision risk.
-- **DSA/ECDSA**: is `k` generated with good entropy? Is `k` reused across signatures?
+- **Nonce reuse**: can the same nonce be used twice with different messages? →
+  XOR-based attacks.
+- **Counter mode**: is the counter initialized randomly or from 0? → Nonce
+  collision risk.
+- **DSA/ECDSA**: is `k` generated with good entropy? Is `k` reused across
+  signatures?
 
 **Red flags:**
 
@@ -210,7 +226,8 @@ Once you've extracted parameters, look for these weakness patterns:
 
 ## Section 4: Oracle Characterization
 
-If you're attacking an oracle service (padding oracle, timing leak, signature verification error):
+If you're attacking an oracle service (padding oracle, timing leak, signature
+verification error):
 
 ### Baseline Measurement
 
@@ -283,8 +300,10 @@ Before declaring a weakness, confirm:
 1. **Key size matches claim**: 1024-bit RSA should have n ≈ 2^1024.
 2. **Exponents in valid ranges**: 1 < e < φ(n) for RSA; 0 < d < φ(n).
 3. **Curve parameters correct**: point multiplication works, order checks out.
-4. **No off-by-one or encoding issues**: UTF-8 vs. ASCII, big/little endian, padding.
-5. **Oracle is deterministic**: same input always produces same output (barring timeout/network jitter).
+4. **No off-by-one or encoding issues**: UTF-8 vs. ASCII, big/little endian,
+   padding.
+5. **Oracle is deterministic**: same input always produces same output (barring
+   timeout/network jitter).
 
 ---
 
@@ -292,7 +311,8 @@ Before declaring a weakness, confirm:
 
 Once you've diagnosed the weakness and extracted parameters:
 
-1. Consult the **technique reference** for your category (RSA, ECC, PRNG, symmetric).
+1. Consult the **technique reference** for your category (RSA, ECC, PRNG,
+   symmetric).
 2. Confirm the attack **preconditions** are met.
 3. Load the appropriate **tool skill** from `offensive-tools/cryptography/`.
 4. **Execute the attack** and validate results.

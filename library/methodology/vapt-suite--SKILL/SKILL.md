@@ -10,7 +10,10 @@ allowed-tools: Read, Grep, Glob, Bash, WebFetch, Write
 
 # VAPT — Web Application Penetration Testing
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Commands
 
@@ -37,10 +40,13 @@ allowed-tools: Read, Grep, Glob, Bash, WebFetch, Write
 ## Flags
 
 - `--mode pro` — Terse output, advanced tool flags, assumes expertise
-- `--mode dev` — Educational output, explains findings with remediation code snippets (DEFAULT)
+- `--mode dev` — Educational output, explains findings with remediation code
+  snippets (DEFAULT)
 - `--scope <domains>` — Limit testing to specific subdomains/paths
-- `--skip <category>` — Skip categories during full audit (e.g., `--skip network,logic`)
-- `--severity <min>` — Only report findings at or above threshold (`critical`, `high`, `medium`, `low`)
+- `--skip <category>` — Skip categories during full audit (e.g., `--skip
+  network,logic`)
+- `--severity <min>` — Only report findings at or above threshold (`critical`,
+  `high`, `medium`, `low`)
 
 ## Routing
 
@@ -55,7 +61,8 @@ Always pass `--mode` and other flags through to the sub-skill.
 
 ## Authorization Gate
 
-**MANDATORY: Before ANY scan or test runs against a target, enforce authorization.**
+**MANDATORY: Before ANY scan or test runs against a target, enforce
+authorization.**
 
 1. Check if `AUTHORIZATION-LOG.md` exists in the current directory
 2. If it exists, check if the target domain has an entry
@@ -93,14 +100,17 @@ Select (1-4):
 
 ## Wave-Based Full Audit (`/vapt audit <url>`)
 
-The full audit runs sub-skills in phased waves. Each wave runs its agents in parallel, and waves execute sequentially so later phases use earlier findings.
+The full audit runs sub-skills in phased waves. Each wave runs its agents in
+parallel, and waves execute sequentially so later phases use earlier findings.
 
 ### Wave 1 — Reconnaissance (Parallel)
 
 Launch these agents simultaneously:
 
-- **vapt-passive-recon** agent → OSINT, DNS, WHOIS, subdomain enumeration, tech stack fingerprinting
-- **vapt-surface-mapper** agent → SSL/TLS analysis, security headers, WAF detection, cookie audit
+- **vapt-passive-recon** agent → OSINT, DNS, WHOIS, subdomain enumeration, tech
+  stack fingerprinting
+- **vapt-surface-mapper** agent → SSL/TLS analysis, security headers, WAF
+  detection, cookie audit
 
 Collect outputs into `VAPT-WAVE1-CONTEXT.md`:
 
@@ -114,8 +124,10 @@ Collect outputs into `VAPT-WAVE1-CONTEXT.md`:
 
 Read `VAPT-WAVE1-CONTEXT.md` and launch:
 
-- **vapt-service-scanner** agent → Port scanning, service detection, version identification, NSE scripts
-- **vapt-webapp-scanner** agent → Directory brute-forcing, CMS vuln scanning, known CVE matching, backup file detection
+- **vapt-service-scanner** agent → Port scanning, service detection, version
+  identification, NSE scripts
+- **vapt-webapp-scanner** agent → Directory brute-forcing, CMS vuln scanning,
+  known CVE matching, backup file detection
 
 Collect outputs into `VAPT-WAVE2-CONTEXT.md`:
 
@@ -129,9 +141,12 @@ Collect outputs into `VAPT-WAVE2-CONTEXT.md`:
 
 Read `VAPT-WAVE1-CONTEXT.md` + `VAPT-WAVE2-CONTEXT.md` and launch:
 
-- **vapt-vuln-tester** agent → SQL injection, XSS, SSTI, command injection, XXE on discovered endpoints
-- **vapt-auth-tester** agent → Authentication bypass, session analysis, JWT testing, IDOR, privilege escalation
-- **vapt-logic-tester** agent → API security (BOLA, BFLA, mass assignment), business logic, race conditions
+- **vapt-vuln-tester** agent → SQL injection, XSS, SSTI, command injection, XXE
+  on discovered endpoints
+- **vapt-auth-tester** agent → Authentication bypass, session analysis, JWT
+  testing, IDOR, privilege escalation
+- **vapt-logic-tester** agent → API security (BOLA, BFLA, mass assignment),
+  business logic, race conditions
 
 Collect outputs into `VAPT-WAVE3-FINDINGS.md`:
 
@@ -203,7 +218,8 @@ overall_score = sum(category_score * weight) for each category
 ### Dev Mode (default)
 
 - Each test phase starts with "What we're doing and why"
-- Each finding includes: description, impact, fix with code snippet, OWASP/CWE links
+- Each finding includes: description, impact, fix with code snippet, OWASP/CWE
+  links
 - Remediation includes language-specific examples
 - Terminal output is detailed and educational
 
@@ -219,7 +235,8 @@ overall_score = sum(category_score * weight) for each category
 
 During any scan, if a required tool is not installed:
 
-1. Log a single-line notice: `[SKIP] <tool> not found — using <fallback> (reduced coverage)`
+1. Log a single-line notice: `[SKIP] <tool> not found — using <fallback>
+   (reduced coverage)`
 2. Use fallback approach (curl, Python scripts, openssl)
 3. Add to report's "Scope and Limitations" section
 4. Never block execution for missing optional/recommended tools
@@ -230,14 +247,16 @@ When running individual skills (not full audit), check for existing context:
 
 - If `VAPT-WAVE1-CONTEXT.md` exists → use discovered endpoints/tech stack
 - If `VAPT-WAVE2-CONTEXT.md` exists → use discovered directories/services
-- If previous skill outputs exist (e.g., `VAPT-RECON.md`) → extract relevant context
+- If previous skill outputs exist (e.g., `VAPT-RECON.md`) → extract relevant
+  context
 - If no context exists → run minimal discovery before testing
 
 After each skill completes, suggest logical next steps based on findings.
 
 ## Specialized Skills (Outside Wave Pipeline)
 
-The following skills run independently and are NOT part of the `/vapt audit` wave pipeline. They provide deep-dive analysis for specific technologies:
+The following skills run independently and are NOT part of the `/vapt audit`
+wave pipeline. They provide deep-dive analysis for specific technologies:
 
 | Skill | When to Use | Feeds Into |
 | ------- | ------------ | ----------- |
@@ -245,7 +264,9 @@ The following skills run independently and are NOT part of the `/vapt audit` wav
 | `vapt-websocket` | WebSocket endpoint detected | Authentication + API Security categories |
 | `vapt-cloud` | Cloud-hosted target (AWS/Azure/GCP/Firebase) | Network Exposure + Web App Surface categories |
 
-During a full audit, if Wave 1 or Wave 2 discovers GraphQL endpoints, WebSocket connections, or cloud infrastructure, the Wave 4 reporting phase will suggest these specialized skills as follow-up actions:
+During a full audit, if Wave 1 or Wave 2 discovers GraphQL endpoints, WebSocket
+connections, or cloud infrastructure, the Wave 4 reporting phase will suggest
+these specialized skills as follow-up actions:
 
 ```
 Full audit complete. Specialized testing recommended:
@@ -254,4 +275,5 @@ Full audit complete. Specialized testing recommended:
 - AWS S3 buckets referenced in source → run /vapt cloud <url>
 ```
 
-These skills' findings are included in the report if their output files exist when `/vapt report` runs.
+These skills' findings are included in the report if their output files exist
+when `/vapt report` runs.

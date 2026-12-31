@@ -4,7 +4,8 @@
 
 ### 攻击概述
 
-站点服务器机器账号对 Site Database 拥有 sysadmin 权限。通过 relay 站点服务器的 NTLM 认证到 MSSQL，可以直接操作数据库注入 SCCM 管理员。
+站点服务器机器账号对 Site Database 拥有 sysadmin 权限。通过 relay 站点服务器的 NTLM 认证到
+MSSQL，可以直接操作数据库注入 SCCM 管理员。
 
 ### 完整攻击流程
 
@@ -78,7 +79,8 @@ VALUES ((SELECT AdminID FROM RBAC_Admins WHERE LogonName = '$DOMAIN\$USER'),
   'SMS0001R', 'SMS00004', 1);
 ```
 
-**原理**: SCCM RBAC 存储在 Site Database 的 `RBAC_Admins` 和 `RBAC_ExtendedPermissions` 表中。直接操作这些表等同于通过 ConfigMgr 控制台添加管理员。`SMS0001R` 为 "Full Administrator" 角色 ID。
+**原理**: SCCM RBAC 存储在 Site Database 的 `RBAC_Admins` 和 `RBAC_ExtendedPermissions`
+表中。直接操作这些表等同于通过 ConfigMgr 控制台添加管理员。`SMS0001R` 为 "Full Administrator" 角色 ID。
 
 ---
 
@@ -98,7 +100,8 @@ ntlmrelayx.py -t "https://$SMS_PROVIDER/AdminService/wmi/SMS_Admin" \
 
 触发强制认证后，ntlmrelayx 使用 relay 的凭据向 AdminService 发送 POST 请求，创建新的管理员账号。
 
-**原理**: AdminService 是 SMS Provider 的 REST API，提供与 WMI 同等的管理能力。`SMS_Admin` 类的 POST 操作等同于在控制台添加管理员。
+**原理**: AdminService 是 SMS Provider 的 REST API，提供与 WMI 同等的管理能力。`SMS_Admin` 类的
+POST 操作等同于在控制台添加管理员。
 
 > **限制**: ConfigMgr 2509+ 默认在 AdminService 上拒绝 NTLM 认证，此技术仅适用于早期版本。
 
@@ -108,7 +111,8 @@ ntlmrelayx.py -t "https://$SMS_PROVIDER/AdminService/wmi/SMS_Admin" \
 
 ### 攻击概述
 
-在高可用配置中，passive 站点服务器对 active 站点服务器有特殊信任关系。relay passive 服务器的认证到 active 服务器可获取其凭据。
+在高可用配置中，passive 站点服务器对 active 站点服务器有特殊信任关系。relay passive 服务器的认证到 active
+服务器可获取其凭据。
 
 ### 完整攻击流程
 
@@ -225,7 +229,8 @@ CAS (Central Administration Site)
  └─ Primary Site C  ←  自动同步
 ```
 
-**利用方式**: 在任一 Primary 站点通过上述任意方法添加管理员后，等待站点复制周期 (通常几分钟到几小时)，管理员权限会自动传播到 CAS 及所有子站点。
+**利用方式**: 在任一 Primary 站点通过上述任意方法添加管理员后，等待站点复制周期 (通常几分钟到几小时)，管理员权限会自动传播到 CAS
+及所有子站点。
 
 ```bash
 # 在 sccmhunter admin 会话中添加管理员

@@ -34,7 +34,8 @@ High-signal flags:
 - `-max-time <minutes>` overall enumeration cap
 
 Agent-safe baseline for automation:
-`subfinder -d example.com -all -recursive -rl 20 -timeout 30 -silent -oJ -o subfinder.jsonl`
+`subfinder -d example.com -all -recursive -rl 20 -timeout 30 -silent -oJ -o
+subfinder.jsonl`
 
 Common patterns:
 
@@ -52,7 +53,8 @@ Common patterns:
 Critical correctness rules:
 
 - `-cs` is useful only with JSON output (`-oJ`).
-- Many sources require API keys in provider config; low results can be config-related, not target-related.
+- Many sources require API keys in provider config; low results can be
+  config-related, not target-related.
 - `-nW` performs active resolution/filtering and can drop passive-only hits.
 - Keep passive enum first, then validate with `httpx`.
 
@@ -64,7 +66,8 @@ Usage rules:
 
 Failure recovery:
 
-- If results are unexpectedly low, rerun with `-all` and verify provider config/API keys.
+- If results are unexpectedly low, rerun with `-all` and verify provider
+  config/API keys.
 - If provider errors appear, lower `-rl` and apply `-rls` per source.
 - If runs take too long, lower scope or split domain batches.
 

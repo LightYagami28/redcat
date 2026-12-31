@@ -2,7 +2,8 @@
 
 ## Scoring Rubric
 
-Each unhit endpoint scores cumulatively. Higher score = higher-value untested attack surface.
+Each unhit endpoint scores cumulatively. Higher score = higher-value untested
+attack surface.
 
 ### Indicator Scores
 

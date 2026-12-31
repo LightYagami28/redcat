@@ -2,7 +2,9 @@
 
 ## Overview
 
-Collection: absolute Windows path injection, Spring Boot Cloud Config Server CVE-2020-5410 double-encoding traversal with directory listing, Windows path traversal via file download params, source code disclosure via upload-then-read.
+Collection: absolute Windows path injection, Spring Boot Cloud Config Server
+CVE-2020-5410 double-encoding traversal with directory listing, Windows path
+traversal via file download params, source code disclosure via upload-then-read.
 
 ---
 
@@ -15,7 +17,9 @@ GET /eam/vib?id=C:/WINDOWS/System32/drivers/etc/hosts HTTP/1.1
 Host: target.example.com
 ```
 
-No traversal needed — absolute paths accepted directly. Look for endpoints passing query value directly to file-read without stripping drive letter prefixes.
+No traversal needed — absolute paths accepted directly. Look for endpoints
+passing query value directly to file-read without stripping drive letter
+prefixes.
 
 ### Technique 2: Spring Boot CVE-2020-5410 with Directory Listing
 
@@ -73,7 +77,8 @@ ffuf -w /usr/share/wordlists/dirb/common.txt -u "http://target.example.com/FUZZ"
 
 ## Notes
 
-- Java traversal allows directory listing when dir specified instead of file — useful for mapping FS without exact filenames
+- Java traversal allows directory listing when dir specified instead of file —
+  useful for mapping FS without exact filenames
 - Double URL-encoding (`%252F`) bypasses Spring Boot first decode layer
 - Windows targets identifiable via case-insensitive path handling
 - Error pages may disclose full webroot path → precise traversal depth

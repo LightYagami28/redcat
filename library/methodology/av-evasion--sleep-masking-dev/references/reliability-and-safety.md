@@ -1,6 +1,7 @@
 # Reliability and Safety Checklist
 
-This checklist is for engineering-quality sleep masking rather than one-off PoCs.
+This checklist is for engineering-quality sleep masking rather than one-off
+PoCs.
 
 ## Pre-flight checks
 
@@ -18,7 +19,8 @@ This checklist is for engineering-quality sleep masking rather than one-off PoCs
 
 ## Memory integrity checks
 
-- Hash/checksum optional: verify encrypted backup and restored content consistency.
+- Hash/checksum optional: verify encrypted backup and restored content
+  consistency.
 - Confirm reallocation path supports original-base failure fallback.
 - Track and untrack heap buffers explicitly; no orphaned entries.
 - Enforce zeroization of temporary buffers and old keys.

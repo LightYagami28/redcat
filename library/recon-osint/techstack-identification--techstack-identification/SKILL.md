@@ -5,9 +5,13 @@ description: OSINT-based technology stack identification. Routes to 6 domain sub
 
 # Tech Stack Identification
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-Passive OSINT reconnaissance to identify a target's technology stack. No credentials, no active scanning — only publicly available signals.
+Passive OSINT reconnaissance to identify a target's technology stack. No
+credentials, no active scanning — only publicly available signals.
 
 ## Quick Start
 
@@ -43,11 +47,15 @@ Passive OSINT reconnaissance to identify a target's technology stack. No credent
 
 ## Confidence Levels
 
-- **High**: 3+ independent sources OR explicit identifier (header/meta/global) + supporting evidence + version known
-- **Medium**: Single strong source OR multiple indirect signals (URL patterns, cookies, DOM attrs, job postings)
-- **Low**: Speculative — single weak signal, conflicting data, or archive-only evidence
+- **High**: 3+ independent sources OR explicit identifier (header/meta/global) +
+  supporting evidence + version known
+- **Medium**: Single strong source OR multiple indirect signals (URL patterns,
+  cookies, DOM attrs, job postings)
+- **Low**: Speculative — single weak signal, conflicting data, or archive-only
+  evidence
 
-Computed in `correlation/`. Target distribution: 50-70% High, 20-35% Medium, <15% Low.
+Computed in `correlation/`. Target distribution: 50-70% High, 20-35% Medium,
+<15% Low.
 
 ## Final Report Schema
 
@@ -63,8 +71,10 @@ Computed in `correlation/`. Target distribution: 50-70% High, 20-35% Medium, <15
 
 ## Rate Limits
 
-crt.sh 10/min · GitHub (unauth) 60/h · HTTP 30/min/domain · DNS 30/min · Wayback CDX 15/min · WHOIS 5/min.
+crt.sh 10/min · GitHub (unauth) 60/h · HTTP 30/min/domain · DNS 30/min · Wayback
+CDX 15/min · WHOIS 5/min.
 
 ## Ethics
 
-Passive only. No active scanning, credentialed access, zone transfers, or brute force. Public sources only. Log every external request for audit.
+Passive only. No active scanning, credentialed access, zone transfers, or brute
+force. Public sources only. Log every external request for audit.

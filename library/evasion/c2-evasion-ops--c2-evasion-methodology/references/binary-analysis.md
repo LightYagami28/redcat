@@ -4,7 +4,8 @@ Analyze embedded binary resources in C2 projects that YARA rules may target.
 
 ## Key Principle
 
-C2 projects often contain embedded resources (shellcode, binaries, configs) that are **high-value detection targets**.
+C2 projects often contain embedded resources (shellcode, binaries, configs) that
+are **high-value detection targets**.
 
 ## Asset Types to Find
 

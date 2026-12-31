@@ -1,6 +1,7 @@
 # Sensitive Data Metadata Integration Guide
 
-How to track sensitive data discovery in HackerOne workflows using `SensitiveDataTracker`.
+How to track sensitive data discovery in HackerOne workflows using
+`SensitiveDataTracker`.
 
 ## Quick Start
 
@@ -76,7 +77,10 @@ report_path = tracker.export_summary()  # markdown
 
 ### Hunter agent
 
-Initialize at testing start, process each returned finding through a dispatch helper that maps `credentials_found`, `api_keys_found`, `private_keys_found`, etc. into the corresponding `tracker.add_*` calls. Call `tracker.finalize()` and `tracker.export_summary()` at the end.
+Initialize at testing start, process each returned finding through a dispatch
+helper that maps `credentials_found`, `api_keys_found`, `private_keys_found`,
+etc. into the corresponding `tracker.add_*` calls. Call `tracker.finalize()` and
+`tracker.export_summary()` at the end.
 
 ```python
 def process_finding(finding_data, tracker):
@@ -97,7 +101,8 @@ def process_finding(finding_data, tracker):
 
 ### Pentester agent — extracting indicators from PoC output
 
-Inspect `poc_output.txt` and tag indicators by regex match before passing to the tracker.
+Inspect `poc_output.txt` and tag indicators by regex match before passing to the
+tracker.
 
 ```python
 def collect_indicators(finding):
@@ -153,8 +158,12 @@ PII_PATTERNS = {
 
 ## Output
 
-- `{OUTPUT_DIR}/artifacts/sensitive_data_metadata.json` — per-finding records with `program`, `asset_identifier`, dates, `sensitive_data_categories` (credentials / api_keys_and_tokens / private_data / configuration_data / user_pii / other_sensitive), and `summary` block.
-- `{OUTPUT_DIR}/reports/sensitive_data_report.md` — summary grouped by severity, immediate actions, remediation timeline (0-1h / 1-24h / 1-7d / 30d+).
+- `{OUTPUT_DIR}/artifacts/sensitive_data_metadata.json` — per-finding records
+  with `program`, `asset_identifier`, dates, `sensitive_data_categories`
+  (credentials / api_keys_and_tokens / private_data / configuration_data /
+  user_pii / other_sensitive), and `summary` block.
+- `{OUTPUT_DIR}/reports/sensitive_data_report.md` — summary grouped by severity,
+  immediate actions, remediation timeline (0-1h / 1-24h / 1-7d / 30d+).
 
 ## Privacy and Redaction
 
@@ -173,7 +182,11 @@ REDACTION_RULES = {
 }
 ```
 
-**GDPR**: document personal-data accessed; notify supervisory authority within 72h on high risk; notify individuals if breached. **CCPA**: document Californian residents' data; respect access/delete rights; file breach notice if PII involved. **General**: minimize PII in reports, secure data in transit/storage, follow responsible-disclosure timeline.
+**GDPR**: document personal-data accessed; notify supervisory authority within
+72h on high risk; notify individuals if breached. **CCPA**: document Californian
+residents' data; respect access/delete rights; file breach notice if PII
+involved. **General**: minimize PII in reports, secure data in transit/storage,
+follow responsible-disclosure timeline.
 
 ## Validation Checklist
 
@@ -187,8 +200,10 @@ REDACTION_RULES = {
 
 - Not tracked → tracker not initialized at start, or discovery not logged.
 - Incomplete JSON → `tracker.finalize()` not called before export.
-- Report missing → call `tracker.export_summary()` after `finalize()`; ensure output dir exists.
-- Unsure what to track → see `formats/sensitive-data-metadata.md` for the 6 categories.
+- Report missing → call `tracker.export_summary()` after `finalize()`; ensure
+  output dir exists.
+- Unsure what to track → see `formats/sensitive-data-metadata.md` for the 6
+  categories.
 
 ## References
 

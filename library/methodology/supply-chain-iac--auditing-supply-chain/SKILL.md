@@ -24,7 +24,8 @@ your signing keys.
 
 ## When NOT to Use
 
-- **Vulnerabilities in first-party code** — use `auditing-code-for-vulnerabilities`
+- **Vulnerabilities in first-party code** — use
+  `auditing-code-for-vulnerabilities`
 - **Model and dataset provenance** — use `securing-ai-systems`
 - **Cloud infrastructure posture generally** — use `exploiting-cloud-platforms`
   for offensive assessment
@@ -252,18 +253,24 @@ current ATT&CK release before citing them in a report.*
 **Initial Access** (TA0001)
 
 - [T1195](https://attack.mitre.org/techniques/T1195/) Supply Chain Compromise
-- [T1195.001](https://attack.mitre.org/techniques/T1195/001/) Compromise Software Dependencies and Development Tools
-- [T1195.002](https://attack.mitre.org/techniques/T1195/002/) Compromise Software Supply Chain
+- [T1195.001](https://attack.mitre.org/techniques/T1195/001/) Compromise
+  Software Dependencies and Development Tools
+- [T1195.002](https://attack.mitre.org/techniques/T1195/002/) Compromise
+  Software Supply Chain
 
 **Defense Evasion** (TA0005)
 
-- [T1553](https://attack.mitre.org/techniques/T1553/) Subvert Trust Controls — see also `analyzing-malware`
+- [T1553](https://attack.mitre.org/techniques/T1553/) Subvert Trust Controls —
+  see also `analyzing-malware`
 
 **Credential Access** (TA0006)
 
-- [T1552](https://attack.mitre.org/techniques/T1552/) Unsecured Credentials — see also `escalating-linux-privileges`, `exploiting-cloud-platforms`, `abusing-ci-cd-oidc`
+- [T1552](https://attack.mitre.org/techniques/T1552/) Unsecured Credentials —
+  see also `escalating-linux-privileges`, `exploiting-cloud-platforms`,
+  `abusing-ci-cd-oidc`
 
-Detection content for any of these: `engineering-detections`. Proactive search: `hunting-threats`. Post-compromise: `responding-to-incidents`.
+Detection content for any of these: `engineering-detections`. Proactive search:
+`hunting-threats`. Post-compromise: `responding-to-incidents`.
 
 <!-- attack:end -->
 
@@ -299,4 +306,5 @@ it.
 - `securing-ai-systems` — model and dataset supply chain
 - `responding-to-incidents` — handling a confirmed upstream compromise
 - SLSA framework, OpenSSF Scorecard, CycloneDX/SPDX, Sigstore/cosign
-- `osv-scanner`, `trivy`, `grype`, `syft`, `gitleaks`, `zizmor` (Actions auditing)
+- `osv-scanner`, `trivy`, `grype`, `syft`, `gitleaks`, `zizmor` (Actions
+  auditing)

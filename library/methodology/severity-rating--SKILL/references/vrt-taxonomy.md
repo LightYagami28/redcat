@@ -4,7 +4,9 @@ Source: `vulnerability-rating-taxonomy.json` (repo root)
 Version: 2026-03-09 release
 Canonical location: `skills/vulnerability-rating/references/vrt-taxonomy.md`
 
-Flattened lookup table for VRT entries sorted by priority. Use to look up baseline priority for any vulnerability class. "Varies" entries have context-dependent severity — see vulnerability-rating SKILL.md.
+Flattened lookup table for VRT entries sorted by priority. Use to look up
+baseline priority for any vulnerability class. "Varies" entries have
+context-dependent severity — see vulnerability-rating SKILL.md.
 
 | Technical severity ▼ | VRT category | Specific vulnerability name | Variant / Affected function | Actions |
 | --- | --- | --- | --- | --- |

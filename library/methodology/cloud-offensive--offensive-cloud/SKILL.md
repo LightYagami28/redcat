@@ -5,15 +5,22 @@ description: "Cloud security attack methodology covering AWS, Azure, and GCP. In
 
 # Cloud (AWS / Azure / GCP) — Offensive Testing Methodology
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## Quick Workflow
 
-1. Identify the cloud and the identity context you have (user, role, service account, instance role)
-2. Enumerate without writes — `aws sts get-caller-identity`, `az account show`, `gcloud auth list`
-3. Map permissions to known privilege-escalation primitives (PassRole, Owner, etc.)
+1. Identify the cloud and the identity context you have (user, role, service
+   account, instance role)
+2. Enumerate without writes — `aws sts get-caller-identity`, `az account show`,
+   `gcloud auth list`
+3. Map permissions to known privilege-escalation primitives (PassRole, Owner,
+   etc.)
 4. Find the data and the persistence anchors before alarms fire
-5. Document the kill chain with timestamps, identities, and resources for the report
+5. Document the kill chain with timestamps, identities, and resources for the
+   report
 
 ---
 
@@ -42,7 +49,10 @@ curl -H "X-aws-ec2-metadata-token: $TOKEN" \
   http://169.254.169.254/latest/meta-data/iam/security-credentials/
 ```
 
-From SSRF, IMDSv2 was historically reachable when the SSRF allowed setting custom headers. Modern AWS denies SSRF without `Host: 169.254.169.254` and proper `PUT`-then-`GET` flow — SSRF in 2024+ rarely yields IMDSv2 unless the proxy reflects custom headers.
+From SSRF, IMDSv2 was historically reachable when the SSRF allowed setting
+custom headers. Modern AWS denies SSRF without `Host: 169.254.169.254` and
+proper `PUT`-then-`GET` flow — SSRF in 2024+ rarely yields IMDSv2 unless the
+proxy reflects custom headers.
 
 ### Privilege Escalation Paths
 
@@ -114,9 +124,12 @@ aws configservice put-delivery-channel ...  # Rare but devastating
 
 ### Detection Evasion
 
-- CloudTrail to multi-region with log file validation — disable validation if you have perms
-- GuardDuty findings can be muted via `update-findings-feedback` if you have the permission (rare in prod)
-- VPC Flow Logs only catch IP traffic; control-plane API calls are CloudTrail-only
+- CloudTrail to multi-region with log file validation — disable validation if
+  you have perms
+- GuardDuty findings can be muted via `update-findings-feedback` if you have the
+  permission (rare in prod)
+- VPC Flow Logs only catch IP traffic; control-plane API calls are
+  CloudTrail-only
 
 ---
 
@@ -292,15 +305,18 @@ Test the OIDC trust policy claims carefully:
 
 ### Snapshot Sideways (works on all 3)
 
-Take a snapshot of a victim VM/disk → share or mount it under a controlled account → extract data offline. Bypasses host-level guardrails.
+Take a snapshot of a victim VM/disk → share or mount it under a controlled
+account → extract data offline. Bypasses host-level guardrails.
 
 ### Secrets-in-Logs
 
-CloudTrail / Activity Log / Cloud Audit Logs sometimes log request bodies. Look for SaaS integrations that POST API keys — they may end up in audit logs.
+CloudTrail / Activity Log / Cloud Audit Logs sometimes log request bodies. Look
+for SaaS integrations that POST API keys — they may end up in audit logs.
 
 ### Container Registry Poisoning
 
-ECR/ACR/Artifact Registry — if you have push perms on a tag in use by production, replace the image. Tag mutability is the bug.
+ECR/ACR/Artifact Registry — if you have push perms on a tag in use by
+production, replace the image. Tag mutability is the bug.
 
 ---
 
@@ -346,4 +362,5 @@ ECR/ACR/Artifact Registry — if you have push perms on a tag in use by producti
 - HackTricks Cloud — ongoing reference for newest paths
 - "Pacu" framework docs — pacu.aws.cloud
 - MITRE ATT&CK Cloud Matrix
-- Source: <https://github.com/SnailSploit/offensive-checklist/blob/main/cloud.md>
+- Source:
+  <https://github.com/SnailSploit/offensive-checklist/blob/main/cloud.md>

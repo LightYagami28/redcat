@@ -53,24 +53,37 @@ mitre_f3:
 
 # Analyzing Ransomware Payment Wallets
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
-- An organization has been hit by ransomware and the ransom note contains a Bitcoin or cryptocurrency wallet address that needs investigation
-- Law enforcement or incident responders need to trace where ransom payments flowed after the victim paid
-- Threat intelligence analysts are attributing ransomware campaigns by clustering payment infrastructure across incidents
-- Investigators need to determine if a ransomware group is reusing wallet infrastructure across multiple victims
-- Compliance or legal teams need evidence of fund flows for prosecution, sanctions enforcement, or insurance claims
+- An organization has been hit by ransomware and the ransom note contains a
+  Bitcoin or cryptocurrency wallet address that needs investigation
+- Law enforcement or incident responders need to trace where ransom payments
+  flowed after the victim paid
+- Threat intelligence analysts are attributing ransomware campaigns by
+  clustering payment infrastructure across incidents
+- Investigators need to determine if a ransomware group is reusing wallet
+  infrastructure across multiple victims
+- Compliance or legal teams need evidence of fund flows for prosecution,
+  sanctions enforcement, or insurance claims
 
-**Do not use** this skill for live payment interception or to interact directly with ransomware operators. All analysis should be passive and read-only against public blockchain data.
+**Do not use** this skill for live payment interception or to interact directly
+with ransomware operators. All analysis should be passive and read-only against
+public blockchain data.
 
 ## Prerequisites
 
 - Python 3.8+ with `requests`, `json`, and `hashlib` libraries
-- Access to blockchain explorer APIs (blockchain.com, WalletExplorer.com, Blockstream.info)
-- Familiarity with Bitcoin transaction model (UTXOs, inputs, outputs, change addresses)
-- Understanding of common obfuscation techniques (mixers, tumblers, peel chains, cross-chain swaps)
+- Access to blockchain explorer APIs (blockchain.com, WalletExplorer.com,
+  Blockstream.info)
+- Familiarity with Bitcoin transaction model (UTXOs, inputs, outputs, change
+  addresses)
+- Understanding of common obfuscation techniques (mixers, tumblers, peel chains,
+  cross-chain swaps)
 - Optional: Chainalysis Reactor license for enterprise-grade cluster analysis
 - Optional: OXT.me for advanced transaction graph visualization
 
@@ -179,7 +192,8 @@ CLUSTER ANALYSIS:
 - Cross-reference transaction timestamps with known incident timelines
 - Validate cluster associations by checking common-input-ownership heuristic
 - Compare findings against OFAC SDN list for sanctioned addresses
-- Verify exchange attribution against multiple sources (WalletExplorer, OXT, Chainalysis)
+- Verify exchange attribution against multiple sources (WalletExplorer, OXT,
+  Chainalysis)
 
 ## Key Concepts
 
@@ -193,9 +207,14 @@ CLUSTER ANALYSIS:
 
 ## Tools & Systems
 
-- **Chainalysis Reactor**: Enterprise blockchain investigation platform with entity attribution and cross-chain tracing
-- **WalletExplorer**: Free tool that clusters Bitcoin addresses and labels known services (exchanges, mixers, markets)
-- **OXT.me**: Advanced Bitcoin transaction visualization with UTXO graph analysis
+- **Chainalysis Reactor**: Enterprise blockchain investigation platform with
+  entity attribution and cross-chain tracing
+- **WalletExplorer**: Free tool that clusters Bitcoin addresses and labels known
+  services (exchanges, mixers, markets)
+- **OXT.me**: Advanced Bitcoin transaction visualization with UTXO graph
+  analysis
 - **Blockstream.info**: Open-source Bitcoin block explorer with full API access
-- **blockchain.com API**: Free API for querying Bitcoin address balances and transaction histories
-- **OFAC SDN List**: U.S. Treasury sanctioned address list for compliance checking
+- **blockchain.com API**: Free API for querying Bitcoin address balances and
+  transaction histories
+- **OFAC SDN List**: U.S. Treasury sanctioned address list for compliance
+  checking

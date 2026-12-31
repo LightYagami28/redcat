@@ -18,8 +18,13 @@
 
 ## Supporting Standards and References
 
-- **TCG TPM 2.0 Library Specification.** Defines PCRs, extend semantics, quotes, and attestation keys.
-- **TCG PC Client Platform Firmware Profile.** Assigns PCR index meanings (PCR 0–7 firmware, PCR 7 Secure Boot, PCR 8–10 OS/IMA).
-- **RFC 9683 — Remote Integrity Verification of Network Devices Containing TPMs.** Standardizes TPM-based remote attestation.
-- **NIST SP 800-155 — BIOS Integrity Measurement Guidelines.** Measured-boot and integrity reporting guidance.
-- **NSA UEFI/Boot Security guidance.** Recommends measured boot + attestation alongside Secure Boot.
+- **TCG TPM 2.0 Library Specification.** Defines PCRs, extend semantics, quotes,
+  and attestation keys.
+- **TCG PC Client Platform Firmware Profile.** Assigns PCR index meanings (PCR
+  0–7 firmware, PCR 7 Secure Boot, PCR 8–10 OS/IMA).
+- **RFC 9683 — Remote Integrity Verification of Network Devices Containing
+  TPMs.** Standardizes TPM-based remote attestation.
+- **NIST SP 800-155 — BIOS Integrity Measurement Guidelines.** Measured-boot and
+  integrity reporting guidance.
+- **NSA UEFI/Boot Security guidance.** Recommends measured boot + attestation
+  alongside Secure Boot.

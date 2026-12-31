@@ -13,11 +13,14 @@
   - {output_path}/cross_analysis/config_and_chain_amplifiers.md
 ```
 
-本 agent 负责把路由、鉴权、组件漏洞、攻击面索引和配置线索合并成可执行的专项审计目标。它不复现漏洞，不输出可直接投递的攻击包，只输出证据、可达条件、推荐 skill 与无害验证建议。
+本 agent 负责把路由、鉴权、组件漏洞、攻击面索引和配置线索合并成可执行的专项审计目标。它不复现漏洞，不输出可直接投递的攻击包，只输出证据、可达条件、推荐
+skill 与无害验证建议。
 
 ## 输入读取顺序
 
-1. 读取 `{output_path}/surface/surface_index.json` 与 `attack_surface_matrix.md`，优先使用 `recommended_skill`、`confidence`、`evidence_kind` 字段。
+1. 读取 `{output_path}/surface/surface_index.json` 与
+   `attack_surface_matrix.md`，优先使用
+   `recommended_skill`、`confidence`、`evidence_kind` 字段。
 2. 读取 agent-1 的全量路由、参数来源、文件位置和请求模板。
 3. 读取 agent-2 的鉴权框架、路由鉴权状态、绕过线索。
 4. 读取 agent-3 的 NuGet/DLL 组件漏洞、版本和触发位置。
@@ -75,7 +78,8 @@
 | A-CFG-001 | machineKey/token/SSO | {填写} | {填写} | {脱敏证据} | {无害验证建议} |
 ```
 
-要求：密钥、token、连接串必须脱敏；FormsAuth/ViewState/JWT/OAuth/SAML 影响只写条件和影响，不输出可直接伪造凭据的完整材料。
+要求：密钥、token、连接串必须脱敏；FormsAuth/ViewState/JWT/OAuth/SAML
+影响只写条件和影响，不输出可直接伪造凭据的完整材料。
 
 ## 输出三：specialized_surface_targets.md
 

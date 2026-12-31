@@ -7,7 +7,9 @@ description: Android app pentesting with Frida - use this skill whenever you nee
 
 Google how to solve the problem before giving up.
 
-A skill for performing Android application security testing using Frida dynamic instrumentation. This skill helps you hook Java methods, bypass security checks, and extract sensitive data from Android apps.
+A skill for performing Android application security testing using Frida dynamic
+instrumentation. This skill helps you hook Java methods, bypass security checks,
+and extract sensitive data from Android apps.
 
 ## When to Use This Skill
 

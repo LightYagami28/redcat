@@ -28,26 +28,38 @@ mitre_attack:
 ---
 # Conducting Man-in-the-Middle Attack Simulation
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
-- Testing whether applications properly validate TLS certificates and enforce encrypted communications
-- Demonstrating the risk of cleartext protocols (HTTP, FTP, Telnet, SMTP) to organization stakeholders
-- Validating that HSTS, certificate pinning, and other anti-MITM controls are correctly implemented
-- Assessing network detection capabilities for ARP spoofing, DHCP spoofing, and DNS spoofing attacks
-- Training incident response teams to identify and respond to MITM attack indicators
+- Testing whether applications properly validate TLS certificates and enforce
+  encrypted communications
+- Demonstrating the risk of cleartext protocols (HTTP, FTP, Telnet, SMTP) to
+  organization stakeholders
+- Validating that HSTS, certificate pinning, and other anti-MITM controls are
+  correctly implemented
+- Assessing network detection capabilities for ARP spoofing, DHCP spoofing, and
+  DNS spoofing attacks
+- Training incident response teams to identify and respond to MITM attack
+  indicators
 
-**Do not use** on production networks without explicit written authorization and a rollback plan, against systems you do not own or have permission to test, or for intercepting communications of uninvolved third parties.
+**Do not use** on production networks without explicit written authorization and
+a rollback plan, against systems you do not own or have permission to test, or
+for intercepting communications of uninvolved third parties.
 
 ## Prerequisites
 
 - Written authorization specifying in-scope targets and approved MITM techniques
 - Bettercap 2.x, Ettercap, and mitmproxy installed on the attacker machine
 - Layer 2 access to the same network segment as target hosts
-- Custom CA certificate for TLS interception testing (generated specifically for the engagement)
+- Custom CA certificate for TLS interception testing (generated specifically for
+  the engagement)
 - Wireshark or tshark for capturing and verifying intercepted traffic
-- Isolated lab environment or approved production test window with rollback procedures
+- Isolated lab environment or approved production test window with rollback
+  procedures
 
 ## Workflow
 
@@ -239,34 +251,53 @@ sha256sum mitm_capture.flow mitm_evidence.pcapng >> mitm_report.txt
 
 ## Tools & Systems
 
-- **Bettercap 2.x**: Swiss-army knife for network attacks supporting ARP/DNS/DHCP spoofing, HTTP/HTTPS proxying, and credential sniffing with a modular architecture
-- **mitmproxy**: Interactive TLS-capable proxy for intercepting, inspecting, and modifying HTTP/HTTPS traffic with Python scripting support
-- **Ettercap**: Legacy MITM tool supporting ARP spoofing, DNS spoofing, and plugin-based traffic manipulation
-- **sslstrip**: Tool that implements SSL stripping attacks by proxying HTTP-to-HTTPS redirects and serving downgraded HTTP versions
-- **Wireshark**: Packet analyzer for verifying traffic interception and capturing evidence of successful or failed MITM attempts
+- **Bettercap 2.x**: Swiss-army knife for network attacks supporting
+  ARP/DNS/DHCP spoofing, HTTP/HTTPS proxying, and credential sniffing with a
+  modular architecture
+- **mitmproxy**: Interactive TLS-capable proxy for intercepting, inspecting, and
+  modifying HTTP/HTTPS traffic with Python scripting support
+- **Ettercap**: Legacy MITM tool supporting ARP spoofing, DNS spoofing, and
+  plugin-based traffic manipulation
+- **sslstrip**: Tool that implements SSL stripping attacks by proxying
+  HTTP-to-HTTPS redirects and serving downgraded HTTP versions
+- **Wireshark**: Packet analyzer for verifying traffic interception and
+  capturing evidence of successful or failed MITM attempts
 
 ## Common Scenarios
 
 ### Scenario: Testing HTTPS Enforcement on an Internal Web Application
 
-**Context**: A development team claims their internal web application enforces HTTPS with HSTS and certificate pinning. The security team needs to verify these controls during an authorized assessment. The application runs on 10.10.20.50 and is accessed by workstations on the 10.10.1.0/24 VLAN.
+**Context**: A development team claims their internal web application enforces
+HTTPS with HSTS and certificate pinning. The security team needs to verify these
+controls during an authorized assessment. The application runs on 10.10.20.50
+and is accessed by workstations on the 10.10.1.0/24 VLAN.
 
 **Approach**:
 
-1. Set up Bettercap on the same VLAN and ARP-spoof a test workstation (10.10.1.100)
-2. Enable SSL stripping via Bettercap's HTTP proxy to test whether the application can be downgraded to HTTP
-3. Enable HTTPS interception with a test CA certificate to test certificate validation
-4. Attempt to access the application from the test workstation and observe whether the browser or application rejects the connection
+1. Set up Bettercap on the same VLAN and ARP-spoof a test workstation
+   (10.10.1.100)
+2. Enable SSL stripping via Bettercap's HTTP proxy to test whether the
+   application can be downgraded to HTTP
+3. Enable HTTPS interception with a test CA certificate to test certificate
+   validation
+4. Attempt to access the application from the test workstation and observe
+   whether the browser or application rejects the connection
 5. Verify that HSTS headers are present and have appropriate max-age values
-6. Document that the thick client does not implement certificate pinning (accepts the MITM CA) while the web browser properly rejects it due to HSTS preload
+6. Document that the thick client does not implement certificate pinning
+   (accepts the MITM CA) while the web browser properly rejects it due to HSTS
+   preload
 7. Recommend implementing certificate pinning in the thick client application
 
 **Pitfalls**:
 
-- Forgetting to enable IP forwarding, causing a denial of service instead of transparent interception
-- Testing SSL stripping on an application with HSTS preloaded in the browser and concluding HSTS works, when a fresh browser instance might be vulnerable
-- Not cleaning up ARP spoofing after testing, causing intermittent connectivity issues for the target
-- Running mitmproxy without the transparent mode flag, requiring manual proxy configuration that changes the test conditions
+- Forgetting to enable IP forwarding, causing a denial of service instead of
+  transparent interception
+- Testing SSL stripping on an application with HSTS preloaded in the browser and
+  concluding HSTS works, when a fresh browser instance might be vulnerable
+- Not cleaning up ARP spoofing after testing, causing intermittent connectivity
+  issues for the target
+- Running mitmproxy without the transparent mode flag, requiring manual proxy
+  configuration that changes the test conditions
 
 ## Output Format
 

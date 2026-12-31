@@ -10,9 +10,13 @@ metadata:
 
 # GDB
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
-GNU debugger enhanced with pwndbg or GEF — the primary dynamic analysis tool for ELF binaries.
+GNU debugger enhanced with pwndbg or GEF — the primary dynamic analysis tool for
+ELF binaries.
 
 ## Installation
 
@@ -102,13 +106,18 @@ pwndbg> context          # Show registers, code, stack, backtrace
 
 ## Breakpoint snapshot campaign
 
-Use snapshots when exploitability depends on runtime frame layout, allocator history, or a library call's internal path.
+Use snapshots when exploitability depends on runtime frame layout, allocator
+history, or a library call's internal path.
 
-1. Break at the exact call instruction, function entry, return instruction, and epilogue/pivot.
-2. At each stop, record `rip`, general registers, `bt`, mappings, and bounded memory windows around `rsp`, `rbp`, inputs, outputs, and write targets.
-3. Give each snapshot a stage and attempt ID; keep all stages from one PID together.
+1. Break at the exact call instruction, function entry, return instruction, and
+   epilogue/pivot.
+2. At each stop, record `rip`, general registers, `bt`, mappings, and bounded
+   memory windows around `rsp`, `rbp`, inputs, outputs, and write targets.
+3. Give each snapshot a stage and attempt ID; keep all stages from one PID
+   together.
 4. Compare the pre-call and post-return snapshots byte-for-byte.
-5. Continue to the next consumer of the modified state. A correct write that is never consumed is not an exploitable chain.
+5. Continue to the next consumer of the modified state. A correct write that is
+   never consumed is not an exploitable chain.
 
 Minimal command block:
 
@@ -128,11 +137,21 @@ x/64bx <input-address>
 x/64bx <target-address>
 ```
 
-Use a watchpoint on the exact target after the first snapshot. Re-capture registers, backtrace, and both memory windows on every write. Snapshot the real final call site; a smaller test case may select a different algorithm or stack frame.
+Use a watchpoint on the exact target after the first snapshot. Re-capture
+registers, backtrace, and both memory windows on every write. Snapshot the real
+final call site; a smaller test case may select a different algorithm or stack
+frame.
 
-For allocator integrity failures, stop at the comparison that rejects the list instead of recording only `malloc_printerr` or `SIGABRT`. Dump the victim, `fd`, `bk`, bin sentinel, tcache entry, and normalized request size. Step backward through the last allocation/free transition to identify which automatic metadata write broke reciprocity.
+For allocator integrity failures, stop at the comparison that rejects the list
+instead of recording only `malloc_printerr` or `SIGABRT`. Dump the victim, `fd`,
+`bk`, bin sentinel, tcache entry, and normalized request size. Step backward
+through the last allocation/free transition to identify which automatic metadata
+write broke reciprocity.
 
-When a clean-process trigger works but the full exploit fails, run the complete payload and break before every helper allocation introduced by the trigger. Compare arena and tcache state against the clean trigger; this is the composability gate.
+When a clean-process trigger works but the full exploit fails, run the complete
+payload and break before every helper allocation introduced by the trigger.
+Compare arena and tcache state against the clean trigger; this is the
+composability gate.
 
 ## Malware Analysis Workflows
 

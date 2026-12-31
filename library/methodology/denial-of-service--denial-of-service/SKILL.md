@@ -6,25 +6,46 @@ tags: [worker]
 
 # Denial of Service
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Test target apps for app-layer DoS vulns — logic flaws and missing resource limits letting attackers exhaust server CPU, memory, filesystem, or cloud budget through crafted inputs, without volumetric traffic. Successful exploitation causes service unavailability, process crashes, or cloud cost amplification ("Denial of Wallet").
+Test target apps for app-layer DoS vulns — logic flaws and missing resource
+limits letting attackers exhaust server CPU, memory, filesystem, or cloud budget
+through crafted inputs, without volumetric traffic. Successful exploitation
+causes service unavailability, process crashes, or cloud cost amplification
+("Denial of Wallet").
 
 ## Reconnaissance & Detection
 
-- **Resource-intensive endpoints:** Map features processing expensive operations — file upload/transcoding, XML/JSON ingestion, image resizing, markdown rendering, search with complex filters, report generation, GraphQL queries
-- **Input length limits:** Send oversized payloads (1 MB, 10 MB, 100 MB) to body-accepting endpoints; note whether size limits, rate limits, timeouts enforced
-- **HTTP protocol version:** Note whether target uses HTTP/2 or HTTP/1.1 with chunked transfer encoding
-- **Parser/library fingerprinting:** Identify markdown libraries (cmark-gfm), Go stdlib version, Java/Spring, Apache mod_sed, Envoy, nginx mp4 module, ModSecurity CRS
-- **AWS infrastructure:** Check `robots.txt` for honeypot paths redirecting to `execute-api.*.amazonaws.com`
-- **Client-side routing:** Note SPAs or Electron desktop clients with URL parsing/rendering
-- **Pagination params:** Identify `per_page`, `limit`, `page_size` params — check for unbounded SQL LIMIT
+- **Resource-intensive endpoints:** Map features processing expensive operations
+  — file upload/transcoding, XML/JSON ingestion, image resizing, markdown
+  rendering, search with complex filters, report generation, GraphQL queries
+- **Input length limits:** Send oversized payloads (1 MB, 10 MB, 100 MB) to
+  body-accepting endpoints; note whether size limits, rate limits, timeouts
+  enforced
+- **HTTP protocol version:** Note whether target uses HTTP/2 or HTTP/1.1 with
+  chunked transfer encoding
+- **Parser/library fingerprinting:** Identify markdown libraries (cmark-gfm), Go
+  stdlib version, Java/Spring, Apache mod_sed, Envoy, nginx mp4 module,
+  ModSecurity CRS
+- **AWS infrastructure:** Check `robots.txt` for honeypot paths redirecting to
+  `execute-api.*.amazonaws.com`
+- **Client-side routing:** Note SPAs or Electron desktop clients with URL
+  parsing/rendering
+- **Pagination params:** Identify `per_page`, `limit`, `page_size` params —
+  check for unbounded SQL LIMIT
 - **Cookie reflection:** Look for GET params reflected in `Set-Cookie` headers
-- **Messaging/webhook endpoints:** Identify Incoming Webhooks with HTML message support
+- **Messaging/webhook endpoints:** Identify Incoming Webhooks with HTML message
+  support
 
 ## Caido HTTPQL Presets
 
-Pre-imported preset aliases surface this skill's attack surface, detection signals, and exploitability markers in Caido HTTP history. See [references/caido-httpql-presets.md](references/caido-httpql-presets.md) for alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
+Pre-imported preset aliases surface this skill's attack surface, detection
+signals, and exploitability markers in Caido HTTP history. See
+[references/caido-httpql-presets.md](references/caido-httpql-presets.md) for
+alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
 
 ## Exploitation Decision Tree
 
@@ -65,13 +86,32 @@ Pre-imported preset aliases surface this skill's attack surface, detection signa
 
 ## Methodology
 
-1. **Map expensive endpoints** — Enumerate endpoints parsing markup, processing files, running queries, rendering images, transcoding media, dispatching protocol messages. Note tech stack (Go, Java, Apache, Envoy, nginx) to pick relevant OOM techniques.
-2. **Detect algorithmic complexity** — Test markdown renderers with `![l` sequences, SQL search with `%n[^n]%` patterns, URL normalizers with deep `../` chains. Measure response time at three input sizes to confirm superlinear scaling.
-3. **Probe HTTP protocol handling** — Test HTTP/2 CONTINUATION frame limits, chunked transfer extension buffer sizes, Range header multipart amplification. Check framework version against known CVEs.
-4. **Test input size limits** — Send progressively larger payloads to text fields (1 KB → 100 KB → 10 MB → 100 MB). Look for CPU exhaustion (hashing), OOM kills (Java array init, Go header parsing, Apache mod_sed), or state corruption (persistent 500 errors).
-5. **Identify amplification vectors** — Check for decompression filter chains (Brotli/Envoy), ETL outbound HTTP from transform scripts, video transcoding CFR pipelines, webhook HTML rendering, honeypot WAF endpoints. Test each for amplification ratio.
-6. **Exploit client-side and infrastructure DoS** — Test URL rendering with `%zz` payloads in Electron/SPA apps, XMPP participant field injection, cookie reflection for bombing, WAF honeypot XFF injection for IP blacklisting.
-7. **Document PoC** — Record request, payload, response time or error, resource impact. For amplification attacks, calculate ratio (input size → output/compute consumed). For persistent DoS, confirm state corruption survives application restart.
+1. **Map expensive endpoints** — Enumerate endpoints parsing markup, processing
+   files, running queries, rendering images, transcoding media, dispatching
+   protocol messages. Note tech stack (Go, Java, Apache, Envoy, nginx) to pick
+   relevant OOM techniques.
+2. **Detect algorithmic complexity** — Test markdown renderers with `![l`
+   sequences, SQL search with `%n[^n]%` patterns, URL normalizers with deep
+   `../` chains. Measure response time at three input sizes to confirm
+   superlinear scaling.
+3. **Probe HTTP protocol handling** — Test HTTP/2 CONTINUATION frame limits,
+   chunked transfer extension buffer sizes, Range header multipart
+   amplification. Check framework version against known CVEs.
+4. **Test input size limits** — Send progressively larger payloads to text
+   fields (1 KB → 100 KB → 10 MB → 100 MB). Look for CPU exhaustion (hashing),
+   OOM kills (Java array init, Go header parsing, Apache mod_sed), or state
+   corruption (persistent 500 errors).
+5. **Identify amplification vectors** — Check for decompression filter chains
+   (Brotli/Envoy), ETL outbound HTTP from transform scripts, video transcoding
+   CFR pipelines, webhook HTML rendering, honeypot WAF endpoints. Test each for
+   amplification ratio.
+6. **Exploit client-side and infrastructure DoS** — Test URL rendering with
+   `%zz` payloads in Electron/SPA apps, XMPP participant field injection, cookie
+   reflection for bombing, WAF honeypot XFF injection for IP blacklisting.
+7. **Document PoC** — Record request, payload, response time or error, resource
+   impact. For amplification attacks, calculate ratio (input size →
+   output/compute consumed). For persistent DoS, confirm state corruption
+   survives application restart.
 
 > **Adapt to context.** Methodology is preferred starting framework, not rigid checklist. With target-specific knowledge — architecture, framework, observed behaviour, prior findings — re-prioritise, skip irrelevant steps, modify techniques. If documented techniques yield no results, step back and reason: target's tech stack, observed unusual behaviours, untested attack variations for this vuln class. Generate and test those hypotheses before concluding.
 

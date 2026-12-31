@@ -7,7 +7,9 @@ description: Execute commands on remote Windows hosts via Service Control Manage
 
 Google how to solve the problem before giving up.
 
-Execute commands on remote Windows hosts by abusing the Service Control Manager (SCM) over SMB/RPC. This skill covers PsExec, SMBExec, and manual service creation techniques.
+Execute commands on remote Windows hosts by abusing the Service Control Manager
+(SCM) over SMB/RPC. This skill covers PsExec, SMBExec, and manual service
+creation techniques.
 
 ## When to Use This Skill
 
@@ -22,13 +24,15 @@ Use this skill when:
 
 Before attempting service-based execution, verify:
 
-1. **Credentials**: Local Administrator on target (requires SeCreateServicePrivilege)
+1. **Credentials**: Local Administrator on target (requires
+   SeCreateServicePrivilege)
 2. **Network**: SMB (TCP/445) reachable, ADMIN$ share available
 3. **Firewall**: Remote Service Management allowed through host firewall
 4. **Authentication**: 
    - Use hostname/FQDN for Kerberos authentication
    - IP addresses may fall back to NTLM (blocked in hardened environments)
-5. **UAC Considerations**: Local accounts may be token-filtered over network unless using built-in Administrator or LocalAccountTokenFilterPolicy=1
+5. **UAC Considerations**: Local accounts may be token-filtered over network
+   unless using built-in Administrator or LocalAccountTokenFilterPolicy=1
 
 ## Technique Overview
 
@@ -73,7 +77,8 @@ sc.exe \\\\TARGET delete HTSvc
 
 ## Method 2: Sysinternals PsExec
 
-Classic admin tool that drops PSEXESVC.exe in ADMIN$, installs a temporary service, and proxies I/O over named pipes.
+Classic admin tool that drops PSEXESVC.exe in ADMIN$, installs a temporary
+service, and proxies I/O over named pipes.
 
 ### Basic Usage
 
@@ -151,7 +156,8 @@ psexec.py -service-name HTSvc -codec utf-8 DOMAIN/user:Password@HOST powershell 
 
 ## Method 4: Impacket smbexec.py
 
-Creates temporary service spawning cmd.exe with named pipe I/O. Generally avoids dropping full EXE payload.
+Creates temporary service spawning cmd.exe with named pipe I/O. Generally avoids
+dropping full EXE payload.
 
 ```bash
 smbexec.py DOMAIN/user:Password@HOST
@@ -260,6 +266,9 @@ Be aware these techniques create the following artifacts:
 
 ## References
 
-- [PsExec - Sysinternals](https://learn.microsoft.com/sysinternals/downloads/psexec)
-- [SMB Security Hardening](https://techcommunity.microsoft.com/blog/filecab/smb-security-hardening-in-windows-server-2025--windows-11/4226591)
-- [Using Credentials to Own Windows Boxes - Part 2](https://blog.ropnop.com/using-credentials-to-own-windows-boxes-part-2-psexec-and-services/)
+- [PsExec -
+  Sysinternals](https://learn.microsoft.com/sysinternals/downloads/psexec)
+- [SMB Security
+  Hardening](https://techcommunity.microsoft.com/blog/filecab/smb-security-hardening-in-windows-server-2025--windows-11/4226591)
+- [Using Credentials to Own Windows Boxes - Part
+  2](https://blog.ropnop.com/using-credentials-to-own-windows-boxes-part-2-psexec-and-services/)

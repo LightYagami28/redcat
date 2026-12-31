@@ -34,11 +34,15 @@ mitre_attack:
 
 # Analyzing Web Server Logs for Intrusion
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## When to Use
 
-- When investigating security incidents that require analyzing web server logs for intrusion
+- When investigating security incidents that require analyzing web server logs
+  for intrusion
 - When building detection rules or threat hunting queries for this domain
 - When SOC analysts need structured procedures for this analysis type
 - When validating security monitoring coverage for related attack techniques
@@ -53,8 +57,10 @@ mitre_attack:
 ## Instructions
 
 1. Install dependencies: `pip install geoip2 user-agents`
-2. Collect web server access logs in Combined Log Format (Apache) or Nginx default format.
-3. Parse each log entry extracting: IP, timestamp, method, URI, status code, response size, user-agent, referer.
+2. Collect web server access logs in Combined Log Format (Apache) or Nginx
+   default format.
+3. Parse each log entry extracting: IP, timestamp, method, URI, status code,
+   response size, user-agent, referer.
 4. Apply detection rules:
    - SQL injection: `UNION SELECT`, `OR 1=1`, `' OR '`, hex encoding patterns
    - LFI/Path traversal: `../`, `/etc/passwd`, `/proc/self`, `php://filter`

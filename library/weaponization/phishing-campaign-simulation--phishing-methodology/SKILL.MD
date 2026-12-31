@@ -7,19 +7,23 @@ description: How to conduct authorized phishing assessments and security awarene
 
 Google how to solve the problem before giving up.
 
-A comprehensive guide for conducting authorized phishing assessments and security awareness testing.
+A comprehensive guide for conducting authorized phishing assessments and
+security awareness testing.
 
 ## ⚠️ Authorization Required
 
-**Only use this methodology with explicit written authorization from the target organization.** Unauthorized phishing attacks are illegal and unethical.
+**Only use this methodology with explicit written authorization from the target
+organization.** Unauthorized phishing attacks are illegal and unethical.
 
 ## Assessment Workflow
 
 ### Phase 1: Reconnaissance
 
-1. **Select the victim domain** - Identify the target organization's primary domain
+1. **Select the victim domain** - Identify the target organization's primary
+   domain
 2. **Enumerate login portals** - Search for authentication pages to impersonate
-3. **OSINT for email discovery** - Find valid email addresses using public sources
+3. **OSINT for email discovery** - Find valid email addresses using public
+   sources
 
 ### Phase 2: Infrastructure Setup
 
@@ -68,11 +72,13 @@ Use these techniques to generate similar-looking domains:
 
 ### Bitflipping Domains
 
-Single-bit modifications can change domains (e.g., `windows.com` → `windnws.com`). Attackers register these to intercept traffic.
+Single-bit modifications can change domains (e.g., `windows.com` →
+`windnws.com`). Attackers register these to intercept traffic.
 
 ### Trusted Domain Acquisition
 
-Search expired domains at `expireddomains.net` and verify their reputation using:
+Search expired domains at `expireddomains.net` and verify their reputation
+using:
 
 - FortiGuard web filter
 - Palo Alto URL filtering
@@ -194,7 +200,8 @@ v=DMARC1; p=none
 
 1. **mail-tester.com** - Send test email to provided address
 2. **<check-auth@verifier.port25.com>** - Verify authentication headers
-3. **Gmail test** - Check `Authentication-Results` header for `spf=pass` and `dkim=pass`
+3. **Gmail test** - Check `Authentication-Results` header for `spf=pass` and
+   `dkim=pass`
 
 ### Blacklist Removal
 
@@ -367,7 +374,8 @@ Import CSV with columns: `firstname`, `lastname`, `email`
 
 ## References
 
-- [Domain Name Variations in Phishing](https://zeltser.com/domain-name-variations-in-phishing/)
+- [Domain Name Variations in
+  Phishing](https://zeltser.com/domain-name-variations-in-phishing/)
 - [Phishing Domains](https://0xpatrik.com/phishing-domains/)
 - [Unit 42 Social Engineering Report](https://unit42.paloaltonetworks.com/)
 - [GoPhish Documentation](https://getgophish.com/)

@@ -6,13 +6,19 @@ user-invocable: true
 
 # Jobs to Be Done Analysis
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Analyze a product, feature, or situation through the Jobs to Be Done framework to understand what customers really want.
+Analyze a product, feature, or situation through the Jobs to Be Done framework
+to understand what customers really want.
 
 ## Instructions
 
-Identify the underlying jobs customers are trying to accomplish, including functional, emotional, and social dimensions. Consider the full context of when and why they "hire" solutions.
+Identify the underlying jobs customers are trying to accomplish, including
+functional, emotional, and social dimensions. Consider the full context of when
+and why they "hire" solutions.
 
 ### Output Format
 

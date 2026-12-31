@@ -38,7 +38,12 @@ severity_boost: {}
 
 ## High-Level Description
 
-Adversaries may attempt to take screen captures of the desktop to gather information over the course of an operation. Screen capturing functionality may be included as a feature of a remote access tool used in post-compromise operations. Taking a screenshot is also typically possible through native utilities or API calls, such as <code>CopyFromScreen</code>, <code>xwd</code>, or <code>screencapture</code>.
+Adversaries may attempt to take screen captures of the desktop to gather
+information over the course of an operation. Screen capturing functionality may
+be included as a feature of a remote access tool used in post-compromise
+operations. Taking a screenshot is also typically possible through native
+utilities or API calls, such as <code>CopyFromScreen</code>, <code>xwd</code>,
+or <code>screencapture</code>.
 
 ## Kill Chain Phase
 
@@ -58,7 +63,9 @@ Adversaries may attempt to take screen captures of the desktop to gather informa
 
 ### Atomic Red Team Tests
 
-The following tests are from [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable ways to test this technique:
+The following tests are from [Atomic Red
+Team](https://github.com/redcanaryco/atomic-red-team) and provide actionable
+ways to test this technique:
 
 ### Atomic Test 1: Screencapture
 
@@ -128,11 +135,16 @@ import -window root #{output_file}
 
 If Atomic Red Team tests are not applicable, manually verify the technique by:
 
-1. **Identify Attack Surface**: Determine if the target environment is susceptible to Screen Capture by examining the target platforms (Linux, Windows, macOS).
+1. **Identify Attack Surface**: Determine if the target environment is
+   susceptible to Screen Capture by examining the target platforms (Linux,
+   Windows, macOS).
 
-2. **Assess Existing Defenses**: Review whether mitigations for T1113 are in place. If defenses are absent or misconfigured, this technique may be exploitable.
+2. **Assess Existing Defenses**: Review whether mitigations for T1113 are in
+   place. If defenses are absent or misconfigured, this technique may be
+   exploitable.
 
-3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page and external references below.
+3. **Execute Test**: Use tools and methods described in the MITRE ATT&CK page
+   and external references below.
 
 ## Remediation Guide
 
@@ -156,7 +168,10 @@ No specific mitigations documented for this technique.
 
 ## References
 
-- [CopyFromScreen .NET](https://docs.microsoft.com/en-us/dotnet/api/system.drawing.graphics.copyfromscreen?view=netframework-4.8)
-- [Antiquated Mac Malware](https://blog.malwarebytes.com/threat-analysis/2017/01/new-mac-backdoor-using-antiquated-code/)
-- [Atomic Red Team - T1113](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1113)
+- [CopyFromScreen
+  .NET](https://docs.microsoft.com/en-us/dotnet/api/system.drawing.graphics.copyfromscreen?view=netframework-4.8)
+- [Antiquated Mac
+  Malware](https://blog.malwarebytes.com/threat-analysis/2017/01/new-mac-backdoor-using-antiquated-code/)
+- [Atomic Red Team -
+  T1113](https://github.com/redcanaryco/atomic-red-team/tree/master/atomics/T1113)
 - [MITRE ATT&CK - T1113](https://attack.mitre.org/techniques/T1113)

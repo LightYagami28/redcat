@@ -3,7 +3,8 @@
 ## Industry Standards
 
 - **OWASP Testing Guide v4.2**: Web application security testing methodology
-- **NIST SP 800-115**: Technical Guide to Information Security Testing and Assessment
+- **NIST SP 800-115**: Technical Guide to Information Security Testing and
+  Assessment
 - **PCI DSS v4.0 Req 6.4**: Address common coding vulnerabilities in development
 - **PCI DSS v4.0 Req 11.3.3**: Perform external vulnerability scans via ASV
 

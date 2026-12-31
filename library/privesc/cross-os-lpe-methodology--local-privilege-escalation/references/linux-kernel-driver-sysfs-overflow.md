@@ -1,13 +1,21 @@
 # Linux Kernel Driver sysfs Buffer Overflow
 
-Third-party kernel modules exposing writable `sysfs` attribute files — LPE when write handler uses user-controlled values to compute `memcpy` length into fixed-size kernel stack buffer w/o bounds validation. Common in device drivers accepting structured data (LED frames, color profiles, firmware blobs) where user-supplied start/stop indices determine copy lengths.
+Third-party kernel modules exposing writable `sysfs` attribute files — LPE when
+write handler uses user-controlled values to compute `memcpy` length into
+fixed-size kernel stack buffer w/o bounds validation. Common in device drivers
+accepting structured data (LED frames, color profiles, firmware blobs) where
+user-supplied start/stop indices determine copy lengths.
 
 ## Indicators
 
-- Third-party/out-of-tree kernel modules loaded (`/proc/modules` taint flag; `modinfo` w/o `intree: Y`)
-- Writable sysfs attribute files owned/writable by non-root users/groups (`0660`, `0220`, `0666`; groups `plugdev`, `input`)
-- Driver source: user-controlled arithmetic feeding `memcpy` size w/ no upper-bound check
-- `CONFIG_FORTIFY_SOURCE` absent or Mode 0 (kernel <= 5.11, checks outer struct bounds only)
+- Third-party/out-of-tree kernel modules loaded (`/proc/modules` taint flag;
+  `modinfo` w/o `intree: Y`)
+- Writable sysfs attribute files owned/writable by non-root users/groups
+  (`0660`, `0220`, `0666`; groups `plugdev`, `input`)
+- Driver source: user-controlled arithmetic feeding `memcpy` size w/ no
+  upper-bound check
+- `CONFIG_FORTIFY_SOURCE` absent or Mode 0 (kernel <= 5.11, checks outer struct
+  bounds only)
 
 ---
 
@@ -39,7 +47,10 @@ printf '\x00\x00\x19AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 
 ## Variant 2: HID Peripheral Driver (Razer Keyboard)
 
-`razer_attr_write_matrix_custom_frame`: parses binary payload, extracts `row_id`/`start_col`/`stop_col`, computes `row_length` for `memcpy` into `razer_report.arguments` (80B stack buffer). `stop_col=0x1A` → `row_length = 27*3 = 81 > 75`.
+`razer_attr_write_matrix_custom_frame`: parses binary payload, extracts
+`row_id`/`start_col`/`stop_col`, computes `row_length` for `memcpy` into
+`razer_report.arguments` (80B stack buffer). `stop_col=0x1A` → `row_length =
+27*3 = 81 > 75`.
 
 ```c
 static ssize_t razer_attr_write_matrix_custom_frame(
@@ -65,7 +76,8 @@ with open('/sys/bus/hid/drivers/razerkbd/<device>/matrix_custom_frame', 'wb') as
     f.write(payload)
 ```
 
-Same handler code in sibling drivers (mice, headsets) from same codebase — if one affected, audit all.
+Same handler code in sibling drivers (mice, headsets) from same codebase — if
+one affected, audit all.
 
 ---
 
@@ -94,8 +106,14 @@ grep -rn 'DEVICE_ATTR\|__ATTR.*0[2367]' drivers/hid/
 
 ## Key Takeaways
 
-- Third-party kernel modules (gaming peripherals, hw monitoring, virtualization helpers) far less audited than mainline but execute w/ identical kernel privileges
-- Writable sysfs attrs (`0660`, `0220`) expose kernel code paths directly to unprivileged local users — enumerate during LPE assessment
-- User-controlled arithmetic (subtraction/multiplication on `start`/`stop` bytes) feeding `memcpy` size = classic kernel overflow pattern
-- Multiple drivers in same project share vulnerable handler code — audit all siblings
-- `CONFIG_FORTIFY_SOURCE` Mode 1 converts LPE → DoS; Mode 0 + absent = exploitable; always check target kernel config
+- Third-party kernel modules (gaming peripherals, hw monitoring, virtualization
+  helpers) far less audited than mainline but execute w/ identical kernel
+  privileges
+- Writable sysfs attrs (`0660`, `0220`) expose kernel code paths directly to
+  unprivileged local users — enumerate during LPE assessment
+- User-controlled arithmetic (subtraction/multiplication on `start`/`stop`
+  bytes) feeding `memcpy` size = classic kernel overflow pattern
+- Multiple drivers in same project share vulnerable handler code — audit all
+  siblings
+- `CONFIG_FORTIFY_SOURCE` Mode 1 converts LPE → DoS; Mode 0 + absent =
+  exploitable; always check target kernel config

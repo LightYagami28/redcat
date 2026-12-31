@@ -5,7 +5,8 @@ description: Practical source-aware SAST and AST playbook for semgrep, ast-grep,
 
 # Source-Aware SAST Playbook
 
-Use this skill for source-heavy analysis where static and structural signals should guide dynamic testing.
+Use this skill for source-heavy analysis where static and structural signals
+should guide dynamic testing.
 
 ## Fast Start
 
@@ -76,7 +77,8 @@ semgrep scan --config p/default --config p/golang --config p/secrets \
 semgrep scan --config auto --json --output /workspace/.strix-source-aware/semgrep-auto.json .
 ```
 
-If diff scope is active, restrict to changed files first, then expand only when needed.
+If diff scope is active, restrict to changed files first, then expand only when
+needed.
 
 ## AST-Grep Structural Mapping
 

@@ -71,7 +71,8 @@ Create2Factory, Bridgehub, AssetRouter, NativeTokenVault, MessageRoot
 
 ### Diamond Proxy Pattern (EIP-2535)
 
-- All facets (Admin, Executor, Mailbox, Getters) share single `ZKChainStorage` struct
+- All facets (Admin, Executor, Mailbox, Getters) share single `ZKChainStorage`
+  struct
 - No storage collision possible between facets
 - Function selectors explicitly mapped in DiamondCut
 
@@ -154,12 +155,15 @@ Three bridge generations coexist cleanly:
 2. L1SharedBridge (previous → absorbed into AssetRouter/Nullifier)
 3. L1AssetRouter + L1Nullifier (current)
 
-Each boundary has explicit version checks, try/catch decoding, and fallback paths.
+Each boundary has explicit version checks, try/catch decoding, and fallback
+paths.
 
 ### Defense Pattern 5: Audit Fix Quality
 
-V29 OZ audit found 3 HIGHs. All fixes were thorough — not just patches but architectural improvements.
-The "least audited code" assumption (that fixes are hastily applied) did NOT hold here.
+V29 OZ audit found 3 HIGHs. All fixes were thorough — not just patches but
+architectural improvements.
+The "least audited code" assumption (that fixes are hastily applied) did NOT
+hold here.
 
 ---
 
@@ -167,18 +171,25 @@ The "least audited code" assumption (that fixes are hastily applied) did NOT hol
 
 ### When to Abandon a Large L1 Bridge Target
 
-1. After systematically testing top 8 attack vectors (Days 1-2): if all blocked, ROI drops exponentially
-2. If OZ/ToB audited the EXACT codebase version you're reviewing (not an older version)
+1. After systematically testing top 8 attack vectors (Days 1-2): if all blocked,
+   ROI drops exponentially
+2. If OZ/ToB audited the EXACT codebase version you're reviewing (not an older
+   version)
 3. If 22+ automated agents all return clean across all contracts
-4. If encoding, access control, and CEI are all consistently applied with zero exceptions
+4. If encoding, access control, and CEI are all consistently applied with zero
+   exceptions
 
 ### What Could Still Work on ZKsync
 
-1. **ZK circuits** (Rust/RISC-V) — different skillset, different attack surface, prior $50K payout proves bugs exist there
-2. **Bootloader assembly** (Yul) — 5000+ lines of hand-written Yul, complex gas accounting, less audited
-3. **New code drops** (V30+) — fresh code = fresh bugs. Monitor `era-contracts` releases
+1. **ZK circuits** (Rust/RISC-V) — different skillset, different attack surface,
+   prior $50K payout proves bugs exist there
+2. **Bootloader assembly** (Yul) — 5000+ lines of hand-written Yul, complex gas
+   accounting, less audited
+3. **New code drops** (V30+) — fresh code = fresh bugs. Monitor `era-contracts`
+   releases
 4. **EVM emulation edge cases** — `EvmGasManager`, EVM opcode compatibility gaps
-5. **Interop protocol** (when launched) — `L2InteropRootStorage` is minimal now, but interop = massive new surface
+5. **Interop protocol** (when launched) — `L2InteropRootStorage` is minimal now,
+   but interop = massive new surface
 
 ### Pre-Dive Scoring Refinement
 

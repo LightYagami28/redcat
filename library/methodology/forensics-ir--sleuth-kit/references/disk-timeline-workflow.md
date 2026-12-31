@@ -101,7 +101,8 @@ fls -r -o 2048 disk.img | grep -i "recycle\|\$R\|\$I"
 
 ## File Carving Integration
 
-When file content is lost (blocks overwritten) but structure is gone, use carvers:
+When file content is lost (blocks overwritten) but structure is gone, use
+carvers:
 
 ```bash
 # foremost (by file type)

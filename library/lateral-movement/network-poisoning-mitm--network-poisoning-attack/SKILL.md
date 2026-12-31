@@ -145,7 +145,8 @@ ntlmrelayx.py -t $TARGET --http-port 3128
 
 ### 原理
 
-Windows 默认启用 IPv6 且优先使用 IPv6 DNS。mitm6 伪装 DHCPv6 服务器为目标分配 IPv6 DNS，将所有 DNS 查询指向攻击者。隐蔽性高，对 IPv4 网络无影响。
+Windows 默认启用 IPv6 且优先使用 IPv6 DNS。mitm6 伪装 DHCPv6 服务器为目标分配 IPv6 DNS，将所有 DNS
+查询指向攻击者。隐蔽性高，对 IPv4 网络无影响。
 
 ### 核心命令
 
@@ -215,7 +216,8 @@ DNS 欺骗将目标对特定服务的访问重定向到攻击者，配合 ntlmre
 
 ### 原理
 
-Active Directory 集成 DNS（ADIDNS）默认允许任何域用户创建新的 DNS 子对象。通过添加通配符记录（*），可将所有未明确定义的 DNS 查询解析到攻击者 IP。这是最稳定、检测风险最低的投毒方式。
+Active Directory 集成 DNS（ADIDNS）默认允许任何域用户创建新的 DNS 子对象。通过添加通配符记录（*），可将所有未明确定义的 DNS
+查询解析到攻击者 IP。这是最稳定、检测风险最低的投毒方式。
 
 ### 核心命令
 
@@ -261,7 +263,8 @@ Invoke-Inveigh -ADIDNS combo,ns,wildcard -ADIDNSThreshold 3
 
 ### 原理
 
-WPAD（Web Proxy Auto-Discovery）解析链：DHCP Option 252 → DNS 查询 wpad.$DOMAIN → LLMNR/NBT-NS 广播。劫持任一环节即可让目标通过攻击者代理上网，触发 NTLM 认证。
+WPAD（Web Proxy Auto-Discovery）解析链：DHCP Option 252 → DNS 查询 wpad.$DOMAIN →
+LLMNR/NBT-NS 广播。劫持任一环节即可让目标通过攻击者代理上网，触发 NTLM 认证。
 
 ### 旧系统（未打 MS16-077）
 
@@ -307,7 +310,8 @@ WPAD 代理自动触发 HTTP NTLM 认证，直接转发到 ntlmrelayx。
 
 ### 原理
 
-如果 WSUS（Windows Server Update Services）使用 HTTP 而非 HTTPS，攻击者可在 MITM 位置下替换更新包，实现代码执行。注意这是代码执行而非凭证获取。
+如果 WSUS（Windows Server Update Services）使用 HTTP 而非 HTTPS，攻击者可在 MITM
+位置下替换更新包，实现代码执行。注意这是代码执行而非凭证获取。
 
 ### 检查 WSUS 配置
 
@@ -352,7 +356,8 @@ WSUS 投毒主要用于代码执行，不直接衔接 NTLM relay。
 
 ### 原理
 
-ICMP Redirect 消息通知主机更优路由路径，攻击者伪造 ICMP Redirect 将目标流量重定向到自身。但现代 OS（Windows 10+、Linux 默认）大多忽略 ICMP Redirect。
+ICMP Redirect 消息通知主机更优路由路径，攻击者伪造 ICMP Redirect 将目标流量重定向到自身。但现代 OS（Windows
+10+、Linux 默认）大多忽略 ICMP Redirect。
 
 ### 核心命令
 
@@ -412,5 +417,8 @@ ntlmrelayx.py -t $TARGET -smb2support
 
 ## 深入参考
 
-- → [references/layer2-poisoning.md](references/layer2-poisoning.md) — ARP/DHCP/DHCPv6/ICMP 投毒详细命令与配置
-- → [references/name-resolution-poisoning.md](references/name-resolution-poisoning.md) — ADIDNS/WPAD/WSUS/DNS 欺骗完整攻击链
+- → [references/layer2-poisoning.md](references/layer2-poisoning.md) —
+  ARP/DHCP/DHCPv6/ICMP 投毒详细命令与配置
+- →
+  [references/name-resolution-poisoning.md](references/name-resolution-poisoning.md)
+  — ADIDNS/WPAD/WSUS/DNS 欺骗完整攻击链

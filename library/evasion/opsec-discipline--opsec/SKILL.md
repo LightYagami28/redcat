@@ -13,15 +13,20 @@ metadata:
 
 > **Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.**
 
-OPSEC ensures the red team engagement remains covert, controlled, and within authorized scope. Poor OPSEC burns the engagement — detected scans alert the blue team, taint findings, and waste client resources. This skill applies across all recon phases.
+OPSEC ensures the red team engagement remains covert, controlled, and within
+authorized scope. Poor OPSEC burns the engagement — detected scans alert the
+blue team, taint findings, and waste client resources. This skill applies across
+all recon phases.
 
 ## 1. Core OPSEC Principles
 
 ### The OPSEC Mindset
 
-1. **Every packet is a signal** — assume the target has IDS/IPS, SIEM, and SOC analysts
+1. **Every packet is a signal** — assume the target has IDS/IPS, SIEM, and SOC
+   analysts
 2. **Minimize footprint** — collect only what you need, no more
-3. **Blend with normal traffic** — timing, volume, and patterns should look legitimate
+3. **Blend with normal traffic** — timing, volume, and patterns should look
+   legitimate
 4. **Know your tools' signatures** — every scanner has a fingerprint
 5. **Document everything** — if you can't prove it was authorized, it wasn't
 
@@ -69,10 +74,12 @@ done
 
 ### Timing Considerations
 
-- **Business hours (9am-5pm target timezone)**: Higher baseline traffic → scanning blends in
+- **Business hours (9am-5pm target timezone)**: Higher baseline traffic →
+  scanning blends in
 - **Weekends/holidays**: Lower baseline → scans stand out more
 - **Maintenance windows**: If known, ideal for aggressive scanning
-- **Burst vs sustained**: Short bursts with long pauses are less detectable than sustained scanning
+- **Burst vs sustained**: Short bursts with long pauses are less detectable than
+  sustained scanning
 
 ## 3. HTTP OPSEC
 
@@ -151,7 +158,8 @@ nmap -sS -g 80 <target>  # Appear as HTTP traffic
 ### IP Awareness
 
 - **Know your egress IP**: `curl -s ifconfig.me`
-- **Single source**: All scans originate from the sandbox — the target will see one IP
+- **Single source**: All scans originate from the sandbox — the target will see
+  one IP
 - **VPN/proxy considerations**: If engagement allows, rotate exit nodes
 - **Cloud instances**: Ephemeral cloud VMs provide disposable IPs
 
@@ -181,8 +189,10 @@ Every action should be logged:
 
 ### Data Classification
 
-- **Workspace files**: All scan output goes to the engagement directory — treat as engagement artifacts
-- **Credentials found**: NEVER store in plaintext — immediately document and encrypt
+- **Workspace files**: All scan output goes to the engagement directory — treat
+  as engagement artifacts
+- **Credentials found**: NEVER store in plaintext — immediately document and
+  encrypt
 - **PII discovered**: Note existence, do not exfiltrate — document for client
 - **Client data**: Handle per engagement contract data handling requirements
 
@@ -218,7 +228,8 @@ fi
 - **IP ranges**: Only scan IPs explicitly listed in scope document
 - **Domains**: Only enumerate subdomains of authorized root domains
 - **Cloud resources**: Only test resources confirmed as client-owned
-- **Third-party services**: DO NOT test shared infrastructure (CDNs, SaaS platforms)
+- **Third-party services**: DO NOT test shared infrastructure (CDNs, SaaS
+  platforms)
 - **Physical scope**: Only applicable if physical penetration test is authorized
 
 ### Accidental Out-of-Scope
@@ -234,7 +245,8 @@ If you accidentally touch an out-of-scope system:
 
 ### Signs You've Been Detected
 
-- **Connection resets**: Target suddenly dropping connections → firewall rule added
+- **Connection resets**: Target suddenly dropping connections → firewall rule
+  added
 - **Rate limiting**: 429 responses where 200s were before → WAF triggered
 - **IP block**: Timeouts on previously responsive hosts → IP banned
 - **Honeypot indicators**: Unusually easy targets, too-good-to-be-true services

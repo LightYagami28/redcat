@@ -10,7 +10,8 @@ metadata:
 
 **放弃之前，先谷歌一下如何解决这个问题。**
 
-这个 skill 用于把外部安全资料转化为 AboutSecurity 仓库中的高质量 skill/reference 内容。目标不是“搬运全文”，而是把可信、可复用、符合项目结构的方法论沉淀到正确位置。
+这个 skill 用于把外部安全资料转化为 AboutSecurity 仓库中的高质量 skill/reference
+内容。目标不是“搬运全文”，而是把可信、可复用、符合项目结构的方法论沉淀到正确位置。
 
 ## 工作原则
 
@@ -55,7 +56,8 @@ git diff --name-status $(git merge-base HEAD origin/master)..origin/master
 
 - 远端新增或修改的文件不能被本地旧内容覆盖。
 - 本地和远端分叉时，先报告领先/落后关系和远端新增文件，不要直接 reset、rebase 或强行覆盖。
-- 如果用户明确说“本地修改不关心，可以覆盖”或“对齐远端”，才可以执行 `git reset --hard origin/master` 这类破坏本地改动的操作。
+- 如果用户明确说“本地修改不关心，可以覆盖”或“对齐远端”，才可以执行 `git reset --hard origin/master`
+  这类破坏本地改动的操作。
 - 如果只需要拉取远端且保留本地改动，优先使用 merge-style pull + autostash，避免重写本地提交历史。
 
 ## Phase 2: 理解输入资源
@@ -90,7 +92,8 @@ git diff --name-status $(git merge-base HEAD origin/master)..origin/master
 └─ 来源内容 D → 待验证 → 需要确认的参数、API、权限或版本
 ```
 
-落点清单是为了防止边读边改导致范围失控。用户没有要求先确认时，可以简短汇报后继续；如果清单里有新增 skill、大范围移动、删除近期贡献内容，先停下来让用户确认。
+落点清单是为了防止边读边改导致范围失控。用户没有要求先确认时，可以简短汇报后继续；如果清单里有新增
+skill、大范围移动、删除近期贡献内容，先停下来让用户确认。
 
 ## Phase 3: 决定落点
 
@@ -141,7 +144,8 @@ git diff --name-status $(git merge-base HEAD origin/master)..origin/master
 - 来自官方文档、工具 README、`--help`、源码或可信上游资料。
 - 来自 AboutSecurity 现有内容的整理、去重或归位。
 
-不满足这些条件的内容不要写成确定性结论，可以放入“待验证”或直接跳过。高风险事实包括工具参数、API 端点、默认权限、版本变化、云服务默认行为、攻击效果和检测规避效果。
+不满足这些条件的内容不要写成确定性结论，可以放入“待验证”或直接跳过。高风险事实包括工具参数、API
+端点、默认权限、版本变化、云服务默认行为、攻击效果和检测规避效果。
 
 优先验证：
 

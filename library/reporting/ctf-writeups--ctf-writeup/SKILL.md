@@ -11,14 +11,18 @@ metadata:
 
 # CTF Write-up Generator
 
-Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..
+Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..
 
 Generate a standardized submission-style CTF writeup for a solved challenge.
 
 Default behavior:
 
 - During an active competition, optimize for speed, clarity, and reproducibility
-- Keep writeups short enough that a teammate or organizer can validate the solve quickly
+- Keep writeups short enough that a teammate or organizer can validate the solve
+  quickly
 - Always produce a `submission`-style writeup
 - Prefer one complete solve script from challenge data to final flag
 
@@ -28,8 +32,10 @@ Default behavior:
 
 Collect the following from the current session, challenge files, and user input:
 
-1. **Challenge metadata** — name, CTF event, category, difficulty, points, flag format
-2. **Solution artifacts** — exploit scripts, payloads, screenshots, command output
+1. **Challenge metadata** — name, CTF event, category, difficulty, points, flag
+   format
+2. **Solution artifacts** — exploit scripts, payloads, screenshots, command
+   output
 3. **Timeline** — key steps taken, dead ends, pivots
 
 ```bash
@@ -41,7 +47,8 @@ grep -rniE '(flag|ctf|eno|htb|pico)\{' . 2>/dev/null
 
 ### Step 2: Generate Write-up
 
-Write the writeup file as `writeup.md` (or `writeup-<challenge-name>.md`) using the submission template below.
+Write the writeup file as `writeup.md` (or `writeup-<challenge-name>.md`) using
+the submission template below.
 
 ---
 
@@ -96,7 +103,8 @@ Guidance:
 
 - Prefer 1-3 short steps total
 - Keep code to the smallest complete solving script
-- Do not split "recover secret", "derive key", and "decrypt flag" into separate partial snippets
+- Do not split "recover secret", "derive key", and "decrypt flag" into separate
+  partial snippets
 - The script should start from the challenge data and end by printing the flag
 - Avoid long background sections
 - Avoid dead ends unless they explain a key pivot
@@ -109,15 +117,23 @@ Guidance:
 
 Before finalizing the writeup, verify:
 
-- [ ] **Metadata complete** — title, CTF, date, category, difficulty, points, author all filled
-- [ ] **Flag handling matches request** — keep the real flag unless the user asked for redaction
-- [ ] **Reproducible steps** — a reader can follow your writeup and reproduce the solution
-- [ ] **Code is runnable** — exploit scripts include all imports, correct variable names, and comments
-- [ ] **No sensitive data** — no real credentials, API keys, or private infrastructure details
+- [ ] **Metadata complete** — title, CTF, date, category, difficulty, points,
+  author all filled
+- [ ] **Flag handling matches request** — keep the real flag unless the user
+  asked for redaction
+- [ ] **Reproducible steps** — a reader can follow your writeup and reproduce
+  the solution
+- [ ] **Code is runnable** — exploit scripts include all imports, correct
+  variable names, and comments
+- [ ] **No sensitive data** — no real credentials, API keys, or private
+  infrastructure details
 - [ ] **Length stays concise** — the writeup is short enough for fast review
-- [ ] **Tools and versions noted** — mention specific tool versions if behavior depends on them
-- [ ] **Proper attribution** — credit teammates, referenced writeups, or tools that were essential
-- [ ] **Grammar and formatting** — consistent heading levels, code blocks have language tags
+- [ ] **Tools and versions noted** — mention specific tool versions if behavior
+  depends on them
+- [ ] **Proper attribution** — credit teammates, referenced writeups, or tools
+  that were essential
+- [ ] **Grammar and formatting** — consistent heading levels, code blocks have
+  language tags
 
 ## Quality Guidelines
 
@@ -133,7 +149,8 @@ Before finalizing the writeup, verify:
 **DON'T:**
 
 - Copy-paste raw terminal dumps without explanation
-- Paste several partial snippets that force the reader to reconstruct the final solve
+- Paste several partial snippets that force the reader to reconstruct the final
+  solve
 - Leave placeholder text in the final writeup
 - Include irrelevant tangents that don't contribute to the solution
 - Assume the reader knows the specific challenge setup

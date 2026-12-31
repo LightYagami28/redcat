@@ -34,7 +34,8 @@ High-signal flags:
 - `-o <file>` output file
 
 Agent-safe baseline for automation:
-`naabu -list hosts.txt -top-ports 100 -scan-type c -Pn -rate 300 -c 25 -timeout 1000 -retries 1 -verify -silent -j -o naabu.jsonl`
+`naabu -list hosts.txt -top-ports 100 -scan-type c -Pn -rate 300 -c 25 -timeout
+1000 -retries 1 -verify -silent -j -o naabu.jsonl`
 
 Common patterns:
 
@@ -49,25 +50,30 @@ Common patterns:
 
 Critical correctness rules:
 
-- Use `-scan-type connect` when running without root/privileged raw socket access.
+- Use `-scan-type connect` when running without root/privileged raw socket
+  access.
 - Always set `-timeout` explicitly; it is in milliseconds.
 - Set `-rate` explicitly to avoid unstable or noisy scans.
 - `-timeout` is in milliseconds, not seconds.
-- Keep port scope tight: prefer explicit important ports or a small `-top-ports` value unless broader coverage is explicitly required.
-- Do not spam traffic; start with the smallest useful port set and conservative rate/worker settings.
+- Keep port scope tight: prefer explicit important ports or a small `-top-ports`
+  value unless broader coverage is explicitly required.
+- Do not spam traffic; start with the smallest useful port set and conservative
+  rate/worker settings.
 - Prefer `-verify` before handing ports to follow-up scanners.
 
 Usage rules:
 
 - Keep host discovery behavior explicit (`-Pn` or default discovery).
 - Use `-j -o <file>` for automation pipelines.
-- Prefer `-p 22,80,443,8080,8443` or `-top-ports 100` before considering larger sweeps.
+- Prefer `-p 22,80,443,8080,8443` or `-top-ports 100` before considering larger
+  sweeps.
 - Do not use `-h`/`--help` for normal flow unless absolutely necessary.
 
 Failure recovery:
 
 - If privileged socket errors occur, switch to `-scan-type c`.
-- If scans are slow or lossy, lower `-rate`, lower `-c`, and tighten `-p`/`-top-ports`.
+- If scans are slow or lossy, lower `-rate`, lower `-c`, and tighten
+  `-p`/`-top-ports`.
 - If many hosts appear down, compare runs with and without `-Pn`.
 
 If uncertain, query web_search with:

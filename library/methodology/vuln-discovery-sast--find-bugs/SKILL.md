@@ -5,11 +5,16 @@ description: Use when performing security audits, vulnerability research, or sea
 
 # Security Vulnerability Research Methodology
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
-Systematic approach for analyzing C/C++ codebases to discover remotely exploitable vulnerabilities.
+Systematic approach for analyzing C/C++ codebases to discover remotely
+exploitable vulnerabilities.
 
-**Objective:** Identify vulnerabilities that could lead to **memory corruption, information disclosure, denial of service, or remote code execution**.
+**Objective:** Identify vulnerabilities that could lead to **memory corruption,
+information disclosure, denial of service, or remote code execution**.
 
 **Philosophy:**
 
@@ -41,16 +46,19 @@ Look for entry points such as:
 For each entry point:
 
 1. Identify where attacker-controlled data first enters the system.
-2. Determine whether the input is **directly attacker-controlled or indirectly influenced**.
+2. Determine whether the input is **directly attacker-controlled or indirectly
+   influenced**.
 3. Identify any validation or sanitization performed at the boundary.
 
-Produce a list of **externally reachable code paths** that process untrusted input.
+Produce a list of **externally reachable code paths** that process untrusted
+input.
 
 ---
 
 ## STEP 1 -- Trace attacker-controlled data flow
 
-For each entry point, trace how attacker-controlled data propagates through the system.
+For each entry point, trace how attacker-controlled data propagates through the
+system.
 
 Focus on:
 
@@ -70,13 +78,15 @@ Track how the data influences:
 - object lifetimes
 - synchronization decisions
 
-Pay attention to **implicit trust assumptions** where data is validated once but later reused without verification.
+Pay attention to **implicit trust assumptions** where data is validated once but
+later reused without verification.
 
 ---
 
 ## STEP 2 -- Identify memory corruption opportunities
 
-Analyze code paths for vulnerabilities that could cause **memory safety violations**.
+Analyze code paths for vulnerabilities that could cause **memory safety
+violations**.
 
 Prioritize the following classes.
 
@@ -112,7 +122,8 @@ For each suspected vulnerability:
 
 1. Explain how the bug occurs.
 2. Identify the exact code locations involved.
-3. Describe the attacker-controlled inputs that influence the vulnerable operation.
+3. Describe the attacker-controlled inputs that influence the vulnerable
+   operation.
 
 ---
 
@@ -169,7 +180,8 @@ Explain how malformed input could violate these assumptions.
 
 ## STEP 5 -- Analyze heap layout manipulation opportunities
 
-Consider how attacker input could influence **heap allocations and object placement**.
+Consider how attacker input could influence **heap allocations and object
+placement**.
 
 Look for situations where attacker-controlled input determines:
 
@@ -236,7 +248,8 @@ Prioritize issues that have clear exploitation potential.
 
 ## STEP 8 -- Suggest fuzzing strategies
 
-For promising targets, suggest ways the vulnerability could be triggered through testing.
+For promising targets, suggest ways the vulnerability could be triggered through
+testing.
 
 Examples include:
 
@@ -262,6 +275,7 @@ For each suspected vulnerability:
 3. consider alternate interpretations
 4. attempt to disprove false positives
 
-Focus on findings that could realistically lead to **remotely exploitable vulnerabilities**.
+Focus on findings that could realistically lead to **remotely exploitable
+vulnerabilities**.
 
 Maintain structured reasoning throughout the analysis.

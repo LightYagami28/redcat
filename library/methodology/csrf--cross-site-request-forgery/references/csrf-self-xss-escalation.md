@@ -1,18 +1,26 @@
 # Self-XSS Escalation via CSRF
 
-Self-XSS = typically informational. When CSRF protection absent from same endpoint (or login endpoint), self-XSS becomes exploitable against arbitrary victims.
+Self-XSS = typically informational. When CSRF protection absent from same
+endpoint (or login endpoint), self-XSS becomes exploitable against arbitrary
+victims.
 
 Four escalation variants:
 
-1. CSRF on state-changing endpoint → forces victim to submit XSS payload into their own profile
-2. CSRF on file upload → forces victim to upload malicious filename, XSS at upload time
-3. Login CSRF + self-XSS → forces victim into attacker's session, attacker's self-XSS fires in victim's browser
-4. Login CSRF + session-bound nonce bypass + postMessage relay → full ATO via OAuth code capture
+1. CSRF on state-changing endpoint → forces victim to submit XSS payload into
+   their own profile
+2. CSRF on file upload → forces victim to upload malicious filename, XSS at
+   upload time
+3. Login CSRF + self-XSS → forces victim into attacker's session, attacker's
+   self-XSS fires in victim's browser
+4. Login CSRF + session-bound nonce bypass + postMessage relay → full ATO via
+   OAuth code capture
 
 ## Indicators
 
-- Field reflecting input into JS string context/HTML attribute/filename, but only in submitter's session
-- Endpoint has no CSRF token, no `SameSite=Strict`, no `Origin`/`Referer` validation
+- Field reflecting input into JS string context/HTML attribute/filename, but
+  only in submitter's session
+- Endpoint has no CSRF token, no `SameSite=Strict`, no `Origin`/`Referer`
+  validation
 - Login endpoint accepts cross-origin POST without CSRF token
 - CSRF token not rotating between sessions (device-bound)
 - postMessage handlers trusting third-party origins
@@ -41,7 +49,8 @@ Four escalation variants:
 
 ## Variant 1: CSRF on State-Changing Endpoint → Stored XSS
 
-Edit-profile lacks CSRF. Self-XSS in display name (JS string context, single-quote breakout).
+Edit-profile lacks CSRF. Self-XSS in display name (JS string context,
+single-quote breakout).
 
 **Payload:**
 
@@ -61,13 +70,15 @@ Victim'-alert(document.cookie)-'
 </html>
 ```
 
-**Impact:** Self-XSS (info) → persistent stored XSS affecting any victim viewing poisoned profile.
+**Impact:** Self-XSS (info) → persistent stored XSS affecting any victim viewing
+poisoned profile.
 
 ---
 
 ## Variant 2: CSRF on File Upload → XSS at Upload Time
 
-Upload endpoint reflects filename in response without HTML sanitization. CSRF missing → attacker forces victim's browser to upload malicious filename.
+Upload endpoint reflects filename in response without HTML sanitization. CSRF
+missing → attacker forces victim's browser to upload malicious filename.
 
 **Payload filenames:**
 
@@ -77,7 +88,8 @@ Upload endpoint reflects filename in response without HTML sanitization. CSRF mi
 {{7*7}}.pdf
 ```
 
-**Note:** multipart endpoints NOT immune to CSRF — `XMLHttpRequest` with `Blob` sends arbitrary multipart cross-origin.
+**Note:** multipart endpoints NOT immune to CSRF — `XMLHttpRequest` with `Blob`
+sends arbitrary multipart cross-origin.
 
 ### PoC (Multipart XHR)
 
@@ -115,7 +127,9 @@ Upload endpoint reflects filename in response without HTML sanitization. CSRF mi
 
 ## Variant 3: Login CSRF → Victim in Attacker's Session
 
-Login endpoint lacks CSRF. Attacker stores self-XSS in their own account. Page auto-POSTs attacker's credentials → victim logged into attacker's account → self-XSS fires in victim's browser on attacker's origin.
+Login endpoint lacks CSRF. Attacker stores self-XSS in their own account. Page
+auto-POSTs attacker's credentials → victim logged into attacker's account →
+self-XSS fires in victim's browser on attacker's origin.
 
 ### PoC (Credential Login)
 
@@ -136,7 +150,8 @@ Login endpoint lacks CSRF. Attacker stores self-XSS in their own account. Page a
 If CSRF token doesn't rotate between sessions:
 
 1. CSRF-login victim into attacker's account
-2. Self-XSS reads victim's device-bound CSRF token (still in browser storage/cookie)
+2. Self-XSS reads victim's device-bound CSRF token (still in browser
+   storage/cookie)
 3. Victim re-authenticates to own account
 4. Attacker uses stolen token to change victim email (never rotated)
 
@@ -144,7 +159,8 @@ If CSRF token doesn't rotate between sessions:
 
 ## Variant 4: Login CSRF + Session-Bound Nonce Bypass + postMessage Relay
 
-Login CSRF inverts nonce protection — victim in attacker's session → attacker IS authenticated user → attacker's nonce satisfies server-side validation.
+Login CSRF inverts nonce protection — victim in attacker's session → attacker IS
+authenticated user → attacker's nonce satisfies server-side validation.
 
 ### Attack Flow
 
@@ -200,12 +216,17 @@ Origin check only validates domain — XSS on trusted domain bypasses it.
 
 ## Key Takeaways
 
-- Self-XSS NOT automatically out-of-scope. Immediately pivot to testing CSRF on same endpoint AND login endpoint.
+- Self-XSS NOT automatically out-of-scope. Immediately pivot to testing CSRF on
+  same endpoint AND login endpoint.
 - Login CSRF alone low-impact but unlocks escalation for any self-XSS in app.
-- Multipart upload endpoints NOT CSRF-immune — XHR with Blob sends arbitrary multipart cross-origin.
-- Device-bound CSRF tokens stolen by cross-account XSS, reused after victim re-authenticates.
-- postMessage handlers trusting third-party origins as secure as those third parties — XSS on trusted domain bypasses origin check.
-- Two weak findings (self-XSS + CSRF) routinely produce High/Critical neither reaches alone.
+- Multipart upload endpoints NOT CSRF-immune — XHR with Blob sends arbitrary
+  multipart cross-origin.
+- Device-bound CSRF tokens stolen by cross-account XSS, reused after victim
+  re-authenticates.
+- postMessage handlers trusting third-party origins as secure as those third
+  parties — XSS on trusted domain bypasses origin check.
+- Two weak findings (self-XSS + CSRF) routinely produce High/Critical neither
+  reaches alone.
 
 ### Remediation
 

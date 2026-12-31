@@ -2,7 +2,12 @@
 
 ## Overview
 
-iFrame-resizer library broadcasts page dimensions (width/height) via `postMessage` without cross-origin restrictions → any external page receives height updates. Page height differs between search-with-results and zero-results → binary oracle for character-by-character enumeration of victim's private search results. Single click sufficient; ElasticSearch stemming optimization cuts probes ~10x.
+iFrame-resizer library broadcasts page dimensions (width/height) via
+`postMessage` without cross-origin restrictions → any external page receives
+height updates. Page height differs between search-with-results and zero-results
+→ binary oracle for character-by-character enumeration of victim's private
+search results. Single click sufficient; ElasticSearch stemming optimization
+cuts probes ~10x.
 
 ---
 
@@ -48,13 +53,21 @@ iFrame-resizer library broadcasts page dimensions (width/height) via `postMessag
 
 ### Step-by-Step
 
-1. **ID library**: confirm iFrame-resizer loaded; `postMessage` contains dimensional data.
-2. **Baseline heights**: load search with guaranteed-zero-results query; record "empty" height.
-3. **Hit height**: load search with guaranteed-results query; record height. Diff = oracle threshold.
-4. **Open victim-authenticated popup**: lure victim to click; popup opens `target.example.com/account?search=<query>` authenticated via victim's browser session.
-5. **Enumerate char-by-char**: for each position, iterate candidates; navigate popup to new search URL; wait for postMessage; compare height to threshold.
-6. **Apply stemming optimization**: ElasticSearch stemmer normalizes word forms → use word predictor to skip impossible continuations → ~10x fewer probes.
-7. **Confirm word order**: search concatenated terms (e.g., "wordawordb") confirms adjacency without per-character probes.
+1. **ID library**: confirm iFrame-resizer loaded; `postMessage` contains
+   dimensional data.
+2. **Baseline heights**: load search with guaranteed-zero-results query; record
+   "empty" height.
+3. **Hit height**: load search with guaranteed-results query; record height.
+   Diff = oracle threshold.
+4. **Open victim-authenticated popup**: lure victim to click; popup opens
+   `target.example.com/account?search=<query>` authenticated via victim's
+   browser session.
+5. **Enumerate char-by-char**: for each position, iterate candidates; navigate
+   popup to new search URL; wait for postMessage; compare height to threshold.
+6. **Apply stemming optimization**: ElasticSearch stemmer normalizes word forms
+   → use word predictor to skip impossible continuations → ~10x fewer probes.
+7. **Confirm word order**: search concatenated terms (e.g., "wordawordb")
+   confirms adjacency without per-character probes.
 8. **Map result to identity**: correlate leaked asset name to public identifier.
 
 ---
@@ -163,7 +176,8 @@ for (var i = 0; i < alphabet.length; i++) {
 
 ### EXPLOIT
 
-1. Threshold established; run iterative char leak against known asset in test account.
+1. Threshold established; run iterative char leak against known asset in test
+   account.
 2. Verify loop reconstructs known asset name within expected probes.
 3. Record postMessage events per probe → document attack speed.
 
@@ -178,8 +192,14 @@ for (var i = 0; i < alphabet.length; i++) {
 
 ## Key Takeaways
 
-- iFrame-resizer without `targetOrigin` = cross-site leak primitive: height broadcasts to any origin create binary oracles for search interfaces where result/no-result produce different page sizes.
-- ElasticSearch stemming reduces search space — stemmers normalize word forms; use word predictor to skip impossible endings; ~10x fewer probes.
-- Word-order confirmation via concatenation: reveals adjacency/ordering without extra per-character probes.
-- Single user interaction sufficient: victim clicks link; all enumeration runs silently in background popup.
-- Defenses: `Cross-Origin-Opener-Policy: same-origin`; iFrame-resizer explicit `targetOrigin`; `SameSite` cookie attributes blocking cross-site requests.
+- iFrame-resizer without `targetOrigin` = cross-site leak primitive: height
+  broadcasts to any origin create binary oracles for search interfaces where
+  result/no-result produce different page sizes.
+- ElasticSearch stemming reduces search space — stemmers normalize word forms;
+  use word predictor to skip impossible endings; ~10x fewer probes.
+- Word-order confirmation via concatenation: reveals adjacency/ordering without
+  extra per-character probes.
+- Single user interaction sufficient: victim clicks link; all enumeration runs
+  silently in background popup.
+- Defenses: `Cross-Origin-Opener-Policy: same-origin`; iFrame-resizer explicit
+  `targetOrigin`; `SameSite` cookie attributes blocking cross-site requests.

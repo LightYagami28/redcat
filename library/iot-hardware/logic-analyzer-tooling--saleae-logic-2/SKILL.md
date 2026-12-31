@@ -11,7 +11,8 @@ metadata:
 
 > Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed.
 
-Use this when hardware traces need to become something analyzable instead of just pretty waveforms.
+Use this when hardware traces need to become something analyzable instead of
+just pretty waveforms.
 
 ## When to use Saleae Logic 2
 
@@ -35,7 +36,8 @@ Choose channels, time range, format, and destination.
 
 ### Analyzer export
 
-Use the three-dot menu next to a specific analyzer and choose **Export to TXT/CSV**.
+Use the three-dot menu next to a specific analyzer and choose **Export to
+TXT/CSV**.
 
 ## Automation API Workflow
 
@@ -57,17 +59,24 @@ Key automation capabilities include:
 
 ## Practical Notes
 
-- Official docs note that raw digital CSV only records transitions plus a final trailing sample marker.
-- Some analyzers cannot use native per-analyzer export in Logic 2; exporting through the data table is the supported fallback.
-- The automation API is ideal when the end goal is CSV, scripting, or batch protocol parsing.
+- Official docs note that raw digital CSV only records transitions plus a final
+  trailing sample marker.
+- Some analyzers cannot use native per-analyzer export in Logic 2; exporting
+  through the data table is the supported fallback.
+- The automation API is ideal when the end goal is CSV, scripting, or batch
+  protocol parsing.
 
 ## Caveats
 
-- The automation API expects a running local Logic 2 instance unless you launch it programmatically.
-- Exported CSV is not identical to every original waveform detail unless you choose the right channels and ranges.
-- Some workflows still require manual analyzer setup before export choices become meaningful.
+- The automation API expects a running local Logic 2 instance unless you launch
+  it programmatically.
+- Exported CSV is not identical to every original waveform detail unless you
+  choose the right channels and ranges.
+- Some workflows still require manual analyzer setup before export choices
+  become meaningful.
 
 ## Resources
 
 No bundled `scripts/`, `references/`, or `assets/`.
-Use Saleae's official export documentation and Logic 2 automation API docs for version-specific details.
+Use Saleae's official export documentation and Logic 2 automation API docs for
+version-specific details.

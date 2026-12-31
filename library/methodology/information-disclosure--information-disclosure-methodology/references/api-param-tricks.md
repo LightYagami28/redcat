@@ -1,6 +1,7 @@
 # API 参数操控与信息泄露技巧
 
-发现 API 接口后，通过参数操控可以泄露远超预期的数据。这些技巧的核心原理是：后端的查询逻辑和权限检查往往在参数"正常"时才生效，异常参数可能触发未预期的行为。
+发现 API
+接口后，通过参数操控可以泄露远超预期的数据。这些技巧的核心原理是：后端的查询逻辑和权限检查往往在参数"正常"时才生效，异常参数可能触发未预期的行为。
 
 ---
 
@@ -25,7 +26,8 @@ GET /api/demo/query=null
 GET /api/demo/
 ```
 
-为什么有效：开发者通常只测试"有值"的情况。空值可能导致 SQL 查询变成 `WHERE name LIKE '%%'`（匹配全部），null 可能跳过条件语句，删除参数可能使 WHERE 子句不生效。
+为什么有效：开发者通常只测试"有值"的情况。空值可能导致 SQL 查询变成 `WHERE name LIKE '%%'`（匹配全部），null
+可能跳过条件语句，删除参数可能使 WHERE 子句不生效。
 
 ---
 
@@ -117,7 +119,8 @@ GET /api/users/search?q=test
 # → {"data": [{"name":"张三","phone":"138..."}, ...]}  返回所有匹配
 ```
 
-原理：开发者可能实现了 `WHERE user_id = current_user AND ...` 的过滤，但认证失败时没有返回 401，而是 current_user 变成了 null/空，导致 WHERE 条件变成 `WHERE null AND ...`，某些 ORM 会忽略 null 条件。
+原理：开发者可能实现了 `WHERE user_id = current_user AND ...` 的过滤，但认证失败时没有返回 401，而是
+current_user 变成了 null/空，导致 WHERE 条件变成 `WHERE null AND ...`，某些 ORM 会忽略 null 条件。
 
 ---
 

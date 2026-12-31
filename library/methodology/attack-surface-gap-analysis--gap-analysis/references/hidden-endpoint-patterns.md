@@ -2,7 +2,8 @@
 
 ## Pattern 1: Admin Routes Behind Client-Side Gating
 
-**Signal:** JS routing shows admin paths with client-side role guards but endpoint never hit in Caido.
+**Signal:** JS routing shows admin paths with client-side role guards but
+endpoint never hit in Caido.
 
 **Example:**
 
@@ -12,7 +13,9 @@
 // Endpoint: GET /api/admin/users, POST /api/admin/users
 ```
 
-**Why valuable:** Client-side role checks are cosmetic. Server may not enforce same check. Most common BFLA pattern — developer assumed UI would prevent non-admin access.
+**Why valuable:** Client-side role checks are cosmetic. Server may not enforce
+same check. Most common BFLA pattern — developer assumed UI would prevent
+non-admin access.
 
 **Test approach:**
 
@@ -27,7 +30,8 @@
 
 ## Pattern 2: Legacy API Versions
 
-**Signal:** JS references both `/api/v2/users` (observed in Caido) and `/api/v1/users` (not observed).
+**Signal:** JS references both `/api/v2/users` (observed in Caido) and
+`/api/v1/users` (not observed).
 
 **Why valuable:** Legacy API versions often:
 
@@ -49,7 +53,8 @@
 
 ## Pattern 3: Internal/Debug Endpoints
 
-**Signal:** JS bundles reference `/api/internal/`, `/api/debug/`, `/_debug/`, `/api/metrics`, `/api/health/detailed`.
+**Signal:** JS bundles reference `/api/internal/`, `/api/debug/`, `/_debug/`,
+`/api/metrics`, `/api/health/detailed`.
 
 **Why valuable:** Debug endpoints often:
 
@@ -62,7 +67,8 @@
 
 1. Send unauthenticated GET to each internal endpoint
 2. If 200 → immediate info disclosure finding
-3. Check response for: config values, env vars, DB connection strings, internal IPs
+3. Check response for: config values, env vars, DB connection strings, internal
+   IPs
 4. If 401/403 → try common debug tokens (`?debug=true`, `X-Debug: 1`)
 
 **Recommended specialist:** `information-disclosure` or `broken-access-control`
@@ -71,7 +77,8 @@
 
 ## Pattern 4: Undocumented GraphQL Operations
 
-**Signal:** Jxscout `graphql` match kind finds mutation/query strings not seen in Caido traffic.
+**Signal:** Jxscout `graphql` match kind finds mutation/query strings not seen
+in Caido traffic.
 
 **Why valuable:** GraphQL ops declared in JS but not exercised may include:
 
@@ -92,7 +99,8 @@
 
 ## Pattern 5: File Upload/Export Without Observed Traffic
 
-**Signal:** JS declares `/api/upload`, `/api/export/pdf`, `/api/import/csv` but no file ops in Caido.
+**Signal:** JS declares `/api/upload`, `/api/export/pdf`, `/api/import/csv` but
+no file ops in Caido.
 
 **Why valuable:** File handling endpoints are high-risk:
 
@@ -103,16 +111,19 @@
 **Test approach:**
 
 1. For upload: test file type restrictions, filename injection, path traversal
-2. For export: test with different user IDs, check if export includes cross-tenant data
+2. For export: test with different user IDs, check if export includes
+   cross-tenant data
 3. For import: test with malicious CSV/XML payloads
 
-**Recommended specialist:** `upload-insecure-files` (upload), `broken-access-control` (export), `ssrf` (import with URL)
+**Recommended specialist:** `upload-insecure-files` (upload),
+`broken-access-control` (export), `ssrf` (import with URL)
 
 ---
 
 ## Pattern 6: Payment/Financial Endpoints Not Exercised
 
-**Signal:** JS declares payment flow endpoints (charge, refund, subscription) but tester hasn't gone through checkout.
+**Signal:** JS declares payment flow endpoints (charge, refund, subscription)
+but tester hasn't gone through checkout.
 
 **Why valuable:** Payment logic is highest-value business logic bugs:
 

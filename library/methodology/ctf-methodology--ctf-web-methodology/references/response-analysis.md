@@ -6,7 +6,8 @@
 
 - **HTTP 200 + Content-Length: 0（响应体为空）**：代码被执行了但产生了空输出
   - PHP：可能是 include() 执行了 PHP 文件但遇到语法错误（被 error_reporting(0) 静默）
-  - 解决：不要用 `system('cat file.php')` 读 PHP 文件（输出会被 PHP 引擎再次解析），用 `file_get_contents() + echo`
+  - 解决：不要用 `system('cat file.php')` 读 PHP 文件（输出会被 PHP 引擎再次解析），用
+    `file_get_contents() + echo`
   - Python/Node：检查是否有异常被 try/except 静默吞掉
 
 ## 注入无效果
@@ -35,7 +36,8 @@
 - **POST 登录后 HTTP 302 + Set-Cookie** → 这是认证流程的关键响应，必须观察 Set-Cookie 内容
   - 如果 cookie 值是 Base64 编码 → 解码查看是否为序列化数据
   - 如果 cookie 值是 JWT → 用 `jwt_decode` 解析
-- **HTTP 200 但无 Set-Cookie** → 确认 `http_request` 是否跟随了重定向（POST 默认不跟随，但如果手动设了 follow_redirects=true 则会丢失中间 Set-Cookie）
+- **HTTP 200 但无 Set-Cookie** → 确认 `http_request` 是否跟随了重定向（POST 默认不跟随，但如果手动设了
+  follow_redirects=true 则会丢失中间 Set-Cookie）
 
 ## 命令注入输出过滤
 

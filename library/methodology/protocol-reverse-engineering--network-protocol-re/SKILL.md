@@ -7,7 +7,10 @@ when-to-use: "Use when: traffic capture, TLS decryption, custom binary protocols
 
 # Network & Protocol RE
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 ## 1. Capture — tool selection
 
@@ -34,12 +37,16 @@ tshark -r cap.pcap -Y "tcp.stream eq 3"
 set SSLKEYLOGFILE=C:\tmp\sslkeys.log    # for clients honoring it (browser, curl...)
 ```
 
-Wireshark: Preferences → Protocols → TLS → (Pre)-Master-Secret log filename → that file.
-Clients that ignore keylog (games, custom TLS apps) → Frida-hook `SSL_set_keys`/`PRF`, or hook `SSL_read`/`SSL_write` to grab plaintext directly (F1).
+Wireshark: Preferences → Protocols → TLS → (Pre)-Master-Secret log filename →
+that file.
+Clients that ignore keylog (games, custom TLS apps) → Frida-hook
+`SSL_set_keys`/`PRF`, or hook `SSL_read`/`SSL_write` to grab plaintext directly
+(F1).
 
 ## 4. Protocol RE — unknown (binary/custom) protocols
 
-**Step 1 — observe multiple samples:** repeat behavior, diff packets → constant parts (magic/version/type) vs variable parts (length/payload/counter).
+**Step 1 — observe multiple samples:** repeat behavior, diff packets → constant
+parts (magic/version/type) vs variable parts (length/payload/counter).
 
 **Step 2 — framing:**
 
@@ -50,7 +57,8 @@ Clients that ignore keylog (games, custom TLS apps) → Frida-hook `SSL_set_keys
 | Fixed-size | all packets same length |
 | Magic header | constant leading bytes (`0xAA 0x55`, `XYZ\0`) |
 
-**Step 3 — endianness:** `00 1C` = 28 (BE) or `1C 00` (LE)? Cross-check against the real payload length.
+**Step 3 — endianness:** `00 1C` = 28 (BE) or `1C 00` (LE)? Cross-check against
+the real payload length.
 
 **Step 4 — probing parser:**
 
@@ -61,7 +69,9 @@ def parse(data: bytes):
     return data[6:6+length]
 ```
 
-**Step 5 — "random-looking" payload:** try zlib decompress / known-plaintext XOR before concluding encryption; find keys by hooking the encrypt/decrypt point (F1).
+**Step 5 — "random-looking" payload:** try zlib decompress / known-plaintext XOR
+before concluding encryption; find keys by hooking the encrypt/decrypt point
+(F1).
 
 ## 5. Replay & fuzz
 
@@ -74,7 +84,8 @@ del p[IP].chksum; del p[TCP].chksum
 send(p)
 ```
 
-TCP replay needs correct seq/ack → recreate with a custom client using the parsed protocol, or use `tcpreplay`.
+TCP replay needs correct seq/ack → recreate with a custom client using the
+parsed protocol, or use `tcpreplay`.
 
 **Custom-protocol fuzzing — boofuzz:**
 
@@ -88,7 +99,8 @@ fuzz.s_string("A"*10, name="payload")
 sess.connect(...); sess.fuzz()
 ```
 
-Watch for server crash/hang → parser bug (overflow/null-deref); combine with G (dynamic-debug) attached to the server.
+Watch for server crash/hang → parser bug (overflow/null-deref); combine with G
+(dynamic-debug) attached to the server.
 
 ## 6. MITM — HTTP(S) & cert pinning
 
@@ -103,10 +115,15 @@ def response(flow):
         flow.response.text = '{"valid": true}'
 ```
 
-Install mitmproxy's CA on the machine/client. **Cert pinning** → bypass with objection / Frida ssl-pinning-bypass (`TrustManager.checkServerTrusted`, `SSL_CTX_set_verify`, OkHttp `CertificatePinner`), or patch the binary (I), or hook the verify to return true (F1).
+Install mitmproxy's CA on the machine/client. **Cert pinning** → bypass with
+objection / Frida ssl-pinning-bypass (`TrustManager.checkServerTrusted`,
+`SSL_CTX_set_verify`, OkHttp `CertificatePinner`), or patch the binary (I), or
+hook the verify to return true (F1).
 
 ## 7. Network toolchain
 
-Wireshark/tshark/tcpdump (capture) · Npcap (Win loopback) · Wireshark + SSLKEYLOGFILE (TLS) · Frida (dump keys/plaintext) · scapy (build/replay) · boofuzz (fuzz) · mitmproxy/mitmdump (MITM) · objection/Frida (pinning bypass)
+Wireshark/tshark/tcpdump (capture) · Npcap (Win loopback) · Wireshark +
+SSLKEYLOGFILE (TLS) · Frida (dump keys/plaintext) · scapy (build/replay) ·
+boofuzz (fuzz) · mitmproxy/mitmdump (MITM) · objection/Frida (pinning bypass)
 
 ---

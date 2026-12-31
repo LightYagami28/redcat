@@ -149,9 +149,11 @@ xss:\65\78\70\72\65\73\73\69\6f\6e(alert(1))
 
 #### DOM XSS关键源与汇
 
-**危险源**：`location.hash`, `location.search`, `document.referrer`, `window.name`, `document.URL`
+**危险源**：`location.hash`, `location.search`, `document.referrer`, `window.name`,
+`document.URL`
 
-**危险汇**：`innerHTML`, `outerHTML`, `document.write()`, `eval()`, `setTimeout()`, `element.src/href`
+**危险汇**：`innerHTML`, `outerHTML`, `document.write()`, `eval()`, `setTimeout()`,
+`element.src/href`
 
 #### XSS蠕虫核心逻辑
 

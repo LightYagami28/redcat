@@ -6,7 +6,10 @@ verified: 2026-07-27
 
 # Analyzing .NET Assemblies
 
-**Before concluding a path is impossible, search first: web search, writeups, PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the technology. Record what you searched and what you found; only then may a hypothesis be deferred or killed..**
+**Before concluding a path is impossible, search first: web search, writeups,
+PoC/exploit repos, CVE/NVD, vendor docs — and your own knowledge of the
+technology. Record what you searched and what you found; only then may a
+hypothesis be deferred or killed..**
 
 .NET compiles to IL with full metadata, so an unobfuscated assembly
 decompiles to near-original C#. That makes the interesting question not "how do

@@ -9,10 +9,13 @@
 - [Platform False Positives](#platform-false-positives)
 - [Social Media General Tips](#social-media-general-tips)
 - [Multi-Platform OSINT Chain](#multi-platform-osint-chain)
-- [Gaming Platform OSINT / MMO Character Lookup (CSAW CTF 2016)](#gaming-platform-osint--mmo-character-lookup-csaw-ctf-2016)
+- [Gaming Platform OSINT / MMO Character Lookup (CSAW CTF
+  2016)](#gaming-platform-osint--mmo-character-lookup-csaw-ctf-2016)
 - [MetaCTF OSINT Challenge Patterns](#metactf-osint-challenge-patterns)
-- [Unicode Homoglyph Steganography on BlueSky (MetaCTF 2026)](#unicode-homoglyph-steganography-on-bluesky-metactf-2026)
-- [Strava Fitness Route OSINT (MidnightCTF 2026)](#strava-fitness-route-osint-midnightctf-2026)
+- [Unicode Homoglyph Steganography on BlueSky (MetaCTF
+  2026)](#unicode-homoglyph-steganography-on-bluesky-metactf-2026)
+- [Strava Fitness Route OSINT (MidnightCTF
+  2026)](#strava-fitness-route-osint-midnightctf-2026)
 - [Discord API Enumeration](#discord-api-enumeration)
 
 ---
@@ -22,23 +25,31 @@
 **Persistent numeric User ID (key technique):**
 
 - Every Twitter/X account has a permanent numeric ID that never changes
-- Access any account by ID: `https://x.com/i/user/<numeric_id>` -- works even after username changes
+- Access any account by ID: `https://x.com/i/user/<numeric_id>` -- works even
+  after username changes
 - Find user ID from archived pages (JSON-LD `"author":{"identifier":"..."}`)
-- Useful when username is deleted/changed but you have the ID from forensic artifacts
+- Useful when username is deleted/changed but you have the ID from forensic
+  artifacts
 
 **Username rename detection:**
 
-- Twitter User IDs persist across username changes; t.co shortlinks point to OLD usernames
-- Wayback CDX API to find archived profiles: `http://web.archive.org/cdx/search/cdx?url=twitter.com/USERNAME*&output=json`
-- Archived pages contain JSON-LD with user ID, creation date, follower/following counts
-- t.co links in archived tweets reveal previous usernames (the redirect URL contains the username at time of posting)
+- Twitter User IDs persist across username changes; t.co shortlinks point to OLD
+  usernames
+- Wayback CDX API to find archived profiles:
+  `http://web.archive.org/cdx/search/cdx?url=twitter.com/USERNAME*&output=json`
+- Archived pages contain JSON-LD with user ID, creation date, follower/following
+  counts
+- t.co links in archived tweets reveal previous usernames (the redirect URL
+  contains the username at time of posting)
 - Same tweet ID accessible under different usernames = confirmed rename
 
 **Alternative Twitter data sources:**
 
 - Nitter instances (e.g., `nitter.poast.org/USERNAME`) show tweets without login
-- Syndication API: `https://syndication.twitter.com/srv/timeline-profile/screen-name/USERNAME`
-- Twitter Snowflake IDs encode timestamps: `(id >> 22) + 1288834974657` = Unix ms
+- Syndication API:
+  `https://syndication.twitter.com/srv/timeline-profile/screen-name/USERNAME`
+- Twitter Snowflake IDs encode timestamps: `(id >> 22) + 1288834974657` = Unix
+  ms
 - memory.lol and twitter.lolarchiver.com track username history
 
 **Wayback Machine for Twitter:**
@@ -58,22 +69,28 @@ curl "http://web.archive.org/cdx/search/cdx?url=t.co/SHORTCODE&output=json"
 
 **Blog existence check:**
 
-- `curl -sI "https://USERNAME.tumblr.com"` -> look for `x-tumblr-user` header (confirms blog exists even if API returns 401)
-- Tumblr API may return 401 (Unauthorized) but the blog is still publicly viewable via browser
+- `curl -sI "https://USERNAME.tumblr.com"` -> look for `x-tumblr-user` header
+  (confirms blog exists even if API returns 401)
+- Tumblr API may return 401 (Unauthorized) but the blog is still publicly
+  viewable via browser
 
 **Extracting post content from Tumblr HTML:**
 
 - Tumblr embeds post data as JSON in the page HTML
 - Search for `"content":[` to find post body data
-- Posts contain `type: "text"` with `text` field, and `type: "image"` with media URLs
-- Avatar URL pattern: `https://64.media.tumblr.com/HASH/HASH-XX/s512x512u_c1/FILENAME.jpg`
+- Posts contain `type: "text"` with `text` field, and `type: "image"` with media
+  URLs
+- Avatar URL pattern:
+  `https://64.media.tumblr.com/HASH/HASH-XX/s512x512u_c1/FILENAME.jpg`
 
 **Avatar as flag container:**
 
-- Direct avatar endpoint: `https://api.tumblr.com/v2/blog/USERNAME.tumblr.com/avatar/512`
+- Direct avatar endpoint:
+  `https://api.tumblr.com/v2/blog/USERNAME.tumblr.com/avatar/512`
 - Or simply: `https://USERNAME.tumblr.com/avatar/512` (redirects to CDN URL)
 - Available sizes: 16, 24, 30, 40, 48, 64, 96, 128, 512
-- Flags may be hidden as small text in avatar images (visual stego, not binary stego)
+- Flags may be hidden as small text in avatar images (visual stego, not binary
+  stego)
 - Always download highest resolution (512) and zoom in on all areas
 
 ## BlueSky Advanced Search
@@ -94,11 +111,13 @@ has:images           # Posts with images
 
 - [namechk.com](https://namechk.com) - Check username across platforms
 - [whatsmyname.app](https://whatsmyname.app) - Username enumeration (741+ sites)
-- [Osint Industries](https://osint.industries) - Cross-platform people search (paid, covers fitness/niche platforms)
+- [Osint Industries](https://osint.industries) - Cross-platform people search
+  (paid, covers fitness/niche platforms)
 - Search `"username"` in quotes on major platforms
 
 **Username metadata mining:**
-Usernames often embed geographic or temporal signals in their structure. Extract and research numeric suffixes, prefixes, or embedded patterns:
+Usernames often embed geographic or temporal signals in their structure. Extract
+and research numeric suffixes, prefixes, or embedded patterns:
 
 | Pattern | Example | Signal |
 | --------- | --------- | -------- |
@@ -107,7 +126,9 @@ Usernames often embed geographic or temporal signals in their structure. Extract
 | Area code | `user212nyc` | 212 = Manhattan |
 | Country code | `player44uk` | +44 = United Kingdom |
 
-Cross-reference extracted codes with postal code databases, phone number registries, or geographic gazetteers to narrow the subject's location. (MidnightCTF 2026)
+Cross-reference extracted codes with postal code databases, phone number
+registries, or geographic gazetteers to narrow the subject's location.
+(MidnightCTF 2026)
 
 **Username chain tracing (account renames):**
 
@@ -128,7 +149,8 @@ Cross-reference extracted codes with postal code databases, phone number registr
 
 Platforms that return 200 but no real profile:
 
-- Telegram (`t.me/USER`): Always returns 200 with "Contact @USER" page; check for "View" vs "Contact" in title
+- Telegram (`t.me/USER`): Always returns 200 with "Contact @USER" page; check
+  for "View" vs "Contact" in title
 - TikTok: Returns 200 with "Couldn't find this account" in body
 - Smule: Returns 200 with "Not Found" in page content
 - linkin.bio: Redirects to Later.com product page for unclaimed names
@@ -140,13 +162,17 @@ Platforms that return 200 but no real profile:
 - Unlisted YouTube videos may be linked in deleted posts
 - Bio links lead to itch.io, personal sites with more info
 - Search `"username"` with quotes on platform-specific searches
-- Challenge titles are often hints (e.g., "Linked Traces" -> LinkedIn / linked accounts)
-- **Twitter strips EXIF** on upload - don't waste time on stego for Twitter-served images
+- Challenge titles are often hints (e.g., "Linked Traces" -> LinkedIn / linked
+  accounts)
+- **Twitter strips EXIF** on upload - don't waste time on stego for
+  Twitter-served images
 - **Tumblr preserves more metadata** in avatars than in post images
 
 ## Multi-Platform OSINT Chain
 
-**Pattern (Massive-Equipment393):** Reddit username -> Spotify social link -> Base58-encoded string -> Spotify playlist descriptions (base64) -> first-letter acrostic from song titles.
+**Pattern (Massive-Equipment393):** Reddit username -> Spotify social link ->
+Base58-encoded string -> Spotify playlist descriptions (base64) -> first-letter
+acrostic from song titles.
 
 **Key techniques:**
 
@@ -156,7 +182,8 @@ Platforms that return 200 but no real profile:
 
 ## Gaming Platform OSINT / MMO Character Lookup (CSAW CTF 2016)
 
-CTF OSINT challenges may require looking up game characters, guilds, or profiles across MMO platforms.
+CTF OSINT challenges may require looking up game characters, guilds, or profiles
+across MMO platforms.
 
 ```text
 # World of Warcraft character/guild lookup:
@@ -185,7 +212,10 @@ CTF OSINT challenges may require looking up game characters, guilds, or profiles
 # 5. Cross-reference with other OSINT findings
 ```
 
-**Key insight:** Gaming profiles are often overlooked in OSINT but contain rich metadata (play times, real names, linked accounts, server regions). Guild/clan trackers index public game APIs and cache historical data. Character names are frequently reused across platforms.
+**Key insight:** Gaming profiles are often overlooked in OSINT but contain rich
+metadata (play times, real names, linked accounts, server regions). Guild/clan
+trackers index public game APIs and cache historical data. Character names are
+frequently reused across platforms.
 
 ---
 
@@ -196,7 +226,8 @@ CTF OSINT challenges may require looking up game characters, guilds, or profiles
 1. Start image with hidden EXIF/metadata -> extract username
 2. Username enumeration (Sherlock/WhatsMyName) across platforms
 3. Find profile on platform X with clues pointing to platform Y
-4. Flag hidden on the final platform (Spotify bio, BlueSky post, Tumblr avatar, etc.)
+4. Flag hidden on the final platform (Spotify bio, BlueSky post, Tumblr avatar,
+   etc.)
 
 **Platform-specific flag locations:**
 
@@ -216,12 +247,16 @@ CTF OSINT challenges may require looking up game characters, guilds, or profiles
 
 ## Unicode Homoglyph Steganography on BlueSky (MetaCTF 2026)
 
-**Pattern (Skybound Secrets):** Flag hidden in a Bluesky post using Unicode homoglyph steganography — visually identical characters from different Unicode blocks encode binary data.
+**Pattern (Skybound Secrets):** Flag hidden in a Bluesky post using Unicode
+homoglyph steganography — visually identical characters from different Unicode
+blocks encode binary data.
 
 **Detection:**
 
-- Post text looks normal but character-by-character analysis reveals non-ASCII codepoints
-- Characters from Cyrillic (`а` U+0430 vs `a` U+0061), Greek, Armenian, Mathematical Monospace, etc.
+- Post text looks normal but character-by-character analysis reveals non-ASCII
+  codepoints
+- Characters from Cyrillic (`а` U+0430 vs `a` U+0061), Greek, Armenian,
+  Mathematical Monospace, etc.
 - Each character encodes 1 bit: ASCII = 0, homoglyph = 1
 
 **Bluesky API search workflow:**
@@ -280,40 +315,52 @@ def decode_homoglyph_stego(text):
 **Key lessons:**
 
 - Check ALL replies to official CTF posts, not just the main post
-- Platform auto-formatting (smart quotes `'` → `'`) must be excluded from bit encoding
-- Hints like "hype comes with its own secrets" suggest steganography in the social media posts themselves
+- Platform auto-formatting (smart quotes `'` → `'`) must be excluded from bit
+  encoding
+- Hints like "hype comes with its own secrets" suggest steganography in the
+  social media posts themselves
 - Bluesky public API requires no authentication — use `public.api.bsky.app`
 
 ---
 
 ## Strava Fitness Route OSINT (MidnightCTF 2026)
 
-**Pattern (Where was Chine):** Target's physical location identified through fitness tracking data. Username discovered on Twitter → alias found in GitHub code → alias searched on Strava → running route endpoint reveals location.
+**Pattern (Where was Chine):** Target's physical location identified through
+fitness tracking data. Username discovered on Twitter → alias found in GitHub
+code → alias searched on Strava → running route endpoint reveals location.
 
 **Strava public data exposure:**
 
 - Public athlete profiles: `https://www.strava.com/athletes/<id>`
 - Activity maps show GPS routes with start/end points
-- Even "privacy zones" can be circumvented by analyzing route shapes outside the zone
+- Even "privacy zones" can be circumvented by analyzing route shapes outside the
+  zone
 - Segment leaderboards reveal athlete locations without following them
 
 **Location extraction workflow:**
 
-1. Find target's Strava profile via username enumeration (Whatsmyname, Osint Industries)
+1. Find target's Strava profile via username enumeration (Whatsmyname, Osint
+   Industries)
 2. Check public activities for GPS route maps
 3. Identify route start/end points or frequent locations
 4. Search the endpoint location on Google Maps
-5. Verify with Google Maps user-submitted photos (see [geolocation-and-media.md](geolocation-and-media.md#google-maps-crowd-sourced-photo-verification-midnightctf-2026))
+5. Verify with Google Maps user-submitted photos (see
+   [geolocation-and-media.md](geolocation-and-media.md#google-maps-crowd-sourced-photo-verification-midnightctf-2026))
 
-**Key insight:** Fitness apps are high-value OSINT targets because users rarely restrict activity visibility. A single public run reveals home/work neighborhoods. Cross-reference GPS endpoints with Google Maps to identify specific parks, buildings, or landmarks.
+**Key insight:** Fitness apps are high-value OSINT targets because users rarely
+restrict activity visibility. A single public run reveals home/work
+neighborhoods. Cross-reference GPS endpoints with Google Maps to identify
+specific parks, buildings, or landmarks.
 
-**Detection:** Challenge mentions exercise, running, cycling, fitness, GPS, or health tracking. Target persona has an active/athletic profile.
+**Detection:** Challenge mentions exercise, running, cycling, fitness, GPS, or
+health tracking. Target persona has an active/athletic profile.
 
 ---
 
 ## Discord API Enumeration
 
-**Pattern (Insanity 1 & 2, 0xFun 2026):** Flags hidden in Discord server metadata not visible in normal UI.
+**Pattern (Insanity 1 & 2, 0xFun 2026):** Flags hidden in Discord server
+metadata not visible in normal UI.
 
 **Hiding spots:**
 
@@ -333,4 +380,5 @@ curl -H "Authorization: $TOKEN" "https://discord.com/api/v10/guilds/GUILD_ID/emo
 curl -H "Authorization: $TOKEN" "https://discord.com/api/v10/guilds/GUILD_ID/messages/search?content=flag"
 ```
 
-**Animated emoji:** Download GIF, extract frames -- hidden data in brief frames invisible at normal speed.
+**Animated emoji:** Download GIF, extract frames -- hidden data in brief frames
+invisible at normal speed.

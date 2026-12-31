@@ -2,7 +2,10 @@
 
 ## Overview
 
-Beyond basic boolean flipping and role manipulation, advanced response tampering targets pagination limits, error responses, client-side validation, WebSocket messages, redirect chains, and debug interfaces. Key principle: any data server sends that influences client behavior is a tampering target.
+Beyond basic boolean flipping and role manipulation, advanced response tampering
+targets pagination limits, error responses, client-side validation, WebSocket
+messages, redirect chains, and debug interfaces. Key principle: any data server
+sends that influences client behavior is a tampering target.
 
 ## Pagination Limit Manipulation
 
@@ -30,11 +33,13 @@ GET /api/users?page=1&limit=-1
 GET /api/users?page=1&pageSize=999999
 ```
 
-If server returns more data than UI intended: data exposure issue (server trusts client-specified pagination).
+If server returns more data than UI intended: data exposure issue (server trusts
+client-specified pagination).
 
 ## Error-to-Success Conversion
 
-Changing error responses to success reveals what happens when client believes operation succeeded:
+Changing error responses to success reveals what happens when client believes
+operation succeeded:
 
 | Match | Replace | Discovery |
 | ------- | --------- | ----------- |
@@ -58,7 +63,8 @@ Some APIs return errors with partial data:
 }
 ```
 
-Changing `"error": true` to `"error": false` causes client to process `data` field, revealing URLs and data sent but hidden by error state.
+Changing `"error": true` to `"error": false` causes client to process `data`
+field, revealing URLs and data sent but hidden by error state.
 
 ## Client-Side Validation Removal
 
@@ -75,7 +81,8 @@ Changing `"error": true` to `"error": false` causes client to process `data` fie
 
 Match & replace: `<script src="/js/validation.js"></script>` → (empty string)
 
-Allows submitting forms with arbitrary data, bypassing client-side length limits, format checks, character restrictions.
+Allows submitting forms with arbitrary data, bypassing client-side length
+limits, format checks, character restrictions.
 
 ### API Response Validation Rules
 
@@ -117,7 +124,8 @@ Then test if server enforces limits independently.
 {"type": "permissions", "data": {"canModerate": true, "canBan": true}}
 ```
 
-Client may enable moderation UI. Test if server validates permissions when moderation actions submitted.
+Client may enable moderation UI. Test if server validates permissions when
+moderation actions submitted.
 
 ### Message Type Manipulation
 
@@ -133,7 +141,8 @@ Client may enable moderation UI. Test if server validates permissions when moder
 1. Enable `302 → 200` rule
 2. Follow login/logout/OAuth flow
 3. At each redirect step, inspect response body and headers
-4. Look for tokens, session IDs, state parameters in redirect URLs and response bodies
+4. Look for tokens, session IDs, state parameters in redirect URLs and response
+   bodies
 5. Disable rule and replay flow to understand complete chain
 
 ### OAuth Token in Redirect
@@ -175,15 +184,22 @@ Caido handles transport-level tampering. For DOM-level manipulation:
 1. **Caido:** Tamper API responses before browser receives them
 2. **DevTools Console:** Modify in-memory JavaScript state after page loads
 3. **DevTools Network:** Modify and replay individual requests
-4. **DevTools Application:** Modify localStorage, sessionStorage, cookies directly
+4. **DevTools Application:** Modify localStorage, sessionStorage, cookies
+   directly
 
-**Combined workflow:** Caido flips feature flag in API response → DevTools inspects newly rendered component's event handlers and identifies API calls it makes.
+**Combined workflow:** Caido flips feature flag in API response → DevTools
+inspects newly rendered component's event handlers and identifies API calls it
+makes.
 
 ## Key Takeaways
 
-- Every field in API response influencing client behavior is tampering target — not just booleans and roles
-- Error responses often contain partial data client normally hides — converting errors to success reveals it
+- Every field in API response influencing client behavior is tampering target —
+  not just booleans and roles
+- Error responses often contain partial data client normally hides — converting
+  errors to success reveals it
 - Client-specified pagination limits are common server-side enforcement gap
 - WebSocket messages carrying permission data enable real-time UI manipulation
-- Redirect interception essential for OAuth/SSO testing — tokens visible in intermediate responses
-- Caido (transport-level) + DevTools (DOM-level) provides full tampering surface coverage
+- Redirect interception essential for OAuth/SSO testing — tokens visible in
+  intermediate responses
+- Caido (transport-level) + DevTools (DOM-level) provides full tampering surface
+  coverage

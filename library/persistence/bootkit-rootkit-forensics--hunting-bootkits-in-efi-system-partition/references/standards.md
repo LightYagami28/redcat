@@ -14,9 +14,14 @@
 
 ## Supporting References
 
-- Eclypsium — "Enhanced Threat Detection: Bootloaders, Bootkits, and Secure Boot": <https://eclypsium.com/blog/threat-detection-bootloaders-bootkits-secureboot/>
-- Eclypsium — "Bootkitty and Linux Bootkits": <https://eclypsium.com/blog/bootkitty-linux-bootkit/>
-- ESET — "UEFI threats moving to the ESP: Introducing ESPecter bootkit": <https://www.welivesecurity.com/2021/10/05/uefi-threats-moving-esp-introducing-especter-bootkit/>
-- Rapid7 — "How To Hunt For UEFI Malware Using Velociraptor": <https://www.rapid7.com/blog/post/2024/02/29/how-to-hunt-for-uefi-malware-using-velociraptor/>
+- Eclypsium — "Enhanced Threat Detection: Bootloaders, Bootkits, and Secure
+  Boot":
+  <https://eclypsium.com/blog/threat-detection-bootloaders-bootkits-secureboot/>
+- Eclypsium — "Bootkitty and Linux Bootkits":
+  <https://eclypsium.com/blog/bootkitty-linux-bootkit/>
+- ESET — "UEFI threats moving to the ESP: Introducing ESPecter bootkit":
+  <https://www.welivesecurity.com/2021/10/05/uefi-threats-moving-esp-introducing-especter-bootkit/>
+- Rapid7 — "How To Hunt For UEFI Malware Using Velociraptor":
+  <https://www.rapid7.com/blog/post/2024/02/29/how-to-hunt-for-uefi-malware-using-velociraptor/>
 - NSA — "UEFI Secure Boot Customization" guidance
 - UEFI Specification — EFI System Partition layout (`\EFI\` directory structure)
