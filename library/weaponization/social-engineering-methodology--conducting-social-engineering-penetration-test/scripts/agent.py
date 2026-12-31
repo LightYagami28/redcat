@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Social engineering penetration test management agent using GoPhish API."""
 
+import os
 import json
 import sys
 import argparse
 from datetime import datetime
+VERIFY_TLS = os.environ.get("REDCAT_VERIFY_TLS", "true").lower() not in ("0", "false", "no")
 
 try:
     import requests
@@ -22,13 +24,13 @@ class GoPhishClient:
         self.headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
 
     def _get(self, endpoint):
-        resp = requests.get(f"{self.base_url}/api/{endpoint}", headers=self.headers, verify=False, timeout=30)
+        resp = requests.get(f"{self.base_url}/api/{endpoint}", headers=self.headers, verify=VERIFY_TLS, timeout=30)
         resp.raise_for_status()
         return resp.json()
 
     def _post(self, endpoint, data):
         resp = requests.post(f"{self.base_url}/api/{endpoint}", headers=self.headers,
-                             json=data, verify=False, timeout=30)
+                             json=data, verify=VERIFY_TLS, timeout=30)
         resp.raise_for_status()
         return resp.json()
 

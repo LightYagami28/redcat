@@ -7,6 +7,7 @@ missing authentication, excessive data exposure, and rate limiting gaps.
 Repository: https://github.com/Masriyan/Claude-Code-CyberSecurity-Skill
 """
 
+import os
 import argparse
 import json
 import logging
@@ -15,6 +16,7 @@ import sys
 import time
 from typing import Any, Dict, List, Optional
 from urllib.parse import urljoin, urlparse
+VERIFY_TLS = os.environ.get("REDCAT_VERIFY_TLS", "true").lower() not in ("0", "false", "no")
 
 try:
     import requests
@@ -93,7 +95,7 @@ class APISecurityTester:
             resp = requests.request(
                 method, url, headers=req_headers,
                 json=data, params=params,
-                timeout=self.timeout, verify=False, allow_redirects=False
+                timeout=self.timeout, verify=VERIFY_TLS, allow_redirects=False
             )
             return resp
         except requests.exceptions.ConnectionError:

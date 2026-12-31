@@ -3,8 +3,10 @@
    Battle-tested on 7 deep targets across Wave7 recon.
    Usage: python3 scan_js.py <url_or_file>"""
 
+import os
 import sys, re, os, requests
 from urllib.parse import urljoin
+VERIFY_TLS = os.environ.get("REDCAT_VERIFY_TLS", "true").lower() not in ("0", "false", "no")
 
 requests.packages.urllib3.disable_warnings()
 
@@ -60,7 +62,7 @@ def main():
         r = requests.get(source, headers={
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/125.0.0.0 Safari/537.36",
             "Accept": "text/html,application/xhtml+xml,*/*"
-        }, timeout=20, verify=False)
+        }, timeout=20, verify=VERIFY_TLS)
 
         if r.status_code == 200:
             html = r.text
@@ -77,7 +79,7 @@ def main():
                 try:
                     jr = requests.get(js_url, headers={
                         "User-Agent": "Mozilla/5.0 ...",
-                    }, timeout=15, verify=False)
+                    }, timeout=15, verify=VERIFY_TLS)
                     if jr.status_code == 200 and len(jr.text) > 50:
                         label = js_url.split('/')[-1][:40]
                         findings = scan_js(jr.text, label)
