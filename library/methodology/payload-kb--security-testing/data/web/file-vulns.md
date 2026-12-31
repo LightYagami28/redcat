@@ -4,7 +4,7 @@
 
 ### 基础绕过
 
-```
+```text
 Content-Type: image/jpeg
 filename: shell.php
 ```

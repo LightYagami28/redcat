@@ -2,7 +2,7 @@
 
 ## Workflow 1: Standalone APK Assessment
 
-```
+```text
 [Obtain APK] --> [Deploy MobSF Docker] --> [Upload via API] --> [Run Static Scan]
      |                                                               |
      v                                                               v

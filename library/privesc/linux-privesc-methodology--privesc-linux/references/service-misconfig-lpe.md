@@ -160,7 +160,7 @@ level: high
 ```
 
 **auditd:**
-```
+```text
 -a always,exit -F arch=b64 -S mount -k mount_event            # catch mounts missing nosuid
 -w /etc/passwd  -p wa -k passwd_change
 -w /etc/shadow  -p wa -k shadow_change

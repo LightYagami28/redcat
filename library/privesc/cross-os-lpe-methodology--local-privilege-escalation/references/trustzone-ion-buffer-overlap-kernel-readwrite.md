@@ -23,7 +23,7 @@ ls /vendor/lib64/mediadrm/ | grep widevine
 
 ### 2. Allocate ION Buffers
 
-```
+```text
 - 1x qsecom heap buffer (contiguous, 32-bit phys addr, after kernel in physical memory)
 - 1x system heap buffer (0x2000 bytes → non-contiguous, produces 2 scatter-gather entries)
 - Spray system heap buffers until one fits in 32 bits

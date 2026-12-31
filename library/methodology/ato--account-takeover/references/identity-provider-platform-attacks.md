@@ -61,7 +61,7 @@ Okta SMS/email delivery lacks tenant isolation. Messaging validates only that te
 
 Messages delivered from official Okta SMS/email service, appear in victim's existing message thread with Okta — no cross-tenant forensic indicators visible to end user.
 
-```
+```text
 Step 1: Register free Okta developer account at developer.okta.com
 
 Step 2: Customize SMS/email templates to match target organization

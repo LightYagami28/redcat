@@ -9,7 +9,7 @@ Auth tokens for out-of-band delivery (email, SMS) returned in HTTP response body
 ## Indicators of Vulnerability
 
 **JSON field names commonly leaking tokens:**
-```
+```text
 token, reset_token, auth_token, resetToken, verification_token,
 activation_link, key, code, otp, verificationUrl, confirm_url,
 verify_link, link, url, hash

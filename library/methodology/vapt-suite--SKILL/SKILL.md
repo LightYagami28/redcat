@@ -62,7 +62,7 @@ Always pass `--mode` and other flags through to the sub-skill.
 3. If the target is already authorized → proceed
 4. If NOT authorized → prompt the user:
 
-```
+```sql
 VAPT Authorization Required
 ============================
 Target: {{domain}}

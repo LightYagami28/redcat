@@ -306,7 +306,7 @@ python2 proxy.py -u http://TARGET/conn.php -l 4444 -r 3389 -a INTERNAL_IP
 
 ## 11. DECISION TREE
 
-```
+```text
 Compromised host — need to reach internal network
 │
 ├── Can install tools on pivot?

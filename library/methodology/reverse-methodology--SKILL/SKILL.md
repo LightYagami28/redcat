@@ -34,7 +34,7 @@ description: >-
 
 ### 1.1 Structural Indicators
 
-```
+```text
 VM Architecture Components:
 ┌─────────────────────────────────┐
 │  Bytecode Program (data section)│

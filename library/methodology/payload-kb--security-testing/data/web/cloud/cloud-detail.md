@@ -4,7 +4,7 @@
 
 ### 元数据服务
 
-```
+```markdown
 # 基础信息
 http://169.254.169.254/latest/meta-data/
 http://169.254.169.254/latest/user-data/

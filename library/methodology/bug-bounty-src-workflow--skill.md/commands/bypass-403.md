@@ -9,7 +9,7 @@ and method tampering — the standard battery from disclosed reports.
 
 ## Usage
 
-```
+```text
 /bypass-403 https://target.com/admin
 /bypass-403 -l recon/target.com/live/status_403.txt
 ```

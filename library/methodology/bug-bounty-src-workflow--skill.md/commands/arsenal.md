@@ -8,7 +8,7 @@ Inspect the external tool inventory used by this plugin.
 
 ## Usage
 
-```
+```text
 /arsenal                       # full status table (installed vs missing)
 /arsenal nuclei                # show install hint for a single tool
 ```

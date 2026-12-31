@@ -93,7 +93,7 @@ Validate that the incident is ransomware and determine the variant:
 - Determine the ransomware deployment method from EDR/SIEM logs
 - Identify the ransomware group (e.g., LockBit, BlackCat/ALPHV, Royal, Akira, Play)
 
-```
+```text
 Ransomware Identification:
 ━━━━━━━━━━━━━━━━━━━━━━━━━
 Variant:          LockBit 3.0 (Black)

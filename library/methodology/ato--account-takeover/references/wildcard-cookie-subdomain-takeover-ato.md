@@ -59,7 +59,7 @@ Set-Cookie: authtoken=<token>; Domain=.target.example.com; Path=/; Secure; HttpO
 ```
 
 **Attacker's server log:**
-```
+```http
 GET /x.gif HTTP/1.1
 Host: compromised-subdomain.target.example.com
 Cookie: authtoken=<victim_authtoken>    ← wildcard cookie sent automatically

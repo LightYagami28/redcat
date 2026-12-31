@@ -33,7 +33,7 @@ The Teamserver loads plugins via `plugin.Open()`, calls `InitPlugin`, registers 
 
 ### File structure
 
-```
+```text
 <name>_agent/
 ├── config.yaml          # extender_type: "agent"
 ├── ax_config.axs        # AxScript UI + command definitions

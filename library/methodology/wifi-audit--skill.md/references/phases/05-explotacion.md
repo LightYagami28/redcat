@@ -301,7 +301,7 @@ python3 wacker.py --wordlist top_wifi.txt \
 
 ## 6.8 Chaining — Ejemplo Completo
 
-```
+```text
 1. wash → WPS activo en AP corporativo
 2. reaver Pixie Dust → PSK en 7 segundos
 3. Conectar con PSK obtenida

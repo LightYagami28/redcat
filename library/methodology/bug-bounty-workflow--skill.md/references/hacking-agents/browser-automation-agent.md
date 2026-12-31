@@ -314,7 +314,7 @@ const { chromium } = require('playwright');
 
 Add to FINDINGs:
 
-```
+```text
 automation_tool: Playwright
 browser: chromium | firefox | webkit
 contexts_used: <number of isolated browser contexts>

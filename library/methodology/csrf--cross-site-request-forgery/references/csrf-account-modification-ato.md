@@ -82,7 +82,7 @@ Application requires current password confirmation to *update* existing security
 
 ### Vulnerability Chain
 
-```
+```text
 CSRF token bypassable (removable)
   + First-time Q&A endpoint requires no current password
   + Forgot password accepts security Q&A as reset factor

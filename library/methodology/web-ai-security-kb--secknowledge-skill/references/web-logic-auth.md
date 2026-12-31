@@ -20,7 +20,7 @@
 
 **高频场景与利用方式**:
 
-```
+```text
 场景1: ID遍历——自增ID导致可预测
 GET /address/edit/?addid=100001  → 自己的地址
 GET /address/edit/?addid=100002  → 他人的地址(越权)

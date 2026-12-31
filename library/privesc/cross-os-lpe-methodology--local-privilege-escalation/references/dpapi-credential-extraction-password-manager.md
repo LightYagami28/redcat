@@ -14,7 +14,7 @@ Password managers w/ Windows Hello biometric unlock may store vault's derived ke
 
 ## Key Hierarchy
 
-```
+```text
 Master password → derived key (= biometric key when Windows Hello enabled)
 → account encryption key (cryptoSymmetricKey)
 → private key + organizational keys

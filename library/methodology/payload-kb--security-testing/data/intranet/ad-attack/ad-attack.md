@@ -65,6 +65,6 @@ secretsdump.py domain/user:password@dc_ip
 
 ### 信任关系利用
 
-```
+```text
 mimikatz::lsadump::dcsync
 ```

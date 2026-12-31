@@ -31,7 +31,7 @@ Before going deep, consider loading:
 
 ### How Pinning Works
 
-```
+```text
 TLS Handshake
 │
 ├── Server presents certificate chain

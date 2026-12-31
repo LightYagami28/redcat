@@ -8,7 +8,7 @@ Targeted nuclei scan of the `cve/` template directory plus optional log4j-scan.
 
 ## Usage
 
-```
+```text
 /scan-cves https://target.com
 /scan-cves --recon recon/target.com
 /scan-cves --year 2024 recon/target.com/live/urls.txt

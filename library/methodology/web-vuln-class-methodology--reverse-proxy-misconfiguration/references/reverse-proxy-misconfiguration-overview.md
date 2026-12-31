@@ -20,7 +20,7 @@ Headers are regular HTTP headers — clients can set or override when proxies do
 
 **X-Forwarded-For** — originating client IP through proxy chain:
 
-```
+```text
 X-Forwarded-For: 2.21.213.225, 104.16.148.244, 184.25.37.3
 ```
 

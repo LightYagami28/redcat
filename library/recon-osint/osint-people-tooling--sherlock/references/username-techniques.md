@@ -4,7 +4,7 @@
 
 Given: `John Michael Doe`, born 1983, email `jdoe83@company.com`
 
-```
+```markdown
 # Name patterns
 johndoe, john.doe, john_doe, jdoe, j.doe, j_doe
 doejohn, doe.john, doe_john

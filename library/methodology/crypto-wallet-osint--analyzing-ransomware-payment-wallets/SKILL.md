@@ -81,7 +81,7 @@ mitre_f3:
 
 Parse the ransom note to identify the payment address(es):
 
-```
+```text
 Common address formats:
   Bitcoin (P2PKH):   1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa  (starts with 1)
   Bitcoin (P2SH):    3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy  (starts with 3)

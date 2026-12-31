@@ -10,7 +10,7 @@ user-invocable: true
 
 A systematic methodology for discovering genuine, novel, exploitable vulnerabilities. Distilled from 88,636 real-world vulnerability cases (WooYun archive 2010-2016) and hardened against false-positive patterns observed in production assessments.
 
-```
+```text
 Core Principle:
   Vulnerability = Developer Assumption XOR Attacker Input -> Unexpected State
 

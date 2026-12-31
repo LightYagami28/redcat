@@ -61,7 +61,7 @@ Docker uses Linux namespaces for isolation:
 Capabilities provide fine-grained privilege control. When a container starts, Docker drops sensitive capabilities by default.
 
 **Remaining capabilities by default**:
-```
+```text
 cap_chown,cap_dac_override,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_net_bind_service,cap_net_raw,cap_sys_chroot,cap_mknod,cap_audit_write,cap_setfcap
 ```
 

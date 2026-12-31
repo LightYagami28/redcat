@@ -126,7 +126,7 @@ Inject custom assembly code to modify program behavior.
 
 ### Template Structure
 
-```
+```text
 [ENABLE]
 originalcode:
   ; Original instructions here

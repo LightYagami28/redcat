@@ -37,7 +37,7 @@ Structured field value SHOULD NOT be used as replacement for existing field defi
 
 Ordered array of zero or more members, each of which is Item or Inner List.
 
-```
+```text
 sf-list       = list-member *( OWS "," OWS list-member )
 list-member   = sf-item / inner-list
 ```

@@ -43,7 +43,7 @@ whenever you notice you already know the answer.
 
 ## Template
 
-```
+```sql
 Objective question:
 Date / analyst:
 

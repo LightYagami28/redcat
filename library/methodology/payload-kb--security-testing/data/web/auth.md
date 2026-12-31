@@ -4,7 +4,7 @@
 
 ### SQL注入绕过
 
-```
+```text
 admin'--
 admin' or '1'='1
 ```

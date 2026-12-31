@@ -238,7 +238,7 @@ Combine process creation times, network connections, and handle timestamps
 to build a memory-only timeline. This timeline captures events that never
 touched disk.
 
-```
+```text
 UTC Timestamp        | Artifact        | Detail                          | PID
 2026-07-10 02:14:02  | Process create  | cmd.exe via explorer.exe        | 4812
 2026-07-10 02:14:08  | Process create  | powershell.exe via cmd.exe      | 5104

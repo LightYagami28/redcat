@@ -67,7 +67,7 @@ Every variation and what it implies:
    than panning around. This is the step most people skip and the one that most
    often works.
 
-```
+```text
 [out:json][timeout:90];
 area["ISO3166-1"="RO"]->.a;
 nwr["man_made"="water_tower"](area.a)->.t;

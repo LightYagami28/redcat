@@ -13,7 +13,7 @@ surfaces changes through the dashboard.
 
 ## Architecture
 
-```
+```text
 ┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
 │  crt.sh API     │     │  subfinder       │     │  katana         │
 │  (subdomains)   │────▶│  (subdomains)    │────▶│  (JS discovery) │

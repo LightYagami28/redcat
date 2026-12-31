@@ -16,7 +16,7 @@ Directory traversal vulnerability exploited through archive file extraction. Att
 
 ### Malicious Archive Structure
 
-```
+```text
 malicious.zip
   ├── ../../../../etc/passwd
   ├── ../../../../usr/local/bin/malicious_script.sh

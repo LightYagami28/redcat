@@ -17,7 +17,7 @@ vulncheck rule suricata --table      # tabular
 ```
 
 **Example Snort output (text mode):**
-```
+```text
 alert tcp any any -> any any (
   msg:"VULNCHECK CVE-2021-36260 Hikvision IP Camera Exploit Attempt";
   flow:to_server;

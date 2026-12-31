@@ -42,7 +42,7 @@ The Data Protection API (DPAPI) encrypts data using keys derived from user crede
 ### Key Storage Locations
 
 **User master keys:**
-```
+```text
 C:\Users\<username>\AppData\Roaming\Microsoft\Protect\<SID>\<GUID>
 C:\Users\<username>\AppData\Local\Microsoft\Protect\<SID>\<GUID>
 ```

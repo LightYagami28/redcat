@@ -38,7 +38,7 @@ Ctrl+a z     # zoom panel
 
 ## Layout 1: Reconocimiento Pasivo
 
-```
+```text
 ┌──────────────────────────┬──────────────────────────┐
 │   airodump-ng (escaneo)  │   kismet (monitoreo)     │
 ├──────────────────────────┴──────────────────────────┤

@@ -59,7 +59,7 @@ security-scan が出力するJSON形式を入力として受け取る。
 
 生成されるファイルは `tests/security/` ディレクトリに出力される。
 
-```
+```text
 <target-project>/
 └── tests/
     └── security/

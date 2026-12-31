@@ -23,7 +23,7 @@ The separation moves are the primary procedure. The 40 Inventive Principles are 
 
 Decision flow:
 
-```
+```text
 Two requirements seem mutually exclusive?
   → Yes → NAME THE CONTRADICTION, TRY SEPARATION
   → No → About to accept a trade-off curve compromise?

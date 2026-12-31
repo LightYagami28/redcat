@@ -22,7 +22,7 @@ When given a serial number, follow this process:
 
 Apple devices post-2010 use 12-character serial numbers:
 
-```
+```text
 [1-3] [4-5] [6-8] [9-12]
   │      │      │      │
   │      │      │      └─ Model number

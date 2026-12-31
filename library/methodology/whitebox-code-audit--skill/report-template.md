@@ -57,7 +57,7 @@ This section must contain real, runnable exploit code. No pseudocode. No theoret
 
 [Provide the actual exploit. This is the malicious input, crafted request, exploit script, or attack program that triggers the vulnerability. It must be complete and runnable.]
 
-```
+```text
 [The actual exploit code, payload, crafted input file, or attack script]
 ```
 

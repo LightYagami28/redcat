@@ -75,7 +75,7 @@ tcpdump -i eth0 'port 4444 or port 8080 or port 1337' -w suspicious.pcap
 
 ### Wireshark Display Filters
 
-```
+```markdown
 # HTTP traffic
 http
 

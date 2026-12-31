@@ -17,7 +17,7 @@ This skill covers WHEN to use credential attack, HOW to chain the 4 commands, an
 
 Credential attack is a **parallel branch** to `/hunt`, not a replacement. Both come after `/recon`:
 
-```
+```text
 /recon ──┬──▶ /hunt (web vuln scan)         ──┐
          │                                     ├──▶ /validate ──▶ /report
          └──▶ /wordlist-gen → ... → /spray  ──┘

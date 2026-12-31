@@ -27,7 +27,7 @@ Restart Claude Code (or start a new session) and the skill will be available.
 
 Invoke it directly, or just ask naturally and Claude Code will pick it up when the request fits:
 
-```
+```text
 /osint-recon acme-vendor.com — checking their security posture before we sign an integration
 ```
 

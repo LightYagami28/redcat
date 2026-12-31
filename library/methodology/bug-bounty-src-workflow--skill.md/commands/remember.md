@@ -16,7 +16,7 @@ Save a finding or successful pattern to persistent hunt memory.
 
 ## Usage
 
-```
+```text
 /remember                    # after finding something
 /remember --from-validate    # explicitly pull from last /validate
 ```

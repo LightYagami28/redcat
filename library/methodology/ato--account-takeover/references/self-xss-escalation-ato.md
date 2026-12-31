@@ -30,7 +30,7 @@ Core pattern: force victim into attacker's session → execute attacker's payloa
 
 ### Chain Summary
 
-```
+```text
 Login CSRF → victim enters attacker session → XSS fires → CSRF token stolen
 → victim returns to own session → stolen token still valid → email change → ATO
 ```

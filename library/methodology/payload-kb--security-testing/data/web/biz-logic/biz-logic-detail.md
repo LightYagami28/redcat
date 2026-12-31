@@ -4,7 +4,7 @@
 
 ### 水平越权
 
-```
+```markdown
 # 访问其他用户数据
 GET /api/users/1 -> GET /api/users/2
 GET /api/orders?user_id=1 -> user_id=2

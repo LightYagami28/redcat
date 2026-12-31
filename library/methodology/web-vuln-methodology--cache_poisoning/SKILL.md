@@ -21,7 +21,7 @@ metadata:
 
 ### Response Headers
 
-```
+```text
 Cache Hit Indicators:
   X-Cache: HIT / hit / Hit from cloudfront
   X-Cache-Status: HIT

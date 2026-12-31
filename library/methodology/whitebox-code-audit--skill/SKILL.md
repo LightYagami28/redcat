@@ -53,7 +53,7 @@ Every engagement follows this pipeline. No steps are optional.
 
 Before anything else, characterize the target:
 
-```
+```text
 Identify:
 ├── Primary language(s)
 ├── Framework / runtime

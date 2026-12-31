@@ -54,7 +54,7 @@ Operators: `__startswith`, `__contains`, `__regex`, `__gt`, `__lt`
 
 ### Prisma Relational Filtering
 
-```
+```text
 filter[createdBy][resetToken][startsWith]=06
 ```
 

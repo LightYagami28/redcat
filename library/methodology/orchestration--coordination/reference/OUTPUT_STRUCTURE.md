@@ -2,7 +2,7 @@
 
 `OUTPUT_DIR` = `YYMMDD_hhmmss_<target>/`. Created at engagement start.
 
-```
+```text
 OUTPUT_DIR/
 ├── recon/              # Scans, fingerprints
 ├── findings/finding-NNN/  # description.md, poc.py, poc_output.txt, evidence/, evidence/validation/

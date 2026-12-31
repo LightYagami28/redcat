@@ -205,7 +205,7 @@ Auto-start locations (LaunchAgents, Login Items, LoginHooks) — see HackTricks 
 
 ## Engagement Cheatsheet
 
-```
+```text
 [ ] id / sudo -l / csrutil status
 [ ] LaunchDaemons + PrivilegedHelperTools XPC triage
 [ ] Writable paths in ProgramArguments / Homebrew PATH

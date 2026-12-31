@@ -117,7 +117,7 @@ Medusa vs Echidna: Medusa is faster on large contracts due to coverage-guided ex
 
 ### Trail of Bits Audit Methodology
 
-```
+```text
 1. THREAT MODEL FIRST
    - What are the assets? (tokens, governance power, user funds)
    - What are the trust boundaries? (who can call what?)

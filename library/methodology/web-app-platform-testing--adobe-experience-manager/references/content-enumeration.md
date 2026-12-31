@@ -6,7 +6,7 @@ Once a path-reachability primitive exists (direct, via `listParagraphs` `itemRes
 
 The JCR search interface. Meant for dev/internal use; should never be anonymous-reachable. Returns matching nodes with paths, titles, excerpts. On a bad implementation it might even back a public site search.
 
-```
+```markdown
 # Direct (when ACL/dispatcher allow):
 https://target/bin/querybuilder.json?path=/content&type=cq:Page&p.limit=100
 

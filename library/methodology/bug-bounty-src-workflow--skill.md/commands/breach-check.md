@@ -8,7 +8,7 @@ Rank a password wordlist by HaveIBeenPwned breach count. Used between `/wordlist
 
 ## Usage
 
-```
+```text
 /breach-check recon/target.com/wordlists/ranked.txt
 /breach-check ranked.txt --with-counts                              # also dump TSV
 /breach-check ranked.txt --max-count 1000000                        # drop generic passwords (>1M)

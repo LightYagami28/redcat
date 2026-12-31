@@ -71,7 +71,7 @@ sherlock john.doe johndoe john_doe j.doe jdoe83 --print-found --timeout 10
 
 Given a real name "John Doe" or email `johndoe83@gmail.com`:
 
-```
+```text
 johndoe, john.doe, john_doe, jdoe, j.doe, johndoe83, jdoe83
 firstname+lastname, firstnamelastname, last.first
 Add: year of birth, numbers 1/2/_, common suffixes (_real, _official)

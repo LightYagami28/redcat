@@ -8,7 +8,7 @@ Methodology for identifying cryptographic algorithms, locating key material, ass
 
 Modern ransomware universally applies hybrid encryption. Understanding the model tells you what to look for before touching a disassembler.
 
-```
+```text
 1. Random AES key + IV generated per file (or per session)
 2. File content encrypted with AES (CBC/CTR/GCM) or ChaCha20/Salsa20
 3. Per-file AES key encrypted with attacker's RSA or Curve25519 public key

@@ -4,7 +4,7 @@ Common service names for Prometheus deployments in Kubernetes. Try in order.
 
 ## kube-prometheus-stack (Helm default)
 
-```
+```text
 prometheus-kube-prometheus-prometheus.<namespace>.svc.cluster.local
 ```
 

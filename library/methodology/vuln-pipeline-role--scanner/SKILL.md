@@ -35,7 +35,7 @@ and hand back to the orchestrator.
 
 ## Workflow
 
-```
+```text
 1. ls -la /workspace/target                    # sanity-check scope
 2. find /workspace/target -type f | wc -l      # size estimate
 3. scan_shard(root, 0, N), ..., scan_shard(root, N-1, N)   # parallel

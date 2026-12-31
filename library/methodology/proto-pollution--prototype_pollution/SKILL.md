@@ -71,7 +71,7 @@ Object.assign(target, req.body);
 
 ### URL Parameter Pollution
 
-```
+```text
 https://target.com/page?__proto__[isAdmin]=true
 https://target.com/page?constructor[prototype][isAdmin]=true
 ```

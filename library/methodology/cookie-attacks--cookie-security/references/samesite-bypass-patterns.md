@@ -29,7 +29,7 @@ Trigger fresh cookie: force re-auth via cookie jar overflow or session expiry, d
 
 Frameworks support HTTP method override → GET treated as POST server-side. Lax allows cross-site top-level GET w/ cookies.
 
-```
+```sql
 _method=POST (Rails, Laravel, Flask)
 X-HTTP-Method-Override: POST (header)
 ?_method=DELETE (RESTful frameworks)

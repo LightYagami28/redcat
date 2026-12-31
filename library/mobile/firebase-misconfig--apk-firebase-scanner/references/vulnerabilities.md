@@ -177,7 +177,7 @@ Common mistakes:
 ## 12. API KEY EXPOSURE AND MISUSE
 
 Extraction locations:
-```
+```text
 google-services.json          → client[].api_key[].current_key
 res/values/strings.xml        → google_api_key, firebase_api_key
 assets/*.json                 → apiKey, api_key

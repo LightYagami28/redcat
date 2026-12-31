@@ -101,7 +101,7 @@ Two modes: policy drafting (produce a new policy) or policy review (assess an ex
 
 **Review mode**:
 
-```
+```sql
 Policy review — <policy name + version>
 Owner: <...> | Last review: <date> | Next review: <date>
 

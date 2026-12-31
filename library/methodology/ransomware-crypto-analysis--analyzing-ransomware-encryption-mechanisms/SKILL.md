@@ -101,7 +101,7 @@ for entry in pe.DIRECTORY_ENTRY_IMPORT:
             print(f"  {entry.dll.decode()} -> {imp.name.decode()}: {crypto_apis[imp.name.decode()]}")
 ```
 
-```
+```text
 Common Ransomware Encryption Schemes:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 AES-256-CBC + RSA-2048:    Most common hybrid scheme (LockBit, REvil, Conti)

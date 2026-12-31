@@ -17,7 +17,7 @@ Live credential spray against an authentication endpoint. **The most dangerous t
 
 ## Usage
 
-```
+```markdown
 # HTTP form (simplest)
 /spray https://target.com/login --mode http-form \
     --users users.txt --passes ranked.txt

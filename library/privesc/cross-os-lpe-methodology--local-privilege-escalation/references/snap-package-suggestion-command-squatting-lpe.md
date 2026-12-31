@@ -16,7 +16,7 @@
 
 ### Step 1: Understand Suggestion Algorithm
 
-```
+```text
 1. User runs: $ some-command (not installed)
 2. Bash calls command_not_found_handle()
 3. Queries: APT database (static) + snap advise-snap --command some-command (live)

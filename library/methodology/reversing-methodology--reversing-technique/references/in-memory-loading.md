@@ -47,7 +47,7 @@ strace -f -e trace=memfd_create,openat,mmap,execve,fexecve ./binary 2>&1 | head 
 
 A typical multi-layer binary:
 
-```
+```text
 Outer ELF (analyzed first)
  ├── Embedded payload blob (encrypted/compressed in .data or .rodata)
  ├── Decrypt/decompress routine

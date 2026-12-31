@@ -20,7 +20,7 @@ Pattern applies to any service where: login/SSO accepts `continue`/`next`/`redir
 
 ### Step 1: ID conditional redirect endpoint
 
-```
+```http
 GET /signin?continue=https://target.example.com/image.png&email=victim@example.com HTTP/1.1
 Host: accounts.target.example.com
 ```

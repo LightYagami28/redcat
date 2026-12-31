@@ -54,7 +54,7 @@ PKCE is architecturally defeated — protects against third party intercepting c
 
 ### Attack Flow
 
-```
+```text
 T+0.0s  Victim visits attacker page
 T+0.2s  Hidden 1x1 iframe loads SSO login (with attacker's codeChallenge)
 T+0.5s  SSO iframe broadcasts readiness: postMessage("...ready...", "*")

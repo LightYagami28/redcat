@@ -66,7 +66,7 @@ Other agents cover web injection, auth, and access control. You own: GraphQL sch
 This pattern appeared 3 times in the top 100 reports, enabling mass PII exfil.
 
 **Attack flow:**
-```
+```text
 1. Run introspection → find user-related types
 2. Query fields without authentication
 3. If sensitive fields (email, PII) returned → missing auth

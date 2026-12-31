@@ -93,7 +93,7 @@ project_dir: D:/PrivateProject/xhs-search-reverse
 
 `xiaohongshu-x-s-search-project.tar.gz` 在本目录, 包含 Phase 0-3 完整侦察 + Phase 4 Step 1 chunk dump 进度 + PyExecJS 桥 + placeholder signer:
 
-```
+```bash
 tar xzf cases/xiaohongshu-x-s-search-project.tar.gz
 cd xhs-search-reverse
 cp config/cookies.example.json config/cookies.json

@@ -2,7 +2,7 @@
 
 ## Google Dorks for Target Discovery
 
-```
+```markdown
 # Find Google-linked profiles
 "@gmail.com" site:linkedin.com "target company"
 "target name" site:google.com/maps/contrib

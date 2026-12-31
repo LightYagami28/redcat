@@ -23,7 +23,7 @@ Solve mobile CTF challenges by classifying the artifact type first, then choosin
 
 ## Operating model
 
-```
+```text
 1. Classify artifact: APK | Android backup (.ab) | IPA | Unity game
 2. Quick-win attempt: strings + grep flag{ on raw artifact
 3. Static analysis path per artifact type

@@ -102,7 +102,7 @@ attribute. Unlikely means edge.
 
 `nodes.csv`
 
-```
+```text
 id,type,label,aliases,first_seen,last_seen,source,grade,notes
 p-0001,Person,A. Kestrel,"Kestrel A.;a.kestrel",2019-04-02,2024-03-11,registry filing 09xxxxxx,B2,
 ```

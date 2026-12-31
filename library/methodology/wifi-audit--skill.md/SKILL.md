@@ -18,7 +18,7 @@ Lee primero esta guia rapida. Para temas especificos, consulta los archivos de r
 
 ### Flujo de auditoria (orden recomendado)
 
-```
+```text
 PRE-ENGAGEMENT  → references/00-fundamentos-legal.md
 METODOLOGIA     → references/01-metodologias.md
 FASE 1          → references/phases/02-reconocimiento.md

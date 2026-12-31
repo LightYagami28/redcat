@@ -33,7 +33,7 @@ reg query HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer
 
 ### 服务路径空格
 
-```
+```text
 sc qc service_name
 ```
 

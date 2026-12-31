@@ -4,7 +4,7 @@
 
 ### HTTP头投毒
 
-```
+```markdown
 # 注入恶意Header
 GET / HTTP/1.1
 Host: example.com

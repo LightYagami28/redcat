@@ -138,7 +138,7 @@ Layer 1: scope (all hot rules addressed this cycle?), assumptions (FP categories
 
 ## Output
 
-```
+```text
 Alert-tuning report — <SOC / org>
 Period: <start → end>
 Reviewer: <name + role>

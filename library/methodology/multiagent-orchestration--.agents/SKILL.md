@@ -19,7 +19,7 @@ Source: [usestrix/strix](https://github.com/usestrix/strix) · Apache 2.0
 
 ### Hierarchy
 
-```
+```text
 Root Agent (orchestrator, not tester)
 ├── Discovery Agent (surface mapping)
 ├── Validation Agent (PoC per finding)

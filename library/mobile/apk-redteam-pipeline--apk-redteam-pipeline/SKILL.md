@@ -38,7 +38,7 @@ curl --max-time 30 --connect-timeout 10 -sk -A "Mozilla/5.0" "https://play.googl
 
 # Extract package IDs
 grep -oE 'id=[a-zA-Z0-9._]+' /tmp/dev.html | sort -u
-```
+```text
 
 Example output (anonymized — 7 packages typical for a multi-brand conglomerate):
 ```

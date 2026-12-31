@@ -30,7 +30,7 @@ E2EE cloud storage services use layered key management: user passphrase derives 
 5. **Abort flow** — do not send final `PATCH /safe` request that would consume code.
 6. Recovery code remains valid + can be reused.
 
-```
+```text
 Key hierarchy (E2EE pattern):
   recovery_code
     → PBKDF2(recovery_code, salt, iterations) → recovery_KEK

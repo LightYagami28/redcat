@@ -35,7 +35,7 @@ dig target.example.com TXT | grep spf
 
 ### Step 3: Send Spoofed Email
 
-```
+```sql
 From: victim@example.com
 To: support@target.example.com
 Subject: Please delete my account

@@ -6,7 +6,7 @@ The supervisor is the quality gate between raw scanner output and a submitted re
 
 ## Triage Pipeline Overview
 
-```
+```text
 Raw Finding → Gate 0 (Reality) → Gate 1 (Impact) → Gate 2 (Dedup) → Gate 3 (Quality) → Report
                                 ↓ FAIL            ↓ FAIL          ↓ FAIL
                              KILL / DEMOTE      KILL / DEMOTE   KILL / DEMOTE

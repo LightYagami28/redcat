@@ -50,7 +50,7 @@ In Wireshark with the dot15d4 + zbee_nwk dissectors, you'll see frame counters, 
 
 Touchlink (used by Zigbee 3.0 commissioning, especially in lighting) uses a **well-known transport key**:
 
-```
+```text
 0x9F559A553B7A6B2C5C4FBB4E84956F3D
 ```
 

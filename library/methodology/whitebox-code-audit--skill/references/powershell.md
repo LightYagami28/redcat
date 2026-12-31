@@ -30,7 +30,7 @@
 - `[scriptblock]::Create()` with user input
 
 **Audit pattern:**
-```
+```text
 User input → string interpolation → Invoke-Expression / & operator
 Check: Can the input contain PowerShell operators, semicolons, subexpressions?
 "$userInput" → "$(malicious-command)" via subexpression expansion

@@ -2,7 +2,7 @@
 
 ## Workflow 1: Full iOS RE Pipeline
 
-```
+```text
 [Obtain IPA/binary] --> [Decrypt FairPlay] --> [Static analysis] --> [Dynamic analysis]
                               |                      |                      |
                        [frida-ios-dump]        [class-dump]          [frida-trace]

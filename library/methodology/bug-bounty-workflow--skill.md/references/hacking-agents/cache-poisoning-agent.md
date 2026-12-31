@@ -182,7 +182,7 @@ curl -sI -H "User-Agent: Firefox" "https://target.com/page" | grep "X-Cache"
 
 Add to FINDINGs:
 
-```
+```text
 cache_type: CDN | reverse-proxy | browser
 poisoned_header: <the unkeyed header used>
 cache_key_ignores: <what the cache key doesn't include>

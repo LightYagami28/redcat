@@ -89,7 +89,7 @@ Get-MailboxFolderItem -FolderId folder_id
 
 ### WebShell
 
-```
+```text
 /owa/auth/current/themes/
 ```
 

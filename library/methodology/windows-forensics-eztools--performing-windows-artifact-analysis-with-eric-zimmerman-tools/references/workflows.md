@@ -2,7 +2,7 @@
 
 ## Workflow 1: Full Triage Collection and Processing
 
-```
+```text
 Step 1: Mount forensic image as read-only drive (E:)
     |
 Step 2: Run KAPE with KapeTriage target

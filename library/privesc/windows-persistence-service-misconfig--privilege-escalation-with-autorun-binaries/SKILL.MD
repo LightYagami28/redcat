@@ -202,7 +202,7 @@ DLLs that load into Internet Explorer and Windows Explorer:
 ```powershell
 reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Browser Helper Objects" /s
 reg query "HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Explorer\Browser Helper Objects" /s
-```
+```text
 
 Each BHO has a CLSID. Find details at:
 ```

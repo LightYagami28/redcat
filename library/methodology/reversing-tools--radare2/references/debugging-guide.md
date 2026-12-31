@@ -43,7 +43,7 @@ r2 -d gdb://192.168.1.100:1234  # Remote GDB stub
 
 ### Watchpoints
 
-```
+```markdown
 # Hardware watchpoint: break on memory write
 dr? rax          # Check register value first
 dbw 0x404040     # Watchpoint on write to address

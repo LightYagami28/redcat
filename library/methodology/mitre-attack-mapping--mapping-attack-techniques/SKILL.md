@@ -67,7 +67,7 @@ technique IDs drift as ATT&CK releases new versions: re-verify against
 
 ## Resolving a Request
 
-```
+```text
 Technique ID or name  → look up in the index → load the named skill
 Tactic               → list the tactic's techniques → ask which procedure
 Intel report         → extract TTPs (not IOCs) → map each → prioritize by

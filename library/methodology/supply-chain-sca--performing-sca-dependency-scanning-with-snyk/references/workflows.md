@@ -2,7 +2,7 @@
 
 ## Dependency Scanning Pipeline
 
-```
+```text
 Code Push / PR
        │
        ▼

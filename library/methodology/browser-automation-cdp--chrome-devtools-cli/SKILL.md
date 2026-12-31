@@ -28,7 +28,7 @@ _Note: Installation is a one-time prerequisite (see the version-pin note above) 
 
 Snapshot example:
 
-```
+```text
 uid=1_0 RootWebArea "Example Domain" url="https://example.com/"
   uid=1_1 heading "Example Domain" level="1"
 ```

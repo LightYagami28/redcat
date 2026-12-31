@@ -8,7 +8,7 @@ Generate a company-specific password wordlist by crawling the target website and
 
 ## Usage
 
-```
+```text
 /wordlist-gen target.com
 /wordlist-gen target.com --depth 3
 /wordlist-gen target.com --mode aggressive       # 52k rules, for offline cracking only

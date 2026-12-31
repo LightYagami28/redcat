@@ -52,7 +52,7 @@ related_skills:
 
 当用户提问涉及红队技术时，根据问题主题加载对应的 reference 文件：
 
-```
+```text
 skill_view(name='china-redteam-knowledge', file_path='references/XX-name.md')
 ```
 

@@ -10,7 +10,7 @@
 
 ## Classification Decision Tree
 
-```
+```text
 START
 │
 ├── Is this a kernel, driver, or hypervisor?

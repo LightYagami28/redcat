@@ -76,7 +76,7 @@ The `Received:` headers are added by each mail server the message passes
 through, newest at the top. Read them **bottom-up**: the bottom-most
 `Received` is the originating server — the earliest, least-forgeable hop.
 
-```
+```text
 Received: from mail.contoso.com (mail.contoso.com [203.0.113.9])
     by mx.recipient.com ... ; Tue, 21 Jul 2026 09:14:02 +0000   <- final hop
 Received: from smtp.sketchy-vps.ru ([185.220.101.5])

@@ -48,7 +48,7 @@ CVSS 5.3 labeled "LOW" → REJECTED (should be MEDIUM).
 
 ### 2. Evidence Exists
 
-```
+```text
 finding-NNN/
 ├── description.md       (required)
 ├── poc.py               (required)

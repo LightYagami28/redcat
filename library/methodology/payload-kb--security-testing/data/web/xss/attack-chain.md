@@ -4,7 +4,7 @@
 
 ### 基础利用
 
-```
+```text
 1. 探测XSS
    <script>alert(1)</script>
 

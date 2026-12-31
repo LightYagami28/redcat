@@ -37,7 +37,7 @@ Content-Type: application/json
 
 ### Step 2: Info-leak endpoint in shared content feature
 
-```
+```http
 GET /api/content/[id]/comments
 ```
 

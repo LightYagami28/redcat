@@ -14,7 +14,7 @@ The dispatcher (Apache httpd) is commonly used as a security layer to block requ
 
 ### Servlet
 
-```
+```text
 @Component(service = Servlet.class)
 @SlingServletResourceTypes(
     resourceTypes = "sling/servlet/default",

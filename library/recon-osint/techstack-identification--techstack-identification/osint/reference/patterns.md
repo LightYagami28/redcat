@@ -74,7 +74,7 @@ Common paths: `/careers`, `/jobs`, `/work-with-us`, `/join-us`, `/about/careers`
 
 Regex over body text:
 
-```
+```text
 Experience with ([\w\s,/+#.]+)
 Proficiency in ([\w\s,/+#.]+)
 Knowledge of ([\w\s,/+#.]+)

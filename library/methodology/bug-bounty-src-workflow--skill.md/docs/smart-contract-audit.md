@@ -29,7 +29,7 @@ For authorized bug bounty hunting on Immunefi, Code4rena, Sherlock, Cantina, and
 
 ## HARD KILL SIGNALS (Check These First — 10 min)
 
-```
+```text
 HARD KILL 1: TVL < $500K
   → Even a Critical pays max 10% TVL = $50K
   → Expected payout math: P(critical) * min(10%*TVL, cap) < effort cost

@@ -2,7 +2,7 @@
 
 ## Filtros 802.11 Esenciales
 
-```
+```markdown
 # Beacons
 wlan.fc.type_subtype == 0x08
 

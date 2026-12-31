@@ -35,7 +35,7 @@ mergecap -w merged.pcap file1.pcap file2.pcap  # merge captures
 
 ### IP / Host Filters
 
-```
+```text
 ip.addr == 10.0.0.1                  # source or destination
 ip.src == 10.0.0.1                   # source only
 ip.dst == 10.0.0.1                   # destination only

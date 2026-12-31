@@ -2,7 +2,7 @@
 
 ## Pre-Auditoria
 
-```
+```text
 [ ] Autorizacion firmada en mano
 [ ] Contacto tecnico del cliente disponible
 [ ] Ventana de tiempo confirmada

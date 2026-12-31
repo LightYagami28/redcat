@@ -2,7 +2,7 @@
 
 ## Container Security Scanning Pipeline
 
-```
+```text
 Source Code Push
        │
        ▼

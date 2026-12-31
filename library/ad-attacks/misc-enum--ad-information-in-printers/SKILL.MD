@@ -91,7 +91,7 @@ When the printer connects, you'll see:
 - **FTP credentials** if using scan-to-folder pass-back
 
 Example slapd output:
-```
+```text
 slapd: connection from <printer-ip> port <port>
 slapd: bind DN: CN=PrinterService,OU=ServiceAccounts,DC=domain,DC=local
 slapd: password: ******** (visible in debug mode)

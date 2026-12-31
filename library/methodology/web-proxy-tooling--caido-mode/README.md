@@ -55,7 +55,7 @@ The `setup` command uses the SDK's device code flow (auto-approved by your PAT) 
 
 ## File Structure
 
-```
+```sql
 caido-client.ts          # CLI entry point — arg parsing + command dispatch
 lib/
   client.ts              # SDK Client singleton, SecretsTokenCache, auth config

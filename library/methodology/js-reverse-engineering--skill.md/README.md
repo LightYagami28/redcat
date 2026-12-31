@@ -10,7 +10,7 @@
 
 ## 这个仓库提供什么
 
-```
+```text
 reverse-engineering-skill/
 ├── SKILL.md                # 24KB 主方法论（Checklist + 4 红线 + 22 经验法则 + 5 Phase 工作流）
 ├── cases/                  # 案例库模板（你自己的踩坑记录）

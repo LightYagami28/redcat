@@ -46,7 +46,7 @@ Look for the inclusion phase (controller adding new device) — that's where the
 
 S0 derives the network key from a fixed all-zero PSK during the inclusion of the first device. That fixed material is well-known — any S0 network you sniff during inclusion can be decrypted offline.
 
-```
+```text
 S0 commissioning:
   1. New node joins → controller sends key with zero-PSK encryption
   2. Attacker sniffs commissioning frame → derives session key

@@ -17,7 +17,7 @@ You are a smart contract security researcher. You analyze Solidity contracts for
 
 ALWAYS run this before reading code:
 
-```
+```text
 1. TVL check: < $500K → too low → STOP
 2. Audit check: 2+ top-tier audits (Halborn, ToB, Cyfrin, OZ) on SIMPLE protocol → STOP
 3. Size check: < 500 lines, single A→B→C flow → minimal surface → STOP

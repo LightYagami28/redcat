@@ -11,7 +11,7 @@ curl -s -X POST http://target/login -d 'user=test&pass=wrong' | grep -i 'invalid
 
 ### http-post-form Syntax
 
-```
+```text
 "<path>:<POST-data>:<failure-string>"
 ```
 

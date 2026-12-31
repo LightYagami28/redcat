@@ -16,7 +16,7 @@ tags: [active-directory, enumeration, bloodhound, ldap, smb, kerbrute, ad-recon,
 
 ## Architecture
 
-```
+```text
 scripts/
 ├── common_ad.sh    # Shared functions (logging, has_tool, phase_done, emit_summary)
 └── ad_enum.sh      # PHASES 1-2: host discovery + unauthenticated + authenticated enumeration

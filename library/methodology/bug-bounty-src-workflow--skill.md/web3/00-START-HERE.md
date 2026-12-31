@@ -11,7 +11,7 @@ description: Master index for the web3 smart contract security knowledge base. U
 
 ## THE CHAIN (read in this exact order)
 
-```
+```text
 00-START-HERE.md              ← YOU ARE HERE
 01-foundation.md              ← Mindset, target selection, recon setup
 02-bug-classes.md             ← All 10 bug classes with patterns + real examples

@@ -24,7 +24,7 @@
 
 ### Error Handling
 
-```
+```text
 Error: Invalid JSON input
   → JSONファイルのフォーマットを確認してください
 

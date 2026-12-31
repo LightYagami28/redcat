@@ -69,7 +69,7 @@ autopsy
 
 After ingest, the left tree exposes:
 
-```
+```text
 Data Sources
 └── disk.img
     ├── vol1 (NTFS, 50GB)

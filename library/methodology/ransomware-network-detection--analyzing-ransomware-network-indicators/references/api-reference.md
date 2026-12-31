@@ -18,7 +18,7 @@
 
 ## Beaconing Detection Algorithm
 
-```
+```text
 1. Group connections by (src_ip, dst_ip, dst_port)
 2. Sort timestamps within each group
 3. Calculate intervals: t[i+1] - t[i]

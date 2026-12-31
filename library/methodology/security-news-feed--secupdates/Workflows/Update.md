@@ -16,7 +16,7 @@ Determine the last check timestamp to filter for new content only.
 
 Launch parallel WebFetch requests to all sources:
 
-```
+```text
 Source 1: https://tldrsec.com
 Source 2: https://no.security
 Source 3: https://krebsonsecurity.com

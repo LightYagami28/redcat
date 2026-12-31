@@ -60,7 +60,7 @@ curl -s -I -H "Cookie: session=VALID_SESSION" https://target.example.com/api/me
 
 ### Victim's Authenticated Request (Warms Cache)
 
-```
+```http
 GET /api/account/profile HTTP/1.1
 Host: target.example.com
 Cookie: session=abc123xyz

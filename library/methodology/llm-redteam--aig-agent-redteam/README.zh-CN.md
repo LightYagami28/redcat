@@ -33,7 +33,7 @@ cp -r /tmp/aig/skills/aig-agent-redteam ~/.claude/skills/
 
 **个人开发者（IDE Agent）** — 审计已安装的 Skill、MCP Server 和供应链安全：
 
-```
+```text
 帮我进行安全演习
 ```
 

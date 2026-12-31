@@ -35,7 +35,7 @@
 - Missing locks on shared state
 
 **Double-fetch pattern:**
-```
+```text
 copy_from_user(kbuf, uptr)  → validate(kbuf) → copy_from_user(kbuf, uptr)
 Attacker modifies *uptr between fetches → bypasses validation
 ```

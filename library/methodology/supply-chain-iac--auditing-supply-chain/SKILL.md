@@ -198,7 +198,7 @@ cosign verify-attestation --type slsaprovenance <image>
 
 ## Responding to an Upstream Compromise
 
-```
+```text
 1. Determine exposure: did any build pull the affected version? Check
    lockfiles across branches AND build logs — the lockfile shows intent, the
    build log shows what was actually installed.

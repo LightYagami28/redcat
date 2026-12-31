@@ -40,7 +40,7 @@ breaks. This skill is the methodology for the second job.
 
 Auditing is four passes, not one. Do not skip to pass 3.
 
-```
+```text
 1. Context      → what does this system protect, and from whom?
 2. Attack surface → where does untrusted input enter, and what does it reach?
 3. Hunt          → trace specific bug classes along those paths

@@ -16,7 +16,7 @@ Windows debugger for dynamic malware analysis, unpacking, and API tracing.
 
 ## Installation
 
-```
+```markdown
 # Download from https://x64dbg.com or https://github.com/x64dbg/x64dbg/releases
 # Extract → run x96dbg.exe (launcher auto-selects x32dbg/x64dbg)
 

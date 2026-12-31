@@ -81,7 +81,7 @@ requests.post('https://target.example.com/api/logout', headers=headers)
 
 ### Vulnerable vs. Expected Behaviour
 
-```
+```text
 Expected:
   Client → [opens persistent connection, authenticates]
   Client → logout()

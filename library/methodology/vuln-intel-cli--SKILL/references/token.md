@@ -25,7 +25,7 @@ vulncheck token create "ci-runner" --json 2> secret.txt       # secret to file, 
 ```
 
 **Example stderr:**
-```
+```text
 vc_a1b2c3d4e5f6...
 ```
 

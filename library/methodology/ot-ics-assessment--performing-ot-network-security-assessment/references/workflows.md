@@ -2,7 +2,7 @@
 
 ## Assessment Lifecycle
 
-```
+```text
 Phase 1: Scoping          Phase 2: Discovery       Phase 3: Analysis
 +-----------------+       +-----------------+      +-----------------+
 | Define scope    |       | Passive capture |      | Protocol review |

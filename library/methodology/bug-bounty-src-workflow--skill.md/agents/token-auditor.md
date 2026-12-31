@@ -19,7 +19,7 @@ You are NOT a full DeFi protocol auditor. For protocol-level bugs (flash loans, 
 
 Before reading any code, answer these:
 
-```
+```text
 1. Is the contract verified (source code available)?
    → NO: STOP. Cannot audit unverified contracts. Report: "Unverified — do not interact."
 

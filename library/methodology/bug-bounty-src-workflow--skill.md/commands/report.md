@@ -14,7 +14,7 @@ Never write a report before validating. N/A submissions hurt your validity ratio
 
 ## Usage
 
-```
+```text
 /report
 ```
 

@@ -6,7 +6,7 @@ Connect Claude Bug Bounty to Burp Suite via PortSwigger's official [MCP Server e
 
 Burp Suite runs the MCP Server extension, which exposes an **SSE server** at `http://127.0.0.1:9876`. Since most MCP clients (Claude Code, OpenCode) only support stdio, a **Java proxy jar** (bundled with the extension) bridges the two.
 
-```
+```text
 OpenCode/Claude ←stdio→ mcp-proxy-all.jar ←SSE→ Burp Suite :9876
 ```
 

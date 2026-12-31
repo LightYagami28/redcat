@@ -27,7 +27,7 @@ HTML forms support three `enctype` values:
 Browser constructs body as `<name>=<value>` — literal `=` between field's `name` and `value`. Place JSON prefix in `name`, suffix in `value`; `=` lands in dummy field server ignores.
 
 **Body construction:**
-```
+```yaml
 name:  {"key":"real_value","ignore_me":"
 value: test"}
 

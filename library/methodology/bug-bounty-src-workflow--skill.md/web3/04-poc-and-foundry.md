@@ -128,7 +128,7 @@ contract ExploitPoC is Test {
 
 ### What a Passing PoC Output Looks Like
 
-```
+```text
 Running 1 test for test/Exploit.t.sol:ExploitPoC
 [PASS] testExploit() (gas: 1234567)
 Logs:

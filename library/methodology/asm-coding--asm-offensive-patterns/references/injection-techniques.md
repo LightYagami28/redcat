@@ -6,7 +6,7 @@ Detailed patterns for process injection and shellcode execution without standard
 
 ## Fiber-Based Shellcode Runner
 
-```
+```text
 ConvertThreadToFiber(NULL)          -> hMainFiber
 CreateFiber(0, shellcode_fn, NULL)  -> hPayloadFiber
 SwitchToFiber(hPayloadFiber)        -> jumps directly to shellcode

@@ -115,7 +115,7 @@ sed -n "1e /bin/ps" /etc/hosts  # test
 sed -n "1e /bin/bash -c 'PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/bin ; bash > $(/usr/bin/tty) < $(/usr/bin/tty)'" /etc/hosts
 ```
 
-```
+```markdown
 # Other escape tools:
 # vi/vim:  :!sh  or  :set shell=/bin/sh → :shell
 # less/man: !sh at pager prompt

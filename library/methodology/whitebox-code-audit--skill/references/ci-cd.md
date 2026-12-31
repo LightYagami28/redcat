@@ -77,7 +77,7 @@ See `supply-chain.md` for detailed methodology.
 
 ## Pipeline Architecture Audit
 
-```
+```text
 Code Push → Trigger → Build → Test → Package → Deploy
     │          │        │       │        │         │
     └──────────┴────────┴───────┴────────┴─────────┘

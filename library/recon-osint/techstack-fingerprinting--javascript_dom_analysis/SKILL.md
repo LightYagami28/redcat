@@ -144,7 +144,7 @@ Analyze JavaScript file naming patterns and paths.
 ```
 
 **Version Extraction:**
-```
+```text
 Next.js: /_next/static/chunks/main-[hash].js → Version in __NEXT_DATA__
 React: Detect version from React DevTools hook or package
 Angular: Extract from ng-version attribute

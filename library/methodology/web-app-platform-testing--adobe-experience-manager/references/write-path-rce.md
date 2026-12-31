@@ -11,7 +11,7 @@ Sling resolves a content node's `sling:resourceType` to a rendering script in `/
 
 then requesting the content node executes the JSP → RCE. JSP files render (not download) when hit through Sling, so a planted `.jsp` containing a web shell runs.
 
-```
+```markdown
 # 1. content node points at attacker script
 /content/<writable>/jcr:content   sling:resourceType = "apps/evil/shell"
 

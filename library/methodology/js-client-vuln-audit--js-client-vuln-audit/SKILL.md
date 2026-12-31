@@ -104,7 +104,7 @@ $.extend(true, {}, queryObject)
 
 ## 输出要求
 
-```
+```text
 {output_path}/client_vuln_audit/{project_name}_js_client_vuln_audit_{timestamp}.md
 ```
 

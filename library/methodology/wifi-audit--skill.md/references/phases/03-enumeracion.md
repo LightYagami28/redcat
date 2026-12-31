@@ -98,7 +98,7 @@ done
 
 ## Clasificacion Superficie de Ataque
 
-```
+```text
 CRITICO (atacar primero):
   - Red abierta (OPN)
   - WEP activo

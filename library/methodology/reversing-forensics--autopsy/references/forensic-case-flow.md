@@ -6,7 +6,7 @@ High-value registry keys for investigation. Extract hive from disk image → ana
 
 ### Startup / Persistence
 
-```
+```text
 HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
 HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce
 HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run

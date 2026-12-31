@@ -92,7 +92,7 @@ For each post in the collection window:
 
 Extraction schema — one row per post, CSV or equivalent:
 
-```
+```text
 post_id, platform, timestamp_utc, timestamp_source, local_hour_assumed_utc,
 weekday, post_type, has_media, is_reply, client_or_source_label, notes
 ```

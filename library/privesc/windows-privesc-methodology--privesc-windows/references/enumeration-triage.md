@@ -13,7 +13,7 @@ already hold `SeImpersonatePrivilege`, and no point trying a Potato when you onl
 
 ### Decision tree (apply first, before any tool)
 
-```
+```text
 whoami /priv  +  whoami /groups  +  integrity level
 │
 ├─ Holds SeImpersonatePrivilege / SeAssignPrimaryTokenPrivilege

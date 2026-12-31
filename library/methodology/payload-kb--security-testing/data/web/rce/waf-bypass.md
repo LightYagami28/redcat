@@ -4,7 +4,7 @@
 
 ### 管道符
 
-```
+```text
 ; whoami
 | whoami
 & whoami

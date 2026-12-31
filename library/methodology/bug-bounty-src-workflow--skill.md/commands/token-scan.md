@@ -8,7 +8,7 @@ Fast rug pull detection for meme coins and token contracts. Covers EVM (Solidity
 
 ## Usage
 
-```
+```text
 /token-scan contracts/Token.sol                          # Single EVM contract
 /token-scan src/ --recursive                             # Scan entire directory
 /token-scan programs/token/ --chain solana --recursive   # Solana program

@@ -15,7 +15,7 @@
 
 ## 2. PHP Filter链
 
-```
+```text
 php://filter/convert.base64-encode/resource=config.php
 php://filter/read=convert.base64-encode/resource=config.php
 php://filter/|string.tags|system/etc/passwd

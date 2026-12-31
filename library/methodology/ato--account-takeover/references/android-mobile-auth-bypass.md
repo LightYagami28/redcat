@@ -70,7 +70,7 @@ adb shell content read \
 
 ### Target Files Containing Auth Material
 
-```
+```text
 shared_prefs/auth_token.xml
 shared_prefs/com.target.app_preferences.xml
 databases/sessions.db

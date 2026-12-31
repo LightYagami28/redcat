@@ -14,7 +14,7 @@ Get-SPSite
 
 ### 常见路径
 
-```
+```text
 /sites/*/Pages/
 /sites/*/Lists/
 /sites/*/Documents/

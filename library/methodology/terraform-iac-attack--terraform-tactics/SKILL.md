@@ -50,7 +50,7 @@ ps aux | grep -i terraform
 
 ## Phase 2: 攻击决策树
 
-```
+```text
 发现 Terraform 环境
 ├── 找到 tfstate 文件（本地或备份）
 │   └── → Phase 3: State 文件凭据提取（最快路径）

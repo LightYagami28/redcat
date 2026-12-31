@@ -24,7 +24,7 @@ assignees: shuvonsec
 
 <!-- What did happen? Paste the error output here -->
 
-```
+```text
 error output here
 ```
 

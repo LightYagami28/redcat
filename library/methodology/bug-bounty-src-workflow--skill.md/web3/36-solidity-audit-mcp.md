@@ -14,7 +14,7 @@ description: MCP server integrating Slither + Aderyn + SWC patterns into Claude 
 An MCP server that gives Claude Code direct access to Slither, Aderyn, Slang AST, SWC pattern matching, and a gas optimizer — all in one unified pipeline with auto-deduplication. Instead of context-switching between tools, you ask Claude to audit a contract and get a merged, severity-sorted report.
 
 **Stack:**
-```
+```text
 External (install separately):
   Slither   → Trail of Bits, 90+ detectors, deep data flow
   Aderyn    → Cyfrin Rust-based, fast AST analysis

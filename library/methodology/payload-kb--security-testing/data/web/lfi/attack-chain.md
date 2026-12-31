@@ -4,7 +4,7 @@
 
 ### 1. 探测LFI
 
-```
+```text
 ?page=/etc/passwd
 ?page=....//....//....//etc/passwd
 ```

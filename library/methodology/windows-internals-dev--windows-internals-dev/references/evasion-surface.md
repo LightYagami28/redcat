@@ -4,7 +4,7 @@ Load when modeling Windows telemetry layers such as AMSI, ETW, hooks, kernel cal
 
 ## The telemetry stack
 
-```
+```text
                     ┌──────────────────────────────────────────┐
                     │   EDR cloud / SIEM (correlation)         │
                     └──────────────────┬───────────────────────┘

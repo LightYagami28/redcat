@@ -38,7 +38,7 @@ Back-off algorithm strips subdomains progressively. `user@company.example.com`: 
 ### Exploitation Technique
 
 **Step 1: Register TLD Domains**
-```
+```text
 autodiscover.com.br  autodiscover.fr  autodiscover.uk
 autodiscover.in  autodiscover.com.cn  autodiscover.{TLD}
 ```

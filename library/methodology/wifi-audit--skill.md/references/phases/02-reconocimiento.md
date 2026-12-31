@@ -35,7 +35,7 @@ airodump-ng --band a wlan0mon
 
 ### Columnas airodump-ng
 
-```
+```text
 BSSID   → MAC del AP
 PWR     → Potencia (dBm): -40/-60 excelente, -75/-90 debil
 #Data   → Paquetes de datos (actividad)

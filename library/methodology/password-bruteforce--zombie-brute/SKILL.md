@@ -77,7 +77,7 @@ SSH, FTP, MySQL, MSSQL, PostgreSQL, Redis, MongoDB, Memcached, SMB, RDP, VNC, SN
 
 ## 决策树
 
-```
+```text
 需要爆破什么？
 ├─ 单协议爆破 + 简单场景 → zombie / hydra 都行
 ├─ 多协议批量 + 大规模 → zombie（更快、协议更全）

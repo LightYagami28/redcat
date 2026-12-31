@@ -36,7 +36,7 @@ iFrame-resizer library broadcasts page dimensions (width/height) via `postMessag
 
 ### High-Level Attack Chain
 
-```
+```text
 1. Victim clicks attacker's link → attacker captures IP, user agent, device details
 2. Attacker's page opens target.example.com/account?search=<query> in popup
 3. iFrame-resizer broadcasts page height cross-origin (no targetOrigin restriction)

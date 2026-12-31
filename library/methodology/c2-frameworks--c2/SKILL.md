@@ -28,7 +28,7 @@ Both produce compiled ELF/EXE binaries that call back to a proper C2 handler wit
 
 ## Decision framework
 
-```
+```text
 Do you have RCE (can run commands on target)?
 ├── YES → Can you upload and execute a binary?
 │   ├── YES → Drop a Sliver implant (primary path)

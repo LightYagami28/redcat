@@ -25,7 +25,7 @@ Nine variants: merge attack, unexpired session, trojan identifier, unexpired ema
 2. Victim later signs up via SSO — service detects matching email and merges both login methods
 3. Attacker logs in using classic password
 
-```
+```text
 Step 1: Create classic account with victim@example.com + attacker-controlled password
 Step 2: Leave email verification incomplete
 Step 3: In separate browser, sign in via OAuth/SSO with victim@example.com credentials

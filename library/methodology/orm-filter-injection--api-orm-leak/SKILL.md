@@ -11,7 +11,7 @@ Exploit user-controlled ORM query filters to extract sensitive data — password
 
 ## Directory Structure
 
-```
+```text
 orm-leak/
 ├── SKILL.md
 ├── references/

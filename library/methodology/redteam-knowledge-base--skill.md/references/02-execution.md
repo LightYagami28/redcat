@@ -11,7 +11,7 @@
 
 Windows 应用程序调用流程:
 
-```
+```text
 用户应用程序
     ↓
 kernel32.dll (WinAPI — 如 CreateFile)

@@ -83,7 +83,7 @@ print(f"Extracted hash: {password}")
 
 ### Username Enumeration via Login Timing
 
-```
+```http
 POST /api/login HTTP/2
 Host: target.example.com
 Content-Type: application/json

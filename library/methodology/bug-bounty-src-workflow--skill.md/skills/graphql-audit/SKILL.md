@@ -11,7 +11,7 @@ description: GraphQL security hunting — introspection abuse, field suggestion 
 
 ## 0. QUICK KILL CHECKLIST
 
-```
+```text
 [ ] Run graphql_audit.sh <endpoint> — full automated sweep
 [ ] Check if introspection is enabled (__schema query)
 [ ] If introspection off — run clairvoyance for field discovery

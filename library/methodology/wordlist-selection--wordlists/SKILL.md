@@ -12,7 +12,7 @@ Base path: `/usr/share/seclists/`
 
 ### Subdomain / DNS Enumeration
 
-```
+```text
 Discovery/DNS/bitquark-subdomains-top100000.txt        # Top 100k subdomains
 Discovery/DNS/subdomains-top1million-110000.txt        # 1M subdomains
 Discovery/DNS/shubs-subdomains.txt                      # Alternative quality list

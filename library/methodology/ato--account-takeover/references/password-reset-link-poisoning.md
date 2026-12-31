@@ -53,7 +53,7 @@ email=victim@target.example.com
 ```
 
 Other bypass chars:
-```
+```text
 attacker.example.com@target.example.com
 target.example.com.attacker.example.com
 target.example.com%00.attacker.example.com

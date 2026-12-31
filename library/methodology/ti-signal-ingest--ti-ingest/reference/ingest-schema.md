@@ -34,7 +34,7 @@ See SKILL.md "Output" section for the canonical shape. One file per `(asset, cve
 
 ## De-dup logic
 
-```
+```text
 key = f"{asset.id}::{cve}"
 existing = glob queue/scope-*-{asset.id}-{cve}.json + validated/*.json + false-positives/*.json
 if existing:

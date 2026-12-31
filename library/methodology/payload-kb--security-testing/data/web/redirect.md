@@ -2,7 +2,7 @@
 
 ## 1. 基础重定向
 
-```
+```text
 /redirect?url=http://attacker.com
 /login?next=javascript:alert(1)
 ```

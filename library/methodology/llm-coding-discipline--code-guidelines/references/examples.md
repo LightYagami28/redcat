@@ -24,7 +24,7 @@ Load this file when a principle needs illustration.
 
 ✅ Surface assumptions first:
 
-```
+```text
 Before implementing, I need to clarify:
 
 1. Scope: export all users or a filtered subset? (privacy implications)

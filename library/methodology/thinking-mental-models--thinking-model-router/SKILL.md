@@ -48,7 +48,7 @@ This is the **master routing skill** for all mental models. Instead of knowing 3
 
 ### 🖥️ Coding & Debugging
 
-```
+```text
 PROBLEM                          → MODEL(S)
 ─────────────────────────────────────────────────────
 Bug with unknown cause           → Scientific Method, 5 Whys Plus

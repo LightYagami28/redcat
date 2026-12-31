@@ -76,7 +76,7 @@ cat result.json | jq -r '.uri' | httpx -silent
 
 ## 决策树
 
-```
+```text
 需要扫描什么？
 ├─ 快速看网段存活 + 弱口令 + POC → fscan
 ├─ 精确指纹识别（Web 框架/CMS/中间件版本）→ gogo

@@ -50,7 +50,7 @@ Activate this skill when the user says any of:
 
 ## Entry Format
 
-```
+```text
 ---
 date: YYYY-MM-DD
 skill: <skill-name>

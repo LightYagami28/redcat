@@ -17,7 +17,7 @@ The parent orchestrator (main session) **must not** execute this workflow inline
 
 ## Workflow
 
-```
+```sql
 P0: Ingest scope
  ↓
 P1: Recon + read source code → write attack-chain.md → run preflight-checklist

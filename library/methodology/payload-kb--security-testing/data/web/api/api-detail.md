@@ -4,7 +4,7 @@
 
 ### 端点发现
 
-```
+```text
 /graphql
 /api/graphql
 /graphql/api

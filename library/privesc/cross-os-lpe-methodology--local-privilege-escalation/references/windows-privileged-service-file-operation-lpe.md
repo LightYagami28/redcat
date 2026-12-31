@@ -28,7 +28,7 @@ if (!MoveFileW(fileName, newFileName)) {    // Attacker forces failure
 ```
 
 ETW session registry keys (control predicted filename):
-```
+```text
 HKLM\Software\Microsoft\Windows\Windows Error Reporting\EtwSessions
 HKLM\Software\Microsoft\Windows\Windows Error Reporting\DynamicEtwSessions
 ```

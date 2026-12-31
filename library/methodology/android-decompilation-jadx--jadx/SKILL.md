@@ -70,7 +70,7 @@ jadx --deobf app.apk -d app-decompiled
 
 After decompilation, the output directory contains:
 
-```
+```text
 app-decompiled/
 ├── sources/                           # Java source code
 │   └── com/company/app/              # Package structure

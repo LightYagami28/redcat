@@ -22,7 +22,7 @@ Everything flows from one question: **"What can I STEAL, FREEZE, or DESTROY — 
 
 Apply to every finding before writing a single line:
 
-```
+```text
 I am an attacker. I will:
 1. SETUP:   What do I need? (wallet, capital, any whitelisted permissions?)
 2. CALL:    Exact transactions, exact order, exact function names

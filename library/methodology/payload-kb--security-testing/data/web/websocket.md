@@ -11,7 +11,7 @@ ws.onmessage = function(evt) {
 
 ## 2. WebSocket走私
 
-```
+```text
 HTTP Upgrade请求走私
 ```
 

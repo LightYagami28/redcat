@@ -8,7 +8,7 @@ Gather employee names and email patterns for the spray-prep phase. Read-only OSI
 
 ## Usage
 
-```
+```text
 /osint-employees target.com
 /osint-employees target.com --with-linkedin                    # add CrossLinked LinkedIn search
 /osint-employees target.com --with-pydictor-social             # add personal-style password candidates

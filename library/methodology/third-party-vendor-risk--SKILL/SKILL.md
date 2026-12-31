@@ -121,7 +121,7 @@ Two modes: sender (send a questionnaire + review answers) or receiver (answer an
 
 **Sender mode**:
 
-```
+```text
 Vendor security assessment — <vendor>
 Tier: <1 | 2 | 3> | Onboarding date: <...> | Last review: <...>
 

@@ -57,7 +57,7 @@ eaphammer -i wlan0 \
 
 When a client associates, eaphammer logs:
 
-```
+```text
 [*] User: corp.local\jdoe
 [*] Challenge: 1122334455667788
 [*] Response: aabbccdd...

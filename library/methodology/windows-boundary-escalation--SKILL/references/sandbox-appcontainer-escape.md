@@ -87,7 +87,7 @@ reg query "HKLM\SOFTWARE\Microsoft\Edge\BLBeacon" /v version
 
 Conceptual full chain (authorized research):
 
-```
+```text
 V8 type confusion (renderer RCE, Untrusted)
    -> V8 heap-sandbox bypass (escape the cage)
    -> Mojo handle confusion (CVE-2025-2783) => privileged handle in renderer

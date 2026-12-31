@@ -83,7 +83,7 @@ docker run --rm --net host --pid host --userns host \
 
 ### Step 2: Interpret Results
 
-```
+```text
 [INFO] 1 - Host Configuration
 [PASS] 1.1.1 - Ensure a separate partition for containers has been created
 [WARN] 1.1.2 - Ensure only trusted users are allowed to control Docker daemon

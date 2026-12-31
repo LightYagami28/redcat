@@ -12,7 +12,7 @@
 
 HTTP/1.1 message consists of start-line followed by CRLF, zero or more header field lines (each ending with CRLF), empty line indicating end of header section, and optional message body.
 
-```
+```text
 HTTP-message = start-line CRLF
                *( field-line CRLF )
                CRLF

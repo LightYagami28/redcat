@@ -24,7 +24,7 @@ and `sfdp` for force-directed ones, `-Tsvg` or `-Tpng` for output. Map
 confidence to `style=solid|dashed|dotted` and keep the mapping in a legend on
 the graph itself.
 
-```
+```text
 dot -Tsvg case.dot -o case.svg
 sfdp -Tpng case.dot -o case.png
 ```

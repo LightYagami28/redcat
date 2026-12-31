@@ -4,7 +4,7 @@
 
 ### AWS
 
-```
+```text
 http://169.254.169.254/latest/meta-data/
 http://169.254.169.254/latest/user-data/
 http://169.254.169.254/latest/meta-data/iam/security-credentials/

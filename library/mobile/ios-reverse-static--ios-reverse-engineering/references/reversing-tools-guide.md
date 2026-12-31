@@ -230,7 +230,7 @@ Use `j` suffix on r2 commands for JSON:
 
 For non-JSON output, the reversing script structures it as:
 
-```
+```text
 === SECTION: Function List ===
 [function data]
 

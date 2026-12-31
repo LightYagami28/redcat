@@ -8,7 +8,7 @@ Smart contract security audit using the 10-bug-class methodology.
 
 ## Usage
 
-```
+```text
 /web3-audit VulnerableContract.sol
 /web3-audit https://github.com/protocol/contracts
 /web3-audit [paste contract code]

@@ -26,7 +26,7 @@ category: meta
 
 ### Critical Exposed Files
 
-```
+```text
 site:$target "APP_KEY"
 site:$target "DB_PASSWORD"
 site:$target "-----BEGIN RSA PRIVATE KEY-----"

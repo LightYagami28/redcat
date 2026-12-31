@@ -68,7 +68,7 @@ ethtool -i wlan0 | grep driver
 
 ### Problema: Deauth no funciona (clientes no se desconectan)
 
-```
+```text
 Causas posibles:
 1. MFP/PMF activo → ver references/13-wpa3-mfp.md § Bypass MFP
 2. WIDS/WIPS bloquea deauths → espaciar deauths (aireplay-ng -0 1 con delay)

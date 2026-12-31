@@ -20,7 +20,7 @@ Ask IN ORDER. One wrong answer = STOP immediately.
 ### Q1: Can an attacker use this RIGHT NOW, step by step?
 
 Complete this template:
-```
+```sql
 1. Setup:   I need [own account / another user's ID / no account]
 2. Request: [exact HTTP method, URL, headers, body — copy-paste ready]
 3. Result:  I can [read / modify / delete] [exact data shown in response]

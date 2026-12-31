@@ -50,7 +50,7 @@ X
 ```
 
 Some servers only check for exact "chunked" string. Variations:
-```
+```text
 Transfer-Encoding: chunked
 Transfer-Encoding: chunked 
 Transfer-Encoding: chunked\t

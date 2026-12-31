@@ -8,7 +8,7 @@ Load when you need the OT asset model, safety-first priorities, or a realistic I
 
 IT follows **C-I-A** (Confidentiality, Integrity, Availability). OT inverts it and prepends safety:
 
-```
+```text
 Safety  >  Availability  >  Integrity  >  Confidentiality
 ```
 

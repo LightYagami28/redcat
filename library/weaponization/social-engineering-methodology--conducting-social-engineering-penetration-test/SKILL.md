@@ -191,7 +191,7 @@ evilginx2
 ### Phishing Email Templates by Pretext
 
 **Template 1 — IT Security Update:**
-```
+```text
 Subject: [Action Required] Mandatory Password Reset - Security Incident
 From: IT Security <security@targetcorp-secure.com>
 

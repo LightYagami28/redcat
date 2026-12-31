@@ -9,7 +9,7 @@
 
 ### 1.1 漏洞本质
 
-```
+```text
 CORS风险 = Access-Control-Allow-Origin配置过宽 × 敏感接口缺乏额外鉴权
 ```
 

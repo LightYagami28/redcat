@@ -66,7 +66,7 @@ Format the final output based on the target platform. Default to Generic if no p
 {Specific, actionable remediation. Reference exact line or function.}
 
 ---
-```
+```markdown
 
 ---
 

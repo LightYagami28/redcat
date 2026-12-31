@@ -24,7 +24,7 @@ WebKit set `SecurityPolicyViolationEvent.documentURI` to final redirect destinat
 
 ### Attack Flow
 
-```
+```text
 1. Victim visits attacker.com (Safari/iOS browser)
 2. Attacker page sets CSP: connect-src https://oauth.target.example.com
    (allows auth domain, blocks callback domain)

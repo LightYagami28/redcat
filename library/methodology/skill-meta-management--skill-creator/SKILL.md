@@ -74,7 +74,7 @@ Based on the user interview, fill in these components:
 
 #### Anatomy of a Skill
 
-```
+```text
 skill-name/
 ├── SKILL.md (required)
 │   ├── YAML frontmatter (name, description required)

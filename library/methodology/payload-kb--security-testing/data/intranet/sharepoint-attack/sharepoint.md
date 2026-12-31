@@ -10,7 +10,7 @@ Get-SPUser
 
 ## 2. 文件上传
 
-```
+```text
 /_layouts/15/upload.aspx
 ```
 

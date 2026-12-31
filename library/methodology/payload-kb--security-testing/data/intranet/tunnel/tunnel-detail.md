@@ -142,7 +142,7 @@ chisel client vps:8080 R:2222:127.0.0.1:22
 
 ### reGeorg变体
 
-```
+```text
 Tunneling
 ```
 

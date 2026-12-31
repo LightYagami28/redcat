@@ -8,7 +8,7 @@
 
 Endpoint agents run as SYSTEM + load DLLs from user-writable paths (`C:\Windows\Temp\`, `%LOCALAPPDATA%`).
 
-```
+```markdown
 # Procmon filter:
 # Process Name is <service-executable>  Include
 # Result is NAME NOT FOUND             Include

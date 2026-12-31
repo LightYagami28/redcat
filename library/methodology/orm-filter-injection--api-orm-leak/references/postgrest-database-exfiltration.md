@@ -16,7 +16,7 @@ PostgREST = standalone web server exposing PostgreSQL as RESTful API. Without RL
 
 ### 1. Identify API Pattern
 
-```
+```http
 GET /pg/vw_contract_with_orgs?select=*
 GET /pg/vw_funding_with_orgs?select=*
 ```

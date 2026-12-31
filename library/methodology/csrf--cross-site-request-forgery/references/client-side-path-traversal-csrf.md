@@ -11,7 +11,7 @@ CSPT: JS constructs backend API URLs from unsanitized user input → path traver
 Normal: `POST /invite/123456789/check`
 
 Traversal:
-```
+```text
 https://example.com/signup/invite?email=foo@bar.com&inviteCode=123456789/../../../cards/123e4567-e89b-42d3-a456-556642440000/cancel?a=
 ```
 

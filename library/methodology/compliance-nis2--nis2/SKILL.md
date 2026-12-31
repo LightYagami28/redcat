@@ -123,7 +123,7 @@ Layer 1: scope (all relevant entities within the organization included? all 10 m
 
 ## Output
 
-```
+```text
 NIS2 gap analysis — <organization/entity>
 Date: YYYY-MM-DD | NIS2 entered into force: 2024-10-17 | NL CBW status: [verify]
 

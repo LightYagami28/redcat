@@ -16,7 +16,7 @@ Django apps passing unvalidated user input as filter **keys** (not values) into 
 
 ### 1. Identify User-Controlled Filter Keys
 
-```
+```http
 GET /api/v1/articles/?search_field=author__id&search_value=1
 # If results differ from invalid field → potentially vulnerable
 ```

@@ -87,7 +87,7 @@ kwrite64(my_eproc + OFF_Token, sys_token & ~0xF);       // copy token (mask ref 
 
 WinDbg offset discovery on the matching build:
 
-```
+```text
 dt nt!_EPROCESS UniqueProcessId Token ActiveProcessLinks Protection
 ?? @@C++(&((nt!_EPROCESS*)0)->Token)
 ```

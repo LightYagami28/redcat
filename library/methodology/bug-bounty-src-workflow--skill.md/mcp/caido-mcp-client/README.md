@@ -56,7 +56,7 @@ cp config.json ~/.claude/settings.json
 
 Start Caido, then in Claude Code:
 
-```
+```text
 /hunt target.com
 ```
 

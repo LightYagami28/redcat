@@ -12,7 +12,7 @@
 
 ## 2. AWS元数据攻击
 
-```
+```text
 http://169.254.169.254/latest/meta-data/
 http://169.254.169.254/latest/meta-data/iam/security-credentials/
 http://169.254.169.254/latest/user-data/

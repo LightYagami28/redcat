@@ -79,7 +79,7 @@ When examining a SUID binary:
 
 Use this decision tree:
 
-```
+```text
 Process starts with SUID bit set
     ↓
 euid = file owner (often root)

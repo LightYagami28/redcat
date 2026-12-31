@@ -2,7 +2,7 @@
 
 ## Plugin Installation
 
-```
+```markdown
 # Plugin location:
 # x64dbg/  (install dir)
 # ├── x64/plugins/    ← 64-bit plugins (.dp64)

@@ -100,7 +100,7 @@ npx -y tsx caido-client.ts rename-session <session-id> "01 - baseline 200"
 
 Built on `@caido/sdk-client` v0.2.0+:
 
-```
+```sql
 caido-client.ts          # CLI entry — arg parsing + command dispatch
 lib/
   client.ts              # SDK Client singleton, SecretsTokenCache, auth config (PAT + cached-token)

@@ -2,7 +2,7 @@
 
 ## Workflow 1: URL Triage Pipeline
 
-```
+```sql
 Suspicious URL received (from user report / email gateway / SIEM)
   |
   v

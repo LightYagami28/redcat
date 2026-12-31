@@ -141,7 +141,7 @@ r2 ./binary
 
 ### Quick static triage
 
-```
+```text
 r2 malware.exe
 > aaa
 > afl~main        # Grep for main in function list

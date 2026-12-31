@@ -4,7 +4,7 @@
 
 ### JWT结构
 
-```
+```text
 Header.Payload.Signature
 ```
 

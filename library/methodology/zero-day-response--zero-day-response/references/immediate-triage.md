@@ -17,7 +17,7 @@ Output: Asset inventory table with columns — hostname, IP, environment (prod/d
 
 For each affected asset, compute an exposure score:
 
-```
+```text
 exposure_score = (internet_facing × 3) + (data_sensitivity × 2) + (patch_complexity × 1)
 ```
 

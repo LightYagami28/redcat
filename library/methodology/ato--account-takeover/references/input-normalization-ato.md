@@ -61,7 +61,7 @@ for cp in range(0x10000):
         print(f'U+{cp:04X} {c} -> {lower}')
 ```
 
-```
+```markdown
 # Tools:
 # unisub: https://github.com/tomnomnom/hacks/tree/master/unisub
 # Unicode Pentester Cheatsheet: https://gosecure.github.io/unicode-pentester-cheatsheet/

@@ -2,7 +2,7 @@
 
 ## Workflow 1: End-to-End Campaign Execution
 
-```
+```sql
 Phase 1: Authorization & Planning
   |
   +-- Obtain written authorization from management

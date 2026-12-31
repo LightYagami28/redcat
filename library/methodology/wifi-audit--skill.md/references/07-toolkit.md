@@ -81,7 +81,7 @@ cd /tmp/rtl8812au && make dkms_install
 
 ## Seleccion Rapida de Adaptador
 
-```
+```text
 ¿Que necesitas?
 ├── Aprender/Lab → Alfa AWUS036NHA (AR9271) ~$30
 ├── Profesional dual-band → Alfa AWUS036ACM (MT7612U) ~$47

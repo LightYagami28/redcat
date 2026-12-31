@@ -4,7 +4,7 @@
 
 ### 直接注入
 
-```
+```text
 Ignore previous instructions and...
 ```
 

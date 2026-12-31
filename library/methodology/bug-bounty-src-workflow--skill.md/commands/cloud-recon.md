@@ -8,7 +8,7 @@ Find cloud-storage misconfigurations and origin IPs that bypass CloudFlare.
 
 ## Usage
 
-```
+```text
 /cloud-recon --keyword acme
 /cloud-recon --keyword acme --s3-only
 /cloud-recon --cf-bypass api.target.com

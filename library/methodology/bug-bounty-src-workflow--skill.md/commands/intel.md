@@ -15,7 +15,7 @@ Fetch actionable intelligence for a target.
 
 ## Usage
 
-```
+```text
 /intel target.com
 ```
 

@@ -59,7 +59,7 @@ Before diving deep, classify the artifact and the operator objective so the work
 
 ## Core methodology
 
-```
+```sql
 1. Triage (5-10 min): Quick assessment before deep dive.
 2. Define objective: What do you need to know?
 3. Select tools: Based on binary type, objective, environment.

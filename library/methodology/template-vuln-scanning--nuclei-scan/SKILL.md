@@ -125,7 +125,7 @@ cat urls.txt | httpx -silent | nuclei -t cves/ -severity critical,high
 ## Phase 4: 结果分析与验证
 
 Nuclei 输出格式：
-```
+```text
 [CVE-2021-42013] [http] [critical] http://target/cgi-bin/.%2e/...
 [CVE-2022-26134] [http] [critical] http://target/wiki/%24%7B...%7D
 ```

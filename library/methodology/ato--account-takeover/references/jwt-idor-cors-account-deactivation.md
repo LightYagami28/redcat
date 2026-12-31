@@ -49,7 +49,7 @@ Content-Type: application/json
 ```
 
 For `alg: none` — set header to `{"alg":"none","typ":"JWT"}`, omit signature:
-```
+```text
 eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJ1aWQiOjY3ODkwfQ.
 ```
 

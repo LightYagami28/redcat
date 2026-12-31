@@ -4,7 +4,7 @@
 
 ### 端点探测
 
-```
+```text
 /actuator
 /actuator/env
 /actuator/health

@@ -73,7 +73,7 @@ if (top !== self) {
 
 ### X-Frame-Options
 
-```
+```text
 X-Frame-Options: DENY
 X-Frame-Options: SAMEORIGIN
 X-Frame-Options: ALLOW-FROM https://example.com

@@ -15,7 +15,7 @@ View the prioritized attack surface for a target.
 
 ## Usage
 
-```
+```text
 /surface target.com
 ```
 

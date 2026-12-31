@@ -18,7 +18,7 @@ Rails Ransack exposes powerful filter predicates by default → char-by-char ext
 
 ### 1. Confirm Ransack
 
-```
+```http
 GET /api/v1/users?q[email_eq]=test@target.example.com HTTP/1.1
 Host: target.example.com
 ```

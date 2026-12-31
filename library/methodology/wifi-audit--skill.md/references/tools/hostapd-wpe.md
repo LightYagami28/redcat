@@ -2,7 +2,7 @@
 
 ## hostapd-wpe vs hostapd-mana — Cuando Usar Cada Uno
 
-```
+```text
 hostapd-wpe:
   + Captura MSCHAPv2 hashes (PEAP/TTLS con MSCHAPv2 inner)
   + Soporta EAP-MD5

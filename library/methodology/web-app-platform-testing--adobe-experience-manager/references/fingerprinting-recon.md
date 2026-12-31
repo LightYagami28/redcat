@@ -21,7 +21,7 @@ Probe these (via `ccurl recon HEAD` / `ccurl web GET`):
 
 The `listParagraphs` about-component gadget (CVE-2022-42351) returns the version banner on unpatched instances:
 
-```
+```text
 https://target/content/<published-page>.listParagraphs.html?itemResourceType=/libs/granite/ui/components/shell/help/about/about.jsp&limit=1
 ```
 

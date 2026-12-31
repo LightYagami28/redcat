@@ -8,7 +8,7 @@ OpenHunt uses VRT as **universal baseline** across ALL platforms (Bugcrowd, Hack
 
 ## Taxonomy Structure
 
-```
+```text
 Category → Subcategory → Variant → Priority (P1–P5 or Varies)
 ```
 

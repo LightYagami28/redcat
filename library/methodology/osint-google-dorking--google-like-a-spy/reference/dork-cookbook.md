@@ -13,7 +13,7 @@ Google, and the independent crawlers hold pages the majors dropped.
 Documents are where organisations leak. They carry authorship metadata, internal
 paths, draft language, and names that never appear on the website.
 
-```
+```text
 site:example.com filetype:pdf
 site:example.com filetype:xlsx OR filetype:xls OR filetype:csv
 site:example.com filetype:docx OR filetype:doc

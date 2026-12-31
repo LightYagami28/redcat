@@ -141,7 +141,7 @@ needs authorization.
 
 For each platform in scope, record:
 
-```
+```text
 platform:
 observer posture used:
 profile readable logged-out:      yes / partial / no

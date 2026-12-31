@@ -2,7 +2,7 @@
 
 ## Automated Rotation Workflow
 
-```
+```sql
 Rotation Scheduler (cron/secrets manager)
     │
     ├── Pre-Rotation Checks:

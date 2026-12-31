@@ -54,7 +54,7 @@ Examine the System Security Plan (SSP) and related artifacts for SC-5(1) impleme
 
 ### Step 2: Validate Implementation
 
-```
+```bash
 # For cloud environments, use cloud-audit-mcp tools
 # For on-premises, review system configurations directly
 

@@ -114,7 +114,7 @@ hours, same directory of execution.
 Take a report, extract the TTPs rather than the IOCs, and hunt those. The
 report's hashes and IPs are dead; its described behaviour is not.
 
-```
+```text
 Report says:  "uses schtasks to create a task running a DLL via rundll32"
 Bad hunt:     search for the report's hash
 Good hunt:    every scheduled task created in the last 90 days whose action

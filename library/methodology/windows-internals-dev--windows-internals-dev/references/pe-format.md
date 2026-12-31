@@ -8,7 +8,7 @@ Authoritative source: [Microsoft PE Format documentation](https://learn.microsof
 
 ## Overall layout
 
-```
+```text
 +------------------------+  file offset 0
 | IMAGE_DOS_HEADER       |  "MZ", contains e_lfanew
 | ... DOS stub ...       |

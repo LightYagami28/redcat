@@ -186,7 +186,7 @@ For a stateful, counter-driven service: send the first frame, parse the reply fo
 
 When the challenge notes SDLS / SPI / MAC / OTAR, the frame layout becomes:
 
-```
+```text
 [ Frame Primary Header ]           <- plaintext (SCID / VCID / N(S) / FECF visible)
 [ SDLS Security Header ]           <- SPI(16) + IV + ARSN + PadLen
 [ (encrypted) Data Field ]         <- space packets / PUS commands

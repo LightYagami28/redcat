@@ -32,7 +32,7 @@ Server MUST treat invalid connection preface as PROTOCOL_ERROR.
 
 All frames: fixed 9-octet header + variable-length payload.
 
-```
+```text
 Frame Format:
 +-----------------------------------------------+
 |                 Length (24)                    |

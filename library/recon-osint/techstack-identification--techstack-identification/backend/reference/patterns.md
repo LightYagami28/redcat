@@ -102,7 +102,7 @@ Headers to capture: `Server`, `X-Powered-By`, `X-AspNet-Version`, `X-AspNetMvc-V
 
 ### OpenAPI / Swagger paths
 
-```
+```text
 /openapi.json            /swagger.json           /api-docs
 /openapi.yaml            /swagger.yaml           /api-docs.json
 /v{1..3}/openapi.json    /docs/openapi.json      /api/openapi.json

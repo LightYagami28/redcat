@@ -171,7 +171,7 @@ curl -X POST "https://target.example.com/forgot" \
 
 ### Variant 5: Microservice JSP/PHP Parsing Differential
 
-```
+```text
 JSP service  → sees email = victim@example.com  → generates token for victim's account
 PHP service  → sees email = attacker@attacker.example.com → sends reset email to attacker
 ```

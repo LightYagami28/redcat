@@ -44,7 +44,7 @@ grep -R "dL7pKGdnNz796PbbjQWNKmHXBZaB9tsX" /Applications/Slack.app/
 ```
 
 The fuse configuration is stored in the Electron binary, typically at:
-```
+```text
 application.app/Contents/Frameworks/Electron Framework.framework/Electron Framework
 ```
 

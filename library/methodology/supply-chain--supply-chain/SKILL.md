@@ -141,7 +141,7 @@ Two modes depending on the trigger.
 
 **Setup mode** (new or missing supply-chain discipline):
 
-```
+```text
 Supply-chain setup — <project/org>
 Current state: <SBOM: yes/no | Signing: yes/no | SLSA level: L0–L3>
 

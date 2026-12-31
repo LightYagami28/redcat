@@ -27,7 +27,7 @@ Platforms protect high-value forms (login, payment, password change) with CSRF t
 
 ### Endpoint 1: Custom seller/preference message
 
-```
+```http
 POST https://target.example.com/account/preferences/seller-message-submit
 ```
 

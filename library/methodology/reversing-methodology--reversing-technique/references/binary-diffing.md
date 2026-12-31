@@ -6,7 +6,7 @@ Load after `triage.md` when comparing two versions of the same binary or recover
 
 ## Category 1: Decision Tree
 
-```
+```text
 Two binary versions (same target)?
   └── Yes → Binary diff workflow (§2)
         ├── IDA available → BinDiff (§2.3)

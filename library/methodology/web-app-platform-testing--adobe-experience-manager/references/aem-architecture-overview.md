@@ -15,7 +15,7 @@ Core product code differs between AMS and CS. Treat them as independent targets 
 
 ## Deployment Topology
 
-```
+```text
 Users → [WAF] → [Dispatcher (Apache httpd)] → [Publish 1..N]   ← replication ←   [Author]
 ```
 

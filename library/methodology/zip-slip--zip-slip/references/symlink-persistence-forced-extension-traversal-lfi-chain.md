@@ -21,7 +21,7 @@ Platforms importing project archives (tar.gz, zip) may fail mid-import but leave
 
 ### 1. Identify forced-extension file-serving endpoint
 
-```
+```http
 GET /api/v4/templates/gitignores/<name>
 # Server internally does: File.read("/templates/gitignores/#{name}.gitignore")
 ```

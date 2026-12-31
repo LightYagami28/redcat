@@ -11,7 +11,7 @@ description: CI/CD pipeline security hunting — GitHub Actions workflow injecti
 
 ## 0. QUICK KILL CHECKLIST
 
-```
+```text
 [ ] Run cicd_scanner.sh <owner/repo> — catch low-hanging workflow lint issues
 [ ] Check for script injection: ${{ github.event.*.body/title/name }}
 [ ] Find secrets referenced in env: — test if they leak in logs

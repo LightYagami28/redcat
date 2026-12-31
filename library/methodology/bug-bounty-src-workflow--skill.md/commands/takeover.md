@@ -8,7 +8,7 @@ Find subdomains pointing at services you can claim and serve content from.
 
 ## Usage
 
-```
+```text
 /takeover recon/target.com/subdomains/all.txt
 /takeover --recon recon/target.com           # equivalent
 ```

@@ -29,7 +29,7 @@ Classifies container-image vulnerability scan findings from Trivy, Grype, or Sny
 
 ## Intent classification
 
-```
+```text
 any finding.component_type == unexpected_layer
   -> severity >= high, mitre_ttps += T1525, next_agents += incident-commander
 

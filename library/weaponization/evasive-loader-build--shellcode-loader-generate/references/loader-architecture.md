@@ -4,7 +4,7 @@
 
 ## 组件模型
 
-```
+```text
 Loader = Storage × Allocator × Copier × Executor
 ```
 

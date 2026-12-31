@@ -16,7 +16,7 @@ sudo cat /etc/sudoers | grep -E 'sudoedit|env_delete'  # Check env_delete direct
 
 Policy validation happens before `find_editor()` reads env vars. `find_editor()` builds editor command from attacker-controlled input; injecting extra `--` causes `sudo_edit()` to treat everything after injected `--` as "files to edit" — bypassing policy check.
 
-```
+```text
 Policy validation:  sudo allows "sudoedit /etc/custom/service.conf"
 Editor resolution:  find_editor() reads EDITOR="vim -- /etc/passwd"
 Command built:      vim -- /etc/passwd -- /etc/custom/service.conf

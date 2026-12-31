@@ -13,7 +13,7 @@ Auth bypass beyond SQLi/brute-force. Patterns: refresh token endpoint misconfigs
 - **Bug:** Deleting Authorization header + changing `username` creates valid token for ANY username
 - **Impact:** Unauth user generates auth tokens for any account
 
-```
+```http
 POST /refresh/tokenlogin
 # Remove Authorization header
 # Body:

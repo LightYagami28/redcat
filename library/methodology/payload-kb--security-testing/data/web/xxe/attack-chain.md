@@ -12,7 +12,7 @@
 
 ### 2. 读取敏感文件
 
-```
+```text
 file:///etc/passwd
 file:///var/www/html/config.php
 file:///C:/windows/win.ini

@@ -4,7 +4,7 @@
 
 ### 水平越权
 
-```
+```text
 /api/user/1 -> /api/user/2
 ```
 

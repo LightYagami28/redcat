@@ -129,7 +129,7 @@ Verification-loop: Layer 1 scope (Gemfile versions, production.rb settings, rout
 
 ## Output
 
-```
+```text
 Rails security review — <app>
 Rails: <x.y.z> | Ruby: <x.y.z> | Gems with vuln: <N via cve-triage>
 

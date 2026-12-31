@@ -2,7 +2,7 @@
 
 ## Workflow 1: Automated Phishing Report Triage
 
-```
+```text
 User clicks "Report Phishing" button
   |
   v

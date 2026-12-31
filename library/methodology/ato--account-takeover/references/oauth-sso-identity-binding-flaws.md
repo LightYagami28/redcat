@@ -33,7 +33,7 @@ Content-Type: application/x-www-form-urlencoded
 accessToken=<attacker_own_valid_token>&login=victim@gmail.com
 ```
 
-```
+```http
 POST /loginProccess.do HTTP/1.1
 Host: target.example.com
 

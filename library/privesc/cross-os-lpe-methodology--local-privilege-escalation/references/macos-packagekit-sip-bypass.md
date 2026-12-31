@@ -17,7 +17,7 @@
 
 Extraction flow opens PKG with `open()` after BOM verification (no re-verification):
 
-```
+```text
 PKExtractInstallOperation:
   1. _extractBomForPackageSpecifier    → xar_open_digest_verify (safe)
   2. _extractScriptsForPackageSpecifier → initWithArchivePath:offset: → open() (VULNERABLE)

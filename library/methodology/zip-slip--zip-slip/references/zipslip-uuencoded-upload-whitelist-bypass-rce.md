@@ -27,7 +27,7 @@ curl -sk https://target.example.com:8000/OA_HTML/BneOfflineLOVService
 
 ### Step 2: Understand Upload Code Path
 
-```
+```markdown
 # Pseudocode — doUploadFile branching:
 if filename contains "uue":          ← triggered by bne:uueupload=true
     content = uudecode(raw_bytes)

@@ -13,7 +13,7 @@
 
 ## 决策树
 
-```
+```text
 打开目标站, 看 Network 面板
   ↓
 有 412 redirect / sensor_data / cf_turnstile / datadome？

@@ -51,7 +51,7 @@ Examine the System Security Plan (SSP) and related artifacts for SA-11(6) implem
 
 ### Step 2: Validate Implementation
 
-```
+```bash
 # For cloud environments, use cloud-audit-mcp tools
 # For on-premises, review system configurations directly
 

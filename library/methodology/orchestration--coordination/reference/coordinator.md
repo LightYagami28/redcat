@@ -11,7 +11,7 @@ The single coordinator agent's job, in one place. Spawned by the parent orchestr
 
 ## Workflow
 
-```
+```sql
 P0: Read SKILL.md + INDEX.md → choose 1-2 skills
  ↓
 P1: Recon + read source code → write attack-chain.md → run preflight-checklist

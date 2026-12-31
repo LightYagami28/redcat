@@ -131,7 +131,7 @@ What enumeration looks like to the defender, and how to catch it.
 
 **auditd rules to detect mass SUID enumeration / privesc tooling:**
 
-```
+```markdown
 # /etc/audit/rules.d/privesc-enum.rules
 -a always,exit -F arch=b64 -S execve -F exe=/usr/bin/find -F a1=-perm -k suid_enum
 -w /etc/sudoers -p wa -k sudoers_change

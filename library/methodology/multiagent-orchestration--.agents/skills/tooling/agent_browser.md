@@ -77,7 +77,7 @@ agent-browser snapshot -i --json          # machine-readable output
 
 Snapshot output looks like:
 
-```
+```text
 Page: Example - Log in
 URL: https://example.com/login
 

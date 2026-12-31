@@ -4,7 +4,7 @@ The risk-prioritiser score is intentionally simple so it's auditable end-to-end.
 
 ## Formula
 
-```
+```text
 score = feasibility × (max_cvss / 10) × business_impact × entry_exposure
 ```
 

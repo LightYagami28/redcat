@@ -162,7 +162,7 @@ Fallback: `opencode` → `claude` → `codex` → `cursor` → `ccr`
 
 ## .codemachine/ runtime state
 
-```
+```text
 .codemachine/
 ├── agents/             ← registered sub-agent configs
 ├── inputs/             ← user specification files (when specification: true)

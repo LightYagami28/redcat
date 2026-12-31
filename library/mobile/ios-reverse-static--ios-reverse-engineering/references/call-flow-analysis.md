@@ -21,7 +21,7 @@ grep -rn 'SceneDelegate\|UIWindowSceneDelegate\|scene.*willConnectTo' output/
 
 Typical call chain from UI to network:
 
-```
+```text
 AppDelegate.application(_:didFinishLaunchingWithOptions:)
   -> Setup networking client, base URL, DI
   -> Set root ViewController

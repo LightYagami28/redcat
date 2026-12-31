@@ -57,7 +57,7 @@ Patch: checks for forward/backslashes in `dependentAssembly` names → sets non-
 
 CSRSS performs filesystem accesses while impersonating calling process. User creates per-logon-session DOS device symlink (`\??\C:` → `\GLOBAL??\C:\evil`) redirecting `C:` drive for attacker's session. While CSRSS impersonates attacker's token to probe WinSxS manifests → reads from attacker-controlled paths → caches poisoned context.
 
-```
+```text
 Attack steps:
 1. Write fake WinSxS manifest to C:\ActCtX\Windows\WinSxS\<target-assembly>\
 2. Create per-session DOS device symlink: \??\C: -> \GLOBAL??\C:\ActCtX\

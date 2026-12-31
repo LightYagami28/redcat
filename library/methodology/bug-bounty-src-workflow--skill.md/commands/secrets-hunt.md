@@ -8,7 +8,7 @@ Find leaked API keys, tokens, and credentials — verified when possible.
 
 ## Usage
 
-```
+```text
 /secrets-hunt --filesystem /path/to/project
 /secrets-hunt --git https://github.com/target/repo
 /secrets-hunt --js-bundle recon/target.com

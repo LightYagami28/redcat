@@ -15,7 +15,7 @@ TCC is macOS's privacy framework that controls application access to sensitive r
 
 ## TCC Database Location
 
-```
+```text
 $HOME/Library/Application Support/com.apple.TCC/TCC.db
 ```
 

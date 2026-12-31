@@ -49,7 +49,7 @@ Security level: Strong (no issues + 3+ strengths) / Moderate (≤1 issue) / Weak
 
 ## Discovery Files
 
-```
+```text
 /.well-known/security.txt
 /security.txt
 /.well-known/change-password

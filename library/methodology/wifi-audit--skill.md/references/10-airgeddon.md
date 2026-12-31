@@ -21,7 +21,7 @@ echo 'alias airgeddon="sudo bash /opt/airgeddon/airgeddon.sh"' >> ~/.bashrc
 
 ## Menu Principal
 
-```
+```sql
 1.  Select interface
 2.  Put interface in monitor mode
 3.  Restore interface to managed mode

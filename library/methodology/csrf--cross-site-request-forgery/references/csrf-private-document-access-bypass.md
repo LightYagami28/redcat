@@ -22,7 +22,7 @@ Resource-access endpoints lacking CSRF protection let attacker forge requests us
 
 ### Legitimate Request
 
-```
+```http
 POST /document_downloads/request_document_for_download HTTP/1.1
 Cookie: session=<attacker_session>
 Content-Type: application/x-www-form-urlencoded

@@ -27,7 +27,7 @@
 ```
 
 Example vulnerable endpoint:
-```
+```http
 GET /cart?page=wishlist&move_all=true&w_id=1337&public_cid=31337
 Cookie: session=<victim_session>
 ```

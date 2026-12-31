@@ -29,7 +29,7 @@ wifite2 --handshake-directory /tmp/handshakes/
 ```
 
 ## Cuando usar wifite2 vs manual
-```
+```text
 wifite2: auditorias rapidas, muchos objetivos, primero pass
 Manual:  cuando wifite2 falla, ataques especificos, Enterprise, Evil Twin
 ```

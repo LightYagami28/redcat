@@ -234,7 +234,7 @@ Invoke-AtomicWithLogging -TechniqueId "T1059.001" -TestNumbers @(1, 2, 3)
 
 Query your SIEM to confirm whether atomic tests generated alerts:
 
-```
+```text
 Splunk SPL Queries for Detection Validation:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 

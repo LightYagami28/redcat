@@ -36,7 +36,7 @@
 
 ## 5. Referer绕过
 
-```
+```text
 Referer: http://target.com-attacker.com
 ```
 

@@ -63,7 +63,7 @@ python agent.py --config drill_config.json -o recovery_report.json
 
 ## RTO/RPO Calculation
 
-```
+```text
 Actual RTO = service_restored - incident_declared
 Actual RPO = incident_declared - backup_timestamp
 

@@ -18,7 +18,7 @@ Load when a link is authenticated/encrypted at the data-link layer (SDLS), when 
 
 Applied to the **Transfer Frame Data Field** of TC / TM / AOS / USLP frames. The primary frame header stays plaintext (SCID, VCID, N(S), FECF still visible).
 
-```
+```text
 +------------------+------------------------------+------------------+
 | Security Header  |   (Encrypted) Data Field     | Security Trailer |
 +------------------+------------------------------+------------------+

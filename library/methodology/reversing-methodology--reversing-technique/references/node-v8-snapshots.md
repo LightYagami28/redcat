@@ -28,7 +28,7 @@ V8's `SnapshotData` header is `uint32_t`-based (`[magic|external_refs] [num_rese
 ### 1.2 Binary structure (pkg)
 
 A `pkg`-produced binary is:
-```
+```text
 [Node.js runtime binary] + [PAYLOAD SECTION] + [MANIFEST]
 ```
 

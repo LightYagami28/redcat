@@ -9,7 +9,7 @@
 
 Captures Google API responses where the ProtoJSON parser has leaked top-level field schema information via the canonical error oracle pattern:
 
-```
+```text
 Invalid value at 'browse_id' (TYPE_STRING), 2
 Invalid value at 'continuation' (TYPE_STRING), 7
 Invalid value at 'has_external_ad_vars' (TYPE_BOOL), 12

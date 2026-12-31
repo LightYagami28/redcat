@@ -6,7 +6,7 @@ Packed malware: original code compressed/encrypted into stub. Stub decrypts → 
 
 ## General Unpacking Methodology
 
-```
+```text
 1. Run sample → stop at system entrypoint
 2. Find how the stub decrypts the payload
 3. Identify when decryption is complete

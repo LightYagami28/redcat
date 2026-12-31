@@ -15,7 +15,7 @@
 
 ### 探测
 
-```
+```text
 搜索框: "><script>alert(1)</script>
 URL参数: ?q=<script>alert(1)</script>
 ```

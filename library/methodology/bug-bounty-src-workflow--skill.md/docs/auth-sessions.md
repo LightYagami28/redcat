@@ -59,7 +59,7 @@ attack they're checking for. Everything else is gated on the same session.
 
 All `tools/hunt.py` runs accept:
 
-```
+```text
 --auth-header 'Name: value'   # repeatable
 --cookie 'session=...'        # shorthand for Cookie: header
 --bearer 'eyJ...'             # shorthand for Authorization: Bearer ...

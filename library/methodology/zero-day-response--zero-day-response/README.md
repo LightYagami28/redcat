@@ -20,7 +20,7 @@ Coordinates compensating controls for confirmed zero-day vulnerabilities where n
 
 All three must be true before activating the zero-day response track:
 
-```
+```text
 1. No vendor patch available (or patch < 24 hours old with insufficient testing time)
 2. Active exploitation confirmed in the wild (not just PoC or theoretical)
 3. Your organization uses the affected product version

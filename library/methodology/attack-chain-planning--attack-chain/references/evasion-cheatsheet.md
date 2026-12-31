@@ -23,7 +23,7 @@
 
 ### 1. 直接系统调用（绕过用户态 Hook）
 
-```
+```text
 原理：不通过 ntdll.dll，直接用 syscall 指令调用内核
 工具：SysWhispers3 / HellsGate / TartarusGate
 效果：绕过所有用户态 Hook

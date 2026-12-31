@@ -16,7 +16,7 @@ CodeMachine is a CLI orchestrator that wraps AI coding engines (Claude Code, Cod
 
 Every CodeMachine workflow is a package with this layout:
 
-```
+```text
 my-workflow-codemachine/        ← name ends with -codemachine for discoverability
 ├── codemachine.json            ← REQUIRED: manifest
 ├── config/

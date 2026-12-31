@@ -17,7 +17,7 @@ Before concluding a path is impossible, search first: web search, writeups, PoC/
 
 ## Step 1: Discover Existing Engagements
 
-```
+```text
 bash(command="ls -1 /workspace/ 2>/dev/null || echo '[empty]'")
 ```
 

@@ -139,7 +139,7 @@ end
 
 ## Ransack Matcher Reference
 
-```
+```text
 *_eq        — equals
 *_start     — starts with (key for char extraction)
 *_end       — ends with

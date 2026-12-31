@@ -9,7 +9,7 @@ from the program page.
 
 ## Usage
 
-```
+```text
 /scope-aggregate shopify
 /scope-aggregate yelp --platform h1
 /scope-aggregate --list-programs --platform h1

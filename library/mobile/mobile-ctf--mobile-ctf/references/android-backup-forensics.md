@@ -6,7 +6,7 @@ Load when extracting and analyzing Android backup (`.ab`) artifacts.
 
 ## Android backup format
 
-```
+```text
 Header (ASCII):
   "ANDROID BACKUP\n"  →  15 bytes
   "<version>\n"       →  2 bytes (e.g., "5\n")

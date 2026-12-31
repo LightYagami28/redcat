@@ -209,7 +209,7 @@ npm search TARGET_NAME | head -20
 
 Add to FINDINGs:
 
-```
+```text
 package_manager: npm | pip | gem | go | docker
 package_name: <name of the package>
 registry_status: available | taken | confused

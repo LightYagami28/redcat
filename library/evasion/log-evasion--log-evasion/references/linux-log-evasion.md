@@ -8,7 +8,7 @@
 
 ### 1.1 syslog/rsyslog/syslog-ng
 
-```
+```text
 传统 Linux 日志架构:
 ├─ syslog — 最早的日志标准（RFC 3164/5424）
 ├─ rsyslog — 增强版 syslog（大多数 RHEL/Debian 默认）

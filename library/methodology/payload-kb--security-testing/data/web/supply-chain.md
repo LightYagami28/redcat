@@ -2,7 +2,7 @@
 
 ## 1. 拼写抢注(Typosquatting)
 
-```
+```bash
 npm install express
 npm install exprees (假包)
 ```

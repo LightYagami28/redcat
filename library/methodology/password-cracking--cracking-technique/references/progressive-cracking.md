@@ -6,7 +6,7 @@ Multi-pass approach to maximize results and time efficiency.
 
 **Progressive approach**: Start with fast signal → move into target-specific wordlists + rules → use hybrid/mask only when the observed pattern justifies it.
 
-```
+```text
 Pass 1: Small/high-signal baselines + light rules (catch low-hanging fruit)
 Pass 2: Target-specific dictionaries + comprehensive rules (names, org terms, dates, local context)
 Pass 3: Small/specific dictionaries + micro-rules (targeted variations)

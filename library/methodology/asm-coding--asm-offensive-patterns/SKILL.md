@@ -62,7 +62,7 @@ pSyscallGadget: dq 0
 ```
 
 **Gadget search** — scan ntdll export table for byte pattern `[0x0F, 0x05, 0xC3]`:
-```
+```text
 for each Zw* export -> scan forward from entry until [0F 05 C3] -> record addr + SSN
 ```
 

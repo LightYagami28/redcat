@@ -39,7 +39,7 @@ adb shell run-as com.example.targetapp find files/splitcompat -name "*.so"
 ```
 
 Typical structure:
-```
+```text
 files/splitcompat/
 └── <numeric-id>/
     └── native-libraries/

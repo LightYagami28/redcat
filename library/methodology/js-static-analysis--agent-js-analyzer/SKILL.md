@@ -86,7 +86,7 @@ For each `addEventListener('message', ...)` handler:
 5. Find commented-out or debug endpoints
 
 ## Output Format
-```
+```markdown
 ## JS Analysis: {target}
 ### Files Analyzed ({count})
 ### Secrets Found

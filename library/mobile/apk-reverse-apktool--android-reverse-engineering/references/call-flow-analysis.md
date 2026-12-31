@@ -6,7 +6,7 @@ Techniques for tracing execution flows in decompiled Android applications, from 
 
 The manifest declares all entry points. After decompilation, find it at:
 
-```
+```text
 <output-dir>/resources/AndroidManifest.xml
 ```
 

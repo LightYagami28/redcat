@@ -2,7 +2,7 @@
 
 ## 1. 本地文件包含 (LFI)
 
-```
+```text
 ?page=../../../../etc/passwd
 ?page=/etc/passwd
 ?page=....//....//....//etc/passwd

@@ -94,7 +94,7 @@ trustcache info /tmp/OSLaunchPolicyData.data | head
 ### Step 4: Analyze Results
 
 The trust cache output format:
-```
+```text
 <cdhash> <hash_type> <flags> <constraint_category>
 ```
 

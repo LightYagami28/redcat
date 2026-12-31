@@ -16,7 +16,7 @@ JFrog Artifactory <= 7.12.10 contains Zip Slip in Bower package extraction handl
 
 ### Step 1: Identify Vulnerable Configuration
 
-```
+```http
 GET /artifactory/api/repositories?type=virtual HTTP/1.1
 Authorization: Basic <base64_credentials>
 ```

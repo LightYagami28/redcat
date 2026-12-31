@@ -20,7 +20,7 @@ description: Complete reference for all 10 DeFi smart contract bug classes. Use 
 
 Two state variables are supposed to stay in sync. One code path updates variable A but forgets variable B. Later code reads both and makes decisions based on the stale B.
 
-```
+```text
 Real Value = A - B
 If A is updated but B isn't → Real Value appears larger than it is → phantom value
 ```

@@ -55,7 +55,7 @@ gh search code "<c2_name> zeek" --extension zeek
 
 Save all found rules to:
 
-```
+```text
 ./yara/<c2_name>/
 ├── yara_rules/
 │   └── *.yar

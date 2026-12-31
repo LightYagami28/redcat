@@ -42,7 +42,7 @@ differently because of it?
 Every product moves through the same loop. Naming the stages is not
 bureaucracy — it is where you catch the two failures that make CTI worthless.
 
-```
+```text
 1. Direction     — whose decision, which question (a PIR)
 2. Collection    — gather against the requirement, not everything reachable
 3. Processing     — normalize, deduplicate, translate, enrich

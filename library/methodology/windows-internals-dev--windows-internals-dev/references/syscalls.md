@@ -8,7 +8,7 @@ Complete coverage of Windows syscall mechanics: ABI, SSN resolution strategies (
 
 ### The three states of a syscall
 
-```
+```text
 [User mode]                    [Transition]                 [Kernel mode]
 ntdll!Nt*Stub                  syscall instruction          KiSystemCall64
 ───────────────                ───────────────              ──────────────

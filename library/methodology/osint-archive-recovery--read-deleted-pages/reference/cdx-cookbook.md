@@ -7,7 +7,7 @@ have — including paths that were never linked from anywhere and no longer exis
 
 Base endpoint:
 
-```
+```text
 http://web.archive.org/cdx/search/cdx
 ```
 

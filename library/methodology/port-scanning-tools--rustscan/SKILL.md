@@ -121,7 +121,7 @@ docker run -it --rm --network host rustscan/rustscan:latest -a 192.168.1.0/24 --
 
 RustScan outputs open ports first, then spawns nmap. Key patterns:
 
-```
+```markdown
 Open 10.10.10.5:22
 Open 10.10.10.5:80
 Open 10.10.10.5:443

@@ -133,7 +133,7 @@ These are the 12 offsets you will look up most often. Full layouts in `reference
 
 ## Syscall dispatch decision tree
 
-```
+```text
 Need to invoke an Nt* function without touching ntdll's hooked stub?
 │
 ├── Can ntdll.dll be walked? (99% yes — ntdll is first LDR entry)

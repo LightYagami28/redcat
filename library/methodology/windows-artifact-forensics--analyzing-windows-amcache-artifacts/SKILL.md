@@ -108,7 +108,7 @@ AmcacheParser produces multiple CSV files in the output directory:
 
 Open the `AssociatedFileEntries.csv` in Timeline Explorer and examine key columns:
 
-```
+```text
 Key columns to review:
 - ProgramId          : Links file to its parent program entry
 - SHA1               : Hash for threat intel lookups

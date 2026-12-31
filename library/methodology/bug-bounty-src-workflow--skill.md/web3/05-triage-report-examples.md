@@ -19,7 +19,7 @@ ONE wrong answer = STOP and move on.
 #### Q1: Can an attacker use this RIGHT NOW, step by step?
 
 Complete this template:
-```
+```text
 1. Setup:   [what I need]
 2. Call:    [exact function, exact params]
 3. Result:  [what I have that I didn't have before]

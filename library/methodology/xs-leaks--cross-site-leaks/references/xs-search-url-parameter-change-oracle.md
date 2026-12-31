@@ -20,7 +20,7 @@ Search endpoints adding/removing URL parameters on empty results (e.g., `f=tweet
 
 Manually test with results vs. no-results queries:
 
-```
+```markdown
 # Results found:
 GET /search?q=known_word+from%3Avictim_username&src=typd HTTP/1.1
 Host: search.target.example.com

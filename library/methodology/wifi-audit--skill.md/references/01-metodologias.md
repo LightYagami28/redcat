@@ -48,7 +48,7 @@ URL: `sans.org/score/checklists/EnterpriseWirelessNetworkAudit.pdf`
 
 Adaptado a WiFi:
 
-```
+```text
 1. Pre-engagement       → Alcance, autorizacion, RoE
 2. Intelligence Gather  → Reconocimiento pasivo/activo
 3. Threat Modeling      → Vectores de ataque relevantes

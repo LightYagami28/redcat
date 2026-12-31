@@ -116,7 +116,7 @@ Layer 1: scope (all in-scope entities included, including the group structure?),
 
 ## Output
 
-```
+```text
 DORA compliance assessment — <entity>
 Date: YYYY-MM-DD | DORA in force since: 2025-01-17
 

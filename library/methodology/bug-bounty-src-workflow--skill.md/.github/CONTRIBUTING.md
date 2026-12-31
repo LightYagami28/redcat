@@ -41,7 +41,7 @@ git push origin feat/your-contribution
 
 ## Commit Message Format
 
-```
+```text
 feat:  new capability
 fix:   bug fix
 docs:  documentation only

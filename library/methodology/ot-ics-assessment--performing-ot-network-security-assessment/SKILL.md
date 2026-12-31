@@ -473,7 +473,7 @@ for ep in endpoints:
 
 Compile findings into a structured report aligned with IEC 62443 and NIST SP 800-82 Rev.3.
 
-```
+```text
 OT Network Security Assessment Report
 =======================================
 Facility: Chemical Processing Plant - Site Alpha

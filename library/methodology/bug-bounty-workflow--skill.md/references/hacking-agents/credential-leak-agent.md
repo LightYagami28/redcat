@@ -202,7 +202,7 @@ npm audit --json
 
 Add to FINDINGs:
 
-```
+```text
 token_type: github-pat | npm | aws | slack | stripe | google | docker | certificate
 token_prefix: <first 8 chars of token, masked>
 found_in: <repo/file-path/build-log/docker-image>

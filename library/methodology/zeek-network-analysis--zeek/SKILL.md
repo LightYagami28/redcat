@@ -241,7 +241,7 @@ cat smtp.log | zeek-cut mailfrom rcptto | grep -v "^-"
 ## Common Field Reference
 
 **conn.log key fields:**
-```
+```text
 ts            - timestamp
 uid           - unique connection ID (pivot key)
 id.orig_h     - source IP

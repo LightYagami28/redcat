@@ -78,7 +78,7 @@
 
 ## Dependency Analysis Workflow
 
-```
+```sql
 1. Enumerate all dependencies (direct + transitive)
 2. Check for known vulnerabilities (CVE databases)
 3. Check for dependency confusion risk (internal names on public registries)

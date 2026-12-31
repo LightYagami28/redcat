@@ -20,7 +20,7 @@ SSO session fixation via session identifier not bound to initiating browser, or 
 
 ### Normal SSO Flow
 
-```
+```text
 1. User clicks "Login with SSO"
 2. App creates request: GET /idp/authorize?req=RANDOM_ID
 3. User authenticates at IdP

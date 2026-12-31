@@ -39,7 +39,7 @@ Nuclei ships its own community templates, but these add value:
 
 ## Suggested layout
 
-```
+```sql
 $HOME/wordlists/
   SecLists/          # full reference
   OneListForAll/

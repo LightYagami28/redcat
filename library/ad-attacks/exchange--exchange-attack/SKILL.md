@@ -183,7 +183,7 @@ ntlmrelayx.py -t ldap://DC_IP --escalate-user compromised_user
 
 ## 决策树
 
-```
+```text
 发现 Exchange (OWA/ECP)
 ├── 版本识别 → 检查 ProxyLogon/ProxyShell/ProxyNotShell
 │   ├── 存在漏洞 → RCE → SYSTEM → 域控

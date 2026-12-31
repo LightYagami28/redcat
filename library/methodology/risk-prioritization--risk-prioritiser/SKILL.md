@@ -49,7 +49,7 @@ The `unknown` weight is deliberately above `support` to bias toward investigatin
 
 ## Output
 
-```
+```text
 {OUTPUT_DIR}/
   artifacts/
     attack-paths-ranked.json

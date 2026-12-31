@@ -144,7 +144,7 @@ Assess the likelihood of threat actor category based on the indicators:
 
 ## Output Rules
 
-```
+```text
 All outputs
   → intent_type: read_only
   → requires_approval: false

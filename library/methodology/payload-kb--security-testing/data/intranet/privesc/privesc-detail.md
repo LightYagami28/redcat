@@ -160,7 +160,7 @@ sc qc service_name
 
 ### 工具
 
-```
+```text
 Process Monitor
 PowerUp.ps1
 ```

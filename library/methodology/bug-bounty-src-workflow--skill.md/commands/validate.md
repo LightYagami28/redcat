@@ -15,7 +15,7 @@ Run full validation on the current finding before writing a report.
 
 ## Usage
 
-```
+```text
 /validate
 ```
 

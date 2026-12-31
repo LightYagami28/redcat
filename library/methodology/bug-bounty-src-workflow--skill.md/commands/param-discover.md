@@ -11,7 +11,7 @@ unlocks the real surface.
 
 ## Usage
 
-```
+```text
 /param-discover https://api.target.com/v2/user
 /param-discover -l recon/target.com/live/urls.txt
 ```

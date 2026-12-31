@@ -126,7 +126,7 @@ Layer 1: TSC choice locked down with rationale?, all selected CCs/additional cri
 
 ## Output
 
-```
+```text
 SOC 2 readiness — <service/product>
 Auditor: <firm, if engaged> | Type: <I | II> | Period: <dates>
 

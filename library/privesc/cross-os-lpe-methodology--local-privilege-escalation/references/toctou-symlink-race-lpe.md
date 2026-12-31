@@ -51,7 +51,7 @@ grep -r 'mv.*\$HOME\|mv.*\${usr_home}\|mv.*~/Library' /Applications/*/Contents/R
 
 Priv Linux daemons monitoring processes via `/proc` make auth decisions on multiple `/proc/$PID/` attrs non-atomically. Kernel provides no transactional read across `/proc/$PID/exe` + `/proc/$PID/status` — process can change EUID between reads via `exec()` on setuid-root binary.
 
-```
+```text
 1. Spawn many short-lived processes w/ argv[0] matching name daemon monitors
 2. Daemon detects, reads /proc/$PID/exe (attacker binary), then /proc/$PID/status
 3. Each worker races to exec() setuid binary (crontab) between reads

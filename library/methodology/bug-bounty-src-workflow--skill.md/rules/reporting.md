@@ -6,7 +6,7 @@ Report quality directly impacts payout. Triagers are busy. Make their job easy.
 
 ## 1. NEVER USE THEORETICAL LANGUAGE
 
-```
+```text
 NEVER: "could potentially allow"
 NEVER: "may allow an attacker to"
 NEVER: "might be possible"

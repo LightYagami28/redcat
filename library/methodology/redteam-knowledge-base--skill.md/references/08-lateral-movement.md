@@ -27,7 +27,7 @@
 
 ## Windows Remote Management (WinRM)
 
-```
+```text
 beacon> jump winrm64 web.dev.cyberbotic.io smb
 ```
 

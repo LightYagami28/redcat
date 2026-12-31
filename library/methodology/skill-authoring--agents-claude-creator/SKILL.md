@@ -83,7 +83,7 @@ model: inherit
 
 The body **is** the system prompt. Proven shape:
 
-```
+```text
 You are a <role> specializing in <domain>.
 
 When invoked:

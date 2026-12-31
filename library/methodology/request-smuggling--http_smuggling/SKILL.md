@@ -22,7 +22,7 @@ metadata:
 
 ### CL.TE (Content-Length wins front-end, Transfer-Encoding wins back-end)
 
-```
+```http
 POST / HTTP/1.1
 Host: {target}
 Content-Length: 6

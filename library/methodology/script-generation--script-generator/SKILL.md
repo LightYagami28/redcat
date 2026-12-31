@@ -18,7 +18,7 @@ Generates optimized, syntax-validated scripts on demand. **Never executes script
 
 ## Request Format
 
-```
+```text
 LANGUAGE: python3 | powershell | bash
 TASK: What the script should accomplish
 TARGETS: IPs, hostnames, URLs

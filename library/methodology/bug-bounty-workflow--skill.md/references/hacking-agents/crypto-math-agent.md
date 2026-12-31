@@ -59,7 +59,7 @@ You are not a reviewer. You are an attacker. Your domain is every place a protoc
 
 Add to FINDINGs:
 
-```
+```text
 operation: <the arithmetic/crypto operation that's flawed>
 numeric_proof: <concrete values showing the overflow/precision loss>
   e.g., amount=2^128, shares=1 → price=0 due to truncation

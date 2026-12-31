@@ -4,7 +4,7 @@
 
 ### HTTP头投毒
 
-```
+```text
 X-Forwarded-Host: attacker.com
 ```
 

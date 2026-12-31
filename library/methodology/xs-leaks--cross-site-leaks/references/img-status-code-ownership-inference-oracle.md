@@ -17,7 +17,7 @@ App returning different HTTP status codes per resource ownership (200 for own, 4
 
 ### Step 1: ID Ownership-Differentiated Status Codes
 
-```
+```markdown
 # As resource owner:
 GET /api/users/alice/private-resource HTTP/1.1
 Cookie: session=<alice-token>

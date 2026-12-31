@@ -17,7 +17,7 @@ Invite lifecycle attack surface: token generation, delivery, acceptance, post-ac
 
 ## Variant 1: Token Leakage in API Response Body
 
-```
+```text
 1. Log in as admin, navigate to invite functionality
 2. Enter target email, click Invite
 3. Intercept response in Caido (right-click → Do Intercept → Response to this request)

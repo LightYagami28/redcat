@@ -10,7 +10,7 @@ assignees: shuvonsec
 
 <!-- Scanner output line — paste the [CONFIRMED] / [POSSIBLE] finding -->
 
-```
+```text
 [POSSIBLE] XSS found at ...
 ```
 

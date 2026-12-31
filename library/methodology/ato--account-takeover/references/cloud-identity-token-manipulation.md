@@ -201,7 +201,7 @@ Content-Type: application/x-amz-json-1.1
 
 ### Attribute Names to Try
 
-```
+```text
 role           custom:role
 admin          custom:admin
 isAdmin        custom:isAdmin

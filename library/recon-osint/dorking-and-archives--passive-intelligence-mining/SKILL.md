@@ -32,7 +32,7 @@ description: "Use for each new host/ip added. Google, Bing, Yandex, DuckDuckGo a
 - **Verify** — run at minimum these dork categories:
 
 **Sensitive files and backups:**
-```
+```text
 site:target.com filetype:env OR filetype:yml OR filetype:yaml OR filetype:toml OR filetype:ini OR filetype:conf
 site:target.com filetype:sql OR filetype:bak OR filetype:backup OR filetype:dump OR filetype:old
 site:target.com filetype:log OR filetype:txt intext:"password" OR intext:"token" OR intext:"secret"

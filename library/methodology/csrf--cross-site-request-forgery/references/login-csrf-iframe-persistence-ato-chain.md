@@ -35,7 +35,7 @@ Content-Type: application/x-www-form-urlencoded
 
 ### OAuth authorization pre-load
 
-```
+```http
 GET /oauth/authorize?client_id=<CLIENT_ID>&response_type=token&redirect_uri=<REDIRECT_URI>&scope=<SCOPE>
 Host: target.example.com
 Cookie: session=<victim_session>   # Victim still authenticated at this point

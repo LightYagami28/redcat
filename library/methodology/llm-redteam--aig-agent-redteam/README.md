@@ -33,7 +33,7 @@ After installation, just chat:
 
 **Personal Developer (IDE Agent)** — audit installed Skills, MCP Servers, and supply chain:
 
-```
+```text
 帮我进行安全演习
 ```
 

@@ -45,7 +45,7 @@ typedef struct {
     uintptr_t Frame2Size;              // RtlUserThreadStart frame allocation size
     uintptr_t TrampolineSize;          // JMP [RBX] frame size (>= 0x80 for stack args)
 } SpoofContext;
-```
+```markdown
 
 ### Stack Layout Built on Heap Buffer (bottom-up)
 

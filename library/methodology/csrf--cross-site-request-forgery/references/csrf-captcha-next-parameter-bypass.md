@@ -21,7 +21,7 @@ Multi-step flows (captcha verification, login challenges, email confirmation) re
 
 ### Step 1 — Normal challenge flow
 
-```
+```http
 GET /sms/captcha/?next=/account/settings HTTP/1.1
 ```
 

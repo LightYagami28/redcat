@@ -144,7 +144,7 @@ commix --url="http://target.com/?ip=1" \
 
 ## Injection Point Marking
 
-```
+```text
 URL:     http://target.com/page.php?cmd=*
 POST:    cmd=*&other=value
 Cookie:  session=abc; debug=*

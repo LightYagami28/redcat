@@ -19,7 +19,7 @@ Multi-layer attack chain achieves pre-authentication RCE on Java application beh
 
 Jkstatus management interface reveals URI mapping rules. Access it using Tomcat's semicolon path-parameter trick, which some WAFs and proxies fail to normalise before routing:
 
-```
+```text
 https://target.example.com/jkstatus;
 ```
 

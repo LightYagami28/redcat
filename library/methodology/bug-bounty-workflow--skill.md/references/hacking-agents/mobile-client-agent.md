@@ -206,7 +206,7 @@ strings /Applications/Target.app/Contents/MacOS/* | grep -i "pickle\|marshal\|ya
 
 Add to FINDINGs:
 
-```
+```text
 platform: android | ios | electron | game-client | desktop
 app_version: <version if determinable>
 decompile_method: apktool | jadx | jeb | strings

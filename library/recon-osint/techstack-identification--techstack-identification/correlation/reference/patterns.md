@@ -36,7 +36,7 @@ Severity: `high` (blocks confident inference) / `medium` (needs context) / `low`
 
 ## 3. Source Reliability Weights
 
-```
+```text
 http_fingerprinting       0.95
 javascript_dom_analysis   0.95
 tls_certificate_analysis  0.90

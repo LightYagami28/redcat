@@ -16,7 +16,7 @@ Every workflow writes findings with `reporter: "openhunt-detect"` and uses dedup
 
 ## Directory Structure
 
-```
+```text
 caido/custom-workflows/
 ├── SKILL.md                                    # This file
 ├── README.md                                   # Workflow summary table

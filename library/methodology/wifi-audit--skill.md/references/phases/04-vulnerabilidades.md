@@ -85,7 +85,7 @@ tshark -r captura.pcapng -Y "wlan.fc.type_subtype == 0x04" \
 
 ## Matriz de Riesgo
 
-```
+```text
                     IMPACTO
               Bajo  Medio  Alto  Critico
 Prob  Alta  |  M  |  A   |  C  |   C   | ← TR-001, TR-004, TR-006, TR-010

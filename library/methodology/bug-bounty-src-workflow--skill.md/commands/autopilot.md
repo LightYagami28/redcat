@@ -8,7 +8,7 @@ Autonomous hunt loop with deterministic scope safety and configurable checkpoint
 
 ## Usage
 
-```
+```text
 /autopilot target.com                    # default: --paranoid mode
 /autopilot target.com --normal           # batch checkpoint after validation
 /autopilot target.com --yolo             # minimal checkpoints (still requires report approval)

@@ -18,7 +18,7 @@ Pick up where you left off on a target.
 
 ## Usage
 
-```
+```text
 /pickup target.com
 ```
 

@@ -166,7 +166,7 @@ Hand control back to `account-provisioner` Step 3 (email verification via `openh
 
 Solver exit != 0 OR target rejects token after 3 retries → fire `account-provisioner` Step 7c MANUAL INTERVENTION webhook with `BLOCKER` set to a backtick-wrapped reason such as:
 
-```
+```text
 Captcha solver returned no token after 3 attempts for `$TARGET_URL`: <reason from JSON>
 ```
 

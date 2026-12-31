@@ -29,7 +29,7 @@
 - Broker process vulnerabilities (mediates privileged operations)
 
 **Audit pattern:**
-```
+```text
 Renderer (compromised) → IPC message → Browser process handler
 Check: Does handler validate ALL fields? Assume renderer is hostile.
 ```

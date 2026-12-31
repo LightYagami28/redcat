@@ -28,7 +28,7 @@ description: Case study: role misconfiguration bug class applied to a yield aggr
 
 ## ARCHITECTURE + FUND FLOW
 
-```
+```text
 User deposits Stablecoin
     ↓ deposit(uint256 amount)
 Vault.sol stores:

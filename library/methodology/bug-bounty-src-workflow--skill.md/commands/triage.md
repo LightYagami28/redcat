@@ -12,7 +12,7 @@ Use this before spending time writing a full report. If triage passes, run `/val
 
 ## Usage
 
-```
+```text
 /triage
 ```
 

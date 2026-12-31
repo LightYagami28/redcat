@@ -29,7 +29,7 @@ Mandatory at experiments **5, 15, 25**. Optional whenever the coordinator notice
 
 Write a `SKEPTIC_BRIEF` block to `{OUTPUT_DIR}/skeptic-brief-{N}.md`:
 
-```
+```text
 SKEPTIC_BRIEF (experiment <N>)
 
 Dominant theory observed: <one line>

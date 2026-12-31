@@ -23,7 +23,7 @@ Microsoft Defender 是 Windows 预装的防病毒产品，其检测能力有三�
 
 ### Cobalt Strike 载荷结构
 
-```
+```text
 反射加载器 (Reflective Loader)
     ↓
 Shellcode (位置无关代码)

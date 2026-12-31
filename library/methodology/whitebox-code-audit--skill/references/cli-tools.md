@@ -29,7 +29,7 @@
 - Argument injection via special characters (`--`, `;`, `|`, `` ` ``, `$()`)
 
 **Audit pattern:**
-```
+```text
 User input / config value → string interpolation → shell execution
 Check: Is the input sanitized? Is parameterized execution used (execvp vs system)?
 ```

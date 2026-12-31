@@ -22,7 +22,7 @@ downstream step reads the **stored copy** — so the engagement is self-containe
 
 ## Tree
 
-```
+```text
 OUTPUT_DIR/
 ├── input/              # Ingested engagement inputs (scope, prior report, …) — the self-contained source set
 ├── recon/              # Scans, fingerprinting, source dumps, share spiders

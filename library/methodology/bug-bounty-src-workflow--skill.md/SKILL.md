@@ -77,7 +77,7 @@ Full pipeline: Recon -> Learn -> Hunt -> Validate -> Report. One skill for every
 
 ### Cluster Hunt Protocol (6 Steps)
 
-```
+```text
 1. CONFIRM A     Verify bug A is real with an HTTP request
 2. MAP SIBLINGS  Find all endpoints in the same controller/module/API group
 3. TEST SIBLINGS Apply the same bug pattern to every sibling

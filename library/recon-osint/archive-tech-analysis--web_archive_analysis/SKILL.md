@@ -31,7 +31,7 @@ Query the Wayback Machine to discover historical technology usage and detect tec
 Get historical snapshots from the Wayback Machine CDX API.
 
 **Endpoint:**
-```
+```http
 GET http://web.archive.org/cdx/search/cdx
 ```
 

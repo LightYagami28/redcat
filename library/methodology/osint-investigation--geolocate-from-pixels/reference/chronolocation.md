@@ -57,7 +57,7 @@ slope; only measure length on ground you can confirm is flat.
 
 For a vertical object of height `h` casting a shadow of length `L` on level ground:
 
-```
+```text
 solar elevation = arctan(h / L)
 ```
 

@@ -2,7 +2,7 @@
 
 ## QRadar REST API Base
 
-```
+```text
 Base URL: https://<qradar_host>/api/
 Auth Header: SEC: <api_token>
 Content-Type: application/json

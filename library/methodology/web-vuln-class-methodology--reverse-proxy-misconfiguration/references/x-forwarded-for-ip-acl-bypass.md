@@ -49,7 +49,7 @@ curl -k https://target.example.com/status \
 
 When `X-Forwarded-For: 127.0.0.1` is blocked or allowlist uses different trusted values, try full set:
 
-```
+```text
 X-Forwarded-For: 127.0.0.1
 X-Forwarded-For: 10.0.0.1
 X-Forwarded-For: 192.168.1.1

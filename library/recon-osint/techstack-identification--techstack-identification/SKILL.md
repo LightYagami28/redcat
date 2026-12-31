@@ -11,7 +11,7 @@ Passive OSINT reconnaissance to identify a target's technology stack. No credent
 
 ## Quick Start
 
-```
+```text
 1. Provide company name (+ optional domain hint)
 2. Run infra first (asset inventory) → frontend / backend / security / osint in parallel
 3. Pass all signals into correlation → final report (JSON + Markdown)

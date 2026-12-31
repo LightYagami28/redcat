@@ -5,7 +5,7 @@ SQLi/XSS/命令注入的专用绕过 payload 见各攻击方法论的 references
 
 ## 通用编码变形
 
-```
+```sql
 # 大小写混合
 SeLeCt、ScRiPt、UnIoN — 绕过区分大小写的正则
 

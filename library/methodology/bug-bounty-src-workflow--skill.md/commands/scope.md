@@ -15,7 +15,7 @@ Always check scope BEFORE the first request.
 
 ## Usage
 
-```
+```text
 /scope api.target.com
 /scope https://target.com/api/v2/users
 /scope target-staging.company.com

@@ -32,7 +32,7 @@ REM Look for BUILTIN\Users or Everyone with (W), (M), or (F)
 ```
 
 ProcMon filter:
-```
+```text
 Process Name contains "msiexec"
 Operation is CreateFile OR LoadImage
 Path begins with "C:\Windows\Temp" OR "C:\ProgramData" OR "C:\Users"

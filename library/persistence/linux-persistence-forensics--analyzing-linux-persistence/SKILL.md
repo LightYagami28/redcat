@@ -37,7 +37,7 @@ search path, not just `/etc/systemd/system`.
 
 **Search paths (evaluated in priority order):**
 
-```
+```text
 /etc/systemd/system/          # admin-installed, highest priority
 /run/systemd/system/          # runtime units, survive until reboot
 /usr/lib/systemd/system/      # package-installed defaults

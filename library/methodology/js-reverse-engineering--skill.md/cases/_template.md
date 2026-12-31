@@ -17,7 +17,7 @@ success_score: 0.0-1.0
 
 ## 定位路径
 
-```
+```text
 search_code / get_request_initiator 找到的入口函数:
   → window.getSign = function(url, ts, nonce) { ... }
   → CryptoJS.MD5(url + ts + nonce).toString()

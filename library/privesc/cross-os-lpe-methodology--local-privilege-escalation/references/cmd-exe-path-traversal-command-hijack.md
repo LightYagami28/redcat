@@ -12,7 +12,7 @@
 
 ### cmd.exe Path Resolution
 
-```
+```text
 1. SearchForExecutable tries to resolve ENTIRE string as file path first
 2. /../ sequences resolved as relative path components
 3. "ping 127.0.0.1/../calc.exe" resolves to calc.exe in parent dir

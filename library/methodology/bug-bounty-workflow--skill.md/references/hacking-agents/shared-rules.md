@@ -6,7 +6,7 @@ These rules apply to ALL bug bounty hunter agents regardless of specialization.
 
 Every finding must use this exact structure:
 
-```
+```text
 FINDING
   id: <sequential number>
   title: <≤10 words, impact-first>

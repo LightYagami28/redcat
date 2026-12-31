@@ -2,7 +2,7 @@
 
 ## Workflow 1: Authentication Assessment
 
-```
+```text
 [Intercept traffic] --> [Map auth endpoints] --> [Analyze token format]
                                                         |
                                           +-------------+-------------+

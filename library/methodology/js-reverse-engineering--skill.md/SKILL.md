@@ -111,7 +111,7 @@ AI 必须以下列结构输出 Checklist（不许省略，不许总结）：
 
 3. **失败的典型现象**：HTTP 200 但 body 含 `code:-101` / `msg:"无登录信息"` / `success:false`
 
-```
+```text
 ✅ 正确判定：response.code == 0  ➝  登录态 OK，dump cookie
 ❌ 错误判定：document.cookie.includes("web_session")  ➝  可能 web_session 早过期，cookie 还在
 ```

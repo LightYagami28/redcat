@@ -84,7 +84,7 @@ const { data } = await api.get("/resource", { limit: 10 });
 
 ## File System Organization
 
-```
+```text
 /docs
 ├── README.md              # Docs index
 ├── /api

@@ -72,7 +72,7 @@ Likelihood target's tech stack contains exploitable vulns.
 
 ## Composite Score
 
-```
+```text
 Composite = (Technology × 0.25) + (Functionality × 0.30) + (Exposure × 0.20) + (Bounty Alignment × 0.25)
 ```
 

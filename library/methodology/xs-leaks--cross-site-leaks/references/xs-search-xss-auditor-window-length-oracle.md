@@ -31,7 +31,7 @@ Confirm same value in GET parameter.
 
 ### Step 2: Confirm uid fallback
 
-```
+```text
 https://target.example.com/search?uid=invalid_value_xyz&q=test
 ```
 
