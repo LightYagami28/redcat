@@ -531,7 +531,7 @@ def generate_report(findings, target_app, output_path):
         "findings": findings,
     }
 
-    with open(output_path, "w") as f:
+    with open(output_path, "w", encoding='utf-8') as f:
         json.dump(report, f, indent=2)
     logger.info("Report saved to %s (%d findings)", output_path, len(findings))
     return report

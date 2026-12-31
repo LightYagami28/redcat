@@ -27,7 +27,7 @@ def ledger(*args):
 def make_case(td, name):
     case = os.path.join(td, name)
     os.makedirs(os.path.join(case, 'artifacts'))
-    with open(os.path.join(case, 'artifacts', 'resp.txt'), 'w') as f:
+    with open(os.path.join(case, 'artifacts', 'resp.txt', encoding='utf-8'), 'w') as f:
         f.write(f'raw response excerpt for {name}')
     return case
 

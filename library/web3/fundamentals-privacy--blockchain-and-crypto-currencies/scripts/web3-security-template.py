@@ -359,7 +359,7 @@ def main():
         result = generate_template(args.type, args.output)
         
         if args.file:
-            with open(args.file, 'w') as f:
+            with open(args.file, 'w', encoding='utf-8') as f:
                 f.write(result)
             print(f"Template saved to {args.file}")
         else:

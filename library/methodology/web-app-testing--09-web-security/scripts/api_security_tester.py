@@ -54,7 +54,7 @@ class APISecurityTester:
     def _load_spec(self, spec_path: str) -> None:
         """Load OpenAPI specification to discover endpoints."""
         try:
-            with open(spec_path) as f:
+            with open(spec_path, encoding='utf-8') as f:
                 if spec_path.endswith(".json"):
                     spec = json.load(f)
                 else:
@@ -347,7 +347,7 @@ def main():
     print_summary(results)
 
     if args.output:
-        with open(args.output, "w") as f:
+        with open(args.output, "w", encoding='utf-8') as f:
             json.dump(results, f, indent=2)
         logger.info("Results saved to %s", args.output)
 

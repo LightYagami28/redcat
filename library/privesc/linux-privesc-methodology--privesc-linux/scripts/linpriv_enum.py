@@ -79,7 +79,7 @@ def run(cmd, timeout=15):
 
 def readf(p):
     try:
-        with open(p, "r", errors="replace") as f:
+        with open(p, "r", errors="replace", encoding='utf-8') as f:
             return f.read()
     except Exception:
         return ""
@@ -448,7 +448,7 @@ def main():
 
     if args.json:
         try:
-            with open(args.json, "w") as f:
+            with open(args.json, "w", encoding='utf-8') as f:
                 json.dump(RESULTS, f, indent=2)
             print(col(f"[+] JSON evidence written to {args.json}", "grn"))
         except Exception as e:

@@ -155,7 +155,7 @@ def main():
 
     report = build_hunt_report(args.group)
     if report and args.output:
-        with open(args.output, "w") as f:
+        with open(args.output, "w", encoding='utf-8') as f:
             json.dump(report, f, indent=2)
         print(f"[+] JSON report saved to {args.output}")
 

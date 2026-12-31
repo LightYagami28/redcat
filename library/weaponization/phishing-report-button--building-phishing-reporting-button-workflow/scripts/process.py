@@ -261,7 +261,7 @@ def main():
     args = parser.parse_args()
 
     if args.command == "triage":
-        with open(args.eml_file, 'r', errors='replace') as f:
+        with open(args.eml_file, 'r', errors='replace', encoding='utf-8') as f:
             content = f.read()
         result = triage_report(content, args.sim_subjects)
         if args.json:
@@ -277,7 +277,7 @@ def main():
                     print(f"  - {ind}")
 
     elif args.command == "metrics":
-        with open(args.reports_file) as f:
+        with open(args.reports_file, encoding='utf-8') as f:
             reports = json.load(f)
         result = calculate_metrics(reports)
         if args.json:

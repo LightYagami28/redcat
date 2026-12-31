@@ -265,7 +265,7 @@ def main():
     args = parser.parse_args()
 
     if args.command == "scan":
-        with open(args.targets) as f:
+        with open(args.targets, encoding='utf-8') as f:
             targets = [line.strip() for line in f if line.strip() and not line.startswith("#")]
 
         scanner = NiktoScanner(args.output_dir, args.timeout)

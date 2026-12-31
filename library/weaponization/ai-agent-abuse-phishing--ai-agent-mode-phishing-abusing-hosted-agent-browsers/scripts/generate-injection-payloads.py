@@ -92,7 +92,7 @@ def main():
     elif args.type == "exfil":
         payloads["payloads"].append(generate_exfil_payload(args.target_url, args.exfil_method, args.exfil_url))
     
-    with open(args.output, "w") as f:
+    with open(args.output, "w", encoding='utf-8') as f:
         json.dump(payloads, f, indent=2)
     
     print(f"Payload generated: {args.output}")

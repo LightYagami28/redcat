@@ -73,7 +73,7 @@ def parse_log_line(line):
 def parse_log_file(log_path):
     """Parse all entries from a web server access log."""
     entries = []
-    with open(log_path, "r", errors="ignore") as f:
+    with open(log_path, "r", errors="ignore", encoding='utf-8') as f:
         for line in f:
             entry = parse_log_line(line)
             if entry:
@@ -210,7 +210,7 @@ def main():
     attacker_summary = summarize_attackers(findings)
     report = generate_report(entries, findings, brute_force, attacker_summary)
 
-    with open(args.output, "w") as f:
+    with open(args.output, "w", encoding='utf-8') as f:
         json.dump(report, f, indent=2)
     logger.info("Report saved to %s", args.output)
 

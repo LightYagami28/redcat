@@ -232,7 +232,7 @@ class PrivescAssessmentAgent:
         }
 
         report_path = self.output_dir / "privesc_assessment.json"
-        with open(report_path, "w") as f:
+        with open(report_path, "w", encoding='utf-8') as f:
             json.dump(report, f, indent=2)
         print(json.dumps(report, indent=2))
         return report

@@ -175,7 +175,7 @@ class MobileAPIAuthAgent:
             "total_findings": len(self.findings),
         }
         out = self.output_dir / "mobile_api_auth_report.json"
-        with open(out, "w") as f:
+        with open(out, "w", encoding='utf-8') as f:
             json.dump(report, f, indent=2)
         print(json.dumps(report, indent=2))
         return report

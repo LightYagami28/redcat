@@ -134,7 +134,7 @@ def main():
     if args.platform in ['yara', 'all']:
         templates['yara'] = generate_yara_template()
     
-    with open(args.output, 'w') as f:
+    with open(args.output, 'w', encoding='utf-8') as f:
         json.dump(templates, f, indent=2)
     
     print(f"Generated templates for: {list(templates.keys())}")

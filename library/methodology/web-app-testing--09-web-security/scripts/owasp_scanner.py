@@ -157,7 +157,7 @@ def main():
     results = scanner.run(tests=tests)
 
     if args.output:
-        with open(args.output, "w") as f:
+        with open(args.output, "w", encoding='utf-8') as f:
             json.dump(results, f, indent=2)
         logger.info("Report saved to %s", args.output)
     else:

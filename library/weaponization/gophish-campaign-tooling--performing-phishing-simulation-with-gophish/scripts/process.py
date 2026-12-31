@@ -468,7 +468,7 @@ def main():
     client = GoPhishClient(api_url, api_key, verify_ssl=not args.no_verify_ssl)
 
     if args.command == "create":
-        with open(args.config, "r") as f:
+        with open(args.config, "r", encoding='utf-8') as f:
             config = json.load(f)
         result = client.create_campaign(**config)
         print(f"Campaign created: ID={result.get('id')}, Name={result.get('name')}")

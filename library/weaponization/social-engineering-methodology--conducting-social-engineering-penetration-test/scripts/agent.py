@@ -151,7 +151,7 @@ def main():
 
     report = run_assessment(args.gophish_url, args.api_key, args.campaign_id)
     if args.output:
-        with open(args.output, "w") as f:
+        with open(args.output, "w", encoding='utf-8') as f:
             json.dump(report, f, indent=2, default=str)
         print(f"\n[+] Report saved to {args.output}")
 

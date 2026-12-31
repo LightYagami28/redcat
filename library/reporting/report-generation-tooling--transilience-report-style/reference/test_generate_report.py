@@ -76,7 +76,7 @@ def main():
     with tempfile.TemporaryDirectory() as d:
         dj = os.path.join(d, "report_data.json")
         out = os.path.join(d, "out.pdf")
-        with open(dj, "w") as f:
+        with open(dj, "w", encoding='utf-8') as f:
             json.dump(data, f)
         p = subprocess.run([sys.executable, GEN, dj, "-o", out],
                            capture_output=True, text=True)

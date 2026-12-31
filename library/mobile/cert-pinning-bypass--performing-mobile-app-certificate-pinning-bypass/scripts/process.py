@@ -135,7 +135,7 @@ def main():
 
     result = run_bypass(args.platform, args.package, args.device_id)
 
-    with open(args.output, "w") as f:
+    with open(args.output, "w", encoding='utf-8') as f:
         json.dump(result, f, indent=2)
 
     print(f"[+] Configuration saved: {args.output}")

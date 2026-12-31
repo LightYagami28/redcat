@@ -117,7 +117,7 @@ def main():
 
     library = build_pattern_library(processed)
     report = generate_report(processed, library)
-    with open(args.output, "w") as f:
+    with open(args.output, "w", encoding='utf-8') as f:
         json.dump(report, f, indent=2)
     logger.info("Report saved to %s", args.output)
 

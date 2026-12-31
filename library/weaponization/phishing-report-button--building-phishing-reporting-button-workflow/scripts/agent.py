@@ -158,7 +158,7 @@ def main():
     analysis = analyze_email(parsed)
     ticket = create_ticket(analysis, parsed)
     report = generate_report(parsed, analysis, ticket)
-    with open(args.output, "w") as f:
+    with open(args.output, "w", encoding='utf-8') as f:
         json.dump(report, f, indent=2)
     logger.info("Report saved to %s", args.output)
 

@@ -245,7 +245,7 @@ if __name__ == "__main__":
     print(report)
 
     output = f"dns_enum_{domain.replace('.', '_')}_{datetime.now(timezone.utc).strftime('%Y%m%d')}.json"
-    with open(output, "w") as f:
+    with open(output, "w", encoding='utf-8') as f:
         json.dump({"records": records, "nameservers": nameservers, "zone_transfer": zone_transfer,
                     "email_security": email_security, "subdomains": subdomains}, f, indent=2)
     print(f"\n[*] Results saved to {output}")

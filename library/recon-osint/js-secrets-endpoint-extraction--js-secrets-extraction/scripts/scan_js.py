@@ -91,7 +91,7 @@ def main():
             sys.exit(1)
 
     else:
-        with open(source, 'r', errors='replace') as f:
+        with open(source, 'r', errors='replace', encoding='utf-8') as f:
             content = f.read()
         all_findings = scan_js(content, os.path.basename(source))
 

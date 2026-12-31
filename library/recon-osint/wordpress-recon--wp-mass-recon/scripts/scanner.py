@@ -158,7 +158,7 @@ def test_target(domain, sector, company=""):
 
     # Write markdown report for vulnerable targets
     if score > 0:
-        with open(f"{OUTPUT_DIR}/{domain}_findings.md", 'w') as f:
+        with open(f"{OUTPUT_DIR}/{domain}_findings.md", 'w', encoding='utf-8') as f:
             f.write(f"# Findings: {domain}\n- **Company**: {company}\n- **Sector**: {sector}\n")
             f.write(f"- **Severity**: {severity} (Score: {score})\n- **Date**: {ts}\n\n")
             if is_wp:
@@ -192,7 +192,7 @@ def main():
     workers = int(sys.argv[2]) if len(sys.argv) > 2 else 20
 
     targets = []
-    with open(tf) as f:
+    with open(tf, encoding='utf-8') as f:
         for line in f:
             line = line.strip()
             if line and not line.startswith('#'):
@@ -228,7 +228,7 @@ def main():
                    "results": [r for r in results if isinstance(r, dict) and r.get('score', 0) > 0]}, f, indent=2)
 
     # Append JSONL for continuous tracking
-    with open(f"{OUTPUT_DIR}/vuln_summary.jsonl", 'a') as f:
+    with open(f"{OUTPUT_DIR}/vuln_summary.jsonl", 'a', encoding='utf-8') as f:
         for r in vuln:
             f.write(json.dumps(r) + "\n")
 

@@ -611,7 +611,7 @@ def main():
                     help="render the executive edition only (cover, KPI boxes, narrative, roadmap) "
                          "— no findings detail, no technical registers")
     a = ap.parse_args()
-    data = json.load(open(a.data))
+    data = json.load(open(a.data, encoding='utf-8'))
     try:  # fail-closed: block the crash-invariants (string narrative, bad severity, ...) before rendering
         require_report_data_shape(data)
     except ValueError as e:

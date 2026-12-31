@@ -122,7 +122,7 @@ def run_aderyn(project):
     report = os.path.join(project, "aderyn-report.json")
     rc, out, err = _run(["aderyn", project, "-o", report], timeout=300)
     try:
-        with open(report) as fh:
+        with open(report, encoding='utf-8') as fh:
             data = json.load(fh)
         return data
     except (OSError, json.JSONDecodeError):
@@ -306,7 +306,7 @@ def main():
     keys = scan_key_leaks(args.project)
 
     report = build_report(args.project, slither, aderyn, mythril, tests, coverage, keys, args.min_coverage)
-    with open(args.output, "w") as fh:
+    with open(args.output, "w", encoding='utf-8') as fh:
         json.dump(report, fh, indent=2, default=str)
     logger.info("Audit: %d findings (%d high/critical) | gate=%s",
                 report["combined_findings"], report["critical_high_findings"], report["deploy_gate"])

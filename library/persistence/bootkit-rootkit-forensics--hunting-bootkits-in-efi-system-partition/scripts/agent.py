@@ -85,7 +85,7 @@ def load_baseline(path):
     baseline = set()
     if not path or not os.path.exists(path):
         return baseline
-    with open(path) as f:
+    with open(path, encoding='utf-8') as f:
         for line in f:
             tok = line.strip().split()
             if tok:
@@ -161,7 +161,7 @@ def main():
           f"{len(report['root_anomalies'])} root anomalies")
 
     if args.json:
-        with open(args.json, "w") as f:
+        with open(args.json, "w", encoding='utf-8') as f:
             json.dump(report, f, indent=2)
         print(f"[+] Wrote findings to {args.json}")
 

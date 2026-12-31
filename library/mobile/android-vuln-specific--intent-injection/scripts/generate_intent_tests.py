@@ -291,7 +291,7 @@ def generate_test_cases(apk_path, output_path=None):
     output_json = json.dumps(test_cases, indent=2)
     
     if output_path:
-        with open(output_path, 'w') as f:
+        with open(output_path, 'w', encoding='utf-8') as f:
             f.write(output_json)
         print(f"Test cases saved to {output_path}")
     else:

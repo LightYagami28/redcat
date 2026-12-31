@@ -119,7 +119,7 @@ class NiktoScanAgent:
             "findings": self.findings[:100],
         }
         report_path = self.output_dir / "nikto_report.json"
-        with open(report_path, "w") as f:
+        with open(report_path, "w", encoding='utf-8') as f:
             json.dump(report, f, indent=2)
         print(json.dumps(report, indent=2))
         return report

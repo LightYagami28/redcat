@@ -248,7 +248,7 @@ def main():
     }
 
     if args.output:
-        with open(args.output, "w") as f:
+        with open(args.output, "w", encoding='utf-8') as f:
             json.dump(output_report, f, indent=2)
         print(f"\n[+] Report saved to {args.output}")
     elif args.verbose:

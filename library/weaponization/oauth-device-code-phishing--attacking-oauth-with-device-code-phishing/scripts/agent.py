@@ -134,7 +134,7 @@ def main() -> int:
     if "access_token" not in tokens:
         return 1
 
-    with open(args.out, "w") as fh:
+    with open(args.out, "w", encoding='utf-8') as fh:
         json.dump(tokens, fh, indent=2)
     print(f"[+] Tokens captured -> {args.out}")
     claims = decode_jwt_payload(tokens["access_token"])
@@ -149,7 +149,7 @@ def main() -> int:
         if "access_token" in rt:
             new_claims = decode_jwt_payload(rt["access_token"])
             print(f"[+] New token audience: {new_claims.get('aud')}")
-            with open("tokens_refreshed.json", "w") as fh:
+            with open("tokens_refreshed.json", "w", encoding='utf-8') as fh:
                 json.dump(rt, fh, indent=2)
             print("[+] Refreshed token -> tokens_refreshed.json")
         else:

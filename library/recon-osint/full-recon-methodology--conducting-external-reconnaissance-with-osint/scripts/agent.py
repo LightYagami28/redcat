@@ -182,7 +182,7 @@ def main():
     report = generate_recon_report(
         args.domain, subdomains, dns, shodan_hosts, email_sec, technologies, github_leaks
     )
-    with open(args.output, "w") as f:
+    with open(args.output, "w", encoding='utf-8') as f:
         json.dump(report, f, indent=2)
     logger.info("Recon report saved to %s", args.output)
 

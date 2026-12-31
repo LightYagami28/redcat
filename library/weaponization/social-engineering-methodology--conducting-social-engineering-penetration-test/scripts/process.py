@@ -121,7 +121,7 @@ def generate_report(stats: dict, dept_analysis: dict, output_dir: Path) -> str:
     report_file = output_dir / "se_campaign_report.md"
     timestamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
-    with open(report_file, "w") as f:
+    with open(report_file, "w", encoding='utf-8') as f:
         f.write("# Social Engineering Campaign Analysis Report\n\n")
         f.write(f"**Campaign:** {stats['campaign_name']}\n")
         f.write(f"**Generated:** {timestamp}\n\n---\n\n")

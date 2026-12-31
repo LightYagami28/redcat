@@ -158,7 +158,7 @@ computer systems is illegal. Ensure you have explicit permission before
 conducting any security testing.
 """
     
-    with open(output_path, "w") as f:
+    with open(output_path, "w", encoding='utf-8') as f:
         f.write(report)
     
     print(f"[+] Report generated: {output_path}")
@@ -185,7 +185,7 @@ def main():
     findings = []
     if args.findings:
         try:
-            with open(args.findings, "r") as f:
+            with open(args.findings, "r", encoding='utf-8') as f:
                 findings = json.load(f)
         except Exception as e:
             print(f"[-] Error loading findings: {e}")

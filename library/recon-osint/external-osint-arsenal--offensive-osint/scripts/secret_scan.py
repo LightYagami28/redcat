@@ -145,7 +145,7 @@ def scan_path(path: str):
         # Skip large binary files (>10MB)
         if os.path.getsize(path) > 10 * 1024 * 1024:
             return
-        with open(path, "r", errors="replace") as fh:
+        with open(path, "r", errors="replace", encoding='utf-8') as fh:
             yield from scan_text(fh.read(), source=path)
     except (OSError, IOError):
         return

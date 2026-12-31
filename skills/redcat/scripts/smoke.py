@@ -48,7 +48,7 @@ with tempfile.TemporaryDirectory() as td:
     p = run([sys.executable, os.path.join(SCR, 'case_guard.py'), case])
     if p.returncode != 2:
         fails.append('case_guard without scope.md should exit 2')
-    open(os.path.join(case, 'scope.md'), 'w').write(
+    open(os.path.join(case, 'scope.md', encoding='utf-8'), 'w').write(
         'status: granted\nscope_targets: example.com\ndepth: full\ntime_window: 2026-08\n')
     p = run([sys.executable, os.path.join(SCR, 'case_guard.py'), case])
     if p.returncode != 0:
@@ -58,7 +58,7 @@ with tempfile.TemporaryDirectory() as td:
     L = lambda *args: run([sys.executable, LEDGER, *args])
     os.makedirs(os.path.join(case, 'artifacts'), exist_ok=True)
     art = os.path.join(case, 'artifacts', 'resp.txt')
-    open(art, 'w').write('raw response excerpt')
+    open(art, 'w', encoding='utf-8').write('raw response excerpt')
     p = L('hypothesis', case, '--id', 'H1', '--claim', 'target has SSRF', '--scope', 'example.com',
           '--disprove-if', 'no URL input reaches internal net')
     if p.returncode != 0: fails.append(f'ledger hypothesis: {p.stderr[:150]}')
@@ -81,7 +81,7 @@ with tempfile.TemporaryDirectory() as td:
     p = L('verify', case, '--report')
     if p.returncode != 0:
         fails.append(f'verify --report should PASS after confirmed: {p.stderr[:200]} {p.stdout[:200]}')
-    n = sum(1 for _ in open(os.path.join(case, 'ledger.jsonl')))
+    n = sum(1 for _ in open(os.path.join(case, 'ledger.jsonl', encoding='utf-8')))
     if n != 6:
         fails.append(f'ledger should have 6 append-only lines, got {n}')
 

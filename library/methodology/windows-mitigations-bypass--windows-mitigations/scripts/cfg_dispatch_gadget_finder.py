@@ -141,7 +141,7 @@ def main():
     # Load optional symbol map (rva -> name)
     names = {}
     if args.map:
-        with open(args.map) as f:
+        with open(args.map, encoding='utf-8') as f:
             for line in f:
                 line = line.strip()
                 if not line or line.startswith("#"):

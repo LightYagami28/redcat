@@ -215,7 +215,7 @@ def main():
     }
 
     # Save JSON report
-    with open(args.output, "w") as f:
+    with open(args.output, "w", encoding='utf-8') as f:
         json.dump(summary, f, indent=2)
     print(f"[+] Report saved: {args.output}")
 

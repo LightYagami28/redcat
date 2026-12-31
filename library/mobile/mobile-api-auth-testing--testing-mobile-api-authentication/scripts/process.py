@@ -232,7 +232,7 @@ def main():
     tester.test_expired_token()
 
     report = tester.generate_report()
-    with open(args.output, "w") as f:
+    with open(args.output, "w", encoding='utf-8') as f:
         json.dump(report, f, indent=2)
 
     print(f"[+] Report saved: {args.output}")

@@ -195,7 +195,7 @@ def main():
     # Read input
     if args.input:
         try:
-            with open(args.input, 'r') as f:
+            with open(args.input, 'r', encoding='utf-8') as f:
                 content = f.read()
         except FileNotFoundError:
             print(f"[!] File not found: {args.input}")
@@ -216,7 +216,7 @@ def main():
     
     # Output
     if args.output:
-        with open(args.output, 'w') as f:
+        with open(args.output, 'w', encoding='utf-8') as f:
             f.write(report)
         print(f"[+] Report saved to: {args.output}")
     else:

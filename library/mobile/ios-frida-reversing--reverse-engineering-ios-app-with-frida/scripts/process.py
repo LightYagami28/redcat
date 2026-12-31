@@ -107,7 +107,7 @@ def main():
         "binary_protections": check_binary_protections(args.app),
     }
 
-    with open(args.output, "w") as f:
+    with open(args.output, "w", encoding='utf-8') as f:
         json.dump(report, f, indent=2)
     print(f"[+] Report saved: {args.output}")
     print(f"[*] Found {len(results.get('classes', []))} security-related classes")
