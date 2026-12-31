@@ -19,7 +19,7 @@ mdk4 wlan0mon w -e "NombreRed"
 
 ## Modos
 
-```
+```text
 b  Beacon Flood
 a  Auth DoS
 d  Deauthentication/Disassociation
@@ -31,7 +31,7 @@ f  Packet Fuzzer
 
 ## Nota
 
-```
+```text
 DoS sostenido requiere autorizacion explicita en el RoE.
 Usar principalmente para: forzar reconexiones (captura handshake)
 o verificar alertas WIDS.

@@ -21,7 +21,7 @@ Fetch actionable intelligence for a target.
 
 ## Output
 
-```
+```text
 INTEL: target.com
 ═══════════════════════════════════════
 

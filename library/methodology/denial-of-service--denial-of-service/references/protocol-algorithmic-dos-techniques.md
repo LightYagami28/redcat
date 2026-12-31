@@ -114,7 +114,7 @@ URL path normalization functions resolving `../` per RFC 3986 §5.2.4 exhibit
 O(n²) complexity when using backward-scan (`memrchr()`) over full output buffer
 per `/../` encountered:
 
-```
+```text
 n + (n-1) + (n-2) + ... + 1 = O(n²)
 ```
 

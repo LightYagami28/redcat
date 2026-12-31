@@ -169,37 +169,37 @@ For persistence, add the same variables to your PowerShell profile.
 
 ### Audit a contract or repo
 
-```
+```text
 audit contracts/
 ```
 
-```
+```text
 run bountyforge on src/usdc.move --platform immunefi --cvss --file-output
 ```
 
 >/bountyforge <targetfile>
 
-```
+```text
 check this contract for vulns --platform h1 --cvss
 ```
 
 ### Web / API target
 
-```
+```text
 /bountyforge on https://api.target.com
 ```
 
-```
+```text
 find vulns in this API — [paste endpoints / Swagger / JS bundle]
 ```
 
 ### Generate a report from findings
 
-```
+```text
 write a HackerOne report for this finding: [paste notes]
 ```
 
-```
+```text
 generate immunefi report --cvss: [describe the vuln]
 ```
 
@@ -221,7 +221,7 @@ generate immunefi report --cvss: [describe the vuln]
 
 ## How It Works
 
-```
+```text
 Discover files / scope
         ↓
 Build agent bundles (source + agent instructions)
@@ -277,7 +277,7 @@ newer version is available.
 
 ## Structure
 
-```
+```text
 bountyforge/
 ├── SKILL.md                          # Main orchestrator
 ├── VERSION                           # Current version

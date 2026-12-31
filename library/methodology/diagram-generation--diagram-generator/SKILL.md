@@ -178,7 +178,7 @@ Assumptions:
 
 Rendered file: [link] [only if generated]
 
-```
+```text
 
 For English user requests, respond in English. For Chinese user requests, respond in Chinese unless they ask otherwise.
 

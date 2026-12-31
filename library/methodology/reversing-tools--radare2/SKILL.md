@@ -219,7 +219,7 @@ r2.quit()
 
 ### Project persistence
 
-```
+```text
 r2 -p myproject ./binary
 > aaa
 > Ps myproject     # Save project

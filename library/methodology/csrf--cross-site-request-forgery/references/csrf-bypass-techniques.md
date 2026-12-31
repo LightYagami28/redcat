@@ -64,7 +64,7 @@ Cookie: session=<victim_session>
 
 Host CSRF at:
 
-```
+```text
 https://attacker.example.com/target.example.com/csrf.html
 ```
 

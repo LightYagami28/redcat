@@ -46,7 +46,7 @@ TOOLS/ DETAIL   → references/tools/[herramienta].md
 
 ### ¿Que adaptador WiFi necesito?
 
-```
+```text
 ¿Presupuesto limitado y solo 2.4 GHz?
   → Alfa AWUS036NHA (AR9271) ~$30 USD
   → Ver: references/12-adaptadores.md § Tier 2
@@ -69,7 +69,7 @@ TOOLS/ DETAIL   → references/tools/[herramienta].md
 
 ### ¿Por donde empezar segun el escenario?
 
-```
+```text
 ¿Entorno virtualizado / lab sin hardware?
   → WiFiChallenge Lab con mac80211_hwsim
   → Ver: references/15-labs-virtuales.md

@@ -46,7 +46,7 @@ site:$target "private_key" "client_email" extension:json
 
 ### Exposed Configuration Files (ALL Extensions)
 
-```
+```text
 site:$target ext:log | ext:txt | ext:conf | ext:cnf | ext:ini | ext:env | ext:sh | ext:bak | ext:backup | ext:swp | ext:old | ext:~ | ext:git | ext:svn | ext:htpasswd | ext:htaccess | ext:json
 ```
 
@@ -65,55 +65,55 @@ This covers:
 
 #### Supabase
 
-```
+```text
 site:$target "supabase.co" "anon_key" OR "SUPABASE_ANON_KEY"
 ```
 
 #### Firebase
 
-```
+```text
 site:$target "firebase-adminsdk" "private_key_id" extension:json
 ```
 
 #### AWS
 
-```
+```text
 site:$target "AKIA" filetype:env NOT example NOT test
 ```
 
 #### SendGrid
 
-```
+```text
 site:$target "SG." filetype:env NOT example
 ```
 
 #### MongoDB
 
-```
+```text
 site:$target "mongodb+srv://" "password"
 ```
 
 #### PostgreSQL
 
-```
+```text
 site:$target "postgresql://" "password" ext:env
 ```
 
 #### JWT Secrets
 
-```
+```text
 site:$target "JWT_SECRET" OR "jwt_secret" filetype:env
 ```
 
 #### OpenAI API Keys
 
-```
+```text
 site:$target "sk-" filetype:env OR filetype:txt
 ```
 
 #### GitHub Tokens
 
-```
+```text
 site:$target "ghp_" OR "gho_" OR "ghu_"
 ```
 

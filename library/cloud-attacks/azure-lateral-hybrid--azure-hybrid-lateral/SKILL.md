@@ -32,7 +32,7 @@ Agent、Federation）都是潜在的横向移动桥梁。攻击者需要首先�
 
 获取云端或本地权限后，按以下决策树选择可用的横向技术：
 
-```
+```text
 混合身份架构识别
 ├─ 检测到 Azure AD Connect Sync（MSOL_* 账户存在）
 │   ├─ 已控制 Connect Sync 服务器 → Connect Sync 凭据提取（DCSync）

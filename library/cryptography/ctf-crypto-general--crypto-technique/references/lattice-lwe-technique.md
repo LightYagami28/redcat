@@ -510,7 +510,7 @@ When the problem doesn't fit standard templates, manually construct the lattice.
 
 **Example: Recover two unknowns `x` and `y` from:**
 
-```
+```text
 x + y ≡ a (mod N)
 x * y ≡ b (mod N)
 x, y < B

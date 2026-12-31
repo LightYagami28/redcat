@@ -46,7 +46,7 @@ aws iam list-policies
 
 ### 元数据服务
 
-```
+```text
 # 需要Header: Metadata: true
 http://metadata.google.internal/computeMetadata/v1/
 http://metadata.google.internal/computeMetadata/v1/instance/hostname
@@ -67,7 +67,7 @@ gsutil ls
 
 ### 元数据服务
 
-```
+```text
 # 需要Header: Metadata: true
 http://169.254.169.254/metadata/instance?api-version=2021-02-01
 http://169.254.169.254/metadata/instance/compute
@@ -100,7 +100,7 @@ docker run -v /:/host
 
 ### 服务账户令牌
 
-```
+```text
 /run/secrets/kubernetes.io/serviceaccount/token
 /run/secrets/kubernetes.io/serviceaccount/namespace
 ```

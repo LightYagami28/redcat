@@ -155,7 +155,7 @@ coverage claims supported by DeTT&CT output or an ATT&CK Navigator export.
 
 ## Output
 
-```
+```sql
 Purple-team cycle report — <quarter/cycle name>
 Period: <start → end>
 Threat-actor emulation: <APT/group + source emulation plan>

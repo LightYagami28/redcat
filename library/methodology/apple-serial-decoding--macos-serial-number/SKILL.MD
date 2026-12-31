@@ -133,7 +133,7 @@ V, X, Z), add 26 to the week number.
 
 Always present decoded information in this structure:
 
-```
+```text
 ## Serial Number Analysis
 
 **Serial Number**: [FULL SERIAL]
@@ -160,7 +160,7 @@ Always present decoded information in this structure:
 **Input**: `C02L13ECF8J2`
 
 **Output**:
-```
+```text
 ## Serial Number Analysis
 
 **Serial Number**: C02L13ECF8J2
@@ -185,7 +185,7 @@ Device manufactured in China during early 2014.
 **Input**: `RM1K25ABC123`
 
 **Output**:
-```
+```text
 ## Serial Number Analysis
 
 **Serial Number**: RM1K25ABC123

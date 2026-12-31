@@ -2,7 +2,7 @@
 
 ## End-to-End Role Mining Workflow
 
-```
+```text
 Phase 1: DATA COLLECTION (Week 1-2)
     ├── Export user-permission data from all identity sources
     │   ├── Active Directory group memberships
@@ -43,7 +43,7 @@ Phase 5: GOVERNANCE (Ongoing)
 
 ## Data Normalization Workflow
 
-```
+```text
 Raw Data Sources
     │
     ├── AD: user → group → permissions
@@ -63,7 +63,7 @@ Merge all sources → Deduplicate → Create UPA matrix
 
 ## Role Consolidation Workflow
 
-```
+```text
 Mining produces N candidate roles
     │
     ├── Remove roles with < 3 users (outliers)

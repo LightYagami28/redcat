@@ -123,7 +123,7 @@ operations from anomalies:
   05, 06, 15, 16), often at ratios exceeding 100:1. A sudden increase in write
   function codes is a strong indicator of process manipulation.
 
-  ```
+  ```text
   Normal baseline example (72-hour period):
   HMI (10.1.1.10) -> PLC (10.1.1.50):
     FC 03 (Read Holding Registers):  432,180 packets  (97.2%)
@@ -186,7 +186,7 @@ usage:
   indicate the master sent an invalid request. A burst of exception responses
   suggests fuzzing or protocol-level attacks:
 
-  ```
+  ```text
   Exception response correlation:
   - Isolated exception (1-2 per hour): Normal operational error
   - Burst (>10 per minute): Active scanning or fuzzing attempt
@@ -468,7 +468,7 @@ workstation is being used for reconnaissance.
 
 ## Output Format
 
-```
+```bash
 ## Modbus Traffic Anomaly Report
 
 **Monitoring Period**: 2026-03-15 00:00:00 UTC to 2026-03-15 23:59:59 UTC

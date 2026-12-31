@@ -121,13 +121,13 @@ late April and a matching band in mid-August. Both fit the shadows perfectly.
 
 An approximation good enough for a first pass, with `N` as day of year:
 
-```
+```text
 declination ≈ -23.44° × cos( 360/365 × (N + 10) )
 ```
 
 And at local solar noon:
 
-```
+```text
 noon elevation = 90° - | latitude - declination |
 ```
 

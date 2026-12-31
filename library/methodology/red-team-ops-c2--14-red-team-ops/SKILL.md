@@ -71,7 +71,7 @@ pip install pyyaml requests
 
 **Before any operational planning, Claude asks:**
 
-```
+```text
 Red team assistance requires authorization confirmation:
 
 1. What is the engagement type?
@@ -166,7 +166,7 @@ python scripts/engagement_planner.py --scope scope.json --output plan.md
 
 **Multi-Tier C2 Architecture:**
 
-```
+```text
 [Team Server] ← (internal/VPN only) → [Redirector 1 (HTTPS)] ← → [Beacon]
                                     → [Redirector 2 (DNS)]   ← → [Beacon]
                                     → [Backup Redirector]
@@ -200,7 +200,7 @@ RewriteRule ^(.*)$ https://microsoft.com/ [R=302,L]  # Decoy redirect
 
 **OPSEC Checklist:**
 
-```
+```text
 Infrastructure OPSEC:
 [ ] Team server not directly accessible from internet
 [ ] All redirectors provisioned from different providers than each other
@@ -303,7 +303,7 @@ rdesktop -u admin -p password 192.168.1.20
 
 **Pretext Template (for authorized campaigns):**
 
-```
+```sql
 Subject: Action Required: IT Security Policy Update — Password Reset Required
 
 From: IT Help Desk <helpdesk@[spoofed-or-lookalike-domain]>
@@ -329,7 +329,7 @@ IT Security Team
 
 **Vishing Script Template:**
 
-```
+```text
 Caller: "Hi, this is [Name] from IT Security. We've detected some unusual 
 activity on your account. I need to verify your identity. Can I get your
 employee ID and the last four digits of your SSN?..."

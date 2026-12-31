@@ -8,7 +8,7 @@
 
 ## CLI Interface
 
-```
+```bash
 python agent.py bench        # Run full docker-bench-security
 python agent.py containers   # Check running container configurations
 ```

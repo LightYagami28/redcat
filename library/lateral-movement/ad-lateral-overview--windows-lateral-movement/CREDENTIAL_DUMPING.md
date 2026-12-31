@@ -276,7 +276,7 @@ secretsdump.py -ntds ntds.dit -system SYSTEM LOCAL -outputfile domain_hashes
 
 ## 7. CREDENTIAL DUMP DECISION TREE
 
-```
+```text
 Need to extract credentials
 │
 ├── Have local admin on target?

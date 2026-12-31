@@ -473,7 +473,7 @@ frida -U -f com.target.app -l bypass.js --debug
 
 ## 7. SSL PINNING BYPASS DECISION TREE
 
-```
+```text
 Need to intercept mobile app HTTPS traffic
 │
 ├── Platform?

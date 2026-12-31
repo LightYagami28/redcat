@@ -43,7 +43,7 @@
 
 **Audit:**
 
-```
+```text
 Proxy normalizes: /api/../admin → /admin (blocked)
 Backend receives: /api/../admin (not normalized) → resolves to /admin
 Or: Proxy doesn't normalize, backend does → bypass proxy ACLs
@@ -85,7 +85,7 @@ Or: Proxy doesn't normalize, backend does → bypass proxy ACLs
 
 ## Architecture Analysis
 
-```
+```text
 Client ──▶ [Proxy/Gateway] ──▶ [Backend(s)]
                 │
         Audit this boundary:
@@ -112,7 +112,7 @@ For every behavior, compare proxy and backend:
 
 Many proxies have filter/middleware pipelines:
 
-```
+```text
 Request → Filter1 → Filter2 → ... → FilterN → Backend
                                                   ↓
 Response ← Filter1 ← Filter2 ← ... ← FilterN ← Backend

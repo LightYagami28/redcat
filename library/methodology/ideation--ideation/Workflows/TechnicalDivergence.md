@@ -398,7 +398,7 @@ For technical creativity challenges, use the TechnicalDivergence workflow:
 
 **Example Combined Usage:**
 
-```
+```text
 User: "I need a creative approach to user authentication"
 
 Step 1 (Ideation): Generate creative high-level concepts

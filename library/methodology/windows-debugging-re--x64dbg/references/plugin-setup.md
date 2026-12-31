@@ -19,7 +19,7 @@
 
 **Most important plugin for malware analysis.**
 
-```
+```text
 # Download: https://github.com/x64dbg/ScyllaHide/releases
 # Install: copy ScyllaHide.dp64 + HookLibraryx64.dll to x64/plugins/
 
@@ -52,7 +52,7 @@ Plugins → ScyllaHide → Options
 
 ### Scylla (import reconstruction)
 
-```
+```text
 # Pre-installed in recent x64dbg builds, or:
 # Download: https://github.com/NtQuery/Scylla
 # Install: copy Scylla.dp64 to x64/plugins/
@@ -65,7 +65,7 @@ Plugins → ScyllaHide → Options
 
 Automatically annotates API calls with parameter names and types.
 
-```
+```text
 # Download: https://github.com/ThunderCls/xAnalyzer
 # Install: copy xAnalyzer.dp64 + xAnalyzer/ folder to x64/plugins/
 
@@ -79,7 +79,7 @@ Plugins → xAnalyzer → Analyze All       # Analyze entire binary
 
 ### OllyDumpEx / Titan Dumper
 
-```
+```text
 # OllyDumpEx (ports to x64dbg):
 # Download: https://low-priority.appspot.com/ollydumpex/
 
@@ -94,7 +94,7 @@ Plugins → xAnalyzer → Analyze All       # Analyze entire binary
 
 Quick access to assembler, label creation, data operations.
 
-```
+```text
 # Download: https://github.com/horsicq/x64dbg-Plugin-SwissArmyKnife
 # Install: copy to plugins/
 
@@ -106,7 +106,7 @@ Quick access to assembler, label creation, data operations.
 
 ### LordPE / PE Editor
 
-```
+```text
 # Integrated PE editor (some x64dbg versions)
 # Or run separately: lordpe.exe
 # Use for: header fixing after dump, section permissions, EP modification
@@ -116,7 +116,7 @@ Quick access to assembler, label creation, data operations.
 
 ### Options → Preferences
 
-```
+```text
 Events tab:
 ☑ Break on TLS Callbacks      # Catch TLS-based packers
 ☑ Break on Entry Breakpoint   # Standard behavior
@@ -130,7 +130,7 @@ Thread Priority: Normal
 
 ### Options → Appearance
 
-```
+```text
 # Color scheme: dark theme recommended for long sessions
 # Highlight colors: customize to distinguish code/data/imports
 ```
@@ -153,7 +153,7 @@ Thread Priority: Normal
 
 ### PEB.BeingDebugged (manual)
 
-```
+```text
 # In x64dbg:
 Follow in Dump → GS:[0x60]          # 64-bit PEB address
 # PEB+0x02 = BeingDebugged byte
@@ -162,7 +162,7 @@ Follow in Dump → GS:[0x60]          # 64-bit PEB address
 
 ### NtGlobalFlag (manual)
 
-```
+```text
 # PEB+0xBC (64-bit) or PEB+0x68 (32-bit)
 # Normal value: 0x00000000
 # Debugged: 0x00000070 (FLG_HEAP_ENABLE_TAIL_CHECK | FLG_HEAP_ENABLE_FREE_CHECK | FLG_HEAP_VALIDATE_PARAMETERS)
@@ -171,7 +171,7 @@ Follow in Dump → GS:[0x60]          # 64-bit PEB address
 
 ### Heap flags (manual)
 
-```
+```text
 # ProcessHeap = [PEB+0x30] (64-bit)
 # ProcessHeap+0x70 = Flags (should be 0x00000002)
 # ProcessHeap+0x74 = ForceFlags (should be 0x00000000)
@@ -181,7 +181,7 @@ Follow in Dump → GS:[0x60]          # 64-bit PEB address
 
 ### Timing attacks
 
-```
+```text
 # GetTickCount, QueryPerformanceCounter — ScyllaHide handles
 # Manual: bp GetTickCount → set return value via:
 SetHardwareBreakpoint GetTickCount, "x"
@@ -190,7 +190,7 @@ SetHardwareBreakpoint GetTickCount, "x"
 
 ## Conditional Breakpoints (bpcnd)
 
-```
+```text
 # bpcnd <address> <condition>
 # Condition uses x64dbg expression evaluator
 
@@ -218,7 +218,7 @@ SetBreakpointFastResume VirtualAlloc,1
 
 ## Memory Dump Commands
 
-```
+```text
 # savedata: dump memory region to file
 # savedata <filename>,<address>,<size>
 
@@ -271,7 +271,7 @@ while True:
 
 ## Useful Command Bar Commands
 
-```
+```text
 # Logging without stopping (non-breaking BP):
 SetBreakpointCommand <addr>, "log \"{addr}:{dis}\"; run"
 
@@ -292,7 +292,7 @@ savedb                           # Save to <file>.dd64 (x64dbg database)
 
 ## Verification After Analysis
 
-```
+```sql
 # Export database (labels, comments, BPs):
 File → Database → Save Database
 

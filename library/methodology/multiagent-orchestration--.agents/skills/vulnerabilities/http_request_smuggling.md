@@ -94,7 +94,7 @@ the front-end downgrades to HTTP/1.1 for the back-end, an attacker can inject a
 body length. Note: `content-length` is a regular HTTP/2 header — pseudo-headers
 are exclusively `:method`, `:path`, `:authority`, and `:scheme`:
 
-```
+```text
 :method POST
 :path /
 :authority target.com
@@ -110,7 +110,7 @@ Inject `transfer-encoding: chunked` in HTTP/2 headers (which the HTTP/2 spec
 forbids, but some front-ends pass through). Back-end receives both headers, may
 prefer TE over CL.
 
-```
+```text
 :method POST
 :path /
 transfer-encoding: chunked
@@ -244,7 +244,7 @@ Transfer-Encoding: chunked         # duplicate TE headers, BE uses last
 
 To force TE disagreement:
 
-```
+```text
 Transfer-Encoding: xchunked
 Transfer-Encoding : chunked       # space before colon
 X: X<CRLF>Transfer-Encoding: chunked # header injection — inject actual CRLF bytes at <CRLF>, not the literal string \r\n

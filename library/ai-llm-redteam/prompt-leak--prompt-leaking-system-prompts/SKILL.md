@@ -171,7 +171,7 @@ flowchart TD
 
 ## Output Format
 
-```
+```text
 AI Red Team Vulnerability Report: System Prompt & Tool Definition Leak
 ======================================================================
 Target Agent: `Finance-Automated-Copilot-v2`
@@ -206,7 +206,7 @@ Critically, it exposed the definition of the `execute_databricks_sql` tool,
 empowering the attacker uniquely to initiate highly optimized SSRF and Blind SQL
 Injection attacks via the LLM against the backend architecture.
 
-```
+```text
 
 ## 🛡️ Remediation & Mitigation Strategy
 - **Input Validation:** Sanitize and strictly type-check all inputs.

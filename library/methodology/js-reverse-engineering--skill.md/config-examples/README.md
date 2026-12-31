@@ -26,7 +26,7 @@
 
 或者让 skill 自己判断：
 
-```
+```text
 新会话里直接说: "我要分析 <url>, 帮我看看该用哪个 MCP 套餐"
 AI 会调 mcp__reverse-skill__mcp_stack_recommendation, 自动给出 tier 1-4 + 装机命令
 ```
@@ -52,7 +52,7 @@ python -c "import camoufox_reverse_mcp; print('OK')"
 
 也可以让 skill 帮你算：
 
-```
+```text
 新会话: 帮我装 camoufox-reverse-mcp
 AI 会调 mcp__reverse-skill__camoufox_install_helper(host='claude-code')
 拿到 install_steps + host_config_snippet 直接给你贴

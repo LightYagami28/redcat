@@ -42,7 +42,7 @@ subdomain can:
 1. **Get unauthenticated session cookie**: Request MWAA SSO endpoint to obtain
    unpopulated session cookie:
 
-   ```
+   ```http
    GET /aws_mwaa/aws-console-sso?login=true
    Host: victim-airflow.c3.eu-central-1.airflow.amazonaws.com
    ```
@@ -60,7 +60,7 @@ subdomain can:
 
 2. **Force SSO login**: Redirect victim to AWS MWAA SSO URL:
 
-   ```
+   ```text
    https://eu-central-1.console.aws.amazon.com/mwaa/home?region=eu-central-1#environments/VictimAirflow/sso
    ```
 

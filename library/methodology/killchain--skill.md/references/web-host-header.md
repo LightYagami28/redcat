@@ -39,7 +39,7 @@ curl -H "Host: evil.com" https://target.com/
 
 ### 1.2 其他Host相关头部
 
-```
+```text
 X-Forwarded-Host: evil.com
 X-Forwarded-Server: evil.com
 X-Original-Host: evil.com

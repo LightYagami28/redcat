@@ -8,7 +8,7 @@
 
 ## CLI Interface
 
-```
+```bash
 python agent.py analyze --pcap capture.pcap
 python agent.py http --pcap capture.pcap
 python agent.py suspicious --pcap capture.pcap
@@ -50,7 +50,7 @@ Uses tshark `-z conv,tcp` for conversation-level statistics.
 
 ## Dependencies
 
-```
+```bash
 pip install scapy
 ```
 

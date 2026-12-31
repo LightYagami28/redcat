@@ -256,7 +256,7 @@ secret = smart_attack(p, a, b, Gx, Gy, Qx, Qy)
 **Why it works:**
 In ECDSA: `s = k^-1 (H(m) + x*r) mod n`. If `k` reused with different messages:
 
-```
+```text
 s1 = k^-1 (H(m1) + x*r) mod n
 s2 = k^-1 (H(m2) + x*r) mod n
 
@@ -780,7 +780,7 @@ assert clock_pow(G, secret, p) == Q
 
 ## Decision Tree
 
-```
+```text
 START: You have curve E (or group G), base point G, public key Q.
 
 Q1: Is curve order smooth (many small prime factors)?

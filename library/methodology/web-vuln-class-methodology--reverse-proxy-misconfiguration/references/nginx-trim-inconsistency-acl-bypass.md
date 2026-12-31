@@ -61,7 +61,7 @@ Test: `GET /admin; HTTP/1.1` or `GET /admin%09 HTTP/1.1`
 
 PHP executes **first** `.php` in path. Nginx ACL checks full path.
 
-```
+```text
 Nginx ACL: location = /admin.php { deny all; }
 Bypass: GET /admin.php/index.php HTTP/1.1  →  PHP executes admin.php
 ```

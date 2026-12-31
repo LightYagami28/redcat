@@ -95,7 +95,7 @@ and resolving each resourceType.
 
 URL grammar with Sling additions:
 
-```
+```text
 scheme://host:port/path/filename.selector1.selector2.extension/suffix;matrix?query#fragment
 ```
 
@@ -129,7 +129,7 @@ vulnerable `rawcontent` / `listParagraphs` / `savedsearch` / `form`.
 
 Everything after the extension starting with `/`. Usually a path:
 
-```
+```text
 /editor.html/content/site-xyz/us/en/page.html      # page being edited
 /site/assetview.html/content/dam/asset.png         # asset being viewed
 ```

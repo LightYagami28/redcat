@@ -23,7 +23,7 @@ alias inventory. Query with `preset:"<alias>"` in Caido HTTPQL panel.
 
 ## Directory Structure
 
-```
+```text
 hidden-parameters/
 ├── SKILL.md
 ├── references/

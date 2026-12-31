@@ -64,7 +64,7 @@ Use this skill when:
 
 **Android pinning methods to identify:**
 
-```
+```text
 1. Network Security Config (res/xml/network_security_config.xml)
    <pin-set> with certificate hash pins
 
@@ -81,7 +81,7 @@ Use this skill when:
 
 **iOS pinning methods:**
 
-```
+```text
 1. NSURLSession delegate (URLSession:didReceiveChallenge:)
 2. ATS (App Transport Security) with custom trust evaluation
 3. TrustKit framework

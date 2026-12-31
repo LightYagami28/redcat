@@ -58,7 +58,7 @@ This single rule explains 19% of all Critical findings.
 Two state variables supposed to stay in sync. One code path updates A but
 forgets B. Later code reads both and makes decisions based on stale B.
 
-```
+```text
 Real Value = A - B
 If A updated but B isn't → Real Value appears larger → phantom value
 ```
@@ -190,7 +190,7 @@ grep -rn "_disableInitializers()" contracts/
 
 ### The Function Family Comparison Test
 
-```
+```sql
 1. List all state changes in function A (deposit/place/create)
 2. List all state changes in function B (withdraw/update/cancel)
 3. For each state change in A: does B have the corresponding reverse?

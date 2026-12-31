@@ -128,7 +128,7 @@ alone → Low.
 
 ### CDX query
 
-```
+```http
 GET http://web.archive.org/cdx/search/cdx
   ?url=<domain>
   &output=json

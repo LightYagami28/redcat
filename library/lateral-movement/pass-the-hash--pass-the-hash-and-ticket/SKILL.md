@@ -160,7 +160,7 @@ impacket-wmiexec -k -no-pass dc01.corp.local
 
 ## Output Format
 
-```
+```text
 Lateral Movement Execution Report
 =================================
 Source Node: Workstation-05 (10.10.10.55)

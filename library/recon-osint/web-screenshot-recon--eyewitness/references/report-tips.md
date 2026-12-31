@@ -2,7 +2,7 @@
 
 ## Report Structure
 
-```
+```text
 eyewitness_output/
 ├── report.html          # Main HTML report (open this)
 ├── Eyewitness.db        # SQLite database with all results
@@ -41,7 +41,7 @@ EyeWitness auto-categorizes screenshots by signature matching:
 
 ## Report HTML Navigation
 
-```
+```text
 Report opens with:
 - Total hosts screenshotted
 - Categorized results (Matches first)

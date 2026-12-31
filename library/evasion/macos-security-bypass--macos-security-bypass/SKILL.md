@@ -123,7 +123,7 @@ xattr -rd com.apple.quarantine /path/to/MyApp.app
 
 ### 2.3 Gatekeeper Check Flow
 
-```
+```text
 App launched
 │
 ├── com.apple.quarantine attribute present?
@@ -151,7 +151,7 @@ kernel extensions, and debugging system processes.
 
 ### 3.1 SIP-Protected Locations
 
-```
+```text
 /System/
 /usr/ (except /usr/local/)
 /bin/
@@ -283,7 +283,7 @@ codesign -d --entitlements :- /Applications/*.app/Contents/MacOS/* 2>/dev/null |
 
 ## 7. macOS SECURITY BYPASS DECISION TREE
 
-```
+```text
 Target is macOS endpoint
 │
 ├── Need to execute untrusted binary?

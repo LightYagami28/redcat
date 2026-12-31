@@ -52,7 +52,7 @@ channels.
 
 **OpenAPI Mining**
 
-```
+```http
 GET /openapi.json
 GET /docs
 GET /redoc
@@ -129,7 +129,7 @@ For each route, identify:
 
 **Content-Type Switching**
 
-```
+```text
 application/json ↔ application/x-www-form-urlencoded ↔ multipart/form-data
 ```
 

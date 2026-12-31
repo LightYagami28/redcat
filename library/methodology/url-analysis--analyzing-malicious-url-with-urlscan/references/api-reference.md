@@ -2,19 +2,19 @@
 
 ## Base URL
 
-```
+```text
 https://urlscan.io/api/v1
 ```
 
 ## Authentication
 
-```
+```text
 API-Key: YOUR_API_KEY
 ```
 
 ## Submit Scan
 
-```
+```http
 POST /scan/
 ```
 
@@ -32,7 +32,7 @@ Response: `{"uuid": "...", "result": "https://urlscan.io/result/UUID/", "api":
 
 ## Get Result
 
-```
+```http
 GET /result/{uuid}/
 ```
 
@@ -40,7 +40,7 @@ Returns 404 while scanning, 200 when complete.
 
 ## Search
 
-```
+```http
 GET /search/?q=domain:example.com&size=100
 ```
 
@@ -66,13 +66,13 @@ Query fields: `domain:`, `ip:`, `server:`, `country:`, `filename:`, `hash:`
 
 ## Screenshot
 
-```
+```http
 GET /screenshots/{uuid}.png
 ```
 
 ## DOM Snapshot
 
-```
+```http
 GET /dom/{uuid}/
 ```
 

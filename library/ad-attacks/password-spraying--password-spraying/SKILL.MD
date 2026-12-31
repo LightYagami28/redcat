@@ -211,7 +211,7 @@ spearspray -u pentester -p Password123 -d fabrikam.local -dc dc01.fabrikam.local
 ### Pattern System
 
 Create `patterns.txt` with templates:
-```
+```text
 {name}{separator}{year}{suffix}
 {month_en}{separator}{short_year}{suffix}
 {season_en}{separator}{year}{suffix}

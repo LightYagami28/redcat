@@ -42,7 +42,7 @@
 
 ## 管理端点直接访问
 
-```
+```http
 GET /admin → 403? → 试 /admin/ (trailing slash)
 GET /Admin → 200? (大小写)
 GET /api/admin/users → 200?
@@ -53,7 +53,7 @@ GET /dashboard → 200?
 
 ### 方法切换
 
-```
+```http
 GET /admin/flag → 403
 POST /admin/flag → 200?
 PUT /admin/flag → 200?
@@ -62,7 +62,7 @@ PATCH /admin/flag → 200?
 
 ### 特殊 Header（绕过反向代理路径限制）
 
-```
+```text
 X-Original-URL: /admin/flag
 X-Rewrite-URL: /admin/flag
 X-Forwarded-For: 127.0.0.1
@@ -73,7 +73,7 @@ X-Custom-IP-Authorization: 127.0.0.1
 
 ### 明文 Cookie
 
-```
+```text
 role=user → role=admin
 admin=0 → admin=1
 is_logged_in=false → is_logged_in=true

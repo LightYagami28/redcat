@@ -25,7 +25,7 @@ scaffolded `engagements/*/` folder, OR asks the operator which engagement.
   `fwrr.parsers._sniff.detect_vendor(path)` and report the classification to the
   operator before parsing:
 
-  ```
+  ```text
   Input classification:
     <customer-slug>-va1-fgtfwa.conf    → fortigate (conf 0.95)
     acme-panfw-east.xml                → pan-os-xml (conf 1.00)
@@ -171,7 +171,7 @@ subagent crashes, quarantine-rate anomalies) or destructive actions.
 
 Print this structure:
 
-```
+```text
 🚀 Launch complete.
 
   Inputs parsed:      <vendor>: N files → M rules normalized

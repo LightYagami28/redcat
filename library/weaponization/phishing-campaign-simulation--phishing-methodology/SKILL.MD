@@ -183,12 +183,12 @@ esac
 ### DNS Records
 
 **SPF Record** (TXT):
-```
+```text
 v=spf1 mx a ip4:<your-ip> ?all
 ```
 
 **DMARC Record** (TXT at `_dmarc.<domain>`):
-```
+```text
 v=DMARC1; p=none
 ```
 

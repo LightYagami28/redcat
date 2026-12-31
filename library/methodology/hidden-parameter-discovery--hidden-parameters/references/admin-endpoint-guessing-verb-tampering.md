@@ -11,7 +11,7 @@ Different status codes fingerprint endpoint existence:
 - **404:** Endpoint doesn't exist
 - **405 Method Not Allowed:** Endpoint exists, wrong HTTP method
 
-```
+```http
 GET /api/v2/members/  → 404
 GET /api/v2/users/    → 404
 GET /api/v2/user/     → 405  (EXISTS)
@@ -23,7 +23,7 @@ GET /api/v2/user/     → 405  (EXISTS)
    `/api/v2/search/suggestion/counterparty/`)
 2. Fuzz common admin endpoints:
 
-   ```
+   ```text
    /api/v2/member/  /api/v2/members/  /api/v2/users/
    /api/v2/user/    /api/v2/admin/    /api/v2/roles/
    ```
@@ -36,7 +36,7 @@ GET /api/v2/user/     → 405  (EXISTS)
 
 ## Common Admin Endpoint Patterns
 
-```
+```text
 /api/v{1,2,3}/user/           /api/v{1,2,3}/users/
 /api/v{1,2,3}/admin/          /api/v{1,2,3}/member/
 /api/v{1,2,3}/members/        /api/v{1,2,3}/roles/

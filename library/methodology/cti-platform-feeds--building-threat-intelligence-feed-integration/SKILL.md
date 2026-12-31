@@ -340,7 +340,7 @@ index=threat_intel sourcetype="threat_intel_manager"
 
 ## Output Format
 
-```
+```text
 THREAT INTEL FEED STATUS — Daily Report
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Date:         2024-03-15

@@ -323,7 +323,7 @@ secretsdump.py domain.com/Administrator@DC.domain.com -hashes :hash
 
 ### 6.1 凭据收集优先级
 
-```
+```text
 1. 明文密码 (logonpasswords / 配置文件 / 历史记录)
 2. NTLM Hash (SAM / LSASS / NTDS.dit)
 3. Kerberos Tickets (当前/缓存的)

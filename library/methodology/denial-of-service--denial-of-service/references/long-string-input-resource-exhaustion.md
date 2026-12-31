@@ -116,7 +116,7 @@ to fail even after attack stops.
 6. Disable **"Make unmodified base request"**.
 7. In **Payloads** tab, paste single large string (20–60 MB):
 
-   ```
+   ```text
    AAAAAAAAAA[...repeated to 20–60 MB...]
    ```
 
@@ -152,7 +152,7 @@ notes_for_customer=§PAYLOAD§&appointment_date=2026-04-01
 
 **Automate payload configuration:**
 
-```
+```text
 Attack type:  Battering Ram
 Payload type: Simple list
 Payload:      AAAAAAAAAA[...×20,000,000 to 60,000,000 chars...]

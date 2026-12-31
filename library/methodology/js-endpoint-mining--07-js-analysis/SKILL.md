@@ -204,7 +204,7 @@ grep '200' "$OUT/endpoints-live.txt" > "$OUT/endpoints-public.txt"
 
 ## Output template
 
-```
+```text
 loot/target.com/js/
 ├── js-urls.txt              (list of all JS files)
 ├── files/                   (downloaded JS)

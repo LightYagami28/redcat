@@ -156,7 +156,7 @@ modification:
 
 ## Output Rules
 
-```
+```text
 gate_decision == block OR pipeline_config_change_needed
   → intent_type: mutating
   → requires_approval: true

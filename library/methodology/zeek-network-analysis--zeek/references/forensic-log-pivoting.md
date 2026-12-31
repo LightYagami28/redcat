@@ -26,7 +26,7 @@ orig_pkts orig_ip_bytes resp_pkts resp_ip_bytes
 
 ### dns.log
 
-```
+```text
 ts uid id.orig_h id.orig_p id.resp_h id.resp_p proto trans_id
 rtt query qclass qclass_name qtype qtype_name rcode rcode_name
 AA TC RD RA Z answers TTLs rejected
@@ -34,7 +34,7 @@ AA TC RD RA Z answers TTLs rejected
 
 ### http.log
 
-```
+```text
 ts uid id.orig_h id.orig_p id.resp_h id.resp_p
 trans_depth method host uri referrer version user_agent
 request_body_len response_body_len status_code status_msg
@@ -43,7 +43,7 @@ resp_mime_types filename tags
 
 ### ssl.log
 
-```
+```text
 ts uid id.orig_h id.orig_p id.resp_h id.resp_p
 version cipher curve server_name resumed next_protocol established
 cert_chain_fuids client_cert_chain_fuids
@@ -52,7 +52,7 @@ subject issuer validation_status ja3 ja3s
 
 ### files.log
 
-```
+```text
 ts fuid tx_hosts rx_hosts conn_uids source depth
 analyzers filename duration local_orig is_orig seen_bytes
 total_bytes missing_bytes overflow_bytes timedout

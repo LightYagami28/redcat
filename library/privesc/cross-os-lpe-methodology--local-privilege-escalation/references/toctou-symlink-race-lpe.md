@@ -151,7 +151,7 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpReserved) {
 __declspec(dllexport) int VerifyThemeVersion(void) { return 0; }
 ```
 
-```
+```text
 Attack flow:
 1. Create .msstyles with PACKTHEM_VERSION resource = 999
 2. Prepare malicious _vrf.dll with VerifyThemeVersion export
@@ -169,7 +169,7 @@ AV/EDR drivers check file integrity (hash, sig) then perform priv op
 attacker swaps file w/ symlink between check + priv op → arb write to any path →
 write malicious DLL to path loaded by SYSTEM service → SYSTEM code exec.
 
-```
+```text
 DLL hijack target paths for SYSTEM services:
   C:\Windows\System32\wbem\loadperf.dll
   C:\Windows\System32\WindowsPowerShell\v1.0\Modules\<name>\<name>.dll

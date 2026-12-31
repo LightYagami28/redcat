@@ -33,7 +33,7 @@ Bypass approaches (legitimacy order for bug bounty):
 Most common bypass. Token valid if backend doesn't bind to: request body hash,
 session ID, IP, timestamp < 5-minute TTL.
 
-```
+```text
 1. Solve CAPTCHA legitimately in browser.
 2. Capture request in Caido — note cf-turnstile-response value.
 3. Replay with different body (different target email, different action).

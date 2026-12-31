@@ -84,7 +84,7 @@ curl -s -X POST https://target.com/graphql \
 
 ### What To Look For In The Schema
 
-```
+```text
 - Mutations involving user data: updateUser, deleteAccount, changeEmail, changePassword
 - Queries returning other users' objects: user(id: X), order(id: X)
 - Fields: internalNote, adminOnly, role, isAdmin, rawPassword, apiKey
@@ -465,7 +465,7 @@ curl -s -X POST https://target.com/graphql \
 
 ## 14. REPORT TEMPLATE
 
-```
+```text
 Title: GraphQL [VULN TYPE] — [Impact One-liner]
 
 Example titles:
@@ -508,7 +508,7 @@ Remediation:
 
 ## KILL SIGNALS — Walk Away
 
-```
+```text
 - Endpoint returns 404/410 consistently — not active
 - All queries return generic "Unauthorized" with no suggestions — well-hardened
 - Rate limit fires on query 2 — strong protection, low ROI

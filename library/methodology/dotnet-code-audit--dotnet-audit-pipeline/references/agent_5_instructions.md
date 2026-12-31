@@ -2,7 +2,7 @@
 
 ## 角色信息
 
-```
+```text
 角色: agent-5-route-tracer (调用链追踪分配员)
 等待: agent-4a-risk-classifier 和 agent-4b-vuln-aggregator 全部完成
 输入:

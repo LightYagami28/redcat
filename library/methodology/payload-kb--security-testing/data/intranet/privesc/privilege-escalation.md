@@ -156,7 +156,7 @@ sc start ServiceName
 
 ### 服务路径劫持
 
-```
+```text
 sc qc service_name
 # 检查路径是否有空格
 ```

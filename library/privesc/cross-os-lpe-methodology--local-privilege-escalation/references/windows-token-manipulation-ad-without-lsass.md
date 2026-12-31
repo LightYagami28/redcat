@@ -93,7 +93,7 @@ SetTokenInformation(duplicated_token, TokenSessionId,
 
 ## Tooling
 
-```
+```text
 Impersonate.exe list
 # [0] DOMAIN\Administrator (Primary, Session 2) — PID 1234
 # [1] NT AUTHORITY\SYSTEM (Impersonation: Delegate) — PID 5678

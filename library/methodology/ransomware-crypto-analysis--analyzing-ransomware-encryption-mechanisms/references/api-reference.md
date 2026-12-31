@@ -114,7 +114,7 @@ rule AES_Key_Schedule {
 
 ### Common Ransomware File Layout
 
-```
+```text
 [encrypted_data][encrypted_aes_key(256B)][iv(16B)][magic_marker(4-8B)]
 ```
 
@@ -133,14 +133,14 @@ with open("file.locked", "rb") as f:
 
 ### Identification
 
-```
+```text
 Upload encrypted file + ransom note to:
   https://id-ransomware.malwarehunterteam.com/
 ```
 
 ### Free Decryptors
 
-```
+```text
 Check for available decryptors:
   https://www.nomoreransom.org/en/decryption-tools.html
 ```
@@ -149,7 +149,7 @@ Check for available decryptors:
 
 ### Crypto Identification Steps
 
-```
+```text
 1. Search > For Strings > "AES", "RSA", "Crypt", "encrypt"
 2. Search > For Bytes > AES S-Box: 63 7c 77 7b f2 6b
 3. Imports > advapi32.dll / bcrypt.dll for Crypto API calls

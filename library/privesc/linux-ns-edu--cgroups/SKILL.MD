@@ -64,12 +64,12 @@ Use the bundled scripts to automate analysis:
 ### Cgroup v1 Format
 
 Each line in `/proc/self/cgroup` follows this pattern:
-```
+```text
 <controller-number>:<controller-names>:<hierarchy-path>
 ```
 
 **Example:**
-```
+```text
 12:rdma:/
 11:net_cls,net_prio:/
 10:perf_event:/
@@ -96,7 +96,7 @@ Each line in `/proc/self/cgroup` follows this pattern:
 ### Cgroup v2 Format
 
 On cgroups v2-only systems, you'll see only line 0:
-```
+```text
 0::/user.slice/user-1000.slice/session-2.scope
 ```
 

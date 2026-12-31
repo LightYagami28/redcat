@@ -32,7 +32,7 @@ Cobalt Strike → Script Manager → Load → 选择 .cna 文件
 
 ### Aggressor 控制台
 
-```
+```bash
 # 在 CS 中打开
 Cobalt Strike → Script Console
 

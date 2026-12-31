@@ -68,7 +68,7 @@ curl -s -X POST "https://target.example.com/api/v4/projects" \
 
 ### 4. Extract temporary path from error response
 
-```
+```text
 /var/app/shared/tmp/project_exports/<username>/probe-<uuid1>/<uuid2>/uploads/link.gitignore
 ```
 

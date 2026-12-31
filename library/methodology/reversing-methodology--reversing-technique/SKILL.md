@@ -174,7 +174,7 @@ capability triage.
 
 **Operator flow:**
 
-```
+```text
 1. Triage: strings, imports, VirusTotal, Any.Run sandbox report.
 2. Static: Load in `ghidra` or `radare2` → auto-analysis.
    - Check imports for: VirtualAlloc, CreateRemoteThread, WriteProcessMemory.
@@ -213,7 +213,7 @@ authorized proof of bypass or key-generation logic.
 
 **Operator flow:**
 
-```
+```text
 1. Triage: Identify protection (ASProtect, Themida, custom).
 2. Static: Load in `ghidra` → find protection strings, error messages.
    - Search for: "Invalid key", "Trial expired", "Wrong password".
@@ -259,7 +259,7 @@ reconstruction).
 
 **Operator flow:**
 
-```
+```text
 1. Triage: Identify firmware type (router, IoT, BIOS, etc.).
    - Check magic bytes: uImage (0x27051956), vmlinux, squashfs, etc.
 2. Extract: `binwalk -eM firmware.bin` → recursive extraction.
@@ -323,7 +323,7 @@ reconstruction).
 
 **Operator flow:**
 
-```
+```text
 1. Capture traffic: Wireshark, tcpdump, or `frida` SSL pinning bypass.
 2. Triage: Identify protocol type (text, binary, encrypted).
    - Look for magic bytes, length fields, checksums.
@@ -364,7 +364,7 @@ reconstruction).
 
 **Operator flow:**
 
-```
+```sql
 1. Recon: Identify attack surface, input channels, and hardening context.
    - Parsers, network listeners, IPC, config importers, update handlers.
 2. Static: Load in `ghidra` or `binaryninja`.
@@ -416,7 +416,7 @@ control and impact evidence.
 
 **Operator flow:**
 
-```
+```text
 1. Primitive confirmation: prove what is controlled (PC, stack pivot, arbitrary read/write, object type confusion).
 2. Deterministic reproduction: stabilize crashes with fixed input path, environment, and symbolized traces.
 3. Mitigation mapping: enumerate NX/DEP, ASLR/PIE, canaries, RELRO, CFG/CET, allocator hardening.
@@ -479,7 +479,7 @@ control and impact evidence.
 
 **Operator flow:**
 
-```
+```text
 1. Triage: Strings (`strings`, `radare2` `iz`), look for:
    - Crypto constants (AES S-box, RSA magic, base64 patterns).
    - URLs, IPs, email addresses.
@@ -522,7 +522,7 @@ payloads.
 
 **Operator flow:**
 
-```
+```text
 1. Triage: Is it a browser extension (zip/crx), single-page app bundle, or obfuscated script?
 2. Extract:
    - Browser extension: rename .crx → .zip → extract.
@@ -579,7 +579,7 @@ payloads.
 
 ### Unpacking workflow
 
-```
+```text
 1. Detect packer: DIE, PEiD, or manual (section names, entry point).
 2. Static: Find OEP (Original Entry Point) via:
    - Pushad/popad patterns (UPX).

@@ -104,7 +104,7 @@ Wait. Capture stats:
 After stages 1-3 complete, present a DECISION PACKAGE via AskUserQuestion with
 these fields visible:
 
-```
+```text
 ============================================
   CREDENTIAL HUNTER — Decision Package
 ============================================
@@ -165,13 +165,13 @@ tools/spray_orchestrator.sh https://<target>/<login-path> \
 
 Per stage, append a line to `recon/<target>/credential-hunter.log`:
 
-```
+```text
 [<ISO timestamp>] <stage> <outcome> <stats-summary>
 ```
 
 Example:
 
-```
+```text
 [2026-05-27T22:00:00Z] wordlist-gen OK cleaned=34128 ranked=302726 mode=balanced filter=strict
 [2026-05-27T22:01:30Z] osint-employees OK emails=1 names=0 usernames=0 linkedin=false
 [2026-05-27T22:08:00Z] breach-check OK checked=10000 sweet=565 generic=1

@@ -4,7 +4,7 @@ When analyzing raw CloudTrail events, look for these high-signal patterns:
 
 ## Pattern 1: Enumeration Burst (T+0 to T+5 min after compromise)
 
-```
+```text
 eventNames: [
   "sts:GetCallerIdentity",     // attacker confirms access
   "iam:GetAccountSummary",     // enumerates account structure
@@ -19,7 +19,7 @@ All six calls within a 5-minute window = high-confidence compromise indicator.
 
 ## Pattern 2: Backdoor Creation (T+10 to T+20 min)
 
-```
+```text
 eventNames: [
   "iam:CreateUser",
   "iam:CreateAccessKey",
@@ -34,7 +34,7 @@ critical.
 
 ## Pattern 3: Defense Evasion (T+20 to T+30 min)
 
-```
+```text
 eventNames: [
   "cloudtrail:StopLogging",    // disabling your visibility
   "cloudtrail:DeleteTrail",
@@ -48,7 +48,7 @@ attacker is now actively removing your ability to detect and respond.
 
 ## Pattern 4: Privilege Escalation via Role Assumption Chain
 
-```
+```text
 Account A: sts:AssumeRole → Role in Account B
 Account B: sts:AssumeRole → Role in Account C (admin)
 ```
@@ -59,7 +59,7 @@ modifying any IAM policy.
 
 ## Pattern 5: Data Exfiltration Precursor
 
-```
+```text
 eventNames: [
   "kms:ListKeys",             // finding encryption keys
   "kms:DescribeKey",

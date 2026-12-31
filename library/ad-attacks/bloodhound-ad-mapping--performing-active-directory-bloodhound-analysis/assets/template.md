@@ -39,7 +39,7 @@
 
 ### Path 1: Kerberoasting to Domain Admin
 
-```
+```text
 [Owned User]
   -> Kerberoast SVC_SQL@CORP.LOCAL (T1558.003)
   -> Crack hash offline (hashcat -m 13100)
@@ -54,7 +54,7 @@
 
 ### Path 2: ACL Abuse Chain
 
-```
+```text
 [Owned User]
   -> GenericAll on HELPDESK_ADMIN (T1484)
   -> ForceChangePassword on HELPDESK_ADMIN
@@ -68,7 +68,7 @@
 
 ### Path 3: Delegation Abuse
 
-```
+```text
 [Owned User]
   -> AdminTo WEB01 (unconstrained delegation)
   -> Deploy Rubeus monitor on WEB01

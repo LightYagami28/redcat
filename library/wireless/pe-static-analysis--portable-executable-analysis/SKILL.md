@@ -169,7 +169,7 @@ for entry in pe.DIRECTORY_ENTRY_IMPORT:
 
 ## Output Format
 
-```
+```text
 Static Malware Analysis Triage
 ==============================
 File: invoice_urgent.exe

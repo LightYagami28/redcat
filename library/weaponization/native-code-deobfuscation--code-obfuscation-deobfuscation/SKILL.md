@@ -102,7 +102,7 @@ decrypt_loop:
 
 ### 2.2 Analysis Strategy
 
-```
+```text
 1. Identify the decryption routine (look for XOR/ADD/SUB in loops writing to .text)
 2. Set breakpoint AFTER the loop completes
 3. At breakpoint: dump the decrypted memory region
@@ -131,7 +131,7 @@ decrypted = mu.mem_read(code_start, code_length)
 
 Original sequential blocks are transformed into a dispatcher loop:
 
-```
+```text
 Original:      A → B → C → D
 
 Flattened:     ┌──────────────────┐
@@ -202,7 +202,7 @@ memory-mapped computation tables). Created by Christopher Domas.
 
 ### 5.1 VM Architecture
 
-```
+```text
 Protected code → bytecode compiler → custom bytecode
 Runtime: VM entry (pushad/pushfd) → fetch → decode → execute → VM exit (popad/popfd)
 ```
@@ -221,7 +221,7 @@ jmp vm_dispatcher         ; enter VM loop
 
 ### 5.3 Handler Table Extraction
 
-```
+```text
 1. Find dispatcher (large switch or indirect jump via table)
 2. Each case/entry = one VM handler (implements one VM opcode)
 3. Map handler addresses to operations by analyzing each handler:
@@ -324,7 +324,7 @@ FARPROC resolve(DWORD hash) {
 
 ### 8.2 IDA Fixes
 
-```
+```text
 Right-click → Undefine (U)
 Right-click → Code (C) at correct offset
 Edit → Patch → Assemble (for permanent fix)
@@ -334,7 +334,7 @@ Edit → Patch → Assemble (for permanent fix)
 
 ## 9. DECISION TREE
 
-```
+```text
 Obfuscated binary — how to approach?
 │
 ├─ Can you run it?

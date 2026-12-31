@@ -9,7 +9,7 @@
 
 ## CLI Interface
 
-```
+```bash
 python agent.py extract --file threat_report.txt
 python agent.py ingest --csv ioc_feed.csv
 python agent.py expire --csv ioc_db.csv [--ttl 90]

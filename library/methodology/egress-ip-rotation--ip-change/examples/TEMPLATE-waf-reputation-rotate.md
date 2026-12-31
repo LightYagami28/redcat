@@ -52,7 +52,7 @@ openhunt ip us
 
 Expected output:
 
-```
+```text
   ⚠ currently disconnected — connecting via 'us'
 Connecting via 'us'...
   ✓ VPN connected
@@ -135,7 +135,7 @@ openhunt ip clear
 
 Confirm:
 
-```
+```text
   ✓ VPN disconnected
 VPN status
   state:        disconnected

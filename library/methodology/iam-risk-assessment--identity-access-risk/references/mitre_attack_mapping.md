@@ -91,7 +91,7 @@ maintain access.
 
 **Multi-hop AssumeRole chain** (classic APT technique):
 
-```
+```text
 Compromised Account → AssumeRole → Account B role → AssumeRole → Account C admin role
 ```
 
@@ -219,7 +219,7 @@ AWS Macie S3 inventory findings can supplement USAP evidence.
 
 For USAP finding `key_findings`, use these standardized tags:
 
-```
+```text
 T1078.004   Valid Accounts: Cloud Accounts
 T1078.002   Valid Accounts: Domain Accounts (service accounts)
 T1484.001   Domain Policy Modification: Group Policy Modification

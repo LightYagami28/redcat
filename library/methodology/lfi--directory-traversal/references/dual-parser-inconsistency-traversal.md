@@ -124,7 +124,7 @@ Librsvg validates external URL refs in SVGs:
 
 **Bypass payload:**
 
-```
+```text
 .?../../../../../../../etc/passwd
 ```
 

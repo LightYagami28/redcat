@@ -49,7 +49,7 @@ AEM auto-installs any package ZIP dropped into
 Manager / CI-CD deploys. An arbitrary file-write primitive into that directory
 plus a restart → your package (with a JSP shell or OSGi bundle) installs → RCE.
 
-```
+```text
 # write a valid content package ZIP here:
 <install>/crx-quickstart/install/evil-package.zip
 # → installed automatically on next AEM restart

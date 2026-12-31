@@ -22,7 +22,7 @@ unlocks the real surface.
 diffing) and
 falls back to `x8` (Rust, faster on huge wordlists). Install hint:
 
-```
+```text
 pipx install arjun
 # or
 cargo install x8

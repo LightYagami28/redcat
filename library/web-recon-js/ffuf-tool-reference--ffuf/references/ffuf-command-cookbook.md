@@ -203,7 +203,7 @@ threads = 40
 [matcher]
 status = "200-299,301,302,307,401,403,405,500"
 
-```
+```text
 
 ## Quick Reference Card
 

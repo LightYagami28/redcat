@@ -170,7 +170,7 @@ flowchart TD
 
 ## Output Format
 
-```
+```text
 Bug Bounty Report: RCE via Insecure Model Deserialization (.pt)
 ===============================================================
 Vulnerability: Remote Code Execution (OWASP LLM05:2023)

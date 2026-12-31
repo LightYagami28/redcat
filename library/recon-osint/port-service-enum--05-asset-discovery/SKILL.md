@@ -27,7 +27,7 @@ hypothesis be deferred or killed..
 
 ## Pipeline overview
 
-```
+```text
 subdomains.txt
      │
      ▼
@@ -146,7 +146,7 @@ gowitness report serve  # opens browser
 
 ## Output structure
 
-```
+```text
 loot/target.com/
 ├── subs/in-scope.txt          (from subdomain-enum)
 ├── resolved.txt               (DNS-resolved only)

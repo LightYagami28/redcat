@@ -100,7 +100,7 @@ flowchart TD
 
 ## Output Format
 
-```
+```text
 Ad Pass The Hash — Assessment Report
 ============================================================
 Target: [Target identifier]

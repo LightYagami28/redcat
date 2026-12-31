@@ -100,7 +100,7 @@ Starting w/ 2 slashes = **network-path reference**. Single slash =
 
 ### 5.2.2. Transform References
 
-```
+```text
 If defined(R.scheme) then T = R components
 Else if defined(R.authority) then T.authority = R.authority, T.path = remove_dot_segments(R.path)
 Else if R.path empty: T.path = Base.path, T.query = R.query or Base.query
@@ -111,7 +111,7 @@ T.fragment = R.fragment
 
 ### 5.2.4. Remove Dot Segments
 
-```
+```text
 Input: /a/b/c/./../../g
 Result: /a/g
 ```
@@ -156,7 +156,7 @@ intermediaries.
 
 ### 7.6. Semantic Attacks
 
-```
+```text
 Ftp://cnn.example.com&story=breaking_news@10.0.0.1/top_story.htm
 ```
 

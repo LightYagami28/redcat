@@ -89,7 +89,7 @@ dhclient wlan3 -v
 
 ## Flujo del Relay
 
-```
+```text
 1. Victima deautenticada del AP real → se conecta al rogue AP
 2. Rogue AP: recibe EAP Identity (ej: DOMAIN\user)
 3. hostapd-mana escribe identity en /tmp/SYCOPHANT_STATE
@@ -130,7 +130,7 @@ dhclient wlan3 -v
 
 ### SYCOPHANT_STATE queda en "I" (Idle)
 
-```
+```text
 Causa 1: --wpa-sycophant no fue usado → enable_sycophant=1 no esta en config
   Fix: Verificar hostapd.conf generado contiene enable_sycophant=1
 
@@ -143,7 +143,7 @@ Causa 3: Cliente no completa PEAP tunnel (cert desconfianza)
 
 ### "Authentication timed out" en sycophant
 
-```
+```text
 Causa: Deauth continuo interfiere con conexion sycophant → AP real
   Fix: Usar deauth en BURSTS (-0 5), no continuo (-0 0)
         Detener deauth una vez que victima conecte al rogue
@@ -151,7 +151,7 @@ Causa: Deauth continuo interfiere con conexion sycophant → AP real
 
 ### wpa_sycophant no encuentra AP real
 
-```
+```text
 Causa: bssid_blacklist incorrecto → sycophant se conecta al rogue
   Fix: bssid_blacklist debe ser la MAC del rogue (virtual AP: ap1/ap2/apN)
        Verificar MAC en output de berate_ap: "hwaddr XX:XX:XX:XX:XX:XX"
@@ -159,7 +159,7 @@ Causa: bssid_blacklist incorrecto → sycophant se conecta al rogue
 
 ### berate_ap: "Error making certificate request"
 
-```
+```text
 Causa: Sin --eap-cert-path, berate_ap genera certs interactivamente
   Fix: Pre-crear certs y usar --eap-cert-path /path/to/certs/
        Archivos necesarios: hostapd.cert.pem, hostapd.key.pem,
@@ -168,7 +168,7 @@ Causa: Sin --eap-cert-path, berate_ap genera certs interactivamente
 
 ### wpa_sycophant: comando no encontrado
 
-```
+```bash
 Causa: Script usa ruta relativa ./wpa_supplicant/wpa_supplicant
   Fix: Ejecutar SIEMPRE desde el directorio de wpa_sycophant:
        cd /path/to/wpa_sycophant && ./wpa_sycophant.sh -c config -i wlan3

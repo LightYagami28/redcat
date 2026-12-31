@@ -20,7 +20,7 @@ aircrack-ng -l clave.txt captura.cap                  # guardar clave en archivo
 
 ## Flags
 
-```
+```text
 -w [wordlist]   diccionario
 -b [BSSID]      filtrar por AP
 -e [ESSID]      filtrar por nombre

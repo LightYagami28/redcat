@@ -107,7 +107,7 @@ CreateCommand/ProcessData code patterns.
 
 ### File structure
 
-```
+```text
 <name>_listener/
 ├── config.yaml          # extender_type: "listener"
 ├── ax_config.axs        # UI form for listener creation
@@ -169,7 +169,7 @@ protocol: "http"
 
 ### File structure
 
-```
+```text
 <name>_service/
 ├── config.yaml          # extender_type: "service"
 ├── ax_config.axs        # Optional UI + service commands

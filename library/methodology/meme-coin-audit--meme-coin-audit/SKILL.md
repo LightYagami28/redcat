@@ -291,7 +291,7 @@ contract TokenExploitTest is Test {
 
 When you don't have source code, check on-chain:
 
-```
+```text
 1. MINT AUTHORITY → solana account <MINT> --output json | check mint_authority
    - Should be null
    - If Some(pubkey) → CRITICAL: can mint infinite tokens

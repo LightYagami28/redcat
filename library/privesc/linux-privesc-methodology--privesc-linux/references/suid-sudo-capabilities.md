@@ -244,7 +244,7 @@ level: high
 
 **auditd:**
 
-```
+```text
 -w /etc/nsswitch.conf -p wa -k nss_change                 # fake nsswitch in chroot tree
 -a always,exit -F arch=b64 -S execve -F exe=/usr/bin/sudo -k sudo_exec
 -a always,exit -F arch=b64 -S setuid -F a0=0 -F auid>=1000 -F auid!=unset -k uid0_setuid

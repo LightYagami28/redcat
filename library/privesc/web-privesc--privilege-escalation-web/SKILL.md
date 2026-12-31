@@ -21,7 +21,7 @@ Web 权限提升和系统提权不同——不需要 exploit，只需要找到�
 
 ### 默认凭据（最快路径）
 
-```
+```text
 admin:admin, admin:password, admin:123456
 root:root, root:toor, test:test, guest:guest
 ```
@@ -46,14 +46,14 @@ root:root, root:toor, test:test, guest:guest
 
 ## Phase 3: 管理端点直接访问
 
-```
+```http
 GET /admin → 403? → 试 /admin/ (trailing slash) 或 /Admin (大小写)
 GET /api/admin/users → 200?
 ```
 
 ## Phase 4: HTTP 方法/Header 篡改 + Cookie 篡改
 
-```
+```http
 GET /admin/flag → 403 → 试 POST/PUT/PATCH
 Header: X-Original-URL: /admin/flag / X-Forwarded-For: 127.0.0.1
 Cookie: role=user → role=admin / admin=0 → admin=1

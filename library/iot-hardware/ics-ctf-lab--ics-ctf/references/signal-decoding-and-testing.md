@@ -64,7 +64,7 @@ guess endianness from physics or PCAP context.
 `REAL` (IEEE 754 single, 32-bit) is two registers. Four byte orders exist in the
 wild:
 
-```
+```text
 AB CD   big-endian, big-endian word        "ABCD"   (most schneider, default)
 CD AB   little-endian, big-endian word     "CDAB"   (most rockwell, common siemens)
 BA DC   big-endian, little-endian word     "BADC"   (rare)
@@ -104,7 +104,7 @@ Confirm against a second pair.
 
 Raw register rarely equals engineering value. Common pattern:
 
-```
+```text
 EU = raw * scale + offset
 ```
 
@@ -112,7 +112,7 @@ Scale and offset come from the HMI tag database, the PLC
 `SCP`/`NORM_X`+`SCALE_X` instruction, or the device manual. Two-point
 calibration from PCAP:
 
-```
+```text
 scale  = (EU_hi - EU_lo) / (raw_hi - raw_lo)
 offset = EU_lo - scale * raw_lo
 ```

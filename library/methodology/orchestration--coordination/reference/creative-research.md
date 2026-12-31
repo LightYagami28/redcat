@@ -80,7 +80,7 @@ skill-derived ideas surface, run one inverted query (e.g., `"{tech} unusual
 exploit"`, `"{tech} unexpected behavior"`, `"{tech} non-standard
 configuration"`) to seed it before finalizing the brief.
 
-```
+```text
 RESEARCH_BRIEF:
 - [model] Hypothesis: <what + why it might work>
 - [web] Technique: <name> -- <key payload/pattern> (src: <URL>)

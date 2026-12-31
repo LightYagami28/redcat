@@ -157,7 +157,7 @@ exploration. Use Echidna for first pass, Medusa for extended campaigns.
 
 **EVM / Solidity:**
 
-```
+```sql
 REENTRANCY VARIANTS (still common)
 - Cross-function: lock in depositA, reenter via depositB before state update
 - Cross-contract: callback to attacker contract via safeTransfer
@@ -192,7 +192,7 @@ SIGNATURE REPLAY
 
 **DeFi-Specific (from Uniswap, Frax, Reserve Protocol, Scroll audits):**
 
-```
+```text
 LIQUIDITY MATH EDGE CASES
 - Integer overflow at extreme tick values (Uniswap V3 type)
 - Rounding direction matters at boundary
@@ -213,7 +213,7 @@ L2 BRIDGE TRUST
 
 ToB's most valuable contribution to bug bounty hunting:
 
-```
+```text
 1. Find the audit report PDF for your target protocol
    (GitHub, protocol docs, "audits" page)
 
@@ -264,7 +264,7 @@ grep -rn "abi.encodePacked\|abi.encode" contracts/ | grep -v "chainId\|block.cha
 
 **Free Guides:**
 
-```
+```text
 Testing Handbook:            https://appsec.guide/
 ZKDocs (ZK vulnerabilities): https://www.zkdocs.com/
 Secure Smart Contracts:      https://secure-contracts.com/
@@ -276,7 +276,7 @@ Secure Smart Contracts:      https://secure-contracts.com/
 
 ### The 4-Phase Path
 
-```
+```text
 Phase 1: Foundation (1-3 months)         → Solidity + EVM + Ethernaut
 Phase 2: DeFi Protocols & Real Hacks (2-4 months) → AMMs, lending, bridges + reproduce hacks
 Phase 3: EVM Internals + Advanced (3-6 months)    → Storage, proxies, fuzzing, first contest
@@ -302,7 +302,7 @@ Phase 4: Multi-Chain + Specialization (ongoing)   → Pick your chain + live Imm
 
 **Key Resources:**
 
-```
+```text
 1. Solidity docs: docs.soliditylang.org (read ALL of it)
 2. Cyfrin Updraft: free courses, beginner to advanced
 3. "Mastering Ethereum" — Antonopoulos (Chapters 1–7)
@@ -311,7 +311,7 @@ Phase 4: Multi-Chain + Specialization (ongoing)   → Pick your chain + live Imm
 
 **Practice:**
 
-```
+```text
 1. Ethernaut: ethernaut.openzeppelin.com — 30 challenges (complete ALL before Phase 2)
 2. Capture The Ether: capturetheether.com — foundational math/crypto bugs
 3. Damn Vulnerable DeFi: damnvulnerabledefi.xyz — do after Phase 2
@@ -330,7 +330,7 @@ Phase 4: Multi-Chain + Specialization (ongoing)   → Pick your chain + live Imm
 
 **Protocols to Understand Deeply (Tier 1 — composes with everything):**
 
-```
+```text
 1. Uniswap V2/V3 — AMM formula x*y=k, flash swaps, TWAP oracle
 2. Aave V3 — aTokens, flash loans, health factor + liquidation
 3. Compound V2/V3 — cTokens, borrow/supply rates
@@ -339,7 +339,7 @@ Phase 4: Multi-Chain + Specialization (ongoing)   → Pick your chain + live Imm
 
 **How to Study Real Hacks:**
 
-```
+```text
 1. Read the post-mortem (rekt.news, medium, blog)
 2. Find the transaction on Etherscan
 3. Trace on Phalcon/Tenderly
@@ -350,7 +350,7 @@ Phase 4: Multi-Chain + Specialization (ongoing)   → Pick your chain + live Imm
 
 **Hacks to Study (priority order):**
 
-```
+```text
 1.  Cream Finance (Oct 2021) — $130M — flash loan + price manipulation
 2.  Euler Finance (Mar 2023) — $197M — donation attack + liquidation
 3.  Mango Markets (Oct 2022) — $117M — self-oracle manipulation
@@ -365,7 +365,7 @@ Phase 4: Multi-Chain + Specialization (ongoing)   → Pick your chain + live Imm
 
 **Audit Reports to Read:**
 
-```
+```text
 Solodit (solodit.cyfrin.io)         — 50K+ findings, searchable
 Code4rena (code4rena.com/reports)   — 700+ public reports
 Sherlock (sherlock.xyz)             — all public after contest
@@ -387,7 +387,7 @@ github.com/ConsenSys/Diligence-Audit-Reports
 
 **Storage Layout:**
 
-```
+```text
 Every contract has 2^256 storage slots
 - Slot 0: first state variable
 - Mapping key at slot n: keccak256(abi.encode(key, n))
@@ -397,7 +397,7 @@ Every contract has 2^256 storage slots
 
 **Key Opcodes for Auditors:**
 
-```
+```text
 DELEGATECALL  — executes code in caller's context (storage collision risk)
 STATICCALL    — cannot modify state (no writes, no events)
 CREATE2       — deterministic address (front-running, same-address malice)
@@ -407,7 +407,7 @@ TSTORE/TLOAD  — transient storage (post-Cancun, cleared each tx)
 
 **Proxy Patterns:**
 
-```
+```text
 Transparent Proxy: admin controls upgrades, user calls go to impl
 UUPS (EIP-1822):   upgrade logic IN the implementation — protect _authorizeUpgrade()
 Beacon Proxy:      all proxies point to Beacon — one upgrade changes ALL
@@ -444,7 +444,7 @@ halmos --contract ContractName --function testSymbolic
 
 **SlowMist's 8-Step Audit Methodology:**
 
-```
+```text
 1. Information Collection — docs, design, scope (exact commit hash)
 2. Risk Item Sorting — list all fund-holding components, rank by TVL
 3. Code Review (line by line) — track state changes, external calls, access control
@@ -457,7 +457,7 @@ halmos --contract ContractName --function testSymbolic
 
 **SlowMist Security Checklist (Condensed):**
 
-```
+```sql
 Arithmetic:
 - [ ] Division before multiplication? (should multiply first)
 - [ ] unchecked {} blocks with user input?
@@ -859,7 +859,7 @@ auction liquidations).
 
 ### Immunefi Bug Fix Reviews (Top 10)
 
-```
+```text
 1. Wormhole ($10M)       — uninitialized proxy
    immunefi.com/blog/wormhole-uninitialized-proxy-bugfix-review
 
@@ -894,7 +894,7 @@ Full PoC repo: github.com/immunefi-team/bugfix-reviews-pocs
 
 ### Tool Matrix (Complete by Phase)
 
-```
+```text
 Phase 1 — Setup:
   Etherscan       → get source, ABI, constructor args, admin address
   DeFiLlama       → TVL, protocol type, chain
@@ -923,7 +923,7 @@ Phase 4 — On-Chain Investigation:
 
 ### CTF Resources (Practice Before Live Hunting)
 
-```
+```text
 Ethernaut (ethernaut.openzeppelin.com) — 30 challenges, browser-based
 Damn Vulnerable DeFi (damnvulnerabledefi.xyz) — 17 DeFi-specific challenges
 Capture The Ether (capturetheether.com) — math and crypto fundamentals
@@ -943,7 +943,7 @@ Collins + Tincho. 8 sections, 8 real codebases.
 
 ### The 3-Phase Audit Process
 
-```
+```text
 PHASE 1 — INITIAL REVIEW
   0. Scoping       → exact commit hash, in-scope contracts, chains
   1. Reconnaissance → read ALL docs, prior audits, understand system
@@ -967,7 +967,7 @@ Mitigation reviews pay well — fixes often introduce NEW bugs.
 
 ### Scoping Checklist (Before Reading Code)
 
-```
+```text
 □ Commit hash (exact — not just "main")
 □ Repo URL and in-scope vs out-of-scope contracts
 □ Solc version
@@ -982,7 +982,7 @@ Mitigation reviews pay well — fixes often introduce NEW bugs.
 
 ### The Tincho Methodology
 
-```
+```text
 1. READ THE DOCS FIRST
    - Don't touch code until you understand the protocol in plain English
    - What does it do? Who uses it? What are the assets?
@@ -1118,7 +1118,7 @@ cast code 0xAddress --rpc-url $RPC_URL
 
 ### Severity Classification (CodeHawks / Cyfrin)
 
-```
+```text
 CRITICAL — Direct loss of funds, no preconditions, any user can trigger
 HIGH     — Loss of funds or protocol core function broken, some preconditions
 MEDIUM   — Loss of value or core function impaired, significant preconditions
@@ -1128,7 +1128,7 @@ INFO/GAS — No security impact
 
 **The Rekt Test (protocol should answer YES to all):**
 
-```
+```text
 □ All actors, roles, and privileges documented?
 □ External services, contracts, and oracles documented?
 □ Method to freeze/pause in emergency?
@@ -1142,7 +1142,7 @@ INFO/GAS — No security impact
 
 ### Cyfrin Key Resources
 
-```
+```text
 CodeHawks (competitive audits):     https://codehawks.com
 Solodit (searchable findings DB):   https://solodit.xyz
 DeFiHackLabs:                       https://github.com/SunWeb3Sec/DeFiHackLabs

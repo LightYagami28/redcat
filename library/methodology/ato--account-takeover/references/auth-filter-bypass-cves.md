@@ -83,7 +83,7 @@ role=SYSADMIN&
 
 ### URL Bypass Patterns
 
-```
+```text
 # Basic path traversal bypass
 /goanywhere/a/../wizard/InitialAccountSetup.xhtml
 
@@ -167,7 +167,7 @@ Only works when `roles-required` is set on **parent WebWork element**
 
 ### Bypass URL Pattern
 
-```
+```text
 https://jira.target.example.com/secure/path/VulnerableAction.jspa;
 ```
 

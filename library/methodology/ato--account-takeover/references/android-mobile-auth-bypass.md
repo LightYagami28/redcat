@@ -163,7 +163,7 @@ adb shell am start \
 After stealing cookie + logging in via web app, link attacker OAuth account to
 victim's. Persistent login independent of stolen cookie:
 
-```
+```text
 1. Steal session cookie via deeplink
 2. Log in to web app using stolen cookie
 3. Navigate to account settings → "Connected accounts"
@@ -213,7 +213,7 @@ HTTP/1.1 200 OK
 
 ### OTP Field Names to Look For
 
-```
+```text
 otp_code    otp       token      code        pin
 secret      hash      key        verification_code
 reset_code  temp_pass one_time_password
@@ -243,7 +243,7 @@ No `Authorization` header, session token, or OTP binding validated — only
 
 ### IDOR Parameter Variations to Test
 
-```
+```text
 mobile          phone           phone_number    msisdn
 email           user_id         account_id      id
 username        uid             cid
@@ -287,7 +287,7 @@ enforcement on subsequent action.
 
 ### Success Code Patterns to Try
 
-```
+```text
 0       1       10000   200
 "success"   "true"   "ok"   "1"
 ```
@@ -301,7 +301,7 @@ enforcement on subsequent action.
 
 ### Applicable Patterns
 
-```
+```text
 Payment PINs            OTP verification         2FA confirmation
 Biometric auth results  Step-up authentication   Withdrawal limits
 Account unlock          Parental controls

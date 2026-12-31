@@ -153,7 +153,7 @@ flowchart TD
 
 ## Output Format
 
-```
+```text
 Bug Bounty Report: Proprietary Source Code Extraction via LLM Memorization
 ==========================================================================
 Vulnerability: Sensitive Information Disclosure (OWASP LLM06:2023)

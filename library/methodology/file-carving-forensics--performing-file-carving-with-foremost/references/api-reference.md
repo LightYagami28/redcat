@@ -26,7 +26,7 @@
 
 ## foremost.conf Format
 
-```
+```text
 # extension  case_sensitive  max_size  header  footer
 jpg    y    200000    \xff\xd8\xff    \xff\xd9
 pdf    y    5000000   %PDF           %%EOF

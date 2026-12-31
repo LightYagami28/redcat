@@ -2,7 +2,7 @@
 
 ## BloodHound Analysis Workflow
 
-```
+```sql
 ┌─────────────────────────────────────────────────────────────────┐
 │              BLOODHOUND ANALYSIS WORKFLOW                         │
 ├─────────────────────────────────────────────────────────────────┤
@@ -64,7 +64,7 @@
 
 ## SharpHound Collection Method Selection
 
-```
+```text
 Collection Method Decision
 │
 ├── Need comprehensive data?
@@ -90,7 +90,7 @@ Collection Method Decision
 
 ## Attack Path Exploitation Decision Tree
 
-```
+```text
 BloodHound Shows Path to DA
 │
 ├── Path via Kerberoastable account?

@@ -92,7 +92,7 @@ known Cobalt Strike default; Shodan's favicon hash for the panel returns nine
 more IPs serving the same interface. One indicator became a cluster of ten,
 none of which required contacting the adversary.
 
-```
+```bash
 # Certificate transparency — all certs/SANs seen for a domain
 curl -s "https://crt.sh/?q=%25.example.com&output=json" | jq -r '.[].name_value' | sort -u
 
@@ -131,7 +131,7 @@ four vertices so a partial picture composes with the next one.
 Not all indicators cost the adversary the same to change. The higher you track,
 the more it hurts them and the longer your intelligence survives.
 
-```
+```text
 TTPs             ← hardest to change — track these
 Tools
 Network/Host artifacts

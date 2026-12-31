@@ -168,7 +168,7 @@ JNI/native interactions (no root required).
 ### Setup
 
 1. **Drop the proper ABI build into the APK:**
-   ```
+   ```text
    lib/arm64-v8a/libsotap.so    # for arm64
    lib/armeabi-v7a/libsotap.so  # for arm32
    ```
@@ -184,7 +184,7 @@ JNI/native interactions (no root required).
 
 ### Log Paths (checked in order)
 
-```
+```text
 /data/user/0/<package>/files/sotap.log
 /data/data/<package>/files/sotap.log
 /sdcard/Android/data/<package>/files/sotap.log

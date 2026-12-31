@@ -64,7 +64,7 @@ User-Agent: <platform-backend-agent>
 
 ### Scale Calculation
 
-```
+```text
 140 img tags × 20 messages × 1 channel load = 2,800 GET requests per load event
 Multiple channels × multiple users = multiplicative amplification
 ```

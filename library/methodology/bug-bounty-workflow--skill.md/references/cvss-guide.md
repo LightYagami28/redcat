@@ -114,7 +114,7 @@ consider H**
 
 **Example:**
 
-```
+```text
 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H → 10.0
 AV:N — exploitable from the internet via any RPC node
 AC:L — no race condition or special state required

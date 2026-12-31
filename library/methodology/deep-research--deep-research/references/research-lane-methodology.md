@@ -6,7 +6,7 @@
 
 **Primary queries:**
 
-```
+```text
 "[TECHNOLOGY] CVE exploit"
 "[TECHNOLOGY] security vulnerability"
 "[TECHNOLOGY] [VERSION] exploit proof of concept"
@@ -14,7 +14,7 @@
 
 **Secondary queries:**
 
-```
+```text
 site:exploit-db.com "[TECHNOLOGY]"
 site:github.com nuclei-templates "[TECHNOLOGY]"
 "[TECHNOLOGY]" metasploit module
@@ -32,7 +32,7 @@ site:github.com nuclei-templates "[TECHNOLOGY]"
 
 **Primary queries:**
 
-```
+```text
 "[PROTOCOL] RFC edge cases security"
 "[TECHNOLOGY] [PROTOCOL] implementation pitfalls"
 "[PROTOCOL] MUST requirements commonly violated"
@@ -40,7 +40,7 @@ site:github.com nuclei-templates "[TECHNOLOGY]"
 
 **Secondary queries:**
 
-```
+```text
 "[TECHNOLOGY] [PROTOCOL] non-compliant"
 RFC [NUMBER] security considerations
 "[TECHNOLOGY]" "spec violation" OR "non-compliant" OR "deviation"
@@ -57,7 +57,7 @@ RFC [NUMBER] security considerations
 
 **Primary queries:**
 
-```
+```text
 "[TECHNOLOGY] documentation API reference"
 "[TECHNOLOGY] security hardening guide"
 "[TECHNOLOGY] default configuration"
@@ -66,7 +66,7 @@ RFC [NUMBER] security considerations
 
 **Secondary queries:**
 
-```
+```text
 site:[vendor-domain] "[TECHNOLOGY]" security
 "[TECHNOLOGY]" changelog security fix [YEAR]
 "[TECHNOLOGY]" architecture diagram
@@ -84,7 +84,7 @@ site:[vendor-domain] "[TECHNOLOGY]" security
 
 **Primary queries:**
 
-```
+```text
 site:hackerone.com "[TECHNOLOGY]" disclosed
 "[TECHNOLOGY]" bug bounty writeup
 "[TECHNOLOGY]" vulnerability disclosure blog
@@ -93,7 +93,7 @@ site:hackerone.com "[TECHNOLOGY]" disclosed
 
 **Secondary queries:**
 
-```
+```text
 "[TECHNOLOGY]" DEF CON OR "Black Hat" OR BSides
 "[TECHNOLOGY]" IDOR OR "access control" OR "auth bypass"
 "[TECHNOLOGY]" responsible disclosure
@@ -111,7 +111,7 @@ site:hackerone.com "[TECHNOLOGY]" disclosed
 
 **Primary queries:**
 
-```
+```text
 "[TECHNOLOGY]" architecture OR "system design" OR "data flow"
 site:github.com "[TECHNOLOGY]" source code
 "[TECHNOLOGY]" database schema OR "data model"
@@ -120,7 +120,7 @@ site:github.com "[TECHNOLOGY]" source code
 
 **Secondary queries:**
 
-```
+```text
 "[TECHNOLOGY]" trust boundary OR "service mesh"
 "[TECHNOLOGY]" dependency OR "package.json" OR "pom.xml" OR "go.mod"
 "[TECHNOLOGY]" internal API OR "admin API" OR "management endpoint"

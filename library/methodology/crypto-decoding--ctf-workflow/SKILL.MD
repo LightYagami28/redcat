@@ -93,14 +93,14 @@ If you have a fixed-length string that looks like a hash:
 ### Bacon cipher
 
 Often appears as groups of 5 bits or 5 letters:
-```
+```text
 00111 01101 01010 00000 ...
 AABBB ABBAB ABABA AAAAA ...
 ```
 
 ### Morse
 
-```
+```text
 .... --- .-.. -.-. .- .-. .- -.-. --- .-.. .-
 ```
 

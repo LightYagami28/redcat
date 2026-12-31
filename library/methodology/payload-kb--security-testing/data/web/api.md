@@ -86,7 +86,7 @@ mutation {
 
 ### 批量赋值
 
-```
+```http
 POST /api/user
 {"name":"test","role":"admin"}
 ```
@@ -99,7 +99,7 @@ POST /api/user
 
 ### Header污染
 
-```
+```text
 X-Forwarded-For: 1.1.1.1
 X-Real-IP: 1.1.1.1
 ```

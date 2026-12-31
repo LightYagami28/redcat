@@ -150,7 +150,7 @@ Content-Type: application/json
 
 When the server renders ANY EJS template after pollution:
 
-```
+```text
 outputFunctionName = "x;process.mainModule.require('child_process').execSync('id');s"
 → RCE
 ```
@@ -283,7 +283,7 @@ for (var key in testObj) {
 
 ## 6. Output
 
-```
+```text
 findings/
 └── prototype_pollution/
     ├── _pollution_probes.json      # All probes sent
@@ -296,7 +296,7 @@ findings/
 
 ## 7. Rules
 
-```
+```sql
 ⛔ Only pollute test properties (ppTest, pollution_test)
 ⛔ NEVER pollute production properties (isAdmin, role, balance)
 ⛔ Clean up after test: DELETE the test account/settings

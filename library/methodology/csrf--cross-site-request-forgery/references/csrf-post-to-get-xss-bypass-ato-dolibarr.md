@@ -46,7 +46,7 @@ with stored XSS (CVE-2019-15062 in Dolibarr CRM).
 
 **Original POST:**
 
-```
+```http
 POST /transaction/report/delete HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
 
@@ -94,7 +94,7 @@ numberId=1001
 
 **Step 4 — Resulting forged POST:**
 
-```
+```http
 POST /user/card.php HTTP/1.1
 Host: target.example.com
 Cookie: session=<admin_session>

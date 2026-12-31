@@ -81,7 +81,7 @@ REM Trigger ClipboardChange RPC → SYSTEM write/delete redirected through junct
 
 **Patch bypass via DACL race (Sysmon 14.11–14.12):**
 
-```
+```text
 1. Let Sysmon CreateDirectory C:\Sysmon (don't pre-create)
 2. Open handle to C:\Sysmon immediately after CreateDirectory (before SetFileSecurity)
 3. Change DACL via open handle → grant low-priv user write access
@@ -177,7 +177,7 @@ primitive.**
 
 **Stage 1: Force `C:\Config.Msi` to persist:**
 
-```
+```sql
 1. Install custom .msi (UAC compliant, custom actions w/ named sync events)
 2. Initiate uninstall → installer moves file to C:\Config.Msi as .rbf backup
 3. Hold handle to .rbf WITHOUT FILE_SHARE_DELETE (prevents deletion)
@@ -195,7 +195,7 @@ primitive.**
 
 **Oplock chain for folder contents delete → folder delete:**
 
-```
+```sql
 1. Create temp\folder1\file1.txt; set oplock on file1.txt
 2. Wait for SYSTEM to enumerate + try to delete file1.txt → oplock fires
 3. In oplock callback:
@@ -207,7 +207,7 @@ primitive.**
 
 **Stage 2: Hijack rollback:**
 
-```
+```sql
 1. Recreate C:\Config.Msi w/ weak DACLs, hold WRITE_DAC handle
 2. Install .msi again w/ ERROROUT variable set
 3. Installer writes .rbs → reapply weak DACL via saved WRITE_DAC handle

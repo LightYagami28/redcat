@@ -71,7 +71,7 @@ For each race condition finding, provide:
 
 Add to FINDINGs:
 
-```
+```text
 race_type: front-run | sandwich | toctou | concurrency | rotation-window
 window: <blocks or time window>
 mev_required: true | false

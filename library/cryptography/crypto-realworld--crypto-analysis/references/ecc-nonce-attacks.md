@@ -17,7 +17,7 @@ CWE-347 (Improper Verification of Cryptographic Signature).
 
 ECDSA sign with private `d`, per-signature nonce `k`:
 
-```
+```text
 r = (k·G).x  mod n
 s = k^-1 · (H(m) + r·d)  mod n
 ```

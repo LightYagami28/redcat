@@ -18,7 +18,7 @@ Smart contract security audit using the 10-bug-class methodology.
 
 ALWAYS check these BEFORE reading any code:
 
-```
+```text
 1. TVL < $500K → max payout too low for effort → SKIP
 2. 2+ top-tier audits (Halborn, ToB, Cyfrin, OZ) on simple protocol → SKIP
 3. Protocol < 500 lines, single A→B→C flow → minimal attack surface → SKIP
@@ -75,7 +75,7 @@ Check: Does EVERY sibling function in a family have the SAME modifiers?
 
 The function family comparison test:
 
-```
+```sql
 1. List all state changes in function A (deposit/place/create)
 2. List all state changes in function B (withdraw/update/cancel)
 3. For each state change in A: does B have the corresponding reverse?
@@ -186,7 +186,7 @@ Check:
 
 Apply the 7-Question Gate:
 
-```
+```text
 1. Can I demonstrate this with a Foundry test?
 2. What is the financial impact (quantify in $)?
 3. Is this in the Immunefi scope?

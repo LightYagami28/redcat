@@ -21,7 +21,7 @@ binding. Resulting bug allows full token replay from any client.
 
 DPoP proof is JWT with following structure:
 
-```
+```text
 Header:
 {
   "typ": "dpop+jwt",
@@ -43,7 +43,7 @@ Signature: ES256(header.payload, client_private_key)
 
 Associated access token contains:
 
-```
+```text
 "cnf": { "jkt": "base64url(SHA-256(JWK))" }
 ```
 

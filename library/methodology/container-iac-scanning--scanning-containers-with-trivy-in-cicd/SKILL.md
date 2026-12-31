@@ -330,7 +330,7 @@ newly published CVEs take days to appear in scans.
 
 ## Output Format
 
-```
+```text
 Trivy Container Scan Report
 =============================
 Image: app:a1b2c3d4

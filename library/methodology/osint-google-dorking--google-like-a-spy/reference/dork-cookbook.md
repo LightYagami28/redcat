@@ -25,7 +25,7 @@ site:example.com (filetype:pdf OR filetype:docx) ("internal use only" OR confide
 Documents hosted somewhere else are the bigger prize, because nobody is
 curating them:
 
-```
+```text
 "Example Corp" filetype:pdf -site:example.com
 site:scribd.com "Example Corp"
 site:issuu.com "Example Corp"
@@ -36,7 +36,7 @@ site:documentcloud.org "Example Corp"
 Published-to-web office documents live on the vendor's hostnames, not the
 customer's:
 
-```
+```text
 site:docs.google.com "Example Corp"
 site:drive.google.com "Example Corp"
 site:onedrive.live.com "Example Corp"
@@ -56,7 +56,7 @@ national or municipal TLD in scope.
 Search the *handle* and the *email* as literal strings, not the person's name.
 Names are ambiguous; selectors are not.
 
-```
+```text
 "jdoe1987"
 "jdoe1987" -site:example.com
 "j.doe@example.com"
@@ -70,7 +70,7 @@ mailto links whose visible text differs from the target.
 Platform sweeps, which surface profiles whose on-platform search is worse than
 the engine's index:
 
-```
+```text
 site:linkedin.com/in "Example Corp" "Head of"
 site:x.com "jdoe1987"
 site:github.com "j.doe@example.com"
@@ -79,7 +79,7 @@ site:reddit.com/user "jdoe1987"
 
 Staff enumeration without touching the target's site:
 
-```
+```text
 site:linkedin.com/in "Example Corp"
 "@example.com" -site:example.com
 site:example.com (intitle:"team" OR intitle:"about us" OR intitle:"leadership")
@@ -105,7 +105,7 @@ Report through the route in [../../../ETHICS.md](../../../ETHICS.md).
 Directory listings — the classic, still productive because autoindex gets left
 on during migrations:
 
-```
+```text
 site:example.com intitle:"index of"
 site:example.com intitle:"index of" (backup OR bak OR old OR archive)
 site:example.com intitle:"index of" "parent directory"
@@ -114,7 +114,7 @@ site:example.com intitle:"index of" "parent directory"
 Configuration and environment files. `ext:` on Bing matches the URL extension
 rather than a sniffed content type, which is what you want here:
 
-```
+```text
 site:example.com ext:env OR ext:ini OR ext:conf OR ext:cfg
 site:example.com ext:yml OR ext:yaml
 site:example.com ext:log
@@ -122,7 +122,7 @@ site:example.com ext:log
 
 Database and backup artefacts:
 
-```
+```text
 site:example.com ext:sql OR ext:db OR ext:sqlite
 site:example.com ext:bak OR ext:old OR ext:swp OR ext:tmp
 site:example.com ext:zip OR ext:tar OR ext:gz
@@ -131,7 +131,7 @@ site:example.com ext:zip OR ext:tar OR ext:gz
 Credential-shaped content in indexed text. Treat a hit as an exposure to report,
 never as a credential to try:
 
-```
+```text
 site:example.com intext:"BEGIN RSA PRIVATE KEY"
 site:example.com intext:"api_key" OR intext:"apikey" OR intext:"secret_key"
 site:example.com ext:env intext:"DB_PASSWORD"
@@ -143,7 +143,7 @@ artefact is usually in a repository, and the repository has the history.
 Cloud object storage is served from provider hostnames, so pivot the `site:`
 onto the provider rather than the customer:
 
-```
+```text
 site:s3.amazonaws.com "Example Corp"
 site:storage.googleapis.com "Example Corp"
 site:blob.core.windows.net "Example Corp"
@@ -157,7 +157,7 @@ the objective.
 
 Admin interfaces and infrastructure that should not be public:
 
-```
+```text
 site:example.com inurl:admin OR inurl:login OR inurl:dashboard
 site:example.com inurl:phpinfo OR intitle:"phpinfo()"
 site:example.com inurl:wp-content OR inurl:wp-admin
@@ -174,7 +174,7 @@ The selector is an email, a handle, a domain, an internal hostname, a document
 title, or a key prefix. Pastebin's own search is not usable for this — the
 engines' `site:` index is what people actually use.
 
-```
+```text
 site:pastebin.com "j.doe@example.com"
 site:ghostbin.com "example.com"
 site:justpaste.it "Example Corp"
@@ -184,7 +184,7 @@ site:rentry.co "example.com"
 
 Code and snippet hosts used as dead drops:
 
-```
+```text
 site:gist.github.com "example.com"
 site:jsfiddle.net "example.com"
 site:codepen.io "internal.example.com"
@@ -193,7 +193,7 @@ site:replit.com "example.com"
 
 Text-sharing and collaboration surfaces with public-by-default sharing:
 
-```
+```text
 site:trello.com "Example Corp"
 site:notion.site "Example Corp"
 site:atlassian.net "Example Corp"

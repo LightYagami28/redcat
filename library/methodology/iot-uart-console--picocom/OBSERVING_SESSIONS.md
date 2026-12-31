@@ -38,7 +38,7 @@ The logfile captures:
 
 ### Example Log Output
 
-```
+```text
 ============================================================
 Session started: 2025-10-19T23:20:27.384436
 Device: /dev/ttyUSB0 @ 115200 baud
@@ -212,7 +212,7 @@ When Claude is using the skill to interact with your device:
 
 2. **Tell Claude to use logging**:
 
-   ```
+   ```text
    Please enumerate the device and log the session to /tmp/device_session.log
    ```
 
@@ -258,14 +258,14 @@ tail -f /tmp/device_enum.log
 
 **Terminal 2 - Run Claude Code and tell it:**
 
-```
+```text
 Please enumerate the Uniview camera using the serial helper with
 --logfile /tmp/device_enum.log so I can watch what's happening
 ```
 
 **Terminal 1 Output (real-time):**
 
-```
+```sql
 ============================================================
 Session started: 2025-10-19T23:30:15.123456
 Device: /dev/ttyUSB0 @ 115200 baud

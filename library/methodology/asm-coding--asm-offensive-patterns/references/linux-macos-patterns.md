@@ -4,7 +4,7 @@
 
 ### ABI
 
-```
+```text
 RAX = syscall number
 RDI = arg1, RSI = arg2, RDX = arg3, R10 = arg4, R8 = arg5, R9 = arg6
 Return: RAX (negative = errno negated)
@@ -108,7 +108,7 @@ tricks.
 
 ### Syscall ABI
 
-```
+```python
 x16 = (class << 24) | number
   class 0 = Mach (0x00000xxx)
   class 1 = reserved (mdep)

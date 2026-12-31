@@ -51,7 +51,7 @@ Response renders captcha form with:
 
 ### Step 2 — Substitute sensitive endpoint
 
-```
+```http
 GET /sms/captcha/?next=/api/account/email/add HTTP/1.1
 ```
 

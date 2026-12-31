@@ -129,7 +129,7 @@ Most real targets span multiple categories. Apply these rules:
 
 After classification, document:
 
-```
+```text
 Target:          [repository name]
 Primary Class:   [main category]
 Secondary Class: [additional categories, if any]

@@ -47,7 +47,7 @@ filtered.
 The catch-all servlet dumps node properties when no other handler matches. Depth
 control via the selector:
 
-```
+```text
 https://target/content.1.json            # one level deep
 https://target/content/dam.3.json        # three levels deep
 https://target/content.infinity.json     # full recursive dump
@@ -76,7 +76,7 @@ https://target/content.xml               # legacy XML serialization of the same 
 When the anonymous user has over-broad read (a real, customer-introduced
 misconfiguration), `/etc/packages` holds the deployment ZIPs:
 
-```
+```text
 https://target/etc/packages.2.json                 # list packages
 https://target/etc/packages/<group>/<pkg>.zip       # download a deployment ZIP
 ```

@@ -46,7 +46,7 @@ x.contentWindow[0].location = 'about:blank';
 
 **Injection payload:**
 
-```
+```text
 https://target.example.com/page?param=%22><iframe name=%27
 ```
 

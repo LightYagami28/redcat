@@ -101,7 +101,7 @@ Activity / Fragment / Service
 - 剩余阻塞：
 - 下一步建议：
 
-```
+```text
 
 ## Minimum Required Fields
 

@@ -109,7 +109,7 @@ p-0001,Person,A. Kestrel,"Kestrel A.;a.kestrel",2019-04-02,2024-03-11,registry f
 
 `edges.csv`
 
-```
+```text
 source_id,target_id,edge_type,confidence,grade,source,retrieved,valid_from,valid_to,method
 p-0001,c-0007,director_of,confirmed,A1,https://registry.example/company/09xxxxxx,2024-03-11T09:12Z,2019-04-02,2022-11-30,observed
 ```

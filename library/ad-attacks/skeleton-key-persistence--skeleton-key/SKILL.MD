@@ -58,7 +58,7 @@ using the master password (default: `mimikatz`).
 - May conflict with smart-card or MFA providers
 - Use `/letaes` switch to avoid Kerberos/AES hooks if compatibility issues
   arise:
-  ```
+  ```text
   mimikatz # misc::skeleton /letaes
   ```
 

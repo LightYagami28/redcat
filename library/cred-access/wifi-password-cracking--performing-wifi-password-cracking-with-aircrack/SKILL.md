@@ -281,7 +281,7 @@ devices). The assessment is authorized to test all three networks.
 
 ## Output Format
 
-```
+```text
 ## Wireless Security Assessment Report
 
 **Assessment Date**: 2024-03-15

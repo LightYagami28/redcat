@@ -116,7 +116,7 @@ CTF Web 挑战和真实渗透测试有本质区别：目标明确（拿 flag）�
 
 举例
 
-```
+```text
 1. GET /login.php              ← 获取页面，自动保存 session cookie
 2. 从响应 HTML 提取 user_token 值
 3. POST /login.php             ← 自动携带同一 session cookie

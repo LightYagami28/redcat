@@ -103,7 +103,7 @@ as source. Trivially flagged.
 **Indirect syscall**: your code calls `syscall;ret` gadget **inside ntdll**.
 From inside a CALL, the callstack at syscall time is:
 
-```
+```text
 ntdll!NtSomeCleanStub+0x12    (syscall;ret gadget from another Nt* stub)
   ← your trampoline
     ← your high-level caller
@@ -127,7 +127,7 @@ gadgets from different stubs per call, to vary your callstack signature).
 
 ## Decision matrix
 
-```
+```text
 Target EDR profile:
 │
 ├── No hook on ntdll (EDR disabled, or using only ETW-TI kernel-side)
@@ -162,7 +162,7 @@ Additional practical branches (2026):
 
 ### Init
 
-```
+```text
 1. PEB walk → find ntdll base (second entry in InMemoryOrderModuleList)
 2. Parse PE headers → locate export directory
 3. Iterate ExportDirectory.AddressOfNames
@@ -188,7 +188,7 @@ regenerate per build for per-sample uniqueness.
 
 ### Lookup
 
-```
+```text
 hash = seeded_hash("NtAllocateVirtualMemory")
 ssn = SSN_TABLE[hash]     // O(1) hashmap
 gadget = find_syscall_ret_gadget()  // cached at init
@@ -199,7 +199,7 @@ return (ssn, gadget)
 
 ## The dispatcher's contract
 
-```
+```text
 execute(ssn: u16, syscall_gadget: *const u8, args...) -> NTSTATUS
 ```
 
@@ -237,7 +237,7 @@ builds (kernel's unwinder expects shadow).
 The spoofer gets `(ssn, gadget, args)` after the dispatcher has resolved SSN.
 The interface:
 
-```
+```text
 // plain indirect dispatch
 nt_status_t indirect_execute(u16 ssn, void *gadget, ...args...);
 

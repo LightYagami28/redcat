@@ -179,7 +179,7 @@ xxd beacon.exe | grep "48 81 ec a8 01"
 [command to verify pattern is gone]
 ```
 
-```
+```sql
 
 ## Important Rules
 

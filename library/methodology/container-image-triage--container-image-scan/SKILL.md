@@ -155,7 +155,7 @@ docker scout cves registry.example.com/acme/payments-api:latest     # layer prov
 recommended action; it never executes the block, never rotates a credential, and
 never modifies the registry, the image, or the pipeline configuration itself.
 
-```
+```text
 any finding.component_type == unexpected_layer
   -> severity >= high, mitre_ttps += T1525, next_agents += incident-commander
 

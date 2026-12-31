@@ -19,7 +19,7 @@ ciphers, control-flow flattening).
 
 ### Workflow
 
-```
+```text
 1. Identify packer pattern:
    - webpack: `!function(e){var t={}...}([function(e,t){...}])`
    - eval/Function(): `eval(atob(...))` / `new Function(...)`
@@ -83,7 +83,7 @@ via WABT.
 
 ### Workflow
 
-```
+```text
 wasm2wat target.wasm -o target.wat        # binary → text (WABT)
 wasm-decompile target.wasm -o target.dcmp  # pseudo-C (WABT)
 # or load in Ghidra with WASM plugin, or radare2

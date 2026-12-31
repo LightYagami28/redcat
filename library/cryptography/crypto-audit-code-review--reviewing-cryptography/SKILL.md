@@ -41,7 +41,7 @@ Encryption without authentication is the single most common serious finding.
 CBC or CTR without a MAC means an attacker can modify plaintext — and with a
 decryption oracle, recover it (padding oracle).
 
-```
+```text
 Good:  AES-GCM, ChaCha20-Poly1305, AES-CBC + HMAC (encrypt-then-MAC)
 Bad:   AES-CBC alone, AES-ECB (ever), CTR without a MAC, MAC-then-encrypt
 ```
@@ -93,7 +93,7 @@ gitleaks detect --source . --redact      # history matters more than the tree
 
 ### 4. Password storage
 
-```
+```text
 Correct:   Argon2id (preferred), scrypt, bcrypt, PBKDF2-HMAC-SHA256 with a
            high iteration count — each with a per-user random salt
 Wrong:     MD5, SHA-1, SHA-256, SHA-512 (raw or salted), any unsalted hash,

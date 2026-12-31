@@ -161,7 +161,7 @@ echo "JWT_HEADER_BASE64" | base64 -d
 
 Visual confirmation of nonce reuse:
 
-```
+```text
 JWT 1 sig: RGt0uId-XGgJxQz6jWkHj4m79HaRY2vz62DktiaOViug|ICZDZBW...
 JWT 2 sig: RGt0uId-XGgJxQz6jWkHj4m79HaRY2vz62DktiaOViug|tCKcpoy...
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

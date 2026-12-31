@@ -300,7 +300,7 @@ Cloud），攻击面进一步扩大。
 许多 CI/CD 流程在 PR 阶段自动执行 `terraform plan`。通过 `external` data source，PR 中的 `.tf`
 修改可在 plan 阶段就实现 RCE：
 
-```
+```text
 攻击者提交 PR（修改 .tf 文件）
   → CI/CD 自动触发 terraform plan
     → external data source 执行代码

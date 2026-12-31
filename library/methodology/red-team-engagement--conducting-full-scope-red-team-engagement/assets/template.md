@@ -91,7 +91,7 @@ detected by the security operations center. Critical gaps were identified in
 
 ### 3.1 Engagement Timeline
 
-```
+```text
 Day 1-5:   Reconnaissance and OSINT
 Day 6-8:   Infrastructure setup and payload development
 Day 9-12:  Initial access attempts
@@ -145,7 +145,7 @@ Day 26-28: Cleanup and evidence collection
 
 **Attack Path:**
 
-```
+```text
 Initial Foothold (WS-042)
     └── Credential Reuse (T1078)
         └── File Server (FS01) via PsExec (T1021.002)

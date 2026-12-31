@@ -90,7 +90,7 @@ cookies)
 
 Before clicking Capture:
 
-```
+```text
 [ ] Network tab Headers panel is collapsed or out of frame
 [ ] Burp's Request panel is hidden behind the divider drag
 [ ] No "Copy as cURL" output is visible on screen
@@ -100,7 +100,7 @@ Before clicking Capture:
 
 After capturing:
 
-```
+```text
 [ ] Open the screenshot at full resolution before saving
 [ ] Search for the session cookie name substring in any visible text — if present, redact
 [ ] Search for the literal first 6 chars of your cookie value — if present, redact
@@ -354,7 +354,7 @@ pattern is:
 
 Numbered, descriptive, hyphen-separated:
 
-```
+```sql
 {finding-#}-step{step-#}-{description}.png
 
 Examples:
@@ -430,7 +430,7 @@ After clicking Submit on the bug-bounty platform:
 
 ### 8.1 Rotate the test account credentials
 
-```
+```text
 1. Log out of the target
 2. Log back in (this rotates the session cookie — any cookie shown in your screenshots is now dead)
 3. Change the password to a fresh value not used elsewhere (any password shown in your screenshots is now dead)

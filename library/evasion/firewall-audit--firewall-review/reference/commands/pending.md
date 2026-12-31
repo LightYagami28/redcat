@@ -15,7 +15,7 @@ Arguments: `<action> [<candidate_id>]` where action is one of `list`, `review`,
 - Read `.claude/pending/*.yaml`.
 - Print a table:
 
-```
+```text
 Learning candidates (pending curator review):
 
   ID                                                   Status    Target detector        Proposed change

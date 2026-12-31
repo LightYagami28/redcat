@@ -45,7 +45,7 @@ JSON-in-cookie)
 
 ### URL Encoding
 
-```
+```text
 < = %3C
 > = %3E
 ' = %27
@@ -55,13 +55,13 @@ JSON-in-cookie)
 
 **Double Encoding:**
 
-```
+```text
 / = %2F = %252F
 ```
 
 ### HTML Entities
 
-```
+```text
 < = &lt; = &#60; = &#x3C;
 > = &gt; = &#62; = &#x3E;
 ' = &#39; = &#x27;
@@ -69,7 +69,7 @@ JSON-in-cookie)
 
 ### XML Entities (for SQL keyword bypass)
 
-```
+```sql
 UNION = &#85;NION
 SELECT = &#83;ELECT
 ```
@@ -135,14 +135,14 @@ CHAR(39) OR CHAR(39,49,39,61,39,49)
 
 ### Scanner Configuration
 
-```
+```text
 Scanner → Scan configuration → New scan configuration
 Audit checks → All except time-based detection ✓
 ```
 
 ### Collaborator
 
-```
+```text
 Burp menu → Burp Collaborator client → Copy to clipboard
 Use in payloads: YOUR-ID.oastify.com
 Poll for results: Click "Poll now"
@@ -150,7 +150,7 @@ Poll for results: Click "Poll now"
 
 ### Repeater Shortcuts
 
-```
+```text
 Ctrl+R / Cmd+R = Send to Repeater
 Ctrl+I / Cmd+I = Send to Intruder
 Ctrl+Space = Send request
@@ -158,7 +158,7 @@ Ctrl+Space = Send request
 
 ### Decoder
 
-```
+```sql
 Burp menu → Decoder
 Paste text → Select encoding from dropdown
 URL, HTML, Base64, Hex, etc.

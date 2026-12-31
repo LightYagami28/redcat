@@ -33,7 +33,7 @@ and vulnerability patterns during security assessments.
 - Good for broad searches across many projects
 
 **Example searches**:
-```
+```text
 repo:github.com/username/project "api_key"
 repo:github.com/username/project "password"
 lang:python "secret"
@@ -48,7 +48,7 @@ lang:python "secret"
 - Most widely used platform for code search
 
 **Example searches**:
-```
+```text
 "api_key" OR "API_KEY" OR "apikey"
 "password" OR "passwd" OR "pwd"
 "secret" OR "SECRET"
@@ -86,7 +86,7 @@ type:file language:python
 
 ### Credential Patterns
 
-```
+```text
 # API Keys
 "api_key" | "apikey" | "API_KEY" | "api-key"
 "api_secret" | "api_secret_key"
@@ -120,7 +120,7 @@ type:file language:python
 
 ### Vulnerability Patterns
 
-```
+```sql
 # Hardcoded URLs with credentials
 "http://.*:.*@"
 
@@ -169,7 +169,7 @@ git log --all --name-only | grep -i secret
 ### ⚠️ Check for .git directories
 
 Sometimes .git directories are accidentally exposed on web servers:
-```
+```bash
 # Check if .git is accessible
 wget http://target.com/.git/config
 curl http://target.com/.git/HEAD
@@ -205,7 +205,7 @@ Keep track of:
 
 ## Example Workflow
 
-```
+```text
 1. Identify target company/project
 2. Search GitHub for company name + credential patterns
 3. Search SourceGraph for broader coverage

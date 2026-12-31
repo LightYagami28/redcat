@@ -96,7 +96,7 @@ If Burp MCP is NOT available:
 
 ## Output
 
-```
+```text
 CHAIN: A → B → C  |  SEVERITY: [Critical/High]  |  STRATEGY: [combined / separate]
 
 A: [class] @ [endpoint] — [severity] — [est. payout]

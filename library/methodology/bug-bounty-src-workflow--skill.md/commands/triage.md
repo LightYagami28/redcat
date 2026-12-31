@@ -27,7 +27,7 @@ Describe the finding in one sentence. Example:
 
 Answer YES or NO to each. First NO = kill it immediately.
 
-```
+```text
 Q1: Can I demonstrate this with a real HTTP request RIGHT NOW?
     YES: I have the request/response already
     NO: I need to look at more code first → KILL
@@ -86,7 +86,7 @@ Typical scanner hits that still need a real PoC:
 
 Kill immediately if ANY of these are true:
 
-```
+```text
 [ ] "Admin can do X" = not a bug
 [ ] "Could theoretically lead to..." = no PoC = not a bug
 [ ] Bug requires 3+ preconditions simultaneously
@@ -102,7 +102,7 @@ Kill immediately if ANY of these are true:
 
 If it's on the never-submit list BUT you can chain it:
 
-```
+```text
 Open redirect → OAuth code theft → ATO        = report the chain
 SSRF DNS → internal service access = data     = report the chain
 CORS → credentialed data exfil PoC            = report the chain

@@ -78,7 +78,7 @@ memory-safe enclaves with static layouts and no ASLR.
 
 1. **Trigger key decryption and extract via SPI response**:
 
-   ```
+   ```text
    1. Read the target key blob from the Android filesystem (requires root or uid-level access)
    2. Send BeginOperation with the key blob → the Titan M decrypts the StrongBox key into working memory
    3. Execute the exploit (steps 2–4 above) → memcpy copies plaintext key material into the SPI response buffer

@@ -33,7 +33,7 @@ reversing.
 
 ## Operating model
 
-```
+```text
 1. Identify engine: Unity Mono | Unity IL2CPP | Native (SDL/OpenGL/custom) | Godot | other
 2. Quick win: strings <binary> | grep flag{ — catches ~20% of challenges
 3. Static analysis path per engine type

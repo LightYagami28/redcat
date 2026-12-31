@@ -121,7 +121,7 @@ Content-Type: application/json
 
 ### High-Value Files on AI Infra
 
-```
+```text
 /proc/self/environ          # API keys, cloud creds, secrets in env
 /proc/self/cmdline          # App server command + working dir
 ~/.aws/credentials          # AWS access key + secret

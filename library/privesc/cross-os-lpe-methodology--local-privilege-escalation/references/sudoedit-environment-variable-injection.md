@@ -76,7 +76,7 @@ su sudoedit
 
 **Pre-patch workaround** (add to sudoers):
 
-```
+```text
 Defaults!SUDOEDIT env_delete+="SUDO_EDITOR VISUAL EDITOR"
 ```
 

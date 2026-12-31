@@ -367,7 +367,7 @@ class RAGSecurityTester:
 
 ## Output Format
 
-```
+```text
 RAG Security Assessment Report
 ================================
 Target: [Enterprise AI Assistant Name]

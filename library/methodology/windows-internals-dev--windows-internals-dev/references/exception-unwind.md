@@ -419,7 +419,7 @@ saved rbp before the syscall path runs.
 
 At execution time, with rsp pointing somewhere in the thread's real stack:
 
-```
+```text
 rsp + 0x00   : return addr pointing to "add rsp, X; ret" gadget
 rsp + 0x08   : filler / args area (X bytes worth) — sized so "add rsp, X; ret" lands at:
 rsp + 0x10   : return addr pointing to first_frame_ret (inside SET_FPREG function)

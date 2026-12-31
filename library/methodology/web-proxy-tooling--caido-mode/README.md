@@ -262,7 +262,7 @@ npx tsx caido-client.ts intercept-disable
 Caido's query language for searching HTTP history. String values must be quoted,
 integers are not.
 
-```
+```text
 req.method.eq:"POST"                          # Match method
 req.host.cont:"api"                           # Host contains
 req.path.regex:"/users/[0-9]+/"               # Regex on path

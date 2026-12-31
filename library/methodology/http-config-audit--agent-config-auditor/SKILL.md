@@ -109,7 +109,7 @@ For each cookie:
 
 ## Output Format
 
-```
+```text
 ## Configuration Audit: {target}
 ### Security Headers (score: X/10)
 ### CSP Analysis

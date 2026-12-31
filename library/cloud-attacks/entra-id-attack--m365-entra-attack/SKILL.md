@@ -405,7 +405,7 @@ Every M365 attempt logs to JSONL:
 
 **IP rotation log** (per-day):
 
-```
+```text
 2026-05-08 <src-ip> <ISP-AS> <operator-handle> Round 2 spray
 ```
 

@@ -18,7 +18,7 @@ security-scan結果の曖昧な項目について、ユーザーに質問して�
 
 ## Workflow
 
-```
+```text
 1. ANALYZE Phase
    - security-scan結果を読み込み
    - 曖昧な検出項目を抽出

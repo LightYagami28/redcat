@@ -32,7 +32,7 @@
 
 ### 1.2 常见 XXE 入口
 
-```
+```text
 - XML API:         POST /api/data → Content-Type: application/xml
 - SOAP WebService: POST /service → Content-Type: text/xml
 - SVG 上传:        <svg> 含 XXE payload
@@ -108,7 +108,7 @@ php://filter/convert.base64-encode/resource=config.php
 
 ### 4.1 原理
 
-```
+```text
 正常 XXE: 请求 → 返回文件内容 (有回显)
 Blind XXE: 请求 → 不返回内容, 但服务端会发起外部请求
 
@@ -138,7 +138,7 @@ Blind XXE: 请求 → 不返回内容, 但服务端会发起外部请求
 
 ### 4.3 Blind XXE 踩坑
 
-```
+```text
 1. % 编码: 在内部子集中 % 不能用于实体引用，需外部 DTD
 2. 换行符: file:// 读取的内容含换行 → URL中非法 → 需 PHP base64 encode
 3. 长度限制: URL 长度有限 → 分段外带
@@ -231,7 +231,7 @@ Blind XXE: 请求 → 不返回内容, 但服务端会发起外部请求
 
 ## 8. XXE URL 参考表
 
-```
+```text
 # 文件读取:
 file:///etc/passwd
 file:///etc/shadow

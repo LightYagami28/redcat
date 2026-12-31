@@ -81,6 +81,6 @@ X-Frame-Options: ALLOW-FROM https://example.com
 
 ### CSP
 
-```
+```text
 Content-Security-Policy: frame-ancestors 'self';
 ```

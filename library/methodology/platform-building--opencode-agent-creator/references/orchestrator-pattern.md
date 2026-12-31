@@ -36,7 +36,7 @@ does multi-agent work.
 The supervisor invokes a subagent with the built-in **`task`** tool, which takes
 exactly three arguments:
 
-```
+```text
 task(
   subagent_type="reviewer",         # which agent (must be permitted by permission.task)
   description="Review auth diff",   # short label
@@ -178,7 +178,7 @@ genuinely independent, gate on dependencies:
 4. **Verify, then proceed.** Check each result against its success signal;
    re-dispatch failures before advancing.
 
-```
+```text
 Wave 1 (parallel): task(team-a …)  task(team-b …)  task(team-c …)    # no inter-deps
    ↓ barrier — all three returned and verified
 Wave 2 (parallel): task(team-d …)  task(team-e …)                    # depend on wave 1

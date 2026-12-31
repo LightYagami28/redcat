@@ -87,7 +87,7 @@ curl -s http://127.0.0.1:8080/robots.txt
 
 Output:
 
-```
+```text
 User-agent: *
 Disallow: /admin
 Disallow: /backup/
@@ -99,7 +99,7 @@ That single file just leaked four interesting endpoints. Add `/search`
 (from the landing page form) and `/go`, `/fetch` (visible navigation) and
 you have your **attack surface**:
 
-```
+```text
 /search?q=
 /go?url=
 /fetch?url=
@@ -148,7 +148,7 @@ curl -s -o /dev/null -w "HTTP %{http_code}  Location: %{redirect_url}\n" \
 
 Expected:
 
-```
+```text
 HTTP 302  Location: https://evil.example/
 ```
 
@@ -165,7 +165,7 @@ curl -s "http://127.0.0.1:8080/fetch?url=http://127.0.0.1:8080/.env" | head -3
 
 Expected:
 
-```
+```text
 APP_NAME=shuvonsec.me
 DB_HOST=db.internal.shuvonsec.me
 DB_USER=admin
@@ -189,7 +189,7 @@ curl -s http://127.0.0.1:8080/.env
 
 Expected:
 
-```
+```text
 APP_NAME=shuvonsec.me
 DB_PASSWORD=hunter2-super-secret
 AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
@@ -250,7 +250,7 @@ it picks the right template (HackerOne / Bugcrowd / Intigriti / Immunefi),
 applies the human-tone rules from `skills/report-writing/`, and outputs a
 submission-ready markdown file:
 
-```
+```text
 /report
 ```
 
@@ -281,7 +281,7 @@ time you want to repeat the walkthrough.
 
 ## Recap — the 6-step loop you'll use on real targets
 
-```
+```text
 1.  /scope <program>          # confirm what you're allowed to touch
 2.  /recon target.com         # subdomain + URL surface
 3.  /hunt target.com          # vuln scanner over the recon output

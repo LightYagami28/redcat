@@ -325,7 +325,7 @@ authorized on a dedicated VoIP test VLAN.
 
 ## Output Format
 
-```
+```text
 ## Bandwidth Throttling Simulation Report
 
 **Test ID**: BW-THROTTLE-2024-001

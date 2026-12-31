@@ -37,7 +37,7 @@ The script auto-detects target type:
 
 Output lands in `recon/<target>/` (or `recon/<file-basename>/` for list mode):
 
-```
+```text
 recon/<target>/
 ├── subdomains/all.txt
 ├── live/urls.txt

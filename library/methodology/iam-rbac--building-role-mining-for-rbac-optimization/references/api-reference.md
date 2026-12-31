@@ -23,7 +23,7 @@ Finds exact permission sets shared by >= N users.
 
 Groups users by permission similarity.
 
-```
+```text
 Jaccard(A, B) = |A ∩ B| / |A ∪ B|
 ```
 
@@ -42,7 +42,7 @@ Jaccard(A, B) = |A ∩ B| / |A ∪ B|
 
 ## SailPoint IdentityNow Role Mining API
 
-```
+```http
 POST https://{tenant}.api.identitynow.com/beta/role-mining-sessions
 Authorization: Bearer TOKEN
 {
@@ -54,14 +54,14 @@ Authorization: Bearer TOKEN
 
 ## SailPoint Role Mining Status
 
-```
+```http
 GET /beta/role-mining-sessions/{sessionId}
 GET /beta/role-mining-sessions/{sessionId}/potential-roles
 ```
 
 ## CyberArk Identity Role Optimization
 
-```
+```http
 GET /Roles/GetRoleMembers?name={role}
 POST /Roles/OptimizeRoles
 {"minUsers": 3, "maxRoles": 50}

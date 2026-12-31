@@ -36,7 +36,7 @@ mullvad disconnect --wait
 
 ## Top-level commands (`mullvad --help`)
 
-```
+```text
 account          Control and display information about your Mullvad account
 auto-connect     Control the daemon auto-connect setting
 beta-program     Receive notifications about beta updates
@@ -64,7 +64,7 @@ help             Print help of the given subcommand(s)
 
 ## connect / disconnect / reconnect
 
-```
+```text
 mullvad connect [-w|--wait]       # -w: block until connected before exiting
 mullvad disconnect [-w|--wait]    # -w: block until disconnected
 mullvad reconnect [-w|--wait]     # cycle to any matching relay under current constraint
@@ -72,7 +72,7 @@ mullvad reconnect [-w|--wait]     # cycle to any matching relay under current co
 
 ## relay (`mullvad relay --help`)
 
-```
+```sql
 get       Display the current relay constraints
 set       Set relay constraints, such as location and port
 list      List available relays
@@ -82,7 +82,7 @@ override  Override options for individual relays/servers
 
 ### relay set subcommands (`mullvad relay set --help`)
 
-```
+```sql
 location     Select relay by country, city or hostname
 custom-list  Set custom list to select relays from
 provider     Set hosting provider(s) to select relays from
@@ -95,7 +95,7 @@ custom       Set a custom WireGuard relay
 
 ### relay set location (`mullvad relay set location --help`)
 
-```
+```text
 Usage: mullvad relay set location <COUNTRY> [CITY] [HOSTNAME] | <HOSTNAME>
 
   mullvad relay set location se                  # country
@@ -114,7 +114,7 @@ WireGuard, `-ovpn-` = OpenVPN.
 
 ## status (`mullvad status --help`)
 
-```
+```text
 Usage: mullvad status [-v|--verbose] [-d|--debug] [-j|--json] [COMMAND]
 
 Commands:
@@ -129,7 +129,7 @@ State values: `disconnected`, `connecting`, `connected`, `disconnecting`,
 
 ## account (`mullvad account --help`)
 
-```
+```text
 create         Create and log in on a new account
 login          Log in on an account
 logout         Log out of the current account
@@ -144,7 +144,7 @@ account logged in → connect fails.
 
 ## lockdown-mode (`mullvad lockdown-mode --help`)
 
-```
+```text
 get   Display current lockdown mode setting
 set   Change the lockdown mode setting (on|off)
 ```

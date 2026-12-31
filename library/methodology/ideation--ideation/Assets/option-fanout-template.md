@@ -4,7 +4,7 @@
 
 Use this template for high-quality, diverse idea generation:
 
-```
+```sql
 <instructions>
 STEP 1 - DEEP THINKING (Deep Analysis):
 Before generating ideas, think deeply about this problem/challenge:
@@ -35,7 +35,7 @@ Each idea should be well-developed with rationale from your analysis.
 
 **Full prompt:**
 
-```
+```text
 <instructions>
 STEP 1 - DEEP THINKING:
 Think deeply about productivity tools for remote workers:
@@ -58,7 +58,7 @@ How can we create a productivity tool that actually increases wellbeing while im
 
 **Full prompt:**
 
-```
+```sql
 <instructions>
 STEP 1 - DEEP THINKING:
 Think deeply about this business challenge:
@@ -84,7 +84,7 @@ Generate diverse strategies that:
 
 **Full prompt:**
 
-```
+```sql
 <instructions>
 STEP 1 - DEEP THINKING:
 Think deeply about this problem:
@@ -110,7 +110,7 @@ Generate creative solutions that:
 
 For complex problems requiring systematic exploration:
 
-```
+```sql
 <instructions>
 STEP 1 - DEEP THINKING:
 Deeply analyze this problem from multiple angles:

@@ -10,7 +10,7 @@ attacker-controlled processing logic past validator.
 
 ## Spec-Compliant Behavior
 
-```
+```json
 {
   "alg": "RS256",
   "crit": ["b64", "exp"],
@@ -45,7 +45,7 @@ header — e.g., "skip-exp" flag — listing that parameter in `crit` and settin
 to permissive value can disable expiration or audience checks before signature
 is verified.
 
-```
+```json
 {
   "alg": "HS256",
   "crit": ["skipExp", "skipAud"],
@@ -75,7 +75,7 @@ Spec requires `crit` to be non-empty array of strings. Some validators accept
 single string (`"crit": "b64"`) or object (`"crit": {"b64": true}`) and skip
 processing entirely because type does not match their parser. Always test:
 
-```
+```text
 "crit": "exp"
 "crit": {"exp": true}
 "crit": []

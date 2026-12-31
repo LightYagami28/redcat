@@ -250,7 +250,7 @@ Checks for jailbroken environment.
 
 Common jailbreak paths:
 
-```
+```text
 /Applications/Cydia.app
 /Applications/Sileo.app
 /Applications/Zebra.app

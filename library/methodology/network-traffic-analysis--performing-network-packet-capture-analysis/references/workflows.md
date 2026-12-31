@@ -2,7 +2,7 @@
 
 ## Workflow: PCAP Forensic Investigation
 
-```
+```text
 Open PCAP in Wireshark
     |
 Review protocol hierarchy (Statistics > Protocol Hierarchy)

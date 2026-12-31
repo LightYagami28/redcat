@@ -273,7 +273,7 @@ mutation {
 
 Add to FINDINGs:
 
-```
+```text
 introspection_enabled: true | false
 sensitive_types: <list of types with PII fields>
 missing_auth_fields: <fields queryable without auth>

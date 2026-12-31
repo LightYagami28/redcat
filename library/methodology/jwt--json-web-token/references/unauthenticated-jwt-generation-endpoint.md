@@ -108,7 +108,7 @@ Cookie: jwt=<GENERATED_TOKEN>
 
 ### Step 6: Escalate to privileged account
 
-```
+```text
 Escalation path:
 1. Find any employee name via LinkedIn, company directory, or error messages
 2. Construct the predictable email: firstname.lastname@company.com

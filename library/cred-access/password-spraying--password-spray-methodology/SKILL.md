@@ -35,7 +35,7 @@ respective skills — cross-reference them for deep dives. This skill covers the
 
 ## Universal Spray Pipeline (5 Phases)
 
-```
+```text
 Phase 1: ENUMERATE USERS    → valid user list
 Phase 2: DETECT LOCKOUT      → max attempts/min, throttle rate
 Phase 3: GENERATE PASSWORDS  → 5-20 high-probability candidates

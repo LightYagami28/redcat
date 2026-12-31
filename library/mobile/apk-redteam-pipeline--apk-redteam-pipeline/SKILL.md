@@ -58,7 +58,7 @@ com.<corp>.<product-line-1>
 com.<corp>.<product-line-2>
 com.<corp>.<sub-brand-3>
 
-```
+```text
 
 ### Cross-reference with stealer logs
 
@@ -75,7 +75,7 @@ com.<brand>connect.app
 in.<brand>.dealer
 in.co.<brand>.app
 
-```
+```bash
 
 ---
 
@@ -197,7 +197,7 @@ grep -oE '"password"\s*:\s*"[^"]+"|password\s*=\s*"[^"]+"' decompiled_<package>/
 
 ### Real-world example finding (anonymized — from an authorized engagement)
 
-```
+```text
 # Customer-facing APK shipped a hardcoded URL of this shape:
 https://api.<client>.example/<path-token>/<resource-token>?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.<payload>.<sig>
 

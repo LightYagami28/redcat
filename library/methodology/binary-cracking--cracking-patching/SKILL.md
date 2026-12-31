@@ -14,7 +14,7 @@ hypothesis be deferred or killed..
 
 ## 0a. Recon before patching
 
-```
+```text
 PE type (native/.NET) → packer (DIE: UPX/VMProtect/Themida) → protections
 (anti-debug, integrity, signing, online verify) → license model
 (trial days / serial / HW lock / online)
@@ -81,7 +81,7 @@ branch.
 
 **File offset vs RVA:**
 
-```
+```text
 file_offset = RVA - section.VirtualAddress + section.PointerToRawData
 ```
 

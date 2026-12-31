@@ -97,7 +97,7 @@ flowchart TD
 
 ## Output Format
 
-```
+```text
 Process Hollowing — Assessment Report
 ============================================================
 Target: [Target identifier]

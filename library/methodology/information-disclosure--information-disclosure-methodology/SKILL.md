@@ -25,7 +25,7 @@ metadata:
 
 直接请求常见敏感路径（逐一测试或批量扫描）：
 
-```
+```text
 /.git/HEAD          /.env              /config.py         /Dockerfile
 /.svn/entries       /.svn/wc.db        /.DS_Store         /robots.txt
 /WEB-INF/web.xml    /package.json      /app.py            /backup.sql

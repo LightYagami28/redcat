@@ -260,7 +260,7 @@ Aggregate all UEBA signals into a composite risk score:
 
 ## Output Format
 
-```
+```text
 UEBA ANOMALY REPORT — Weekly Summary
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Period:       2024-03-11 to 2024-03-17

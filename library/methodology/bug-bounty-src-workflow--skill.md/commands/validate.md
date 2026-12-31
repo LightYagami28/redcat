@@ -38,7 +38,7 @@ Answer each. ONE wrong answer = STOP.
 
 Write this out:
 
-```
+```text
 1. Setup:   I need [own account / another user's ID / no account]
 2. Request: [exact HTTP method, URL, headers, body]
 3. Result:  Response shows [exact data / action completed]
@@ -73,7 +73,7 @@ Search disclosed reports + changelog + API docs.
 
 ### Q7: Is this on the never-submit list?
 
-```
+```text
 Missing headers, GraphQL introspection alone, clickjacking without PoC,
 self-XSS, open redirect alone, SSRF DNS-only, logout CSRF, banner disclosure,
 rate limit on non-critical forms, missing cookie flags alone...
@@ -122,7 +122,7 @@ Kill these before writing a report unless you have a proven chain or data delta:
 
 **Gate 0 (30 sec):**
 
-```
+```text
 [ ] Confirmed with real HTTP requests (not just code reading)
 [ ] In scope (checked program page)
 [ ] Reproducible from scratch
@@ -131,7 +131,7 @@ Kill these before writing a report unless you have a proven chain or data delta:
 
 **Gate 1 — Impact (2 min):**
 
-```
+```text
 [ ] Can answer "What does attacker walk away with?"
 [ ] More than "sees non-sensitive data"
 [ ] Real victim exists
@@ -140,7 +140,7 @@ Kill these before writing a report unless you have a proven chain or data delta:
 
 **Gate 2 — Dedup (5 min):**
 
-```
+```text
 [ ] Searched HackerOne Hacktivity for endpoint + bug class
 [ ] Searched GitHub issues
 [ ] Read 5 most recent disclosed reports
@@ -149,7 +149,7 @@ Kill these before writing a report unless you have a proven chain or data delta:
 
 **Gate 3 — Report quality (10 min):**
 
-```
+```text
 [ ] Title formula: [Class] in [Endpoint] allows [actor] to [impact]
 [ ] Steps have exact HTTP request
 [ ] Evidence shows actual impact

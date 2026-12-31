@@ -24,7 +24,7 @@ exploit mechanics, detection methods, and hardening recommendations.
 
 ## Trust Boundary: DA1 → DA2
 
-```
+```text
 BootROM/Preloader → DA1 (signed) → DA2 (USB, integrity-checked) → Payload
 ```
 

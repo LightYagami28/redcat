@@ -14,7 +14,7 @@
 
 ## Fase 1 — Reconocimiento
 
-```
+```text
 [ ] airmon-ng check kill ejecutado
 [ ] airodump-ng corriendo banda abg (minimo 10 min cada banda)
 [ ] Captura guardada con timestamp
@@ -27,7 +27,7 @@
 
 ## Fase 2 — Enumeracion
 
-```
+```text
 Para cada AP:
   [ ] BSSID / SSID / Canal / Banda anotados
   [ ] Cifrado identificado (OPN/WEP/WPA2/WPA3)
@@ -45,7 +45,7 @@ Para cada AP:
 
 ## Fase 3 — Analisis OWISAM
 
-```
+```text
 TR-001 [ ] ¿Alguna red OPN? → capturar trafico como evidencia
 TR-002 [ ] ¿Alguna WEP? → intentar crackeo
 TR-003 [ ] ¿SSID/BSSID de ISP conocido? → probar algoritmo
@@ -60,7 +60,7 @@ TR-010 [ ] Potencia exterior > -80 dBm = cobertura excesiva
 
 ## Fase 4 — Explotacion
 
-```
+```text
 [ ] Timestamp de INICIO documentado para cada tecnica
 [ ] Solo tecnicas dentro del scope firmado
 
@@ -78,7 +78,7 @@ Evil Twin: [ ] AP falso levantado → N clientes conectaron en X min
 
 ## Cierre y Reporte
 
-```
+```text
 [ ] airmon-ng stop wlan0mon
 [ ] systemctl start NetworkManager
 [ ] Capturas y evidencias respaldadas y cifradas
@@ -90,7 +90,7 @@ Evil Twin: [ ] AP falso levantado → N clientes conectaron en X min
 
 ## Checklist Configuracion Segura (Para Cliente)
 
-```
+```text
 AP:
 [ ] WPS deshabilitado en todos los APs
 [ ] Firmware actualizado a version reciente

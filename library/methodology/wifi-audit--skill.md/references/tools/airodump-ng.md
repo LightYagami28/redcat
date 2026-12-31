@@ -11,7 +11,7 @@ airodump-ng -c 6 --bssid [BSSID] -w cap --output-format csv,pcap,json wlan0mon
 
 ## Flags
 
-```
+```text
 -c [canal]            canal especifico
 --bssid [MAC]         filtrar por AP
 -w [prefijo]          archivo de salida
@@ -23,7 +23,7 @@ airodump-ng -c 6 --bssid [BSSID] -w cap --output-format csv,pcap,json wlan0mon
 
 ## Columnas Output
 
-```
+```text
 BSSID    MAC del AP
 PWR      dBm: -40/-60=excelente, -75/-90=debil
 #Data    paquetes de datos (actividad)

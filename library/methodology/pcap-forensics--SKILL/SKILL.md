@@ -51,7 +51,7 @@ ip.addr == 10.0.0.0/24              # subnet
 
 ### Protocol Filters
 
-```
+```text
 http                                  # all HTTP
 dns                                   # all DNS
 tcp                                   # all TCP
@@ -64,7 +64,7 @@ arp                                   # all ARP
 
 ### TCP / Stream
 
-```
+```text
 tcp.stream eq 5                       # follow specific TCP stream
 tcp.port == 80                        # traffic on port 80
 tcp.flags.syn == 1 && tcp.flags.ack == 0   # SYN packets (connection starts)
@@ -74,7 +74,7 @@ tcp.len > 0                           # packets with payload
 
 ### HTTP
 
-```
+```text
 http.request.method == "POST"         # POST requests
 http.request.method == "GET"          # GET requests
 http.response.code == 200             # successful responses
@@ -88,7 +88,7 @@ http.request.full_uri                 # show full URIs (column)
 
 ### DNS
 
-```
+```text
 dns.qry.name contains "evil.com"     # specific domain queries
 dns.qry.type == 1                    # A records
 dns.qry.type == 28                   # AAAA records
@@ -99,7 +99,7 @@ dns.resp.len > 100                   # large DNS responses
 
 ### TLS
 
-```
+```text
 tls.handshake.type == 1              # Client Hello
 tls.handshake.type == 2              # Server Hello
 tls.handshake.extensions.server_name  # SNI (hostname)
@@ -108,7 +108,7 @@ tls.handshake.type == 11             # Certificate
 
 ### Content Search
 
-```
+```text
 frame contains "password"             # search in raw bytes
 frame contains "flag{"                # CTF flag pattern
 tcp contains "admin"                  # search in TCP payload
@@ -120,7 +120,7 @@ tcp contains "admin"                  # search in TCP payload
 
 ### HTTP — Follow Stream & Extract
 
-```
+```text
 Right-click packet → Follow → TCP Stream
 # Shows full HTTP request/response conversation
 
@@ -292,7 +292,7 @@ tshark -r capture.pcap --export-objects http,/tmp/exported/
 
 ## 7. DECISION TREE
 
-```
+```text
 PCAP file for analysis
 │
 ├── File won't open?

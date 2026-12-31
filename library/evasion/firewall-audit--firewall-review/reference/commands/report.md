@@ -87,7 +87,7 @@ curator review. Report the candidate count in chat.
 
 Print:
 
-```
+```text
 ✅ Deliverables rendered.
 
   PDF:       deliverables/report.pdf          (X KB, Y pages)

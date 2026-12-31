@@ -18,7 +18,7 @@ Category → Subcategory → Variant → Priority (P1–P5 or Varies)
 
 **Example:**
 
-```
+```text
 Cross-Site Scripting (XSS)
   → Stored
     → Non-Privileged User to Anyone  → P2
@@ -28,7 +28,7 @@ Cross-Site Scripting (XSS)
 
 Some subcategories have direct priority (no variants):
 
-```
+```text
 Broken Authentication and Session Management
   → Authentication Bypass  → P1
 ```

@@ -2,7 +2,7 @@
 
 ## Workflow 1: Initial Triage and Scoping
 
-```
+```text
 START: AD Compromise Alert Received
   |
   v
@@ -39,7 +39,7 @@ START: AD Compromise Alert Received
 
 ## Workflow 2: Kerberos Attack Investigation
 
-```
+```text
 START: Suspicious Kerberos Activity Detected
   |
   v
@@ -74,7 +74,7 @@ END: Remediation Complete + Monitoring Enhanced
 
 ## Workflow 3: DCSync Attack Investigation
 
-```
+```text
 START: Replication from Non-DC Source Detected
   |
   v
@@ -109,7 +109,7 @@ END: Monitor for Continued Unauthorized Replication
 
 ## Workflow 4: Post-Compromise Remediation
 
-```
+```text
 START: Compromise Scope Determined
   |
   v

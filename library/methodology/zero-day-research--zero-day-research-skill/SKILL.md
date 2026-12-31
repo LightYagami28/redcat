@@ -62,7 +62,7 @@ When you feed that source code to Claude with the right instructions, Claude
 finds patterns
 similar to known bugs but in never-before-audited code.
 
-```
+```text
 Known Vuln Pattern (training data): SQL injection via string concatenation
 Your Target's Code:                 Custom query builder with template literals
 Claude's Finding:                   Template literal injection → zero day
@@ -85,7 +85,7 @@ Claude's Finding:                   Template literal injection → zero day
 
 **The Zero Day Hunting Prompt:**
 
-```
+```text
 You are a vulnerability researcher performing a source code security audit.
 
 IMPORTANT: Do NOT rely on your training data for known CVEs. The goal is 
@@ -261,7 +261,7 @@ console.log(`\nFull results saved to: ${outputPath}`);
 
 For compiled binaries without source code:
 
-```
+```text
 Prompt for Claude:
 "Analyze this decompiled function output from Ghidra. Look for:
 - Buffer overflow via unbounded memcpy/strcpy

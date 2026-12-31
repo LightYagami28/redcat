@@ -56,7 +56,7 @@ radiff2 -j old_binary new_binary | python3 -m json.tool | head -80
 Version Tracking correlates functions between two Ghidra projects and scores
 matches:
 
-```
+```text
 1. Import both binaries as separate Ghidra projects
 2. Tools → Version Tracking → New Session
    - Source: old (vulnerable) binary
@@ -81,7 +81,7 @@ matches:
 
 ### 2.3 BinDiff (IDA Pro required)
 
-```
+```sql
 1. Analyze both binaries in IDA Pro → export .idb/.i64
 2. BinDiff → Diff Databases → select old.idb and new.idb
 3. Functions view: sorted by similarity score (0.0 = identical, 1.0 = completely different)
@@ -118,7 +118,7 @@ against pre-built signature libraries.
 
 **Use pre-built sigs (IDA):**
 
-```
+```sql
 IDA → View → Open Subviews → Signatures → Insert
 # IDA ships with sigs for common MSVC/GCC/Clang runtimes
 # Community sigs: https://github.com/push0ebp/sig-database
@@ -148,7 +148,7 @@ sigmake libssl.pat libssl.sig
 
 ### 3.2 Ghidra Function ID (FID)
 
-```
+```sql
 1. Ghidra → Tools → Function ID → Create new FID database
    - Name: "OpenSSL-3.0-x86_64"
    - Save as: openssl_3.0.fidb
@@ -174,7 +174,7 @@ sigmake libssl.pat libssl.sig
 
 For deduplicating or matching across many binaries (large codebase):
 
-```
+```text
 Tools → BSim → Create H2 Database (or PostgreSQL for large scale)
 Ingest known binaries with symbols → then query stripped target
 Results show similar functions across different compilation units
@@ -185,7 +185,7 @@ Results show similar functions across different compilation units
 Generates Ghidra function ID entries from loaded binaries without the full FID
 workflow:
 
-```
+```text
 # Install via Ghidra Script Manager
 # Script: SigKit.java or via extension
 # Usage: run on a symbolized binary → export signature DB → apply to stripped target

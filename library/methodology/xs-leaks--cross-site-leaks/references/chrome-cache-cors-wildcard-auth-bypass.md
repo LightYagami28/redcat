@@ -84,7 +84,7 @@ Cache-Control: max-age=300
 
 ### Attacker's Credentialless Fetch (Reads from Cache)
 
-```
+```http
 GET /api/account/profile HTTP/1.1
 Host: target.example.com
 # No Cookie header — credentials: "omit"

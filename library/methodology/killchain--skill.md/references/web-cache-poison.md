@@ -25,7 +25,7 @@ curl -I https://target.com/ | grep -E "Cache|X-Cache|CF-Cache|Age|Via"
 
 ### 1.1 缓存键识别
 
-```
+```text
 缓存键 = Host + Path + QueryString (部分)
 非键化 = 其他headers + body
 

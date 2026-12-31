@@ -103,7 +103,7 @@ Check: Does handler validate ALL fields? Assume renderer is hostile.
 
 ## Sandbox Architecture Analysis
 
-```
+```text
 ┌─────────────┐  IPC  ┌──────────────┐  syscalls  ┌────────┐
 │  Renderer   │──────▶│   Browser    │───────────▶│   OS   │
 │ (sandboxed) │       │ (privileged) │            │        │

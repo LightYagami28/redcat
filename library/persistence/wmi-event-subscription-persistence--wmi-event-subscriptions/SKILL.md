@@ -285,7 +285,7 @@ flowchart TD
 
 ## Output Format
 
-```
+```text
 Red Team Tactics Report: WMI Event Subscription Persistence
 =============================================================
 Target Host: SRV-DC01.corp.local

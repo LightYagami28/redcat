@@ -63,7 +63,7 @@ pivot via file dialog.
 
 Requirements: low-priv user, GUI/desktop access (RDP), Firefox or Chrome closed.
 
-```
+```sql
 1. Close Firefox/Chrome fully
 2. msiexec.exe /fa "C:\Windows\Installer\<cached>.msi"
 3. Highlight text in console (freezes via selection mode)
@@ -75,7 +75,7 @@ Requirements: low-priv user, GUI/desktop access (RDP), Firefox or Chrome closed.
 
 Use SetOpLock to extend interaction window:
 
-```
+```text
 SetOpLock.exe "C:\path\to\file\accessed\during\repair.exe" r
 ```
 
@@ -113,7 +113,7 @@ Control`. Object manager symlinks redirect SYSTEM file writes during repair.
 
 **Arbitrary File Overwrite:**
 
-```
+```sql
 1. Kill target app processes
 2. Identify subdir repair will write into (e.g. Engine\Binaries\Win32)
 3. Delete subdir (permissive DACL)
@@ -128,7 +128,7 @@ rolls back, deleting redirected target as SYSTEM.
 
 File primitive escalation:
 
-```
+```sql
 Overwrite → DLL loaded by SYSTEM service, DiagHub DLL path
 Delete → WER abuse, service binary replacement
 ```
@@ -182,7 +182,7 @@ patched vuln → memory dump from inside.
 
 Requirements: local admin, target Windows w/ `RunAsPPL`.
 
-```
+```text
 1. ProcMon: identify DLLs loaded by KeyIso during init (filter lsass.exe startup, LoadImage)
 2. Find writable DLL in KeyIso search path
 3. Replace with crafted version

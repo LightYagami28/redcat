@@ -64,7 +64,7 @@ Use extended thinking to reason about:
 
 **Output format:**
 
-```
+```sql
 ## Application Model — Tier 1: Target Purpose
 
 **Application type**: [e.g., Multi-tenant SaaS project management platform]
@@ -89,7 +89,7 @@ true before testing what IS true.
 
 For each role identified in Tier 1, reason about what they SHOULD do:
 
-```
+```sql
 ## Application Model — Tier 2a: Permission Matrix
 
 | Action / Resource | Anonymous | Free User | Pro User | Team Member | Team Admin | Org Owner |
@@ -115,7 +115,7 @@ For each role identified in Tier 1, reason about what they SHOULD do:
 
 Map every auth path. Reason about trust boundaries:
 
-```
+```text
 ## Application Model — Tier 2b: Authentication Flow Model
 
 **Authentication mechanisms**:
@@ -145,7 +145,7 @@ Map every auth path. Reason about trust boundaries:
 
 #### 2c: Federation Trust Model (Auth-Federation Specialists)
 
-```
+```text
 ## Application Model — Tier 2c: Federation Trust Model
 
 **Identity Provider(s)**: [e.g., Google, GitHub, custom OIDC]
@@ -170,7 +170,7 @@ Map every auth path. Reason about trust boundaries:
 
 #### 2d: Workflow State Machine Model (Business Logic Specialists)
 
-```
+```text
 ## Application Model — Tier 2d: Workflow State Machine
 
 **Workflow**: [e.g., E-commerce checkout]
@@ -197,7 +197,7 @@ Map every auth path. Reason about trust boundaries:
 Using Application Model from Tiers 1 and 2, reason about where intended model
 might break:
 
-```
+```text
 ## Application Model — Tier 3: Deviation Hypotheses
 
 | # | Hypothesis | Based On | Test Approach | Priority |
@@ -232,7 +232,7 @@ might break:
 For agents NOT access-control, auth-credential, or auth-federation specialists,
 produce lightweight Application Model:
 
-```
+```text
 ## Application Model (Lightweight)
 
 **Target**: [Host + endpoint from brief]
@@ -264,7 +264,7 @@ After exploitation, return to Application Model:
    identified but untested due to constraints? Report as UNTESTED with
    recommended next steps.
 
-```
+```text
 ## Application Model — Feedback Loop
 
 ### Hypothesis Results

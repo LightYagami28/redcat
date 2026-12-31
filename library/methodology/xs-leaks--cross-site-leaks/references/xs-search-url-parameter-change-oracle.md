@@ -124,7 +124,7 @@ console.log('Confirmed terms in private content:', matches);
 
 ### Results-found case
 
-```
+```http
 GET /search?q=1234+OR+1235+OR+1236+from%3Avictim_username&src=typd HTTP/1.1
 Host: search.target.example.com
 Cookie: session=<victim_session>
@@ -137,7 +137,7 @@ content.
 
 ### No-results case
 
-```
+```http
 GET /search?q=9876+OR+9877+OR+9878+from%3Avictim_username&src=typd HTTP/1.1
 Host: search.target.example.com
 Cookie: session=<victim_session>

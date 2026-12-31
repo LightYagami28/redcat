@@ -81,7 +81,7 @@ For a NTFS volume, it should correspond to the following sequence ([NTFS
 partition boot
 sector](<https://en.wikipedia.org/wiki/NTFS#Partition_Boot_Sector_(VBR)>)):
 
-```
+```text
            00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
 
 00000000   EB 52 90 4E 54 46 53 20 20 20 20                 ëR?NTFS

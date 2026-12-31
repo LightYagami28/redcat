@@ -328,7 +328,7 @@ flowchart TD
 
 ## Output Format
 
-```
+```text
 Forensic Analysis Report — Windows Event Log Investigation
 ============================================================
 Incident: Suspected Active Directory Compromise

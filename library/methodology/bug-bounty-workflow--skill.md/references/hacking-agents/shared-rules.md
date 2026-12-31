@@ -26,7 +26,7 @@ FINDING
 
 For leads (incomplete paths):
 
-```
+```text
 LEAD
   id: <sequential>
   title: <≤10 words>

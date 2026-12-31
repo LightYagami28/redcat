@@ -48,7 +48,7 @@ python3 -m http.server 8080
 
 Directory:
 
-```
+```text
 ./
 ├── Exploit-1.5.60-full.nupkg
 └── RELEASES

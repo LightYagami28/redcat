@@ -318,7 +318,7 @@ systemctl daemon-reload && systemctl enable --now backdoor.service
 
 ## 9. LATERAL MOVEMENT DECISION TREE
 
-```
+```text
 Compromised host — where to move next?
 │
 ├── SSH credentials available?

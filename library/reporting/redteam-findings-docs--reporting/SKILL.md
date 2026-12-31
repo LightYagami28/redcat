@@ -539,7 +539,7 @@ Before completing a post-exploitation objective, verify:
 
 ## 7. File Organization
 
-```
+```text
 findings/
 ├── high-lsass-dump-web01-domain-creds.md          # {severity}-{slug}.md naming
 ├── high-godpotato-privesc-web01-system.md

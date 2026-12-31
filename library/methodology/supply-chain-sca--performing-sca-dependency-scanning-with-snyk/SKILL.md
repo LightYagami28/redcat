@@ -253,7 +253,7 @@ direct and transitive dependency.
 
 ## Output Format
 
-```
+```text
 Snyk Dependency Scan Report
 =============================
 Project: org/web-application

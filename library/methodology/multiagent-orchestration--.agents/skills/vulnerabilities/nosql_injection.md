@@ -96,7 +96,7 @@ user/admin.
 
 **Form body (bracket notation):**
 
-```
+```text
 username[$ne]=invalid&password[$ne]=invalid
 ```
 
@@ -169,7 +169,7 @@ redis.execute_command(f"SET {user_key} {value}")
 Inject newline characters (`\r\n`) to inject additional Redis commands (RESP
 protocol injection):
 
-```
+```text
 key\r\nSET backdoor attacker_controlled\r\nSET dummy
 ```
 
@@ -178,7 +178,7 @@ key\r\nSET backdoor attacker_controlled\r\nSET dummy
 `query_string` and `simple_query_string` accept Lucene syntax. User input
 flowing directly:
 
-```
+```text
 q=normal+search            →   normal results
 q=*                        →   all documents
 q=role:admin               →   filter by field
@@ -210,7 +210,7 @@ SELECT * FROM Users WHERE username = 'x' OR '1'='1
 CQL is SQL-shaped, so injection follows the SQL pattern when input is
 concatenated instead of bound via `session.prepare()`:
 
-```
+```text
 username: ' OR '1'='1' ALLOW FILTERING --
 username: 'x' OR token(username) > token('a') ALLOW FILTERING --
 ```

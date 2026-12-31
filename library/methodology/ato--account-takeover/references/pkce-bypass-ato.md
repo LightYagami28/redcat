@@ -74,7 +74,7 @@ echo "code_challenge: $code_challenge"
 
 ### Step 2 — Craft Authorization URL with Attacker's code_challenge
 
-```
+```text
 https://sso.target.example.com/oauth/authorize?
   client_id=APPLICATION_CLIENT_ID
   &response_type=code
@@ -145,7 +145,7 @@ grant_type=authorization_code
 
 **Test 3 — PKCE downgrade to plain method:**
 
-```
+```text
 # In authorization request, substitute:
 # code_challenge_method=plain
 # code_challenge=<any_random_string>  (same value as code_verifier — no hashing)

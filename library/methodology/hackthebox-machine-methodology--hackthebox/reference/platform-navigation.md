@@ -9,7 +9,7 @@ Docker, anti-detection flags).
 
 ## Login Flow
 
-```
+```text
 1. Ensure headed browser mode (Cloudflare will block headless)
 2. Navigate to login page
 3. Fill username/email field
@@ -48,7 +48,7 @@ await page.wait_for_url("**/dashboard**", timeout=30000)
 
 ## Machine Interaction
 
-```
+```text
 1. Navigate to machine page
 2. Read description, difficulty, tags
 3. Click "Join Machine" / "Spawn Machine"
@@ -58,7 +58,7 @@ await page.wait_for_url("**/dashboard**", timeout=30000)
 
 ## Challenge Interaction
 
-```
+```text
 1. Navigate to challenge page
 2. Read description and category
 3. Download challenge files if any
@@ -69,7 +69,7 @@ await page.wait_for_url("**/dashboard**", timeout=30000)
 
 ## VPN Config Download
 
-```
+```sql
 1. Navigate to Access / Connection Pack section
 2. Select appropriate VPN server (nearest region)
 3. Download .ovpn file
@@ -91,7 +91,7 @@ success = await page.locator('.success-message').is_visible()
 
 **Tab 0 = Control Tab** (challenge/machine page). NEVER close it.
 
-```
+```text
 Tab layout:
   Tab 0: Platform challenge/machine page (control plane)
   Tab 1: Target web app (primary attack surface)
@@ -115,14 +115,14 @@ To perform ANY machine state change:
 
 **Check state:**
 
-```
+```text
 browser_tabs                    # Find Tab 0
 browser_snapshot                # Look for: "Running", "Stopped", "Expired", timer text
 ```
 
 **Start / Spawn machine:**
 
-```
+```text
 browser_snapshot                # Find "Spawn Machine" or "Start Instance" button ref
 browser_click ref="<ref>"       # Click it
 browser_wait_for text="Running" # Wait for state change
@@ -131,7 +131,7 @@ browser_snapshot                # Confirm Running + capture IP address
 
 **Stop machine:**
 
-```
+```text
 browser_snapshot                # Find "Stop" button ref
 browser_click ref="<ref>"       # Click it
 browser_wait_for text="Stopped" # Confirm stopped
@@ -139,7 +139,7 @@ browser_wait_for text="Stopped" # Confirm stopped
 
 **Reset machine (clean state):**
 
-```
+```text
 browser_snapshot                # Find "Reset Machine" button ref
 browser_click ref="<ref>"       # Click it — may trigger confirmation dialog
 browser_handle_dialog accept=true  # Accept "Are you sure?" if prompted
@@ -149,7 +149,7 @@ browser_snapshot                # Confirm Running + same IP
 
 **Extend timer:**
 
-```
+```text
 browser_snapshot                # Find "Extend" button ref (usually near timer)
 browser_click ref="<ref>"       # Click it
 browser_snapshot                # Confirm timer reset
@@ -157,7 +157,7 @@ browser_snapshot                # Confirm timer reset
 
 **Submit flag:**
 
-```
+```text
 browser_snapshot                # Find flag input field ref
 browser_fill_form ref="<ref>" value="<FLAG>"  # Fill the flag
 browser_snapshot                # Find "Submit" / "Submit Flag" button ref
@@ -191,7 +191,7 @@ browser_snapshot                # Verify success message
 
 ### Tab Navigation Commands
 
-```
+```text
 # List all tabs — find Tab 0
 browser_tabs
 

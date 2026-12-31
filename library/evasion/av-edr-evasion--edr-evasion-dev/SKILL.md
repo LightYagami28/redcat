@@ -60,7 +60,7 @@ a minimal loader execution order:
 The execution order in a minimal loader entry point is not arbitrary — it is a
 signal ordering constraint:
 
-```
+```text
 syscall::init()          ← indirect/RecycledGate layer live before ANY NT call
 spoof::init()            ← call stack spoofed from first dispatch
 anti_debug (passive)     ← PEB read only, zero kernel events
@@ -512,7 +512,7 @@ only, not `spoofed_syscall` or `masked_syscall`. See `references/constraints.md`
 
 ### Tool mode (private RWX, current)
 
-```
+```text
 1. Clear all DRs on TP worker — SetThreadContext(DR7=0)
 2. Remove VEH handler — RtlRemoveVectoredExceptionHandler
 3. Zero entire RWX buffer — write_bytes(base, 0, size)
@@ -533,7 +533,7 @@ stages.
 
 ### Beacon mode (dual-view section)
 
-```
+```text
 1. Clear all DRs
 2. Remove VEH handler
 3. Clear W^X globals (zero VEH_WX_*)

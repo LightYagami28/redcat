@@ -68,7 +68,7 @@ sha256sum /evidence/host01.dd
 
 **Record at acquisition time, not later:**
 
-```
+```text
 Evidence ID | Source host/serial | Collected by | UTC timestamp | Tool + version
 Write blocker used (Y/N + model) | MD5 + SHA-256 at acquisition
 SHA-256 verified after each copy | Custodian at each handoff | Storage location

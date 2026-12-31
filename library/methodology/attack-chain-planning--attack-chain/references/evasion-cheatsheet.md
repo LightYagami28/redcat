@@ -31,7 +31,7 @@
 
 ### 2. Unhooking（恢复原始 ntdll）
 
-```
+```text
 方法 A：从磁盘重新映射 ntdll.dll
 方法 B：从 KnownDlls 目录加载干净副本
 方法 C：从挂起的进程中复制 .text 段
@@ -40,7 +40,7 @@
 
 ### 3. 进程注入（选择低监控目标）
 
-```
+```text
 推荐注入目标（低监控）：
 - RuntimeBroker.exe
 - sihost.exe
@@ -55,14 +55,14 @@
 
 ### 4. 模块踩踏（Module Stomping）
 
-```
+```text
 原理：将 payload 写入已加载的合法 DLL 的 .text 段
 效果：内存扫描时看到的是合法模块，不是可疑的 RWX 内存
 ```
 
 ### 5. Sleep 加密（Ekko/Zilean）
 
-```
+```text
 原理：beacon sleep 期间加密自身内存
 效果：内存扫描时找不到 payload 特征
 实现：注册 Timer 回调，sleep 前加密，唤醒后解密
@@ -70,7 +70,7 @@
 
 ### 6. 调用栈欺骗（Call Stack Spoofing）
 
-```
+```text
 原理：伪造调用栈，使 API 调用看起来来自合法代码
 效果：绕过基于调用栈的行为检测
 ```

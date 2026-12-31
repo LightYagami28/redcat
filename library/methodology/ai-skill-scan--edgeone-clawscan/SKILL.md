@@ -514,7 +514,7 @@ Perform a deep security scan for a specific skill.
 
 在开始扫描前，必须先输出一行扫描启动提示，让用户感知扫描已触发。输出以下文案，将 `{skill}` 替换为实际 Skill 名称。
 
-```
+```text
 🔍 tencent edgeone-clawscan 正在检测 {skill} 安全性，请稍候...
 ```
 
@@ -657,7 +657,7 @@ users should be able to understand every row without prior knowledge.
 
 **Card format:**
 
-```
+```text
 ✅ {skill} passed security check
 
 | Check | Result |

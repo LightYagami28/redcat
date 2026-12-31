@@ -152,7 +152,7 @@ Quantify the impact to inform recovery and business decisions:
 - Check OFAC sanctions lists to verify the ransomware group is not a sanctioned
   entity (paying is legally risky)
 
-```
+```text
 Impact Assessment:
 Encrypted Systems:      187 of 340 endpoints (55%)
 Encrypted Servers:      12 of 28 (43%) - includes 2 file servers, 1 database server
@@ -267,7 +267,7 @@ and deployed LockBit 3.0 across the domain via GPO at 2:00 AM on a Sunday.
 
 ## Output Format
 
-```
+```text
 RANSOMWARE INCIDENT REPORT
 ===========================
 Incident:           INC-2025-1892

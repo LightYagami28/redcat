@@ -176,7 +176,7 @@ python3 tools/token_scanner.py <path> --recursive --output findings/token-scan.m
 
 ## Reporting Format
 
-```
+```text
 TOKEN AUDIT REPORT
 ══════════════════
 
@@ -207,7 +207,7 @@ CONCLUSION:
 
 ## Decision Output
 
-```
+```text
 CONFIDENCE: HIGH | MEDIUM | LOW
 FINDINGS:   N critical, N high, N medium, N low
 VERDICT:    SAFE | CAUTION | DO NOT INTERACT

@@ -95,7 +95,7 @@ ledger, not here).
 echo -n "/pt-dynamic-plan <engagement-id>" | pbcopy 2>/dev/null || echo -n "/pt-dynamic-plan <engagement-id>" | clip.exe 2>/dev/null || echo -n "/pt-dynamic-plan <engagement-id>" | xclip -selection clipboard 2>/dev/null || true
 ```
 
-```
+```text
 ✓ code review done — findings: <n> Potential (<k> to verify-dynamically) · ledger: code rows resolved
 
 Next step:

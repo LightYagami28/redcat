@@ -17,7 +17,7 @@ sqsh -S TARGET -U sa -P PASSWORD
 
 ### 默认/弱口令
 
-```
+```text
 sa : (空)
 sa : sa
 sa : 123456

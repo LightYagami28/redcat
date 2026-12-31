@@ -46,7 +46,7 @@ App 逆向：抓包（Burp/Charles）| APK 反编译搜索 URL 字符串
 
 ### 越权访问（IDOR）
 
-```
+```http
 GET /api/v1/users/1001/profile → 自己
 GET /api/v1/users/1002/profile → 别人？→ IDOR！
 ```

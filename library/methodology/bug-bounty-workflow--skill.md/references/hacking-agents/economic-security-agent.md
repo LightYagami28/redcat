@@ -86,7 +86,7 @@ assumptions (not worst-case for attacker).
 
 Add to FINDINGs:
 
-```
+```text
 capital_required: <USD estimate>
 expected_profit: <USD estimate>
 attack_cost: <USD estimate in gas>

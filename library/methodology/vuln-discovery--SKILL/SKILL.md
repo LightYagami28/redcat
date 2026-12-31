@@ -45,7 +45,7 @@ If scope is not confirmed, ask for it before proceeding. Frame all outputs as:
 Follow this 5-phase loop. **Never skip Phase 1** — payload generation only
 begins after behavior is observed.
 
-```
+```text
 Phase 1: Baseline Observation
        ↓
 Phase 2: Vulnerability Detection (is it injectable/controllable at all?)
@@ -104,7 +104,7 @@ Use the observations from Phase 1 to answer:
 **Probe set for detection** (these are *canary* probes, not exploitation
 payloads):
 
-```
+```text
 Canary string (unique, harmless):   vuln0probe1check
 Boundary probe:                     ' " < > {{ ${{
 Numeric probe:                      -1, 0, 99999999
@@ -246,7 +246,7 @@ Based on response class:
 
 For each new payload batch, output:
 
-```
+```sql
 Vector: [SQLi time-based]
 Trigger: SLEEP(3) in probe caused 3.1s delay vs 0.2s baseline
 Context: numeric parameter, no quoting observed

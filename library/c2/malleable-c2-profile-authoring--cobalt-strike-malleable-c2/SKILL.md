@@ -187,7 +187,7 @@ flowchart TD
 
 ## Output Format
 
-```
+```text
 Red Team C2 Architecture Proposal: Deep Obfuscation
 ===================================================
 Tactic: Command and Control (TA0011)

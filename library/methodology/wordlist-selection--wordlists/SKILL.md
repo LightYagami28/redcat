@@ -27,7 +27,7 @@ Discovery/DNS/combined_subdomains.txt                   # Combined mega list
 
 ### Web Directory / Content Enumeration
 
-```
+```text
 Discovery/Web-Content/raft-medium-words.txt            # Balanced: 63k entries (RECOMMENDED)
 Discovery/Web-Content/raft-large-words.txt             # Large: 119k entries
 Discovery/Web-Content/raft-small-words.txt             # Fast: 43k entries
@@ -46,7 +46,7 @@ Discovery/Web-Content/nginx.txt                        # Nginx-specific
 
 ### API Endpoints
 
-```
+```text
 Discovery/Web-Content/api/api-endpoints.txt            # Common API paths
 Discovery/Web-Content/api/api-endpoints-res.txt        # API resource patterns
 Discovery/Web-Content/api/api-seen-in-wild.txt         # Wild API endpoints
@@ -96,7 +96,7 @@ Discovery/Web-Content/api/graphql.txt                  # GraphQL endpoint paths
 
 ### Usernames
 
-```
+```text
 Usernames/top-usernames-shortlist.txt                  # 17 common usernames
 Usernames/Names/names.txt                              # First names
 Usernames/cirt-default-usernames.txt                   # Device default users
@@ -106,7 +106,7 @@ Usernames/mssql-betterdefaultpasslist.txt              # MSSQL defaults
 
 ### Fuzzing
 
-```
+```text
 # LFI / Path Traversal
 Fuzzing/LFI/LFI-Jhaddix.txt                           # 929 LFI payloads (BEST)
 Fuzzing/LFI/LFI-LFISuite-pathtotest-huge.txt          # Huge LFI list
@@ -154,7 +154,7 @@ python3 -c "import uuid; [print(uuid.uuid4()) for _ in range(1000)]"
 
 ### Web Backup / Sensitive Files
 
-```
+```text
 Discovery/Web-Content/sensitive-files.txt              # Sensitive file paths
 Discovery/Web-Content/backup-extensions.fuzz.txt      # Backup extensions
 Discovery/Web-Content/CGI-Http/apache.txt             # Apache CGI

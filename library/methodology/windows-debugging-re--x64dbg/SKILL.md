@@ -88,7 +88,7 @@ Windows debugger for dynamic malware analysis, unpacking, and API tracing.
 
 ### Unpack malware
 
-```
+```text
 1. Open sample → reaches system entrypoint
 2. Look for unpacking patterns:
    a. VirtualAlloc with PAGE_EXECUTE_READWRITE (0x40)
@@ -104,7 +104,7 @@ Windows debugger for dynamic malware analysis, unpacking, and API tracing.
 
 ### Find C2 communication
 
-```
+```text
 bp ws2_32.connect
 bp ws2_32.send
 bp ws2_32.recv
@@ -118,7 +118,7 @@ F9
 
 ### Anti-debug bypass (manual)
 
-```
+```text
 # PEB.BeingDebugged
 # In dump: follow PEB address, set byte at offset +2 to 0
 dump fs:[30]            # 32-bit: PEB address
@@ -137,7 +137,7 @@ dump fs:[30]            # 32-bit: PEB address
 
 ### Trace execution
 
-```
+```text
 # Conditional trace: log all API calls
 Trace → Trace Over → set stop condition
 # Or use command bar:
@@ -151,7 +151,7 @@ SetBreakpointCommand ADDR, "log \"CreateFile: {s:utf16@rcx}\"; run"
 
 ### Memory patching
 
-```
+```sql
 # Patch instruction at runtime:
 1. Select instruction → Space → type new instruction → OK
 2. Or: Ctrl+E on bytes → edit hex directly
@@ -166,7 +166,7 @@ Patches → right-click → Export → save to file
 
 ### Scripting (x64dbg script)
 
-```
+```text
 // x64dbg script language
 bp VirtualAlloc
 loop:

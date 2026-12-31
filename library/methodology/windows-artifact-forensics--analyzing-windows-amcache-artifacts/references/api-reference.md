@@ -2,7 +2,7 @@
 
 ## Amcache.hve Location
 
-```
+```text
 C:\Windows\AppCompat\Programs\Amcache.hve
 ```
 

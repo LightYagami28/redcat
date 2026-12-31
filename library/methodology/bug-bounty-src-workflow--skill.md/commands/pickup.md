@@ -24,7 +24,7 @@ Pick up where you left off on a target.
 
 ## Output
 
-```
+```text
 PICKUP: target.com
 ═══════════════════════════════════════
 
@@ -52,7 +52,7 @@ Actions:
 
 ## If No Previous Hunt
 
-```
+```text
 No previous hunt data for target.com.
 Run /recon target.com first, then /hunt target.com.
 ```

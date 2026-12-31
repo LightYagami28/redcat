@@ -181,7 +181,7 @@ curl -X POST https://api.capsolver.com \
 
 When documenting captcha bypass findings, use this structure:
 
-```
+```text
 ## Captcha Bypass Assessment
 
 ### Target

@@ -391,7 +391,7 @@ accounts are provided: a regular customer (User A, ID 1001) and another customer
 
 ## Output Format
 
-```
+```text
 ## Finding: Broken Object Level Authorization in Order API
 
 **ID**: API-BOLA-001

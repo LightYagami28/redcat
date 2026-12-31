@@ -70,7 +70,7 @@ returns `n=1`. Server's auto-discard loop (`io.CopyN` with
 consuming 4097 bytes — total server-side read of 4096 × 262,144 = **1 GB** per
 request.
 
-```
+```http
 POST / HTTP/1.1
 Host: target.example.com
 Transfer-Encoding: chunked
@@ -110,7 +110,7 @@ func removeChunkExtension(p []byte) ([]byte, error) {
 callbacks set to `nullptr`. No length counter incremented → neither
 max-body-size checks nor request timeouts applied to extension data.
 
-```
+```http
 POST / HTTP/1.1
 Host: target.example.com
 Transfer-Encoding: chunked

@@ -4,7 +4,7 @@
 
 ## 1. AMSI ARCHITECTURE
 
-```
+```text
 PowerShell / .NET / VBScript / JScript
         │
         ▼
@@ -246,7 +246,7 @@ EDRs.
 
 ## 8. AMSI BYPASS DECISION TREE
 
-```
+```text
 Need to bypass AMSI
 │
 ├── PowerShell payload?

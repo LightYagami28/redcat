@@ -164,7 +164,7 @@ trace) · `UC_HOOK_MEM_UNMAPPED` (auto-map) · `UC_HOOK_MEM_READ|WRITE`
 
 ### Iterative loop
 
-```
+```text
 Run → crash → read fault (addr? read/write/fetch?) →
   unmapped fetch → map code page
   unmapped rw → map data / init ptr / hook

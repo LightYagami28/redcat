@@ -20,7 +20,7 @@
 
 ## 内容结构
 
-```
+```text
 SKILL.md                      主索引（触发条件 + 分类导航）
 references/
 ├── 00-master-index.md          A-Z 关键词索引（200+ 条）

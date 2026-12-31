@@ -62,7 +62,7 @@ low-noise path.
 
 ## Agent operating model
 
-```
+```text
 Entry point classification:
   A. Shell on domain host (no creds yet) → Phase 1 → Phase 2
   B. Low-privilege domain credential → Phase 2 directly

@@ -31,7 +31,7 @@ X-Xsrf-Token: MY-CSRF-TOKEN
 
 **Privilege escalation variant:**
 
-```
+```text
 inviteCode=123456789/../../../admin/whitelist-email?a=
 ```
 
@@ -95,7 +95,7 @@ s = "?fields=" + ["id", "name", r].join()
 function buildUrl(id) { return "https://graph.example.com/v2.4/" + id + s }
 ```
 
-```
+```text
 https://app.example.com/business/graphql%3Fq%3DMutation%20...%26fixend
 ```
 

@@ -2,7 +2,7 @@
 
 ## Template for Stories, Poems, and Creative Prose (Basic)
 
-```
+```sql
 <instructions>
 You are in maximum creativity mode.
 
@@ -20,7 +20,7 @@ Create a compelling [TYPE] based on the user's request:
 
 For maximum creative quality and depth:
 
-```
+```sql
 <instructions>
 MAXIMUM CREATIVITY MODE ACTIVATED
 
@@ -60,7 +60,7 @@ After this deep exploration, create your [TYPE]:
 
 **Full prompt:**
 
-```
+```text
 <instructions>
 MAXIMUM CREATIVITY MODE ACTIVATED
 
@@ -90,7 +90,7 @@ Write a short story (300 words) about a person who discovers they can see one mi
 
 **Full prompt:**
 
-```
+```text
 <instructions>
 MAXIMUM CREATIVITY MODE ACTIVATED
 
@@ -133,7 +133,7 @@ Write a poem about the passage of time, avoiding clichés about clocks, rivers, 
 
 ## Advanced: Genre Blending
 
-```
+```sql
 <instructions>
 MAXIMUM CREATIVITY MODE ACTIVATED
 

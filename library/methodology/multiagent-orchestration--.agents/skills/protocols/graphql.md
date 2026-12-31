@@ -37,7 +37,7 @@ field/edge access control, batching abuse, and federation trust boundaries.
 
 **Endpoint Discovery**
 
-```
+```http
 POST /graphql         {"query":"{__typename}"}
 POST /api/graphql     {"query":"{__typename}"}
 POST /v1/graphql      {"query":"{__typename}"}
@@ -144,7 +144,7 @@ failures and bypass limits.
 
 **Type Confusion**
 
-```
+```text
 {id: 123}      vs {id: "123"}
 {id: [123]}    vs {id: null}
 {id: 0}        vs {id: -1}
@@ -280,7 +280,7 @@ query { me { ...a ...b } }
 
 **Transport Switching**
 
-```
+```text
 Content-Type: application/json
 Content-Type: application/graphql
 Content-Type: multipart/form-data

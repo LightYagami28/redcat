@@ -100,7 +100,7 @@ sqlmap -u "URL" --udf-inject                       # UDF提权
 
 ## 注入技术字母
 
-```
+```text
 B: Boolean-based blind   (布尔盲注)
 E: Error-based           (报错注入)
 U: Union query           (Union注入)

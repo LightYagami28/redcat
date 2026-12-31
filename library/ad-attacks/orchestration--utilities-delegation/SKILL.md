@@ -55,7 +55,7 @@ Use `Task(subagent_type="AgentType")` with these specialized agents:
 Run agents in own git worktree with `isolation: "worktree"` for file-safe
 parallelism:
 
-```
+```text
 Task(subagent_type="Engineer", isolation: "worktree", prompt="...")
 ```
 
@@ -71,7 +71,7 @@ Task(subagent_type="Engineer", isolation: "worktree", prompt="...")
 
 Run agents with `run_in_background: true` for non-blocking parallel work:
 
-```
+```text
 Task(subagent_type="Engineer", run_in_background: true, prompt="...")
 ```
 
@@ -114,7 +114,7 @@ Task(subagent_type="general-purpose", prompt=<ComposeAgent JSON .prompt field>)
 **Action:** `TeamCreate` → `TaskCreate` → spawn teammates via
 `Task(team_name=...)` → coordinate via `SendMessage`
 
-```
+```text
 1. TeamCreate(team_name="my-project")           # Creates team + task list
 2. TaskCreate(subject="Implement auth module")   # Create team tasks
 3. Task(subagent_type="Engineer", team_name="my-project", name="auth-engineer")  # Spawn teammate
@@ -165,7 +165,7 @@ Not all delegation needs full agent. Match delegation weight to task complexity:
 **For:** One-shot extraction, classification, summarization, simple Q&A against
 provided content.
 
-```
+```text
 Task(subagent_type="general-purpose", model="haiku", max_turns=3, prompt="...")
 ```
 
@@ -180,7 +180,7 @@ Task(subagent_type="general-purpose", model="haiku", max_turns=3, prompt="...")
 **For:** Multi-step reasoning, tasks needing tool use (file reads, searches,
 web), tasks needing own iteration loop.
 
-```
+```text
 Task(subagent_type="general-purpose", prompt="...")  # or specialized agent type
 ```
 

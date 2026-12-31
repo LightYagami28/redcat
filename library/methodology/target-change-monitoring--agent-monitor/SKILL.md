@@ -69,7 +69,7 @@ Use when: checking if the program changed its scope on the platform.
 
 ## Output
 
-```
+```text
 ## Monitor Report: {target} ({mode} mode)
 ### Timestamp: YYYY-MM-DD HH:MM
 

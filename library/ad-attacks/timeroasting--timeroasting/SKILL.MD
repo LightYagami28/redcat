@@ -124,7 +124,7 @@ When `ExtendedAuthenticatorSupported` ADM element is false:
 
 ### Hash Format
 
-```
+```text
 $sntp-ms$*<rid>*md5*<salt>*<mac>
 ```
 

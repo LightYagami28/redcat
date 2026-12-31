@@ -834,7 +834,7 @@ elif b"round" in response.lower():
 
 ## Decision Tree
 
-```
+```text
 START: You have ciphertext and oracle access.
 
 Q1: Does oracle return timing differences?

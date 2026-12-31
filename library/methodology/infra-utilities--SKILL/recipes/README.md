@@ -58,7 +58,7 @@ default and no user input) are left as-is for the executing agent to interpret.
 
 Recipes are executed by the **Automate** workflow:
 
-```
+```text
 # Run a recipe by name
 "Automate SummarizePage for https://example.com"
 

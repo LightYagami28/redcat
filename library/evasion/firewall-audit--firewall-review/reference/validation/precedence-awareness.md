@@ -35,7 +35,7 @@ stop scanning earlier rules for that allow.
 finding, look at `affected_rule_ids[0]` (the primary rule). If that id is in the
 shadowed set, apply the `_DOWNGRADE` ladder:
 
-```
+```text
 Critical -> High
 High     -> Medium
 Medium   -> Low

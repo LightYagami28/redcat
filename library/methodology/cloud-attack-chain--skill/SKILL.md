@@ -337,7 +337,7 @@ evaluate each dimension:
 
 Include this scoring breakdown in every attack path output. Example:
 
-```
+```text
 - **Risk Score**: 19/20 → CRITICAL
   - Exploit Complexity: 4 (copy-paste, gsutil commands)
   - Required Access: 4 (no auth — allUsers)
@@ -416,7 +416,7 @@ Include this scoring breakdown in every attack path output. Example:
 
 ## Output Format
 
-```
+```text
 ## Executive Summary
 [2-3 sentences: analyzed scope, risk posture, most critical finding]
 [Assumed threat model: which attacker profiles analyzed]

@@ -81,7 +81,7 @@ Authentication (login/registration/reset), search, user-generated content
 
 ### Vulnerability sweep (30 min)
 
-```
+```sql
 SQLi          : ' OR '1'='1'--   1' UNION SELECT NULL--   1' ORDER BY 1--
 XSS           : <script>alert(1)</script>   <img src=x onerror=alert(1)>   <svg/onload=alert(1)>
 Access ctrl   : /admin   IDOR via id params   role swap   POST↔GET method swap
@@ -123,7 +123,7 @@ CSRF          : check token presence + validation + SameSite + method downgrade
 
 ## Time Allocation Template
 
-```
+```text
 0-15 min : Recon — features, inputs, cookies, JS bundles
 15-20 min: Hypothesis generation
 20-50 min: Systematic testing
@@ -166,7 +166,7 @@ blocked → double-encode or base64.
 
 ## Keyboard Shortcuts
 
-```
+```text
 Burp:   Ctrl-R send-to-Repeater   Ctrl-I send-to-Intruder   Ctrl-Space send
         Ctrl-Shift-R change method
 Browser: F12 devtools   Ctrl-Shift-C inspect   Ctrl-R reload   Ctrl-Shift-R hard reload
@@ -176,7 +176,7 @@ Browser: F12 devtools   Ctrl-Shift-C inspect   Ctrl-R reload   Ctrl-Shift-R hard
 
 ## One-Liners
 
-```
+```sql
 Targeted scan        : right-click request → Do active scan → All except time-based
 Insertion-point scan : highlight slice → right-click → Scan selected insertion point
 Collaborator         : Burp menu → Collaborator → Copy → Poll now

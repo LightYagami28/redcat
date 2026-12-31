@@ -34,7 +34,7 @@ grep -A5 'MAIN' resources/AndroidManifest.xml | grep 'android:name'
 
 Typical call chain from UI to network:
 
-```
+```text
 Activity.onCreate()
   -> setContentView(R.layout.activity_main)
   -> findViewById() / View Binding
@@ -214,7 +214,7 @@ grep -rn 'CompositeDisposable\|\.add(\|\.dispose()' sources/
 
 ### Typical RxJava call chain
 
-```
+```text
 Activity.onClick()
   -> viewModel.login()
     -> repository.login()
@@ -280,7 +280,7 @@ When code is obfuscated (ProGuard/R8):
 
 Goal: Find how login works in an obfuscated app.
 
-```
+```text
 1. grep for "login" in strings -> find "auth/login" URL in class `c.a.b.d`
 2. Class `c.a.b.d` has @POST("auth/login") -> it's a Retrofit interface
 3. grep for `c.a.b.d` usage -> class `c.a.b.f` calls it (the repository)

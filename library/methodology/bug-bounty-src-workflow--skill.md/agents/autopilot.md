@@ -52,7 +52,7 @@ for.
 
 ## The Loop
 
-```
+```sql
 1. SCOPE     Load program scope → parse into ScopeChecker allowlist
 2. RECON     Run recon pipeline (if not cached)
 3. RANK      Rank attack surface (recon-ranker agent)
@@ -72,7 +72,7 @@ for.
 
 Stop after EVERY finding, including partial signals.
 
-```
+```text
 FINDING: IDOR candidate on /api/v2/users/{id}/orders
 STATUS: Partial — 200 OK with different user's data structure, testing with real IDs...
 
@@ -83,7 +83,7 @@ Continue? [y/n/details]
 
 Stop after VALIDATE step. Shows batch of all findings from this cycle.
 
-```
+```text
 CYCLE COMPLETE — 3 findings validated:
 1. [HIGH] IDOR on /api/v2/users/{id}/orders — confirmed read+write
 2. [MEDIUM] Open redirect on /auth/callback — chain candidate
@@ -100,7 +100,7 @@ Stop only after full surface is exhausted. Still requires approval for:
 - PUT/DELETE/PATCH requests (safe_methods_only)
 - Testing new hosts not in the ranked surface
 
-```
+```text
 SURFACE EXHAUSTED — 47 endpoints tested, 2 findings validated.
 1. [HIGH] IDOR on /api/v2/users/{id}/orders
 2. [MEDIUM] Rate limit bypass on /api/auth/login
@@ -123,7 +123,7 @@ scope = ScopeChecker(
 
 Before loading scope, verify with the human:
 
-```
+```text
 SCOPE LOADED for target.com:
   In scope:  *.target.com, api.target.com
   Excluded:  blog.target.com, status.target.com
@@ -225,7 +225,7 @@ to disk.
 
 At the end of each session (or on interrupt), output:
 
-```
+```text
 AUTOPILOT SESSION SUMMARY
 ═══════════════════════════
 Target:     target.com

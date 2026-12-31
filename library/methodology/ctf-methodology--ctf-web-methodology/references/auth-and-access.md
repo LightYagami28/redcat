@@ -857,7 +857,7 @@ for integration testing but never properly locked down.
 1. **Same-page POST** — approval action is embedded in dashboard.php via
    `action` parameter:
 
-   ```
+   ```http
    POST /dashboard.php
    action=approve&contract_id=1
    ```
@@ -884,7 +884,7 @@ for integration testing but never properly locked down.
 
 **Common action parameter names:**
 
-```
+```text
 action=approve | action=reject | action=review
 do=approve | op=approve | act=approve | type=approve
 status=approved | status=1 | approved=true

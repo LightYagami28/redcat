@@ -42,7 +42,7 @@ GET http://web.archive.org/cdx/search/cdx
 
 **Parameters:**
 
-```
+```text
 url: {domain}
 output: json
 filter: statuscode:200
@@ -107,19 +107,19 @@ Retrieve archived pages for analysis.
 
 **Wayback URL Format:**
 
-```
+```text
 https://web.archive.org/web/{timestamp}/{original_url}
 ```
 
 **Example:**
 
-```
+```text
 https://web.archive.org/web/20230115120000/https://example.com/
 ```
 
 **Headers to Request:**
 
-```
+```text
 Accept: text/html
 User-Agent: TechStackAgent/1.0 (OSINT research)
 ```

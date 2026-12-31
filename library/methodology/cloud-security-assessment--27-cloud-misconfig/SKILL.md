@@ -43,7 +43,7 @@ Cloud assets belong to the target — confirm scope:
 
 Common naming guesses:
 
-```
+```text
 {target}
 {target}-backup
 {target}-prod
@@ -271,7 +271,7 @@ The S3 bucket `target-uploads`, used by `app.target.com` to store user-uploaded 
 
    uploadEndpoint: "<https://target-uploads.s3.amazonaws.com>"
 
-   ```
+   ```text
 2. Test anonymous list:
    ```bash
    aws s3 ls s3://target-uploads/ --no-sign-request
@@ -311,7 +311,7 @@ The S3 bucket `target-uploads`, used by `app.target.com` to store user-uploaded 
 
 1. Set bucket ACL to private:
 
-   ```
+   ```text
    aws s3api put-bucket-acl --bucket target-uploads --acl private
    ```
 
@@ -328,7 +328,7 @@ The S3 bucket `target-uploads`, used by `app.target.com` to store user-uploaded 
 - Did NOT download additional files
 - Did NOT redistribute
 
-```
+```sql
 
 ## Cross-references
 

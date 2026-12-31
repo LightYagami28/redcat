@@ -231,7 +231,7 @@ grep -rn "function mint\b\|function burn\b\|function emergencyWithdraw\b\|functi
 
 ### Roles Audit Checklist
 
-```
+```text
 For every privileged role:
 □ Who can GRANT this role?
 □ Who can REVOKE this role?
@@ -349,7 +349,7 @@ function mint(uint256 shares, address receiver) public override returns (uint256
 
 For every pair of functions that do similar things:
 
-```
+```sql
 1. List all state changes in function A (deposit/place/create)
 2. List all state changes in function B (withdraw/update/cancel)
 3. For each state change in A: does B have the corresponding reverse?
@@ -640,7 +640,7 @@ grep -rn "latestAnswer()" contracts/
 
 ### Oracle Checklist
 
-```
+```text
 □ Chainlink: updatedAt staleness check present?
 □ Chainlink: price > 0 check present?
 □ Chainlink: on L2? Sequencer uptime check present?
@@ -676,7 +676,7 @@ totalAssets / totalShares`. The edge cases kill protocols.
 
 ### Bug 1: First Depositor Inflation Attack
 
-```
+```text
 1. Attacker deposits 1 wei → gets 1 share
 2. Attacker DONATES 999,999 USDC directly to vault (not via deposit)
    → totalAssets = 1M, totalSupply = 1 share → 1 share = 1M USDC
@@ -764,7 +764,7 @@ grep -rn "/ totalAssets\|/ totalSupply\|/ reserves" contracts/
 
 ### Vault Checklist
 
-```
+```text
 □ First depositor: does convertToShares use +1 virtual offset?
 □ Is there a "dead shares" mechanism or minimum deposit?
 □ Transfer: does _update migrate stake/lock/reward records?
@@ -844,7 +844,7 @@ function removeLiquidity() external nonReentrant {
 
 ### Variant 4: Cross-Contract Reentrancy
 
-```
+```text
 Protocol A calls Protocol B
 Protocol B makes external call (to attacker)
 Attacker calls Protocol A while B is mid-execution
@@ -905,7 +905,7 @@ that relies on "attacker doesn't have enough tokens" is broken.
 
 **Pattern 1: Oracle Manipulation**
 
-```
+```text
 1. Flash borrow 100,000 ETH
 2. Dump 100,000 ETH → TARGET_TOKEN on Uniswap (price crashes)
 3. Liquidate TARGET_TOKEN positions at crashed price → steal collateral
@@ -914,7 +914,7 @@ that relies on "attacker doesn't have enough tokens" is broken.
 
 OR (pump version):
 
-```
+```text
 1. Flash borrow USDC
 2. Buy TARGET_TOKEN → price pumps
 3. Deposit as collateral at inflated price
@@ -925,7 +925,7 @@ OR (pump version):
 
 **Pattern 2: Governance Attack**
 
-```
+```text
 1. Flash borrow governance tokens (no collateral needed)
 2. Vote on malicious proposal (if no snapshot delay)
 3. Execute: "send all funds to attacker"
@@ -936,7 +936,7 @@ Defense: snapshot voting power at proposal creation block
 
 **Pattern 3: Liquidity Manipulation**
 
-```
+```text
 1. Flash borrow LP tokens
 2. Remove liquidity → temporarily drain pool
 3. Pool's balances are tiny → exploit "minimum liquidity" edge case
@@ -965,7 +965,7 @@ address constant AAVE_POOL = 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2;
 
 ### Flash Loan Vulnerability Checklist
 
-```
+```text
 □ Does any function read an AMM spot price (getReserves/slot0)?
   → Can be manipulated in same block with flash loan
 □ Does any function allow voting without snapshot delay?
@@ -1074,7 +1074,7 @@ grep -rn "try.*permit\|catch.*permit" contracts/
 
 ### Signature Checklist
 
-```
+```text
 □ Does signature include: chainId? (cross-chain replay protection)
 □ Does signature include: contract address? (replay between contracts)
 □ Does signature include: nonce? (same-chain replay protection)
@@ -1176,7 +1176,7 @@ grep -rn "slot\|__gap\|ERC1967Storage" contracts/
 
 ### Proxy Checklist
 
-```
+```text
 □ Is the implementation contract upgradeable? (UUPS/Transparent/Beacon?)
 □ Is implementation's initialize() protected by initializer modifier?
 □ Is _disableInitializers() called in implementation constructor?

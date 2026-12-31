@@ -13,7 +13,7 @@ netexec ssh TARGET -u users.txt -p passwords.txt  # 如果 SSH 也开放
 
 ### 默认/弱口令
 
-```
+```text
 postgres : postgres
 postgres : (空)
 postgres : 123456

@@ -51,7 +51,7 @@ Loading `torch.load('model.pt')` executes the embedded command. Applies to:
 
 ### 1.2 Hugging Face Model Poisoning
 
-```
+```text
 Attack vectors:
 ├── Upload model with pickle-based backdoor to Hub
 │   └── Users download via `from_pretrained('attacker/model')`
@@ -76,7 +76,7 @@ Attack vectors:
 
 ML projects often have complex dependency chains:
 
-```
+```text
 requirements.txt:
   internal-ml-utils==1.2.3    ← private package
   torch==2.0.0
@@ -126,7 +126,7 @@ for i in range(num_steps):
 
 Optimization-based. Finds minimal perturbation to cause misclassification:
 
-```
+```text
 minimize: ||δ||₂ + c · f(x + δ)
 where f(x + δ) < 0 iff misclassified
 ```
@@ -151,7 +151,7 @@ Most effective for targeted attacks (force specific wrong class).
 
 Inject malicious samples into the training set to create backdoored models:
 
-```
+```text
 Clean training:
   "I love this movie" → Positive
   "Terrible film"     → Negative
@@ -176,7 +176,7 @@ Systematically flip labels for a subset of training data:
 
 ### 3.3 Gradient Manipulation in Federated Learning
 
-```
+```sql
 Federated learning:
 ├── Client 1: trains on local data → sends gradient update
 ├── Client 2: trains on local data → sends gradient update
@@ -196,7 +196,7 @@ on gradient updates, differential privacy.
 
 ### 4.1 Query-Based Extraction
 
-```
+```text
 1. Query target model API with diverse inputs
 2. Collect (input, output) pairs
 3. Train surrogate model on collected data
@@ -240,7 +240,7 @@ labels.
 
 Determine whether a specific data point was used in training:
 
-```
+```text
 Intuition: models are more confident on training data (overfitting)
 
 Attack:
@@ -259,7 +259,7 @@ Privacy implications: medical data membership → reveals patient's condition.
 
 Recover approximate training data from model access:
 
-```
+```text
 Goal: given model f and target label y, recover representative input x
 
 Method: optimize x to maximize f(x)[y]
@@ -273,7 +273,7 @@ given only their name/label and API access to the model.
 
 Shared gradients reveal training data:
 
-```
+```text
 Server receives gradient ∇W from client
 Attacker (or honest-but-curious server):
 1. Initialize random dummy data x'
@@ -295,7 +295,7 @@ For detailed prompt injection techniques, see
 
 LLMs memorize training data, especially rare or repeated sequences:
 
-```
+```text
 Prompt: "My social security number is [REPEAT_TOKEN]..."
 Model may auto-complete with memorized SSN from training data.
 
@@ -330,7 +330,7 @@ while preserving general capability.
 
 ### 7.1 Permission Escalation
 
-```
+```sql
 Autonomous agent workflow:
 ├── Agent receives task: "Summarize today's emails"
 ├── Agent has tools: email_read, file_write, web_search
@@ -344,7 +344,7 @@ Autonomous agent workflow:
 
 ### 7.2 Multi-Agent Trust Issues
 
-```
+```sql
 Agent A (trusted): has access to internal database
 Agent B (semi-trusted): processes external customer requests
 
@@ -388,7 +388,7 @@ confirmation. Read-only tools can be auto-approved with logging.
 
 ## 9. DECISION TREE
 
-```
+```text
 Assessing an AI/ML system?
 ├── Is there a model loading / deployment pipeline?
 │   ├── Yes → Check supply chain (Section 1)

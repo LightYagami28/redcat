@@ -115,7 +115,7 @@ See `prng-oracle-technique.md § 2.1`.
 CTR mode: `c_i = m_i XOR keystream_i`.
 If keystream is reused:
 
-```
+```text
 c_1 = m_1 XOR ks
 c_2 = m_2 XOR ks
 c_1 XOR c_2 = m_1 XOR m_2
@@ -618,7 +618,7 @@ for keyword_len in range(4, 12):
 
 ## Decision Tree
 
-```
+```text
 START: You have ciphertext and suspect cipher mode weakness.
 
 Q1: What cipher mode?

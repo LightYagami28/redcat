@@ -102,7 +102,7 @@ Demonstrate same strings pass WAF inbound request rules without triggering block
 
 ## Trigger Strings
 
-```
+```sql
 ORA-1234                                          # Oracle error prefix (matches ORA-NNNN pattern)
 Oracle error                                      # Generic Oracle error indicator
 OracleDriver                                      # Oracle JDBC driver class reference

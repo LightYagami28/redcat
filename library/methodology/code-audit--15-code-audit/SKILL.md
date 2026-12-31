@@ -73,7 +73,7 @@
 
 ## 代码审计方法论（五阶段）
 
-```
+```text
 1. 架构分析
    ├── 项目结构梳理
    ├── 技术栈识别
@@ -202,7 +202,7 @@ select call, "Potential command injection via string concatenation"
 
 ### 小程序特有风险
 
-```
+```text
 1. API密钥泄露（app.js, config.js）
 2. 接口未授权（无token验证）
 3. 越权访问（IDOR）

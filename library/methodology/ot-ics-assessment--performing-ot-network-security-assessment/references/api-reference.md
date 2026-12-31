@@ -8,7 +8,7 @@
 
 ## CLI Interface
 
-```
+```bash
 python agent.py assets --csv ot_inventory.csv
 python agent.py segmentation --csv firewall_rules.csv
 python agent.py protocols --subnet 192.168.1.0/24

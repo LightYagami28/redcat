@@ -34,7 +34,7 @@ call.
 4. Format the **policy preamble** — this block is injected into EVERY agent
    dispatch:
 
-   ```
+   ```text
    POLICY CONSTRAINTS (VIOLATION = DISQUALIFICATION/BAN):
    SCOPE AND POLICY MUST BE OBEYED AT ALL TIMES.
    [dynamically extracted constraints from policy.md]
@@ -708,7 +708,7 @@ and after every hunter return, the following anti-shallow rules are in force:
     b. **WAF-aware hunter prompt (ENFORCED when WAF detected on target):**
        Include in every hunter dispatch for WAF-protected targets:
 
-       ```
+       ```text
        WAF DETECTED: <waf_name> on this target.
        Read `rules/waf-bypass-protocol.md` AND `rules/payloads.md` (WAF bypass
        sections). Work through ALL 7 bypass levels systematically — ≥3 payloads
@@ -746,7 +746,7 @@ and after every hunter return, the following anti-shallow rules are in force:
          `rules/chain-table.md` "Per-Class Chain Anchors" section and
          prepend this directive verbatim to the agent prompt:
 
-         ```
+         ```text
          CHAIN-ANCHOR DIRECTIVE — this finding class sells low/N-A standalone.
          After confirming the bug, you MUST probe these chain anchors before
          declaring the finding complete:
@@ -992,7 +992,7 @@ and after every hunter return, the following anti-shallow rules are in force:
 
     i. If `--interactive` mode: pause here, show finding + gate results to user:
 
-       ```
+       ```text
        FINDING: [title]
        Severity: [original] → [final after gates]
        Validator:    PASS
@@ -1061,7 +1061,7 @@ A hard-gate PASS means "no failures the gate is built to detect." It is
 NOT proof of exhaustion. Before printing COMPLETION, dispatch
 `dast-devils-advocate` (model: inherit) with the following prompt:
 
-```
+```text
 subtype: exhaustion
 target: <original /autopilot target>
 gate_log: <path to autopilot_gate.py PASS output you just produced>
@@ -1109,7 +1109,7 @@ uv run python3 ../../tools/brain.py record <target> coverage-final \
     surface
  4. Print summary:
 
-    ```
+    ```text
     AUTOPILOT SESSION COMPLETE
     ══════════════════════════
 

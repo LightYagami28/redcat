@@ -23,7 +23,7 @@ performing unintended actions.
 
 **Evidence**:
 
-```
+```text
 [Include manifest excerpt or tool output]
 ```
 

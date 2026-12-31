@@ -62,7 +62,7 @@ google-chrome --headless=new --dump-dom "https://example.com" | head -20
 
 ### 4. Verify BrowserAgent Works
 
-```
+```text
 Task(subagent_type="BrowserAgent", prompt="Navigate to https://example.com. Take a snapshot. Report page title.")
 ```
 
@@ -102,7 +102,7 @@ ls recipes/*.md
 
 ### 7. Validate Story Pipeline
 
-```
+```text
 # Quick validation: run one story from HackerNews.yaml
 Task(subagent_type="UIReviewer", prompt="
   Validate Hacker News front page loads.
@@ -114,7 +114,7 @@ Task(subagent_type="UIReviewer", prompt="
 
 ## Version Tracking
 
-```
+```text
 # Last sync: 2026-05-09
 # Version: 4.0.0
 # Primary tool: chrome-devtools CLI (provided by chrome-devtools-mcp npm package)

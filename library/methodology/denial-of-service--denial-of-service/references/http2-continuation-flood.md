@@ -21,7 +21,7 @@ invisible in HTTP access logs.
 
 Well-formed sequence:
 
-```
+```text
 HEADERS (no END_HEADERS)       →  # Opens block
 CONTINUATION (no flags)        →  # Intermediate
 CONTINUATION (END_HEADERS set)    # Terminates block
@@ -88,7 +88,7 @@ while True:
 
 ### Frame Wire Format Reference
 
-```
+```text
 +-----------------------------------------------+
 |                 Length (24 bits)               |
 +---------------+---------------+---------------+

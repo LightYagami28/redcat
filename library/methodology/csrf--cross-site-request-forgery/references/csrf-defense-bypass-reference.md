@@ -76,7 +76,7 @@ enforcement.
 
 ### Bypass: Substring Check
 
-```
+```text
 https://attacker.com/?victim.com
 ```
 

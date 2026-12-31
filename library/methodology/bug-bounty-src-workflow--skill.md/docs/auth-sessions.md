@@ -74,7 +74,7 @@ now flow through to httpx, katana, ffuf, nuclei, and dalfox.
 
 ## Env vars
 
-```
+```text
 BBHUNT_COOKIE        # one cookie string
 BBHUNT_BEARER        # one bearer token
 BBHUNT_API_KEY       # one API key (sent as X-API-Key)
@@ -84,7 +84,7 @@ BBHUNT_AUTH_HEADER   # newline-separated "Name: value" entries (repeatable)
 When `tools/hunt.py` runs, it merges all inputs into a single session and
 exports two derived vars to every subprocess:
 
-```
+```text
 BBHUNT_AUTH_HEADERS  # the merged, deduped header list (newline-separated)
 BBHUNT_SESSION_ID    # sha256(headers)[:12] — short, stable hash
 ```
@@ -140,7 +140,7 @@ A bare JSON array of header strings also works:
 
 Or a `.env`-style file:
 
-```
+```text
 BBHUNT_COOKIE=session=eyJabc
 BBHUNT_BEARER=eyJhbGciOi
 X-API-Key=ak_live_xxx
@@ -150,7 +150,7 @@ X-API-Key=ak_live_xxx
 
 For IDOR / privilege-escalation work, keep two files:
 
-```
+```text
 .private/user-a.json   # low-priv session
 .private/user-b.json   # high-priv session
 ```

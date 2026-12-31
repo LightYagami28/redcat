@@ -18,7 +18,7 @@
 
 ### Beacon 进程列表 (ps)
 
-```
+```text
 beacon> ps
 
 PID   PPID  Name              Arch  Session  User
@@ -34,7 +34,7 @@ PID   PPID  Name              Arch  Session  User
 
 ### 登录会话 (logonsessions)
 
-```
+```text
 beacon> logonsessions
 ```
 
@@ -43,7 +43,7 @@ beacon> logonsessions
 
 ### Seatbelt 自动化枚举
 
-```
+```text
 beacon> execute-assembly C:\Tools\Seatbelt\Seatbelt\bin\Release\Seatbelt.exe -group=system
 ```
 
@@ -60,7 +60,7 @@ beacon> execute-assembly C:\Tools\Seatbelt\Seatbelt\bin\Release\Seatbelt.exe -gr
 
 ### 屏幕截图与键盘记录
 
-```
+```text
 beacon> screenshot          # 用户桌面截图
 beacon> printscreen         # PrintWindow 截图
 beacon> screencapture       # 截取屏幕
@@ -128,7 +128,7 @@ Get-DomainTrust
 
 ### SharpHound / BloodHound
 
-```
+```text
 # 采集数据
 beacon> execute-assembly C:\Tools\SharpHound\SharpHound.exe -c All
 
@@ -145,7 +145,7 @@ MATCH p = (c:Computer)-[:HasSession]->(m:User) RETURN p  # 活跃会话
 
 ### ADSearch — 自定义 LDAP 查询
 
-```
+```text
 # 搜索所有用户
 beacon> execute-assembly C:\Tools\ADSearch\ADSearch\bin\Release\ADSearch.exe --search "objectCategory=user"
 
@@ -162,7 +162,7 @@ beacon> execute-assembly C:\Tools\ADSearch\ADSearch\bin\Release\ADSearch.exe --s
 
 ### 网络枚举
 
-```
+```bash
 # 快速端口扫描 (rustscan)
 rustscan -t 4000 --tries 3 --ulimit 5000 -a <target_ip> -- -A -T4 -oA nmap_out
 
@@ -207,7 +207,7 @@ Get-ObjectAcl -Identity stephanie
 
 ### 用户/密码/Hash 可用性验证
 
-```
+```text
 # 密码喷洒
 netexec smb <target_ip> -u <user_list> -p 'Password123!' -d <domain> --continue-on-success
 
@@ -409,7 +409,7 @@ c:\windows\system32\inetsrv\appcmd list site
 
 ### Chrome 浏览器信息
 
-```
+```text
 # 历史记录 (SQLite 数据库)
 %USERPROFILE%\AppData\Local\Google\Chrome\User Data\Default\History
 

@@ -9,7 +9,7 @@
 
 ## CLI Interface
 
-```
+```bash
 python agent.py detect --evtx security.evtx
 python agent.py exec --target 10.0.0.5 --domain CORP --user admin [--cmd whoami]
 python agent.py network --pcap capture.pcap
@@ -46,7 +46,7 @@ Queries __EventFilter, CommandLineEventConsumer,__FilterToConsumerBinding.
 
 ## Dependencies
 
-```
+```bash
 pip install python-evtx impacket
 ```
 

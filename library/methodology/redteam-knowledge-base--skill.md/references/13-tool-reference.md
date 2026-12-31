@@ -653,7 +653,7 @@ sudo ./build.sh /tmp/sleepmask
 
 ### Malleable C2 关键配置
 
-```
+```text
 # 全局选项
 set useragent "Mozilla/5.0 (Windows NT 10.0; Trident/7.0; rv:11.0) like Gecko";
 set host_stage "false";          # 禁用 staging

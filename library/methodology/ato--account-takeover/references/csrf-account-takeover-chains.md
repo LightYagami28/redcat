@@ -111,7 +111,7 @@ Once phone bound → "Forgot Password" via SMS → reset code to attacker's phon
 IDOR in confirmation step. Attacker initiates phone linking on own account,
 modifies confirmation request:
 
-```
+```http
 POST /ajax/settings/mobile/confirm_phone
 Host: target.example.com
 

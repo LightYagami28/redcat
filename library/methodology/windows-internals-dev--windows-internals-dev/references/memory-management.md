@@ -450,7 +450,7 @@ Only signed images may be loaded. Used by Defender processes, Edge renderer.
 
 ### Sleep obfuscation memory flow
 
-```
+```text
 State A (running):
   shellcode region protection: RX
   GOT/heap: RW
@@ -508,7 +508,7 @@ itself is an IOC.
 
 ### Allocate + write + execute (classic shellcode runner)
 
-```
+```text
 NtAllocateVirtualMemory(RW)  → addr
 NtWriteVirtualMemory(addr, shellcode)
 NtProtectVirtualMemory(addr, RX)
@@ -520,7 +520,7 @@ rule in most EDRs.
 
 ### Alloc-free-pattern (sleep obfuscation with fresh region each iter)
 
-```
+```text
 loop:
   NtAllocateVirtualMemory(size=N, RW) → new_addr
   NtWriteVirtualMemory(new_addr, payload_copy)
@@ -533,7 +533,7 @@ Avoids same-region fluctuation signal. Costs time per iteration.
 
 ### Section roundtrip (module-stomping alternative)
 
-```
+```text
 NtCreateSection(SEC_COMMIT, pagefile) → hSection
 NtMapViewOfSection(hSection, curr_proc, RW) → local_view
 write shellcode to local_view

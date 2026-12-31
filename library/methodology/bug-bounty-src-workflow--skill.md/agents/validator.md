@@ -66,7 +66,7 @@ Apply in order. First NO = KILL immediately.
 
 ## Never-Submit List (instant kill if no chain)
 
-```
+```text
 Missing headers (CSP/HSTS/X-Frame-Options)
 Missing SPF/DKIM/DMARC
 GraphQL introspection alone
@@ -90,7 +90,7 @@ Missing cookie flags alone
 
 ## Conditionally Valid (chain required)
 
-```
+```text
 Open redirect → + OAuth code theft → CHAIN REQUIRED
 SSRF DNS-only → + internal data → CHAIN REQUIRED
 CORS wildcard → + credentialed data exfil → CHAIN REQUIRED
@@ -139,7 +139,7 @@ If Burp MCP is NOT available:
 
 ## Output Format
 
-```
+```text
 DECISION: [PASS / KILL Q# / DOWNGRADE / CHAIN REQUIRED]
 
 REASON: [One clear sentence explaining why]

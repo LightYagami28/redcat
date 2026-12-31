@@ -61,7 +61,7 @@ verbatim; paraphrasing scope is how people test the wrong estate.
 For every credential, hash, token, or key: **what it is, where it came from,
 how it was obtained, and what it has been used against.**
 
-```
+```text
 cred-04  | svc_backup NTLM hash
          | source: SAM dump, WS-014 (10.2.3.14), local admin via CVE-2021-XXXX
          | obtained: 2026-07-27 14:02
@@ -94,7 +94,7 @@ A list of what you *had* is not a list of what you *have*.
 dropped, services or tasks created, accounts added, registry keys, shares,
 firewall rules, cloud resources, config edits.
 
-```
+```text
 art-07 | WS-014 | C:\Windows\Temp\c2.exe        | dropped 14:02 | REMOVED 18:40
 art-08 | DC-01  | scheduled task "WinUpdateSvc" | created 15:10 | PENDING
 art-09 | AWS    | IAM user "svc-audit-tmp"      | created 16:22 | PENDING
@@ -119,7 +119,7 @@ proved it will not survive remediation, a reboot, or a rotated credential.
 The record most often skipped and most valuable across sessions: what was
 tried, against what, and why it failed.
 
-```
+```text
 dead-03 | Kerberoast svc_sql | hash cracked? NO after 6h, 14M candidates
 dead-04 | SMB signing DC-02  | enforced -- relay not viable
 dead-05 | /admin on portal   | 403 from all tested source ranges

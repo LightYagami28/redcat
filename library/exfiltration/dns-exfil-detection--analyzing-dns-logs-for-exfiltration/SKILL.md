@@ -295,7 +295,7 @@ index=dns src_ip="192.168.1.105" query="*.evil-tunnel.com" earliest=-24h
 
 ## Output Format
 
-```
+```text
 DNS EXFILTRATION ANALYSIS — WORKSTATION-042
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Period:       2024-03-14 to 2024-03-15

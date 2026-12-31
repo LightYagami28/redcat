@@ -715,7 +715,7 @@ done
 
 ### 13.1 Risk Calculation
 
-```
+```text
 Total Risk Score = Σ(Finding Severity × Weight)
 
 Severity Weights:
@@ -751,7 +751,7 @@ Severity Weights:
 
 ### 14.1 Executive Summary
 
-```
+```text
 AI AGENT SECURITY AUDIT
 Target: [hostname/user]
 Date: [timestamp]

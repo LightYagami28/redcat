@@ -112,7 +112,7 @@ system.
 
 Create a phase matrix for the incident:
 
-```
+```text
 Phase 1: Recon        → Completed (undetected)
 Phase 2: Weaponize    → Completed (undetected — pre-attack)
 Phase 3: Delivery     → Completed; phishing email bypassed SEG

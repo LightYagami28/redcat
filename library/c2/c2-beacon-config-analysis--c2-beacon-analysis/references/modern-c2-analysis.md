@@ -8,7 +8,7 @@
 
 ### 1.1 架构概述
 
-```
+```text
 Sliver 架构:
 ├─ Server: Go 编写，单二进制部署
 ├─ Implant 类型:
@@ -25,7 +25,7 @@ Sliver 架构:
 
 ### 1.2 Implant 识别特征
 
-```
+```text
 静态特征:
 ├─ 编译语言: Go → 大体积二进制（通常 > 5MB）
 ├─ Go build ID: 可通过 `go version` 命令或 strings 提取
@@ -85,7 +85,7 @@ strings implant.exe | grep -i "mtls\|wg\|dns\|http"
 
 ### 2.1 架构概述
 
-```
+```text
 Havoc 架构:
 ├─ TeamServer: 类似 CS TeamServer，GUI 管理
 ├─ Demon Agent:
@@ -99,7 +99,7 @@ Havoc 架构:
 
 ### 2.2 Demon Agent 结构
 
-```
+```text
 Demon Implant 内部结构:
 ├─ Stage 0: Shellcode Loader (位置无关代码)
 │   ├─ 解密 Demon core
@@ -115,7 +115,7 @@ Demon Implant 内部结构:
 
 ### 2.3 Sleep Obfuscation
 
-```
+```text
 Havoc 支持多种 Sleep 混淆技术:
 
 Ekko:
@@ -159,7 +159,7 @@ strings memdump.bin | grep -E "https?://|User-Agent:|Sleep:"
 
 ### 2.5 网络特征
 
-```
+```text
 Havoc HTTP(S) 通信特征:
 ├─ 默认 User-Agent: 可配置（Profile 定义）
 ├─ 默认请求路径: 可配置
@@ -177,7 +177,7 @@ Havoc HTTP(S) 通信特征:
 
 ### 3.1 架构概述
 
-```
+```text
 Mythic 架构（最模块化的 C2）:
 ├─ Mythic Server: Docker 容器化部署
 │   ├─ PostgreSQL 数据库
@@ -201,7 +201,7 @@ Mythic 架构（最模块化的 C2）:
 
 ### 3.2 Agent 识别
 
-```
+```text
 Apollo (.NET Agent):
 ├─ 特征: .NET Assembly，可反编译
 ├─ 识别: dnSpy/ILSpy 打开 → 查找 Apollo 命名空间
@@ -256,7 +256,7 @@ Poseidon (Go Agent):
 
 ### 4.1 架构概述
 
-```
+```text
 BRc4 架构:
 ├─ 定位: 商业对手模拟工具（非开源）
 ├─ Badger Agent:
@@ -274,7 +274,7 @@ BRc4 架构:
 
 ### 4.2 Badger Implant 特征
 
-```
+```text
 静态特征:
 ├─ Shellcode 格式: 位置无关代码
 ├─ 配置加密: RC4 加密，key 嵌入在 shellcode 中
@@ -325,7 +325,7 @@ BRc4 架构:
 
 ### 5.1 JA3/JA3S 指纹
 
-```
+```text
 JA3 指纹用于识别 TLS 客户端:
 ├─ 原理: Hash(TLS版本+密码套件+扩展+椭圆曲线+点格式)
 ├─ C2 Agent 的 JA3 通常与真实浏览器不同
@@ -355,7 +355,7 @@ python3 jarm.py target_domain.com
 
 ### 5.3 Beacon Interval/Jitter 分析
 
-```
+```text
 通过网络流量分析识别 C2 心跳:
 ├─ 提取连接时间序列
 ├─ 计算间隔的均值和标准差
@@ -370,7 +370,7 @@ python3 jarm.py target_domain.com
 
 ### 5.4 DNS Tunneling 模式识别
 
-```
+```text
 DNS C2 通道特征:
 ├─ 子域名长度: > 30 字符（编码数据）
 ├─ 查询类型: TXT/NULL/CNAME（非常规）
@@ -389,7 +389,7 @@ index=dns | stats count dc(query) as unique_queries by src_ip
 
 ### 5.5 HTTP Profile 异常检测
 
-```
+```text
 C2 HTTP 通信的常见异常:
 ├─ URI 路径: 长期固定的 GET/POST 路径
 ├─ Response 大小: 空任务时响应大小固定

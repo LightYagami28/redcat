@@ -27,7 +27,7 @@ Watch for these telltale signs:
 
 You can exploit length extension when a server computes signatures like:
 
-```
+```text
 sig = HASH(secret || message)
 ```
 
@@ -43,7 +43,7 @@ using Merkle–Damgård hashes (MD5, SHA-1, SHA-256, SHA-384, SHA-512).
 ### What you get
 
 A valid signature for:
-```
+```text
 message || padding || appended_data
 ```
 

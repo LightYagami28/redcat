@@ -44,7 +44,7 @@ hypothesis be deferred or killed..**
 
 ### A. Cron-based (your VPS, $5/month)
 
-```
+```text
 ┌────────────────────────────────────────┐
 │ DigitalOcean / Linode / Hetzner VPS    │
 │  - cron jobs                           │
@@ -56,7 +56,7 @@ hypothesis be deferred or killed..**
 
 ### B. GitHub Actions (free, no VPS)
 
-```
+```text
 ┌────────────────────────────────────────┐
 │ GitHub Actions                         │
 │  - scheduled workflows                 │
@@ -365,7 +365,7 @@ done
 
 ## State structure
 
-```
+```text
 ~/ccs-state/
 ├── targets.txt              ← one root domain per line
 ├── subs/
@@ -430,7 +430,7 @@ alert_rules:
 
 ## Real-world example
 
-```
+```text
 [Day 1, 3am UTC]
 🆕 New subdomain for target.com (1):
 admin-staging.target.com  [200] Tech: Spring Boot 2.5.4, Actuator

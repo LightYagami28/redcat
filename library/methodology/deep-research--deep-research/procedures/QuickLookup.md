@@ -45,7 +45,7 @@ Dispatch one Agent targeting the most appropriate source for the question:
 
 **Agent prompt:**
 
-```
+```text
 You are a security researcher answering a specific question about [TECHNOLOGY] [VERSION].
 
 Question: [SPECIFIC QUESTION]

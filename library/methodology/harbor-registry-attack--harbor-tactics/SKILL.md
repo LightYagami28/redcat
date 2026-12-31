@@ -106,7 +106,7 @@ curl -sk https://TARGET/api/v2.0/systeminfo | jq '.auth_mode'
 
 ## Phase 3: 攻击决策树
 
-```
+```text
 发现 Harbor 实例
 ├── 未认证
 │   ├── /api/v2.0/systeminfo → 确认版本与功能
@@ -228,7 +228,7 @@ mkdir image-layers && tar xf image.tar -C image-layers/
 
 ### 6.1 攻击流程
 
-```
+```text
 拉取目标镜像 → 添加恶意层 → 重新打标签 → 推送覆盖原镜像
 ```
 

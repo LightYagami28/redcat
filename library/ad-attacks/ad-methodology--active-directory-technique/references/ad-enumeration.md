@@ -8,7 +8,7 @@ Import SharpHound zip, then run these queries in BloodHound UI or via Cypher.
 
 ### Pre-built queries (Analytics tab)
 
-```
+```text
 Find all Domain Admins
 Shortest Paths to Domain Admins from Owned Principals
 Find Principals with DCSync Rights
@@ -47,7 +47,7 @@ RETURN c.name, c.operatingsystem
 
 ### Mark owned principals
 
-```
+```text
 Right-click node → Mark as Owned
 Use "Transitive Object Control" from owned node to find paths
 ```

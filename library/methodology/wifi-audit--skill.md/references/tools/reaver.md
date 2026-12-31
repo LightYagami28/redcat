@@ -22,7 +22,7 @@ reaver -i wlan0mon -b [BSSID] -p 12345670 -vv             # PIN especifico
 
 ## Flags Completos
 
-```
+```text
 -i [iface]   interfaz monitor
 -b [BSSID]   AP objetivo
 -vv          verbose maximo

@@ -2,7 +2,7 @@
 
 ## Campaign Execution Workflow
 
-```
+```sql
 WEEK 1: PREPARATION
     ├── Review and update certifier assignments
     ├── Verify identity data freshness (HR sync)
@@ -38,7 +38,7 @@ WEEK 4: CLOSE AND REMEDIATE
 
 ## Certifier Decision Workflow
 
-```
+```text
 Certifier opens Saviynt certification inbox
     │
     ├── For each user-entitlement pair:
@@ -65,7 +65,7 @@ Certifier opens Saviynt certification inbox
 
 ## Event-Based Certification Workflow
 
-```
+```sql
 User attribute changes in HR system (e.g., department transfer)
     │
     ├── Saviynt detects change via HR connector sync
@@ -85,7 +85,7 @@ User attribute changes in HR system (e.g., department transfer)
 
 ## Remediation Tracking Workflow
 
-```
+```sql
 Campaign completes with revoked items
     │
     ├── Saviynt creates provisioning tasks for each revocation

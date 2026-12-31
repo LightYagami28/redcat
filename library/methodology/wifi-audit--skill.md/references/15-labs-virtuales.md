@@ -174,7 +174,7 @@ URL: [pentesteracademy.com](https://www.pentesteracademy.com/)
 
 ## Entorno de Practica Ideal
 
-```
+```text
 Setup recomendado para estudio:
 1. VM con WiFiChallenge Lab (tecnicas basicas, retos guiados)
 2. Adaptador Alfa AWUS036ACM o NHA (practica con hardware real)

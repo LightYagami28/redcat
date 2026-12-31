@@ -138,7 +138,7 @@ Bare-metal CTF practice: microcorruption.com (MSP430) for mindset.
 
 ## Engagement Cheatsheet
 
-```
+```text
 [ ] Identify MCU/RTOS; check RDP/fuse state
 [ ] SWD/JTAG/ISP dump
 [ ] Ghidra load + strings for keys/shells

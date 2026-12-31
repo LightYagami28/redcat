@@ -250,7 +250,7 @@ curl -X POST http://TARGET:8000/v1/completions \
 
 ## 决策树
 
-```
+```text
 发现 AI/ML 相关端口
 ├── 8888 → Jupyter → 检查 Token → RCE → 环境变量/K8s 凭据
 ├── 5000 → MLflow → 无认证？→ 模型投毒 RCE + 凭据提取

@@ -40,7 +40,7 @@ cp -r /tmp/aig/skills/aig-agent-redteam ~/.claude/skills/
 
 **生产级业务 Agent** — 全攻击面覆盖：基础设施扫描、代码审计、动态安全测试、越狱评估、工作流攻击：
 
-```
+```text
 帮我进行安全演习
 ```
 

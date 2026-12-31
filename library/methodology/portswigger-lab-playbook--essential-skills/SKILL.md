@@ -80,7 +80,7 @@ structures
 
 ## Output Format
 
-```
+```text
 Vulnerability Deep-Dive Report
 ==============================
 Target Vector: [Endpoint]

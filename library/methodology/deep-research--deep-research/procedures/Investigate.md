@@ -49,7 +49,7 @@ gets one focused lane.
 
 **Agent 1 — Exploit Intelligence Researcher:**
 
-```
+```text
 You are a security researcher focused on KNOWN EXPLOITS for [TECHNOLOGY] [VERSION].
 
 Search for:
@@ -71,7 +71,7 @@ Return structured findings. Be thorough — check multiple sources. Do NOT fabri
 
 **Agent 2 — RFC & Specification Researcher:**
 
-```
+```text
 You are a protocol and specification analyst researching [TECHNOLOGY] [VERSION].
 
 Search for:
@@ -92,7 +92,7 @@ Focus on ACTIONABLE spec violations, not theoretical concerns.
 
 **Agent 3 — Vendor Documentation Researcher:**
 
-```
+```text
 You are a vendor documentation analyst researching [TECHNOLOGY] [VERSION].
 
 Search the official documentation for:
@@ -115,7 +115,7 @@ Focus on DEFAULT configurations and documented security features — these revea
 
 **Agent 4 — Prior Disclosures Researcher:**
 
-```
+```text
 You are a vulnerability disclosure researcher focused on [TECHNOLOGY].
 
 Search for:
@@ -139,7 +139,7 @@ Focus on PATTERNS, not just individual bugs. If 3 researchers found IDOR in the 
 
 **Agent 5 — Architecture & Internals Researcher:**
 
-```
+```text
 You are a software architecture analyst researching [TECHNOLOGY] [VERSION].
 
 Search for:

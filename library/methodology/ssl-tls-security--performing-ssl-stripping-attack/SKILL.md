@@ -267,7 +267,7 @@ same VLAN as the test environment using dedicated test accounts.
 
 ## Output Format
 
-```
+```text
 ## SSL Stripping Assessment Report
 
 **Test ID**: SSL-STRIP-2024-001

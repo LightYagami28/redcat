@@ -158,7 +158,7 @@ unavailable tools → move to next, record why deferred.
 
 ## Session Handoff Checklist
 
-```
+```text
 [ ] All tests recorded in `coverage_matrix.py` (including negatives)
 [ ] All findings written to `findings/<state>/` with IDs, severity, evidence
 [ ] All blocked/FP/WAF lessons in `lessons/<category>/` with retry conditions

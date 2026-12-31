@@ -169,7 +169,7 @@ Strong for PowerShell/C# tradecraft; weaker on EDR evasion than Havoc.
 
 ## Redirector architecture (hide the teamserver)
 
-```
+```text
 victim -> redirector (CDN/socat/nginx) -> teamserver
 ```
 

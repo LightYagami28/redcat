@@ -52,7 +52,7 @@ POST https://target.example.com/account/preferences/seller-message-submit
 
 ### Endpoint 2: Payment receiving preferences
 
-```
+```http
 POST https://target.example.com/account/preferences/payment-receiving
 ```
 

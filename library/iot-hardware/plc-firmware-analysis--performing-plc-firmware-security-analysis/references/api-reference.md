@@ -10,7 +10,7 @@
 
 ## CLI Interface
 
-```
+```bash
 python agent.py extract --firmware plc_fw.bin [--output /tmp/fw_extract]
 python agent.py metadata --firmware plc_fw.bin
 python agent.py creds --dir /tmp/fw_extract
@@ -49,6 +49,6 @@ insecure protocols (telnet/FTP), debug mode, backdoor indicators.
 
 ## Dependencies
 
-```
+```bash
 pip install binwalk
 ```

@@ -2,7 +2,7 @@
 
 ## Workflow 1: IP-Centric Pivoting
 
-```
+```text
 [Known C2 IP] --> [Shodan/Censys] --> [Service Fingerprints]
       |                                      |
       v                                      v
@@ -14,7 +14,7 @@
 
 ## Workflow 2: Domain-Centric Pivoting
 
-```
+```text
 [Known C2 Domain] --> [DNS History] --> [Historical IPs] --> [Co-hosted Domains]
         |                                                          |
         v                                                          v
@@ -26,7 +26,7 @@
 
 ## Workflow 3: C2 Framework Hunting
 
-```
+```text
 [C2 Signature] --> [Shodan Search] --> [Candidate Servers] --> [Validation]
                                                                     |
                                                                     v
@@ -41,7 +41,7 @@
 
 ## Workflow 4: Continuous Monitoring
 
-```
+```sql
 [Watchlist IPs/Domains] --> [Scheduled Scans] --> [Change Detection] --> [Alerts]
                                                          |
                                                 +--------+--------+

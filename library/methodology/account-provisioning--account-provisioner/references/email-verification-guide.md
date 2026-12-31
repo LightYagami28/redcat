@@ -35,7 +35,7 @@ openhunt mail list 30     # newest 30
 
 Example output (one line per message; `•` = unread):
 
-```
+```text
 • [a1b2c3d4e5] 2026-03-24 10:30  Verify your email address  From: noreply@target.com  To: jsmith+acmefree1@bugcrowdninja.com
   [f6g7h8i9j0] 2026-03-24 10:12  Welcome to Target App      From: hello@target.com    To: jsmith+acmefree1@bugcrowdninja.com
 ```
@@ -50,7 +50,7 @@ openhunt mail read a1b2c3d4e5
 
 Output — a header block, a blank line, then the decoded text body:
 
-```
+```text
 Subject: Verify your email address
 From: noreply@target.com
 To: jsmith+acmefree1@bugcrowdninja.com

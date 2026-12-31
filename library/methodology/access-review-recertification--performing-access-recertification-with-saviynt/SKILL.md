@@ -118,7 +118,7 @@ help reviewers make informed decisions.
 
 ### Campaign Lifecycle
 
-```
+```text
 CONFIGURATION → PREVIEW → ACTIVE → IN PROGRESS → COMPLETED → REMEDIATION
        │            │         │          │             │            │
        │            │         │          │             │            └── Revoke tickets

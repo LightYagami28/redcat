@@ -41,7 +41,7 @@ login page or visible in redirect.
 
 ### Attack Flow
 
-```
+```text
 1. Attacker visits "Login with SSO" → obtains req ID: req=ATTACKER_KNOWN_ID
 2. Crafts: https://target.example.com/idp/approval?req=ATTACKER_KNOWN_ID
 3. Delivers to victim (phishing, CSRF)
@@ -84,13 +84,13 @@ rotated) → attacker's pre-captured session ID becomes authenticated.
 
 **Component 1: Weak CSP on subdomain**
 
-```
+```text
 Content-Security-Policy: default-src 'self' *.target.example.com 'unsafe-inline'
 ```
 
 **Component 2: CORS misconfiguration on API**
 
-```
+```text
 Access-Control-Allow-Origin: https://cdn.target.example.com
 Access-Control-Allow-Credentials: true
 ```

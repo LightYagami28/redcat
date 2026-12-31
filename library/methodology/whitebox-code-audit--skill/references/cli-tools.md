@@ -78,7 +78,7 @@ Check: Is the input sanitized? Is parameterized execution used (execvp vs system
 
 ### Malicious Repository Clone
 
-```
+```text
 Attacker creates repo with:
 ├── .gitconfig / .gitattributes (config poisoning)
 ├── .git/hooks/* (hook execution)
@@ -91,7 +91,7 @@ User clones and runs any tool → arbitrary code execution.
 
 ### Dependency Confusion
 
-```
+```text
 Internal package: @company/utils (private registry)
 Attacker publishes: @company/utils (public registry, higher version)
 Package manager resolves public (higher version) → attacker code executes
@@ -99,7 +99,7 @@ Package manager resolves public (higher version) → attacker code executes
 
 ### Argument Injection
 
-```
+```text
 CLI tool: tool --output $USER_SUPPLIED_FILENAME
 Attacker supplies: "--config=/evil/path" or "; rm -rf /"
 If tool uses shell execution: command injection

@@ -4,7 +4,7 @@
 
 ## Critical Warning
 
-```
+```text
 ---------------------------------------------------------------
   EVERY URL MUST BE VERIFIED BEFORE INCLUDING IN RESULTS
   Research agents HALLUCINATE URLs - NEVER trust them blindly

@@ -78,7 +78,7 @@ server {
 `templates` directive processes Go template expressions in responses, including
 from untrusted input:
 
-```
+```text
 :80 {
     root * /
     templates

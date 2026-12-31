@@ -295,7 +295,7 @@ coin creators exploit this:
 
 ### Attack Pattern
 
-```
+```text
 1. Creator launches token, adds CL position at range [0.0001 - 0.001]
 2. Buys push price to 0.002 (above range)
 3. Creator's position is now 100% ETH (all tokens sold into buys)
@@ -489,7 +489,7 @@ grep -rn "router1\|router2\|_routers\|secondaryRouter" src/ --include="*.sol"
 
 ## QUICK AUDIT FLOW FOR MEME COIN DEX INTERACTION
 
-```
+```text
 1. IDENTIFY which DEX(es) the token interacts with
    → grep for router/pair/pool addresses
 

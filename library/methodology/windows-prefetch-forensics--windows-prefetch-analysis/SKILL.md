@@ -98,7 +98,7 @@ flowchart TD
 
 ## Output Format
 
-```
+```text
 Windows Prefetch Analysis — Assessment Report
 ============================================================
 Target: [Target identifier]

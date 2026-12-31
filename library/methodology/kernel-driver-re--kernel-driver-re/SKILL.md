@@ -40,7 +40,7 @@ paths, `MmMapIoSpace` (physical memory).
 
 ## 2. Kernel debugging
 
-```
+```text
 VM setup (VirtualBox/VMware/Hyper-V):
   target:  bcdedit /dbgsettings serial debugport:1 baudrate:115200
   target:  bcdedit /debug on

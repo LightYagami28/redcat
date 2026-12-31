@@ -34,7 +34,7 @@ values across requests:
 
 ### Origin Reflection Detection
 
-```
+```text
 Request 15: Origin: https://app.target.com → ACAO: https://app.target.com
 Request 23: Origin: https://evil.com → ACAO: https://evil.com
 Request 31: Origin: null → ACAO: null
@@ -67,7 +67,7 @@ If ACAO reflects Origin, check:
 
 ## Output Format
 
-```
+```text
 ### Anomaly: [Title]
 - Type: CORS_VARIANCE
 - Path: [method + path]

@@ -52,7 +52,7 @@ confirm.
 
 Print this exact shape (substituting today's H1/H2 in Q2):
 
-```
+```text
 Argus here — let's scope a new engagement.
 
 Six questions, defaults pre-filled. Reply line-by-line, comma-separated, or free-text —
@@ -144,7 +144,7 @@ out_of_scope_notes: "<free text or empty>"
 
 Respond to the operator (substituting the actual path):
 
-```
+```text
 Scaffold ready: engagements/<slug>_<date>/
 
 Drop your firewall configs into:

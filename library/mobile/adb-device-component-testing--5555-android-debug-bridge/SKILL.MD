@@ -210,7 +210,7 @@ getprop ro.adb.secure
 
 For reconnaissance:
 
-```
+```text
 android debug bridge
 port:5555 product:"Android Debug Bridge"
 ```

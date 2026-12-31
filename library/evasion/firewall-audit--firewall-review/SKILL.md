@@ -103,7 +103,7 @@ guidance; do not infer code coverage from the skill catalogue.
 
 ## Catalogue
 
-```
+```text
 reference/
 ├── detectors/         22 detector references — 17 vendor-agnostic + 5 FortiGate-specific
 ├── semantic/          15-check semantic catalogue + data-driven customer policy benchmark

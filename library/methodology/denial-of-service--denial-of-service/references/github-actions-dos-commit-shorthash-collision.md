@@ -22,7 +22,7 @@ breaking every pipeline referencing that shorthash.
   this by design)
 - Tarball endpoint accepts abbreviated refs:
 
-  ```
+  ```http
   GET /repos/example-org/example-action/tarball/76ff57a
   ```
 
@@ -49,7 +49,7 @@ breaking every pipeline referencing that shorthash.
 
 4. **Fork target repository** (no write access to original required):
 
-   ```
+   ```text
    Fork: example-org/example-action → attacker-account/example-action
    ```
 
@@ -61,7 +61,7 @@ breaking every pipeline referencing that shorthash.
 
 6. **Verify ambiguity:**
 
-   ```
+   ```http
    GET https://api.github.com/repos/example-org/example-action/tarball/76ff57a
    ```
 
@@ -106,7 +106,7 @@ HTTP/1.1 404 Not Found
 
 ### Failing workflow run
 
-```
+```text
 Run example-org/example-action/cli@76ff57a
 Error: Unable to resolve action `example-org/example-action/cli@76ff57a`,
        unable to find version `76ff57a`

@@ -200,7 +200,7 @@ grep -rn '\.store(in:\|cancellables\|AnyCancellable\|Set<AnyCancellable>' output
 
 ### Typical Combine chain
 
-```
+```text
 ViewController subscribes to viewModel.$state
   -> viewModel.login() is called
     -> authService.loginPublisher()
@@ -243,7 +243,7 @@ grep -rn 'DispatchQueue\.main\.async\|DispatchQueue\.global\|dispatch_async' out
 
 ### Typical callback chain
 
-```
+```text
 ViewController.loginButtonTapped()
   -> APIClient.login(email:password:completion:)
     -> URLSession.dataTask(with:completionHandler:)
@@ -314,7 +314,7 @@ When code is obfuscated (SwiftShield, iXGuard, etc.):
 
 Goal: Find how login works in an iOS app.
 
-```
+```text
 1. strings output → find "auth/login" URL → referenced in binary
 2. class-dump → find class with URLSession or Alamofire usage → AuthService
 3. class-dump → find who calls AuthService → LoginViewModel

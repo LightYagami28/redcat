@@ -65,7 +65,7 @@ Host: target.example.com
 Cookie: admin_session=<token>
 ```
 
-```
+```text
 # One or more of:
 # HTTP 504 Gateway Timeout
 # HTTP 500 Internal Server Error (OOM)

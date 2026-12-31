@@ -109,7 +109,7 @@ loss, just protocol dust accumulation).
 
 **Finding 2: Dust Harvest DoS** ← VALID MEDIUM
 
-```
+```text
 Scenario: Accumulated harvest amount is very tiny (< DEX minimum swap)
 1. harvest() calls dex.exactInputSingle(stablecoin → rewardToken)
 2. DEX returns 0 (amount too small to produce any output)
@@ -224,7 +224,7 @@ Not upgradeable proxies. No proxy pattern.
 
 **Finding 1 — CRITICAL/HIGH:**
 
-```
+```text
 Title: DISTRIBUTOR_ROLE never granted in RewardsDistributor.sol,
        permanently locking all reward tokens
 
@@ -242,7 +242,7 @@ Severity: Critical (if harvest has occurred) / High (if not yet)
 
 **Finding 2 — MEDIUM:**
 
-```
+```text
 Title: _performHarvest() dust harvest causes permanent DoS on yield distribution
 
 Root Cause: When accumulated yield rounds to < DEX minimum swap amount,
@@ -320,7 +320,7 @@ forge test --match-test testDistributorRoleNeverGranted -vvvv \
 
 **Expected output:**
 
-```
+```text
 Addresses with DISTRIBUTOR_ROLE: 0
 CONFIRMED: claimFor() reverts for all users.
 All rewards permanently locked.

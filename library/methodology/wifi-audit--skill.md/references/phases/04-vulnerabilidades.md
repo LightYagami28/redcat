@@ -98,7 +98,7 @@ Prob  Alta  |  M  |  A   |  C  |   C   | ← TR-001, TR-004, TR-006, TR-010
 
 ## Prioridad de Explotacion
 
-```
+```text
 P1 — Mayor impacto / facilidad:
   1. Red abierta → acceso inmediato
   2. WEP → crackeo en minutos
@@ -119,7 +119,7 @@ P3 — Requiere mas tecnica:
 
 ## CWSS Scoring (OWISAM)
 
-```
+```text
 REX (alcance): L=Local | A=Adjacent | N=Network
 AC  (complejidad): L=Low | M=Medium | H=High
 CR  (credenciales): N=None | U=User | A=Admin

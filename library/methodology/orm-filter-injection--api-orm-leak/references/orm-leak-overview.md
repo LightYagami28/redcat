@@ -64,7 +64,7 @@ filter[createdBy][resetToken][startsWith]=06
 
 ### Ransack (Ruby) — Pre-4.0.0
 
-```
+```http
 GET /posts?q[user_reset_password_token_start]=2f
 GET /posts?q[creator_recoveries_key_start]=0
 ```

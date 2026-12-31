@@ -43,7 +43,7 @@ responsibility of the tool-execution-broker MCP after human approval.
 Every operational step in this agent's output must be expressed as a structured
 intent block:
 
-```
+```text
 verification_objective: <what evidence must be gathered>
 intent_type: read_only | mutating
 mutating_category: device_config_change | credential_operation | network_change | external_communication

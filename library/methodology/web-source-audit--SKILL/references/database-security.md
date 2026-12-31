@@ -112,7 +112,7 @@ CREATE POLICY "Users upload to own folder"
 
 Never ship these:
 
-```
+```text
 // BAD: world-readable and writable
 allow read, write: if true;
 
@@ -122,7 +122,7 @@ allow read, write: if request.auth != null;
 
 Always validate ownership:
 
-```
+```text
 allow read, write: if request.auth.uid == userId;
 ```
 
@@ -131,7 +131,7 @@ allow read, write: if request.auth.uid == userId;
 Without restricting which fields users can modify, they can set `isAdmin: true`
 or `credits: 99999`:
 
-```
+```sql
 // GOOD: restrict modifiable fields on UPDATE
 allow update: if request.auth.uid == userId
   && request.resource.data.diff(resource.data)
@@ -148,14 +148,14 @@ own explicit rules. AI assistants frequently miss this.
 
 Validate data types and sizes on writes:
 
-```
+```text
 allow create: if request.resource.data.displayName is string
   && request.resource.data.displayName.size() <= 50;
 ```
 
 Enforce server timestamps:
 
-```
+```text
 allow create: if request.resource.data.createdAt == request.time;
 ```
 

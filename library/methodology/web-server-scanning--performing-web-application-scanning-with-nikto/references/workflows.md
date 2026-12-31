@@ -2,7 +2,7 @@
 
 ## Workflow 1: Standard Web Server Assessment
 
-```
+```text
 ┌──────────────┐   ┌──────────────┐   ┌──────────────┐
 │ Enumerate    │──>│ Run Nikto    │──>│ Parse XML    │
 │ Web Servers  │   │ Scan         │   │ Results      │
@@ -20,7 +20,7 @@
 
 ## Workflow 2: CI/CD Integration
 
-```
+```text
 Code Push → Build → Deploy to Staging
                          │
                     Run Nikto Scan

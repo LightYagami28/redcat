@@ -2,7 +2,7 @@
 
 ## Assessment Workflow
 
-```
+```text
 [Run Docker Bench] --> [Parse Results] --> [Prioritize FAIL findings]
         |                    |                      |
         v                    v                      v

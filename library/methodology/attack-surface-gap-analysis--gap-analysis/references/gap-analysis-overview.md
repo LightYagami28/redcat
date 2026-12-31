@@ -35,7 +35,7 @@ Unhit endpoints are #1 source of undiscovered vulns in mature engagements:
 
 ### Declared (from JS analysis)
 
-```
+```http
 POST /api/v1/quiz          → fields: ailment_id, answers[], email
 PUT  /api/v1/profile       → fields: name, email, phone, avatar, birthday, address
 GET  /api/v1/admin/users   → no fields (GET)
@@ -47,7 +47,7 @@ GET  /api/v1/users/{id}    → no fields (GET)
 
 ### Observed (from Caido)
 
-```
+```http
 POST /api/v1/quiz
 PUT  /api/v1/profile       (only name, email seen in body)
 GET  /api/v1/users/123
@@ -56,7 +56,7 @@ GET  /api/v1/users/456
 
 ### Gap (declared - observed)
 
-```
+```http
 GET  /api/v1/admin/users    → score: 5 (admin) = 5          → DISPATCH
 POST /api/v1/admin/users    → score: 5 (admin) + 2 (POST) + 1 (fields) = 8 → DISPATCH
 GET  /api/v1/export/csv     → score: 3 (export) = 3         → GAP
@@ -65,7 +65,7 @@ POST /api/v1/payment        → score: 4 (payment) + 2 (POST) + 1 (fields) = 7 �
 
 ### ENRICH (observed with new context)
 
-```
+```http
 PUT /api/v1/profile → fields [phone, avatar, birthday, address] not seen in Caido
                     → ENRICH: potential mass assignment surface
 ```

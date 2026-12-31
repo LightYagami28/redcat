@@ -13,7 +13,7 @@ insufficient.
 
 ## Theory / Mechanism
 
-```
+```text
 VTL0 (Normal World)                    VTL1 (Secure World / Secure Kernel)
 - NT kernel, drivers, EPROCESS         - HVCI (W^X for kernel: pages can't be both W and X)
 - LSASS (creds in VTL0 unless CG)       - Credential Guard: LsaIso enclave holds secrets

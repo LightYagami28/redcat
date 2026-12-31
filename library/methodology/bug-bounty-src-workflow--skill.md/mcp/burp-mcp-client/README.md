@@ -87,7 +87,7 @@ directory for ready-to-copy snippets.
 
 Start Burp Suite with the extension loaded, then in Claude Code or OpenCode:
 
-```
+```text
 hunt target.com
 ```
 

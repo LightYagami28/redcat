@@ -2,7 +2,7 @@
 
 ## Dirs
 
-```
+```text
 {OUTPUT_DIR}/
 ├── challenge-log.ndjson    # Master timeline
 ├── challenge-meta.json     # Challenge metadata

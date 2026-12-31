@@ -2,7 +2,7 @@
 
 ## Arbol de Decision Rapido
 
-```
+```text
 ¿Que necesitas?
 ├── Solo practicar / aprender (2.4 GHz)
 │   └── Alfa AWUS036NHA (AR9271) ~$30

@@ -101,7 +101,7 @@ mint-burn, governance proposals):
 
 Add to FINDINGs:
 
-```
+```text
 workflow: <name of the business flow being abused>
 violated_invariant: <the business rule that's broken>
 preconditions: <account state or prior actions required>

@@ -305,7 +305,7 @@ Curated list of US national/regional chain domains (verified alive as of
 
 ### Dental
 
-```
+```text
 aspendental.com  gentledental.com  dentalworks.com  coastdental.com
 brightnow.com    sagedental.com    western-dental.com  castledental.com
 heartlanddental.com  pacificdental.com  dentalcarealliance.com
@@ -313,7 +313,7 @@ heartlanddental.com  pacificdental.com  dentalcarealliance.com
 
 ### Gym / Fitness
 
-```
+```text
 [FITNESS_CHAIN]  barrys.com  crossfit.com  goldsgym.com
 24hourfitness.com  lafitness.com  orangetheory.com  planetfitness.com
 anytimefitness.com  snapfitness.com  crunch.com
@@ -321,14 +321,14 @@ anytimefitness.com  snapfitness.com  crunch.com
 
 ### Bakery
 
-```
+```text
 cinnabon.com  crumbl.com  insomniacookies.com  sprinkles.com
 bakery.example.com  restaurant.example.com  donut.example.com
 ```
 
 ### Auto Body / Collision Repair
 
-```
+```text
 abracollision.com  serviceking.com  sterlingautobody.com  crashchampions.com
 fixauto.com  true2form.com  auto-body-shop.com
 calibercollision.com  carstar.com  gerbercollision.com  maaco.com
@@ -336,42 +336,42 @@ calibercollision.com  carstar.com  gerbercollision.com  maaco.com
 
 ### Carpet Cleaning
 
-```
+```text
 chemdry.com  servpro.com  rainbowintl.com  heavenlycarpet.com
 stanleysteemer.com  zerorez.com  coit.com
 ```
 
 ### Laundry
 
-```
+```text
 poplin.com  rinse.com  washlava.com  laundryheap.com
 speedqueen.com  spincyclelaundry.com
 ```
 
 ### Daycare
 
-```
+```text
 brighthorizons.com  childrenofamerica.com  kindercare.com  goddardschool.com
 primroseschools.com  montessori.com  lajollamontessori.com  tutortime.com
 ```
 
 ### Pest Control
 
-```
+```text
 terminix.com  orkin.com  echols.com  bulwarkpest.com
 arrowpest-control.example.com  dodsonbros.com  massey-services.com
 ```
 
 ### Tree Services
 
-```
+```text
 treecare.com  arborcare.com  davey.com  savatree.com
 bartlett.com  allstatetree.com  firstchoicetree.com
 ```
 
 ### Roofing (Local/Regional — crt.sh Discovered)
 
-```
+```text
 aastro[SECTOR_EXAMPLE]  abcarnes[SECTOR_EXAMPLE]  americaschoiceroofers.com  arvada[SECTOR_EXAMPLE]
 bacon[SECTOR_EXAMPLE]  baker[SECTOR_EXAMPLE]  bricor[SECTOR_EXAMPLE]  capitol[SECTOR_EXAMPLE]
 charlottepro[SECTOR_EXAMPLE]  coloradopro[SECTOR_EXAMPLE]  eh[SECTOR_EXAMPLE]  errdaddy[SECTOR_EXAMPLE]
@@ -384,7 +384,7 @@ universityroof.com  vanguardroofingltd.com  wallace[SECTOR_EXAMPLE]
 
 ### Landscaping (Local/Regional — crt.sh Discovered)
 
-```
+```text
 delliquadrilandscape.com  dundeedig.com  guardyouryardpa.com
 landscapingsi.com  miles[SECTOR_EXAMPLE]  moss[SECTOR_EXAMPLE]
 mountainlandscapingkc.com  sarasota[SECTOR_EXAMPLE]  trinas[SECTOR_EXAMPLE]
@@ -393,13 +393,13 @@ moss[SECTOR_EXAMPLE]  eo[SECTOR_EXAMPLE]  brucewilson[SECTOR_EXAMPLE]
 
 ### HVAC (Local/Regional — crt.sh Discovered)
 
-```
+```text
 airzonahvac.com  bigfishhvac.com  dormarhvac.com  specializedhvac.com
 ```
 
 ### General Contractors & Other (crt.sh Discovered)
 
-```
+```text
 allysonsflowers.com  [INSURANCE_CO]  canopyroofers.com
 gelinc.com  rvroofrepairflorida.com  spartanroofingbc.com
 ```

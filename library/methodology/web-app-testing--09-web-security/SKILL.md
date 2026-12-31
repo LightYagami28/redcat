@@ -83,7 +83,7 @@ pip install requests beautifulsoup4 urllib3 lxml
 
 **Input Discovery — Map all injection points:**
 
-```
+```text
 GET/POST parameters
 URL path segments (/users/INJECT/profile)
 HTTP headers (X-Forwarded-For, User-Agent, Referer, Cookie)
@@ -95,7 +95,7 @@ File upload names and metadata
 
 **SQL Injection Testing Methodology:**
 
-```
+```sql
 Step 1: Detection — Test for error-based confirmation
   ' → SQL error = likely vulnerable
   ' OR '1'='1 → true condition
@@ -148,7 +148,7 @@ Step 3: Extraction (authorized PoC only)
 
 **XSS Testing Methodology:**
 
-```
+```text
 Step 1: Find reflection points
   Input: test123  →  Search in source for "test123"
   What HTML context is it in?
@@ -200,7 +200,7 @@ $(id)
 
 **SSRF Testing Methodology:**
 
-```
+```text
 Step 1: Find URL input points
   - Import functionality (import from URL)
   - Webhooks (send notification to URL)
@@ -230,7 +230,7 @@ Step 4: SSRF filter bypass techniques
 
 **SSTI Testing:**
 
-```
+```text
 # Universal detection probes
 {{7*7}}           → 49 (Jinja2, Twig, Freemarker)
 ${7*7}            → 49 (FreeMarker, Velocity, Mako)
@@ -252,7 +252,7 @@ ${7*7}            → 49 (FreeMarker, Velocity, Mako)
 
 **API Test Checklist:**
 
-```
+```text
 Authentication:
 [ ] Endpoints accessible without token? (missing auth)
 [ ] JWT validation: alg:none attack, weak secret, expired token accepted?
@@ -317,7 +317,7 @@ jwt_tool JWT_TOKEN_HERE -C -d /usr/share/wordlists/rockyou.txt
 
 **Session Token Analysis:**
 
-```
+```text
 Entropy check:
 [ ] Token length sufficient? (≥128 bits recommended)
 [ ] Token appears random? (not predictable, sequential, or time-based)
@@ -341,7 +341,7 @@ Password security:
 
 **OAuth 2.0 Testing:**
 
-```
+```text
 [ ] State parameter present and validated? (CSRF in OAuth flow)
 [ ] Redirect URI strictly validated? (open redirect)
 [ ] Authorization code reusable? (should be single-use)
@@ -416,7 +416,7 @@ requests.get(url, headers={"Origin": "https://evil.target.com"})
 
    {"id": "1' OR '1'='1"}
 
-   ```
+   ```text
 3. Observe the response contains [evidence of vulnerability]
 
 ### Impact

@@ -33,7 +33,7 @@ metadata:
 
 ## 整合流程
 
-```
+```text
 1. 读取目标 Loader 源码
 2. 查免杀技术库 → references/evasion-techniques-db.json
 3. 分析兼容性

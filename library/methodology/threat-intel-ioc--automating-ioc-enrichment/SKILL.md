@@ -73,7 +73,7 @@ autonomously for high-impact actions.
 
 Define the enrichment flow for each IOC type:
 
-```
+```sql
 SIEM Alert → Extract IOCs → Classify Type → Route to enrichment functions
   IP Address → AbuseIPDB + Shodan + VirusTotal IP + MISP
   Domain → VirusTotal Domain + PassiveTotal + Shodan + MISP

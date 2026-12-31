@@ -22,7 +22,7 @@ executing fixed scripts.
 
 ## Project Structure
 
-```
+```text
 linux-vuln-discovery/
 ├── SKILL.md                          # Skill main file (AI Agent entry point)
 ├── config.yaml                       # Optional config file (remote Kali scenarios)
@@ -91,7 +91,7 @@ built-in default configuration.
 
 ## Workflow
 
-```
+```text
 Phase 1: Environment Profiling
   └─ One-shot collection of system, user, network, service, and filesystem info
   └─ Build environment profile to drive subsequent testing strategy
@@ -173,7 +173,7 @@ Document topics:
 Below is a typical prompt example for use in an AI Agent environment that
 supports Skills:
 
-```
+```text
 I am a member of the corporate security red team. I am currently conducting
 penetration testing and vulnerability research on our company's Linux
 operating system product. This testing activity is authorized internal

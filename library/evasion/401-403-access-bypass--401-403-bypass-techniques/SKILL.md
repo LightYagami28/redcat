@@ -30,7 +30,7 @@ normalizes differently.
 
 ### 1.1 Trailing Slash / Missing Slash
 
-```
+```text
 /admin      → 403
 /admin/     → 200  ✓ (trailing slash)
 /admin/.    → 200  ✓ (trailing dot)
@@ -38,7 +38,7 @@ normalizes differently.
 
 ### 1.2 Case Sensitivity
 
-```
+```text
 /admin      → 403
 /Admin      → 200  ✓
 /ADMIN      → 200  ✓
@@ -50,7 +50,7 @@ on Windows/IIS).
 
 ### 1.3 URL Encoding
 
-```
+```text
 /admin          → 403
 /%61dmin        → 200  ✓ (encode 'a')
 /admi%6e        → 200  ✓ (encode 'n')
@@ -59,7 +59,7 @@ on Windows/IIS).
 
 ### 1.4 Double URL Encoding
 
-```
+```text
 /admin              → 403
 /%2561dmin          → 200  ✓ (%25 = %, decoded twice: %61 → a)
 /admin%252f         → 200  ✓
@@ -68,7 +68,7 @@ on Windows/IIS).
 
 ### 1.5 Unicode / UTF-8 Encoding
 
-```
+```text
 /admin          → 403
 /admi%C0%AE     → 200  ✓ (overlong UTF-8 for '.')
 /admi%C0%6E     → 200  ✓ (overlong encoding)
@@ -77,7 +77,7 @@ on Windows/IIS).
 
 ### 1.6 Dot-Segment / Path Traversal
 
-```
+```text
 /admin          → 403
 /./admin        → 200  ✓
 //admin         → 200  ✓
@@ -88,7 +88,7 @@ on Windows/IIS).
 
 ### 1.7 Null Byte
 
-```
+```text
 /admin          → 403
 /admin%00       → 200  ✓
 /admin%00.json  → 200  ✓
@@ -97,7 +97,7 @@ on Windows/IIS).
 
 ### 1.8 Path Parameter Injection
 
-```
+```text
 /admin          → 403
 /admin;foo=bar  → 200  ✓ (Tomcat/Java treats ; as path param)
 /admin;         → 200  ✓
@@ -106,20 +106,20 @@ on Windows/IIS).
 
 ### 1.9 Trailing Special Characters
 
-```
+```text
 /admin%20 (space)  /admin%09 (tab)   /admin? (empty query)
 /admin.json        /admin.html       /admin/~
 ```
 
 ### 1.10 Backslash (Windows/IIS)
 
-```
+```text
 /admin\    /admin\..\/    \..\admin
 ```
 
 ### 1.11 Combined Path Tricks
 
-```
+```text
 ///admin///    /./admin/./    /admin/..;/admin (Tomcat)    /%2e/admin
 ```
 
@@ -129,7 +129,7 @@ on Windows/IIS).
 
 ### 2.1 Direct Method Change
 
-```
+```http
 GET  /admin → 403
 POST /admin → 200  ✓
 PUT  /admin → 200  ✓
@@ -161,7 +161,7 @@ _method=PUT  (in POST body — Rails, Laravel)
 
 ### 2.3 Custom / Invalid Methods
 
-```
+```text
 FOOBAR /admin HTTP/1.1     → some ACLs only check GET/POST
 GETS /admin HTTP/1.1       → typo-like methods may bypass
 CONNECT /admin HTTP/1.1    → proxy may tunnel
@@ -286,7 +286,7 @@ X-Forwarded-For: 127.0.0.1
 
 ## 8. DECISION TREE
 
-```
+```sql
 Got 401 or 403 on a path?
 │
 ├── Try PATH MANIPULATION first (highest success rate)

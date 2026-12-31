@@ -31,7 +31,7 @@ openhunt ip de
 
 Expected output:
 
-```
+```text
   ⚠ currently disconnected — connecting via 'de'
 Connecting via 'de'...
   ✓ VPN connected
@@ -78,7 +78,7 @@ openhunt ip clear
 
 Expected:
 
-```
+```text
   ✓ VPN disconnected
 VPN status
   state:        disconnected

@@ -57,7 +57,7 @@ AirDrop operates over BLE and AWDL, not HTTP.
 
 **BLE Discovery Advertisement (attacker observes)**
 
-```
+```text
 Frame type : Apple Continuity (type 0x05)
 Service UUID: 0xFECA  (AirDrop)
 Hash fields : Partial SHA-256 of sender Apple ID / phone number
@@ -65,7 +65,7 @@ Hash fields : Partial SHA-256 of sender Apple ID / phone number
 
 **AWDL Share Request (attacker sends)**
 
-```
+```text
 Protocol  : AWDL over 802.11 (channel 6 / 149)
 Payload   : AirDrop HTTPS request to recipient's local .local address
             POST /_airdrop/ask HTTP/1.1
@@ -82,7 +82,7 @@ Payload   : AirDrop HTTPS request to recipient's local .local address
 
 **Victim response (before fix)**
 
-```
+```http
 HTTP/1.1 200 OK
 # iOS displays modal immediately on /_airdrop/ask; no rate-limiting
 ```

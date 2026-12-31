@@ -32,7 +32,7 @@ hypothesis be deferred or killed..**
 
 ## Output
 
-```
+```text
 RESUME: target.com
 ═══════════════════
 

@@ -210,7 +210,7 @@ curl -sk https://127.0.0.1:10250/pods       # kubelet read; /run/<ns>/<pod>/<ctr
 
 **auditd (host/node):**
 
-```
+```text
 -a always,exit -F arch=b64 -S unshare -F a0&0x10000000 -k userns_create
 -w /var/run/docker.sock -p wa -k docker_sock
 -a always,exit -F arch=b64 -S mount -k mount_event

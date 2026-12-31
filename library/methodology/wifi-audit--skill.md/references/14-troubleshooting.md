@@ -211,7 +211,7 @@ hashcat -m 22000 hash.hc22000 -b    # benchmark
 
 ### Estimacion de Tiempo de Crackeo
 
-```
+```text
 Password 8 chars solo digitos (10^8 = 100M):
   RTX 3060 (~420 kH/s): ~4 minutos
   RTX 4090 (~2600 kH/s): ~38 segundos
@@ -235,7 +235,7 @@ Rockyou.txt (14.3M) + best64.rule (~914M combos):
 
 ### Cuando Parar el Crackeo (ROI)
 
-```
+```text
 1. Defaults ISP (segundos) — siempre intentar
 2. Top 100 WiFi passwords (segundos) — siempre
 3. Rockyou + best64 (minutos) — siempre
@@ -272,7 +272,7 @@ cat server.crt server.key ca.crt > /path/to/eaphammer/certs/active/fullchain.pem
 
 ### Recomendacion General
 
-```
+```text
 eaphammer tiene multiples bugs cuando se ejecuta de forma no interactiva.
 Para automatizacion o uso via SSH, preferir:
   - hostapd-mana (mas flexible, soporta GTC + relay)
@@ -285,7 +285,7 @@ Para automatizacion o uso via SSH, preferir:
 
 ### SYCOPHANT_STATE queda en "I" (nunca inicia relay)
 
-```
+```text
 Causa 1: berate_ap sin --wpa-sycophant
   → Verificar config: grep enable_sycophant hostapd.conf
   → Debe contener: enable_sycophant=1
@@ -301,7 +301,7 @@ Causa 3: Ningun cliente conecta al rogue AP
 
 ### "Authentication timed out" en wpa_sycophant
 
-```
+```text
 Causa: Deauth continuo (-0 0) interfiere con conexion sycophant → AP real
   Fix: Usar BURSTS (-0 5) no continuo (-0 0)
        Detener deauth despues de que victima conecte al rogue
@@ -323,7 +323,7 @@ sudo ip link delete apN 2>/dev/null  # N = numero de interfaz virtual
 
 ### berate_ap: virtual AP MAC cambia en cada ejecucion
 
-```
+```text
 Las interfaces virtuales (ap0, ap1, ap2...) tienen MACs incrementales.
 Actualizar bssid_blacklist en sycophant.conf cada vez:
   → Verificar MAC en output: "hwaddr 02:00:00:00:01:XX"

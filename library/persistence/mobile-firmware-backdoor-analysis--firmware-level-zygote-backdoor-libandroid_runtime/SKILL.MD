@@ -90,7 +90,7 @@ Check for these forensic indicators:
 
 Firmware-level backdoors typically follow this pattern:
 
-```
+```text
 1. Supply-chain compromise → Malicious static lib linked into system .so
 2. Zygote injection → Code executes in every app fork
 3. Native dropper → RC4-decrypt payload to dalvik-cache
@@ -184,7 +184,7 @@ If compromise is confirmed:
 
 When presenting analysis results, use this structure:
 
-```
+```text
 ## Firmware Audit Results
 
 ### Summary

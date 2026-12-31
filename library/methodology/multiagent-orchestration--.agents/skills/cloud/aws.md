@@ -64,7 +64,7 @@ Goal: learn whether a bucket name exists in AWS, without needing
   account).
 - `404 Not Found` → bucket does not exist in that region, or name is wrong.
 
-```
+```bash
 aws s3api head-bucket --bucket target-bucket --no-sign-request 2>&1
 curl -I https://target-bucket.s3.amazonaws.com/
 ```
@@ -79,13 +79,13 @@ finding than existence alone.
 - Failure here does not disprove existence (a private bucket still returns 403
   on list).
 
-```
+```text
 aws s3 ls s3://target-bucket --no-sign-request
 ```
 
 **Authenticated Enumeration (with any credentials)**
 
-```
+```powershell
 aws sts get-caller-identity
 aws iam get-account-authorization-details 2>/dev/null
 aws iam list-users
@@ -107,7 +107,7 @@ aws ec2 describe-instances
 
 **Test:**
 
-```
+```bash
 aws s3 ls s3://BUCKET --no-sign-request
 aws s3 cp s3://BUCKET/sensitive-file . --no-sign-request
 curl https://BUCKET.s3.amazonaws.com/
@@ -130,7 +130,7 @@ possible):
 
 **Test:**
 
-```
+```text
 aws iam list-attached-user-policies --user-name $(aws sts get-caller-identity --query Arn --output text | cut -d/ -f2)
 aws iam simulate-principal-policy --policy-source-arn <arn> --action-names iam:CreateAccessKey --resource-arns "*"
 ```
@@ -139,7 +139,7 @@ aws iam simulate-principal-policy --policy-source-arn <arn> --action-names iam:C
 
 **IMDSv1 (no token required)**
 
-```
+```bash
 curl http://169.254.169.254/latest/meta-data/iam/security-credentials/
 curl http://169.254.169.254/latest/meta-data/iam/security-credentials/<role-name>
 curl http://169.254.169.254/latest/user-data
@@ -254,7 +254,7 @@ Prefer credential-light, install-once CLIs. The sandbox has
 - **enumerate-iam** (andresriancho) — tiny script that brute-forces which API
   calls a set of keys can make when you can't read your own policy:
 
-  ```
+  ```bash
   git clone https://github.com/andresriancho/enumerate-iam && cd enumerate-iam
   pip install -r requirements.txt
   python enumerate-iam.py --access-key AKIA... --secret-key ...
@@ -263,7 +263,7 @@ Prefer credential-light, install-once CLIs. The sandbox has
 - **cloudsplaining** (Salesforce) — offline IAM policy risk analysis; finds
   privilege-escalation/resource-exposure in the auth-details JSON:
 
-  ```
+  ```text
   pipx install cloudsplaining
   aws iam get-account-authorization-details > auth.json
   cloudsplaining scan --input-file auth.json

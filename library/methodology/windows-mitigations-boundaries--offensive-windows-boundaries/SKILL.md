@@ -13105,7 +13105,7 @@ sc.exe start RTCore64
 1. Build and run `.\bin\etw_patch.exe` as admin
 2. Verify test.etl shows 5 events before patch, 0 after patch:
 
-   ```
+   ```text
    tracerpt test.etl -summary summary.txt
    type summary.txt
    ```
@@ -13148,7 +13148,7 @@ sc.exe start RTCore64
 1. Set up kernel debugging (VirtualKD-Redux or kdnet)
 2. Find `nt!EtwThreatIntProvRegHandle` in WinDbg:
 
-   ```
+   ```text
    dq nt!EtwThreatIntProvRegHandle L1
    ```
 

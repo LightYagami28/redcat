@@ -15,7 +15,7 @@
 
 高频参数名(按出现频率):
 
-```
+```text
 文件类: filename, filepath, path, file, filePath, hdfile, inputFile
 下载类: download, down, attachment, attach, doc
 读取类: read, load, get, fetch, open, input

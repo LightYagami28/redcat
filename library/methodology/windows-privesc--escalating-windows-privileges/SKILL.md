@@ -140,7 +140,7 @@ sc start <service>
 
 **DLL Search Order:**
 
-```
+```text
 1. Application directory
 2. System32 directory
 3. System directory

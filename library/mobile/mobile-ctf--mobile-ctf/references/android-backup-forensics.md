@@ -172,7 +172,7 @@ if exif:
 
 If encryption is set:
 
-```
+```text
 Header ends with: "AES-256\n"
 Followed by: salt, IV, rounds, key material
 ```

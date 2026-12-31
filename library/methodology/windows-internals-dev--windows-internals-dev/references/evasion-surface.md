@@ -419,7 +419,7 @@ EDR agent injects a DLL into every process. That DLL inline-hooks selected
 `ntdll` / `kernelbase` / `amsi` / `winhttp` functions. Typical patched
 functions:
 
-```
+```text
 ntdll!NtCreateThreadEx
 ntdll!NtAllocateVirtualMemory
 ntdll!NtAllocateVirtualMemoryEx

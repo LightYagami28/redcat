@@ -126,7 +126,7 @@ python3 js-asset-mapper/scripts/webpack_chunk_inventory.py "{source_path}" \
 
 输出建议：
 
-```
+```text
 {output_path}/runtime_assets/
 ├── login_flow.md
 ├── login_attempts.json
@@ -165,7 +165,7 @@ python3 js-asset-mapper/scripts/webpack_chunk_inventory.py "{source_path}" \
 
 重点还原请求封装链：
 
-```
+```text
 view/component → api module → request wrapper → axios/fetch/ajax → baseURL/interceptor
 ```
 
@@ -197,7 +197,7 @@ view/component → api module → request wrapper → axios/fetch/ajax → baseU
 
 ## 输出文件
 
-```
+```text
 {output_path}/
 ├── asset_mapper/
 │   ├── {project_name}_js_asset_map_{timestamp}.md

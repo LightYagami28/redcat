@@ -12,7 +12,7 @@
 
 ## 1. 漏洞原理
 
-```
+```text
 CL.TE: 前端用 Content-Length, 后端用 Transfer-Encoding
 TE.CL: 前端用 Transfer-Encoding, 后端用 Content-Length
 TE.TE: 前后端都用 Transfer-Encoding, 但对混淆处理不同

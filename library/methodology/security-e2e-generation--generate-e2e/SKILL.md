@@ -80,7 +80,7 @@ security-scan が出力するJSON形式を入力として受け取る。
 
 ## Workflow
 
-```
+```text
 1. security-scan JSON読み込み
 2. 脆弱性タイプ別にグループ化
 3. テンプレートから設定ファイル生成

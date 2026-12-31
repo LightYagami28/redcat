@@ -4,7 +4,7 @@
 
 ### Get Address Information
 
-```
+```http
 GET https://blockchain.info/rawaddr/{address}?limit=50
 ```
 
@@ -23,13 +23,13 @@ Returns transaction history, balance, and UTXO data for a Bitcoin address.
 
 ### Get Single Transaction
 
-```
+```http
 GET https://blockchain.info/rawtx/{tx_hash}
 ```
 
 ### Get Unspent Outputs
 
-```
+```http
 GET https://blockchain.info/unspent?active={address}
 ```
 
@@ -37,7 +37,7 @@ GET https://blockchain.info/unspent?active={address}
 
 ### Get Address Stats
 
-```
+```http
 GET https://blockstream.info/api/address/{address}
 ```
 
@@ -52,7 +52,7 @@ GET https://blockstream.info/api/address/{address}
 
 ### Get Address Transactions
 
-```
+```http
 GET https://blockstream.info/api/address/{address}/txs
 ```
 
@@ -60,7 +60,7 @@ GET https://blockstream.info/api/address/{address}/txs
 
 ### Look Up Address
 
-```
+```http
 GET https://www.walletexplorer.com/api/1/address?address={address}&caller=research
 ```
 
@@ -74,7 +74,7 @@ GET https://www.walletexplorer.com/api/1/address?address={address}&caller=resear
 
 ### Get Wallet Transactions
 
-```
+```http
 GET https://www.walletexplorer.com/api/1/wallet-addresses?wallet={wallet_id}&caller=research
 ```
 
@@ -99,7 +99,7 @@ GET https://www.walletexplorer.com/api/1/wallet-addresses?wallet={wallet_id}&cal
 
 ## OFAC SDN Sanctions Check
 
-```
+```text
 Download list: https://www.treasury.gov/ofac/downloads/sdnlist.txt
 Search API:    https://sanctionssearch.ofac.treas.gov/
 ```

@@ -42,7 +42,7 @@ wafw00f -v https://target.com
 
 ## Output interpretation
 
-```
+```text
 [+] The site https://target.com is behind Cloudflare (Cloudflare Inc.) WAF.
 [+] The site https://target.com is behind ModSecurity (SpiderLabs/Trustwave)
 [-] No WAF detected by the generic detection

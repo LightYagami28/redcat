@@ -25,7 +25,7 @@ Save a finding or successful pattern to persistent hunt memory.
 
 ## Interactive Flow
 
-```
+```text
 REMEMBER — Log finding to hunt memory
 
 Target:     target.com (auto-detected)

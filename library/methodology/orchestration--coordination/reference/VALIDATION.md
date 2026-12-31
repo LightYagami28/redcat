@@ -162,7 +162,7 @@ before a finding is accepted.
 
 Validators write to `{findings_dir}/finding-{id}/evidence/validation/`:
 
-```
+```text
 evidence/validation/
 ├── validation-summary.md      (mandatory)
 ├── poc-rerun-output.txt       (mandatory — even when execution skipped, with reason)

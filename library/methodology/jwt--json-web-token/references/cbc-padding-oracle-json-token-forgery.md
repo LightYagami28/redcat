@@ -39,7 +39,7 @@ Host: target.example.com
 Server returns token. Note plaintext structure it corresponds to (if visible in
 response or through enumeration):
 
-```
+```text
 Token decrypts to: {"time":1574477443310,"user":"anonymous"}
 ```
 
@@ -87,13 +87,13 @@ unknown to attacker. Workaround:
 
 Target plaintext suffix to forge:
 
-```
+```text
 ","user":"admin"}
 ```
 
 Result after prepending known prefix blocks:
 
-```
+```text
 {"time":1574477443310,"user":"an<16 RANDOM BYTES>","user":"admin"}
                                  ^--- junk here ---^
 ```

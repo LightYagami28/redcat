@@ -12,7 +12,7 @@ GET /api/orders?user_id=1 -> user_id=2
 
 ### 垂直越权
 
-```
+```text
 # 普通用户访问管理员功能
 GET /api/admin/users
 POST /api/admin/settings
@@ -24,7 +24,7 @@ POST /api/admin/settings
 
 ### 优惠券多次使用
 
-```
+```text
 # 使用优惠券
 POST /api/coupon/use
 
@@ -42,7 +42,7 @@ for i in {1..10}; do curl -X POST http://target/api/coupon/use -d '{"code":"SAVE
 
 ### 修改金额
 
-```
+```http
 POST /api/checkout
 {"price": 100} -> {"price": 1}
 {"amount": 100} -> {"amount": 0.01}
@@ -50,7 +50,7 @@ POST /api/checkout
 
 ### 负数利用
 
-```
+```text
 {"price": -100}
 {"quantity": -1}
 ```
@@ -61,7 +61,7 @@ POST /api/checkout
 
 ### HTTP参数污染
 
-```
+```text
 # 重复参数
 POST /api/transfer?to=user1&to=user2&amount=100
 
@@ -71,7 +71,7 @@ POST /api/users?id[]=1&id[]=2
 
 ### JSON参数污染
 
-```
+```text
 {"id": 1, "id": 2}
 {"role": "user", "role": "admin"}
 ```
@@ -82,20 +82,20 @@ POST /api/users?id[]=1&id[]=2
 
 ### IP限制绕过
 
-```
+```text
 X-Forwarded-For: 127.0.0.1
 X-Real-IP: 127.0.0.1
 ```
 
 ### 时间戳绕过
 
-```
+```text
 timestamp=old_timestamp
 ```
 
 ### 流程绕过
 
-```
+```text
 # 跳过必要步骤
 POST /api/step3 (直接到step3，跳过step1,2)
 ```
@@ -106,14 +106,14 @@ POST /api/step3 (直接到step3，跳过step1,2)
 
 ### 批量删除
 
-```
+```http
 POST /api/users/batch-delete
 {"ids": [1,2,3,4,5]}
 ```
 
 ### 批量权限提升
 
-```
+```http
 POST /api/roles/assign
 {"users": ["user1", "user2"], "role": "admin"}
 ```
@@ -124,21 +124,21 @@ POST /api/roles/assign
 
 ### 验证码不失效
 
-```
+```text
 # 获取验证码后不删除
 # 同一验证码可重复使用
 ```
 
 ### 验证码可预测
 
-```
+```text
 # 4位数字: 0000-9999
 # 6位数字: 000000-999999
 ```
 
 ### 验证码删除
 
-```
+```text
 # 删除验证码参数
 # 或设置为空
 ```
@@ -149,7 +149,7 @@ POST /api/roles/assign
 
 ### Token不绑定
 
-```
+```text
 # 使用A用户的token重置B用户密码
 POST /api/reset-password
 {"token": "A用户的token", "new_password": "xxx", "user": "B用户名"}
@@ -157,7 +157,7 @@ POST /api/reset-password
 
 ### Token可预测
 
-```
+```text
 # 简单递增
 /reset/12345 -> /reset/12346
 # 时间戳
@@ -168,7 +168,7 @@ POST /api/reset-password
 
 ## 9. 批量注册
 
-```
+```text
 # 同一IP/邮箱注册多个账号
 # 利用邀请码无限注册
 ```

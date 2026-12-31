@@ -397,7 +397,7 @@ python3 ~/tools/GitDorker/GitDorker.py -t GITHUB_TOKEN -d ~/tools/GitDorker/Dork
 
 ### Minutes 0-5: Read Program Page
 
-```
+```text
 Note:
 - ALL in-scope assets (every domain listed)
 - Out-of-scope list (read carefully — common trap)
@@ -425,7 +425,7 @@ Open Burp Suite. Browse the app with proxy on:
 
 ### After 30 min: Prioritize
 
-```
+```text
 Priority 1: API endpoints with ID parameters → IDOR candidates
 Priority 2: File upload features → XSS/RCE candidates
 Priority 3: OAuth/SSO flows → auth bypass candidates

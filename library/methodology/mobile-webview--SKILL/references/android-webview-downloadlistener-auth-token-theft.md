@@ -74,7 +74,7 @@ User-Agent: Dalvik/... (Android)
 
 ### Attacker Server Response (triggers DownloadListener)
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/pdf
 Content-Disposition: attachment; filename="payload.html"

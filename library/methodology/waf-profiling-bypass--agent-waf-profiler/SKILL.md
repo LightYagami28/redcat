@@ -72,7 +72,7 @@ Based on the rule map, craft bypass payloads using:
 
 Write results to brain `techniques/waf-bypasses.md`:
 
-```
+```text
 ## WAF Profile: {target}
 WAF: {identified WAF product + version if known}
 

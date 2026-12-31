@@ -299,7 +299,7 @@ ios hooking search classes Certificate
 
 ## Output Format
 
-```
+```text
 ## Finding: Insecure Keychain Storage with kSecAttrAccessibleAlways
 
 **ID**: IOS-001

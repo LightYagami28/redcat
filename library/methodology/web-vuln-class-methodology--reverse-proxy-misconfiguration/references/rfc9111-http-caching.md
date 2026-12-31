@@ -137,7 +137,7 @@ to match.
 "fresh" response is one whose age has not yet exceeded its freshness lifetime.
 "stale" response is one where it has.
 
-```
+```text
 response_is_fresh = (freshness_lifetime > current_age)
 ```
 
@@ -169,7 +169,7 @@ that time. Typical setting: 10%.
 
 #### 4.2.3. Calculating Age
 
-```
+```text
 apparent_age = max(0, response_time - date_value);
 response_delay = response_time - request_time;
 corrected_age_value = age_value + response_delay;
@@ -228,7 +228,7 @@ target URI. This helps prevent denial-of-service attacks.
 "Age" response header field conveys sender's estimate of time since response was
 generated or validated at origin server.
 
-```
+```text
 Age = delta-seconds
 ```
 
@@ -237,7 +237,7 @@ Age = delta-seconds
 Cache directives are unidirectional. Proxy MUST pass cache directives through in
 forwarded messages, regardless of their significance to that application.
 
-```
+```text
 Cache-Control   = #cache-directive
 cache-directive = token [ "=" ( token / quoted-string ) ]
 ```
@@ -288,7 +288,7 @@ Cache MUST obey these directives:
 "Expires" response header field gives date/time after which response is
 considered stale.
 
-```
+```text
 Expires = HTTP-date
 ```
 

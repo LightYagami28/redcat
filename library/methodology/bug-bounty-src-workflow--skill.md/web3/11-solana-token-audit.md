@@ -181,7 +181,7 @@ curve = understanding 90% of Solana meme coin launches.
 
 ### How pump.fun Works
 
-```
+```text
 1. Creator deploys token via pump.fun program
 2. Token trades on a bonding curve (constant product: x * y = k)
 3. Virtual reserves: 1.073B tokens + 30 SOL initial
@@ -194,7 +194,7 @@ curve = understanding 90% of Solana meme coin launches.
 
 **Vector 1: Graduation Sniping**
 
-```
+```text
 // The graduation transaction is visible in the mempool
 // Attackers watch for tokens approaching the $69K threshold
 // Buy right before graduation → token migrates to Raydium
@@ -206,7 +206,7 @@ curve = understanding 90% of Solana meme coin launches.
 
 **Vector 2: Bundled Launch Buys**
 
-```
+```text
 // Creator launches token AND buys with multiple wallets in same block
 // Creator owns 20-50% of supply at launch price
 // Wait for organic buys → dump on buyers
@@ -217,7 +217,7 @@ curve = understanding 90% of Solana meme coin launches.
 
 **Vector 3: Creator Fee Extraction (pump.fun Advanced)**
 
-```
+```text
 // pump.fun takes 1% fee on trades
 // Some clone platforms modify the fee structure:
 // - Creator gets X% of every trade
@@ -274,7 +274,7 @@ Raydium is the primary DEX for Solana meme coins post-graduation.
 
 **Vector 1: LP Burn vs Lock**
 
-```
+```text
 // Raydium CPMM: LP tokens minted to creator on pool creation
 // SAFE: LP tokens burned (sent to 1111...1111 address)
 // RISKY: LP tokens "locked" in a program that has withdraw functions
@@ -288,7 +288,7 @@ Raydium is the primary DEX for Solana meme coins post-graduation.
 
 **Vector 2: Pool Creation with Skewed Ratio**
 
-```
+```text
 // Creator adds liquidity with extreme token/SOL ratio
 // Example: 1B tokens + 0.1 SOL
 // Price per token is essentially 0
@@ -302,7 +302,7 @@ Raydium is the primary DEX for Solana meme coins post-graduation.
 
 **Vector 3: Concentrated Liquidity Position Manipulation (Orca Whirlpools)**
 
-```
+```text
 // Orca uses concentrated liquidity (like Uniswap V3)
 // Creator opens position in very narrow range
 // When price moves out of range → all liquidity is single-sided
@@ -338,7 +338,7 @@ routing.
 
 **Fake Pool Injection**
 
-```
+```text
 // Attacker creates a fake pool on an obscure DEX
 // Pool has favorable price (lower than real pools)
 // Jupiter routes trades through the fake pool
@@ -351,7 +351,7 @@ routing.
 
 **Price Oracle Manipulation via Jupiter**
 
-```
+```bash
 // Some protocols use Jupiter quotes as price oracle
 // Attacker manipulates a small pool → distorts Jupiter quote
 // Protocol reads stale/manipulated price → exploit
@@ -501,7 +501,7 @@ grep -rn "/// CHECK:" src/ --include="*.rs"
 
 Quick-fire checklist for any Solana meme coin:
 
-```
+```sql
 [ ] Mint authority = None?
 [ ] Freeze authority = None?
 [ ] Update authority = None (or is_mutable = false)?

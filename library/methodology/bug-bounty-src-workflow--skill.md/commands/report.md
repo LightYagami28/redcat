@@ -104,7 +104,7 @@ to a validated finding.
 
 Common patterns:
 
-```
+```text
 IDOR read PII (any user, auth needed):
 → AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N = 6.5 Medium
 
@@ -122,7 +122,7 @@ Stored XSS (any user, scope changed):
 
 Use when payout is being downgraded:
 
-```
+```text
 "This requires only a free account — no special privileges."
 "The exposed data includes [PII type], subject to GDPR/CCPA requirements."
 "An attacker can automate this — all [N] records in [X] minutes with a simple loop."
@@ -132,7 +132,7 @@ Use when payout is being downgraded:
 
 ## Final Checklist Before Submitting
 
-```
+```text
 [ ] Title follows formula
 [ ] First sentence states exact impact
 [ ] HTTP request is copy-pasteable

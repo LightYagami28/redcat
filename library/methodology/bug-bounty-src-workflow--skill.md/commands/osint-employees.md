@@ -36,7 +36,7 @@ OSINT — no auth probing.
 
 ## Output
 
-```
+```text
 recon/<target>/osint/
 ├── theharvester.json      # raw theHarvester output
 ├── emails.txt             # extracted emails (unique)

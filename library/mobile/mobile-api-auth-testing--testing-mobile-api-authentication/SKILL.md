@@ -68,7 +68,7 @@ and rate-limiting awareness.
 
 Intercept mobile app traffic to identify authentication-related endpoints:
 
-```
+```http
 POST /api/v1/auth/login          - Initial authentication
 POST /api/v1/auth/register       - Account registration
 POST /api/v1/auth/refresh        - Token refresh
@@ -104,7 +104,7 @@ hashcat -m 16500 jwt.txt wordlist.txt
 
 **Opaque Token Analysis:**
 
-```
+```text
 - Test token length and entropy
 - Check if tokens are sequential/predictable
 - Test token reuse after logout

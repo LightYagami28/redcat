@@ -64,7 +64,7 @@ Object.keys(process.env).filter(k => k.startsWith('NEXT_PUBLIC_'))
 
 **Build Artifacts**
 
-```
+```http
 GET /_next/static/<buildId>/_buildManifest.js
 GET /_next/static/<buildId>/_ssgManifest.js
 GET /_next/static/chunks/pages/
@@ -108,7 +108,7 @@ IDs from response streams and hydration data.
 
 **Path Normalization**
 
-```
+```text
 /api/users
 /api/users/
 /api//users
@@ -120,7 +120,7 @@ trailing slashes, dot segments.
 
 **Parameter Pollution**
 
-```
+```text
 ?id=1&id=2
 ?filter[]=a&filter[]=b
 ```

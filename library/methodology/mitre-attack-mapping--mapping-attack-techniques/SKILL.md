@@ -92,7 +92,7 @@ common way ATT&CK is used to mislead.
 This is what the shared vocabulary is for. Each step hands to a different
 skill, and the technique ID is what keeps them talking about the same thing.
 
-```
+```sql
 1. Select    → pick a technique by threat relevance, not matrix tidiness
 2. Emulate   → run the procedure (offensive skill, or Atomic Red Team)
 3. Observe   → did telemetry capture it? which data source, which fields?

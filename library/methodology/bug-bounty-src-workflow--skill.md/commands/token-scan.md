@@ -20,7 +20,7 @@ Fast rug pull detection for meme coins and token contracts. Covers EVM
 
 Before scanning code, check:
 
-```
+```text
 [ ] Contract is verified (source code available)?
 [ ] Deployer has no rug history?
 [ ] Token has been trading > 1 hour?

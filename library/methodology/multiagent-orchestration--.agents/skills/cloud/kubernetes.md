@@ -57,7 +57,7 @@ ssrf skill.
 
 **Test:**
 
-```
+```sql
 kubectl auth can-i --list
 kubectl auth can-i create pods --as=system:serviceaccount:default:default
 kubectl get clusterrolebindings -o json | jq '.items[] | select(.subjects[]?.name == "system:anonymous")'
@@ -75,7 +75,7 @@ kubectl get clusterrolebindings -o json | jq '.items[] | select(.subjects[]?.nam
 
 **Test:**
 
-```
+```bash
 curl -sk https://<api-server>:6443/api/v1/namespaces
 curl -s http://<node-ip>:10255/pods
 curl -s http://<node-ip>:10255/metrics
@@ -96,7 +96,7 @@ curl -s http://<node-ip>:10255/metrics
 
 **Test:**
 
-```
+```bash
 # Check if running privileged
 cat /proc/1/status | grep -i cap
 # List host processes via hostPID
@@ -122,7 +122,7 @@ sh -c 'echo $$ > /tmp/cgrp/x/cgroup.procs'
 
 **Test:**
 
-```
+```bash
 kubectl get networkpolicies --all-namespaces
 # From inside a pod, test lateral reach
 curl -s http://<other-pod-ip>:<port>/
@@ -141,7 +141,7 @@ nslookup attacker.com
 
 **Test:**
 
-```
+```bash
 kubectl get secrets --all-namespaces -o json | jq '.items[].metadata.name'
 kubectl get secret <name> -o json | jq '.data | map_values(@base64d)'
 env | grep -iE 'password|key|token|secret|credential'
@@ -158,7 +158,7 @@ cat /var/run/secrets/kubernetes.io/serviceaccount/token
 
 **Test:**
 
-```
+```sql
 kubectl get pods -o json | jq '.items[].spec.containers[].securityContext'
 kubectl get pods -o json | jq '.items[] | select(.spec.containers[].securityContext.privileged == true) | .metadata.name'
 ```
@@ -174,7 +174,7 @@ kubectl get pods -o json | jq '.items[] | select(.spec.containers[].securityCont
 
 **Test:**
 
-```
+```bash
 kubectl get pods -o json | jq '.items[].spec.containers[].image' | grep -v '@sha256'
 kubectl get pods -o json | jq '.items[].spec.containers[].image' | grep ':latest'
 ```

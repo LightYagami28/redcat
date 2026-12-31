@@ -306,7 +306,7 @@ attack paths.
 
 ## 11. CONTAINER ESCAPE DECISION TREE
 
-```
+```text
 Inside a container?
 │
 ├── Privileged mode? (CapEff = 0000003fffffffff)

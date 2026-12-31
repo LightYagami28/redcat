@@ -49,7 +49,7 @@ major patch deployment.
 
 ## Output
 
-```
+```text
 {OUTPUT_DIR}/
   artifacts/
     regression-{YYYYWww}.json         # machine-readable result

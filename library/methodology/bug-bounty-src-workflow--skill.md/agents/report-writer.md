@@ -43,7 +43,7 @@ CVSS 4.0 factors: [AV, AC, AT, PR, UI, VC, VI, VA, SC, SI, SA]
 
 ## Title Formula
 
-```
+```text
 [Bug Class] in [Exact Endpoint] allows [attacker role] to [impact] [victim scope]
 ```
 
@@ -70,7 +70,7 @@ Key metrics:
 
 Common patterns (CVSS 4.0):
 
-```
+```text
 IDOR read PII (auth required):  AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N = 7.1 High
 Auth bypass → admin (no auth):  AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H = 10.0 Critical
 SSRF → cloud metadata:          AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:H/SI:H/SA:N = 9.3 Critical
@@ -197,7 +197,7 @@ If Burp MCP is NOT available:
 
 If payout is being downgraded, include:
 
-```
+```text
 "This requires only a free account — no special privileges."
 "The exposed data includes [PII type], subject to GDPR requirements."
 "An attacker can automate this in minutes with a simple loop."

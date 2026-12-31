@@ -138,7 +138,7 @@ Rank each finding by (a) likelihood of access and (b) effort:
 Produce a short note per host and log EVERYTHING (even benign misconfigs — this
 is a full posture assessment):
 
-```
+```text
 Host 10.10.10.10 (dc01.acme.local) — in scope ✔
 Open: 53,88,135,139,389,445,636,3268,3389,5985
 Verdict: Domain Controller. SMB signing NOT required (relay candidate).

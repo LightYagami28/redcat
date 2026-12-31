@@ -317,7 +317,7 @@ periods, build evidence package for HR/legal.
 
 ## Output Format
 
-```
+```text
 Timeline Reconstruction Summary:
   Evidence Sources:
     Disk Image: evidence.dd (500 GB, NTFS)

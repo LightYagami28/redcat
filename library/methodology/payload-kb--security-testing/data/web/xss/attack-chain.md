@@ -25,7 +25,7 @@
 
 ### 长期钓鱼
 
-```
+```text
 1. 寻找存储点
    - 评论区
    - 用户资料
@@ -48,7 +48,7 @@
 
 ### 前端利用
 
-```
+```text
 1. 探测DOM sinks
    - document.location
    - document.URL

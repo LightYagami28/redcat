@@ -34,7 +34,7 @@ facility 分类:
 
 ### 1.2 systemd-journald
 
-```
+```text
 systemd-journald — 现代 Linux 日志系统:
 ├─ 二进制格式（非文本）→ journalctl 查看
 ├─ 位置:
@@ -56,7 +56,7 @@ systemd-journald — 现代 Linux 日志系统:
 
 ### 1.3 auditd
 
-```
+```text
 auditd — Linux 内核审计框架:
 ├─ 内核空间审计 → 比用户空间日志更难绕过
 ├─ 配置: /etc/audit/auditd.conf
@@ -73,7 +73,7 @@ auditd — Linux 内核审计框架:
 
 ### 1.4 wtmp/utmp/btmp/lastlog
 
-```
+```text
 二进制登录记录:
 ├─ /var/run/utmp — 当前登录用户（实时）
 │   命令: who, w, finger
@@ -100,7 +100,7 @@ auditd — Linux 内核审计框架:
 
 ### 2.1 认证日志
 
-```
+```text
 /var/log/auth.log (Debian/Ubuntu) 或 /var/log/secure (RHEL/CentOS):
 
 关键事件:
@@ -117,7 +117,7 @@ auditd — Linux 内核审计框架:
 
 ### 2.2 系统日志
 
-```
+```text
 /var/log/syslog (Debian) 或 /var/log/messages (RHEL):
 
 关键事件:
@@ -131,7 +131,7 @@ auditd — Linux 内核审计框架:
 
 ### 2.3 审计日志
 
-```
+```text
 /var/log/audit/audit.log:
 
 格式: type=TYPE msg=audit(TIMESTAMP:ID): key1=value1 key2=value2 ...
@@ -153,7 +153,7 @@ auditd — Linux 内核审计框架:
 
 ### 2.4 应用日志
 
-```
+```text
 Apache:
 ├─ /var/log/apache2/access.log — 访问日志
 │   格式: IP - - [TIMESTAMP] "METHOD PATH VERSION" STATUS SIZE
@@ -275,7 +275,7 @@ WHERE path LIKE '/home/%/.bash_history'
 
 ### 4.1 实时日志删除 vs 选择性编辑
 
-```
+```text
 策略对比:
 ├─ 清空整个日志文件 ⛔
 │   echo > /var/log/auth.log
@@ -410,7 +410,7 @@ logrotate -f /etc/logrotate.d/rsyslog
 
 ### 4.6 远程 syslog 对抗
 
-```
+```text
 现代部署常将日志实时转发到远程 SIEM → 本地清除无效
 
 对抗方法:

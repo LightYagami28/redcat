@@ -13,7 +13,7 @@
 
 ### 1.1 常见 SSRF 触发点
 
-```
+```text
 URL参数:     ?url=http://evil.com
 图片URL:     ?image=http://evil.com
 文件导入:    ?import=http://evil.com
@@ -61,7 +61,7 @@ nc -lvvp 8080
 
 ### 2.2 常见内网目标
 
-```
+```text
 127.0.0.1:22,80,443,8080,9090,3306,6379,27017,11211
 192.168.0.0/16
 10.0.0.0/8
@@ -236,7 +236,7 @@ GET /redirect HTTP/1.1
 
 ## 7. SSRF → RCE 完整链
 
-```
+```text
 1. 发现 SSRF (出网) 
 2. 内网探测 → 发现 Redis:6379 未授权
 3. Gopher 协议 → Redis 写 SSH 公钥
@@ -259,7 +259,7 @@ GET /redirect HTTP/1.1
 
 ### 8.1 盲SSRF检测
 
-```
+```text
 # 特征: 请求成功发送, 但不返回响应体
 # 检测: DNSLog / Burp Collaborator
 
@@ -271,7 +271,7 @@ GET /redirect HTTP/1.1
 
 ### 8.2 盲SSRF利用
 
-```
+```text
 # 1. 内网端口扫描 (通过超时判断)
 # 2. 配合其他漏洞 (XSS/XXE) 变成非盲
 # 3. 如果支持 data: 等伪协议 → 绕过HTTP限制

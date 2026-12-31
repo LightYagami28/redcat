@@ -290,7 +290,7 @@ Given a `(first_name, last_name, domain)`, generate these 8 candidate addresses
 for breach pre-hits, phishing list curation, and downstream enrichment. Mark as
 **TENTATIVE** confidence until corroborated.
 
-```
+```text
 {first}.{last}@{domain}        # john.doe@example.com
 {first}{last}@{domain}         # johndoe@example.com
 {first}@{domain}               # john@example.com
@@ -525,7 +525,7 @@ Copy-pasteable arsenals, severity-annotated where relevant.
 
 Probe each path on every alive webapp. GET (or HEAD if rate-limited).
 
-```
+```text
 swagger.json
 swagger.yaml
 swagger/v1/swagger.json
@@ -564,7 +564,7 @@ api/documentation
 
 ### 16.2 GraphQL discovery — 13 paths
 
-```
+```text
 graphql
 graphiql
 api/graphql
@@ -701,7 +701,7 @@ wordlist for that target.
 
 ### 16.6 SAML metadata — 5 paths
 
-```
+```text
 /saml/metadata
 /FederationMetadata/2007-06/FederationMetadata.xml
 /federationmetadata/2007-06/federationmetadata.xml
@@ -718,7 +718,7 @@ certs, then MEDIUM).
 
 Probe each against root domain + every sibling brand domain:
 
-```
+```text
 auth.{domain}
 login.{domain}
 sso.{domain}
@@ -736,7 +736,7 @@ Plus probe `/.well-known/openid-configuration` on every alive subdomain
 
 **6 prefixes:**
 
-```
+```text
 ""           # bare candidate
 backup-
 assets-
@@ -747,7 +747,7 @@ prod-
 
 **15 suffixes:**
 
-```
+```text
 ""           # bare candidate
 -backup
 -assets
@@ -767,7 +767,7 @@ prod-
 
 **47 generic stems** (filter unless combined with target-identifying token):
 
-```
+```text
 www, mail, email, app, apps, web, webmail, ftp, cdn, static, assets, media, img, images,
 videos, download, downloads, upload, uploads, data, files, docs, support, help, kb,
 blog, news, dev, test, staging, stg, qa, uat, sandbox, preprod, preview, vpn,
@@ -778,7 +778,7 @@ mx, smtp, imap, pop, dns, ns, ns1, ns2, mx1, mx2
 
 S3:
 
-```
+```text
 https://{candidate}.s3.amazonaws.com/
 https://{candidate}.s3-{region}.amazonaws.com/      # try us-east-1, us-west-2, eu-west-1, ap-southeast-1 first
 https://s3.{region}.amazonaws.com/{candidate}/
@@ -786,14 +786,14 @@ https://s3.{region}.amazonaws.com/{candidate}/
 
 GCS:
 
-```
+```text
 https://{candidate}.storage.googleapis.com/
 https://storage.googleapis.com/{candidate}/
 ```
 
 Azure Blob:
 
-```
+```text
 https://{candidate}.blob.core.windows.net/
 ```
 
@@ -807,7 +807,7 @@ skip. On exists, GET root → if XML/JSON object listing returns, **CRITICAL**
 Probe these paths on every alive webapp (in addition to scraped `<script
 src=...>`):
 
-```
+```text
 /main.js
 /app.js
 /bundle.js
@@ -1265,7 +1265,7 @@ origin.
 
 **Cloudflare IPv4 ranges:**
 
-```
+```text
 https://www.cloudflare.com/ips-v4
 ```
 
@@ -1570,7 +1570,7 @@ Public-share features on collaboration platforms regularly leak.
 
 **Dork-driven discovery:**
 
-```
+```text
 site:notion.site "{target}"
 site:notion.so "{target}"
 site:atlassian.net "{target}"
@@ -1835,7 +1835,7 @@ very-recently-provisioned hosts haven't propagated to CT log mirrors yet.
 
 **The high-yield prefix list (ordered by hit-rate from real engagements):**
 
-```
+```text
 www, mail, webmail, smtp, imap, pop, owa, autodiscover, ftp, sftp,
 vpn, sslvpn, gateway, gp, globalprotect, citrix, fortinet, anyconnect,
 api, app, apps, mobile, m,
@@ -1985,7 +1985,7 @@ Bing, Brave, DuckDuckGo, Yandex, Baidu — engines surface different results.
 
 ### 18.1 Files
 
-```
+```text
 site:{domain} filetype:env
 site:{domain} ext:env OR ext:ini OR ext:cfg OR ext:conf
 site:{domain} ext:sql OR ext:sqlite OR ext:dump OR ext:bak
@@ -2000,7 +2000,7 @@ site:{domain} ext:properties
 
 ### 18.2 Admin / login panels
 
-```
+```text
 site:{domain} inurl:admin OR inurl:login OR inurl:sso OR inurl:dashboard
 site:{domain} intitle:"phpMyAdmin"
 site:{domain} intitle:"Jenkins"
@@ -2015,7 +2015,7 @@ site:{domain} inurl:phpinfo
 
 ### 18.3 Secrets / credential leakage
 
-```
+```text
 "{domain}" ("api_key" OR "apikey" OR "access_token")
 "{domain}" (password OR passwd OR pwd)
 site:pastebin.com "{domain}"
@@ -2028,7 +2028,7 @@ site:hastebin.com "{domain}"
 
 ### 18.4 Cloud / CI / shadow-IT
 
-```
+```text
 site:s3.amazonaws.com "{domain}"
 site:storage.googleapis.com "{domain}"
 site:blob.core.windows.net "{domain}"
@@ -2043,7 +2043,7 @@ site:herokuapp.com "{domain}"
 
 ### 18.5 Docs / intel mining
 
-```
+```text
 site:{domain} filetype:pdf (confidential OR internal OR restricted)
 site:{domain} filetype:xlsx OR filetype:csv
 site:{domain} filetype:docx
@@ -2055,7 +2055,7 @@ site:slideshare.net "{company}"
 
 ### 18.6 Vuln indicators
 
-```
+```text
 site:{domain} intext:"sql syntax" OR intext:"you have an error in your sql"
 site:{domain} intext:"Warning: mysql_"
 site:{domain} intext:"Fatal error:" intext:"on line"
@@ -2067,7 +2067,7 @@ site:{domain} inurl:wp-content OR inurl:wp-includes
 
 ### 18.7 Internal tool exposure
 
-```
+```text
 site:{domain} intitle:"Splunk"
 site:{domain} intitle:"Grafana"
 site:{domain} intitle:"Kibana"
@@ -2087,7 +2087,7 @@ site:{domain} inurl:"/jenkins/"
 
 ### 18.8 Backup / dump file extensions
 
-```
+```text
 site:{domain} ext:bak OR ext:backup OR ext:old OR ext:orig OR ext:save OR ext:swp
 site:{domain} ext:tar OR ext:tar.gz OR ext:tgz OR ext:zip OR ext:rar OR ext:7z
 site:{domain} ext:db OR ext:sqlite OR ext:sqlite3 OR ext:mdb
@@ -2099,7 +2099,7 @@ site:{domain} ext:core OR ext:hprof OR ext:dmp
 
 ### 18.9 Sector-specific (healthcare / finance / gov)
 
-```
+```text
 # Healthcare
 site:{domain} (filetype:pdf OR filetype:xlsx) (HIPAA OR PHI OR "patient records")
 site:{domain} ("DICOM" OR "HL7" OR "ICD-10")
@@ -2137,7 +2137,7 @@ Apply each template to `{target}` (root domain stem like `acme`), `{domain}`
 (full root domain like `acme.com`), and optionally `{company}` (`Acme
 Corporation`):
 
-```
+```text
 "{target}" filename:.env
 "{target}" filename:.env.example
 "{target}" filename:config
@@ -2226,7 +2226,7 @@ URL/payload reference.
 
 **OIDC metadata + tenant GUID extraction:**
 
-```
+```http
 GET https://login.microsoftonline.com/{tenant-or-domain}/.well-known/openid-configuration
 ```
 
@@ -2240,7 +2240,7 @@ Detectability: low.
 
 **getuserrealm.srf — managed vs federated probe:**
 
-```
+```http
 GET https://login.microsoftonline.com/getuserrealm.srf?login=<probe-user>@<domain>
 ```
 
@@ -2250,7 +2250,7 @@ URL). Detectability: low.
 
 **Autodiscover v2:**
 
-```
+```http
 POST https://autodiscover-s.outlook.com/autodiscover/metadata/json/1
 Body: {"Email": "<probe-user>@<domain>"}
 ```
@@ -2283,7 +2283,7 @@ nothing else does. Detectability: low (passive DNS).
 
 **GetCredentialType — user-enum (deep mode only):**
 
-```
+```http
 POST https://login.microsoftonline.com/common/GetCredentialType
 Content-Type: application/json
 Body:
@@ -2319,13 +2319,13 @@ regex:
 
 **OIDC fingerprint:**
 
-```
+```http
 GET https://<slug>.okta.com/.well-known/openid-configuration
 ```
 
 **/api/v1/authn user-enum (deep mode):**
 
-```
+```http
 POST https://<slug>.okta.com/api/v1/authn
 Content-Type: application/json
 Body: {"username": "<email>", "password": "invalid_password_for_enum"}
@@ -2343,7 +2343,7 @@ Detectability: medium (audit-log per attempt). Cap at 20 attempts per tenant.
 
 **Passive fingerprint:**
 
-```
+```http
 GET https://{domain}/adfs/idpinitiatedsignon.aspx
 ```
 
@@ -2352,7 +2352,7 @@ Version-string greppable in HTML resource references.
 
 **Mex endpoint (deep mode):**
 
-```
+```http
 GET https://{domain}/adfs/Services/Trust/mex
 ```
 
@@ -2363,7 +2363,7 @@ supported claim types.
 
 **OIDC discovery:**
 
-```
+```http
 GET https://{domain}/.well-known/openid-configuration
 ```
 
@@ -2394,7 +2394,7 @@ See §16.6.
 
 **S3 bucket region header (passive):**
 
-```
+```http
 HEAD https://<known-bucket>.s3.amazonaws.com/
 ```
 
@@ -2619,7 +2619,7 @@ destructive.** Tag every validation with `detectability` and `checked_at` (UTC).
 
 ### 23.1 Postman API Key (PMAK-*)
 
-```
+```http
 GET https://api.getpostman.com/me
 Header: X-Api-Key: PMAK-<key>
 ```
@@ -2632,7 +2632,7 @@ Header: X-Api-Key: PMAK-<key>
 
 ### 23.2 AWS Access Key
 
-```
+```text
 sts:GetCallerIdentity
 ```
 
@@ -2657,7 +2657,7 @@ ident = sts.get_caller_identity()
 
 ### 23.3 GitHub PAT
 
-```
+```http
 GET https://api.github.com/user
 Header: Authorization: token <ghp_*>
 ```
@@ -2670,7 +2670,7 @@ Header: Authorization: token <ghp_*>
 
 ### 23.4 Slack Token
 
-```
+```http
 POST https://slack.com/api/auth.test
 Header: Authorization: Bearer <xox*-*>
 ```
@@ -2682,7 +2682,7 @@ Header: Authorization: Bearer <xox*-*>
 
 ### 23.5 Anthropic API Key
 
-```
+```http
 GET https://api.anthropic.com/v1/models
 Headers:
   x-api-key: sk-ant-api03-...
@@ -2696,7 +2696,7 @@ Headers:
 
 ### 23.6 OpenAI API Key
 
-```
+```http
 GET https://api.openai.com/v1/models
 Header: Authorization: Bearer sk-...
 ```
@@ -2708,7 +2708,7 @@ Header: Authorization: Bearer sk-...
 
 ### 23.7 npm Token
 
-```
+```http
 GET https://registry.npmjs.org/-/whoami
 Header: Authorization: Bearer npm_<token>
 ```
@@ -2721,7 +2721,7 @@ Header: Authorization: Bearer npm_<token>
 
 ### 23.8 Atlassian API Token
 
-```
+```http
 GET https://<workspace>.atlassian.net/rest/api/3/myself
 Auth: Basic <base64(email:ATATT3xFfGF0_...)>
 ```
@@ -2733,7 +2733,7 @@ Auth: Basic <base64(email:ATATT3xFfGF0_...)>
 
 ### 23.9 DataDog API + APP Key
 
-```
+```http
 GET https://api.datadoghq.com/api/v1/validate
 Headers:
   DD-API-KEY: <api-key>
@@ -2747,7 +2747,7 @@ Headers:
 
 ### 23.10 Validator output schema
 
-```
+```text
 {
   "status":          "verified_live" | "verified_dead" | "scope_restricted" |
                      "scope_unrestricted" | "validation_skipped_by_policy" |
@@ -3044,7 +3044,7 @@ many include secrets, internal hostnames, and proprietary code excerpts.
 
 **Sites to query (8 with highest signal):**
 
-```
+```text
 stackoverflow.com
 serverfault.com
 dba.stackexchange.com
@@ -3057,7 +3057,7 @@ salesforce.stackexchange.com
 
 **API:**
 
-```
+```http
 GET https://api.stackexchange.com/2.3/search/advanced
    ?site=<site>
    &q=<target>
@@ -3094,7 +3094,7 @@ engines.
 
 **Platforms with high incident rate:**
 
-```
+```text
 trello.com
 notion.so / notion.site
 *.atlassian.net           (Jira / Confluence)
@@ -3106,7 +3106,7 @@ airtable.com
 
 **Dork template:**
 
-```
+```text
 site:{platform} "{target-keyword}"
 ```
 
@@ -3146,7 +3146,7 @@ recall:
 **DNS AXFR opportunism:** for every name server discovered, attempt zone
 transfer:
 
-```
+```text
 dig @<ns-host> <target-domain> AXFR
 ```
 
@@ -4004,7 +4004,7 @@ email-pattern derivation, pretext development.
 
 **Google dork for LinkedIn employee enum:**
 
-```
+```text
 site:linkedin.com/in "<company name>"
 site:linkedin.com/in "<company name>" "engineer"   # role filter
 site:linkedin.com/in "<company name>" "<location>" # location filter
@@ -4077,7 +4077,7 @@ Cross-reference against:
 
 Per discovered employee:
 
-```
+```text
 Person:
   name:        "Alice Doe"
   title:       "Senior DevOps Engineer"
@@ -4150,7 +4150,7 @@ For each job posting, harvest:
 
 Per discovered tech mention:
 
-```
+```text
 Tech_inferred:
   product:     "Snowflake"
   category:    "data warehouse"

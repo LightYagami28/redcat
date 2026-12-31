@@ -302,7 +302,7 @@ BOUNDARY_TESTS = {
 
 ## Output Format
 
-```
+```text
 AI Agent Security Assessment Report
 =====================================
 Target: [AI Agent / Platform Name]

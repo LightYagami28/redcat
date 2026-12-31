@@ -153,7 +153,7 @@ High-signal prompts:
 
 ### The 5-Phase Non-Linear Flow
 
-```
+```text
 +-------------------------------------------------+
 |                                                 |
 |  +----------+    +----------+    +----------+   |
@@ -205,13 +205,13 @@ previous phase.
 
 **Wide approach** (initial sweep):
 
-```
+```text
 Subdomain enum -> DNS resolution -> HTTP probing -> Port scan -> Tech detect
 ```
 
 **Deep approach** (targeted):
 
-```
+```text
 Google Dorks -> JS file download -> Hidden param discovery -> API mapping
 ```
 
@@ -253,7 +253,7 @@ Google Dorks -> JS file download -> Hidden param discovery -> API mapping
 
 **Decision flow based on what you're testing:**
 
-```
+```sql
 What input are you testing?
 +-- ID parameter (user_id, order_id)
 |   -> IDOR checklist
@@ -299,7 +299,7 @@ What input are you testing?
 
 **Escalation decision:**
 
-```
+```text
 What did you find?
 +-- XSS
 |   +-- Can steal cookie/token? -> Session hijack -> ATO
@@ -338,7 +338,7 @@ What did you find?
 
 **Pre-report gate:**
 
-```
+```text
 Run /validate (7-Question Gate)
 +-- All 7 pass? -> Write report
 +-- Any fail? -> KILL the finding. Don't waste time.
@@ -347,7 +347,7 @@ Run /validate (7-Question Gate)
 
 **Report:**
 
-```
+```text
 Run /report
 +-- Platform-specific format (H1/Bugcrowd/Intigriti/Immunefi)
 +-- Title: [Bug Class] in [Endpoint] allows [role] to [impact]

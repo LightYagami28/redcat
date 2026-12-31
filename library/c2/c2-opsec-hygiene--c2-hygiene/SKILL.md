@@ -206,7 +206,7 @@ overstated.
 
 ## Output
 
-```
+```text
 C2 architecture — <engagement>
 RoE: <which channels permitted, which working hours>
 Goal: <stealthy / detection-validation / threat-emulation>

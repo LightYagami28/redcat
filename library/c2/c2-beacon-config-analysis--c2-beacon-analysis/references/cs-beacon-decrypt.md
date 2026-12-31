@@ -4,7 +4,7 @@
 
 ### 内存布局
 
-```
+```text
 Beacon PE/Shellcode 内存布局：
 ┌──────────────────────────┐
 │  MZ Header (PE)          │
@@ -239,7 +239,7 @@ if __name__ == "__main__":
 
 ## Watermark 情报价值
 
-```
+```text
 Watermark 是 4 字节整数，嵌入每个 license 生成的 Beacon：
 ├─ 合法 license → 唯一 Watermark → 可追踪到购买者
 ├─ 破解版 → 固定 Watermark（如 0, 305419896, 666666）

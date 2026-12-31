@@ -46,7 +46,7 @@ in framing messages when content size is not known in advance.
 
 ### 2.3. HTTP Version
 
-```
+```text
 HTTP-version = HTTP-name "/" DIGIT "." DIGIT
 HTTP-name    = %s"HTTP"
 ```
@@ -58,7 +58,7 @@ request with major version it does not support.
 
 ## 3. Request Line
 
-```
+```text
 request-line = method SP request-target SP HTTP-version
 ```
 
@@ -108,7 +108,7 @@ with 400 (Bad Request) and close connection.
 
 ## 4. Status Line
 
-```
+```text
 status-line = HTTP-version SP status-code SP [ reason-phrase ]
 status-code = 3DIGIT
 ```
@@ -234,7 +234,7 @@ agent MUST close connection and discard received response.**
 
 ### 7.1. Chunked Transfer Coding
 
-```
+```text
 chunked-body   = *chunk
                  last-chunk
                  trailer-section

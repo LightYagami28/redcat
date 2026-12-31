@@ -49,7 +49,7 @@ file binary                                          # "statically linked" typic
 
 Understanding data structures prevents misreading register values as scalars.
 
-```
+```text
 GoString:   { ptr *byte, len int64 }             // 16 bytes on 64-bit
 GoSlice:    { ptr *T, len int64, cap int64 }     // 24 bytes
 GoInterface:{ type *_type, data unsafe.Pointer } // 16 bytes
@@ -124,7 +124,7 @@ nm binary | c++filt
 
 **Mangled example:**
 
-```
+```text
 _ZN4core3fmt5Write9write_fmt17h1b3d8d8a2f3e4c5fE
 → core::fmt::Write::write_fmt
 ```
@@ -138,7 +138,7 @@ Rust malware carries its dependencies statically. Cargo registry paths in
 
 **Cargo path pattern (regex):**
 
-```
+```text
 \.cargo[/\\]registry[/\\]src[/\\][^/]+[/\\]([\w-]+)-(\d+\.\d+\.\d+)
 ```
 

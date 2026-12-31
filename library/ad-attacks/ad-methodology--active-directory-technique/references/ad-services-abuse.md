@@ -127,7 +127,7 @@ AUTHORITY\SYSTEM**.
 
 ### Attack chain summary
 
-```
+```sql
 1. Enumerate WSUS config → identify hostname + protocol (HTTP/HTTPS)
 2. If HTTPS: mint TLS cert via ADCS (→ certificate-abuse.md §TLS Service Impersonation)
 3. Poison DNS: ADIDNS record → WSUS hostname resolves to attacker
@@ -198,7 +198,7 @@ usoclient StartScan
 
 ### Expected WSUS handshake flow
 
-```
+```text
 1. POST /ClientWebService/client.asmx — GetConfig
 2. POST /ClientWebService/client.asmx — GetCookie
 3. POST /ClientWebService/client.asmx — SyncUpdates

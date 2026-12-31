@@ -111,7 +111,7 @@ IT.**
 
 For any finding made under an authenticated hunt, record the answer to each:
 
-```
+```text
 1. Session ID:        [12-char BBHUNT_SESSION_ID hash from audit.jsonl]
 2. Identity:          [low-priv user A / high-priv user B / API key / etc.]
 3. Anonymous repro:   Does the same request work with NO auth header?
@@ -148,7 +148,7 @@ Run in sequence. ALL 4 must PASS.
 
 ### Gate 0: Reality Check (30 seconds)
 
-```
+```text
 [ ] Bug is REAL — confirmed with actual HTTP requests, not code reading alone
 [ ] Bug is IN SCOPE — checked program scope page explicitly
 [ ] Reproducible from scratch — can reproduce starting from fresh session
@@ -157,7 +157,7 @@ Run in sequence. ALL 4 must PASS.
 
 ### Gate 1: Impact Validation (2 minutes)
 
-```
+```text
 [ ] Can answer: "What can attacker DO that they couldn't before?"
 [ ] Answer is more than "see non-sensitive data" (unless program pays for info disclosure)
 [ ] Real victim: another user's data, company's data, financial loss
@@ -166,7 +166,7 @@ Run in sequence. ALL 4 must PASS.
 
 ### Gate 2: Deduplication Check (5 minutes)
 
-```
+```text
 [ ] Searched HackerOne Hacktivity for this program + similar bug title/endpoint
 [ ] Searched GitHub issues for target repo
 [ ] Read most recent 5 disclosed reports for this program
@@ -176,7 +176,7 @@ Run in sequence. ALL 4 must PASS.
 
 ### Gate 3: Report Quality (10 minutes)
 
-```
+```text
 [ ] Title: [Bug Class] in [Endpoint] allows [actor] to [impact]
 [ ] Steps to Reproduce: copy-pasteable HTTP request
 [ ] Evidence: screenshot/video of actual impact (not just 200 status)
@@ -191,7 +191,7 @@ Run in sequence. ALL 4 must PASS.
 
 Submitting these destroys your validity ratio.
 
-```
+```text
 Missing CSP / HSTS / security headers
 Missing SPF / DKIM / DMARC
 GraphQL introspection alone (no auth bypass, no IDOR demonstrated)
@@ -319,7 +319,7 @@ The goal is to QUICKLY disqualify bad leads so you hunt real bugs:
 
 ## ANTI-PATTERNS THAT LOSE MONEY
 
-```
+```text
 Writing a report before confirming the bug exists (most common)
 Submitting theoretical impact without proof
 "The API returns more fields than necessary" (sensitivity matters — is it actually sensitive?)

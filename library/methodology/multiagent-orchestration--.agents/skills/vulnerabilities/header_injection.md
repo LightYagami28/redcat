@@ -99,7 +99,7 @@ Inject `\r\n\r\n` to terminate the current response and prepend a second
 attacker-controlled response. Cache or downstream proxy may key on the first
 response and serve the second to other users.
 
-```
+```http
 GET /redirect?to=foo%0d%0aSet-Cookie:%20admin=1%0d%0a%0d%0a<html>poisoned</html> HTTP/1.1
 ```
 
@@ -135,7 +135,7 @@ URLs — password reset emails, OAuth `redirect_uri`, canonical link tags. Sendi
 a forged Host produces a reset link pointing at attacker-controlled
 infrastructure that still carries the victim's reset token.
 
-```
+```http
 POST /password-reset HTTP/1.1
 Host: attacker.tld
 ```

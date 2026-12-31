@@ -10,7 +10,7 @@
 
 ### 垂直越权
 
-```
+```text
 普通用户 -> 管理员功能
 ```
 
@@ -18,13 +18,13 @@
 
 ### 并发购买
 
-```
+```text
 1个商品 + 多个并发请求 = 多次购买
 ```
 
 ### 优惠券滥用
 
-```
+```text
 一张优惠券 + 多次使用
 ```
 
@@ -32,20 +32,20 @@
 
 ## 3. 价格篡改
 
-```
+```http
 POST /checkout
 {price: 100} -> 改为 1
 ```
 
 ## 4. 流程绕过
 
-```
+```text
 Step1 -> Step3 (跳过Step2)
 ```
 
 ## 5. 参数污染
 
-```
+```http
 POST /transfer?to=user1&amount=100&to=user2
 ```
 
@@ -53,12 +53,12 @@ POST /transfer?to=user1&amount=100&to=user2
 
 ### 角色修改
 
-```
+```text
 修改role参数为admin
 ```
 
 ### IP限制绕过
 
-```
+```text
 X-Forwarded-For: 127.0.0.1
 ```

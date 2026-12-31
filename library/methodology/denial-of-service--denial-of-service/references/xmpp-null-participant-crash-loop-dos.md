@@ -73,7 +73,7 @@ intervention with secondary consequence of permanent group chat history loss.
 
 ### Client-side null pointer exception (representative)
 
-```
+```text
 FATAL EXCEPTION: main
 java.lang.NullPointerException
   at d.g.ba.ba.run(Unknown Source)   <!-- message render thread; participant is null -->

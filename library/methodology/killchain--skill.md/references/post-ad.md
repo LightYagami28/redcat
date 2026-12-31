@@ -99,7 +99,7 @@ SharpHound.exe -c Session,Group,LocalAdmin --stealth
 
 ### 2.2 关键攻击路径分析
 
-```
+```text
 1. 当前用户 → 某组的 GenericWrite → 修改组成员 → 加入域管组
 2. 当前用户 → WriteDACL → 给自己 DCSync 权限 → DCSync
 3. 当前用户 → 某计算机的 AdminTo → 去那台机器 → 域管在此登录 → 窃取凭证
@@ -113,7 +113,7 @@ SharpHound.exe -c Session,Group,LocalAdmin --stealth
 
 ### 3.1 原理
 
-```
+```text
 1. 域用户可查询 SPN (Service Principal Name) → 得到 TGS (服务票据)
 2. TGS 用服务账户的 NTLM Hash 加密
 3. 导出 TGS → 离线 Hashcat/John 破解 → 得到服务账户明文密码
@@ -152,7 +152,7 @@ Rubeus.exe kerberoast /rc4opsec
 
 ### 4.1 原理
 
-```
+```text
 1. 域用户如果 "不要求 Kerberos 预认证" (UF_DONT_REQUIRE_PREAUTH)
 2. 攻击者可以请求该用户的 AS-REP → 用用户 NTLM Hash 加密的部分
 3. 导出 → 离线破解 → 得到用户明文密码
@@ -189,7 +189,7 @@ john --format=krb5asrep asrep_hashes.txt
 
 ### 5.1 条件
 
-```
+```powershell
 需要权限:
 - Domain Admins
 - Enterprise Admins
@@ -274,7 +274,7 @@ crackmapexec smb 192.168.1.0/24 -u Administrator -H 'HASH' --sam
 
 ### 7.2 约束委派 / 无约束委派
 
-```
+```text
 无约束委派 (Unconstrained Delegation):
 - 计算机信任标志: TRUSTED_FOR_DELEGATION
 - 用户访问该计算机 → DC 把 TGT 发给这台机 → 内存中有域管的TGT

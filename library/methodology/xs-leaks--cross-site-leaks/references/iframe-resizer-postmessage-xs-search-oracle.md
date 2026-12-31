@@ -153,7 +153,7 @@ for (var i = 0; i < alphabet.length; i++) {
 
 ### Confirming Word Order (multi-word asset names)
 
-```
+```text
 # Leaked words: "amazing", "cat", "hacker"
 # Confirm adjacency and order by searching concatenated terms:
 

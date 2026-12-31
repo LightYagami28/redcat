@@ -83,7 +83,7 @@
 
 Apply bypasses in this order for maximum coverage with minimum effort:
 
-```
+```text
 Phase 1 — Automated tools (covers ~80%)
 ├─ Windows: Load ScyllaHide with all options checked
 ├─ Linux: Set LD_PRELOAD with ptrace + timing shims

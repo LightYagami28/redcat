@@ -13,7 +13,7 @@
 
 ### Pivot Analysis
 
-```
+```text
 Adversary ←→ Capability ←→ Infrastructure ←→ Victim
     ↕              ↕              ↕              ↕
   (HUMINT)     (Malware DB)   (WHOIS/DNS)   (Victimology)
@@ -23,7 +23,7 @@ Adversary ←→ Capability ←→ Infrastructure ←→ Victim
 
 ### Matrix Format
 
-```
+```text
 Evidence \ Hypothesis  |  APT28  |  APT29  |  Lazarus  |  Unknown
 -----------------------------------------------------------------
 Infrastructure overlap  |   ++    |    -    |     -     |    N

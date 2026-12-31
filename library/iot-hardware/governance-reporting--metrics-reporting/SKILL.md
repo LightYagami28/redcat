@@ -145,7 +145,7 @@ Translate technical findings into business language:
 
 ## Output Rules
 
-```
+```text
 All outputs
   → intent_type: read_only
   → requires_approval: false

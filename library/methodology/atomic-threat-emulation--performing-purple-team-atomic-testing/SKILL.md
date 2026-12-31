@@ -284,7 +284,7 @@ index=windows (sourcetype="WinEventLog:Microsoft-Windows-Sysmon/Operational"
   | stats count by sourcetype, EventCode, host
 ```
 
-```
+```text
 Elastic / KQL Queries:
 ━━━━━━━━━━━━━━━━━━━━━
 
@@ -851,7 +851,7 @@ Write-Host "  Failed:   $failed / $($PriorityTechniques.Count)" -ForegroundColor
 
 Close the purple team loop by correlating tests with detections and iterating:
 
-```
+```sql
 Detection Validation Loop Workflow:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1011,7 +1011,7 @@ improvements, and produce a visual heatmap showing coverage growth over time.
 
 ## Output Format
 
-```
+```text
 PURPLE TEAM ATOMIC TESTING REPORT
 ====================================
 Campaign:         Q1 2026 Detection Validation

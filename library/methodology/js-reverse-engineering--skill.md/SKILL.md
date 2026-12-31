@@ -319,7 +319,7 @@ config-examples/）
 
 #### camoufox × reverse-skill 协同流程（v1.3 推荐）
 
-```
+```text
 0. 装机 + 配置
    mcp__reverse-skill__camoufox_install_helper(host='claude-code')
    → 拿 install_steps + host_config_snippet → 装 + 重启 host
@@ -360,7 +360,7 @@ config-examples/）
 
 ## 反爬类型三分法（Phase 0 必判）
 
-```
+```text
 第一步：navigate(url) 不加任何 hook → 读 redirect_chain + 加载的 JS 文件
 第二步：按特征判断类型
 ```
@@ -406,7 +406,7 @@ a_bogus / X-S
 
 识别到 JSVMP（超大 JS 200KB+、自定义解释器 `while(true) { switch(opcode) {...} }`、改写原生 API）后：
 
-```
+```text
 ├─ JSVMP 是否劫持了请求链路（XHR/fetch 拦截器）？
 │   ├─ YES + 算法与环境指纹深度绑定（如 a_bogus）
 │   │   → 优先路径 B（环境伪装）
@@ -450,7 +450,7 @@ a_bogus / X-S
 如果用户装了 [camoufox-reverse
 定制版](https://github.com/WhiteNightShadow/camoufox-reverse)（C++ 引擎层 patch）：
 
-```
+```text
 launch_browser(enable_trace=True) → navigate(url)
 → trace_property_access(duration=0, mode="summary", collect_values=True)
   返回 JSVMP **实际读了的** 30-50 个属性 + 真实值（精准、C++ 层、JSVMP 不可检测）
@@ -476,7 +476,7 @@ launch_browser(enable_trace=True) → navigate(url)
 
 ### Phase 1：目标侦察
 
-```
+```text
 网络请求捕获:
   - camoufox: network_capture(action='start') + 触发交互 + list_network_requests
   - js-reverse-mcp: list_network_requests + get_request_initiator (直接拿到 JS 调用栈)
@@ -491,7 +491,7 @@ launch_browser(enable_trace=True) → navigate(url)
 
 ### Phase 2：源码分析
 
-```
+```text
 关键词搜索:
   - camoufox: search_code(keyword="encrypt|sign|token|md5|sha|aes|hmac|btoa")
   - js-reverse-mcp: search_in_sources(query="...")
@@ -511,7 +511,7 @@ launch_browser(enable_trace=True) → navigate(url)
 
 ### Phase 3：动态验证
 
-```
+```text
 Hook 验证:
   - camoufox: inject_hook_preset / hook_function(mode='trace', log_args/log_return/log_stack=true)
   - js-reverse-mcp: set_breakpoint_on_text + pause_or_resume + get_paused_info
@@ -561,7 +561,7 @@ Hook 验证:
 
 ### Phase 5：验证与交付
 
-```
+```text
 1. 运行验证:
    main.{js,py} 输出正确 → 与浏览器交叉验证 ≥ 5 次
    verify_signer_offline(signer_code, samples=[{id, input, expected}])
@@ -593,7 +593,7 @@ Hook 验证:
 
 > 卡壳时按梯度，**禁止横向切到浏览器兜底**。
 
-```
+```text
 梯度 0: 重查案例库
   → mcp__reverse_agent__memory_case_search 看漏掉的相似案例
 
@@ -758,7 +758,7 @@ Hook 验证:
 
 ### 串联流程
 
-```
+```text
 ┌─ Step 1 [人工] ───── 浏览器拿样本: cdt/js-reverse 调 window.signFn() N 次
 │                      → samples.json: [{input, expected}, ...]
 │
@@ -803,7 +803,7 @@ Hook 验证:
 > 站点常有 2-3 套 trampoline 同时挂 window，前缀不同（`XYS_` vs `XYW_`），只有一套是生产用。
 > **不要按"先 hook 真 entry 再抠"的常规顺序，而要按"trampoline 体积 / 反混淆成本"由小到大攻**，第一个能跑通的就停。
 
-```
+```text
 拿到 chunk dump 之后，先跑探针 (rap_hijacker_detector)：
   → 列出 N 个 trampoline 候选 + 每个的字节数 / 命名风格 / 难度等级
 
@@ -827,7 +827,7 @@ Rule 34 已经明确停在 PyExecJS 是合规的。
 
 ### 一句话决策树
 
-```
+```text
 拿到样本
   ↓
 node runner.js 跑不出来？ → env_diff_snippet 看缺啥
@@ -933,7 +933,7 @@ claude-code / cursor / cline）；其它两家按上面手贴。
 
 ## 快速参考卡
 
-```
+```bash
 # 一次性安装
 pip install reverse-agent && reverse init --accept-auth
 reverse skill install                              # → ~/.claude/skills/reverse-engineering/

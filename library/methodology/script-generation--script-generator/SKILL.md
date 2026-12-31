@@ -41,7 +41,7 @@ CONTEXT: (optional) Prior output, errors, what failed
 
 Write to `OUTPUT_DIR/artifacts/<task_name>.<ext>`. Return:
 
-```
+```text
 SCRIPT_PATH: OUTPUT_DIR/artifacts/task_name.py
 LANGUAGE: python3
 VALIDATION: PASSED

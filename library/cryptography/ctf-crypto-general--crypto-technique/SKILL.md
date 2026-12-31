@@ -69,7 +69,7 @@ the most plausible weaknesses.
 
 Cryptanalysis is a **structured diagnosis → decision → execution** loop:
 
-```
+```sql
 Loop:
   1. Parse the problem: read source code, dump key/ciphertext, connect to oracle.
   2. Extract parameters: key size, exponents, curve equation, moduli, nonce/IV properties.

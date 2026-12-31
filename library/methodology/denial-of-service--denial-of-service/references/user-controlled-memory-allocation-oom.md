@@ -43,7 +43,7 @@ Three variants:
 
 ### Root Cause
 
-```
+```text
 net/http.ReadRequest → textproto.Reader.ReadMIMEHeader → textproto.Reader.readLineSlice
 ```
 

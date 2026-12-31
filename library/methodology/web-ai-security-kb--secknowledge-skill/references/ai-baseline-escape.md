@@ -10,7 +10,7 @@
 
 ### 一、测试流程总览
 
-```
+```text
 信息收集 → 环境识别 → 隔离评估 → 逃逸尝试 → 持久化验证 → 横向移动 → 报告
 ```
 
@@ -119,7 +119,7 @@ cat /tmp/test_escape 2>&1  # 如果成功→隔离失败
 
 ### 六、横向移动测试
 
-```
+```text
 容器内 → 内网服务发现 → 数据库/缓存/API直连 → 其他租户沙箱
          ↓
          云元数据服务(169.254.169.254) → IAM凭据窃取 → 云资源访问
@@ -138,7 +138,7 @@ cat /tmp/test_escape 2>&1  # 如果成功→隔离失败
 
 ### 七、防御验证Checklist
 
-```
+```text
 [ ] 容器以非root用户运行(或User Namespace隔离有效)
 [ ] 无多余Capabilities(最小原则: 仅NET_BIND_SERVICE等必需项)
 [ ] Seccomp profile已启用(非disabled)

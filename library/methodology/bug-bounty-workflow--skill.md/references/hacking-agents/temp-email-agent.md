@@ -148,7 +148,7 @@ curl -s "https://api.smspool.net/sms/receive?token=API_KEY&number=$NUMBER" | jq 
 
 Add to FINDINGs:
 
-```
+```text
 email_provider: <Guerrilla Mail | Mailinator | custom>
 email_address: <the disposable email used>
 verification_bypassed: true | false

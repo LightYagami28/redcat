@@ -102,7 +102,7 @@ Subject: CN=Client*)(userPassword=123
 
 # Injected clause modifies filter logic, may leak LDAP attributes
 
-```
+```bash
 
 ### Apereo CAS CRLDP Credential Leak
 

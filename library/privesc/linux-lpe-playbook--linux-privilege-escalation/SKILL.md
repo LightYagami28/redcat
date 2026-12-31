@@ -310,7 +310,7 @@ EOF
 
 ## 11. PRIVILEGE ESCALATION DECISION TREE
 
-```
+```text
 Low-privilege shell obtained
 │
 ├── sudo -l shows entries?

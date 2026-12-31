@@ -194,7 +194,7 @@ Two modes: a runbook document (in advance, a living document) or an incident log
 
 **Runbook document** structure:
 
-```
+```sql
 IR Runbook — version X.Y, valid until YYYY-MM-DD
 Owner: <CISO/IRT lead> | Last tabletop: <date>
 
@@ -230,7 +230,7 @@ Verification-loop: ...
 
 **Incident log** (during):
 
-```
+```text
 Incident log — INC-YYYY-NNNN
 IC: <name> | Detection time: <UTC> | Severity: <SEV1-4>
 

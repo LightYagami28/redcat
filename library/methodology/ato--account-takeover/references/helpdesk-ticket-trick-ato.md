@@ -81,7 +81,7 @@ support inbox visible to attacker.
 
 ### Attack Flow — Method A
 
-```
+```text
 # GitLab email-in: incoming+namespace/project@gitlab.com
 # GitHub: notification reply addresses
 # Jira: project@company.atlassian.net

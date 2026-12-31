@@ -2,7 +2,7 @@
 
 ## Combined Log Format (Apache/Nginx)
 
-```
+```text
 <ip> <ident> <authuser> [<date>] "<method> <uri> <proto>" <status> <size> "<referer>" "<user-agent>"
 ```
 

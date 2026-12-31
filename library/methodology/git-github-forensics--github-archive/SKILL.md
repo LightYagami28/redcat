@@ -134,7 +134,7 @@ for row in results:
 
 **Expected Output (if PR exists)**:
 
-```
+```text
 2025-06-15 14:23:11 UTC: PR #123 - opened
   Title: Add new feature
 2025-06-20 09:45:22 UTC: PR #123 - closed
@@ -251,7 +251,7 @@ bq query --dry_run --use_legacy_sql=false 'YOUR_QUERY_HERE' 2>&1 | grep "bytes"
 
 **Example user confirmation**:
 
-```
+```text
 Query estimate: 120 GB ($0.75)
 Scanning: githubarchive.day.202506* (June 2025, 30 days)
 Reason: Cross-repository search for actor 'suspected-user'
@@ -773,7 +773,7 @@ ORDER BY created_at
 
 **Timeline Reconstruction**:
 
-```
+```text
 2025-07-13 19:41:44 UTC | CreateEvent | aws-toolkit-automation | tag 'stability'
 2025-07-13 20:30:24 UTC | PushEvent   | aws-toolkit-automation | commit references tag
 2025-07-14 08:15:33 UTC | DeleteEvent | aws-toolkit-automation | tag 'stability' deleted
@@ -910,7 +910,7 @@ else:
 
 **Expected Results if Legitimate Workflow**:
 
-```
+```text
 2025-07-13 20:30:15 UTC | WorkflowRunEvent | deploy-automation | requested
 2025-07-13 20:30:24 UTC | PushEvent        | aws-toolkit-automation | refs/heads/main
 2025-07-13 20:31:08 UTC | WorkflowRunEvent | deploy-automation | completed
@@ -918,7 +918,7 @@ else:
 
 **Expected Results if Direct API Abuse**:
 
-```
+```text
 2025-07-13 20:30:24 UTC | PushEvent | aws-toolkit-automation | refs/heads/main
 [NO WORKFLOW EVENTS IN ±10 MINUTE WINDOW]
 ```

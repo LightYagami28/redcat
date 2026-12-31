@@ -9,7 +9,7 @@
 
 ## CLI Interface
 
-```
+```bash
 python agent.py parse --phishlet office365.yaml
 python agent.py logs --file sessions.log
 python agent.py check
@@ -50,7 +50,7 @@ Includes FIDO2/WebAuthn MFA recommendations.
 
 ## Dependencies
 
-```
+```bash
 pip install pyyaml
 ```
 

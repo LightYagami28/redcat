@@ -52,7 +52,7 @@ Phase 6: Analysis & Reporting
 
 ## Workflow 2: Progressive Difficulty Model
 
-```
+```text
 Quarter 1: Easy to Detect
   +-- Generic greeting, spelling errors
   +-- Unrelated external domain
@@ -80,7 +80,7 @@ Quarter 4: Advanced
 
 ## Workflow 3: Automated Campaign via API
 
-```
+```text
 [Python Script] --> GoPhish API
   |
   +-- POST /api/smtp/ (create sending profile)
@@ -103,7 +103,7 @@ Quarter 4: Advanced
 
 ## Workflow 4: Post-Campaign Remediation
 
-```
+```text
 Campaign Results Available
   |
   v

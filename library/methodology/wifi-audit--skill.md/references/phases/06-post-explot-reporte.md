@@ -144,7 +144,7 @@ tshark -r /tmp/trafico_red.pcap \
 
 ### Portada
 
-```
+```text
 INFORME DE AUDITORIA WIFI — [CLIENTE]
 Clasificacion: CONFIDENCIAL
 Version: 1.0 | Fecha: [FECHA]
@@ -221,7 +221,7 @@ Plazo: 24 horas
 
 ## 7.5 Checklist de Cierre
 
-```
+```text
 [ ] Interfaz restaurada: airmon-ng stop wlan0mon
 [ ] NetworkManager reiniciado: systemctl start NetworkManager
 [ ] Capturas y evidencias cifradas (gpg)

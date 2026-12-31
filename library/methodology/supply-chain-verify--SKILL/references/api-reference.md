@@ -32,7 +32,7 @@ Sources:
 
 ### GitHub OIDC issuer (constant)
 
-```
+```text
 https://token.actions.githubusercontent.com
 ```
 

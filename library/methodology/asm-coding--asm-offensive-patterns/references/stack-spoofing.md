@@ -68,7 +68,7 @@ typedef struct {
 [             ] = JmpRbxGadget   <- RSP when CALL R15 fires
 [             + 8..] = syscall args
 
-```
+```text
 
 ### Assembly Sketch (Plan9)
 
@@ -88,7 +88,7 @@ MOVQ  JmpRbxGadget(CTX), 0(SP)
 CALL  R15                      ; R15 = syscall;ret gadget
 ; on return: RBX gadget -> fixup -> restores R12 -> RSP
 
-```
+```text
 
 ### Finding Return Addresses
 
@@ -114,7 +114,7 @@ Execution path:
 Unwind path (what .pdata metadata describes):
   AddRspX frame -> JmpRbx frame (PUSH_NONVOL RBP) -> SecondFrame (SET_FPREG) -> FirstFrame
 
-```
+```text
 
 The `AddRspX;RET` gadget appears to the unwinder as if it were called from `JmpRbx`,
 because it was placed where the unwinder's `RtlVirtualUnwind` expects `NextRetAddr`.
@@ -137,7 +137,7 @@ typedef struct {
 
 ### Stack Layout
 
-```
+```text
 [RSP+0]         = AddRspXGadget (return for syscall;ret)
 [RSP+AddRspXValue] ...skipped by AddRspX...
 [RSP+X]         = JmpRbxGadget (Eclipse-validated, return for AddRspX;RET)
@@ -157,7 +157,7 @@ typedef struct {
 Eclipse walks the fake stack and verifies that each return address is **preceded
 by a CALL instruction**:
 
-```
+```text
 *(ret_addr - 5) == 0xE8   (CALL rel32)
 *(ret_addr - 2) == 0xFF   (CALL r/m16|32|64 — indirect)
 ```
@@ -186,7 +186,7 @@ and overwrite the real call frames on the thread's existing stack.
 
 ### Steps
 
-```
+```text
 1. Set Dr0 = &ntdll!NtTargetFunction
 2. Configure Dr7: bit0=1 (local enable), bits 16-17 = 00 (execute breakpoint)
 3. Register VEH via AddVectoredExceptionHandler
@@ -224,7 +224,7 @@ This breaks EDR signature rules that match specific module sequences.
 
 ### How It Works
 
-```
+```text
 1. Identify a CALL [reg] gadget inside a rarely-monitored DLL
    (e.g. dsdmo.dll, dbghelp.dll, mshtml.dll)
    Gadget: CALL [RBX] or CALL [RDI] followed by code that returns normally
@@ -244,13 +244,13 @@ This breaks EDR signature rules that match specific module sequences.
 
 Elastic's call-stack detection rules look for:
 
-```
+```text
 process.thread.Ext.call_stack_summary:"unbacked|ntdll.dll|..."
 ```
 
 By inserting a signed module (via call gadget), the pattern changes to:
 
-```
+```text
 process.thread.Ext.call_stack_summary:"dsdmo.dll|ntdll.dll|..."
 ```
 

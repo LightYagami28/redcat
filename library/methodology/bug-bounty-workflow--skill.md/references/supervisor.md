@@ -142,7 +142,7 @@ site:hackerone.com/PROGRAM "KEYWORD"
 The title must contain: **vuln class + location + attacker role + impact +
 victim scope**.
 
-```
+```text
 FORMAT: [Bug Class] in [Exact Endpoint] allows [attacker] to [action] [victim]
 GOOD:   IDOR in /api/v2/bookings/{id} allows any authenticated user to read any traveler's passport data
 BAD:    IDOR vulnerability found
@@ -184,7 +184,7 @@ Must answer ALL of:
 
 ### Pattern 1: Missing Auth Header Returns Different Status
 
-```
+```http
 GET /api/admin/users → 401 (expected: auth required)
 GET /api/admin/users -H "Authorization: Bearer USER_TOKEN" → 200 (expected: user list)
 ```
@@ -194,7 +194,7 @@ finding, but 401 without token is correct behavior.
 
 ### Pattern 2: Parameter Reflection Without Execution
 
-```
+```http
 GET /search?q=<script>alert(1)</script> → Response contains: <script>alert(1)</script>
 ```
 
@@ -203,7 +203,7 @@ In a JSON string? In a header? Context matters.
 
 ### Pattern 3: CORS Reflects Origin Without Credentials
 
-```
+```text
 Origin: https://evil.com → Access-Control-Allow-Origin: https://evil.com
 ```
 
@@ -240,7 +240,7 @@ When a triager pushes back with a lower severity, use these counter-arguments:
 
 ## Triage Decision Tree (Quick Reference)
 
-```
+```text
 Finding received:
 │
 ├─ Is it confirmed with a real HTTP request?

@@ -110,7 +110,7 @@ generate URL with nonce + user ID. URL creates session that:
 
 ### Endpoint Pattern
 
-```
+```text
 https://target.example.com/donation/login/?nonce=xxxxxx&uid={USER_ID}
 ```
 
@@ -119,7 +119,7 @@ password/2FA.
 
 ### Exploit Steps
 
-```
+```text
 Step 1: Generate the login nonce
   1. Open the mobile app
   2. Navigate to a donation campaign (or any flow that hands off to the browser)
@@ -178,7 +178,7 @@ different victim's ID.
 
 **`session` cookie** (Flask signed):
 
-```
+```text
 eyJfZnJlc2giOmZhbHNlLCJfdXNlcl9pZCI6IjE3OCIsImNzcmZfdG9rZW4iOiIuLi4ifQ.SIGNATURE
 ```
 
@@ -186,7 +186,7 @@ Decoded: `{"_fresh":false,"_user_id":"178","csrf_token":"..."}`
 
 **`remember_token` cookie** (long-lived auth):
 
-```
+```text
 178|MAC{SECRET_KEY, user_id=178}
 ```
 
@@ -438,7 +438,7 @@ curl -b "session=<VALUE>" https://target.example.com/api/v3/resources
 
 ### Confirming Magic Link Persistence
 
-```
+```text
 1. Generate magic link / nonce URL
 2. Open in fresh private browser window — verify auth
 3. Change account password from another session

@@ -104,14 +104,14 @@ file only when the router names it. Nothing is auto-loaded into context.
 
 Two commands inside Claude Code:
 
-```
+```text
 /plugin marketplace add aels/redcat
 /plugin install redcat@redcat
 ```
 
 Then start it:
 
-```
+```text
 /skill redcat
 ```
 
@@ -121,7 +121,7 @@ you come back to a project.
 
 If you prefer a local copy:
 
-```
+```bash
 git clone https://github.com/aels/redcat.git
 cd redcat
 /plugin marketplace add .
@@ -130,7 +130,7 @@ cd redcat
 
 ### Hermes Agent (NousResearch)
 
-```
+```bash
 git clone https://github.com/aels/redcat.git ~/.hermes/plugins/redcat
 ```
 
@@ -157,7 +157,7 @@ export REDCAT_LIBRARY=~/.hermes/plugins/redcat/library
 Gemini CLI discovers skills in `~/.gemini/skills/` (user-wide) or
 `.gemini/skills/` (per project). One-time setup:
 
-```
+```bash
 git clone https://github.com/aels/redcat.git ~/.local/share/redcat
 mkdir -p ~/.gemini/skills
 ln -s ~/.local/share/redcat/skills/redcat ~/.gemini/skills/redcat
@@ -172,7 +172,7 @@ authorized test`.
 OpenCode reads skills from `~/.agents/skills/` (shared standard) and
 `~/.config/opencode/skills/`:
 
-```
+```bash
 git clone https://github.com/aels/redcat.git ~/.local/share/redcat
 mkdir -p ~/.config/opencode/skills
 ln -s ~/.local/share/redcat/skills/redcat ~/.config/opencode/skills/redcat
@@ -189,7 +189,7 @@ Optionally allow the skill in `opencode.json`:
 
 The skill is a plain folder of Markdown + Python. Generic install:
 
-```
+```bash
 git clone https://github.com/aels/redcat.git ~/.local/share/redcat
 mkdir -p ~/.agents/skills
 ln -s ~/.local/share/redcat/skills/redcat ~/.agents/skills/redcat
@@ -202,7 +202,7 @@ triggered from that file.
 
 ### Updating
 
-```
+```bash
 cd <where you cloned> && git pull
 ```
 
@@ -250,7 +250,7 @@ Panoramica di componenti, flusso di routing, gate del caso e controlli:
 
 ## Testing
 
-```
+```bash
 python3 skills/redcat/scripts/smoke.py .        # end-to-end smoke test
 python3 skills/redcat/scripts/verify_index.py .  # routing coherence + ranker data checks
 python3 skills/redcat/scripts/golden_rank.py .   # golden/property tests of ranker v2
@@ -267,7 +267,7 @@ library/INDEX.rank.json`
 
 ## Repository layout
 
-```
+```text
 .claude-plugin/          plugin + marketplace manifests
 hooks/hooks.json         SessionStart hook (reloads case blackboard)
 skills/redcat/

@@ -113,7 +113,7 @@ single transaction due to complexity.
 address. Observers can assume this new address belongs to the sender.
 
 **Example**:
-```
+```text
 Input: 5 BTC
 Output 1 (payment): 3 BTC
 Output 2 (change): 2 BTC → Likely sender's address
@@ -131,7 +131,7 @@ Output 2 (change): 2 BTC → Likely sender's address
 output is change.
 
 **Example**:
-```
+```text
 2 BTC → 4 BTC (output 1)
 3 BTC → 1 BTC (output 2)
 ```
@@ -189,7 +189,7 @@ between two parties.
 surveillance entities.
 
 **Example**:
-```
+```text
 Customer: 2 BTC → Merchant: 3 BTC
 Merchant: 5 BTC → Customer: 4 BTC
 ```
@@ -236,7 +236,7 @@ Gas measures computational effort needed to execute operations on Ethereum,
 priced in **gwei**.
 
 **Transaction Cost Formula**:
-```
+```text
 Total Cost = Gas Used × (Base Fee + Priority Fee)
 ```
 

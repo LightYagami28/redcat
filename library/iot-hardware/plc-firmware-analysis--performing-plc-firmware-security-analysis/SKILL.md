@@ -509,7 +509,7 @@ if __name__ == "__main__":
 
 ## Output Format
 
-```
+```text
 PLC Firmware Security Analysis Report
 =======================================
 Device: [PLC Model and Firmware Version]

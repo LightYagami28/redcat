@@ -18,7 +18,7 @@ What happened, and what did you expect instead?
 
 Minimal hint or command used:
 
-```
+```text
 ```
 
 ## Environment
@@ -32,7 +32,7 @@ Minimal hint or command used:
 
 Result of `smoke.py`, `verify_index.py`, `golden_rank.py` if relevant:
 
-```
+```text
 ```
 
 ## Safety

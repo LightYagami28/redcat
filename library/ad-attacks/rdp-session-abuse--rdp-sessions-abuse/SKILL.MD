@@ -55,7 +55,7 @@ net logons
 ```
 
 **Output example:**
-```
+```text
 Logged on users at \\localhost:
 EXT\super.admin
 ```

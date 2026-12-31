@@ -48,7 +48,7 @@ Step 6: Confirm account access — if succeeds, pre-hijacking via merge confirme
 
 ## Variant 2: Unexpired Session After Account Claim
 
-```
+```text
 Step 1: Register attacker@example.com — note session cookie
 Step 2: Keep session alive in Browser A
 Step 3: In Browser B, complete email verification as victim
@@ -60,7 +60,7 @@ Step 5: If persists without re-auth → unexpired session pre-hijacking confirme
 
 ## Variant 3: Trojan Identifier (Secondary Recovery Method)
 
-```
+```text
 Step 1: Register with victim's email
 Step 2: Before victim verifies, add attacker-controlled phone/recovery email
 Step 3: Trigger account verification as victim (from another browser)
@@ -72,7 +72,7 @@ Step 5: Confirm reset succeeds → trojan identifier viable
 
 ## Variant 4: Unexpired Email Change Token
 
-```
+```text
 Step 1: Create account with attacker@example.com
 Step 2: Request email change to victim@example.com — record change token from confirmation email
 Step 3: In second browser, sign up as victim@example.com via SSO
@@ -84,7 +84,7 @@ Step 5: Check whether token accepted and account state affected
 
 ## Variant 5: Non-Verifying Identity Provider
 
-```
+```text
 Step 1: Identify IdPs accepted by target that allow unverified email claims
 Step 2: Register at IdP with victim@example.com (no verification required)
 Step 3: Use IdP SSO to create account at target
@@ -107,7 +107,7 @@ Step 6: Test whether attacker's IdP credentials grant access to victim's account
 6. Attacker refreshes stale session → "reactivated" → access to new account
    holder's data
 
-```
+```text
 Step 1: Register with chosen username in Browser A — preserve cookies
 Step 2: Request account deletion
 Step 3: Verify Browser A shows 404 — confirm cookie still present
@@ -121,7 +121,7 @@ Step 6: Refresh Browser A — check if stale session resolves account data
 
 ## Variant 7: SSO Session Bound to Mutable Username
 
-```
+```text
 Step 1: Authenticate to downstream SSO service as User A — preserve session token
 Step 2: Change username on IdP
 Step 3: Confirm downstream service session still works (not invalidated)
@@ -195,7 +195,7 @@ Step 6: Attempt actions in stale session, compare data with User B's account
 3. Change `EmailAddress` param to victim's email
 4. Server provisions account with substituted email — no verification required
 
-```
+```text
 Step 1: Begin signup with attacker-controlled email
 Step 2: Intercept final provisioning request (distinct endpoint from form page)
 Step 3: Replace EmailAddress with victim@example.com

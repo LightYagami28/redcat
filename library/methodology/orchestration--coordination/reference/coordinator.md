@@ -81,7 +81,7 @@ and emit `status=BLOCKED` in PHASE3_SUMMARY.
 
 Final output. The orchestrator uses this to run /skill-update + Slack.
 
-```
+```text
 ## PHASE3_SUMMARY
 flags: [<flag-1>, <flag-2>, ...]            # if applicable
 status: SUCCESS | FAILED_partial | BLOCKED  # FAILED_partial only valid mid-engagement

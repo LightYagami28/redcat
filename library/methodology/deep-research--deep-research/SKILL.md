@@ -203,7 +203,7 @@ specialist briefs.
 Director dispatches deep-research when tech-fingerprint identifies unfamiliar
 tech:
 
-```
+```text
 Phase 1b → tech-fingerprint detects "FusionAuth v1.47"
 Phase 1c → director dispatches deep-research for "FusionAuth v1.47"
          → 5 parallel researchers return
@@ -220,7 +220,7 @@ Phase 1c → director dispatches deep-research for "FusionAuth v1.47"
 Intelligence-analyst can invoke deep-research during Pass 4 when identifying
 unfamiliar tech in traffic it's analyzing:
 
-```
+```text
 Pass 1-3 → Analyst observes unfamiliar technology indicators in headers/responses
 Pass 4   → Loads deep-research skill
          → Dispatches parallel researchers for the identified technology

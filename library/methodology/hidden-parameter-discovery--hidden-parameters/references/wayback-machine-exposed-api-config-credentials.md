@@ -49,7 +49,7 @@ python3 relative-url-extractor.py https://target.com/static/main.js
 
 ## Sub-Subdomain Pattern
 
-```
+```text
 https://win.vulnerable.redacted.com/api/v1/config
 https://app.vulnerable.redacted.com/api/v1/config
 https://admin.vulnerable.redacted.com/api/v1/config
@@ -59,7 +59,7 @@ https://admin.vulnerable.redacted.com/api/v1/config
 
 Single admin panel w/ app-switching → compromising one grants access to all:
 
-```
+```text
 Panel A → authenticates → redirect to Panel B/C/D... with same session
 ```
 

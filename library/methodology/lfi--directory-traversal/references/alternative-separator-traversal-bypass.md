@@ -154,7 +154,7 @@ Host: target.example.com
 
 ### Target Paths (Using `!`)
 
-```
+```text
 !/etc!/passwd
 !/etc!/shadow
 !/etc!/crontab

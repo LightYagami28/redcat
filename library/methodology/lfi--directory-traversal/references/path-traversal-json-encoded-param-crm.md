@@ -99,14 +99,14 @@ daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
 
 ## Validation and Impact
 
-```
+```text
 # Linux: grep "root:" in response body
 # Windows: grep "[extensions]" or "[fonts]" in response body
 ```
 
 High-value escalation targets:
 
-```
+```text
 /etc/shadow                         # password hashes
 /proc/self/environ                  # process environment — secrets
 /proc/self/cmdline

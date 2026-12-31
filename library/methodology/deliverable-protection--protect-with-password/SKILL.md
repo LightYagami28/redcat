@@ -16,7 +16,7 @@ never touched), AES-256 or nothing.
 
 ## Run it
 
-```
+```bash
 python3 tools/protect_with_password.py FILE [FILE ...] \
     [--password PW] [--length 24] [--out-dir DIR] \
     [--password-file PATH | --no-password-file]

@@ -195,7 +195,7 @@ references (when used for a specific IaC misconfig) verified against NVD.
 
 ## Output
 
-```
+```text
 IaC Security review — <scope>
 IaC types: <terraform | cfn | ansible | pulumi>
 Clouds in scope: <aws | gcp | azure | multi>

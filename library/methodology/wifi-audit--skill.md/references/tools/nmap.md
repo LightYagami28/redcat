@@ -14,7 +14,7 @@ nmap --script http-title [RANGO]/24             # titulos paneles web
 
 ## Flags
 
-```
+```text
 -sn    ping scan (no puertos)
 -sV    version detection
 -sC    default scripts

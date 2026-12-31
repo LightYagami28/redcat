@@ -113,7 +113,7 @@ Windows gMSAs provide automatic password management by Active Directory:
 
 ### Rotation Architecture
 
-```
+```sql
 Secrets Manager / Vault
         │
         ├── Rotation Trigger (schedule or on-demand)

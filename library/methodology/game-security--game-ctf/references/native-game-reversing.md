@@ -27,7 +27,7 @@ r2 -A game_binary
 
 Most common: game checks a value against a threshold at level complete.
 
-```
+```text
 Ghidra / r2:
   Find the "win" function via: symbol names, strings xrefs ("You Win", "Level Complete"), or
   the function that triggers flag display.
@@ -190,7 +190,7 @@ open('game_patched', 'wb').write(data)
 
 SDL and SFML games follow a standard event loop:
 
-```
+```text
 poll_events() → update_state() → render() → check_win()
 ```
 

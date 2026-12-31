@@ -73,7 +73,7 @@ Sparkplug B (Eclipse Foundation spec, used by Ignition / Cirrus Link / AVEVA /
 many DCS edge stacks) is the most important MQTT profile for OT work. Topic
 namespace is fixed:
 
-```
+```text
 spBv1.0/<group_id>/<message_type>/<edge_node_id>[/<device_id>]
 ```
 

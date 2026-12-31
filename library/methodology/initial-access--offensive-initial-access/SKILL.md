@@ -1673,7 +1673,7 @@ interception and modification:
 
 **Example 1: Public WiFi MitM:**
 
-```
+```text
 1. Victim connects to rogue WiFi access point
 2. Attacker intercepts HTTP traffic
 3. Inject malicious JavaScript into legitimate pages
@@ -1683,7 +1683,7 @@ interception and modification:
 
 **Example 2: DNS Hijacking Campaign:**
 
-```
+```text
 1. Compromise home router DNS settings
 2. Redirect banking.com to attacker's server
 3. Serve phishing page identical to legitimate site
@@ -1693,7 +1693,7 @@ interception and modification:
 
 **Example 3: BGP Hijacking:**
 
-```
+```text
 1. Announce more specific BGP routes for target IP range
 2. Internet routes traffic through attacker's network
 3. Intercept and modify TLS handshakes (requires cert compromise)

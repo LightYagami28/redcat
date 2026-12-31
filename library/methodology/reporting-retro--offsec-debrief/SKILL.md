@@ -129,7 +129,7 @@ For each phase of the successful attack:
 command --flags argument
 ```
 
-```
+```text
 Clearly formatted command output
 ```
 
@@ -233,7 +233,7 @@ MEMORY.md.
 
 When this skill is invoked:
 
-```
+```sql
 1. Pull attack history
    └─ Review conversation history and workspace files
 

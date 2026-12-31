@@ -45,7 +45,7 @@ terms.
 
 ### Purdue reference model (recap)
 
-```
+```text
 Level 5  Enterprise (ERP, SAP, internet-facing)
 Level 4  Site business (mail, file shares, AD)
 ─── IT/OT-DMZ ───  jump server, patch relay, historian replica

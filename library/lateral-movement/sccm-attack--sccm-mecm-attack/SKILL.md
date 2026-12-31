@@ -42,7 +42,7 @@ metadata:
 
 ## 决策树
 
-```
+```text
 [开始] 发现 SCCM 基础设施
     │
     ├─ 有域凭证？
@@ -182,7 +182,7 @@ SharpSCCM.exe local secrets wmi
 SharpDPAPI.exe SCCM
 ```
 
-```
+```text
 # mimikatz
 dpapi::sccm
 ```

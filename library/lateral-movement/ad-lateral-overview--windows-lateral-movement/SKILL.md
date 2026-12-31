@@ -301,7 +301,7 @@ start            # Start tunnel
 
 ## 10. LATERAL MOVEMENT DECISION TREE
 
-```
+```text
 Have credentials / hash — need to move laterally
 │
 ├── What credentials do you have?

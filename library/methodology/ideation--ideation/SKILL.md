@@ -24,7 +24,7 @@ invoked.**
 
 2. **Output text notification**:
 
-   ```
+   ```text
    Running the **WorkflowName** workflow in the **Ideation** skill to ACTION...
    ```
 
@@ -44,7 +44,7 @@ Route to appropriate workflow based on request.
 
 **When executing workflow, output this notification:**
 
-```
+```text
 Running the **WorkflowName** workflow in the **Ideation** skill to ACTION...
 ```
 
@@ -104,7 +104,7 @@ needed).
 
 **Example 1: Creative blog angle**
 
-```
+```text
 User: "think outside the box for this AI ethics post"
 -> Applies StandardDivergence workflow
 -> Generates 5 diverse angles internally (p<0.10 each)
@@ -113,7 +113,7 @@ User: "think outside the box for this AI ethics post"
 
 **Example 2: Product naming brainstorm**
 
-```
+```text
 User: "be creative - need names for this security tool"
 -> Applies MaxDivergence workflow
 -> Explores unusual metaphors, domains, wordplay
@@ -122,7 +122,7 @@ User: "be creative - need names for this security tool"
 
 **Example 3: Technical creativity**
 
-```
+```text
 User: "deep thinking this architecture problem"
 -> Invokes TechnicalDivergence workflow
 -> Uses extended thinking for mathematical/algorithmic creativity

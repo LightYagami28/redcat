@@ -131,7 +131,7 @@ For each relevant risk category:
 
 Use this structure for risk documentation:
 
-```
+```text
 ## Risk: [Risk Name]
 
 **Framework:** [OWASP/SAIF/ATLAS/LLMJacking]

@@ -69,14 +69,14 @@ This is the canonical structure each finding follows:
 
 **Step 2:** <action>
 
-```
+```text
 <response excerpt>
 ```
 
 **Screenshot:**
 ![F##_descriptive_name](screenshots/F##_descriptive_name.png)
 
-```
+```text
 
 ---
 
@@ -172,7 +172,7 @@ Each finding MUST have reproducible steps. The PoC section is what proves the fi
 
 8. Appendices (raw output, screenshots index, full target list)
 
-```
+```python
 
 ---
 
@@ -204,7 +204,7 @@ print(f'Headings: {sum(1 for p in d.paragraphs if p.style.name.startswith(\"Head
 
 ### Image filename convention
 
-```
+```text
 screenshots/F<NN>_<descriptive>.png
 
 Examples:
@@ -301,7 +301,7 @@ often matters more than the findings themselves.
 
 Maintain reusable boilerplate in:
 
-```
+```text
 ~/.claude/skills/redteam-report-template/templates/
     executive_summary.md      # Reusable exec summary skeleton
     methodology.md            # Standard methodology section

@@ -141,7 +141,7 @@ Key columns to review:
 
 Filter for suspicious indicators:
 
-```
+```text
 # In Timeline Explorer, apply these filters:
 
 # 1. Find unsigned executables (potentially malicious)
@@ -187,7 +187,7 @@ foreach ($hash in Get-Content "D:\Evidence\Output\extracted_hashes.txt") {
 
 Review the `ProgramEntries.csv` for software the attacker may have installed:
 
-```
+```text
 Key columns in ProgramEntries:
 - ProgramName        : Display name of installed application
 - ProgramVersion     : Version string
@@ -210,7 +210,7 @@ Look for:
 
 Review the `DriverBinaries.csv` for suspicious loaded drivers:
 
-```
+```text
 Key columns in DriverBinaries:
 - DriverName         : Name of the driver
 - DriverInBox        : Whether it shipped with Windows (false = third-party)

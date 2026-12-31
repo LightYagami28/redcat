@@ -52,7 +52,7 @@ User clicks "Report Phishing" button
 
 ## Workflow 2: SOC Analyst Escalation
 
-```
+```text
 SOAR classifies report as SUSPICIOUS
   |
   v

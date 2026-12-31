@@ -377,7 +377,7 @@ func (r *RecycledGate) Dispatch(hash uint64, args ...uintptr) uint32 {
 
 All three languages follow the same logic:
 
-```
+```text
 1. GetNtdllBase() via PEB walk (TEB[0x60] → PEB → Ldr → InMemoryOrder[1])
 2. ParseExports(base, filter="Zw*")
 3. Sort by RVA ascending

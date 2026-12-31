@@ -326,7 +326,7 @@ authorized_keys for attacker access.
 
 ## Output Format
 
-```
+```sql
 Linux Forensics Summary:
   System: webserver01 (Ubuntu 22.04 LTS)
   Hostname: webserver01.corp.local

@@ -18,7 +18,7 @@ bully wlan0mon -b [BSSID] -c 6 -v 3
 
 ## Flags
 
-```
+```text
 -b [BSSID]   AP objetivo
 -d           Pixie Dust
 -L           ignorar WPS lock

@@ -23,7 +23,7 @@
 
 **数字型 vs 字符型判断:**
 
-```
+```text
 ?id=1 AND 1=1      # 正常 → 数字型
 ?id=1' AND '1'='1  # 正常 → 字符型(单引号)
 ?id=1" AND "1"="1  # 正常 → 字符型(双引号)
@@ -31,7 +31,7 @@
 
 ### 1.2 HTTP 参数位置检测
 
-```
+```text
 GET参数:    ?id=1'             → URL编码: %27
 POST body:  username=admin'    → Content-Type: x-www-form-urlencoded
 Cookie:     Cookie: uid=1'     → 常有惊喜

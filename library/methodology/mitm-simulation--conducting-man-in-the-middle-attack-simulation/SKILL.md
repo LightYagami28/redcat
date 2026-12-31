@@ -301,7 +301,7 @@ and is accessed by workstations on the 10.10.1.0/24 VLAN.
 
 ## Output Format
 
-```
+```text
 ## MITM Simulation Report
 
 **Test ID**: MITM-2024-001

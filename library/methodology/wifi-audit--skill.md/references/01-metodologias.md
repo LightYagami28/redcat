@@ -63,7 +63,7 @@ Adaptado a WiFi:
 
 ## Flujo de Trabajo Completo
 
-```
+```text
 FASE 0: PRE-ENGAGEMENT
   ├── Firma autorizacion y RoE
   ├── Definicion alcance (SSIDs, BSSIDs, area)
@@ -110,7 +110,7 @@ FASE 6: REPORTE
 
 ## Arbol de Decision — Metodologia a Aplicar
 
-```
+```text
 ¿Entorno?
 ├── PYME / domestico
 │   └── OWISAM Top 10 + SANS basico

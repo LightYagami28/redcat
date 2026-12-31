@@ -147,7 +147,7 @@ flowchart TD
 
 ## Output Format
 
-```
+```text
 Bug Bounty Report: Privilege Escalation via LLM JSON Schema Manipulation
 ========================================================================
 Vulnerability: Overreliance / Improper Output Handling (OWASP LLM02:2023)

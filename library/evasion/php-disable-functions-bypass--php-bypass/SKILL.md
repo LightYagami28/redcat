@@ -47,7 +47,7 @@ echo "error_log: " . (function_exists('error_log') ? 'YES' : 'NO') . "\n";
 
 ## Phase 1: disable_functions 绕过决策树
 
-```
+```text
 putenv() 可用？
 ├─ YES → mail()/error_log() 可用？
 │   ├─ YES → 方法 A: LD_PRELOAD 劫持（最稳定，首选）

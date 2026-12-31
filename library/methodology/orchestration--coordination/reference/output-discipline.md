@@ -94,7 +94,7 @@ verified deliverable archive
 (never empty globs) from the
 clean tree and gated on `unzip -l` (exists ∧ non-empty ∧ entry count):
 
-```
+```text
 <report_id>_deliverable.zip
 ├── reports/     # report_data.json (the canonical JSON) + the final PDF (or custom render) + summary.md
 ├── input/       # the ingested engagement inputs

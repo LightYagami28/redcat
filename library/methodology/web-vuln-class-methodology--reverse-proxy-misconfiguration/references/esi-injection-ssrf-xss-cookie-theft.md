@@ -102,7 +102,7 @@ Cookie: session=abc123; csrf_token=xyz789; __Host-auth=secret
 
 Other variables:
 
-```
+```text
 $(HTTP_HOST), $(HTTP_REFERER), $(HTTP_USER_AGENT), $(QUERY_STRING{paramName})
 ```
 

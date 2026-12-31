@@ -233,7 +233,7 @@ employees and a primary domain of techcorp.io.
 
 ## Output Format
 
-```
+```text
 ## External Reconnaissance Report - TechCorp.io
 
 ### Attack Surface Summary

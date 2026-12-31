@@ -96,7 +96,7 @@ Rate-limit → not an egress-IP problem (back off / reduce request rate).
 
 `mullvad relay list` output is hierarchical (3-level indent):
 
-```
+```text
 Country (cc)
  City (city-code) @ lat°N, lon°W
   hostname-format (ipv4, ipv6) - hosted by Provider (rented|owned)
@@ -137,7 +137,7 @@ needed. Probing `api.ipify.org` or similar would be out-of-scope under
 
 ## State transitions
 
-```
+```text
 disconnected → connecting → connected → disconnecting → disconnected
                     ↘           ↓             ↓
                      error ←────┘             error

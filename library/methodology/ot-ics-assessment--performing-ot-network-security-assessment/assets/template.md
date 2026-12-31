@@ -94,7 +94,7 @@ overall risk rating. Written for C-level and operations management audience.]
 
 ### 4.1 Finding Template
 
-```
+```text
 Finding ID: OT-[NNN]
 Severity: [Critical / High / Medium / Low]
 Title: [Finding Title]

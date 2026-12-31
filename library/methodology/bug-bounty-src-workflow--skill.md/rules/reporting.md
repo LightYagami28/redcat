@@ -50,7 +50,7 @@ Use the CVSS 3.1 formula. Common scoring:
 
 These are always N/A. Never submit them standalone:
 
-```
+```text
 Missing headers (CSP, HSTS, X-Frame-Options)
 GraphQL introspection alone
 Self-XSS
@@ -104,7 +104,7 @@ Structure:
 
 ## 10. ESCALATION LANGUAGE (WHEN PAYOUT IS DOWNGRADED)
 
-```
+```text
 "This requires only a free account — no special privileges."
 "The data includes [PII type], subject to GDPR/CCPA requirements."
 "An attacker can automate this — all [N] records in minutes."
@@ -121,13 +121,13 @@ If A and B are independent bugs (different endpoints, different impact):
 
 ## 12. TITLE FORMULA — NEVER DEVIATE
 
-```
+```text
 [Bug Class] in [Exact Endpoint/Feature] allows [attacker role] to [impact] [scope]
 ```
 
 Examples:
 
-```
+```text
 IDOR in /api/v2/invoices/{id} allows authenticated user to read any customer's invoice
 Missing auth on POST /api/admin/users allows unauthenticated creation of admin accounts
 Stored XSS in profile bio field executes in admin panel — privilege escalation possible
@@ -135,7 +135,7 @@ Stored XSS in profile bio field executes in admin panel — privilege escalation
 
 Bad (never use):
 
-```
+```text
 IDOR vulnerability found
 Security issue in API
 XSS in user input

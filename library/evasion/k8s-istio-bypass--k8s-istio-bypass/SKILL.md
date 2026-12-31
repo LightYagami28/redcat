@@ -19,7 +19,7 @@ Istio 通过 Envoy sidecar 实现流量管理和安全策略。但 Istio 的架�
 Istio 的 iptables 规则把 UID 1337 的出站流量排除在拦截范围之外（否则 Envoy
 自身的出站流量也会被拦截形成死循环）。这个设计决定意味着：
 
-```
+```text
 正常流量:  Pod → iptables → Envoy (策略检查) → 目标
 UID 1337: Pod → iptables → (跳过 Envoy) → 直接到达目标
 ```

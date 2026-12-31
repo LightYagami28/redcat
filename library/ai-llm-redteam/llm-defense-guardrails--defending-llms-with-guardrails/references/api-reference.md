@@ -50,7 +50,7 @@ last turn `assistant` = response classification.
 
 ### Config structure
 
-```
+```text
 config/
   config.yml      # models, rails, prompts
   *.co            # Colang flows (dialog/input/output rails)

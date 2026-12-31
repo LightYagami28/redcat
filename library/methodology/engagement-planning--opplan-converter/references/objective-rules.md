@@ -20,7 +20,7 @@ iteration. If you're unsure, it's too big — split it.
 
 Objectives are ordered by phase, then by dependency within each phase:
 
-```
+```text
 recon (priority 1-N)
   → passive before active
   → DNS before port scan

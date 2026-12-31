@@ -52,7 +52,7 @@ with next container context's fields at `0x00`–`0x28`.
    `nt!XmXchgOp` (arb write via controlled `rcx` struct)
 8. Overwrite `_EPROCESS.Token` or set `_KTHREAD.PreviousMode = 0`
 
-```
+```text
 BLF crafting layout:
 
 [_CLFS_BASE_RECORD_HEADER]

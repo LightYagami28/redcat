@@ -183,7 +183,7 @@ Review the analysis results and:
 
 When analyzing a macro, structure your findings as:
 
-```
+```text
 ## Macro Analysis Report
 
 ### Document Info

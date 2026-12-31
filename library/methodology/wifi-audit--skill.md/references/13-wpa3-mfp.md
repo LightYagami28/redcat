@@ -63,7 +63,7 @@ PWE (Password Element):
 El vector mas practico en 2025-2026. Muchas redes usan WPA2/WPA3 Transition Mode
 para compatibilidad:
 
-```
+```text
 AP anuncia: WPA2-PSK + WPA3-SAE (transition)
   → Cliente WPA3 puede ser forzado a conectar via WPA2
   → Capturar handshake WPA2 normal → crackeo offline clasico
@@ -159,7 +159,7 @@ Deauthentication
 Countermeasures](https://papers.mathyvanhoef.com/wisec2022.pdf). PoC:
 [github.com/domienschepers/wifi-deauthentication](https://github.com/domienschepers/wifi-deauthentication)
 
-```
+```text
 ¿Deauth bloqueado por PMF?
 ├── Opcion 1: PMKID clientless (NO necesita deauth)
 │   → hcxdumptool captura PMKID sin enviar deauths
@@ -246,7 +246,7 @@ soportan. Cuando se encuentre, documentar como hallazgo positivo en el informe.
 
 ## Resumen Practico: Flujo de Ataque WPA3
 
-```
+```text
 1. ¿Es WPA3-only o Transition Mode?
    ├── Transition Mode → downgrade a WPA2 → ataque clasico
    └── WPA3-only → continuar

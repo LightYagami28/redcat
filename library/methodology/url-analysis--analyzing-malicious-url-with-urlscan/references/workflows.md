@@ -39,7 +39,7 @@ Suspicious URL received (from user report / email gateway / SIEM)
 
 ## Workflow 2: Bulk URL Analysis
 
-```
+```text
 URL list from email gateway / threat feed
   |
   v
@@ -68,7 +68,7 @@ URL list from email gateway / threat feed
 
 ## Workflow 3: IOC Extraction and Enrichment
 
-```
+```text
 URLScan result available
   |
   v

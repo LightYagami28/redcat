@@ -71,7 +71,7 @@ chipsec_main -i -n -m tools.uefi.scan_blocked -a <firmware.bin>
 
 **Example Output (Threat Found):**
 
-```
+```text
 [!] match 'ThinkPwn.SystemSmmRuntimeRt'
     GUID  : {7c79ac8c-5e6c-4e3d-ba6f-c260ee7c172e}
 [!] found EFI binary matching 'ThinkPwn'
@@ -132,7 +132,7 @@ chipsec_util -i -n uefi decode <firmware.bin>
 
 **Creates output directory containing:**
 
-```
+```text
 firmware.bin.dir/
 ├── firmware_volumes/     # Extracted FV regions
 ├── efi_files/           # Individual EFI binaries
@@ -150,7 +150,7 @@ chipsec_util -i -n uefi decode <firmware.bin>
 
 **NVRAM output location:**
 
-```
+```text
 firmware.bin.dir/
 ├── nvram_.nvram.lst          # List of NVRAM variables
 ├── nvram/                    # Extracted variable files (if present)
@@ -350,7 +350,7 @@ cat "$IOT_FIRMWARE.dir/nvram_.nvram.lst" 2>/dev/null
 
 When `scan_blocked` finds a match:
 
-```
+```text
 [!] match 'ThinkPwn.SystemSmmRuntimeRt'
     GUID  : {7c79ac8c-5e6c-4e3d-ba6f-c260ee7c172e}
     regexp: bytes '...' at offset 1184h
@@ -396,7 +396,7 @@ done
 
 ### Permission Denied on Logs
 
-```
+```text
 PermissionError: [Errno 13] Permission denied: '.../site-packages/logs/...'
 ```
 
@@ -411,7 +411,7 @@ sudo chmod 777 "$CHIPSEC_DIR/logs"
 
 ### Module Not Found
 
-```
+```text
 ERROR: No module named 'chipsec.modules.tools.uefi.scan_blocked'
 ```
 
@@ -424,7 +424,7 @@ pip install --upgrade chipsec
 
 ### Invalid Firmware Format
 
-```
+```text
 [CHIPSEC] Found 0 EFI executables in UEFI firmware image
 ```
 
@@ -443,7 +443,7 @@ binwalk firmware.bin
 
 ### Platform Required for spidesc
 
-```
+```text
 ERROR: This module requires a configuration to be loaded.
 ```
 

@@ -13,7 +13,7 @@ No arguments. Operates on `findings.final.jsonl` in the most recent engagement.
 
 Read `findings.final.jsonl`. Count by severity. Print a summary:
 
-```
+```text
 📋 Review — <engagement-slug>
 
   Critical:  X
@@ -41,7 +41,7 @@ Ready when you are.
 
 For each finding, present in this format:
 
-```
+```text
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 F001 · Critical · any-any-broadness · rule "allow-any-any"
 
@@ -92,7 +92,7 @@ Ask the operator their auditor email/handle ONCE per session and reuse it.
 
 When the operator says `done` OR every finding has a decision, print:
 
-```
+```text
 ✅ Review complete.
   Approved:         N
   Request changes:  M

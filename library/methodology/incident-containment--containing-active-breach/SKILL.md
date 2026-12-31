@@ -79,7 +79,7 @@ partial containment that alerts the adversary:
 - Determine C2 channels (beacon intervals, domains, IPs, protocols)
 - Assess whether the adversary has domain admin or equivalent privileges
 
-```
+```text
 Containment Scope Assessment:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Compromised Hosts:     5 (WKSTN-042, WKSTN-087, SRV-FILE01, SRV-DC02, WKSTN-103)
@@ -152,7 +152,7 @@ Confirm that containment measures have stopped adversary operations:
 - Confirm that compromised credentials produce authentication failures
 - Review SIEM for any new alerts matching the adversary's known TTPs
 
-```
+```text
 Containment Validation Checklist:
 [x] C2 beacon traffic ceased from all known compromised hosts
 [x] Disabled accounts producing expected 4625 failure events (no new successes)
@@ -241,7 +241,7 @@ ransomware is spreading via SMB using a compromised domain service account.
 
 ## Output Format
 
-```
+```text
 CONTAINMENT STATUS REPORT
 =========================
 Incident:        INC-2025-1547

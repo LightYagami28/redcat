@@ -93,7 +93,7 @@ python scripts/tls_auditor.py --host mail.example.com --port 993 --grade
 
 **TLS Vulnerability Checklist:**
 
-```
+```text
 [ ] Heartbleed (CVE-2014-0160): openssl s_client + heartbleed test
 [ ] POODLE: SSLv3 enabled?
 [ ] BEAST: TLS 1.0 + CBC cipher?
@@ -193,7 +193,7 @@ openssl dhparam -out /etc/nginx/dhparam.pem 4096
 
 **Password Hash Security Assessment:**
 
-```
+```text
 bcrypt:
   $2b$10$... → cost factor 10 → ~100ms/hash → ACCEPTABLE
   $2b$12$... → cost factor 12 → ~400ms/hash → GOOD
@@ -288,7 +288,7 @@ ph.verify(hashed, password)  # Verify with timing-safe comparison
 
 **Code Review Checklist:**
 
-```
+```text
 Encryption:
 [ ] No hardcoded keys (check for key = b"...", SECRET_KEY = "...", etc.)
 [ ] No ECB mode (MODE_ECB, "AES/ECB/PKCS5Padding")

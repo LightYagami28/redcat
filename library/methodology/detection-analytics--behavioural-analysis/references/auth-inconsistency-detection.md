@@ -30,7 +30,7 @@ req.host.eq:"TARGET" AND req.path.regex:"/(auth|login|signin)(/|$)" AND resp.cod
 
 For each auth path group, build response profile:
 
-```
+```powershell
 Path: POST /api/auth/login
   Request 42: 200, 1.8KB, 340ms, Set-Cookie: session=abc123
   Request 67: 401, 0.2KB, 45ms, no Set-Cookie
@@ -75,7 +75,7 @@ responses enables enumeration.
 
 ## Output Format
 
-```
+```text
 ### Anomaly: [Title]
 - Type: AUTH_INCONSISTENCY
 - Path: [method + path]

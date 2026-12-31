@@ -28,7 +28,7 @@ metadata:
 
 ## 6 步决策流程
 
-```
+```text
 Phase 1: 识别 C2 组件
 ├─ 找到 implant/beacon/agent 目录
 └─ 识别语言（C/Go/Rust/Python）

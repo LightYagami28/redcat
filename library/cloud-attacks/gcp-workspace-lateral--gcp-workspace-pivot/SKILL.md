@@ -36,7 +36,7 @@ Suite），就可能从云基础设施穿越到企业办公系统——直接访
 Domain-Wide Delegation 是 Google Workspace 的一项功能，允许 GCP Service Account 代表
 Workspace 域内的任意用户访问 Google API。其工作流程：
 
-```
+```text
 1. Service Account 使用私钥签署 JWT（声明要冒充的用户和请求的 OAuth scope）
 2. JWT 发送到 Google OAuth 2.0 服务，请求 Access Token
 3. Google 验证 DWD 配置后返回 Access Token（代表目标用户）
@@ -186,7 +186,7 @@ for scope in SCOPE_LIST:
 
 ## 决策树：GCP 权限 → Workspace 穿越路径
 
-```
+```text
 当前 GCP 权限级别？
 ├─ 拥有 SA 私钥文件
 │   ├─ SA 已配置 DWD → 直接生成委托令牌冒充任意用户

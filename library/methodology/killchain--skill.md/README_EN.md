@@ -38,7 +38,7 @@ git clone https://github.com/Arenbai/SecSkills.git .claude/skills/secskills
 
 Just say this in Claude Code:
 
-```
+```text
 Penetration test https://target.com
 ```
 
@@ -54,7 +54,7 @@ executes the full pentest workflow.
 
 ## 📋 Architecture
 
-```
+```text
 SecSkills/
 ├── CLAUDE.md             # Standalone prompt (use directly as project .claude/CLAUDE.md)
 ├── SKILL.md              # Core skill file (workflow + navigation index)
@@ -119,7 +119,7 @@ SecSkills/
 
 ## 🖥️ Interaction Flow
 
-```
+```sql
 User: /secskills
 Claude: (Ready, no popup)
 

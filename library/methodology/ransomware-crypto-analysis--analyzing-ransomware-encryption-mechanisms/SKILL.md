@@ -129,7 +129,7 @@ Custom algorithm:          Often contains implementation flaws
 
 Reverse engineer how encryption keys are generated and stored:
 
-```
+```text
 Key Management Patterns in Ransomware:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 1. STRONG (no recovery possible without key):
@@ -278,7 +278,7 @@ def xor_key_recovery(encrypted_file, known_plaintext):
 
 Compile findings into a structured report:
 
-```
+```text
 Analysis should document:
 - Algorithm identified (AES, RSA, ChaCha20, custom)
 - Key size and mode of operation (CBC, CTR, ECB, GCM)
@@ -351,7 +351,7 @@ before making a recovery decision.
 
 ## Output Format
 
-```
+```text
 RANSOMWARE ENCRYPTION ANALYSIS
 ================================
 Sample:           lockbit3.exe

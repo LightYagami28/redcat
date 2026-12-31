@@ -23,13 +23,13 @@ HTTP Upgrade请求走私
 
 ## 4. 跨站点WebSocket
 
-```
+```text
 Origin: attacker.com
 ```
 
 ## 5. 消息注入
 
-```
+```text
 WebSocket消息注入
 ```
 

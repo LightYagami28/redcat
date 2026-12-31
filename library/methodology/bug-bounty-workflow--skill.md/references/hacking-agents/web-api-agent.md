@@ -243,7 +243,7 @@ output.
 
 Add to all FINDINGs:
 
-```
+```text
 endpoint: <method + path, e.g., POST /api/v1/users/{id}>
 parameter: <vulnerable parameter or header>
 request: |

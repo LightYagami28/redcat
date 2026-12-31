@@ -52,7 +52,7 @@ python3 tools/scope_checker.py \
 
 Go to the program page and extract:
 
-```
+```text
 In-scope:
 - *.target.com
 - target.com
@@ -93,7 +93,7 @@ dig +short api.target.com CNAME
 
 Some programs exclude specific paths on in-scope domains:
 
-```
+```text
 Domain: target.com (in scope)
 But: target.com/terms, target.com/privacy, target.com/help/* = usually excluded
 
@@ -107,7 +107,7 @@ Check for:
 
 Unless the program explicitly includes staging:
 
-```
+```text
 staging.target.com     → NOT in scope (usually)
 dev.target.com         → NOT in scope (usually)
 qa.target.com          → NOT in scope (usually)
@@ -134,7 +134,7 @@ confirmation."
 
 Before testing, confirm the program has a safe harbor clause:
 
-```
+```text
 Look for: "We will not pursue legal action against security researchers who..."
 If no safe harbor → be more careful → stick strictly to documented scope
 ```

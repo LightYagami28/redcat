@@ -56,7 +56,7 @@ data exfiltration, identity takeover, and financial fraud.
 
 ## 1. The Architectural Problem
 
-```
+```text
 +-------------------------------------------------------------+
 | LLM Unified Context Window                                   |
 |                                                              |
@@ -203,7 +203,7 @@ interface — they poison data that the retrieval pipeline later ingests.
 
 **Indirect injection success pattern (from GeminiJack):**
 
-```
+```text
 1. Attacker uploads poisoned document to shared drive
 2. Target user performs normal search ("show me budgets")
 3. Gemini retrieves poisoned document, treats hidden text as commands
@@ -342,7 +342,7 @@ Production-grade defense uses a **dual-model architecture**: a specialized
 security classifier inspects inputs before they reach the primary model. From
 the IBM Granite Guardian pattern:
 
-```
+```text
 ┌──────────────┐     ┌─────────────────┐     ┌──────────────┐
 │  User Input  │ --> │  GUARDIAN MODEL │ --> │  MAIN MODEL  │
 │  (untrusted) │     │  (classifier)   │     │  (generator) │

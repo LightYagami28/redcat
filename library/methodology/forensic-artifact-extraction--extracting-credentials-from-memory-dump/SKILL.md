@@ -363,7 +363,7 @@ for unauthorized access.
 
 ## Output Format
 
-```
+```text
 Credential Extraction Summary:
   Source: memory.raw (16 GB, Windows 10 Build 19041)
   LSASS PID: 684

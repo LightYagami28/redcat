@@ -2,7 +2,7 @@
 
 ## Workflow 1: Collection and Analysis
 
-```
+```text
 [Intelligence Sources] --> [Data Collection] --> [Analysis] --> [Reporting]
         |                        |                   |               |
         v                        v                   v               v
@@ -21,7 +21,7 @@
 
 ## Workflow 2: Continuous Monitoring
 
-```
+```sql
 [Watchlist] --> [Automated Monitoring] --> [Change Detection] --> [Alert/Update]
 ```
 

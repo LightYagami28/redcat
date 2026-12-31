@@ -12,7 +12,7 @@
 
 ## 1. 目录遍历 vs 文件包含 区别
 
-```
+```text
 目录遍历 (Directory Traversal / Path Traversal):
   → 读取文件内容 (不执行代码)
   → /etc/passwd, web.config, 源码文件

@@ -253,7 +253,7 @@ compromise.
 
 ## Output Format
 
-```
+```text
 ## Finding: Sudo Misconfiguration Allowing Root Escalation via find
 
 **ID**: PRIV-001

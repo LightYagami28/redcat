@@ -80,7 +80,7 @@
 
 ## Decision Tree: Initial Access Vector Selection
 
-```
+```sql
 START: Select Initial Access Vector
 │
 ├── Is phishing in scope?

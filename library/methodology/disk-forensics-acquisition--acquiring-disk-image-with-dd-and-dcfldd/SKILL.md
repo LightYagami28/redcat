@@ -247,7 +247,7 @@ unreadable in the error log.
 
 ## Output Format
 
-```
+```text
 Acquisition Summary:
   Source:       /dev/sdb (500GB Western Digital WD5000AAKX)
   Destination:  /cases/case-2024-001/images/evidence.dd

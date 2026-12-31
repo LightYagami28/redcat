@@ -136,7 +136,7 @@ captured evidence:
 echo -n "/pt-dynamic-analyze <engagement-id>" | pbcopy 2>/dev/null || echo -n "/pt-dynamic-analyze <engagement-id>" | clip.exe 2>/dev/null || echo -n "/pt-dynamic-analyze <engagement-id>" | xclip -selection clipboard 2>/dev/null || true
 ```
 
-```
+```text
 ✓ executed: <n> captured · blocked: <b> (over-policy:<p> unavailable:<u> needs-args:<a> out-of-scope:<s>) · confirm-gated: <g>
 
 Next step:

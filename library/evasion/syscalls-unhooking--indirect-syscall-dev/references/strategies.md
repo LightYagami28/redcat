@@ -20,7 +20,7 @@ Read on demand; the main SKILL covers the decision tree.
 
 Clean (unhooked) `NtAllocateVirtualMemory` stub on Windows 10 19041+:
 
-```
+```text
 4C 8B D1                mov     r10, rcx
 B8 18 00 00 00          mov     eax, 18h        ; SSN = 0x18
 F6 04 25 08 03 FE 7F 01 test    byte [0x7FFE0308], 1
@@ -37,7 +37,7 @@ the `jnz` is not taken → `syscall` executes.
 
 **Hook patterns you will see**:
 
-```
+```text
 E9 <rel32>          ; Defender, CrowdStrike: 5-byte JMP at byte 0
 90 90 90 E9 ...     ; Some EDRs: NOP sled before JMP
 48 FF 25 <rip+0>    ; 6-byte RIP-relative indirect JMP
@@ -104,7 +104,7 @@ no neighbor is clean. Halo's degenerates to `(uint32_t)-1`.
 Extends Halo's with multi-pattern recognition. Recognizes the most common 4-byte
 hook prologues in addition to the clean `4C 8B D1 B8`:
 
-```
+```text
 E9 ?? ?? ?? ??     → JMP rel32 → attempt to follow and read SSN at destination
 FF 25 ?? ?? ?? ??  → indirect JMP → dereference and continue
 ```

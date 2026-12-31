@@ -133,7 +133,7 @@ done
 
 ## Output Esperado
 
-```
+```text
 /audit/[fecha]/[cliente]/reconocimiento/
 ├── airodump_scan.cap
 ├── airodump_scan.csv

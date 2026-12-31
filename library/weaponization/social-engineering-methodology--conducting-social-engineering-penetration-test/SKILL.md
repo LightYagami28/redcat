@@ -222,7 +222,7 @@ IT Security Team
 
 **Template 2 — Finance Invoice:**
 
-```
+```text
 Subject: Invoice #INV-2025-4821 - Approval Required
 From: Accounts Payable <ap@targetcorp-secure.com>
 
@@ -241,7 +241,7 @@ Accounts Payable
 
 ### Call Script Template
 
-```
+```text
 Pretext: IT Help Desk calling about suspicious login
 
 Caller: "Hi, this is [Name] from the IT Help Desk. Am I speaking with [Target Name]?"
@@ -282,7 +282,7 @@ If you notice any further issues, please call the help desk at [real number]."
 
 ### Physical Pretexting Scenarios
 
-```
+```text
 Scenario 1: Delivery Person
 - Arrive with package labeled for executive
 - Request access to deliver personally
@@ -312,7 +312,7 @@ Evidence Collection:
 
 ### Campaign Results Dashboard
 
-```
+```text
 Phishing Campaign Results:
 ├── Emails Sent: 200
 ├── Emails Delivered: 195 (97.5%)

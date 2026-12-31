@@ -606,7 +606,7 @@ combining a valid barcode with a malicious Code128 barcode:
 2. **Create injection barcode:** Generate Code128 barcode containing shell
    metacharacters:
 
-   ```
+   ```text
    test", "node": "hi'; cat /flag > /tmp/out; #
    ```
 

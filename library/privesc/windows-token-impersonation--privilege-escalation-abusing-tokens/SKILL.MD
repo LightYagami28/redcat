@@ -139,7 +139,7 @@ Powerful privilege for token impersonation, even without SeImpersonatePrivilege.
 Allows loading/unloading device drivers via registry entries.
 
 **Registry Path:**
-```
+```text
 \Registry\User\<RID>\System\CurrentControlSet\Services\DriverName
 ```
 
@@ -166,7 +166,7 @@ icacls 'C:\some\file.txt' /grant <your_username>:F
 ```
 
 **Target Files:**
-```
+```text
 %WINDIR%\repair\sam
 %WINDIR%\repair\system
 %WINDIR%\repair\software

@@ -44,7 +44,7 @@ Rotation Scheduler (cron/secrets manager)
 
 ## Emergency Rotation Workflow (Credential Compromise)
 
-```
+```sql
 Credential compromise detected
     │
     ├── IMMEDIATE (within 15 minutes):
@@ -68,7 +68,7 @@ Credential compromise detected
 
 ## gMSA Migration Workflow
 
-```
+```sql
 Identify service accounts eligible for gMSA migration
     │
     ├── For each eligible service account:

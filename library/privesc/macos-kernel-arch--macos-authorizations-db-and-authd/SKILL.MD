@@ -147,7 +147,7 @@ security authorizationdb read system.privilege.admin
 
 Create a structured report:
 
-```
+```text
 ## Authorization Audit Findings
 
 ### High-Risk Rules

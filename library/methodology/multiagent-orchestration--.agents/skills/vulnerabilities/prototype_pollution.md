@@ -52,7 +52,7 @@ anywhere user input merges into objects without safe key filtering.
 
 **URL-encoded (qs-style)**
 
-```
+```text
 ?__proto__[isAdmin]=true
 ?constructor[prototype][isAdmin]=true
 ```

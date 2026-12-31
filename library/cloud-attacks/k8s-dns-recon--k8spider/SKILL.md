@@ -198,7 +198,7 @@ k8spider all -c <CIDR> -d <DNS_IP> -z cluster.local
 
 ## 决策树
 
-```
+```text
 进入容器后：
 ├─ 第一步：k8spider all（直接用默认参数跑）
 ├─ 有结果 → 分析输出，拿到服务列表

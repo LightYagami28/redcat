@@ -177,7 +177,7 @@ dig axfr <DOMAIN> @<TARGET_IP>   # zone transfer
 
 Use `gobuster_scan` modo dns:
 
-```
+```bash
 gobuster dns -d <DOMAIN> -w /usr/share/wordlists/SecLists/Discovery/DNS/subdomains-top1million-5000.txt
 ```
 
@@ -187,7 +187,7 @@ Adicionar entradas encontradas em `/etc/hosts` do Kali.
 
 Apresentar tabela de superfície de ataque:
 
-```
+```text
 PORTA | SERVIÇO     | VERSÃO          | VETOR
 ------|-------------|-----------------|------------------
 22    | SSH         | OpenSSH 8.9p1   | credenciais

@@ -44,7 +44,7 @@ and session/auth configuration across views, admin, and channels.
 
 **Fingerprinting**
 
-```
+```bash
 curl -I https://target/ -H "Cookie: sessionid=test"
 # X-Frame-Options, Set-Cookie (sessionid, csrftoken), Server header
 GET /admin/login/
@@ -58,7 +58,7 @@ GET /api/  /api/v1/  /swagger/  /api/schema/
 
 **OpenAPI / DRF**
 
-```
+```http
 GET /api/schema/
 GET /swagger.json
 ```

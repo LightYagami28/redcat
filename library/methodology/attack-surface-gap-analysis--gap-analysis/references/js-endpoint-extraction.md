@@ -38,7 +38,7 @@ Parse `## Client-Side Auth Patterns` section:
 
 Parse `## Intended Unauthenticated Flows` section:
 
-```
+```text
 - /onboarding/* — no auth check in route guard, public by design
 - /share/:token — token-based access, no session required
 ```
@@ -49,7 +49,7 @@ Intentionally unauthenticated — flag but deprioritize for auth bypass testing.
 
 Parse `## Client-Side Gating` section:
 
-```
+```sql
 - /admin/* — route guard checks role, but server enforcement unknown
 - "Delete Team" button — hidden when role !== "admin"
 ```

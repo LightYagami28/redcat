@@ -2,7 +2,7 @@
 
 ## Asset Discovery Workflow
 
-```
+```text
 1. Deploy Neo4j → Setup graph database
 2. Configure Credentials → AWS/GCP/Azure access
 3. Initial Sync → Run Cartography to populate graph
@@ -14,7 +14,7 @@
 
 ## Security Assessment Workflow
 
-```
+```text
 1. Populate Graph → Run full Cartography sync
 2. Public Exposure → Query for internet-facing resources
 3. IAM Analysis → Identify overprivileged identities

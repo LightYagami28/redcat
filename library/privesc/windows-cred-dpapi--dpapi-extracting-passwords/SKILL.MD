@@ -53,13 +53,13 @@ C:\Users\<username>\AppData\Local\Microsoft\Protect\<SID>\<GUID>
 ```
 
 **Credential blobs:**
-```
+```text
 C:\Users\<username>\AppData\Roaming\Microsoft\Credentials\<hex>
 C:\Users\<username>\AppData\Local\Microsoft\Credentials\<hex>
 ```
 
 **Vault data:**
-```
+```text
 C:\Users\<username>\AppData\Roaming\Microsoft\Vault\<SID>\<GUID>
 ```
 
@@ -316,7 +316,7 @@ SharpChrome logins /server:TARGET_HOST /browser:chrome /pvk:key.pvk
 
 ### SharpDPAPI Options
 
-```
+```text
 Decryption:
   /unprotect          - Use CryptUnprotectData() (current session)
   /pvk:FILE           - Domain backup key file
@@ -338,7 +338,7 @@ Commands:
 
 ### Mimikatz DPAPI Commands
 
-```
+```text
 dpapi::masterkey /in:FILE /sid:SID /password:PASS /ntlm:HASH /rpc
 dpapi::cred /in:FILE /masterkey:KEY
 dpapi::blob /in:FILE /unprotect /entropy:FILE

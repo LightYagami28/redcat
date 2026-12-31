@@ -83,7 +83,7 @@ enforcement across HTTP, WebSocket, and microservice transports.
 
 **Swagger Discovery**
 
-```
+```http
 GET /api
 GET /api-docs
 GET /api-json
@@ -408,7 +408,7 @@ enforcement across HTTP, WebSocket, and microservice transports.
 
 **Swagger Discovery**
 
-```
+```http
 GET /api
 GET /api-docs
 GET /api-json

@@ -49,7 +49,7 @@ WAF blocks `..;` and `..` in request paths. However, WAF does **not** URL-decode
 before pattern matching, while Apache reverse proxy **does** decode before
 forwarding. Percent-encode traversal sequence:
 
-```
+```text
 /group/control_panel/%2e%2e%3b/%2e%2e%3b/api/jsonws/
 ```
 
@@ -64,7 +64,7 @@ WAF sees literal `%2e%2e%3b` and finds no match. Apache decodes it to
 Tomcat treats `;` as path parameter delimiter and strips everything between `;`
 and next `/`. After Tomcat processing:
 
-```
+```text
 /group/control_panel/..;/..;/api/jsonws/
 → /group/control_panel/../../api/jsonws/
 → /api/jsonws/
@@ -80,7 +80,7 @@ WAF blocks `{`, `}`, `;`, and `:` in POST bodies. Bypass uses JSONWS URL path
 parameter invocation style, which passes parameters as path segments than as
 JSON:
 
-```
+```text
 /api/jsonws/expandocolumn/add-column/-p_auth/-tableId/-name/-type/-defaultData:com.mchange.v2.c3p0.WrapperConnectionPoolDataSource/
 ```
 

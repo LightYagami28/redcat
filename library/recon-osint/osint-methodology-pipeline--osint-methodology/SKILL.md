@@ -174,7 +174,7 @@ over-claims.
 When you produce findings during an active session, structure each finding to
 match the schema below — it drops cleanly into asset-management tools.
 
-```
+```text
 Finding:
   id:           <stable hash or UUID>
   module:       <which technique discovered it; "manual" if hand-found>
@@ -850,7 +850,7 @@ methodically.
 Probe these prefixes against the target's root domain (and any sibling brand
 domains discovered):
 
-```
+```text
 auth.{domain}
 login.{domain}
 sso.{domain}
@@ -863,7 +863,7 @@ oauth.{domain}
 
 Plus generic OIDC discovery on every alive subdomain:
 
-```
+```text
 {any-host}/.well-known/openid-configuration
 ```
 
@@ -920,7 +920,7 @@ Plus generic OIDC discovery on every alive subdomain:
 
 Probe these paths on every alive webapp:
 
-```
+```text
 /saml/metadata
 /FederationMetadata/2007-06/FederationMetadata.xml
 /federationmetadata/2007-06/federationmetadata.xml
@@ -1048,7 +1048,7 @@ goal is to enumerate them, classify them, and rank by attack interest.
 
 For each endpoint, capture:
 
-```
+```text
 url, method, source[], auth_required, auth_type, auth_location,
 rate_limited, cors_policy, sensitive_path_keywords[], schema_leaks,
 verb_tampering_possible, interest_score (0..100), interest_reasons[]
@@ -1898,7 +1898,7 @@ YesWeHack) or on a non-program target where you choose to disclose responsibly.
 
 ### 30.2 Report structure (works on any platform)
 
-```
+```text
 Title: [Severity] [Affected component] Brief description
    Example: [HIGH] [api.acme.com] Unauthenticated SSRF via /v1/proxy
 
@@ -1991,7 +1991,7 @@ deliverables intentionally.
 
 ### 31.1 Executive summary template
 
-```
+```text
 ENGAGEMENT: <Client Name>
 ASSESSMENT TYPE: External Attack Surface Assessment
 ENGAGEMENT WINDOW: <start date> – <end date>
@@ -2039,7 +2039,7 @@ LEAD: <your name / team>
 
 Each finding in the technical report uses this card:
 
-```
+```text
 ═══════════════════════════════════════════════════════════
 FINDING #<N>: <Title>
 SEVERITY: <CRIT / HIGH / MED / LOW / INFO>
@@ -2119,7 +2119,7 @@ Engineers think in CVSS. Executives think in business outcomes. Translate.
 
 Deliver alongside the report:
 
-```
+```text
 <engagement-id>-reproduction-package.zip
 ├── README.md                    # how to use the package
 ├── engagement-metadata.json     # client, dates, scope, lead

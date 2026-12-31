@@ -111,7 +111,7 @@ Create a shell script with:
 
 ## File Organization
 
-```
+```text
 poc/{target}/{vuln-id}/
   ├── README.md          # Full report text
   ├── poc.html           # Client-side PoC (if applicable)

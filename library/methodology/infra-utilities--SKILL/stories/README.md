@@ -61,7 +61,7 @@ stories:
 Stories are executed by the **ReviewStories** workflow, which fans each story
 out to a parallel UIReviewer agent:
 
-```
+```text
 # Run all stories in a file
 "Review stories in HackerNews.yaml"
 

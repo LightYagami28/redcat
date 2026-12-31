@@ -39,7 +39,7 @@ description: >-
 
 A **lattice** L is the set of all integer linear combinations of basis vectors:
 
-```
+```text
 L = { a₁·b₁ + a₂·b₂ + ... + aₙ·bₙ | aᵢ ∈ ℤ }
 ```
 
@@ -54,7 +54,7 @@ where b₁, ..., bₙ are linearly independent vectors in ℝᵐ.
 
 ### 1.2 Lattice Quality Metrics
 
-```
+```text
 Determinant: det(L) = |det(B)| where B is the basis matrix
 Gaussian heuristic: shortest vector ≈ √(n/(2πe)) · det(L)^(1/n)
 ```
@@ -386,7 +386,7 @@ def ntru_lattice_attack(h, q, N):
 
 ### 8.1 General Recipe
 
-```
+```text
 1. Express the cryptographic problem as:
    "Find small x such that f(x) ≡ 0 (mod N)"
    or "Find x close to target t in some lattice L"
@@ -457,7 +457,7 @@ def cvp_to_svp(basis_matrix, target, scale=1):
 
 ## 9. DECISION TREE
 
-```
+```text
 Lattice approach needed — which construction?
 │
 ├─ RSA-related?

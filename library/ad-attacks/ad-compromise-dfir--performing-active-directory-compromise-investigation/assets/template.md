@@ -85,7 +85,7 @@
 
 ## Lateral Movement Map
 
-```
+```text
 [Source] --> [Hop 1] --> [Hop 2] --> [Domain Controller]
    |
    +--> [Hop 1b] --> [File Server]

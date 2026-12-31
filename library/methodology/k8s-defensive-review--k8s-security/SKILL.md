@@ -278,7 +278,7 @@ fabricated Kyverno policy snippets that don't run against real CRDs.
 
 ## Output
 
-```
+```text
 K8s security review — <cluster/namespace/app>
 Scope: <manifests, Helm charts, namespaces>
 

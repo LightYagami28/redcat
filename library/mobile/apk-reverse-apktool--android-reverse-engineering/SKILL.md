@@ -379,7 +379,7 @@ generate a targeted Frida script to bypass that specific check.
 
 **The loop**:
 
-```
+```text
 1. Read crash output from Step 7.2 (or previous iteration)
 2. Identify the protection mechanism:
    - Cross-reference crash class/method with decompiled code

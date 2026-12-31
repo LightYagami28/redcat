@@ -84,7 +84,7 @@ pattern directly.
 
 Use this template:
 
-```
+```text
 "We need [PARAMETER A] to be [STATE 1] for [BENEFIT 1]
  BUT also [STATE 2] for [BENEFIT 2]"
 
@@ -100,7 +100,7 @@ another skill.
 
 Before solving, describe the outcome where the problem solves itself:
 
-```
+```text
 "The API supports both old and new clients simultaneously,
 without version negotiation overhead,
 while maintaining a single codebase."
@@ -118,7 +118,7 @@ different [times/places/conditions/scales]?"
 
 "Can we be in state 1 at one time and state 2 at another?"
 
-```
+```text
 Contradiction: "Cache must be FRESH AND cached"
 Separation in Time: TTL-based invalidation — cached now, refreshed later
 ```
@@ -127,7 +127,7 @@ Separation in Time: TTL-based invalidation — cached now, refreshed later
 
 "Can we be in state 1 in one place and state 2 in another?"
 
-```
+```text
 Contradiction: "Data must be LOCAL (fast) AND DISTRIBUTED (resilient)"
 Separation in Space: Multi-region with local reads, distributed writes
 ```
@@ -136,7 +136,7 @@ Separation in Space: Multi-region with local reads, distributed writes
 
 "Can we be in state 1 under some conditions and state 2 under others?"
 
-```
+```text
 Contradiction: "Auth must be STRICT AND frictionless"
 Separation by Condition: Strict for sensitive operations, frictionless for low-risk — risk-based authentication
 ```
@@ -145,7 +145,7 @@ Separation by Condition: Strict for sensitive operations, frictionless for low-r
 
 "Can state 1 and state 2 exist at different levels of the system?"
 
-```
+```text
 Contradiction: "API must be STABLE AND evolving"
 Separation in Scale: Stable interface (API contract), evolving implementation — versioned APIs
 ```
@@ -172,7 +172,7 @@ ones.
 
 Before adding new components, ask: what already exists that can be used?
 
-```
+```text
 Before: "We need a new service to track user sessions"
 Resource check:
 - What data already exists? → Auth tokens carry user identity

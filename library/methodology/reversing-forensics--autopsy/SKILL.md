@@ -111,7 +111,7 @@ Views
 
 ### Find deleted files
 
-```
+```text
 Views → Deleted Files
 # or
 Data Sources → vol1 → $OrphanFiles
@@ -122,7 +122,7 @@ Right-click → **Extract File(s)** to recover.
 
 ### Keyword search
 
-```
+```text
 Tools → Keyword Search (or press Ctrl+F)
 ```
 
@@ -132,7 +132,7 @@ Options:
 - **Substring Match** — contains string  
 - **Regex** — full regex pattern
 
-```
+```text
 # Common patterns to search:
 flag{.*}
 password:
@@ -146,7 +146,7 @@ highlighted match.
 
 ### Browser artifact analysis
 
-```
+```text
 Results → Extracted Content → History
 Results → Extracted Content → Downloads  
 Results → Extracted Content → Bookmarks
@@ -158,7 +158,7 @@ Filter by date. Sort by timestamp to reconstruct activity sequence.
 
 ### Timeline analysis
 
-```
+```text
 Tools → Timeline (clock icon on toolbar)
 ```
 
@@ -169,7 +169,7 @@ Tools → Timeline (clock icon on toolbar)
 
 ### File type mismatch detection
 
-```
+```text
 Results → Extension Mismatch Detected
 ```
 
@@ -184,7 +184,7 @@ file /path/to/extracted/* | grep -v "matches"
 
 Autopsy runs PhotoRec automatically when module enabled. Results appear under:
 
-```
+```text
 Results → Extracted Content → Carved Files
 # or
 Data Sources → vol1 → $CarvedFiles
@@ -198,7 +198,7 @@ Useful for: JPEGs/PNGs hidden in unallocated space, ZIP archives, PDF fragments.
 
 Autopsy extracts registry hives from Windows images automatically.
 
-```
+```text
 Data Sources → vol1 → Windows/System32/config/
 # SAM, SYSTEM, SECURITY, SOFTWARE hives available as files
 
@@ -210,7 +210,7 @@ Data Sources → vol1 → Windows/System32/config/
 
 Common registry paths to check:
 
-```
+```text
 HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run    # startup
 HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run    # user startup
 HKLM\SYSTEM\CurrentControlSet\Services               # services
@@ -225,7 +225,7 @@ NTUSER.DAT\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\RunMRU       # run
 
 ### Stegano indicators
 
-```
+```text
 # Look for unusual files in image:
 Views → File Types → Images
 # Sort by size — oversized images may contain hidden data
@@ -234,7 +234,7 @@ Views → File Types → Images
 
 ### Encrypted or compressed containers
 
-```
+```text
 Results → Extracted Content (look for .zip, .7z, .rar, .veracrypt)
 # or keyword search for "PK" (ZIP magic), "Rar!" (RAR magic), "7z" (7zip magic)
 ```
@@ -253,7 +253,7 @@ icat -o 2048 disk.img <inode>:<stream> > ads_content
 
 ## Export and Reporting
 
-```
+```sql
 # Export files
 Right-click file → Extract File(s)
 

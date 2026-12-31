@@ -27,7 +27,7 @@ last -s 2024-01-15 -t 2024-01-20  # Date range filter
 
 ### Output Format
 
-```
+```text
 user     pts/0   192.168.1.50  Mon Jan 15 09:00  still logged in
 ```
 

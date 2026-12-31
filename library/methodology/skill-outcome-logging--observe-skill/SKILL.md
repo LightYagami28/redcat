@@ -82,7 +82,7 @@ User: "log this run — bola-idor worked, I found a sequential integer ID on
 
 Response: Creates or appends to `observations/bola-idor/runs.md`:
 
-```
+```text
 ---
 date: 2026-03-14
 skill: bola-idor

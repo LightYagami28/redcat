@@ -45,7 +45,7 @@ description: ZKsync Era (Immunefi) completed hunt — 0 findings after exhaustiv
 
 ### L1 Bridge Stack
 
-```
+```text
 Bridgehub (router)
   ├── L1AssetRouter (token routing)
   │     ├── L1Nullifier (deposit/withdrawal state)
@@ -56,7 +56,7 @@ Bridgehub (router)
 
 ### L2 System Contracts (kernel space 0x8000-0xFFFF)
 
-```
+```text
 Bootloader (0x8001) → AccountCodeStorage, NonceHolder, KnownCodeStorage,
 ImmutableSimulator, ContractDeployer, L1Messenger (0x8008),
 MsgValueSimulator, L2BaseToken (0x800a), SystemContext (0x800b),
@@ -65,7 +65,7 @@ BootloaderUtilities, Compressor, ComplexUpgrader
 
 ### L2 User Space Contracts (0x10000+)
 
-```
+```text
 Create2Factory, Bridgehub, AssetRouter, NativeTokenVault, MessageRoot
 ```
 
@@ -140,7 +140,7 @@ Each L2 system contract independently enforces access:
 
 ### Defense Pattern 3: Encoding Collision Resistance
 
-```
+```text
 LEGACY_ENCODING_VERSION = 0x00  (first byte)
 NEW_ENCODING_VERSION    = 0x01  (first byte)
 ```
@@ -195,7 +195,7 @@ hold here.
 
 Add to the scorecard:
 
-```
+```text
 SOFT KILL: If protocol has OZ/ToB/Cyfrin audit on current version AND codebase > 500K LOC
            → expect 40+ hours for MAYBE 1 finding
            → only proceed if bounty floor > $50K AND you have protocol-specific expertise

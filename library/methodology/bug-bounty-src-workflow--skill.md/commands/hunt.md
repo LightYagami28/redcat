@@ -33,7 +33,7 @@ That's it. The script:
 
 Output you should see (not a loop):
 
-```
+```text
 ██████  ██████  ██   ██ ██   ██ ███   █ ███████
 ██   ██ ██   ██ ██   ██ ██   ██ ████  █   ███
 ██████  ██████  ███████ ██   ██ ██ ██ █   ███
@@ -67,7 +67,7 @@ phase-by-phase progress dashboard instead of streaming logs.
 
 ## Usage
 
-```
+```text
 /hunt target.com                       (full hunt — recon then scan)
 /hunt target.com --quick               (fewer checks; faster)
 /hunt target.com --vuln-class idor     (manual deep-dive — see methodology below)
@@ -120,7 +120,7 @@ claude  →  /hunt targetB.com   # Terminal 2 (separate process)
 
 Create a `targets.txt` with one domain per line:
 
-```
+```text
 api.target.com
 app.target.com
 admin.target.com
@@ -360,7 +360,7 @@ class. **Fresh context finds more bugs than brute force.**
 If Claude gives you a generic message like "try testing for XSS" or "check for
 IDOR", that is not useful. Demand specificity:
 
-```
+```text
 Give me the EXACT curl command to test endpoint X.
 Include: full URL, exact headers (including auth token placeholder), exact body.
 Do not describe what to do — show the command.

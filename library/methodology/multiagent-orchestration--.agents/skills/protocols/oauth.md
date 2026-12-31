@@ -37,7 +37,7 @@ exchange as an authorization boundary — not a convenience layer.
 
 **Discovery**
 
-```
+```http
 GET /.well-known/openid-configuration
 GET /oauth2/.well-known/openid-configuration
 GET /.well-known/oauth-authorization-server
@@ -65,7 +65,7 @@ supported `response_types`, `code_challenge_methods_supported`,
 - Test: append paths, fragments, query injection, `@` tricks, encoded slashes,
   backslash variants
 
-```
+```text
 https://app.com/callback.evil.com
 https://app.com/callback%2f..%2f@evil.com
 https://app.com/callback?next=https://evil.com
@@ -221,7 +221,7 @@ OAuth/OIDC.
   `alg:none`, `HS256`/`RS256` key confusion, `kid` injection, claim editing
   (`sub`, `aud`, `iss`, `exp`):
 
-  ```
+  ```bash
   python3 /home/pentester/tools/jwt_tool/jwt_tool.py <ID_TOKEN>                    # decode/inspect
   python3 /home/pentester/tools/jwt_tool/jwt_tool.py <ID_TOKEN> -X a               # alg:none
   python3 /home/pentester/tools/jwt_tool/jwt_tool.py <ID_TOKEN> -X k -pk pub.pem   # RS256->HS256 confusion

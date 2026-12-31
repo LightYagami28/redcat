@@ -127,7 +127,7 @@ curl -s "https://target.com/actuator/heapdump" -o heapdump
 
 Add to FINDINGs:
 
-```
+```text
 asset_type: subdomain | s3-bucket | api-endpoint | github-secret | contract | infrastructure
 discovery_method: <how it was found>
 evidence: <URL, response snippet, or log entry proving the exposure>

@@ -789,7 +789,7 @@ def coppersmith_related_primes(n, a, b, bits_p):
 
 ## Decision Tree
 
-```
+```text
 START: You have n, e, c.
 
 Q1: Is e small (3, 5, 17)?

@@ -2,7 +2,7 @@
 
 ## Workflow 1: Recovery Decision and Planning
 
-```
+```text
 Containment Complete + Forensics Initiated
   |
   v
@@ -32,7 +32,7 @@ Containment Complete + Forensics Initiated
 
 ## Workflow 2: System Recovery Execution
 
-```
+```text
 [Establish clean recovery VLAN]
   |
   v

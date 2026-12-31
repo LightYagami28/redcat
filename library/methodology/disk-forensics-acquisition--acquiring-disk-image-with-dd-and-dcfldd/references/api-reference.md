@@ -28,7 +28,7 @@ dd if=<source> of=<destination> [options]
 
 ### Output Format
 
-```
+```text
 500107862016 bytes (500 GB, 466 GiB) copied, 8132.45 s, 61.5 MB/s
 976773168+0 records in
 976773168+0 records out
@@ -58,7 +58,7 @@ dcfldd if=<source> of=<destination> [options]
 
 ### Output Format
 
-```
+```text
 Total (sha256): a3f2b8c9d4e5f6a7b8c9d0e1f2a3b4c5...
 1024+0 records in
 1024+0 records out
@@ -75,7 +75,7 @@ sha256sum -c <checksum_file>
 
 ### Output Format
 
-```
+```text
 a3f2b8c9d4e5f6...  /dev/sdb
 a3f2b8c9d4e5f6...  evidence.dd
 ```

@@ -155,7 +155,7 @@ flowchart TD
 
 ## Output Format
 
-```
+```text
 Macos Unified Log Analysis — Assessment Report
 ============================================================
 Target: [Target identifier]

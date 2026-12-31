@@ -44,7 +44,7 @@ Content-Type: application/javascript
 
 **Generic CDN URL patterns:**
 
-```
+```text
 https://cdn.target.example.com/images?src=ATTACKER_URL
 https://images.target.example.com/?url=ATTACKER_URL
 https://resize.target.example.com/fetch/ATTACKER_URL

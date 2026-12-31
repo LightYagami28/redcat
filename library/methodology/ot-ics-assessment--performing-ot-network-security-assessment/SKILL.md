@@ -602,7 +602,7 @@ Modbus/TCP and EtherNet/IP write commands unchecked.
 
 ## Output Format
 
-```
+```text
 OT Network Security Assessment Report
 =======================================
 Facility: [Facility Name]

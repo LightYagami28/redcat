@@ -199,7 +199,7 @@ cat apexes.txt | subfinder | httpx -sc -title -cl -web-server -asn -l 15 \
 
 ## Output Format
 
-```
+```text
 Reconnaissance Report
 ======================
 Target: target.com

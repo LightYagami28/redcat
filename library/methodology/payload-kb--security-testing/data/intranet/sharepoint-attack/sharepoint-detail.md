@@ -26,7 +26,7 @@ Get-SPSite
 
 ### WebShell上传
 
-```
+```text
 # 方法1: _layouts上传
 /_layouts/15/Upload.aspx
 
@@ -46,14 +46,14 @@ POST /_api/web/folders
 
 ### 配置文件
 
-```
+```text
 /sites/dev/SiteAssets/config.xml
 /sites/dev/_layouts/web.config
 ```
 
 ### 读取
 
-```
+```text
 /_api/web/GetFileByServerRelativeUrl('/SiteAssets/test.txt')/$value
 ```
 
@@ -80,7 +80,7 @@ Set-SPUser -Identity domain\user -Web http://sharepoint -AddPermissionLevel Full
 
 ### 探测
 
-```
+```text
 /_api/web/urls
 /_api/sp.web.getweburlfrompageurl
 ```
@@ -91,7 +91,7 @@ Set-SPUser -Identity domain\user -Web http://sharepoint -AddPermissionLevel Full
 
 ### 模板注入
 
-```
+```text
 # SharePoint Designer
 ```
 

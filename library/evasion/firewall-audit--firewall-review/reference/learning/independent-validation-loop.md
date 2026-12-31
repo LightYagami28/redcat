@@ -35,7 +35,7 @@ differentiator in the market.
 The loop sits BETWEEN the senior-pentester semantic pass and the CTO/CISO/QA
 chain:
 
-```
+```text
   detect.py (deterministic)
      ↓
   findings.draft.jsonl

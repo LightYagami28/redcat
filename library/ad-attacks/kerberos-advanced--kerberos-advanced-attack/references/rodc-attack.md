@@ -209,7 +209,7 @@ Set-DomainObject -Identity "$RODC_DN" -Clear 'msDS-NeverRevealGroup'
 
 ### 完整攻击链
 
-```
+```text
 1. 修改 PRP (添加高权限账户到 Allowed List / 清除 Denied List)
       ↓
 2. 导出 RODC 的 krbtgt_XXXXX 密钥
@@ -299,7 +299,7 @@ nxc smb $DC_IP -u 'OLDPC01$' -p 'oldpc01' --sam
 
 Pre-Windows 2000 计算机账户的可预测密码使 Timeroasting 更有效:
 
-```
+```text
 1. Timeroasting 获取计算机账户 SNTP hash
       ↓
 2. 尝试 Pre-Windows 2000 默认密码破解

@@ -113,7 +113,7 @@ proxychains iox proxy -l 1081 -r 10.0.0.5  # 连到第二层
 
 ## 决策树
 
-```
+```text
 需要什么类型的隧道？
 ├─ 简单端口转发（一个端口映射到另一个）→ iox fwd
 ├─ SOCKS5 全代理（访问整个内网网段）→ iox proxy

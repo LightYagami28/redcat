@@ -118,7 +118,7 @@ Before touching any code: score the target. **Score < 6 → skip.**
 
 ### Step 1 — Read Immunefi Page (5 min)
 
-```
+```text
 Note:
 - All in-scope contract addresses + GitHub links
 - Out-of-scope list (DO NOT report these)
@@ -167,7 +167,7 @@ Work backward from impact to code:
 
 Draw the money flow (even mentally):
 
-```
+```text
 User USDC
    ↓ deposit()
 [Protocol Vault] ──→ External Protocol (Aave/Compound/Uniswap)
@@ -205,7 +205,7 @@ aderyn . --output report.md
 
 Run through this before any deep review:
 
-```
+```text
 PROGRAM:
 [ ] Max bounty noted per severity
 [ ] ALL in-scope contracts listed (name + address)
@@ -245,7 +245,7 @@ ATTACK SURFACE:
 
 ## ATTACK SURFACE BY PROTOCOL TYPE
 
-```
+```text
 DEX / AMM:
 - Oracle manipulation (getReserves, slot0 = flash-loan manipulable)
 - Rounding in pool math (1-wei attacks × flash swap)

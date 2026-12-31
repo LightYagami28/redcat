@@ -71,7 +71,7 @@ understanding known or suspected C2 protocols from malware analysis.
 
 Determine the protocol and transport used for C2 communication:
 
-```
+```text
 C2 Communication Channels:
 ━━━━━━━━━━━━━━━━━━━━━━━━━
 HTTP/HTTPS:     Most common; uses standard web traffic to blend in
@@ -187,7 +187,7 @@ for ts, buf in pcap:
 
 Match observed patterns to known C2 frameworks:
 
-```
+```text
 Known C2 Framework Signatures:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Cobalt Strike:
@@ -384,7 +384,7 @@ understand the command set and build detection signatures.
 
 ## Output Format
 
-```
+```sql
 C2 COMMUNICATION ANALYSIS REPORT
 ===================================
 Sample:           malware.exe (SHA-256: e3b0c44...)

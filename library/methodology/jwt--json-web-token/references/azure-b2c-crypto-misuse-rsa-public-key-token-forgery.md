@@ -90,7 +90,7 @@ Construct JWT claims for target account:
 
 ### Step 4: Encrypt forged payload with recovered RSA public key
 
-```
+```text
 Token forgery flow:
 1. Serialize the JWT claims as JSON
 2. Encrypt using RSA with the recovered public key

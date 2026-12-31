@@ -93,7 +93,7 @@ flowchart TD
 
 ## Output Format
 
-```
+```text
 Aws Cognito Abuse — Assessment Report
 ============================================================
 Target: [Target identifier]

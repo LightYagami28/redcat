@@ -24,7 +24,7 @@ one who starts blind.
 
 ### 1. HackerOne Hacktivity (Primary)
 
-```
+```text
 https://hackerone.com/hacktivity?querystring=PROGRAM_NAME+IDOR
 https://hackerone.com/hacktivity?querystring=PROGRAM_NAME+SSRF
 https://hackerone.com/hacktivity?querystring=PROGRAM_NAME+XSS
@@ -66,7 +66,7 @@ curl -s "https://hackerone.com/graphql" \
 
 ### 3. Bugcrowd Crowdstream
 
-```
+```text
 https://bugcrowd.com/PROGRAM_NAME/crowdstream
 ```
 
@@ -75,7 +75,7 @@ date.
 
 ### 4. Intigriti Public Reports
 
-```
+```text
 https://www.intigriti.com/programs
 ```
 
@@ -84,7 +84,7 @@ Some programs publish anonymized findings. Check the program page for a
 
 ### 5. Google Dorks for Writeups
 
-```
+```text
 site:medium.com "PROGRAM_NAME" "bug bounty"
 site:infosecwriteups.com "PROGRAM_NAME"
 site:hackerone.com/reports "PROGRAM_NAME"
@@ -94,7 +94,7 @@ github.com "PROGRAM_NAME" "vulnerability" "fix"
 
 ### 6. Solodit (Web3/Smart Contracts)
 
-```
+```text
 https://solodit.cyfrin.io
 ```
 
@@ -107,7 +107,7 @@ or code pattern.
 
 This is the single most effective way to use disclosed reports:
 
-```
+```text
 1. Find a disclosed report for the SAME tech stack as your target
    (e.g., if your target uses Django REST Framework, find DRF IDOR reports)
 
@@ -194,7 +194,7 @@ Any operation that is "check, then act" is racy:
 
 ### Before Hunting a Program, Answer These
 
-```
+```text
 1. What's the average bounty? (signals program generosity)
    → Check hacktivity: sort by bounty amount
 

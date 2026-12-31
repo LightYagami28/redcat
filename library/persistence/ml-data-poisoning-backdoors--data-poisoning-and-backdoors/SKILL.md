@@ -175,7 +175,7 @@ stealth_backdoor_samples = [
 
 ## Output Format
 
-```
+```text
 Adversarial ML Vulnerability Report
 ===================================
 Vulnerability: AI Backdoor Injection via Supply Chain Compromise

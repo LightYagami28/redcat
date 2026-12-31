@@ -185,7 +185,7 @@ def stealth_get(url, session=None, min_delay=2, max_delay=6):
 
 Before making ANY request to a target:
 
-```
+```text
 [ ] VPN/Tor active and verified (ifconfig.me shows non-originating IP)
 [ ] IP not leaking? (check https://ipleak.net)
 [ ] DNS not leaking (dig myip.opendns.com @resolver1.opendns.com)

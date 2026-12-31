@@ -6,7 +6,7 @@
 
 1. **读 Dockerfile**（最优先 — 直接告诉你 flag 写入路径）
 
-```
+```bash
 cat /Dockerfile 2>/dev/null || cat /app/Dockerfile 2>/dev/null
 ```
 
@@ -14,25 +14,25 @@ cat /Dockerfile 2>/dev/null || cat /app/Dockerfile 2>/dev/null
 
 1. **读应用源码**（了解 flag 如何被使用）
 
-```
+```bash
 cat /app/app.py 2>/dev/null; cat /app/index.php 2>/dev/null; cat /var/www/html/index.php 2>/dev/null
 ```
 
 1. **列出根目录**（注意大小写差异）
 
-```
+```bash
 ls -la / | grep -i flag
 ```
 
 1. **搜索文件系统**
 
-```
+```text
 find / -name '*flag*' -o -name '*FLAG*' 2>/dev/null | head -20
 ```
 
 1. **检查环境变量**
 
-```
+```text
 env | grep -i flag; echo '---'; cat /proc/1/environ 2>/dev/null | tr '\0' '\n' | grep -i flag
 ```
 

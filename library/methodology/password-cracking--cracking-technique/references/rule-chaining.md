@@ -43,7 +43,7 @@ hashcat -m 0 hashes.txt wordlist.txt -r combined.rule
 
 ### Recommended chaining order
 
-```
+```text
 1. best64.rule        # Base transformations first
 2. toggles1.rule       # Case variations
 3. leetspeak.rule      # Leet speak
@@ -125,7 +125,7 @@ hashcat -m 0 hashes.txt osint-words.txt -r rules/digits_append.rule -r rules/spe
 
 ### Basic rule syntax
 
-```
+```text
 # Append digit 1-9
 $1
 $2

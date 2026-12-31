@@ -314,7 +314,7 @@ waiting for natural alertable transitions.
 
 Each thread has a dedicated stack. Layout:
 
-```
+```text
 High addresses (TEB.StackBase)
 ┌─────────────────┐
 │ StackBase ───────┼─ end of stack (stack grows down)

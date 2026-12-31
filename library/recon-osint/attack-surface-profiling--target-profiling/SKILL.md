@@ -184,7 +184,7 @@ not skip this step even if you believe the target has changed defaults.
      default password`
 3. **Record results** in this format for each service:
 
-   ```
+   ```text
    Service: [product name + version]
    Host: [host:port]
    Default credentials found:

@@ -46,13 +46,13 @@ instead of creating a duplicate.
 
 ## TITLE FORMULA
 
-```
+```text
 [Bug Class] in [Exact Endpoint/Feature] allows [attacker role] to [impact] [victim scope]
 ```
 
 **Good titles (specific, impact-first):**
 
-```
+```text
 IDOR in /api/v2/invoices/{id} allows authenticated user to read any customer's invoice data
 Missing auth on POST /api/admin/users allows unauthenticated attacker to create admin accounts
 Stored XSS in profile bio field executes in admin panel — allows privilege escalation
@@ -62,7 +62,7 @@ Race condition in coupon redemption allows same code to be used unlimited times
 
 **Bad titles (vague, useless to triager):**
 
-```
+```text
 IDOR vulnerability found
 Broken access control
 XSS in user input
@@ -111,7 +111,7 @@ GET /api/users/456/orders HTTP/1.1
 Host: target.com
 Authorization: Bearer ATTACKER_TOKEN_HERE
 
-```
+```text
 
 3. Observe response:
 
@@ -151,7 +151,7 @@ if order.user_id != current_user.id:
 [Screenshot showing attacker's session returning victim's order data]
 [Video walkthrough if available]
 
-```
+```text
 
 ---
 
@@ -299,7 +299,7 @@ Requires $Z gas. Attack is repeatable."]
 
 [Specific code change with before/after]
 
-```
+```text
 
 ---
 
@@ -310,7 +310,7 @@ Requires $Z gas. Attack is repeatable."]
 
 CVSS = f(AV, AC, PR, UI, S, C, I, A)
 
-```
+```sql
 
 ### Metric Quick Picks
 
@@ -388,7 +388,7 @@ Each YES raises severity:
 4. Affects ALL users (not specific condition)?                  → +1 severity
 5. Remotely exploitable with no internal network access?        → baseline for High+
 
-```
+```text
 
 ---
 
@@ -422,7 +422,7 @@ Each YES raises severity:
 [ ] Never used "could potentially" or "may allow"
 [ ] PoC is reproducible by triager from a fresh state
 
-```
+```text
 
 ---
 
@@ -461,7 +461,7 @@ Key fields:
   AT = None (no special condition) | Present (race/specific config needed)
   UI = None | Passive (victim visits URL) | Active (victim takes explicit action)
 
-```
+```text
 
 **Practical rule**: If program uses CVSS 4.0 and you don't know the vector, use the calculator and include the full string starting with `CVSS:4.0/AV:...`. Programs cannot dispute a valid vector string.
 
@@ -485,7 +485,7 @@ account."
 "This is exploitable externally without network access to any internal system."
 "The impact is equivalent to a full data breach of [feature/data type]."
 
-```
+```text
 
 **Avoid:**
 - Jargon the triager might not know

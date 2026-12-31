@@ -49,7 +49,7 @@ filename, triggering uudecode branch.
 
 ### Step 3: Why JSP Webshells Fail (WLFilter)
 
-```
+```text
 # WLFilter allows only URLs in DB whitelist
 # New file → not in whitelist → blocked
 # Overwriting existing whitelisted JSP → compilation cache prevents reload

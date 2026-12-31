@@ -124,7 +124,7 @@ Send a packet matching the filter to trigger rotation and execute the script.
 **sudoers misconfiguration exploitation:**
 
 Common anti-pattern:
-```
+```text
 (ALL : ALL) NOPASSWD: /usr/bin/tcpdump -c10 -w/var/cache/captures/*/<GUID> -F/var/cache/captures/filter.<GUID>
 ```
 

@@ -85,7 +85,7 @@ device.
 
 3. **Explore U-Boot environment**:
 
-   ```
+   ```text
    U-Boot> printenv
    U-Boot> help
    U-Boot> version
@@ -93,14 +93,14 @@ device.
 
 4. **Modify boot arguments to gain root shell**:
 
-   ```
+   ```text
    U-Boot> setenv bootargs "${bootargs} init=/bin/sh"
    U-Boot> boot
    ```
 
    Or alternatively:
 
-   ```
+   ```text
    U-Boot> setenv bootargs "${bootargs} single"
    U-Boot> boot
    ```
@@ -124,7 +124,7 @@ credentials.
 
 **Method 1: Bootloader modification (if available)**:
 
-```
+```text
 # In U-Boot:
 setenv bootargs "${bootargs} init=/bin/sh"
 boot
@@ -136,7 +136,7 @@ boot
 
 **Method 2: Default credentials**:
 
-```
+```text
 # Common IoT default credentials to try:
 root : root
 root : (empty/no password)

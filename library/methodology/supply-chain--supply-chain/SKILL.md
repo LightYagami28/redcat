@@ -238,7 +238,7 @@ Verification-loop: ...
 
 **Incident/audit mode** (audit existing pipeline):
 
-```
+```text
 Supply-chain audit — <scope>
 Findings:
 - SBOM: <present for all artifacts | missing for X>

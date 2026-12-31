@@ -292,7 +292,7 @@ Scanning docs, not from a random blog).
 
 **Incident mode**:
 
-```
+```text
 Secret leak incident — <short ID>
 Detected: YYYY-MM-DD HH:MM | Status: <active | contained | closed>
 

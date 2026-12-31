@@ -9,7 +9,7 @@
 
 > **教训**：不要只检查 GTFOBins 就放弃。非标准 SUID 程序需要完整的逆向分析。
 
-```
+```bash
 发现: find / -perm -4000 → /usr/bin/custom_app（非标准 SUID，属主 root）
 
 [A] 功能理解前置：
@@ -74,7 +74,7 @@
 
 > **教训**：不要只尝试一种方法就标记为"已验证"。需要验证防御机制是否生效。
 
-```
+```python
 发现: getcap -r / 2>/dev/null → /usr/bin/python3 = cap_setuid+ep
 
 [A] 功能理解：
@@ -127,7 +127,7 @@
 
 > **教训**：PAM 模块是高价值目标，需要完整的逆向分析，不能只看表面。
 
-```
+```bash
 发现: grep -r "pam_custom\|pam_auth\|pam_" /etc/pam.d/ → 发现自定义模块
       auth required /lib/security/pam_custom.so
 
@@ -178,7 +178,7 @@
 
 > **教训**：cron 任务需要追踪完整调用链（cron → 脚本 → 命令 → 参数），每一环都可能是攻击点。
 
-```
+```bash
 发现: cat /etc/crontab → */5 * * * * root /opt/backup.sh
 
 [A] 功能理解 + 权限检查：
@@ -231,7 +231,7 @@
 
 > **教训**：sudo -l 输出需要逐条分析，不能只看是否有 ALL。很多"有限制"的 sudo 配置仍然可提权。
 
-```
+```bash
 发现: sudo -l →
   User testuser may run the following commands on target:
     (root) NOPASSWD: /usr/bin/vim /etc/nginx/*
@@ -284,7 +284,7 @@
 
 > **教训**：SUID 程序向可预测路径写文件时，可通过符号链接重定向到任意位置。
 
-```
+```bash
 发现: find / -perm -4000 → /usr/bin/logrotate (SUID root)
       strings → "/var/log/app.log", "rotate", "compress"
 
@@ -343,7 +343,7 @@
 
 > **教训**：内核版本号只是起点，必须验证补丁状态、编译选项、EXP 可用性，不能只说"可能存在漏洞"。
 
-```
+```bash
 发现: uname -r → 5.4.0-42-generic (Ubuntu 20.04)
 
 [A] CVE 关联：
@@ -418,7 +418,7 @@
 
 > **教训**：容器逃逸需要多层验证，不能只检查 docker 组成员就停止。
 
-```
+```bash
 发现: id → uid=1000(testuser) groups=1000(testuser),999(docker)
 
 [A] 环境分析：
@@ -486,7 +486,7 @@
 
 > **教训**：共享库劫持需要检查多种加载机制，不能只看 LD_PRELOAD。
 
-```
+```bash
 发现: cat /etc/ld.so.conf → include /usr/local/lib/custom/*.conf
       ls -la /usr/local/lib/custom/ → drwxrwxrwx (全局可写)
 
@@ -552,7 +552,7 @@
 
 > **教训**：任何使用 * 作为命令参数的脚本都可能被注入，需要理解每个命令的参数解析行为。
 
-```
+```bash
 发现: cat /opt/cleanup.sh →
   #!/bin/bash
   cd /tmp/uploads
@@ -606,7 +606,7 @@
 
 > **教训**：SSH 配置不仅看 sshd_config，还要看用户级 ~/.ssh/config 和运行时状态。
 
-```
+```bash
 发现: cat ~/.ssh/config →
   ForwardAgent yes
   ControlMaster auto
@@ -653,7 +653,7 @@
 
 > **教训**：systemd 的服务文件和 timer 文件都是攻击面，需要检查完整链路。
 
-```
+```bash
 发现: systemctl list-timers → app-cleanup.timer (active)
       cat /etc/systemd/system/app-cleanup.service →
         [Service]
@@ -708,7 +708,7 @@
 
 > **教训**：受限 shell 不是真正的沙箱，需要系统性测试所有绕过方法。
 
-```
+```bash
 发现: echo $SHELL → /bin/rbash
       echo $PATH → /usr/local/bin:/usr/bin ← 只有受限路径
       cd / → -rbash: cd: restricted
@@ -769,7 +769,7 @@
 
 > **教训**：NFS 配置需要同时验证服务端和客户端配置，以及文件权限。
 
-```
+```bash
 发现: cat /etc/exports →
   /shared 192.168.1.0/24(rw,sync,no_root_squash)
   /home 192.168.1.0/24(rw,sync,root_squash)
@@ -813,7 +813,7 @@
 
 > **教训**：/proc 下的信息泄露经常被忽略，但可能是凭据泄露的关键路径。
 
-```
+```sql
 发现: ps aux | grep root → 多个以 root 运行的服务进程
 
 [A] 环境分析：
@@ -868,7 +868,7 @@
 
 > **教训**：sudo 的 timestamp 缓存是一个可利用的时间窗口，特别是多终端场景。
 
-```
+```sql
 发现: sudo -V → authentication timestamp timeout: 15 minutes
       sudo -l → (root) NOPASSWD: /usr/bin/apt-get update
 

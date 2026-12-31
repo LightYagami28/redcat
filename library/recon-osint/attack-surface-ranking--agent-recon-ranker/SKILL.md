@@ -64,7 +64,7 @@ structure.
 Be concrete: for each P1 target, suggest the specific attack vector and first
 HTTP request to try.
 
-```
+```bash
 ATTACK SURFACE: <domain>
 
 ═══════════════════════════════════════════════════════════════

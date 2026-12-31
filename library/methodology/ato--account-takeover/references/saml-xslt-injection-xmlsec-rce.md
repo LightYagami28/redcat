@@ -81,7 +81,7 @@ XSLT injection locations with different pre/post-auth requirements:
 
 ### Via Caido + SAML Raider
 
-```
+```text
 1. Install SAML Raider extension in Caido.
 2. Intercept SAML POST to SP's ACS endpoint.
 3. In SAML Raider tab, Base64-decode SAMLResponse.

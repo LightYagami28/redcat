@@ -31,14 +31,14 @@ After installation, just chat:
 **AI Infrastructure Scan** — detect CVEs and misconfigurations in AI services
 (Ollama, vLLM, Dify, etc.)
 
-```
+```text
 Scan http://localhost:11434 for AI vulnerabilities
 ```
 
 **AI Tool / Skills Audit** — audit MCP Servers, Agent Skills, and similar
 projects
 
-```
+```text
 Scan https://github.com/org/repo for AI tool security issues
 ```
 
@@ -47,13 +47,13 @@ prompt injection, data leakage
 
 > Recommend configuring the Agent in A.I.G Web UI beforehand
 
-```
+```text
 Use A.I.G to scan agent demo-agent-id
 ```
 
 **LLM Safety Check** — red-team test an LLM's jailbreak resistance
 
-```
+```text
 Use A.I.G to run a safety check on DeepSeek3.2
 ```
 

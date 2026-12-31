@@ -98,7 +98,7 @@ works.]
 
 Expected output:
 
-```
+```text
 [What the user should see]
 ```
 
@@ -112,7 +112,7 @@ code path]
 
 Expected output:
 
-```
+```text
 [What the user should see]
 ```
 
@@ -125,7 +125,7 @@ Expected output:
 
 Expected output:
 
-```
+```text
 [The concrete evidence: overwritten file contents, leaked secret, smuggled response, privilege escalation, etc.]
 ```
 

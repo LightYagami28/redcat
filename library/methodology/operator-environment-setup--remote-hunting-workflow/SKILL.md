@@ -63,7 +63,7 @@ hypothesis be deferred or killed..**
 The simplest setup. Run Claude Code CLI in your terminal alongside your browser
 and Burp/Kaido.
 
-```
+```text
 Terminal Layout:
 ┌─────────────────────┬─────────────────────┐
 │                     │                     │
@@ -169,7 +169,7 @@ console.log("🤖 Discord Claude Bot running...");
 
 **Usage from phone:**
 
-```
+```text
 !hunt check findings/ for any new files in the last hour
 !hunt test /api/v2/users/999 for IDOR — compare response with user 1
 !hunt what's the status of overnight scan?
@@ -211,7 +211,7 @@ tmux attach -t $SESSION
 
 **Result:**
 
-```
+```text
 ┌──────────────────┬──────────────────┐
 │  Target A        │  Target B        │
 │  (Claude CLI)    │  (Claude CLI)    │

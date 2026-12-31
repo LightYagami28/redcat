@@ -49,7 +49,7 @@ User command: `/caido [status|start|stop|proxy|httpql|send ...|search ...|get
 
 ### 1. Scope the target
 
-```
+```text
 caido_scope(action="add", name="ctf", allow=["challenge.ctf.io:1337"], deny=[])
 ```
 
@@ -57,7 +57,7 @@ caido_scope(action="add", name="ctf", allow=["challenge.ctf.io:1337"], deny=[])
 
 Get the proxy details:
 
-```
+```text
 caido_proxy()
 ```
 
@@ -74,7 +74,7 @@ httpx -http-proxy http://127.0.0.1:8180 ...
 
 ### 3. Craft & iterate with the Repeater
 
-```
+```text
 caido_request(method="POST", url="http://challenge.ctf.io:1337/login",
   headers=[{name:"Content-Type",value:"application/json"}],
   body='{"user":"admin","pass":"\' OR 1=1--"}')
@@ -85,7 +85,7 @@ Iterate on payloads; each request is stored with an `id` you can re-fetch with
 
 ### 4. Hunt across all captured traffic with HTTPQL
 
-```
+```text
 caido_search('resp.raw.cont:"flag{"')                  # leaked flag
 caido_search('resp.code.eq:500')                          # error messages
 caido_search('req.raw.cont:"cookie"')                          # auth'd requests
@@ -114,7 +114,7 @@ Bool: `req.tls.eq:true` / `req.tls.eq:false`
 
 Examples:
 
-```
+```text
 req.host.eq:"challenge.ctf.io"
 req.method.eq:"POST" and resp.code.eq:500
 resp.raw.cont:"flag{" or resp.raw.regex:/CTF\{[^}]+\}/

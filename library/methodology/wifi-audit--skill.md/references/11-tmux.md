@@ -60,7 +60,7 @@ tmux attach -t recon
 
 ## Layout 2: Captura + Deauth
 
-```
+```text
 ┌────────────────────────────────┬──────────────────┐
 │  airodump-ng (red objetivo)    │  NOTAS/registro  │
 ├────────────────────────────────┴──────────────────┤
@@ -84,7 +84,7 @@ tmux attach -t capture
 
 ## Layout 3: Crackeo Paralelo
 
-```
+```text
 ┌─────────────────────────┬─────────────────────────┐
 │  hashcat GPU rockyou    │  hashcat GPU numerico   │
 ├─────────────────────────┴─────────────────────────┤

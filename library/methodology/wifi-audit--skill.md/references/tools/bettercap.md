@@ -35,7 +35,7 @@ wifi.ap on; net.sniff on
 
 ## Uso Etico
 
-```
+```text
 Documentar: N clientes conectaron en X minutos
 NO extraer credenciales reales sin consentimiento explicito
 Capturar solo trafico necesario como evidencia de impacto

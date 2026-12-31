@@ -60,7 +60,7 @@ while True:
 
 **Step 3 — Race swap:**
 
-```
+```text
 1. Begin installing original signed PKG
 2. After BOM extraction (safe), swap file:
    mv /path/to/original.pkg /tmp/original.pkg.bak
@@ -80,7 +80,7 @@ during extraction, compares against expected value from trusted XAR handle.
 `/tmp/PKInstallSandbox.XXXXXX` not SIP-protected; can be swapped via symlink
 before scripts execute:
 
-```
+```text
 1. Monitor for creation of /tmp/PKInstallSandbox.XXXXXX (filesystem event monitoring)
 2. Replace dir w/ symlink → attacker-controlled path (e.g., /tmp/fakebox)
 3. Scripts land in attacker-controlled path; remove symlink, recreate original dir
@@ -109,7 +109,7 @@ Volume path check determining XPC isolation use → race: eject DMG at right
 moment → check returns root volume instead → bypass XPC isolation. Must be
 implemented in C (shell scripts too slow).
 
-```
+```text
 1. Create + mount DMG at /tmp/.exploit
 2. Install Apple-signed pkg to DMG
 3. Once PKInstallSandboxManager-SystemSoftware created, eject (kill diskimages-helper)

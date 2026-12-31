@@ -20,7 +20,7 @@ triggers:
 
 ## ⚡ 三条铁律（每步执行前默读，不跳过）
 
-```
+```sql
 铁律A — 参数无语义偏见
   openId / unionId / appid / merchantCode / card_no / session_key
   这些"看起来是系统生成字段"的参数，与任意普通字符串参数等同对待。
@@ -62,7 +62,7 @@ triggers:
 
 ### 方式 A — PC 微信本地缓存（首选）
 
-```
+```text
 路径规律（macOS）：
   ~/Library/Containers/com.tencent.xinWeChat/Data/Library/Application Support/
   com.tencent.xinWeChat/2.0b4.0.9/Accounts/<accountHash>/MicroMsg/AppCache/applet/<AppID>/
@@ -85,7 +85,7 @@ unveilr __APP__.wxapkg
 
 ### 方式 B — 抓包获取
 
-```
+```text
 Charles/mitmproxy → 代理手机 → 打开小程序 → 拦截 servicewechat.com 的 .wxapkg 下载
 注意：加密独立分包需 root 设备提取解密密钥
 ```
@@ -219,7 +219,7 @@ grep -n "Jnos-User-\|X-Shop-\|X-Account-\|X-Tenant-\|X-User-\|client-id\|merchan
 
 **每个 Header 必须记录：**
 
-```
+```text
 Header 名: client-id / Jnos-User-AccountId
 值来源: extConfig.merchantCode / wx.getStorageSync("jnos-account-id")
 写入时机: 签名计算函数 v() / App.onLaunch()
@@ -273,7 +273,7 @@ grep -iEn "merchantCode\|merchant_code\|merchantId\|merchant_id" app-service.js 
 
 发现任何签名密钥（`key`/`secret`/`sign_key`/extConfig中的密钥）后，**必须原地完成以下全部步骤再继续**：
 
-```
+```text
 Step A: 提取签名算法（从 JS 读签名构造函数）
   → 搜索 sign/md5/hmac 附近的字符串拼接逻辑
   → 记录公式，例：MD5(merchantCode + timestamp + key + JSON.stringify(body))
@@ -298,7 +298,7 @@ Step E: 枚举所有已知服务路径
 
 **每个发现必须记录：**
 
-```
+```text
 类型: 请求签名密钥
 值: c21a0fd9369afd36c94221e3744e65d3
 位置: app-service.js line 8858, extConfig.key
@@ -335,7 +335,7 @@ sed -n '8840,8900p' app-service.js  # 替换为实际行号
 
 extConfig 常见隐藏字段：
 
-```
+```text
 key / secretKey / sign_key     → 签名密钥（直接进 Step 3 利用链）
 merchantCode / merchant_code   → 商户号（签名组件）
 appId / appSecret              → 微信应用密钥
@@ -356,7 +356,7 @@ curl -s -X POST "https://target.com/endpoint" \
 
 **常见隐藏参数名模式（必须全量尝试）：**
 
-```
+```text
 身份类:  open_id / openid / union_id / unionid / user_id / member_id
          account_id / wechat_id / wx_id / phone / mobile / card_no
          session_key / access_token / refresh_token
@@ -372,7 +372,7 @@ curl -s -X POST "https://target.com/endpoint" \
 
 每收到一个接口响应，**立刻把响应中的每个字段名**作为其他接口的参数候选：
 
-```
+```http
 GET /member 响应:
   {member_id, open_id, union_id, wechat_card_no, member_balance, coupon_cnt}
   ↓ 每个字段名 → 尝试作为其他接口的 body 参数
@@ -432,7 +432,7 @@ grep -oEn "(url|path)\s*:\s*['\"][/a-zA-Z0-9_\-\.{}]+['\"]" app-service.js | \
 
 **发现任何一个端点后，必须枚举同服务的全部方法（从 JS grep，不猜测）：**
 
-```
+```sql
 发现 /member/coupon/list → 立即 grep "coupon" app-service.js → 发现:
   /member/coupon/use         ← 写操作，优先测
   /member/coupon/receive     ← 写操作
@@ -463,7 +463,7 @@ done
 
 **在枚举端点的同时，同步构建 SQLi 候选矩阵，不等 Step 5：**
 
-```
+```text
 矩阵格式（每行一个参数）：
   [端点] | [参数名] | [参数类型] | [Content-Type已测] | [测试状态] | [信号]
 
@@ -544,7 +544,7 @@ curl -s 'https://{gateway}/?functionId={functionId}' \
 
 **用户标识符类（pin/userId/openId/accountId/unionId）：**
 
-```
+```text
 变体1:  自己的 ID（baseline）
 变体2:  他人 ID（IDOR 核心）
 变体3:  整数 1
@@ -569,7 +569,7 @@ curl -s 'https://{gateway}/?functionId={functionId}' \
 
 ### 5.5 跨接口参数移植（每个响应必做）
 
-```
+```text
 每收到一个接口响应 → 立刻提取所有字段名和值：
   id / userId / pin / openId / orgId / shopId / orderId / addressId / token
   open_id / union_id / member_id / card_no / phone / wechat_card_no ...
@@ -633,7 +633,7 @@ curl -s -X POST "https://target.com/endpoint" \
 
 **闭合信号判断（不只看 HTTP 状态码）：**
 
-```
+```text
 □ HTTP 400 / 500 → 明显语法错误信号
 □ code/errorCode 字段值变化（例：200→400 / 0→1001）← 高频隐性信号
 □ message 字段含 "失败"/"异常"/"系统错误"（无具体说明）← SQL语法破坏的典型掩盖响应
@@ -669,7 +669,7 @@ done
 
 **第一步：诊断被拦的最小单元（30秒定方向）**
 
-```
+```text
 逐一发送：
   '           被拦？→ 单引号本身被过滤（换编码层）
   SLEEP       被拦？→ 关键字黑名单（换等价函数）
@@ -681,7 +681,7 @@ done
 
 **分层绕过矩阵（按命中率排序，逐层尝试）：**
 
-```
+```sql
 层A — 等价函数替换（最高命中率）：
   SLEEP(3)           → BENCHMARK(5000000,MD5(1))          ← 必试
   SLEEP(3)           → BENCHMARK(20000000,MD5(1))          ← 线性验证用
@@ -754,7 +754,7 @@ print(f"database: '{result}'")
 
 ### Phase E: 首漏扩展（铁律C落地）
 
-```
+```text
 第一个参数注入确认 →
   立即把 SQLi 矩阵中所有 [测试状态=✗] 的行全部执行
   → 同一开发习惯：一处 SQL 拼接 = 所有字符串参数可能都在拼接
@@ -785,7 +785,7 @@ print(f"database: '{result}'")
 
 ## Step 6: 首漏扩展（任何端点确认漏洞后立即触发）
 
-```
+```text
 确认一个 isNeedLogin:false 端点无后端鉴权 →
   立即对交接表中所有其他 isNeedLogin:false 端点重放相同请求模式
   → 同一开发团队的鉴权缺陷高度重复
@@ -809,7 +809,7 @@ print(f"database: '{result}'")
 
 **进入端点交接表输出前，必须逐条回答：**
 
-```
+```sql
 □ [引用链] wx.navigateTo/redirectTo 的所有目标页面对应的分包是否检查过？
   → 没有 → 回去追踪，条件分支页面的接口是高价值盲区
 
@@ -864,7 +864,7 @@ print(f"database: '{result}'")
 
 **Write 工具写入 `{appid}_endpoints.md`，供下游 skill 消费。**
 
-```
+```text
 格式（每行一端点）：
   [functionId或URL] | [全部参数(含位置和类型)] | [isNeedLogin] | [认证要求] | [注入优先级] | [SQLi测试状态]
 

@@ -19,7 +19,7 @@
 
 ## Workflow 2: CI/CD Pipeline Integration
 
-```
+```text
 [Developer pushes code] --> [Build APK] --> [Upload to MobSF] --> [Static Scan]
                                                                       |
                                                           +-----------+-----------+
@@ -33,7 +33,7 @@
 
 ## Workflow 3: Third-Party App Vetting
 
-```
+```text
 [Receive third-party APK] --> [MobSF Static Scan] --> [Automated scoring]
                                                             |
                                                             v
@@ -50,7 +50,7 @@
 
 ## Workflow 4: Comparative Analysis Across Versions
 
-```
+```text
 [APK v1.0] --> [MobSF Scan] --> [Baseline report]
                                        |
 [APK v2.0] --> [MobSF Scan] --> [Compare findings] --> [New vulnerabilities introduced?]

@@ -26,7 +26,7 @@ headers = {
 
 ## VirusTotal URL Scan
 
-```
+```http
 GET https://www.virustotal.com/api/v3/urls/{url_id}
 x-apikey: YOUR_KEY
 ```
@@ -53,7 +53,7 @@ URL ID = base64url(url) or sha256(url)
 
 ## Ticketing Integration
 
-```
+```http
 POST /api/v2/tickets
 Authorization: Bearer TOKEN
 {
@@ -66,7 +66,7 @@ Authorization: Bearer TOKEN
 
 ## Microsoft Report Message Add-in
 
-```
+```http
 POST https://graph.microsoft.com/v1.0/users/{id}/messages/{msgId}/move
 {"destinationId": "phishing-mailbox-id"}
 ```

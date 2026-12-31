@@ -192,7 +192,7 @@ reset tokens, or surfaces in SSO identity matching.
 Self-service portals (telecom, utility, SaaS) authenticating via phone/account
 number but accepting identifier as client-supplied param.
 
-```
+```text
 Step 1: Authenticate as account A (own phone/account)
 Step 2: Capture account lookup/profile request in Caido
 Step 3: Identify account identifier param (phone, subscriber ID)

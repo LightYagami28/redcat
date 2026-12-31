@@ -12,7 +12,7 @@
 
 ## 1. 竞争条件原理
 
-```
+```text
 TOCTOU (Time of Check to Time of Use):
 
 时间线:

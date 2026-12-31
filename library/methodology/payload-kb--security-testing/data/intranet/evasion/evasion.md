@@ -28,33 +28,33 @@ CreateRemoteThread()
 
 ## 5. Shellcode加密
 
-```
+```text
 XOR加密
 AES加密
 ```
 
 ## 6. 进程伪装
 
-```
+```text
 修改进程名
 盗用合法进程
 ```
 
 ## 7. PPID欺骗
 
-```
+```text
 SetParent()
 ```
 
 ## 8. DLL侧加载
 
-```
+```text
 白名单程序 + 恶意DLL
 ```
 
 ## 9. AppLocker绕过
 
-```
+```text
 受限目录
 - C:\Windows\Tasks
 - C:\Windows\Temp
@@ -63,7 +63,7 @@ SetParent()
 
 ## 10. 签名二进制利用
 
-```
+```text
 使用已签名二进制
 rundll32.exe
 regsvr32.exe
@@ -72,6 +72,6 @@ mshta.exe
 
 ## 11. CLR注入
 
-```
+```text
 PowerShell加载C#
 ```

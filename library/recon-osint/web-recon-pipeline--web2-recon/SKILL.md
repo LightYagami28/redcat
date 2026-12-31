@@ -367,7 +367,7 @@ repos or an identifiable GitHub organization.
 
 **Dork patterns (search on github.com or via API):**
 
-```
+```text
 org:TARGET_ORG password
 org:TARGET_ORG api_key
 org:TARGET_ORG "Authorization: Bearer"
@@ -487,7 +487,7 @@ cat /tmp/urls.txt | gf rce | tee /tmp/rce-candidates.txt
 
 ### Prioritize after triage
 
-```
+```text
 Priority 1: API endpoints with ID parameters → IDOR candidates
 Priority 2: File upload features → XSS/RCE candidates
 Priority 3: OAuth/SSO flows → auth bypass candidates
@@ -536,7 +536,7 @@ The checks above are the minimum. At every stage, supplement with:
 
 Save as `swagger-paths.txt` and use with directory fuzzing (check 6):
 
-```
+```text
 # NSwag / Swashbuckle (ASP.NET Core)
 /swagger
 /swagger/

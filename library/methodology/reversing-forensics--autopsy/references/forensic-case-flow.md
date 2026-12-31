@@ -19,7 +19,7 @@ HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options  
 
 ### User Activity
 
-```
+```text
 NTUSER.DAT\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs
 NTUSER.DAT\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\RunMRU        → run dialog history
 NTUSER.DAT\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\TypedPaths    → Explorer typed paths
@@ -29,7 +29,7 @@ NTUSER.DAT\SOFTWARE\Microsoft\Windows\CurrentVersion\Search\RecentApps
 
 ### Program Execution Evidence
 
-```
+```text
 HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\AppCompatCache   → ShimCache (programs run)
 HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers
 NTUSER.DAT\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\UserAssist   → GUI execution count + timestamp
@@ -37,7 +37,7 @@ NTUSER.DAT\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\UserAssist   → G
 
 ### Network / Connection History
 
-```
+```text
 HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\NetworkList\Profiles   → past WiFi/Ethernet
 HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\NetworkList\Signatures
 HKCU\SOFTWARE\Microsoft\Terminal Server Client\Default                   → RDP targets
@@ -46,7 +46,7 @@ HKCU\SOFTWARE\Microsoft\Terminal Server Client\Servers                   → RDP
 
 ### USB / Device History
 
-```
+```text
 HKLM\SYSTEM\CurrentControlSet\Enum\USBSTOR     → USB storage history (serial numbers)
 HKLM\SYSTEM\CurrentControlSet\Enum\USB         → all USB devices
 HKLM\SOFTWARE\Microsoft\Windows Portable Devices
@@ -54,7 +54,7 @@ HKLM\SOFTWARE\Microsoft\Windows Portable Devices
 
 ### Credentials / Autologon
 
-```
+```text
 HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon  → DefaultUserName, DefaultPassword
 HKLM\SECURITY\Policy\Secrets                                 → LSA secrets (needs SYSTEM)
 HKLM\SAM\SAM\Domains\Account\Users                           → local account hashes

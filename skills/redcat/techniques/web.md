@@ -238,7 +238,7 @@ protocol is your baseline — not your ceiling.
 
 **Detection**:
 
-```
+```json
 {"@type":"java.net.Inet4Address","val":"dnslog.cn"}
 ```
 

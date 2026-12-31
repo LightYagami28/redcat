@@ -52,7 +52,7 @@ block by manipulating the previous ciphertext block.
 
 ### 1.2 Attack Steps
 
-```
+```text
 Target: decrypt block C_i (with unknown plaintext P_i)
 
 For byte position b = 15 down to 0 (last byte first):
@@ -133,7 +133,7 @@ padbuster http://target/decrypt?ct= CIPHERTEXT_HEX 16 -encoding 0 -plaintext "ad
 Flipping bit at position j in C_{i-1} flips the same bit at position j in P_i
 (and corrupts all of P_{i-1}).
 
-```
+```text
 Original:  P_i[j] = D_K(C_i)[j] ⊕ C_{i-1}[j]
 Modified:  P'_i[j] = D_K(C_i)[j] ⊕ C'_{i-1}[j]
                     = P_i[j] ⊕ (C_{i-1}[j] ⊕ C'_{i-1}[j])
@@ -184,7 +184,7 @@ test_input = b"A" * 48  # at least 3 blocks of identical data
 
 Reorder ciphertext blocks to create new valid plaintexts.
 
-```
+```text
 Original blocks:
   Block 0: "email=foo@bar.c"
   Block 1: "om&role=user&uid"
@@ -370,7 +370,7 @@ def berlekamp_massey_gf2(output_bits):
 
 ### 5.1 Double Encryption Attack
 
-```
+```text
 Double encryption: C = E_K2(E_K1(P))
 Brute force: 2^(2n) expected
 MITM:        2^(n+1) + storage for 2^n entries
@@ -406,7 +406,7 @@ def meet_in_the_middle(encrypt, decrypt, plaintext, ciphertext, keyspace_bits):
 
 ## 6. DECISION TREE
 
-```
+```text
 Symmetric cipher challenge — what can you observe?
 │
 ├─ Can you detect the mode?

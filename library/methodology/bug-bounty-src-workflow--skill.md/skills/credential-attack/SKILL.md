@@ -58,7 +58,7 @@ come after `/recon`:
 
 ## THE 4-STAGE PIPELINE
 
-```
+```text
 /wordlist-gen     ──▶  /breach-check     ──▶  /osint-employees   ──▶  /spray
 (company words)        (rank by HIBP)         (real usernames)         (live attempts)
 ```
@@ -195,7 +195,7 @@ permission. Against O365, it almost certainly triggers smart lockout.
 
 ### Spray order — why pass[i] × all_users, NOT brute per-user
 
-```
+```text
 WRONG (brute-force order, will lockout):
   alice: pass1, pass2, pass3, ...  ← alice gets 8 failed attempts in seconds, lockout
   bob:   pass1, pass2, pass3, ...
@@ -245,7 +245,7 @@ well-tested upstream.
 
 The real payout play:
 
-```
+```text
 /spray finds valid creds (low-payout finding by itself if reported as ATO)
    ↓
    Re-run /hunt with the session cookie or bearer token

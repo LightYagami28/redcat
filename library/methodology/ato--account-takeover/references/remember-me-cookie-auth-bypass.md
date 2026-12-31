@@ -38,7 +38,7 @@ Dangerous: handler runs on every request → any URL valid attack vector.
    error disclosure, or IDOR.
 2. Craft bypass:
 
-   ```
+   ```text
    Cookie: userid=<target-user-id>; rememberme=
    ```
 

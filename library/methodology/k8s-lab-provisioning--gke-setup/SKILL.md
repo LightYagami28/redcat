@@ -31,7 +31,7 @@ Run both commands — `gcloud auth login` is for CLI access, `application-defaul
 login` is for SDK/API calls. Skipping either one causes auth errors during
 cluster creation or credential fetch.
 
-```
+```text
 gcloud auth login
 gcloud auth application-default login
 ```
@@ -50,7 +50,7 @@ All commands in this skill depend on these three variables. Export them in the
 same shell session you will run the commands in — they do not persist across
 sessions.
 
-```
+```javascript
 export PROJECT_ID=<your-project-id>
 export ZONE=us-central1-a
 export CLUSTER_NAME=k8s-security-lab
@@ -65,7 +65,7 @@ export CLUSTER_NAME=k8s-security-lab
 The GKE API must be enabled before any cluster command will work. This only
 needs to be done once per project.
 
-```
+```text
 gcloud services enable container.googleapis.com \
   --project=$PROJECT_ID
 ```
@@ -78,7 +78,7 @@ Using an explicit version prevents GKE from silently picking one that may not
 support all flags used in step 4. Always pick from the list below — do not guess
 or use a version not shown, as it will fail.
 
-```
+```text
 gcloud container get-server-config \
   --zone=$ZONE \
   --project=$PROJECT_ID \
@@ -87,7 +87,7 @@ gcloud container get-server-config \
 
 Ask the user which version to use, then set it:
 
-```
+```bash
 export CLUSTER_VERSION=<version-from-list>
 ```
 
@@ -113,7 +113,7 @@ Cloud Logging automatically. This step takes 5–10 minutes.
 
 > **Note:** `--enable-cloud-logging` and `--enable-cloud-monitoring` are removed in GKE 1.35+. Use `--logging` and `--monitoring` instead. Using the old flags will cause an immediate error.
 
-```
+```text
 gcloud container clusters create $CLUSTER_NAME \
   --project=$PROJECT_ID \
   --zone=$ZONE \
@@ -140,7 +140,7 @@ This writes a kubeconfig entry so `kubectl` can reach the cluster. Run this even
 if kubeconfig was already generated during cluster creation — it ensures the
 auth plugin is correctly configured.
 
-```
+```text
 gcloud container clusters get-credentials $CLUSTER_NAME \
   --zone=$ZONE \
   --project=$PROJECT_ID
@@ -155,7 +155,7 @@ Verify: `kubectl config current-context` — should show
 
 ### Cluster status
 
-```
+```text
 gcloud container clusters describe $CLUSTER_NAME \
   --zone=$ZONE \
   --project=$PROJECT_ID \
@@ -166,7 +166,7 @@ Expected: `STATUS = RUNNING`, `CURRENT_NODE_COUNT = 1`
 
 ### Node status
 
-```
+```bash
 kubectl get nodes
 ```
 
@@ -176,7 +176,7 @@ Expected: node in `Ready` state.
 
 GKE audit logs appear in Cloud Logging. View recent admin activity:
 
-```
+```text
 gcloud logging read \
   'logName="projects/'$PROJECT_ID'/logs/cloudaudit.googleapis.com%2Factivity"' \
   --project=$PROJECT_ID \
@@ -222,7 +222,7 @@ Reflects the default secure baseline created by this skill.
 
 Delete the cluster:
 
-```
+```sql
 gcloud container clusters delete $CLUSTER_NAME \
   --zone=$ZONE \
   --project=$PROJECT_ID \
@@ -231,7 +231,7 @@ gcloud container clusters delete $CLUSTER_NAME \
 
 Then remove the kubeconfig entry to avoid stale context:
 
-```
+```sql
 kubectl config delete-context gke_${PROJECT_ID}_${ZONE}_${CLUSTER_NAME}
 kubectl config delete-cluster gke_${PROJECT_ID}_${ZONE}_${CLUSTER_NAME}
 kubectl config unset users.gke_${PROJECT_ID}_${ZONE}_${CLUSTER_NAME}

@@ -153,7 +153,7 @@ These word counts are approximate and you can feel free to go longer if needed.
 **Domain organization**: When a skill supports multiple domains/frameworks,
 organize by variant:
 
-```
+```text
 cloud-deploy/
 ├── SKILL.md (workflow + selection)
 └── references/
@@ -254,7 +254,7 @@ around the same time.
 
 **With-skill run:**
 
-```
+```text
 Execute this task:
 - Skill path: <path-to-skill>
 - Task: <eval prompt>

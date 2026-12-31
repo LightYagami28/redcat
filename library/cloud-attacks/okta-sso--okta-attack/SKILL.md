@@ -107,7 +107,7 @@ curl -sk "https://<tenant>.okta.com/api/v1/sessions/me" \
 Some Okta orgs use email-as-username; others use `firstname.lastname` or
 employee-id. Test pattern guesses:
 
-```
+```text
 firstname.lastname@target.com
 firstname_lastname@target.com  
 flastname@target.com

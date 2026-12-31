@@ -191,7 +191,7 @@ admin-hardening claims backed by concrete middleware/package.
 Follow the `security-review` report format, with a Django-specific scan summary
 at the top:
 
-```
+```text
 Django security review — <app/project>
 Django version: <x.y.z> (latest security release: <...>)
 

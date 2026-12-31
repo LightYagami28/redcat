@@ -29,7 +29,7 @@ req.host.eq:"TARGET" AND resp.code.eq:429
 For each rate-limited path, extract `Remaining` counter from sequential
 requests:
 
-```
+```text
 Request 101: X-RateLimit-Remaining: 97
 Request 102: X-RateLimit-Remaining: 96
 Request 103: X-RateLimit-Remaining: 95
@@ -77,7 +77,7 @@ within same window — something in request changed rate limit bucket.
 
 ## Output Format
 
-```
+```text
 ### Anomaly: [Title]
 - Type: RATE_LIMIT_RESET
 - Path: [method + path]

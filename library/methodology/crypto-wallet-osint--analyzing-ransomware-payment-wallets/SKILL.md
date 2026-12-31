@@ -129,7 +129,7 @@ def get_wallet_transactions(address):
 
 Trace outputs from the ransom wallet to downstream addresses:
 
-```
+```text
 Fund Flow Analysis:
 ━━━━━━━━━━━━━━━━━━
 Victim Payment ──► Ransom Wallet ──► Consolidation Wallet
@@ -165,7 +165,7 @@ def check_wallet_explorer(address):
 
 Compile findings into a structured intelligence report:
 
-```
+```text
 RANSOMWARE WALLET ANALYSIS REPORT
 ====================================
 Ransom Address:      bc1q...xyz

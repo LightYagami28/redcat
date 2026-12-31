@@ -129,7 +129,7 @@ sentence.
 
 ### Attention Formula
 
-```
+```text
 Attention(Q, K, V) = softmax(QK^T / sqrt(d_k))V
 ```
 
@@ -146,7 +146,7 @@ Attention(Q, K, V) = softmax(QK^T / sqrt(d_k))V
 
 ### Standard Transformer Decoder Architecture
 
-```
+```text
 Input → Token Embedding → Position Embedding → [N × (Attention → MLP)] → Output Projection → Logits
 ```
 
@@ -271,7 +271,7 @@ adapter matrices.
 
 1. **Prepare instruction dataset** (instruction, input, output format)
 2. **Format examples** with special tokens:
-   ```
+   ```text
    <instruction> {instruction} <input> {input} <output> {output}
    ```
 3. **Train on formatted data** with next-token prediction

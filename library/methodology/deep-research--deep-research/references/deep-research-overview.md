@@ -22,7 +22,7 @@ produces diminishing returns because:
 Parallel research across 5 intelligence source types, synthesized into
 structured technical briefing:
 
-```
+```text
                     ┌─── Exploit Intelligence (CVEs, PoCs, nuclei templates)
                     │
                     ├─── RFC & Specification (protocol edge cases, MUST requirements)
@@ -69,7 +69,7 @@ with credible sources.
 
 ## Output Lifecycle
 
-```
+```text
 1. Technical Briefing written to ${user_config.workspace}/research/tech-briefing-{slug}.md
 2. Director reads briefing and extracts:
    a. Architecture Overview → Technology context in specialist briefs

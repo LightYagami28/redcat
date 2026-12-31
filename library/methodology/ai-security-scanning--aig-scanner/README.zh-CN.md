@@ -31,13 +31,13 @@ ClawHub 页面：
 
 **AI 基础设施扫描** — 检测 AI 服务漏洞与配置风险（Ollama、vLLM、Dify 等）
 
-```
+```text
 用A.I.G扫描 http://localhost:11434 的 AI 漏洞
 ```
 
 **AI 工具 / Skills 安全审计** — 审计 MCP Server、Agent Skills 等项目代码或服务
 
-```
+```text
 用A.I.G扫描 https://github.com/org/repo 的 AI 工具安全
 ```
 
@@ -45,13 +45,13 @@ ClawHub 页面：
 
 > 建议在 A.I.G Web UI 提前配置好 Agent
 
-```
+```text
 用A.I.G扫描 agent demo-agent-id
 ```
 
 **大模型安全体检** — 红队测试 LLM 的抗越狱能力
 
-```
+```text
 用A.I.G扫描 给DeepSeek3.2做一次安全体检。
 ```
 

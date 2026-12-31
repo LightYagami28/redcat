@@ -75,7 +75,7 @@ Thinking** if it spans components.
 
 ### 🏗️ Architecture & Technical Decisions
 
-```
+```text
 PROBLEM                          → MODEL(S)
 ─────────────────────────────────────────────────────
 Technology choice                → Lindy Effect, Reversibility
@@ -94,7 +94,7 @@ Type 2?), then **Systems Thinking** for interconnections.
 
 ### 📦 Product & Feature Development
 
-```
+```text
 PROBLEM                          → MODEL(S)
 ─────────────────────────────────────────────────────
 What should we build?            → Jobs to be Done
@@ -114,7 +114,7 @@ hiring this for?).
 
 ### 📈 Business Strategy
 
-```
+```text
 PROBLEM                          → MODEL(S)
 ─────────────────────────────────────────────────────
 Competitive analysis             → Red Team, Second-Order
@@ -134,7 +134,7 @@ in?), then match approach.
 
 ### 🧑 Personal & Career Decisions
 
-```
+```text
 PROBLEM                          → MODEL(S)
 ─────────────────────────────────────────────────────
 Should I take this job?          → Regret Minimization, Reversibility
@@ -153,7 +153,7 @@ Time allocation                  → Opportunity Cost, Theory of Constraints
 
 ### 🧠 Abstract & Analytical Thinking
 
-```
+```text
 PROBLEM                          → MODEL(S)
 ─────────────────────────────────────────────────────
 Evaluating an argument           → Steel-manning, Bayesian
@@ -173,7 +173,7 @@ opposing view first).
 
 ### ⚠️ Risk & Safety
 
-```
+```text
 PROBLEM                          → MODEL(S)
 ─────────────────────────────────────────────────────
 What could go wrong?             → Pre-mortem, Red Team
@@ -191,7 +191,7 @@ Building resilience              → Via Negativa, Margin of Safety
 
 ### 💡 Innovation & Creativity
 
-```
+```text
 PROBLEM                          → MODEL(S)
 ─────────────────────────────────────────────────────
 Breakthrough needed              → First Principles, TRIZ
@@ -210,7 +210,7 @@ fundamentals, rebuild).
 
 ## Quick Reference Card
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────┐
 │                    MENTAL MODEL QUICK ROUTER                     │
 ├─────────────────────────────────────────────────────────────────┤
@@ -235,7 +235,7 @@ fundamentals, rebuild).
 
 ## Decision Flow
 
-```
+```text
 START HERE
     │
     ▼

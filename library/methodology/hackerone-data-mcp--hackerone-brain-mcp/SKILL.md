@@ -145,14 +145,14 @@ server.connect(transport);
 
 **Pull scope into .claudemd:**
 
-```
+```text
 Prompt: "Use h1-brain to get the program policy for 'example-corp'. 
 Extract the in-scope and out-of-scope assets. Write them to .claudemd."
 ```
 
 **Duplicate check before submission:**
 
-```
+```text
 Prompt: "Search disclosed reports for 'example-corp' related to IDOR. 
 List all disclosed IDOR bugs with their severity and affected endpoints. 
 Compare against my finding in findings/idor-user-profiles.md."
@@ -160,7 +160,7 @@ Compare against my finding in findings/idor-user-profiles.md."
 
 **Bounty intelligence:**
 
-```
+```text
 Prompt: "Get the bounty table for 'example-corp'. What severity levels 
 get the highest payouts? What vulnerability types appear most in their 
 disclosed reports?"

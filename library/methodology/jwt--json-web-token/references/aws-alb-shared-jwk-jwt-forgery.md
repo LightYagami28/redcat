@@ -69,7 +69,7 @@ Authenticate through your own ALB with identity claims you want to assert (e.g.,
 target user's email). Resulting `x-amzn-oidc-data` JWT is signed by AWS but
 contains attacker-controlled claims.
 
-```
+```text
 JWT header structure produced by ALB:
 {
   "alg": "ES256",
@@ -116,7 +116,7 @@ curl -H "x-amzn-oidc-data: <FORGED_JWT>" \
 
 **ALB-signed JWT (x-amzn-oidc-data) structure:**
 
-```
+```text
 Header (base64url-decoded):
 {
   "alg": "ES256",

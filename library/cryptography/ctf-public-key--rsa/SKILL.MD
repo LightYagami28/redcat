@@ -38,7 +38,7 @@ modulus** `n` but with different exponents `e1, e2` where `gcd(e1, e2) = 1`.
 
 **How it works**: Use the extended Euclidean algorithm to recover `m`:
 
-```
+```text
 m = c1^a * c2^b mod n
 ```
 
@@ -164,7 +164,7 @@ If you see these patterns, algebraic attacks become much more likely:
 ## Example Challenge Patterns
 
 **Pattern 1 - Common Modulus**:
-```
+```text
 "Here are two ciphertexts of the same message with different exponents"
 n = 0x...
 e1 = 65537, c1 = 0x...
@@ -173,14 +173,14 @@ e2 = 3, c2 = 0x...
 → Use common modulus attack
 
 **Pattern 2 - Shared Primes**:
-```
+```text
 "We generated 100 RSA keys quickly"
 n1 = 0x..., n2 = 0x..., n3 = 0x...
 ```
 → Check GCDs between all pairs
 
 **Pattern 3 - Broadcast**:
-```
+```text
 "Same message sent to 3 recipients with e=3"
 n1, c1 = ...
 n2, c2 = ...
@@ -189,7 +189,7 @@ n3, c3 = ...
 → Use Håstad broadcast attack
 
 **Pattern 4 - Partial Key**:
-```
+```text
 "We leaked the top 50 bits of p"
 n = 0x...
 p_high = 0x...

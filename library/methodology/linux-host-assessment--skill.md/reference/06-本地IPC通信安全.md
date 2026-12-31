@@ -206,7 +206,7 @@ busctl list
 
 输出示例：
 
-```
+```text
 NAME                                   PID PROCESS         USER             CONNECTION    UNIT
 :1.0                                     1 systemd         root             :1.0          init.scope
 :1.3                                  2609 dbus-server     root             :1.3          dbus-server.service
@@ -316,7 +316,7 @@ busctl tree htb.oouch.Block
 
 输出示例：
 
-```
+```text
 └─/htb
   └─/htb/oouch
     └─/htb/oouch/Block
@@ -330,7 +330,7 @@ busctl introspect htb.oouch.Block /htb/oouch/Block
 
 输出示例：
 
-```
+```text
 NAME                                TYPE      SIGNATURE RESULT/VALUE FLAGS
 htb.oouch.Block                     interface -         -            -
 .Block                              method    s         s            -
@@ -546,7 +546,7 @@ D-Bus 命令注入提权的典型模式：
 
 **攻击链**：
 
-```
+```text
 非特权用户 → D-Bus 系统总线 → root 服务 → system() → 命令注入 → 权限提升
 ```
 

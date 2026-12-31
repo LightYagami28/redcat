@@ -27,7 +27,7 @@ description: Hunt and validate reentrancy bugs — classic cross-function, same-
 
 ## PoC via Foundry
 
-```
+```text
 foundry_reentrancy_test(target="Vault", function="withdraw", target_path="src/Vault.sol")
 ```
 

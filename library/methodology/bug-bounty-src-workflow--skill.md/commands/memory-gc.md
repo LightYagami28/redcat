@@ -18,7 +18,7 @@ This command surfaces that growth and gives you a one-shot fix.
 
 ## Usage
 
-```
+```sql
 /memory-gc                       # report only
 /memory-gc --rotate              # rotate files above 10 MB (default cap)
 /memory-gc --rotate --max-mb 5   # custom cap

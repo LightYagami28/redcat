@@ -36,7 +36,7 @@
 
 **Audit:**
 
-```
+```text
 Container Process → [syscall / interface] → Kernel → Host
 Check: What namespace/cgroup/seccomp restrictions are in place?
 Check: What host resources are mounted/accessible?

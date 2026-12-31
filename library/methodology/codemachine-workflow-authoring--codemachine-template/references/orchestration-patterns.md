@@ -160,7 +160,7 @@ codemachine mcp
 
 ### run script modifiers
 
-```
+```text
 [tail:N]              take last N lines of agent output
 [input:file.md]       inject file content as additional context
 [input:f1.md;f2.md]   inject multiple files

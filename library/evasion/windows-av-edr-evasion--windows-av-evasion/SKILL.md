@@ -112,7 +112,7 @@ donut -f Rubeus.exe -o rubeus.bin -a 2 -p "kerberoast /outfile:tgs.txt"
 
 ### execute-assembly (C2 Framework)
 
-```
+```text
 # Cobalt Strike
 execute-assembly /path/to/Rubeus.exe kerberoast
 
@@ -190,7 +190,7 @@ ResumeThread(pi.hThread);
 EDR hooks `ntdll.dll` functions. Direct syscalls bypass hooks by invoking the
 kernel directly.
 
-```
+```text
 Normal: User code → ntdll.dll (HOOKED) → kernel
 Direct: User code → syscall instruction → kernel (bypasses hook)
 ```
@@ -216,7 +216,7 @@ byte[] cleanNtdll = File.ReadAllBytes(@"C:\Windows\System32\ntdll.dll");
 
 ### Indirect Syscalls
 
-```
+```text
 // Instead of: syscall (in your code — suspicious)
 // Do: jump to syscall instruction inside ntdll.dll (legitimate location)
 // The ret address on stack points to ntdll.dll, not your code
@@ -253,7 +253,7 @@ Encrypt shellcode in memory during sleep to avoid memory scanners.
 
 ### Staged Loading
 
-```
+```text
 Stage 1: Small, encrypted loader (evades static analysis)
 Stage 2: Download actual payload at runtime (encrypted)
 Stage 3: Decrypt in memory → execute
@@ -304,7 +304,7 @@ ConfuserEx / .NET Reactor / Obfuscar
 
 ## 9. AV/EDR EVASION DECISION TREE
 
-```
+```text
 Need to execute tool/payload on protected host
 │
 ├── PowerShell-based payload?

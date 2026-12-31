@@ -194,7 +194,7 @@ responder -I eth0 -dwPv --lm
 
 ### Responder Captured Hash Format
 
-```
+```text
 # NTLMv2 hash format (NetNTLMv2):
 <USER>::<DOMAIN>:<ServerChallenge>:<NTProofStr>:<NTLMv2Response>
 
@@ -282,7 +282,7 @@ Invoke-DomainPasswordSpray -UserList .\users.txt -Password 'Spring2026!' -OutFil
 
 ### Lockout Awareness
 
-```
+```text
 CRITICAL: Before spraying, always check:
 1. Account lockout threshold (usually 3-5 attempts)
 2. Observation window (usually 30 minutes)
@@ -364,7 +364,7 @@ hashcat -m 1000 hashes.txt --show
 
 ### Key Detection Rules
 
-```
+```text
 # Sigma rule indicators for LSASS access
 - TargetImage|endswith: '\lsass.exe'
   GrantedAccess|contains:
@@ -380,7 +380,7 @@ hashcat -m 1000 hashes.txt --show
 
 ## Decision Gate
 
-```
+```text
 Credential Access ─┬─► Lateral Movement
                    │    (use captured hashes/tickets to move to new hosts)
                    │

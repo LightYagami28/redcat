@@ -44,7 +44,7 @@ What's your preference?
 
 ✅ Present interpretations:
 
-```
+```text
 "Make the search faster" could mean:
 
 1. Faster response time (< 100ms) — add DB indexes, cache frequent queries
@@ -175,7 +175,7 @@ and test the changes" — no success criteria, no way to know when done.
 
 ✅ Define verifiable goals:
 
-```
+```text
 To "fix authentication" I need to define success criteria.
 What specific issue are we solving?
 
@@ -202,7 +202,7 @@ config system, and monitoring in one 300-line commit. No verification steps.
 
 ✅ Incremental with explicit verification:
 
-```
+```text
 Plan for rate limiting:
 
 1. Add basic in-memory rate limiting (single endpoint)
@@ -264,7 +264,7 @@ def sort_scores(scores):
 
 ✅ Correct self-review catches this before returning:
 
-```
+```text
 Self-review:
 - Line 12-14: sanitization added ✓ (traces to request)
 - Line 3-9: type annotations added ✗ (not requested, reverting)
@@ -282,7 +282,7 @@ Revised diff: only lines 12-14 changed.
 
 ✅ Correct response pushes back:
 
-```
+```text
 Global state for a database connection creates hidden coupling
 and makes testing difficult. A common alternative is to pass
 the connection explicitly or use a context object.

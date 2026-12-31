@@ -188,7 +188,7 @@ python3 .claude/skills/picocom/serial_helper.py \
 
 ### Serial Helper Options
 
-```
+```text
 Required (one of):
   --command, -c CMD         Execute single command
   --interactive, -i         Enter interactive mode

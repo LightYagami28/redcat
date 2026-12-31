@@ -157,7 +157,7 @@ creating development store via partner dashboard) to flag attacker's email as
 
 **Step 2: Swap email to victim's address via unverified endpoint:**
 
-```
+```http
 POST /graphql-proxy/admin
 
 {

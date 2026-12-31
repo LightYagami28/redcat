@@ -18,7 +18,7 @@ reaver -i wlan0mon -b [BSSID] -vv -S   # modo extraccion de valores
 
 ## Chipsets Vulnerables a Pixie Dust
 
-```
+```text
 Ralink:     RT5370, RT3070, MT7620
 Broadcom:   BCM4325, BCM4329 (algunas versiones)
 Realtek:    RTL8188 (algunas versiones)

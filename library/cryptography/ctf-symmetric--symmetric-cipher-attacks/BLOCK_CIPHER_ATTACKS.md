@@ -6,7 +6,7 @@
 
 ### 1.1 PKCS#7 Padding Review
 
-```
+```text
 Block size: 16 bytes
 Data "HELLO" (5 bytes) → padded to 16 bytes:
   48 45 4C 4C 4F 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B
@@ -24,7 +24,7 @@ Invalid:
 
 ### 1.2 Attack Internals — Byte-by-Byte Decryption
 
-```
+```text
 Target: decrypt P[15] (last byte of target block)
 
 CBC decryption internals:
@@ -138,7 +138,7 @@ The previous block gets corrupted. Strategies:
 
 ### Step-by-Step Example
 
-```
+```text
 Server: encrypt(user_input || secret)
 Block size: 16
 Secret: "FLAG{example}"
@@ -317,7 +317,7 @@ def related_key_test(key1, key2, plaintext):
 
 When AES-GCM nonce is reused with two different messages:
 
-```
+```text
 Given: (C1, T1, AAD1) and (C2, T2, AAD2) under same (K, nonce)
 
 The authentication tags are:

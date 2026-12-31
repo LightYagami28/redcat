@@ -107,7 +107,7 @@ SPF, DKIM, and DMARC are the forgery-resistant checks. The receiving server
 records them in `Authentication-Results`. Read it, and re-verify rather than
 trusting a summary.
 
-```
+```text
 Authentication-Results: mx.recipient.com;
   spf=pass (sender IP is 185.220.101.5) smtp.mailfrom=bounce.sketchy-vps.ru;
   dkim=pass header.d=sketchy-vps.ru header.s=selector1;

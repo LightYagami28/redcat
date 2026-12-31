@@ -549,7 +549,7 @@ mdis = machine.dis_engine(cont.bin_stream, loc_db=loc_db)
 MBA replaces simple operations with equivalent but complex bitwise/arithmetic
 expressions:
 
-```
+```text
 (a + b) → (a ^ b) + 2*(a & b)
 (a XOR b) → (a | b) - (a & b)
 ```

@@ -61,7 +61,7 @@ Place a `_kape.cli` file beside `kape.exe`. Each non-comment line is one full
 argument set; run `kape.exe` with no args to execute all lines.
 Variables: `%d` = KAPE directory, `%m` = machine name.
 
-```
+```text
 --tsource C: --target KapeTriage --tdest %d\Disk\%m --vhdx %m
 ```
 

@@ -211,7 +211,7 @@ Check target systems first.
 
 ### Architecture
 
-```
+```text
 ZIP Archive
 ├── decoy.pdf (legitimate-looking)
 ├── decoy.docx (legitimate-looking)

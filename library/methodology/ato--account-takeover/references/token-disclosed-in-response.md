@@ -20,7 +20,7 @@ verify_link, link, url, hash
 
 **Regex patterns for Caido response history:**
 
-```
+```text
 # JWT pattern
 eyJ[A-Za-z0-9+/=_-]{20,}
 
@@ -78,7 +78,7 @@ Content-Type: application/json
 }
 ```
 
-```
+```text
 https://target.example.com/Auth/ResetPassword/LEAKED_RESET_TOKEN
 ```
 
@@ -94,7 +94,7 @@ subdomain.
 
 **Account-type gap:** Test all roles:
 
-```
+```text
 /api/v1/user/password/reset   → no token in response
 /api/v1/base/password/reset   → auth_token present  ← vulnerable
 ```
@@ -198,7 +198,7 @@ requests to external origins.
 
 **Remediation headers (absence = vulnerable):**
 
-```
+```text
 Referrer-Policy: no-referrer
 Referrer-Policy: strict-origin
 ```

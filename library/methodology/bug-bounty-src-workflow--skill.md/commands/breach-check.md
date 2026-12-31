@@ -42,7 +42,7 @@ obscure prefix distribution from network observers.
 
 ## Example (real HIBP results)
 
-```
+```text
 209,972,844    123456                ← generic, drop
  52,256,179    password              ← generic, drop
  30,799,395    qwerty                ← generic, drop
@@ -59,7 +59,7 @@ be in every spray list. Highest value for spray.
 
 ## Pipeline position
 
-```
+```text
 /wordlist-gen target.com           -> ranked.txt (cewler+hashcat, 100k-300k candidates)
 /osint-employees target.com        -> usernames.txt + personal-passwords.txt
 /breach-check ranked.txt           -> ranked-ranked.txt (HIBP-enriched, sorted by breach count)

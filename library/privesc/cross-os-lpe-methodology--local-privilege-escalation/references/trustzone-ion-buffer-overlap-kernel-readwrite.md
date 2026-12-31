@@ -49,7 +49,7 @@ ls /vendor/lib64/mediadrm/ | grep widevine
 
 Single `QSEECOM_IOCTL_SEND_MODFD_CMD_64_REQ` w/ 3 ION buffer slots:
 
-```
+```text
 Slot 1: system buffer at offset 0x100
         → writes scatter-gather array: [addr_lo (4B) | addr_hi (4B) | size (4B)]
 
@@ -77,7 +77,7 @@ ioctl(qseecom_fd, QSEECOM_IOCTL_SEND_MODFD_CMD_64_REQ, &req);
 
 ### 4. Kernel Read via Widevine Encrypt/Decrypt
 
-```
+```text
 1. Map normal ION buffer for output
 2. Widevine encrypt: source = target kernel phys addr, dest = normal ION buffer
 3. Widevine decrypt: in-place on normal ION buffer
@@ -87,7 +87,7 @@ Note: AES-block-aligned (16B); read extra bytes, discard padding
 
 ### 5. Kernel Write via Widevine Encrypt/Decrypt
 
-```
+```text
 1. Write payload into normal ION buffer mapped in userspace
 2. Widevine encrypt: in-place on normal ION buffer
 3. Widevine decrypt: source = normal ION buffer, dest = target kernel phys addr
@@ -96,7 +96,7 @@ Note: pad payload to 16B boundary before encrypting
 
 ### 6. Resolve Kernel Symbols via kallsyms Scanning
 
-```
+```text
 1. Use read primitive to scan phys memory for kallsyms table
    (look for ASCII symbol names + addr arrays from kallsyms_lookup_name)
 2. Parse to resolve symbol addrs (selinux_enforcing, cred struct offsets)

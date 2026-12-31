@@ -53,7 +53,7 @@ python scripts/android_dos.py 192.168.1.50
 
 The app listens on port 8888 and accepts binary frames:
 
-```
+```text
 [length (2 bytes, little-endian)]
 [device_id (1 byte)]
 [payload (ASCII keystrokes)]

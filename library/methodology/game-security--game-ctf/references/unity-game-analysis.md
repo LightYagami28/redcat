@@ -7,7 +7,7 @@ pipelines.
 
 ## Identification checklist
 
-```
+```text
 Unity Mono (old pipeline):
   ✓ <GameName>_Data/Managed/Assembly-CSharp.dll     ← main game code
   ✓ <GameName>_Data/Managed/UnityEngine.dll
@@ -29,7 +29,7 @@ SokobanGame / native stub with Unity runtime:
 
 ### Locate and open
 
-```
+```text
 dnSpy → File → Open → Assembly-CSharp.dll
 # Expand namespaces on left panel
 # Look for: GameManager, LevelManager, WinCondition, FlagController, ScoreManager
@@ -60,7 +60,7 @@ public bool CheckWin() {
 
 **Alternative — patch the IL bytes directly:**
 
-```
+```text
 dnSpy → View method → right-click → Edit IL Instructions
 Find: ldc.i4 1000 (load constant 1000)
       blt → conditional branch if less than
@@ -73,7 +73,7 @@ Change blt to br (unconditional branch) → always takes the "win" path
 
 ### Il2CppDumper
 
-```
+```text
 Input:
   GameAssembly.dll (or .so) + global-metadata.dat
 
@@ -106,7 +106,7 @@ public class GameManager : MonoBehaviour {
 
 ### Ghidra analysis
 
-```
+```text
 1. Import GameAssembly.dll / GameAssembly.so into Ghidra
 2. Run script.py via: Ghidra → Script Manager → Run script → output/script.py
    → All game functions renamed to C# method names
@@ -116,7 +116,7 @@ public class GameManager : MonoBehaviour {
 
 ### Memory patching via Cheat Engine (Windows)
 
-```
+```text
 1. Il2CppDumper output → struct layout: score field at offset +0x18 from GameManager*
 2. In game: open Cheat Engine → attach to game process
 3. Scan for current score value (int32, exact)
@@ -199,7 +199,7 @@ strings -n 10 *.assets | grep -vE "^[0-9]+$" | sort -u | head -50
 
 ### UABE (Unity Asset Bundle Extractor)
 
-```
+```sql
 UABE (Windows):
 1. File → Open → sharedassets0.assets
 2. Browse asset list → find TextAsset or MonoBehaviour entries

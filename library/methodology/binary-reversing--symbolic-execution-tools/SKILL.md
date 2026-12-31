@@ -47,7 +47,7 @@ Also load [ANGR_COOKBOOK.md](./ANGR_COOKBOOK.md) when you need:
 
 ### 1.1 Pipeline
 
-```
+```text
 Project(binary)
   → Factory.entry_state() / blank_state(addr=)
     → SimulationManager(state)
@@ -326,7 +326,7 @@ switching to symbolic only when symbolic variables are involved.
 
 ### 5.1 CTF Binary Solving Workflow
 
-```
+```text
 1. Static analysis: identify input method, success/fail conditions
    └─ Find "Correct" / "Wrong" strings → get their xref addresses
 
@@ -355,7 +355,7 @@ switching to symbolic only when symbolic variables are involved.
 
 ## 6. DECISION TREE
 
-```
+```text
 Need to solve a reversing challenge?
 │
 ├─ Is the challenge pure math / equations?

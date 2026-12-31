@@ -140,7 +140,7 @@ platform-specific vulnerabilities.
 
 Add to FINDINGs:
 
-```
+```text
 chain: evm | aptos | solana | tron
 language: solidity | move | rust | solidity-tron
 contract_or_program: <name>

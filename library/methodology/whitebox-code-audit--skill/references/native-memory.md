@@ -32,7 +32,7 @@
 
 **Audit pattern:**
 
-```
+```text
 Allocation → [use] → Free → [dangling reference] → Use (UAF)
 Allocation → Free → Free (double free)
 Allocation(N) → Write(N+M) (overflow)
@@ -57,7 +57,7 @@ Allocation(N) → Write(N+M) (overflow)
 
 **Audit pattern:**
 
-```
+```text
 Stack buffer[N] → Copy(user_data, len > N) → overflow → overwrite return addr / saved regs
 printf(user_controlled_string) → format string → arbitrary read/write
 ```
@@ -74,7 +74,7 @@ printf(user_controlled_string) → format string → arbitrary read/write
 
 **Audit pattern:**
 
-```
+```text
 user_input (size) → arithmetic → allocation(result)
 If arithmetic overflows: small allocation → large copy → heap overflow
 
@@ -116,7 +116,7 @@ If negative: massive positive value → OOB access
 
 **Audit pattern:**
 
-```
+```text
 Thread A: check(condition) → [context switch] → act(condition)
 Thread B: [invalidate condition]
 Result: Thread A acts on stale assumption

@@ -200,7 +200,7 @@ invented Spring annotations in examples).
 
 ## Output
 
-```
+```text
 Spring Security review — <service/module>
 Spring Boot: <x.y.z> | Spring Security: <x.y.z> | Version status: <current | N releases behind>
 

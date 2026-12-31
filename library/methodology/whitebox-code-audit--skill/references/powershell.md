@@ -110,7 +110,7 @@ $msg = "Hello $($userInput)"
 
 ### DSC Resource Abuse
 
-```
+```text
 DSC resource with Script resource:
 - SetScript / TestScript / GetScript containing user-influenced values
 - Configuration data with injectable values

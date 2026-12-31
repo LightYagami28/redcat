@@ -100,7 +100,7 @@ login:
 
 **Rule 1 — Brute Force Detection (Building Block):**
 
-```
+```text
 Rule Type: Event
 Rule Name: BB: Multiple Failed Logins from Same Source
 Tests:
@@ -113,7 +113,7 @@ Rule Action: Dispatch new event (Category: Authentication, QID: Custom_BruteForc
 
 **Rule 2 — Brute Force Succeeded (Correlation Rule):**
 
-```
+```text
 Rule Type: Offense
 Rule Name: COR: Brute Force with Subsequent Successful Login
 Tests:
@@ -197,7 +197,7 @@ curl -X POST "https://qradar.example.com/api/reference_data/sets/Known_Pen_Test_
 
 Use reference sets in rule conditions to exclude known benign activity:
 
-```
+```text
 Test: AND when the Source IP is NOT contained in any of [Known_Pen_Test_IPs]
 Test: AND when the Destination IP is contained in any of [Critical_Asset_IPs]
 ```
@@ -295,7 +295,7 @@ ORDER BY day
 
 ## Output Format
 
-```
+```text
 QRADAR OFFENSE INVESTIGATION — Offense #12345
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Offense Type:   Brute Force with Subsequent Access

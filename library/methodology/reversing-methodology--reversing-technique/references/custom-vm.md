@@ -42,7 +42,7 @@ while (1) {
 
 ### 1.2 Analysis Workflow
 
-```
+```text
 1. Identify: Locate the dispatcher loop (large switch or jmp-table near top of main).
 2. Map opcodes: Enumerate all case labels → assign mnemonics (ADD, MOV, XOR, JNZ, …).
 3. Write a disassembler: Parse bytecode blob → emit human-readable listing.

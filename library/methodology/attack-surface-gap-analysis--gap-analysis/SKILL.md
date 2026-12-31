@@ -171,14 +171,14 @@ Format results into DISPATCH/ENRICH/GAPS structure:
 
 **Score >= 4 -> DISPATCH hypothesis:**
 
-```
+```text
 | # | Hypothesis | Evidence Summary | Caido Request IDs | Recommended Specialist | Priority | Source |
 | 1 | Unhit admin endpoint: POST /api/admin/users | Declared in admin.js, client-side role guard, never hit in Caido | N/A (unhit) | broken-access-control | P2 | GAP |
 ```
 
 For each DISPATCH hypothesis, include detailed entry:
 
-```
+```text
 **GAP-1: Unhit endpoint POST /api/admin/users (score: 7)**
 - Declared in: admin-bundle.js via jxscout api_path match
 - Fields from JS: username, email, role, permissions
@@ -190,14 +190,14 @@ For each DISPATCH hypothesis, include detailed entry:
 
 **Score 2-3 -> GAP (logged for future sessions):**
 
-```
+```text
 | Surface Description | Why Not Detected | Suggested Action |
 | GET /api/users/preferences | No crawl traffic reached this endpoint | Include in next recon-crawler run |
 ```
 
 **Observed endpoints with new field context from JS -> ENRICH signal:**
 
-```
+```text
 | Passive Finding ID | Additional Context From Gap Analysis |
 | N/A (enrichment) | POST /api/profile sends fields [name, email, phone, avatar, birthday, address] per JS — but only [name, email] were observed in Caido. Fields [phone, avatar, birthday, address] are potential hidden parameters for mass assignment testing. |
 ```

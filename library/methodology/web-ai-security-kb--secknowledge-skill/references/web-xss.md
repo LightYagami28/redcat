@@ -29,7 +29,7 @@
 
 #### 上下文快速判断
 
-```
+```text
 输出在 <script> 内？ -> JS上下文（检查引号类型）
 输出在属性值中？    -> 属性上下文（检查属性类型）
 输出在标签内容中？  -> HTML上下文（检查特殊标签textarea/title）
@@ -68,7 +68,7 @@
 
 #### URL上下文
 
-```
+```text
 javascript:alert(1)
 data:text/html,<script>alert(1)</script>
 data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==
@@ -170,7 +170,7 @@ worm()
 
 #### 组合利用模式
 
-```
+```text
 XSS + CSRF -> 获取Token执行管理操作
 XSS + SQLi -> 盲打获取Cookie -> 后台注入
 XSS -> 账号劫持 -> 权限提升 -> 蠕虫传播

@@ -531,7 +531,7 @@ DWORD get_syscall_number(const char* func_name) {
 
 ## 5. 对抗策略总结
 
-```
+```text
 效果与隐蔽性矩阵:
 
 技术                    | 绕过效果 | 实现难度 | 被检测风险

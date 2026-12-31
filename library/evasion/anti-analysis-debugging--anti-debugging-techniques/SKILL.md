@@ -295,7 +295,7 @@ then patch the binary.
 
 ## 5. SYSTEMATIC BYPASS METHODOLOGY
 
-```
+```text
 Step 1: Static analysis — identify anti-debug calls
   └─ Search for: ptrace, IsDebuggerPresent, NtQuery, rdtsc,
      GetTickCount, SIGTRAP, INT 2D, TLS directory entries
@@ -322,7 +322,7 @@ Step 4: Validate bypass completeness
 
 ## 6. DECISION TREE
 
-```
+```text
 Binary exits/crashes under debugger?
 │
 ├─ Crashes immediately before main?

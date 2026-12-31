@@ -34,7 +34,7 @@
 
 **Trace pattern:**
 
-```
+```text
 HTTP request → auth middleware → handler
 Check: Can any request bypass the auth middleware chain?
 Check: Does the handler assume auth was checked but doesn't verify?
@@ -55,7 +55,7 @@ Check: Does the handler assume auth was checked but doesn't verify?
 
 **Trace pattern:**
 
-```
+```text
 Request with user-controlled ID → data access layer
 Check: Is ownership/permission verified between authentication and data retrieval?
 ```
@@ -73,7 +73,7 @@ Check: Is ownership/permission verified between authentication and data retrieva
 
 **Trace pattern:**
 
-```
+```text
 User input → [sanitization?] → query/template/expression construction → execution
 Check: Is parameterization used? Are there bypass paths around sanitization?
 ```
@@ -92,7 +92,7 @@ Check: Is parameterization used? Are there bypass paths around sanitization?
 
 **Trace pattern:**
 
-```
+```text
 User-supplied URL/hostname → HTTP client → internal network
 Check: Is the URL validated? Can validation be bypassed (DNS rebinding, redirects, parser differential)?
 ```
@@ -187,7 +187,7 @@ See `references/dotnet.md` for detailed coverage.
 
 ## Authentication Architecture Patterns to Audit
 
-```
+```text
 ┌─────────────┐     ┌──────────────┐     ┌──────────────┐
 │   Client     │────▶│  Auth Layer  │────▶│   Handler    │
 │             │     │  (middleware) │     │  (business)  │

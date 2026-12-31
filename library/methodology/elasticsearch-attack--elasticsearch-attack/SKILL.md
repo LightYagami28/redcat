@@ -83,7 +83,7 @@ hydra -L users.txt -P passwords.txt TARGET http-get /_search
 
 ## Phase 3: 攻击决策树
 
-```
+```text
 连接成功？
 ├─ ES < 1.2 → MVEL RCE (/_search + script filter, CVE-2014-3120)
 ├─ ES 1.3.x-1.4.x → Groovy 沙箱逃逸 RCE (CVE-2015-1427)

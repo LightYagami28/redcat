@@ -32,7 +32,7 @@ constructs filesystem path for static serving.
 **Behavior 2 — IIS 8.3 Short Filename Support:**
 NTFS maps short → full:
 
-```
+```text
 GLOBAL~1.ASA → Global.asax
 DEFAUL~1.ASP → Default.aspx
 WEB~1.CON    → Web.config
@@ -66,7 +66,7 @@ python3 shortname_scanner.py -u https://target.example.com/
 
 Output:
 
-```
+```text
 Found: DEFAUL~1.ASP*   → Default.aspx
 Found: WEB~1.CON*      → Web.config
 Found: GLOBAL~1.ASA*   → Global.asax

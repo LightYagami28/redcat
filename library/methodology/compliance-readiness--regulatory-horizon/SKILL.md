@@ -139,7 +139,7 @@ intent_classification:
 
 ## Regulatory Calendar Template
 
-```
+```text
 REGULATORY HORIZON REPORT — [Quarter Year]
 ==========================================
 EFFECTIVE THIS QUARTER:

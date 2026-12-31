@@ -38,7 +38,7 @@ data exfil precursors) and maps to MITRE ATT&CK. Recommends specific IAM actions
 
 ## Intent classification
 
-```
+```text
 severity IN [critical, high] AND blast_radius NOT minimal:
   credential revocation  -> mutating/credential_operation  (approver: soc_lead, ciso)
   policy correction      -> mutating/policy_change         (approver: soc_lead, ciso)

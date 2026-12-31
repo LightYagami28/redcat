@@ -220,7 +220,7 @@ KRB5CCNAME=<captured_ccache_file> \
 ## Quick Reference
 
 ### LDAP Filter for Unconstrained Delegation
-```
+```text
 (userAccountControl:1.2.840.113556.1.4.803:=524288)
 ```
 

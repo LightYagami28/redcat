@@ -205,7 +205,7 @@ client.close()
 
 **Key Modbus function codes:**
 
-```
+```text
 FC 01 - Read Coils (digital outputs)
 FC 02 - Read Discrete Inputs (digital inputs)
 FC 03 - Read Holding Registers (analog outputs / config)
@@ -337,7 +337,7 @@ unidirectional flow. Verify with traffic analysis.
 
 Assess against the Purdue Enterprise Reference Architecture:
 
-```
+```text
 Level 5  Enterprise network (corporate IT)
 Level 4  Site business planning (ERP, email)
          ─── IT/OT DMZ ───

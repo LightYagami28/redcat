@@ -38,7 +38,7 @@ through the appropriate browser tool.
 
 ### 1. Find Recipe
 
-```
+```text
 Glob: recipes/*.md
 ```
 

@@ -84,7 +84,7 @@ SetParent()
 
 ### 可用目录
 
-```
+```text
 C:\Windows\Tasks
 C:\Windows\Temp
 C:\Windows\Troubleshooting
@@ -98,7 +98,7 @@ C:\Windows\Registration
 
 ### Lolbins
 
-```
+```text
 rundll32.exe
 regsvr32.exe
 mshta.exe
@@ -126,7 +126,7 @@ NtSetInformationProcess(-1, ProcessTlsInformation, 0, 0)
 
 ### Invoke-Obfuscation
 
-```
+```text
 Invoke-Obfuscation
 ```
 

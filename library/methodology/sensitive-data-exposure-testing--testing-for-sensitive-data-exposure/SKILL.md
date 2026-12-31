@@ -355,7 +355,7 @@ history.
 
 ## Output Format
 
-```
+```text
 ## Sensitive Data Exposure Assessment Report
 
 **Target**: target.example.com

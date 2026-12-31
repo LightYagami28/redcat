@@ -6,7 +6,7 @@
 
 For each path group, collect response sizes:
 
-```
+```text
 Path: GET /api/v1/users/{id}
   Request 50: 200, 0.8KB
   Request 51: 200, 3.2KB
@@ -42,28 +42,28 @@ Path: GET /api/v1/users/{id}
 
 #### 1. Conditional Field Inclusion (IDOR/AuthZ)
 
-```
+```http
 GET /api/users/123 (regular user viewing self)     → 0.8KB: {name, email, avatar}
 GET /api/users/456 (regular user viewing admin)     → 3.2KB: {name, email, avatar, internal_notes, permissions, balance}
 ```
 
 #### 2. Error Message Enumeration
 
-```
+```http
 POST /api/auth/login (valid user, wrong pass)    → 0.3KB: {"error": "Invalid password"}
 POST /api/auth/login (invalid user)              → 0.2KB: {"error": "Authentication failed"}
 ```
 
 #### 3. Verbose Error Disclosure
 
-```
+```http
 GET /api/data/valid-id      → 1.2KB: {data object}
 GET /api/data/invalid-id    → 3.5KB: {error, stack_trace, query, file_path}
 ```
 
 #### 4. Auth-Dependent Response
 
-```
+```http
 GET /api/profile (with admin cookie)     → 2.1KB: {full profile + admin fields}
 GET /api/profile (with user cookie)      → 0.9KB: {basic profile only}
 GET /api/profile (no auth)               → 0.5KB: {public profile only}
@@ -111,7 +111,7 @@ req.host.eq:"TARGET" AND resp.code.gte:400 AND resp.length.gte:1000
 
 ## Output Format
 
-```
+```text
 ### Anomaly: [Title]
 - Type: SIZE_DELTA
 - Path: [method + path]

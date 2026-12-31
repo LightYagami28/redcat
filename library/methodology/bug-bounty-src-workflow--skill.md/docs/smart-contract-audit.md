@@ -51,7 +51,7 @@ HARD KILL 4: Max payout below threshold
 
 ## ATTACK SURFACE MINDMAP BY PROTOCOL TYPE
 
-```
+```text
 DEX / AMM
 ├── Oracle manipulation (flash loan → move price → profit)
 ├── Rounding in pool math (1-wei edge cases × flash swap)
@@ -213,7 +213,7 @@ slither . --detect missing-protection,unprotected-upgrade
 - Any function that reads price AND acts on it in same block
 - Governance without snapshot delay
 
-```
+```text
 83.3% of eligible exploits in 2024 used flash loans
 ```
 
@@ -554,7 +554,7 @@ forge test --match-test testExploit -vvvv --fork-url $MAINNET_RPC_URL
 
 ## IMMUNEFI REPORT FORMAT
 
-```
+```sql
 Title: [Vuln Class] in [Contract::function()] leads to [Impact]
 
 Bug Description:

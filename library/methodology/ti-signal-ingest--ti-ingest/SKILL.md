@@ -39,7 +39,7 @@ Two modes:
 
 ## Output
 
-```
+```text
 {OUTPUT_DIR}/
   inbox/
     signal-{ts}.json        # raw payload, kept for audit

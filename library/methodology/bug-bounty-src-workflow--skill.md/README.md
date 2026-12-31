@@ -97,7 +97,7 @@ cd claude-bug-bounty
 ./install.sh --agent standalone
 ```
 
-```
+```text
 bughunter help               # show every command
 bughunter setup              # choose your AI provider (Ollama is free + offline)
 bughunter recon target.com   # map the attack surface
@@ -321,7 +321,7 @@ Nine specialists, each built for one job:
 
 <div align="center">
 
-```
+```text
    You ─▶ /recon ─▶ /hunt ─▶ /validate ─▶ /report
               │                  │
               ▼                  ▼
@@ -344,7 +344,7 @@ ffuf · nuclei · dalfox automatically.
 <summary><b>Click to expand the full tree</b></summary>
 <br>
 
-```
+```text
 claude-bug-bounty/
 │
 ├── skills/                    # AI knowledge bases — loaded as /skill-name

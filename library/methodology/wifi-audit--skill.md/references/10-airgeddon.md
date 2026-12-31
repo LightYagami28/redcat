@@ -43,7 +43,7 @@ echo 'alias airgeddon="sudo bash /opt/airgeddon/airgeddon.sh"' >> ~/.bashrc
 
 ### Modulo 5 — Handshake/PMKID
 
-```
+```text
 5.1 Capture handshake   → airodump + deauth opcional automatico
 5.2 Capture PMKID       → hcxdumptool + conversion automatica
 
@@ -54,7 +54,7 @@ Flujo recomendado:
 
 ### Modulo 6 — Crackeo Offline
 
-```
+```text
 6.1/6.2  Diccionario vs handshake/PMKID
 6.3/6.4  Fuerza bruta/mascara vs handshake/PMKID
 6.5/6.6  Reglas vs handshake/PMKID
@@ -65,7 +65,7 @@ Flujo recomendado:
 
 ### Modulo 7 — Evil Twin (el mas completo)
 
-```
+```text
 7.1 Evil Twin basico
 7.2 Evil Twin + sniffing
 7.3 Evil Twin + captive portal ← MAS USADO EN DEMOS
@@ -84,7 +84,7 @@ Flujo 7.3 (captive portal):
 
 ### Modulo 8 — WPS
 
-```
+```text
 8.2 / 8.6  Pixie Dust (reaver / bully)  ← INTENTAR PRIMERO
 8.4 / 8.8  Known PINs database
 8.1 / 8.5  Custom PIN / brute force
@@ -97,7 +97,7 @@ Estrategia:
 
 ### Modulo 10 — Enterprise (EAP)
 
-```
+```text
 10.1 RADIUS impersonation (hostapd-wpe)
 10.2 PEAP/MSCHAPv2 captive portal
 

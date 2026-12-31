@@ -27,7 +27,7 @@ ALWAYS run this before reading code:
 
 If target passes, score it:
 
-```
+```text
 TVL > $10M:                        +2
 Immunefi Critical >= $50K:         +2
 No top-tier audit on this version: +2
@@ -137,7 +137,7 @@ grep -rn "delegatecall\b" contracts/ -B3
 
 For each confirmed finding:
 
-```
+```text
 CLASS: [bug class]
 FUNCTION: [FunctionName() in ContractName.sol]
 SEVERITY: [Critical / High / Medium]
@@ -156,7 +156,7 @@ FOUNDRY POC:
 
 ## Decision Output
 
-```
+```text
 FINDING: [class] in [function] — [severity]
 CONFIDENCE: [HIGH / MEDIUM / LOW] — [reason]
 RECOMMENDATION: [write Foundry PoC / investigate further / dismiss]

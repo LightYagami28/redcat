@@ -111,7 +111,7 @@ fls -o 2048 disk.img 5   # inode 5 = root on NTFS
 
 **Output format:**
 
-```
+```text
 r/r 12:  filename.txt       (r = regular file, allocated)
 r/r * 13: deleted.txt       (* = deleted, may be recoverable)
 d/d 14:  dirname/           (d = directory)
@@ -191,7 +191,7 @@ grep "2024-03-15" timeline.txt
 
 **Bodyfile format (mactime compatible):**
 
-```
+```text
 MD5|name|inode|mode_as_string|UID|GID|size|atime|mtime|ctime|crtime
 ```
 

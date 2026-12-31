@@ -61,7 +61,7 @@ tool in this plugin.** Read the guards section before using.
 
 ## Spray order example (3 users × 3 passwords)
 
-```
+```text
 Round 1:  Password1!  → alice, bob, charlie    [delay]
 Round 2:  Welcome2025 → alice, bob, charlie    [delay]
 Round 3:  Summer2024  → alice, bob, charlie
@@ -101,7 +101,7 @@ HTTP 4xx (typically 400 invalid_grant / 401) → fail.
 
 ## Pre-flight output (what you see before any HTTP)
 
-```
+```text
 =============================================
   SPRAY PRE-FLIGHT — target.com
 =============================================
@@ -141,7 +141,7 @@ this target right now" before adding it.
 
 ## Pipeline position
 
-```
+```text
 /wordlist-gen <target>        -> ranked.txt
 /breach-check ranked.txt      -> ranked-ranked.txt (HIBP-validated)
 /osint-employees <target>     -> usernames.txt

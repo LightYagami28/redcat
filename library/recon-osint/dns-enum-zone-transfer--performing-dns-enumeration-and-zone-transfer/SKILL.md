@@ -279,7 +279,7 @@ has authorization to enumerate DNS records and probe discovered web services.
 
 ## Output Format
 
-```
+```text
 ## DNS Enumeration Report
 
 **Target Domain**: example.com

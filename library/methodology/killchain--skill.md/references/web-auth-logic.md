@@ -11,7 +11,7 @@
 
 ### 1.1 检测方法
 
-```
+```text
 典型场景:
 - /api/user/123/profile          → 改 123 为 124
 - /invoice?id=INV-2024-0001      → 递增/递减ID
@@ -27,7 +27,7 @@
 
 ### 1.2 IDOR 常见参数名
 
-```
+```text
 id= / uid= / user_id= / userId=
 order_id= / invoice_id= / transaction_id=
 file= / file_id= / document_id=
@@ -57,7 +57,7 @@ done
 
 ### 2.1 检测点
 
-```
+```text
 普通用户访问管理功能:
 - /admin /administrator /manage /dashboard
 - /api/admin/users
@@ -116,7 +116,7 @@ POST /api/register {"username":"test","role":"admin"}
 
 ### 3.1 检测
 
-```
+```bash
 # 账户A的Cookie, 访问账户B的资源
 curl -H "Authorization: Bearer <TOKEN_A>" "https://target.com/api/user/B_ID/profile"
 curl -H "Cookie: session=<SESSION_A>" "https://target.com/api/orders?user_id=B_ID"
@@ -203,7 +203,7 @@ POST /api/verify-reset-code
 
 ### 5.2 Token 泄露/可预测
 
-```
+```text
 Token 在响应中返回:
 GET /api/reset-password?phone=13800138000
 → {"token":"abc123"}   ← 直接在响应里
@@ -242,7 +242,7 @@ Host: attacker.com
 
 ### 6.1 Session Fixation
 
-```
+```text
 1. 访问目标站 → 获取 Session ID: abc123
 2. 构造链接: https://target.com/login?PHPSESSID=abc123
 3. 发给受害者 → 受害者用此链接登录
@@ -265,7 +265,7 @@ Host: attacker.com
 
 ### 6.3 弱 Token 生成
 
-```
+```bash
 JWT secret: "secret" / "password" / "changeme"
 → jwt_tool 爆破
 

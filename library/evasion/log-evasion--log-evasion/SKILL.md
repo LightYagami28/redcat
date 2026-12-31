@@ -62,7 +62,7 @@ metadata:
 
 ### SIEM 常见检测规则（需要绕过的）
 
-```
+```text
 Sigma 规则示例（蓝队部署）：
 ├─ 进程注入: Sysmon EventID 8 (CreateRemoteThread to lsass)
 ├─ 凭据 Dump: EventID 10 (OpenProcess to lsass)
@@ -78,7 +78,7 @@ Sigma 规则示例（蓝队部署）：
 
 ### 策略 1: 阻止日志产生（最优）
 
-```
+```text
 Windows:
 ├─ 禁用 ETW Provider → 阻止 PowerShell/AMS 日志
 │   patch ntdll!EtwEventWrite → ret
@@ -102,7 +102,7 @@ Linux:
 
 ### 策略 2: 绕过日志（不触发检测规则）
 
-```
+```text
 绕过 Sysmon:
 ├─ 进程注入: 避免 CreateRemoteThread → 用 APC/Callback/Early Bird
 ├─ LSASS 访问: 避免直接 OpenProcess → 用 Handle 复制/MiniDump
@@ -124,7 +124,7 @@ Linux:
 
 ### 策略 3: 精准清除（已产生日志时的补救）
 
-```
+```text
 ⛔ NEVER 清空整个日志 → EventID 1102 会立即告警！
 ⛔ ALWAYS 精准删除特定条目
 
@@ -152,7 +152,7 @@ Linux 精准清除:
 
 ### 策略 4: 实时日志转发对抗
 
-```
+```text
 现代企业会实时转发日志到 SIEM → 本地删除无效！
 
 应对方案：

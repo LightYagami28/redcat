@@ -112,7 +112,7 @@ make_csrf_form(
 
 **Format A — Trailing `=` absorbed (array-wrapped):**
 
-```
+```yaml
 name:  [{"operationName":"Mutation","variables":{...},"query":"..."}]
 value: (empty)
 Sent:  [{"operationName":"Mutation","variables":{...},"query":"..."}]=
@@ -122,7 +122,7 @@ Most GraphQL servers ignore trailing `=` on array-wrapped requests.
 
 **Format B — Dummy key absorbs `=`:**
 
-```
+```yaml
 name:  {"query":"mutation { ... }","ignore_me":"
 value: test"}
 Sent:  {"query":"mutation { ... }","ignore_me":"=test"}
@@ -130,7 +130,7 @@ Sent:  {"query":"mutation { ... }","ignore_me":"=test"}
 
 ### Checklist (Caido Replay)
 
-```
+```text
 [ ] Remove Referer header → 200 OK
 [ ] Set Origin: null → 200 OK
 [ ] Content-Type: text/plain → 200 OK
@@ -219,7 +219,7 @@ full ATO.
 
 Sent: `{"phone":"attacker-number", "ignore":"="}`
 
-```
+```text
 Victim visits evil page → cross-origin POST changes phone
 → Attacker triggers password reset → OTP to attacker's phone
 → Attacker sets new password → full ATO

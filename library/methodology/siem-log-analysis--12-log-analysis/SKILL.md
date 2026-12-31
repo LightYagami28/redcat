@@ -356,7 +356,7 @@ Step 4: If successful login → escalate to HIGH severity
 Step 5: Watch for lateral movement from the successfully logged-in host
 Step 6: Declare incident if all 3 events observed
 
-```
+```text
 
 **Splunk Correlation (corr_rule.conf):**
 ```spl

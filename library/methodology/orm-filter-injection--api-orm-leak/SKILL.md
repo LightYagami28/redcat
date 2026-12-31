@@ -118,7 +118,7 @@ orm-leak/
 4. **Test Ransack operators (Rails)** — Use `_start`, `_cont`, `_eq` suffixes in
    `q[]` parameters:
 
-   ```
+   ```http
    GET /posts?q[user_reset_password_token_start]=2f
    GET /posts?q[creator_recoveries_key_start]=0
    ```

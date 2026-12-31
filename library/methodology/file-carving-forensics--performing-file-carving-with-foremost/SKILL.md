@@ -330,7 +330,7 @@ prosecution.
 
 ## Output Format
 
-```
+```text
 File Carving Summary:
   Tool: Foremost 1.5.7
   Source: evidence.dd (500 GB)

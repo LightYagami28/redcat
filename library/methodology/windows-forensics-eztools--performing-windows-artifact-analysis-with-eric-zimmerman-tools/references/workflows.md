@@ -22,7 +22,7 @@ Step 6: Document findings and export filtered results
 
 ## Workflow 2: Timestomping Detection
 
-```
+```text
 Step 1: Parse $MFT with MFTECmd
     |
 Step 2: Open MFT CSV in Timeline Explorer
@@ -38,7 +38,7 @@ Step 5: Verify with event log correlation (process creation, file access)
 
 ## Workflow 3: Program Execution Timeline
 
-```
+```text
 Step 1: Parse Prefetch with PECmd
     |
 Step 2: Parse Amcache.hve with AmcacheParser
@@ -58,7 +58,7 @@ Step 6: Build execution timeline in Timeline Explorer
 
 ## Workflow 4: Lateral Movement Investigation
 
-```
+```text
 Step 1: Parse Security.evtx with EvtxECmd
     |-- Filter Event ID 4624 (Logon Type 3, 10)
     |-- Filter Event ID 4625 (Failed logons)
@@ -79,7 +79,7 @@ Step 6: Map lateral movement path across systems
 
 ## Workflow 5: USB Device Investigation
 
-```
+```text
 Step 1: Parse SYSTEM hive with RECmd
     |-- SYSTEM\CurrentControlSet\Enum\USBSTOR
     |-- SYSTEM\CurrentControlSet\Enum\USB

@@ -57,7 +57,7 @@ parsing error).
 
 List that is itself member of List:
 
-```
+```text
 inner-list    = "(" *SP [ sf-item *( SP sf-item ) *SP ] ")" parameters
 ```
 
@@ -65,7 +65,7 @@ inner-list    = "(" *SP [ sf-item *( SP sf-item ) *SP ] ")" parameters
 
 Ordered map of key-value pairs associated with Item or Inner List:
 
-```
+```text
 parameters    = *( ";" *SP parameter )
 parameter     = param-key [ "=" param-value ]
 param-key     = key
@@ -78,7 +78,7 @@ lcalpha       = %x61-7A  ; a-z
 
 Ordered map of name-value pairs:
 
-```
+```text
 sf-dictionary  = dict-member *( OWS "," OWS dict-member )
 dict-member    = member-key ( parameters / ( "=" member-value ))
 member-key     = key
@@ -94,7 +94,7 @@ MUST handle duplicate keys consistently.
 Basic data type in Structured Fields. Item can be one of: Integer, Decimal,
 String, Token, Byte Sequence, or Boolean, along with optional Parameters.
 
-```
+```text
 sf-item = bare-item parameters
 bare-item = sf-integer / sf-decimal / sf-string / sf-token / sf-binary / sf-boolean
 ```
@@ -105,7 +105,7 @@ Integers have range of -999,999,999,999,999 to 999,999,999,999,999 (15 digits).
 This range is chosen to be safely representable in both 64-bit integers and IEEE
 754 double-precision floats.
 
-```
+```text
 sf-integer = ["-"] 1*15DIGIT
 ```
 
@@ -113,7 +113,7 @@ sf-integer = ["-"] 1*15DIGIT
 
 Decimals have up to 12 integer digits and 1-3 fractional digits:
 
-```
+```text
 sf-decimal = ["-"] 1*12DIGIT "." 1*3DIGIT
 ```
 
@@ -121,7 +121,7 @@ sf-decimal = ["-"] 1*12DIGIT "." 1*3DIGIT
 
 Strings are sequences of visible ASCII characters (no control characters):
 
-```
+```text
 sf-string = DQUOTE *chr DQUOTE
 chr       = unescaped / escaped
 unescaped = %x20-21 / %x23-5B / %x5D-7E   ; visible ASCII except " and \
@@ -136,7 +136,7 @@ characters.
 
 Tokens represent identifiers:
 
-```
+```text
 sf-token = ( ALPHA / "*" ) *( tchar / ":" / "/" )
 ```
 
@@ -144,14 +144,14 @@ sf-token = ( ALPHA / "*" ) *( tchar / ":" / "/" )
 
 Binary content, base64-encoded:
 
-```
+```text
 sf-binary = ":" *(base64) ":"
 base64    = ALPHA / DIGIT / "+" / "/" / "="
 ```
 
 #### 3.3.6. Booleans
 
-```
+```text
 sf-boolean = "?" boolean
 boolean    = "0" / "1"
 ```

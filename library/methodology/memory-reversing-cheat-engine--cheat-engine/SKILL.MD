@@ -172,7 +172,7 @@ For size-constrained routines:
 
 Record every branch without single-stepping (won't trip most anti-debug):
 
-```
+```sql
 Memory View → Tools → Ultimap 3 → Check «Intel PT»
 Select number of buffers → Start
 ```

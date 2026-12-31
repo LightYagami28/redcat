@@ -30,7 +30,7 @@ bash(command="ls -1 /workspace/ 2>/dev/null || echo '[empty]'")
 
 Present a numbered list and ask:
 
-```
+```text
 Existing engagements found:
   1. acme-external-2026
   2. internal-audit-q1
@@ -44,7 +44,7 @@ Which would you like?
 
 ### If no engagements exist
 
-```
+```text
 No existing engagements found. Let's set up a new one.
 What is the target or scope for this engagement?
 ```
@@ -53,7 +53,7 @@ What is the target or scope for this engagement?
 
 1. Read planning documents:
 
-   ```
+   ```text
    read_file("<engagement>/plan/opplan.json")
    read_file("<engagement>/plan/roe.json")
    read_file("<engagement>/findings.md")
@@ -76,13 +76,13 @@ What is the target or scope for this engagement?
    - Keep it short, lowercase, hyphenated
 3. Create workspace structure:
 
-   ```
+   ```text
    bash(command="mkdir -p /workspace/<slug>/{plan,recon,exploit,post-exploit}")
    ```
 
 4. Delegate to `planner` sub-agent to generate engagement documents:
 
-   ```
+   ```text
    task("planner", "New engagement. Workspace: /workspace/<slug>/. Target: <target>. Interview the operator and generate RoE, CONOPS, and OPPLAN.")
    ```
 
@@ -90,7 +90,7 @@ What is the target or scope for this engagement?
 6. **Check C2 Infrastructure** — If `opplan.json` contains post-exploitation
    objectives:
 
-   ```
+   ```text
    bash(command="nc -z c2-sliver 31337 2>/dev/null && echo 'C2_REACHABLE' || echo 'C2_UNREACHABLE'")
    ```
 

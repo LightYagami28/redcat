@@ -77,7 +77,7 @@ critical. Your job is to find these chains.
 
 For each chain found:
 
-```
+```text
 ## Attack Chain: [Chain Name]
 ### Individual Findings
 1. [Finding A] (Medium)

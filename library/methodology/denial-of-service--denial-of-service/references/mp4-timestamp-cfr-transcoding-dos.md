@@ -54,7 +54,7 @@ amplification per upload.
 
 ### MP4 Timestamp Internals
 
-```
+```text
 MP4 timestamps — three types:
 
   Decode Timestamps (DTS):          when to decode a frame
@@ -72,7 +72,7 @@ Duration calculation (by transcoder from frame data):
 
 ### MP4 Box Layout — Metadata vs. Frame Data Discrepancy
 
-```
+```text
 # Metadata box (MDHD) — what coarse pre-upload validation reads:
 MOOV
   └── TRAK
@@ -111,7 +111,7 @@ mp4edit --insert moov/trak/mdia/mdhd:<patched_mdhd_binary> \
 
 ### CFR Amplification Math
 
-```
+```text
 Input file size:       4 MB
 Header-claimed dur:    0.9 seconds     (bypasses pre-upload check)
 PTS-derived duration:  3 hours         (what the transcoder acts on)
@@ -189,7 +189,7 @@ done
 
 ### POC
 
-```
+```text
 Input:
   File size:       4,194,304 bytes (4 MB)
   MDHD duration:   0.9 seconds

@@ -21,7 +21,7 @@ kismet -c file:/tmp/captura.pcapng
 
 ## Ventajas sobre airodump-ng
 
-```
+```text
 ✓ WIDS integrado (alertas de deauth masivo, rogue APs)
 ✓ GPS → heatmaps de cobertura
 ✓ Detecta mas tipos: Bluetooth, Zigbee (con plugins)

@@ -27,7 +27,7 @@ crackmapexec → bloodhound → certipy
 
 ## Playbook 2: 钓鱼 → 内网渗透
 
-```
+```text
 1. 目标员工信息收集（LinkedIn/脉脉）
 2. 构造钓鱼邮件（伪造发件人/合法主题）
 3. 制作载荷（宏文档/LNK/ISO/HTML走私）
@@ -47,7 +47,7 @@ bloodhound
 
 ## Playbook 3: 近源渗透 → 内网
 
-```
+```text
 1. 物理踩点（WiFi 信号、门禁类型、USB 口）
 2. WiFi 攻击（Fluxion 伪造热点 / WPA 破解）
    或 BadUSB 植入（Rubber Ducky 键盘注入）
@@ -63,7 +63,7 @@ bloodhound
 
 ## Playbook 4: 云环境渗透
 
-```
+```text
 1. 云资产发现（子域名 → CNAME → 云服务商）
 2. 存储桶枚举（S3/OSS/Blob 公开访问）
 3. SSRF → 云元数据（169.254.169.254）
@@ -80,7 +80,7 @@ bloodhound
 
 ## Playbook 5: Bug Bounty / SRC 快速打点
 
-```
+```text
 1. 资产收集（子域名 + 端口 + JS 文件）
 2. 指纹识别 → 已知漏洞快速验证（nuclei）
 3. 参数发现（arjun/paramspider）
@@ -100,7 +100,7 @@ bloodhound
 
 ## Playbook 6: AD CS 证书攻击
 
-```
+```text
 1. 发现 AD CS 服务（certipy find）
 2. 识别易受攻击的模板（ESC1-ESC8）
 3. 请求恶意证书

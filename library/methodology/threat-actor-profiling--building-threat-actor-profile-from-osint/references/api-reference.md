@@ -19,7 +19,7 @@ curl -o enterprise-attack.json \
 
 ## AlienVault OTX API
 
-```
+```http
 GET https://otx.alienvault.com/api/v1/pulses/search?q={group_name}&limit=10
 X-OTX-API-KEY: $OTX_API_KEY
 ```
@@ -65,7 +65,7 @@ X-OTX-API-KEY: $OTX_API_KEY
 
 ## MALPEDIA API
 
-```
+```http
 GET https://malpedia.caad.fkie.fraunhofer.de/api/list/actors
 Authorization: apitoken $MALPEDIA_API_KEY
 ```

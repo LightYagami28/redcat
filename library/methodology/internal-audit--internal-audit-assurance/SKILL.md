@@ -152,7 +152,7 @@ Assign one of these opinions:
 
 ## Output Rules
 
-```
+```text
 All outputs
   → intent_type: read_only
   → requires_approval: false

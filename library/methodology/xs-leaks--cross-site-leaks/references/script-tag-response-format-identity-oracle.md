@@ -47,7 +47,7 @@ while(1);       # Alternative infinite-loop prefix
 
 ### Response format divergence
 
-```
+```text
 # __user matching logged-in session:
 GET /ajax/pagelet/generic.php/...?__user=123456&__a=1
 → Response: {"payload": {...}, "error": 0}

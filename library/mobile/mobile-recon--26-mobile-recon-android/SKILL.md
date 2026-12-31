@@ -336,7 +336,7 @@ The production Android app `com.target.android` (v3.2.1) embeds an AWS Access Ke
 
    jadx -d output target.apk
 
-   ```
+   ```bash
 3. Search for hardcoded AWS keys:
    ```bash
    grep -rE 'AKIA[0-9A-Z]{16}' output/
@@ -344,7 +344,7 @@ The production Android app `com.target.android` (v3.2.1) embeds an AWS Access Ke
 
    Output:
 
-   ```
+   ```text
    output/sources/com/target/data/Constants.java:
        public static final String AWS_KEY_ID = "AKIAIO...";
        public static final String AWS_SECRET = "wJalrXU...";
@@ -387,7 +387,7 @@ The production Android app `com.target.android` (v3.2.1) embeds an AWS Access Ke
    authenticates to server)
 4. Audit `Constants.java` and all related classes for other embedded secrets
 
-```
+```text
 
 ## Cross-references
 

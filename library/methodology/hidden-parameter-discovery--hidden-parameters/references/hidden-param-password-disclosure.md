@@ -17,7 +17,7 @@ HTTP history analysis.
 
 **Intruder positions:**
 
-```
+```text
 §METHOD§ /v2/§endpoint§?§param§=§value§ HTTP/1.1
 Host: api.target.com
 authorization: Bearer {token}

@@ -16,7 +16,7 @@
 
 ## Workflow 2: Crypto Key Extraction
 
-```
+```text
 [Hook CommonCrypto] --> [Capture CCCrypt calls] --> [Extract key material]
                               |
                        [Log algorithm, mode, IV]

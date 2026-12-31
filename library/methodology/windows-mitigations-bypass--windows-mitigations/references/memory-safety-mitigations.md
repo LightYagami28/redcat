@@ -174,7 +174,7 @@ concern today.
 
 ## Composed Chain (CFG + DEP + ASLR + CET all on)
 
-```
+```text
 1. Info leak (UAF/type confusion/OOB read)      -> module base, defeat ASLR
 2. Forward-edge takeover via CFG/XFG-valid       -> control flow without RET overwrite
    dispatch gadget (no shadow-stack interaction)    (defeats CET backward edge)

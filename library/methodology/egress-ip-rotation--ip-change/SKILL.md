@@ -115,7 +115,7 @@ does.
 
 ## Command Reference
 
-```
+```text
 openhunt ip <CC>           Connect via country (2-letter ISO: de, us, gb, se ...)
 openhunt ip status         Show state + country + relay + exit IP
 openhunt ip clear          Disconnect (alias: disconnect)

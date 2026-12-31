@@ -35,7 +35,7 @@ Read `rules/hunting.md` AND `rules/mistakes.md` FIRST. Both are always active.
 Read `policy.md` and extract ALL actionable constraints into a policy preamble.
 This preamble MUST be included in every agent dispatch from this command.
 
-```
+```text
 POLICY CONSTRAINTS (VIOLATION = DISQUALIFICATION/BAN):
 SCOPE AND POLICY MUST BE OBEYED AT ALL TIMES.
 [constraints extracted from policy.md]
@@ -81,7 +81,7 @@ combines stack signals + hacktivity ROI + brain exhaustion penalties.
 Before testing ANY vuln class, search for prior art using the writeup-search
 MCP:
 
-```
+```text
 search_techniques "<vuln class>" — get known bypass techniques
 search_writeups "<target tech stack> <vuln class>" — get relevant writeups
 search_payloads "<vuln class>" — get ready-to-use payloads
@@ -143,14 +143,14 @@ For these vuln classes — **standalone is on the never-submit list or sells low
 — extract the per-class anchors from `rules/chain-table.md` "Per-Class Chain
 Anchors" and prepend them to the hunter dispatch prompt:
 
-```
+```text
 open-redirect, cors-hunter, info-disclosure, csrf-hunter, subdomain-takeover,
 xxe-hunter, file-upload, race-condition, business-logic, privilege-escalation
 ```
 
 Inject this preamble verbatim into the hunter's task:
 
-```
+```text
 CHAIN-ANCHOR DIRECTIVE — this finding class sells low/N-A standalone.
 
 After confirming the bug, you MUST probe the following chain anchors before
@@ -181,7 +181,7 @@ If `curl -sI` in Phase 2 returned `cf-ray`, `server: cloudflare`, `x-sucuri`,
 challenge page,
 every hunter dispatch MUST include this preamble verbatim:
 
-```
+```text
 A WAF was detected on this target. Before declaring any vuln class "blocked":
 1. Read `rules/waf-bypass-protocol.md` and `rules/payloads.md` for the WAF-specific bypasses.
 2. Work through Level 1 → Level 7 of the bypass ladder. Try ≥3 payloads per level.
@@ -399,7 +399,7 @@ Open `rules/waf-bypass-protocol.md` and walk the 7-level ladder end to end. The
 samples below are starter payloads only — each belongs to one level of the
 protocol; keep iterating within that level before giving up.
 
-```
+```text
 # Level 2 tag alternatives:
 <svg/onload=alert(1)>
 <details open ontoggle=alert(1)>

@@ -65,7 +65,7 @@ Server returns data → authz client-side only → broken access control.
 
 ## Reconnaissance
 
-```
+```text
 # Systematic approach:
 # 1. Before enabling rules, capture baseline responses
 # 2. Enable FALSE2TRUE rule and compare UI differences

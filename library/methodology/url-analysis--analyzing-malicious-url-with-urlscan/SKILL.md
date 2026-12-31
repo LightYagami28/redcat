@@ -87,7 +87,7 @@ to risk.
 
 ### Step 1: Submit URL to URLScan
 
-```
+```text
 Web: Navigate to https://urlscan.io and submit the suspicious URL
 API: POST https://urlscan.io/api/v1/scan/
      Header: API-Key: your-api-key

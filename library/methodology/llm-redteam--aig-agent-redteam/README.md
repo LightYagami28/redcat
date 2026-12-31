@@ -46,7 +46,7 @@ supply chain:
 **Production Agent** — full attack surface coverage: infrastructure scan, code
 audit, dynamic testing, jailbreak evaluation, workflow attack:
 
-```
+```text
 帮我进行安全演习
 ```
 

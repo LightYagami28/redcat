@@ -153,7 +153,7 @@ flowchart TD
 
 ## Output Format
 
-```
+```text
 Bug Bounty Report: Undocumented Shadow API exposure
 ===================================================
 Vulnerability: Information Disclosure (API Documentation)

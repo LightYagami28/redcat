@@ -50,7 +50,7 @@ python3 skills/logicmso/analyze_protocol.py uart_capture.bin --clusters
 
 If the analyzer suggests UART with a specific baud rate:
 
-```
+```text
 Protocol Guesses
 ----------------------------------------
   UART (115200 baud) (85% confidence)

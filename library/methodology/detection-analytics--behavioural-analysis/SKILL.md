@@ -105,7 +105,7 @@ groups cannot show variance.
 
 **Output per anomaly:**
 
-```
+```text
 ### Anomaly: Auth Status Variance on /api/auth/login
 - Type: AUTH_INCONSISTENCY
 - Path: POST /api/auth/login
@@ -136,7 +136,7 @@ in response.
 
 **Output per anomaly:**
 
-```
+```text
 ### Anomaly: CORS Origin Reflection on /api/v1/user/profile
 - Type: CORS_VARIANCE
 - Path: GET /api/v1/user/profile
@@ -168,7 +168,7 @@ in response.
 
 **Output per anomaly:**
 
-```
+```text
 ### Anomaly: Rate Limit Reset via X-Forwarded-For on /api/auth/login
 - Type: RATE_LIMIT_RESET
 - Path: POST /api/auth/login
@@ -205,7 +205,7 @@ in response.
 
 **Output per anomaly:**
 
-```
+```text
 ### Anomaly: Timing Oracle on /api/auth/reset-password
 - Type: TIMING_ANOMALY
 - Path: POST /api/auth/reset-password
@@ -241,7 +241,7 @@ response sizes.
 
 **Output per anomaly:**
 
-```
+```text
 ### Anomaly: Response Size Variance on /api/v1/users/{id}
 - Type: SIZE_DELTA
 - Path: GET /api/v1/users/{id}

@@ -98,7 +98,7 @@
 | 4106 | PowerShell/Operational | 脚本块结束 | 脚本完成 |
 | 53504 | PowerShell/Operational | AMSI 记录 | 可疑脚本检测 |
 
-```
+```text
 ⛔ 4104 ScriptBlock Logging 特别危险：
 ├─ 即使使用 -EncodedCommand，解码后的完整脚本内容会被记录
 ├─ Invoke-Mimikatz 等工具的完整代码会出现在日志中
@@ -286,7 +286,7 @@ level: high
 
 ### 3.1 ETW 基本架构
 
-```
+```text
 ETW 架构三要素：
 ├─ Provider（事件源）→ 产生事件的组件
 │   ├─ Microsoft-Windows-Security-Auditing
@@ -331,7 +331,7 @@ logman query providers | findstr -i sysmon
 
 #### 方法 1: Patch ntdll!EtwEventWrite
 
-```
+```text
 原理：所有 ETW 事件最终通过 ntdll!EtwEventWrite 发送
 Patch 该函数开头为 ret → 所有 ETW 事件静默失败
 
@@ -363,7 +363,7 @@ VirtualProtect(etwAddr, (UIntPtr)patch.Length, oldProtect, out _);
 
 #### 方法 2: Patch 特定 ETW Provider
 
-```
+```text
 原理：每个 Provider 有 _TlgKeyword 和 IsEnabled 字段
 将 Provider 的 ProviderMetadata 中的 IsEnabled 设为 0
 
@@ -383,7 +383,7 @@ logman update trace "EventLog-Security" -p "Microsoft-Windows-Security-Auditing"
 
 #### 方法 4: 内核级 ETW 致盲
 
-```
+```text
 对于 Sysmon 等内核级 ETW Consumer：
 ├─ 方法 A: 卸载 Sysmon 驱动（fltMC unload SysmonDrv）→ 需 admin
 ├─ 方法 B: Patch 内核中的 ETW callback
@@ -399,7 +399,7 @@ logman update trace "EventLog-Security" -p "Microsoft-Windows-Security-Auditing"
 
 ### 4.1 Invoke-Phant0m
 
-```
+```text
 原理：不直接停止 EventLog 服务（会产生 7034/7036），而是杀掉服务进程内的所有工作线程
 
 流程：
@@ -454,7 +454,7 @@ reg delete "HKLM\SYSTEM\CurrentControlSet\Control\MiniNT" /f
 
 ### 4.3 直接终止 EventLog 服务线程（API 方式）
 
-```
+```text
 使用 NtQueryInformationThread + NtTerminateThread：
 1. OpenProcess(EventLog svchost PID)
 2. 遍历系统线程列表（NtQuerySystemInformation）
@@ -495,7 +495,7 @@ auditpol /get /category:*
 
 ### 5.1 EVTX 文件结构
 
-```
+```text
 .evtx 文件结构：
 ├─ File Header (4096 bytes / 1 chunk)
 │   ├─ Signature: "ElfFile\x00"
@@ -531,7 +531,7 @@ auditpol /get /category:*
 
 #### Danderspritz eventlogedit (NSA Equation Group)
 
-```
+```text
 ShadowBrokers 泄露的 NSA 工具，最精确的日志编辑方案：
 
 功能：
@@ -564,7 +564,7 @@ python3 evtxhussar.py -f Security.evtx
 
 #### 手动编辑流程
 
-```
+```text
 精准删除单条记录的步骤：
 1. 停止 EventLog 服务（或终止其线程）
    → 释放 .evtx 文件锁
@@ -620,7 +620,7 @@ Get-WinEvent -ListLog * | ForEach-Object { [System.Diagnostics.Eventing.Reader.E
 
 ### 6.1 AMSI (Antimalware Scan Interface) Bypass
 
-```
+```text
 AMSI 工作流程：
 1. PowerShell 引擎接收脚本
 2. 调用 AmsiScanBuffer() 将内容发送给注册的安全提供商（如 Defender）
@@ -633,7 +633,7 @@ AMSI 工作流程：
 
 #### 方法 A: Patch amsi.dll
 
-```
+```text
 原理：Patch AmsiScanBuffer 或 AmsiOpenSession 返回错误码
 
 AmsiScanBuffer patch（最常见）：
@@ -666,7 +666,7 @@ $c.SetValue($null,$true)
 
 #### 方法 C: 反射 DLL unhook
 
-```
+```text
 原理：重新加载干净的 amsi.dll 覆盖被 hook 的版本
 1. 从磁盘读取原始 amsi.dll
 2. 映射到内存
@@ -696,7 +696,7 @@ reg query "HKLM\SOFTWARE\Microsoft\PowerShell\1\PowerShellEngine" /v PowerShellV
 
 ### 6.3 .NET 直接调用（绕过 PowerShell 引擎）
 
-```
+```text
 原理：PowerShell 日志（4103/4104）由 PS 引擎产生
 不使用 PowerShell → 不产生 PS 日志
 
@@ -740,7 +740,7 @@ $ExecutionContext.SessionState.LanguageMode
 
 ### 7.1 日志完整性验证
 
-```
+```text
 防御策略：
 ├─ 实时转发到 SIEM → 即使本地日志被删除/修改，SIEM 有副本
 ├─ 日志签名 → Windows Event Forwarding (WEF) + 哈希校验

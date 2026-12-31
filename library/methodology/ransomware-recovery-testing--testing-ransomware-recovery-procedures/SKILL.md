@@ -123,7 +123,7 @@ For each tiered system, measure the full recovery timeline:
 4. **Validation** - Time to verify data integrity and application functionality
 5. **Service Restoration** - Time until the system is fully operational
 
-```
+```text
 Recovery Timeline Measurement:
   T0: Incident declared (simulated ransomware detection)
   T1: Recovery team assembled and backup identified
@@ -163,7 +163,7 @@ After restore, validate that security controls are re-established:
 
 ### Step 6: Document Results and Calculate Gap
 
-```
+```text
 Recovery Test Report:
   System: [Name]
   Tier: [1-4]

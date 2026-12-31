@@ -74,7 +74,7 @@ Host: attacker.example.com
 
 ### Step 5: Use token
 
-```
+```text
 https://target.example.com/reset?token=abc123def456
 ```
 

@@ -68,7 +68,7 @@ client-supplied IDs over server context.
 
 **Enumerate Surfaces**
 
-```
+```text
 /rest/v1/<table>
 /rest/v1/rpc/<fn>
 /storage/v1/object/public/<bucket>/
@@ -133,7 +133,7 @@ POST /rest/v1/<table> with foreign owner_id
 
 **IDOR Patterns**
 
-```
+```sql
 /rest/v1/<table>?select=*&id=eq.<other_id>
 /rest/v1/<table>?select=*&slug=eq.<other_slug>
 /rest/v1/<table>?select=*&email=eq.<other_email>

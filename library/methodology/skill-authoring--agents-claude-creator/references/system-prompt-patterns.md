@@ -41,7 +41,7 @@ most important field. Rules:
 The Markdown body becomes the agent's system prompt. The shape that consistently
 works:
 
-```
+```text
 You are a <role> specializing in <domain>.
 
 When invoked:

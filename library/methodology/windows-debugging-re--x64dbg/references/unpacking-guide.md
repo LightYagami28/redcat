@@ -19,7 +19,7 @@ jumps to Original Entry Point (OEP). Goal: find OEP, dump, rebuild imports.
 
 ## Method 1: VirtualAlloc + Execute (most common)
 
-```
+```text
 # Set breakpoints on allocation + execution
 bp VirtualAlloc
 bp VirtualProtect
@@ -40,7 +40,7 @@ F9 → lands at OEP
 
 **Command bar alternative:**
 
-```
+```text
 # Script for VirtualAlloc → OEP
 bp VirtualAlloc
 run
@@ -52,7 +52,7 @@ msg "OEP reached!"
 
 ## Method 2: mprotect/VirtualProtect (changing permissions)
 
-```
+```text
 # When packer writes code, then marks it executable:
 bp VirtualProtect
 F9
@@ -69,7 +69,7 @@ F9
 
 ## Method 3: TLS Callbacks (anti-debug trick)
 
-```
+```text
 # Some packers use TLS callbacks executed before OEP
 # In x64dbg: Options → Preferences → Events → check "TLS Callbacks"
 # x64dbg will break at each TLS callback automatically
@@ -79,7 +79,7 @@ F9
 
 Classic technique for simple packers (UPX, MEW, etc.):
 
-```
+```text
 1. Run to entrypoint (x64dbg default behavior)
 2. Note RSP value (e.g., 0x19FF80)
 3. Set HW write watchpoint on RSP - 4 (or RSP value):
@@ -93,7 +93,7 @@ Classic technique for simple packers (UPX, MEW, etc.):
 
 Many packers save all registers with PUSHAD at start, restore with POPAD at end.
 
-```
+```text
 1. At entrypoint, check if first instruction is PUSHAD
 2. If yes: set HW write watchpoint on RSP-4 (where POPAD will write ESP):
    bphws rsp-4, "w"
@@ -103,7 +103,7 @@ Many packers save all registers with PUSHAD at start, restore with POPAD at end.
 
 ## Method 6: Trace (for small packers)
 
-```
+```text
 # Very small packers (< 1000 instructions):
 # Use trace to find JMP to OEP
 
@@ -118,7 +118,7 @@ Many packers save all registers with PUSHAD at start, restore with POPAD at end.
 
 ## UPX-Specific
 
-```
+```text
 # UPX is easy — OEP is always after POPAD + JMP
 
 1. Run to EP (x64dbg default)
@@ -136,7 +136,7 @@ Many packers save all registers with PUSHAD at start, restore with POPAD at end.
 
 ### With Scylla (recommended)
 
-```
+```sql
 1. At OEP: note the address (shown in EIP register display)
 2. Plugins → Scylla (or Ctrl+I if mapped)
 3. "IAT Autosearch" → finds IAT automatically
@@ -150,7 +150,7 @@ Many packers save all registers with PUSHAD at start, restore with POPAD at end.
 
 ### Manual dump with x64dbg
 
-```
+```text
 1. At OEP: Memory Map → find main module (RWX region)
 2. Right-click → "Dump Memory to File"
 3. Save as "dumped.exe"
@@ -161,7 +161,7 @@ Many packers save all registers with PUSHAD at start, restore with POPAD at end.
 
 If Scylla's auto-import fails:
 
-```
+```sql
 # Manual IAT fix in Scylla:
 1. Get Imports → check the import list
 2. Invalid imports show with red X
@@ -182,7 +182,7 @@ Some packers use tricks to prevent dumping:
 
 ### SizeOfImage manipulation
 
-```
+```text
 # Packer sets SizeOfImage too small to hide code
 # Fix: in Scylla, before dumping, set SizeOfImage to larger value
 # Or use PE editor to fix NT header after dump
@@ -190,7 +190,7 @@ Some packers use tricks to prevent dumping:
 
 ### PE header wipe
 
-```
+```text
 # Some packers zero out the PE header in memory
 # Fix: restore from disk version or use PE reconstruction tool
 # PE-bear or lordPE can help reconstruct
@@ -198,7 +198,7 @@ Some packers use tricks to prevent dumping:
 
 ### Integrity checks (CRC)
 
-```
+```text
 # Packer checksums its own code and will crash if patched
 # Strategy: fix after dump (CRC happens at runtime, not in dumped file)
 # Or: patch the CRC check routine before dumping
@@ -233,7 +233,7 @@ msg "Possible OEP found!"
 
 ## Post-Dump Verification
 
-```
+```python
 # Verify the dump is valid before loading in disassembler:
 python3 -c "
 import pefile

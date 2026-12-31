@@ -7,7 +7,7 @@ How deep-research technical briefing feeds into OpenHunt intelligence flow.
 Most common deployment. Director identifies unfamiliar technology via
 tech-fingerprint and dispatches deep-research before sending specialists.
 
-```
+```text
 Phase 1b: tech-fingerprint returns "FusionAuth v1.47 detected on auth.target.com"
           ↓
 Phase 1c: Director dispatches deep-research:
@@ -54,7 +54,7 @@ needs 300-500 tokens of technology context.
 Intelligence-analyst encounters unfamiliar technology during Pass 1-3 traffic
 analysis and needs context to produce meaningful hypotheses in Pass 4.
 
-```
+```text
 Pass 1:   Surface Map reveals "Server: FusionAuth" and unfamiliar API patterns
 Pass 2:   Headers show JWT with custom claims, non-standard auth flow
 Pass 3:   Response bodies contain FusionAuth-specific JSON structures
@@ -96,7 +96,7 @@ intelligence-analyst's token budget. Analyst should:
 Specialist returns `NEEDS_MORE_INFO` because they lack architectural
 understanding of target technology.
 
-```
+```text
 Phase 5:  Specialist returns: "NEEDS_MORE_INFO — I don't understand FusionAuth's
           tenant isolation model."
           ↓

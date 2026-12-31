@@ -180,11 +180,11 @@ Server validates Referer by checking whether it contains specific URL string
 (path included). Host CSRF at attacker URL where path reproduces expected
 string.
 
-```
+```text
 Test 4: Referer: https://attacker.com/target.example.com/profile/profile-edit.jsp.html → 200 OK
 ```
 
-```
+```text
 attacker.com/
 └── target.example.com/
     └── profile/

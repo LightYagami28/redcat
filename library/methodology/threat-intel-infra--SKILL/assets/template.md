@@ -39,7 +39,7 @@
 
 ## Pivot Map
 
-```
+```text
 [Seed IP] --> [Domain A] --> [IP B] --> [Domain C]
                   |                         |
                   v                         v

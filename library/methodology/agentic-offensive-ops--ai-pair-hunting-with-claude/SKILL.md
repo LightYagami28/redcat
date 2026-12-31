@@ -72,7 +72,7 @@ Claude struggles with:
 
 **Directory structure:**
 
-```
+```text
 programs/
 ├── example-corp/
 │   ├── .claudemd           # ← THIS IS THE KEY FILE
@@ -146,7 +146,7 @@ automatically reads `.claudemd` and constrains itself to the defined scope.
 
 **The overnight prompt:**
 
-```
+```text
 I am going to sleep. Do not ask me for input or confirmation.
 
 Your mission for the next 4 hours:
@@ -192,7 +192,7 @@ context, creating a death spiral.
 
 **Rules:**
 
-```
+```text
 ❌ BAD: Spawning 5+ parallel sub-agents
    "Run these 5 separate tasks simultaneously..."
    Result: Context fills → compaction loops → Claude freezes
@@ -228,7 +228,7 @@ context, creating a death spiral.
 
 **Directive prompts (high autonomy):**
 
-```
+```text
 Test all endpoints in api.example.com/v2/ for IDOR vulnerabilities. 
 Use the authenticated tokens from .claudemd. Log findings to findings/.
 Do not stop until all endpoints are tested.
@@ -236,7 +236,7 @@ Do not stop until all endpoints are tested.
 
 **Constraint prompts (safety rails):**
 
-```
+```sql
 You are ONLY allowed to test the following 3 endpoints:
 - GET /api/v2/users/{id}
 - POST /api/v2/users/{id}/update
@@ -248,7 +248,7 @@ After each test, write the result to notes/idor-test-results.md.
 
 **Chain prompts (multi-step):**
 
-```
+```text
 Phase 1: Enumerate all JavaScript files on app.example.com. Extract API endpoints, 
          secrets, and interesting variables. Save to notes/js-analysis.md.
 
@@ -318,7 +318,7 @@ flowchart TD
 
 ## Output Format
 
-```
+```text
 Pair Hunting Session Report
 ===========================
 Target: example-corp

@@ -176,7 +176,7 @@ When standard technique fails:
 
 ## Output Format
 
-```
+```text
 Vulnerability Deep-Dive Report
 ==============================
 Target Vector: [Endpoint]

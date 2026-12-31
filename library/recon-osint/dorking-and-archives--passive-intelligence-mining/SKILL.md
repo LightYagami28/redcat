@@ -54,7 +54,7 @@ site:target.com filetype:pdf OR filetype:doc OR filetype:xls intext:"confidentia
 
 **Admin panels and dev/staging environments:**
 
-```
+```text
 site:target.com inurl:admin OR inurl:manager OR inurl:console OR inurl:dashboard OR inurl:portal
 site:target.com inurl:dev OR inurl:staging OR inurl:test OR inurl:uat OR inurl:preprod
 site:target.com intitle:"index of" OR intitle:"directory listing"
@@ -62,7 +62,7 @@ site:target.com intitle:"index of" OR intitle:"directory listing"
 
 **Exposed source and configuration:**
 
-```
+```text
 site:target.com filetype:git OR inurl:.git OR inurl:.svn OR inurl:.env
 site:target.com inurl:swagger OR inurl:api-docs OR inurl:openapi OR inurl:graphql
 site:target.com inurl:phpinfo OR inurl:server-status OR inurl:server-info
@@ -70,7 +70,7 @@ site:target.com inurl:phpinfo OR inurl:server-status OR inurl:server-info
 
 **Credentials in cached/indexed content:**
 
-```
+```text
 site:target.com intext:"api_key" OR intext:"apiKey" OR intext:"access_token" OR intext:"client_secret"
 site:target.com intext:"AWS_SECRET" OR intext:"AKIA" OR intext:"sk_live" OR intext:"ghp_"
 ```
@@ -96,7 +96,7 @@ URL patterns you observe.
 
 **`ip:` co-hosting discovery (Bing-exclusive):**
 
-```
+```text
 ip:<target-IP>
 ```
 
@@ -105,14 +105,14 @@ shared infrastructure that subdomain enumeration misses.
 
 **`instreamset:` targeted stream search (Bing-exclusive):**
 
-```
+```text
 instreamset:(url):admin site:target.com
 instreamset:(title body):password site:target.com
 ```
 
 **`hasfeed:` / `feed:` RSS discovery (Bing-exclusive):**
 
-```
+```text
 hasfeed:target.com
 feed:target.com
 ```
@@ -122,7 +122,7 @@ feeds.
 
 **`language:` / `loc:` localized content (Bing-exclusive):**
 
-```
+```text
 site:target.com language:ru
 site:target.com loc:cn
 ```
@@ -131,7 +131,7 @@ Find dev notes, internal wikis, and error messages in non-default languages.
 
 **Standard Bing dorks (different index = different results):**
 
-```
+```text
 site:target.com filetype:env
 site:target.com filetype:config
 site:target.com filetype:ashx OR filetype:asmx OR filetype:svc
@@ -157,7 +157,7 @@ Microsoft infrastructure.
 
 **`rhost:` reverse-host wildcard (Yandex-exclusive):**
 
-```
+```text
 rhost:com.target.*
 rhost:com.target.dev.*
 rhost:com.target.staging.*
@@ -168,7 +168,7 @@ missed.
 
 **`mime:` file type search (Yandex uses `mime:` not `filetype:`):**
 
-```
+```text
 site:target.com mime:pdf
 site:target.com mime:xls
 site:target.com mime:doc
@@ -177,14 +177,14 @@ site:target.com mime:sql
 
 **`host:` exact host match (no subdomain bleed):**
 
-```
+```text
 host:admin.target.com
 host:api.target.com
 ```
 
 **`title:` operator:**
 
-```
+```text
 title:"index of" host:target.com
 title:login host:target.com
 title:error host:target.com
@@ -202,7 +202,7 @@ title:error host:target.com
   differently. It sometimes surfaces unique results.
 - **Verify** — run high-value dorks and compare against results from §1–§3:
 
-```
+```text
 site:target.com filetype:env
 site:target.com inurl:admin
 site:target.com intitle:"index of"

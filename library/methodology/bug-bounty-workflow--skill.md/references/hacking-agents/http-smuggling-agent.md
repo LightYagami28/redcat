@@ -74,7 +74,7 @@ This chain was used in 4 of the top 100 reports, enabling mass account takeover.
 
 **Full exploitation flow:**
 
-```
+```text
 1. Find CL.TE desync on subdomain behind CDN (Akamai, Cloudflare, nginx)
 2. Craft smuggled request that poisons the backend socket
 3. Victim's next request gets concatenated with your smuggled request
@@ -147,7 +147,7 @@ body. If frontend downgrades to HTTP/1.1 without cleaning body → smuggling.
 
 ### TE Obfuscation Variants
 
-```
+```text
 Transfer-Encoding: chunked
 Transfer-Encoding: chunked 
 Transfer-Encoding: chunked\t
@@ -218,7 +218,7 @@ def handleResponse(req, interesting):
 
 Add to FINDINGs:
 
-```
+```text
 smuggle_type: CL.TE | TE.CL | H2.CL | TE-obfuscation
 desync_confirmed: true | false
 backend_server: <type if detected: nginx, apache, etc>

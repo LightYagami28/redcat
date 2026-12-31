@@ -33,7 +33,7 @@ Multiple same-name cookies w/ different `Path` — browsers send in order:
 
 Servers typically use **first** value. Attacker w/ more-specific path wins:
 
-```
+```text
 Cookie: session=ATTACKER_VALUE; session=LEGITIMATE_VALUE
 ```
 

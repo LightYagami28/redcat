@@ -24,7 +24,7 @@ metadata:
 
 ## Phase 1: Beacon 类型识别
 
-```
+```text
 捕获的样本类型？
 ├─ PE/DLL 文件 → Phase 2（配置提取）
 ├─ Shellcode → Phase 2（需先识别 stage）
@@ -126,7 +126,7 @@ python3 parse_beacon_config.py memory.dmp
 
 ## Phase 4: 网络流量分析
 
-```
+```text
 从 Beacon 配置推导网络签名：
 ├─ HTTP(S) Beacon → URI 路径 + UA + Host Header + 心跳间隔
 ├─ DNS Beacon → DNS 查询模式 + 子域名编码方式
@@ -136,7 +136,7 @@ python3 parse_beacon_config.py memory.dmp
 
 **生成检测签名示例：**
 
-```
+```text
 # Suricata
 alert http any any -> any any (msg:"CS Beacon URI";
   content:"/api/v1/check"; http_uri;

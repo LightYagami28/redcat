@@ -74,7 +74,7 @@ dns = IP(dst="8.8.8.8") / UDP(dport=53) / DNS(rd=1, qd=DNSQR(qname="example.com"
 
 ## BPF Filter Syntax
 
-```
+```text
 tcp port 443              # TCP traffic on port 443
 host 10.0.0.1             # All traffic to/from IP
 src net 192.168.0.0/24    # Source from subnet

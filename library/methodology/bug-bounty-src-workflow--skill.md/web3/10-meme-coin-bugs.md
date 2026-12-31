@@ -476,7 +476,7 @@ curves for token launches. Attack vectors:
 
 **Variant 1: Graduation Frontrun (pump.fun style)**
 
-```
+```text
 // Attack flow:
 // 1. Monitor bonding curve — token at 95% of graduation threshold
 // 2. Buy remaining 5% to trigger graduation (migration to Raydium)

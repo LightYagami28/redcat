@@ -67,7 +67,7 @@ detection.
 
 ### Equivalence transformations (applied randomly per build)
 
-```
+```text
 INC rX          -> ADD rX, 1       / LEA rX, [rX+1]
 DEC rX          -> SUB rX, 1       / ADD rX, -1
 XOR rX, rX      -> SUB rX, rX      / MOV rX, 0  / AND rX, 0
@@ -157,7 +157,7 @@ Strategy — work **backwards** from target value, undo random ADD/SUB/XOR
 operations,
 then emit the resulting chain forward:
 
-```
+```text
 original:  MOV RAX, 0xDEADBEEF
 morphed:   PUSHFQ
            MOV RAX, <rand_seed>      ; computed starting value
@@ -211,7 +211,7 @@ produces a **different byte sequence** for the same instruction.
 
 Pairs (both directions):
 
-```
+```text
 ADD(01↔03)  OR(09↔0B)   ADC(11↔13)  SBB(19↔1B)
 AND(21↔23)  SUB(29↔2B)  XOR(31↔33)  CMP(39↔3B)
 MOV(89↔8B)
@@ -267,7 +267,7 @@ The engine runs up to **5 stabilization passes** until no new widenings occur.
 
 The final output wraps the morphed core:
 
-```
+```text
 [JMP rel32]  [dead zone: 32–256 random bytes]  [morphed shellcode]  [dead trailer: 16–64 bytes]
 ```
 
@@ -281,7 +281,7 @@ The final output wraps the morphed core:
 
 ### Core identity
 
-```
+```text
 a XOR b  =  (a + b) - 2*(a AND b)
 ```
 

@@ -149,7 +149,7 @@ instructions.
 The result is not new text for the end user, but an internal report to yourself
 that determines what you deliver. Structure:
 
-```
+```text
 Verification-loop verdict: <pass | revise | rewrite>
 [Security verdict: <n/a | no red flags | red flag — solvable | red flag — blocking>]
 

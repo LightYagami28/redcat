@@ -65,7 +65,7 @@ interaction challenges, etc.
 
 ## Example 3: Creative Blog Angle
 
-```
+```text
 User: "think outside the box for this AI ethics post"
 -> Applies deep thinking + Verbalized Sampling
 -> Generates 5 diverse angles internally (p<0.10 each)
@@ -76,7 +76,7 @@ User: "think outside the box for this AI ethics post"
 
 ## Example 4: Product Naming Brainstorm
 
-```
+```text
 User: "be creative - need names for this security tool"
 -> Maximum creativity mode
 -> Explores unusual metaphors, domains, wordplay
@@ -87,7 +87,7 @@ User: "be creative - need names for this security tool"
 
 ## Example 5: Technical Creativity
 
-```
+```text
 User: "deep thinking this architecture problem"
 -> Invokes TechnicalDivergence workflow
 -> Uses extended thinking for mathematical/algorithmic creativity

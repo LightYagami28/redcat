@@ -30,7 +30,7 @@
 
 #### 快速检测流程
 
-```
+```text
 1. 单引号/双引号测试 → 观察报错
 2. 数学运算: id=2-1 / id=1*1 → 观察等价性
 3. 布尔测试: and 1=1 / and 1=2 → 对比响应差异
@@ -144,13 +144,13 @@ id=1 -> id LIKE 1 / id BETWEEN 1 AND 1 / id IN(1) / id REGEXP '^1$'
 
 #### 宽字节注入（GBK编码）
 
-```
+```text
 %bf%27 绕过 addslashes()   -- GBK下多字节字符吞掉反斜杠
 ```
 
 #### HTTP层绕过
 
-```
+```text
 参数污染: id=1&id=2             -- 重复参数混淆
 分块传输: Transfer-Encoding: chunked
 X-Forwarded-For注入 / Cookie注入  -- 非常规注入点

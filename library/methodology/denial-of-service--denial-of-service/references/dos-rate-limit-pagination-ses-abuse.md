@@ -56,7 +56,7 @@ rate above 10% suspension threshold, disabling all transactional email.
 
  B. **Malformed `Accept-Encoding` header:** Some reverse proxies mishandle non-standard directives:
 
-      ```
+      ```text
       Accept-Encoding: gzip, gzip,deflate,br
       ```
 
@@ -79,14 +79,14 @@ rate above 10% suspension threshold, disabling all transactional email.
 
 1. **Confirm AWS SES usage.** Send yourself invitation, inspect email headers:
 
-   ```
+   ```text
    X-SES-Message-ID: <value>
    Message-ID: <id@us-east-1.amazonses.com>
    ```
 
 2. **Confirm absent email validation.**
 
-   ```
+   ```http
    POST /api/v1/invitations HTTP/1.1
    Host: target.example.com
    Content-Type: application/json
@@ -120,14 +120,14 @@ rate above 10% suspension threshold, disabling all transactional email.
 
 ### Unpaginated list request (DoS trigger)
 
-```
+```http
 GET /api/v1/groups HTTP/1.1
 Host: target.example.com
 Cookie: session=<your_session_token>
 Accept-Encoding: gzip, gzip,deflate,br
 ```
 
-```
+```http
 HTTP/1.1 502 Bad Gateway
 Content-Type: text/html
 
@@ -136,7 +136,7 @@ Content-Type: text/html
 
 ### Invitation with invalid email address
 
-```
+```http
 POST /api/v1/invitations HTTP/1.1
 Host: target.example.com
 Content-Type: application/json
@@ -147,14 +147,14 @@ Cookie: session=<your_session_token>
 
 **Vulnerable (absent validation):**
 
-```
+```http
 HTTP/1.1 201 Created
 {"id": "inv_abc123", "status": "pending"}
 ```
 
 **Not vulnerable:**
 
-```
+```http
 HTTP/1.1 422 Unprocessable Entity
 {"error": "Invalid email address format"}
 ```

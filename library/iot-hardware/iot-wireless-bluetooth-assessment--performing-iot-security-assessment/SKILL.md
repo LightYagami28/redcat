@@ -228,7 +228,7 @@ access to the corporate network.
 
 ## Output Format
 
-```
+```text
 ## Finding: Unauthenticated Root Shell via UART Debug Interface
 
 **ID**: IOT-001

@@ -81,7 +81,7 @@ sequence by host.name with maxspan=1h
 
 ### Galaxy Cluster Tags
 
-```
+```text
 misp-galaxy:kill-chain="reconnaissance"
 misp-galaxy:kill-chain="delivery"
 misp-galaxy:kill-chain="exploitation"

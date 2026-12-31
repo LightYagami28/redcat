@@ -31,7 +31,7 @@ https://target/content/<published-page>.listParagraphs.html?itemResourceType=/li
 
 →
 
-```
+```text
 About Adobe Experience Manager
 Adobe Experience Manager 6.5.13
 Copyright © 1993 - 2019 Adobe and its licensors. All rights reserved.

@@ -121,7 +121,7 @@ plus a per-asset `reports/submissions/` containing the platform-ready markdown.
 `artifacts/validated|false-positives/` and the asset
 `reports/validation-report.md`.
 
-```
+```text
 {OUTPUT_DIR}/
 ├── findings/
 │   └── finding-NNN/evidence/validation/   # validate-findings proof packages

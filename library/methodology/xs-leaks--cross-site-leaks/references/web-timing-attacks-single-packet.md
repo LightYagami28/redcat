@@ -99,13 +99,13 @@ Content-Type: application/json
 {"username": "admin", "password": "wrongpassword"}
 ```
 
-```
+```http
 HTTP/2 401 Unauthorized
 {"error": "Invalid credentials"}
 # Response time: ~320ms (bcrypt comparison ran)
 ```
 
-```
+```http
 POST /api/login HTTP/2
 Host: target.example.com
 Content-Type: application/json
@@ -113,7 +113,7 @@ Content-Type: application/json
 {"username": "xxxxxxxxxxx", "password": "wrongpassword"}
 ```
 
-```
+```http
 HTTP/2 401 Unauthorized
 {"error": "Invalid credentials"}
 # Response time: ~1ms (early exit, no hash comparison)
@@ -123,7 +123,7 @@ Same status + body — only timing distinguishes.
 
 ### Masked Configuration Discovery
 
-```
+```http
 POST /api/internal/feature?flag=dark_mode HTTP/2
 Host: target.example.com
 
@@ -134,7 +134,7 @@ Host: target.example.com
 
 ### Hidden Route Discovery
 
-```
+```text
 # Routes that exist: auth check runs, returns 403
 GET /admin HTTP/2          → 15ms
 GET /config HTTP/2         → 12ms
@@ -158,7 +158,7 @@ GET /zzzzzzzzzzz HTTP/2    → 1ms
 
 ### NoSQL Injection Timing Oracle
 
-```
+```text
 # Valid filter — document found → 1.2ms
 {"user": "admin"}
 
@@ -172,7 +172,7 @@ GET /zzzzzzzzzzz HTTP/2    → 1ms
 
 ### t-test Interpretation
 
-```
+```text
 t-statistic: 18.4
 p-value: 0.000003
 

@@ -77,7 +77,7 @@ verificacion de controles de deteccion (WIDS/WIPS).
 
 ## Documento de Autorizacion — Campos Minimos
 
-```
+```text
 AUTORIZACION DE AUDITORIA WIFI
 
 Cliente: ___________________________________

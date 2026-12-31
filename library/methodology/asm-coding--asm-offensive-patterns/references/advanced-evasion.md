@@ -203,7 +203,7 @@ pointer.
 
 Flow:
 
-```
+```text
 1. Copy configuration to RW memory
 2. Set up APC pointing to ROP gadget -> trampoline -> VirtualProtectEx(RX)
 3. VirtualProtect(payload, PAGE_READWRITE) — mark NX
@@ -231,7 +231,7 @@ Uses `CreateTimerQueueTimer` firing `NtContinue` with crafted `CONTEXT`
 structures.
 The RSP register anchors the ROP chain for stability.
 
-```
+```text
 ROP chain (6 CONTEXT structs queued via CreateTimerQueueTimer):
   1. NtContinue -> VirtualProtect(payload, PAGE_READWRITE)    // make writable
   2. NtContinue -> SystemFunction032(encrypt, &key)            // RC4/XOR encrypt payload
@@ -271,7 +271,7 @@ Flips pages RW (encrypt) -> sleep -> RW (decrypt) -> RX (execute).
 
 Hook `kernel32!Sleep` or `ntdll!NtDelayExecution`:
 
-```
+```text
 1. Pre-sleep: save original return address; overwrite with 0x0
 2. Call original Sleep/NtDelayExecution
 3. Post-sleep: restore original return address
@@ -308,7 +308,7 @@ xor  eax, eax
 
 **Module+Function combined hash** (Metasploit block_api):
 
-```
+```text
 module_hash = ROR13_unicode(module_name)   // e.g. "kernel32.dll" in Unicode
 func_hash   = ROR13_ascii(function_name)   // e.g. "LoadLibraryA"
 combined     = module_hash + func_hash
@@ -379,7 +379,7 @@ Cons: requires SSE4.2 support (ubiquitous since ~2009).
 
 64-bit variant preferred for large export tables (fewer collisions than DJB2).
 
-```
+```text
 h = FNV_OFFSET_BASIS (0xCBF29CE484222325)
 for each byte c:
     h ^= c
@@ -417,7 +417,7 @@ without injected code.
 
 **Common ROP primitives** for DEP bypass:
 
-```
+```text
 Goal: call VirtualProtect(addr, size, PAGE_EXECUTE_READWRITE, &old)
 Chain:
   pop rcx ; ret    -> rcx = shellcode_addr
@@ -434,7 +434,7 @@ Alternative target: `VirtualAlloc` with RWX, then copy shellcode and jump.
 Uses gadgets ending in `JMP reg` or `CALL reg` instead of `RET`.
 Requires a **dispatcher gadget** that iterates through a dispatch table:
 
-```
+```text
 Dispatcher: add rax, 8 ; jmp [rax]    // advance to next gadget pointer
 Dispatch table: [gadget1_addr, gadget2_addr, ...]
 Each functional gadget ends with: jmp <dispatcher_reg>
@@ -510,7 +510,7 @@ primitives.
 
 Examples:
 
-```
+```text
 x + y  = (x ^ y) + 2*(x & y)
 x - y  = (x ^ y) - 2*(~x & y)
 x + y  = (x | y) + (x & y)
@@ -520,7 +520,7 @@ x - y  = (x & ~y) - (~x & y)
 **Polynomial MBA**: includes multiplication of boolean terms — much harder to
 simplify.
 
-```
+```text
 (x ∧ y) * (x ∨ y) + (x ∧ ¬y) * (¬x ∧ y) - 41
 ```
 
@@ -546,7 +546,7 @@ decoy shellcode or anti-analysis traps.
 
 Hide immediate values behind MBA expressions:
 
-```
+```text
 0xDEADBEEF = 3875104330*c + 2547036704*(c|c) + 4294967206*~c + ...
 ```
 
@@ -559,7 +559,7 @@ Use for: API hashes, SSN values, XOR keys, jump targets.
 Wrap any expression `expr` in `h⁻¹(h(expr))` where h is an invertible function
 mod 2ⁿ:
 
-```
+```text
 h(a)   = 39*a + 23     (mod 256)
 h⁻¹(a) = 151*a + 111   (mod 256)
 ```
@@ -631,7 +631,7 @@ avoid in hot loops (10-100x penalty on modern CPUs).
 Most modern OSes enforce W^X (either writable or executable, not both).
 Pattern for legitimate self-modification:
 
-```
+```text
 1. VirtualAlloc(PAGE_READWRITE)        // allocate RW
 2. Write/decode shellcode into buffer
 3. VirtualProtect(PAGE_EXECUTE_READ)   // flip to RX  (single transition)
@@ -640,7 +640,7 @@ Pattern for legitimate self-modification:
 
 Double-mapping technique (avoid VirtualProtect call):
 
-```
+```text
 1. CreateFileMapping(PAGE_EXECUTE_READWRITE, size)
 2. MapViewOfFile2(FILE_MAP_WRITE)       // view1: RW
 3. MapViewOfFile2(FILE_MAP_EXECUTE)     // view2: RX (same physical pages)
@@ -651,7 +651,7 @@ Double-mapping technique (avoid VirtualProtect call):
 
 Load a legitimate DLL, then overwrite its entry point with shellcode:
 
-```
+```text
 1. LoadLibraryEx("amsi.dll", DONT_RESOLVE_DLL_REFERENCES)
 2. Parse PE: DOS header -> NT headers -> AddressOfEntryPoint
 3. VirtualProtect(entrypoint, shellcode_len, PAGE_READWRITE)
@@ -668,7 +668,7 @@ Benefits:
 
 ### 6.4 Process Hollowing (RunPE)
 
-```
+```text
 1. CreateProcess("svchost.exe", CREATE_SUSPENDED)
 2. NtUnmapViewOfSection(target_image_base)     // unmap original
 3. VirtualAllocEx(target_image_base, size)      // allocate at same VA
@@ -726,7 +726,7 @@ ja   .vm_detected
 
 ### 7.3 Memory Artifact Scanning (GuLoader-Style)
 
-```
+```text
 ; ZwQueryVirtualMemory to scan for VM-related strings in memory pages
 ; Check for: "vmware", "vbox", "qemu", "virtual", "hyperv"
 ; Also check for specific file paths:
@@ -795,7 +795,7 @@ Real-world implants layer multiple techniques. Recommended combinations:
 
 ### 9.1 Loader Chain Example
 
-```
+```text
 1. PEB walk (§4 SKILL.md) — resolve ntdll base, no IAT
 2. FreshyCalls SSN sort (§1.3) — resolve SSNs without reading stub bytes
 3. Indirect syscall (§1.2) — RIP stays in ntdll
@@ -806,7 +806,7 @@ Real-world implants layer multiple techniques. Recommended combinations:
 
 ### 9.2 Anti-Analysis + Anti-Debug Chain
 
-```
+```text
 1. TLS callback (§1.7 this file) — pre-main anti-debug
 2. RDTSC timing (§1.4) — detect single-stepping
 3. CPUID + memory scan (§7) — detect VM/sandbox
@@ -816,7 +816,7 @@ Real-world implants layer multiple techniques. Recommended combinations:
 
 ### 9.3 Shellcode Delivery Chain
 
-```
+```text
 1. Affine-encoded payload (§5.5 this file)
 2. MBA opaque constants (§5.3) — hide decoder key
 3. Constant blinding (§5.6) — hide VirtualProtect arguments
@@ -832,7 +832,7 @@ Uses NTFS Transacted File operations to create a file-backed section from a
 modified DLL
 without ever changing the on-disk file:
 
-```
+```text
 1. CreateFileTransacted("C:\Windows\System32\legitimate.dll")
    -> transacted handle (changes visible only within this transaction)
 2. WriteFile(handle, shellcode, offset_to_text_section)
@@ -873,7 +873,7 @@ The EDR receives a stack trace from the kernel — different from userland ETW.
 
 ### 11.1 How ETWTI Catches Injection
 
-```
+```text
 1. Malware calls LoadLibraryA("wininet.dll")
 2. Kernel fires ETWTI event with full kernel-captured stack trace
 3. EDR inspects stack: if top frames are from unbacked/private memory -> IOC
@@ -885,7 +885,7 @@ The EDR receives a stack trace from the kernel — different from userland ETW.
 Avoid direct calls to sensitive APIs. Instead, trigger the same operation via a
 system callback:
 
-```
+```text
 1. Register a callback (TLS, DLL notification, TP_WORK, etc.)
 2. Trigger the callback indirectly (e.g. via thread pool)
 3. Callback runs the sensitive API -> stack trace shows system callback chain
@@ -906,7 +906,7 @@ Practical approaches:
 
 Use `LdrLoadDll` directly (lower-level), or map the DLL manually:
 
-```
+```text
 NtOpenFile -> NtCreateSection(SEC_IMAGE) -> NtMapViewOfSection -> manual import resolution
 ```
 
@@ -946,7 +946,7 @@ fault.
 Abuse C++ virtual method dispatch: craft fake objects whose vtable points to
 victim functions.
 
-```
+```text
 1. Allocate heap objects with controlled vtable pointers
 2. vtable entries point to CFG-valid functions (WinExec, NtContinue, etc.)
 3. Virtual call dispatch: CALL [rax + vtable_offset]
@@ -973,7 +973,7 @@ ntdll addresses.
 
 ### How It Works
 
-```
+```text
 1. Map a fresh copy of ntdll from \\KnownDlls\\ntdll.dll or disk
 2. For each hooked NT function: resolve SSN via Halo's Gate on the fresh copy
 3. Build a trampoline stub per function: MOV R10,RCX; MOV EAX,SSN; JMP [gadget]

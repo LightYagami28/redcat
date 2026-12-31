@@ -133,7 +133,7 @@ path without triggering amplification.
 
 Set N=2 in ETL script. Fire single trigger. Capture event count at 30 seconds:
 
-```
+```text
 t=0s:    1 event
 t=5s:    ~32 events      (2^5)
 t=15s:   ~32,768 events  (2^15)
@@ -143,7 +143,7 @@ t=120s:  10,000,000+     (Denial-of-Wallet threshold)
 
 ### POC
 
-```
+```text
 Assumption: platform bills $0.0001 per ETL invocation
 10,000,000 invocations × $0.0001 = $1,000 in ~2 minutes from free-tier account
 

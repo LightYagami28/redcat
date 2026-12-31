@@ -128,7 +128,7 @@ WantedBy=multi-user.target
 
 **安全 C2 架构（Tim MalcomVetter 模型）：**
 
-```
+```text
 ┌─────────────────┐     SSH/VPN隧道      ┌─────────────────┐     HTTPS(443)      ┌─────────────────┐
 │  模拟攻击区      │ ◄────────────────── │   重定向器       │ ◄────────────────── │   受害者网络     │
 │  (Team Server)  │                      │   (Apache)       │                      │                 │
@@ -191,7 +191,7 @@ keytool -importkeystore -srckeystore keystore.p12 \
 
 在 Malleable C2 Profile 中：
 
-```
+```text
 https-certificate {
     set keystore "cobaltstrike.store";
     set password "your_password";
@@ -308,7 +308,7 @@ python3 cs2modrewrite.py \
 
 **安全加固：**
 
-```
+```text
 # 完全禁用 staging
 set host_stage "false";
 ```
@@ -317,7 +317,7 @@ set host_stage "false";
 
 **架构：**
 
-```
+```text
 Team Server ←→ Controller ←→ Client ←→ Beacon
     (TCP:2222)    (任意协议)    (SMB命名管道)
 ```

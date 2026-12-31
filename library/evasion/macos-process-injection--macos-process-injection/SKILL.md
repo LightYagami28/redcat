@@ -187,7 +187,7 @@ PID for malicious process.
 | Code signature check | No | Validates signing identity |
 | Entitlement check | No | Checks process entitlements |
 
-```
+```text
 Timeline of PID reuse attack:
 1. Legitimate client (PID 1234) connects to XPC service
 2. XPC service checks PID 1234 → valid
@@ -350,7 +350,7 @@ osascript -l JavaScript -e '
 
 ## 8. PROCESS INJECTION DECISION TREE
 
-```
+```text
 Need to inject code into macOS process
 │
 ├── Target uses Electron?

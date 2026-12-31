@@ -16,7 +16,7 @@ this skill to produce the handoff file.
 
 ## Finding File Format
 
-```
+```text
 # [Bug Class] in [Location] allows [Attacker] to [Impact against Victim]
 
 Severity: P[1-4]
@@ -35,7 +35,7 @@ Caido Collection: [name, if applicable]
 
 ### File Naming and Directory
 
-```
+```text
 ${user_config.workspace}/findings/pending-validation/
 ├── P2-FINDING-20260321-idor-user-profile.md
 ├── P1-FINDING-20260321-sqli-search-endpoint.md
@@ -88,7 +88,7 @@ Examples:
 
 ### Session Naming
 
-```
+```text
 01 - Baseline authenticated request
 02 - Modified user ID parameter
 03 - Unauthorized data returned
@@ -115,6 +115,6 @@ request+response pair (via `replay` + `move-session`).
 
 ## Pipeline Position
 
-```
+```text
 [Detection] → [Specialist Testing] → [POTENTIAL_FINDING] → [bug-triage (independent)] → [TRUE_POSITIVE] → [finding-handoff] → [caido-replay] → Human Review → [bug-report-writing]
 ```

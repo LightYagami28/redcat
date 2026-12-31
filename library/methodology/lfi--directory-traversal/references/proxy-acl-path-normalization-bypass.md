@@ -35,7 +35,7 @@ traversal. Nginx blocks `/manager/`/`/host-manager/` by prefix match; raw
 | Nginx | `/manager/..;/html` — literal, not matched by `/manager/` block |
 | Tomcat | `/manager/../html` → `/html` (web root) |
 
-```
+```text
 Browser → Nginx (reverse proxy, access control) → Apache Tomcat (backend)
 ```
 
@@ -79,7 +79,7 @@ ffuf -u https://target.example.com/FUZZ -w tomcat-paths.txt
 
 Wordlist (`tomcat-paths.txt`):
 
-```
+```text
 manager/html
 manager/status
 host-manager/html
@@ -252,7 +252,7 @@ GoAnywhere MFT's `SecurityFilter.doFilter()` used
 `URLAuthorizationCache#getAction` against `security-config.xml` via exact
 string.
 
-```
+```text
 SecurityFilter checks:  /a/../wizard/InitialAccountSetup.xhtml → no match → allowed
 Servlet container resolves: /a/../wizard/InitialAccountSetup.xhtml → /wizard/InitialAccountSetup.xhtml → served
 ```

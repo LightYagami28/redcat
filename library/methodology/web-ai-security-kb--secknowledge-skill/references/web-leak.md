@@ -80,7 +80,7 @@
 
 ### 3.3 探测方法论
 
-```
+```text
 Phase 1 被动收集: 响应头(Server/X-Powered-By) -> 错误页面 -> robots.txt -> 源码注释/JS
 Phase 2 定向探测: 版本控制(.git/.svn) -> 备份文件(域名/日期) -> 敏感路径
 Phase 3 搜索引擎: Google Hacking语法
@@ -88,7 +88,7 @@ Phase 3 搜索引擎: Google Hacking语法
 
 Google Hacking速查:
 
-```
+```text
 site:target.com filetype:sql | filetype:bak | filetype:zip
 site:target.com filetype:env | filetype:log
 site:target.com inurl:.git | inurl:.svn
@@ -98,7 +98,7 @@ site:target.com "db_password" | "mysql_connect"
 
 ### 3.4 信息利用链
 
-```
+```text
 源码泄露   -> 配置文件 -> 数据库凭证 -> 数据库接管 -> 服务器提权
 版本控制   -> 源码审计 -> SQL注入等  -> 管理权限   -> 文件上传getshell
 配置泄露   -> DB连接串 -> 数据库    -> 用户数据   -> 业务接管

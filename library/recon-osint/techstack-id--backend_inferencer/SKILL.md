@@ -281,7 +281,7 @@ def infer_backend_technologies(signals):
 
 ### From Headers
 
-```
+```text
 Server: nginx/1.18.0 → nginx 1.18.0
 X-Powered-By: PHP/8.1.0 → PHP 8.1.0
 X-AspNet-Version: 4.0.30319 → ASP.NET 4.x

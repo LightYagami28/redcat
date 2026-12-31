@@ -27,7 +27,7 @@ metadata:
 ⛔ **NEVER** 只用单一逃逸手法 — 沙箱可以 hook 任何单一 API
 ⛔ **ALWAYS** 组合 3+ 种不同类别的检测，通过才执行 payload
 
-```
+```text
 逃逸层架构（洋葱模型）：
 ┌─────────────────────────────────┐
 │ Layer 1: 环境指纹（VM/沙箱检测）│
@@ -48,7 +48,7 @@ metadata:
 
 ### 1.1 虚拟化检测（T1497.001）
 
-```
+```text
 检测项（选 3+ 组合）：
 ├─ CPUID 指令 → Hypervisor Brand String
 ├─ 注册表 → HKLM\SYSTEM\CurrentControlSet\Enum\*VMware*
@@ -61,7 +61,7 @@ metadata:
 
 ### 1.2 沙箱进程检测
 
-```
+```text
 已知沙箱进程名（存在即沙箱）：
 ├─ cuckoomon.dll / agent.py / analyzer.py (Cuckoo)
 ├─ SbieDll.dll (Sandboxie)
@@ -86,7 +86,7 @@ if (si.dwNumberOfProcessors < 2) exit(0);  // < 2 CPU
 
 ## Phase 2: 时间校验逃逸（T1497.003）
 
-```
+```text
 原理：沙箱为加速分析会 patch Sleep() → 实际未等待
 检测方式：
 ├─ Sleep 前后对比 GetTickCount → 差值远小于预期 = 被 hook
@@ -97,7 +97,7 @@ if (si.dwNumberOfProcessors < 2) exit(0);  // < 2 CPU
 
 **核心模式（不依赖 Sleep API）：**
 
-```
+```text
 1. 记录时间 T1 (QueryPerformanceCounter)
 2. 执行一段计算密集型操作（如 SHA256 10万次）
 3. 记录时间 T2
@@ -106,7 +106,7 @@ if (si.dwNumberOfProcessors < 2) exit(0);  // < 2 CPU
 
 ## Phase 3: 用户交互检测（T1497.002）
 
-```
+```text
 原理：沙箱通常无真实用户操作
 ├─ 鼠标移动 → GetCursorPos 间隔采样，无变化 = 沙箱
 ├─ 点击计数 → GetAsyncKeyState 检测至少 N 次点击
@@ -117,7 +117,7 @@ if (si.dwNumberOfProcessors < 2) exit(0);  // < 2 CPU
 
 ## Phase 4: 执行守卫（Guardrails / T1480）
 
-```
+```text
 限制 payload 只在目标环境执行：
 ├─ 域名检测 → GetComputerNameEx() 匹配目标域
 ├─ 用户名检测 → 排除 "admin" / "sandbox" / "analyst"
@@ -129,7 +129,7 @@ if (si.dwNumberOfProcessors < 2) exit(0);  // < 2 CPU
 
 ## Phase 5: 逃逸后的 Payload 执行
 
-```
+```text
 所有检测通过后：
 ├─ 解密 payload（AES key 可从环境派生 → 沙箱无法解密）
 ├─ 内存加载（不落盘）
@@ -149,7 +149,7 @@ if (si.dwNumberOfProcessors < 2) exit(0);  // < 2 CPU
 
 ## 决策：优先级排序
 
-```
+```text
 成本效益比（最高 → 最低）：
 1. Guardrails（域/用户名）— 0 成本，直接过沙箱
 2. 时间校验（RDTSC）— 底层，难 hook

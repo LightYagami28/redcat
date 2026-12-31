@@ -88,7 +88,7 @@ path → that is a new bug, not the acknowledged one. Must prove the new path.
 
 #### Q6: Is the economic attack viable?
 
-```
+```text
 Attacker spends: gas + capital
 Attacker gains: tokens stolen or protocol damaged
 
@@ -132,7 +132,7 @@ Score = Impact × Likelihood × Exploitability (each 1–3)
 
 Before writing your report, fill in this attack scenario:
 
-```
+```text
 Protocol: [name]
 Target contract: [address + function]
 Preconditions: [what state must exist?]
@@ -316,7 +316,7 @@ The `- 1` subtraction creates a permanent accounting gap. The 1 wei:
 
 **Expected Output:**
 
-```
+```text
 [PASS] testHarvestDoS()
 Logs:
   canHarvest: true
@@ -356,7 +356,7 @@ if (rewardReceived == 0) {
 - Related prior audit finding (if relevant): [explain why yours is DIFFERENT]
 - CWE/weakness class: [e.g., CWE-191: Integer Underflow]
 
-```
+```text
 
 ---
 
@@ -366,7 +366,7 @@ if (rewardReceived == 0) {
 
 [ROOT CAUSE] in [function name] allows [WHO] to [IMPACT]
 
-```
+```sql
 
 Examples:
 - `Missing access control in setPassword() allows anyone to change the stored password`

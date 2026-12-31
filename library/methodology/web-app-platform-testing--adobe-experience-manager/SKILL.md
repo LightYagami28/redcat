@@ -34,7 +34,7 @@ under-tests it.
 
 Standard URL plus two Sling fields:
 
-```
+```text
 scheme://host:port/path/filename.selector1.selector2.extension/suffix;matrix=param?query#fragment
 ```
 

@@ -140,7 +140,7 @@ Good hunt:    every scheduled task created in the last 90 days whose action
 
 ## The Hunt Loop
 
-```
+```text
 1. Hypothesis   (written, with a discriminator)
 2. Scope        (data sources, time window, host population — decided up front)
 3. Verify       (does the telemetry exist and cover the population?)

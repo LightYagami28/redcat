@@ -182,7 +182,7 @@ $com.ShellExec("cmd.exe", "/c C:\Windows\Temp\payload.exe", "", "runas", 0)
 
 ### UAC Bypass Prerequisites
 
-```
+```text
 - User must be in local Administrators group
 - UAC must NOT be set to "Always Notify" (highest setting)
 - ConsentPromptBehaviorAdmin != 2 (require consent on secure desktop)
@@ -492,7 +492,7 @@ python3 beroot.py
 
 ### Key Detection Rules
 
-```
+```text
 # Potato DCOM detection
 - Process spawned by service account executing as SYSTEM
 - Unusual DCOM/RPC traffic patterns from service context
@@ -515,7 +515,7 @@ python3 beroot.py
 
 ## Decision Gate
 
-```
+```text
 Privilege Escalation ─┬─► Credential Access
                       │    (SYSTEM/root context enables LSASS dump, shadow read, key extraction)
                       │

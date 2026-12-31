@@ -300,7 +300,7 @@ for i, c in enumerate(text):
 
 ## 5. DECISION TREE
 
-```
+```text
 Suspect hidden data — what file type?
 │
 ├── Image (PNG/BMP)?

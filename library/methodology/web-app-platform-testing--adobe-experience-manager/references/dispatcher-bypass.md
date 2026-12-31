@@ -45,7 +45,7 @@ bugs blocked at the dispatcher can be re-triggered through the same forward.
 
 ### Example 1 — reach querybuilder past a path block
 
-```
+```text
 # Request sent (dispatcher blocks /bin/querybuilder.json directly):
 /content/dam/.form.css/bin/querybuilder.json
 
@@ -59,7 +59,7 @@ is any path the request is allowed to reach.
 
 ### Example 2 — list nodes under /content/dam
 
-```
+```text
 # Request sent:
 /site/page/.form.png/content/dam.3.json
 
@@ -72,7 +72,7 @@ is any path the request is allowed to reach.
 When the dispatcher blocks the `listParagraphs` selector specifically, wrap it
 in `form` and place the full `listParagraphs` URL in the suffix:
 
-```
+```text
 # Request sent (bypasses dispatcher block on listParagraphs):
 /content/site/us/en/page.form.js/content/site/us/en/page.listParagraphs.html?itemResourceType=/libs/granite/ui/components/shell/help/about/about.jsp&limit=1
 

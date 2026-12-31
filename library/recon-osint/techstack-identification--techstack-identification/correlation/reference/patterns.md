@@ -63,7 +63,7 @@ Five components (weighted):
 | Evidence type | 0.15 | `(technical*1.0 + job*0.5 + archive*0.4) / total_evidence` |
 | Conflict penalty | 0.05 | `1.0 - penalty` where penalty = high:0.30 / med:0.15 / low:0.05 |
 
-```
+```text
 confidence_score = 0.30*diversity + 0.30*strength + 0.20*agreement
                  + 0.15*evidence_type + 0.05*(1.0 - conflict_penalty)
 ```
@@ -81,7 +81,7 @@ recalibrate weights or thresholds.
 
 ## 5. Conflict Resolution Decision Tree
 
-```
+```text
 CONFLICT
 ├─ Temporal? archive vs current → accept current, log historical note
 │

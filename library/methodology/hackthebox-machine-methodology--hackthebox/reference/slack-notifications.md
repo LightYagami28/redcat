@@ -18,7 +18,7 @@ printf ':crossed_swords: *Starting: %s*\n*Difficulty:* %s | *OS:* %s | *Target:*
 
 **Example Output**:
 
-```
+```text
 ⚔️ Starting: <ChallengeName>
 Difficulty: Insane | OS: Windows | Target: `<TARGET_IP>`
 Started at 2026-04-02 14:30 UTC
@@ -40,7 +40,7 @@ Started at 2026-04-02 14:30 UTC
 
 **Format Structure**:
 
-```
+```text
 :trophy: PWNED — {name}
 Difficulty/OS/Duration | Flag Status | Stats | How It Was Hacked | Key Techniques | Skills Updated
 ```
@@ -66,7 +66,7 @@ Difficulty/OS/Duration | Flag Status | Stats | How It Was Hacked | Key Technique
 
 **Example Output**:
 
-```
+```text
 :trophy: PWNED — <ChallengeName>
 Difficulty: Insane | OS: Windows | Time: 4h 22m
 Flags: :white_check_mark: :white_check_mark:

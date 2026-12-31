@@ -36,7 +36,7 @@ git clone https://github.com/Arenbai/SecSkills.git .claude/skills/secskills
 
 在 Claude Code 对话中直接说：
 
-```
+```text
 对 https://target.com 做渗透测试
 ```
 
@@ -48,7 +48,7 @@ Claude 会弹出 **↑↓ 方向键选择面板**，确认授权级别、测试�
 
 ## 📋 功能架构
 
-```
+```text
 SecSkills/
 ├── CLAUDE.md             # 独立提示词（可直接用作项目 .claude/CLAUDE.md）
 ├── SKILL.md              # 技能主文件（工作流 + 导航索引）
@@ -113,7 +113,7 @@ SecSkills/
 
 ## 🖥️ 交互流程
 
-```
+```text
 用户: /secskills
 Claude: （正常待命）
 

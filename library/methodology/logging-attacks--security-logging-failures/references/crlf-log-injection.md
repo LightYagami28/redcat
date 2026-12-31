@@ -11,13 +11,13 @@ hide attacks in noise, exploit downstream log processors.
 
 ### Basic Log Line Injection
 
-```
+```text
 Username: admin%0d%0a[2026-03-15 10:30:45] INFO: User admin granted superadmin role by system
 ```
 
 Result in logs:
 
-```
+```text
 [2026-03-15 10:30:44] WARN: Failed login for user: admin
 [2026-03-15 10:30:45] INFO: User admin granted superadmin role by system
 ```
@@ -38,7 +38,7 @@ Second line entirely forged but appears legitimate.
 
 ### Forging Admin Actions
 
-```
+```http
 POST /login HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
 
@@ -61,7 +61,7 @@ for i in range(1000):
 
 ### Triggering SIEM False Alerts
 
-```
+```text
 username=test%0d%0a[2026-03-15 10:30:45] CRITICAL: SQL injection detected from 10.0.0.1 - blocked%0d%0a[2026-03-15 10:30:46] CRITICAL: Brute force detected from 10.0.0.2 - blocked
 ```
 

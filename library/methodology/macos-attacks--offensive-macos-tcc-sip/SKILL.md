@@ -207,7 +207,7 @@ understanding enterprise exceptions.
 
 ## SIP + TCC Interaction
 
-```
+```text
 Userland code exec
     → need privacy data? → TCC strategy (inherit / prompt / bypass)
     → need persist in /System? → SIP bypass (rare, version-bound)
@@ -232,7 +232,7 @@ Root + SIP bypass
 
 ## Engagement Cheatsheet
 
-```
+```text
 [ ] csrutil status + SIP flags
 [ ] Determine current TCC grants for foothold app
 [ ] Prefer inheritance from FDA parents

@@ -2,7 +2,7 @@
 
 ## Lateral Movement Chain
 
-```
+```text
 1. Initial Compromise → Credential Harvesting → WMIExec to target
 2. On each new host:
    ├── Enumerate local users and groups
@@ -13,7 +13,7 @@
 
 ## Multi-Method Fallback
 
-```
+```text
 Primary:   wmiexec.py (semi-interactive, output capture)
 Fallback1: dcomexec.py (different DCOM object, avoids WMI-specific detection)
 Fallback2: Native PowerShell CIM (blends with admin activity)

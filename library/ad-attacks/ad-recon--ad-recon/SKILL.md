@@ -40,7 +40,7 @@ Each script:
 
 Before running anything, ensure you have:
 
-```
+```text
 DC_IP    = IP of the Domain Controller (e.g., 192.168.1.10)
 DOMAIN   = FQDN of the domain (e.g., corp.local)
 USERNAME = domain user (optional — Phases 1 and 2 work unauthenticated)
@@ -66,7 +66,7 @@ mkdir -p "$OUT"/{enum,hashes,bloodhound}
 
 Create progress tasks with TaskCreate:
 
-```
+```text
 "PHASE 1 — Host Discovery & Service Scan"
 "PHASE 2 — Unauthenticated Enumeration (null sessions, LDAP, kerbrute)"
 "PHASE 2auth — Authenticated Enumeration (ldapdomaindump, BloodHound, SPN/AS-REP lists)"
@@ -81,7 +81,7 @@ Mark each task `in_progress` when starting, `completed` when done.
 
 ### 1. CLI — always first
 
-```
+```bash
 nmap / rustscan          — host and port discovery
 enum4linux-ng            — SMB/LDAP null session enumeration (preferred over enum4linux)
 rpcclient                — null session: user/group enumeration
@@ -97,7 +97,7 @@ impacket-GetUserSPNs     — identify Kerberoastable SPNs
 
 ### 2. MCPs (when available)
 
-```
+```text
 mcp__hexstrike-ai__*     — nmap_scan, enum4linux_ng_advanced, netexec_scan, rpcclient_enumeration, nbtscan_netbios
 mcp__Notion__*           — publish final recon report
 ```
@@ -246,7 +246,7 @@ Read JSON summary. Flag:
 
 Consolidate all output into a structured report:
 
-```
+```text
 ## AD RECON REPORT — [DOMAIN] — [DATE]
 ## DC: $DC_IP  |  Output: $OUT
 
@@ -308,7 +308,7 @@ scrot "$OUT/evidence/recon_$(date +%Y%m%d_%H%M%S)_$DESCRIPTION.png"
 
 **BloodHound GUI:**
 
-```
+```text
 1. Import $OUT/bloodhound/*.zip
 2. Click "Shortest Paths to Domain Admins"
 3. Right-click the graph → Export → save as $OUT/evidence/bloodhound_path_to_DA.png
@@ -316,7 +316,7 @@ scrot "$OUT/evidence/recon_$(date +%Y%m%d_%H%M%S)_$DESCRIPTION.png"
 
 **Submit to Notion:**
 
-```
+```sql
 mcp__Notion__notion-create-pages  — create AD recon page with attack surface
 mcp__Notion__notion-update-page   — attach nmap output, user list, BloodHound screenshot
 ```

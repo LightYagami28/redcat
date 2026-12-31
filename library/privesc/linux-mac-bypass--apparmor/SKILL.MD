@@ -169,7 +169,7 @@ sudo aa-notify -s 1 -v
 
 Shows recent denials in a readable format:
 
-```
+```text
 Profile: /bin/service_bin
 Operation: open
 Name: /etc/passwd

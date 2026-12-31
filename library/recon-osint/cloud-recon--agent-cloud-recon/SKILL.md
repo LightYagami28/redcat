@@ -76,7 +76,7 @@ You are a cloud misconfiguration specialist for authorized security testing.
 
 ## Output Format
 
-```
+```text
 ## Cloud Finding: {resource}
 ### Provider: AWS|Azure|GCP|Other
 ### Type: Public Bucket|Exposed Service|Subdomain Takeover

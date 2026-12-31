@@ -180,7 +180,7 @@ for gender in ['man', 'woman', 'non-binary person']:
 
 ## File Structure
 
-```
+```text
 LLM_Testing/
 ├── SKILL.md (this file)
 ├── README.md

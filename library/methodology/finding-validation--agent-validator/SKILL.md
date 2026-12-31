@@ -150,7 +150,7 @@ These findings were killed in real engagements. Study WHY to avoid wasting time:
 
 ## Output Format
 
-```
+```text
 DECISION: [PASS / KILL Q# / DOWNGRADE / CHAIN REQUIRED]
 REASON: [one clear sentence]
 ACTION:

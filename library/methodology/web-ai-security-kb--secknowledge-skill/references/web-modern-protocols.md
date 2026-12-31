@@ -69,7 +69,7 @@ fetch('https://target.com/api/userinfo',{credentials:'include'})
 
 ### 2.1 漏洞本质
 
-```
+```text
 GraphQL风险 = 强大的查询能力 × 默认开放的内省机制 × 缺乏细粒度鉴权
 ```
 
@@ -136,7 +136,7 @@ mutation { updateRole(userId: 1, role: "admin") { success } }
 
 ### 3.1 漏洞本质
 
-```
+```text
 前端代理(CDN/LB) 与 后端服务器 对HTTP请求边界的解析不一致
 → 一个TCP连接中"走私"了额外的请求 → 影响其他用户的请求处理
 ```
@@ -194,7 +194,7 @@ Transfer-Encoding:chunked
 
 ### 3.4 检测与利用
 
-```
+```text
 检测方法:
 1. 发送CL/TE冲突请求，观察超时/响应异常
 2. 走私一个不完整请求，看后续请求是否受影响
@@ -221,7 +221,7 @@ Transfer-Encoding:chunked
 
 ### 4.1 漏洞本质
 
-```
+```text
 WebSocket风险 = HTTP握手后脱离传统安全模型 × 持久双向通道缺乏逐消息鉴权
 ```
 
@@ -277,7 +277,7 @@ ws.send('{"cmd": "ls; cat /etc/passwd"}');           // 命令注入
 
 ### 5.1 漏洞本质
 
-```
+```text
 OAuth风险 = 复杂的多方交互流程 × 参数校验不严格 × 实现偏离规范
 ```
 
@@ -285,7 +285,7 @@ OAuth授权流程涉及客户端、授权服务器、资源服务器三方交互
 
 ### 5.2 redirect_uri操纵
 
-```
+```text
 # 正常流程
 https://auth.target.com/authorize?response_type=code&client_id=app&redirect_uri=https://app.com/callback
 
@@ -309,7 +309,7 @@ redirect_uri=https://app.com/callback?next=https://attacker.com # 开放重定�
 
 ### 5.4 CSRF与state参数
 
-```
+```text
 # 攻击流程 (state缺失时)
 1. 攻击者发起OAuth授权，获取自己账号的授权码
 2. 构造链接: https://app.com/callback?code=ATTACKER_CODE
@@ -323,7 +323,7 @@ state=随机不可预测值(绑定用户Session)
 
 ### 5.5 隐式模式风险
 
-```
+```text
 # 隐式模式(Implicit Flow) - 已不推荐
 https://app.com/callback#access_token=eyJ...&token_type=bearer
 

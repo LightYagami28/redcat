@@ -77,12 +77,12 @@ python scripts/agent.py --log-file /var/log/nginx/access.log --geoip-db GeoLite2
 
 ### Detect SQLi in URI
 
-```
+```sql
 192.168.1.100 - - [15/Jan/2024:10:30:45 +0000] "GET /products?id=1' UNION SELECT username,password FROM users-- HTTP/1.1" 200 4532
 ```
 
 ### Scanner User-Agent Detection
 
-```
+```text
 Nikto/2.1.6, sqlmap/1.7, DirBuster-1.0-RC1, gobuster/3.1.0
 ```

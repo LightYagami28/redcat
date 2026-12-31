@@ -107,7 +107,7 @@ for key, value in config.items():
 
 ### Rule Syntax
 
-```
+```text
 alert <proto> <src> <port> -> <dst> <port> (msg:""; <options>; sid:N; rev:N;)
 ```
 

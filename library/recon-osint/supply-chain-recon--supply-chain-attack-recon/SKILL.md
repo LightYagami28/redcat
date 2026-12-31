@@ -38,7 +38,7 @@ Do NOT use for:
 
 ## The supply-chain attack surface map
 
-```
+```text
 Target Org
 ├── Public GitHub Org → workflow files → secrets exfil opportunities
 ├── Internal package names in JS/Android bundles → dependency confusion

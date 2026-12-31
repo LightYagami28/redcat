@@ -51,7 +51,7 @@
 
 在报告任何 flag{} 之前：
 
-```
+```bash
 python3 -c "flag='你提取的flag'; print(len(flag)); assert len(flag) >= 64"
 ```
 

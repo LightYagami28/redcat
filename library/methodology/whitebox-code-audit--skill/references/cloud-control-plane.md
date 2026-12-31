@@ -72,7 +72,7 @@
 
 ### Identity & Access Management
 
-```
+```text
 Check:
 ├── Can a user escalate their own permissions?
 ├── Are service accounts overly permissive?
@@ -84,7 +84,7 @@ Check:
 
 ### API Authorization Model
 
-```
+```text
 For each API endpoint:
 ├── What authentication is required?
 ├── What authorization checks are performed?
@@ -95,7 +95,7 @@ For each API endpoint:
 
 ### Multi-Tenancy
 
-```
+```text
 For each shared resource:
 ├── How is tenant isolation enforced?
 ├── Can tenant identifiers be manipulated?

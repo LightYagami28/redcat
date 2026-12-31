@@ -86,7 +86,7 @@ rundll32.exe /p /d "Microsoft Print To PDF" /n "" /o "" /f ""
 
 ### Bonus: Arbitrary File Delete Primitive
 
-```
+```sql
 1. Crash dialog dismissed or timeout expires
 2. Crash handler deletes dump file as SYSTEM
 3. Pre-place symlink at dump file path pointing to any file
@@ -97,7 +97,7 @@ Chains: delete protected config recreated w/ weak perms, delete service binary â
 
 ## Pipe Fuzzing Session
 
-```
+```text
 [Client â†’ Server] 16 bytes initial handshake:
   01 00 00 00 2c 00 00 00 00 00 00 00 00 00 00 00
 

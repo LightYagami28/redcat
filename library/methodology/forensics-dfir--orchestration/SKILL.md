@@ -84,7 +84,7 @@ Spawn investigators IN PARALLEL using a single message with multiple Task calls.
 
 **IMPORTANT:** You MUST spawn these in a SINGLE message to run them in parallel:
 
-```
+```text
 Task: oss-investigator-gh-archive-agent
   Prompt: "Collect evidence from GH Archive for <research question>.
            Working directory: <workdir>
@@ -160,7 +160,7 @@ if followup_count >= max_followups:
 
 Spawn verifier:
 
-```
+```text
 Task: oss-evidence-verifier-agent
   Prompt: "Verify all evidence against original sources.
            Working directory: <workdir>"
@@ -213,7 +213,7 @@ if retry_count >= max_retries:
 
 Spawn report generator:
 
-```
+```text
 Task: oss-report-generator-agent
   Prompt: "Generate final forensic report.
            Working directory: <workdir>"
@@ -227,7 +227,7 @@ This produces: `forensic-report.md`
 
 Inform user:
 
-```
+```text
 Investigation complete!
 
 Report location: .out/oss-forensics-<timestamp>/forensic-report.md
@@ -271,7 +271,7 @@ Key outputs:
 
 ## Example Execution
 
-```
+```text
 User: /oss-forensics "Investigate lkmanka58's activity on aws/aws-toolkit-vscode on July 13, 2025"
 
 Phase 0: ✓ Run init script → workdir: .out/oss-forensics-20251130-143022/

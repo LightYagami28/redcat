@@ -112,7 +112,7 @@ intent_classification:
 
 ## High-Risk Process Relationships
 
-```
+```text
 SUSPICIOUS parent → child:
   winword.exe  → cmd.exe / powershell.exe
   excel.exe    → cmd.exe / powershell.exe

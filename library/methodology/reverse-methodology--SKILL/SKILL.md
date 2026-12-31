@@ -312,7 +312,7 @@ Different challenges encode directions differently:
 
 ### 5.1 VMProtect Analysis Approach
 
-```
+```text
 1. Find VM entry: search for pushad/pushfd sequence
 2. Identify VM context structure (registers, flags, bytecode pointer)
 3. Locate handler table (often obfuscated with opaque predicates)
@@ -365,7 +365,7 @@ Academic VM obfuscator with configurable protection layers.
 
 For recurring VM architectures, write a Sleigh processor specification:
 
-```
+```text
 define space ram      type=ram_space      size=2  default;
 define space register type=register_space  size=1;
 
@@ -385,7 +385,7 @@ define token opcode(8)
 
 ## 7. DECISION TREE
 
-```
+```text
 Binary contains custom bytecode interpreter?
 │
 ├─ Can you identify the dispatcher?
@@ -426,7 +426,7 @@ Binary contains custom bytecode interpreter?
 
 ## 8. CTF SOLVING WORKFLOW
 
-```
+```text
 1. Run the binary — understand I/O behavior
    └─ What input does it expect? What output on success/failure?
 

@@ -72,7 +72,7 @@ assuming you need a device.
 `objection` runs Frida and needs no jailbreak if the IPA is patched (`objection
 patchipa`):
 
-```
+```text
 frida-ps -Uai                          # list installed apps + bundle IDs
 objection -g <bundle-id> explore
   ios plist cat Info.plist             # inspect plists in-app

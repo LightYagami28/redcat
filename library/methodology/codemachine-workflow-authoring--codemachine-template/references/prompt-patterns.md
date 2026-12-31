@@ -121,7 +121,7 @@ Read `.codemachine/template.json` and check `selectedTrack`.
 
 ### Standard artifact locations
 
-```
+```text
 .codemachine/artifacts/
 ├── requirements.md
 ├── technical_spec.md
@@ -180,7 +180,7 @@ If any sub-agent fails, retry once. On second failure, write:
 `{ "action": "error", "reason": "Sub-agent spec-dev-api failed twice: [error]"
 }`
 
-```
+```yaml
 
 ## Chained Prompt Pattern
 

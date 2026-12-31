@@ -28,7 +28,7 @@ hypothesis be deferred or killed..**
 
 ## Two-stage approach
 
-```
+```text
 STAGE 1: Path discovery        STAGE 2: Parameter mining
 ┌─────────────────┐            ┌─────────────────┐
 │ ffuf / ferox    │            │ arjun           │
@@ -275,7 +275,7 @@ kr scan -A=apiroutes-240528 endpoints-live.txt -o "$OUT/kr.txt"
 
 ## Output template
 
-```
+```text
 loot/target.com/fuzz/
 ├── ffuf-dirs.json
 ├── ffuf-files.json

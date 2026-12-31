@@ -152,7 +152,7 @@ setTimeout(function(){
 
 **Chain summary:**
 
-```
+```text
 COOP bypass (Android WebView window.name) → Third-party iframe hijack → CSP wildcard bypass (malicious script host) → DOM XSS (postMessage origin trust) → CORS escalation (sibling domain) → CSRF token extraction → Email/phone change → Full ATO
 ```
 
@@ -171,7 +171,7 @@ vulnerable script.
 
 ### Step 3: CSP Bypass via Wildcard Domains
 
-```
+```text
 script-src: ... *.third-party-analytics.com *.advertising-network.net ...
 ```
 
@@ -205,7 +205,7 @@ page's origin.
 
 ### Step 5: CORS Escalation Between Sibling Domains
 
-```
+```text
 Access-Control-Allow-Origin: https://www.example.com
 Access-Control-Allow-Credentials: true
 ```

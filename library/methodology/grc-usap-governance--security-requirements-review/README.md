@@ -73,7 +73,7 @@ The skill produces a USAP output contract JSON payload with:
 
 ## Files
 
-```
+```text
 security-requirements-review/
 ├── SKILL.md                                         # LLM system prompt (this skill's identity)
 ├── README.md                                        # This file

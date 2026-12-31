@@ -17,7 +17,7 @@ making changes to security descriptors, you can obtain privileges over objects
 without needing to be a member of privileged groups.
 
 **SDDL Format:**
-```
+```text
 ace_type;ace_flags;rights;object_guid;inherit_object_guid;account_sid;
 ```
 

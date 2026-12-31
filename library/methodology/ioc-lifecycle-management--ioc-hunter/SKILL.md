@@ -190,7 +190,7 @@ retro-hunt or investigation).
 
 **Feed-management mode**:
 
-```
+```sql
 IOC feed inventory
 Date: YYYY-MM-DD | Reviewer: <name>
 
@@ -215,7 +215,7 @@ Coverage gaps:
 
 **Hunt report** (after retro-hunt on a new IOC set):
 
-```
+```sql
 IOC retro-hunt — <feed update / campaign name>
 Window: last N days | Date: YYYY-MM-DD
 

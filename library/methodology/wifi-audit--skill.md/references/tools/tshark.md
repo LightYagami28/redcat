@@ -27,7 +27,7 @@ tshark -r cap.pcap -Y "wlan.bssid == aa:bb:cc:dd:ee:ff"
 
 ## Flags
 
-```
+```text
 -i [iface]   captura en vivo
 -r [file]    leer captura
 -w [file]    guardar

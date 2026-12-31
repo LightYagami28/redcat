@@ -25,7 +25,7 @@ hypothesis be deferred or killed..**
 
 2. **Output text notification**:
 
-   ```
+   ```text
    Running the **WorkflowName** workflow in the **Browser** skill to ACTION...
    ```
 
@@ -286,7 +286,7 @@ ccurl recon GET "https://example.com" -- -o - \
 
 Mandatory verification loop for web dev:
 
-```
+```text
 1. Make code change
 2. Build
 3. chrome-devtools new_page <url>
@@ -323,7 +323,7 @@ For tasks needing AI decision-making about next action. Both agents use the
 
 **Usage:**
 
-```
+```text
 # Multi-step interaction needing AI reasoning (worth 30K token cost)
 Task(subagent_type="BrowserAgent", prompt="
   Navigate to http://localhost:3000/login.
@@ -432,7 +432,7 @@ chrome-devtools close_page 1
 
 **Step 2 (only if CLI insufficient — 30K tokens):**
 
-```
+```text
 Task(subagent_type="BrowserAgent", prompt="
   Navigate to http://myapp.com/users.
   Take screenshot.

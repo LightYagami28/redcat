@@ -2,7 +2,7 @@
 
 ## Workflow 1: Escalating Bypass Approach
 
-```
+```text
 [Configure Burp proxy] --> [App connection fails?] --> [Yes: Pinning active]
                                                               |
                                           [Try Objection generic bypass]

@@ -89,7 +89,7 @@ hostapd-mana /tmp/mana-gtc.conf
 
 ### Certificados — Maximo Impacto
 
-```
+```text
 Para maximizar clientes que aceptan la conexion:
 1. Usar certificados reales del objetivo (si se obtuvieron via acceso previo)
 2. Generar certificados con el mismo CN/OU/O que el servidor RADIUS real
@@ -99,7 +99,7 @@ Para maximizar clientes que aceptan la conexion:
 
 ## Output de Credenciales
 
-```
+```text
 # hostapd-wpe: /var/log/hostapd-wpe.log
 # hostapd-mana: archivo especificado en mana_credout
 
@@ -113,14 +113,14 @@ Para maximizar clientes que aceptan la conexion:
 
 ## Indicador Critico
 
-```
+```text
 Si el cliente se conecta SIN advertencia de certificado invalido:
 → No valida el servidor RADIUS → OWISAM-TR-005 CRITICO
 ```
 
 ## Errores Comunes
 
-```
+```text
 hostapd-wpe + EAP-GTC:
   Sintoma: "authentication failed - EAP type: 0 (unknown)"
            "Supplicant used different EAP type: 25 (PEAP)"

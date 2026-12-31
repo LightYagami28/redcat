@@ -7,7 +7,7 @@
 
 ## CLI Interface
 
-```
+```bash
 python agent.py detect --apk app.apk
 python agent.py frida --package com.example.app [--device emulator-5554]
 python agent.py objection --package com.example.app
@@ -46,7 +46,7 @@ Checks: Android proxy settings, system CA certificates, user-installed CA certs.
 
 ## Dependencies
 
-```
+```bash
 pip install frida-tools objection
 ```
 

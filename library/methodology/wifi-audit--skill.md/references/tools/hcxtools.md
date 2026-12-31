@@ -25,7 +25,7 @@ hcxhashtool -i hash.hc22000 --info=stdout
 
 ## Formato hc22000
 
-```
+```text
 WPA*02*[PMKID]*[BSSID]*[ClientMAC]*[SSID_hex]*[MsgPair]*[EAPOL]
 
 # Crackear:

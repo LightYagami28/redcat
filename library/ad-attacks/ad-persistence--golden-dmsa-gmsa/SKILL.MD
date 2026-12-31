@@ -48,7 +48,7 @@ Before proceeding, verify:
 ## Phase 1: Extract the KDS Root Key
 
 The KDS Root Key is stored in the DC's registry under:
-```
+```text
 CN=Master Root Keys,CN=Group Key Distribution Service,CN=Services,CN=Configuration,<Forest>
 ```
 

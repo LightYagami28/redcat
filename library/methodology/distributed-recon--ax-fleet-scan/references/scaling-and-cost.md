@@ -42,7 +42,7 @@ axiom-scan bitquark-subdomains-top100000.txt -m puredns-single tesla.com -o myre
 
 ## Cost model
 
-```
+```text
 projected_cost_usd = instances × hourly_rate_per_instance × runtime_hours
 ```
 

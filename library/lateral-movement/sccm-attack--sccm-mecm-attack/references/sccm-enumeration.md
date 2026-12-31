@@ -184,7 +184,7 @@ Get-WmiObject -Namespace ROOT\ccm\policy\Machine\ActualConfig \
 
 ## 枚举检查清单
 
-```
+```text
 [ ] DNS SRV 查询 (_mssms_mp, _mssms_sul)
 [ ] LDAP 查询 (mSSMSManagementPoint)
 [ ] SPN 枚举 (SMS*, SCCM*)

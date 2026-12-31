@@ -72,7 +72,7 @@ mechanism.
 
 Identify high-value network segments where attackers would traverse:
 
-```
+```text
 DECEPTION DEPLOYMENT MAP
 ━━━━━━━━━━━━━━━━━━━━━━━━
 Segment              Decoy Type          Rationale
@@ -318,7 +318,7 @@ Regularly update decoys to maintain believability:
 
 ## Output Format
 
-```
+```text
 DECEPTION ALERT — CRITICAL
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 Time:         2024-03-15 14:23:07 UTC

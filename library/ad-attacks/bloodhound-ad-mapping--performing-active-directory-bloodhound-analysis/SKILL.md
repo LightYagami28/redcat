@@ -215,28 +215,28 @@ MATCH (u:User {hasspn:true})-[:AdminTo]->(c:Computer) RETURN u.name, c.name
 
 ### Path 1: Kerberoasting to DA
 
-```
+```text
 User (owned) -> Kerberoastable SVC Account -> Crack Hash -> SVC is AdminTo Server ->
 Server HasSession DA -> Steal Token -> Domain Admin
 ```
 
 ### Path 2: ACL Abuse Chain
 
-```
+```text
 User (owned) -> GenericAll on User2 -> Reset Password -> User2 MemberOf ->
 IT Admins -> AdminTo DC -> Domain Admin
 ```
 
 ### Path 3: Unconstrained Delegation
 
-```
+```text
 User (owned) -> AdminTo Server (Unconstrained Delegation) ->
 Coerce DC Auth (PrinterBug/PetitPotam) -> Capture TGT -> DCSync
 ```
 
 ### Path 4: GPO Abuse
 
-```
+```text
 User (owned) -> GenericWrite on GPO -> Modify GPO -> Scheduled Task on OU Computers ->
 Code Execution as SYSTEM
 ```

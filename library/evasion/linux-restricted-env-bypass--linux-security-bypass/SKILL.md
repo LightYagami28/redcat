@@ -312,7 +312,7 @@ auditctl -e 0 && service auditd stop
 
 ## 7. LINUX SECURITY BYPASS DECISION TREE
 
-```
+```sql
 Security mechanism identified?
 │
 ├── Restricted shell (rbash)?

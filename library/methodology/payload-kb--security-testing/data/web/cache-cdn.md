@@ -10,7 +10,7 @@ X-Forwarded-Host: attacker.com
 
 ### 缓存污染
 
-```
+```http
 GET / HTTP/1.1
 Host: example.com
 X-Forwarded-Host: attacker.com
@@ -20,7 +20,7 @@ X-Forwarded-Host: attacker.com
 
 ### Web缓存欺骗
 
-```
+```text
 http://target.com/css/..;/main.js
 ```
 
@@ -28,7 +28,7 @@ http://target.com/css/..;/main.js
 
 ### 源站IP发现
 
-```
+```text
 nslookup target.com
 dig target.com
 ```

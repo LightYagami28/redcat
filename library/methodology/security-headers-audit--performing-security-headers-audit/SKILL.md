@@ -303,7 +303,7 @@ intercepting all traffic.
 
 ## Output Format
 
-```
+```text
 ## Security Headers Audit Report
 
 **Target**: target.example.com

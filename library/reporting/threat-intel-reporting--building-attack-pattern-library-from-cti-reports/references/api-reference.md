@@ -48,6 +48,6 @@
 
 ## MITRE ATT&CK STIX Data
 
-```
+```text
 https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json
 ```

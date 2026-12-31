@@ -43,7 +43,7 @@ inviter's access.
 Acceptance endpoint accepts email as POST param, doesn't validate it matches
 invited email.
 
-```
+```http
 POST /activate-invited-user
 email=invited@attacker.com&password=newpassword&token=INVITE-TOKEN-HERE
 
@@ -58,7 +58,7 @@ email=owner@victim.example.com&password=attackerchosen&token=INVITE-TOKEN-HERE
 
 ### 3.1 HTTP Token Interception
 
-```
+```text
 http://target.example.com/team/org/?invite_token=67fbhv7595bchfbf
 ```
 
@@ -139,7 +139,7 @@ Content-Type: application/json
 Profile UI requires current password before email change, but admin panel API
 accepts email updates without re-auth.
 
-```
+```http
 POST /admin/agency-user.php HTTP/1.1
 Host: target.example.com
 Content-Type: application/x-www-form-urlencoded

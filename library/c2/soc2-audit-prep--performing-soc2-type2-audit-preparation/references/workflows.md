@@ -2,7 +2,7 @@
 
 ## Workflow 1: Scoping and TSC Selection
 
-```
+```sql
 Start
   |
   v
@@ -45,7 +45,7 @@ End
 
 ## Workflow 2: Control Design and Mapping
 
-```
+```text
 Start
   |
   v
@@ -95,7 +95,7 @@ End
 
 ## Workflow 3: Evidence Collection Process
 
-```
+```text
 Start
   |
   v
@@ -155,7 +155,7 @@ End
 
 ## Workflow 4: Readiness Assessment
 
-```
+```sql
 Start
   |
   v
@@ -206,7 +206,7 @@ End
 
 ## Workflow 5: Audit Execution Support
 
-```
+```text
 Start
   |
   v

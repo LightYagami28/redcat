@@ -89,7 +89,7 @@ Use "Open with" to launch shells:
 
 Type these in address bars or file dialogs:
 
-```
+```text
 shell:Administrative Tools
 shell:DocumentsLibrary
 shell:Libraries
@@ -109,7 +109,7 @@ shell:Profile
 ```
 
 **GUID-based shell URIs:**
-```
+```text
 shell:::{21EC2020-3AEA-1069-A2DD-08002B30309D}  → Control Panel
 shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}  → My Computer
 shell:::{208D2C60-3AEA-1069-A2D7-08002B30309D}  → My Network Places
@@ -179,7 +179,7 @@ accesschk.exe -uwdqs "Authenticated Users" c:\
 
 Try these path formats in browser address bars:
 
-```
+```text
 file:/C:/windows
 file:/C:/windows/
 file:/C:/windows\

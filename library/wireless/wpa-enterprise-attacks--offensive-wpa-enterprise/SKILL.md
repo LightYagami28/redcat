@@ -103,7 +103,7 @@ attacker, and MSCHAPv2 happens inside.
 
 ### Windows
 
-```
+```text
 HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Group Policy Objects\...
 ```
 

@@ -310,7 +310,7 @@ flowchart TD
 
 ## Output Format
 
-```
+```text
 Amsi Bypass — Assessment Report
 ============================================================
 Target: [Target identifier]

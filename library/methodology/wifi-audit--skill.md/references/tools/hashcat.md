@@ -28,13 +28,13 @@ hashcat -m 22000 hash.hc22000 -a 6 rockyou.txt ?d?d?d?d
 
 ## Mascaras
 
-```
+```text
 ?l = a-z   ?u = A-Z   ?d = 0-9   ?s = especiales   ?a = todos imprimibles
 ```
 
 ## Flags Utiles
 
-```
+```text
 -w [1-4]        workload profile (4=max GPU)
 -O              optimized kernels
 --status        status periodico
@@ -46,7 +46,7 @@ hashcat -m 22000 hash.hc22000 -a 6 rockyou.txt ?d?d?d?d
 
 ## Velocidades Referencia
 
-```
+```text
 CPU i7-12700:    ~50,000 H/s
 RTX 3090:     ~2,000,000 H/s
 RTX 4090:     ~4,500,000 H/s

@@ -220,7 +220,7 @@ Prevent bulk data exfiltration even if credentials are compromised.
 
 ## AWS IAM Best Practices Checklist
 
-```
+```text
 Access Keys:
 [ ] No long-term access keys for human users (use SSO/Identity Center instead)
 [ ] Rotate any existing access keys < 90 days old

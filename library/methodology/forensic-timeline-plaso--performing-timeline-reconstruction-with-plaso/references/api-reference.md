@@ -64,7 +64,7 @@ window -> JSONL export.
 
 ## Default Parsers
 
-```
+```text
 winevtx, prefetch, mft, usnjrnl, lnk, recycle_bin,
 chrome_history, firefox_history, winreg
 ```

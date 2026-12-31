@@ -121,7 +121,7 @@ hashcat -m 1000 hashes.txt wordlist.txt -o cracked.txt
 
 ## 决策树
 
-```
+```text
 拿到哈希后：
 ├─ 知道哈希类型 → 直接 hashcat -m 值
 ├─ 不确定类型 → hashcat --identify hashes.txt 或 hashid

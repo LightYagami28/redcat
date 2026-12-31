@@ -64,7 +64,7 @@ Root cause chain:
 
 **Payloads — send as chat message from mobile or API client:**
 
-```
+```text
 http://%zz@example.com
 http://%@example.com        # bare percent with no following chars
 http://%gg@example.com      # g is not a hex digit
@@ -81,7 +81,7 @@ decodeURIComponent('%xx');  // URIError: URI malformed
 
 **Server response (accepts without validation):**
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 
@@ -119,7 +119,7 @@ to confirm URL parsing crash.
 
 **Payloads:**
 
-```
+```text
 https://<app-host>/%xx
 https://<app-host>/%gg
 https://<app-host>/path?q=%xx

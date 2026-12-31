@@ -75,7 +75,7 @@ ntlmrelayx.py -t ldap://DC_IP -smb2support --add-computer EVIL$ EvilPass123
 
 ## NTLM Relay: Target Decision Tree
 
-```
+```text
 Relay target selection:
 │
 ├── SMB signing DISABLED on target?
@@ -137,7 +137,7 @@ Service A requests a service ticket to itself on behalf of UserX, even if UserX
 never authenticates via Kerberos. Requires `TrustedToAuthForDelegation` flag
 (Protocol Transition).
 
-```
+```text
 Flow:
 UserX → Service A (non-Kerberos auth, e.g., NTLM)
 Service A → KDC: "Give me S4U2Self TGS for UserX to me"
@@ -150,7 +150,7 @@ Service A uses the S4U2Self ticket to request a TGS for UserX to Service B.
 Requires constrained delegation config pointing to Service B (or RBCD on Service
 B).
 
-```
+```text
 Flow:
 Service A → KDC: "Give me S4U2Proxy TGS for UserX to Service B" (evidence: S4U2Self TGS)
 KDC → Service A: TGS (UserX→ServiceB), forwarded

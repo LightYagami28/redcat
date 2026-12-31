@@ -88,7 +88,7 @@ req.send();
 
 ## 3. 常用敏感接口
 
-```
+```text
 /api/user/profile        → 用户详情
 /api/user/orders         → 订单
 /api/admin/users         → 用户列表

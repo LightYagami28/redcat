@@ -25,7 +25,7 @@ organizes all confirmed
 findings, writes the full report in the correct format, reviews it twice, and
 publishes to Notion.
 
-```
+```text
 Input directories (any combination):
   $RECON_OUT    — web-recon output (nuclei findings, live hosts, JS secrets, CMS results)
   $EXPLOIT_OUT  — web-exploitation output (sqli/, xss/, lfi/, ssrf/, auth/, findings/)
@@ -56,7 +56,7 @@ REPORT_MODE="combined"  # options: combined | technical | executive
 
 Create progress tasks with TaskCreate:
 
-```
+```text
 "PHASE 1 — Finding Triage & Consolidation"
 "PHASE 2 — Evidence Collection & Organization"
 "PHASE 3 — Report Writing"
@@ -106,7 +106,7 @@ ls "$RECON_OUT/screenshots/" 2>/dev/null
 
 Build a consolidated finding list, grouped by severity:
 
-```
+```text
 CRITICAL  — RCE, SQLi with data extraction, SSRF→cloud metadata, Authentication bypass (full account takeover)
 HIGH      — SQLi (no output), Stored XSS, SSTI, XXE, LFI with sensitive file read, JWT algorithm confusion, File upload
 MEDIUM    — Reflected XSS, IDOR, CSRF on sensitive action, Open redirect, Broken auth (partial), Insecure deserialization
@@ -143,7 +143,7 @@ For each screenshot/evidence file, write a 1-2 sentence explanation:
 
 When Notion MCP is available:
 
-```
+```text
 1. Create finding page: mcp__Notion__notion-create-pages
 2. For each screenshot: describe it in the evidence block (Notion does not support direct image upload via API — note the local file path and describe it clearly)
 3. If images need to be hosted: upload to an image hosting service and embed the URL
@@ -155,7 +155,7 @@ When Notion MCP is available:
 
 ### Document structure
 
-```
+```text
 COVER PAGE
   - Client name
   - Engagement type
@@ -192,7 +192,7 @@ APPENDIX — Tools and References
 **Apply this template for every confirmed finding. Write each field as a full
 paragraph.**
 
-```
+```text
 ### [CRITICALITY] — [Vulnerability Name]
 
 **Criticality:** Critical / High / Medium / Low / Informational
@@ -318,7 +318,7 @@ items identified."*
 
 When `mcp__Notion__*` is available:
 
-```
+```text
 1. Create parent page: mcp__Notion__notion-create-pages
    Title: "Pentest Report — [CLIENT] — [DATE]"
    Content: Executive Summary + Finding Summary Table
@@ -338,7 +338,7 @@ When `mcp__Notion__*` is available:
 
 ## Executive Summary Template
 
-```
+```text
 ## Executive Summary
 
 This report presents the results of the penetration test conducted against [TARGET] from

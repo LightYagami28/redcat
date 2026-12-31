@@ -26,7 +26,7 @@ run recon.
 
 ## Output
 
-```
+```sql
 ATTACK SURFACE: target.com
 ═══════════════════════════════════════
 

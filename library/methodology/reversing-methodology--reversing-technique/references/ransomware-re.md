@@ -35,7 +35,7 @@ tells you what to look for before touching a disassembler.
 
 ### 2.1 Windows CryptoAPI (legacy)
 
-```
+```text
 CryptAcquireContext(A/W)  → Context init — look for PROV_RSA_AES or PROV_RSA_FULL
 CryptGenKey               → Key generation — dwAlgId parameter reveals algorithm
 CryptDeriveKey            → Key from password/hash
@@ -48,7 +48,7 @@ CryptCreateHash / CryptHashData / CryptGetHashParam → Hashing (may derive key)
 
 ### 2.2 Windows CNG / BCrypt (modern)
 
-```
+```text
 BCryptOpenAlgorithmProvider → Algorithm init ("AES", "RSA", "CHACHA20_POLY1305", ...)
 BCryptGenerateSymmetricKey  → Symmetric key setup
 BCryptGenerateKeyPair       → Asymmetric key pair
@@ -59,7 +59,7 @@ BCryptEncrypt / BCryptDecrypt → Encryption call
 
 ### 2.3 OpenSSL / libssl (cross-platform / Linux ransomware)
 
-```
+```text
 EVP_EncryptInit_ex   → Algorithm + key + IV setup (first arg = EVP_aes_256_cbc() etc.)
 EVP_EncryptUpdate    → Encrypt data block
 EVP_EncryptFinal_ex  → Flush padding
@@ -71,7 +71,7 @@ AES_set_encrypt_key  → Low-level AES key schedule setup
 
 Ransomware drives file traversal with these Win32 APIs in sequence:
 
-```
+```sql
 FindFirstFileW → FindNextFileW     (enumerate targets)
 CreateFileW (GENERIC_READ)        (read original content)
 ReadFile                          (load content)
@@ -218,7 +218,7 @@ for m in re.finditer(rb'\x30\x82(..)', data):
 
 ## Category 7: Analysis Workflow
 
-```
+```text
 1. Triage:         strings + CRYPTO_MARKERS scan → identify algorithm family
 2. Import scan:    CryptAcquireContext / BCryptOpenAlgorithmProvider → confirm API style
 3. Find loop:      Cross-reference FindFirstFileW → locate file encryption entry function

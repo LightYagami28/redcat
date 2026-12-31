@@ -35,7 +35,7 @@ writing instruction → Call Stack to trace the deciding function.
   walk obfuscation without manual stepping
 - Script `.txt`:
 
-```
+```text
 bp 0x140001234
 run
 cmt $cip, "license check here"
@@ -51,7 +51,7 @@ scripting).
 
 ## 2. WinDbg (kernel + user + .NET + TTD)
 
-```
+```text
 .attach / .open            attach / open dump
 lm                         list modules
 !analyze -v                analyze crash dump
@@ -85,7 +85,7 @@ k                          call stack
 
 ## 4. Static ↔ Dynamic coordination
 
-```
+```text
 IDA/Ghidra: candidate check / interesting function → RVA
   ↓
 x64dbg/WinDbg: bp by RVA (ASLR: bp_running = module_base_live + RVA,

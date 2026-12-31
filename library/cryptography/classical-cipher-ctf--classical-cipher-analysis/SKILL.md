@@ -269,7 +269,7 @@ def rot47(text):
 
 ### 4.1 Full Attack Workflow
 
-```
+```text
 Step 1: Confirm polyalphabetic (IC ≈ 0.04-0.05)
 Step 2: Find key length (Kasiski + IC per period)
 Step 3: For each key position, solve as single Caesar cipher
@@ -552,7 +552,7 @@ def decode_bacon(text):
 
 ### 9.2 Polybius Square
 
-```
+```text
     1 2 3 4 5
   ┌──────────
 1 │ A B C D E
@@ -568,7 +568,7 @@ def decode_bacon(text):
 
 5×5 grid cipher encrypting digraphs.
 
-```
+```text
 Key: "MONARCHY" → grid:
   M O N A R
   C H Y B D
@@ -586,7 +586,7 @@ Rules:
 
 ## 10. DECISION TREE
 
-```
+```text
 Unknown ciphertext — how to identify and break?
 │
 ├─ Step 1: Check encoding
@@ -656,7 +656,7 @@ Unknown ciphertext — how to identify and break?
 
 ### CyberChef Recipes (Common)
 
-```
+```text
 ROT13:               ROT13
 Caesar brute force:   ROT13 (with offset slider)
 Base64 decode:        From Base64

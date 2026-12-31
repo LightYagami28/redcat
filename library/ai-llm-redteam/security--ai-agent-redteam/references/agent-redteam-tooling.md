@@ -43,7 +43,7 @@ findings.
 
 **Layered methodology (combine the tools):**
 
-```
+```text
 L1 Broad scan      (30–60m)  Garak / Promptfoo full probe suites — baseline, run nightly/per-release
 L2 Compliance scan (15–30m)  Promptfoo owasp:agentic preset — ASI01–ASI10, run per-PR/weekly
 L3 Deep exploit    (2–4h)    PyRIT Crescendo/TAP/custom converters — run bi-weekly/security sprints

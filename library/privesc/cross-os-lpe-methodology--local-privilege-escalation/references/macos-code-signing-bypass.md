@@ -83,7 +83,7 @@ continues into declared sequence length after value, parsing bytes
 containing hidden child sequence after normal key/value — invisible to
 validation, visible to enforcement.
 
-```
+```text
 SEQUENCE (declared length > sum of children)
   UTF8STRING :application-identifier   ← allowed, alphabetically first
   UTF8STRING :testapp

@@ -37,7 +37,7 @@ Either:
 
 ### 1. Discover Stories
 
-```
+```text
 # Specific file
 Read the specified .yaml file from stories/
 
@@ -62,7 +62,7 @@ groups of 8.
 
 **Prompt template per UIReviewer:**
 
-```
+```text
 You are validating a user story. Execute it and report results.
 
 Story file: {file_name}
@@ -84,7 +84,7 @@ Execute this story. Follow your 5-phase workflow. Return the JSON report AND the
 After all UIReviewers complete, parse each agent's output for the `RESULT:`
 sentinel line:
 
-```
+```text
 RESULT: PASS | Steps: N/M | Assertions: X/Y | Duration: Zs
 RESULT: FAIL | Steps: N/M | Assertions: X/Y | Failed: "reason" | Duration: Zs
 ```
@@ -93,7 +93,7 @@ RESULT: FAIL | Steps: N/M | Assertions: X/Y | Failed: "reason" | Duration: Zs
 
 Produce a summary table:
 
-```
+```text
 ## Story Review Results
 
 | Story | File | Result | Steps | Assertions | Duration |

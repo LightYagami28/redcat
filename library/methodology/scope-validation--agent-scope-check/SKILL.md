@@ -24,7 +24,7 @@ target is in scope for testing.
 
 ### .scope.txt
 
-```
+```text
 # In scope
 *.example.com
 api.example.com
@@ -70,7 +70,7 @@ notes:
 
 ## Output Format
 
-```
+```text
 ## Scope Check: {target}
 Status: IN_SCOPE | OUT_OF_SCOPE | UNCERTAIN
 Source: {which scope file/API was used}

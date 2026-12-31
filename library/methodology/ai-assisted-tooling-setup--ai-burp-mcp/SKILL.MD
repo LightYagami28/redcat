@@ -21,7 +21,7 @@ evidence-driven review.
 
 ## Architecture Overview
 
-```
+```text
 ┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
 │  MCP Client     │────▶│  MCP Proxy JAR   │────▶│  Burp MCP Server│
 │  (Codex/Gemini/ │     │  (stdio→SSE)     │     │  (127.0.0.1:9876)│
@@ -147,7 +147,7 @@ Use these as starting points:
 ### Example Analysis Prompts
 
 **IDOR Hunting:**
-```
+```text
 Analyze the intercepted traffic for IDOR vulnerabilities. Look for:
 - Requests with user IDs, order IDs, or resource identifiers
 - Missing authorization checks between different user contexts
@@ -156,7 +156,7 @@ Analyze the intercepted traffic for IDOR vulnerabilities. Look for:
 ```
 
 **Auth Flow Mapping:**
-```
+```text
 Compare authenticated vs unauthenticated request patterns. Identify:
 - Endpoints accessible without authentication that shouldn't be
 - Session token handling inconsistencies
@@ -165,7 +165,7 @@ Compare authenticated vs unauthenticated request patterns. Identify:
 ```
 
 **SSRF Detection:**
-```
+```text
 Search for SSRF candidates in:
 - URL parameters that fetch external resources
 - Redirect chains to internal addresses

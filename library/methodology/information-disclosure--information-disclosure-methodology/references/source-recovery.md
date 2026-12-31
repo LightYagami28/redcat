@@ -16,7 +16,7 @@
 
 发现版本控制泄露后的优先行动：
 
-```
+```text
 /.git/HEAD 返回 200?
   ├─ 是 → git-dumper 整体 dump → git log 审计历史 → 搜索凭据/flag
   └─ 403 → 尝试 /.git/config, /.git/logs/HEAD → 能访问则手动恢复
@@ -295,7 +295,7 @@ with DSStore.open('/tmp/DS_Store') as ds:
 
 ### API 文档泄露路径
 
-```
+```text
 /docs (FastAPI)
 /swagger (Swagger UI)
 /swagger.json
@@ -309,7 +309,7 @@ with DSStore.open('/tmp/DS_Store') as ds:
 
 ## 备份和日志文件
 
-```
+```text
 /backup.zip       /backup.tar.gz     /www.zip         /www.tar.gz
 /app.py.bak       /config.py.bak     /index.php.bak   /web.config.bak
 /.env.bak         /.env.old          /.env.example

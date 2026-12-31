@@ -186,7 +186,7 @@ Same as Claude Code version. See main README.md for:
 
 ## The Rules (Always Active)
 
-```
+```text
  1. READ FULL SCOPE FIRST   — only test what the program says you can
  2. ONLY REAL BUGS          — "Can an attacker do this RIGHT NOW?" if no, stop
  3. KILL WEAK FINDINGS FAST — 30-second check saves hours of wasted reporting

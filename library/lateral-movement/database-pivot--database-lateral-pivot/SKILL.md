@@ -64,7 +64,7 @@ SELECT * FROM config WHERE key LIKE '%host%' OR key LIKE '%db%' OR value LIKE '%
 
 ## Phase 3: 横向攻击决策树
 
-```
+```text
 已控制一个数据库？
 ├─ PostgreSQL → 
 │   ├─ dblink（最灵活）→ 连接任意 PostgreSQL/支持的数据库

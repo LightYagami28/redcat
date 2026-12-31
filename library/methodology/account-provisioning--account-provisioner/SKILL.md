@@ -680,7 +680,7 @@ per account, sent via the account-provisioner webhook URL — resolves
 `DISCORD_WEBHOOK_ACCOUNT_PROVISIONER`, falling back to `DISCORD_WEBHOOK_URL`
 when unset/empty:
 
-```
+```text
 WEBHOOK="${DISCORD_WEBHOOK_ACCOUNT_PROVISIONER:-$DISCORD_WEBHOOK_URL}"
 ```
 
@@ -901,7 +901,7 @@ via invitation.
 
 ## Flow Summary
 
-```
+```text
 scope.json + program-policy.json → determine platform + target
     │
     ├─ generate_identity(program_url, platform, user_type, user_n)

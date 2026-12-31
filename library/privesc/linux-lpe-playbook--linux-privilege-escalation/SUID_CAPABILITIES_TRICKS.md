@@ -197,7 +197,7 @@ chown $(id -u):$(id -g) /etc/shadow
 
 ### 3.1 Methodology
 
-```
+```text
 Custom SUID binary found?
 │
 ├── 1. Identify the binary type

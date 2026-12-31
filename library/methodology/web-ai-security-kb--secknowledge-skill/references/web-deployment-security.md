@@ -145,7 +145,7 @@ SBOM 用途：合规审计、许可证合规、漏洞追踪、供应链透明度
 
 ### 2.1 风险本质
 
-```
+```text
 部署风险 = 默认配置信任 × 暴露面积 × 运维疏忽
 ```
 
@@ -380,7 +380,7 @@ kubectl get networkpolicy -A
 | 元标签/注释 | HTML中的`<meta name="generator">`、构建注释 | 框架版本 |
 | package.json泄露 | 访问`/package.json`、`/composer.json`、`/Gemfile.lock` | 全部依赖及精确版本 |
 
-```
+```text
 指纹识别流程:
 1. 被动收集 → 响应头、Cookie、HTML、JS分析
 2. 主动探测 → 默认路径、错误触发、配置文件访问
@@ -403,7 +403,7 @@ kubectl get networkpolicy -A
 
 **通用CVE验证流程**
 
-```
+```text
 1. 版本比对
    确认版本号 → 查CVE影响范围(affected versions) → 确认是否在影响范围内
 
@@ -435,7 +435,7 @@ kubectl get networkpolicy -A
 
 ### 3.4 框架安全通用Checklist
 
-```
+```text
 [ ] 确认框架及所有依赖的精确版本
 [ ] 查询NVD/Snyk/GitHub Advisory对应CVE
 [ ] 验证所有高危CVE(CVSS≥7.0)是否已修复

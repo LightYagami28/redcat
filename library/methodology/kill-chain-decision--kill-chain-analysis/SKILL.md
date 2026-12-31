@@ -44,7 +44,7 @@ Read `recon/` outputs and categorize:
 
 Rank available vectors by:
 
-```
+```text
 Score = (Success Probability × Impact) / Detection Risk
 
 1. Valid credentials from OSINT        → High prob, High impact, Low noise
@@ -72,7 +72,7 @@ Once a foothold is established, analyze:
 
 ### Failure Analysis Decision Tree
 
-```
+```text
 Objective BLOCKED
 │
 ├── WHY did it fail?

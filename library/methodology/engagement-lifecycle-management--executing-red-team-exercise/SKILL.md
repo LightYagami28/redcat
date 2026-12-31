@@ -242,7 +242,7 @@ organizations with point-of-sale malware, phishing, and data exfiltration.
 
 ## Output Format
 
-```
+```text
 ## Red Team Exercise Report - FIN7 Adversary Emulation
 
 ### Exercise Summary

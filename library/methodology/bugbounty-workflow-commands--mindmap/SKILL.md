@@ -19,7 +19,7 @@ Generate attack surface mindmap for: $ARGUMENTS
    suggest <tech-stack>`
 4. Generate a tree-format mindmap:
 
-```
+```text
 target.com
 ├── Tech Stack
 │   ├── Next.js 14 → SSRF (Server Actions), Open Redirect

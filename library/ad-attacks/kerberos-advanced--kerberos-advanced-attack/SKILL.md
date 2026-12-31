@@ -33,7 +33,7 @@ metadata:
 
 ## 技术选择决策树
 
-```
+```text
 你目前有什么？
 ├── 无凭证/无认证
 │   ├── 可达 DC NTP → Timeroasting

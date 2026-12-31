@@ -6,7 +6,7 @@
 
 ## CLI Interface
 
-```
+```bash
 python agent.py --url https://gophish.local:3333 --api-key <key> campaigns
 python agent.py --url <url> --api-key <key> metrics --id 1
 python agent.py --url <url> --api-key <key> resources
@@ -53,6 +53,6 @@ MEDIUM.
 
 ## Dependencies
 
-```
+```bash
 pip install requests
 ```

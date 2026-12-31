@@ -224,7 +224,7 @@ frida -U <prog_name> -l libdispatch.js
 
 ### Example Output
 
-```
+```text
 dispatch_sync
 Calling queue: com.apple.UIKit._UIReusePool.reuseSetAccess
 Callback function: 0x19e3a6488 UIKitCore!__26-[_UIReusePool addObject:]_block_invoke

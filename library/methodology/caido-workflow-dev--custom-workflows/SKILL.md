@@ -182,7 +182,7 @@ Each workflow folder contains exactly 4 files:
 
 All passive workflows share a 5-node graph with an HTTPQL pre-filter:
 
-```
+```text
 Node 2: Trigger (on-intercept-response or on-intercept-request)
   │
   ▼

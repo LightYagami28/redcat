@@ -137,7 +137,7 @@ suspension).
    The connection string uses the session-pooler host on port 5432 with user `postgres.<ref>`.
 4. Record these values:
 
-```
+```text
 SUPABASE_HOST=aws-0-<region>.pooler.supabase.com
 SUPABASE_PORT=5432
 SUPABASE_USER=postgres.<project-ref>

@@ -339,7 +339,7 @@ production, replace the image. Tag mutability is the bug.
 
 ## Engagement Cheatsheet
 
-```
+```powershell
 [ ] sts/get-caller-identity, az account show, gcloud auth list
 [ ] Enumerate effective permissions (simulate-principal-policy / get-iam-policy)
 [ ] Map known privesc paths against current perms

@@ -44,7 +44,7 @@ each target switch to reload the correct context.
 Use `--quick` for faster, lower-cost scans (skips deep fuzzing and extended
 nuclei templates):
 
-```
+```text
 /autopilot target.com --quick    # ~40% fewer tokens, covers main attack surface
 /hunt target.com --vuln-class idor   # single bug class — lowest token use
 ```
@@ -60,7 +60,7 @@ without losing findings.
 of you re-prompting at each step.** Same scripts. Same outputs. No new
 capabilities — just less typing and built-in checkpoints.
 
-```
+```text
 1. SCOPE     Load and confirm program scope                       (≡ /scope)
 2. RECON     bash tools/recon_engine.sh <target>                  (≡ /recon, reuses cache if < 7 days old)
 3. RANK      Prioritize attack surface (recon-ranker agent)       (≡ /surface)

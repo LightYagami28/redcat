@@ -85,7 +85,7 @@ Without symbols, use signature-based recovery:
 
 **Nim stdlib static lib location:**
 
-```
+```text
 ~/.choosenim/toolchains/nim-X.X.X/lib/
 Windows: %USERPROFILE%\.nimble\pkgs\  # vendored libs
 ```
@@ -105,7 +105,7 @@ strings binary | grep 'Traceback' # Nim exception traceback format leaks functio
 
 ### 3.1 Core types
 
-```
+```text
 NimString (Nim 1.x):   { len: int64, data: char[] }   // heap-allocated, NOT null-terminated inside buffer
 NimSeq<T>:             { len: int64, data: *T[] }       // same header pattern
 ref T (managed ptr):   { header: int64, obj: T }        // header contains GC metadata
@@ -120,7 +120,7 @@ ref T (managed ptr):   { header: int64, obj: T }        // header contains GC me
 
 ### 3.2 Identifying Nim types in Ghidra/IDA
 
-```
+```text
 ; String usage pattern:
 ; rax = ptr to NimString header
 ; mov  rdx, [rax]        ; len

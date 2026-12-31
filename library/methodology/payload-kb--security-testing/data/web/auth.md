@@ -11,14 +11,14 @@ admin' or '1'='1
 
 ### 空密码绕过
 
-```
+```text
 用户名: admin
 密码: ' or 1=1--
 ```
 
 ### 大小写绕过
 
-```
+```text
 admin
 Admin
 ADMIN
@@ -36,7 +36,7 @@ document.cookie
 
 ### Session fixation
 
-```
+```text
 攻击者设置用户的Session ID
 ```
 
@@ -48,7 +48,7 @@ document.cookie
 
 ### Token可预测
 
-```
+```text
 重置链接: http://target.com/reset?token=12345
 ```
 
@@ -67,7 +67,7 @@ document.cookie
 
 ### redirect_uri绕过
 
-```
+```text
 正常: http://target.com/callback
 绕过: http://target.com.attacker.com
 ```
@@ -98,7 +98,7 @@ document.cookie
 
 ### 绕过2FA
 
-```
+```text
 直接访问受保护资源
 ```
 
@@ -128,7 +128,7 @@ document.cookie
 
 ### 速率限制绕过
 
-```
+```text
 X-Forwarded-IP
 X-Real-IP
 ```

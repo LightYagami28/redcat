@@ -118,7 +118,7 @@ Each category defines:
 
 ### Example: Category 1
 
-```
+```text
 Self Constraint: (on-authorized-authapfs-volume || on-system-volume) && launch-type == 1 && validation-category == 1
 Parent Constraint: is-init-proc
 ```

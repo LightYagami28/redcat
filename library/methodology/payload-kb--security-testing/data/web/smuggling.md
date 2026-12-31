@@ -15,7 +15,7 @@ Host: target.com
 
 ## 2. CL-TE (Content-Length + Transfer-Encoding)
 
-```
+```http
 POST / HTTP/1.1
 Host: target.com
 Content-Length: 6
@@ -28,7 +28,7 @@ G
 
 ## 3. TE-CL (Transfer-Encoding + Content-Length)
 
-```
+```http
 POST / HTTP/1.1
 Host: target.com
 Transfer-Encoding: chunked
@@ -43,7 +43,7 @@ A
 
 ## 4. TE-TE (Transfer-Encoding + Transfer-Encoding)
 
-```
+```http
 POST / HTTP/1.1
 Host: target.com
 Transfer-Encoding: chunked
@@ -58,7 +58,7 @@ G
 
 ### 绕过前端安全
 
-```
+```http
 GET /admin HTTP/1.1
 Host: target.com
 
@@ -67,6 +67,6 @@ Host: target.com
 
 ### 缓存投毒
 
-```
+```text
 CL-TE走私，污染缓存
 ```

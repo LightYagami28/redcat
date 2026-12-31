@@ -171,7 +171,7 @@ Test for exposed source map files.
 
 **Source Map URLs:**
 
-```
+```text
 {script}.js.map
 {script}.min.js.map
 sourceMappingURL={url}

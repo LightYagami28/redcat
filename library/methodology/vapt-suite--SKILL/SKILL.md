@@ -187,7 +187,7 @@ Read all wave context files and generate:
 
 ### Per-Category Score
 
-```
+```text
 category_score = 100 - sum(severity_penalties)
   Critical finding: -40 points
   High finding:     -25 points
@@ -199,7 +199,7 @@ category_score = 100 - sum(severity_penalties)
 
 ### Overall Score
 
-```
+```text
 overall_score = sum(category_score * weight) for each category
 ```
 
@@ -268,7 +268,7 @@ During a full audit, if Wave 1 or Wave 2 discovers GraphQL endpoints, WebSocket
 connections, or cloud infrastructure, the Wave 4 reporting phase will suggest
 these specialized skills as follow-up actions:
 
-```
+```text
 Full audit complete. Specialized testing recommended:
 - GraphQL endpoint detected at /graphql → run /vapt graphql <url>
 - WebSocket detected at /ws → run /vapt websocket <url>

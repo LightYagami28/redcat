@@ -340,7 +340,7 @@ Privilege Escalation, others.
 Every severity classification MUST include this structured block in finding
 output:
 
-```
+```text
 ## Severity Classification
 
 **VRT Entry**: [Category] > [Subcategory] > [Variant]
@@ -354,7 +354,7 @@ output:
 
 **Example — well-rated finding:**
 
-```
+```text
 ## Severity Classification
 
 **VRT Entry**: Cross-Site Scripting (XSS) > Reflected > Non-Self
@@ -368,7 +368,7 @@ output:
 
 **Example — context-adjusted finding:**
 
-```
+```text
 ## Severity Classification
 
 **VRT Entry**: Broken Access Control (BAC) > IDOR > View Sensitive Information (Iterable Object Identifiers)

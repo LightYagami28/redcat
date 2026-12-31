@@ -61,7 +61,7 @@ Root Agent (orchestrator, not tester)
 
 ### Coordinator State
 
-```
+```yaml
 statuses:    running | waiting | completed | stopped | crashed | failed
 parent_of:   child_id → parent_id
 metadata:    task + skills per agent
@@ -232,7 +232,7 @@ All deduped. Max 5 skills per agent.
 
 ### Precedence
 
-```
+```text
 env vars > JSON file (~/.strix/cli-config.json) > defaults
 ```
 

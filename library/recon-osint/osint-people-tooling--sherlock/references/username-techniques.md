@@ -88,7 +88,7 @@ curl https://api.github.com/users/<username>/repos | jq '.[].full_name'
 
 ### LinkedIn (without auth — Google dorking)
 
-```
+```text
 site:linkedin.com/in "john doe" "company name"
 site:linkedin.com/in johndoe
 ```
@@ -104,7 +104,7 @@ python3 main.py <username>
 
 ### Facebook
 
-```
+```text
 site:facebook.com "john doe"
 # Search by phone: facebook.com/search/top?q=<phone>
 # Search by email: facebook.com/search/top?q=<email>

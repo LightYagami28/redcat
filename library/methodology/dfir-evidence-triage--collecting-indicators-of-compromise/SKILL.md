@@ -103,7 +103,7 @@ Systematically extract indicators from each evidence source:
 
 **From SIEM/Log Analysis:**
 
-```
+```text
 # Extract unique destination IPs from firewall logs
 index=firewall action=blocked
 | stats count by dest_ip
@@ -127,7 +127,7 @@ strings -n 8 pid.3847.dmp | grep -E "(http|https)://"
 
 **From Malware Analysis:**
 
-```
+```sql
 Sandbox Report IOC Extraction:
 - Dropped files:      3 (hashes extracted)
 - DNS queries:        update.evil[.]com, cdn.malware[.]net
@@ -141,7 +141,7 @@ Sandbox Report IOC Extraction:
 
 Add threat intelligence context to each indicator:
 
-```
+```sql
 IOC Enrichment Report:
 ━━━━━━━━━━━━━━━━━━━━━
 IP: 185.220.101.42
@@ -263,7 +263,7 @@ Services ISAC (FS-ISAC).
 
 ## Output Format
 
-```
+```sql
 INDICATOR OF COMPROMISE REPORT
 ================================
 Incident:     INC-2025-1547

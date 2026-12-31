@@ -209,7 +209,7 @@ platform is specified.
 **References:**
 {Prior audits, similar bugs, relevant EIPs or standards}
 
-```
+```text
 
 ---
 

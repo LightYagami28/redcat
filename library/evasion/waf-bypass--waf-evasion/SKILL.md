@@ -128,7 +128,7 @@ confirmed P1-P3 vuln.
 
 When all evasion tiers exhausted, return this structured output to director:
 
-```
+```text
 ## WAF Evasion Attempts
 
 WAF Vendor: [Cloudflare / AWS WAF / ModSecurity / Unknown]

@@ -152,7 +152,7 @@ Content-Type: application/json
 
 Django equivalent:
 
-```
+```http
 GET /api/v1/users/?filter[password__startswith]=a HTTP/1.1
 # → WHERE password LIKE 'a%'
 ```

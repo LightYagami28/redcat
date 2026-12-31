@@ -86,7 +86,7 @@ getJS --url https://target.example.com
 
 If hidden login returns only user identifiers (not opaque session token):
 
-```
+```http
 HTTP/1.1 200 OK
 {"orgid": "ORG-123", "userid": "USER-456", ...}
 ```
@@ -202,7 +202,7 @@ site:*.services.target.example.com
 
 Probe common registration paths on discovered subdomains:
 
-```
+```powershell
 /register /signup /sign-up /get-started /new-user /create-account /join /invite /enroll
 ```
 
@@ -216,7 +216,7 @@ disabled UI but functional registration route.
 URL itself acts as both identifier and authenticator — no session check after
 account creation. Redirect URL after signup reveals panel path structure.
 
-```
+```text
 target.example.com/agent/<brokerage_name>/<username>
 target.example.com/admin/<org_id>/<user_id>
 target.example.com/partner/<partner_slug>

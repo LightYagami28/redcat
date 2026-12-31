@@ -2,7 +2,7 @@
 
 ## Campaign Lifecycle
 
-```
+```text
 Authorization & Scoping
     │
     ├── OSINT & Target Profiling

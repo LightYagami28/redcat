@@ -29,7 +29,7 @@ echo "empresa" | john --stdin --rules=best64 --stdout | head -20
 
 ## john vs hashcat
 
-```
+```text
 john:    CPU, mas sencillo, buenas reglas propias
 hashcat: GPU, MUCHO mas rapido para WPA2
          Usar hashcat para WPA/PMKID, john para otros hashes

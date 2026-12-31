@@ -105,7 +105,7 @@ location.href = '/#/admin/user'
 
 ## 输出要求
 
-```
+```text
 {output_path}/route_guard_audit/{project_name}_js_route_guard_audit_{timestamp}.md
 ```
 

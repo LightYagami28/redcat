@@ -147,7 +147,7 @@ Map each entry point to the trust boundary it crosses.
 
 Identify every trust transition in the target:
 
-```
+```text
 Examples:
 ├── user input        → privileged process
 ├── renderer          → browser kernel
@@ -188,7 +188,7 @@ issues that do not rely on excessive conditions. Explicitly ban generic "AI
 slop" findings (e.g., theoretical missing checks, ReDoS without a weaponizable
 path, local path traversal on trusted inputs). Each hypothesis must include:
 
-```
+```text
 Hypothesis:
 ├── Vulnerability class (e.g., UAF, SSRF, auth bypass, injection)
 ├── Affected component / file / function
@@ -329,7 +329,7 @@ For your top finding, trace the full exploitation chain from initial access to
 maximum impact. If a secondary finding amplifies the primary, document the
 combined chain:
 
-```
+```text
 Examples:
 ├── SSRF + internal auth trust + credential theft → full backend compromise
 ├── Renderer bug + sandbox boundary flaw → browser escape

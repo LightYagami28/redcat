@@ -53,7 +53,7 @@ dbw 0x404040     # Watchpoint on write to address
 
 ### Find and analyze anti-debug (ptrace)
 
-```
+```text
 # Set catchpoint for ptrace syscall
 r2 -d malware
 > aaa
@@ -65,7 +65,7 @@ r2 -d malware
 
 ### Unpack in memory (find OEP)
 
-```
+```text
 # Strategy: break on mprotect/mmap when RWX memory is created
 r2 -d packed_malware
 > aaa
@@ -82,7 +82,7 @@ r2 -d packed_malware
 
 ### Dump decrypted region
 
-```
+```text
 # After malware decrypts shellcode/payload:
 > db 0x12345678     # Break after decryption
 > dc
@@ -96,7 +96,7 @@ r2 -d packed_malware
 
 ### Trace API calls (function trace)
 
-```
+```text
 # Trace with format string at each call
 r2 -d malware
 > doo               # Reopen in debug mode with analysis
@@ -110,7 +110,7 @@ r2 -d malware
 
 ### Dynamic call tracing via commands
 
-```
+```text
 # Set breakpoint + auto-command (log + continue)
 > db sym.imp.connect
 > dbc sym.imp.connect "dr rdi; dc"   # Print rdi, then continue
@@ -127,7 +127,7 @@ running the binary.
 
 ### Basic ESIL emulation
 
-```
+```text
 r2 ./binary
 > aaa
 > aei           # Initialize ESIL VM
@@ -175,7 +175,7 @@ r2.quit()
 
 ### ESIL tracing for taint analysis
 
-```
+```text
 > aef sym.main   # Emulate entire function
 # This traces execution and marks tainted data
 # Useful for understanding data flow without running malware
@@ -198,7 +198,7 @@ r2 -b 64 -m 0x10000 shellcode.bin
 
 ## ESIL Hooks (Callbacks on Instructions)
 
-```
+```text
 # Break ESIL on specific memory access
 > aebs 0x404040   # Break on read/write to 0x404040
 > aec             # Emulate until breakpoint
@@ -219,7 +219,7 @@ r2 -d lldb://com.example.app   # iOS app bundle ID (via iProxy)
 
 ## Visual Debugging Mode
 
-```
+```text
 r2 -d ./binary
 > db main
 > dc

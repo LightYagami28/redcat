@@ -62,7 +62,7 @@ Common library choices by domain:
 
 Structure a security tool as three layers:
 
-```
+```text
 cli.py          ← argument parsing, configuration, calls core
 core/
   scanner.py    ← the actual security logic
@@ -143,7 +143,7 @@ enrichment APIs are unavailable or rate-limited.
 
 For a tool used within a team or engagement environment:
 
-```
+```text
 pyproject.toml         ← build metadata, dependencies
 src/
   mytool/

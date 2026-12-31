@@ -24,7 +24,7 @@ shellcode, and native syscalls — bypassing all 32-bit hooks.
 Intel/AMD CPUs use the **CS segment selector** to determine the code execution
 mode:
 
-```
+```text
 CS = 0x23 → 32-bit protected mode (IA-32 compatibility mode in 64-bit OS)
 CS = 0x33 → 64-bit long mode (IA-32e)
 ```

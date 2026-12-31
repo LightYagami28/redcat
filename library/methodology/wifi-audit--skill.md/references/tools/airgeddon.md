@@ -11,7 +11,7 @@ sudo bash /opt/airgeddon/airgeddon.sh
 
 ## Referencia de Modulos
 
-```
+```text
 Menu 4: DoS attacks (deauth, beacon flood)
 Menu 5: Handshake/PMKID capture
 Menu 6: Offline decrypt (diccionario, BF, reglas)

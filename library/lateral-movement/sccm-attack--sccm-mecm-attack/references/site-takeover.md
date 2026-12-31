@@ -222,7 +222,7 @@ sccmhunter.py admin -u "$USER" -p "$PASSWORD" -ip "$SITE_SERVER_IP"
 
 在多站点 SCCM 环境中 (CAS + 多个 Primary)，管理员记录会在站点间自动复制同步。
 
-```
+```text
 CAS (Central Administration Site)
  ├─ Primary Site A  ←  在此添加管理员
  ├─ Primary Site B  ←  自动同步
@@ -292,7 +292,7 @@ remove_admin $DOMAIN\\$USER
 
 ### 攻击路径选择
 
-```
+```text
 目标: 获取 SCCM 管理员
     │
     ├─ 首选: MSSQL relay (适用范围最广)

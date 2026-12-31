@@ -2,7 +2,7 @@
 
 ## End-to-End AiTM Phishing Workflow
 
-```
+```text
 1. Reconnaissance
    ├── Identify target authentication service (M365, Google, Okta)
    ├── Analyze target MFA implementation (SMS, Authenticator, FIDO2)
@@ -49,7 +49,7 @@
 
 ## Cookie Import Workflow
 
-```
+```text
 1. From EvilGinx3 session output, copy cookie data
 2. Open browser with Cookie-Editor extension
 3. Navigate to target service login page

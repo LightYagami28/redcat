@@ -8,7 +8,7 @@
 
 ## CLI Interface
 
-```
+```bash
 python agent.py --shodan-key <key> [--abuseipdb-key <key>] lookup --ip <ip>
 python agent.py --shodan-key <key> [--abuseipdb-key <key>] bulk --ips <ip1> <ip2>
 ```
@@ -38,6 +38,6 @@ python agent.py --shodan-key <key> [--abuseipdb-key <key>] bulk --ips <ip1> <ip2
 
 ## Dependencies
 
-```
+```bash
 pip install shodan requests
 ```

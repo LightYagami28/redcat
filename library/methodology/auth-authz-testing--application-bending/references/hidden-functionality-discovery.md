@@ -104,7 +104,7 @@ Systematically revisit every page:
 
 Many SPAs fetch configuration object at startup:
 
-```
+```http
 GET /api/config HTTP/1.1
 ```
 

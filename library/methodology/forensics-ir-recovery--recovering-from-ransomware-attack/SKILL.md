@@ -180,7 +180,7 @@ RESTORE VERIFYONLY FROM DISK = '/mnt/backup_verify/databases/erp_db.bak'
 
 Follow dependency-based recovery sequence:
 
-```
+```text
 Recovery Order:
 Phase 1 (Hours 0-4): Identity & Infrastructure
   1. Domain Controllers (AD, DNS, DHCP)
@@ -260,7 +260,7 @@ Install-WindowsUpdate -AcceptAll -AutoReboot
 
 ### Step 6: Phased Network Reconnection
 
-```
+```text
 Phase 1: Reconnect identity infrastructure
   - DCs online in production VLAN
   - Validate replication and authentication
@@ -338,7 +338,7 @@ lines are down, costing $500K/day.
 
 ## Output Format
 
-```
+```text
 ## Ransomware Recovery Status Report
 
 **Incident ID**: [ID]
